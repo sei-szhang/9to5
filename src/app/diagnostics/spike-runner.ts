@@ -5,6 +5,7 @@ import { runSp1 } from "./spikes/sp1-ocr";
 import { runSp2 } from "./spikes/sp2-storage";
 import { runSp3 } from "./spikes/sp3-llm";
 import { runSp4 } from "./spikes/sp4-webgl";
+import { runSp5 } from "./spikes/sp5-sandbox";
 
 /** Options for a spike run. */
 export interface SpikeRunOptions {
@@ -65,6 +66,10 @@ export class SpikeRunner {
         return runSp3(this.services.llm, this.services.settings.settings.value);
       case "sp4":
         return runSp4();
+      case "sp5":
+        return this.services.packs
+          .get("sample-engineering")
+          .then((pack) => runSp5(this.services.codeRunner, pack));
     }
   }
 }

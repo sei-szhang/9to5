@@ -13,6 +13,7 @@ import {
   TextInput,
 } from "../../ui";
 import type { AppServices } from "../composition-root";
+import { ContentSection } from "./ContentSection";
 
 /** Props for {@link SettingsScreen}. */
 export interface SettingsScreenProps {
@@ -54,6 +55,7 @@ export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
       <LlmSection services={services} draft={draft} update={update} error={error} />
       <GraphicsSection draft={draft} update={update} />
       <WorkWeekSection draft={draft} update={update} />
+      <ContentSection services={services} draft={draft} update={update} />
       <div class="form-actions">
         <Button type="submit" variant="primary" busy={saving} disabled={!dirty || !validation.ok}>
           Save settings
@@ -317,7 +319,6 @@ function WorkWeekSection({ draft, update }: SectionProps): JSX.Element {
           }}
         />
       </div>
-      <p class="muted">Active content pack: {draft.content.activePackId}</p>
     </Section>
   );
 }

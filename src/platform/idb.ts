@@ -1,7 +1,14 @@
 /** Promise wrappers around the IndexedDB request API. */
 
-/** Store names used by the app database. M2 adds buildings, profiles, images, packs, saves. */
-export const IDB_STORES = { settings: "settings" } as const;
+/** Object stores of the app database. Each stores records under an explicit key. */
+export const IDB_STORES = {
+  settings: "settings",
+  buildings: "buildings",
+  profiles: "profiles",
+  images: "images",
+  packs: "packs",
+  saves: "saves",
+} as const;
 
 /** Resolves when an IndexedDB request succeeds. */
 export function requestToPromise<T>(request: IDBRequest<T>): Promise<T> {
@@ -43,15 +50,19 @@ export async function idbGet(db: IDBDatabase, store: string, key: IDBValidKey): 
   return requestToPromise(db.transaction(store, "readonly").objectStore(store).get(key));
 }
 
-/** Runs one put in a read-write transaction and waits for commit. */
-export async function idbPut(
+/** Reads every value of a store. */
+export async function idbGetAll(db: IDBDatabase, store: string): Promise<unknown[]> {
+  return requestToPromise(db.transaction(store, "readonly").objectStore(store).getAll());
+}
+
+/** Runs one put or delete in a read-write transaction and waits for commit. */
+export async function idbWrite(
   db: IDBDatabase,
   store: string,
-  key: IDBValidKey,
-  value: unknown,
+  change: (objectStore: IDBObjectStore) => void,
 ): Promise<void> {
   const tx = db.transaction(store, "readwrite");
-  tx.objectStore(store).put(value, key);
+  change(tx.objectStore(store));
   await new Promise<void>((resolve, reject) => {
     tx.oncomplete = () => {
       resolve();

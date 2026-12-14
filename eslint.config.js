@@ -76,6 +76,7 @@ export default tseslint.config(
     files: ["**/*.test.ts", "test/**/*.ts"],
     rules: {
       "max-lines-per-function": "off",
+      complexity: "off",
       "local/require-export-doc": "off",
       "@typescript-eslint/no-non-null-assertion": "off",
     },

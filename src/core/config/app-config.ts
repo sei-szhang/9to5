@@ -8,7 +8,7 @@ export const APP_CONFIG = {
   errorToastMs: 10_000,
   /** IndexedDB database name and version for app data. */
   dbName: "nine-to-five",
-  dbVersion: 1,
+  dbVersion: 2,
 } as const;
 
 /** Defaults and limits for the optional LLM endpoint (FR-PLT-02). */
@@ -36,4 +36,73 @@ export const SPIKE_CONFIG = {
   sp4TargetFps: 50,
   sp4WarmupMs: 1_000,
   sp4MeasureMs: 5_000,
+} as const;
+
+/** Pathfinding defaults (doc 08 §5). */
+export const PATH_CONFIG = {
+  /** A* node expansion limit. */
+  astarMaxNodes: 250_000,
+  /** Radius for moving a blocked click target to the nearest walkable cell. */
+  targetAdjustRadiusM: 2,
+} as const;
+
+/** Building defaults (doc 03 §3). */
+export const BUILDING_DEFAULTS = {
+  /** 36 in standard door (FR-IMP-10). */
+  doorWidthM: 0.9144,
+  wallHeightM: 2.75,
+  floorToFloorM: 4.0,
+  /** Doors must lie within this many wall thicknesses of each host wall (invariant 2). */
+  doorHostWallToleranceThicknesses: 2,
+} as const;
+
+/** Code runner limits (doc 09 §9, ADR-014, spike SP-5). */
+export const CODE_RUNNER_CONFIG = {
+  /** Time limit per test batch or snippet; the worker is terminated after it. */
+  timeLimitMs: 1_000,
+  /** SP-5 pass mark: an infinite loop must be stopped within this time. */
+  sp5MaxTerminateMs: 1_500,
+  /** Maximum captured console lines per run. */
+  maxLogLines: 200,
+} as const;
+
+/** Size limits for untrusted imports (doc 02 §8, NFR-SEC-01). */
+export const IMPORT_LIMITS = {
+  /** Largest JSON file accepted (building exports with images, content packs). */
+  maxJsonChars: 60_000_000,
+  /** Image limits for screenshots. */
+  maxImageSidePx: 8_000,
+  maxImageMegapixels: 40,
+} as const;
+
+/** Content validator limits and balance-report estimates (doc 13 §13). */
+export const CONTENT_VALIDATION = {
+  maxLineChars: 280,
+  maxSubjectChars: 80,
+  maxBodyChars: 1_200,
+  minChoiceOptions: 2,
+  maxChoiceOptions: 4,
+  minQuizQuestions: 3,
+  maxQuizQuestions: 5,
+  minVisibleTests: 2,
+  minRubricCriteria: 2,
+  rubricWeightTolerance: 0.01,
+  /** Workday bounds for times in packs. */
+  dayStart: "09:00",
+  dayEnd: "17:00",
+  days: 5,
+  /** Balance report: game minutes per objective type (reference validator values). */
+  travelMinutes: 25,
+  challengeMinutes: { write: 60, predict: 20, bug: 30 },
+  defaultChallengeMinutes: 30,
+  trainingExtraMinutes: 15,
+  defaultTrainingMinutes: 30,
+  defaultWaitMinutes: 30,
+  talkMinutes: 4,
+  openAnswerMinutes: 20,
+  /** Needs activities per day, status review and final presentation. */
+  overheadMinutes: 5 * 100 + 30 + 60,
+  gameMinutesPerDay: 480,
+  minContentRatio: 1.2,
+  maxContentRatio: 2.5,
 } as const;

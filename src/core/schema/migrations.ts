@@ -1,0 +1,56 @@
+import { domainError, err, ok, type Result } from "../result";
+
+/** Upgrades a document from version `n` to `n + 1`. */
+export type MigrationStep = (doc: Record<string, unknown>) => Record<string, unknown>;
+
+/** Ordered migrations for one document kind (FR-BLD-03). `steps[n]` migrates n → n + 1. */
+export interface MigrationChain {
+  readonly kind: string;
+  readonly current: number;
+  readonly steps: Readonly<Record<number, MigrationStep>>;
+}
+
+/** Building migrations. Version 1 is the first released version. */
+export const BUILDING_MIGRATIONS: MigrationChain = { kind: "building", current: 1, steps: {} };
+/** Import profile migrations. */
+export const PROFILE_MIGRATIONS: MigrationChain = { kind: "profile", current: 1, steps: {} };
+/** Save game migrations. */
+export const SAVE_MIGRATIONS: MigrationChain = { kind: "save", current: 1, steps: {} };
+
+/**
+ * Detects `schemaVersion` and applies migrations in order (doc 03 §7). Documents newer than
+ * this app, or without a version, are rejected.
+ */
+export function migrate(data: unknown, chain: MigrationChain): Result<Record<string, unknown>> {
+  if (typeof data !== "object" || data === null || Array.isArray(data)) {
+    return err(domainError("MIGRATION_NOT_OBJECT", `The ${chain.kind} is not a JSON object.`));
+  }
+  let doc = data as Record<string, unknown>;
+  const version = doc.schemaVersion;
+  if (typeof version !== "number" || !Number.isInteger(version) || version < 1) {
+    return err(
+      domainError("MIGRATION_NO_VERSION", `The ${chain.kind} has no valid schemaVersion.`),
+    );
+  }
+  if (version > chain.current) {
+    return err(
+      domainError(
+        "MIGRATION_TOO_NEW",
+        `The ${chain.kind} uses schema version ${version}; this app supports up to ${chain.current}. Update 9to5.`,
+      ),
+    );
+  }
+  for (let v = version; v < chain.current; v += 1) {
+    const step = chain.steps[v];
+    if (!step) {
+      return err(
+        domainError(
+          "MIGRATION_MISSING",
+          `No migration from ${chain.kind} version ${v} to ${v + 1}.`,
+        ),
+      );
+    }
+    doc = { ...step(doc), schemaVersion: v + 1 };
+  }
+  return ok(doc);
+}

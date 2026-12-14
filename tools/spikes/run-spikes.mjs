@@ -119,6 +119,16 @@ async function sp4() {
   return result;
 }
 
+async function sp5() {
+  const browser = await chromium.launch(LAUNCH);
+  const context = await browser.newContext();
+  await context.setOffline(true);
+  const { page, log } = await openApp(context, { blockNetwork: true });
+  const result = await runSpike(page, "sp5");
+  await browser.close();
+  return { ...result, offline: true, ...log };
+}
+
 mkdirSync(OUT_DIR, { recursive: true });
 const browser = await chromium.launch(LAUNCH);
 const chromeVersion = browser.version();
@@ -130,6 +140,7 @@ const results = {
   sp2: await sp2(),
   sp3: await sp3(),
   sp4: await sp4(),
+  sp5: await sp5(),
 };
 writeFileSync(join(OUT_DIR, "spikes.json"), JSON.stringify(results, null, 2));
 console.log(JSON.stringify(results, null, 2));

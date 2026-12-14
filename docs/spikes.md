@@ -14,6 +14,7 @@ Two environments:
 | SP-2 | IndexedDB persists across browser restarts for `file://` | Marker written, Chrome fully closed and relaunched with the same profile, marker found. `persisted()` = false (best-effort storage), quota 10 GB. | **Pass** (on this profile) | **Pass** |
 | SP-3 | LLM endpoint reachable from a `null` origin | Mock OpenAI endpoint. With CORS headers on loopback: **pass** (OPTIONS preflight, then GET `/models`). Without CORS headers: **fails** at the preflight with a clear message. Non-loopback IP with CORS: **pass**. The API key never appears in the page text or the log. | **Pass when the server sends CORS headers** | **Pass**: company Open WebUI endpoint, 137 ms via the model list, 4 models, configured model available |
 | SP-4 | 10k instanced boxes at ≥ 50 FPS | 10.4 FPS, p95 100 ms/frame, 1 draw call, 120k triangles, 1280×720, on a CPU renderer. Below the bar here as expected; this machine has no GPU. | **Not measurable here** | **Pass**: 60.1 FPS average, p95 16.8 ms (likely capped by display refresh), Intel UHD Graphics via ANGLE/D3D11, 836×606 viewport. Re-measure full screen with real floors in M5. |
+| SP-5 | Blob-URL worker runs untrusted challenge code from `file://`, network APIs disabled, hard timeout | All 10 runnable sample challenges (5 write, 5 predict) pass in the sandbox. `while (true) {}` stopped after 1,001 ms (limit 1,000 ms, pass mark 1,500 ms). `fetch`, `XMLHttpRequest`, `WebSocket`, `importScripts` and `indexedDB` are all `undefined` inside the sandbox. Run offline, 0 network requests. | **Pass** | Pending: run SP-5 |
 
 ## Findings that changed the build
 
@@ -35,6 +36,10 @@ Two environments:
    loopback or LAN addresses. A desktop Chrome with Local Network Access enforcement may ask
    once for permission to connect to devices on the local network. Allow it, or run SP-3 again
    after allowing it in site settings.
+
+5. **SP-5 followed the single-blob rule from finding 1.** The challenge code, the sandbox prelude
+   and the test harness are one worker script, so nothing loads a second blob URL. Expected
+   results stay in the page (D-026).
 
 ## Reproduce
 

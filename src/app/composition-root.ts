@@ -1,14 +1,25 @@
-import { APP_CONFIG, Logger, type CapabilityReport, type LlmPort, type StoragePort } from "../core";
 import {
+  APP_CONFIG,
+  Logger,
+  type CapabilityReport,
+  type CodeRunnerPort,
+  type FilePort,
+  type LlmPort,
+  type StoragePort,
+} from "../core";
+import {
+  BrowserFiles,
   IdbStorage,
   type LlmConnection,
   MemoryStorage,
   OpenAiLlmClient,
   SystemClock,
   TesseractRecognizer,
+  WorkerCodeRunner,
   probeCapabilities,
 } from "../platform";
 import { ModalStore, StatusStore } from "../ui";
+import { PackCatalog } from "./pack-catalog";
 import { SettingsController } from "./settings-controller";
 
 /** Everything the screens need, created once and injected (doc 02 §3, ADR-005). */
@@ -22,6 +33,11 @@ export interface AppServices {
   /** Created on first use: OCR is heavy and only the importer and SP-1 need it. */
   readonly ocr: () => TesseractRecognizer;
   readonly probeCapabilities: () => Promise<CapabilityReport>;
+  readonly files: FilePort;
+  /** Sandboxed JavaScript runner (ADR-014), used by the content validator. */
+  readonly codeRunner: CodeRunnerPort;
+  /** Bundled and imported content packs (FR-CNT-02). */
+  readonly packs: PackCatalog;
   readonly status: StatusStore;
   readonly modals: ModalStore;
   /** True when IndexedDB failed and settings live only in memory (SP-2 fallback). */
@@ -39,6 +55,9 @@ export async function createServices(): Promise<AppServices> {
   const settings = new SettingsController(storage, logger);
   await settings.load();
   const llm = new OpenAiLlmClient(() => settings.settings.value.llm);
+  const codeRunner = new WorkerCodeRunner();
+  const packs = new PackCatalog(storage, codeRunner, logger);
+  await packs.refresh();
   let recognizer: TesseractRecognizer | undefined;
   return {
     logger,
@@ -48,6 +67,9 @@ export async function createServices(): Promise<AppServices> {
     llmFor: (connection) => new OpenAiLlmClient(() => connection),
     ocr: () => (recognizer ??= new TesseractRecognizer(logger)),
     probeCapabilities,
+    files: new BrowserFiles(),
+    codeRunner,
+    packs,
     status: new StatusStore(APP_CONFIG),
     modals: new ModalStore(),
     storageVolatile: volatile,

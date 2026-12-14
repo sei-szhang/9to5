@@ -36,14 +36,16 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 ```
 src/
-  core/       types, Zod schemas, config, logger, port interfaces (pure)
-  platform/   adapters: IndexedDB, OpenAI-compatible LLM client, Tesseract OCR, capability probe
+  core/       schemas + migrations + invariants, geometry, grids, pathfinding, RNG, events, config, ports (pure)
+  content/    content pack schema, validator, conditions, room selectors (pure)
+  platform/   adapters: IndexedDB, files, code sandbox, OpenAI-compatible LLM client, Tesseract OCR, capability probe
   ui/         design system: theme tokens (light/dark from the OS), components, status and modal stores
   app/        shell, routing, screens, composition root, diagnostics (spikes)
 docs/         spec package, ADRs, decisions log, spec change requests, spike results
 fixtures/     synthetic floor plans and truth files (never real plans)
 content/      bundled content packs
 vendor/       vendored Tesseract language data
+test/         fakes for every port, fixtures helpers, perf budgets
 tools/        build, CI and spike helpers
 ```
 

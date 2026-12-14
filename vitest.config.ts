@@ -11,10 +11,20 @@ export default defineConfig({
   assetsInclude: ["**/*.gz"],
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts", "test/**/*.test.ts"],
+    // Two projects: unit/golden tests (default) and timing budgets (`npm run test:perf`, D-030).
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          include: ["src/**/*.test.ts", "test/**/*.test.ts"],
+          exclude: ["test/perf/**"],
+        },
+      },
+      { extends: true, test: { name: "perf", include: ["test/perf/**/*.perf.test.ts"] } },
+    ],
     reporters: ["default", "junit"],
     outputFile: { junit: "junit.xml" },
-    benchmark: { include: ["test/perf/**/*.bench.ts"] },
     coverage: {
       provider: "v8",
       reporter: ["text-summary", "text", "cobertura", "html"],
@@ -35,6 +45,8 @@ export default defineConfig({
         "src/platform/idb.ts",
         "src/platform/storage-idb.ts",
         "src/platform/ocr-tesseract.ts",
+        "src/platform/code-runner.ts",
+        "src/platform/files.ts",
       ],
       thresholds: {
         lines: 70,

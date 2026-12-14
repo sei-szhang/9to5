@@ -1,0 +1,22 @@
+/** Public API of `ui`: design-system components, theme and UI stores (doc 02 §3). */
+import "./theme.css";
+
+export { Button, type ButtonProps, type ButtonVariant } from "./components/Button";
+export { Section, type SectionProps } from "./components/Section";
+export { Field, describedBy, type FieldProps } from "./components/Field";
+export {
+  TextInput,
+  SecretInput,
+  NumberInput,
+  Switch,
+  Segmented,
+  type SegmentOption,
+} from "./components/inputs";
+export { StatusPill, type PillTone } from "./components/StatusPill";
+export { Table, type TableColumn } from "./components/Table";
+export { ProgressBar } from "./components/ProgressBar";
+export { KeyValue } from "./components/KeyValue";
+export { StatusArea } from "./components/StatusArea";
+export { ModalHost } from "./components/ModalHost";
+export { StatusStore, type Toast, type ToastKind, type TaskHandle } from "./status-store";
+export { ModalStore, type ModalSpec } from "./modal-store";

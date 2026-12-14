@@ -1,0 +1,252 @@
+# 02 — Architecture
+
+## 1. Overview
+
+9to5 is a **static, client-only TypeScript application** delivered as one HTML file. It has no server. It follows a **ports-and-adapters** structure: pure domain modules (importer, world model, simulation) contain no browser, DOM or Three.js dependencies and are fully testable in Node. Browser-specific capabilities (storage, OCR, LLM, file I/O, screen capture) sit behind interfaces ("ports") and are wired together in one composition root.
+
+```mermaid
+flowchart LR
+  subgraph Browser["Chrome (single page, 9to5.html)"]
+    direction LR
+    APP[app<br/>shell, routing, composition root]
+    EDT[editor<br/>import wizard]
+    GAME[game<br/>play mode]
+    UI[ui<br/>design system]
+    RND[render<br/>Three.js scene]
+    SIM[sim<br/>entities, systems]
+    WLD[world<br/>BuildingSpec → nav grid, geometry]
+    IMP[importer<br/>pipeline stages]
+    PLT[platform<br/>adapters]
+    CNT[content<br/>packs: schema, validator]
+    RUL[rules<br/>run/day logic — Phase 2]
+    CORE[core<br/>types, schema, math, ports]
+  end
+  WRK[[Importer Web Worker]]
+  OCR[[Tesseract worker]]
+  IDB[(IndexedDB)]
+  LLM[(LLM endpoint<br/>optional)]
+
+  APP --> EDT & GAME & PLT & UI & CNT
+  EDT --> IMP & WLD & RND & UI & CORE
+  GAME --> SIM & RND & WLD & UI & CORE & RUL & CNT
+  RUL --> CNT & WLD & CORE
+  CNT --> CORE
+  RND --> WLD & CORE
+  SIM --> WLD & CORE
+  WLD --> CORE
+  IMP --> CORE
+  PLT --> CORE
+  UI --> CORE
+  IMP -. runs in .-> WRK
+  PLT --> OCR & IDB & LLM
+```
+
+## 2. Technology choices
+
+| Concern | Choice | License | ADR |
+|---|---|---|---|
+| Language | TypeScript 5.x, `strict` | Apache-2.0 | ADR-001 |
+| Build | Vite + `vite-plugin-singlefile` | MIT | ADR-002 |
+| 3D | Three.js | MIT | ADR-003 |
+| UI | Preact + `@preact/signals` (TSX) | MIT | ADR-004 |
+| OCR | Tesseract.js, with `eng` fast model bundled | Apache-2.0 | ADR-009 |
+| Schema validation | Zod | MIT | — |
+| Tests | Vitest (+ `@vitest/coverage-v8`) | MIT | — |
+| Lint / format | ESLint + typescript-eslint, Prettier | MIT | — |
+| Boundary enforcement | dependency-cruiser | MIT | ADR-005 |
+| PNG decoding in tests | `pngjs`; WebP via `sharp` (dev-only) | MIT / Apache-2.0 | — |
+
+No other runtime dependencies without a new ADR. All runtime dependencies MUST be permissively licensed and bundled; nothing loads from a CDN.
+
+## 3. Modules
+
+The repository is one Vite project. Each module is a folder under `src/` with an `index.ts` public API. Other modules MUST import only from a module's `index.ts`.
+
+| Module | Responsibility | May depend on | MUST NOT use |
+|---|---|---|---|
+| `core` | Shared types, `BuildingSpec` schema and migrations, geometry (vec2, polygons, segments), grids, A*, seeded RNG, typed event bus, **port interfaces** | nothing | DOM, Three.js, Preact, workers |
+| `importer` | Pipeline stages S0–S11 as pure functions, the stage runner, the worker entry point (thin) | `core` | DOM (except in worker entry), Three.js, Preact |
+| `world` | Derives from `BuildingSpec`: nav grid, room polygons, wall/door/prop geometry descriptions (plain typed arrays), connector lookups | `core` | DOM, Three.js, Preact |
+| `sim` | Entity/component store, fixed-step loop, systems (input, movement, collision, interaction, floor transition), commands | `core`, `world` | DOM, Three.js, Preact |
+| `render` | Three.js scene from `world` geometry, materials, Diablo camera, cutaway, picking, minimap texture | `core`, `world` | Preact, `sim` internals (reads snapshots only) |
+| `ui` | Design-system components (buttons, panels, dialogs, forms, toasts, tables), theme tokens | `core` (types only) | Three.js, domain logic |
+| `editor` | Import wizard screens, review tools, command/undo stack, `ImportService` (worker client) | `core`, `importer` (types + worker factory), `world`, `render`, `ui` | `game`, `sim` |
+| `game` | Play mode: composes `sim` + `render` + input + HUD; in Phase 2 also `rules`, NPC agents, Inbox/dialogue/challenge/presentation panels | `core`, `world`, `sim`, `render`, `ui`, `content`, `rules` | `editor`, `importer` |
+| `content` | Content pack schema (doc 13), loader, validator, selector types, condition/effect vocabulary | `core` | DOM, Three.js, Preact |
+| `rules` *(Phase 2)* | Pure run/day state machine: time model, needs, economy, quests, Inbox scheduling, dialogue runner, trainings, skills, presentations, save serialization | `core`, `content`, `world` | DOM, Three.js, Preact |
+| `platform` | Adapters implementing core ports: IndexedDB storage, LLM client, LLM grader (Phase 2), Tesseract recognizer, code-runner sandbox worker (Phase 2), file import/export, capability probe | `core` | `editor`, `game`, `render`, `sim`, `rules` |
+| `app` | Shell, routing, settings screen, **composition root** (creates adapters, injects them) | everything | — |
+
+`editor` and `game` never depend on each other. These rules are enforced by dependency-cruiser in CI (doc 10).
+
+## 4. Ports (interfaces in `core/ports`)
+
+```ts
+/** Persists buildings, profiles, images and settings. */
+export interface StoragePort {
+  listBuildings(): Promise<BuildingSummary[]>;
+  loadBuilding(id: string): Promise<BuildingSpec>;
+  saveBuilding(spec: BuildingSpec): Promise<void>;
+  deleteBuilding(id: string): Promise<void>;
+  loadProfile(id: string): Promise<ImportProfile | undefined>;
+  saveProfile(profile: ImportProfile): Promise<void>;
+  putImage(hash: string, blob: Blob): Promise<void>;
+  getImage(hash: string): Promise<Blob | undefined>;
+  getSettings(): Promise<Settings>;
+  saveSettings(settings: Settings): Promise<void>;
+  listPacks(): Promise<PackSummary[]>;
+  loadPack(id: string): Promise<ContentPack>;
+  savePack(pack: ContentPack): Promise<void>;
+  listSaves(): Promise<SaveSummary[]>;          // Phase 2
+  loadGame(slot: SaveSlot): Promise<SaveGame | undefined>;
+  saveGame(save: SaveGame): Promise<void>;
+}
+
+/** Recognizes text in small grayscale crops. */
+export interface TextRecognizerPort {
+  readonly available: boolean;
+  recognize(crops: TextCrop[], options: OcrOptions): Promise<OcrResult[]>;
+}
+
+/** OpenAI-compatible chat completion client. Phase 1 uses testConnection only. */
+export interface LlmPort {
+  testConnection(): Promise<LlmHealth>;
+  complete(request: LlmRequest, signal?: AbortSignal): Promise<LlmResponse>;
+}
+
+/** Monotonic time source; replaced by a manual clock in tests. */
+export interface ClockPort { now(): number; }
+
+/** Runs untrusted challenge code in an isolated worker with a time limit (Phase 2; validator in Phase 1). */
+export interface CodeRunnerPort {
+  runFunction(req: { code: string; functionName: string; tests: TestCase[]; timeLimitMs: number }): Promise<CodeRunResult>;
+  runSnippet(req: { code: string; timeLimitMs: number }): Promise<SnippetResult>;   // captured console output
+}
+
+/** Grades an open answer against a rubric (Phase 2; built on LlmPort, with cache/replay). */
+export interface GraderPort {
+  grade(req: GradeRequest, signal?: AbortSignal): Promise<GradeResult>;
+}
+
+/** Saves and opens user files. */
+export interface FilePort {
+  saveFile(name: string, data: Blob): Promise<void>;
+  openFile(accept: string[]): Promise<File | undefined>;
+}
+```
+
+Tests use in-memory fakes for every port.
+
+## 5. Runtime model
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant E as editor (main thread)
+  participant W as importer worker
+  participant T as Tesseract worker
+  U->>E: drop screenshot
+  E->>W: run(image, profile, stages S0–S9)
+  W-->>E: progress events, FloorDraft (no OCR text yet), text crops
+  E->>T: recognize(crops)
+  T-->>E: OCR results
+  E->>W: assemble(FloorDraft, OCR results) (S10–S11)
+  W-->>E: FloorDraft + diagnostics
+  E->>U: review UI
+```
+
+- **Main thread:** UI, Three.js render loop (`requestAnimationFrame`), and the simulation, which advances in fixed steps inside the frame callback (doc 08).
+- **Importer worker:** created with Vite's inline worker import, so it works in the single-file build. All messages are typed (`ImporterRequest`/`ImporterResponse` discriminated unions) and carry `ImageData`/`ArrayBuffer`s as transferables.
+- **Tesseract worker:** owned by the `platform` OCR adapter.
+- Long tasks report progress through a typed event stream. They are cancellable with `AbortSignal`.
+
+## 6. Data flow
+
+```
+screenshot ─► importer (S0–S11) ─► FloorDraft ─► editor review ─► BuildingSpec ─► storage
+                                                                      │
+                                         world.buildFloorModel() ◄────┘
+                                                │
+                              ┌─────────────────┴─────────────────┐
+                              ▼                                   ▼
+                    NavGrid, rooms, connectors           geometry descriptions
+                              │                                   │
+                              ▼                                   ▼
+                           sim systems  ── snapshots ──►  render (Three.js)
+```
+
+`BuildingSpec` is the single persisted source of truth. Everything downstream is derived deterministically and never saved.
+
+## 7. Delivery
+
+| Mode | Command | Use |
+|---|---|---|
+| Single file | `npm run build` → `dist/9to5.html` | Demo and normal use. Double-click to open. |
+| Local server | `npm run serve` (serves `dist/` on `http://localhost:5173`) | Fallback when a capability needs an HTTP origin (see spikes SP-1, SP-3, SP-5) |
+| Development | `npm run dev` | Hot reload |
+
+Single-file rules:
+- All JS, CSS, worker code, the WASM binary and OCR language data are inlined. Dynamic imports are inlined (`inlineDynamicImports`). Editor deferral is done by lazy *initialization*, not by separate chunks.
+- Workers are created from inlined code (blob URLs).
+- No `fetch` of relative URLs at runtime.
+- Size budget: `9to5.html` ≤ 25 MB. The build fails above the budget.
+
+## 8. Cross-cutting concerns
+
+| Concern | Approach |
+|---|---|
+| Configuration | `core/config` defines typed defaults for every tunable (importer thresholds, render quality, sim rates). `ImportProfile` and `Settings` override them. No magic numbers in stage code. |
+| Errors | Domain functions return `Result<T, DomainError>` for expected failures (e.g., "no doors found"). Exceptions are reserved for bugs. The UI shows errors through the status area. |
+| Logging | A `Logger` with levels and an in-memory ring buffer (viewable in About, exportable). **No per-frame or per-tick logging.** Log lifecycle events and warnings only. |
+| Events | A typed event bus in `core` (e.g., `FloorChanged`, `PlayerInteracted`). Used by `game` and Phase 2 systems. |
+| Determinism | No `Math.random()` outside `core/rng`. No `Date.now()` outside `ClockPort`. Importer iteration orders are defined (row-major; sort by stable keys). |
+| Security | Untrusted inputs are validated (Zod for JSON; size limits for images: ≤ 8,000 px per side, ≤ 40 MP). User text is rendered as text only. No `eval`/`new Function`. Content Security Policy meta tag allows only `self`/inline/blob/data plus the configured LLM origin. |
+| Accessibility | Keyboard navigation for all UI. Focus outlines. Color-blind-safe overlays in the editor (patterns plus colors). |
+
+## 9. Directory layout
+
+```
+9to5/
+├─ src/
+│  ├─ core/        { types/, schema/, geometry/, grid/, path/, rng/, events/, ports/, config/, result.ts, index.ts }
+│  ├─ importer/    { stages/s00-normalize.ts … s11-assemble.ts, runner.ts, worker.ts, index.ts }
+│  ├─ world/       { navgrid.ts, rooms.ts, geometry.ts, connectors.ts, index.ts }
+│  ├─ sim/         { ecs/, systems/, loop.ts, commands.ts, index.ts }
+│  ├─ render/      { scene.ts, materials.ts, builders/, camera.ts, cutaway.ts, picking.ts, minimap.ts, index.ts }
+│  ├─ ui/          { components/, theme.css, index.ts }
+│  ├─ editor/      { steps/, tools/, commands/, import-service.ts, index.ts }
+│  ├─ game/        { play-screen.tsx, hud/, input.ts, index.ts }
+│  ├─ content/     { schema/, validate.ts, selectors.ts, conditions.ts, effects.ts, index.ts }
+│  ├─ rules/       (Phase 2) { run.ts, clock.ts, needs.ts, economy.ts, quests.ts, inbox.ts, dialogue.ts, trainings.ts, skills.ts, presentation.ts, save.ts, index.ts }
+│  ├─ platform/    { storage-idb.ts, llm-openai.ts, grader.ts, ocr-tesseract.ts, code-runner.ts, files.ts, capabilities.ts, index.ts }
+│  └─ app/         { main.tsx, router.tsx, settings/, about/, composition-root.ts }
+├─ test/           { golden/, fakes/, helpers/ }
+├─ fixtures/       (copied from this spec package)
+├─ content/        (bundled content packs, e.g. sample-engineering.9to5pack.json)
+├─ docs/           (this spec package + user manual + ADRs)
+├─ tools/          { make-fixture-truth.mjs, serve.mjs, size-budget.mjs }
+├─ .dependency-cruiser.cjs, eslint.config.js, vite.config.ts, vitest.config.ts, tsconfig.json
+└─ .gitlab-ci.yml
+```
+
+## 10. Architecture Decision Records
+
+| ADR | Title |
+|---|---|
+| ADR-001 | TypeScript static web app, no server |
+| ADR-002 | Single-file HTML delivery |
+| ADR-003 | Three.js for rendering |
+| ADR-004 | Preact + signals for UI |
+| ADR-005 | Ports and adapters with enforced module boundaries |
+| ADR-006 | Occupancy-grid-centric world model |
+| ADR-007 | Deterministic fixed-step simulation |
+| ADR-008 | Engine defines mechanics; LLM writes flavor only |
+| ADR-009 | Offline OCR with Tesseract.js |
+| ADR-010 | Synthetic golden fixtures; real plans never in the repo |
+| ADR-011 | Diablo-style isometric camera with wall cutaway |
+| ADR-012 | Content packs as validated data with source traceability |
+| ADR-013 | LLM grading of open answers: rubric, clamped multiplier, injection resistance |
+| ADR-014 | Sandboxed JavaScript coding challenges |
+| ADR-015 | Time model: stopped while reading, reduced while deciding |
+
+Implementers MUST add a new ADR for any significant deviation.

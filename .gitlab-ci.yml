@@ -1,0 +1,84 @@
+# 9to5 CI (doc 10 §4). Not run on shared runners for this project; `npm run ci` runs the
+# verify/test/build jobs locally with the same commands. Adapt images and tags to your runners.
+image: node:22
+
+stages: [verify, test, build, report]
+
+cache:
+  key: { files: [package-lock.json] }
+  paths: [.npm/]
+
+default:
+  before_script: [npm ci --cache .npm --prefer-offline]
+
+lint:
+  stage: verify
+  script: [npm run lint, npm run format:check]
+
+typecheck:
+  stage: verify
+  script: [npm run typecheck]
+
+boundaries:
+  stage: verify
+  script: [npm run boundaries]
+
+licenses:
+  stage: verify
+  script:
+    - npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;0BSD"
+
+audit:
+  stage: verify
+  script: [npm audit --omit=dev --audit-level=high]
+
+semgrep:
+  stage: verify
+  image: semgrep/semgrep
+  before_script: []
+  script: [semgrep ci --config p/typescript --config p/javascript]
+  allow_failure: true
+
+unit_golden:
+  stage: test
+  script: [npm run test:coverage]
+  artifacts:
+    when: always
+    paths: [coverage/, test-output/]
+    reports:
+      junit: junit.xml
+      coverage_report: { coverage_format: cobertura, path: coverage/cobertura-coverage.xml }
+
+perf:
+  stage: test
+  script: [npm run test:perf]
+  allow_failure: true
+
+content:
+  stage: test
+  script:
+    - for f in content/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
+
+build:
+  stage: build
+  script:
+    - npm run build
+    - node tools/size-budget.mjs dist/9to5.html 25MB
+    - sha256sum dist/9to5.html > dist/9to5.html.sha256
+  artifacts:
+    paths: [dist/9to5.html, dist/9to5.html.sha256]
+
+sbom:
+  stage: report
+  script: [npx @cyclonedx/cyclonedx-npm --omit dev --output-file sbom.json]
+  artifacts: { paths: [sbom.json] }
+
+loc:
+  stage: report
+  image: alpine:3.20
+  before_script: [apk add --no-cache cloc]
+  script:
+    - cloc src --exclude-ext=json --not-match-f='\.test\.ts$' --json > loc-app.json
+    - cloc src test --match-f='\.test\.ts$|^test/' --json > loc-tests.json
+    - cloc src test --by-file --quiet
+  artifacts: { paths: [loc-app.json, loc-tests.json] }

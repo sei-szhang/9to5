@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+import { defaultSettings, isLlmConfigured, parseSettings, settingsSchema } from "./settings";
+
+describe("Settings schema (doc 03 §5)", () => {
+  it("FR-PLT-01 provides defaults for every field, including Phase 2 settings", () => {
+    const settings = defaultSettings();
+    expect(settings).toEqual({
+      schemaVersion: 1,
+      llm: { endpoint: "", model: "", apiKey: "", timeoutMs: 30_000, replayMode: "off" },
+      graphics: { quality: "medium", lowWalls: false, minimap: true },
+      game: {
+        dayLengthMinutes: 6,
+        decisionTimeScale: 0.25,
+        presenterTools: false,
+        savesAtDayStartOnly: false,
+      },
+      content: { activePackId: "sample-engineering" },
+      ui: { units: "imperial" },
+    });
+  });
+
+  it("FR-BLD-03 fills missing nested fields from defaults", () => {
+    const result = parseSettings({ graphics: { quality: "low" } });
+    expect(result.ok && result.value.graphics).toEqual({
+      quality: "low",
+      lowWalls: false,
+      minimap: true,
+    });
+  });
+
+  it("FR-BLD-03 treats null and undefined as empty settings", () => {
+    expect(parseSettings(null)).toEqual({ ok: true, value: defaultSettings() });
+    expect(parseSettings(undefined)).toEqual({ ok: true, value: defaultSettings() });
+  });
+
+  it("NFR-SEC-01 rejects a non-http endpoint", () => {
+    const result = parseSettings({ llm: { endpoint: "javascript:alert(1)" } });
+    expect(result.ok).toBe(false);
+    expect(!result.ok && result.error.code).toBe("SETTINGS_INVALID");
+    expect(!result.ok && result.error.message).toContain("llm.endpoint");
+  });
+
+  it("NFR-SEC-01 rejects wrong types and unknown enum values", () => {
+    expect(parseSettings({ graphics: { quality: "ultra" } }).ok).toBe(false);
+    expect(parseSettings({ llm: { timeoutMs: "soon" } }).ok).toBe(false);
+    expect(parseSettings({ schemaVersion: 2 }).ok).toBe(false);
+  });
+
+  it("accepts http and https endpoints and trims whitespace", () => {
+    const result = parseSettings({ llm: { endpoint: "  http://10.0.0.5:8080/api  " } });
+    expect(result.ok && result.value.llm.endpoint).toBe("http://10.0.0.5:8080/api");
+    expect(settingsSchema.safeParse({ llm: { endpoint: "https://llm.local/v1" } }).success).toBe(
+      true,
+    );
+  });
+
+  it("reports whether the LLM is configured", () => {
+    const settings = defaultSettings();
+    expect(isLlmConfigured(settings)).toBe(false);
+    settings.llm.endpoint = "http://localhost:3000/api";
+    expect(isLlmConfigured(settings)).toBe(true);
+  });
+});

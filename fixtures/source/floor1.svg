@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Scale: 1 SVG unit = 1 native raster pixel at declared size. Pixels per foot unknown. Single door: 24 px opening, 24 px diagonal leaf at 45 degrees (no swing arc). By construction 24 px = 36 in, i.e. 8 px per foot. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="mini-floor" class="notation-fixture" version="1.1" width="720" height="510" viewBox="0 0 720 510">
+  <defs id="notation-definitions" class="definitions">
+    <style id="notation-styles" class="styles" type="text/css">
+  .wall,.door-leaf,.door-arc,.detail,.tread,.wall-exterior,.partition-dashed,.border-restricted {fill:none;stroke:#000000;stroke-linejoin:miter;stroke-linecap:butt}
+  .wall,.door-leaf {stroke-width:2.4}
+  .wall-exterior {stroke-width:6}
+  .door-arc {stroke-width:1;stroke:#666666}
+  .tread,.detail {stroke-width:1.2}
+  .partition-dashed {stroke-width:2;stroke-dasharray:6 5}
+  .border-restricted {stroke:#DF0029;stroke-width:6.5}
+  .base-gray {fill:#C4C6C8}
+  .base-white,.badge-rim {fill:#FFFFFF}
+  .fill-meeting {fill:#308241;fill-opacity:.8;stroke:#3D864E;stroke-width:2.5}
+  .fill-resource-pink {fill:#D3003C;fill-opacity:.8;stroke:#AF0336;stroke-width:2.5}
+  .badge-purple {fill:#8C52BE;fill-opacity:.8}
+  .badge-green {fill:#599A69}
+  .glyph-line {fill:none;stroke:#FFFFFF;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+  .glyph-solid {fill:#FFFFFF;stroke:none}
+  text {font-family:sans-serif;font-weight:normal;text-anchor:middle;fill:#000000}
+  .label-room {font-size:14px}
+  .label-description {font-size:18px}
+  .label-fine {font-size:10px}
+  .label-overlay {fill:#FFFFFF;font-size:12px}
+  .sample-caption {fill:#686868;font-size:11px}
+</style>
+    <g id="symbol-bathroom-skirt" class="icon icon-bathroom-skirt">
+      <g id="bathroom-skirt-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="bathroom-skirt-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="bathroom-skirt-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="bathroom-skirt-silhouette" class="glyph-solid" d="M-2 -4L2 -4 6 3H2V9H-2V3H-6Z"/>
+        <circle id="bathroom-skirt-dot-1" class="glyph-solid" cx="0" cy="-8" r="2.3"/>
+      </g>
+    </g>
+    <g id="symbol-water" class="icon icon-water">
+      <g id="water-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="water-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="water-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="water-outline" class="glyph-line" d="M0 -10C-2 -7-8 -2-8 3A8 8 0 0 0 8 3C8 -2 3 -7 0 -10ZM-4 3Q-4 7 0 7"/>
+      </g>
+    </g>
+    <g id="symbol-stairs-up" class="icon icon-stairs-up">
+      <g id="stairs-up-drawing" class="icon-drawing" transform="scale(1.02778)">
+        <circle id="stairs-up-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="stairs-up-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="stairs-up-outline" class="glyph-line" d="M-6 1L0 -5 6 1M-6 7L0 1 6 7"/>
+      </g>
+    </g>
+    <g id="symbol-elevator" class="icon icon-elevator">
+      <g id="elevator-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="elevator-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="elevator-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="elevator-outline" class="glyph-line" d="M-9 -9H9V9H-9Z"/>
+        <path id="elevator-silhouette" class="glyph-solid" d="M-6 -2H-2L-2.6 5H-5.4ZM1 -2L4 -6 7 -2ZM1 1H7L4 5Z"/>
+        <circle id="elevator-dot-1" class="glyph-solid" cx="-4" cy="-5" r="1.6"/>
+      </g>
+    </g>
+    <g id="symbol-resource" class="icon icon-resource">
+      <g id="resource-drawing" class="icon-drawing" transform="scale(0.61111)">
+        <path id="resource-outline" class="glyph-line" d="M-8 1V-7Q-8 -9-6 -9H6Q8 -9 8 -7V1ZM-9 3H9M-11 -1L-9 4-11 8M11 -1L9 4 11 8M-5 3V8M5 3V8M-3 -1Q0 -5 3 -1"/>
+        <circle id="resource-dot-1" class="glyph-solid" cx="0" cy="-5" r="1.3"/>
+      </g>
+    </g>
+    <g id="symbol-warning" class="icon icon-warning">
+      <g id="warning-drawing" class="icon-drawing" transform="scale(0.69444)">
+        <circle id="warning-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="warning-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="warning-outline" class="glyph-line" d="M0 -12L12 10H-12ZM0 -4V2"/>
+        <circle id="warning-dot-1" class="glyph-solid" cx="0" cy="6" r="1.1"/>
+      </g>
+    </g>
+    <g id="swing" class="door">
+      <path id="swing-leaf" class="door-leaf" d="M0 0L16.971 -16.971"/>
+    </g>
+    <g id="tread-set" class="stairs">
+      <rect id="tread-frame" class="wall" x="-30" y="-15" width="60" height="30"/>
+      <path id="parallel-treads" class="tread" d="M-25 -15V15 M-20 -15V15 M-15 -15V15 M-10 -15V15 M-5 -15V15 M0 -15V15 M5 -15V15 M10 -15V15 M15 -15V15 M20 -15V15 M25 -15V15"/>
+      <path id="stair-midline" class="detail" d="M-30 0H23M16 -4L23 0 16 4"/>
+    </g>
+  </defs>
+  <rect id="canvas" class="base-white" x="0" y="0" width="720" height="510"/>
+  <g id="floor-shading" class="floor-areas">
+    <rect id="upper-middle-gray" class="base-gray" x="336" y="32" width="162" height="186"/>
+    <rect id="upper-east-gray" class="base-gray" x="498" y="94" width="174" height="124"/>
+    <path id="partial-lower-west-gray" class="base-gray" d="M36 280H232V436H36V360L58 338H36Z"/>
+    <rect id="lower-east-gray" class="base-gray" x="512" y="280" width="160" height="124"/>
+  </g>
+  <g id="architectural-walls" class="walls">
+    <path id="stepped-exterior" class="wall-exterior" d="M280 32H264V70H36V436H232V474H512V404H672V94H498V32H304"/>
+    <path id="secondary-exterior-contour" class="detail" d="M42 212V76H258"/>
+    <path id="west-spur" class="wall" d="M264 70V136M264 160V218H36"/>
+    <path id="east-spur" class="wall" d="M336 32V110M336 134V218H568M592 218H672"/>
+    <path id="upper-divider" class="wall" d="M498 94V218"/>
+    <path id="lower-corridor" class="wall" d="M36 280H156M180 280H306M330 280H576M600 280H672"/>
+    <path id="lower-west-divider" class="wall" d="M232 280V436"/>
+    <path id="lower-east-divider" class="wall" d="M512 280V404"/>
+  </g>
+  <g id="hinged-openings" class="doors">
+    <g id="door-meeting" class="door" transform="translate(264 160) rotate(-90)">
+      <use id="swing-meeting" class="door-swing" x="0" y="0" xlink:href="#swing"/>
+    </g>
+    <g id="door-washroom" class="door" transform="translate(336 110) rotate(90)">
+      <use id="swing-washroom" class="door-swing" x="0" y="0" xlink:href="#swing"/>
+    </g>
+    <g id="door-upper-east" class="door" transform="translate(568 218) rotate(0)">
+      <use id="swing-upper-east" class="door-swing" x="0" y="0" xlink:href="#swing"/>
+    </g>
+    <g id="door-lower-west" class="door" transform="translate(180 280) rotate(180)">
+      <use id="swing-lower-west" class="door-swing" x="0" y="0" xlink:href="#swing"/>
+    </g>
+    <g id="door-lower-middle" class="door" transform="translate(330 280) rotate(180)">
+      <use id="swing-lower-middle" class="door-swing" x="0" y="0" xlink:href="#swing"/>
+    </g>
+    <g id="door-lower-east" class="door" transform="translate(600 280) rotate(180)">
+      <use id="swing-lower-east" class="door-swing" x="0" y="0" xlink:href="#swing"/>
+    </g>
+    <g id="door-entry" class="door" transform="translate(280 32) rotate(0)">
+      <use id="swing-entry" class="door-swing" x="0" y="0" xlink:href="#swing"/>
+    </g>
+  </g>
+  <g id="plan-detail" class="markings">
+    <use id="stair-drawing" class="stairs" x="280" y="245" xlink:href="#tread-set"/>
+    <path id="dashed-divider" class="partition-dashed" d="M395 245H472"/>
+    <rect id="touching-column" class="wall" x="498" y="153" width="9" height="9"/>
+    <path id="lift-shaft" class="wall" d="M78 316H111V341H78ZM81 319L108 338M108 319L81 338"/>
+  </g>
+  <g id="base-labels" class="labels">
+    <text id="room-101" class="label-room" x="155" y="120">101</text>
+    <text id="room-102" class="label-room" x="418" y="149">102</text>
+    <text id="room-103" class="label-room" x="579" y="161">103</text>
+    <text id="room-104" class="label-room" x="158" y="360">104</text>
+    <text id="room-105" class="label-room" x="375" y="390">105</text>
+    <text id="room-106" class="label-room" x="607" y="357">106</text>
+    <text id="meeting-base-name" class="label-room" x="158" y="161">CONF</text>
+    <text id="resource-base-type" class="label-room" x="472" y="327">1A</text>
+    <text id="utility-type" class="label-fine" x="609" y="372">IT</text>
+  </g>
+  <g id="resource-highlights" class="highlights">
+    <rect id="meeting-highlight" class="fill-meeting" x="38" y="72" width="224" height="144"/>
+    <rect id="resource-highlight" class="fill-resource-pink" x="441" y="282" width="69" height="83"/>
+    <use id="meeting-resource-symbol" class="icon icon-resource" x="155" y="134" xlink:href="#symbol-resource"/>
+    <use id="compact-resource-symbol" class="icon icon-resource" x="474" y="311" xlink:href="#symbol-resource"/>
+    <text id="meeting-caption" class="label-overlay" x="161" y="161">CONF</text>
+    <text id="compact-caption-line" class="label-overlay" x="474" y="331">TEST</text>
+    <text id="compact-caption-truncated" class="label-overlay" x="474" y="345">SP…</text>
+  </g>
+  <g id="special-borders" class="boundaries">
+    <rect id="restricted-outline" class="border-restricted" x="512" y="280" width="160" height="124"/>
+  </g>
+  <g id="amenities" class="map-badges">
+    <use id="map-stairs-up" class="icon icon-stairs-up" x="253" y="245" xlink:href="#symbol-stairs-up"/>
+    <use id="map-elevator" class="icon icon-elevator" x="87" y="317" xlink:href="#symbol-elevator"/>
+    <use id="map-bathroom-skirt" class="icon icon-bathroom-skirt" x="409" y="102" xlink:href="#symbol-bathroom-skirt"/>
+    <use id="map-water" class="icon icon-water" x="441" y="113" xlink:href="#symbol-water"/>
+    <use id="map-warning" class="icon icon-warning" x="592" y="280" xlink:href="#symbol-warning"/>
+  </g>
+  <rect id="restricted-key" class="border-restricted" x="566" y="446" width="19" height="19"/>
+  <text id="restricted-key-caption" class="label-room" x="625" y="461">Restricted</text>
+</svg>

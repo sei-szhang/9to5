@@ -1,0 +1,148 @@
+import { useEffect, useState } from "preact/hooks";
+import type { JSX } from "preact";
+import type { CapabilityReport, CapabilityState, CapabilityStatus, LogEntry } from "../../core";
+import { Button, KeyValue, Section, StatusPill, Table, type PillTone } from "../../ui";
+import type { AppServices } from "../composition-root";
+import { downloadText } from "../download";
+import { hrefFor } from "../router";
+
+/** Number of log lines shown on screen; the export contains the whole buffer. */
+const VISIBLE_LOG_LINES = 40;
+
+const STATE_TONE: Record<CapabilityState, PillTone> = {
+  ok: "ok",
+  degraded: "warn",
+  missing: "danger",
+};
+const STATE_LABEL: Record<CapabilityState, string> = {
+  ok: "Available",
+  degraded: "Limited",
+  missing: "Missing",
+};
+
+/** Props for {@link AboutScreen}. */
+export interface AboutScreenProps {
+  readonly services: AppServices;
+}
+
+/** Version, build hash, capability probe and log (FR-APP-05, FR-PLT-04). */
+export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
+  const [report, setReport] = useState<CapabilityReport | undefined>();
+  const [probing, setProbing] = useState(false);
+  const probe = async (): Promise<void> => {
+    setProbing(true);
+    const task = services.status.startTask("Checking browser capabilities");
+    try {
+      setReport(await services.probeCapabilities());
+    } finally {
+      task.done();
+      setProbing(false);
+    }
+  };
+  useEffect(() => {
+    void probe();
+  }, []);
+  return (
+    <div class="screen screen--narrow">
+      <Section title="Nine to Five">
+        <p>
+          Turns office floor plan screenshots into a building you can walk through. Everything runs
+          in this browser; floor plans never leave this computer.
+        </p>
+        <KeyValue
+          items={[
+            ["Version", __APP_VERSION__],
+            ["Build", <code key="hash">{__BUILD_HASH__}</code>],
+            ["Opened from", report ? describeProtocol(report.protocol) : "…"],
+            ["Browser", report?.userAgent ?? "…"],
+          ]}
+        />
+      </Section>
+      <Section
+        title="Browser capabilities"
+        description="Checked at startup. Limited items have a fallback, listed with them."
+        actions={
+          <div class="button-row">
+            <a class="ui-button ui-button--secondary" href={hrefFor("diagnostics")}>
+              Open diagnostics
+            </a>
+            <Button busy={probing} onClick={() => void probe()}>
+              Check again
+            </Button>
+          </div>
+        }
+      >
+        <Table<CapabilityStatus>
+          caption="Browser capabilities"
+          rows={report?.items ?? []}
+          rowKey={(r) => r.id}
+          empty="Checking…"
+          columns={[
+            { key: "label", header: "Capability", cell: (r) => r.label, width: "11rem" },
+            {
+              key: "state",
+              header: "Status",
+              width: "8rem",
+              cell: (r) => (
+                <StatusPill tone={STATE_TONE[r.state]}>{STATE_LABEL[r.state]}</StatusPill>
+              ),
+            },
+            {
+              key: "detail",
+              header: "Detail",
+              cell: (r) => (
+                <>
+                  {r.detail}
+                  {r.fallback ? <div class="muted">Fallback: {r.fallback}</div> : null}
+                </>
+              ),
+            },
+          ]}
+        />
+      </Section>
+      <LogSection services={services} />
+    </div>
+  );
+}
+
+function LogSection({ services }: { readonly services: AppServices }): JSX.Element {
+  const [entries, setEntries] = useState<readonly LogEntry[]>(() => services.logger.snapshot());
+  useEffect(
+    () =>
+      services.logger.subscribe(() => {
+        setEntries(services.logger.snapshot());
+      }),
+    [],
+  );
+  return (
+    <Section
+      title="Log"
+      description="Lifecycle events and warnings from this session. API keys are redacted."
+      actions={
+        <Button
+          onClick={() => {
+            downloadText("9to5-log.txt", services.logger.exportText());
+          }}
+        >
+          Export log
+        </Button>
+      }
+    >
+      <pre class="log-view" tabIndex={0} aria-label="Log entries">
+        {entries
+          .slice(-VISIBLE_LOG_LINES)
+          .map(
+            (e) =>
+              `${(e.atMs / 1000).toFixed(1).padStart(7)}s  ${e.level.padEnd(5)}  ${e.source}: ${e.message}`,
+          )
+          .join("\n") || "No entries yet."}
+      </pre>
+    </Section>
+  );
+}
+
+function describeProtocol(protocol: CapabilityReport["protocol"]): string {
+  if (protocol === "file") return "Local file (file://)";
+  if (protocol === "http") return "Local server (http)";
+  return "Other";
+}

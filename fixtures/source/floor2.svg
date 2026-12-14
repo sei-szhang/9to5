@@ -1,0 +1,277 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- 9to5 synthetic fixture: floor2. Invented layout. Same notation and scale as floor1 (24 px door opening = 36 in, 8 px/ft in SVG units).
+     Stairs (253,245) and elevator (87,317) badges are at the same SVG positions as floor1 for vertical-link tests.
+     The PNG is rendered at zoom 1.15 with a (40,25) px offset to simulate a screenshot taken at a different zoom. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="floor2" class="notation-fixture" version="1.1" width="720" height="510" viewBox="0 0 720 510">
+  <defs id="notation-definitions" class="definitions">
+    <style id="notation-styles" class="styles" type="text/css">
+  .wall,.door-leaf,.door-arc,.detail,.tread,.wall-exterior,.partition-dashed,.border-restricted {fill:none;stroke:#000000;stroke-linejoin:miter;stroke-linecap:butt}
+  .wall,.door-leaf {stroke-width:2.4}
+  .wall-exterior {stroke-width:6}
+  .door-arc {stroke-width:1;stroke:#666666}
+  .tread,.detail {stroke-width:1.2}
+  .partition-dashed {stroke-width:2;stroke-dasharray:6 5}
+  .border-restricted {stroke:#DF0029;stroke-width:6.5}
+  .base-gray {fill:#C4C6C8}
+  .base-white,.badge-rim {fill:#FFFFFF}
+  .fill-meeting {fill:#308241;fill-opacity:.8;stroke:#3D864E;stroke-width:2.5}
+  .fill-resource-pink {fill:#D3003C;fill-opacity:.8;stroke:#AF0336;stroke-width:2.5}
+  .badge-purple {fill:#8C52BE;fill-opacity:.8}
+  .badge-green {fill:#599A69}
+  .glyph-line {fill:none;stroke:#FFFFFF;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+  .glyph-solid {fill:#FFFFFF;stroke:none}
+  text {font-family:sans-serif;font-weight:normal;text-anchor:middle;fill:#000000}
+  .label-room {font-size:14px}
+  .label-description {font-size:18px}
+  .label-fine {font-size:10px}
+  .label-overlay {fill:#FFFFFF;font-size:12px}
+  .sample-caption {fill:#686868;font-size:11px}
+</style>
+    <g id="symbol-bathroom-skirt" class="icon icon-bathroom-skirt">
+      <g id="bathroom-skirt-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="bathroom-skirt-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="bathroom-skirt-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="bathroom-skirt-silhouette" class="glyph-solid" d="M-2 -4L2 -4 6 3H2V9H-2V3H-6Z"/>
+        <circle id="bathroom-skirt-dot-1" class="glyph-solid" cx="0" cy="-8" r="2.3"/>
+      </g>
+    </g>
+    <g id="symbol-bathroom-straight" class="icon icon-bathroom-straight">
+      <g id="bathroom-straight-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="bathroom-straight-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="bathroom-straight-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="bathroom-straight-silhouette" class="glyph-solid" d="M-3.6 -4Q0 -6 3.6 -4L3 2 2 3 1.6 9H-1.6L-2 3-3 2Z"/>
+        <circle id="bathroom-straight-dot-1" class="glyph-solid" cx="0" cy="-8" r="2.3"/>
+      </g>
+    </g>
+    <g id="symbol-elevator" class="icon icon-elevator">
+      <g id="elevator-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="elevator-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="elevator-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="elevator-outline" class="glyph-line" d="M-9 -9H9V9H-9Z"/>
+        <path id="elevator-silhouette" class="glyph-solid" d="M-6 -2H-2L-2.6 5H-5.4ZM1 -2L4 -6 7 -2ZM1 1H7L4 5Z"/>
+        <circle id="elevator-dot-1" class="glyph-solid" cx="-4" cy="-5" r="1.6"/>
+      </g>
+    </g>
+    <g id="symbol-exit" class="icon icon-exit">
+      <g id="exit-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="exit-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="exit-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="exit-outline" class="glyph-line" d="M-8 -3V-8H9V8H-8V4M-11 0H4M0 -4L4 0 0 4"/>
+      </g>
+    </g>
+    <g id="symbol-stairs-up" class="icon icon-stairs-up">
+      <g id="stairs-up-drawing" class="icon-drawing" transform="scale(1.02778)">
+        <circle id="stairs-up-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="stairs-up-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="stairs-up-outline" class="glyph-line" d="M-6 1L0 -5 6 1M-6 7L0 1 6 7"/>
+      </g>
+    </g>
+    <g id="symbol-stairs-down" class="icon icon-stairs-down">
+      <g id="stairs-down-drawing" class="icon-drawing" transform="scale(1.02778)">
+        <circle id="stairs-down-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="stairs-down-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="stairs-down-outline" class="glyph-line" d="M-6 -7L0 -1 6 -7M-6 -1L0 5 6 -1"/>
+      </g>
+    </g>
+    <g id="symbol-printer" class="icon icon-printer">
+      <g id="printer-drawing" class="icon-drawing" transform="scale(0.88889)">
+        <circle id="printer-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="printer-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="printer-outline" class="glyph-line" d="M-6 -4V-9H6V-4M-6 4H-10V-3H10V4H6M-6 1H6V8H-6ZM6 -1H7"/>
+      </g>
+    </g>
+    <g id="symbol-recycling" class="icon icon-recycling">
+      <g id="recycling-drawing" class="icon-drawing" transform="scale(0.88889)">
+        <circle id="recycling-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="recycling-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="recycling-silhouette" class="glyph-solid" d="M-8 -4L-4 -10Q-3 -11-1 -10L2 -5 4 -6 2 -1 -4 -2 -2 -3 -4 -7 -6 -3ZM6 -6L11 2Q12 4 10 5L5 7 6 9 1 7 1 1 3 3 7 2 4 -3ZM4 10H-5Q-8 10-8 8V4L-10 5 -8 0 -3 2 -5 3 -5 7H3Z"/>
+      </g>
+    </g>
+    <g id="symbol-mail" class="icon icon-mail">
+      <g id="mail-drawing" class="icon-drawing" transform="scale(0.88889)">
+        <circle id="mail-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="mail-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="mail-outline" class="glyph-line" d="M-10 -7H10V7H-10ZM-9 -6L0 0 9 -6"/>
+      </g>
+    </g>
+    <g id="symbol-water" class="icon icon-water">
+      <g id="water-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="water-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="water-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="water-outline" class="glyph-line" d="M0 -10C-2 -7-8 -2-8 3A8 8 0 0 0 8 3C8 -2 3 -7 0 -10ZM-4 3Q-4 7 0 7"/>
+      </g>
+    </g>
+    <g id="symbol-appliance" class="icon icon-appliance">
+      <g id="appliance-drawing" class="icon-drawing" transform="scale(0.88889)">
+        <circle id="appliance-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="appliance-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="appliance-outline" class="glyph-line" d="M-7 -10H7V10H-7ZM-7 -2H7M-4 -7V-5M-4 1V5"/>
+      </g>
+    </g>
+    <g id="symbol-seating" class="icon icon-seating">
+      <g id="seating-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="seating-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="seating-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="seating-outline" class="glyph-line" d="M-8 -1V-7Q-8 -9-5 -9H5Q8 -9 8 -6V-1M-7 -3H-10V5Q-10 7-7 7H7Q10 7 10 5V-3H7V1H-7ZM-6 7V9M6 7V9"/>
+      </g>
+    </g>
+    <g id="symbol-food" class="icon icon-food">
+      <g id="food-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="food-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="food-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="food-outline" class="glyph-line" d="M-12 0Q-6 -8 0 0ZM-12 3H0M-11 6H0M-1 -6H10L8 9H2M5 -6V-11H8"/>
+      </g>
+    </g>
+    <g id="symbol-security" class="icon icon-security">
+      <g id="security-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="security-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="security-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="security-outline" class="glyph-line" d="M0 -10L9 -7V0Q9 6 0 11Q-9 7-9 0V-7Z"/>
+        <path id="security-silhouette" class="glyph-solid" d="M0 -6L1.5 -2 6 -2 2.5 1 4 5 0 2.5 -4 5 -2.5 1 -6 -2 -1.5 -2Z"/>
+      </g>
+    </g>
+    <g id="symbol-information" class="icon icon-information">
+      <g id="information-drawing" class="icon-drawing" transform="scale(0.88889)">
+        <circle id="information-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="information-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="information-outline" class="glyph-line" d="M0 -10A10 10 0 1 1 -.01 -10ZM0 -1V5"/>
+        <circle id="information-dot-1" class="glyph-solid" cx="0" cy="-5" r="1.2"/>
+      </g>
+    </g>
+    <g id="symbol-credential" class="icon icon-credential">
+      <g id="credential-drawing" class="icon-drawing" transform="scale(0.88889)">
+        <circle id="credential-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="credential-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="credential-outline" class="glyph-line" d="M-3 -6H-10V8H10V-6H3M-2 -10H2V-4H-2ZM2 -1H7M2 3H6M-7 5Q-5 1-3 5"/>
+        <circle id="credential-dot-1" class="glyph-solid" cx="-5" cy="-1" r="1.6"/>
+      </g>
+    </g>
+    <g id="symbol-service" class="icon icon-service">
+      <g id="service-drawing" class="icon-drawing" transform="scale(0.88889)">
+        <circle id="service-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="service-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="service-outline" class="glyph-line" d="M-9 5V0A9 9 0 0 1 9 0V8H1M0 0L4 -4"/>
+        <circle id="service-dot-1" class="glyph-solid" cx="-5" cy="-4" r="1"/>
+        <circle id="service-dot-2" class="glyph-solid" cx="0" cy="-6" r="1"/>
+        <circle id="service-dot-3" class="glyph-solid" cx="5" cy="-4" r="1"/>
+        <circle id="service-dot-4" class="glyph-solid" cx="0" cy="0" r="1.6"/>
+      </g>
+    </g>
+    <g id="symbol-road" class="icon icon-road">
+      <g id="road-drawing" class="icon-drawing" transform="scale(1.00000)">
+        <circle id="road-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="road-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="road-outline" class="glyph-line" d="M-8 -9V9M0 -9V-5M0 -2V2M0 5V9M8 -9V1M7 3V10M3.5 6.5H10.5"/>
+      </g>
+    </g>
+    <g id="symbol-warning" class="icon icon-warning">
+      <g id="warning-drawing" class="icon-drawing" transform="scale(0.69444)">
+        <circle id="warning-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="warning-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="warning-outline" class="glyph-line" d="M0 -12L12 10H-12ZM0 -4V2"/>
+        <circle id="warning-dot-1" class="glyph-solid" cx="0" cy="6" r="1.1"/>
+      </g>
+    </g>
+    <g id="symbol-bicycle" class="icon icon-bicycle">
+      <g id="bicycle-drawing" class="icon-drawing" transform="scale(0.63889)">
+        <circle id="bicycle-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="bicycle-disk" class="badge-purple" cx="0" cy="0" r="18"/>
+        <path id="bicycle-outline" class="glyph-line" d="M-8 0A6 6 0 1 1-8 12A6 6 0 1 1-8 0ZM9 0A6 6 0 1 1 9 12A6 6 0 1 1 9 0ZM-8 6L-2 -4 4 -5 9 6M-2 -4L3 1 -1 6M1 -7L4 -3H8"/>
+        <circle id="bicycle-dot-1" class="glyph-solid" cx="3" cy="-10" r="2"/>
+      </g>
+    </g>
+    <g id="symbol-workstation" class="icon icon-workstation">
+      <g id="workstation-drawing" class="icon-drawing" transform="scale(1.02778)">
+        <circle id="workstation-rim" class="badge-rim" cx="0" cy="0" r="20" fill="none" style="fill:none;stroke:#FFFFFF;stroke-width:4"/>
+        <circle id="workstation-disk" class="badge-green" cx="0" cy="0" r="18"/>
+        <path id="workstation-outline" class="glyph-line" d="M-11 9V-8H11V-4H-11M2 -4V8H11V-4M2 2H11M7 -1H8M7 5H8"/>
+      </g>
+    </g>
+    <g id="symbol-resource" class="icon icon-resource">
+      <g id="resource-drawing" class="icon-drawing" transform="scale(0.61111)">
+        <path id="resource-outline" class="glyph-line" d="M-8 1V-7Q-8 -9-6 -9H6Q8 -9 8 -7V1ZM-9 3H9M-11 -1L-9 4-11 8M11 -1L9 4 11 8M-5 3V8M5 3V8M-3 -1Q0 -5 3 -1"/>
+        <circle id="resource-dot-1" class="glyph-solid" cx="0" cy="-5" r="1.3"/>
+      </g>
+    </g>
+    <g id="swing" class="door">
+      <path id="swing-leaf" class="door-leaf" d="M0 0L16.971 -16.971"/>
+    </g>
+    <g id="paired-swing" class="door">
+      <path id="paired-swing-leaf" class="door-leaf" d="M0 0L12.728 -12.728"/>
+    </g>
+    <g id="double-door" class="door door-double">
+      <use id="paired-left" class="door-half" x="0" y="0" xlink:href="#paired-swing"/>
+      <use id="paired-right" class="door-half" x="0" y="0" transform="translate(36 0) scale(-1 1)" xlink:href="#paired-swing"/>
+    </g>
+    <g id="tread-set" class="stairs">
+      <rect id="tread-frame" class="wall" x="-30" y="-15" width="60" height="30"/>
+      <path id="parallel-treads" class="tread" d="M-25 -15V15 M-20 -15V15 M-15 -15V15 M-10 -15V15 M-5 -15V15 M0 -15V15 M5 -15V15 M10 -15V15 M15 -15V15 M20 -15V15 M25 -15V15"/>
+      <path id="stair-midline" class="detail" d="M-30 0H23M16 -4L23 0 16 4"/>
+    </g>
+  </defs>
+
+  <rect id="canvas" class="base-white" x="0" y="0" width="720" height="510"/>
+  <g id="floor-shading" class="floor-areas">
+    <rect id="upper-east-gray" class="base-gray" x="498" y="94" width="174" height="124"/>
+    <rect id="lower-west-gray" class="base-gray" x="36" y="280" width="196" height="156"/>
+  </g>
+  <g id="architectural-walls" class="walls">
+    <path id="exterior" class="wall-exterior" d="M264 32V70H36V436H232V474H512V404H672V94H498V32Z"/>
+    <path id="corridor-north" class="wall" d="M36 218H80M104 218H200M224 218H400M424 218H560M596 218H672"/>
+    <path id="corridor-south" class="wall" d="M36 280H156M180 280H330M354 280H576M600 280H672"/>
+    <path id="partition-150" class="wall" d="M150 70V218"/>
+    <path id="partition-336" class="wall" d="M336 32V218"/>
+    <path id="partition-498" class="wall" d="M498 94V218"/>
+    <path id="partition-232" class="wall" d="M232 280V436"/>
+    <path id="partition-512" class="wall" d="M512 280V404"/>
+  </g>
+  <g id="hinged-openings" class="doors">
+    <g id="door-201" class="door" transform="translate(80 218) rotate(0)"><use id="swing-201" class="door-swing" x="0" y="0" xlink:href="#swing"/></g>
+    <g id="door-202" class="door" transform="translate(224 218) rotate(180)"><use id="swing-202" class="door-swing" x="0" y="0" xlink:href="#swing"/></g>
+    <g id="door-203" class="door" transform="translate(400 218) rotate(0)"><use id="swing-203" class="door-swing" x="0" y="0" xlink:href="#swing"/></g>
+    <g id="door-204" class="door door-double" transform="translate(560 218) rotate(0)"><use id="swing-204" class="door-swing" x="0" y="0" xlink:href="#double-door"/></g>
+    <g id="door-205" class="door" transform="translate(180 280) rotate(180)"><use id="swing-205" class="door-swing" x="0" y="0" xlink:href="#swing"/></g>
+    <g id="door-206" class="door" transform="translate(354 280) rotate(180)"><use id="swing-206" class="door-swing" x="0" y="0" xlink:href="#swing"/></g>
+  </g>
+  <g id="plan-detail" class="markings">
+    <use id="stair-drawing" class="stairs" x="280" y="245" xlink:href="#tread-set"/>
+    <path id="lift-shaft" class="wall" d="M78 316H111V341H78ZM81 319L108 338M108 319L81 338"/>
+    <rect id="touching-column" class="wall" x="327" y="120" width="9" height="9"/>
+  </g>
+  <g id="base-labels" class="labels">
+    <text id="room-201" class="label-room" x="93" y="150">201</text>
+    <text id="room-201-sub" class="label-fine" x="93" y="165">SRV</text>
+    <text id="room-202" class="label-room" x="243" y="182">202</text>
+    <text id="room-203" class="label-room" x="417" y="182">203</text>
+    <text id="room-204" class="label-room" x="585" y="190">204</text>
+    <text id="room-205" class="label-room" x="140" y="352">205</text>
+    <text id="room-206" class="label-room" x="372" y="330">206</text>
+    <text id="room-207" class="label-room" x="592" y="385">207</text>
+  </g>
+  <g id="resource-highlights" class="highlights">
+    <path id="conf-highlight" class="fill-resource-pink" d="M152 72H266V34H334V216H152Z"/>
+    <rect id="huddle-highlight" class="fill-meeting" x="338" y="34" width="158" height="182"/>
+    <use id="conf-resource-symbol" class="icon icon-resource" x="243" y="128" xlink:href="#symbol-resource"/>
+    <use id="huddle-resource-symbol" class="icon icon-resource" x="417" y="118" xlink:href="#symbol-resource"/>
+    <text id="conf-caption" class="label-overlay" x="243" y="152">CONF B</text>
+    <text id="huddle-caption" class="label-overlay" x="417" y="142">HUDDLE</text>
+  </g>
+  <g id="special-borders" class="boundaries">
+    <rect id="restricted-outline" class="border-restricted" x="36" y="70" width="114" height="148"/>
+  </g>
+  <g id="amenities" class="map-badges">
+    <use id="map-stairs-down" class="icon icon-stairs-down" x="253" y="245" xlink:href="#symbol-stairs-down"/>
+    <use id="map-elevator" class="icon icon-elevator" x="87" y="317" xlink:href="#symbol-elevator"/>
+    <use id="map-bathroom-skirt" class="icon icon-bathroom-skirt" x="150" y="395" xlink:href="#symbol-bathroom-skirt"/>
+    <use id="map-bathroom-straight" class="icon icon-bathroom-straight" x="186" y="395" xlink:href="#symbol-bathroom-straight"/>
+    <use id="map-printer" class="icon icon-printer" x="585" y="140" xlink:href="#symbol-printer"/>
+    <use id="map-mail" class="icon icon-mail" x="632" y="140" xlink:href="#symbol-mail"/>
+    <use id="map-food" class="icon icon-food" x="600" y="340" xlink:href="#symbol-food"/>
+    <use id="map-water" class="icon icon-water" x="470" y="262" xlink:href="#symbol-water"/>
+    <use id="map-workstation-1" class="icon icon-workstation" x="300" y="390" xlink:href="#symbol-workstation"/>
+    <use id="map-workstation-2" class="icon icon-workstation" x="380" y="390" xlink:href="#symbol-workstation"/>
+    <use id="map-workstation-3" class="icon icon-workstation" x="450" y="430" xlink:href="#symbol-workstation"/>
+  </g>
+  <rect id="restricted-key" class="border-restricted" x="566" y="446" width="19" height="19"/>
+  <text id="restricted-key-caption" class="label-room" x="625" y="461">Restricted</text>
+</svg>

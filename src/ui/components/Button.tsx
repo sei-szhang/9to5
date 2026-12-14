@@ -1,0 +1,40 @@
+import type { ButtonHTMLAttributes, ComponentChildren, JSX } from "preact";
+
+/** Visual weight of a button. */
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+
+/** Props for {@link Button}. */
+export interface ButtonProps extends Omit<ButtonHTMLAttributes, "size"> {
+  readonly variant?: ButtonVariant;
+  readonly small?: boolean;
+  /** Shows a spinner and disables the button. */
+  readonly busy?: boolean;
+  readonly children?: ComponentChildren;
+}
+
+/** Design-system button. Always `type="button"` unless a type is given. */
+export function Button({
+  variant = "secondary",
+  small = false,
+  busy = false,
+  disabled,
+  type = "button",
+  children,
+  ...rest
+}: ButtonProps): JSX.Element {
+  const classes = ["ui-button", `ui-button--${variant}`, small ? "ui-button--small" : ""]
+    .filter(Boolean)
+    .join(" ");
+  return (
+    <button
+      {...rest}
+      type={type}
+      class={classes}
+      disabled={Boolean(disabled) || busy}
+      aria-busy={busy}
+    >
+      {busy ? <span class="ui-button__spinner" aria-hidden="true" /> : null}
+      {children}
+    </button>
+  );
+}

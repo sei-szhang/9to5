@@ -1,6 +1,6 @@
 # 9to5 CI (doc 10 §4). Not run on shared runners for this project; `npm run ci` runs the
 # verify/test/build jobs locally with the same commands. Adapt images and tags to your runners.
-image: node:22
+image: node:26
 
 stages: [verify, test, build, report]
 

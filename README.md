@@ -20,17 +20,17 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 ## Scripts
 
-| Script | What it does |
-|---|---|
-| `dev`, `build`, `serve` | Develop, build the single file, serve `dist/` locally |
-| `lint`, `format`, `format:check`, `typecheck` | ESLint (strict type-checked), Prettier, `tsc --noEmit` |
-| `boundaries` | dependency-cruiser module rules (doc 02 §3) |
-| `test`, `test:coverage`, `test:perf` | Vitest; coverage thresholds per doc 10 §3 |
-| `content:validate` | Reference validator on the bundled sample content pack |
-| `spikes` | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
-| `size-budget` | Fails if `dist/9to5.html` exceeds 25 MB |
-| `loc` | `cloc` report, app and tests separately |
-| `ci` | The CI jobs, locally, in order |
+| Script                                        | What it does                                                                            |
+| --------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `dev`, `build`, `serve`                       | Develop, build the single file, serve `dist/` locally                                   |
+| `lint`, `format`, `format:check`, `typecheck` | ESLint (strict type-checked), Prettier, `tsc --noEmit`                                  |
+| `boundaries`                                  | dependency-cruiser module rules (doc 02 §3)                                             |
+| `test`, `test:coverage`, `test:perf`          | Vitest; coverage thresholds per doc 10 §3                                               |
+| `content:validate`                            | Reference validator on the bundled sample content pack                                  |
+| `spikes`                                      | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
+| `size-budget`                                 | Fails if `dist/9to5.html` exceeds 25 MB                                                 |
+| `loc`                                         | `cloc` report, app and tests separately                                                 |
+| `ci`                                          | The CI jobs, locally, in order                                                          |
 
 ## Layout
 

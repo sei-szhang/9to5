@@ -47,6 +47,7 @@ export default defineConfig({
         "src/platform/ocr-tesseract.ts",
         "src/platform/code-runner.ts",
         "src/platform/files.ts",
+        "src/platform/blueprint-folder.ts",
       ],
       thresholds: {
         lines: 70,

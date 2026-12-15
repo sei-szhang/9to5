@@ -8,6 +8,18 @@ network and no server.
 
 ## Quick start
 
+On Windows, use **Git Bash** from the `9to5` folder (Node 22 or newer must be on `PATH`):
+
+```sh
+scripts/build.sh            # npm ci (only when needed) + npm run build -> dist/9to5.html
+scripts/build.sh --clean    # always reinstall node_modules first
+scripts/build.sh --ci       # full local CI instead of a plain build
+scripts/test.sh             # unit tests (--coverage, --perf, --all; -- <vitest args>)
+scripts/sloc.sh             # source lines of code, no blank lines or comments (--json)
+```
+
+The same with npm directly:
+
 ```sh
 npm ci
 npm run dev          # hot-reload development server
@@ -29,8 +41,40 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 | `content:validate`                            | Reference validator on the bundled sample content pack                                  |
 | `spikes`                                      | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
 | `size-budget`                                 | Fails if `dist/9to5.html` exceeds 25 MB                                                 |
-| `loc`                                         | `cloc` report, app and tests separately                                                 |
+| `loc`                                         | `cloc` report, app and tests separately (needs `cloc` installed)                        |
+| `sloc`                                        | Built-in SLOC count by area and module, no blank lines or comments (no `cloc` needed)   |
 | `ci`                                          | The CI jobs, locally, in order                                                          |
+
+## Blueprint folder
+
+Keep your floor plan screenshots in any folder outside the repo. In **Settings → Files**, choose
+that folder once; the browser remembers it, also after you unzip and build a new version, and the
+Building Editor (M4) lists screenshots from it. Browsers never reveal the folder's full path, so
+there is no path to type, and Chrome may ask once per session for permission to read it.
+
+## Design documents
+
+The spec package (v1.1) is under [`docs/`](docs/SPEC-README.md). It is not edited in this repo;
+proposed changes go to [spec change requests](docs/spec-change-requests.md).
+
+| Document                                                         | Covers                                                                          |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [01 Requirements](docs/01-requirements.md)                       | Phases, functional and non-functional requirements, acceptance criteria, spikes |
+| [02 Architecture](docs/02-architecture.md)                       | Modules and their boundaries, ports, tech stack, security                       |
+| [03 Data model](docs/03-data-model.md)                           | `BuildingSpec`, `ImportProfile`, `SaveGame`, settings, invariants               |
+| [04 Notation reference](docs/04-notation-reference.md)           | Floor plan symbols, colors and badges the importer reads                        |
+| [05 Importer pipeline](docs/05-importer-pipeline.md)             | Importer stages S0–S11                                                          |
+| [06 Building editor](docs/06-building-editor.md)                 | Import wizard steps, editor tools, validation                                   |
+| [07 World, rendering, camera](docs/07-world-rendering-camera.md) | 3D level generation, materials, isometric camera, cutaway                       |
+| [08 Simulation and movement](docs/08-simulation-movement.md)     | Fixed-step loop, controls, collision, pathfinding                               |
+| [09 Phase 2 gameplay](docs/09-phase2-gameplay-design.md)         | Work week, needs, EP/PP, NPCs, quests, inbox, challenges, presentation          |
+| [10 Quality, testing, CI](docs/10-quality-testing-ci.md)         | Code rules, test strategy, coverage, CI jobs                                    |
+| [11 User manual outline](docs/11-user-manual-outline.md)         | Chapters of the user manual                                                     |
+| [12 Real-plan validation](docs/12-real-plan-validation.md)       | Handling real floor plans safely                                                |
+| [13 Content packs](docs/13-content-packs.md)                     | Content pack schema and validation rules                                        |
+| [14 Content authoring guide](docs/14-content-authoring-guide.md) | Writing and generating content packs                                            |
+| [ADRs](docs/adr/)                                                | Architecture decision records 001–016                                           |
+| [Spec changelog](docs/SPEC-CHANGELOG.md)                         | Changes between spec versions                                                   |
 
 ## Layout
 
@@ -42,6 +86,7 @@ src/
   ui/         design system: theme tokens (light/dark from the OS), components, status and modal stores
   app/        shell, routing, screens, composition root, diagnostics (spikes)
 docs/         spec package, ADRs, decisions log, spec change requests, spike results
+scripts/      Git Bash helpers: build.sh, test.sh, sloc.sh
 fixtures/     synthetic floor plans and truth files (never real plans)
 content/      bundled content packs
 vendor/       vendored Tesseract language data

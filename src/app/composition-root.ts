@@ -1,6 +1,7 @@
 import {
   APP_CONFIG,
   Logger,
+  type BlueprintFolderPort,
   type CapabilityReport,
   type CodeRunnerPort,
   type FilePort,
@@ -8,6 +9,7 @@ import {
   type StoragePort,
 } from "../core";
 import {
+  BrowserBlueprintFolder,
   BrowserFiles,
   IdbStorage,
   type LlmConnection,
@@ -34,6 +36,8 @@ export interface AppServices {
   readonly ocr: () => TesseractRecognizer;
   readonly probeCapabilities: () => Promise<CapabilityReport>;
   readonly files: FilePort;
+  /** Remembered folder of floor plan screenshots outside the app (SCR-013). */
+  readonly blueprints: BlueprintFolderPort;
   /** Sandboxed JavaScript runner (ADR-014), used by the content validator. */
   readonly codeRunner: CodeRunnerPort;
   /** Bundled and imported content packs (FR-CNT-02). */
@@ -68,6 +72,7 @@ export async function createServices(): Promise<AppServices> {
     ocr: () => (recognizer ??= new TesseractRecognizer(logger)),
     probeCapabilities,
     files: new BrowserFiles(),
+    blueprints: new BrowserBlueprintFolder(logger),
     codeRunner,
     packs,
     status: new StatusStore(APP_CONFIG),

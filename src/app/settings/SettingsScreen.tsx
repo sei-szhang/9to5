@@ -10,10 +10,17 @@ import {
   Segmented,
   StatusPill,
   Switch,
+  Tabs,
   TextInput,
+  type TabSpec,
 } from "../../ui";
 import type { AppServices } from "../composition-root";
+import { BlueprintFolderSection } from "./BlueprintFolderSection";
 import { ContentSection } from "./ContentSection";
+
+/** Settings tabs, in display order. */
+const TAB_IDS = ["llm", "graphics", "week", "content", "files"] as const;
+type TabId = (typeof TAB_IDS)[number];
 
 /** Props for {@link SettingsScreen}. */
 export interface SettingsScreenProps {
@@ -25,6 +32,7 @@ export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
   const saved = services.settings.settings.value;
   const [draft, setDraft] = useState<Settings>(() => structuredClone(saved));
   const [saving, setSaving] = useState(false);
+  const [tab, setTab] = useState<TabId>("llm");
   const validation = parseSettings(draft);
   const error = validation.ok ? undefined : validation.error.message;
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
@@ -52,10 +60,14 @@ export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
         void save();
       }}
     >
-      <LlmSection services={services} draft={draft} update={update} error={error} />
-      <GraphicsSection draft={draft} update={update} />
-      <WorkWeekSection draft={draft} update={update} />
-      <ContentSection services={services} draft={draft} update={update} />
+      <Tabs
+        label="Settings"
+        selected={tab}
+        onSelect={(id) => {
+          setTab(TAB_IDS.find((t) => t === id) ?? "llm");
+        }}
+        tabs={settingsTabs({ services, draft, update, error })}
+      />
       <div class="form-actions">
         <Button type="submit" variant="primary" busy={saving} disabled={!dirty || !validation.ok}>
           Save settings
@@ -76,6 +88,46 @@ export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
       </div>
     </form>
   );
+}
+
+/** The settings tabs; `flagged` marks a tab whose fields fail validation (D-032). */
+function settingsTabs(
+  props: SectionProps & { readonly services: AppServices; readonly error: string | undefined },
+): TabSpec[] {
+  const { services, draft, update, error } = props;
+  const failsAt = (...prefixes: string[]): boolean =>
+    prefixes.some((p) => error?.startsWith(p) ?? false);
+  return [
+    {
+      id: "llm",
+      label: "Language model",
+      flagged: failsAt("llm."),
+      content: <LlmSection services={services} draft={draft} update={update} error={error} />,
+    },
+    {
+      id: "graphics",
+      label: "Graphics and display",
+      flagged: failsAt("graphics.", "ui."),
+      content: <GraphicsSection draft={draft} update={update} />,
+    },
+    {
+      id: "week",
+      label: "Work week",
+      flagged: failsAt("game."),
+      content: <WorkWeekSection draft={draft} update={update} />,
+    },
+    {
+      id: "content",
+      label: "Content",
+      flagged: failsAt("content."),
+      content: <ContentSection services={services} draft={draft} update={update} />,
+    },
+    {
+      id: "files",
+      label: "Files",
+      content: <BlueprintFolderSection services={services} />,
+    },
+  ];
 }
 
 /** Shared props of the settings sections. */

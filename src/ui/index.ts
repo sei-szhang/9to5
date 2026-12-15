@@ -3,6 +3,7 @@ import "./theme.css";
 
 export { Button, type ButtonProps, type ButtonVariant } from "./components/Button";
 export { Section, type SectionProps } from "./components/Section";
+export { Tabs, type TabSpec, type TabsProps } from "./components/Tabs";
 export { Field, describedBy, type FieldProps } from "./components/Field";
 export {
   TextInput,

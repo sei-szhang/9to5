@@ -228,6 +228,49 @@ kbd,
   font-size: var(--text-sm);
 }
 
+/* ---------- Tabs ---------- */
+.ui-tabs {
+  display: grid;
+  gap: var(--space-5);
+}
+.ui-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--color-line);
+}
+.ui-tabs__tab {
+  margin-bottom: -1px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--color-ink-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.ui-tabs__tab:hover {
+  color: var(--color-ink);
+}
+.ui-tabs__tab[aria-selected="true"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.ui-tabs__tab:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: -3px;
+}
+.ui-tabs__flag {
+  margin-left: var(--space-1);
+  color: var(--color-danger);
+}
+.ui-tabs__panel .ui-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
 /* ---------- Form fields ---------- */
 .ui-field {
   display: grid;

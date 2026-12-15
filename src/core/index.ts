@@ -12,6 +12,7 @@ export type * from "./ports/clock";
 export * from "./ports/llm";
 export * from "./ports/storage";
 export type * from "./ports/files";
+export type * from "./ports/blueprint-folder";
 export * from "./ports/code-runner";
 export type * from "./ports/grader";
 export type * from "./ports/text-recognizer";

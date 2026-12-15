@@ -2,7 +2,6 @@
 export {
   createRenderer,
   type FrameInput,
-  type PickResult,
   type QualityPreset,
   type RenderEntity,
   type RenderHandle,
@@ -28,3 +27,10 @@ export {
   type MinimapTransform,
 } from "./minimap";
 export { PALETTE } from "./palette";
+export {
+  resolvePick,
+  cutWallHeight,
+  WALL_STEP_BACK_M,
+  type PickResult,
+  type SceneHit,
+} from "./picking";

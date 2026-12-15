@@ -40,4 +40,5 @@ export const PROP_COLORS: Record<PropKind, string> = {
   "exit-sign": "#2EAD5B",
   vending: "#C0392B",
   cafe: "#8E6E53",
+  marker: "#2A9D8F",
 };

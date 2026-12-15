@@ -26,7 +26,8 @@ Target effort (AC-3): ≤ 15 min for the first floor (including one-time legend 
 ## 3. Steps
 
 ### Step 1 — Floors
-- Add screenshots (drop, paste, or file picker). One image per floor.
+- Add screenshots (drop, paste, file picker, or pick from the **blueprint folder** list: the PNG, WebP and JPEG files of the folder chosen in Settings → Files, FR-PLT-05). One image per floor. Listing the folder may ask for read access again, so it runs from a click.
+- **Start from a preset:** "Copy preset into the editor" (FR-EDT-11) creates a new user building from a bundled preset (doc 03 §9). It opens at the Review step with all elements marked `auto`; presets themselves stay read-only.
 - For each floor: name, level (integer), floor-to-floor height (default 13 ft), optional crop rectangle.
 - Reorder floors by drag. Levels auto-number from the order.
 - Images are stored in IndexedDB by hash (`StoragePort.putImage`).
@@ -108,3 +109,4 @@ Tools (keyboard shortcut in brackets):
 - Alignment estimation: unit tests with the fixture truth (`alignmentToFloor1`), with recovery within the tolerances in `fixtures/README.md`.
 - Connector grouping: floor1 + floor2 fixtures produce exactly one stairs connector and one elevator connector, both with two stops.
 - A scripted end-to-end test (Vitest + the stores, no browser) imports both fixtures, applies the truth labels, links connectors, saves, reloads and validates.
+- The demo buildings are the bundled presets (doc 03 §9); the editor adds no separate `demo:build` script.

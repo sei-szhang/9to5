@@ -6,10 +6,12 @@
 |---|---|---|---|
 | **Image space** | pixels | Top-left of the source screenshot; +x right, +y down | Importer, editor overlays, everything stored in `FloorSpec` |
 | **Plan space** | meters | Building-wide 2D plane shared by all floors; +x east (right), +z south (down on the plan) | Alignment, `world`, `sim` |
-| **World space** | meters | Three.js, Y-up; ground plane XZ; floor N at `y = elevationM` | `render` |
+| **Game space** | game meters | Plan space with x and z multiplied by the building's world scale `k` ≥ 1 (doc 07 §1a); heights unchanged | `world` outputs, `sim`, distances shown in Play |
+| **World space** | game meters | Three.js, Y-up; ground plane XZ (game space); floor N at `y = elevationM` | `render` |
 
 - Each floor stores geometry **in its own image space** plus a **similarity transform** to plan space: `plan = s · R(θ) · px + t`, where `s` = meters per pixel. Changing scale or alignment never requires re-extraction.
 - Floor 1 (the lowest imported floor) is the reference: `θ = 0`, and `t` places the building's minimum corner near the plan origin.
+- Plan space is real-world size and is what the editor shows. The game enlarges it uniformly (FR-WLD-05) so that corridors and doors feel roomy for a third-person character; that factor is never baked into stored geometry.
 - Internal units are **meters**. The UI displays feet and inches when `Settings.ui.units = 'imperial'` (the default).
 - Angles are radians internally, degrees in the UI.
 
@@ -33,7 +35,7 @@ IDs are generated deterministically by the importer: elements are sorted by (y, 
 ```ts
 /** Complete, persisted description of an imported building. */
 interface BuildingSpec {
-  schemaVersion: 1;
+  schemaVersion: 2;                   // v1 → v2 migration: no data change (worldScale absent = auto)
   id: string;                         // UUID
   name: string;
   createdAt: string;                  // ISO 8601
@@ -42,6 +44,7 @@ interface BuildingSpec {
   profileId: string;                  // ImportProfile used
   doorWidthM: number;                 // default 0.9144 (36 in)
   defaults: { wallHeightM: number; floorToFloorM: number };  // 2.75, 4.0
+  worldScale?: number;                // optional override of the derived world scale, 1–1.6 (doc 07 §1a); absent = auto
   floors: FloorSpec[];                // sorted by level ascending
   connectors: ConnectorSpec[];
   markers: GameplayMarkers;
@@ -93,7 +96,7 @@ interface DoorSpec extends ElementMeta {
 }
 
 interface RoomSpec extends ElementMeta {
-  polygon: Vec2Px[];                  // simple polygon, counter-clockwise
+  polygon: Vec2Px[];                  // simple polygon, positive signed area (shoelace) in image coordinates
   label?: string;                     // room number, e.g. "4102A"
   name?: string;                      // overlay caption or user name
   type: RoomType;
@@ -165,6 +168,7 @@ interface GameplayMarkers {
   itRoom?: { floorId: string; roomId: string };
   trainingRoom?: { floorId: string; roomId: string };
   extra: Record<string, { floorId: string; position?: Vec2Px; roomId?: string; poiId?: string }>;
+  // Reserved `extra` keys: `managerOffice` (Phase 2, SCR-015; a room or position).
 }
 ```
 
@@ -275,7 +279,7 @@ Saves are stored in IndexedDB (`StoragePort.saveGame/loadGame/listSaves`). They 
 - Zod schemas in `core/schema` define every persisted type. TypeScript types are inferred from them; there are no duplicate hand-written types.
 - Loading runs: parse JSON → detect `schemaVersion` → apply migrations in order → validate → check invariants.
 - Invariants (checked on save and load; violations reported with element IDs):
-  1. Room polygons are simple and counter-clockwise, with area > 0.
+  1. Room polygons are simple, with **positive signed area (shoelace formula) in image coordinates**. (Image space is y-down, so "counter-clockwise" would be ambiguous.)
   2. Every door lies within `2 × thicknessPx` of each host wall.
   3. Connector stops reference existing floors; no floor appears twice in one connector.
   4. Markers reference existing floors, rooms and POIs; start desks and vendor spots lie on walkable cells.
@@ -286,17 +290,27 @@ Saves are stored in IndexedDB (`StoragePort.saveGame/loadGame/listSaves`). They 
 
 | Model | Built by | Contents |
 |---|---|---|
-| `FloorModel` | `world.buildFloorModel(spec, floorId, config)` | Nav grid, room lookup grid, connector trigger zones, spawn points, geometry descriptions |
+| `FloorModel` | `world.buildFloorModel(spec, floorId, config)` | Nav grid, room lookup grid, connector trigger zones, spawn points, geometry descriptions, `CollisionGeometry` with `clearance`/`reach` maps (doc 08 §4–5), `doors: DoorInfo[]` (doc 07 §1) |
 | `NavGrid` | `world` | `Uint8Array` cell flags (`WALKABLE`, `WALL`, `OBSTACLE`, `RESTRICTED`, `OUTSIDE`, `DOOR`), cell size (default 0.15 m), origin |
 | `GeometryDescription` | `world` | Typed arrays for wall boxes, door frames, floor polygons by material, prop placements. Consumed by `render`. |
 
 All derived models are deterministic functions of `BuildingSpec` + config.
 
-## 9. Example (abridged)
+## 9. Preset buildings
+
+Presets are ordinary `BuildingSpec`s bundled into `9to5.html` so the game can be played without importing a plan (FR-APP-02).
+
+- They live in `presets/` as `<id>.building.json` and are listed in `presets/catalog.json` (`id`, `name`, `description`, `file`, `floors`). Ids start with `preset-`.
+- `preset-floor-1`, `preset-floor-2` and `preset-demo-office` (both floors, linked by Stair A and Elevator 1, three start desks on floor 2) are generated from the fixture truth files (`fixtures/truth/`, which come from the SVG sources) by `npm run presets` (`tools/make-presets.mjs`). `preset-loop-office` (3 floors, looping corridor, every notation element of doc 04, all marker kinds including `markers.extra.managerOffice`) is generated by `tools/preset-loop-office.mjs`.
+- `npm run presets -- --check` and a unit test fail when a committed preset differs from what the generator produces, or fails validation (§7).
+- Presets carry the current `schemaVersion`; when the schema changes they are regenerated, not migrated.
+- Presets are read-only in the app. The editor offers "Copy preset into the editor", which saves a copy with a new `id` as a user building (FR-EDT-11).
+
+## 10. Example (abridged)
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "6f1d…",
   "name": "Demo Building",
   "doorWidthM": 0.9144,

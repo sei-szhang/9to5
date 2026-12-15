@@ -20,7 +20,7 @@ interface ContentPack {
   company: { name: string; tagline: string; playerRole: string; playerTitle: string };
   grades: { grade: string; minPP: number }[];   // descending minPP, last has minPP 0
   sources: Source[];
-  balance?: Partial<GameBalance>;  // overrides of doc 09 defaults (decay rates, rewards…)
+  balance?: Partial<GameBalance>;  // overrides of doc 09 §4.5 defaults (decay rates, rewards…)
   npcs: Npc[];
   dialogues: Dialogue[];
   chains: Chain[];

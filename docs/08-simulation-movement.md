@@ -56,14 +56,16 @@ Physics always steps at the fixed rate. A separate **game clock** (Phase 2 `rule
 | Input | Action |
 |---|---|
 | Left click on floor | Move to the point (path). A target marker appears. |
-| Left click on an interactable | Path to it, then interact on arrival |
+| Left click on an object | Opens the object menu (§3a); does not move |
 | Hold left mouse | Continuous move toward the cursor (re-targets 5×/s) |
 | W A S D / arrow keys | Direct movement relative to the camera; cancels any path |
 | Shift (held) | Hurry (×1.5 speed). Phase 2 may give this a cost. |
 | E | Interact with the nearest interactable in range |
+| Right drag (horizontal) | Turn the camera (doc 07 §5) |
+| Home | Reset the camera yaw to 45° |
 | Mouse wheel | Zoom |
 | M | Toggle minimap |
-| Esc | Pause menu |
+| Esc | Close the object menu if open; otherwise the pause menu |
 | F3 | Debug overlay |
 
 Input handling (`game/input.ts`) converts DOM events into **commands** stamped with the next tick:
@@ -76,6 +78,13 @@ type Command =
   | { t: 'ChooseFloor'; tick: number; connectorId: string; floorId: string };
 ```
 
+### 3a. Object menu (FR-MOV-06)
+
+- A left click within 0.75 m of an **object** (a POI, a stairs or elevator stop, or a door or opening within its half width) opens a small menu at the cursor instead of walking. Picking ignores wall tops: a click that hits a wall resolves against the floor point under the cursor, not an object behind the wall.
+- The menu shows what the object is (vending machine and cafe come from `markers.vendors`), which room it is in (doors: the rooms on both sides, or "outside"), and its state (doors: open, or closed into a restricted area; stairs and elevator: the floors served; desks: start desk).
+- Its entries are **actions**, kept as an open list: "Take Stair A" / "Call the elevator" (walk there, then interact on arrival), "Go here" (walk to the object), and Close (Esc). Phase 2 adds entries (buy from a vending machine, talk to an NPC, open a door) through the interactable registry (FR-EXT-03).
+- A click on bare floor still walks, and holding the button still steers.
+
 ## 4. Movement and collision (FR-MOV-02)
 
 | Parameter | Default |
@@ -86,18 +95,21 @@ type Command =
 | Facing turn rate | 12 rad/s (smoothed toward the velocity direction) |
 | Arrival tolerance | 0.15 m |
 
-**Collision** against the nav grid (blocked = `WALL | OBSTACLE | RESTRICTED | OUTSIDE`):
-1. Move along X, then resolve: if the collider circle overlaps blocked cells, push out along X to the nearest free position.
+**Collision** against the exact `CollisionGeometry` of the `FloorModel` (doc 07 §1: wall capsules, obstacle and restricted polygons, closed doors, bars across doors that lead outside), not against grid cells:
+1. Move along X, then push the collider circle out of the geometry along X.
 2. Repeat for Z. This gives natural sliding along walls.
-3. Corner smoothing: if both axes are blocked but the diagonal is free (an outside corner), nudge along the diagonal by up to 0.05 m.
-4. Invariant (property-tested): the collider center never enters a blocked cell, and the collider never overlaps a blocked cell by more than 0.02 m.
+3. Corner handling: if both axes are blocked but the diagonal is free, nudge along the diagonal by up to 0.05 m; when pushed against a wall end, sidestep along the wall.
+4. Invariant (property-tested): over 10,000 random ticks, the collider never overlaps the geometry by more than 0.02 m, and its center never enters a `WALL`, `OBSTACLE`, `RESTRICTED` or `OUTSIDE` cell.
+
+The nav grid flags are still used for room lookup, flood fills and that invariant.
 
 ## 5. Pathfinding
 
-- **Clearance map** per floor (computed with the `FloorModel`): the distance from each cell to the nearest blocked cell, in meters. Cells with clearance < collider radius are not traversable for that agent.
-- **A\*** on an 8-connected grid with octile distance, no corner cutting, and deterministic tie-breaking (lower h, then lower cell index). Node limit 250,000.
+- **Clearance maps** per floor (computed with the `FloorModel`, doc 07 §1): `clearance` is the distance from the cell center to the exact `CollisionGeometry`; `reach` is the best distance among 3 × 3 samples inside the cell. A cell is **roomy** for an agent when `clearance` ≥ its radius and **passable** when `reach` ≥ its radius. Cell-quantized clearance is not enough: it rounds every gap down to whole cells and closes real gaps.
+- **Search order:** first search roomy cells only (keeps paths away from walls); if no path exists, search passable cells.
+- **A\*** on an 8-connected grid with octile distance, no corner cutting, and deterministic tie-breaking (lower h, then lower cell index). Node limit 250,000. Plain A* misses the 10 ms budget by 2–4× on open 400 × 280 office floors, so implementations are expected to use **Jump Point Search** pruning (no-corner-cutting variant) with buffers reused between queries; a property test checks that its path costs equal plain A*.
 - **Target adjustment:** if the clicked cell is not traversable, use the nearest traversable cell within 2 m (breadth-first). Otherwise show "Can't go there" (short toast, cursor shake).
-- **Smoothing:** string-pulling with clearance-aware line-of-sight (supercover line test against the clearance map), then remove collinear waypoints.
+- **Smoothing:** string-pulling with line of sight on the same predicate that found the path (roomy or passable; supercover line test, no corner cutting), then remove collinear waypoints.
 - **Re-path** if the path becomes blocked (Phase 2 NPCs don't block paths; doors never close in Phase 1).
 - Performance: a cross-floor path request on a 1,600 × 1,100 px floor (~ 400 × 280 cells at typical scale) in < 10 ms.
 
@@ -137,8 +149,9 @@ Procedural low-poly humanoid built from primitives:
 
 ## 9. Testing requirements
 
-- **Headless walk tests:** load the demo building (fixtures), issue `MoveTo` commands to every labeled, non-restricted room's interior point, run until arrival (≤ 60 simulated seconds each), and assert arrival.
+- **Headless walk tests:** load each bundled preset (doc 03 §9), issue `MoveTo` commands to every labeled, non-restricted room's interior point, run until arrival (≤ 60 simulated seconds each), and assert arrival.
 - **Cross-floor test:** spawn on floor 1 → walk to the stairs → interact → choose floor 2 → walk to room 206 → return by elevator (AC-2).
 - **Collision property test:** 10,000 ticks of random `MoveDir` commands (seeded); the invariant in §4 always holds.
 - **Determinism test:** the same seed and command log produce identical snapshot hashes at tick 1,000.
-- **Pathfinding tests:** unreachable target, target inside a wall (adjusted), restricted room (unreachable), narrow door passable with radius 0.28 m.
+- **Pathfinding tests:** unreachable target, target inside a wall (adjusted), restricted room (unreachable), narrow door passable with radius 0.28 m, the 0.71 m gap beside the floor 2 stairs passable (before world scaling).
+- **World scale tests:** see doc 07 §1a.

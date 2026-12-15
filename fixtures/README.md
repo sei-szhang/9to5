@@ -33,9 +33,13 @@ Scale is fixed by construction: a single door is a 24 SVG-unit opening with a 24
 - `doors[]`: `single`/`double`, gap endpoints, center, width, wall angle, swing direction, leaf hinge and tip, `leadsOutside`
 - `openings[]`: leafless gaps
 - `badges[]`: glyph type, center, disk diameter, disk color
-- `rooms[]`: label, label position, bookable, overlay, caption, restricted, sublabel, contained POIs
+- `rooms[]`: label, label position, bookable, overlay, caption, restricted, sublabel, contained POIs. `labelAt` is the **horizontal center of the label on its text baseline**, not the center of the text box: a crop centered on `labelAt` would cut the text in half, so OCR crops extend upward from it.
 - `bookableAreas[]`, `restricted[]`, `legendSwatches[]`, `nonWalls[]`, `obstacles[]`, `connectors[]`
 - `scale`, `alignmentToFloor1`
+
+## Presets derived from the fixtures
+
+`npm run presets` (`tools/make-presets.mjs`) turns `truth/floor1.truth.json` and `truth/floor2.truth.json` into the bundled preset buildings `preset-floor-1`, `preset-floor-2` and `preset-demo-office` (doc 03 §9). When a truth file changes, regenerate the presets; CI fails if they are out of date (`--check`).
 
 ## Matching tolerances (used by the golden tests)
 

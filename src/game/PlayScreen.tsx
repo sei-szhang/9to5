@@ -5,6 +5,7 @@ import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
 import { Button, Segmented, Switch } from "../ui";
 import "./play.css";
+import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
 import { GameSession, type DebugInfo, type HudState, type ObjectMenu } from "./session";
 
@@ -46,6 +47,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const [graphics, setGraphics] = useState(props.graphics);
   const [showMap, setShowMap] = useState(props.graphics.minimap);
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
+  const [bigMap, setBigMap] = useState(false);
 
   useGameSession(props, canvas, minimap, session, setHud, setMenu);
 
@@ -53,7 +55,11 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
     session.current?.setPaused(paused);
   }, [paused]);
 
-  usePlayKeys(session, menu !== undefined, setMenu, setPaused, setShowMap);
+  usePlayKeys(
+    session,
+    { menu: menu !== undefined, bigMap },
+    { setMenu, setPaused, setShowMap, setBigMap },
+  );
 
   const changeGraphics = (next: PlayGraphics): void => {
     setGraphics(next);
@@ -64,30 +70,22 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   return (
     <div class="play">
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
-      {/* Floor and room name sit on top of the minimap as one corner block (D-057). */}
-      <div class="play__corner">
-        {hud ? <Place hud={hud} /> : null}
-        <canvas
-          ref={minimap}
-          class="play__minimap"
-          width={MINIMAP_PX}
-          height={MINIMAP_PX}
-          hidden={!showMap}
-          aria-label="Minimap. Click to walk there."
-        />
-      </div>
+      <Corner hud={hud} minimap={minimap} showMap={showMap} />
       {hud ? <Hud hud={hud} /> : null}
-      {menu && !paused ? (
-        <ObjectMenuPopup
+      {paused ? null : (
+        <Popups
+          spec={props.spec}
+          session={session.current}
+          bigMap={bigMap}
           menu={menu}
-          onAction={(action) => {
-            session.current?.runObjectAction(menu.info, action);
+          onCloseMap={() => {
+            setBigMap(false);
           }}
-          onClose={() => {
+          onCloseMenu={() => {
             setMenu(undefined);
           }}
         />
-      ) : null}
+      )}
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       {hud?.choice && !paused ? (
         <FloorPicker
@@ -98,15 +96,15 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         />
       ) : null}
       {hud?.debug ? <DebugOverlay info={hud.debug} /> : null}
-      <button
-        type="button"
-        class="play__pause-button"
-        onClick={() => {
+      <TopButtons
+        onMap={() => {
+          setMenu(undefined);
+          setBigMap(true);
+        }}
+        onMenu={() => {
           setPaused(true);
         }}
-      >
-        Menu <kbd>Esc</kbd>
-      </button>
+      />
       {paused ? (
         <PauseMenu
           name={props.spec.name}
@@ -122,24 +120,45 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   );
 }
 
-/** Esc closes the object menu, then the floor picker, else toggles pause; M the minimap. */
+/** Which overlays are open, for the play keys. */
+interface OpenOverlays {
+  readonly menu: boolean;
+  readonly bigMap: boolean;
+}
+
+/** Setters the play keys use. */
+interface PlayKeySetters {
+  readonly setMenu: (menu: ObjectMenu | undefined) => void;
+  readonly setPaused: (update: (p: boolean) => boolean) => void;
+  readonly setShowMap: (update: (m: boolean) => boolean) => void;
+  readonly setBigMap: (update: (m: boolean) => boolean) => void;
+}
+
+/**
+ * Esc closes the full-floor map, then the object menu, then the floor picker, else toggles
+ * pause; M toggles the minimap; Tab the full-floor map (issue #23).
+ */
 function usePlayKeys(
   session: { current: GameSession | undefined },
-  menuIsOpen: boolean,
-  setMenu: (menu: ObjectMenu | undefined) => void,
-  setPaused: (update: (p: boolean) => boolean) => void,
-  setShowMap: (update: (m: boolean) => boolean) => void,
+  open: OpenOverlays,
+  set: PlayKeySetters,
 ): void {
-  const menuOpen = useRef(menuIsOpen);
-  menuOpen.current = menuIsOpen;
+  const current = useRef(open);
+  current.current = open;
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (e.code === "Escape") {
-        if (menuOpen.current) setMenu(undefined);
+        if (current.current.bigMap) set.setBigMap(() => false);
+        else if (current.current.menu) set.setMenu(undefined);
         else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
-        else setPaused((p) => !p);
-      } else if (e.code === "KeyM" && !e.repeat) {
-        setShowMap((m) => !m);
+        else set.setPaused((p) => !p);
+      } else if (e.code === "Tab") {
+        e.preventDefault();
+        if (e.repeat) return;
+        set.setMenu(undefined);
+        set.setBigMap((m) => !m);
+      } else if (e.code === "KeyM" && !e.repeat && !isTyping(e)) {
+        set.setShowMap((m) => !m);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -147,6 +166,11 @@ function usePlayKeys(
       window.removeEventListener("keydown", onKey);
     };
   }, []);
+}
+
+function isTyping(e: KeyboardEvent): boolean {
+  const t = e.target as HTMLElement | null;
+  return t?.tagName === "INPUT" || t?.tagName === "TEXTAREA";
 }
 
 /** Creates the session once the canvases exist and keeps the canvas size in sync. */
@@ -186,6 +210,67 @@ function useGameSession(
   }, [props.spec]);
 }
 
+/** Floor and room name sit on top of the minimap as one corner block (D-057). */
+function Corner(props: {
+  readonly hud: HudState | undefined;
+  readonly minimap: { current: HTMLCanvasElement | null };
+  readonly showMap: boolean;
+}): JSX.Element {
+  return (
+    <div class="play__corner">
+      {props.hud ? <Place hud={props.hud} /> : null}
+      <canvas
+        ref={props.minimap}
+        class="play__minimap"
+        width={MINIMAP_PX}
+        height={MINIMAP_PX}
+        hidden={!props.showMap}
+        aria-label="Minimap. Click to walk there."
+      />
+    </div>
+  );
+}
+
+/** The full-floor map and the object info menu, while not paused. */
+function Popups(props: {
+  readonly spec: BuildingSpec;
+  readonly session: GameSession | undefined;
+  readonly bigMap: boolean;
+  readonly menu: ObjectMenu | undefined;
+  readonly onCloseMap: () => void;
+  readonly onCloseMenu: () => void;
+}): JSX.Element | null {
+  const { session, menu } = props;
+  if (!session) return null;
+  if (props.bigMap) {
+    return <FloorMap spec={props.spec} session={session} onClose={props.onCloseMap} />;
+  }
+  if (!menu) return null;
+  return (
+    <ObjectMenuPopup
+      menu={menu}
+      onAction={(action) => {
+        session.runObjectAction(menu.info, action);
+      }}
+      onClose={props.onCloseMenu}
+    />
+  );
+}
+
+/** Map and Menu buttons in the top-right corner. */
+function TopButtons(props: { readonly onMap: () => void; readonly onMenu: () => void }) {
+  return (
+    <div class="play__top-buttons">
+      <button type="button" class="play__pause-button" onClick={props.onMap}>
+        Map <kbd>Tab</kbd>
+      </button>
+      <button type="button" class="play__pause-button" onClick={props.onMenu}>
+        Menu <kbd>Esc</kbd>
+      </button>
+    </div>
+  );
+}
+
 function Place({ hud }: { readonly hud: HudState }): JSX.Element {
   return (
     <div class="play__place" aria-live="polite">
@@ -200,8 +285,8 @@ function Hud({ hud }: { readonly hud: HudState }): JSX.Element {
     <div class="play__hud" aria-live="polite">
       {hud.hint ? <div class="play__hint">{hud.hint}</div> : null}
       <div class="play__keys">
-        WASD or click to walk · Shift hurry · Right-drag turn · Home reset · E use · M map · F3
-        stats
+        WASD or click to walk · Shift hurry · Right-drag turn · Home reset · E use · M minimap · Tab
+        map · F3 stats
       </div>
     </div>
   );

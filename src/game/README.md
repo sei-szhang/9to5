@@ -5,7 +5,9 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
 
 - **Public API** (`index.ts`): `PlayScreen` (Preact), `GameSession` (owns the sim, the fixed
   step loop, the renderer and input), `HudState`, input helpers (`applyKey`, `directionFor`), object info menus (`objectAt`, `ObjectInfo`,
-  SCR-020: a click on an object opens a menu of facts and actions; add new actions there).
+  SCR-020: a click on an object opens a menu of facts and actions; add new actions there),
+  full-floor map (`FloorMap.tsx`, pure helpers in `floor-map.ts`: `fitPlan`, `mapLabels`,
+  `searchRooms`, `nextLeg`; SCR-022).
 - **Imports**: `core`, `world`, `sim`, `render`, `ui`, `content`. Not `editor` or `importer`.
 - **Entry**: `app/play/PlayRoute.tsx` mounts `PlayScreen` at `#/play/<buildingId>` (D-041).
 - **Tests**: `npx vitest run --project unit src/game`; the screen itself is checked in headless
@@ -15,4 +17,7 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
 - **Gotchas**: commands go to the sim through `CommandQueue` with the current tick; never mutate
   sim state directly. The session pauses while hidden or while a dialog is open. Keys: Esc
   pause or close, M minimap, F3 stats, E use, right-drag turns the camera,
-  Home resets it (SCR-019).
+  Home resets it (SCR-019), Tab the full-floor map (SCR-022).
+- **Routes across floors**: `GameSession.goTo(floorId, point)` walks to a point on any floor. It
+  takes one connector at a time (`nextLeg`) and answers the floor picker itself; WASD, clicks and
+  "Stay here" cancel it. The floor picker must keep the sim stepping once answered (D-058).

@@ -1,0 +1,261 @@
+import type { JSX } from "preact";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import type { BuildingSpec, Vec2 } from "../core";
+import { drawMinimapBase, drawMinimapPlayer, fromMinimap, type MinimapTransform } from "../render";
+import { Button, Segmented } from "../ui";
+import { roomAt, type FloorModel, type RoomInfo } from "../world";
+import { drawMapLabels, drawRoomOutlines, fitPlan, searchRooms, type RoomHit } from "./floor-map";
+import { roomTitle } from "./object-info";
+import type { GameSession } from "./session";
+
+/** Props for {@link FloorMap}. */
+export interface FloorMapProps {
+  readonly spec: BuildingSpec;
+  readonly session: GameSession;
+  readonly onClose: () => void;
+}
+
+/**
+ * Large full-floor map (issue #23, SCR-022): every room labelled, stairs and elevators, the
+ * player and the view cone, a floor switcher and room search. A click on a room walks there,
+ * across floors if needed.
+ */
+export function FloorMap(props: FloorMapProps): JSX.Element {
+  const { spec, session } = props;
+  const [floorId, setFloorId] = useState(() => session.mapView().floorId);
+  const [query, setQuery] = useState("");
+  const [hover, setHover] = useState<string | undefined>(undefined);
+  const model = session.floorModel(floorId);
+  const hits = useMemo(
+    () => searchRooms(spec, (id) => session.floorModel(id), query),
+    [spec, query],
+  );
+  const highlight = useMemo(() => highlighted(model, hits, hover), [model, hits, hover]);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const transform = useMapCanvas(canvas, session, model, highlight);
+
+  const go = (target: RoomHit | { floorId: string; point: Vec2 }): void => {
+    walkTo(session, target);
+    props.onClose();
+  };
+
+  const planAt = (e: MouseEvent): Vec2 | undefined => {
+    const t = transform.current;
+    const el = canvas.current;
+    if (!t || !el) return undefined;
+    const rect = el.getBoundingClientRect();
+    return fromMinimap(t, [e.clientX - rect.left, e.clientY - rect.top]);
+  };
+
+  const floors = [...spec.floors].sort((a, b) => a.level - b.level);
+  return (
+    <div class="play__map-scrim">
+      <div class="play__map" role="dialog" aria-modal="true" aria-label="Building map">
+        <MapHeader
+          floors={floors}
+          floorId={floorId}
+          query={query}
+          onFloor={setFloorId}
+          onQuery={setQuery}
+          onEnter={() => {
+            if (hits[0]) go(hits[0]);
+          }}
+          onClose={props.onClose}
+        />
+        <div class="play__map-body">
+          <div class="play__map-frame">
+            <canvas
+              ref={canvas}
+              class="play__map-canvas"
+              aria-label={`Map of ${model.name}. Click a room to walk there.`}
+              onPointerMove={(e) => {
+                const p = planAt(e);
+                setHover(p ? roomAt(model, p)?.id : undefined);
+              }}
+              onPointerLeave={() => {
+                setHover(undefined);
+              }}
+              onPointerDown={(e) => {
+                if (e.button !== 0) return;
+                const p = planAt(e);
+                if (!p) return;
+                const room = roomAt(model, p);
+                if (room?.interiorPoint) go({ floorId, room, floorName: model.name });
+                else go({ floorId, point: p });
+              }}
+            />
+          </div>
+          {query.trim() ? (
+            <SearchResults
+              hits={hits}
+              onShow={(hit) => {
+                setFloorId(hit.floorId);
+                setHover(hit.room.id);
+              }}
+              onGo={go}
+            />
+          ) : null}
+        </div>
+        <p class="play__map-hint">
+          Click a room to walk there. Rooms on other floors are reached by stairs or elevator.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Walks to a room (its interior point) or, for a click outside rooms, to the point. */
+function walkTo(session: GameSession, target: RoomHit | { floorId: string; point: Vec2 }): void {
+  if ("room" in target) {
+    const point = target.room.interiorPoint ?? target.room.polygon[0];
+    if (point) session.goTo(target.floorId, point);
+  } else {
+    session.goTo(target.floorId, target.point, true);
+  }
+}
+
+function MapHeader(props: {
+  readonly floors: readonly { readonly id: string; readonly name: string }[];
+  readonly floorId: string;
+  readonly query: string;
+  readonly onFloor: (floorId: string) => void;
+  readonly onQuery: (query: string) => void;
+  readonly onEnter: () => void;
+  readonly onClose: () => void;
+}): JSX.Element {
+  return (
+    <header class="play__map-head">
+      <h2>Map</h2>
+      {props.floors.length > 1 ? (
+        <Segmented
+          name="map-floor"
+          legend="Floor"
+          value={props.floorId}
+          options={props.floors.map((f) => ({ value: f.id, label: f.name }))}
+          onChange={props.onFloor}
+        />
+      ) : null}
+      <input
+        class="play__map-search"
+        type="search"
+        placeholder="Find a room"
+        aria-label="Find a room"
+        value={props.query}
+        onInput={(e) => {
+          props.onQuery(e.currentTarget.value);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") props.onEnter();
+        }}
+      />
+      <Button variant="ghost" onClick={props.onClose}>
+        Close <kbd>Tab</kbd>
+      </Button>
+    </header>
+  );
+}
+
+function SearchResults(props: {
+  readonly hits: readonly RoomHit[];
+  readonly onShow: (hit: RoomHit) => void;
+  readonly onGo: (hit: RoomHit) => void;
+}): JSX.Element {
+  return (
+    <ul class="play__map-results" aria-label="Rooms found">
+      {props.hits.length === 0 ? <li class="play__map-none">No room matches.</li> : null}
+      {props.hits.map((hit) => (
+        <li key={`${hit.floorId}/${hit.room.id}`}>
+          <button
+            type="button"
+            onMouseEnter={() => {
+              props.onShow(hit);
+            }}
+            onFocus={() => {
+              props.onShow(hit);
+            }}
+            onClick={() => {
+              props.onGo(hit);
+            }}
+          >
+            <span>{roomTitle(hit.room)}</span>
+            <span class="play__map-floor">{hit.floorName}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Rooms to outline: the hovered one and search matches on the shown floor. */
+function highlighted(
+  model: FloorModel,
+  hits: readonly RoomHit[],
+  hover: string | undefined,
+): RoomInfo[] {
+  const ids = new Set(hits.filter((h) => h.floorId === model.floorId).map((h) => h.room.id));
+  if (hover) ids.add(hover);
+  return model.rooms.filter((r) => ids.has(r.id));
+}
+
+/**
+ * Keeps the canvas sized to its box, caches the floor's base layer and labels, and redraws the
+ * outlines and the live player each frame. Returns the current plan → CSS pixel transform.
+ */
+function useMapCanvas(
+  canvas: { current: HTMLCanvasElement | null },
+  session: GameSession,
+  model: FloorModel,
+  highlight: readonly RoomInfo[],
+): { current: MinimapTransform | undefined } {
+  const transform = useRef<MinimapTransform | undefined>(undefined);
+  const outline = useRef(highlight);
+  outline.current = highlight;
+  useEffect(() => {
+    const el = canvas.current;
+    const ctx = el?.getContext("2d");
+    if (!el || !ctx) return undefined;
+    let base: HTMLCanvasElement | undefined;
+    let frame = 0;
+    const layout = (): void => {
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(el.clientWidth, 1);
+      const h = Math.max(el.clientHeight, 1);
+      el.width = Math.round(w * dpr);
+      el.height = Math.round(h * dpr);
+      const t = fitPlan(model, w, h);
+      transform.current = t;
+      base = document.createElement("canvas");
+      base.width = el.width;
+      base.height = el.height;
+      const b = base.getContext("2d");
+      if (!b) return;
+      b.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawMinimapBase(b, model, t);
+      drawMapLabels(b, model, t);
+    };
+    const draw = (): void => {
+      frame = requestAnimationFrame(draw);
+      const t = transform.current;
+      if (!base || !t) return;
+      const dpr = window.devicePixelRatio || 1;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, el.width, el.height);
+      ctx.drawImage(base, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawRoomOutlines(ctx, outline.current, t);
+      const view = session.mapView();
+      if (view.floorId === model.floorId) {
+        drawMinimapPlayer(ctx, t, view.pos, view.facing, view.viewDir);
+      }
+    };
+    const observer = new ResizeObserver(layout);
+    observer.observe(el);
+    layout();
+    frame = requestAnimationFrame(draw);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [model]);
+  return transform;
+}

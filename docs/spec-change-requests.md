@@ -68,3 +68,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: `inkMaxL` defaults to 46. In S1, a pixel at or below `inkMaxL` with chroma ≥ 40 whose nearest red sample is crimson is classified CRIMSON, not INK. All other dark pixels stay INK, including dark raspberry overlay edges, which S5 removes as overlay edge strokes. Details in D-043 and D-046.
 - Reason: gray stair treads (L* ≈ 42.4) were lost at 42, and WebP compression darkens the restricted border below the ink threshold, which broke the restricted outline on floor 1 WebP.
 - Impact on other modules / phases: Profiles that override `inkMaxL` are unaffected. The spec's S1 priority list and the §10 table should be updated; the S1 test "each reference color maps to its class" should note that dark overlay edge samples classify as ink.
+
+## SCR-019: Rotate the camera with the right mouse button
+- Date / milestone: 2026-12-15 / M6 (issue #10, from the human's laptop test #8)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 07 §5 (camera: yaw fixed at 45°), §6 (cutaway), §7 (minimap view cone); doc 08 §3 (input bindings); doc 11 (controls).
+- Change: Holding the right mouse button and dragging horizontally turns the camera yaw around the player (0.008 rad per pixel; dragging right turns the view right). Home eases the yaw back to the default 45°. The browser context menu is suppressed on the Play canvas. Pitch and zoom are unchanged. WASD stays camera-relative at the current yaw and is re-applied while the camera turns. The cutaway already works from the camera position, so it hides the walls between camera and player at any yaw. The minimap stays north-up; its view cone follows the camera. The sun keeps its place relative to the camera. The controls hint lists "Right-drag turn · Home reset".
+- Reason: With a fixed yaw, room plaques on walls facing away from the camera could not be read, and the view always faced one way.
+- Impact on other modules / phases: `render` (mutable yaw, `RenderHandle.rotateByDrag` and `resetYaw`), `game` (input). No data format change. Settings could later expose the rotation speed or an inverted drag.

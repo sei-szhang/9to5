@@ -15,6 +15,8 @@ export {
   rayPlaneY,
   screenToPlanDirection,
   springStep,
+  wrapAngle,
+  yawAfterDrag,
 } from "./camera-math";
 export { CUTAWAY_CONFIG, animateCuts, cutTargets } from "./cutaway";
 export {

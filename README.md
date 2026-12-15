@@ -60,8 +60,8 @@ Presets live in `presets/` and are generated from `fixtures/truth/` with `npm ru
 GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
 lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage,
 content packs, build and size budget, the same checks as `npm run ci`. Each run's summary page shows
-the coverage numbers, and its **Artifacts** section has `9to5-html-<commit>`: download it, unzip,
-and open `9to5.html` in Chrome. Coverage HTML and `junit.xml` are in `test-reports`.
+the coverage numbers and the lines-of-code table from `scripts/sloc.sh`, and its **Artifacts** section has `9to5-html-<commit>`: download it, unzip,
+and open `9to5.html` in Chrome. Coverage HTML, `junit.xml` and `sloc.json` are in `test-reports`.
 
 **Live preview (optional).** Pushes to `main` can also publish `9to5.html` to GitHub Pages. GitHub
 Pages for a private repository needs a paid plan (GitHub Pro or higher), and the published site is

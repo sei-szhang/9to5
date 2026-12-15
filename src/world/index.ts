@@ -29,3 +29,4 @@ export { nearestPoi, pathDistance, poisWhere, roomAt, roomsWhere } from "./queri
 export { chooseSpawn, type SpawnPoint } from "./spawn";
 export { triangulate } from "./triangulate";
 export { FloorModelCache } from "./cache";
+export { corridorTypicalWidth, resolveWorldScale, toGameSpec, type WorldScale } from "./scale";

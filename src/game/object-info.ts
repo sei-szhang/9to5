@@ -1,5 +1,5 @@
 import { distance, pixelToPlan, type BuildingSpec, type PoiKind, type Vec2 } from "../core";
-import type { FloorModel, RoomInfo } from "../world";
+import { toGameSpec, type FloorModel, type RoomInfo } from "../world";
 
 /** An entry of an object's info menu. More actions (open door, buy) can be added later. */
 export interface ObjectAction {
@@ -104,7 +104,8 @@ function connectorInfos(spec: BuildingSpec, model: FloorModel): Candidate[] {
   });
 }
 
-function poiInfos(spec: BuildingSpec, model: FloorModel): Candidate[] {
+function poiInfos(building: BuildingSpec, model: FloorModel): Candidate[] {
+  const spec = toGameSpec(building, model.config);
   const floor = spec.floors.find((f) => f.id === model.floorId);
   const vendors = floor
     ? spec.markers.vendors

@@ -10,8 +10,15 @@ export interface MigrationChain {
   readonly steps: Readonly<Record<number, MigrationStep>>;
 }
 
-/** Building migrations. Version 1 is the first released version. */
-export const BUILDING_MIGRATIONS: MigrationChain = { kind: "building", current: 1, steps: {} };
+/**
+ * Building migrations. Version 1 is the first released version; v2 adds the optional
+ * `worldScale` override (SCR-021), so 1 → 2 changes no data (absent = auto).
+ */
+export const BUILDING_MIGRATIONS: MigrationChain = {
+  kind: "building",
+  current: 2,
+  steps: { 1: (doc) => doc },
+};
 /** Import profile migrations. */
 export const PROFILE_MIGRATIONS: MigrationChain = { kind: "profile", current: 1, steps: {} };
 /** Save game migrations. */

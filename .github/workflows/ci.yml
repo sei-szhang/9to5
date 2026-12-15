@@ -59,6 +59,20 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Lines of code
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p test-output
+          bash scripts/sloc.sh | tee test-output/sloc.txt
+          bash scripts/sloc.sh --json > test-output/sloc.json
+          {
+            echo "## Lines of code"
+            echo '```'
+            cat test-output/sloc.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Content packs
         shell: bash
         run: for f in content/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
@@ -89,6 +103,7 @@ jobs:
           path: |
             coverage/
             junit.xml
+            test-output/sloc.json
           retention-days: 14
           if-no-files-found: ignore
 

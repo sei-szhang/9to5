@@ -6,6 +6,8 @@ import { ColorClass, type ColorClassId, type Mask, type RasterRGBA } from "../ty
 export interface ClassMap extends Mask {
   /** CIELAB lightness per pixel, rounded (0..100), for later stages (glyphs, OCR crops). */
   readonly lightness: Uint8Array;
+  /** CIELAB chroma per pixel, rounded and capped at 255 (tells tinted strokes from black ink). */
+  readonly chroma: Uint8Array;
 }
 
 /** Reference colors per semantic class, from the profile layers. */
@@ -74,10 +76,11 @@ const LUT_SIZE = 1 << LUT_BITS;
 export function buildClassLut(
   samples: ClassSamples,
   config: ImporterConfig,
-): { classes: Uint8Array; lightness: Uint8Array } {
+): { classes: Uint8Array; lightness: Uint8Array; chroma: Uint8Array } {
   const n = LUT_SIZE ** 3;
   const classes = new Uint8Array(n);
   const lightness = new Uint8Array(n);
+  const chromaLut = new Uint8Array(n);
   const step = 256 / LUT_SIZE;
   for (let r = 0; r < LUT_SIZE; r += 1) {
     for (let g = 0; g < LUT_SIZE; g += 1) {
@@ -86,10 +89,11 @@ export function buildClassLut(
         const i = (r * LUT_SIZE + g) * LUT_SIZE + b;
         classes[i] = classifyLab(lab, samples, config);
         lightness[i] = Math.round(Math.max(0, Math.min(100, lab[0])));
+        chromaLut[i] = Math.min(255, Math.round(chroma(lab)));
       }
     }
   }
-  return { classes, lightness };
+  return { classes, lightness, chroma: chromaLut };
 }
 
 /** S1 — classifies every pixel. Transparent pixels count as white. */
@@ -102,6 +106,7 @@ export function classifyColors(
   const n = raster.width * raster.height;
   const data = new Uint8Array(n);
   const lightness = new Uint8Array(n);
+  const chromaOut = new Uint8Array(n);
   const shift = 8 - LUT_BITS;
   for (let i = 0; i < n; i += 1) {
     const a = raster.data[i * 4 + 3] ?? 255;
@@ -116,6 +121,7 @@ export function classifyColors(
     const k = (r * LUT_SIZE + g) * LUT_SIZE + b;
     data[i] = lut.classes[k] ?? 0;
     lightness[i] = lut.lightness[k] ?? 0;
+    chromaOut[i] = lut.chroma[k] ?? 0;
   }
-  return { width: raster.width, height: raster.height, data, lightness };
+  return { width: raster.width, height: raster.height, data, lightness, chroma: chromaOut };
 }

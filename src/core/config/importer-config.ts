@@ -5,7 +5,7 @@ export const IMPORTER_CONFIG = {
   upscaleBelowWidthPx: 0,
   whiteMinL: 93,
   whiteMaxChroma: 6,
-  inkMaxL: 42,
+  inkMaxL: 46,
   colorMaxDeltaE: 14,
   grayMaxDeltaE: 6,
   badgeMinDiameterPx: 16,

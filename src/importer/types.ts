@@ -173,14 +173,22 @@ export interface DoorDraft {
 
 /** Room found by S9. */
 export interface RoomDraft {
-  readonly id: string;
   readonly polygon: Vec2Px[];
   readonly areaPx: number;
+  /** Pole of inaccessibility (pixel grid). */
+  readonly pole: Vec2Px;
   readonly restricted: boolean;
   readonly bookable: boolean;
+  /** Overlay covering ≥ `bookableRoomCoverage` of the room. */
   readonly overlayIndex: number | undefined;
   readonly badgeIndices: readonly number[];
-  readonly textIds: readonly string[];
+  readonly doorCount: number;
+  readonly areaM2: number;
+  /** perimeter² / (4π · area). */
+  readonly elongation: number;
+  /** Share of the room covered by stair treads. */
+  readonly stairShare: number;
+  /** Suggestion without text; S11 refines it with OCR text. */
   readonly suggestedType: RoomType;
   readonly confidence: number;
 }

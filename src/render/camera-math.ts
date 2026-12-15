@@ -11,7 +11,25 @@ export const CAMERA_CONFIG = {
   followTimeConstant: 0.15,
   lookAhead: 1.0,
   zoomTimeConstant: 0.12,
+  /** Yaw change per pixel of right-button drag (SCR-019). */
+  rotateRadPerPx: 0.008,
+  /** Time constant of the eased return to the default yaw (Home). */
+  yawTimeConstant: 0.12,
 } as const;
+
+/** Wraps an angle into (−π, π]. */
+export function wrapAngle(a: number): number {
+  const t = (((a + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  return t === 0 ? Math.PI : t - Math.PI;
+}
+
+/**
+ * Yaw after a right-button drag of `dxPx` screen pixels (SCR-019): dragging right turns the view
+ * to the right, as if the scene were grabbed and pulled the other way.
+ */
+export function yawAfterDrag(yawRad: number, dxPx: number): number {
+  return wrapAngle(yawRad + dxPx * CAMERA_CONFIG.rotateRadPerPx);
+}
 
 /** Offset from the target to the camera for a yaw, pitch and distance (y up). */
 export function cameraOffset(

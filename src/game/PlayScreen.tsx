@@ -161,7 +161,10 @@ function Hud({ hud }: { readonly hud: HudState }): JSX.Element {
         {hud.roomLabel ? <span class="play__room">{hud.roomLabel}</span> : null}
       </div>
       {hud.hint ? <div class="play__hint">{hud.hint}</div> : null}
-      <div class="play__keys">WASD or click to walk · Shift hurry · E use · M map · F3 stats</div>
+      <div class="play__keys">
+        WASD or click to walk · Shift hurry · Right-drag turn · Home reset · E use · M map · F3
+        stats
+      </div>
     </div>
   );
 }

@@ -80,6 +80,8 @@ export class GameSession {
   private holding = false;
   private lastHoldMs = 0;
   private cursorPlan: Vec2 | undefined;
+  /** Screen x of the last right-button drag event, while rotating the camera (SCR-019). */
+  private rotateFromX: number | undefined;
   private readonly cleanups: (() => void)[] = [];
 
   constructor(
@@ -178,6 +180,8 @@ export class GameSession {
       highlight: near?.position,
       marker: this.marker,
     });
+    // WASD stays camera-relative while the camera turns (SCR-019).
+    if (!blocked) this.pushMoveDir();
     this.drawMinimap();
     this.countFps(now);
     if (now - this.lastHud >= HUD_INTERVAL_MS) {
@@ -311,6 +315,42 @@ export class GameSession {
 
   private cursorScreen: Vec2 | undefined;
 
+  /** Right-button drag turns the camera around the player (SCR-019). */
+  private bindRotate(): void {
+    const canvas = this.options.canvas;
+    const listen = <K extends keyof HTMLElementEventMap>(
+      type: K,
+      fn: (e: HTMLElementEventMap[K]) => void,
+    ): void => {
+      canvas.addEventListener(type, fn);
+      this.cleanups.push(() => {
+        canvas.removeEventListener(type, fn);
+      });
+    };
+    listen("contextmenu", (e) => {
+      e.preventDefault();
+    });
+    listen("pointerdown", (e) => {
+      if (e.button !== 2) return;
+      this.rotateFromX = e.clientX;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    listen("pointermove", (e) => {
+      if (this.rotateFromX === undefined) return;
+      this.renderer.rotateByDrag(e.clientX - this.rotateFromX);
+      this.rotateFromX = e.clientX;
+    });
+    const stop = (e: PointerEvent): void => {
+      if (e.button !== 2 && e.type === "pointerup") return;
+      this.rotateFromX = undefined;
+    };
+    listen("pointerup", stop);
+    listen("pointercancel", stop);
+    listen("lostpointercapture", () => {
+      this.rotateFromX = undefined;
+    });
+  }
+
   private bindInput(): void {
     const canvas = this.options.canvas;
     const on = <K extends keyof WindowEventMap>(
@@ -330,6 +370,9 @@ export class GameSession {
         this.pushMoveDir();
       } else if (e.code === "KeyE" && !e.repeat) {
         this.queue.push({ t: "Interact", tick: this.sim.tick });
+      } else if (e.code === "Home") {
+        e.preventDefault();
+        this.renderer.resetYaw();
       } else if (e.code === "F3") {
         e.preventDefault();
         this.toggleDebug();
@@ -342,6 +385,7 @@ export class GameSession {
       Object.assign(this.keys, noKeys());
       this.pushMoveDir();
     });
+    this.bindRotate();
     on(canvas, "pointerdown", (e) => {
       if (e.button !== 0) return;
       this.holding = true;

@@ -1,7 +1,15 @@
 import * as THREE from "three";
 import type { Vec2 } from "../core";
 import type { FloorModel, PropKind } from "../world";
-import { CAMERA_CONFIG, cameraOffset, lerpAngle, rayPlaneY, springStep } from "./camera-math";
+import {
+  CAMERA_CONFIG,
+  cameraOffset,
+  lerpAngle,
+  rayPlaneY,
+  springStep,
+  wrapAngle,
+  yawAfterDrag,
+} from "./camera-math";
 import { Character, type CharacterPose } from "./character";
 import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
 import { boxBatch, planGeometry, WallMesh } from "./meshes";
@@ -65,6 +73,10 @@ export interface RenderHandle {
   viewDirection(): Vec2;
   /** Camera yaw in radians (for camera-relative WASD). */
   yaw(): number;
+  /** Turns the camera around the player by a right-button drag of `dxPx` pixels (SCR-019). */
+  rotateByDrag(dxPx: number): void;
+  /** Eases the camera back to the default yaw (doc 07 §5). */
+  resetYaw(): void;
   resize(width: number, height: number, pixelRatio: number): void;
   stats(): RenderStats;
   dispose(): void;
@@ -96,7 +108,9 @@ class ThreeRenderer implements RenderHandle {
   private follow = { x: 0, z: 0, vx: 0, vz: 0, ready: false };
   private size = { width: 1, height: 1, ratio: 1 };
   private frameMs = 0;
-  private readonly yawRad = (CAMERA_CONFIG.yawDeg * Math.PI) / 180;
+  private readonly defaultYaw = (CAMERA_CONFIG.yawDeg * Math.PI) / 180;
+  private yawRad = this.defaultYaw;
+  private targetYaw = this.defaultYaw;
   private readonly pitchRad = (CAMERA_CONFIG.pitchDeg * Math.PI) / 180;
 
   constructor(canvas: HTMLCanvasElement, options: RenderOptions) {
@@ -243,6 +257,15 @@ class ThreeRenderer implements RenderHandle {
     return this.yawRad;
   }
 
+  rotateByDrag(dxPx: number): void {
+    this.yawRad = yawAfterDrag(this.yawRad, dxPx);
+    this.targetYaw = this.yawRad;
+  }
+
+  resetYaw(): void {
+    this.targetYaw = this.defaultYaw;
+  }
+
   resize(width: number, height: number, pixelRatio: number): void {
     this.size = { width: Math.max(1, width), height: Math.max(1, height), ratio: pixelRatio };
     this.renderer.setPixelRatio(Math.min(pixelRatio, PIXEL_RATIO_CAP[this.quality]));
@@ -286,11 +309,20 @@ class ThreeRenderer implements RenderHandle {
     }
     const k = dt > 0 ? 1 - Math.exp(-dt / CAMERA_CONFIG.zoomTimeConstant) : 1;
     this.distance += (this.targetDistance - this.distance) * k;
+    const ky = dt > 0 ? 1 - Math.exp(-dt / CAMERA_CONFIG.yawTimeConstant) : 1;
+    this.yawRad = wrapAngle(lerpAngle(this.yawRad, this.targetYaw, ky));
+    if (Math.abs(wrapAngle(this.targetYaw - this.yawRad)) < 1e-4) this.yawRad = this.targetYaw;
     const off = cameraOffset(this.yawRad, this.pitchRad, this.distance);
     const y = this.elevation + 1.0;
     this.camera.position.set(this.follow.x + off[0], y + off[1], this.follow.z + off[2]);
     this.camera.lookAt(this.follow.x, y, this.follow.z);
-    this.sun.position.set(this.follow.x - 8, this.elevation + 18, this.follow.z + 4);
+    // The sun keeps its place relative to the camera (upper left) at any yaw.
+    const turn = this.yawRad - this.defaultYaw;
+    const [sx, sz] = [
+      -8 * Math.cos(turn) + 4 * Math.sin(turn),
+      8 * Math.sin(turn) + 4 * Math.cos(turn),
+    ];
+    this.sun.position.set(this.follow.x + sx, this.elevation + 18, this.follow.z + sz);
     this.sun.target.position.set(this.follow.x, this.elevation, this.follow.z);
     const cam = this.sun.shadow.camera;
     cam.left = -14;

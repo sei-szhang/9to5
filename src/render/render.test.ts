@@ -9,6 +9,8 @@ import {
   rayPlaneY,
   screenToPlanDirection,
   springStep,
+  wrapAngle,
+  yawAfterDrag,
 } from "./camera-math";
 import { animateCuts, cutTargets } from "./cutaway";
 import { fromMinimap, minimapTransform, toMinimap } from "./minimap";
@@ -20,6 +22,30 @@ const close = (a: Vec2, b: Vec2): void => {
 };
 
 describe("camera math (doc 07 §5)", () => {
+  it("wraps angles into (−π, π]", () => {
+    expect(wrapAngle(0)).toBeCloseTo(0, 9);
+    expect(wrapAngle(Math.PI)).toBeCloseTo(Math.PI, 9);
+    expect(wrapAngle(-Math.PI)).toBeCloseTo(Math.PI, 9);
+    expect(wrapAngle(3 * Math.PI + 0.5)).toBeCloseTo(-Math.PI + 0.5, 9);
+    expect(wrapAngle(-0.25)).toBeCloseTo(-0.25, 9);
+  });
+
+  it("turns the yaw by the drag distance and keeps WASD camera-relative (SCR-019)", () => {
+    const start = CAMERA_CONFIG.yawDeg * DEG;
+    const yaw = yawAfterDrag(start, 100);
+    expect(yaw).toBeCloseTo(start + 100 * CAMERA_CONFIG.rotateRadPerPx, 9);
+    expect(yawAfterDrag(yaw, -100)).toBeCloseTo(start, 9);
+    // A full turn of drag comes back to the start.
+    const full = (2 * Math.PI) / CAMERA_CONFIG.rotateRadPerPx;
+    expect(Math.abs(wrapAngle(yawAfterDrag(start, full) - start))).toBeLessThan(1e-9);
+    // W always points away from the camera, whatever the yaw.
+    for (const y of [0, 1, 2.5, -2]) {
+      const [cx, , cz] = cameraOffset(y, CAMERA_CONFIG.pitchDeg * DEG, 10);
+      const w = screenToPlanDirection(1, 0, y);
+      expect(w[0] * cx + w[1] * cz).toBeLessThan(0);
+    }
+  });
+
   it("places the camera behind and above the target", () => {
     const [x, y, z] = cameraOffset(CAMERA_CONFIG.yawDeg * DEG, CAMERA_CONFIG.pitchDeg * DEG, 22);
     expect(Math.hypot(x, y, z)).toBeCloseTo(22, 6);
@@ -81,6 +107,28 @@ describe("cutaway (doc 07 §6)", () => {
       wall([20, 1], [22, 1]), // far away
     ];
     expect([...cutTargets(walls, [0, 0], [0, 10])]).toEqual([1, 0, 1, 0]);
+  });
+
+  it("cuts the walls between camera and player at any yaw (SCR-019)", () => {
+    // A square room of 4 walls around the player: at each yaw, the wall the camera looks
+    // through is cut and the wall opposite stays up.
+    const box = [
+      wall([-3, -3], [3, -3]), // north
+      wall([3, -3], [3, 3]), // east
+      wall([3, 3], [-3, 3]), // south
+      wall([-3, 3], [-3, -3]), // west
+    ];
+    for (const [yawDeg, cut, up] of [
+      [0, 2, 0],
+      [90, 1, 3],
+      [180, 0, 2],
+      [-90, 3, 1],
+    ] as const) {
+      const [cx, , cz] = cameraOffset(yawDeg * DEG, CAMERA_CONFIG.pitchDeg * DEG, 22);
+      const t = cutTargets(box, [0, 0], [cx, cz]);
+      expect(t[cut], `yaw ${yawDeg}`).toBe(1);
+      expect(t[up], `yaw ${yawDeg}`).toBe(0);
+    }
   });
 
   it("animates cut values toward their targets", () => {

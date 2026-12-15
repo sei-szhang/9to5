@@ -1,4 +1,5 @@
-// Builds the bundled preset buildings (SCR-014) from the synthetic fixture truth files.
+// Builds the bundled preset buildings (SCR-014) from the synthetic fixture truth files, and the
+// generated 3-floor loop office from tools/preset-loop-office.mjs (same truth format).
 // The truth files hold exact wall, door, badge and area geometry in raster pixels, so the presets
 // do not depend on importer quality. Rooms are found by flood-filling the wall raster from each
 // room label. Output: presets/<id>.building.json (committed; `npm run presets` regenerates).
@@ -8,6 +9,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LOOP_IMAGE, loopOfficeTruth } from "./preset-loop-office.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DOOR_WIDTH_M = 0.9144;
@@ -73,6 +75,14 @@ export const PRESETS = [
     description: "Upper floor: hoteling desks, kitchen, two meeting rooms, print and mail.",
     floors: ["floor2"],
   },
+  {
+    id: "preset-loop-office",
+    name: "Loop office (3 floors)",
+    description:
+      "Generated: a looping corridor on three floors, two stairs and an elevator. Training room, manager office, cafe and vending.",
+    floors: ["loop-1", "loop-2", "loop-3"],
+    spawn: { floorId: "f1", position: [260, 540] }, // main lobby, inside the entrance
+  },
 ];
 
 const round = (v) => Math.round(v * 1000) / 1000;
@@ -81,6 +91,14 @@ const pad = (n) => String(n).padStart(4, "0");
 
 function readTruth(fixture) {
   return JSON.parse(readFileSync(resolve(ROOT, `fixtures/truth/${fixture}.truth.json`), "utf8"));
+}
+
+/** Truth and image size of a fixture floor, or of a generated `loop-N` floor. */
+function floorSource(key) {
+  const loop = /^loop-(\d)$/.exec(key);
+  if (loop) return { key, truth: loopOfficeTruth(Number(loop[1])), size: LOOP_IMAGE };
+  const truth = readTruth(key);
+  return { key, truth, size: pngSize(truth.image.file), fileName: `${key}.png` };
 }
 
 function pngSize(file) {
@@ -291,9 +309,8 @@ function rectPolygon([x1, y1, x2, y2]) {
 
 // ---------- One floor ----------
 
-function buildFloor(fixture, level, floorId) {
-  const truth = readTruth(fixture);
-  const size = pngSize(truth.image.file);
+function buildFloor(source, level, floorId) {
+  const { key: fixture, truth, size } = source;
   const zoom = truth.image.render.zoom;
   const mpp = DOOR_WIDTH_M / truth.scale.singleDoorOpeningPx;
   const offset = [truth.image.render.offsetX, truth.image.render.offsetY];
@@ -337,27 +354,28 @@ function buildFloor(fixture, level, floorId) {
   }
   raster.fill(0, 0, -2);
 
-  const info = ROOM_INFO[fixture];
+  const info = ROOM_INFO[fixture] ?? {};
   const rooms = [];
   truth.rooms.forEach((r, i) => {
     const seed = [Math.round(r.labelAt[0]), Math.round(r.labelAt[1] - 6 * zoom)];
     const value = i + 1;
     if (raster.fill(seed[0], seed[1], value) === 0)
       throw new Error(`${fixture}: room ${r.label} seed is not free`);
-    const extra = info[r.label] ?? { type: "unknown" };
+    const extra = r.type ? r : (info[r.label] ?? { type: "unknown" });
     rooms.push({
       value,
+      marker: r.marker,
       spec: {
         id: `${floorId}-room-${pad(i + 1)}`,
         origin: "manual",
         confidence: 1,
         polygon: traceRegion(raster, value).map(pt),
-        label: r.label,
+        ...(r.label ? { label: r.label } : {}),
         ...(extra.name ? { name: extra.name } : {}),
         type: extra.type,
         bookable: r.bookable,
         restricted: r.restricted,
-        labelSource: "user",
+        ...(r.label ? { labelSource: "user" } : {}),
       },
     });
   });
@@ -398,19 +416,23 @@ function buildFloor(fixture, level, floorId) {
     .sort((p, q) => p.center[1] - q.center[1] || p.center[0] - q.center[0])
     .map((d, i) => ({ id: `${floorId}-door-${pad(i + 1)}`, ...d }));
 
-  const pois = truth.badges
-    .filter((b) => GLYPH_TO_POI[b.glyph])
-    .map((b, i) => {
-      const roomId = roomAt(b.center);
-      return {
-        id: `${floorId}-poi-${pad(i + 1)}`,
-        origin: "manual",
-        confidence: 1,
-        kind: GLYPH_TO_POI[b.glyph],
-        position: pt(b.center),
-        ...(roomId ? { roomId } : {}),
-      };
-    });
+  // Generated badges name their POI kind directly; fixture badges map from the glyph.
+  const badges = truth.badges.filter((b) => b.poi ?? GLYPH_TO_POI[b.glyph]);
+  const pois = badges.map((b, i) => {
+    const roomId = roomAt(b.center);
+    return {
+      id: `${floorId}-poi-${pad(i + 1)}`,
+      origin: "manual",
+      confidence: 1,
+      kind: b.poi ?? GLYPH_TO_POI[b.glyph],
+      position: pt(b.center),
+      ...(roomId ? { roomId } : {}),
+    };
+  });
+  const badgePois = badges.map((b, i) => ({ badge: b, poi: pois[i] }));
+  const roomMarkers = rooms
+    .filter((r) => r.marker)
+    .map((r) => ({ marker: r.marker, roomId: r.spec.id }));
 
   const obstacles = truth.obstacles.map((o, i) => ({
     id: `${floorId}-obstacle-${pad(i + 1)}`,
@@ -451,7 +473,7 @@ function buildFloor(fixture, level, floorId) {
       imageHash: `preset:${fixture}`,
       widthPx: size.width,
       heightPx: size.height,
-      fileName: `${fixture}.png`,
+      ...(source.fileName ? { fileName: source.fileName } : {}),
     },
     // Floor 1 SVG units are the reference: plan = mpp · px − mpp · offset (alignmentToFloor1).
     transform: {
@@ -474,7 +496,7 @@ function buildFloor(fixture, level, floorId) {
     restrictedAreas,
     texts: [],
   };
-  return { floor, truth, zoom };
+  return { floor, truth, zoom, badgePois, roomMarkers };
 }
 
 function round6(v) {
@@ -537,39 +559,30 @@ function doorSpec(d, kind, walls, raster, size) {
 export function buildPreset(def) {
   const built = def.floors.map((fixture, i) => ({
     fixture,
-    ...buildFloor(fixture, i + 1, `f${i + 1}`),
+    ...buildFloor(floorSource(fixture), i + 1, `f${i + 1}`),
   }));
   const floors = built.map((b) => b.floor);
-  const connectors = [];
-  for (const [kind, kinds, id, name] of [
-    ["stairs", ["stairs-up", "stairs-down"], "stair-a", "Stair A"],
-    ["elevator", ["elevator"], "elevator-1", "Elevator"],
-  ]) {
-    const stops = floors.flatMap((f) =>
-      f.pois
-        .filter((p) => kinds.includes(p.kind))
-        .map((p) => ({ floorId: f.id, position: p.position, poiId: p.id })),
-    );
-    if (stops.length > 0) connectors.push({ id, kind, name, stops });
-  }
+  const tagged = built.flatMap((b) => b.badgePois.map((x) => ({ ...x, floorId: b.floor.id })));
+  const connectors = tagged.some((x) => x.badge.connector)
+    ? taggedConnectors(tagged)
+    : groupedConnectors(floors);
   const startDesks = floors.flatMap((f) =>
     f.pois
       .filter((p) => p.kind === "workstation")
       .map((p) => ({ floorId: f.id, poiId: p.id, position: p.position })),
   );
-  const markers = { startDesks, npcHomes: {}, vendors: [], extra: {} };
-  if (def.spawnNearDoor) {
-    const b = built[0];
-    const door = b.truth.doors.find((d) => d.id === def.spawnNearDoor);
-    const spec = b.floor.doors.find(
-      (d) => d.center[0] === pt(door.center)[0] && d.center[1] === pt(door.center)[1],
-    );
-    const n = [-Math.sin(spec.wallAngleRad), Math.cos(spec.wallAngleRad)];
-    // Step 1.5 m inside: the side of the door that is not outside.
-    const stepPx = 1.5 / b.floor.transform.metersPerPixel;
-    const inside = [spec.center[0] + n[0] * stepPx, spec.center[1] + n[1] * stepPx];
-    markers.spawn = { floorId: b.floor.id, position: pt(inside) };
-  }
+  const vendors = tagged
+    .filter((x) => x.badge.vendor)
+    .map((x) => ({ floorId: x.floorId, position: x.poi.position, kind: x.badge.vendor }));
+  const markers = { startDesks, npcHomes: {}, vendors, extra: {} };
+  for (const b of built)
+    for (const { marker, roomId } of b.roomMarkers) {
+      const ref = { floorId: b.floor.id, roomId };
+      if (marker === "trainingRoom") markers.trainingRoom = ref;
+      else markers.extra[marker] = ref;
+    }
+  if (def.spawnNearDoor) markers.spawn = spawnNearDoor(built[0], def.spawnNearDoor);
+  if (def.spawn) markers.spawn = def.spawn;
   const itRoom = floors.flatMap((f) =>
     f.rooms.filter((r) => r.type === "it").map((r) => ({ floorId: f.id, roomId: r.id })),
   )[0];
@@ -588,6 +601,54 @@ export function buildPreset(def) {
     connectors,
     markers,
   };
+}
+
+const CONNECTOR_NAMES = { "stair-a": "Stair A", "stair-b": "Stair B", "elevator-1": "Elevator" };
+
+/** Generated floors tag each stairs or elevator badge with its connector id. */
+function taggedConnectors(tagged) {
+  const byId = new Map();
+  for (const { badge, poi, floorId } of tagged) {
+    if (!badge.connector) continue;
+    if (!byId.has(badge.connector))
+      byId.set(badge.connector, {
+        id: badge.connector,
+        kind: poi.kind === "elevator" ? "elevator" : "stairs",
+        name: CONNECTOR_NAMES[badge.connector] ?? badge.connector,
+        stops: [],
+      });
+    byId.get(badge.connector).stops.push({ floorId, position: poi.position, poiId: poi.id });
+  }
+  return [...byId.values()];
+}
+
+/** Fixture floors have one stairwell and one elevator: every such badge is a stop. */
+function groupedConnectors(floors) {
+  const connectors = [];
+  for (const [kind, kinds, id, name] of [
+    ["stairs", ["stairs-up", "stairs-down"], "stair-a", "Stair A"],
+    ["elevator", ["elevator"], "elevator-1", "Elevator"],
+  ]) {
+    const stops = floors.flatMap((f) =>
+      f.pois
+        .filter((p) => kinds.includes(p.kind))
+        .map((p) => ({ floorId: f.id, position: p.position, poiId: p.id })),
+    );
+    if (stops.length > 0) connectors.push({ id, kind, name, stops });
+  }
+  return connectors;
+}
+
+/** Spawn 1.5 m inside the given fixture door, on the side that is not outside. */
+function spawnNearDoor(b, doorId) {
+  const door = b.truth.doors.find((d) => d.id === doorId);
+  const spec = b.floor.doors.find(
+    (d) => d.center[0] === pt(door.center)[0] && d.center[1] === pt(door.center)[1],
+  );
+  const n = [-Math.sin(spec.wallAngleRad), Math.cos(spec.wallAngleRad)];
+  const stepPx = 1.5 / b.floor.transform.metersPerPixel;
+  const inside = [spec.center[0] + n[0] * stepPx, spec.center[1] + n[1] * stepPx];
+  return { floorId: b.floor.id, position: pt(inside) };
 }
 
 /** The catalog file and every preset, as file name → text. */

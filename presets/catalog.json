@@ -19,5 +19,12 @@
     "description": "Upper floor: hoteling desks, kitchen, two meeting rooms, print and mail.",
     "file": "preset-floor-2.building.json",
     "floors": 1
+  },
+  {
+    "id": "preset-loop-office",
+    "name": "Loop office (3 floors)",
+    "description": "Generated: a looping corridor on three floors, two stairs and an elevator. Training room, manager office, cafe and vending.",
+    "file": "preset-loop-office.building.json",
+    "floors": 3
   }
 ]

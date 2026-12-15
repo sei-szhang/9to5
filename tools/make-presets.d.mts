@@ -1,10 +1,11 @@
-/** Preset definition (fixture floors and an optional spawn door). */
+/** Preset definition (fixture or generated `loop-N` floors and an optional spawn). */
 export interface PresetDef {
   readonly id: string;
   readonly name: string;
   readonly description: string;
   readonly floors: readonly string[];
   readonly spawnNearDoor?: string;
+  readonly spawn?: { readonly floorId: string; readonly position: readonly [number, number] };
 }
 /** The bundled presets. */
 export const PRESETS: readonly PresetDef[];

@@ -1,5 +1,7 @@
 import { pixelToPlan, type BuildingSpec, type Rng, type Vec2 } from "../core";
+import { WORLD_CONFIG, type WorldConfig } from "./config";
 import type { FloorModel } from "./floor-model";
+import { toGameSpec } from "./scale";
 import { Navigator } from "./navigator";
 
 /** Where the player starts, and why (doc 08 §8). */
@@ -14,12 +16,15 @@ export interface SpawnPoint {
 /**
  * Spawn rule of doc 08 §8: the spawn marker, else a seeded random start desk (standing next to
  * it), else inside the first exit door, else the standable point nearest the first floor's center.
+ * Positions are in game meters (doc 07 §1a); `config` must match the models'.
  */
 export function chooseSpawn(
-  spec: BuildingSpec,
+  building: BuildingSpec,
   modelFor: (floorId: string) => FloorModel,
   rng: Rng,
+  config: WorldConfig = WORLD_CONFIG,
 ): SpawnPoint {
+  const spec = toGameSpec(building, config);
   const floorOf = (id: string) => spec.floors.find((f) => f.id === id);
   const marker = spec.markers.spawn;
   const markerFloor = marker ? floorOf(marker.floorId) : undefined;

@@ -1,3 +1,5 @@
+import { WORLD_SCALE_CONFIG } from "../core";
+
 /** World derivation tunables (doc 07 §1–2). All lengths in meters. */
 export interface WorldConfig {
   /** Nav grid cell size. */
@@ -24,6 +26,16 @@ export interface WorldConfig {
   readonly doorOpenRad: number;
   /** Steps drawn for stair treads. */
   readonly stairSteps: number;
+  /** Person width for the world scale targets (doc 07 §1a). */
+  readonly personWidthM: number;
+  /** Corridors are at least this many person widths in game space. */
+  readonly corridorPersonWidths: number;
+  /** Doors are at least this many person widths in game space. */
+  readonly doorPersonWidths: number;
+  /** Largest world scale. */
+  readonly maxWorldScale: number;
+  /** Sample spacing when measuring corridor widths (plan meters). */
+  readonly corridorSampleM: number;
 }
 
 /** Defaults from doc 07. */
@@ -40,4 +52,6 @@ export const WORLD_CONFIG: WorldConfig = {
   doorLeafThicknessM: 0.04,
   doorOpenRad: (80 * Math.PI) / 180,
   stairSteps: 8,
+  ...WORLD_SCALE_CONFIG,
+  corridorSampleM: 0.05,
 };

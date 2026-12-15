@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BUILDING_DEFAULTS } from "../config/app-config";
+import { BUILDING_DEFAULTS, WORLD_SCALE_CONFIG } from "../config/app-config";
 import {
   finite,
   idSchema,
@@ -11,7 +11,7 @@ import {
 } from "./primitives";
 
 /** Current `BuildingSpec` schema version (doc 03 §3). */
-export const BUILDING_SCHEMA_VERSION = 1;
+export const BUILDING_SCHEMA_VERSION = 2;
 
 /** Room types (doc 03 §3). */
 export const ROOM_TYPES = [
@@ -234,6 +234,8 @@ export const buildingSchema = z.strictObject({
   profileId: idSchema,
   doorWidthM: positive.default(BUILDING_DEFAULTS.doorWidthM),
   defaults: z.strictObject({ wallHeightM: positive, floorToFloorM: positive }),
+  /** Override of the derived world scale (doc 07 §1a); absent = auto. */
+  worldScale: finite.min(1).max(WORLD_SCALE_CONFIG.maxWorldScale).optional(),
   floors: z.array(floorSchema).min(1),
   connectors: z.array(connectorSchema),
   markers: markersSchema,

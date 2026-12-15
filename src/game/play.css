@@ -161,3 +161,30 @@
   font: var(--text-xs) / 1.5 var(--font-mono);
   pointer-events: none;
 }
+.play__menu {
+  position: absolute;
+  display: grid;
+  gap: var(--space-2);
+  width: 240px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+}
+.play__menu-title {
+  margin: 0;
+  font-size: var(--text-md);
+}
+.play__menu-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+.play__menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

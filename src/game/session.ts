@@ -1,3 +1,4 @@
+import { objectAt, type ObjectAction, type ObjectInfo } from "./object-info";
 import { CellFlag, EventBus, Rng, type BuildingSpec, type CoreEvents, type Vec2 } from "../core";
 import {
   createRenderer,
@@ -48,6 +49,15 @@ export interface SessionOptions {
   readonly seed: number;
   readonly onHud: (hud: HudState) => void;
   readonly onNotice: (text: string) => void;
+  /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
+  readonly onObjectMenu?: (menu: ObjectMenu | undefined) => void;
+}
+
+/** An open object info menu and the screen point (client pixels) it was opened at. */
+export interface ObjectMenu {
+  readonly info: ObjectInfo;
+  readonly x: number;
+  readonly y: number;
 }
 
 const HUD_INTERVAL_MS = 100;
@@ -281,10 +291,38 @@ export class GameSession {
     if (dir[0] !== 0 || dir[1] !== 0) this.marker = undefined;
   }
 
-  private clickAt(clientX: number, clientY: number): void {
+  /** Runs a menu entry: "use" walks to the connector and uses it, "go" walks there. */
+  runObjectAction(info: ObjectInfo, action: ObjectAction["id"]): void {
+    this.options.onObjectMenu?.(undefined);
+    if (action === "use" && info.connectorId !== undefined) {
+      this.queue.push({
+        t: "MoveTo",
+        tick: this.sim.tick,
+        target: info.position,
+        interact: info.connectorId,
+      });
+      this.marker = undefined;
+    } else {
+      this.moveTo(info.position, false);
+    }
+  }
+
+  /**
+   * A click on an object opens its info menu (SCR-020); a click on the floor walks there.
+   * Returns true when a menu opened.
+   */
+  private clickAt(clientX: number, clientY: number): boolean {
     const rect = this.options.canvas.getBoundingClientRect();
     const hit = this.renderer.pick(clientX - rect.left, clientY - rect.top).floorPoint;
-    if (hit) this.moveTo(hit, true);
+    if (!hit) return false;
+    const info = this.options.onObjectMenu ? objectAt(this.spec, this.sim.model, hit) : undefined;
+    if (info) {
+      this.options.onObjectMenu?.({ info, x: clientX, y: clientY });
+      return true;
+    }
+    this.options.onObjectMenu?.(undefined);
+    this.moveTo(hit, false);
+    return false;
   }
 
   /** Click-to-move; a click near a connector walks there and uses it (doc 08 §3). */
@@ -388,10 +426,9 @@ export class GameSession {
     this.bindRotate();
     on(canvas, "pointerdown", (e) => {
       if (e.button !== 0) return;
-      this.holding = true;
-      this.lastHoldMs = performance.now();
       this.cursorScreen = [e.clientX, e.clientY];
-      this.clickAt(e.clientX, e.clientY);
+      this.holding = !this.clickAt(e.clientX, e.clientY);
+      this.lastHoldMs = performance.now();
     });
     on(window, "pointerup", () => {
       this.holding = false;

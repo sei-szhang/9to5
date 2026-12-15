@@ -5,7 +5,8 @@ import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
 import { Button, Segmented, Switch } from "../ui";
 import "./play.css";
-import { GameSession, type DebugInfo, type HudState } from "./session";
+import type { ObjectAction } from "./object-info";
+import { GameSession, type DebugInfo, type HudState, type ObjectMenu } from "./session";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -44,27 +45,15 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const [paused, setPaused] = useState(false);
   const [graphics, setGraphics] = useState(props.graphics);
   const [showMap, setShowMap] = useState(props.graphics.minimap);
+  const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
 
-  useGameSession(props, canvas, minimap, session, setHud);
+  useGameSession(props, canvas, minimap, session, setHud, setMenu);
 
   useEffect(() => {
     session.current?.setPaused(paused);
   }, [paused]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.code === "Escape") {
-        if (session.current?.sim.choice) session.current.chooseFloor(undefined);
-        else setPaused((p) => !p);
-      } else if (e.code === "KeyM" && !e.repeat) {
-        setShowMap((m) => !m);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-    };
-  }, []);
+  usePlayKeys(session, menu !== undefined, setMenu, setPaused, setShowMap);
 
   const changeGraphics = (next: PlayGraphics): void => {
     setGraphics(next);
@@ -88,6 +77,17 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         />
       </div>
       {hud ? <Hud hud={hud} /> : null}
+      {menu && !paused ? (
+        <ObjectMenuPopup
+          menu={menu}
+          onAction={(action) => {
+            session.current?.runObjectAction(menu.info, action);
+          }}
+          onClose={() => {
+            setMenu(undefined);
+          }}
+        />
+      ) : null}
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       {hud?.choice && !paused ? (
         <FloorPicker
@@ -122,6 +122,33 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   );
 }
 
+/** Esc closes the object menu, then the floor picker, else toggles pause; M the minimap. */
+function usePlayKeys(
+  session: { current: GameSession | undefined },
+  menuIsOpen: boolean,
+  setMenu: (menu: ObjectMenu | undefined) => void,
+  setPaused: (update: (p: boolean) => boolean) => void,
+  setShowMap: (update: (m: boolean) => boolean) => void,
+): void {
+  const menuOpen = useRef(menuIsOpen);
+  menuOpen.current = menuIsOpen;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.code === "Escape") {
+        if (menuOpen.current) setMenu(undefined);
+        else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
+        else setPaused((p) => !p);
+      } else if (e.code === "KeyM" && !e.repeat) {
+        setShowMap((m) => !m);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+}
+
 /** Creates the session once the canvases exist and keeps the canvas size in sync. */
 function useGameSession(
   props: PlayScreenProps,
@@ -129,6 +156,7 @@ function useGameSession(
   minimap: { current: HTMLCanvasElement | null },
   session: { current: GameSession | undefined },
   setHud: (hud: HudState) => void,
+  setMenu: (menu: ObjectMenu | undefined) => void,
 ): void {
   useEffect(() => {
     if (!canvas.current || !minimap.current) return undefined;
@@ -140,6 +168,7 @@ function useGameSession(
       seed: props.seed,
       onHud: setHud,
       onNotice: props.onNotice,
+      onObjectMenu: setMenu,
     });
     session.current = s;
     const view = canvas.current;
@@ -173,6 +202,50 @@ function Hud({ hud }: { readonly hud: HudState }): JSX.Element {
       <div class="play__keys">
         WASD or click to walk · Shift hurry · Right-drag turn · Home reset · E use · M map · F3
         stats
+      </div>
+    </div>
+  );
+}
+
+/** Info menu of a clicked object (SCR-020): what it is, where, its state, then actions. */
+function ObjectMenuPopup(props: {
+  readonly menu: ObjectMenu;
+  readonly onAction: (action: ObjectAction["id"]) => void;
+  readonly onClose: () => void;
+}): JSX.Element {
+  const { info, x, y } = props.menu;
+  // Keep the 240 px wide menu inside the window.
+  const left = Math.max(8, Math.min(x + 12, window.innerWidth - 248));
+  const top = Math.max(8, Math.min(y + 12, window.innerHeight - 220));
+  return (
+    <div
+      class="play__menu"
+      role="dialog"
+      aria-label={info.title}
+      style={{ left: `${String(left)}px`, top: `${String(top)}px` }}
+    >
+      <h2 class="play__menu-title">{info.title}</h2>
+      <ul class="play__menu-lines">
+        {info.lines.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <div class="play__menu-actions">
+        {info.actions.map((a, i) => (
+          <Button
+            key={a.id}
+            variant={i === 0 ? "primary" : "secondary"}
+            autoFocus={i === 0}
+            onClick={() => {
+              props.onAction(a.id);
+            }}
+          >
+            {a.label}
+          </Button>
+        ))}
+        <Button variant="ghost" onClick={props.onClose}>
+          Close <kbd>Esc</kbd>
+        </Button>
       </div>
     </div>
   );

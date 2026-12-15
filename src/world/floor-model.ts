@@ -12,7 +12,7 @@ import {
 import { WORLD_CONFIG, type WorldConfig } from "./config";
 import { CollisionGeometry } from "./collision-geometry";
 import { describeGeometry, planDoor, wallPieces, type GeometryDescription } from "./geometry";
-import { doorIntoRestricted } from "./doors";
+import { doorInfos, doorIntoRestricted, type DoorInfo } from "./doors";
 import { NavGrid } from "./nav-grid";
 import { directionToPlan, floorBounds, lengthToPlan, polygonToPlan, toPlan } from "./plan";
 import { floodFromBorder, forCellsInPolygon, forCellsNearSegment } from "./raster";
@@ -69,6 +69,8 @@ export interface FloorModel {
   readonly rooms: readonly RoomInfo[];
   readonly pois: readonly PoiInfo[];
   readonly connectors: readonly ConnectorZone[];
+  /** Doors and openings, for info menus (issue #11). */
+  readonly doors: readonly DoorInfo[];
   readonly geometry: GeometryDescription;
   readonly config: WorldConfig;
 }
@@ -114,6 +116,14 @@ export function buildFloorModel(
       roomId: p.roomId,
     })),
     connectors,
+    doors: doorInfos(
+      floor,
+      rooms.map((r) => ({ id: r.spec.id, polygon: r.polygon })),
+      [
+        ...rooms.filter((r) => r.spec.restricted).map((r) => r.polygon),
+        ...floor.restrictedAreas.map((a) => polygonToPlan(floor, a.polygon)),
+      ],
+    ),
     geometry: describeGeometry(spec, floor, config),
     config,
   };

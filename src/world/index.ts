@@ -1,6 +1,7 @@
 /** Public API of `world`: derived models of a `BuildingSpec` (doc 07 §1, doc 02 §3). */
 export { WORLD_CONFIG, type WorldConfig } from "./config";
 export { NavGrid } from "./nav-grid";
+export type { DoorInfo } from "./doors";
 export {
   buildFloorModel,
   isTraversable,

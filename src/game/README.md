@@ -4,7 +4,8 @@ Play mode (doc 08 §8): composes `sim`, `render`, input, minimap and HUD. Area: 
 rendering** (Play screen and HUD); input and interaction rules touch **Simulation**.
 
 - **Public API** (`index.ts`): `PlayScreen` (Preact), `GameSession` (owns the sim, the fixed
-  step loop, the renderer and input), `HudState`, input helpers (`applyKey`, `directionFor`).
+  step loop, the renderer and input), `HudState`, input helpers (`applyKey`, `directionFor`), object info menus (`objectAt`, `ObjectInfo`,
+  SCR-020: a click on an object opens a menu of facts and actions; add new actions there).
 - **Imports**: `core`, `world`, `sim`, `render`, `ui`, `content`. Not `editor` or `importer`.
 - **Entry**: `app/play/PlayRoute.tsx` mounts `PlayScreen` at `#/play/<buildingId>` (D-041).
 - **Tests**: `npx vitest run --project unit src/game`; the screen itself is checked in headless

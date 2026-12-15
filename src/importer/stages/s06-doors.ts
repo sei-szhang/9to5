@@ -178,21 +178,24 @@ function classifyGap(
   used: Set<LeafCandidate>,
 ): DoorFound {
   const width = dist(e1.p, e2.p);
-  const dir = unit(sub(e2.p, e1.p));
+  // Swing side is relative to the wall direction normalized to [0, π) (doc 03 DoorSpec), not to the
+  // pairing order of the gap ends.
+  const angle = segAngle({ a: e1.p, b: e2.p });
+  const dir: Vec2 = [Math.cos(angle), Math.sin(angle)];
   const base = {
     center: [(e1.p[0] + e2.p[0]) / 2, (e1.p[1] + e2.p[1]) / 2] as Vec2,
     gap: [e1.p, e2.p] as const,
     widthPx: width,
-    wallAngleRad: segAngle({ a: e1.p, b: e2.p }),
+    wallAngleRad: angle,
     hosts: [e1.wall, e2.wall],
   };
   const collinearity =
     1 - angleDiff(segAngle(e1.wall), segAngle(e2.wall)) / (GAP_MAX_ANGLE_DEG * DEG);
-  const l1 = attachedLeaves(e1.p, leaves, used);
-  const l2 = attachedLeaves(e2.p, leaves, used);
+  const l1 = attachedLeaves(e1.p, leaves, used).map((l) => anchored(l, e1.p));
+  const l2 = attachedLeaves(e2.p, leaves, used).map((l) => anchored(l, e2.p));
   const double = pickDouble(l1, l2, width, dir);
   if (double) {
-    for (const l of double) used.add(l);
+    for (const l of double) used.add(l.source);
     const side = swingSide(dir, double[0]);
     return {
       ...base,
@@ -207,7 +210,7 @@ function classifyGap(
     return r >= 0.7 && r <= 1.3;
   });
   if (single) {
-    used.add(single);
+    used.add(single.source);
     const ratio = segLength(single) / width;
     return {
       ...base,
@@ -224,13 +227,26 @@ function classifyGap(
   return { ...base, kind: "opening", swingSide: 0, confidence: OPENING_CONFIDENCE };
 }
 
+/** A leaf measured from the gap end it is attached to (its hinge), keeping the original. */
+interface AnchoredLeaf extends LeafCandidate {
+  readonly source: LeafCandidate;
+}
+
+/**
+ * Re-anchors a leaf at the gap end: anti-aliasing (WebP) can shorten the stroke near the hinge,
+ * so the leaf length is measured from the gap end to the tip.
+ */
+function anchored(l: LeafCandidate, gapEnd: Vec2): AnchoredLeaf {
+  return { ...l, a: gapEnd, source: l };
+}
+
 function pickDouble(
-  l1: readonly LeafCandidate[],
-  l2: readonly LeafCandidate[],
+  l1: readonly AnchoredLeaf[],
+  l2: readonly AnchoredLeaf[],
   width: number,
   dir: Vec2,
-): [LeafCandidate, LeafCandidate] | undefined {
-  const half = (l: LeafCandidate): boolean => {
+): [AnchoredLeaf, AnchoredLeaf] | undefined {
+  const half = (l: AnchoredLeaf): boolean => {
     const r = segLength(l) / width;
     return r >= 0.35 && r <= 0.65;
   };
@@ -271,10 +287,12 @@ function cutRestricted(
     (w) => w.restricted && segDistance(leaf.a, w) <= config.leafAttachTolPx + w.thickness / 2,
   );
   if (!edge) return undefined;
+  // The crimson stroke hides the leaf near its hinge: extend the leaf to the outline's centerline.
+  const hinge = lineIntersection(leaf, edge) ?? leaf.a;
   const len = segLength(edge);
-  const t0 = project(leaf.a, edge);
+  const t0 = project(hinge, edge);
   const tipT = project(leaf.b, edge);
-  const width = segLength(leaf);
+  const width = dist(hinge, leaf.b);
   const t1 = tipT >= t0 ? t0 + width / len : t0 - width / len;
   const lo = Math.max(0, Math.min(t0, t1));
   const hi = Math.min(1, Math.max(t0, t1));
@@ -287,7 +305,8 @@ function cutRestricted(
   if ((1 - hi) * len >= config.minWallLenPx) pieces.push({ ...edge, a: at(hi) });
   const g0 = at(lo);
   const g1 = at(hi);
-  const dir = unit(sub(g1, g0));
+  const angle = segAngle(edge);
+  const dir: Vec2 = [Math.cos(angle), Math.sin(angle)];
   return {
     walls: [...walls.filter((w) => w !== edge), ...pieces],
     door: {
@@ -295,12 +314,23 @@ function cutRestricted(
       center: [(g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2],
       gap: [g0, g1],
       widthPx: dist(g0, g1),
-      wallAngleRad: segAngle(edge),
+      wallAngleRad: angle,
       swingSide: swingSide(dir, leaf),
-      hinge: leaf.a,
+      hinge,
       leafLengthPx: width,
       hosts: pieces,
       confidence: confidence([1, angleScore(leaf, dir), 0.8], [leaf]),
     },
   };
+}
+
+/** Intersection of the infinite lines through two segments, or undefined when parallel. */
+function lineIntersection(s: { a: Vec2; b: Vec2 }, t: { a: Vec2; b: Vec2 }): Vec2 | undefined {
+  const r = sub(s.b, s.a);
+  const q = sub(t.b, t.a);
+  const den = r[0] * q[1] - r[1] * q[0];
+  if (Math.abs(den) < 1e-9) return undefined;
+  const w = sub(t.a, s.a);
+  const k = (w[0] * q[1] - w[1] * q[0]) / den;
+  return [s.a[0] + r[0] * k, s.a[1] + r[1] * k];
 }

@@ -40,3 +40,36 @@ export {
   bicubicScale,
   type TextOutput,
 } from "./stages/s04-text";
+export { extractInk, inkMask, removeDashes, type InkOutput } from "./stages/s05-ink";
+export { detectDoors, type DoorFound, type DoorOutput } from "./stages/s06-doors";
+export { estimateScale } from "./stages/s07-scale";
+export { occupancy, floodOutside, type OccupancyOutput } from "./stages/s08-occupancy";
+export {
+  detectRooms,
+  suggestRoomType,
+  type RoomsInput,
+  type RoomsOutput,
+  type TypeFeatures,
+} from "./stages/s09-rooms";
+export {
+  recognizeCrops,
+  normalizeTexts,
+  normalizeText,
+  patternOf,
+  type RecognizedText,
+  type TextPattern,
+} from "./stages/s10-ocr";
+export {
+  assemble,
+  stableIds,
+  type ConnectorCandidate,
+  type DiagnosticsReport,
+  type FloorDraft,
+} from "./stages/s11-assemble";
+export {
+  analyze,
+  analysisWarnings,
+  type Analysis,
+  type AnalyzeInput,
+  type RunOptions,
+} from "./runner";

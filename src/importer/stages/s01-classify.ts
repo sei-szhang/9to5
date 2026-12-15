@@ -56,7 +56,25 @@ function minDelta(lab: Lab, samples: readonly Lab[]): number {
 /** Classifies one Lab color by the priority order of doc 05 S1. */
 export function classifyLab(lab: Lab, s: ClassSamples, config: ImporterConfig): ColorClassId {
   if (lab[0] >= config.whiteMinL && chroma(lab) <= config.whiteMaxChroma) return ColorClass.WHITE;
-  if (lab[0] <= config.inkMaxL) return ColorClass.INK;
+  if (lab[0] <= config.inkMaxL) return darkClass(lab, s);
+  return coloredClass(lab, s);
+}
+
+/** Chroma from which a dark pixel may be a crimson border pixel rather than ink. */
+const DARK_CRIMSON_MIN_CHROMA = 40;
+
+/**
+ * Dark pixels are ink, except saturated crimson: a restricted border darkened by compression
+ * (WebP) falls below `inkMaxL` but must stay crimson.
+ */
+function darkClass(lab: Lab, s: ClassSamples): ColorClassId {
+  if (chroma(lab) < DARK_CRIMSON_MIN_CHROMA) return ColorClass.INK;
+  const dCrimson = minDelta(lab, s.crimson);
+  const crimson = dCrimson <= s.maxDeltaE.crimson && dCrimson < minDelta(lab, s.raspberry);
+  return crimson ? ColorClass.CRIMSON : ColorClass.INK;
+}
+
+function coloredClass(lab: Lab, s: ClassSamples): ColorClassId {
   const dCrimson = minDelta(lab, s.crimson);
   const dRaspberry = minDelta(lab, s.raspberry);
   const crimsonOk = dCrimson <= s.maxDeltaE.crimson;

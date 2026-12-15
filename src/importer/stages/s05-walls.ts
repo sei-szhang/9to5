@@ -81,7 +81,7 @@ function asLeaf(
       (t) =>
         t !== s &&
         segLength(t) >= len * 0.5 &&
-        (dist(hinge, t.a) <= config.leafAttachTolPx || dist(hinge, t.b) <= config.leafAttachTolPx),
+        Math.min(dist(hinge, t.a), dist(hinge, t.b)) <= config.leafAttachTolPx + t.thickness / 2,
     );
     if (wall) {
       const angle = angleDiff(segAngle(s), segAngle(wall));
@@ -216,4 +216,55 @@ export function toWallSegments(walls: readonly WallSeg[], config: ImporterConfig
 /** Plain ink walls with default confidence. */
 export function inkWalls(segs: readonly Seg[]): WallSeg[] {
   return segs.map((s) => ({ ...s, confidence: WALL_CONFIDENCE, restricted: false }));
+}
+
+/** Extra reach beyond half a restricted stroke when extending a wall end to the outline. */
+const RESTRICTED_EXTEND_MARGIN_PX = 6;
+const RESTRICTED_COLLINEAR_OFFSET_PX = 3;
+
+/**
+ * Extends wall ends that stop short of a restricted outline (its band of ink was cleared) to the
+ * outline: to the crossing with an edge line, or along a collinear edge to its nearest vertex.
+ */
+export function extendToRestricted(walls: readonly WallSeg[], hidden: readonly WallSeg[]): WallSeg[] {
+  if (hidden.length === 0) return [...walls];
+  return walls.map((w) => {
+    const a = extendEnd(w.a, w.b, hidden);
+    const b = extendEnd(w.b, w.a, hidden);
+    return a === w.a && b === w.b ? w : { ...w, a, b };
+  });
+}
+
+function extendEnd(end: Vec2, other: Vec2, hidden: readonly WallSeg[]): Vec2 {
+  const len = dist(end, other);
+  if (len === 0) return end;
+  const dir: Vec2 = [(end[0] - other[0]) / len, (end[1] - other[1]) / len];
+  let best = end;
+  let bestT = Infinity;
+  for (const e of hidden) {
+    const reach = e.thickness / 2 + RESTRICTED_EXTEND_MARGIN_PX;
+    for (const target of extensionTargets(end, dir, e)) {
+      const t = (target[0] - end[0]) * dir[0] + (target[1] - end[1]) * dir[1];
+      if (t > 0 && t <= reach && t < bestT) {
+        bestT = t;
+        best = [end[0] + dir[0] * t, end[1] + dir[1] * t];
+      }
+    }
+  }
+  return best;
+}
+
+/** Candidate points: the crossing with the edge line (on the edge), or collinear edge vertices. */
+function extensionTargets(end: Vec2, dir: Vec2, e: Seg): Vec2[] {
+  const q: Vec2 = [e.b[0] - e.a[0], e.b[1] - e.a[1]];
+  const den = dir[0] * q[1] - dir[1] * q[0];
+  if (Math.abs(den) > 1e-6 * Math.hypot(q[0], q[1])) {
+    const w: Vec2 = [e.a[0] - end[0], e.a[1] - end[1]];
+    const k = (w[0] * q[1] - w[1] * q[0]) / den;
+    const p: Vec2 = [end[0] + dir[0] * k, end[1] + dir[1] * k];
+    return segDistance(p, e) <= e.thickness / 2 + 1 ? [p] : [];
+  }
+  return [e.a, e.b].filter(
+    (v) => Math.abs((v[0] - end[0]) * dir[1] - (v[1] - end[1]) * dir[0]) <= RESTRICTED_COLLINEAR_OFFSET_PX,
+  );
 }

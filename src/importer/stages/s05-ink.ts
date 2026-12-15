@@ -2,7 +2,7 @@ import type { ImporterConfig, Vec2 } from "../../core";
 import { labelComponents, type Component } from "../lib/components";
 import { simplifyPolyline } from "../lib/contour";
 import { distanceTransform } from "../lib/distance";
-import { createMask, fillPolygon } from "../lib/mask";
+import { createMask, drawLine, fillPolygon } from "../lib/mask";
 import { mergeCollinear, segLength, type Seg } from "../lib/segments";
 import { skeletonEdges, thin, type SkeletonEdge } from "../lib/skeleton";
 import {
@@ -21,6 +21,7 @@ import { classifyStructures } from "./s05-structures";
 import {
   bridgeBadges,
   cleanWalls,
+  extendToRestricted,
   inkWalls,
   restrictedWalls,
   splitLeaves,
@@ -52,7 +53,7 @@ export function inkMask(
   const m = createMask(classes.width, classes.height);
   for (let i = 0; i < m.data.length; i += 1) {
     if (classes.data[i] !== ColorClass.INK || textMask.data[i] || badgeMask.data[i]) continue;
-    if (edge.data[i] && (classes.chroma[i] ?? 0) >= OVERLAY_EDGE_MIN_CHROMA) continue;
+    if (isOverlayEdge(edge.data[i] ?? 0, classes.chroma[i] ?? 0, classes.lightness[i] ?? 0)) continue;
     m.data[i] = 1;
   }
   for (const c of labelComponents(m).components) {
@@ -61,7 +62,21 @@ export function inkMask(
   return m;
 }
 
-/** Pixels inside an overlay within a few pixels of its outline. */
+/** Band values: 1 = just inside an overlay outline, 2 = just outside it. */
+const BAND_INSIDE = 1;
+const BAND_OUTSIDE = 2;
+/** Outside the outline, compression (WebP) desaturates the edge stroke: a lower chroma suffices. */
+const OVERLAY_EDGE_OUTSIDE_MIN_CHROMA = 30;
+/** Black wall pixels stay darker than this, also when blended with the edge stroke. */
+const WALL_MAX_L = 20;
+
+function isOverlayEdge(band: number, c: number, l: number): boolean {
+  if (band === 0) return false;
+  if (c >= OVERLAY_EDGE_MIN_CHROMA) return true;
+  return band === BAND_OUTSIDE && c >= OVERLAY_EDGE_OUTSIDE_MIN_CHROMA && l > WALL_MAX_L;
+}
+
+/** Pixels within a few pixels of an overlay's outline, inside (1) or outside (2). */
 function overlayEdgeBand(width: number, height: number, overlays: readonly OverlayRegion[]): Mask {
   const inside = createMask(width, height);
   for (const o of overlays) fillPolygon(inside, o.polygon);
@@ -70,10 +85,31 @@ function overlayEdgeBand(width: number, height: number, overlays: readonly Overl
   const dOut = distanceTransform(outside);
   const band = createMask(width, height);
   for (let i = 0; i < band.data.length; i += 1) {
-    const d = Math.max(dIn[i] ?? 0, dOut[i] ?? 0);
-    if (d <= OVERLAY_EDGE_BAND_PX) band.data[i] = 1;
+    const dI = dIn[i] ?? 0;
+    const dO = dOut[i] ?? 0;
+    if (dI > 0 && dI <= OVERLAY_EDGE_BAND_PX) band.data[i] = BAND_INSIDE;
+    else if (dO > 0 && dO <= OVERLAY_EDGE_BAND_PX) band.data[i] = BAND_OUTSIDE;
   }
   return band;
+}
+
+/** Margin around a restricted stroke whose ink is the stroke's dark anti-aliased fringe. */
+const RESTRICTED_BAND_MARGIN_PX = 2;
+
+/**
+ * Clears ink along restricted outlines. The walls there are represented by `restrictedWalls`; any
+ * ink left in the stroke band is the stroke's fringe (WebP) or the hinge end of a leaf, which S5/S6
+ * re-attach to the outline.
+ */
+function clearRestrictedBands(ink: Mask, restricted: readonly RestrictedRegion[]): void {
+  const band = createMask(ink.width, ink.height);
+  for (const r of restricted) {
+    r.polygon.forEach((a, i) => {
+      const b = r.polygon[(i + 1) % r.polygon.length] ?? a;
+      drawLine(band, a, b, r.strokePx + 2 * RESTRICTED_BAND_MARGIN_PX);
+    });
+  }
+  for (let i = 0; i < ink.data.length; i += 1) if (band.data[i]) ink.data[i] = 0;
 }
 
 /** Dashed dividers (S5 step 2): chains of short collinear dashes, removed from the ink mask. */
@@ -278,6 +314,7 @@ export function extractInk(
   ctx: StageContext,
 ): InkOutput {
   const ink = inkMask(classes, textMask, badges.mask, overlays, config);
+  clearRestrictedBands(ink, restricted);
   const dashes = removeDashes(ink, config);
   const dt = distanceTransform(ink);
   const segs = fitSegments(skeletonOf(ink, dt), classes, dt, config.rdpEpsilonPx);
@@ -285,7 +322,7 @@ export function extractInk(
   const structures = classifyStructures(premerged, ink, config);
   const hidden = restrictedWalls(restricted);
   const { leaves, rest } = splitLeaves(structures.segments, badges.badges, hidden, config);
-  const cleaned = inkWalls(cleanWalls(rest, config));
+  const cleaned = extendToRestricted(inkWalls(cleanWalls(rest, config)), hidden);
   const bridged = bridgeBadges(cleaned, badges.badges, config, ctx);
   ctx.debugLayer("ink", ink);
   return {

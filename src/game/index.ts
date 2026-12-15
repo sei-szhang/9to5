@@ -5,8 +5,19 @@ export {
   describeFlags,
   type DebugInfo,
   type HudState,
+  type MapView,
   type ObjectMenu,
   type SessionOptions,
 } from "./session";
 export { objectAt, roomTitle, type ObjectAction, type ObjectInfo } from "./object-info";
 export { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
+export {
+  drawMapLabels,
+  fitPlan,
+  mapLabels,
+  nextLeg,
+  searchRooms,
+  type MapLabel,
+  type RoomHit,
+  type RouteLeg,
+} from "./floor-map";

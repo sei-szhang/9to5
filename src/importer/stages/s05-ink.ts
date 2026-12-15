@@ -53,7 +53,8 @@ export function inkMask(
   const m = createMask(classes.width, classes.height);
   for (let i = 0; i < m.data.length; i += 1) {
     if (classes.data[i] !== ColorClass.INK || textMask.data[i] || badgeMask.data[i]) continue;
-    if (isOverlayEdge(edge.data[i] ?? 0, classes.chroma[i] ?? 0, classes.lightness[i] ?? 0)) continue;
+    if (isOverlayEdge(edge.data[i] ?? 0, classes.chroma[i] ?? 0, classes.lightness[i] ?? 0))
+      continue;
     m.data[i] = 1;
   }
   for (const c of labelComponents(m).components) {

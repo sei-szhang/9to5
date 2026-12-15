@@ -73,3 +73,6 @@ export {
   type AnalyzeInput,
   type RunOptions,
 } from "./runner";
+export { renderDiagnostics } from "./diagnostics";
+export { ImportSession, type AnalysisSummary, type AssembledFloor } from "./session";
+export type { ImporterRequest, ImporterResponse } from "./protocol";

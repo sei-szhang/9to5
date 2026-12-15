@@ -1,5 +1,6 @@
 import {
   err,
+  type ClockPort,
   importerConfigWith,
   ok,
   type ImporterConfig,
@@ -68,7 +69,11 @@ export interface RunOptions {
   readonly overrides?: Readonly<Record<string, number>>;
   /** Re-run from S5 or S7, reusing S0–S4 (or S0–S6) of this earlier analysis (doc 05 §1). */
   readonly resumeFrom?: { readonly analysis: Analysis; readonly stage: "s05-ink" | "s07-scale" };
+  /** Time source for stage timings; without one, timings are 0 (domain code has no clock). */
+  readonly clock?: ClockPort;
 }
+
+const NO_CLOCK: ClockPort = { now: () => 0 };
 
 const ANALYSIS_STAGES: readonly StageId[] = [
   "s00-normalize",
@@ -86,7 +91,10 @@ const ANALYSIS_STAGES: readonly StageId[] = [
 class Aborted extends Error {}
 
 /** Runs S0–S9 with timings, progress and abort checks between stages. */
-export function analyze(input: AnalyzeInput, options: RunOptions = {}): Result<Analysis, ImportError> {
+export function analyze(
+  input: AnalyzeInput,
+  options: RunOptions = {},
+): Result<Analysis, ImportError> {
   const config = importerConfigWith({ ...input.profile.overrides, ...options.overrides });
   const run = new StageRun(config, options);
   try {
@@ -110,55 +118,58 @@ function runStages(
   run: StageRun,
   resume: RunOptions["resumeFrom"],
 ): Analysis {
-  const prev = resume?.analysis;
-  const from = resume ? ANALYSIS_STAGES.indexOf(resume.stage) : 0;
-  const reuse = <T>(stage: StageId, pick: (a: Analysis) => T, compute: () => T): T =>
-    prev && ANALYSIS_STAGES.indexOf(stage) < from ? run.keep(stage, prev, pick) : run.stage(stage, compute);
+  const reuse = reuser(run, resume);
   const normalized = reuse(
     "s00-normalize",
     (a) => a.normalized,
     () => unwrap(normalize(input, config)),
   );
   const { raster } = normalized;
-  const classes = reuse("s01-classify", (a) => a.classes, () =>
-    classifyColors(raster, input.profile, config),
+  const classes = reuse(
+    "s01-classify",
+    (a) => a.classes,
+    () => classifyColors(raster, input.profile, config),
   );
-  const badges = reuse("s02-badges", (a) => a.badges, () =>
-    detectBadges(classes, input.profile.icons, config, run.ctx),
+  const badges = reuse(
+    "s02-badges",
+    (a) => a.badges,
+    () => detectBadges(classes, input.profile.icons, config, run.ctx),
   );
-  const overlays = reuse("s03-overlays", (a) => a.overlays, () =>
-    detectOverlays(classes, badges.mask, config, run.ctx),
+  const overlays = reuse(
+    "s03-overlays",
+    (a) => a.overlays,
+    () => detectOverlays(classes, badges.mask, config, run.ctx),
   );
-  const text = reuse("s04-text", (a) => a.text, () =>
-    detectText(raster, classes, badges.mask, overlays.overlays, config, run.ctx),
+  const text = reuse(
+    "s04-text",
+    (a) => a.text,
+    () => detectText(raster, classes, badges.mask, overlays.overlays, config, run.ctx),
   );
-  const ink = reuse("s05-ink", (a) => a.ink, () =>
-    extractInk(classes, badges, text.mask, overlays.overlays, overlays.restricted, config, run.ctx),
+  const ink = reuse(
+    "s05-ink",
+    (a) => a.ink,
+    () =>
+      extractInk(
+        classes,
+        badges,
+        text.mask,
+        overlays.overlays,
+        overlays.restricted,
+        config,
+        run.ctx,
+      ),
   );
-  const doors = reuse("s06-doors", (a) => a.doors, () =>
-    detectDoors(ink.walls, ink.leaves, ink.ink, config, run.ctx),
+  const doors = reuse(
+    "s06-doors",
+    (a) => a.doors,
+    () => detectDoors(ink.walls, ink.leaves, ink.ink, config, run.ctx),
   );
-  const scale = run.stage("s07-scale", () =>
-    estimateScale(doors.doors, input.profile.doorWidthM, config, run.ctx),
-  );
-  const occ = run.stage("s08-occupancy", () =>
-    occupancy(raster.width, raster.height, doors.walls, doors.doors, config, run.ctx),
-  );
-  const rooms = run.stage("s09-rooms", () =>
-    detectRooms(
-      {
-        occupancy: occ,
-        overlays: overlays.overlays,
-        restricted: overlays.restricted,
-        badges: badges.badges,
-        obstacles: ink.obstacles,
-        doors: doors.doors,
-        metersPerPixel: scale.metersPerPixel,
-      },
-      config,
-      run.ctx,
-    ),
-  );
+  const { scale, occ, rooms } = lateStages(input, config, run, raster, {
+    badges,
+    overlays,
+    ink,
+    doors,
+  });
   return {
     config,
     profile: input.profile,
@@ -178,6 +189,52 @@ function runStages(
   };
 }
 
+/** Runs a stage, or keeps its earlier output when it comes before the resume stage. */
+function reuser(
+  run: StageRun,
+  resume: RunOptions["resumeFrom"],
+): <T>(stage: StageId, pick: (a: Analysis) => T, compute: () => T) => T {
+  const prev = resume?.analysis;
+  const from = resume ? ANALYSIS_STAGES.indexOf(resume.stage) : 0;
+  return (stage, pick, compute) =>
+    prev && ANALYSIS_STAGES.indexOf(stage) < from
+      ? run.keep(stage, prev, pick)
+      : run.stage(stage, compute);
+}
+
+/** S7–S9: always re-run (they depend on the scale and on any S5/S6 changes). */
+function lateStages(
+  input: AnalyzeInput,
+  config: ImporterConfig,
+  run: StageRun,
+  size: { readonly width: number; readonly height: number },
+  prev: Pick<Analysis, "badges" | "overlays" | "ink" | "doors">,
+): Pick<Analysis, "scale" | "rooms"> & { occ: OccupancyOutput } {
+  const { badges, overlays, ink, doors } = prev;
+  const scale = run.stage("s07-scale", () =>
+    estimateScale(doors.doors, input.profile.doorWidthM, config, run.ctx),
+  );
+  const occ = run.stage("s08-occupancy", () =>
+    occupancy(size.width, size.height, doors.walls, doors.doors, config, run.ctx),
+  );
+  const rooms = run.stage("s09-rooms", () =>
+    detectRooms(
+      {
+        occupancy: occ,
+        overlays: overlays.overlays,
+        restricted: overlays.restricted,
+        badges: badges.badges,
+        obstacles: ink.obstacles,
+        doors: doors.doors,
+        metersPerPixel: scale.metersPerPixel,
+      },
+      config,
+      run.ctx,
+    ),
+  );
+  return { scale, occ, rooms };
+}
+
 function unwrap<T>(r: Result<T, ImportError>): T {
   if (!r.ok) throw new StageFailure(r.error);
   return r.value;
@@ -189,12 +246,14 @@ class StageRun {
   readonly warnings: Partial<Record<StageId, ImportWarning[]>> = {};
   readonly layers = new Map<string, DebugLayer>();
   readonly ctx: StageContext;
+  private readonly clock: ClockPort;
   private current: StageId = "s00-normalize";
 
   constructor(
     readonly config: ImporterConfig,
     private readonly options: RunOptions,
   ) {
+    this.clock = options.clock ?? NO_CLOCK;
     const signal = options.signal ?? new AbortController().signal;
     this.ctx = {
       signal,
@@ -216,9 +275,9 @@ class StageRun {
     this.current = id;
     this.warnings[id] = [];
     this.report(0);
-    const t0 = performance.now();
+    const t0 = this.clock.now();
     const out = compute();
-    this.timings[id] = performance.now() - t0;
+    this.timings[id] = this.clock.now() - t0;
     this.report(1);
     return out;
   }
@@ -233,7 +292,11 @@ class StageRun {
 
   private report(fraction: number, message?: string): void {
     const k = ANALYSIS_STAGES.indexOf(this.current);
-    this.options.onProgress?.((k + Math.min(1, Math.max(0, fraction))) / ANALYSIS_STAGES.length, this.current, message);
+    this.options.onProgress?.(
+      (k + Math.min(1, Math.max(0, fraction))) / ANALYSIS_STAGES.length,
+      this.current,
+      message,
+    );
   }
 }
 

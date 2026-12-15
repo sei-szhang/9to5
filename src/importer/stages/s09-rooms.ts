@@ -1,4 +1,10 @@
-import { polygonContains, type ImporterConfig, type PoiKind, type RoomType, type Vec2 } from "../../core";
+import {
+  polygonContains,
+  type ImporterConfig,
+  type PoiKind,
+  type RoomType,
+  type Vec2,
+} from "../../core";
 import { componentMask, labelComponents, type Component } from "../lib/components";
 import { distanceTransform } from "../lib/distance";
 import { createMask, fillPolygon } from "../lib/mask";
@@ -46,7 +52,11 @@ const DOOR_PROBE_PX = 4;
 const BADGE_SEARCH_PX = 10;
 
 /** S9 — rooms from the closed occupancy grid (doc 05 S9). */
-export function detectRooms(input: RoomsInput, config: ImporterConfig, ctx: StageContext): RoomsOutput {
+export function detectRooms(
+  input: RoomsInput,
+  config: ImporterConfig,
+  ctx: StageContext,
+): RoomsOutput {
   const { occupancy: occ } = input;
   const { width, height } = occ.blocked;
   const free = createMask(width, height);
@@ -64,6 +74,9 @@ export function detectRooms(input: RoomsInput, config: ImporterConfig, ctx: Stag
   const badgeRooms = input.badges.map((b) => roomAt(labels, width, height, b));
   const doorCounts = countDoors(input.doors, labels, width, height, comps.length);
   const stairs = stairMask(width, height, input.obstacles);
+  const restrictedMasks = input.restricted.map((r) =>
+    areaMask(polygonMask(width, height, r.polygon)),
+  );
   const rooms = comps.map((c, k) => {
     const features: RoomFeatures = {
       component: c,
@@ -74,6 +87,7 @@ export function detectRooms(input: RoomsInput, config: ImporterConfig, ctx: Stag
       badgeIndices: indicesOf(badgeRooms, k),
       doorCount: doorCounts[k] ?? 0,
       stairs,
+      restrictedMasks,
     };
     return buildRoom(features, input, config, occ.leaking);
   });
@@ -90,6 +104,18 @@ interface RoomFeatures {
   readonly badgeIndices: readonly number[];
   readonly doorCount: number;
   readonly stairs: Mask;
+  readonly restrictedMasks: readonly AreaMask[];
+}
+
+/** A mask with its set-pixel count. */
+interface AreaMask extends Mask {
+  readonly area: number;
+}
+
+function areaMask(m: Mask): AreaMask {
+  let area = 0;
+  for (const v of m.data) area += v;
+  return { ...m, area };
 }
 
 function buildRoom(
@@ -102,9 +128,9 @@ function buildRoom(
   const polygon = componentPolygon(c, f.imageWidth, config.rdpEpsilonPx);
   const pole = poleOf(c, f.imageWidth);
   const restricted = input.restricted.some(
-    (r) =>
+    (r, i) =>
       polygonContains(r.polygon, pole) ||
-      iou(c, polygonMaskFor(r.polygon, f.stairs)) >= RESTRICTED_MIN_IOU,
+      iou(c, f.restrictedMasks[i] ?? areaMask(f.stairs)) >= RESTRICTED_MIN_IOU,
   );
   const coverage = f.overlayMasks.map((m) => overlapCount(c, m) / c.area);
   const best = argMax(coverage);
@@ -187,10 +213,6 @@ function polygonMask(width: number, height: number, polygon: readonly Vec2[]): M
   return m;
 }
 
-function polygonMaskFor(polygon: readonly Vec2[], like: Mask): Mask {
-  return polygonMask(like.width, like.height, polygon);
-}
-
 function stairMask(width: number, height: number, obstacles: readonly ObstacleDraft[]): Mask {
   const m = createMask(width, height);
   for (const o of obstacles) if (o.kind === "stair-treads") fillPolygon(m, o.polygon);
@@ -203,11 +225,9 @@ function overlapCount(c: Component, m: Mask): number {
   return n;
 }
 
-function iou(c: Component, m: Mask): number {
+function iou(c: Component, m: AreaMask): number {
   const inter = overlapCount(c, m);
-  let area = 0;
-  for (const v of m.data) area += v;
-  const union = c.area + area - inter;
+  const union = c.area + m.area - inter;
   return union > 0 ? inter / union : 0;
 }
 

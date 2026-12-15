@@ -222,7 +222,9 @@ describe.each(["png", "webp"] as const)("golden %s", (ext) => {
     const { draft, truth } = get(f);
     expect(draft.restrictedAreas.length).toBe(truth.restricted.length);
     for (const t of truth.restricted) {
-      const best = Math.max(...draft.restrictedAreas.map((r) => polygonIouWithBbox(r.polygon, t.bbox)));
+      const best = Math.max(
+        ...draft.restrictedAreas.map((r) => polygonIouWithBbox(r.polygon, t.bbox)),
+      );
       expect(best).toBeGreaterThanOrEqual(0.9);
     }
     expect(draft.legendSwatches.length).toBe(truth.legendSwatches.length);
@@ -233,7 +235,9 @@ describe.each(["png", "webp"] as const)("golden %s", (ext) => {
     expect(draft.bookableAreas.length).toBe(truth.bookableAreas.length);
     for (const t of truth.bookableAreas) {
       // Truth gives a bbox (room 202 is L-shaped), so compare bounding boxes (D-050).
-      const match = draft.bookableAreas.find((b) => bboxIou(polygonBbox(b.polygon), t.bbox) >= 0.85);
+      const match = draft.bookableAreas.find(
+        (b) => bboxIou(polygonBbox(b.polygon), t.bbox) >= 0.85,
+      );
       expect(match, `overlay ${JSON.stringify(t.bbox)}`).toBeDefined();
       expect(match?.statusAtCapture).toBe(t.overlay === "green" ? "available" : "booked");
       expect(match?.caption).toBe(t.caption);
@@ -262,7 +266,9 @@ describe.each(["png", "webp"] as const)("golden %s", (ext) => {
     const { draft, truth } = get(f);
     for (const t of truth.connectors) {
       expect(
-        draft.connectorCandidates.some((c) => c.kind === t.kind && dist(c.position, t.badgeAt) <= 3),
+        draft.connectorCandidates.some(
+          (c) => c.kind === t.kind && dist(c.position, t.badgeAt) <= 3,
+        ),
       ).toBe(true);
     }
     const stairs = draft.connectorCandidates.find((c) => c.kind === "stairs" && c.poiId);

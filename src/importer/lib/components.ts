@@ -21,51 +21,72 @@ export interface Labeling {
  * deterministic. Label 0 is background; component k has label k + 1.
  */
 export function labelComponents(m: Mask, connectivity: 4 | 8 = 8): Labeling {
-  const { width: w, height: h, data } = m;
-  const labels = new Int32Array(w * h);
+  const labels = new Int32Array(m.width * m.height);
   const components: Component[] = [];
-  const stack = new Int32Array(w * h);
+  const stack = new Int32Array(m.width * m.height);
   const offsets = connectivity === 8 ? NEIGHBORS_8 : NEIGHBORS_4;
-  for (let start = 0; start < data.length; start += 1) {
-    if (!data[start] || labels[start]) continue;
-    const label = components.length + 1;
-    const pixels: number[] = [];
-    let top = 0;
-    stack[top++] = start;
-    labels[start] = label;
-    let minX = w;
-    let minY = h;
-    let maxX = -1;
-    let maxY = -1;
-    while (top > 0) {
-      const p = stack[--top] ?? 0;
-      pixels.push(p);
-      const x = p % w;
-      const y = (p - x) / w;
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-      for (const [dx, dy] of offsets) {
-        const nx = x + dx;
-        const ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-        const q = ny * w + nx;
-        if (data[q] && !labels[q]) {
-          labels[q] = label;
-          stack[top++] = q;
-        }
-      }
-    }
-    pixels.sort((a, b) => a - b);
-    components.push({
-      label,
-      area: pixels.length,
-      bbox: { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 },
-      pixels: Int32Array.from(pixels),
-    });
+  for (let start = 0; start < m.data.length; start += 1) {
+    if (!m.data[start] || labels[start]) continue;
+    components.push(flood(m, start, components.length + 1, labels, stack, offsets));
   }
   return { labels, components };
+}
+
+/** Flood-fills one component from `start`, writing `label` into `labels`. */
+function flood(
+  m: Mask,
+  start: number,
+  label: number,
+  labels: Int32Array,
+  stack: Int32Array,
+  offsets: readonly (readonly [number, number])[],
+): Component {
+  const { width: w, height: h, data } = m;
+  const pixels: number[] = [];
+  const box = { minX: w, minY: h, maxX: -1, maxY: -1 };
+  let top = 0;
+  stack[top++] = start;
+  labels[start] = label;
+  while (top > 0) {
+    const p = stack[--top] ?? 0;
+    pixels.push(p);
+    const x = p % w;
+    const y = (p - x) / w;
+    grow(box, x, y);
+    for (const [dx, dy] of offsets) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+      const q = ny * w + nx;
+      if (data[q] && !labels[q]) {
+        labels[q] = label;
+        stack[top++] = q;
+      }
+    }
+  }
+  pixels.sort((a, b) => a - b);
+  return {
+    label,
+    area: pixels.length,
+    bbox: {
+      x: box.minX,
+      y: box.minY,
+      width: box.maxX - box.minX + 1,
+      height: box.maxY - box.minY + 1,
+    },
+    pixels: Int32Array.from(pixels),
+  };
+}
+
+function grow(
+  box: { minX: number; minY: number; maxX: number; maxY: number },
+  x: number,
+  y: number,
+): void {
+  box.minX = Math.min(box.minX, x);
+  box.maxX = Math.max(box.maxX, x);
+  box.minY = Math.min(box.minY, y);
+  box.maxY = Math.max(box.maxY, y);
 }
 
 const NEIGHBORS_4: readonly (readonly [number, number])[] = [

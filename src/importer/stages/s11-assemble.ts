@@ -1,5 +1,6 @@
 import {
   polygonCentroid,
+  type ClockPort,
   polygonContains,
   type BookableAreaSpec,
   type DoorSpec,
@@ -100,8 +101,13 @@ class Warnings {
 }
 
 /** S11 — assembles the floor draft from S0–S9 and the normalized OCR texts (doc 05 S11). */
-export function assemble(a: Analysis, texts: readonly RecognizedText[], floorId: string): FloorDraft {
-  const t0 = performance.now();
+export function assemble(
+  a: Analysis,
+  texts: readonly RecognizedText[],
+  floorId: string,
+  clock: ClockPort = { now: () => 0 },
+): FloorDraft {
+  const t0 = clock.now();
   const warn = new Warnings();
   const walls = assembleWalls(a, floorId);
   const wallIds = new Map(a.doors.walls.map((w, i) => [w, walls[i]?.id ?? ""]));
@@ -145,7 +151,7 @@ export function assemble(a: Analysis, texts: readonly RecognizedText[], floorId:
     nonWalls: a.ink.nonWalls,
     legendSwatches: a.overlays.legendSwatches,
   };
-  const timings = { ...a.timings, "s11-assemble": performance.now() - t0 };
+  const timings = { ...a.timings, "s11-assemble": clock.now() - t0 };
   return { ...draft, diagnostics: diagnostics(a, draft, timings, warn.list) };
 }
 
@@ -201,11 +207,7 @@ function hingeOf(d: DoorFound): Pick<DoorSpec, "hinge" | "leafLengthPx"> {
   return out;
 }
 
-function assembleTexts(
-  a: Analysis,
-  texts: readonly RecognizedText[],
-  floorId: string,
-): TextItem[] {
+function assembleTexts(a: Analysis, texts: readonly RecognizedText[], floorId: string): TextItem[] {
   const regions = a.text.regions;
   const byId = new Map(texts.map((t) => [t.id, t]));
   const ids = stableIds(regions, (r) => [r.bbox.x, r.bbox.y], `${floorId}-text`);
@@ -220,7 +222,7 @@ function assembleTexts(
       text: t?.text ?? "",
       rawText: t?.rawText ?? "",
       ocrConfidence: clamp01(t?.confidence ?? 0),
-      ...(t && t.text ? { pattern: t.pattern } : {}),
+      ...(t?.text ? { pattern: t.pattern } : {}),
     };
   });
 }
@@ -445,7 +447,8 @@ function segDistanceTo(p: Vec2, a: Vec2, b: Vec2): number {
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const len2 = dx * dx + dy * dy;
-  const t = len2 > 0 ? Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2)) : 0;
+  const t =
+    len2 > 0 ? Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2)) : 0;
   return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
 }
 
@@ -497,4 +500,3 @@ function poly(p: readonly Vec2[]): [number, number][] {
 function clamp01(v: number): number {
   return Math.min(1, Math.max(0, v));
 }
-

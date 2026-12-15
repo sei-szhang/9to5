@@ -226,7 +226,10 @@ const RESTRICTED_COLLINEAR_OFFSET_PX = 3;
  * Extends wall ends that stop short of a restricted outline (its band of ink was cleared) to the
  * outline: to the crossing with an edge line, or along a collinear edge to its nearest vertex.
  */
-export function extendToRestricted(walls: readonly WallSeg[], hidden: readonly WallSeg[]): WallSeg[] {
+export function extendToRestricted(
+  walls: readonly WallSeg[],
+  hidden: readonly WallSeg[],
+): WallSeg[] {
   if (hidden.length === 0) return [...walls];
   return walls.map((w) => {
     const a = extendEnd(w.a, w.b, hidden);
@@ -265,6 +268,8 @@ function extensionTargets(end: Vec2, dir: Vec2, e: Seg): Vec2[] {
     return segDistance(p, e) <= e.thickness / 2 + 1 ? [p] : [];
   }
   return [e.a, e.b].filter(
-    (v) => Math.abs((v[0] - end[0]) * dir[1] - (v[1] - end[1]) * dir[0]) <= RESTRICTED_COLLINEAR_OFFSET_PX,
+    (v) =>
+      Math.abs((v[0] - end[0]) * dir[1] - (v[1] - end[1]) * dir[0]) <=
+      RESTRICTED_COLLINEAR_OFFSET_PX,
   );
 }

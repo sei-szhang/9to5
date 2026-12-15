@@ -61,7 +61,11 @@ export function normalizeText(
   confidence: number,
   labelPatterns: readonly RegExp[],
 ): RecognizedText {
-  const base = rawText.trim().toUpperCase().replace(/\s+/g, " ").replace(/\.\.\./g, "…");
+  const base = rawText
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, " ")
+    .replace(/\.\.\./g, "…");
   let text = base;
   let conf = clamp01(confidence);
   if (base && !labelPatterns.some((p) => p.test(base))) {
@@ -80,16 +84,20 @@ export function normalizeText(
  * a pattern could keep. Returns undefined when no substitution makes a match.
  */
 function substituteLookAlikes(text: string, patterns: readonly RegExp[]): string | undefined {
-  const all = [...text].map((c) => LOOK_ALIKES[c] ?? c).join("");
+  const all = substituteAll(text);
   if (patterns.some((p) => p.test(all))) return all;
   // Keep a leading letter prefix (e.g. "A1O2" → "A102").
   const m = /^([A-Z]{1,3}[- ]?)(.*)$/.exec(text);
   if (m) {
-    const tail = [...(m[2] ?? "")].map((c) => LOOK_ALIKES[c] ?? c).join("");
+    const tail = substituteAll(m[2] ?? "");
     const candidate = (m[1] ?? "") + tail;
     if (patterns.some((p) => p.test(candidate))) return candidate;
   }
   return undefined;
+}
+
+function substituteAll(text: string): string {
+  return text.replace(/[OILSBZ]/g, (c) => LOOK_ALIKES[c] ?? c);
 }
 
 /** Pattern tag: first label pattern = room number, the others = prefixed numbers. */

@@ -11,3 +11,4 @@ Use Tesseract.js with the `eng` fast model, bundled in the build. Crops are prep
 ## Consequences
 - Adds ~5–15 MB to the build.
 - If SP-1 fails in `file://` mode, OCR is offered only in `npm run serve` mode and manual labeling is used otherwise.
+- From `file://`, the OCR core (WASM) and the language data MUST be embedded in the single worker blob: a blob worker cannot load another blob URL. (SP-1 finding, spec v1.2.)

@@ -45,7 +45,7 @@ flowchart LR
 
 | Concern | Choice | License | ADR |
 |---|---|---|---|
-| Language | TypeScript 5.x, `strict` | Apache-2.0 | ADR-001 |
+| Language | TypeScript 6.0 (or the newest version typescript-eslint supports), `strict` | Apache-2.0 | ADR-001 |
 | Build | Vite + `vite-plugin-singlefile` | MIT | ADR-002 |
 | 3D | Three.js | MIT | ADR-003 |
 | UI | Preact + `@preact/signals` (TSX) | MIT | ADR-004 |
@@ -55,6 +55,8 @@ flowchart LR
 | Lint / format | ESLint + typescript-eslint, Prettier | MIT | — |
 | Boundary enforcement | dependency-cruiser | MIT | ADR-005 |
 | PNG decoding in tests | `pngjs`; WebP via `sharp` (dev-only) | MIT / Apache-2.0 | — |
+| Browser automation (spikes, smoke tests) | `playwright-core` driving the system Chrome (dev-only) | Apache-2.0 | ADR-016 |
+| ESLint globals | `globals` (dev-only) | MIT | ADR-016 |
 
 No other runtime dependencies without a new ADR. All runtime dependencies MUST be permissively licensed and bundled; nothing loads from a CDN.
 
@@ -95,8 +97,9 @@ export interface StoragePort {
   getSettings(): Promise<Settings>;
   saveSettings(settings: Settings): Promise<void>;
   listPacks(): Promise<PackSummary[]>;
-  loadPack(id: string): Promise<ContentPack>;
-  savePack(pack: ContentPack): Promise<void>;
+  loadPack(id: string): Promise<StoredPack>;     // opaque record: core cannot reference ContentPack
+  savePack(pack: StoredPack): Promise<void>;     // the content module parses and validates `data`
+  deletePack(id: string): Promise<void>;
   listSaves(): Promise<SaveSummary[]>;          // Phase 2
   loadGame(slot: SaveSlot): Promise<SaveGame | undefined>;
   saveGame(save: SaveGame): Promise<void>;
@@ -128,6 +131,18 @@ export interface GraderPort {
   grade(req: GradeRequest, signal?: AbortSignal): Promise<GradeResult>;
 }
 
+/**
+ * A floor plan folder the user picks once (Settings → Files); remembered in the browser
+ * (File System Access API), read only. Not part of Settings, BuildingSpec or any export. FR-PLT-05.
+ */
+export interface BlueprintFolderPort {
+  readonly supported: boolean;                        // false without a directory picker (Firefox, Safari)
+  current(): Promise<BlueprintFolderInfo | undefined>; // never prompts
+  choose(): Promise<BlueprintFolderInfo | undefined>;  // shows the picker; undefined when cancelled
+  listImages(): Promise<File[]>;                       // PNG, WebP, JPEG directly in the folder, sorted by name; call from a user gesture
+  forget(): Promise<void>;
+}
+
 /** Saves and opens user files. */
 export interface FilePort {
   saveFile(name: string, data: Blob): Promise<void>;
@@ -135,7 +150,7 @@ export interface FilePort {
 }
 ```
 
-Tests use in-memory fakes for every port.
+Tests use in-memory fakes for every port. `StoredPack` is `{ id, version, title, importedAt, data: unknown }`: storage persists it as is, and only `content` interprets `data`.
 
 ## 5. Runtime model
 
@@ -200,7 +215,7 @@ Single-file rules:
 | Logging | A `Logger` with levels and an in-memory ring buffer (viewable in About, exportable). **No per-frame or per-tick logging.** Log lifecycle events and warnings only. |
 | Events | A typed event bus in `core` (e.g., `FloorChanged`, `PlayerInteracted`). Used by `game` and Phase 2 systems. |
 | Determinism | No `Math.random()` outside `core/rng`. No `Date.now()` outside `ClockPort`. Importer iteration orders are defined (row-major; sort by stable keys). |
-| Security | Untrusted inputs are validated (Zod for JSON; size limits for images: ≤ 8,000 px per side, ≤ 40 MP). User text is rendered as text only. No `eval`/`new Function`. Content Security Policy meta tag allows only `self`/inline/blob/data plus the configured LLM origin. |
+| Security | Untrusted inputs are validated (Zod for JSON; size limits for images: ≤ 8,000 px per side, ≤ 40 MP). User text is rendered as text only. No `eval`/`new Function`. Content Security Policy meta tag allows only `self`/inline/blob/data plus `http:`/`https:` for the LLM endpoint configured at run time (a meta CSP is fixed when the page loads, before Settings are read). `script-src` adds `'unsafe-inline'` (single-file build) and `'wasm-unsafe-eval'` (Tesseract). The CSP is injected into the production build only. Offline behavior (NFR-OFFL-01) is guaranteed by the code, not by the CSP. |
 | Accessibility | Keyboard navigation for all UI. Focus outlines. Color-blind-safe overlays in the editor (patterns plus colors). |
 
 ## 9. Directory layout
@@ -210,7 +225,7 @@ Single-file rules:
 ├─ src/
 │  ├─ core/        { types/, schema/, geometry/, grid/, path/, rng/, events/, ports/, config/, result.ts, index.ts }
 │  ├─ importer/    { stages/s00-normalize.ts … s11-assemble.ts, runner.ts, worker.ts, index.ts }
-│  ├─ world/       { navgrid.ts, rooms.ts, geometry.ts, connectors.ts, index.ts }
+│  ├─ world/       { navgrid.ts, rooms.ts, geometry.ts, collision-geometry.ts, connectors.ts, index.ts }
 │  ├─ sim/         { ecs/, systems/, loop.ts, commands.ts, index.ts }
 │  ├─ render/      { scene.ts, materials.ts, builders/, camera.ts, cutaway.ts, picking.ts, minimap.ts, index.ts }
 │  ├─ ui/          { components/, theme.css, index.ts }
@@ -218,15 +233,17 @@ Single-file rules:
 │  ├─ game/        { play-screen.tsx, hud/, input.ts, index.ts }
 │  ├─ content/     { schema/, validate.ts, selectors.ts, conditions.ts, effects.ts, index.ts }
 │  ├─ rules/       (Phase 2) { run.ts, clock.ts, needs.ts, economy.ts, quests.ts, inbox.ts, dialogue.ts, trainings.ts, skills.ts, presentation.ts, save.ts, index.ts }
-│  ├─ platform/    { storage-idb.ts, llm-openai.ts, grader.ts, ocr-tesseract.ts, code-runner.ts, files.ts, capabilities.ts, index.ts }
+│  ├─ platform/    { storage-idb.ts, blueprint-folder.ts, llm-openai.ts, grader.ts, ocr-tesseract.ts, code-runner.ts, files.ts, capabilities.ts, index.ts }
 │  └─ app/         { main.tsx, router.tsx, settings/, about/, composition-root.ts }
 ├─ test/           { golden/, fakes/, helpers/ }
 ├─ fixtures/       (copied from this spec package)
 ├─ content/        (bundled content packs, e.g. sample-engineering.9to5pack.json)
+├─ presets/        (bundled preset BuildingSpecs + catalog.json; generated, see doc 03 §9)
 ├─ docs/           (this spec package + user manual + ADRs)
-├─ tools/          { make-fixture-truth.mjs, serve.mjs, size-budget.mjs }
+├─ tools/          { make-fixture-truth.mjs, make-presets.mjs, preset-loop-office.mjs, serve.mjs, size-budget.mjs }
+├─ scripts/        { build.sh, test.sh, sloc.sh } (Bash; also run from Git Bash on Windows)
 ├─ .dependency-cruiser.cjs, eslint.config.js, vite.config.ts, vitest.config.ts, tsconfig.json
-└─ .gitlab-ci.yml
+└─ .github/workflows/ci.yml
 ```
 
 ## 10. Architecture Decision Records
@@ -248,5 +265,6 @@ Single-file rules:
 | ADR-013 | LLM grading of open answers: rubric, clamped multiplier, injection resistance |
 | ADR-014 | Sandboxed JavaScript coding challenges |
 | ADR-015 | Time model: stopped while reading, reduced while deciding |
+| ADR-016 | Additional dev-only tooling (`playwright-core`, `globals`) |
 
 Implementers MUST add a new ADR for any significant deviation.

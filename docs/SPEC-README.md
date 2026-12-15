@@ -1,6 +1,6 @@
 # Nine to Five (9to5) — Design Specification Package
 
-**Version:** 1.1 (2026-12-14). See `CHANGELOG.md`.
+**Version:** 1.2 (2026-12-15). See `CHANGELOG.md`.
 **Status:** Phase 1 ready for implementation. Phase 2 designed (implement after Phase 1 acceptance).
 
 ## What 9to5 is

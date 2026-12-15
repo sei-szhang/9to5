@@ -2,16 +2,35 @@
 
 ## 1. World model (`world` module, pure)
 
-`world.buildFloorModel(spec: BuildingSpec, floorId: string, config: WorldConfig): FloorModel` converts one `FloorSpec` (image pixels) into plan-space meters through the floor transform, then derives:
+`world.buildFloorModel(spec: BuildingSpec, floorId: string, config: WorldConfig): FloorModel` converts one `FloorSpec` (image pixels) into plan-space meters through the floor transform, multiplies x and z by the building's **world scale** `k` (§1a), and then derives everything below in these scaled "game meters":
 
 | Output | Details |
 |---|---|
 | `NavGrid` | Cell size `navCellM = 0.15`. Flags per cell: `WALKABLE`, `WALL`, `OBSTACLE`, `RESTRICTED`, `OUTSIDE`, `DOOR`, `CONNECTOR`. Walls are rasterized at max(thickness, `minWallM = 0.12`). Doors carve `DOOR` cells through their host walls, except doors into restricted rooms. Restricted room interiors are `RESTRICTED`. Outside is flood-filled from the bounding border. |
 | `RoomIndex` | A `Uint16Array` of the grid with a room index per cell, for "which room am I in" lookups |
 | `ConnectorZones` | For each connector stop on this floor: an interaction circle (radius 1.2 m) and an arrival point (the nearest walkable cell ≥ 0.8 m from the badge position, toward the room interior) |
+| `CollisionGeometry` | Exact blocking shapes in game meters: wall segments as capsules (half the rendered thickness), obstacle polygons, restricted polygons, closed doors, and bars across doors that lead outside. Offers a signed-distance query. Used for clearance and movement collision (doc 08 §4–5). |
+| `clearance`, `reach` | `Float32Array`s over the nav grid: distance from each cell center to `CollisionGeometry` (`clearance`), and the best distance among 3 × 3 samples inside the cell (`reach`). |
+| `doors` | `DoorInfo[]`: `kind` (`single`, `double`, `opening`), position, width (after widening, §1a), `closed` (into a restricted room), `leadsOutside`, and the ids of the rooms on both sides (or outside). Used by picking and the object menu (doc 08 §3a). |
 | `GeometryDescription` | Plain data for rendering (§2). No Three.js types. |
 
-All derivations are deterministic and unit-tested (grid flags at known fixture points, connector arrival points walkable, every room reachable from spawn except restricted ones).
+All derivations are deterministic and unit-tested (grid flags at known fixture points, connector arrival points walkable, every room reachable from spawn except restricted ones). Building one floor model stays within NFR-PERF-03 (about 0.2 s per preset floor in Node).
+
+### 1a. World scale (FR-WLD-05)
+
+Real plans are drawn at real size, but a third-person game feels cramped at real size: the character's collider is 0.56 m wide (`personWidthM = 2 × collider radius`), a standard door is 0.91 m (1.6 person widths) and many corridors are about 1.5 m (2.7 person widths). The game therefore shows each building **uniformly enlarged** by one factor `k`, so the plan's proportions are kept.
+
+- **Targets:** corridors ≥ `corridorPersonWidths = 3` person widths; doors ≥ `doorPersonWidths = 1.8` person widths.
+- **Derivation** (`world.resolveWorldScale(spec, config)`, pure, deterministic, one value per building so that connectors and floor alignment still line up):
+  - `corridorWidthM` = the 10th percentile, over every room of type `corridor` on every floor, of the room's typical width (2 × the median distance-transform value along its medial axis, in plan meters). Pinch points beside a single column do not drive the result.
+  - `doorWidthM` = the median width of single doors in the building (or `BuildingSpec.doorWidthM` when there are none).
+  - `k = clamp(max(1, corridorPersonWidths × personWidthM / corridorWidthM, doorPersonWidths × personWidthM / doorWidthM), 1, maxWorldScale = 1.6)`. Without corridor rooms, only the door term is used.
+  - `BuildingSpec.worldScale` (doc 03), when set to a number, replaces the derived value (still clamped to [1, `maxWorldScale`]).
+- **What scales:** all horizontal positions and lengths (walls, doors, rooms, POIs, connectors, markers, alignment translations). **What does not:** heights (`wallHeightM`, floor-to-floor, lintels, character), wall thickness, prop sizes, the nav cell size and every movement parameter in doc 08. Because walls keep their thickness, rooms and corridors gain slightly more than `k` in clear width.
+- **Door widening:** after scaling, any door or opening still narrower than `doorPersonWidths × personWidthM` is widened in place to that width, symmetrically about its center along the host wall. The gap never extends past the host wall's ends (minus wall thickness) or into a neighboring door; if it cannot reach the target, it uses the largest width that fits. Door leaves, frames and lintels use the widened width. This is derived only: `BuildingSpec` keeps the extracted width.
+- **Editor:** plan space stays real meters (Scale step, alignment, the 6-ft silhouette). The Preview step and Play use game meters. The Preview step shows "World scale ×1.18 (auto)" with an override field that writes `worldScale`.
+- **Displayed distances** in Play (minimap scale bar, "Nearest water: 12 m", F3 travel costs) are in game meters.
+- **Tests:** `k` for each preset is reported and pinned in a unit test; after scaling, every preset corridor's typical width ≥ 3 person widths and every door ≥ 1.8 person widths (or as wide as its wall allows); scaling by `k` then measuring returns the same proportions (room area ratios unchanged within 1 %).
 
 ## 2. Geometry description
 
@@ -85,14 +104,15 @@ Props are built once per kind and drawn with instancing.
 | Parameter | Default |
 |---|---|
 | Projection | Perspective, vertical FOV 30° |
-| Yaw | 45° (fixed) |
+| Yaw | 45° by default; turned by right-drag (0.008 rad per pixel, dragging right turns the view right); Home eases back to 45° |
 | Pitch | 55° below horizontal (fixed) |
 | Distance | 22 m; zoom range 12–34 m (mouse wheel, smoothed) |
 | Follow | Critically damped spring on the target (time constant 0.15 s); look-ahead 1.0 m in the movement direction |
 | Floor change | Cut during the fade (no animated travel) |
 
 - Screen-to-world picking: raycast against the current floor plane (y = elevation), then against interactable props and plaques.
-- WASD directions are camera-relative: W = screen up = world direction (−sin yaw, 0, −cos yaw) projected on the floor.
+- WASD directions are camera-relative: W = screen up = world direction (−sin yaw, 0, −cos yaw) projected on the floor, using the **current** yaw. Held WASD input is re-applied while the camera turns.
+- The browser context menu is suppressed on the Play canvas. The sun keeps its place relative to the camera, so lighting looks the same at any yaw. Pitch and zoom are not changed by the drag. The controls hint lists "Right-drag turn · Home reset". Settings MAY later expose rotation speed and an inverted drag.
 
 ## 6. Wall cutaway (FR-WLD-03)
 
@@ -106,13 +126,16 @@ Each sim tick (not each frame), compute the cut target for walls near the player
 2. **Camera-side neighborhood:** walls whose closest point to the player is within `cutRadiusM = 7` **and** lies on the camera side of the player (dot product with the camera's horizontal forward < 0) → target 1.
 3. Otherwise → target 0.
 
+Both rules use the current camera position, so they work at any yaw (§5).
+
 `aCut` animates toward its target over 0.2 s. With "Low walls" enabled, all walls use `aCut = 1`. The editor preview uses no cutaway (free orbit).
 
 ## 7. Minimap (FR-WLD-04)
 
-- A Canvas2D panel (200 × 200 px, top-right, toggled with M) drawn from `FloorModel`: room fills (by type, desaturated), walls, doors, connector icons, POI dots, the player arrow, and the camera view cone.
+- A Canvas2D panel (200 × 200 px, bottom-right, toggled with M) drawn from `FloorModel`: room fills (by type, desaturated), walls, doors, connector icons, POI dots, the player arrow, and the camera view cone. The minimap stays **north-up**; the view cone follows the camera yaw.
+- Directly above the minimap, one dark block shows the floor name and the name of the room the player is in (same 200 px column; long names wrap). It stays in the corner when the minimap is hidden.
 - Redrawn only when the floor changes. The player layer is redrawn every tick.
-- Click on the minimap → click-to-move target (if walkable).
+- Click on the minimap → click-to-move target (if walkable); if it lands on a connector, the player uses it on arrival. Minimap clicks do not open the object menu.
 
 ## 8. Render module API
 
@@ -126,6 +149,8 @@ export interface RenderHandle {
   pick(screenX: number, screenY: number): PickResult;
   setQuality(q: QualityPreset): void;
   setLowWalls(on: boolean): void;
+  rotateByDrag(dxPx: number): void;                  // right-drag yaw (§5)
+  resetYaw(): void;                                  // Home: ease back to 45°
   resize(width: number, height: number, pixelRatio: number): void;
   stats(): RenderStats;                              // draw calls, triangles, frame ms
   dispose(): void;

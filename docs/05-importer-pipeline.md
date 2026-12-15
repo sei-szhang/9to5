@@ -54,7 +54,7 @@ Convert each pixel to CIELAB (D65), using a precomputed 32×32×32 lookup table 
 | Class | Rule (defaults) |
 |---|---|
 | `WHITE` | L* ≥ 93 and chroma ≤ 6 |
-| `INK` | L* ≤ 42 (catches pure black, plus ink tinted under overlays, e.g. `#266734`) |
+| `INK` | L* ≤ `inkMaxL` = 46 (catches pure black, gray stair treads at L* ≈ 42.4, plus ink tinted under overlays, e.g. `#266734`). **Exception:** a dark pixel with chroma ≥ 40 whose nearest red sample is a `restricted` sample is `CRIMSON`, not `INK` (WebP compression darkens the restricted border below the ink threshold). Dark raspberry overlay edges stay `INK`; S5 removes them as overlay edge strokes. |
 | `CRIMSON` | ΔE2000 ≤ 14 to any `restricted` sample (default `#DF0029`) |
 | `RASPBERRY` | ΔE2000 ≤ 14 to any `overlayRaspberry` sample (`#DC3363`, `#CC043C`) |
 | `PURPLE` | ΔE2000 ≤ 14 to any `badgePurple` sample (`#A375CB`, `#9869C2`) |
@@ -267,7 +267,7 @@ The `ImportService` (editor) sends crops to `TextRecognizerPort`:
 | `maxSidePx`, `maxMegapixels` | 8000, 40 | S0 |
 | `upscaleBelowWidthPx` | 0 (off) | S0 |
 | `whiteMinL`, `whiteMaxChroma` | 93, 6 | S1 |
-| `inkMaxL` | 42 | S1 |
+| `inkMaxL` | 46 | S1 |
 | `colorMaxDeltaE` | 14 | S1 |
 | `grayMaxDeltaE` | 6 | S1 |
 | `badgeMinDiameterPx`, `badgeMaxDiameterPx` | 16, 48 | S2 |
@@ -299,7 +299,7 @@ The `ImportService` (editor) sends crops to `TextRecognizerPort`:
 ## 11. Testing requirements
 
 - **Stage unit tests:** each stage has tests on small synthetic rasters drawn by a test helper (`test/helpers/raster.ts`: anti-aliased lines with thickness, filled and stroked circles, rectangles, text stand-ins). At minimum:
-  - S1: each reference color maps to its class; anti-aliased edges never become the wrong semantic class.
+  - S1: each reference color maps to its class (dark overlay edge samples classify as `INK`, dark restricted samples as `CRIMSON`); anti-aliased edges never become the wrong semantic class.
   - S2: single, touching and wall-overlapping badges; glyph classification for all glyphs in the notation sheet; green badge vs. green overlay.
   - S3: restricted outline vs. raspberry overlay edge; legend swatch exclusion.
   - S5: dashed line rejection; stairs; column; shaft; badge bridging.

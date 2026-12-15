@@ -81,6 +81,41 @@ rounded to the nearest integer; minimum 0
 6. **Needs vs work:** going out to eat (+happiness, long) vs kitchen (fast, no happiness) vs skipping lunch (hunger penalty).
 7. **Randomness:** start desk, daily skill offers, random email quests, delayer routes, and the presentation panel's questions vary per seed.
 
+### 4.5 `GameBalance` (tunable numbers)
+
+Every number in this document that a content pack may override is a field of `GameBalance`, defined in `rules` (Phase 2) with these defaults. `ContentPack.balance` (doc 13 §1) is `Partial<GameBalance>`; unknown keys are a validator warning. Until `rules` exists, the `content` module accepts `balance` as a record of named numbers (D-025).
+
+| Field | Default | Source |
+|---|---|---|
+| `dayLengthMinutes` | 6 (real minutes per 09:00–17:00 day) | §3 |
+| `decisionTimeScale` | 0.25 | §3 |
+| `missedQuestDeadlineEp` | −10 | §4.1 |
+| `missedTrainingDeadlineEp` | −20 | §4.1, §11 |
+| `missedTrainingFridayPp` | −15 | §11 |
+| `missedStatusReviewPp` | −10 | §13 |
+| `hungerFocusThreshold` / `hungerFocusModifier` / `hungerZeroFocusModifier` | 25 / 0.8 / 0.6 | §4.3, §5 |
+| `happinessLowThreshold` / `happinessLowModifier` | 30 / 0.8 | §4.3, §5 |
+| `happinessHighThreshold` / `happinessHighModifier` | 70 / 1.1 | §4.3 |
+| `decayPerHour` | `{ thirst: 12, hunger: 10, bladder: 14, happiness: 3 }` | §5 |
+| `bladderPerDrink` | 15 | §5 |
+| `dayStartMeters` | `{ thirst: 80, hunger: 70, bladder: 90 }`; `mondayHappiness` 60 | §5 |
+| `thirstSlowThreshold` / `thirstSlowFactor` / `thirstZeroSlowFactor` | 25 / 0.8 / 0.65 | §5 |
+| `bladderWarnings` | [30, 15] | §5 |
+| `bladderFailureHappiness` | −15 | §5.1 |
+| `refill` | water +60 / 5 min; kitchen +70 / 20 min; eat out +100 hunger, +25 happiness / 60 min; restroom to 100 / 8 min | §5 |
+| `delayerRangeM` / `delayerCooldownGameMin` | 2 / 90 | §6 |
+| `emailsPerDay` / `emailMinGapGameMin` | 4 / 45 | §8 |
+| `sitDownGameMin` | 2 | §8 |
+| `codeTimeLimitMs` | 1000 | §9 |
+| `trainingPassRatio` | 0.7 | §11 |
+| `maxPinnedQuests` | 3 | §10 |
+| `fallbackRoomMinAreaM2` | 6 | §10 |
+| `deckSlots` / `statusReviewSlides` | 5 / 3 | §13 |
+| `coverageBonusPerTopic` | 0.10 | §13 |
+| `lateSlideMinutes` | 10 (one slide removed per 10 min late) | §13 |
+
+Nested objects are merged field by field when a pack overrides them.
+
 ## 5. Needs
 
 Four meters, 0–100 (100 = fully satisfied). Decay is per game hour.
@@ -238,12 +273,13 @@ Enabled by the "Presenter tools" setting (off by default):
 
 `rules` is pure and deterministic, testable headless with a fake LLM and a fake code runner, like `importer` and `sim`.
 
-New ports:
+New ports (doc 02 §4 is the authoritative definition):
 
 ```ts
-/** Runs untrusted challenge code in an isolated worker with a time limit. */
+/** Runs untrusted challenge code in an isolated worker with a time limit (same as doc 02 §4). */
 interface CodeRunnerPort {
-  run(request: { code: string; functionName: string; tests: TestCase[]; timeLimitMs: number }): Promise<CodeRunResult>;
+  runFunction(req: { code: string; functionName: string; tests: TestCase[]; timeLimitMs: number }): Promise<CodeRunResult>;
+  runSnippet(req: { code: string; timeLimitMs: number }): Promise<SnippetResult>;   // captured console output, for `predict`
 }
 
 /** Grades an open answer against a rubric. */

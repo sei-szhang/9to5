@@ -1,6 +1,10 @@
 # Spec change requests
 
-Proposed changes to the spec package. The spec documents themselves are not edited (kickoff rule).
+Proposed changes to the spec package. Implementation work does not edit the spec documents (kickoff rule); the design work folds accepted SCRs into the next spec version.
+
+**Spec v1.2 (2026-12-15)** folds in SCR-001 to SCR-014 and SCR-016 to SCR-021. SCR-015 stays proposed (Phase 2, needs design). See `docs/SPEC-CHANGELOG.md`.
+
+SCR-001 to SCR-012: **folded into spec v1.2**.
 
 | ID | Date | Document | Proposal | Reason |
 |---|---|---|---|---|
@@ -21,7 +25,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 
 ## SCR-013: Remembered blueprint folder outside the app
 - Date / milestone: 2026-12-15 / M2.1 (owner feedback on M2, item 4)
-- Status: implemented-pending-spec
+- Status: folded into spec v1.2 (was implemented-pending-spec)
 - Spec sections affected: doc 01 §5.7 FR-PLT-01 (Settings) and §5.2 FR-IMP-01 (image sources); doc 02 §4 (ports); doc 06 step 1 "Floors"; doc 11 (Settings and editor chapters).
 - Change: Add a requirement: "The user can choose a folder of floor plan screenshots once (Settings → Files). The app remembers it in the browser and the editor's Floors step lists PNG, WebP and JPEG files from it, in addition to paste, drag-and-drop and the file picker. The app reads the folder only; nothing is uploaded or written." Add `BlueprintFolderPort` (`supported`, `current`, `choose`, `listImages`, `forget`) to the ports in doc 02 §4. The folder handle is browser-local state: it is not part of `Settings`, `BuildingSpec` or any export, and it is not migrated.
 - Reason: The owner rebuilds from each delivered zip in a fresh folder and does not want to copy screenshots into it every time. A browser cannot open a typed file path, so "configured path" is implemented as a remembered folder handle (File System Access API). Verified in Chrome: the picker is available from `file://`, and `file://` pages in different folders share the same IndexedDB, so the folder survives unzipping a new build elsewhere.
@@ -29,7 +33,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 
 ## SCR-014: Preset office maps, playable from the main menu
 - Date / milestone: 2026-12-15 / proposed after M2 (owner feedback item 2); implemented in the presets-and-walking milestone (M5 brought forward)
-- Status: implemented-pending-spec (floor 1, floor 2, the 2-floor demo office and, since issue #4, the generated 3-floor loop office)
+- Status: folded into spec v1.2 (was implemented-pending-spec)
 - Spec sections affected: doc 01 §5.1 FR-APP-01 and FR-APP-02 (menu, demo building), §5.6 acceptance criteria; doc 03 (where preset `BuildingSpec`s live and how they are versioned); doc 06 (M4 `demo:build`); doc 11 (Play chapter); `prompts/implementation-kickoff.md` milestone table (M4 demo building, M5 order); `fixtures/README.md`.
 - Change: Preset buildings are ordinary `BuildingSpec`s in `presets/` (`preset-demo-office`: floors 1 and 2 linked by Stair A and Elevator 1, three start desks on floor 2; `preset-floor-1`; `preset-floor-2`), listed in `presets/catalog.json` and embedded in the single HTML file. They are generated straight from the fixture ground truth (`fixtures/truth/`, derived from the SVG sources) by `npm run presets`; `--check` mode and a unit test keep them in sync and validate them. The Play lobby (`#/play`) lists presets first, then the user's saved buildings; `#/play/<id>` opens Play. Presets are read-only. Milestone order changed with the owner's agreement: presets and M5 (world, render, movement) before M3 (importer) and M4 (editor).
 - Reason: Quick testing without loading full real plans, and an HTML file that is immediately demoable.
@@ -38,7 +42,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 
 ## SCR-015: Manager NPC and in-person meetings
 - Date / milestone: 2026-12-15 / proposed after M2 (owner feedback item 3)
-- Status: proposed (needs design before implementation)
+- Status: proposed (needs design before implementation; not part of spec v1.2)
 - Spec sections affected: doc 09 §4 (economy and reward formula), §6 (NPC archetypes), §8 (inbox: invitations), §10 (quests), §14 (end of day), §16 (HUD), §19 (acceptance criteria); doc 13 (content pack schema: NPC role, meetings, quest steps, effects); doc 03 §5a (`SaveGame`: meeting attendance) and markers (manager office, meeting rooms); doc 06 / FR-EDT-05 and FR-EDT-10 (marking the manager's office, readiness check); doc 08 (NPC schedules already list `meeting(room)`).
 - Change: (1) A **manager** NPC role: a key NPC who is the target of some quest steps ("visit your manager"), sends briefings, and has an office or home location. (2) **In-person meetings**: scheduled events with a room, start time and duration. Attending means being in the room during the meeting. Attending, arriving late or skipping each have effects on EP, PP and happiness, both positive and negative (for example, skipping costs PP and manager standing but saves time for a quest that pays more). Meetings come from content (fixed per day, or sent as inbox invitations) and are scored by the rules engine.
 - Reason: Gives the work week real scheduling tradeoffs and a central character, as the owner requested.
@@ -46,7 +50,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 
 ## SCR-016: Collision and clearance against exact geometry, not grid cells
 - Date / milestone: 2026-12-15 / presets and walking (M5)
-- Status: implemented-pending-spec
+- Status: folded into spec v1.2 (was implemented-pending-spec)
 - Spec sections affected: doc 08 §4 (collision against the nav grid, invariant), §5 (clearance map, traversability, smoothing); doc 07 §1 (`FloorModel` outputs, wall rasterization width).
 - Change: The `FloorModel` gains a `CollisionGeometry` (wall segments as capsules, obstacle and restricted polygons, bars across doors that lead outside; closed doors stay solid) with a signed distance query. (1) The clearance map is the distance from each cell center to this geometry, plus a `reach` map (best distance among 3 × 3 samples in the cell). (2) Traversable means `clearance` ≥ radius; a path search falls back to `reach` ≥ radius when no such path exists (D-035). (3) Movement collision pushes the circle out of the exact geometry (X then Z, diagonal nudge, sidestep along walls) instead of out of blocked cells. The nav grid flags stay as specified and are still used for room lookup, flood fills and the "never inside a blocked cell" check. The property test asserts that the player circle never overlaps the geometry by more than 0.02 m and its center never enters a WALL, OBSTACLE, RESTRICTED or OUTSIDE cell over 10,000 random ticks.
 - Reason: Cell-based clearance rounds every gap down to whole 0.15 m cells, which closed real gaps (0.71 m beside the floor 2 stairs) to a 0.56 m player and made walking along walls feel jagged.
@@ -55,7 +59,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 
 ## SCR-017: CI runs on GitHub Actions, with a hosted preview of main
 - Date / milestone: 2026-12-15 / CI setup (issue #7)
-- Status: implemented-pending-spec
+- Status: folded into spec v1.2 (was implemented-pending-spec)
 - Spec sections affected: doc 10 §4 (CI pipeline as `.gitlab-ci.yml`, job list), AC-6 (CI runs lint, typecheck, dependency rules, tests, build and LOC report), M1 deliverables (CI config).
 - Change: The CI platform is GitHub Actions (`.github/workflows/ci.yml`), because the repository lives on GitHub. One job runs the doc 10 §4 verify, test and build jobs (lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage, content packs, build, size budget) and the SLOC report from `scripts/sloc.sh` instead of `cloc`. Every run uploads `9to5.html` with its SHA-256 as an artifact. New: pushes to `main` deploy `9to5.html` to GitHub Pages (https://sei-szhang.github.io/9to5/) as a playable preview, switched by the repository variable `PAGES_ENABLED`. The licenses, audit, semgrep, SBOM and perf jobs are not ported yet and stay in `.gitlab-ci.yml`, which is kept. Details in D-042.
 - Reason: `.gitlab-ci.yml` never ran on GitHub, so nothing checked pull requests; the owner wants hands-off merges gated on green CI and a clickable build.
@@ -63,7 +67,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 
 ## SCR-018: Importer S1 defaults for dark strokes
 - Date / milestone: 2026-12-15 / M3 importer (issue #1)
-- Status: implemented-pending-spec
+- Status: folded into spec v1.2 (was implemented-pending-spec)
 - Spec sections affected: doc 05 §10 (`inkMaxL` default 42), doc 05 S1 (classification priority: ink before colored layers).
 - Change: `inkMaxL` defaults to 46. In S1, a pixel at or below `inkMaxL` with chroma ≥ 40 whose nearest red sample is crimson is classified CRIMSON, not INK. All other dark pixels stay INK, including dark raspberry overlay edges, which S5 removes as overlay edge strokes. Details in D-043 and D-046.
 - Reason: gray stair treads (L* ≈ 42.4) were lost at 42, and WebP compression darkens the restricted border below the ink threshold, which broke the restricted outline on floor 1 WebP.
@@ -71,7 +75,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 
 ## SCR-019: Rotate the camera with the right mouse button
 - Date / milestone: 2026-12-15 / M6 (issue #10, from the human's laptop test #8)
-- Status: implemented-pending-spec
+- Status: folded into spec v1.2 (was implemented-pending-spec)
 - Spec sections affected: doc 07 §5 (camera: yaw fixed at 45°), §6 (cutaway), §7 (minimap view cone); doc 08 §3 (input bindings); doc 11 (controls).
 - Change: Holding the right mouse button and dragging horizontally turns the camera yaw around the player (0.008 rad per pixel; dragging right turns the view right). Home eases the yaw back to the default 45°. The browser context menu is suppressed on the Play canvas. Pitch and zoom are unchanged. WASD stays camera-relative at the current yaw and is re-applied while the camera turns. The cutaway already works from the camera position, so it hides the walls between camera and player at any yaw. The minimap stays north-up; its view cone follows the camera. The sun keeps its place relative to the camera. The controls hint lists "Right-drag turn · Home reset".
 - Reason: With a fixed yaw, room plaques on walls facing away from the camera could not be read, and the view always faced one way.
@@ -79,8 +83,16 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 
 ## SCR-020: Click an object to open its info menu
 - Date / milestone: 2026-12-15 / M6 (issue #11, from the human's laptop test #8)
-- Status: implemented-pending-spec
+- Status: folded into spec v1.2 (was implemented-pending-spec)
 - Spec sections affected: doc 08 §3 (input: a left click on an interactable walks to it and interacts on arrival), §8 (HUD); doc 07 §1 (`FloorModel`); doc 11 (controls).
 - Change: A left click within 0.75 m of an object (a POI, a stairs or elevator stop, or a door or opening within its half width) no longer walks there. It opens a small menu at the cursor with what the object is (vending machine and cafe come from `markers.vendors`), which room it is in (doors: the rooms on both sides, or "outside"), and its state (doors: open, or closed into a restricted area; stairs and elevator: the floors served; desks: start desk). The menu's entries are actions: "Take Stair A" / "Call the elevator" keep the old walk-and-use behaviour, "Go here" walks to the object, and Close (Esc) dismisses it. Entries are a list, so later actions (open a door, buy from the vending machine) are added as more entries. A click on bare floor still walks, and holding the button still steers. A click on the minimap is unchanged (walks, and uses a connector it lands on). Esc closes the menu before it opens the pause menu. `FloorModel` gains `doors` (`DoorInfo`: kind, plan position, width, closed, leads outside, room ids).
 - Reason: The human wants to inspect objects; actions come later.
 - Impact on other modules / phases: `world` (`FloorModel.doors`, derived, not persisted), `game` (picking, menu UI). No data format change. Phase 2 interactions (vending, NPCs) should add their actions to this menu.
+
+## SCR-021: World scale: enlarge each building evenly so corridors and doors are roomy
+- Date / milestone: 2026-12-15 / spec v1.2 (issue #21, the human chose "scale the whole floor evenly")
+- Status: in spec v1.2; implementation pending
+- Spec sections affected: doc 01 FR-WLD-05 (new); doc 03 §1 (game space), §3 `BuildingSpec.worldScale`, `schemaVersion` 2; doc 07 §1, §1a (new); doc 08 §9 tests; doc 06 Preview step (override); doc 11 chapter 6.
+- Change: Plan geometry is shown uniformly enlarged by one factor `k` per building, derived so the narrowest corridors (10th percentile of corridor typical width) are ≥ 3 person widths and doors ≥ 1.8 person widths (person width = 2 × collider radius = 0.56 m), clamped to [1, 1.6]. Heights, wall thickness, props, nav cell size and movement parameters are not scaled. Doors still narrower than 1.8 person widths after scaling are widened in place (derived only). `BuildingSpec.worldScale` optionally overrides the derived value; `schemaVersion` becomes 2 with a no-op migration.
+- Reason: The human found rooms, corridors and doors too cramped for the character, and asked that the floor plan's proportions be kept.
+- Impact on other modules / phases: `core` (schema v2, migration, config `personWidthM`, `corridorPersonWidths`, `doorPersonWidths`, `maxWorldScale`), `world` (`resolveWorldScale`, scaling before all derivations, door widening), `render` (consumes game-space geometry; nothing new), `editor` (Preview shows and overrides `k`), presets (regenerated at schema v2), tests (pinned `k` per preset). `sim` is unchanged. Phase 2 travel times grow by about `k`; doc 09 balance numbers are unchanged until playtesting says otherwise.

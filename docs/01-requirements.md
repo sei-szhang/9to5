@@ -44,7 +44,7 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 | ID | Requirement |
 |---|---|
 | FR-APP-01 | Main menu with: **Play**, **Building Editor**, **Settings**, **About**. |
-| FR-APP-02 | Play lists saved buildings and starts one. If none exist, it offers the editor and a bundled **demo building** built from the synthetic fixtures. |
+| FR-APP-02 | Play (`#/play`) lists the bundled **preset buildings** first (doc 03 §9: `preset-demo-office`, `preset-floor-1`, `preset-floor-2`, `preset-loop-office`), then the user's saved buildings, and starts one (`#/play/<id>`). Presets are read-only. With no saved buildings it also offers the editor. |
 | FR-APP-03 | The editor is loaded only when opened (code splitting, or deferred initialization in the single-file build). |
 | FR-APP-04 | A persistent, unobtrusive status area shows errors and long-running task progress. There are no blocking browser alerts or dialogs. |
 | FR-APP-05 | The app shows its version and build hash in About. |
@@ -53,7 +53,7 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 
 | ID | Requirement |
 |---|---|
-| FR-IMP-01 | Accepts PNG, JPEG and WebP images (paste, drag-and-drop, or file picker). |
+| FR-IMP-01 | Accepts PNG, JPEG and WebP images (paste, drag-and-drop, file picker, or the remembered blueprint folder, FR-PLT-05). |
 | FR-IMP-02 | Separates the image into semantic layers: ink, purple badge, green badge, green overlay, raspberry overlay, restricted crimson, base gray, white. |
 | FR-IMP-03 | Detects badges, classifies their glyph against an icon library, and masks badge plus rim before wall extraction. |
 | FR-IMP-04 | Detects text regions. It OCRs dark base labels and white overlay captions separately. |
@@ -83,6 +83,7 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 | FR-EDT-06 | Align & Link step: automatic floor alignment from matching connector badges, with manual two-point override. Stairs and elevator suggestions are shown on all floors for the user to confirm. |
 | FR-EDT-07 | Preview step: a 3D fly-through of the building using the game renderer. |
 | FR-EDT-08 | Undo and redo within the review step (at least 50 steps). |
+| FR-EDT-11 | "Copy preset into the editor": saves a copy of a preset building with a new id as a user building, so presets can be a starting point. |
 | FR-EDT-09 | Every element records whether it was `auto` or `edited`. Re-running extraction MUST NOT overwrite edited elements without confirmation. |
 
 ### 5.4 Building data and storage (BLD): see doc 03
@@ -99,18 +100,20 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 | ID | Requirement |
 |---|---|
 | FR-WLD-01 | Generates a low-poly 3D level for a floor: floor slabs per room type, extruded walls, door frames and open door leaves, restricted rooms shown closed with a neutral "Closed Area" sign, props at POIs, and room number plaques. |
-| FR-WLD-02 | Diablo-style camera: perspective with narrow FOV, fixed yaw of 45° and pitch of about 55°, follows the player smoothly, with limited zoom. |
+| FR-WLD-02 | Diablo-style camera: perspective with narrow FOV, default yaw 45° that the player can turn by dragging with the right mouse button (Home resets it), fixed pitch of about 55°, follows the player smoothly, with limited zoom. |
 | FR-WLD-03 | Wall cutaway: walls between the camera and the player fade or drop to knee height; a "low walls" toggle is provided. |
-| FR-WLD-04 | A minimap shows the current floor plan, the player and connectors. |
+| FR-WLD-04 | A north-up minimap shows the current floor plan, the player, connectors and the camera's view cone, with the floor and room name above it. |
+| FR-WLD-05 | Each building is shown **uniformly enlarged** by a world scale `k` ≥ 1 (derived per building, overridable) so that corridors are at least 3 person widths and doors at least 1.8 person widths, keeping the plan's proportions. Doors still too narrow after scaling are widened in place. Heights are not scaled (doc 07 §1a). |
 
 ### 5.6 Simulation and movement (MOV): see doc 08
 
 | ID | Requirement |
 |---|---|
 | FR-MOV-01 | Click-to-move (A* on the nav grid, with path smoothing) and WASD movement relative to the camera. Keyboard input cancels a click path. |
-| FR-MOV-02 | Collision against the nav grid. The player cannot enter walls, restricted rooms, obstacles, or outside the building. |
-| FR-MOV-03 | Interact (E key, or clicking a target) with connectors: stairs move one floor up or down; elevators show a floor picker. The transition fades out and in and places the player at the linked connector. |
+| FR-MOV-02 | Collision against the exact wall, obstacle and restricted geometry (not grid cells). The player cannot enter walls, restricted rooms, obstacles, or outside the building. |
+| FR-MOV-03 | Interact (E key, or an action in the object menu) with connectors: stairs move one floor up or down; elevators show a floor picker. The transition fades out and in and places the player at the linked connector. |
 | FR-MOV-04 | Fixed-timestep simulation (default 30 Hz) with interpolated rendering, and a seeded random number generator. |
+| FR-MOV-06 | Clicking an object (POI, connector stop, door or opening) opens a menu that describes it (what it is, its room, its state) and lists actions (doc 08 §3a). |
 | FR-MOV-05 | A procedural low-poly character (no external art assets) with walk and idle animations. |
 
 ### 5.7 Platform and settings (PLT)
@@ -121,6 +124,7 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 | FR-PLT-02 | An LLM client interface with an implementation for OpenAI-compatible chat completions. Phase 1 only uses it for "test connection". |
 | FR-PLT-03 | A storage interface over IndexedDB, with an in-memory implementation for tests. |
 | FR-PLT-04 | A capability check at startup (WebGL 2, IndexedDB, workers, OCR availability) shown in About, with clear fallbacks. |
+| FR-PLT-05 | Settings → Files: the user can choose a folder of floor plan screenshots once. The app remembers it in the browser, and the editor's Floors step lists its PNG, WebP and JPEG files in addition to paste, drag-and-drop and the file picker. The folder is read only; nothing is uploaded or written. Where the browser has no folder picker, the file picker is used. The folder is browser-local state, not part of `Settings`, `BuildingSpec` or any export (doc 02 §4 `BlueprintFolderPort`). |
 
 ### 5.8 Content and Phase 2 extension points (CNT, EXT)
 
@@ -151,7 +155,7 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 | NFR-MAINT-01 | Module boundaries (doc 02) are enforced automatically in CI. |
 | NFR-MAINT-02 | TypeScript `strict`, no `any` in exported APIs, lint clean, formatted. |
 | NFR-MAINT-03 | Every exported function, class and type has a short TSDoc summary. |
-| NFR-SIZE-01 | ≥ 5,000 LOC of TypeScript (excluding comments and blank lines), measured in CI with `cloc`. App code and test code are reported separately. App code alone SHOULD exceed 5,000 by the end of Phase 2. |
+| NFR-SIZE-01 | ≥ 5,000 LOC of TypeScript (excluding comments and blank lines), measured in CI with `scripts/sloc.sh` (same rules as `cloc`). App code and test code are reported separately. App code alone SHOULD exceed 5,000 by the end of Phase 2. |
 | NFR-UX-01 | Professional, consistent UI: one design system (CSS custom properties), keyboard accessible, visible focus, no layout shifts. |
 | NFR-UX-02 | Office-safe content: fictional names only, no security-evasion themes, no crude humor, neutral wording for bodily needs. Restricted areas are neutral and not part of gameplay. |
 
@@ -160,11 +164,11 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 | ID | Criterion |
 |---|---|
 | AC-1 | All golden fixture tests pass within the tolerances in `fixtures/README.md`, for both PNG and WebP inputs. |
-| AC-2 | The bundled demo building (fixtures floor1 + floor2) can be played: walk from the floor 1 entry to room 206 on floor 2 using the stairs, and return by elevator. |
+| AC-2 | The bundled preset `preset-demo-office` (fixtures floor1 + floor2) can be played from the Play lobby: walk from the floor 1 entry to room 206 on floor 2 using the stairs, and return by elevator. |
 | AC-3 | A real Zoom Workplace screenshot imports, and editing to a usable floor takes ≤ 15 minutes for the first floor and ≤ 5 minutes for each additional floor (measured by the user). |
 | AC-4 | NFR-PERF-01 is met on the work laptop. |
 | AC-5 | `9to5.html` runs from `file://` on the work laptop with no network access. |
-| AC-6 | CI is green: lint, typecheck, dependency rules, unit and golden tests, build, LOC report. |
+| AC-6 | CI (GitHub Actions, doc 10 §4) is green on `main`: every required job, including lint, typecheck, dependency rules, presets check, unit and golden tests, content packs, build with size budget, licenses, audit and the LOC report. |
 | AC-7 | The user manual's Phase 1 chapters (doc 11) are complete. |
 
 ## 8. Spikes (do first; they can change the plan)

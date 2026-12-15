@@ -30,7 +30,6 @@ describe("importer performance", () => {
       { clock: performance },
     );
     const ms = performance.now() - t0;
-    if (r.ok) console.log("TIMINGS", JSON.stringify(r.value.timings));
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.value.rooms.rooms.length).toBeGreaterThanOrEqual(4 * 6);
     expect(ms).toBeLessThan(BUDGET_MS);

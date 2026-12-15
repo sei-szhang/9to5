@@ -9,6 +9,8 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
 - **Entry**: `app/play/PlayRoute.tsx` mounts `PlayScreen` at `#/play/<buildingId>` (D-041).
 - **Tests**: `npx vitest run --project unit src/game`; the screen itself is checked in headless
   Chrome (see `render`).
+- **HUD layout**: floor and room name sit above the minimap in the bottom-right corner (D-057);
+  the top-left keeps the interaction hint and the controls line.
 - **Gotchas**: commands go to the sim through `CommandQueue` with the current tick; never mutate
   sim state directly. The session pauses while hidden or while a dialog is open. Keys: Esc
   pause or close, M minimap, F3 stats, E use, right-drag turns the camera,

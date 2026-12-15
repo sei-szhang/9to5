@@ -75,14 +75,18 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   return (
     <div class="play">
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
-      <canvas
-        ref={minimap}
-        class="play__minimap"
-        width={MINIMAP_PX}
-        height={MINIMAP_PX}
-        hidden={!showMap}
-        aria-label="Minimap. Click to walk there."
-      />
+      {/* Floor and room name sit on top of the minimap as one corner block (D-057). */}
+      <div class="play__corner">
+        {hud ? <Place hud={hud} /> : null}
+        <canvas
+          ref={minimap}
+          class="play__minimap"
+          width={MINIMAP_PX}
+          height={MINIMAP_PX}
+          hidden={!showMap}
+          aria-label="Minimap. Click to walk there."
+        />
+      </div>
       {hud ? <Hud hud={hud} /> : null}
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       {hud?.choice && !paused ? (
@@ -153,13 +157,18 @@ function useGameSession(
   }, [props.spec]);
 }
 
+function Place({ hud }: { readonly hud: HudState }): JSX.Element {
+  return (
+    <div class="play__place" aria-live="polite">
+      <span class="play__floor">{hud.floorName}</span>
+      {hud.roomLabel ? <span class="play__room">{hud.roomLabel}</span> : null}
+    </div>
+  );
+}
+
 function Hud({ hud }: { readonly hud: HudState }): JSX.Element {
   return (
     <div class="play__hud" aria-live="polite">
-      <div class="play__place">
-        <span class="play__floor">{hud.floorName}</span>
-        {hud.roomLabel ? <span class="play__room">{hud.roomLabel}</span> : null}
-      </div>
       {hud.hint ? <div class="play__hint">{hud.hint}</div> : null}
       <div class="play__keys">
         WASD or click to walk · Shift hurry · Right-drag turn · Home reset · E use · M map · F3

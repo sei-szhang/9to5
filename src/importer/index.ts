@@ -27,3 +27,16 @@ export {
   type BadgeOutput,
   type GlyphSampler,
 } from "./stages/s02-badges";
+export {
+  detectOverlays,
+  componentPolygon,
+  strokeWidth,
+  type OverlayOutput,
+} from "./stages/s03-overlays";
+export {
+  detectText,
+  ocrCrop,
+  otsuThreshold,
+  bicubicScale,
+  type TextOutput,
+} from "./stages/s04-text";

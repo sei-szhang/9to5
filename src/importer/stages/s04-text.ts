@@ -26,6 +26,7 @@ const MAX_TEXT_STROKE_PX = 3;
 const BBOX_PAD_PX = 2;
 const CROP_PAD_PX = 8;
 const TEXT_MASK_PAD_PX = 1;
+const STRAIGHT_STROKE_MIN_ELONGATION = 25;
 /** Lightness of tinted ink strokes inside overlays (anti-aliased, lighter than plain ink). */
 const TINTED_TEXT_MAX_L = 50;
 const TINTED_TEXT_MARGIN_L = 10;
@@ -106,8 +107,42 @@ function characters(
     if (Math.max(width, height) > 3 * config.textMaxHeightPx) return false;
     if (height < config.textMinHeightPx || height > config.textMaxHeightPx) return false;
     if (width > 2 * config.textMaxHeightPx) return false;
+    if (isDiagonalStroke(c, classes.width)) return false;
     return strokeWidth(c, classes.width) <= MAX_TEXT_STROKE_PX;
   });
+}
+
+/**
+ * A lone straight diagonal stroke is a door leaf whose wall end is hidden (under a restricted
+ * outline or a badge), not a character.
+ */
+function isDiagonalStroke(c: Component, imageWidth: number): boolean {
+  let sx = 0;
+  let sy = 0;
+  for (const p of c.pixels) {
+    sx += p % imageWidth;
+    sy += Math.floor(p / imageWidth);
+  }
+  const mx = sx / c.area;
+  const my = sy / c.area;
+  let xx = 0;
+  let yy = 0;
+  let xy = 0;
+  for (const p of c.pixels) {
+    const dx = (p % imageWidth) - mx;
+    const dy = Math.floor(p / imageWidth) - my;
+    xx += dx * dx;
+    yy += dy * dy;
+    xy += dx * dy;
+  }
+  const tr = xx + yy;
+  const det = xx * yy - xy * xy;
+  const disc = Math.sqrt(Math.max(0, (tr * tr) / 4 - det));
+  const major = tr / 2 + disc;
+  const minor = Math.max(1e-9, tr / 2 - disc);
+  if (major / minor < STRAIGHT_STROKE_MIN_ELONGATION) return false;
+  const angle = Math.abs((Math.atan2(2 * xy, xx - yy) / 2) * (180 / Math.PI));
+  return angle >= 25 && angle <= 65;
 }
 
 type Line = Omit<TextRegion, "id"> & { pictogram: boolean; chars: number };

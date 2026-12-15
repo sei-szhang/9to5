@@ -3,10 +3,29 @@ import { labelComponents, type Component } from "../lib/components";
 import { simplifyPolyline } from "../lib/contour";
 import { distanceTransform } from "../lib/distance";
 import { createMask, fillPolygon } from "../lib/mask";
-import { segLength, type Seg } from "../lib/segments";
+import { mergeCollinear, segLength, type Seg } from "../lib/segments";
 import { skeletonEdges, thin, type SkeletonEdge } from "../lib/skeleton";
-import { ColorClass, type Mask, type NonWall, type OverlayRegion } from "../types";
+import {
+  ColorClass,
+  type LeafCandidate,
+  type Mask,
+  type NonWall,
+  type ObstacleDraft,
+  type OverlayRegion,
+  type RestrictedRegion,
+  type StageContext,
+} from "../types";
 import type { ClassMap } from "./s01-classify";
+import type { BadgeOutput } from "./s02-badges";
+import { classifyStructures } from "./s05-structures";
+import {
+  bridgeBadges,
+  cleanWalls,
+  inkWalls,
+  restrictedWalls,
+  splitLeaves,
+  type WallSeg,
+} from "./s05-walls";
 
 /** Ink pixels with this chroma or more, near an overlay's edge, are the overlay's edge stroke. */
 const OVERLAY_EDGE_MIN_CHROMA = 45;
@@ -237,3 +256,43 @@ function profileCoverage(
 
 /** Re-exported for the stage tests: the class of ink pixels. */
 export const INK_CLASS = ColorClass.INK;
+
+/** Output of S5. */
+export interface InkOutput {
+  readonly walls: WallSeg[];
+  readonly leaves: LeafCandidate[];
+  readonly obstacles: ObstacleDraft[];
+  readonly nonWalls: NonWall[];
+  /** Ink after removing text, badges, overlay edges, specks and dashes (S6 samples it). */
+  readonly ink: Mask;
+}
+
+/** S5 — ink structures: walls, door-leaf candidates, obstacles, non-walls (doc 05 S5). */
+export function extractInk(
+  classes: ClassMap,
+  badges: BadgeOutput,
+  textMask: Mask,
+  overlays: readonly OverlayRegion[],
+  restricted: readonly RestrictedRegion[],
+  config: ImporterConfig,
+  ctx: StageContext,
+): InkOutput {
+  const ink = inkMask(classes, textMask, badges.mask, overlays, config);
+  const dashes = removeDashes(ink, config);
+  const dt = distanceTransform(ink);
+  const segs = fitSegments(skeletonOf(ink, dt), classes, dt, config.rdpEpsilonPx);
+  const premerged = mergeCollinear(segs, 3, 2, config.mergeGapPx);
+  const structures = classifyStructures(premerged, ink, config);
+  const hidden = restrictedWalls(restricted);
+  const { leaves, rest } = splitLeaves(structures.segments, badges.badges, hidden, config);
+  const cleaned = inkWalls(cleanWalls(rest, config));
+  const bridged = bridgeBadges(cleaned, badges.badges, config, ctx);
+  ctx.debugLayer("ink", ink);
+  return {
+    walls: [...bridged, ...hidden],
+    leaves,
+    obstacles: structures.obstacles,
+    nonWalls: [...dashes, ...structures.nonWalls],
+    ink,
+  };
+}

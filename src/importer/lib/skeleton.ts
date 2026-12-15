@@ -1,7 +1,10 @@
 import type { Vec2 } from "../../core";
 import type { Mask } from "../types";
 
-/** Zhang–Suen thinning of a binary mask (returns a new mask, 8-connected one-pixel-wide lines). */
+/**
+ * Guo–Hall thinning of a binary mask (returns a new mask, 8-connected one-pixel-wide lines).
+ * Unlike Zhang–Suen it keeps two-pixel-thick diagonal strokes such as door leaves.
+ */
 export function thin(m: Mask): Mask {
   const w = m.width;
   const h = m.height;
@@ -34,15 +37,14 @@ function shouldRemove(img: Uint8Array, w: number, i: number, pass: number): bool
   const p7 = img[i + w - 1] ?? 0;
   const p8 = img[i - 1] ?? 0;
   const p9 = img[i - w - 1] ?? 0;
-  const b = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
-  if (b < 2 || b > 6) return false;
-  const seq = [p2, p3, p4, p5, p6, p7, p8, p9, p2];
-  let a = 0;
-  for (let k = 0; k < 8; k += 1) if (seq[k] === 0 && seq[k + 1] === 1) a += 1;
-  if (a !== 1) return false;
-  return pass === 0
-    ? p2 * p4 * p6 === 0 && p4 * p6 * p8 === 0
-    : p2 * p4 * p8 === 0 && p2 * p6 * p8 === 0;
+  const c = (+!p2 & (p3 | p4)) + (+!p4 & (p5 | p6)) + (+!p6 & (p7 | p8)) + (+!p8 & (p9 | p2));
+  if (c !== 1) return false;
+  const n1 = (p9 | p2) + (p3 | p4) + (p5 | p6) + (p7 | p8);
+  const n2 = (p2 | p3) + (p4 | p5) + (p6 | p7) + (p8 | p9);
+  const n = Math.min(n1, n2);
+  if (n < 2 || n > 3) return false;
+  const mm = pass === 0 ? (p6 | p7 | +!p9) & p8 : (p2 | p3 | +!p5) & p4;
+  return mm === 0;
 }
 
 /** Edge of the skeleton graph: a pixel path between two nodes (or a closed loop). */

@@ -129,12 +129,17 @@ export interface WallSegment {
   readonly confidence: number;
 }
 
-/** Possible door leaf (S5). `attach` is the endpoint at the wall. */
+/** Possible door leaf (S5). */
 export interface LeafCandidate {
+  /** Hinge end (at the wall). */
   readonly a: Vec2Px;
+  /** Free end (tip). */
   readonly b: Vec2Px;
   readonly thickness: number;
+  /** The hinge is hidden by a badge mask (lower confidence). */
   readonly masked: boolean;
+  /** The hinge sits on a restricted outline, which hides the door gap under its stroke. */
+  readonly onRestricted: boolean;
 }
 
 /** Obstacle outline (S5). */

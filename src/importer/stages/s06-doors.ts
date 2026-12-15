@@ -1,0 +1,306 @@
+import type { ImporterConfig, Vec2 } from "../../core";
+import {
+  angleDiff,
+  lineDistance,
+  project,
+  segAngle,
+  segDistance,
+  segLength,
+} from "../lib/segments";
+import type { DoorDraft, LeafCandidate, Mask, StageContext } from "../types";
+import type { WallSeg } from "./s05-walls";
+
+const DEG = Math.PI / 180;
+const GAP_MAX_ANGLE_DEG = 8;
+const GAP_MAX_OFFSET_PX = 3;
+const CONNECT_TOLERANCE_PX = 3;
+const LEAF_AT_GAP_TOLERANCE_PX = 5;
+const GAP_MAX_INK_SHARE = 0.2;
+const OPENING_CONFIDENCE = 0.6;
+const MASKED_PENALTY = 0.8;
+
+/** A wall end that touches no other wall. */
+interface FreeEnd {
+  readonly wall: WallSeg;
+  readonly p: Vec2;
+  /** Unit vector pointing out of the wall at this end. */
+  readonly out: Vec2;
+}
+
+/** A door with references to its host walls (ids are assigned after S6). */
+export interface DoorFound extends Omit<DoorDraft, "id" | "hostWallIds" | "leadsOutside"> {
+  readonly hosts: readonly WallSeg[];
+}
+
+/** Output of S6. */
+export interface DoorOutput {
+  readonly doors: DoorFound[];
+  /** Walls after doors were cut into restricted outlines and gap-less leaves became walls. */
+  readonly walls: WallSeg[];
+}
+
+function sub(a: Vec2, b: Vec2): Vec2 {
+  return [a[0] - b[0], a[1] - b[1]];
+}
+
+function dist(a: Vec2, b: Vec2): number {
+  return Math.hypot(a[0] - b[0], a[1] - b[1]);
+}
+
+function unit(v: Vec2): Vec2 {
+  const l = Math.hypot(v[0], v[1]) || 1;
+  return [v[0] / l, v[1] / l];
+}
+
+/** S6 — doors and openings from wall gaps and leaves (doc 05 S6). */
+export function detectDoors(
+  walls: readonly WallSeg[],
+  leaves: readonly LeafCandidate[],
+  ink: Mask,
+  config: ImporterConfig,
+  ctx: StageContext,
+): DoorOutput {
+  const used = new Set<LeafCandidate>();
+  const doors: DoorFound[] = [];
+  for (const [e1, e2] of gapPairs(freeEnds(walls), ink, config)) {
+    doors.push(classifyGap(e1, e2, leaves, used));
+  }
+  let out = [...walls];
+  for (const leaf of leaves.filter((l) => !used.has(l) && l.onRestricted)) {
+    const cut = cutRestricted(out, leaf, config);
+    if (!cut) continue;
+    used.add(leaf);
+    out = cut.walls;
+    doors.push(cut.door);
+  }
+  for (const leaf of leaves.filter((l) => !used.has(l))) {
+    out.push({
+      a: leaf.a,
+      b: leaf.b,
+      thickness: leaf.thickness,
+      confidence: 0.5,
+      restricted: false,
+    });
+  }
+  for (const d of doors.filter((x) => x.hosts.length < 2)) {
+    ctx.warn("W008", "Door without a pair of host walls (low confidence).", d.center);
+  }
+  doors.sort((a, b) => a.center[1] - b.center[1] || a.center[0] - b.center[0]);
+  return { doors, walls: out };
+}
+
+/** Wall ends (of ink walls) that touch no other wall (S6 step 1). */
+function freeEnds(walls: readonly WallSeg[]): FreeEnd[] {
+  const out: FreeEnd[] = [];
+  for (const w of walls) {
+    if (w.restricted) continue;
+    for (const [p, q] of [
+      [w.a, w.b],
+      [w.b, w.a],
+    ] as const) {
+      const touches = walls.some(
+        (o) =>
+          o !== w && segDistance(p, o) <= Math.max(CONNECT_TOLERANCE_PX, o.thickness / 2 + 1.5),
+      );
+      if (!touches) out.push({ wall: w, p, out: unit(sub(p, q)) });
+    }
+  }
+  return out;
+}
+
+/** Facing, collinear free ends with a clear gap between them, closest first (S6 step 2). */
+function gapPairs(
+  ends: readonly FreeEnd[],
+  ink: Mask,
+  config: ImporterConfig,
+): [FreeEnd, FreeEnd][] {
+  const candidates: { e1: FreeEnd; e2: FreeEnd; d: number }[] = [];
+  for (let i = 0; i < ends.length; i += 1) {
+    for (let j = i + 1; j < ends.length; j += 1) {
+      const e1 = ends[i];
+      const e2 = ends[j];
+      if (!e1 || !e2 || e1.wall === e2.wall) continue;
+      const d = dist(e1.p, e2.p);
+      if (d < config.gapMinPx || d > config.gapMaxPx) continue;
+      if (!facing(e1, e2)) continue;
+      if (inkShare(ink, e1.p, e2.p) > GAP_MAX_INK_SHARE) continue;
+      candidates.push({ e1, e2, d });
+    }
+  }
+  candidates.sort((a, b) => a.d - b.d);
+  const taken = new Set<FreeEnd>();
+  const out: [FreeEnd, FreeEnd][] = [];
+  for (const c of candidates) {
+    if (taken.has(c.e1) || taken.has(c.e2)) continue;
+    taken.add(c.e1).add(c.e2);
+    out.push([c.e1, c.e2]);
+  }
+  return out;
+}
+
+function facing(e1: FreeEnd, e2: FreeEnd): boolean {
+  if (angleDiff(segAngle(e1.wall), segAngle(e2.wall)) > GAP_MAX_ANGLE_DEG * DEG) return false;
+  // Short pieces next to thick corners are skewed by the skeleton: allow half a wall width more.
+  const tol = Math.max(GAP_MAX_OFFSET_PX, Math.max(e1.wall.thickness, e2.wall.thickness) / 2 + 1);
+  if (lineDistance(e2.p, e1.wall) > tol) return false;
+  if (lineDistance(e1.p, e2.wall) > tol) return false;
+  const v = unit(sub(e2.p, e1.p));
+  return v[0] * e1.out[0] + v[1] * e1.out[1] > 0.9 && -(v[0] * e2.out[0] + v[1] * e2.out[1]) > 0.9;
+}
+
+/** Share of ink pixels on the line between two points, ignoring 3 px at each end. */
+function inkShare(ink: Mask, a: Vec2, b: Vec2): number {
+  const len = dist(a, b);
+  let hits = 0;
+  let n = 0;
+  for (let t = 3; t <= len - 3; t += 1) {
+    const x = Math.floor(a[0] + ((b[0] - a[0]) * t) / len);
+    const y = Math.floor(a[1] + ((b[1] - a[1]) * t) / len);
+    n += 1;
+    if (ink.data[y * ink.width + x]) hits += 1;
+  }
+  return n === 0 ? 0 : hits / n;
+}
+
+function attachedLeaves(
+  p: Vec2,
+  leaves: readonly LeafCandidate[],
+  used: ReadonlySet<LeafCandidate>,
+): LeafCandidate[] {
+  return leaves.filter((l) => !used.has(l) && dist(l.a, p) <= LEAF_AT_GAP_TOLERANCE_PX);
+}
+
+/** Single, double or opening (S6 step 3) with a confidence (step 5). */
+function classifyGap(
+  e1: FreeEnd,
+  e2: FreeEnd,
+  leaves: readonly LeafCandidate[],
+  used: Set<LeafCandidate>,
+): DoorFound {
+  const width = dist(e1.p, e2.p);
+  const dir = unit(sub(e2.p, e1.p));
+  const base = {
+    center: [(e1.p[0] + e2.p[0]) / 2, (e1.p[1] + e2.p[1]) / 2] as Vec2,
+    gap: [e1.p, e2.p] as const,
+    widthPx: width,
+    wallAngleRad: segAngle({ a: e1.p, b: e2.p }),
+    hosts: [e1.wall, e2.wall],
+  };
+  const collinearity =
+    1 - angleDiff(segAngle(e1.wall), segAngle(e2.wall)) / (GAP_MAX_ANGLE_DEG * DEG);
+  const l1 = attachedLeaves(e1.p, leaves, used);
+  const l2 = attachedLeaves(e2.p, leaves, used);
+  const double = pickDouble(l1, l2, width, dir);
+  if (double) {
+    for (const l of double) used.add(l);
+    const side = swingSide(dir, double[0]);
+    return {
+      ...base,
+      kind: "double",
+      swingSide: side,
+      leafLengthPx: (segLength(double[0]) + segLength(double[1])) / 2,
+      confidence: confidence([collinearity, angleScore(double[0], dir), 1], double),
+    };
+  }
+  const single = [...l1, ...l2].find((l) => {
+    const r = segLength(l) / width;
+    return r >= 0.7 && r <= 1.3;
+  });
+  if (single) {
+    used.add(single);
+    const ratio = segLength(single) / width;
+    return {
+      ...base,
+      kind: "single",
+      swingSide: swingSide(dir, single),
+      hinge: single.a,
+      leafLengthPx: segLength(single),
+      confidence: confidence(
+        [collinearity, angleScore(single, dir), 1 - Math.abs(1 - ratio)],
+        [single],
+      ),
+    };
+  }
+  return { ...base, kind: "opening", swingSide: 0, confidence: OPENING_CONFIDENCE };
+}
+
+function pickDouble(
+  l1: readonly LeafCandidate[],
+  l2: readonly LeafCandidate[],
+  width: number,
+  dir: Vec2,
+): [LeafCandidate, LeafCandidate] | undefined {
+  const half = (l: LeafCandidate): boolean => {
+    const r = segLength(l) / width;
+    return r >= 0.35 && r <= 0.65;
+  };
+  for (const a of l1.filter(half)) {
+    for (const b of l2.filter(half)) {
+      if (swingSide(dir, a) === swingSide(dir, b)) return [a, b];
+    }
+  }
+  return undefined;
+}
+
+/** Side of the wall the leaf opens to: sign of cross(gap direction, tip − hinge). */
+function swingSide(dir: Vec2, leaf: LeafCandidate): 1 | -1 {
+  const v = sub(leaf.b, leaf.a);
+  return dir[0] * v[1] - dir[1] * v[0] >= 0 ? 1 : -1;
+}
+
+function angleScore(leaf: LeafCandidate, dir: Vec2): number {
+  const a = angleDiff(segAngle(leaf), segAngle({ a: [0, 0], b: dir }));
+  return Math.max(0, 1 - Math.abs(a - Math.PI / 4) / (Math.PI / 4));
+}
+
+function confidence(parts: readonly number[], leaves: readonly LeafCandidate[]): number {
+  const mean = parts.reduce((s, v) => s + Math.max(0, Math.min(1, v)), 0) / parts.length;
+  return leaves.some((l) => l.masked) ? mean * MASKED_PENALTY : mean;
+}
+
+/**
+ * A door hidden under a restricted outline: the gap starts at the leaf's hinge and runs along the
+ * outline edge toward the leaf tip, one leaf length long. The edge is split around the gap.
+ */
+function cutRestricted(
+  walls: readonly WallSeg[],
+  leaf: LeafCandidate,
+  config: ImporterConfig,
+): { walls: WallSeg[]; door: DoorFound } | undefined {
+  const edge = walls.find(
+    (w) => w.restricted && segDistance(leaf.a, w) <= config.leafAttachTolPx + w.thickness / 2,
+  );
+  if (!edge) return undefined;
+  const len = segLength(edge);
+  const t0 = project(leaf.a, edge);
+  const tipT = project(leaf.b, edge);
+  const width = segLength(leaf);
+  const t1 = tipT >= t0 ? t0 + width / len : t0 - width / len;
+  const lo = Math.max(0, Math.min(t0, t1));
+  const hi = Math.min(1, Math.max(t0, t1));
+  const at = (t: number): Vec2 => [
+    edge.a[0] + (edge.b[0] - edge.a[0]) * t,
+    edge.a[1] + (edge.b[1] - edge.a[1]) * t,
+  ];
+  const pieces: WallSeg[] = [];
+  if (lo * len >= config.minWallLenPx) pieces.push({ ...edge, b: at(lo) });
+  if ((1 - hi) * len >= config.minWallLenPx) pieces.push({ ...edge, a: at(hi) });
+  const g0 = at(lo);
+  const g1 = at(hi);
+  const dir = unit(sub(g1, g0));
+  return {
+    walls: [...walls.filter((w) => w !== edge), ...pieces],
+    door: {
+      kind: "single",
+      center: [(g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2],
+      gap: [g0, g1],
+      widthPx: dist(g0, g1),
+      wallAngleRad: segAngle(edge),
+      swingSide: swingSide(dir, leaf),
+      hinge: leaf.a,
+      leafLengthPx: width,
+      hosts: pieces,
+      confidence: confidence([1, angleScore(leaf, dir), 0.8], [leaf]),
+    },
+  };
+}

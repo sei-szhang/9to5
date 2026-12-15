@@ -3,10 +3,12 @@ import { fillHoles, labelComponents } from "../lib/components";
 import {
   angleDiff,
   collinear,
+  mergeCollinear,
   project,
   segAngle,
   segDistance,
   segLength,
+  snapToAxis,
   type Seg,
 } from "../lib/segments";
 import type { Mask, NonWall, ObstacleDraft } from "../types";
@@ -16,6 +18,8 @@ const STAIR_MAX_ANGLE_DEG = 10;
 const STAIR_LENGTH_TOLERANCE = 0.25;
 const STAIR_MAX_SPACING_CV = 0.3;
 const FRAME_TOLERANCE_PX = 3;
+const TREAD_REJOIN_GAP_PX = 8;
+const TREAD_REJOIN_ANGLE_DEG = 6;
 const DETAIL_MAX_ANGLE_DEG = 5;
 const DETAIL_MAX_OFFSET_PX = 10;
 const DETAIL_MIN_SHARE = 0.8;
@@ -72,7 +76,14 @@ function removeInside(segs: readonly Seg[], r: Rect, pad: number): Seg[] {
 
 /** Stair treads: ≥ 4 near-parallel segments of similar length at regular spacing (S5 step 5). */
 export function findStairs(segs: readonly Seg[], config: ImporterConfig): Rect[] {
-  const candidates = segs.filter((s) => segLength(s) >= 6);
+  // Treads crossed by a travel arrow are split into pieces: rejoin them for grouping.
+  // Pieces bend near junctions in the skeleton: snap them to the axis before rejoining.
+  const thin = segs
+    .filter((s) => s.thickness < config.exteriorMinThicknessPx && segLength(s) >= 3)
+    .map((s) => snapToAxis(s, TREAD_REJOIN_ANGLE_DEG));
+  const candidates = mergeCollinear(thin, 3, 1.5, TREAD_REJOIN_GAP_PX).filter(
+    (s) => segLength(s) >= 6,
+  );
   const used = new Set<Seg>();
   const out: Rect[] = [];
   for (const s of candidates) {
@@ -262,8 +273,7 @@ function growFrame(segs: readonly Seg[], start: Rect): Rect {
   let box = start;
   for (let k = 0; k < 4; k += 1) {
     const touching = segs.filter(
-      (s) =>
-        segLength(s) <= limit && touchesRect(s, box, FRAME_TOLERANCE_PX),
+      (s) => segLength(s) <= limit && touchesRect(s, box, FRAME_TOLERANCE_PX),
     );
     const next = segBounds([
       ...touching,

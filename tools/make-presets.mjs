@@ -56,7 +56,8 @@ export const PRESETS = [
   {
     id: "preset-demo-office",
     name: "Demo office (2 floors)",
-    description: "Both sample floors linked by stairs and an elevator. Desks, kitchen, meeting rooms.",
+    description:
+      "Both sample floors linked by stairs and an elevator. Desks, kitchen, meeting rooms.",
     floors: ["floor1", "floor2"],
   },
   {
@@ -190,7 +191,8 @@ function distToSegment(p, a, b) {
   const abx = b[0] - a[0];
   const aby = b[1] - a[1];
   const len2 = abx * abx + aby * aby;
-  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * abx + (p[1] - a[1]) * aby) / len2));
+  const t =
+    len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * abx + (p[1] - a[1]) * aby) / len2));
   return Math.hypot(p[0] - (a[0] + t * abx), p[1] - (a[1] + t * aby));
 }
 
@@ -201,7 +203,8 @@ function distToSegment(p, a, b) {
  */
 function traceRegion(raster, value) {
   const { width, height, cells } = raster;
-  const at = (x, y) => x >= 0 && y >= 0 && x < width && y < height && cells[y * width + x] === value;
+  const at = (x, y) =>
+    x >= 0 && y >= 0 && x < width && y < height && cells[y * width + x] === value;
   const next = new Map();
   const key = (x, y) => y * (width + 1) + x;
   const addEdge = (x1, y1, x2, y2) => next.set(key(x1, y1), [x2, y2, x1, y1]);
@@ -296,8 +299,16 @@ function buildFloor(fixture, level, floorId) {
   const offset = [truth.image.render.offsetX, truth.image.render.offsetY];
 
   const gaps = [
-    ...truth.doors.map((d) => ({ center: d.center, width: d.width, kind: wallKindAt(truth, d.center) })),
-    ...truth.openings.map((o) => ({ center: o.center, width: o.width, kind: wallKindAt(truth, o.center) })),
+    ...truth.doors.map((d) => ({
+      center: d.center,
+      width: d.width,
+      kind: wallKindAt(truth, d.center),
+    })),
+    ...truth.openings.map((o) => ({
+      center: o.center,
+      width: o.width,
+      kind: wallKindAt(truth, o.center),
+    })),
   ];
   const realWalls = truth.walls.filter((w) => w.kind !== "detail");
   const merged = mergeAcrossGaps(realWalls, gaps);
@@ -318,7 +329,11 @@ function buildFloor(fixture, level, floorId) {
     const host = walls.find((w) => onLine(w, g.center, 1) && distToSegment(g.center, w.a, w.b) < 1);
     const d = host ? wallDir(host) : [1, 0];
     const h = g.width / 2 + 1;
-    raster.stroke([g.center[0] - d[0] * h, g.center[1] - d[1] * h], [g.center[0] + d[0] * h, g.center[1] + d[1] * h], 1.5);
+    raster.stroke(
+      [g.center[0] - d[0] * h, g.center[1] - d[1] * h],
+      [g.center[0] + d[0] * h, g.center[1] + d[1] * h],
+      1.5,
+    );
   }
   raster.fill(0, 0, -2);
 
@@ -327,7 +342,8 @@ function buildFloor(fixture, level, floorId) {
   truth.rooms.forEach((r, i) => {
     const seed = [Math.round(r.labelAt[0]), Math.round(r.labelAt[1] - 6 * zoom)];
     const value = i + 1;
-    if (raster.fill(seed[0], seed[1], value) === 0) throw new Error(`${fixture}: room ${r.label} seed is not free`);
+    if (raster.fill(seed[0], seed[1], value) === 0)
+      throw new Error(`${fixture}: room ${r.label} seed is not free`);
     const extra = info[r.label] ?? { type: "unknown" };
     rooms.push({
       value,
@@ -431,10 +447,24 @@ function buildFloor(fixture, level, floorId) {
     level,
     elevationM: (level - 1) * FLOOR_TO_FLOOR_M,
     wallHeightM: WALL_HEIGHT_M,
-    source: { imageHash: `preset:${fixture}`, widthPx: size.width, heightPx: size.height, fileName: `${fixture}.png` },
+    source: {
+      imageHash: `preset:${fixture}`,
+      widthPx: size.width,
+      heightPx: size.height,
+      fileName: `${fixture}.png`,
+    },
     // Floor 1 SVG units are the reference: plan = mpp · px − mpp · offset (alignmentToFloor1).
-    transform: { metersPerPixel: round6(mpp), rotationRad: 0, translateM: [round6(-mpp * offset[0]), round6(-mpp * offset[1])] },
-    scaleEstimate: { method: "manual", metersPerPixel: round6(mpp), confidence: 1, samples: truth.doors.length },
+    transform: {
+      metersPerPixel: round6(mpp),
+      rotationRad: 0,
+      translateM: [round6(-mpp * offset[0]), round6(-mpp * offset[1])],
+    },
+    scaleEstimate: {
+      method: "manual",
+      metersPerPixel: round6(mpp),
+      confidence: 1,
+      samples: truth.doors.length,
+    },
     walls,
     doors,
     rooms: rooms.map((r) => r.spec),
@@ -472,7 +502,9 @@ function doorSpec(d, kind, walls, raster, size) {
   const sideCell = (s) => {
     const x = Math.round(d.center[0] + normal[0] * s * 10);
     const y = Math.round(d.center[1] + normal[1] * s * 10);
-    return x < 0 || y < 0 || x >= size.width || y >= size.height ? -2 : raster.cells[y * size.width + x];
+    return x < 0 || y < 0 || x >= size.width || y >= size.height
+      ? -2
+      : raster.cells[y * size.width + x];
   };
   const leadsOutside = sideCell(1) === -2 || sideCell(-1) === -2;
   const base = {
@@ -491,14 +523,22 @@ function doorSpec(d, kind, walls, raster, size) {
   if (kind === "double") return { ...base, swingSide, leafLengthPx: round(d.leaves[0].length) };
   const hinge = d.leaves[0].hinge;
   const along = (hinge[0] - d.center[0]) * dir[0] + (hinge[1] - d.center[1]) * dir[1];
-  return { ...base, swingSide, hinge: along < 0 ? "start" : "end", leafLengthPx: round(d.leaves[0].length) };
+  return {
+    ...base,
+    swingSide,
+    hinge: along < 0 ? "start" : "end",
+    leafLengthPx: round(d.leaves[0].length),
+  };
 }
 
 // ---------- Building ----------
 
 /** Builds one preset `BuildingSpec` (plain JSON). */
 export function buildPreset(def) {
-  const built = def.floors.map((fixture, i) => ({ fixture, ...buildFloor(fixture, i + 1, `f${i + 1}`) }));
+  const built = def.floors.map((fixture, i) => ({
+    fixture,
+    ...buildFloor(fixture, i + 1, `f${i + 1}`),
+  }));
   const floors = built.map((b) => b.floor);
   const connectors = [];
   for (const [kind, kinds, id, name] of [
@@ -506,25 +546,33 @@ export function buildPreset(def) {
     ["elevator", ["elevator"], "elevator-1", "Elevator"],
   ]) {
     const stops = floors.flatMap((f) =>
-      f.pois.filter((p) => kinds.includes(p.kind)).map((p) => ({ floorId: f.id, position: p.position, poiId: p.id })),
+      f.pois
+        .filter((p) => kinds.includes(p.kind))
+        .map((p) => ({ floorId: f.id, position: p.position, poiId: p.id })),
     );
     if (stops.length > 0) connectors.push({ id, kind, name, stops });
   }
   const startDesks = floors.flatMap((f) =>
-    f.pois.filter((p) => p.kind === "workstation").map((p) => ({ floorId: f.id, poiId: p.id, position: p.position })),
+    f.pois
+      .filter((p) => p.kind === "workstation")
+      .map((p) => ({ floorId: f.id, poiId: p.id, position: p.position })),
   );
   const markers = { startDesks, npcHomes: {}, vendors: [], extra: {} };
   if (def.spawnNearDoor) {
     const b = built[0];
     const door = b.truth.doors.find((d) => d.id === def.spawnNearDoor);
-    const spec = b.floor.doors.find((d) => d.center[0] === pt(door.center)[0] && d.center[1] === pt(door.center)[1]);
+    const spec = b.floor.doors.find(
+      (d) => d.center[0] === pt(door.center)[0] && d.center[1] === pt(door.center)[1],
+    );
     const n = [-Math.sin(spec.wallAngleRad), Math.cos(spec.wallAngleRad)];
     // Step 1.5 m inside: the side of the door that is not outside.
     const stepPx = 1.5 / b.floor.transform.metersPerPixel;
     const inside = [spec.center[0] + n[0] * stepPx, spec.center[1] + n[1] * stepPx];
     markers.spawn = { floorId: b.floor.id, position: pt(inside) };
   }
-  const itRoom = floors.flatMap((f) => f.rooms.filter((r) => r.type === "it").map((r) => ({ floorId: f.id, roomId: r.id })))[0];
+  const itRoom = floors.flatMap((f) =>
+    f.rooms.filter((r) => r.type === "it").map((r) => ({ floorId: f.id, roomId: r.id })),
+  )[0];
   if (itRoom) markers.itRoom = itRoom;
   return {
     schemaVersion: 1,
@@ -550,7 +598,13 @@ export function buildAll() {
     const spec = buildPreset(def);
     const file = `${def.id}.building.json`;
     files[file] = JSON.stringify(spec, null, 1) + "\n";
-    catalog.push({ id: def.id, name: def.name, description: def.description, file, floors: spec.floors.length });
+    catalog.push({
+      id: def.id,
+      name: def.name,
+      description: def.description,
+      file,
+      floors: spec.floors.length,
+    });
   }
   files["catalog.json"] = JSON.stringify(catalog, null, 2) + "\n";
   return files;

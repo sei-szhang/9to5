@@ -30,6 +30,16 @@ npm run ci           # lint, format, typecheck, boundaries, tests + coverage, co
 Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 `http://localhost:5173` for anything that needs an HTTP origin.
 
+## Playing
+
+Main menu → **Play** lists the preset offices (built from the sample floor plans, always
+available) and any buildings you saved. Controls: WASD or arrow keys (camera-relative), click or
+hold to walk, Shift to hurry, E to use stairs and elevators, mouse wheel to zoom, M for the
+minimap, F3 for the performance overlay, Esc for the pause menu.
+
+Presets live in `presets/` and are generated from `fixtures/truth/` with `npm run presets`
+(`node tools/make-presets.mjs --check` verifies they are up to date). See SCR-014.
+
 ## Scripts
 
 | Script                                        | What it does                                                                            |

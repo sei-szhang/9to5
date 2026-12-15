@@ -7,7 +7,9 @@ import { DiagnosticsScreen } from "./diagnostics/DiagnosticsScreen";
 import type { SpikeRunner } from "./diagnostics/spike-runner";
 import { MainMenu } from "./menu/MainMenu";
 import { hrefFor, type Route } from "./router";
-import { EditorPlaceholder, PlayPlaceholder } from "./screens/Placeholders";
+import { PlayLobby } from "./play/PlayLobby";
+import { PlayRoute } from "./play/PlayRoute";
+import { EditorPlaceholder } from "./screens/Placeholders";
 import { SettingsScreen } from "./settings/SettingsScreen";
 
 const TITLES: Record<Route, string> = {
@@ -26,16 +28,20 @@ const PARENT: Partial<Record<Route, Route>> = { diagnostics: "about" };
 export interface AppProps {
   readonly services: AppServices;
   readonly route: Route;
+  /** Route parameter, such as the building id in `#/play/<id>`. */
+  readonly param?: string | undefined;
   readonly spikes: SpikeRunner;
 }
 
 /** App shell: screen header, the routed screen, status area and modal host. */
-export function App({ services, route, spikes }: AppProps): JSX.Element {
-  const screen = useMemo(() => renderScreen(route, services, spikes), [route]);
+export function App({ services, route, param, spikes }: AppProps): JSX.Element {
+  const screen = useMemo(() => renderScreen(route, param, services, spikes), [route, param]);
   const parent = PARENT[route] ?? "menu";
+  // Play mode is fullscreen, with its own pause menu instead of the header.
+  const fullscreen = route === "play" && param !== undefined;
   return (
     <div class="app">
-      {route === "menu" ? null : (
+      {route === "menu" || fullscreen ? null : (
         <header class="app-header">
           <a class="app-header__back" href={hrefFor(parent)}>
             <span aria-hidden="true">‹</span> {TITLES[parent]}
@@ -52,12 +58,21 @@ export function App({ services, route, spikes }: AppProps): JSX.Element {
   );
 }
 
-function renderScreen(route: Route, services: AppServices, spikes: SpikeRunner): JSX.Element {
+function renderScreen(
+  route: Route,
+  param: string | undefined,
+  services: AppServices,
+  spikes: SpikeRunner,
+): JSX.Element {
   switch (route) {
     case "menu":
       return <MainMenu />;
     case "play":
-      return <PlayPlaceholder />;
+      return param === undefined ? (
+        <PlayLobby storage={services.storage} />
+      ) : (
+        <PlayRoute key={param} services={services} buildingId={param} />
+      );
     case "editor":
       return <EditorPlaceholder />;
     case "settings":

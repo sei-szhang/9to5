@@ -133,12 +133,11 @@ describe("collision property (doc 08 §4, §9)", () => {
   it("10,000 ticks of random MoveDir keep the circle out of blocked cells", () => {
     const sim = newSim(arrivalSpawn("f2", "stair-a"));
     const rng = new Rng(42);
-    let dir: Vec2 = [1, 0];
     for (let i = 0; i < 10_000; i += 1) {
       const cmds: Command[] = [];
       if (i % 20 === 0) {
         const a = rng.next() * 2 * Math.PI;
-        dir = rng.next() < 0.1 ? [0, 0] : [Math.cos(a), Math.sin(a)];
+        const dir: Vec2 = rng.next() < 0.1 ? [0, 0] : [Math.cos(a), Math.sin(a)];
         cmds.push({ t: "MoveDir", tick: sim.tick, dir, hurry: rng.next() < 0.3 });
       }
       sim.step(cmds);

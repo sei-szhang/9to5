@@ -35,7 +35,12 @@ export function cutTargets(
 }
 
 /** Moves each cut value toward its target at a rate that covers 0..1 in `animateS`. */
-export function animateCuts(current: Float32Array, targets: Uint8Array, dt: number, animateS: number): boolean {
+export function animateCuts(
+  current: Float32Array,
+  targets: Uint8Array,
+  dt: number,
+  animateS: number,
+): boolean {
   const step = animateS <= 0 ? 1 : dt / animateS;
   let changed = false;
   for (let i = 0; i < current.length; i += 1) {

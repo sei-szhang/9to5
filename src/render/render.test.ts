@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import type { Vec2 } from "../core";
+import { buildFloorModel, type WallPiece } from "../world";
+import { loadPreset } from "../../test/helpers/presets";
+import {
+  CAMERA_CONFIG,
+  cameraOffset,
+  lerpAngle,
+  rayPlaneY,
+  screenToPlanDirection,
+  springStep,
+} from "./camera-math";
+import { animateCuts, cutTargets } from "./cutaway";
+import { fromMinimap, minimapTransform, toMinimap } from "./minimap";
+
+const DEG = Math.PI / 180;
+const close = (a: Vec2, b: Vec2): void => {
+  expect(a[0]).toBeCloseTo(b[0], 6);
+  expect(a[1]).toBeCloseTo(b[1], 6);
+};
+
+describe("camera math (doc 07 §5)", () => {
+  it("places the camera behind and above the target", () => {
+    const [x, y, z] = cameraOffset(CAMERA_CONFIG.yawDeg * DEG, CAMERA_CONFIG.pitchDeg * DEG, 22);
+    expect(Math.hypot(x, y, z)).toBeCloseTo(22, 6);
+    expect(y).toBeGreaterThan(0);
+    expect(x).toBeCloseTo(z, 6);
+  });
+
+  it("maps W to (−sin yaw, −cos yaw), i.e. away from the camera", () => {
+    const yaw = 45 * DEG;
+    close(screenToPlanDirection(1, 0, yaw), [-Math.sin(yaw), -Math.cos(yaw)]);
+    const right = screenToPlanDirection(0, 1, yaw);
+    const fwd = screenToPlanDirection(1, 0, yaw);
+    expect(right[0] * fwd[0] + right[1] * fwd[1]).toBeCloseTo(0, 6);
+    expect(Math.hypot(...screenToPlanDirection(1, 1, yaw))).toBeCloseTo(1, 6);
+    expect(screenToPlanDirection(0, 0, yaw)).toEqual([0, 0]);
+  });
+
+  it("D is to the right on screen: W then D turns clockwise seen from above", () => {
+    // With yaw 0 the camera looks north (−z); right on screen is east (+x).
+    close(screenToPlanDirection(0, 1, 0), [1, 0]);
+    close(screenToPlanDirection(1, 0, 0), [0, -1]);
+  });
+
+  it("springs settle on the target without overshoot", () => {
+    let v = 0;
+    let x = 0;
+    for (let i = 0; i < 120; i += 1) {
+      [x, v] = springStep(x, v, 10, 0.15, 1 / 60);
+      expect(x).toBeLessThanOrEqual(10 + 1e-6);
+    }
+    expect(x).toBeCloseTo(10, 3);
+  });
+
+  it("intersects rays with the floor plane", () => {
+    expect(rayPlaneY([0, 10, 0], [0, -1, 1], 0)).toEqual([0, 10]);
+    expect(rayPlaneY([0, 10, 0], [1, 0, 0], 0)).toBeUndefined();
+    expect(rayPlaneY([0, 10, 0], [0, 1, 0], 0)).toBeUndefined();
+  });
+
+  it("interpolates angles along the shorter arc", () => {
+    expect(lerpAngle(170 * DEG, -170 * DEG, 0.5)).toBeCloseTo(180 * DEG, 6);
+    expect(lerpAngle(-170 * DEG, 170 * DEG, 0.5)).toBeCloseTo(-180 * DEG, 6);
+  });
+});
+
+describe("cutaway (doc 07 §6)", () => {
+  const wall = (a: Vec2, b: Vec2): WallPiece => ({
+    a,
+    b,
+    thickness: 0.15,
+    height: 2.7,
+    exterior: false,
+  });
+  it("cuts walls between camera and player and nearby walls on the camera side", () => {
+    const walls = [
+      wall([-5, 2], [5, 2]), // crosses the sight line
+      wall([-5, -2], [5, -2]), // behind the player, stays up
+      wall([-5, 1], [-3, 1]), // near, camera side
+      wall([20, 1], [22, 1]), // far away
+    ];
+    expect([...cutTargets(walls, [0, 0], [0, 10])]).toEqual([1, 0, 1, 0]);
+  });
+
+  it("animates cut values toward their targets", () => {
+    const cur = new Float32Array([0, 1, 0.5]);
+    const changed = animateCuts(cur, new Uint8Array([1, 0, 0]), 0.1, 0.2);
+    expect(changed).toBe(true);
+    expect([...cur]).toEqual([0.5, 0.5, 0]);
+    expect(animateCuts(new Float32Array([1]), new Uint8Array([1]), 0.1, 0.2)).toBe(false);
+    const snap = new Float32Array([0]);
+    animateCuts(snap, new Uint8Array([1]), 0.01, 0);
+    expect(snap[0]).toBe(1);
+  });
+});
+
+describe("minimap transform (doc 07 §7)", () => {
+  it("fits the floor in the canvas and round-trips points", () => {
+    const spec = loadPreset("preset-floor-2");
+    const model = buildFloorModel(spec, "f1");
+    const t = minimapTransform(model, 200);
+    for (const room of model.rooms) {
+      for (const p of room.polygon) {
+        const q = toMinimap(t, p);
+        expect(q[0]).toBeGreaterThanOrEqual(7.99);
+        expect(q[0]).toBeLessThanOrEqual(192.01);
+        expect(q[1]).toBeGreaterThanOrEqual(7.99);
+        expect(q[1]).toBeLessThanOrEqual(192.01);
+        close(fromMinimap(t, q), p);
+      }
+    }
+  });
+});

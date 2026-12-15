@@ -3,24 +3,38 @@ import { signal, type ReadonlySignal } from "@preact/signals";
 /** Top-level screens. */
 export type Route = "menu" | "play" | "editor" | "settings" | "about" | "diagnostics";
 
+/** A parsed location: the screen and an optional parameter such as `#/play/<buildingId>`. */
+export interface RouteState {
+  readonly route: Route;
+  readonly param: string | undefined;
+}
+
 const ROUTES: readonly Route[] = ["menu", "play", "editor", "settings", "about", "diagnostics"];
 
 /** Parses a location hash such as `#/settings`; unknown hashes go to the menu. */
 export function parseRoute(hash: string): Route {
-  const name = hash.replace(/^#\/?/, "").split(/[/?]/)[0] ?? "";
-  return (ROUTES as readonly string[]).includes(name) ? (name as Route) : "menu";
+  return parseLocation(hash).route;
+}
+
+/** Parses a location hash into route and parameter (`#/play/preset-floor-1`). */
+export function parseLocation(hash: string): RouteState {
+  const [name = "", rawParam] = hash.replace(/^#\/?/, "").split("?")[0]?.split("/") ?? [];
+  if (!(ROUTES as readonly string[]).includes(name)) return { route: "menu", param: undefined };
+  const param = rawParam ? decodeURIComponent(rawParam) : undefined;
+  return { route: name as Route, param };
 }
 
 /** Builds the hash for a route. Hash routing works from `file://`. */
-export function hrefFor(route: Route): string {
-  return route === "menu" ? "#/" : `#/${route}`;
+export function hrefFor(route: Route, param?: string): string {
+  if (route === "menu") return "#/";
+  return param ? `#/${route}/${encodeURIComponent(param)}` : `#/${route}`;
 }
 
-/** Current route, kept in sync with `location.hash`. */
-export function createRouter(): ReadonlySignal<Route> {
-  const current = signal<Route>(parseRoute(location.hash));
+/** Current route and parameter, kept in sync with `location.hash`. */
+export function createRouter(): ReadonlySignal<RouteState> {
+  const current = signal<RouteState>(parseLocation(location.hash));
   window.addEventListener("hashchange", () => {
-    current.value = parseRoute(location.hash);
+    current.value = parseLocation(location.hash);
   });
   return current;
 }

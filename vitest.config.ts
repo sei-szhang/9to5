@@ -48,6 +48,13 @@ export default defineConfig({
         "src/platform/code-runner.ts",
         "src/platform/files.ts",
         "src/platform/blueprint-folder.ts",
+        // WebGL and DOM wiring of Play mode; verified in Chrome by the play smoke check (D-037).
+        "src/render/renderer.ts",
+        "src/render/meshes.ts",
+        "src/render/props.ts",
+        "src/render/plaques.ts",
+        "src/render/character.ts",
+        "src/game/session.ts",
       ],
       thresholds: {
         lines: 70,

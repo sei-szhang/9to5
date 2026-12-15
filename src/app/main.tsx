@@ -27,7 +27,9 @@ async function main(): Promise<void> {
     );
   }
   // Components read signals directly, so Preact re-renders only what changed.
-  const Root = (): JSX.Element => <App services={services} route={route.value} spikes={spikes} />;
+  const Root = (): JSX.Element => (
+    <App services={services} route={route.value.route} param={route.value.param} spikes={spikes} />
+  );
   render(<Root />, root);
   services.logger.info("app", "Ready.");
 }

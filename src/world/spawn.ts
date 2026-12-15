@@ -43,7 +43,8 @@ export function chooseSpawn(
     const desk = desks[index];
     const deskFloor = desk ? floorOf(desk.floorId) : undefined;
     if (desk && deskFloor) {
-      const p = standNear(modelFor(desk.floorId), pixelToPlan(deskFloor.transform, desk.position));
+      const model = modelFor(desk.floorId);
+      const p = standNear(model, chairSide(model, pixelToPlan(deskFloor.transform, desk.position)));
       if (p)
         return {
           floorId: desk.floorId,
@@ -88,4 +89,23 @@ export function chooseSpawn(
 
 function standNear(model: FloorModel, p: Vec2, maxM = 2): Vec2 | undefined {
   return new Navigator(model).nearestStandable(p, maxM);
+}
+
+/** Distance from a desk prop's center to where its user stands (the chair side, doc 07 §4). */
+const DESK_STAND_OFFSET_M = 0.95;
+
+/**
+ * Point on the chair side of the desk prop at `p`. Desk props face away from the nearest wall,
+ * with the chair along their local +z, so the player starts beside the chair, not inside the desk.
+ */
+function chairSide(model: FloorModel, p: Vec2): Vec2 {
+  const desk = model.geometry.props.find(
+    (prop) =>
+      prop.kind === "desk" && Math.hypot(prop.position[0] - p[0], prop.position[1] - p[1]) < 0.5,
+  );
+  if (!desk) return p;
+  return [
+    desk.position[0] + Math.sin(desk.rotationY) * DESK_STAND_OFFSET_M,
+    desk.position[1] + Math.cos(desk.rotationY) * DESK_STAND_OFFSET_M,
+  ];
 }

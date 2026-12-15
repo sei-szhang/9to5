@@ -1,0 +1,71 @@
+import type { JSX } from "preact";
+import { useEffect, useState } from "preact/hooks";
+import type { BuildingSpec } from "../../core";
+import { PlayScreen, type PlayGraphics } from "../../game";
+import type { AppServices } from "../composition-root";
+import { hrefFor } from "../router";
+import { loadPlayable } from "./building-catalog";
+
+type LoadState =
+  | { readonly t: "loading" }
+  | { readonly t: "ready"; readonly spec: BuildingSpec }
+  | { readonly t: "failed"; readonly message: string };
+
+/** Loads a building by id and starts Play mode (FR-APP-02). */
+export function PlayRoute(props: {
+  readonly services: AppServices;
+  readonly buildingId: string;
+}): JSX.Element {
+  const { services, buildingId } = props;
+  const [state, setState] = useState<LoadState>({ t: "loading" });
+  const [seed] = useState(() => services.settings.settings.value.game.seed ?? randomSeed());
+  useEffect(() => {
+    setState({ t: "loading" });
+    loadPlayable(services.storage, buildingId).then(
+      (spec) => {
+        services.logger.info("play", `Playing ${spec.id} with seed ${String(seed)}.`);
+        setState({ t: "ready", spec });
+      },
+      (error: unknown) => {
+        setState({ t: "failed", message: error instanceof Error ? error.message : String(error) });
+      },
+    );
+  }, [buildingId]);
+
+  if (state.t === "loading") return <p class="screen muted">Loading the building…</p>;
+  if (state.t === "failed") {
+    return (
+      <div class="screen screen--narrow empty-state">
+        <h2>This building could not be opened</h2>
+        <p>{state.message}</p>
+        <a class="ui-button ui-button--primary" href={hrefFor("play")}>
+          Back to the building list
+        </a>
+      </div>
+    );
+  }
+  const settings = services.settings.settings.value;
+  const saveGraphics = (g: PlayGraphics): void => {
+    const current = services.settings.settings.value;
+    void services.settings.save({ ...current, graphics: { ...current.graphics, ...g } });
+  };
+  return (
+    <PlayScreen
+      spec={state.spec}
+      graphics={settings.graphics}
+      seed={seed}
+      onGraphics={saveGraphics}
+      onQuit={() => {
+        location.hash = hrefFor("play");
+      }}
+      onNotice={(text) => {
+        services.status.notify("info", text);
+      }}
+    />
+  );
+}
+
+/** A fresh seed when the settings do not fix one (doc 08 §1). */
+function randomSeed(): number {
+  return crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
+}

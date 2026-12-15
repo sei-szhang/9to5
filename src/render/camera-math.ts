@@ -14,7 +14,11 @@ export const CAMERA_CONFIG = {
 } as const;
 
 /** Offset from the target to the camera for a yaw, pitch and distance (y up). */
-export function cameraOffset(yawRad: number, pitchRad: number, distance: number): [number, number, number] {
+export function cameraOffset(
+  yawRad: number,
+  pitchRad: number,
+  distance: number,
+): [number, number, number] {
   const h = Math.cos(pitchRad) * distance;
   return [Math.sin(yawRad) * h, Math.sin(pitchRad) * distance, Math.cos(yawRad) * h];
 }

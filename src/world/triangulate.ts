@@ -31,12 +31,7 @@ function findEar(polygon: readonly Vec2[], idx: readonly number[], sign: number)
     const b = polygon[idx[k] ?? 0] ?? [0, 0];
     const c = polygon[idx[(k + 1) % m] ?? 0] ?? [0, 0];
     if (cross(sub(b, a), sub(c, b)) * sign <= 1e-12) continue; // reflex or flat
-    let contains = false;
-    for (let j = 0; j < m && !contains; j += 1) {
-      if (j === k || j === (k + m - 1) % m || j === (k + 1) % m) continue;
-      contains = inTriangle(polygon[idx[j] ?? 0] ?? [0, 0], a, b, c, sign);
-    }
-    if (!contains) return k;
+    if (!anyInside(polygon, idx, k, [a, b, c], sign)) return k;
   }
   return -1;
 }
@@ -46,4 +41,20 @@ function inTriangle(p: Vec2, a: Vec2, b: Vec2, c: Vec2, sign: number): boolean {
   const d2 = cross(sub(c, b), sub(p, b)) * sign;
   const d3 = cross(sub(a, c), sub(p, c)) * sign;
   return d1 >= 0 && d2 >= 0 && d3 >= 0;
+}
+
+/** True when a vertex other than the ear's three corners lies inside triangle `tri`. */
+function anyInside(
+  polygon: readonly Vec2[],
+  idx: readonly number[],
+  k: number,
+  tri: readonly [Vec2, Vec2, Vec2],
+  sign: number,
+): boolean {
+  const m = idx.length;
+  for (let j = 0; j < m; j += 1) {
+    if (j === k || j === (k + m - 1) % m || j === (k + 1) % m) continue;
+    if (inTriangle(polygon[idx[j] ?? 0] ?? [0, 0], tri[0], tri[1], tri[2], sign)) return true;
+  }
+  return false;
 }

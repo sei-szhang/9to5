@@ -1,0 +1,388 @@
+import * as THREE from "three";
+import type { Vec2 } from "../core";
+import type { FloorModel, PropKind } from "../world";
+import { CAMERA_CONFIG, cameraOffset, lerpAngle, rayPlaneY, springStep } from "./camera-math";
+import { Character, type CharacterPose } from "./character";
+import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
+import { boxBatch, planGeometry, WallMesh } from "./meshes";
+import { PALETTE } from "./palette";
+import { plaqueMeshes } from "./plaques";
+import { propGeometry } from "./props";
+
+/** Graphics presets (doc 07 §9). */
+export type QualityPreset = "low" | "medium" | "high";
+
+/** Options of {@link createRenderer}. */
+export interface RenderOptions {
+  readonly quality: QualityPreset;
+  readonly lowWalls: boolean;
+}
+
+/** An entity as the renderer sees it (built from sim snapshots by the game). */
+export interface RenderEntity {
+  readonly id: number;
+  readonly previous: { readonly position: Vec2; readonly facing: number };
+  readonly current: { readonly position: Vec2; readonly facing: number };
+  readonly pose: CharacterPose;
+}
+
+/** Per-frame input (doc 07 §8). */
+export interface FrameInput {
+  readonly entities: readonly RenderEntity[];
+  /** Interpolation between previous and current snapshots, 0..1. */
+  readonly alpha: number;
+  /** Real seconds since the last frame. */
+  readonly dt: number;
+  /** Which entity the camera follows. */
+  readonly followId: number;
+  /** Highlighted interactable position, if any. */
+  readonly highlight: Vec2 | undefined;
+  /** Click-to-move marker, if any. */
+  readonly marker: Vec2 | undefined;
+}
+
+/** What a screen point hits. */
+export interface PickResult {
+  readonly floorPoint: Vec2 | undefined;
+}
+
+/** Renderer counters for the F3 overlay. */
+export interface RenderStats {
+  readonly drawCalls: number;
+  readonly triangles: number;
+  readonly frameMs: number;
+}
+
+/** Handle returned by {@link createRenderer} (doc 07 §8). */
+export interface RenderHandle {
+  loadFloor(model: FloorModel): void;
+  update(frame: FrameInput): void;
+  pick(screenX: number, screenY: number): PickResult;
+  setQuality(q: QualityPreset): void;
+  setLowWalls(on: boolean): void;
+  zoomBy(steps: number): void;
+  /** Plan direction the camera looks along (for the minimap view cone). */
+  viewDirection(): Vec2;
+  /** Camera yaw in radians (for camera-relative WASD). */
+  yaw(): number;
+  resize(width: number, height: number, pixelRatio: number): void;
+  stats(): RenderStats;
+  dispose(): void;
+}
+
+const PIXEL_RATIO_CAP: Record<QualityPreset, number> = { low: 1, medium: 1.5, high: 2 };
+
+/** Creates the Three.js renderer bound to a canvas (doc 07 §8). */
+export function createRenderer(canvas: HTMLCanvasElement, options: RenderOptions): RenderHandle {
+  return new ThreeRenderer(canvas, options);
+}
+
+class ThreeRenderer implements RenderHandle {
+  private readonly renderer: THREE.WebGLRenderer;
+  private readonly scene = new THREE.Scene();
+  private readonly camera: THREE.PerspectiveCamera;
+  private readonly sun: THREE.DirectionalLight;
+  private readonly player = new Character("#3a4a5c", PALETTE.accent);
+  private readonly highlightRing: THREE.Mesh;
+  private readonly marker: THREE.Mesh;
+  private floorGroup = new THREE.Group();
+  private walls: WallMesh | undefined;
+  private cuts = new Float32Array(0);
+  private elevation = 0;
+  private quality: QualityPreset;
+  private lowWalls: boolean;
+  private distance: number = CAMERA_CONFIG.distance;
+  private targetDistance: number = CAMERA_CONFIG.distance;
+  private follow = { x: 0, z: 0, vx: 0, vz: 0, ready: false };
+  private size = { width: 1, height: 1, ratio: 1 };
+  private frameMs = 0;
+  private readonly yawRad = (CAMERA_CONFIG.yawDeg * Math.PI) / 180;
+  private readonly pitchRad = (CAMERA_CONFIG.pitchDeg * Math.PI) / 180;
+
+  constructor(canvas: HTMLCanvasElement, options: RenderOptions) {
+    this.quality = options.quality;
+    this.lowWalls = options.lowWalls;
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: options.quality !== "low",
+      powerPreference: "high-performance",
+    });
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.setClearColor(PALETTE.background);
+    this.camera = new THREE.PerspectiveCamera(CAMERA_CONFIG.fovDeg, 1, 0.5, 200);
+    this.scene.add(new THREE.HemisphereLight("#ffffff", "#8a8f98", 1.6));
+    this.sun = new THREE.DirectionalLight("#ffffff", 1.4);
+    this.sun.shadow.mapSize.set(2048, 2048);
+    this.scene.add(this.sun, this.sun.target, this.floorGroup, this.player.root);
+    this.highlightRing = ring(0.9, 1.1, PALETTE.accent);
+    this.marker = ring(0.18, 0.28, PALETTE.accent);
+    this.scene.add(this.highlightRing, this.marker);
+    this.setQuality(options.quality);
+  }
+
+  loadFloor(model: FloorModel): void {
+    this.disposeFloor();
+    this.elevation = model.elevationM;
+    const g = model.geometry;
+    const group = new THREE.Group();
+    const byMaterial = new Map<string, (typeof g.slabs)[number][]>();
+    for (const s of g.slabs) byMaterial.set(s.material, [...(byMaterial.get(s.material) ?? []), s]);
+    for (const [material, slabs] of byMaterial) {
+      const mesh = new THREE.Mesh(
+        planGeometry(slabs, this.elevation + 0.001),
+        new THREE.MeshLambertMaterial({
+          color: PALETTE.floor[material as keyof typeof PALETTE.floor],
+          side: THREE.DoubleSide,
+        }),
+      );
+      mesh.receiveShadow = true;
+      group.add(mesh);
+    }
+    group.add(groundPlane(model, this.elevation));
+    if (g.decals.length > 0) {
+      const decal = new THREE.Mesh(
+        planGeometry(g.decals, this.elevation + 0.006),
+        new THREE.MeshBasicMaterial({
+          color: PALETTE.decal,
+          transparent: true,
+          opacity: 0.18,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        }),
+      );
+      group.add(decal);
+    }
+    this.walls = new WallMesh(g.walls, this.elevation, CUTAWAY_CONFIG.cutHeightM);
+    group.add(this.walls.mesh);
+    this.cuts = new Float32Array(g.walls.length).fill(this.lowWalls ? 1 : 0);
+    this.walls.setCuts(this.cuts);
+    const colors: Record<string, string> = {
+      lintel: PALETTE.wall,
+      "door-leaf": PALETTE.door,
+      "door-closed": PALETTE.doorClosed,
+      column: PALETTE.column,
+      shaft: PALETTE.shaft,
+      stair: PALETTE.stair,
+    };
+    for (const batch of g.boxes) {
+      const mesh = boxBatch(batch.instances, colors[batch.kind] ?? PALETTE.wall, this.elevation);
+      if (mesh) {
+        mesh.name = `boxes:${batch.kind}`;
+        // Lintels drop with the walls in cutaway view; hide them instead of cutting.
+        if (batch.kind === "lintel") mesh.visible = !this.lowWalls;
+        group.add(mesh);
+      }
+    }
+    this.addProps(group, g.props);
+    for (const p of plaqueMeshes(g.plaques, this.elevation)) group.add(p);
+    this.floorGroup = group;
+    this.scene.add(group);
+    this.follow.ready = false;
+  }
+
+  update(frame: FrameInput): void {
+    const start = performance.now();
+    const followed = frame.entities.find((e) => e.id === frame.followId);
+    if (followed) {
+      const a = frame.alpha;
+      const x =
+        followed.previous.position[0] +
+        (followed.current.position[0] - followed.previous.position[0]) * a;
+      const z =
+        followed.previous.position[1] +
+        (followed.current.position[1] - followed.previous.position[1]) * a;
+      const facing = lerpAngle(followed.previous.facing, followed.current.facing, a);
+      this.player.update(x, this.elevation, z, facing, followed.pose, frame.dt);
+      this.updateCamera(x, z, facing, followed.pose.state !== "idle", frame.dt);
+      this.updateCutaway([x, z], frame.dt);
+    }
+    placeRing(this.highlightRing, frame.highlight, this.elevation + 0.015);
+    placeRing(this.marker, frame.marker, this.elevation + 0.02);
+    this.renderer.render(this.scene, this.camera);
+    this.frameMs = performance.now() - start;
+  }
+
+  pick(screenX: number, screenY: number): PickResult {
+    const ndc = new THREE.Vector2(
+      (screenX / this.size.width) * 2 - 1,
+      -(screenY / this.size.height) * 2 + 1,
+    );
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, this.camera);
+    const o = ray.ray.origin;
+    const d = ray.ray.direction;
+    return { floorPoint: rayPlaneY([o.x, o.y, o.z], [d.x, d.y, d.z], this.elevation) };
+  }
+
+  setQuality(q: QualityPreset): void {
+    this.quality = q;
+    const high = q === "high";
+    this.renderer.shadowMap.enabled = high;
+    this.sun.castShadow = high;
+    this.resize(this.size.width, this.size.height, window.devicePixelRatio || 1);
+  }
+
+  setLowWalls(on: boolean): void {
+    this.lowWalls = on;
+    const lintels = this.floorGroup.getObjectByName("boxes:lintel");
+    if (lintels) lintels.visible = !on;
+  }
+
+  zoomBy(steps: number): void {
+    this.targetDistance = Math.max(
+      CAMERA_CONFIG.minDistance,
+      Math.min(CAMERA_CONFIG.maxDistance, this.targetDistance * Math.pow(1.1, steps)),
+    );
+  }
+
+  viewDirection(): Vec2 {
+    return [-Math.sin(this.yawRad), -Math.cos(this.yawRad)];
+  }
+
+  yaw(): number {
+    return this.yawRad;
+  }
+
+  resize(width: number, height: number, pixelRatio: number): void {
+    this.size = { width: Math.max(1, width), height: Math.max(1, height), ratio: pixelRatio };
+    this.renderer.setPixelRatio(Math.min(pixelRatio, PIXEL_RATIO_CAP[this.quality]));
+    this.renderer.setSize(this.size.width, this.size.height, false);
+    this.camera.aspect = this.size.width / this.size.height;
+    this.camera.updateProjectionMatrix();
+  }
+
+  stats(): RenderStats {
+    const info = this.renderer.info.render;
+    return { drawCalls: info.calls, triangles: info.triangles, frameMs: this.frameMs };
+  }
+
+  dispose(): void {
+    this.disposeFloor();
+    this.player.dispose();
+    this.renderer.dispose();
+  }
+
+  private updateCamera(x: number, z: number, facing: number, moving: boolean, dt: number): void {
+    const ahead = moving ? CAMERA_CONFIG.lookAhead : 0;
+    const tx = x + Math.cos(facing) * ahead;
+    const tz = z + Math.sin(facing) * ahead;
+    if (!this.follow.ready || dt <= 0) {
+      this.follow = { x: tx, z: tz, vx: 0, vz: 0, ready: true };
+    } else {
+      [this.follow.x, this.follow.vx] = springStep(
+        this.follow.x,
+        this.follow.vx,
+        tx,
+        CAMERA_CONFIG.followTimeConstant,
+        dt,
+      );
+      [this.follow.z, this.follow.vz] = springStep(
+        this.follow.z,
+        this.follow.vz,
+        tz,
+        CAMERA_CONFIG.followTimeConstant,
+        dt,
+      );
+    }
+    const k = dt > 0 ? 1 - Math.exp(-dt / CAMERA_CONFIG.zoomTimeConstant) : 1;
+    this.distance += (this.targetDistance - this.distance) * k;
+    const off = cameraOffset(this.yawRad, this.pitchRad, this.distance);
+    const y = this.elevation + 1.0;
+    this.camera.position.set(this.follow.x + off[0], y + off[1], this.follow.z + off[2]);
+    this.camera.lookAt(this.follow.x, y, this.follow.z);
+    this.sun.position.set(this.follow.x - 8, this.elevation + 18, this.follow.z + 4);
+    this.sun.target.position.set(this.follow.x, this.elevation, this.follow.z);
+    const cam = this.sun.shadow.camera;
+    cam.left = -14;
+    cam.right = 14;
+    cam.top = 14;
+    cam.bottom = -14;
+    cam.updateProjectionMatrix();
+  }
+
+  private updateCutaway(player: Vec2, dt: number): void {
+    if (!this.walls) return;
+    const targets = this.lowWalls
+      ? new Uint8Array(this.cuts.length).fill(1)
+      : cutTargets(this.walls.pieces, player, [this.camera.position.x, this.camera.position.z]);
+    if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) this.walls.setCuts(this.cuts);
+  }
+
+  private addProps(group: THREE.Group, props: FloorModel["geometry"]["props"]): void {
+    const byKind = new Map<PropKind, (typeof props)[number][]>();
+    for (const p of props) byKind.set(p.kind, [...(byKind.get(p.kind) ?? []), p]);
+    const m = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    for (const [kind, list] of byKind) {
+      const mesh = new THREE.InstancedMesh(
+        propGeometry(kind),
+        new THREE.MeshLambertMaterial({ vertexColors: true }),
+        list.length,
+      );
+      list.forEach((p, i) => {
+        q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.rotationY);
+        m.compose(
+          new THREE.Vector3(p.position[0], this.elevation, p.position[1]),
+          q,
+          new THREE.Vector3(1, 1, 1),
+        );
+        mesh.setMatrixAt(i, m);
+      });
+      mesh.castShadow = true;
+      mesh.name = `props:${kind}`;
+      group.add(mesh);
+    }
+  }
+
+  private disposeFloor(): void {
+    this.scene.remove(this.floorGroup);
+    this.walls = undefined;
+    this.floorGroup.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const mesh = o as THREE.Mesh;
+      mesh.geometry.dispose();
+      const mats: THREE.Material[] = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const mat of mats) {
+        if ("map" in mat && mat.map instanceof THREE.Texture) mat.map.dispose();
+        mat.dispose();
+      }
+    });
+    this.floorGroup = new THREE.Group();
+  }
+}
+
+function ring(inner: number, outer: number, color: string): THREE.Mesh {
+  const mesh = new THREE.Mesh(
+    new THREE.RingGeometry(inner, outer, 32),
+    new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.8,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    }),
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.visible = false;
+  return mesh;
+}
+
+function placeRing(mesh: THREE.Mesh, at: Vec2 | undefined, y: number): void {
+  mesh.visible = at !== undefined;
+  if (at) mesh.position.set(at[0], y, at[1]);
+}
+
+/** A dark slab under the whole building footprint, slightly below the room slabs. */
+function groundPlane(model: FloorModel, elevation: number): THREE.Mesh {
+  const g = model.grid;
+  const w = g.width * g.cellM;
+  const h = g.height * g.cellM;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h),
+    new THREE.MeshLambertMaterial({ color: PALETTE.ground }),
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(g.origin[0] + w / 2, elevation - 0.01, g.origin[1] + h / 2);
+  mesh.receiveShadow = true;
+  return mesh;
+}

@@ -1,0 +1,393 @@
+import { CellFlag, EventBus, Rng, type BuildingSpec, type CoreEvents, type Vec2 } from "../core";
+import {
+  createRenderer,
+  drawMinimapBase,
+  drawMinimapPlayer,
+  fromMinimap,
+  minimapTransform,
+  type MinimapTransform,
+  type QualityPreset,
+  type RenderHandle,
+} from "../render";
+import {
+  CommandQueue,
+  createSimulation,
+  FixedStepLoop,
+  type FloorChoice,
+  type Simulation,
+} from "../sim";
+import { chooseSpawn, FloorModelCache, type ConnectorZone } from "../world";
+import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
+
+/** HUD state published to the Play screen (doc 08 §8). */
+export interface HudState {
+  readonly floorName: string;
+  readonly roomLabel: string | undefined;
+  readonly hint: string | undefined;
+  readonly choice: FloorChoice | undefined;
+  readonly fade: number;
+  readonly debug: DebugInfo | undefined;
+}
+
+/** F3 overlay values (doc 07 §9). */
+export interface DebugInfo {
+  readonly fps: number;
+  readonly frameMs: number;
+  readonly drawCalls: number;
+  readonly triangles: number;
+  readonly tickMs: number;
+  readonly cellFlags: string;
+}
+
+/** Options of {@link GameSession}. */
+export interface SessionOptions {
+  readonly canvas: HTMLCanvasElement;
+  readonly minimap: HTMLCanvasElement;
+  readonly quality: QualityPreset;
+  readonly lowWalls: boolean;
+  readonly seed: number;
+  readonly onHud: (hud: HudState) => void;
+  readonly onNotice: (text: string) => void;
+}
+
+const HUD_INTERVAL_MS = 100;
+
+/**
+ * Play mode: composes sim, renderer, input, minimap and HUD for one building (doc 08 §8).
+ * Pauses while hidden or while a menu is open, and resumes without a time jump.
+ */
+export class GameSession {
+  readonly events = new EventBus<CoreEvents>();
+  readonly sim: Simulation;
+  private readonly models: FloorModelCache;
+  private readonly queue = new CommandQueue();
+  private readonly loop: FixedStepLoop;
+  private readonly renderer: RenderHandle;
+  private readonly keys: HeldKeys = noKeys();
+  private lastDir: Vec2 = [0, 0];
+  private lastHurry = false;
+  private loadedFloor = "";
+  private minimapT: MinimapTransform | undefined;
+  private frameHandle = 0;
+  private paused = false;
+  private debug = false;
+  private lastHud = 0;
+  private fpsFrames = 0;
+  private fpsSince = 0;
+  private fps = 0;
+  private tickMs = 0;
+  private marker: Vec2 | undefined;
+  private holding = false;
+  private lastHoldMs = 0;
+  private cursorPlan: Vec2 | undefined;
+  private readonly cleanups: (() => void)[] = [];
+
+  constructor(
+    readonly spec: BuildingSpec,
+    private readonly options: SessionOptions,
+  ) {
+    this.models = new FloorModelCache(spec);
+    const spawn = chooseSpawn(spec, (id) => this.models.get(id), new Rng(options.seed));
+    this.sim = createSimulation(spec, this.models, {
+      seed: options.seed,
+      spawn,
+      events: this.events,
+    });
+    this.loop = new FixedStepLoop(this.sim, this.queue);
+    this.renderer = createRenderer(options.canvas, {
+      quality: options.quality,
+      lowWalls: options.lowWalls,
+    });
+    this.syncFloor();
+    this.bindInput();
+  }
+
+  /** Starts the frame loop. */
+  start(): void {
+    const frame = (now: number): void => {
+      this.frameHandle = requestAnimationFrame(frame);
+      this.frame(now);
+    };
+    this.frameHandle = requestAnimationFrame(frame);
+  }
+
+  /** Pauses or resumes the simulation (pause menu, doc 08 §2). */
+  setPaused(on: boolean): void {
+    this.paused = on;
+    if (!on) this.loop.resume();
+  }
+
+  /** Answers a floor choice (stairs Up/Down or elevator picker). */
+  chooseFloor(floorId: string | undefined): void {
+    const choice = this.sim.choice;
+    if (!choice) return;
+    this.queue.push(
+      floorId
+        ? { t: "ChooseFloor", tick: this.sim.tick, connectorId: choice.connectorId, floorId }
+        : { t: "CancelChoice", tick: this.sim.tick },
+    );
+    this.loop.resume();
+  }
+
+  /** Applies graphics settings while playing. */
+  applyGraphics(quality: QualityPreset, lowWalls: boolean): void {
+    this.renderer.setQuality(quality);
+    this.renderer.setLowWalls(lowWalls);
+  }
+
+  /** Toggles the F3 overlay. */
+  toggleDebug(): void {
+    this.debug = !this.debug;
+  }
+
+  /** Stops the loop and frees GPU resources. */
+  dispose(): void {
+    cancelAnimationFrame(this.frameHandle);
+    for (const c of this.cleanups) c();
+    this.renderer.dispose();
+  }
+
+  /** Resizes the canvas drawing buffer. */
+  resize(width: number, height: number): void {
+    this.renderer.resize(width, height, window.devicePixelRatio || 1);
+  }
+
+  private frame(now: number): void {
+    const blocked = this.paused || document.hidden || this.sim.choice !== undefined;
+    if (blocked) {
+      this.loop.resume();
+    } else {
+      this.continueHold(now);
+      const t0 = performance.now();
+      const { steps } = this.loop.frame(now);
+      if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
+    }
+    this.syncFloor();
+    for (const n of this.sim.notices.splice(0)) this.options.onNotice(n);
+    const snaps = this.sim.snapshots();
+    const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
+    if (this.marker && !this.sim.entities.path.has(this.sim.player)) this.marker = undefined;
+    this.renderer.update({
+      entities: snaps.current.map((c) => {
+        const p = snaps.previous.find((x) => x.id === c.id) ?? c;
+        return { id: c.id, previous: p, current: c, pose: c.anim };
+      }),
+      alpha: blocked ? 1 : this.loopAlpha(),
+      dt: this.frameDt(now),
+      followId: this.sim.player,
+      highlight: near?.position,
+      marker: this.marker,
+    });
+    this.drawMinimap();
+    this.countFps(now);
+    if (now - this.lastHud >= HUD_INTERVAL_MS) {
+      this.lastHud = now;
+      this.options.onHud(this.hud(near));
+    }
+  }
+
+  private lastFrame: number | undefined;
+  private alpha = 0;
+
+  private loopAlpha(): number {
+    return this.alpha;
+  }
+
+  private frameDt(now: number): number {
+    const dt = this.lastFrame === undefined ? 0 : Math.min((now - this.lastFrame) / 1000, 0.1);
+    this.lastFrame = now;
+    return dt;
+  }
+
+  private hud(near: ConnectorZone | undefined): HudState {
+    const room = this.sim.currentRoom();
+    const roomLabel = room
+      ? [room.label, room.name].filter(Boolean).join(" · ") || undefined
+      : undefined;
+    const stats = this.renderer.stats();
+    return {
+      floorName: this.sim.model.name,
+      roomLabel,
+      hint: near
+        ? `E — ${near.kind === "elevator" ? "Call the elevator" : `Take ${near.name}`}`
+        : undefined,
+      choice: this.sim.choice,
+      fade: this.sim.fade(),
+      debug: this.debug
+        ? {
+            fps: this.fps,
+            frameMs: stats.frameMs,
+            drawCalls: stats.drawCalls,
+            triangles: stats.triangles,
+            tickMs: this.tickMs,
+            cellFlags: this.cursorPlan
+              ? describeFlags(this.sim.model.grid.flagsAt(this.cursorPlan))
+              : "–",
+          }
+        : undefined,
+    };
+  }
+
+  private syncFloor(): void {
+    const model = this.sim.model;
+    if (model.floorId === this.loadedFloor) return;
+    this.loadedFloor = model.floorId;
+    this.renderer.loadFloor(model);
+    this.minimapT = minimapTransform(model, this.options.minimap.width);
+    const ctx = this.options.minimap.getContext("2d");
+    if (ctx) drawMinimapBase(ctx, model, this.minimapT);
+    this.baseImage = ctx?.getImageData(
+      0,
+      0,
+      this.options.minimap.width,
+      this.options.minimap.height,
+    );
+  }
+
+  private baseImage: ImageData | undefined;
+
+  private drawMinimap(): void {
+    const ctx = this.options.minimap.getContext("2d");
+    if (!ctx || !this.minimapT || !this.baseImage) return;
+    ctx.putImageData(this.baseImage, 0, 0);
+    const t = this.sim.playerTransform();
+    drawMinimapPlayer(ctx, this.minimapT, t.pos, t.facing, this.renderer.viewDirection());
+  }
+
+  private countFps(now: number): void {
+    this.fpsFrames += 1;
+    if (now - this.fpsSince >= 1000) {
+      this.fps = (this.fpsFrames * 1000) / (now - this.fpsSince);
+      this.fpsFrames = 0;
+      this.fpsSince = now;
+    }
+  }
+
+  private pushMoveDir(): void {
+    const dir = directionFor(this.keys, this.renderer.yaw());
+    if (
+      dir[0] === this.lastDir[0] &&
+      dir[1] === this.lastDir[1] &&
+      this.keys.hurry === this.lastHurry
+    )
+      return;
+    this.lastDir = dir;
+    this.lastHurry = this.keys.hurry;
+    this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir, hurry: this.keys.hurry });
+    if (dir[0] !== 0 || dir[1] !== 0) this.marker = undefined;
+  }
+
+  private clickAt(clientX: number, clientY: number): void {
+    const rect = this.options.canvas.getBoundingClientRect();
+    const hit = this.renderer.pick(clientX - rect.left, clientY - rect.top).floorPoint;
+    if (hit) this.moveTo(hit, true);
+  }
+
+  /** Click-to-move; a click near a connector walks there and uses it (doc 08 §3). */
+  private moveTo(target: Vec2, allowInteract: boolean): void {
+    const zone = allowInteract
+      ? this.sim.model.connectors.find(
+          (z) => Math.hypot(z.position[0] - target[0], z.position[1] - target[1]) <= 0.8,
+        )
+      : undefined;
+    this.queue.push(
+      zone
+        ? { t: "MoveTo", tick: this.sim.tick, target: zone.position, interact: zone.connectorId }
+        : { t: "MoveTo", tick: this.sim.tick, target },
+    );
+    this.marker = zone ? undefined : target;
+  }
+
+  private continueHold(now: number): void {
+    if (!this.holding || now - this.lastHoldMs < 200 || !this.cursorScreen) return;
+    this.lastHoldMs = now;
+    const rect = this.options.canvas.getBoundingClientRect();
+    const hit = this.renderer.pick(
+      this.cursorScreen[0] - rect.left,
+      this.cursorScreen[1] - rect.top,
+    ).floorPoint;
+    if (hit) this.moveTo(hit, false);
+  }
+
+  private cursorScreen: Vec2 | undefined;
+
+  private bindInput(): void {
+    const canvas = this.options.canvas;
+    const on = <K extends keyof WindowEventMap>(
+      target: EventTarget,
+      type: K,
+      fn: (e: WindowEventMap[K]) => void,
+    ): void => {
+      target.addEventListener(type, fn as EventListener);
+      this.cleanups.push(() => {
+        target.removeEventListener(type, fn as EventListener);
+      });
+    };
+    on(window, "keydown", (e) => {
+      if (isTyping(e)) return;
+      if (applyKey(this.keys, e.code, true)) {
+        e.preventDefault();
+        this.pushMoveDir();
+      } else if (e.code === "KeyE" && !e.repeat) {
+        this.queue.push({ t: "Interact", tick: this.sim.tick });
+      } else if (e.code === "F3") {
+        e.preventDefault();
+        this.toggleDebug();
+      }
+    });
+    on(window, "keyup", (e) => {
+      if (applyKey(this.keys, e.code, false)) this.pushMoveDir();
+    });
+    on(window, "blur", () => {
+      Object.assign(this.keys, noKeys());
+      this.pushMoveDir();
+    });
+    on(canvas, "pointerdown", (e) => {
+      if (e.button !== 0) return;
+      this.holding = true;
+      this.lastHoldMs = performance.now();
+      this.cursorScreen = [e.clientX, e.clientY];
+      this.clickAt(e.clientX, e.clientY);
+    });
+    on(window, "pointerup", () => {
+      this.holding = false;
+    });
+    on(canvas, "pointermove", (e) => {
+      this.cursorScreen = [e.clientX, e.clientY];
+      const rect = canvas.getBoundingClientRect();
+      this.cursorPlan = this.renderer.pick(e.clientX - rect.left, e.clientY - rect.top).floorPoint;
+    });
+    on(canvas, "wheel", (e) => {
+      e.preventDefault();
+      this.renderer.zoomBy(Math.sign(e.deltaY));
+    });
+    on(this.options.minimap, "pointerdown", (e) => {
+      if (!this.minimapT) return;
+      const rect = this.options.minimap.getBoundingClientRect();
+      const sx = this.options.minimap.width / rect.width;
+      this.moveTo(
+        fromMinimap(this.minimapT, [(e.clientX - rect.left) * sx, (e.clientY - rect.top) * sx]),
+        true,
+      );
+    });
+    const origFrame = this.loop.frame.bind(this.loop);
+    this.loop.frame = (now: number) => {
+      const r = origFrame(now);
+      this.alpha = r.alpha;
+      return r;
+    };
+  }
+}
+
+function isTyping(e: KeyboardEvent): boolean {
+  const t = e.target as HTMLElement | null;
+  return t?.tagName === "INPUT" || t?.tagName === "TEXTAREA";
+}
+
+/** Names of the set cell flags (F3 overlay). */
+export function describeFlags(flags: number): string {
+  const names = Object.entries(CellFlag)
+    .filter(([, bit]) => (flags & bit) !== 0)
+    .map(([name]) => name.toLowerCase());
+  return names.length > 0 ? names.join(", ") : "none";
+}

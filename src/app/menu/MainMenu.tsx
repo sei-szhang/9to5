@@ -42,7 +42,7 @@ const DESTINATIONS: readonly Destination[] = [
   {
     route: "play",
     name: "Play",
-    description: "Walk a saved building, or the demo building.",
+    description: "Walk a preset office or a building you made.",
     location: "All floors",
     glyph: GLYPHS.play,
   },

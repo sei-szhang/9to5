@@ -1,0 +1,28 @@
+/** Public API of `render`: Three.js scene from `world` geometry, camera, cutaway, minimap (doc 07). */
+export {
+  createRenderer,
+  type FrameInput,
+  type PickResult,
+  type QualityPreset,
+  type RenderEntity,
+  type RenderHandle,
+  type RenderOptions,
+  type RenderStats,
+} from "./renderer";
+export {
+  CAMERA_CONFIG,
+  cameraOffset,
+  rayPlaneY,
+  screenToPlanDirection,
+  springStep,
+} from "./camera-math";
+export { CUTAWAY_CONFIG, animateCuts, cutTargets } from "./cutaway";
+export {
+  drawMinimapBase,
+  drawMinimapPlayer,
+  fromMinimap,
+  minimapTransform,
+  toMinimap,
+  type MinimapTransform,
+} from "./minimap";
+export { PALETTE } from "./palette";

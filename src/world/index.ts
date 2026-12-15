@@ -1,0 +1,30 @@
+/** Public API of `world`: derived models of a `BuildingSpec` (doc 07 §1, doc 02 §3). */
+export { WORLD_CONFIG, type WorldConfig } from "./config";
+export { NavGrid } from "./nav-grid";
+export {
+  buildFloorModel,
+  isTraversable,
+  type ConnectorZone,
+  type FloorModel,
+  type PoiInfo,
+  type RoomInfo,
+} from "./floor-model";
+export {
+  planMesh,
+  rotationFacing,
+  rotationForDirection,
+  type BoxInstance,
+  type BoxKind,
+  type FloorMaterial,
+  type GeometryDescription,
+  type PlanMesh,
+  type PropKind,
+  type Vec3,
+  type WallPiece,
+} from "./geometry";
+export { Navigator, pathLength, type NavPath } from "./navigator";
+export { CollisionGeometry } from "./collision-geometry";
+export { nearestPoi, pathDistance, poisWhere, roomAt, roomsWhere } from "./queries";
+export { chooseSpawn, type SpawnPoint } from "./spawn";
+export { triangulate } from "./triangulate";
+export { FloorModelCache } from "./cache";

@@ -1,0 +1,1059 @@
+{
+ "schemaVersion": 1,
+ "id": "preset-floor-2",
+ "name": "Floor 2 only",
+ "createdAt": "2026-12-15T00:00:00.000Z",
+ "updatedAt": "2026-12-15T00:00:00.000Z",
+ "generator": {
+  "app": "9to5",
+  "version": "presets-1"
+ },
+ "profileId": "default",
+ "doorWidthM": 0.9144,
+ "defaults": {
+  "wallHeightM": 2.75,
+  "floorToFloorM": 4
+ },
+ "floors": [
+  {
+   "id": "f1",
+   "name": "Floor 2",
+   "level": 1,
+   "elevationM": 0,
+   "wallHeightM": 2.75,
+   "source": {
+    "imageHash": "preset:floor2",
+    "widthPx": 898,
+    "heightPx": 632,
+    "fileName": "floor2.png"
+   },
+   "transform": {
+    "metersPerPixel": 0.03313,
+    "rotationRad": 0,
+    "translateM": [
+     -1.325217,
+     -0.828261
+    ]
+   },
+   "scaleEstimate": {
+    "method": "manual",
+    "metersPerPixel": 0.03313,
+    "confidence": 1,
+    "samples": 6
+   },
+   "walls": [
+    {
+     "id": "f1-wall-0001",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      343.6,
+      61.8
+     ],
+     "b": [
+      343.6,
+      105.5
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0002",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      343.6,
+      105.5
+     ],
+     "b": [
+      81.4,
+      105.5
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0003",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      81.4,
+      105.5
+     ],
+     "b": [
+      81.4,
+      526.4
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0004",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      81.4,
+      526.4
+     ],
+     "b": [
+      306.8,
+      526.4
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0005",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      306.8,
+      526.4
+     ],
+     "b": [
+      306.8,
+      570.1
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0006",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      306.8,
+      570.1
+     ],
+     "b": [
+      628.8,
+      570.1
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0007",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      628.8,
+      570.1
+     ],
+     "b": [
+      628.8,
+      489.6
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0008",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      628.8,
+      489.6
+     ],
+     "b": [
+      812.8,
+      489.6
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0009",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      812.8,
+      489.6
+     ],
+     "b": [
+      812.8,
+      133.1
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0010",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      812.8,
+      133.1
+     ],
+     "b": [
+      612.7,
+      133.1
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0011",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      612.7,
+      133.1
+     ],
+     "b": [
+      612.7,
+      61.8
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0012",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      612.7,
+      61.8
+     ],
+     "b": [
+      343.6,
+      61.8
+     ],
+     "thicknessPx": 6.9,
+     "kind": "exterior"
+    },
+    {
+     "id": "f1-wall-0013",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      812.8,
+      275.7
+     ],
+     "b": [
+      81.4,
+      275.7
+     ],
+     "thicknessPx": 2.76,
+     "kind": "interior"
+    },
+    {
+     "id": "f1-wall-0014",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      812.8,
+      347
+     ],
+     "b": [
+      81.4,
+      347
+     ],
+     "thicknessPx": 2.76,
+     "kind": "interior"
+    },
+    {
+     "id": "f1-wall-0015",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      212.5,
+      105.5
+     ],
+     "b": [
+      212.5,
+      275.7
+     ],
+     "thicknessPx": 2.76,
+     "kind": "interior"
+    },
+    {
+     "id": "f1-wall-0016",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      426.4,
+      61.8
+     ],
+     "b": [
+      426.4,
+      275.7
+     ],
+     "thicknessPx": 2.76,
+     "kind": "interior"
+    },
+    {
+     "id": "f1-wall-0017",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      612.7,
+      133.1
+     ],
+     "b": [
+      612.7,
+      275.7
+     ],
+     "thicknessPx": 2.76,
+     "kind": "interior"
+    },
+    {
+     "id": "f1-wall-0018",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      306.8,
+      347
+     ],
+     "b": [
+      306.8,
+      526.4
+     ],
+     "thicknessPx": 2.76,
+     "kind": "interior"
+    },
+    {
+     "id": "f1-wall-0019",
+     "origin": "manual",
+     "confidence": 1,
+     "a": [
+      628.8,
+      347
+     ],
+     "b": [
+      628.8,
+      489.6
+     ],
+     "thicknessPx": 2.76,
+     "kind": "interior"
+    }
+   ],
+   "doors": [
+    {
+     "id": "f1-door-0001",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "single",
+     "center": [
+      145.8,
+      275.7
+     ],
+     "widthPx": 27.6,
+     "wallAngleRad": 0,
+     "hostWallIds": [
+      "f1-wall-0013"
+     ],
+     "leadsOutside": false,
+     "swingSide": -1,
+     "hinge": "start",
+     "leafLengthPx": 27.6
+    },
+    {
+     "id": "f1-door-0002",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "single",
+     "center": [
+      283.8,
+      275.7
+     ],
+     "widthPx": 27.6,
+     "wallAngleRad": 0,
+     "hostWallIds": [
+      "f1-wall-0013"
+     ],
+     "leadsOutside": false,
+     "swingSide": 1,
+     "hinge": "end",
+     "leafLengthPx": 27.6
+    },
+    {
+     "id": "f1-door-0003",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "single",
+     "center": [
+      513.8,
+      275.7
+     ],
+     "widthPx": 27.6,
+     "wallAngleRad": 0,
+     "hostWallIds": [
+      "f1-wall-0013"
+     ],
+     "leadsOutside": false,
+     "swingSide": -1,
+     "hinge": "start",
+     "leafLengthPx": 27.6
+    },
+    {
+     "id": "f1-door-0004",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "double",
+     "center": [
+      704.7,
+      275.7
+     ],
+     "widthPx": 41.4,
+     "wallAngleRad": 0,
+     "hostWallIds": [
+      "f1-wall-0013"
+     ],
+     "leadsOutside": false,
+     "swingSide": -1,
+     "leafLengthPx": 20.7
+    },
+    {
+     "id": "f1-door-0005",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "single",
+     "center": [
+      233.2,
+      347
+     ],
+     "widthPx": 27.6,
+     "wallAngleRad": 0,
+     "hostWallIds": [
+      "f1-wall-0014"
+     ],
+     "leadsOutside": false,
+     "swingSide": 1,
+     "hinge": "end",
+     "leafLengthPx": 27.6
+    },
+    {
+     "id": "f1-door-0006",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "single",
+     "center": [
+      433.3,
+      347
+     ],
+     "widthPx": 27.6,
+     "wallAngleRad": 0,
+     "hostWallIds": [
+      "f1-wall-0014"
+     ],
+     "leadsOutside": false,
+     "swingSide": 1,
+     "hinge": "end",
+     "leafLengthPx": 27.6
+    },
+    {
+     "id": "f1-door-0007",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "opening",
+     "center": [
+      716.2,
+      347
+     ],
+     "widthPx": 27.6,
+     "wallAngleRad": 0,
+     "hostWallIds": [
+      "f1-wall-0014"
+     ],
+     "leadsOutside": false,
+     "swingSide": 0
+    }
+   ],
+   "rooms": [
+    {
+     "id": "f1-room-0001",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       85,
+       109
+      ],
+      [
+       211,
+       109
+      ],
+      [
+       211,
+       274
+      ],
+      [
+       85,
+       274
+      ]
+     ],
+     "label": "201",
+     "name": "SRV",
+     "type": "utility",
+     "bookable": false,
+     "restricted": true,
+     "labelSource": "user"
+    },
+    {
+     "id": "f1-room-0002",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       347,
+       65
+      ],
+      [
+       425,
+       65
+      ],
+      [
+       425,
+       274
+      ],
+      [
+       214,
+       274
+      ],
+      [
+       214,
+       109
+      ],
+      [
+       345,
+       109
+      ],
+      [
+       347,
+       107
+      ]
+     ],
+     "label": "202",
+     "name": "CONF B",
+     "type": "conference",
+     "bookable": true,
+     "restricted": false,
+     "labelSource": "user"
+    },
+    {
+     "id": "f1-room-0003",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       428,
+       65
+      ],
+      [
+       609,
+       65
+      ],
+      [
+       611,
+       274
+      ],
+      [
+       428,
+       274
+      ]
+     ],
+     "label": "203",
+     "name": "HUDDLE",
+     "type": "conference",
+     "bookable": true,
+     "restricted": false,
+     "labelSource": "user"
+    },
+    {
+     "id": "f1-room-0004",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       614,
+       137
+      ],
+      [
+       809,
+       137
+      ],
+      [
+       809,
+       274
+      ],
+      [
+       614,
+       274
+      ]
+     ],
+     "label": "204",
+     "name": "Print and mail",
+     "type": "copy",
+     "bookable": false,
+     "restricted": false,
+     "labelSource": "user"
+    },
+    {
+     "id": "f1-room-0005",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       85,
+       349
+      ],
+      [
+       305,
+       349
+      ],
+      [
+       305,
+       523
+      ],
+      [
+       85,
+       523
+      ]
+     ],
+     "label": "205",
+     "name": "Elevator lobby",
+     "type": "lobby",
+     "bookable": false,
+     "restricted": false,
+     "labelSource": "user"
+    },
+    {
+     "id": "f1-room-0006",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       308,
+       349
+      ],
+      [
+       627,
+       349
+      ],
+      [
+       625,
+       567
+      ],
+      [
+       310,
+       567
+      ],
+      [
+       310,
+       524
+      ],
+      [
+       308,
+       523
+      ]
+     ],
+     "label": "206",
+     "name": "Hoteling",
+     "type": "hoteling",
+     "bookable": false,
+     "restricted": false,
+     "labelSource": "user"
+    },
+    {
+     "id": "f1-room-0007",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       630,
+       349
+      ],
+      [
+       809,
+       349
+      ],
+      [
+       809,
+       486
+      ],
+      [
+       630,
+       486
+      ]
+     ],
+     "label": "207",
+     "name": "Kitchen",
+     "type": "kitchen",
+     "bookable": false,
+     "restricted": false,
+     "labelSource": "user"
+    },
+    {
+     "id": "f1-room-0008",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       85,
+       277
+      ],
+      [
+       809,
+       277
+      ],
+      [
+       809,
+       345
+      ],
+      [
+       85,
+       345
+      ]
+     ],
+     "name": "Corridor",
+     "type": "corridor",
+     "bookable": false,
+     "restricted": false
+    }
+   ],
+   "pois": [
+    {
+     "id": "f1-poi-0001",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "stairs-down",
+     "position": [
+      330.95,
+      306.75
+     ],
+     "roomId": "f1-room-0008"
+    },
+    {
+     "id": "f1-poi-0002",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "elevator",
+     "position": [
+      140.05,
+      389.55
+     ],
+     "roomId": "f1-room-0005"
+    },
+    {
+     "id": "f1-poi-0003",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "restroom",
+     "position": [
+      212.5,
+      479.25
+     ],
+     "roomId": "f1-room-0005"
+    },
+    {
+     "id": "f1-poi-0004",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "restroom",
+     "position": [
+      253.9,
+      479.25
+     ],
+     "roomId": "f1-room-0005"
+    },
+    {
+     "id": "f1-poi-0005",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "printer",
+     "position": [
+      712.75,
+      186
+     ],
+     "roomId": "f1-room-0004"
+    },
+    {
+     "id": "f1-poi-0006",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "mail",
+     "position": [
+      766.8,
+      186
+     ],
+     "roomId": "f1-room-0004"
+    },
+    {
+     "id": "f1-poi-0007",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "food",
+     "position": [
+      730,
+      416
+     ],
+     "roomId": "f1-room-0007"
+    },
+    {
+     "id": "f1-poi-0008",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "water",
+     "position": [
+      580.5,
+      326.3
+     ],
+     "roomId": "f1-room-0008"
+    },
+    {
+     "id": "f1-poi-0009",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "workstation",
+     "position": [
+      385,
+      473.5
+     ],
+     "roomId": "f1-room-0006"
+    },
+    {
+     "id": "f1-poi-0010",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "workstation",
+     "position": [
+      477,
+      473.5
+     ],
+     "roomId": "f1-room-0006"
+    },
+    {
+     "id": "f1-poi-0011",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "workstation",
+     "position": [
+      557.5,
+      519.5
+     ],
+     "roomId": "f1-room-0006"
+    }
+   ],
+   "obstacles": [
+    {
+     "id": "f1-obstacle-0001",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "column",
+     "polygon": [
+      [
+       416.05,
+       163
+      ],
+      [
+       426.4,
+       163
+      ],
+      [
+       426.4,
+       173.35
+      ],
+      [
+       416.05,
+       173.35
+      ]
+     ]
+    },
+    {
+     "id": "f1-obstacle-0002",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "shaft",
+     "polygon": [
+      [
+       129.7,
+       388.4
+      ],
+      [
+       167.65,
+       388.4
+      ],
+      [
+       167.65,
+       417.15
+      ],
+      [
+       129.7,
+       417.15
+      ]
+     ]
+    },
+    {
+     "id": "f1-obstacle-0003",
+     "origin": "manual",
+     "confidence": 1,
+     "kind": "stair-treads",
+     "polygon": [
+      [
+       327.5,
+       289.5
+      ],
+      [
+       396.5,
+       289.5
+      ],
+      [
+       396.5,
+       324
+      ],
+      [
+       327.5,
+       324
+      ]
+     ]
+    }
+   ],
+   "bookableAreas": [
+    {
+     "id": "f1-bookable-0001",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       214.8,
+       64.1
+      ],
+      [
+       424.1,
+       64.1
+      ],
+      [
+       424.1,
+       273.4
+      ],
+      [
+       214.8,
+       273.4
+      ]
+     ],
+     "statusAtCapture": "booked",
+     "caption": "CONF B",
+     "captionTruncated": false,
+     "roomId": "f1-room-0002"
+    },
+    {
+     "id": "f1-bookable-0002",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       428.7,
+       64.1
+      ],
+      [
+       610.4,
+       64.1
+      ],
+      [
+       610.4,
+       273.4
+      ],
+      [
+       428.7,
+       273.4
+      ]
+     ],
+     "statusAtCapture": "available",
+     "caption": "HUDDLE",
+     "captionTruncated": false,
+     "roomId": "f1-room-0003"
+    }
+   ],
+   "restrictedAreas": [
+    {
+     "id": "f1-restricted-0001",
+     "origin": "manual",
+     "confidence": 1,
+     "polygon": [
+      [
+       81.4,
+       105.5
+      ],
+      [
+       212.5,
+       105.5
+      ],
+      [
+       212.5,
+       275.7
+      ],
+      [
+       81.4,
+       275.7
+      ]
+     ]
+    }
+   ],
+   "texts": []
+  }
+ ],
+ "connectors": [
+  {
+   "id": "stair-a",
+   "kind": "stairs",
+   "name": "Stair A",
+   "stops": [
+    {
+     "floorId": "f1",
+     "position": [
+      330.95,
+      306.75
+     ],
+     "poiId": "f1-poi-0001"
+    }
+   ]
+  },
+  {
+   "id": "elevator-1",
+   "kind": "elevator",
+   "name": "Elevator",
+   "stops": [
+    {
+     "floorId": "f1",
+     "position": [
+      140.05,
+      389.55
+     ],
+     "poiId": "f1-poi-0002"
+    }
+   ]
+  }
+ ],
+ "markers": {
+  "startDesks": [
+   {
+    "floorId": "f1",
+    "poiId": "f1-poi-0009",
+    "position": [
+     385,
+     473.5
+    ]
+   },
+   {
+    "floorId": "f1",
+    "poiId": "f1-poi-0010",
+    "position": [
+     477,
+     473.5
+    ]
+   },
+   {
+    "floorId": "f1",
+    "poiId": "f1-poi-0011",
+    "position": [
+     557.5,
+     519.5
+    ]
+   }
+  ],
+  "npcHomes": {},
+  "vendors": [],
+  "extra": {}
+ }
+}

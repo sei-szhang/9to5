@@ -23,6 +23,7 @@
     "loc": "node tools/loc.mjs",
     "sloc": "node tools/sloc.mjs",
     "size-budget": "node tools/size-budget.mjs dist/9to5.html 25MB",
+    "presets": "node tools/make-presets.mjs",
     "content:validate": "node tools/validate-content-pack.mjs content/sample-engineering.9to5pack.json",
     "spikes": "node tools/spikes/run-spikes.mjs",
     "ci": "node tools/ci-local.mjs"

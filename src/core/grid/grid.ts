@@ -12,6 +12,8 @@ export const CellFlag = {
   RESTRICTED: 8,
   OUTSIDE: 16,
   DOOR: 32,
+  /** Inside a connector's interaction circle (doc 07 §1). Passable. */
+  CONNECTOR: 64,
 } as const;
 
 /** Flags that make a cell impassable (doc 08 §4). */

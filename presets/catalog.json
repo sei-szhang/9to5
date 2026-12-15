@@ -1,0 +1,23 @@
+[
+  {
+    "id": "preset-demo-office",
+    "name": "Demo office (2 floors)",
+    "description": "Both sample floors linked by stairs and an elevator. Desks, kitchen, meeting rooms.",
+    "file": "preset-demo-office.building.json",
+    "floors": 2
+  },
+  {
+    "id": "preset-floor-1",
+    "name": "Floor 1 only",
+    "description": "Ground floor: entrance, conference room, restroom, IT room (closed).",
+    "file": "preset-floor-1.building.json",
+    "floors": 1
+  },
+  {
+    "id": "preset-floor-2",
+    "name": "Floor 2 only",
+    "description": "Upper floor: hoteling desks, kitchen, two meeting rooms, print and mail.",
+    "file": "preset-floor-2.building.json",
+    "floors": 1
+  }
+]

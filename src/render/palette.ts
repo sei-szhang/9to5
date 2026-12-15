@@ -1,0 +1,43 @@
+import type { FloorMaterial, PropKind } from "../world";
+
+/** Scene colors (doc 07 §4), mirrored as CSS tokens in ui/theme.css. */
+export const PALETTE = {
+  floor: {
+    base: "#D9D6CF",
+    office: "#C9CED6",
+    conference: "#C6D3CB",
+    kitchen: "#E3D7C1",
+    restroom: "#DDE3E6",
+  } satisfies Record<FloorMaterial, string>,
+  footprint: "#BEBAB1",
+  wall: "#F2F1ED",
+  wallCap: "#3A3F47",
+  accent: "#2F80ED",
+  restricted: "#8A8F98",
+  decal: "#2A9D8F",
+  door: "#B8875A",
+  doorClosed: "#8A8F98",
+  column: "#E4E2DC",
+  shaft: "#A7ABB2",
+  stair: "#CFCBC2",
+  background: "#1E2226",
+  ground: "#2A2F35",
+} as const;
+
+/** Base colors of the procedural props (doc 07 §3). */
+export const PROP_COLORS: Record<PropKind, string> = {
+  desk: "#B08A62",
+  printer: "#D7D9DC",
+  water: "#7FB3D5",
+  counter: "#C9B79C",
+  fridge: "#E9ECEF",
+  "restroom-sign": "#2F80ED",
+  mail: "#9C8C74",
+  recycling: "#3C8D5A",
+  sofa: "#6C7A89",
+  "elevator-doors": "#AEB4BB",
+  "stairs-arrow": "#2F80ED",
+  "exit-sign": "#2EAD5B",
+  vending: "#C0392B",
+  cafe: "#8E6E53",
+};

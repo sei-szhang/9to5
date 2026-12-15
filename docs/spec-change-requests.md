@@ -59,3 +59,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The CI platform is GitHub Actions (`.github/workflows/ci.yml`), because the repository lives on GitHub. One job runs the doc 10 §4 verify, test and build jobs (lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage, content packs, build, size budget) and the SLOC report from `scripts/sloc.sh` instead of `cloc`. Every run uploads `9to5.html` with its SHA-256 as an artifact. New: pushes to `main` deploy `9to5.html` to GitHub Pages (https://sei-szhang.github.io/9to5/) as a playable preview, switched by the repository variable `PAGES_ENABLED`. The licenses, audit, semgrep, SBOM and perf jobs are not ported yet and stay in `.gitlab-ci.yml`, which is kept. Details in D-042.
 - Reason: `.gitlab-ci.yml` never ran on GitHub, so nothing checked pull requests; the owner wants hands-off merges gated on green CI and a clickable build.
 - Impact on other modules / phases: None on app code. Doc 10 §4 should name GitHub Actions (or allow either), list the Pages preview, and say which of the security and report jobs are required. The repository is public so that Pages works without a paid plan.
+
+## SCR-018: Importer S1 defaults for dark strokes
+- Date / milestone: 2026-12-15 / M3 importer (issue #1)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 05 §10 (`inkMaxL` default 42), doc 05 S1 (classification priority: ink before colored layers).
+- Change: `inkMaxL` defaults to 46. In S1, a pixel at or below `inkMaxL` with chroma ≥ 40 whose nearest red sample is crimson is classified CRIMSON, not INK. All other dark pixels stay INK, including dark raspberry overlay edges, which S5 removes as overlay edge strokes. Details in D-043 and D-046.
+- Reason: gray stair treads (L* ≈ 42.4) were lost at 42, and WebP compression darkens the restricted border below the ink threshold, which broke the restricted outline on floor 1 WebP.
+- Impact on other modules / phases: Profiles that override `inkMaxL` are unaffected. The spec's S1 priority list and the §10 table should be updated; the S1 test "each reference color maps to its class" should note that dark overlay edge samples classify as ink.

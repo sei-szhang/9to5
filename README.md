@@ -55,6 +55,20 @@ Presets live in `presets/` and are generated from `fixtures/truth/` with `npm ru
 | `sloc`                                        | Built-in SLOC count by area and module, no blank lines or comments (no `cloc` needed)   |
 | `ci`                                          | The CI jobs, locally, in order                                                          |
 
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
+lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage,
+content packs, build and size budget, the same checks as `npm run ci`. Each run's summary page shows
+the coverage numbers, and its **Artifacts** section has `9to5-html-<commit>`: download it, unzip,
+and open `9to5.html` in Chrome. Coverage HTML and `junit.xml` are in `test-reports`.
+
+**Live preview (optional).** Pushes to `main` can also publish `9to5.html` to GitHub Pages. GitHub
+Pages for a private repository needs a paid plan (GitHub Pro or higher), and the published site is
+public to anyone with the URL. To turn it on: Settings → Pages → Source: **GitHub Actions**, then
+Settings → Secrets and variables → Actions → Variables → add `PAGES_ENABLED` = `true`. The next push
+to `main` deploys to `https://sei-szhang.github.io/9to5/`.
+
 ## Blueprint folder
 
 Keep your floor plan screenshots in any folder outside the repo. In **Settings → Files**, choose

@@ -65,13 +65,12 @@ const DARK_CRIMSON_MIN_CHROMA = 40;
 
 /**
  * Dark pixels are ink, except saturated crimson: a restricted border darkened by compression
- * (WebP) falls below `inkMaxL` but must stay crimson.
+ * (WebP) falls below `inkMaxL` but must stay crimson. Dark raspberry overlay edges stay ink here;
+ * S5 removes them as overlay edges (D-046).
  */
 function darkClass(lab: Lab, s: ClassSamples): ColorClassId {
   if (chroma(lab) < DARK_CRIMSON_MIN_CHROMA) return ColorClass.INK;
-  const dCrimson = minDelta(lab, s.crimson);
-  const crimson = dCrimson <= s.maxDeltaE.crimson && dCrimson < minDelta(lab, s.raspberry);
-  return crimson ? ColorClass.CRIMSON : ColorClass.INK;
+  return coloredClass(lab, s) === ColorClass.CRIMSON ? ColorClass.CRIMSON : ColorClass.INK;
 }
 
 function coloredClass(lab: Lab, s: ClassSamples): ColorClassId {

@@ -51,3 +51,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Cell-based clearance rounds every gap down to whole 0.15 m cells, which closed real gaps (0.71 m beside the floor 2 stairs) to a 0.56 m player and made walking along walls feel jagged.
 - Impact on other modules / phases: `world` (new `collision-geometry.ts`, `clearance`/`reach` arrays in `FloorModel`), `sim` (collision). Phase 2 NPCs use the same navigator and collision. Building a floor model stays within budget (about 0.2 s per preset floor in Node, against the 1.5 s floor-change budget of NFR-PERF-03).
 
+
+## SCR-017: CI runs on GitHub Actions, with a hosted preview of main
+- Date / milestone: 2026-12-15 / CI setup (issue #7)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 10 §4 (CI pipeline as `.gitlab-ci.yml`, job list), AC-6 (CI runs lint, typecheck, dependency rules, tests, build and LOC report), M1 deliverables (CI config).
+- Change: The CI platform is GitHub Actions (`.github/workflows/ci.yml`), because the repository lives on GitHub. One job runs the doc 10 §4 verify, test and build jobs (lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage, content packs, build, size budget) and the SLOC report from `scripts/sloc.sh` instead of `cloc`. Every run uploads `9to5.html` with its SHA-256 as an artifact. New: pushes to `main` deploy `9to5.html` to GitHub Pages (https://sei-szhang.github.io/9to5/) as a playable preview, switched by the repository variable `PAGES_ENABLED`. The licenses, audit, semgrep, SBOM and perf jobs are not ported yet and stay in `.gitlab-ci.yml`, which is kept. Details in D-042.
+- Reason: `.gitlab-ci.yml` never ran on GitHub, so nothing checked pull requests; the owner wants hands-off merges gated on green CI and a clickable build.
+- Impact on other modules / phases: None on app code. Doc 10 §4 should name GitHub Actions (or allow either), list the Pages preview, and say which of the security and report jobs are required. The repository is public so that Pages works without a paid plan.

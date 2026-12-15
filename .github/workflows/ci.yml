@@ -1,0 +1,142 @@
+# GitHub Actions CI: the same checks as `npm run ci` (tools/ci-local.mjs) and .gitlab-ci.yml.
+# Every pull request and every push to main gets a downloadable 9to5.html artifact.
+# Pushes to main also publish that file to GitHub Pages once Pages is turned on (see README, CI).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-test:
+    name: Lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26 # matches the owner's laptop and the node:26 GitLab image (D-031)
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+      - name: Format
+        run: npm run format:check
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Module boundaries
+        run: npm run boundaries
+      - name: Presets up to date
+        run: node tools/make-presets.mjs --check
+
+      - name: Unit and golden tests with coverage
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:coverage 2>&1 | tee test-output.log
+      - name: Coverage summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Coverage"
+            echo '```'
+            sed -n '/Coverage summary/,/^=\+$/p' test-output.log | sed 's/\x1b\[[0-9;]*m//g'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Lines of code
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p test-output
+          bash scripts/sloc.sh | tee test-output/sloc.txt
+          bash scripts/sloc.sh --json > test-output/sloc.json
+          {
+            echo "## Lines of code"
+            echo '```'
+            cat test-output/sloc.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Content packs
+        shell: bash
+        run: for f in content/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
+
+      - name: Build 9to5.html
+        run: npm run build
+      - name: Size budget
+        shell: bash
+        run: |
+          npm run size-budget
+          (cd dist && sha256sum 9to5.html > 9to5.html.sha256)
+          echo "Built \`9to5.html\`: $(du -h dist/9to5.html | cut -f1), commit ${GITHUB_SHA::10}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload 9to5.html
+        uses: actions/upload-artifact@v5
+        with:
+          name: 9to5-html-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            dist/9to5.html
+            dist/9to5.html.sha256
+          retention-days: 30
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-reports
+          path: |
+            coverage/
+            junit.xml
+            test-output/sloc.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Prepare Pages site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+        shell: bash
+        run: |
+          mkdir -p _site
+          cp dist/9to5.html _site/index.html
+          cp dist/9to5.html dist/9to5.html.sha256 _site/
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  # Live preview of main. Needs Settings > Pages > Source "GitHub Actions" and the repository
+  # variable PAGES_ENABLED=true (Settings > Secrets and variables > Actions > Variables).
+  pages:
+    name: Deploy preview to GitHub Pages
+    needs: build-test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -11,4 +11,5 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
   Chrome (see `render`).
 - **Gotchas**: commands go to the sim through `CommandQueue` with the current tick; never mutate
   sim state directly. The session pauses while hidden or while a dialog is open. Keys: Esc
-  pause or close, M minimap, F3 stats, E use.
+  pause or close, M minimap, F3 stats, E use, right-drag turns the camera,
+  Home resets it (SCR-019).

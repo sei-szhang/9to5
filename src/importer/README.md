@@ -20,5 +20,6 @@ worker. Area: **Importer**.
 - **Gotchas**: no `performance` (stage timings use an injected `ClockPort`, D-053). Regenerate
   `default-icons.ts` with `UPDATE_ICONS=1` (prettier-ignored). Floor 1 `door-lower-east` is
   undetectable by construction; golden door recall is pooled over both floors (D-049).
-  Decisions D-043..D-055, SCR-018. Scratch debugging tests go in `test/zz-*.test.ts` (keep them
+  Decisions D-043..D-055, D-062, SCR-018, SCR-024. Door gaps can end on a corner or the side of a
+  partition (S6 `jambAcross`); leaves need a free tip. Scratch debugging tests go in `test/zz-*.test.ts` (keep them
   out of commits).

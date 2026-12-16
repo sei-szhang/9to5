@@ -211,7 +211,7 @@ export function findColumns(ink: Mask, config: ImporterConfig): Rect[] {
   for (const h of labelComponents(holes, 4).components) {
     const side = Math.max(h.bbox.width, h.bbox.height);
     const aspect = h.bbox.width / h.bbox.height;
-    if (side + 2 > config.columnMaxSidePx || aspect < 0.6 || aspect > 1.7) continue;
+    if (side + 2 > config.columnMaxSidePx || aspect < 0.3 || aspect > 3.3) continue;
     if (h.area < 0.7 * h.bbox.width * h.bbox.height) continue;
     out.push({
       x: h.bbox.x - 1,
@@ -219,6 +219,39 @@ export function findColumns(ink: Mask, config: ImporterConfig): Rect[] {
       width: h.bbox.width + 2,
       height: h.bbox.height + 2,
     });
+  }
+  return out;
+}
+
+/**
+ * A curved flight fans out, so its tread groups come out as overlapping boxes: one stair assembly.
+ * Flights that only touch (two runs at a landing) stay separate (D-062).
+ */
+function mergeOverlapping(rects: readonly Rect[]): Rect[] {
+  const out = [...rects];
+  let merged = true;
+  while (merged) {
+    merged = false;
+    for (let i = 0; i < out.length && !merged; i += 1) {
+      for (let j = i + 1; j < out.length && !merged; j += 1) {
+        const a = out[i];
+        const b = out[j];
+        if (!a || !b) continue;
+        const w = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+        const h = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+        if (w <= 2 || h <= 2) continue;
+        const x = Math.min(a.x, b.x);
+        const y = Math.min(a.y, b.y);
+        out[i] = {
+          x,
+          y,
+          width: Math.max(a.x + a.width, b.x + b.width) - x,
+          height: Math.max(a.y + a.height, b.y + b.height) - y,
+        };
+        out.splice(j, 1);
+        merged = true;
+      }
+    }
   }
   return out;
 }
@@ -299,10 +332,14 @@ export function classifyStructures(
 ): StructureResult {
   const obstacles: ObstacleDraft[] = [];
   let rest = [...segs];
+  const frames: Rect[] = [];
   for (const r of findStairs(rest, config)) {
     const frame = growFrame(rest, r);
-    obstacles.push({ kind: "stair-treads", polygon: rectPolygon(frame) });
+    frames.push(frame);
     rest = removeInside(rest, frame, FRAME_TOLERANCE_PX);
+  }
+  for (const f of mergeOverlapping(frames)) {
+    obstacles.push({ kind: "stair-treads", polygon: rectPolygon(f) });
   }
   for (const r of findShafts(rest)) {
     obstacles.push({ kind: "shaft", polygon: rectPolygon(r) });
@@ -317,7 +354,9 @@ export function classifyStructures(
     });
   for (const r of findColumns(ink, config).filter((c) => !inObstacle(c))) {
     obstacles.push({ kind: "column", polygon: rectPolygon(r) });
-    rest = removeInside(rest, r, 2);
+    // A pier attached to a wall keeps its outline as wall ink so the wall stays closed (D-062).
+    const attached = rest.some((s) => !segInRect(s, r, 2) && touchesRect(s, r, 2));
+    if (!attached) rest = removeInside(rest, r, 2);
   }
   const { details, rest: remaining } = splitDetails(rest, config);
   const nonWalls: NonWall[] = details.map((d) => ({ kind: "detail", a: d.a, b: d.b }));

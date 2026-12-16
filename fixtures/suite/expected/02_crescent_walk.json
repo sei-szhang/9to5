@@ -1,0 +1,95 @@
+{
+  "title": "Crescent walk",
+  "width": 760,
+  "height": 480,
+  "rooms": {
+    "7201": [
+      448,
+      100
+    ]
+  },
+  "open_areas": {
+    "walk": [
+      492,
+      233
+    ]
+  },
+  "doors": [
+    {
+      "connects": [
+        "7201",
+        "walk"
+      ],
+      "jambs": [
+        [
+          508.63,
+          156.34
+        ],
+        [
+          521.35,
+          135.99
+        ]
+      ],
+      "hinge": [
+        508.63,
+        156.34
+      ],
+      "leaf_tip": [
+        532.02,
+        150.94
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        520,
+        182,
+        532,
+        194
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "S1",
+      "kind": "curved fan of radial treads",
+      "bbox": [
+        171,
+        142,
+        313,
+        266
+      ],
+      "visible_runs": 1
+    }
+  ],
+  "voids": [],
+  "shafts": [],
+  "badges": [
+    {
+      "symbol": "stairs-down",
+      "center": [
+        156,
+        242
+      ]
+    }
+  ],
+  "same_space_probes": [
+    [
+      [
+        128,
+        272
+      ],
+      [
+        323,
+        203
+      ],
+      [
+        542,
+        241
+      ]
+    ]
+  ]
+}

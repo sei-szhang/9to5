@@ -32,6 +32,7 @@ export function occupancy(
 ): OccupancyOutput {
   const blocked = createMask(width, height);
   for (const w of walls) drawLine(blocked, w.a, w.b, Math.max(w.thickness, MIN_WALL_PX));
+  for (const [a, b] of cornerBridges(walls)) drawLine(blocked, a, b, MIN_WALL_PX);
   for (const d of doors) drawLine(blocked, d.gap[0], d.gap[1], closingWidth(d));
   const outside = floodOutside(blocked);
   const leaking = checkLeak(blocked, outside, walls, config, ctx);
@@ -45,6 +46,36 @@ export function occupancy(
   );
   ctx.debugLayer("outside", outside);
   return { blocked, outside, leadsOutside, exterior, leaking };
+}
+
+const CORNER_BRIDGE_PX = 7;
+
+function closestOnSeg(p: Vec2, w: WallSeg): Vec2 {
+  const dx = w.b[0] - w.a[0];
+  const dy = w.b[1] - w.a[1];
+  const l2 = dx * dx + dy * dy;
+  const t =
+    l2 > 0 ? Math.max(0, Math.min(1, ((p[0] - w.a[0]) * dx + (p[1] - w.a[1]) * dy) / l2)) : 0;
+  return [w.a[0] + t * dx, w.a[1] + t * dy];
+}
+
+/**
+ * Skeleton breaks at sharp corners leave a few pixels between wall ends that the ink joins; bridge
+ * them (shorter than any door gap) so rooms do not leak (D-062).
+ */
+function cornerBridges(walls: readonly WallSeg[]): [Vec2, Vec2][] {
+  const out: [Vec2, Vec2][] = [];
+  for (const w of walls) {
+    for (const p of [w.a, w.b]) {
+      for (const o of walls) {
+        if (o === w) continue;
+        const q = closestOnSeg(p, o);
+        const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        if (d > 0.5 && d < CORNER_BRIDGE_PX) out.push([p, q]);
+      }
+    }
+  }
+  return out;
 }
 
 function closingWidth(d: DoorFound): number {

@@ -64,7 +64,11 @@ export function detectRooms(
     free.data[i] = !occ.blocked.data[i] && !occ.outside.data[i] ? 1 : 0;
   }
   const minAreaPx = config.minRoomAreaM2 / (input.metersPerPixel * input.metersPerPixel);
-  const comps = labelComponents(free, 4).components.filter((c) => c.area >= minAreaPx);
+  // The inside of a column, pier or lift shaft outline is solid, not a room (D-062).
+  const solid = solidMask(width, height, input.obstacles);
+  const comps = labelComponents(free, 4).components.filter(
+    (c) => c.area >= minAreaPx && overlapCount(c, solid) < 0.6 * c.area,
+  );
   const labels = new Int32Array(width * height);
   comps.forEach((c, k) => {
     for (const p of c.pixels) labels[p] = k + 1;
@@ -216,6 +220,13 @@ function polygonMask(width: number, height: number, polygon: readonly Vec2[]): M
 function stairMask(width: number, height: number, obstacles: readonly ObstacleDraft[]): Mask {
   const m = createMask(width, height);
   for (const o of obstacles) if (o.kind === "stair-treads") fillPolygon(m, o.polygon);
+  return m;
+}
+
+function solidMask(width: number, height: number, obstacles: readonly ObstacleDraft[]): Mask {
+  const m = createMask(width, height);
+  for (const o of obstacles)
+    if (o.kind === "column" || o.kind === "shaft") fillPolygon(m, o.polygon);
   return m;
 }
 

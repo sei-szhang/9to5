@@ -1,0 +1,733 @@
+{
+  "title": "Ring around a conference suite",
+  "width": 1035,
+  "height": 780,
+  "rooms": {
+    "Plenary": [
+      588,
+      365
+    ],
+    "R1": [
+      252,
+      111
+    ],
+    "R2": [
+      387,
+      111
+    ],
+    "R3": [
+      522,
+      111
+    ],
+    "R4": [
+      657,
+      111
+    ],
+    "R5": [
+      792,
+      111
+    ],
+    "R6": [
+      927,
+      111
+    ],
+    "B7": [
+      252,
+      647
+    ],
+    "Birch": [
+      435,
+      647
+    ],
+    "R7": [
+      615,
+      647
+    ],
+    "R8": [
+      738,
+      647
+    ],
+    "B8": [
+      896,
+      647
+    ]
+  },
+  "open_areas": {
+    "West_arcade": [
+      352,
+      220
+    ],
+    "East_arcade": [
+      785,
+      509
+    ]
+  },
+  "spaces": {
+    "West_arcade": {
+      "type": "corridor",
+      "rectangles": [
+        [
+          185,
+          177,
+          585,
+          263
+        ],
+        [
+          185,
+          263,
+          277,
+          467
+        ],
+        [
+          185,
+          467,
+          585,
+          554
+        ]
+      ],
+      "seed": [
+        352,
+        220
+      ]
+    },
+    "East_arcade": {
+      "type": "corridor",
+      "rectangles": [
+        [
+          585,
+          177,
+          995,
+          263
+        ],
+        [
+          899,
+          263,
+          995,
+          467
+        ],
+        [
+          585,
+          467,
+          995,
+          554
+        ]
+      ],
+      "seed": [
+        785,
+        509
+      ]
+    },
+    "Plenary": {
+      "type": "conference",
+      "rectangles": [
+        [
+          277,
+          263,
+          899,
+          467
+        ]
+      ],
+      "seed": [
+        588,
+        365
+      ]
+    },
+    "R1": {
+      "type": "office",
+      "rectangles": [
+        [
+          185,
+          45,
+          320,
+          177
+        ]
+      ],
+      "seed": [
+        252,
+        111
+      ]
+    },
+    "R2": {
+      "type": "office",
+      "rectangles": [
+        [
+          320,
+          45,
+          455,
+          177
+        ]
+      ],
+      "seed": [
+        387,
+        111
+      ]
+    },
+    "R3": {
+      "type": "office",
+      "rectangles": [
+        [
+          455,
+          45,
+          590,
+          177
+        ]
+      ],
+      "seed": [
+        522,
+        111
+      ]
+    },
+    "R4": {
+      "type": "office",
+      "rectangles": [
+        [
+          590,
+          45,
+          725,
+          177
+        ]
+      ],
+      "seed": [
+        657,
+        111
+      ]
+    },
+    "R5": {
+      "type": "office",
+      "rectangles": [
+        [
+          725,
+          45,
+          860,
+          177
+        ]
+      ],
+      "seed": [
+        792,
+        111
+      ]
+    },
+    "R6": {
+      "type": "office",
+      "rectangles": [
+        [
+          860,
+          45,
+          995,
+          177
+        ]
+      ],
+      "seed": [
+        927,
+        111
+      ]
+    },
+    "B7": {
+      "type": "bathroom",
+      "rectangles": [
+        [
+          185,
+          554,
+          320,
+          740
+        ]
+      ],
+      "seed": [
+        252,
+        647
+      ]
+    },
+    "Birch": {
+      "type": "conference",
+      "rectangles": [
+        [
+          320,
+          554,
+          550,
+          740
+        ]
+      ],
+      "seed": [
+        435,
+        647
+      ]
+    },
+    "R7": {
+      "type": "office",
+      "rectangles": [
+        [
+          550,
+          554,
+          680,
+          740
+        ]
+      ],
+      "seed": [
+        615,
+        647
+      ]
+    },
+    "R8": {
+      "type": "office",
+      "rectangles": [
+        [
+          680,
+          554,
+          797,
+          740
+        ]
+      ],
+      "seed": [
+        738,
+        647
+      ]
+    },
+    "B8": {
+      "type": "bathroom",
+      "rectangles": [
+        [
+          797,
+          554,
+          995,
+          740
+        ]
+      ],
+      "seed": [
+        896,
+        647
+      ]
+    }
+  },
+  "doors": [
+    {
+      "connects": [
+        "Plenary",
+        "West_arcade"
+      ],
+      "center": [
+        393,
+        263
+      ],
+      "width": 44,
+      "leaf_count": 2,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          371.0,
+          263
+        ],
+        [
+          415.0,
+          263
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Plenary",
+        "East_arcade"
+      ],
+      "center": [
+        800,
+        467
+      ],
+      "width": 44,
+      "leaf_count": 2,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          778.0,
+          467
+        ],
+        [
+          822.0,
+          467
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "West_arcade",
+        "East_arcade"
+      ],
+      "center": [
+        585,
+        220
+      ],
+      "width": 24,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "corridor_to_corridor",
+      "jambs": [
+        [
+          585,
+          208.0
+        ],
+        [
+          585,
+          232.0
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "West_arcade",
+        "East_arcade"
+      ],
+      "center": [
+        585,
+        515
+      ],
+      "width": 38,
+      "leaf_count": 2,
+      "reverse": false,
+      "kind": "corridor_to_corridor",
+      "jambs": [
+        [
+          585,
+          496.0
+        ],
+        [
+          585,
+          534.0
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "R1",
+        "West_arcade"
+      ],
+      "center": [
+        227,
+        177
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          217.0,
+          177
+        ],
+        [
+          237.0,
+          177
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "R2",
+        "West_arcade"
+      ],
+      "center": [
+        362,
+        177
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          352.0,
+          177
+        ],
+        [
+          372.0,
+          177
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "R3",
+        "West_arcade"
+      ],
+      "center": [
+        497,
+        177
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          487.0,
+          177
+        ],
+        [
+          507.0,
+          177
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "R4",
+        "East_arcade"
+      ],
+      "center": [
+        632,
+        177
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          622.0,
+          177
+        ],
+        [
+          642.0,
+          177
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "R5",
+        "East_arcade"
+      ],
+      "center": [
+        767,
+        177
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          757.0,
+          177
+        ],
+        [
+          777.0,
+          177
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "R6",
+        "East_arcade"
+      ],
+      "center": [
+        902,
+        177
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          892.0,
+          177
+        ],
+        [
+          912.0,
+          177
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "B7",
+        "West_arcade"
+      ],
+      "center": [
+        243,
+        554
+      ],
+      "width": 24,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          231.0,
+          554
+        ],
+        [
+          255.0,
+          554
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Birch",
+        "West_arcade"
+      ],
+      "center": [
+        378,
+        554
+      ],
+      "width": 24,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          366.0,
+          554
+        ],
+        [
+          390.0,
+          554
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "R7",
+        "East_arcade"
+      ],
+      "center": [
+        608,
+        554
+      ],
+      "width": 24,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          596.0,
+          554
+        ],
+        [
+          620.0,
+          554
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "R8",
+        "East_arcade"
+      ],
+      "center": [
+        738,
+        554
+      ],
+      "width": 24,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          726.0,
+          554
+        ],
+        [
+          750.0,
+          554
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "B8",
+        "East_arcade"
+      ],
+      "center": [
+        855,
+        554
+      ],
+      "width": 24,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          843.0,
+          554
+        ],
+        [
+          867.0,
+          554
+        ]
+      ]
+    }
+  ],
+  "badges": [
+    {
+      "symbol": "bathroom-straight",
+      "center": [
+        252,
+        600
+      ],
+      "owner": "B7",
+      "scope": "entire_room"
+    },
+    {
+      "symbol": "bathroom-skirt",
+      "center": [
+        829,
+        615
+      ],
+      "owner": "B8",
+      "scope": "entire_room"
+    }
+  ],
+  "bathroom_probes": {
+    "B7": [
+      [
+        194,
+        563
+      ],
+      [
+        311,
+        731
+      ]
+    ],
+    "B8": [
+      [
+        806,
+        563
+      ],
+      [
+        986,
+        731
+      ]
+    ]
+  },
+  "furniture": [
+    {
+      "kind": "conference table",
+      "bbox": [
+        421,
+        390,
+        726,
+        430
+      ]
+    },
+    {
+      "kind": "conference table",
+      "bbox": [
+        370,
+        678,
+        499,
+        706
+      ]
+    }
+  ],
+  "checks": [
+    "The two arcade sections connect through two distinct corridor doors. With either one closed, the other remains usable.",
+    "Closing both corridor doors still permits an alternate route through Plenary if both conference doors remain open."
+  ],
+  "structures": [],
+  "stairs": [],
+  "voids": [],
+  "shafts": []
+}

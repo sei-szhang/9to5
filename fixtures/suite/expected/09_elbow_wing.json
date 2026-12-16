@@ -1,0 +1,625 @@
+{
+  "title": "Dogleg learning wing",
+  "width": 805,
+  "height": 852,
+  "rooms": {
+    "Q1": [
+      90,
+      140
+    ],
+    "Q2": [
+      190,
+      140
+    ],
+    "Q3": [
+      290,
+      140
+    ],
+    "Q4": [
+      390,
+      140
+    ],
+    "Q5": [
+      490,
+      140
+    ],
+    "Theatre": [
+      243,
+      459
+    ],
+    "B5": [
+      608,
+      497
+    ],
+    "Q6": [
+      717,
+      523
+    ],
+    "B6": [
+      597,
+      737
+    ],
+    "Q7": [
+      710,
+      737
+    ]
+  },
+  "open_areas": {
+    "Elbow_hall": [
+      270,
+      277
+    ],
+    "Lower_hall": [
+      493,
+      701
+    ],
+    "Branch_hall": [
+      652,
+      626
+    ]
+  },
+  "spaces": {
+    "Elbow_hall": {
+      "type": "corridor",
+      "rectangles": [
+        [
+          40,
+          230,
+          540,
+          328
+        ],
+        [
+          447,
+          328,
+          540,
+          590
+        ]
+      ],
+      "seed": [
+        270,
+        277
+      ]
+    },
+    "Lower_hall": {
+      "type": "corridor",
+      "rectangles": [
+        [
+          447,
+          590,
+          540,
+          812
+        ]
+      ],
+      "seed": [
+        493,
+        701
+      ]
+    },
+    "Q1": {
+      "type": "office",
+      "rectangles": [
+        [
+          40,
+          50,
+          140,
+          230
+        ]
+      ],
+      "seed": [
+        90,
+        140
+      ]
+    },
+    "Q2": {
+      "type": "office",
+      "rectangles": [
+        [
+          140,
+          50,
+          240,
+          230
+        ]
+      ],
+      "seed": [
+        190,
+        140
+      ]
+    },
+    "Q3": {
+      "type": "office",
+      "rectangles": [
+        [
+          240,
+          50,
+          340,
+          230
+        ]
+      ],
+      "seed": [
+        290,
+        140
+      ]
+    },
+    "Q4": {
+      "type": "office",
+      "rectangles": [
+        [
+          340,
+          50,
+          440,
+          230
+        ]
+      ],
+      "seed": [
+        390,
+        140
+      ]
+    },
+    "Q5": {
+      "type": "office",
+      "rectangles": [
+        [
+          440,
+          50,
+          540,
+          230
+        ]
+      ],
+      "seed": [
+        490,
+        140
+      ]
+    },
+    "Theatre": {
+      "type": "conference",
+      "rectangles": [
+        [
+          40,
+          328,
+          447,
+          590
+        ]
+      ],
+      "seed": [
+        243,
+        459
+      ]
+    },
+    "B5": {
+      "type": "bathroom",
+      "rectangles": [
+        [
+          540,
+          328,
+          765,
+          457
+        ],
+        [
+          540,
+          457,
+          670,
+          590
+        ]
+      ],
+      "seed": [
+        608,
+        497
+      ]
+    },
+    "Q6": {
+      "type": "office",
+      "rectangles": [
+        [
+          670,
+          457,
+          765,
+          590
+        ]
+      ],
+      "seed": [
+        717,
+        523
+      ]
+    },
+    "Branch_hall": {
+      "type": "corridor",
+      "rectangles": [
+        [
+          540,
+          590,
+          765,
+          662
+        ]
+      ],
+      "seed": [
+        652,
+        626
+      ]
+    },
+    "B6": {
+      "type": "bathroom",
+      "rectangles": [
+        [
+          540,
+          662,
+          655,
+          812
+        ]
+      ],
+      "seed": [
+        597,
+        737
+      ]
+    },
+    "Q7": {
+      "type": "office",
+      "rectangles": [
+        [
+          655,
+          662,
+          765,
+          812
+        ]
+      ],
+      "seed": [
+        710,
+        737
+      ]
+    }
+  },
+  "doors": [
+    {
+      "connects": [
+        "Q1",
+        "Elbow_hall"
+      ],
+      "center": [
+        66,
+        230
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          56.0,
+          230
+        ],
+        [
+          76.0,
+          230
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Q2",
+        "Elbow_hall"
+      ],
+      "center": [
+        166,
+        230
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          156.0,
+          230
+        ],
+        [
+          176.0,
+          230
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Q3",
+        "Elbow_hall"
+      ],
+      "center": [
+        266,
+        230
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          256.0,
+          230
+        ],
+        [
+          276.0,
+          230
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Q4",
+        "Elbow_hall"
+      ],
+      "center": [
+        366,
+        230
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          356.0,
+          230
+        ],
+        [
+          376.0,
+          230
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Q5",
+        "Elbow_hall"
+      ],
+      "center": [
+        510,
+        230
+      ],
+      "width": 24,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          498.0,
+          230
+        ],
+        [
+          522.0,
+          230
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Theatre",
+        "Elbow_hall"
+      ],
+      "center": [
+        172,
+        328
+      ],
+      "width": 40,
+      "leaf_count": 2,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          152.0,
+          328
+        ],
+        [
+          192.0,
+          328
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "B5",
+        "Elbow_hall"
+      ],
+      "center": [
+        540,
+        398
+      ],
+      "width": 22,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          540,
+          387.0
+        ],
+        [
+          540,
+          409.0
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Q6",
+        "Branch_hall"
+      ],
+      "center": [
+        714,
+        590
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          705.0,
+          590
+        ],
+        [
+          723.0,
+          590
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Lower_hall",
+        "Branch_hall"
+      ],
+      "center": [
+        540,
+        627
+      ],
+      "width": 24,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "corridor_to_corridor",
+      "jambs": [
+        [
+          540,
+          615.0
+        ],
+        [
+          540,
+          639.0
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Lower_hall",
+        "Elbow_hall"
+      ],
+      "center": [
+        493,
+        590
+      ],
+      "width": 36,
+      "leaf_count": 2,
+      "reverse": false,
+      "kind": "corridor_to_corridor",
+      "jambs": [
+        [
+          475.0,
+          590
+        ],
+        [
+          511.0,
+          590
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "B6",
+        "Branch_hall"
+      ],
+      "center": [
+        603,
+        662
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          593.0,
+          662
+        ],
+        [
+          613.0,
+          662
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Q7",
+        "Branch_hall"
+      ],
+      "center": [
+        724,
+        662
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          714.0,
+          662
+        ],
+        [
+          734.0,
+          662
+        ]
+      ]
+    }
+  ],
+  "badges": [
+    {
+      "symbol": "bathroom-skirt",
+      "center": [
+        723,
+        380
+      ],
+      "owner": "B5",
+      "scope": "entire_room"
+    },
+    {
+      "symbol": "bathroom-straight",
+      "center": [
+        572,
+        700
+      ],
+      "owner": "B6",
+      "scope": "entire_room"
+    }
+  ],
+  "bathroom_probes": {
+    "B5": [
+      [
+        549,
+        337
+      ],
+      [
+        756,
+        448
+      ],
+      [
+        660,
+        580
+      ]
+    ],
+    "B6": [
+      [
+        549,
+        671
+      ],
+      [
+        646,
+        803
+      ]
+    ]
+  },
+  "furniture": [
+    {
+      "kind": "conference table",
+      "bbox": [
+        120,
+        503,
+        338,
+        547
+      ]
+    }
+  ],
+  "checks": [
+    "The icon in the broad arm of B5 classifies the narrow arm as part of the same bathroom. Q6 has its own perimeter and entrance.",
+    "The two rectangles defining Elbow hall join as one open circulation space."
+  ],
+  "structures": [],
+  "stairs": [],
+  "voids": [],
+  "shafts": []
+}

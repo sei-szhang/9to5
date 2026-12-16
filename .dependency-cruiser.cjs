@@ -77,7 +77,11 @@ module.exports = {
       name: "public-api-only",
       severity: "error",
       from: { path: "^src/([^/]+)/" },
-      to: { path: "^src/([^/]+)/(?!index\\.ts$).+", pathNot: "^src/$1/" },
+      // The importer worker entry is a separate bundle, loaded with `?worker&inline` (D-061).
+      to: {
+        path: "^src/([^/]+)/(?!index\\.ts$).+",
+        pathNot: ["^src/$1/", "^src/importer/worker\\.ts$"],
+      },
     },
     { name: "no-circular", severity: "error", from: {}, to: { circular: true } },
   ],

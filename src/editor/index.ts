@@ -6,3 +6,15 @@ export * from "./model/draft-to-spec";
 export * from "./model/edits";
 export * from "./model/geometry";
 export * from "./model/link";
+export * from "./import/import-service";
+export { createImporterWorker } from "./import/browser-worker";
+export {
+  EditorStore,
+  STEPS,
+  roomsByAttention,
+  pixelsPerFoot,
+  type EditorDeps,
+  type Step,
+} from "./store";
+export { EditorScreen, type EditorScreenProps } from "./ui/EditorScreen";
+export type { EditorSources } from "./ui/StartPanel";

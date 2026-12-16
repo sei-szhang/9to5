@@ -33,12 +33,19 @@ export function occupancy(
   const blocked = createMask(width, height);
   for (const w of walls) drawLine(blocked, w.a, w.b, Math.max(w.thickness, MIN_WALL_PX));
   for (const [a, b] of cornerBridges(walls)) drawLine(blocked, a, b, MIN_WALL_PX);
-  for (const d of doors) drawLine(blocked, d.gap[0], d.gap[1], closingWidth(d));
+  // A door drawn narrower than its wall gap would leave a slit that merges the rooms on both
+  // sides (issue #2 real plan): close each door from jamb to jamb.
+  const closes = doors.map((d) => toJambs(blocked, d));
+  closes.forEach(([a, b], i) => {
+    const d = doors[i];
+    if (d) drawLine(blocked, a, b, closingWidth(d));
+  });
   const outside = floodOutside(blocked);
   const leaking = checkLeak(blocked, outside, walls, config, ctx);
-  const leadsOutside = doors.map((d) =>
-    lineTouches(outside, d.gap[0], d.gap[1], closingWidth(d) / 2 + 1.5),
-  );
+  const leadsOutside = doors.map((d, i) => {
+    const [a, b] = closes[i] ?? d.gap;
+    return lineTouches(outside, a, b, closingWidth(d) / 2 + 1.5);
+  });
   const exterior = walls.map(
     (w) =>
       w.thickness >= config.exteriorMinThicknessPx ||
@@ -76,6 +83,27 @@ function cornerBridges(walls: readonly WallSeg[]): [Vec2, Vec2][] {
     }
   }
   return out;
+}
+
+/**
+ * The door's gap line extended at each end, along the wall, to the first blocked cell within half a
+ * door width (the jamb); an end with no wall that close is kept.
+ */
+function toJambs(blocked: Mask, d: DoorFound): [Vec2, Vec2] {
+  const [a, b] = d.gap;
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (len === 0) return [a, b];
+  const u: Vec2 = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  const reach = (p: Vec2, s: 1 | -1): Vec2 => {
+    for (let t = 1; t <= Math.max(len, d.widthPx) / 2; t += 1) {
+      const x = Math.round(p[0] + s * u[0] * t);
+      const y = Math.round(p[1] + s * u[1] * t);
+      if (x < 0 || y < 0 || x >= blocked.width || y >= blocked.height) break;
+      if (blocked.data[y * blocked.width + x]) return [p[0] + s * u[0] * t, p[1] + s * u[1] * t];
+    }
+    return p;
+  };
+  return [reach(a, -1), reach(b, 1)];
 }
 
 function closingWidth(d: DoorFound): number {

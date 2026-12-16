@@ -1,4 +1,6 @@
 import {
+  BUILDING_DEFAULTS,
+  doorNearWall,
   polygonCentroid,
   type ClockPort,
   polygonContains,
@@ -190,7 +192,19 @@ function assembleDoors(
     wallAngleRad: d.wallAngleRad,
     swingSide: d.swingSide,
     ...hingeOf(d),
-    hostWallIds: d.hosts.map((h) => wallIds.get(h) ?? "").filter((id) => id !== ""),
+    // Only walls the door really sits in: a jamb that is the end of a perpendicular wall (a door
+    // in a corner) or a wall ending well short of the door would fail invariant 2 at save.
+    hostWallIds: d.hosts
+      .filter((h) =>
+        doorNearWall(
+          d.center,
+          d.widthPx,
+          h,
+          BUILDING_DEFAULTS.doorHostWallToleranceThicknesses * h.thickness,
+        ),
+      )
+      .map((h) => wallIds.get(h) ?? "")
+      .filter((id) => id !== ""),
     leadsOutside: a.occupancy.leadsOutside[i] ?? false,
   }));
 }

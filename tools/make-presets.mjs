@@ -588,7 +588,7 @@ export function buildPreset(def) {
   )[0];
   if (itRoom) markers.itRoom = itRoom;
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     id: def.id,
     name: def.name,
     createdAt: STAMP,

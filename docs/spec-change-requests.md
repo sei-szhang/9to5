@@ -120,3 +120,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Doc 04 should also describe the suite's conventions: arc-free door leaves hinged at a partition corner (the gap's far jamb is the side of a wall), paired offices sharing a partition with two leaves in a V, hollow column and pier outlines up to about 40 px (some attached to a wall), fan-shaped stair runs drawn as overlapping tread groups, closed lift-shaft frames with an X, and mixed-case multi-word labels ("Forum · Conference"). Doc 12 gains `fixtures/suite` (inputs, expected JSON, scoring guide) as a second golden set. A closed outline with no door ("Open to below" voids) still becomes a room; #35 makes such rooms solid.
 - Reason: The human's real plans did not extract well; the suite (generated for the human) is the new calibration target.
 - Impact on other modules / phases: Importer only. The default `ImportProfile` OCR whitelist changes value, not shape.
+
+## SCR-025: A room with no door is solid
+- Date / milestone: 2026-12-16 / Phase 1 (issue #35)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 07 §1 (world build from `FloorSpec`), doc 08 §4 (collision) and §8 (spawn)
+- Change: When the game builds a floor, a room with no door or opening within 0.6 m of its outline becomes a solid block: it is drawn and collides like a column (an obstacle of kind `other`) and is not a room in play. The spawn point must lie in the floor's largest connected walkable region; a marker or start desk in an isolated pocket is skipped for the next rule.
+- Reason: The human's real plans produced enclosed rooms (and voids such as "Open to below") that the player could spawn in or see as empty floor.
+- Impact on other modules / phases: `world` only; the saved `BuildingSpec` is unchanged (the room stays editable). Render shows the block through the existing obstacle path.

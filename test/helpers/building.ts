@@ -140,7 +140,7 @@ export function makeFloor(id: string, level: number, elevationM: number): FloorS
 /** A valid two-floor building with a stair, an elevator and markers. */
 export function makeBuilding(): BuildingSpec {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     id: "6f1d2c3b-0000-4000-8000-000000000001",
     name: "Test Building",
     createdAt: "2026-12-14T15:00:00.000Z",

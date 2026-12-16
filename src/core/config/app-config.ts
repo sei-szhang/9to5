@@ -56,6 +56,18 @@ export const BUILDING_DEFAULTS = {
   doorHostWallToleranceThicknesses: 2,
 } as const;
 
+/** World scale targets (doc 07 §1a, FR-WLD-05, SCR-021). */
+export const WORLD_SCALE_CONFIG = {
+  /** Width of the player character: 2 × collider radius (doc 08 §1). */
+  personWidthM: 0.56,
+  /** Corridors are at least this many person widths after scaling. */
+  corridorPersonWidths: 3,
+  /** Doors are at least this many person widths after scaling (narrower ones are widened). */
+  doorPersonWidths: 1.8,
+  /** Largest world scale, derived or overridden. */
+  maxWorldScale: 1.6,
+} as const;
+
 /** Code runner limits (doc 09 §9, ADR-014, spike SP-5). */
 export const CODE_RUNNER_CONFIG = {
   /** Time limit per test batch or snippet; the worker is terminated after it. */

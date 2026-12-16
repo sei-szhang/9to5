@@ -79,7 +79,7 @@ describe("migrations (doc 03 §7)", () => {
       ok: false,
       error: { code: "MIGRATION_NO_VERSION" },
     });
-    expect(migrate({ schemaVersion: 2 }, BUILDING_MIGRATIONS)).toMatchObject({
+    expect(migrate({ schemaVersion: 3 }, BUILDING_MIGRATIONS)).toMatchObject({
       ok: false,
       error: { code: "MIGRATION_TOO_NEW" },
     });

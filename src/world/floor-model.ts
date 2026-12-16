@@ -15,6 +15,7 @@ import { describeGeometry, planDoor, wallPieces, type GeometryDescription } from
 import { doorInfos, doorIntoRestricted, type DoorInfo } from "./doors";
 import { NavGrid } from "./nav-grid";
 import { directionToPlan, floorBounds, lengthToPlan, polygonToPlan, toPlan } from "./plan";
+import { toGameSpec } from "./scale";
 import { floodFromBorder, forCellsInPolygon, forCellsNearSegment } from "./raster";
 
 /** A room in plan meters. */
@@ -75,12 +76,16 @@ export interface FloorModel {
   readonly config: WorldConfig;
 }
 
-/** Builds the derived model of one floor (doc 07 §1). Throws if the floor does not exist. */
+/**
+ * Builds the derived model of one floor (doc 07 §1) in game meters: the building is first scaled
+ * by its world scale `k` (§1a, {@link toGameSpec}). Throws if the floor does not exist.
+ */
 export function buildFloorModel(
-  spec: BuildingSpec,
+  building: BuildingSpec,
   floorId: string,
   config: WorldConfig = WORLD_CONFIG,
 ): FloorModel {
+  const spec = toGameSpec(building, config);
   const floor = spec.floors.find((f) => f.id === floorId);
   if (!floor) throw new RangeError(`Unknown floor ${floorId}`);
   const grid = createGrid(floor, config);

@@ -24,6 +24,8 @@ export type BoxKind =
 /** Procedural prop kinds (doc 07 §3). */
 export type PropKind =
   | "desk"
+  /** The player's computer station (issue #40), drawn apart from ordinary desks. */
+  | "computer"
   | "printer"
   | "water"
   | "counter"
@@ -113,6 +115,14 @@ const PROP_BY_POI: Partial<Record<PoiKind, PropKind>> = {
   "stairs-down": "stairs-arrow",
   exit: "exit-sign",
 };
+
+/** Id suffix of the session-only computer station POI (issue #40). */
+export const STATION_POI_SUFFIX = "-poi-station";
+
+/** Whether a POI is the player's computer station. */
+export function isStationPoi(id: string): boolean {
+  return id.endsWith(STATION_POI_SUFFIX);
+}
 
 /** Three.js Y rotation that maps the local x axis onto plan direction `d`. */
 export function rotationForDirection(d: Vec2): number {
@@ -439,7 +449,7 @@ function props(
 ): GeometryDescription["props"] {
   const out: { kind: PropKind; position: Vec2; rotationY: number }[] = [];
   for (const poi of floor.pois) {
-    const kind = PROP_BY_POI[poi.kind] ?? "marker";
+    const kind = isStationPoi(poi.id) ? "computer" : (PROP_BY_POI[poi.kind] ?? "marker");
     const position = toPlan(floor, poi.position);
     out.push({ kind, position, rotationY: rotationFacing(awayFromNearestWall(position, walls)) });
   }

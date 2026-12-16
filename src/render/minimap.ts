@@ -1,5 +1,5 @@
 import type { Vec2 } from "../core";
-import type { FloorModel } from "../world";
+import { isStationPoi, type FloorModel } from "../world";
 
 /** Fits a floor's plan bounds into a square canvas. */
 export interface MinimapTransform {
@@ -75,6 +75,14 @@ export function drawMinimapBase(
   }
   for (const poi of model.pois) {
     const q = toMinimap(t, poi.position);
+    if (isStationPoi(poi.id)) {
+      // The player's computer: a bright square with a monitor glyph (issue #40).
+      ctx.fillStyle = "#e07a00";
+      ctx.fillRect(q[0] - 5, q[1] - 5, 10, 10);
+      ctx.fillStyle = "#4fc3f7";
+      ctx.fillRect(q[0] - 3, q[1] - 3, 6, 4);
+      continue;
+    }
     ctx.fillStyle = "#8c52be";
     ctx.beginPath();
     ctx.arc(q[0], q[1], 2.5, 0, Math.PI * 2);

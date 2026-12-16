@@ -24,5 +24,7 @@ describe("computer station (issue #40)", () => {
     expect(spec.floors.some((f) => f.pois.some((p) => p.id.endsWith("-poi-station")))).toBe(false);
     const model = buildFloorModel(play, station.floorId);
     expect(new Navigator(model).canStand(spawn.position)).toBe(true);
+    // Drawn as the distinct computer prop, not an ordinary desk (issue #2 feedback).
+    expect(model.geometry.props.filter((p) => p.kind === "computer")).toHaveLength(1);
   });
 });

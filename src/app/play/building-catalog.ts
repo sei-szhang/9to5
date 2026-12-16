@@ -53,11 +53,19 @@ export async function listPlayable(storage: StoragePort): Promise<PlayableBuildi
     ...saved.map((s) => ({
       id: s.id,
       name: s.name,
-      description: `Saved ${s.updatedAt.slice(0, 10)}`,
+      description: `Last modified ${formatModified(s.updatedAt)}`,
       floors: s.floorCount,
       source: "saved" as const,
     })),
   ];
+}
+
+/** "Dec 16, 2026, 10:42 AM" in the player's locale and time zone (issue #36). */
+export function formatModified(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }
 
 /** Loads a building by id, from the presets or from storage. */

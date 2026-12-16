@@ -61,14 +61,14 @@
  },
  "11_parallel_wings": {
   "rooms": 51,
-  "doors": 74,
-  "absorbed": 3,
+  "doors": 76,
+  "absorbed": 1,
   "extra": 0
  },
  "11_parallel_wings_080": {
   "rooms": 52,
-  "doors": 76,
-  "absorbed": 3,
+  "doors": 77,
+  "absorbed": 2,
   "extra": 3
  },
  "11_parallel_wings_125": {
@@ -84,46 +84,46 @@
   "extra": 6
  },
  "12_courtyard_wing_080": {
-  "rooms": 67,
-  "doors": 84,
-  "absorbed": 4,
-  "extra": 9
+  "rooms": 68,
+  "doors": 85,
+  "absorbed": 3,
+  "extra": 10
  },
  "12_courtyard_wing_125": {
   "rooms": 71,
-  "doors": 86,
-  "absorbed": 3,
+  "doors": 87,
+  "absorbed": 2,
   "extra": 5
  },
  "13_terraced_exchange": {
-  "rooms": 69,
-  "doors": 90,
-  "absorbed": 15,
+  "rooms": 80,
+  "doors": 111,
+  "absorbed": 6,
   "extra": 6
  },
  "13_terraced_exchange_080": {
-  "rooms": 65,
-  "doors": 86,
-  "absorbed": 12,
-  "extra": 8
+  "rooms": 77,
+  "doors": 107,
+  "absorbed": 9,
+  "extra": 6
  },
  "13_terraced_exchange_125": {
-  "rooms": 74,
-  "doors": 99,
-  "absorbed": 12,
-  "extra": 4
- },
- "13_terraced_exchange_150_raster": {
-  "rooms": 78,
-  "doors": 106,
-  "absorbed": 5,
+  "rooms": 79,
+  "doors": 112,
+  "absorbed": 4,
   "extra": 3
  },
+ "13_terraced_exchange_150_raster": {
+  "rooms": 79,
+  "doors": 110,
+  "absorbed": 4,
+  "extra": 2
+ },
  "13_terraced_exchange_codec": {
-  "rooms": 68,
-  "doors": 89,
-  "absorbed": 15,
-  "extra": 7
+  "rooms": 80,
+  "doors": 110,
+  "absorbed": 7,
+  "extra": 8
  },
  "14_opening_control": {
   "rooms": 3,
@@ -150,8 +150,8 @@
   "extra": 0
  },
  "18_leafless_width_ladder": {
-  "rooms": 6,
-  "doors": 5,
+  "rooms": 7,
+  "doors": 6,
   "absorbed": 1,
   "extra": 0
  },
@@ -163,8 +163,8 @@
  },
  "20_mixed_frontages": {
   "rooms": 10,
-  "doors": 9,
-  "absorbed": 1,
+  "doors": 10,
+  "absorbed": 0,
   "extra": 0
  },
  "21_badge_over_solid_wall": {
@@ -174,9 +174,9 @@
   "extra": 0
  },
  "22_hinged_width_ladder": {
-  "rooms": 8,
-  "doors": 7,
-  "absorbed": 1,
+  "rooms": 9,
+  "doors": 9,
+  "absorbed": 0,
   "extra": 0
  },
  "23_enclosed_straight_flight": {

@@ -119,6 +119,26 @@ function checkRooms(floor: FloorSpec, issues: Issues): void {
   }
 }
 
+/**
+ * Invariant 2 (SCR-023): the door center lies within `slack` of the host wall's line, and the gap
+ * touches the wall: a host wall that ends at the gap edge is half a door width from the center.
+ */
+function doorNearWall(
+  center: Vec2,
+  widthPx: number,
+  wall: { readonly a: Vec2; readonly b: Vec2 },
+  slack: number,
+): boolean {
+  const dx = wall.b[0] - wall.a[0];
+  const dy = wall.b[1] - wall.a[1];
+  const len = Math.hypot(dx, dy);
+  const offLine =
+    len === 0
+      ? Math.hypot(center[0] - wall.a[0], center[1] - wall.a[1])
+      : Math.abs(dx * (center[1] - wall.a[1]) - dy * (center[0] - wall.a[0])) / len;
+  return offLine <= slack && distanceToSegment(center, wall.a, wall.b) <= widthPx / 2 + slack;
+}
+
 /** Invariant 2: every door lies within 2 × thickness of each host wall, and host walls exist. */
 function checkDoors(floor: FloorSpec, issues: Issues): void {
   const walls = new Map(floor.walls.map((w) => [w.id, w]));
@@ -132,7 +152,7 @@ function checkDoors(floor: FloorSpec, issues: Issues): void {
           message: `Host wall ${wallId} does not exist.`,
           elementId: door.id,
         });
-      } else if (distanceToSegment(door.center, wall.a, wall.b) > tolerance * wall.thicknessPx) {
+      } else if (!doorNearWall(door.center, door.widthPx, wall, tolerance * wall.thicknessPx)) {
         issues.push({
           code: "INV_DOOR_HOST_DISTANCE",
           message: `Door is too far from host wall ${wallId}.`,

@@ -26,7 +26,8 @@ export {
 export { Navigator, pathLength, type NavPath } from "./navigator";
 export { CollisionGeometry } from "./collision-geometry";
 export { nearestPoi, pathDistance, poisWhere, roomAt, roomsWhere } from "./queries";
-export { chooseSpawn, type SpawnPoint } from "./spawn";
+export { chooseSpawn, mainRegion, type SpawnPoint } from "./spawn";
+export { solidifyClosedRooms } from "./closed-rooms";
 export { triangulate } from "./triangulate";
 export { FloorModelCache } from "./cache";
 export { corridorTypicalWidth, resolveWorldScale, toGameSpec, type WorldScale } from "./scale";

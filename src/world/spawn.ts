@@ -42,24 +42,8 @@ export function chooseSpawn(
         startDeskIndex: undefined,
       };
   }
-  const desks = spec.markers.startDesks;
-  if (desks.length > 0) {
-    const index = rng.int(0, desks.length - 1);
-    const desk = desks[index];
-    const deskFloor = desk ? floorOf(desk.floorId) : undefined;
-    if (desk && deskFloor) {
-      const model = modelFor(desk.floorId);
-      const p = standNear(model, chairSide(model, pixelToPlan(deskFloor.transform, desk.position)));
-      if (p)
-        return {
-          floorId: desk.floorId,
-          position: p,
-          facing: 0,
-          source: "start-desk",
-          startDeskIndex: index,
-        };
-    }
-  }
+  const fromDesk = deskSpawn(spec, modelFor, rng);
+  if (fromDesk) return fromDesk;
   const first = spec.floors[0];
   if (!first) throw new RangeError("Building has no floors");
   const exit = spec.floors.flatMap((f) =>
@@ -82,7 +66,8 @@ export function chooseSpawn(
     g.origin[0] + (g.width * g.cellM) / 2,
     g.origin[1] + (g.height * g.cellM) / 2,
   ];
-  const p = standNear(model, center, Math.max(g.width, g.height) * g.cellM) ?? center;
+  const p =
+    standNear(model, center, Math.max(g.width, g.height) * g.cellM) ?? mainCenter(model) ?? center;
   return {
     floorId: first.id,
     position: p,
@@ -92,8 +77,107 @@ export function chooseSpawn(
   };
 }
 
+/** A seeded start desk (the pick first, then the others), skipping desks in isolated pockets. */
+function deskSpawn(
+  spec: BuildingSpec,
+  modelFor: (floorId: string) => FloorModel,
+  rng: Rng,
+): SpawnPoint | undefined {
+  const floorOf = (id: string) => spec.floors.find((f) => f.id === id);
+  const desks = spec.markers.startDesks;
+  const first0 = desks.length > 0 ? rng.int(0, desks.length - 1) : 0;
+  for (let n = 0; n < desks.length; n += 1) {
+    // The seeded pick first, then the others in order: never a desk in an isolated pocket.
+    const index = (first0 + n) % desks.length;
+    const desk = desks[index];
+    const deskFloor = desk ? floorOf(desk.floorId) : undefined;
+    if (!desk || !deskFloor) continue;
+    const model = modelFor(desk.floorId);
+    const p = standNear(model, chairSide(model, pixelToPlan(deskFloor.transform, desk.position)));
+    if (p)
+      return {
+        floorId: desk.floorId,
+        position: p,
+        facing: 0,
+        source: "start-desk",
+        startDeskIndex: index,
+      };
+  }
+  return undefined;
+}
+
+/** Nearest standable point that lies in the floor's main walkable region (issue #35). */
 function standNear(model: FloorModel, p: Vec2, maxM = 2): Vec2 | undefined {
-  return new Navigator(model).nearestStandable(p, maxM);
+  const q = new Navigator(model).nearestStandable(p, maxM);
+  if (!q) return undefined;
+  const main = mainRegion(model);
+  const c = model.grid.cellOf(q);
+  return main.has(model.grid.index(c.x, c.y)) ? q : undefined;
+}
+
+const regions = new WeakMap<FloorModel, ReadonlySet<number>>();
+
+/**
+ * Cells of the largest connected region where the agent can stand: the building's halls, not a
+ * pocket closed off by walls (issue #35).
+ */
+export function mainRegion(model: FloorModel): ReadonlySet<number> {
+  const known = regions.get(model);
+  if (known) return known;
+  const { grid, reach } = model;
+  const radius = model.config.agentRadiusM;
+  const ok = (i: number): boolean => !grid.isBlockedIndex(i) && (reach[i] ?? 0) >= radius;
+  const seen = new Uint8Array(grid.width * grid.height);
+  let best: number[] = [];
+  for (let start = 0; start < seen.length; start += 1) {
+    if (seen[start] || !ok(start)) continue;
+    const region = flood(start, grid.width, grid.height, seen, ok);
+    if (region.length > best.length) best = region;
+  }
+  const set = new Set(best);
+  regions.set(model, set);
+  return set;
+}
+
+function flood(
+  start: number,
+  width: number,
+  height: number,
+  seen: Uint8Array,
+  ok: (i: number) => boolean,
+): number[] {
+  const out: number[] = [];
+  const stack = [start];
+  seen[start] = 1;
+  while (stack.length > 0) {
+    const i = stack.pop() ?? 0;
+    out.push(i);
+    const x = i % width;
+    const y = Math.floor(i / width);
+    const next = [x > 0 ? i - 1 : -1, x < width - 1 ? i + 1 : -1, y > 0 ? i - width : -1];
+    next.push(y < height - 1 ? i + width : -1);
+    for (const j of next) {
+      if (j >= 0 && !seen[j] && ok(j)) {
+        seen[j] = 1;
+        stack.push(j);
+      }
+    }
+  }
+  return out;
+}
+
+/** A cell of the main region nearest the floor center, as the last resort. */
+function mainCenter(model: FloorModel): Vec2 | undefined {
+  const g = model.grid;
+  let best: number | undefined;
+  let bestD = Infinity;
+  const cx = g.width / 2;
+  const cy = g.height / 2;
+  for (const i of mainRegion(model)) {
+    const d = Math.hypot((i % g.width) - cx, Math.floor(i / g.width) - cy);
+    if (d < bestD) [best, bestD] = [i, d];
+  }
+  return best === undefined ? undefined : g.center(best % g.width, Math.floor(best / g.width));
 }
 
 /** Distance from a desk prop's center to where its user stands (the chair side, doc 07 §4). */

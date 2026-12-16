@@ -6,6 +6,7 @@ import {
   type FloorSpec,
   type Vec2,
 } from "../core";
+import { solidifyClosedRooms } from "./closed-rooms";
 import { WORLD_CONFIG, type WorldConfig } from "./config";
 
 /** The world scale `k` of a building and how it was found (doc 07 §1a). */
@@ -130,8 +131,8 @@ function distanceField(
       if (!insideRow(crossings, px)) continue;
       let best = Infinity;
       for (let i = 0; i < polygon.length; i++) {
-        const a = polygon[i] as Vec2;
-        const b = polygon[(i + 1) % polygon.length] as Vec2;
+        const a = polygon[i] ?? [0, 0];
+        const b = polygon[(i + 1) % polygon.length] ?? a;
         best = Math.min(best, distanceToSegment([px, z], a, b));
       }
       dt[y * w + x] = best;
@@ -144,8 +145,8 @@ function distanceField(
 function rowCrossings(polygon: readonly Vec2[], z: number): number[] {
   const out: number[] = [];
   for (let i = 0; i < polygon.length; i++) {
-    const a = polygon[i] as Vec2;
-    const b = polygon[(i + 1) % polygon.length] as Vec2;
+    const a = polygon[i] ?? [0, 0];
+    const b = polygon[(i + 1) % polygon.length] ?? a;
     if (a[1] > z !== b[1] > z) out.push(a[0] + ((z - a[1]) / (b[1] - a[1])) * (b[0] - a[0]));
   }
   return out.sort((p, q) => p - q);
@@ -186,7 +187,7 @@ export function toGameSpec(spec: BuildingSpec, config: WorldConfig = WORLD_CONFI
     const target = config.doorPersonWidths * config.personWidthM;
     const game: BuildingSpec = {
       ...spec,
-      floors: spec.floors.map((f) => scaleFloor(f, k, target)),
+      floors: spec.floors.map((f) => scaleFloor(solidifyClosedRooms(f), k, target)),
     };
     gameSpecs.add(game);
     return game;

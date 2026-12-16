@@ -16,3 +16,4 @@ Derived, never-persisted models of a `BuildingSpec` (doc 07 §1, doc 03 §8, ADR
 - **Gotchas**: clearance and collision use exact geometry, not cells (SCR-016, D-035). Doors
   into restricted rooms stay closed. Obstacles of every kind except stair treads render as
   full-height boxes. Doors leading outside get a bar so players can't walk off the building.
+- **Game spec** (`scale.ts`, `closed-rooms.ts`): `toGameSpec` applies one world scale `k` to the whole building (SCR-021, D-063) and turns doorless rooms into solid obstacles (SCR-025). Spawn uses only the floor's `mainRegion`. Tests: `loadPreset(id)` pins `k = 1`; pass `"derived"` for the real scale.

@@ -18,7 +18,8 @@ import { triangulate } from "./triangulate";
 export type FloorMaterial = "base" | "office" | "conference" | "kitchen" | "restroom";
 
 /** Box batches drawn with instancing. */
-export type BoxKind = "lintel" | "door-leaf" | "door-closed" | "column" | "shaft" | "stair";
+export type BoxKind =
+  "lintel" | "door-leaf" | "door-closed" | "restricted-frame" | "column" | "shaft" | "stair";
 
 /** Procedural prop kinds (doc 07 §3). */
 export type PropKind =
@@ -152,6 +153,10 @@ export function describeGeometry(
       {
         kind: "door-closed",
         instances: doors.filter((d) => d.closed).flatMap((d) => leaves(d, config, 0)),
+      },
+      {
+        kind: "restricted-frame",
+        instances: doors.filter((d) => d.closed).flatMap((d) => restrictedFrame(d, config)),
       },
       ...obstacleBoxes(floor, config),
     ],
@@ -319,6 +324,36 @@ function leaves(d: PlanDoor, config: WorldConfig, angle: number): BoxInstance[] 
       rotationY: rotationForDirection(leafDir),
     };
   });
+}
+
+/** Frame bar width and how far it stands proud of the closed leaf (issue #37). */
+const FRAME_BAR_M = 0.08;
+const FRAME_PROUD_M = 0.04;
+
+/**
+ * A red frame (two posts and a head) around a closed door into a restricted area, so it reads
+ * differently from an ordinary gray door (issue #37).
+ */
+function restrictedFrame(d: PlanDoor, config: WorldConfig): BoxInstance[] {
+  if (d.kind === "opening") return [];
+  const rotationY = rotationForDirection(d.dir);
+  const depth = config.doorLeafThicknessM + 2 * FRAME_PROUD_M;
+  const h = config.doorLeafHeightM;
+  const post = (t: number): BoxInstance => ({
+    position: [d.center[0] + d.dir[0] * t, 0, d.center[1] + d.dir[1] * t],
+    size: [FRAME_BAR_M, h, depth],
+    rotationY,
+  });
+  const half = d.width / 2 - FRAME_BAR_M / 2;
+  return [
+    post(-half),
+    post(half),
+    {
+      position: [d.center[0], h - FRAME_BAR_M, d.center[1]],
+      size: [d.width, FRAME_BAR_M, depth],
+      rotationY,
+    },
+  ];
 }
 
 function obstacleBoxes(

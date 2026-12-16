@@ -3,7 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { BuildingSpec } from "../../core";
 import { PlayScreen, type PlayGraphics } from "../../game";
 import type { AppServices } from "../composition-root";
-import { hrefFor } from "../router";
+import { hrefFor, playModeOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 
 type LoadState =
@@ -54,7 +54,9 @@ export function PlayRoute(props: {
       spec={state.spec}
       graphics={settings.graphics}
       seed={seed}
-      dayLengthMinutes={settings.game.dayLengthMinutes}
+      dayLengthMinutes={
+        playModeOf(location.hash) === "free" ? undefined : settings.game.dayLengthMinutes
+      }
       onGraphics={saveGraphics}
       onQuit={() => {
         location.hash = hrefFor("play");

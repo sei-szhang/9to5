@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hrefFor, parseLocation, parseRoute } from "./router";
+import { hrefFor, parseLocation, parseRoute, playHref, playModeOf } from "./router";
 
 describe("router (FR-APP-01)", () => {
   it("parses known routes and defaults to the menu", () => {
@@ -27,5 +27,19 @@ describe("route parameters (SCR-014)", () => {
     expect(parseLocation("#/nowhere/x")).toEqual({ route: "menu", param: undefined });
     const href = hrefFor("play", "a b/c");
     expect(parseLocation(href)).toEqual({ route: "play", param: "a b/c" });
+  });
+});
+
+describe("play modes (issue #39)", () => {
+  it("reads Free Play from the hash and defaults to Timed", () => {
+    expect(playModeOf("#/play/preset-floor-1?mode=free")).toBe("free");
+    expect(playModeOf("#/play/preset-floor-1?mode=timed")).toBe("timed");
+    expect(playModeOf("#/play/preset-floor-1")).toBe("timed");
+  });
+
+  it("builds play links that still parse to the building", () => {
+    const href = playHref("my building", "free");
+    expect(parseLocation(href)).toEqual({ route: "play", param: "my building" });
+    expect(playModeOf(href)).toBe("free");
   });
 });

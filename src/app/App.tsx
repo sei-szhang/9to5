@@ -6,7 +6,7 @@ import type { AppServices } from "./composition-root";
 import { DiagnosticsScreen } from "./diagnostics/DiagnosticsScreen";
 import type { SpikeRunner } from "./diagnostics/spike-runner";
 import { MainMenu } from "./menu/MainMenu";
-import { hrefFor, type Route } from "./router";
+import { hrefFor, playModeOf, type Route } from "./router";
 import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
 import { EditorRoute } from "./editor/EditorRoute";
@@ -71,7 +71,11 @@ function renderScreen(
       return param === undefined ? (
         <PlayLobby storage={services.storage} />
       ) : (
-        <PlayRoute key={param} services={services} buildingId={param} />
+        <PlayRoute
+          key={`${param}:${playModeOf(location.hash)}`}
+          services={services}
+          buildingId={param}
+        />
       );
     case "editor":
       return <EditorRoute services={services} />;

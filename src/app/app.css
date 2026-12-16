@@ -233,8 +233,14 @@ a.ui-button {
   color: var(--color-ink);
   text-decoration: none;
 }
+.play-lobby__modes {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
 .play-lobby__card:hover,
-.play-lobby__card:focus-visible {
+.play-lobby__card:focus-within {
   border-color: var(--color-accent);
   background: var(--color-accent-soft);
 }

@@ -21,7 +21,8 @@ import {
   type EditorFloor,
 } from "./model/draft";
 import { draftToSpec, validateDraft, type DraftIssue } from "./model/draft-to-spec";
-import { labelRoom, type EditResult } from "./model/edits";
+import { isRefusal, labelRoom, type EditResult } from "./model/edits";
+import { fillRoom } from "./model/fill-room";
 import { repairDoors } from "./model/door-repair";
 import { alignFloors, prefillStartDesks, readiness, suggestConnectors } from "./model/link";
 import {
@@ -278,6 +279,22 @@ export class EditorStore {
       },
     }));
     this.run({ type: "batch", label: "Set scale", commands });
+  }
+
+  /**
+   * Click-to-fill a missed room (issue #2 feedback 4). Returns the new room's id, or the reason
+   * it was refused.
+   */
+  fillRoom(
+    floorId: string,
+    p: Vec2,
+  ): { readonly roomId?: string | undefined; readonly refused?: string } {
+    const floor = this.draft.value?.floors.find((f) => f.id === floorId);
+    if (!floor) return {};
+    const edit = fillRoom(floor, p);
+    if (isRefusal(edit)) return { refused: edit.refused };
+    this.run(edit, "Add room");
+    return { roomId: this.draft.value?.floors.find((f) => f.id === floorId)?.rooms.at(-1)?.id };
   }
 
   /** Room list inline editing (doc 06 step 5). */

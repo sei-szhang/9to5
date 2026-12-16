@@ -74,6 +74,12 @@ const RECIPES: Record<PropKind, readonly Part[]> = {
     box([1.5, 1.0, 0.6], [0, 0, 0], PROP_COLORS.cafe),
     box([0.4, 0.4, 0.4], [0.4, 1.0, 0], "#3a3f47"),
   ],
+  marker: [
+    cyl([0.2, 0.04, 0.2], [0, 0, 0], "#3a3f47"),
+    cyl([0.03, 1.2, 0.03], [0, 0.04, 0], "#6f757d"),
+    box([0.36, 0.36, 0.04], [0, 1.1, 0.03], PROP_COLORS.marker),
+    box([0.2, 0.06, 0.05], [0, 1.25, 0.03], "#ffffff"),
+  ],
 };
 
 /** Builds a merged, vertex-colored geometry for a prop kind (one draw call per kind). */

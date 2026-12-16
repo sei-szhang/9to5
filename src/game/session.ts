@@ -421,9 +421,13 @@ export class GameSession {
    */
   private clickAt(clientX: number, clientY: number): boolean {
     const rect = this.options.canvas.getBoundingClientRect();
-    const hit = this.renderer.pick(clientX - rect.left, clientY - rect.top).floorPoint;
+    const picked = this.renderer.pick(clientX - rect.left, clientY - rect.top);
+    const hit = picked.floorPoint;
     if (!hit) return false;
-    const info = this.options.onObjectMenu ? objectAt(this.spec, this.sim.model, hit) : undefined;
+    const info =
+      this.options.onObjectMenu && picked.objectPoint
+        ? objectAt(this.spec, this.sim.model, picked.objectPoint)
+        : undefined;
     if (info) {
       this.options.onObjectMenu?.({ info, x: clientX, y: clientY });
       return true;

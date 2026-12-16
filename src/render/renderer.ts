@@ -14,6 +14,13 @@ import { Character, type CharacterPose } from "./character";
 import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
 import { boxBatch, planGeometry, WallMesh } from "./meshes";
 import { PALETTE } from "./palette";
+import {
+  cutWallHeight,
+  nearestWithin,
+  resolvePick,
+  type PickResult,
+  type SceneHit,
+} from "./picking";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
 
@@ -49,11 +56,6 @@ export interface FrameInput {
   readonly marker: Vec2 | undefined;
 }
 
-/** What a screen point hits. */
-export interface PickResult {
-  readonly floorPoint: Vec2 | undefined;
-}
-
 /** Renderer counters for the F3 overlay. */
 export interface RenderStats {
   readonly drawCalls: number;
@@ -82,6 +84,11 @@ export interface RenderHandle {
   dispose(): void;
 }
 
+/** Box kinds that belong to a door: a click on them selects that door (issue #20). */
+const DOOR_PARTS = new Set(["lintel", "door-leaf", "door-closed"]);
+/** How far a door part reaches from its door's center (a leaf of a 2 m double door). */
+const DOOR_PART_REACH_M = 2;
+
 const PIXEL_RATIO_CAP: Record<QualityPreset, number> = { low: 1, medium: 1.5, high: 2 };
 
 /** Creates the Three.js renderer bound to a canvas (doc 07 §8). */
@@ -99,6 +106,7 @@ class ThreeRenderer implements RenderHandle {
   private readonly marker: THREE.Mesh;
   private floorGroup = new THREE.Group();
   private walls: WallMesh | undefined;
+  private doorPoints: readonly Vec2[] = [];
   private cuts = new Float32Array(0);
   private elevation = 0;
   private quality: QualityPreset;
@@ -137,6 +145,7 @@ class ThreeRenderer implements RenderHandle {
   loadFloor(model: FloorModel): void {
     this.disposeFloor();
     this.elevation = model.elevationM;
+    this.doorPoints = model.doors.map((d) => d.position);
     const g = model.geometry;
     const group = new THREE.Group();
     const byMaterial = new Map<string, (typeof g.slabs)[number][]>();
@@ -167,6 +176,7 @@ class ThreeRenderer implements RenderHandle {
       group.add(decal);
     }
     this.walls = new WallMesh(g.walls, this.elevation, CUTAWAY_CONFIG.cutHeightM);
+    this.walls.mesh.userData.pick = "wall";
     group.add(this.walls.mesh);
     this.cuts = new Float32Array(g.walls.length).fill(this.lowWalls ? 1 : 0);
     this.walls.setCuts(this.cuts);
@@ -182,6 +192,8 @@ class ThreeRenderer implements RenderHandle {
       const mesh = boxBatch(batch.instances, colors[batch.kind] ?? PALETTE.wall, this.elevation);
       if (mesh) {
         mesh.name = `boxes:${batch.kind}`;
+        mesh.userData.pick = "box";
+        mesh.userData.doorPart = DOOR_PARTS.has(batch.kind);
         // Lintels drop with the walls in cutaway view; hide them instead of cutting.
         if (batch.kind === "lintel") mesh.visible = !this.lowWalls;
         group.add(mesh);
@@ -225,7 +237,47 @@ class ThreeRenderer implements RenderHandle {
     ray.setFromCamera(ndc, this.camera);
     const o = ray.ray.origin;
     const d = ray.ray.direction;
-    return { floorPoint: rayPlaneY([o.x, o.y, o.z], [d.x, d.y, d.z], this.elevation) };
+    const at = rayPlaneY([o.x, o.y, o.z], [d.x, d.y, d.z], this.elevation);
+    const floor = at && {
+      at,
+      distance: Math.hypot(at[0] - o.x, this.elevation - o.y, at[1] - o.z),
+    };
+    return resolvePick(this.sceneHits(ray), floor, [o.x, o.z]);
+  }
+
+  /** Wall, box and prop hits nearest first; walls count only below their cutaway height. */
+  private sceneHits(ray: THREE.Raycaster): SceneHit[] {
+    const targets: THREE.Object3D[] = [];
+    this.floorGroup.traverse((obj) => {
+      if (obj.visible && obj.userData.pick) targets.push(obj);
+    });
+    const hits: SceneHit[] = [];
+    for (const h of ray.intersectObjects(targets, false)) {
+      const at: Vec2 = [h.point.x, h.point.z];
+      if (h.object.userData.pick === "wall") {
+        if (this.wallCovers(h.instanceId, h.point.y - this.elevation)) {
+          hits.push({ kind: "wall", distance: h.distance, at });
+        }
+        continue;
+      }
+      const anchors = h.object.userData.anchors as readonly Vec2[] | undefined;
+      const anchor =
+        h.instanceId !== undefined && anchors
+          ? anchors[h.instanceId]
+          : h.object.userData.doorPart
+            ? nearestWithin(at, this.doorPoints, DOOR_PART_REACH_M)
+            : undefined;
+      hits.push({ kind: "object", distance: h.distance, at, ...(anchor ? { anchor } : {}) });
+    }
+    return hits;
+  }
+
+  /** True when wall piece `i` (as currently cut) reaches height `y` above the floor. */
+  private wallCovers(i: number | undefined, y: number): boolean {
+    const piece = i === undefined ? undefined : this.walls?.pieces[i];
+    if (i === undefined || !piece || !this.walls) return false;
+    const ratio = this.walls.cut[i * 2 + 1] ?? 1;
+    return y <= cutWallHeight(piece.height, this.cuts[i] ?? 0, ratio) + 1e-3;
   }
 
   setQuality(q: QualityPreset): void {
@@ -362,6 +414,8 @@ class ThreeRenderer implements RenderHandle {
       });
       mesh.castShadow = true;
       mesh.name = `props:${kind}`;
+      mesh.userData.pick = "prop";
+      mesh.userData.anchors = list.map((p) => p.position);
       group.add(mesh);
     }
   }

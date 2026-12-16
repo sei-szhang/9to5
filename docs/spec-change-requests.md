@@ -104,3 +104,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Tab, or a Map button next to Menu, opens a large map of one floor over the Play screen: every room with its label and name (the name only where it fits), stairs and elevators, POIs, the player and the camera's view cone (live, on the player's floor). A floor switcher shows any floor. A search box finds rooms on every floor by label, name or type; hovering a result shows it on its floor, Enter or a click walks there. A click on a room walks to the room's interior point; a click outside rooms walks to that point (and uses a stairs or elevator stop it lands on, as the minimap does). A target on another floor is reached one connector at a time: the player walks to the connector that reaches the target floor, or the one that gets closest, nearest first, and the floor is picked automatically; WASD, a click in the view or on the minimap, or "Stay here" cancels the walk. The map does not pause the simulation. Esc and Tab close it. M still toggles the minimap.
 - Reason: Once gameplay exists the player needs to find specific rooms (issue #22).
 - Impact on other modules / phases: `game` only (map overlay, route following in `GameSession`); reuses `render`'s minimap drawing and `sim`'s `connectorUse`. No data format change. Phase 2 tasks that name a room can open the map on it.
+
+## SCR-023: Door host-wall check allows the gap beside the door
+- Date / milestone: 2026-12-16 / M4 (issue #2)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 03 §7 invariant 2; doc 05 S6 (`hostWallIds` = the two walls whose endpoints form the gap).
+- Change: Invariant 2 now reads: the door center lies within `2 × thicknessPx` of each host wall's line, and within `widthPx / 2 + 2 × thicknessPx` of the host wall segment. Before, the center had to be within `2 × thicknessPx` of the segment.
+- Reason: S6 names as hosts the two wall pieces that end at the gap, so their nearest point is half a door width from the center. Every extracted door on both fixtures failed the old check, so an imported building could never be saved. Presets were unaffected (their hosts run through the door).
+- Impact on other modules / phases: `core` invariants only. More imported buildings validate; no data format change.

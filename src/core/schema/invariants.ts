@@ -123,7 +123,7 @@ function checkRooms(floor: FloorSpec, issues: Issues): void {
  * Invariant 2 (SCR-023): the door center lies within `slack` of the host wall's line, and the gap
  * touches the wall: a host wall that ends at the gap edge is half a door width from the center.
  */
-function doorNearWall(
+export function doorNearWall(
   center: Vec2,
   widthPx: number,
   wall: { readonly a: Vec2; readonly b: Vec2 },

@@ -1,0 +1,255 @@
+{
+  "title": "Open concourse with rounded facade",
+  "width": 1100,
+  "height": 710,
+  "rooms": {
+    "C01": [
+      196,
+      162
+    ],
+    "C02": [
+      205,
+      511
+    ]
+  },
+  "open_areas": {
+    "Hall": [
+      460,
+      493
+    ]
+  },
+  "spaces": {
+    "Hall": {
+      "type": "circulation",
+      "seed": [
+        460,
+        493
+      ]
+    },
+    "C01": {
+      "type": "room",
+      "seed": [
+        196,
+        162
+      ],
+      "bbox": [
+        90,
+        90,
+        302,
+        235
+      ]
+    },
+    "C02": {
+      "type": "room",
+      "seed": [
+        205,
+        511
+      ],
+      "bbox": [
+        83,
+        430,
+        328,
+        593
+      ]
+    }
+  },
+  "doors": [
+    {
+      "jambs": [
+        [
+          224.0,
+          235.0
+        ],
+        [
+          244.0,
+          235.0
+        ]
+      ],
+      "connects": [
+        "C01",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          328.0,
+          494.0
+        ],
+        [
+          328.0,
+          520.0
+        ]
+      ],
+      "connects": [
+        "C02",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    }
+  ],
+  "stairs": [],
+  "stair_enclosures": {},
+  "structures": [
+    {
+      "kind": "column",
+      "bbox": [
+        461,
+        459,
+        475,
+        473
+      ],
+      "seed": [
+        468.0,
+        466.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        593,
+        459,
+        607,
+        473
+      ],
+      "seed": [
+        600.0,
+        466.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        725,
+        459,
+        739,
+        473
+      ],
+      "seed": [
+        732.0,
+        466.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        857,
+        459,
+        871,
+        473
+      ],
+      "seed": [
+        864.0,
+        466.0
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "shafts": [],
+  "voids": [],
+  "badges": [],
+  "same_space_probes": [
+    [
+      [
+        368,
+        224
+      ],
+      [
+        488,
+        279
+      ],
+      [
+        482,
+        323
+      ],
+      [
+        617,
+        361
+      ]
+    ],
+    [
+      [
+        126,
+        360
+      ],
+      [
+        477,
+        501
+      ],
+      [
+        924,
+        548
+      ],
+      [
+        905,
+        286
+      ]
+    ]
+  ],
+  "checks": [],
+  "wall_crossings": [
+    {
+      "wall": "open-ended curved partition",
+      "segment": [
+        [
+          488.91570511679663,
+          291.9077077125692
+        ],
+        [
+          480.08429488320337,
+          307.5922922874308
+        ]
+      ],
+      "traversable": false
+    }
+  ],
+  "open_routes": [
+    {
+      "segment": [
+        [
+          376,
+          206
+        ],
+        [
+          376,
+          226
+        ]
+      ],
+      "space": "Hall",
+      "traversable": true,
+      "kind": "past free wall end"
+    },
+    {
+      "segment": [
+        [
+          621,
+          327
+        ],
+        [
+          621,
+          351
+        ]
+      ],
+      "space": "Hall",
+      "traversable": true,
+      "kind": "past free wall end"
+    }
+  ],
+  "label_owners": [],
+  "expected_counts": {
+    "rooms": 2,
+    "open_areas": 1,
+    "stair_enclosures": 0,
+    "stairs": 0,
+    "doors": 2,
+    "structures": 4,
+    "shafts": 0,
+    "stair_access_doors": 0
+  }
+}

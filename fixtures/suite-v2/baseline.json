@@ -1,0 +1,218 @@
+{
+ "01_splayed_gallery": {
+  "rooms": 2,
+  "doors": 2,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "02_corner_lobby": {
+  "rooms": 1,
+  "doors": 1,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "03_column_hall": {
+  "rooms": 2,
+  "doors": 2,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "04_offset_landing": {
+  "rooms": 2,
+  "doors": 2,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "05_mezzanine_core": {
+  "rooms": 1,
+  "doors": 1,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "06_forked_studio": {
+  "rooms": 3,
+  "doors": 3,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "07_long_office_hall": {
+  "rooms": 18,
+  "doors": 19,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "08_conference_crossroads": {
+  "rooms": 6,
+  "doors": 9,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "09_elbow_wing": {
+  "rooms": 10,
+  "doors": 12,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "10_ring_forum": {
+  "rooms": 12,
+  "doors": 15,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "11_parallel_wings": {
+  "rooms": 51,
+  "doors": 74,
+  "absorbed": 3,
+  "extra": 0
+ },
+ "11_parallel_wings_080": {
+  "rooms": 52,
+  "doors": 76,
+  "absorbed": 3,
+  "extra": 3
+ },
+ "11_parallel_wings_125": {
+  "rooms": 52,
+  "doors": 77,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "12_courtyard_wing": {
+  "rooms": 71,
+  "doors": 85,
+  "absorbed": 4,
+  "extra": 6
+ },
+ "12_courtyard_wing_080": {
+  "rooms": 67,
+  "doors": 84,
+  "absorbed": 4,
+  "extra": 9
+ },
+ "12_courtyard_wing_125": {
+  "rooms": 71,
+  "doors": 86,
+  "absorbed": 3,
+  "extra": 5
+ },
+ "13_terraced_exchange": {
+  "rooms": 69,
+  "doors": 90,
+  "absorbed": 15,
+  "extra": 6
+ },
+ "13_terraced_exchange_080": {
+  "rooms": 65,
+  "doors": 86,
+  "absorbed": 12,
+  "extra": 8
+ },
+ "13_terraced_exchange_125": {
+  "rooms": 74,
+  "doors": 99,
+  "absorbed": 12,
+  "extra": 4
+ },
+ "13_terraced_exchange_150_raster": {
+  "rooms": 78,
+  "doors": 106,
+  "absorbed": 5,
+  "extra": 3
+ },
+ "13_terraced_exchange_codec": {
+  "rooms": 68,
+  "doors": 89,
+  "absorbed": 15,
+  "extra": 7
+ },
+ "14_opening_control": {
+  "rooms": 3,
+  "doors": 3,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "15_badge_over_leaf": {
+  "rooms": 3,
+  "doors": 3,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "16_tinted_leaf": {
+  "rooms": 3,
+  "doors": 3,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "17_room_size_ladder": {
+  "rooms": 8,
+  "doors": 8,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "18_leafless_width_ladder": {
+  "rooms": 6,
+  "doors": 5,
+  "absorbed": 1,
+  "extra": 0
+ },
+ "19_label_and_door_ownership": {
+  "rooms": 4,
+  "doors": 4,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "20_mixed_frontages": {
+  "rooms": 10,
+  "doors": 9,
+  "absorbed": 1,
+  "extra": 0
+ },
+ "21_badge_over_solid_wall": {
+  "rooms": 3,
+  "doors": 3,
+  "absorbed": 1,
+  "extra": 0
+ },
+ "22_hinged_width_ladder": {
+  "rooms": 8,
+  "doors": 7,
+  "absorbed": 1,
+  "extra": 0
+ },
+ "23_enclosed_straight_flight": {
+  "rooms": 1,
+  "doors": 3,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "24_offset_stair_vestibule": {
+  "rooms": 1,
+  "doors": 3,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "25_open_corner_concourse": {
+  "rooms": 2,
+  "doors": 2,
+  "absorbed": 0,
+  "extra": 0
+ },
+ "26_compact_service_bank": {
+  "rooms": 35,
+  "doors": 34,
+  "absorbed": 1,
+  "extra": 3
+ },
+ "27_mixed_gallery_floor": {
+  "rooms": 32,
+  "doors": 36,
+  "absorbed": 0,
+  "extra": 2
+ },
+ "28_tall_lobby_section": {
+  "rooms": 2,
+  "doors": 4,
+  "absorbed": 0,
+  "extra": 0
+ }
+}

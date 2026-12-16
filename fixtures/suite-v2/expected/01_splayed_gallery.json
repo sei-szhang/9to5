@@ -1,0 +1,113 @@
+{
+  "title": "Splayed gallery",
+  "width": 760,
+  "height": 480,
+  "rooms": {
+    "6101": [
+      173,
+      151
+    ],
+    "6102": [
+      587,
+      149
+    ]
+  },
+  "open_areas": {
+    "gallery": [
+      370,
+      240
+    ]
+  },
+  "doors": [
+    {
+      "connects": [
+        "6101",
+        "gallery"
+      ],
+      "jambs": [
+        [
+          191.78,
+          183.22
+        ],
+        [
+          176.22,
+          198.78
+        ]
+      ],
+      "hinge": [
+        191.78,
+        183.22
+      ],
+      "leaf_tip": [
+        169.78,
+        183.22
+      ]
+    },
+    {
+      "connects": [
+        "6102",
+        "gallery"
+      ],
+      "jambs": [
+        [
+          546.82,
+          188.71
+        ],
+        [
+          531.42,
+          179.37
+        ]
+      ],
+      "hinge": [
+        546.82,
+        188.71
+      ],
+      "leaf_tip": [
+        542.53,
+        171.22
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        306,
+        198,
+        318,
+        210
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        481,
+        291,
+        499,
+        304
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "stairs": [],
+  "voids": [],
+  "shafts": [],
+  "badges": [],
+  "same_space_probes": [
+    [
+      [
+        231,
+        334
+      ],
+      [
+        376,
+        237
+      ],
+      [
+        520,
+        263
+      ]
+    ]
+  ]
+}

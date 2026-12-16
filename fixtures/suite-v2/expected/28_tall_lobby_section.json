@@ -1,0 +1,457 @@
+{
+  "title": "Tall lobby with upper gallery and lower stair",
+  "width": 910,
+  "height": 1040,
+  "rooms": {
+    "L01": [
+      143,
+      150
+    ],
+    "L02": [
+      193,
+      645
+    ]
+  },
+  "open_areas": {
+    "Hall": [
+      503,
+      530
+    ]
+  },
+  "spaces": {
+    "Hall": {
+      "type": "circulation",
+      "seed": [
+        503,
+        530
+      ]
+    },
+    "L01": {
+      "type": "room",
+      "seed": [
+        143,
+        150
+      ],
+      "bbox": [
+        53,
+        86,
+        234,
+        214
+      ]
+    },
+    "L02": {
+      "type": "room",
+      "seed": [
+        193,
+        645
+      ],
+      "bbox": [
+        80,
+        569,
+        307,
+        722
+      ]
+    },
+    "Stair E": {
+      "type": "stair_enclosure",
+      "seed": [
+        658,
+        490
+      ],
+      "bbox": [
+        640,
+        470,
+        786,
+        643
+      ]
+    },
+    "Stair F": {
+      "type": "stair_enclosure",
+      "seed": [
+        541,
+        811
+      ],
+      "bbox": [
+        523,
+        791,
+        665,
+        982
+      ]
+    }
+  },
+  "doors": [
+    {
+      "jambs": [
+        [
+          234.0,
+          163.0
+        ],
+        [
+          234.0,
+          181.0
+        ]
+      ],
+      "connects": [
+        "L01",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          307.0,
+          622.5
+        ],
+        [
+          307.0,
+          645.5
+        ]
+      ],
+      "connects": [
+        "L02",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          640.0,
+          590.0
+        ],
+        [
+          640.0,
+          608.0
+        ]
+      ],
+      "connects": [
+        "Stair E",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "stair_access"
+    },
+    {
+      "jambs": [
+        [
+          608.0,
+          791.0
+        ],
+        [
+          630.0,
+          791.0
+        ]
+      ],
+      "connects": [
+        "Stair F",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "stair_access"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "Stair E-flight",
+      "owner": "Stair E",
+      "kind": "offset",
+      "visible_runs": 2,
+      "run_bboxes": [
+        [
+          655,
+          542,
+          706,
+          588
+        ],
+        [
+          726,
+          516,
+          771,
+          576
+        ]
+      ],
+      "landing_probe": [
+        711,
+        599
+      ],
+      "bbox": [
+        640,
+        470,
+        786,
+        643
+      ]
+    },
+    {
+      "id": "Stair F-flight",
+      "owner": "Stair F",
+      "kind": "single",
+      "visible_runs": 1,
+      "run_bboxes": [
+        [
+          565,
+          842,
+          630,
+          920
+        ]
+      ],
+      "landing_probe": [
+        597,
+        938
+      ],
+      "bbox": [
+        523,
+        791,
+        665,
+        982
+      ]
+    }
+  ],
+  "stair_enclosures": {
+    "Stair E": {
+      "seed": [
+        658,
+        490
+      ],
+      "bbox": [
+        640,
+        470,
+        786,
+        643
+      ]
+    },
+    "Stair F": {
+      "seed": [
+        541,
+        811
+      ],
+      "bbox": [
+        523,
+        791,
+        665,
+        982
+      ]
+    }
+  },
+  "structures": [
+    {
+      "kind": "column",
+      "bbox": [
+        309,
+        423,
+        320,
+        434
+      ],
+      "seed": [
+        314.5,
+        428.5
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        393,
+        423,
+        404,
+        434
+      ],
+      "seed": [
+        398.5,
+        428.5
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        477,
+        423,
+        488,
+        434
+      ],
+      "seed": [
+        482.5,
+        428.5
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        375,
+        741,
+        386,
+        752
+      ],
+      "seed": [
+        380.5,
+        746.5
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        469,
+        741,
+        480,
+        752
+      ],
+      "seed": [
+        474.5,
+        746.5
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        353,
+        894,
+        364,
+        905
+      ],
+      "seed": [
+        358.5,
+        899.5
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "shafts": [],
+  "voids": [],
+  "badges": [
+    {
+      "center": [
+        640,
+        959
+      ],
+      "symbol": "stairs-down",
+      "owner": "Stair F"
+    }
+  ],
+  "same_space_probes": [
+    [
+      [
+        273,
+        248
+      ],
+      [
+        393,
+        303
+      ],
+      [
+        387,
+        347
+      ],
+      [
+        522,
+        385
+      ]
+    ],
+    [
+      [
+        454,
+        196
+      ],
+      [
+        353,
+        453
+      ],
+      [
+        352,
+        520
+      ],
+      [
+        495,
+        683
+      ],
+      [
+        416,
+        931
+      ],
+      [
+        800,
+        897
+      ]
+    ]
+  ],
+  "checks": [],
+  "wall_crossings": [
+    {
+      "wall": "open-ended curved partition",
+      "segment": [
+        [
+          393.91570511679663,
+          315.9077077125692
+        ],
+        [
+          385.08429488320337,
+          331.5922922874308
+        ]
+      ],
+      "traversable": false
+    }
+  ],
+  "open_routes": [
+    {
+      "segment": [
+        [
+          281,
+          230
+        ],
+        [
+          281,
+          250
+        ]
+      ],
+      "space": "Hall",
+      "traversable": true,
+      "kind": "past free wall end"
+    },
+    {
+      "segment": [
+        [
+          526,
+          351
+        ],
+        [
+          526,
+          375
+        ]
+      ],
+      "space": "Hall",
+      "traversable": true,
+      "kind": "past free wall end"
+    },
+    {
+      "kind": "wide unmarked connection",
+      "space": "Hall",
+      "segment": [
+        [
+          351,
+          458
+        ],
+        [
+          351,
+          506
+        ]
+      ],
+      "traversable": true
+    }
+  ],
+  "label_owners": [],
+  "expected_counts": {
+    "rooms": 2,
+    "open_areas": 1,
+    "stair_enclosures": 2,
+    "stairs": 2,
+    "doors": 4,
+    "structures": 6,
+    "shafts": 0,
+    "stair_access_doors": 2
+  }
+}

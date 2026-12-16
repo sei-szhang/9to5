@@ -1,0 +1,706 @@
+{
+  "title": "Single and paired leaves at fixed room size",
+  "width": 1376,
+  "height": 313,
+  "rooms": {
+    "L1": [
+      112,
+      102
+    ],
+    "L2": [
+      256,
+      102
+    ],
+    "L3": [
+      400,
+      102
+    ],
+    "L4": [
+      544,
+      102
+    ],
+    "L5": [
+      688,
+      102
+    ],
+    "L6": [
+      832,
+      102
+    ],
+    "T1": [
+      976,
+      102
+    ],
+    "T2": [
+      1120,
+      102
+    ],
+    "T3": [
+      1264,
+      102
+    ]
+  },
+  "open_areas": {
+    "Gallery": [
+      56,
+      239
+    ]
+  },
+  "spaces": {
+    "L1": {
+      "type": "room",
+      "seed": [
+        112,
+        102
+      ],
+      "polygon": [
+        [
+          40,
+          40
+        ],
+        [
+          184,
+          40
+        ],
+        [
+          184,
+          165
+        ],
+        [
+          40,
+          165
+        ]
+      ]
+    },
+    "L2": {
+      "type": "room",
+      "seed": [
+        256,
+        102
+      ],
+      "polygon": [
+        [
+          184,
+          40
+        ],
+        [
+          328,
+          40
+        ],
+        [
+          328,
+          165
+        ],
+        [
+          184,
+          165
+        ]
+      ]
+    },
+    "L3": {
+      "type": "room",
+      "seed": [
+        400,
+        102
+      ],
+      "polygon": [
+        [
+          328,
+          40
+        ],
+        [
+          472,
+          40
+        ],
+        [
+          472,
+          165
+        ],
+        [
+          328,
+          165
+        ]
+      ]
+    },
+    "L4": {
+      "type": "room",
+      "seed": [
+        544,
+        102
+      ],
+      "polygon": [
+        [
+          472,
+          40
+        ],
+        [
+          616,
+          40
+        ],
+        [
+          616,
+          165
+        ],
+        [
+          472,
+          165
+        ]
+      ]
+    },
+    "L5": {
+      "type": "room",
+      "seed": [
+        688,
+        102
+      ],
+      "polygon": [
+        [
+          616,
+          40
+        ],
+        [
+          760,
+          40
+        ],
+        [
+          760,
+          165
+        ],
+        [
+          616,
+          165
+        ]
+      ]
+    },
+    "L6": {
+      "type": "room",
+      "seed": [
+        832,
+        102
+      ],
+      "polygon": [
+        [
+          760,
+          40
+        ],
+        [
+          904,
+          40
+        ],
+        [
+          904,
+          165
+        ],
+        [
+          760,
+          165
+        ]
+      ]
+    },
+    "T1": {
+      "type": "room",
+      "seed": [
+        976,
+        102
+      ],
+      "polygon": [
+        [
+          904,
+          40
+        ],
+        [
+          1048,
+          40
+        ],
+        [
+          1048,
+          165
+        ],
+        [
+          904,
+          165
+        ]
+      ]
+    },
+    "T2": {
+      "type": "room",
+      "seed": [
+        1120,
+        102
+      ],
+      "polygon": [
+        [
+          1048,
+          40
+        ],
+        [
+          1192,
+          40
+        ],
+        [
+          1192,
+          165
+        ],
+        [
+          1048,
+          165
+        ]
+      ]
+    },
+    "T3": {
+      "type": "room",
+      "seed": [
+        1264,
+        102
+      ],
+      "polygon": [
+        [
+          1192,
+          40
+        ],
+        [
+          1336,
+          40
+        ],
+        [
+          1336,
+          165
+        ],
+        [
+          1192,
+          165
+        ]
+      ]
+    }
+  },
+  "doors": [
+    {
+      "connects": [
+        "L1",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          107.0,
+          165
+        ],
+        [
+          117.0,
+          165
+        ]
+      ],
+      "center": [
+        112,
+        165
+      ],
+      "width_px": 10,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "L2",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          249.5,
+          165
+        ],
+        [
+          262.5,
+          165
+        ]
+      ],
+      "center": [
+        256,
+        165
+      ],
+      "width_px": 13,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "L3",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          392.0,
+          165
+        ],
+        [
+          408.0,
+          165
+        ]
+      ],
+      "center": [
+        400,
+        165
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "L4",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          534.0,
+          165
+        ],
+        [
+          554.0,
+          165
+        ]
+      ],
+      "center": [
+        544,
+        165
+      ],
+      "width_px": 20,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "L5",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          676.0,
+          165
+        ],
+        [
+          700.0,
+          165
+        ]
+      ],
+      "center": [
+        688,
+        165
+      ],
+      "width_px": 24,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "L6",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          817.0,
+          165
+        ],
+        [
+          847.0,
+          165
+        ]
+      ],
+      "center": [
+        832,
+        165
+      ],
+      "width_px": 30,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "T1",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          963.0,
+          165
+        ],
+        [
+          989.0,
+          165
+        ]
+      ],
+      "center": [
+        976,
+        165
+      ],
+      "width_px": 26,
+      "kind": "room_access",
+      "leaf_count": 2
+    },
+    {
+      "connects": [
+        "T2",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          1103.0,
+          165
+        ],
+        [
+          1137.0,
+          165
+        ]
+      ],
+      "center": [
+        1120,
+        165
+      ],
+      "width_px": 34,
+      "kind": "room_access",
+      "leaf_count": 2
+    },
+    {
+      "connects": [
+        "T3",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          1242.0,
+          165
+        ],
+        [
+          1286.0,
+          165
+        ]
+      ],
+      "center": [
+        1264,
+        165
+      ],
+      "width_px": 44,
+      "kind": "room_access",
+      "leaf_count": 2
+    }
+  ],
+  "passages": [],
+  "open_bays": [],
+  "badges": [],
+  "structures": [],
+  "stairs": [],
+  "shafts": [],
+  "voids": [],
+  "same_space_probes": [],
+  "no_door_spans": [],
+  "label_owners": [
+    {
+      "text": "L1",
+      "center": [
+        112.0,
+        102
+      ],
+      "owner": "L1"
+    },
+    {
+      "text": "L2",
+      "center": [
+        256.0,
+        102
+      ],
+      "owner": "L2"
+    },
+    {
+      "text": "L3",
+      "center": [
+        400.0,
+        102
+      ],
+      "owner": "L3"
+    },
+    {
+      "text": "L4",
+      "center": [
+        544.0,
+        102
+      ],
+      "owner": "L4"
+    },
+    {
+      "text": "L5",
+      "center": [
+        688.0,
+        102
+      ],
+      "owner": "L5"
+    },
+    {
+      "text": "L6",
+      "center": [
+        832.0,
+        102
+      ],
+      "owner": "L6"
+    },
+    {
+      "text": "T1",
+      "center": [
+        976.0,
+        102
+      ],
+      "owner": "T1"
+    },
+    {
+      "text": "T2",
+      "center": [
+        1120.0,
+        102
+      ],
+      "owner": "T2"
+    },
+    {
+      "text": "T3",
+      "center": [
+        1264.0,
+        102
+      ],
+      "owner": "T3"
+    }
+  ],
+  "checks": [
+    "Nine rooms connect at nine openings. Six single leaves and three pairs give twelve visible leaves."
+  ],
+  "expected_counts": {
+    "rooms": 9,
+    "doors": 9,
+    "passages": 0,
+    "open_bays": 0,
+    "badges": 0
+  },
+  "traversal_checks": [
+    {
+      "start": [
+        115.2,
+        160
+      ],
+      "end": [
+        115.2,
+        170
+      ],
+      "from_space": "L1",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        260.2,
+        160
+      ],
+      "end": [
+        260.2,
+        170
+      ],
+      "from_space": "L2",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        405.1,
+        160
+      ],
+      "end": [
+        405.1,
+        170
+      ],
+      "from_space": "L3",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        550.4,
+        160
+      ],
+      "end": [
+        550.4,
+        170
+      ],
+      "from_space": "L4",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        695.7,
+        160
+      ],
+      "end": [
+        695.7,
+        170
+      ],
+      "from_space": "L5",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        841.6,
+        160
+      ],
+      "end": [
+        841.6,
+        170
+      ],
+      "from_space": "L6",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        976.0,
+        160
+      ],
+      "end": [
+        976.0,
+        170
+      ],
+      "from_space": "T1",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        1120.0,
+        160
+      ],
+      "end": [
+        1120.0,
+        170
+      ],
+      "from_space": "T2",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        1264.0,
+        160
+      ],
+      "end": [
+        1264.0,
+        170
+      ],
+      "from_space": "T3",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    }
+  ]
+}

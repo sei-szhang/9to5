@@ -19,7 +19,10 @@ import type {
 } from "../types";
 import type { DoorFound } from "./s06-doors";
 import type { OccupancyOutput } from "./s08-occupancy";
-import { componentPolygon } from "./s03-overlays";
+import { roomPolygon } from "./room-holes";
+
+/** Holes smaller than this (columns, shafts) stay inside a room's outline. */
+const MIN_HOLE_M2 = 2;
 
 /** Inputs of S9. */
 export interface RoomsInput {
@@ -129,7 +132,8 @@ function buildRoom(
   leaking: boolean,
 ): RoomDraft {
   const c = f.component;
-  const polygon = componentPolygon(c, f.imageWidth, config.rdpEpsilonPx);
+  const minHolePx = MIN_HOLE_M2 / (input.metersPerPixel * input.metersPerPixel);
+  const polygon = roomPolygon(c, f.imageWidth, config.rdpEpsilonPx, minHolePx);
   const pole = poleOf(c, f.imageWidth);
   const restricted = input.restricted.some(
     (r, i) =>

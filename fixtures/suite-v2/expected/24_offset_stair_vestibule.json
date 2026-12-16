@@ -1,0 +1,205 @@
+{
+  "title": "Enclosed offset flights and vestibule",
+  "width": 980,
+  "height": 630,
+  "rooms": {
+    "B01": [
+      638,
+      177
+    ]
+  },
+  "open_areas": {
+    "Hall": [
+      715,
+      398
+    ],
+    "Vestibule": [
+      450,
+      300
+    ]
+  },
+  "spaces": {
+    "Hall": {
+      "type": "circulation",
+      "seed": [
+        715,
+        398
+      ]
+    },
+    "Stair B": {
+      "type": "stair_enclosure",
+      "seed": [
+        123,
+        190
+      ],
+      "bbox": [
+        105,
+        170,
+        394,
+        420
+      ]
+    },
+    "Vestibule": {
+      "type": "circulation",
+      "seed": [
+        450,
+        300
+      ],
+      "bbox": [
+        394,
+        248,
+        525,
+        420
+      ]
+    },
+    "B01": {
+      "type": "room",
+      "seed": [
+        638,
+        177
+      ],
+      "bbox": [
+        561,
+        115,
+        716,
+        239
+      ]
+    }
+  },
+  "doors": [
+    {
+      "jambs": [
+        [
+          394.0,
+          331.0
+        ],
+        [
+          394.0,
+          353.0
+        ]
+      ],
+      "connects": [
+        "Stair B",
+        "Vestibule"
+      ],
+      "leaf_count": 1,
+      "kind": "stair_access"
+    },
+    {
+      "jambs": [
+        [
+          525.0,
+          356.0
+        ],
+        [
+          525.0,
+          378.0
+        ]
+      ],
+      "connects": [
+        "Vestibule",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "corridor_to_corridor"
+    },
+    {
+      "jambs": [
+        [
+          620.0,
+          239.0
+        ],
+        [
+          640.0,
+          239.0
+        ]
+      ],
+      "connects": [
+        "B01",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "Stair B-flight",
+      "owner": "Stair B",
+      "kind": "offset",
+      "visible_runs": 2,
+      "run_bboxes": [
+        [
+          120,
+          275,
+          221,
+          342
+        ],
+        [
+          275,
+          237,
+          364,
+          324
+        ]
+      ],
+      "landing_probe": [
+        246,
+        357
+      ],
+      "bbox": [
+        105,
+        170,
+        394,
+        420
+      ]
+    }
+  ],
+  "stair_enclosures": {
+    "Stair B": {
+      "seed": [
+        123,
+        190
+      ],
+      "bbox": [
+        105,
+        170,
+        394,
+        420
+      ]
+    }
+  },
+  "structures": [
+    {
+      "kind": "pier",
+      "bbox": [
+        599,
+        302,
+        621,
+        315
+      ],
+      "seed": [
+        610.0,
+        308.5
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "shafts": [],
+  "voids": [],
+  "badges": [],
+  "same_space_probes": [],
+  "checks": [],
+  "wall_crossings": [],
+  "open_routes": [],
+  "label_owners": [],
+  "expected_counts": {
+    "rooms": 1,
+    "open_areas": 2,
+    "stair_enclosures": 1,
+    "stairs": 1,
+    "doors": 3,
+    "structures": 1,
+    "shafts": 0,
+    "stair_access_doors": 1
+  }
+}

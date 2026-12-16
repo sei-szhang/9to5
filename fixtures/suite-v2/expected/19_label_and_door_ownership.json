@@ -1,0 +1,452 @@
+{
+  "title": "Shared labels and adjacent hinges",
+  "width": 896,
+  "height": 318,
+  "rooms": {
+    "V1": [
+      144,
+      105
+    ],
+    "V3": [
+      296,
+      105
+    ],
+    "V4": [
+      392,
+      105
+    ],
+    "V7": [
+      752,
+      105
+    ]
+  },
+  "open_areas": {
+    "Gallery": [
+      56,
+      244
+    ]
+  },
+  "spaces": {
+    "V1": {
+      "type": "room",
+      "seed": [
+        144,
+        105
+      ],
+      "polygon": [
+        [
+          40,
+          40
+        ],
+        [
+          248,
+          40
+        ],
+        [
+          248,
+          170
+        ],
+        [
+          40,
+          170
+        ]
+      ]
+    },
+    "V3": {
+      "type": "room",
+      "seed": [
+        296,
+        105
+      ],
+      "polygon": [
+        [
+          248,
+          40
+        ],
+        [
+          344,
+          40
+        ],
+        [
+          344,
+          170
+        ],
+        [
+          248,
+          170
+        ]
+      ]
+    },
+    "V4": {
+      "type": "room",
+      "seed": [
+        392,
+        105
+      ],
+      "polygon": [
+        [
+          344,
+          40
+        ],
+        [
+          440,
+          40
+        ],
+        [
+          440,
+          170
+        ],
+        [
+          344,
+          170
+        ]
+      ]
+    },
+    "V7": {
+      "type": "room",
+      "seed": [
+        752,
+        105
+      ],
+      "polygon": [
+        [
+          648,
+          40
+        ],
+        [
+          856,
+          40
+        ],
+        [
+          856,
+          170
+        ],
+        [
+          648,
+          170
+        ]
+      ]
+    }
+  },
+  "doors": [
+    {
+      "connects": [
+        "V1",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          126.0,
+          170
+        ],
+        [
+          162.0,
+          170
+        ]
+      ],
+      "center": [
+        144,
+        170
+      ],
+      "width_px": 36,
+      "kind": "room_access",
+      "leaf_count": 2
+    },
+    {
+      "connects": [
+        "V3",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          321.0,
+          170
+        ],
+        [
+          337.0,
+          170
+        ]
+      ],
+      "center": [
+        329,
+        170
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "V4",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          351.0,
+          170
+        ],
+        [
+          367.0,
+          170
+        ]
+      ],
+      "center": [
+        359,
+        170
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    }
+  ],
+  "passages": [
+    {
+      "connects": [
+        "V7",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          735.0,
+          170
+        ],
+        [
+          769.0,
+          170
+        ]
+      ],
+      "center": [
+        752,
+        170
+      ],
+      "width_px": 34,
+      "kind": "leafless_passage",
+      "leaf_count": 0
+    }
+  ],
+  "open_bays": [
+    {
+      "labels": [
+        "V5",
+        "V6"
+      ],
+      "mouth": [
+        [
+          440,
+          170
+        ],
+        [
+          648,
+          170
+        ]
+      ],
+      "owner": "Gallery",
+      "probe": [
+        544,
+        105
+      ]
+    }
+  ],
+  "badges": [],
+  "structures": [],
+  "stairs": [],
+  "shafts": [],
+  "voids": [],
+  "same_space_probes": [
+    [
+      [
+        544,
+        105
+      ],
+      [
+        544,
+        206
+      ]
+    ]
+  ],
+  "no_door_spans": [
+    [
+      [
+        442,
+        170
+      ],
+      [
+        646,
+        170
+      ]
+    ],
+    [
+      [
+        735.0,
+        170
+      ],
+      [
+        769.0,
+        170
+      ]
+    ]
+  ],
+  "label_owners": [
+    {
+      "text": "V1",
+      "center": [
+        109.33333333333333,
+        105
+      ],
+      "owner": "V1"
+    },
+    {
+      "text": "V2",
+      "center": [
+        178.66666666666666,
+        105
+      ],
+      "owner": "V1"
+    },
+    {
+      "text": "V3",
+      "center": [
+        296.0,
+        105
+      ],
+      "owner": "V3"
+    },
+    {
+      "text": "V4",
+      "center": [
+        392.0,
+        105
+      ],
+      "owner": "V4"
+    },
+    {
+      "text": "V5",
+      "center": [
+        509.3333333333333,
+        105
+      ],
+      "owner": "Gallery"
+    },
+    {
+      "text": "V6",
+      "center": [
+        578.6666666666666,
+        105
+      ],
+      "owner": "Gallery"
+    },
+    {
+      "text": "V7",
+      "center": [
+        717.3333333333334,
+        105
+      ],
+      "owner": "V7"
+    },
+    {
+      "text": "V8",
+      "center": [
+        786.6666666666666,
+        105
+      ],
+      "owner": "V7"
+    }
+  ],
+  "checks": [
+    "V1 and V2 label one room and one paired opening. V3 and V4 belong to distinct rooms with two single doors.",
+    "V5 and V6 label one circulation bay. V7 and V8 label one enclosed room with a leafless passage."
+  ],
+  "expected_counts": {
+    "rooms": 4,
+    "doors": 3,
+    "passages": 1,
+    "open_bays": 1,
+    "badges": 0
+  },
+  "traversal_checks": [
+    {
+      "start": [
+        144.0,
+        165
+      ],
+      "end": [
+        144.0,
+        175
+      ],
+      "from_space": "V1",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        334.1,
+        165
+      ],
+      "end": [
+        334.1,
+        175
+      ],
+      "from_space": "V3",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        364.1,
+        165
+      ],
+      "end": [
+        364.1,
+        175
+      ],
+      "from_space": "V4",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        762.9,
+        165
+      ],
+      "end": [
+        762.9,
+        175
+      ],
+      "from_space": "V7",
+      "to_space": "Gallery",
+      "feature": "leafless_passage",
+      "traversable": true
+    },
+    {
+      "start": [
+        492.0,
+        165
+      ],
+      "end": [
+        492.0,
+        175
+      ],
+      "from_space": "Gallery",
+      "to_space": "Gallery",
+      "feature": "open_bay",
+      "traversable": true
+    },
+    {
+      "start": [
+        596.0,
+        165
+      ],
+      "end": [
+        596.0,
+        175
+      ],
+      "from_space": "Gallery",
+      "to_space": "Gallery",
+      "feature": "open_bay",
+      "traversable": true
+    }
+  ]
+}

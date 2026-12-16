@@ -29,7 +29,7 @@ export const DEFAULT_PROFILE: ImportProfile = {
   icons: DEFAULT_ICON_TEMPLATES,
   doorWidthM: BUILDING_DEFAULTS.doorWidthM,
   ocr: {
-    whitelist: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-()…. ",
+    whitelist: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-()…. ·&/",
     labelPatterns: ["^\\d{3,4}[A-Z]?$", "^[A-Z]\\d{3}[A-Z]?$", "^[A-Z]{1,3}[- ]?\\d{1,4}[A-Z]?$"],
   },
   overrides: {},

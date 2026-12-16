@@ -4,6 +4,10 @@ Synthetic Zoom Workplace–style floor plans used as golden test inputs for the 
 
 The notation copies the confirmed real conventions in `docs/04-notation-reference.md`. The layouts are invented.
 
+## Extraction suite
+
+`suite/` holds the human's synthetic floor-plan extraction suite: ten invented plans (`inputs/*.png`), their scoring data (`expected/*.json`), the scoring rules (`fixture-guide.md`) and the notation notes they follow. `test/importer/suite.test.ts` scores the importer on them (SCR-024).
+
 ## Contents
 
 | Path | What it is |

@@ -108,8 +108,37 @@ function characters(
     if (height < config.textMinHeightPx || height > config.textMaxHeightPx) return false;
     if (width > 2 * config.textMaxHeightPx) return false;
     if (isDiagonalStroke(c, classes.width)) return false;
+    if (isHollowRect(c, classes.width)) return false;
     return strokeWidth(c, classes.width) <= MAX_TEXT_STROKE_PX;
   });
+}
+
+/**
+ * A hollow square or rectangle (a column symbol): four straight sides and an empty center. Letters
+ * such as O, 0 or D have rounded corners (D-062).
+ */
+function isHollowRect(c: Component, imageWidth: number): boolean {
+  const { x, y, width, height } = c.bbox;
+  if (width < 6 || height < 6) return false;
+  const set = new Set(c.pixels);
+  const has = (px: number, py: number): boolean => set.has(py * imageWidth + px);
+  // Each side of the box is a straight ink run (≥ 80 %, inspecting the outer two pixels).
+  const share = (n: number, hit: (k: number) => boolean): number => {
+    let k = 0;
+    for (let i = 0; i < n; i += 1) if (hit(i)) k += 1;
+    return k / n;
+  };
+  const x1 = x + width - 1;
+  const y1 = y + height - 1;
+  const sides = [
+    share(width, (i) => has(x + i, y) || has(x + i, y + 1)),
+    share(width, (i) => has(x + i, y1) || has(x + i, y1 - 1)),
+    share(height, (i) => has(x, y + i) || has(x + 1, y + i)),
+    share(height, (i) => has(x1, y + i) || has(x1 - 1, y + i)),
+  ];
+  const cx = x + Math.floor(width / 2);
+  const cy = y + Math.floor(height / 2);
+  return sides.every((v) => v >= 0.8) && !has(cx, cy);
 }
 
 /**
@@ -161,7 +190,7 @@ function groupLines(chars: readonly Component[], style: "base" | "overlay"): Lin
       const b = sorted[j];
       if (!a || !b) continue;
       const h = Math.max(a.bbox.height, b.bbox.height);
-      if (b.bbox.x - (a.bbox.x + a.bbox.width) > 1.2 * h) continue;
+      if (b.bbox.x - (a.bbox.x + a.bbox.width) > 1.6 * h) continue;
       const dy = Math.abs(a.bbox.y + a.bbox.height / 2 - (b.bbox.y + b.bbox.height / 2));
       if (dy < 0.4 * h) parent[find(j)] = find(i);
     }

@@ -77,6 +77,11 @@ function asLeaf(
     [s.a, s.b],
     [s.b, s.a],
   ] as const) {
+    // A leaf's tip is free: a short wall piece between a jamb and a partition is not a leaf (D-062).
+    const tipJoined = segs.some(
+      (t) => t !== s && segDistance(tip, t) <= config.leafAttachTolPx + t.thickness / 2,
+    );
+    if (tipJoined) continue;
     const wall = segs.find(
       (t) =>
         t !== s &&

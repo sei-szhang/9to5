@@ -19,10 +19,12 @@ const GAP_MAX_INK_SHARE = 0.2;
 const OPENING_CONFIDENCE = 0.6;
 const MASKED_PENALTY = 0.8;
 
-/** A wall end that touches no other wall. */
+/** A wall end; `free` when it touches no other wall. */
 interface FreeEnd {
   readonly wall: WallSeg;
   readonly p: Vec2;
+  /** False at a corner or T-junction: such an end only hosts a gap with a leaf attached (D-062). */
+  readonly free: boolean;
   /** Unit vector pointing out of the wall at this end. */
   readonly out: Vec2;
 }
@@ -54,16 +56,30 @@ function unit(v: Vec2): Vec2 {
 
 /** S6 — doors and openings from wall gaps and leaves (doc 05 S6). */
 export function detectDoors(
-  walls: readonly WallSeg[],
-  leaves: readonly LeafCandidate[],
+  inWalls: readonly WallSeg[],
+  inLeaves: readonly LeafCandidate[],
   ink: Mask,
   config: ImporterConfig,
   ctx: StageContext,
 ): DoorOutput {
+  const [walls, leaves] = promoteLeaves(inWalls, inLeaves, config);
   const used = new Set<LeafCandidate>();
   const doors: DoorFound[] = [];
-  for (const [e1, e2] of gapPairs(freeEnds(walls), ink, config)) {
+  const ends = wallEnds(walls);
+  const paired = new Set<FreeEnd>();
+  for (const [e1, e2] of gapPairs(ends, ink, config, leaves)) {
+    paired.add(e1).add(e2);
     doors.push(classifyGap(e1, e2, leaves, used));
+  }
+  for (const e of ends) {
+    if (paired.has(e)) continue;
+    const promoted: LeafCandidate[] = [];
+    const jamb = jambAcross(e, walls, ink, config, leaves, promoted);
+    if (!jamb || doors.some((d) => dist(d.center, mid(e.p, jamb.p)) < config.gapMinPx)) continue;
+    const door = classifyGap(e, jamb, [...leaves, ...promoted], used);
+    if (door.kind === "opening") continue;
+    doors.push(door);
+    for (const l of promoted) if (used.has(l)) dropWall(walls, l);
   }
   let out = [...walls];
   for (const leaf of leaves.filter((l) => !used.has(l) && l.onRestricted)) {
@@ -89,8 +105,11 @@ export function detectDoors(
   return { doors, walls: out };
 }
 
-/** Wall ends (of ink walls) that touch no other wall (S6 step 1). */
-function freeEnds(walls: readonly WallSeg[]): FreeEnd[] {
+/**
+ * Wall ends of ink walls (S6 step 1), flagged `free` when they touch no other wall. A door next to a
+ * partition ends on a T-junction, so joined ends are kept too and need a leaf (D-062).
+ */
+function wallEnds(walls: readonly WallSeg[]): FreeEnd[] {
   const out: FreeEnd[] = [];
   for (const w of walls) {
     if (w.restricted) continue;
@@ -102,7 +121,7 @@ function freeEnds(walls: readonly WallSeg[]): FreeEnd[] {
         (o) =>
           o !== w && segDistance(p, o) <= Math.max(CONNECT_TOLERANCE_PX, o.thickness / 2 + 1.5),
       );
-      if (!touches) out.push({ wall: w, p, out: unit(sub(p, q)) });
+      out.push({ wall: w, p, out: unit(sub(p, q)), free: !touches });
     }
   }
   return out;
@@ -113,18 +132,18 @@ function gapPairs(
   ends: readonly FreeEnd[],
   ink: Mask,
   config: ImporterConfig,
+  leaves: readonly LeafCandidate[],
 ): [FreeEnd, FreeEnd][] {
+  const leafAt = (e: FreeEnd): boolean =>
+    leaves.some((l) => dist(l.a, e.p) <= LEAF_AT_GAP_TOLERANCE_PX);
   const candidates: { e1: FreeEnd; e2: FreeEnd; d: number }[] = [];
   for (let i = 0; i < ends.length; i += 1) {
     for (let j = i + 1; j < ends.length; j += 1) {
       const e1 = ends[i];
       const e2 = ends[j];
       if (!e1 || !e2 || e1.wall === e2.wall) continue;
-      const d = dist(e1.p, e2.p);
-      if (d < config.gapMinPx || d > config.gapMaxPx) continue;
-      if (!facing(e1, e2)) continue;
-      if (inkShare(ink, e1.p, e2.p) > GAP_MAX_INK_SHARE) continue;
-      candidates.push({ e1, e2, d });
+      if (!(e1.free && e2.free) && !leafAt(e1) && !leafAt(e2)) continue;
+      if (isGap(e1, e2, ink, config)) candidates.push({ e1, e2, d: dist(e1.p, e2.p) });
     }
   }
   candidates.sort((a, b) => a.d - b.d);
@@ -138,8 +157,183 @@ function gapPairs(
   return out;
 }
 
+const LEAF_MAX_PX = 40;
+
+function dropWall(walls: WallSeg[], leaf: LeafCandidate): void {
+  const i = walls.findIndex(
+    (w) => (w.a === leaf.a && w.b === leaf.b) || (w.a === leaf.b && w.b === leaf.a),
+  );
+  if (i >= 0) walls.splice(i, 1);
+}
+
+/**
+ * Short diagonal strokes hanging off a wall end with a free tip are door leaves even when S5 kept
+ * them as walls because they touch the jamb stub (arc-free leaves of the fixture suite, D-062).
+ */
+function promoteLeaves(
+  walls: readonly WallSeg[],
+  leaves: readonly LeafCandidate[],
+  config: ImporterConfig,
+): [WallSeg[], LeafCandidate[]] {
+  const keep: WallSeg[] = [];
+  const out: LeafCandidate[] = [];
+  for (const l of leaves) {
+    if (continuesWall(l, walls, config)) {
+      keep.push({ a: l.a, b: l.b, thickness: l.thickness, confidence: 0.8, restricted: false });
+    } else out.push(l);
+  }
+  const pool = [...walls, ...keep];
+  const touching = (p: Vec2, self: WallSeg): WallSeg[] =>
+    walls.filter((o) => o !== self && segDistance(p, o) <= o.thickness / 2 + 1.5);
+  for (const w of walls) {
+    const len = segLength(w);
+    const nearLeaf = (p: Vec2): boolean =>
+      leaves.some((l) => dist(l.a, p) <= LEAF_AT_GAP_TOLERANCE_PX);
+    const leaf =
+      len >= config.gapMinPx && len <= LEAF_MAX_PX && !nearLeaf(w.a) && !nearLeaf(w.b)
+        ? asLeaf(w, touching)
+        : undefined;
+    if (leaf && !continuesWall(leaf, pool, config)) out.push(leaf);
+    else keep.push(w);
+  }
+  return [keep, out];
+}
+
+/**
+ * A "leaf" in line with a wall across a door-sized gap is the other wall piece of a diagonal door
+ * jamb, not a leaf (D-062).
+ */
+function continuesWall(
+  l: LeafCandidate,
+  walls: readonly { a: Vec2; b: Vec2 }[],
+  config: ImporterConfig,
+): boolean {
+  if (l.onRestricted || l.masked) return false;
+  return walls.some((w) => {
+    if (w.a === l.a || angleDiff(segAngle(w), segAngle(l)) > GAP_MAX_ANGLE_DEG * DEG) return false;
+    return [
+      [l.a, l.b],
+      [l.b, l.a],
+    ].some(([p, q]) => {
+      if (!p || !q || lineDistance(p, w) > GAP_MAX_OFFSET_PX) return false;
+      const d = Math.min(dist(p, w.a), dist(p, w.b));
+      return (
+        d >= config.gapMinPx && d <= config.gapMaxPx && d < Math.min(dist(q, w.a), dist(q, w.b))
+      );
+    });
+  });
+}
+
+function asLeaf(
+  w: WallSeg,
+  touching: (p: Vec2, self: WallSeg) => WallSeg[],
+): LeafCandidate | undefined {
+  for (const [hinge, tip] of [
+    [w.a, w.b],
+    [w.b, w.a],
+  ] as const) {
+    const atHinge = touching(hinge, w);
+    if (atHinge.length === 0 || touching(tip, w).length > 0) continue;
+    const diagonal = atHinge.every((o) => {
+      const d = angleDiff(segAngle(o), segAngle(w)) / DEG;
+      return d >= 25 && d <= 65;
+    });
+    if (diagonal) {
+      return { a: hinge, b: tip, thickness: w.thickness, masked: false, onRestricted: false };
+    }
+  }
+  return undefined;
+}
+
+/**
+ * A short stroke with a free tip hinged at `q` and at least 20° off the gap direction: a leaf that
+ * S5 kept as a wall because it meets the wall at a right angle (D-062).
+ */
+function strokeAt(
+  q: Vec2,
+  gapDir: Vec2,
+  walls: readonly WallSeg[],
+  self: WallSeg,
+): LeafCandidate | undefined {
+  const gapAngle = Math.atan2(gapDir[1], gapDir[0]);
+  for (const w of walls) {
+    if (w === self || segLength(w) > LEAF_MAX_PX) continue;
+    const [hinge, tip] = dist(w.a, q) <= dist(w.b, q) ? [w.a, w.b] : [w.b, w.a];
+    if (dist(hinge, q) > LEAF_AT_GAP_TOLERANCE_PX) continue;
+    if (angleDiff(segAngle(w), gapAngle) < 20 * DEG) continue;
+    const tipFree = walls.every((o) => o === w || segDistance(tip, o) > o.thickness / 2 + 1.5);
+    if (tipFree)
+      return { a: hinge, b: tip, thickness: w.thickness, masked: false, onRestricted: false };
+  }
+  return undefined;
+}
+
+function mid(a: Vec2, b: Vec2): Vec2 {
+  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+}
+
+/**
+ * The far jamb of a gap whose other side is not a collinear wall end but the side of another wall
+ * (a door beside a partition): march out of the end until ink, then require a leaf hinged at either
+ * side (D-062).
+ */
+function isGap(e1: FreeEnd, e2: FreeEnd, ink: Mask, config: ImporterConfig): boolean {
+  const d = dist(e1.p, e2.p);
+  if (d < config.gapMinPx || d > config.gapMaxPx) return false;
+  return facing(e1, e2) && inkShare(ink, e1.p, e2.p) <= GAP_MAX_INK_SHARE;
+}
+
+/** First ink pixel straight out of a wall end, within the largest door gap. */
+function firstInk(e: FreeEnd, ink: Mask, config: ImporterConfig): Vec2 | undefined {
+  const start = e.wall.thickness / 2 + 2;
+  for (let t = start; t <= config.gapMaxPx + start; t += 1) {
+    const x = Math.round(e.p[0] + e.out[0] * t);
+    const y = Math.round(e.p[1] + e.out[1] * t);
+    if (x < 0 || y < 0 || x >= ink.width || y >= ink.height) return undefined;
+    if (ink.data[y * ink.width + x]) {
+      return [e.p[0] + e.out[0] * (t - 0.5), e.p[1] + e.out[1] * (t - 0.5)];
+    }
+  }
+  return undefined;
+}
+
+function nearestWall(p: Vec2, walls: readonly WallSeg[], skip: WallSeg): WallSeg | undefined {
+  let host: WallSeg | undefined;
+  let best = Infinity;
+  for (const w of walls) {
+    const d = segDistance(p, w);
+    if (w !== skip && d < best) [host, best] = [w, d];
+  }
+  return host && best <= LEAF_AT_GAP_TOLERANCE_PX + host.thickness * 2 ? host : undefined;
+}
+
+function jambAcross(
+  e: FreeEnd,
+  walls: readonly WallSeg[],
+  ink: Mask,
+  config: ImporterConfig,
+  leaves: readonly LeafCandidate[],
+  promoted: LeafCandidate[],
+): FreeEnd | undefined {
+  // Specks and text remnants are too short to be the wall side of a door.
+  if (segLength(e.wall) < config.gapMinPx) return undefined;
+  const p = firstInk(e, ink, config);
+  if (!p || dist(p, e.p) < config.gapMinPx) return undefined;
+  const hinged = (q: Vec2): boolean => leaves.some((l) => dist(l.a, q) <= LEAF_AT_GAP_TOLERANCE_PX);
+  if (!hinged(e.p) && !hinged(p)) {
+    const stroke = strokeAt(e.p, e.out, walls, e.wall) ?? strokeAt(p, e.out, walls, e.wall);
+    if (!stroke) return undefined;
+    promoted.push(stroke);
+  }
+  const host = nearestWall(p, walls, e.wall);
+  return host ? { wall: host, p, out: [-e.out[0], -e.out[1]], free: false } : undefined;
+}
+
 function facing(e1: FreeEnd, e2: FreeEnd): boolean {
-  if (angleDiff(segAngle(e1.wall), segAngle(e2.wall)) > GAP_MAX_ANGLE_DEG * DEG) return false;
+  // Skeleton ends skew short pieces by a pixel: widen the angle tolerance for them (D-062).
+  const shortest = Math.min(segLength(e1.wall), segLength(e2.wall));
+  const maxAngle = Math.max(GAP_MAX_ANGLE_DEG * DEG, 2 * Math.atan2(1.5, shortest));
+  if (angleDiff(segAngle(e1.wall), segAngle(e2.wall)) > maxAngle) return false;
   // Short pieces next to thick corners are skewed by the skeleton: allow half a wall width more.
   const tol = Math.max(GAP_MAX_OFFSET_PX, Math.max(e1.wall.thickness, e2.wall.thickness) / 2 + 1);
   if (lineDistance(e2.p, e1.wall) > tol) return false;

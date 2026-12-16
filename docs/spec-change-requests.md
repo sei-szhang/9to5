@@ -112,3 +112,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Invariant 2 now reads: the door center lies within `2 × thicknessPx` of each host wall's line, and within `widthPx / 2 + 2 × thicknessPx` of the host wall segment. Before, the center had to be within `2 × thicknessPx` of the segment.
 - Reason: S6 names as hosts the two wall pieces that end at the gap, so their nearest point is half a door width from the center. Every extracted door on both fixtures failed the old check, so an imported building could never be saved. Presets were unaffected (their hosts run through the door).
 - Impact on other modules / phases: `core` invariants only. More imported buildings validate; no data format change.
+
+## SCR-024: Notation from the floor-plan extraction suite
+- Date / milestone: 2026-12-16 / Phase 1 (issue #34)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 04 (notation: doors, structural marks, stairs, text), doc 05 S4–S9, doc 12 (golden fixtures)
+- Change: Doc 04 should also describe the suite's conventions: arc-free door leaves hinged at a partition corner (the gap's far jamb is the side of a wall), paired offices sharing a partition with two leaves in a V, hollow column and pier outlines up to about 40 px (some attached to a wall), fan-shaped stair runs drawn as overlapping tread groups, closed lift-shaft frames with an X, and mixed-case multi-word labels ("Forum · Conference"). Doc 12 gains `fixtures/suite` (inputs, expected JSON, scoring guide) as a second golden set. A closed outline with no door ("Open to below" voids) still becomes a room; #35 makes such rooms solid.
+- Reason: The human's real plans did not extract well; the suite (generated for the human) is the new calibration target.
+- Impact on other modules / phases: Importer only. The default `ImportProfile` OCR whitelist changes value, not shape.

@@ -144,6 +144,8 @@ describe("geometry description (doc 07 §10)", () => {
     // 4 open singles + 1 double (2 leaves) = 6 open leaves; SRV door is closed.
     expect(count("door-leaf")).toBe(6);
     expect(count("door-closed")).toBe(1);
+    // The closed door into the restricted room gets a red frame: two posts and a head (#37).
+    expect(count("restricted-frame")).toBe(3);
   });
 
   it("splits walls at door gaps and has no zero-length or non-finite pieces", () => {

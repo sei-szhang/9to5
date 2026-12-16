@@ -17,6 +17,8 @@ export const PALETTE = {
   decal: "#2A9D8F",
   door: "#B8875A",
   doorClosed: "#8A8F98",
+  /** Frame around a door into a restricted area (issue #37). */
+  restrictedFrame: "#D32F2F",
   column: "#E4E2DC",
   shaft: "#A7ABB2",
   stair: "#CFCBC2",

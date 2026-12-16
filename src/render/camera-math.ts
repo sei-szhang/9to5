@@ -10,6 +10,8 @@ export const CAMERA_CONFIG = {
   maxDistance: 34,
   followTimeConstant: 0.15,
   lookAhead: 1.0,
+  /** Time constant (s) of the look-ahead offset: slower than the follow spring (issue #37). */
+  lookAheadTimeConstant: 0.6,
   zoomTimeConstant: 0.12,
   /** Yaw change per pixel of right-button drag (SCR-019). */
   rotateRadPerPx: 0.008,

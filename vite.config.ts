@@ -73,7 +73,8 @@ export default defineConfig({
     __BUILD_HASH__: JSON.stringify(buildHash()),
   },
   assetsInclude: ["**/*.gz"],
-  worker: { format: "es" },
+  // Classic workers: Chrome refuses module workers from blob: URLs on file:// (D-061).
+  worker: { format: "iife" },
   build: {
     target: "es2022",
     outDir: "dist",

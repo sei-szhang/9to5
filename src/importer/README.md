@@ -12,9 +12,8 @@ worker. Area: **Importer**.
 - **Imports**: `core` only. DOM only in `worker.ts`.
 - **Owns**: `FloorDraft` (D-052, in memory only), the default `ImportProfile` values and glyph
   icons (`default-icons.ts`).
-- **Not yet wired**: the app does not start the worker yet. M4 (editor) instantiates it
-  (Vite `?worker&inline`), runs Tesseract through `recognizeCrops` with the platform
-  `TesseractRecognizer`, draws the diagnostics text, and converts drafts with `draftToSpec`.
+- **Wired by the editor**: `editor/import` starts the worker (classic worker, `?worker&inline`)
+  and runs Tesseract through `recognizeCrops` between analyze and assemble (D-061).
 - **Tests**: `npx vitest run --project unit test/importer` (stages, session, icons, golden
   tests on `fixtures/` PNG and WebP); perf `test/perf/importer.perf.test.ts` (~1.9 s for
   1600 × 1100).

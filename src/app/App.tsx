@@ -9,7 +9,7 @@ import { MainMenu } from "./menu/MainMenu";
 import { hrefFor, type Route } from "./router";
 import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
-import { EditorPlaceholder } from "./screens/Placeholders";
+import { EditorRoute } from "./editor/EditorRoute";
 import { SettingsScreen } from "./settings/SettingsScreen";
 
 const TITLES: Record<Route, string> = {
@@ -74,7 +74,7 @@ function renderScreen(
         <PlayRoute key={param} services={services} buildingId={param} />
       );
     case "editor":
-      return <EditorPlaceholder />;
+      return <EditorRoute services={services} />;
     case "settings":
       return <SettingsScreen services={services} />;
     case "about":

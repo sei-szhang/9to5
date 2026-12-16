@@ -19,6 +19,7 @@ import {
   type FloorChoice,
   type Simulation,
 } from "../sim";
+import { placeStation, STATION_CLICK_M, STATION_USE_M, type ComputerStation } from "./computer";
 import {
   chooseSpawn,
   FloorModelCache,
@@ -62,6 +63,8 @@ export interface SessionOptions {
   readonly dayLengthMinutes?: number | undefined;
   readonly onHud: (hud: HudState) => void;
   readonly onNotice: (text: string) => void;
+  /** Opens the computer station's screen (issue #40). */
+  readonly onComputer?: () => void;
   /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
   readonly onObjectMenu?: (menu: ObjectMenu | undefined) => void;
 }
@@ -112,6 +115,7 @@ export class GameSession {
   readonly events = new EventBus<CoreEvents>();
   readonly sim: Simulation;
   private readonly models: FloorModelCache;
+  private readonly station: ComputerStation;
   private readonly queue = new CommandQueue();
   private readonly loop: FixedStepLoop;
   private readonly renderer: RenderHandle;
@@ -143,10 +147,14 @@ export class GameSession {
     readonly spec: BuildingSpec,
     private readonly options: SessionOptions,
   ) {
-    this.models = new FloorModelCache(spec);
-    const spawn = chooseSpawn(spec, (id) => this.models.get(id), new Rng(options.seed));
+    const base = new FloorModelCache(spec);
+    const spawn = chooseSpawn(spec, (id) => base.get(id), new Rng(options.seed));
     this.spawn = spawn;
-    this.sim = createSimulation(spec, this.models, {
+    // A computer station beside the start point (issue #40); session-only, never saved.
+    const placed = placeStation(spec, spawn, base.get(spawn.floorId));
+    this.station = placed.station;
+    this.models = new FloorModelCache(placed.spec);
+    this.sim = createSimulation(placed.spec, this.models, {
       seed: options.seed,
       spawn,
       events: this.events,
@@ -248,6 +256,23 @@ export class GameSession {
     this.maybeHud(now, near, night);
   }
 
+  /** True when `p` (plan meters, current floor) is within `radius` of the computer station. */
+  private nearStation(p: Vec2, radius: number): boolean {
+    const s = this.station;
+    return (
+      s.floorId === this.sim.model.floorId &&
+      Math.hypot(p[0] - s.position[0], p[1] - s.position[1]) <= radius
+    );
+  }
+
+  private hint(near: ConnectorZone | undefined): string | undefined {
+    if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
+      return "E — Use the computer";
+    }
+    if (!near) return undefined;
+    return `E — ${near.kind === "elevator" ? "Call the elevator" : `Take ${near.name}`}`;
+  }
+
   private isBlocked(night: boolean): boolean {
     const waiting = this.sim.choice !== undefined && !this.choiceAnswered;
     return this.paused || document.hidden || waiting || night;
@@ -325,9 +350,7 @@ export class GameSession {
     return {
       floorName: this.sim.model.name,
       roomLabel,
-      hint: near
-        ? `E — ${near.kind === "elevator" ? "Call the elevator" : `Take ${near.name}`}`
-        : undefined,
+      hint: this.hint(near),
       choice: this.sim.choice,
       fade: Math.max(this.sim.fade(), this.nightFade),
       clock: this.clock(),
@@ -501,6 +524,11 @@ export class GameSession {
     const picked = this.renderer.pick(clientX - rect.left, clientY - rect.top);
     const hit = picked.floorPoint;
     if (!hit) return false;
+    if (picked.objectPoint && this.nearStation(picked.objectPoint, STATION_CLICK_M)) {
+      this.options.onObjectMenu?.(undefined);
+      this.options.onComputer?.();
+      return true;
+    }
     const info =
       this.options.onObjectMenu && picked.objectPoint
         ? objectAt(this.spec, this.sim.model, picked.objectPoint)
@@ -597,7 +625,9 @@ export class GameSession {
         e.preventDefault();
         this.pushMoveDir();
       } else if (e.code === "KeyE" && !e.repeat) {
-        this.queue.push({ t: "Interact", tick: this.sim.tick });
+        if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
+          this.options.onComputer?.();
+        } else this.queue.push({ t: "Interact", tick: this.sim.tick });
       } else if (e.code === "Home") {
         e.preventDefault();
         this.renderer.resetYaw();

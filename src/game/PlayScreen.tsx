@@ -7,6 +7,7 @@ import { Button, Segmented, Switch } from "../ui";
 import "./play.css";
 import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
+import { ComputerScreen, type ChatPort } from "./ComputerScreen";
 import { GameSession, type DebugInfo, type HudState, type ObjectMenu } from "./session";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
@@ -23,6 +24,8 @@ export interface PlayScreenProps {
   readonly seed: number;
   /** Real minutes per workday for the 9to5 clock; undefined = no clock (Free Play). */
   readonly dayLengthMinutes?: number | undefined;
+  /** The LLM for the computer station's AI Chat app (issue #40). */
+  readonly chat?: ChatPort | undefined;
   /** Saves graphics changes made from the pause menu. */
   readonly onGraphics: (graphics: PlayGraphics) => void;
   readonly onQuit: () => void;
@@ -50,12 +53,9 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const [showMap, setShowMap] = useState(props.graphics.minimap);
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
+  const [computer, setComputer] = usePausingComputer(session, paused);
 
-  useGameSession(props, canvas, minimap, session, setHud, setMenu);
-
-  useEffect(() => {
-    session.current?.setPaused(paused);
-  }, [paused]);
+  useGameSession(props, canvas, minimap, session, setHud, setMenu, setComputer);
 
   usePlayKeys(
     session,
@@ -88,7 +88,12 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
           }}
         />
       )}
-      {hud?.clock ? <DayClock clock={hud.clock} /> : null}
+      <DayAndComputer
+        hud={hud}
+        computer={computer}
+        chat={props.chat}
+        onCloseComputer={setComputer}
+      />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       {hud?.choice && !paused ? (
         <FloorPicker
@@ -184,6 +189,7 @@ function useGameSession(
   session: { current: GameSession | undefined },
   setHud: (hud: HudState) => void,
   setMenu: (menu: ObjectMenu | undefined) => void,
+  setComputer: (open: boolean) => void,
 ): void {
   useEffect(() => {
     if (!canvas.current || !minimap.current) return undefined;
@@ -197,6 +203,9 @@ function useGameSession(
       onHud: setHud,
       onNotice: props.onNotice,
       onObjectMenu: setMenu,
+      onComputer: () => {
+        setComputer(true);
+      },
     });
     session.current = s;
     const view = canvas.current;
@@ -457,4 +466,38 @@ function DayClock({ clock }: { readonly clock: NonNullable<HudState["clock"]> })
       <span class="play__clock-pct">{pct}%</span>
     </div>
   );
+}
+
+/** The 9to5 clock and, when open, the computer station's screen (issues #29, #40). */
+function DayAndComputer(props: {
+  readonly hud: HudState | undefined;
+  readonly computer: boolean;
+  readonly chat: ChatPort | undefined;
+  readonly onCloseComputer: (open: boolean) => void;
+}): JSX.Element {
+  return (
+    <>
+      {props.hud?.clock ? <DayClock clock={props.hud.clock} /> : null}
+      {props.computer ? (
+        <ComputerScreen
+          chat={props.chat}
+          onClose={() => {
+            props.onCloseComputer(false);
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/** Computer screen state; the simulation holds while it or the pause menu is open (#40). */
+function usePausingComputer(
+  session: { current: GameSession | undefined },
+  paused: boolean,
+): [boolean, (open: boolean) => void] {
+  const [computer, setComputer] = useState(false);
+  useEffect(() => {
+    session.current?.setPaused(paused || computer);
+  }, [paused, computer]);
+  return [computer, setComputer];
 }

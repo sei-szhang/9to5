@@ -1,3 +1,4 @@
+import { nextLeg, type RouteLeg } from "./floor-map";
 import { objectAt, type ObjectAction, type ObjectInfo } from "./object-info";
 import { CellFlag, EventBus, Rng, type BuildingSpec, type CoreEvents, type Vec2 } from "../core";
 import {
@@ -17,7 +18,7 @@ import {
   type FloorChoice,
   type Simulation,
 } from "../sim";
-import { chooseSpawn, FloorModelCache, type ConnectorZone } from "../world";
+import { chooseSpawn, FloorModelCache, type ConnectorZone, type FloorModel } from "../world";
 import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
 
 /** HUD state published to the Play screen (doc 08 §8). */
@@ -60,6 +61,24 @@ export interface ObjectMenu {
   readonly y: number;
 }
 
+/** Where the player is, for the full-floor map (issue #23). */
+export interface MapView {
+  readonly floorId: string;
+  readonly pos: Vec2;
+  readonly facing: number;
+  readonly viewDir: Vec2;
+}
+
+/** A walk to a room on another floor, one stairs or elevator leg at a time (SCR-022). */
+interface Route {
+  readonly floorId: string;
+  readonly target: Vec2;
+  readonly leg: RouteLeg;
+  readonly legFrom: string;
+  readonly tick: number;
+  chosen: boolean;
+}
+
 const HUD_INTERVAL_MS = 100;
 
 /**
@@ -93,6 +112,9 @@ export class GameSession {
   /** Screen x of the last right-button drag event, while rotating the camera (SCR-019). */
   private rotateFromX: number | undefined;
   private readonly cleanups: (() => void)[] = [];
+  private route: Route | undefined;
+  /** A floor choice was answered; let the sim step until it clears the choice. */
+  private choiceAnswered = false;
 
   constructor(
     readonly spec: BuildingSpec,
@@ -133,6 +155,8 @@ export class GameSession {
   chooseFloor(floorId: string | undefined): void {
     const choice = this.sim.choice;
     if (!choice) return;
+    if (!floorId || floorId !== this.route?.leg.floorId) this.route = undefined;
+    this.choiceAnswered = true;
     this.queue.push(
       floorId
         ? { t: "ChooseFloor", tick: this.sim.tick, connectorId: choice.connectorId, floorId }
@@ -165,7 +189,10 @@ export class GameSession {
   }
 
   private frame(now: number): void {
-    const blocked = this.paused || document.hidden || this.sim.choice !== undefined;
+    if (!this.sim.choice) this.choiceAnswered = false;
+    this.followRoute();
+    const waiting = this.sim.choice !== undefined && !this.choiceAnswered;
+    const blocked = this.paused || document.hidden || waiting;
     if (blocked) {
       this.loop.resume();
     } else {
@@ -288,12 +315,93 @@ export class GameSession {
     this.lastDir = dir;
     this.lastHurry = this.keys.hurry;
     this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir, hurry: this.keys.hurry });
-    if (dir[0] !== 0 || dir[1] !== 0) this.marker = undefined;
+    if (dir[0] !== 0 || dir[1] !== 0) {
+      this.marker = undefined;
+      this.route = undefined;
+    }
+  }
+
+  /** A floor's model, for the full-floor map (issue #23). */
+  floorModel(floorId: string): FloorModel {
+    return this.models.get(floorId);
+  }
+
+  /** The player's floor, position, facing and the camera's view direction. */
+  mapView(): MapView {
+    const t = this.sim.playerTransform();
+    return {
+      floorId: t.floorId,
+      pos: t.pos,
+      facing: t.facing,
+      viewDir: this.renderer.viewDirection(),
+    };
+  }
+
+  /**
+   * Walks to `target` on `floorId` (full-floor map, SCR-022). On another floor the player takes
+   * stairs or elevators one leg at a time and picks the floor on the way. With `interact`, a
+   * target on a connector of the current floor is used. Returns false when no route starts.
+   */
+  goTo(floorId: string, target: Vec2, interact = false): boolean {
+    this.route = undefined;
+    if (floorId === this.sim.model.floorId) {
+      this.moveTo(target, interact);
+      return true;
+    }
+    return this.startLeg(floorId, target);
+  }
+
+  private startLeg(floorId: string, target: Vec2): boolean {
+    const leg = nextLeg(this.spec, this.sim.model, this.sim.playerTransform().pos, floorId);
+    if (!leg) {
+      this.route = undefined;
+      const name = this.spec.floors.find((f) => f.id === floorId)?.name ?? floorId;
+      this.options.onNotice(`No stairs or elevator on this floor lead toward ${name}.`);
+      return false;
+    }
+    const from = this.sim.model.floorId;
+    this.route = { floorId, target, leg, legFrom: from, tick: this.sim.tick, chosen: false };
+    this.queue.push({
+      t: "MoveTo",
+      tick: this.sim.tick,
+      target: leg.position,
+      interact: leg.connectorId,
+    });
+    this.marker = undefined;
+    return true;
+  }
+
+  /** Answers the route's floor choice, and starts the next leg after each arrival. */
+  private followRoute(): void {
+    const r = this.route;
+    if (!r || this.paused) return;
+    const choice = this.sim.choice;
+    if (choice) {
+      if (r.chosen) return;
+      r.chosen = true;
+      if (choice.connectorId === r.leg.connectorId) this.chooseFloor(r.leg.floorId);
+      else this.route = undefined;
+      return;
+    }
+    if (this.sim.transition.phase !== "idle") return;
+    const floor = this.sim.model.floorId;
+    if (floor !== r.legFrom) {
+      if (floor === r.floorId) {
+        this.route = undefined;
+        this.moveTo(r.target, false);
+      } else {
+        this.startLeg(r.floorId, r.target);
+      }
+    } else if (this.sim.tick > r.tick + 1 && !this.sim.entities.path.has(this.sim.player)) {
+      // The walk ended on this floor without taking the connector (blocked or cancelled).
+      if (!r.chosen) this.route = undefined;
+    }
   }
 
   /** Runs a menu entry: "use" walks to the connector and uses it, "go" walks there. */
   runObjectAction(info: ObjectInfo, action: ObjectAction["id"]): void {
     this.options.onObjectMenu?.(undefined);
+    this.route = undefined;
     if (action === "use" && info.connectorId !== undefined) {
       this.queue.push({
         t: "MoveTo",
@@ -325,6 +433,7 @@ export class GameSession {
       return true;
     }
     this.options.onObjectMenu?.(undefined);
+    this.route = undefined;
     this.moveTo(hit, false);
     return false;
   }
@@ -448,6 +557,7 @@ export class GameSession {
     });
     on(this.options.minimap, "pointerdown", (e) => {
       if (!this.minimapT) return;
+      this.route = undefined;
       const rect = this.options.minimap.getBoundingClientRect();
       const sx = this.options.minimap.width / rect.width;
       this.moveTo(

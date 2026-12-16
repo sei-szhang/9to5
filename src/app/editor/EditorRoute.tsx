@@ -43,6 +43,7 @@ export function EditorRoute({ services }: { readonly services: AppServices }): J
       loadPreset,
       listSaved: () => services.storage.listBuildings(),
       loadSaved: (id) => services.storage.loadBuilding(id),
+      deleteSaved: (id) => services.storage.deleteBuilding(id),
       blueprints: services.blueprints,
     }),
     [services],

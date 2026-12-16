@@ -9,9 +9,15 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
   const [buildings, setBuildings] = useState<readonly PlayableBuilding[]>(
     PRESETS.map((p) => ({ ...p, source: "preset" as const })),
   );
+  const [version, setVersion] = useState(0);
   useEffect(() => {
     void listPlayable(storage).then(setBuildings);
-  }, [storage]);
+  }, [storage, version]);
+  const remove = (id: string): void => {
+    void storage.deleteBuilding(id).then(() => {
+      setVersion((v) => v + 1);
+    });
+  };
   const presets = buildings.filter((b) => b.source === "preset");
   const saved = buildings.filter((b) => b.source === "saved");
   return (
@@ -23,7 +29,7 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
       <BuildingList title="Preset offices" items={presets} />
       <h2 class="play-lobby__heading">Your buildings</h2>
       {saved.length > 0 ? (
-        <BuildingList items={saved} />
+        <BuildingList items={saved} onDelete={remove} />
       ) : (
         <p class="muted">
           Buildings you make in the <a href={hrefFor("editor")}>Building Editor</a> will appear
@@ -37,7 +43,9 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
 function BuildingList(props: {
   readonly title?: string;
   readonly items: readonly PlayableBuilding[];
+  readonly onDelete?: (id: string) => void;
 }): JSX.Element {
+  const [confirming, setConfirming] = useState<string | undefined>();
   return (
     <section class="play-lobby__section">
       {props.title ? <h2 class="play-lobby__heading">{props.title}</h2> : null}
@@ -51,6 +59,21 @@ function BuildingList(props: {
               </span>
               <span class="play-lobby__desc">{b.description}</span>
             </a>
+            {props.onDelete ? (
+              <button
+                type="button"
+                class="play-lobby__delete"
+                aria-label={`Delete ${b.name}`}
+                onClick={() => {
+                  if (confirming === b.id) {
+                    setConfirming(undefined);
+                    props.onDelete?.(b.id);
+                  } else setConfirming(b.id);
+                }}
+              >
+                {confirming === b.id ? "Click again to delete" : "Delete"}
+              </button>
+            ) : null}
           </li>
         ))}
       </ul>

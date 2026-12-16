@@ -15,6 +15,7 @@ export interface EditorSources {
   readonly loadPreset: (id: string) => BuildingSpec;
   readonly listSaved: () => Promise<BuildingSummary[]>;
   readonly loadSaved: (id: string) => Promise<BuildingSpec>;
+  readonly deleteSaved?: (id: string) => Promise<void>;
   /** Remembered folder of screenshots (SCR-013). */
   readonly blueprints: BlueprintFolderPort;
 }
@@ -28,12 +29,6 @@ export function StartPanel({
   readonly sources: EditorSources;
 }): JSX.Element {
   const [name, setName] = useState("");
-  const [saved, setSaved] = useState<BuildingSummary[]>([]);
-  useEffect(() => {
-    void sources.listSaved().then(setSaved, () => {
-      setSaved([]);
-    });
-  }, [sources]);
   return (
     <div class="screen screen--narrow editor-start">
       <Section
@@ -72,30 +67,73 @@ export function StartPanel({
           ))}
         </ul>
       </Section>
-      {saved.length > 0 ? (
-        <Section title="Edit a saved building">
-          <ul class="editor-start__list">
-            {saved.map((b) => (
-              <li key={b.id}>
-                <Button
-                  small
-                  onClick={() => {
-                    void sources.loadSaved(b.id).then((s) => {
-                      store.open(s);
-                    });
-                  }}
-                >
-                  Open
-                </Button>{" "}
-                <strong>{b.name}</strong>{" "}
-                <span class="muted">
-                  {b.floorCount} floors · saved {b.updatedAt.slice(0, 10)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ) : null}
+      <SavedList store={store} sources={sources} />
     </div>
   );
+}
+
+/** Saved buildings with Open and Delete, and when each was last modified (issue #36). */
+function SavedList({
+  store,
+  sources,
+}: {
+  readonly store: EditorStore;
+  readonly sources: EditorSources;
+}): JSX.Element | null {
+  const [saved, setSaved] = useState<BuildingSummary[]>([]);
+  const [confirming, setConfirming] = useState<string | undefined>();
+  useEffect(() => {
+    void sources.listSaved().then(setSaved, () => {
+      setSaved([]);
+    });
+  }, [sources]);
+  return saved.length > 0 ? (
+    <Section title="Edit a saved building">
+      <ul class="editor-start__list">
+        {saved.map((b) => (
+          <li key={b.id}>
+            <Button
+              small
+              onClick={() => {
+                void sources.loadSaved(b.id).then((s) => {
+                  store.open(s);
+                });
+              }}
+            >
+              Open
+            </Button>{" "}
+            <strong>{b.name}</strong>{" "}
+            <span class="muted">
+              {b.floorCount} floors · last modified {modified(b.updatedAt)}
+            </span>{" "}
+            {sources.deleteSaved ? (
+              <Button
+                small
+                variant="ghost"
+                onClick={() => {
+                  if (confirming !== b.id) {
+                    setConfirming(b.id);
+                    return;
+                  }
+                  void sources.deleteSaved?.(b.id).then(() => {
+                    setSaved((list) => list.filter((x) => x.id !== b.id));
+                  });
+                }}
+              >
+                {confirming === b.id ? "Click again to delete" : "Delete"}
+              </Button>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  ) : null;
+}
+
+/** Local date and time of a save (issue #36). */
+function modified(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }

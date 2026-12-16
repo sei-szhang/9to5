@@ -8,7 +8,8 @@ Building editor (doc 06): turns imported floors into a saved `BuildingSpec`. Are
   their inverse) and `CommandStack` (undo/redo); edit tools (`addWall`, `insertDoor`, `flipDoor`,
   `splitRoom`, `mergeRooms`, `addPoi`, `labelRoom`, `moveElements`, `deleteElements`);
   `draftToSpec` and `validateDraft`; Align & Link (`alignFloors`, `alignByPoints`,
-  `suggestConnectors`), `prefillStartDesks`, `readiness`.
+  `suggestConnectors`), `prefillStartDesks`, `readiness`; plan clicks (`toggleStartPoint`,
+  `pickConnector`, `linkPicks`, drawn by `ui/PlanView.tsx` in the Link floors step, D-064).
 - **Screen**: `EditorStore` (signals: draft, step, floor, progress, overlays, undo labels) and
   `EditorScreen` (start panel + steps Floors, Extract and scale, Rooms, Link floors, Save and
   play; D-061). `ImportService` owns the importer worker (`createImporterWorker`, classic worker

@@ -14,6 +14,7 @@ import {
 } from "./camera-math";
 import { animateCuts, cutTargets } from "./cutaway";
 import { fromMinimap, minimapTransform, toMinimap } from "./minimap";
+import { cutWallHeight, resolvePick, WALL_STEP_BACK_M } from "./picking";
 
 const DEG = Math.PI / 180;
 const close = (a: Vec2, b: Vec2): void => {
@@ -158,5 +159,43 @@ describe("minimap transform (doc 07 §7)", () => {
         close(fromMinimap(t, q), p);
       }
     }
+  });
+});
+
+describe("picking (issue #20)", () => {
+  const cam: Vec2 = [0, 0];
+  const floor = { at: [10, 0] as Vec2, distance: 20 };
+
+  it("uses the floor when nothing is in front of it", () => {
+    expect(resolvePick([], floor, cam)).toEqual({
+      floorPoint: [10, 0],
+      objectPoint: [10, 0],
+      surface: "floor",
+    });
+    expect(resolvePick([], undefined, cam).surface).toBe("none");
+    const behind = [{ kind: "wall" as const, distance: 25, at: [12, 0] as Vec2 }];
+    expect(resolvePick(behind, floor, cam).surface).toBe("floor");
+  });
+
+  it("a wall in front hides objects behind it and steps the walk target back", () => {
+    const r = resolvePick([{ kind: "wall", distance: 12, at: [6, 0] }], floor, cam);
+    expect(r.surface).toBe("wall");
+    expect(r.objectPoint).toBeUndefined();
+    close(r.floorPoint!, [6 - WALL_STEP_BACK_M, 0]);
+  });
+
+  it("a prop in front selects the prop by its anchor", () => {
+    const r = resolvePick(
+      [{ kind: "object", distance: 12, at: [6.2, 0.1], anchor: [6, 0] }],
+      floor,
+      cam,
+    );
+    expect(r).toEqual({ floorPoint: [6.2, 0.1], objectPoint: [6, 0], surface: "object" });
+  });
+
+  it("cut walls are lower", () => {
+    expect(cutWallHeight(3, 0, 0.3)).toBeCloseTo(3);
+    expect(cutWallHeight(3, 1, 0.3)).toBeCloseTo(0.9);
+    expect(cutWallHeight(3, 0.5, 0.3)).toBeCloseTo(1.95);
   });
 });

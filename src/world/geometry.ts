@@ -35,7 +35,9 @@ export type PropKind =
   | "stairs-arrow"
   | "exit-sign"
   | "vending"
-  | "cafe";
+  | "cafe"
+  /** Generic sign post for POI kinds without their own prop (issue #20). */
+  | "marker";
 
 /** A 3D position: plan x, height y, plan z. */
 export type Vec3 = readonly [number, number, number];
@@ -402,8 +404,7 @@ function props(
 ): GeometryDescription["props"] {
   const out: { kind: PropKind; position: Vec2; rotationY: number }[] = [];
   for (const poi of floor.pois) {
-    const kind = PROP_BY_POI[poi.kind];
-    if (!kind) continue;
+    const kind = PROP_BY_POI[poi.kind] ?? "marker";
     const position = toPlan(floor, poi.position);
     out.push({ kind, position, rotationY: rotationFacing(awayFromNearestWall(position, walls)) });
   }

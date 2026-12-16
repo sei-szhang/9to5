@@ -15,4 +15,4 @@ Building editor (doc 06): turns imported floors into a saved `BuildingSpec`. Are
 - **Tests**: `npx vitest run --project unit test/editor` (`model.test.ts`: every command does and
   undoes; `editor-e2e.test.ts`: both fixtures imported, labeled, aligned, linked, saved, reloaded).
 - **Gotchas**: commands never mutate; tools return `{ refused }` with a user-facing reason instead
-  of throwing. Decisions D-059, SCR-023.
+  of throwing. Decisions D-060, SCR-023.

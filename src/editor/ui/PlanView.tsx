@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { ConnectorSpec, GameplayMarkers, Vec2 } from "../../core";
+import type { ConnectorSpec, GameplayMarkers, RoomSpec, Vec2 } from "../../core";
 import type { EditorFloor } from "../model/draft";
 import { PICK_RADIUS_PX, type ConnectorPick } from "../model/plan-picks";
 
@@ -20,6 +20,12 @@ export function PlanView(props: {
   readonly markers: GameplayMarkers;
   readonly connectors: readonly ConnectorSpec[];
   readonly pending: ConnectorPick | undefined;
+  /** Room fill color (default light gray); the Rooms step marks unlabeled rooms. */
+  readonly roomFill?: (room: RoomSpec) => string;
+  /** Room drawn with a thick outline. */
+  readonly selectedRoomId?: string | undefined;
+  /** Hide the start point / link list under the plan. */
+  readonly hideList?: boolean;
   /** A plan click: the image pixel, and the pick radius in image pixels (18 screen pixels). */
   readonly onClick: (position: Vec2, radiusPx: number) => void;
 }): JSX.Element {
@@ -56,7 +62,7 @@ export function PlanView(props: {
         }}
       />
       <p class="muted editor-plan-xy">{hover ? `x ${xy(hover)}` : "x —, y —"}</p>
-      <PlanList {...props} />
+      {props.hideList ? null : <PlanList {...props} />}
     </div>
   );
 }
@@ -140,7 +146,6 @@ function draw(ctx: CanvasRenderingContext2D, props: Parameters<typeof PlanView>[
   const { floor, markers, connectors, pending } = props;
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  ctx.fillStyle = COLORS.room;
   for (const r of floor.rooms) {
     ctx.beginPath();
     r.polygon.forEach((p, i) => {
@@ -148,7 +153,13 @@ function draw(ctx: CanvasRenderingContext2D, props: Parameters<typeof PlanView>[
       else ctx.lineTo(p[0], p[1]);
     });
     ctx.closePath();
+    ctx.fillStyle = props.roomFill?.(r) ?? COLORS.room;
     ctx.fill();
+    if (r.id === props.selectedRoomId) {
+      ctx.lineWidth = Math.max(4, ctx.canvas.width / 200);
+      ctx.strokeStyle = COLORS.start;
+      ctx.stroke();
+    }
   }
   ctx.strokeStyle = COLORS.wall;
   ctx.lineCap = "round";

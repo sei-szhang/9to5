@@ -78,6 +78,43 @@
   color: var(--color-ink-muted);
   font-size: var(--text-xs);
 }
+.play__clock {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  width: min(480px, calc(100% - 2 * var(--space-4) - 220px));
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgb(20 24 30 / 0.85);
+  color: #fff;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.play__clock-time {
+  min-width: 9ch;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.play__clock-bar {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.2);
+}
+.play__clock-fill {
+  display: block;
+  height: 100%;
+  background: #f2b84b;
+}
+.play__clock-pct {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
 .play__fade {
   position: absolute;
   inset: 0;

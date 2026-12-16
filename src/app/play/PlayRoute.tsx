@@ -54,6 +54,7 @@ export function PlayRoute(props: {
       spec={state.spec}
       graphics={settings.graphics}
       seed={seed}
+      dayLengthMinutes={settings.game.dayLengthMinutes}
       onGraphics={saveGraphics}
       onQuit={() => {
         location.hash = hrefFor("play");

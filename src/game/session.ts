@@ -14,11 +14,18 @@ import {
 import {
   CommandQueue,
   createSimulation,
+  dayTime,
   FixedStepLoop,
   type FloorChoice,
   type Simulation,
 } from "../sim";
-import { chooseSpawn, FloorModelCache, type ConnectorZone, type FloorModel } from "../world";
+import {
+  chooseSpawn,
+  FloorModelCache,
+  type ConnectorZone,
+  type FloorModel,
+  type SpawnPoint,
+} from "../world";
 import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
 
 /** HUD state published to the Play screen (doc 08 §8). */
@@ -29,6 +36,9 @@ export interface HudState {
   readonly choice: FloorChoice | undefined;
   readonly fade: number;
   readonly debug: DebugInfo | undefined;
+  /** The 9to5 clock (issue #29); undefined in Free Play. */
+  readonly clock:
+    { readonly label: string; readonly dayName: string; readonly progress: number } | undefined;
 }
 
 /** F3 overlay values (doc 07 §9). */
@@ -48,6 +58,8 @@ export interface SessionOptions {
   readonly quality: QualityPreset;
   readonly lowWalls: boolean;
   readonly seed: number;
+  /** Real minutes per workday (settings `game.dayLengthMinutes`); undefined = no clock. */
+  readonly dayLengthMinutes?: number | undefined;
   readonly onHud: (hud: HudState) => void;
   readonly onNotice: (text: string) => void;
   /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
@@ -80,6 +92,17 @@ interface Route {
 }
 
 const HUD_INTERVAL_MS = 100;
+/** End of day: fade out, stay dark, fade in (issue #29). */
+const NIGHT_FADE_MS = 1000;
+const NIGHT_DARK_MS = 1000;
+const NIGHT_TOTAL_MS = 2 * NIGHT_FADE_MS + NIGHT_DARK_MS;
+
+/** Screen darkness during the end-of-day transition, `t` ms after 17:00. */
+export function nightOpacity(t: number): number {
+  if (t < NIGHT_FADE_MS) return t / NIGHT_FADE_MS;
+  if (t < NIGHT_FADE_MS + NIGHT_DARK_MS) return 1;
+  return Math.max(0, 1 - (t - NIGHT_FADE_MS - NIGHT_DARK_MS) / NIGHT_FADE_MS);
+}
 
 /**
  * Play mode: composes sim, renderer, input, minimap and HUD for one building (doc 08 §8).
@@ -122,6 +145,7 @@ export class GameSession {
   ) {
     this.models = new FloorModelCache(spec);
     const spawn = chooseSpawn(spec, (id) => this.models.get(id), new Rng(options.seed));
+    this.spawn = spawn;
     this.sim = createSimulation(spec, this.models, {
       seed: options.seed,
       spawn,
@@ -191,8 +215,8 @@ export class GameSession {
   private frame(now: number): void {
     if (!this.sim.choice) this.choiceAnswered = false;
     this.followRoute();
-    const waiting = this.sim.choice !== undefined && !this.choiceAnswered;
-    const blocked = this.paused || document.hidden || waiting;
+    const night = this.updateNight(now);
+    const blocked = this.isBlocked(night);
     if (blocked) {
       this.loop.resume();
     } else {
@@ -221,13 +245,65 @@ export class GameSession {
     if (!blocked) this.pushMoveDir();
     this.drawMinimap();
     this.countFps(now);
-    if (now - this.lastHud >= HUD_INTERVAL_MS) {
-      this.lastHud = now;
-      this.options.onHud(this.hud(near));
-    }
+    this.maybeHud(now, near, night);
+  }
+
+  private isBlocked(night: boolean): boolean {
+    const waiting = this.sim.choice !== undefined && !this.choiceAnswered;
+    return this.paused || document.hidden || waiting || night;
+  }
+
+  /** HUD updates every `HUD_INTERVAL_MS`, and every frame while the day turns over. */
+  private maybeHud(now: number, near: ConnectorZone | undefined, night: boolean): void {
+    if (!night && now - this.lastHud < HUD_INTERVAL_MS) return;
+    this.lastHud = now;
+    this.options.onHud(this.hud(near));
   }
 
   private lastFrame: number | undefined;
+  /** Where every workday starts: the first spawn, all week (issue #29). */
+  private readonly spawn: SpawnPoint;
+  private day = 0;
+  private dayStartSeconds = 0;
+  private nightStart: number | undefined;
+  private nightRespawned = false;
+  private nightFade = 0;
+
+  private clock(): HudState["clock"] {
+    const len = this.options.dayLengthMinutes;
+    if (len === undefined) return undefined;
+    const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, len, this.day);
+    return { label: t.label, dayName: t.dayName, progress: t.progress };
+  }
+
+  /**
+   * At 17:00 the screen fades to dark, the player is put back at the day's start point and the next
+   * day begins at 9:00 (issue #29). Returns true while that happens (the simulation holds).
+   */
+  private updateNight(now: number): boolean {
+    const len = this.options.dayLengthMinutes;
+    if (len === undefined) return false;
+    if (this.nightStart === undefined) {
+      if (!dayTime(this.sim.gameSeconds - this.dayStartSeconds, len).ended) return false;
+      this.nightStart = now;
+      this.nightRespawned = false;
+    }
+    const t = now - this.nightStart;
+    if (t >= NIGHT_FADE_MS && !this.nightRespawned) {
+      this.nightRespawned = true;
+      this.sim.respawn(this.spawn);
+      this.route = undefined;
+      this.marker = undefined;
+      this.day += 1;
+      this.dayStartSeconds = this.sim.gameSeconds;
+      this.loop.resume();
+    }
+    this.nightFade = nightOpacity(t);
+    if (t < NIGHT_TOTAL_MS) return true;
+    this.nightStart = undefined;
+    this.nightFade = 0;
+    return false;
+  }
   private alpha = 0;
 
   private loopAlpha(): number {
@@ -253,7 +329,8 @@ export class GameSession {
         ? `E — ${near.kind === "elevator" ? "Call the elevator" : `Take ${near.name}`}`
         : undefined,
       choice: this.sim.choice,
-      fade: this.sim.fade(),
+      fade: Math.max(this.sim.fade(), this.nightFade),
+      clock: this.clock(),
       debug: this.debug
         ? {
             fps: this.fps,

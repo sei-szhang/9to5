@@ -212,6 +212,30 @@ export class Simulation {
     if (motion) motion.vel = [0, 0];
   }
 
+  /**
+   * Puts the player back at a spawn point with no motion, path or open choice (the next workday,
+   * issue #29). Previous and current snapshots match, so the view does not slide there.
+   */
+  respawn(spawn: SpawnPoint): void {
+    this.currentModel = this.models.get(spawn.floorId);
+    this.navigator = new Navigator(this.currentModel, this.config.playerRadius);
+    const e = this.entities;
+    e.transform.set(this.player, {
+      floorId: spawn.floorId,
+      pos: spawn.position,
+      facing: spawn.facing,
+    });
+    const m = e.motion.get(this.player);
+    if (m) m.vel = [0, 0];
+    e.path.delete(this.player);
+    e.intent.set(this.player, { moveDir: [0, 0], hurry: false });
+    this.transition = { phase: "idle" };
+    this.choice = undefined;
+    this.roomId = roomAt(this.currentModel, spawn.position)?.id;
+    this.current = this.takeSnapshots();
+    this.previous = this.current;
+  }
+
   /** Switches the player to the target floor at the connector's arrival point. */
   arriveOnFloor(to: string, via: string): void {
     const from = this.currentModel.floorId;

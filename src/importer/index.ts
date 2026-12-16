@@ -76,6 +76,6 @@ export {
 export { renderDiagnostics } from "./diagnostics";
 export { ImportSession, type AnalysisSummary, type AssembledFloor } from "./session";
 export type { ImporterRequest, ImporterResponse } from "./protocol";
-// Raster helpers the editor reuses for room merging (D-058).
+// Raster helpers the editor reuses for room merging (D-060).
 export { createMask, fillPolygon } from "./lib/mask";
 export { traceOuterContour, simplifyRing } from "./lib/contour";

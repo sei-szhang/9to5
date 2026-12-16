@@ -80,13 +80,24 @@ export function SaveStep({
         >
           Export .9to5.json
         </Button>
+        <Button
+          onClick={() => {
+            download(store.sanitizedFile());
+          }}
+        >
+          Export sanitized geometry
+        </Button>
       </div>
     </div>
   );
 }
 
 function exportJson(store: EditorStore): void {
-  const file = store.exportFile();
+  download(store.exportFile());
+}
+
+/** Saves a JSON file through a temporary link. */
+function download(file: { readonly name: string; readonly text: string } | undefined): void {
   if (!file) return;
   const url = URL.createObjectURL(new Blob([file.text], { type: "application/json" }));
   const a = document.createElement("a");

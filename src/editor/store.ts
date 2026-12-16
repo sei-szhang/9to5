@@ -23,6 +23,7 @@ import {
 import { draftToSpec, validateDraft, type DraftIssue } from "./model/draft-to-spec";
 import { labelRoom, type EditResult } from "./model/edits";
 import { repairDoors } from "./model/door-repair";
+import { sanitizedExport } from "./model/sanitize";
 import { alignFloors, prefillStartDesks, readiness, suggestConnectors } from "./model/link";
 import {
   insideBuilding,
@@ -427,6 +428,13 @@ export class EditorStore {
       name: `${d.name.replace(/[^\w-]+/g, "_")}.9to5.json`,
       text: serializeBuildingExport({ building, profile: this.deps.profile }),
     };
+  }
+
+  /** Geometry-only export for diagnosing extraction, with no names or text (issue #2 feedback). */
+  sanitizedFile(): { name: string; text: string } | undefined {
+    const d = this.draft.value;
+    if (!d) return undefined;
+    return { name: "plan-geometry.sanitized.json", text: sanitizedExport(d, this.deps.appVersion) };
   }
 
   private specOptions(): { now: string; appVersion: string } {

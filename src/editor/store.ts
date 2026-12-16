@@ -22,6 +22,7 @@ import {
 } from "./model/draft";
 import { draftToSpec, validateDraft, type DraftIssue } from "./model/draft-to-spec";
 import { labelRoom, type EditResult } from "./model/edits";
+import { repairDoors } from "./model/door-repair";
 import { alignFloors, prefillStartDesks, readiness, suggestConnectors } from "./model/link";
 import {
   insideBuilding,
@@ -390,15 +391,31 @@ export class EditorStore {
   async save(): Promise<string | undefined> {
     const d = this.draft.value;
     if (!d) return undefined;
-    const errors = validateDraft(d, this.specOptions()).filter((i) => i.severity === "error");
+    this.repairDoorsBeforeSave(d);
+    const fixed = this.draft.value ?? d;
+    const errors = validateDraft(fixed, this.specOptions()).filter((i) => i.severity === "error");
     if (errors.length > 0) {
       this.deps.notify("error", `Fix ${errors.length} problems before saving.`);
       return undefined;
     }
-    await this.deps.storage.saveBuilding(draftToSpec(d, this.specOptions()));
-    this.savedId.value = d.id;
-    this.deps.notify("info", `Saved "${d.name}".`);
-    return d.id;
+    await this.deps.storage.saveBuilding(draftToSpec(fixed, this.specOptions()));
+    this.savedId.value = fixed.id;
+    this.deps.notify("info", `Saved "${fixed.name}".`);
+    return fixed.id;
+  }
+
+  /** Moves doors that are off their walls back onto them (issue #2 feedback 6); undoable. */
+  private repairDoorsBeforeSave(d: BuildingDraft): void {
+    const { floors, moved, removed } = repairDoors(d);
+    if (moved + removed === 0) return;
+    this.run({ type: "floors", floors }, "Fix doors");
+    const parts = [
+      moved > 0 ? `moved ${String(moved)} door${moved === 1 ? "" : "s"} onto the nearest wall` : "",
+      removed > 0
+        ? `removed ${String(removed)} door${removed === 1 ? "" : "s"} with no wall nearby`
+        : "",
+    ].filter(Boolean);
+    this.deps.notify("info", `Before saving, the editor ${parts.join(" and ")}. Undo to revert.`);
   }
 
   /** The draft as a `.9to5.json` export (images not included), with its file name. */

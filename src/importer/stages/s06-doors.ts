@@ -158,6 +158,8 @@ function gapPairs(
 }
 
 const LEAF_MAX_PX = 40;
+/** Wall pieces shorter than this (px) next to a gap are jamb stubs with a skewed direction. */
+const SKEW_STUB_PX = 10;
 
 function dropWall(walls: WallSeg[], leaf: LeafCandidate): void {
   const i = walls.findIndex(
@@ -336,8 +338,11 @@ function facing(e1: FreeEnd, e2: FreeEnd): boolean {
   if (angleDiff(segAngle(e1.wall), segAngle(e2.wall)) > maxAngle) return false;
   // Short pieces next to thick corners are skewed by the skeleton: allow half a wall width more.
   const tol = Math.max(GAP_MAX_OFFSET_PX, Math.max(e1.wall.thickness, e2.wall.thickness) / 2 + 1);
-  if (lineDistance(e2.p, e1.wall) > tol) return false;
-  if (lineDistance(e1.p, e2.wall) > tol) return false;
+  // A stub of a few pixels has an unreliable direction: test offsets against the longer wall only.
+  const stub = shortest < SKEW_STUB_PX;
+  const e1Short = segLength(e1.wall) <= segLength(e2.wall);
+  if (!(stub && e1Short) && lineDistance(e2.p, e1.wall) > tol) return false;
+  if (!(stub && !e1Short) && lineDistance(e1.p, e2.wall) > tol) return false;
   const v = unit(sub(e2.p, e1.p));
   return v[0] * e1.out[0] + v[1] * e1.out[1] > 0.9 && -(v[0] * e2.out[0] + v[1] * e2.out[1]) > 0.9;
 }

@@ -78,7 +78,7 @@ function renderScreen(
         />
       );
     case "editor":
-      return <EditorRoute services={services} />;
+      return <EditorRoute key={param ?? ""} services={services} buildingId={param} />;
     case "settings":
       return <SettingsScreen services={services} />;
     case "about":

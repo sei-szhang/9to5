@@ -76,7 +76,7 @@ function FloorResult({
 }): JSX.Element {
   if (!floor.extracted) {
     return (
-      <Section title={floor.name}>
+      <Section title={floorTitle(floor)}>
         <p class="muted">Not extracted yet.</p>
       </Section>
     );
@@ -84,7 +84,7 @@ function FloorResult({
   const est = floor.scaleEstimate;
   const low = est.method === "door-leaf" && est.confidence < LOW_SCALE_CONFIDENCE;
   return (
-    <Section title={floor.name}>
+    <Section title={floorTitle(floor)}>
       <p>
         {floor.walls.length} walls · {floor.doors.length} doors · {floor.rooms.length} rooms ·{" "}
         {floor.pois.length} badges · {floor.connectorCandidates.length} stairs or elevators
@@ -169,4 +169,10 @@ function OverlayCanvas({ raster }: { readonly raster: RasterRGBA }): JSX.Element
     );
   }, [raster]);
   return <canvas ref={ref} class="editor-overlay" aria-label="Extraction overlay" />;
+}
+
+/** "Floor 1 · level-1.png": the floor name with its blueprint file name (issue #2 feedback 9). */
+function floorTitle(floor: EditorFloor): string {
+  const file = floor.source.fileName;
+  return file ? `${floor.name} · ${file}` : floor.name;
 }

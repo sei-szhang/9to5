@@ -12,8 +12,17 @@ import type { AppServices } from "../composition-root";
 import { PRESETS, loadPreset } from "../play/building-catalog";
 import { hrefFor } from "../router";
 
-/** Mounts the Building Editor (FR-APP-03: created only when opened). */
-export function EditorRoute({ services }: { readonly services: AppServices }): JSX.Element {
+/**
+ * Mounts the Building Editor (FR-APP-03: created only when opened). With `buildingId`
+ * (`#/editor/<id>`, the Play lobby's Edit button) it opens that saved building.
+ */
+export function EditorRoute({
+  services,
+  buildingId,
+}: {
+  readonly services: AppServices;
+  readonly buildingId?: string | undefined;
+}): JSX.Element {
   const { store, importer } = useMemo(() => {
     const importer = new ImportService(createImporterWorker, async () => {
       const ocr = services.ocr();
@@ -37,6 +46,17 @@ export function EditorRoute({ services }: { readonly services: AppServices }): J
     },
     [importer],
   );
+  useEffect(() => {
+    if (buildingId === undefined) return;
+    services.storage.loadBuilding(buildingId).then(
+      (spec) => {
+        store.open(spec);
+      },
+      () => {
+        services.status.notify("error", "That building could not be opened.");
+      },
+    );
+  }, [buildingId, services, store]);
   const sources = useMemo<EditorSources>(
     () => ({
       presets: PRESETS,

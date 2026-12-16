@@ -68,6 +68,15 @@ function BuildingList(props: {
               </span>
             </div>
             {props.onDelete ? (
+              <a
+                class="play-lobby__edit"
+                href={hrefFor("editor", b.id)}
+                aria-label={`Edit ${b.name}`}
+              >
+                Edit
+              </a>
+            ) : null}
+            {props.onDelete ? (
               <button
                 type="button"
                 class="play-lobby__delete"

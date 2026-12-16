@@ -85,7 +85,7 @@ export interface RenderHandle {
 }
 
 /** Box kinds that belong to a door: a click on them selects that door (issue #20). */
-const DOOR_PARTS = new Set(["lintel", "door-leaf", "door-closed"]);
+const DOOR_PARTS = new Set(["lintel", "door-leaf", "door-closed", "restricted-frame"]);
 /** How far a door part reaches from its door's center (a leaf of a 2 m double door). */
 const DOOR_PART_REACH_M = 2;
 
@@ -114,6 +114,8 @@ class ThreeRenderer implements RenderHandle {
   private distance: number = CAMERA_CONFIG.distance;
   private targetDistance: number = CAMERA_CONFIG.distance;
   private follow = { x: 0, z: 0, vx: 0, vz: 0, ready: false };
+  /** Smoothed look-ahead offset, so starting, stopping and turning never jump the target (#37). */
+  private ahead = { x: 0, z: 0 };
   private size = { width: 1, height: 1, ratio: 1 };
   private frameMs = 0;
   private readonly defaultYaw = (CAMERA_CONFIG.yawDeg * Math.PI) / 180;
@@ -184,6 +186,7 @@ class ThreeRenderer implements RenderHandle {
       lintel: PALETTE.wall,
       "door-leaf": PALETTE.door,
       "door-closed": PALETTE.doorClosed,
+      "restricted-frame": PALETTE.restrictedFrame,
       column: PALETTE.column,
       shaft: PALETTE.shaft,
       stair: PALETTE.stair,
@@ -339,8 +342,11 @@ class ThreeRenderer implements RenderHandle {
 
   private updateCamera(x: number, z: number, facing: number, moving: boolean, dt: number): void {
     const ahead = moving ? CAMERA_CONFIG.lookAhead : 0;
-    const tx = x + Math.cos(facing) * ahead;
-    const tz = z + Math.sin(facing) * ahead;
+    const ka = dt > 0 ? 1 - Math.exp(-dt / CAMERA_CONFIG.lookAheadTimeConstant) : 1;
+    this.ahead.x += (Math.cos(facing) * ahead - this.ahead.x) * ka;
+    this.ahead.z += (Math.sin(facing) * ahead - this.ahead.z) * ka;
+    const tx = x + this.ahead.x;
+    const tz = z + this.ahead.z;
     if (!this.follow.ready || dt <= 0) {
       this.follow = { x: tx, z: tz, vx: 0, vz: 0, ready: true };
     } else {
@@ -374,8 +380,12 @@ class ThreeRenderer implements RenderHandle {
       -8 * Math.cos(turn) + 4 * Math.sin(turn),
       8 * Math.sin(turn) + 4 * Math.cos(turn),
     ];
-    this.sun.position.set(this.follow.x + sx, this.elevation + 18, this.follow.z + sz);
-    this.sun.target.position.set(this.follow.x, this.elevation, this.follow.z);
+    // Move the shadow frustum in whole shadow-map texels, or shadows crawl as the camera follows.
+    const texel = 28 / this.sun.shadow.mapSize.x;
+    const fx = Math.round(this.follow.x / texel) * texel;
+    const fz = Math.round(this.follow.z / texel) * texel;
+    this.sun.position.set(fx + sx, this.elevation + 18, fz + sz);
+    this.sun.target.position.set(fx, this.elevation, fz);
     const cam = this.sun.shadow.camera;
     cam.left = -14;
     cam.right = 14;

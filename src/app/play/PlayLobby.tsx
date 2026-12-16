@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
-import { hrefFor } from "../router";
+import { hrefFor, playHref } from "../router";
 import { listPlayable, PRESETS, type PlayableBuilding } from "./building-catalog";
 
 /** Play lobby: bundled presets first, then saved buildings (FR-APP-02, SCR-014). */
@@ -23,8 +23,8 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
   return (
     <div class="screen screen--narrow play-lobby">
       <p class="screen__lead">
-        Pick a building to walk. The presets are made from the sample floor plans and are always
-        available.
+        Pick a building to walk. Timed runs the 9-to-5 clock and starts a new day at 5 PM; Free Play
+        has no clock. The presets are made from the sample floor plans.
       </p>
       <BuildingList title="Preset offices" items={presets} />
       <h2 class="play-lobby__heading">Your buildings</h2>
@@ -52,13 +52,21 @@ function BuildingList(props: {
       <ul class="play-lobby__list">
         {props.items.map((b) => (
           <li key={b.id}>
-            <a class="play-lobby__card" href={hrefFor("play", b.id)}>
+            <div class="play-lobby__card">
               <span class="play-lobby__name">{b.name}</span>
               <span class="play-lobby__floors">
                 {b.floors} {b.floors === 1 ? "floor" : "floors"}
               </span>
               <span class="play-lobby__desc">{b.description}</span>
-            </a>
+              <span class="play-lobby__modes">
+                <a class="ui-button ui-button--primary" href={playHref(b.id, "timed")}>
+                  Timed (9to5)
+                </a>
+                <a class="ui-button" href={playHref(b.id, "free")}>
+                  Free Play
+                </a>
+              </span>
+            </div>
             {props.onDelete ? (
               <button
                 type="button"

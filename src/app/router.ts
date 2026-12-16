@@ -24,6 +24,20 @@ export function parseLocation(hash: string): RouteState {
   return { route: name as Route, param };
 }
 
+/** Play mode in a play hash (issue #39): `?mode=free` is Free Play, anything else Timed (9to5). */
+export type PlayMode = "timed" | "free";
+
+/** Reads the play mode from a location hash such as `#/play/preset-floor-1?mode=free`. */
+export function playModeOf(hash: string): PlayMode {
+  const query = hash.split("?")[1] ?? "";
+  return new URLSearchParams(query).get("mode") === "free" ? "free" : "timed";
+}
+
+/** The hash that plays a building in a mode (issue #39). */
+export function playHref(buildingId: string, mode: PlayMode): string {
+  return `${hrefFor("play", buildingId)}?mode=${mode}`;
+}
+
 /** Builds the hash for a route. Hash routing works from `file://`. */
 export function hrefFor(route: Route, param?: string): string {
   if (route === "menu") return "#/";

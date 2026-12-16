@@ -1,0 +1,632 @@
+{
+  "title": "Room sizes at fixed door width",
+  "width": 1303,
+  "height": 470,
+  "rooms": {
+    "U01": [
+      57,
+      301
+    ],
+    "U02": [
+      98,
+      289
+    ],
+    "U03": [
+      154,
+      283
+    ],
+    "U04": [
+      227,
+      274
+    ],
+    "U05": [
+      330,
+      265
+    ],
+    "U06": [
+      480,
+      244
+    ],
+    "U07": [
+      700,
+      220
+    ],
+    "Forum H": [
+      1048,
+      181
+    ]
+  },
+  "open_areas": {
+    "Gallery": [
+      56,
+      396
+    ]
+  },
+  "spaces": {
+    "U01": {
+      "type": "room",
+      "seed": [
+        57,
+        301
+      ],
+      "polygon": [
+        [
+          40,
+          281
+        ],
+        [
+          74,
+          281
+        ],
+        [
+          74,
+          322
+        ],
+        [
+          40,
+          322
+        ]
+      ]
+    },
+    "U02": {
+      "type": "room",
+      "seed": [
+        98,
+        289
+      ],
+      "polygon": [
+        [
+          74,
+          257
+        ],
+        [
+          122,
+          257
+        ],
+        [
+          122,
+          322
+        ],
+        [
+          74,
+          322
+        ]
+      ]
+    },
+    "U03": {
+      "type": "room",
+      "seed": [
+        154,
+        283
+      ],
+      "polygon": [
+        [
+          122,
+          244
+        ],
+        [
+          187,
+          244
+        ],
+        [
+          187,
+          322
+        ],
+        [
+          122,
+          322
+        ]
+      ]
+    },
+    "U04": {
+      "type": "room",
+      "seed": [
+        227,
+        274
+      ],
+      "polygon": [
+        [
+          187,
+          226
+        ],
+        [
+          267,
+          226
+        ],
+        [
+          267,
+          322
+        ],
+        [
+          187,
+          322
+        ]
+      ]
+    },
+    "U05": {
+      "type": "room",
+      "seed": [
+        330,
+        265
+      ],
+      "polygon": [
+        [
+          267,
+          209
+        ],
+        [
+          393,
+          209
+        ],
+        [
+          393,
+          322
+        ],
+        [
+          267,
+          322
+        ]
+      ]
+    },
+    "U06": {
+      "type": "room",
+      "seed": [
+        480,
+        244
+      ],
+      "polygon": [
+        [
+          393,
+          166
+        ],
+        [
+          568,
+          166
+        ],
+        [
+          568,
+          322
+        ],
+        [
+          393,
+          322
+        ]
+      ]
+    },
+    "U07": {
+      "type": "room",
+      "seed": [
+        700,
+        220
+      ],
+      "polygon": [
+        [
+          568,
+          119
+        ],
+        [
+          833,
+          119
+        ],
+        [
+          833,
+          322
+        ],
+        [
+          568,
+          322
+        ]
+      ]
+    },
+    "Forum H": {
+      "type": "conference",
+      "seed": [
+        1048,
+        181
+      ],
+      "polygon": [
+        [
+          833,
+          40
+        ],
+        [
+          1263,
+          40
+        ],
+        [
+          1263,
+          322
+        ],
+        [
+          833,
+          322
+        ]
+      ]
+    }
+  },
+  "doors": [
+    {
+      "connects": [
+        "U01",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          49.0,
+          322
+        ],
+        [
+          65.0,
+          322
+        ]
+      ],
+      "center": [
+        57,
+        322
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "U02",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          90.0,
+          322
+        ],
+        [
+          106.0,
+          322
+        ]
+      ],
+      "center": [
+        98,
+        322
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "U03",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          146.0,
+          322
+        ],
+        [
+          162.0,
+          322
+        ]
+      ],
+      "center": [
+        154,
+        322
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "U04",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          219.0,
+          322
+        ],
+        [
+          235.0,
+          322
+        ]
+      ],
+      "center": [
+        227,
+        322
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "U05",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          322.0,
+          322
+        ],
+        [
+          338.0,
+          322
+        ]
+      ],
+      "center": [
+        330,
+        322
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "U06",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          472.0,
+          322
+        ],
+        [
+          488.0,
+          322
+        ]
+      ],
+      "center": [
+        480,
+        322
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "U07",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          692.0,
+          322
+        ],
+        [
+          708.0,
+          322
+        ]
+      ],
+      "center": [
+        700,
+        322
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "Forum H",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          1040.0,
+          322
+        ],
+        [
+          1056.0,
+          322
+        ]
+      ],
+      "center": [
+        1048,
+        322
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    }
+  ],
+  "passages": [],
+  "open_bays": [],
+  "badges": [],
+  "structures": [],
+  "stairs": [],
+  "shafts": [],
+  "voids": [],
+  "same_space_probes": [],
+  "no_door_spans": [],
+  "label_owners": [
+    {
+      "text": "U01",
+      "center": [
+        57.0,
+        301
+      ],
+      "owner": "U01"
+    },
+    {
+      "text": "U02",
+      "center": [
+        98.0,
+        289
+      ],
+      "owner": "U02"
+    },
+    {
+      "text": "U03",
+      "center": [
+        154.5,
+        283
+      ],
+      "owner": "U03"
+    },
+    {
+      "text": "U04",
+      "center": [
+        227.0,
+        274
+      ],
+      "owner": "U04"
+    },
+    {
+      "text": "U05",
+      "center": [
+        330.0,
+        265
+      ],
+      "owner": "U05"
+    },
+    {
+      "text": "U06",
+      "center": [
+        480.5,
+        244
+      ],
+      "owner": "U06"
+    },
+    {
+      "text": "U07",
+      "center": [
+        700.5,
+        220
+      ],
+      "owner": "U07"
+    },
+    {
+      "text": "Forum H",
+      "center": [
+        1048.0,
+        181
+      ],
+      "owner": "Forum H"
+    }
+  ],
+  "checks": [
+    "All eight rooms, including the 34 \u00d7 41 px room, have a 16 px single-leaf door."
+  ],
+  "expected_counts": {
+    "rooms": 8,
+    "doors": 8,
+    "passages": 0,
+    "open_bays": 0,
+    "badges": 0
+  },
+  "traversal_checks": [
+    {
+      "start": [
+        62.1,
+        317
+      ],
+      "end": [
+        62.1,
+        327
+      ],
+      "from_space": "U01",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        103.1,
+        317
+      ],
+      "end": [
+        103.1,
+        327
+      ],
+      "from_space": "U02",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        159.1,
+        317
+      ],
+      "end": [
+        159.1,
+        327
+      ],
+      "from_space": "U03",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        232.1,
+        317
+      ],
+      "end": [
+        232.1,
+        327
+      ],
+      "from_space": "U04",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        335.1,
+        317
+      ],
+      "end": [
+        335.1,
+        327
+      ],
+      "from_space": "U05",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        485.1,
+        317
+      ],
+      "end": [
+        485.1,
+        327
+      ],
+      "from_space": "U06",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        705.1,
+        317
+      ],
+      "end": [
+        705.1,
+        327
+      ],
+      "from_space": "U07",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        1053.1,
+        317
+      ],
+      "end": [
+        1053.1,
+        327
+      ],
+      "from_space": "Forum H",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    }
+  ]
+}

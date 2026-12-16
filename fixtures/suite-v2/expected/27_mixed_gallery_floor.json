@@ -1,0 +1,1599 @@
+{
+  "title": "Full floor with stairs, open concourse and compact rooms",
+  "width": 1512,
+  "height": 972,
+  "rooms": {
+    "K01": [
+      118,
+      149
+    ],
+    "K02": [
+      173,
+      149
+    ],
+    "K03": [
+      228,
+      149
+    ],
+    "K04": [
+      283,
+      149
+    ],
+    "K05": [
+      338,
+      149
+    ],
+    "K06": [
+      393,
+      149
+    ],
+    "K07": [
+      448,
+      149
+    ],
+    "K08": [
+      503,
+      149
+    ],
+    "K09": [
+      558,
+      149
+    ],
+    "K10": [
+      613,
+      149
+    ],
+    "K11": [
+      668,
+      149
+    ],
+    "K12": [
+      723,
+      149
+    ],
+    "K13": [
+      778,
+      149
+    ],
+    "K14": [
+      833,
+      149
+    ],
+    "K15": [
+      888,
+      149
+    ],
+    "K16": [
+      118,
+      316
+    ],
+    "K17": [
+      173,
+      316
+    ],
+    "K18": [
+      228,
+      316
+    ],
+    "K19": [
+      283,
+      316
+    ],
+    "K20": [
+      338,
+      316
+    ],
+    "K21": [
+      393,
+      316
+    ],
+    "K22": [
+      448,
+      316
+    ],
+    "K23": [
+      503,
+      316
+    ],
+    "K24": [
+      558,
+      316
+    ],
+    "K25": [
+      613,
+      316
+    ],
+    "K26": [
+      668,
+      316
+    ],
+    "K27": [
+      723,
+      316
+    ],
+    "K28": [
+      778,
+      316
+    ],
+    "K29": [
+      833,
+      316
+    ],
+    "K30": [
+      888,
+      316
+    ],
+    "Forum": [
+      566,
+      732
+    ],
+    "Bath": [
+      801,
+      700
+    ]
+  },
+  "open_areas": {
+    "Hall": [
+      842,
+      554
+    ]
+  },
+  "spaces": {
+    "Hall": {
+      "type": "circulation",
+      "seed": [
+        842,
+        554
+      ]
+    },
+    "K01": {
+      "type": "room",
+      "seed": [
+        118,
+        149
+      ],
+      "bbox": [
+        91,
+        110,
+        146,
+        188
+      ]
+    },
+    "K02": {
+      "type": "room",
+      "seed": [
+        173,
+        149
+      ],
+      "bbox": [
+        146,
+        110,
+        201,
+        188
+      ]
+    },
+    "K03": {
+      "type": "room",
+      "seed": [
+        228,
+        149
+      ],
+      "bbox": [
+        201,
+        110,
+        256,
+        188
+      ]
+    },
+    "K04": {
+      "type": "room",
+      "seed": [
+        283,
+        149
+      ],
+      "bbox": [
+        256,
+        110,
+        311,
+        188
+      ]
+    },
+    "K05": {
+      "type": "room",
+      "seed": [
+        338,
+        149
+      ],
+      "bbox": [
+        311,
+        110,
+        366,
+        188
+      ]
+    },
+    "K06": {
+      "type": "room",
+      "seed": [
+        393,
+        149
+      ],
+      "bbox": [
+        366,
+        110,
+        421,
+        188
+      ]
+    },
+    "K07": {
+      "type": "room",
+      "seed": [
+        448,
+        149
+      ],
+      "bbox": [
+        421,
+        110,
+        476,
+        188
+      ]
+    },
+    "K08": {
+      "type": "room",
+      "seed": [
+        503,
+        149
+      ],
+      "bbox": [
+        476,
+        110,
+        531,
+        188
+      ]
+    },
+    "K09": {
+      "type": "room",
+      "seed": [
+        558,
+        149
+      ],
+      "bbox": [
+        531,
+        110,
+        586,
+        188
+      ]
+    },
+    "K10": {
+      "type": "room",
+      "seed": [
+        613,
+        149
+      ],
+      "bbox": [
+        586,
+        110,
+        641,
+        188
+      ]
+    },
+    "K11": {
+      "type": "room",
+      "seed": [
+        668,
+        149
+      ],
+      "bbox": [
+        641,
+        110,
+        696,
+        188
+      ]
+    },
+    "K12": {
+      "type": "room",
+      "seed": [
+        723,
+        149
+      ],
+      "bbox": [
+        696,
+        110,
+        751,
+        188
+      ]
+    },
+    "K13": {
+      "type": "room",
+      "seed": [
+        778,
+        149
+      ],
+      "bbox": [
+        751,
+        110,
+        806,
+        188
+      ]
+    },
+    "K14": {
+      "type": "room",
+      "seed": [
+        833,
+        149
+      ],
+      "bbox": [
+        806,
+        110,
+        861,
+        188
+      ]
+    },
+    "K15": {
+      "type": "room",
+      "seed": [
+        888,
+        149
+      ],
+      "bbox": [
+        861,
+        110,
+        916,
+        188
+      ]
+    },
+    "K16": {
+      "type": "room",
+      "seed": [
+        118,
+        316
+      ],
+      "bbox": [
+        91,
+        277,
+        146,
+        355
+      ]
+    },
+    "K17": {
+      "type": "room",
+      "seed": [
+        173,
+        316
+      ],
+      "bbox": [
+        146,
+        277,
+        201,
+        355
+      ]
+    },
+    "K18": {
+      "type": "room",
+      "seed": [
+        228,
+        316
+      ],
+      "bbox": [
+        201,
+        277,
+        256,
+        355
+      ]
+    },
+    "K19": {
+      "type": "room",
+      "seed": [
+        283,
+        316
+      ],
+      "bbox": [
+        256,
+        277,
+        311,
+        355
+      ]
+    },
+    "K20": {
+      "type": "room",
+      "seed": [
+        338,
+        316
+      ],
+      "bbox": [
+        311,
+        277,
+        366,
+        355
+      ]
+    },
+    "K21": {
+      "type": "room",
+      "seed": [
+        393,
+        316
+      ],
+      "bbox": [
+        366,
+        277,
+        421,
+        355
+      ]
+    },
+    "K22": {
+      "type": "room",
+      "seed": [
+        448,
+        316
+      ],
+      "bbox": [
+        421,
+        277,
+        476,
+        355
+      ]
+    },
+    "K23": {
+      "type": "room",
+      "seed": [
+        503,
+        316
+      ],
+      "bbox": [
+        476,
+        277,
+        531,
+        355
+      ]
+    },
+    "K24": {
+      "type": "room",
+      "seed": [
+        558,
+        316
+      ],
+      "bbox": [
+        531,
+        277,
+        586,
+        355
+      ]
+    },
+    "K25": {
+      "type": "room",
+      "seed": [
+        613,
+        316
+      ],
+      "bbox": [
+        586,
+        277,
+        641,
+        355
+      ]
+    },
+    "K26": {
+      "type": "room",
+      "seed": [
+        668,
+        316
+      ],
+      "bbox": [
+        641,
+        277,
+        696,
+        355
+      ]
+    },
+    "K27": {
+      "type": "room",
+      "seed": [
+        723,
+        316
+      ],
+      "bbox": [
+        696,
+        277,
+        751,
+        355
+      ]
+    },
+    "K28": {
+      "type": "room",
+      "seed": [
+        778,
+        316
+      ],
+      "bbox": [
+        751,
+        277,
+        806,
+        355
+      ]
+    },
+    "K29": {
+      "type": "room",
+      "seed": [
+        833,
+        316
+      ],
+      "bbox": [
+        806,
+        277,
+        861,
+        355
+      ]
+    },
+    "K30": {
+      "type": "room",
+      "seed": [
+        888,
+        316
+      ],
+      "bbox": [
+        861,
+        277,
+        916,
+        355
+      ]
+    },
+    "Stair C": {
+      "type": "stair_enclosure",
+      "seed": [
+        151,
+        606
+      ],
+      "bbox": [
+        133,
+        586,
+        303,
+        837
+      ]
+    },
+    "Stair D": {
+      "type": "stair_enclosure",
+      "seed": [
+        1149,
+        683
+      ],
+      "bbox": [
+        1131,
+        663,
+        1399,
+        858
+      ]
+    },
+    "Forum": {
+      "type": "room",
+      "seed": [
+        566,
+        732
+      ],
+      "bbox": [
+        416,
+        644,
+        717,
+        820
+      ]
+    },
+    "Bath": {
+      "type": "bathroom",
+      "seed": [
+        801,
+        700
+      ],
+      "bbox": [
+        751,
+        640,
+        852,
+        761
+      ]
+    }
+  },
+  "doors": [
+    {
+      "jambs": [
+        [
+          100.0,
+          188.0
+        ],
+        [
+          116.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K01",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          177.0,
+          188.0
+        ],
+        [
+          193.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K02",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          210.0,
+          188.0
+        ],
+        [
+          226.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K03",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          287.0,
+          188.0
+        ],
+        [
+          303.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K04",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          320.0,
+          188.0
+        ],
+        [
+          336.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K05",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          397.0,
+          188.0
+        ],
+        [
+          413.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K06",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          430.0,
+          188.0
+        ],
+        [
+          446.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K07",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          507.0,
+          188.0
+        ],
+        [
+          523.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K08",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          540.0,
+          188.0
+        ],
+        [
+          556.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K09",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          617.0,
+          188.0
+        ],
+        [
+          633.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K10",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          650.0,
+          188.0
+        ],
+        [
+          666.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K11",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          727.0,
+          188.0
+        ],
+        [
+          743.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K12",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          760.0,
+          188.0
+        ],
+        [
+          776.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K13",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          837.0,
+          188.0
+        ],
+        [
+          853.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K14",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          870.0,
+          188.0
+        ],
+        [
+          886.0,
+          188.0
+        ]
+      ],
+      "connects": [
+        "K15",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          100.0,
+          277.0
+        ],
+        [
+          116.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K16",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          177.0,
+          277.0
+        ],
+        [
+          193.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K17",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          210.0,
+          277.0
+        ],
+        [
+          226.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K18",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          287.0,
+          277.0
+        ],
+        [
+          303.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K19",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          320.0,
+          277.0
+        ],
+        [
+          336.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K20",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          397.0,
+          277.0
+        ],
+        [
+          413.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K21",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          430.0,
+          277.0
+        ],
+        [
+          446.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K22",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          507.0,
+          277.0
+        ],
+        [
+          523.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K23",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          540.0,
+          277.0
+        ],
+        [
+          556.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K24",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          617.0,
+          277.0
+        ],
+        [
+          633.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K25",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          650.0,
+          277.0
+        ],
+        [
+          666.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K26",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          727.0,
+          277.0
+        ],
+        [
+          743.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K27",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          760.0,
+          277.0
+        ],
+        [
+          776.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K28",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          837.0,
+          277.0
+        ],
+        [
+          853.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K29",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          870.0,
+          277.0
+        ],
+        [
+          886.0,
+          277.0
+        ]
+      ],
+      "connects": [
+        "K30",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          178.0,
+          586.0
+        ],
+        [
+          198.0,
+          586.0
+        ]
+      ],
+      "connects": [
+        "Stair C",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "stair_access"
+    },
+    {
+      "jambs": [
+        [
+          303.0,
+          774.0
+        ],
+        [
+          303.0,
+          794.0
+        ]
+      ],
+      "connects": [
+        "Stair C",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "stair_access"
+    },
+    {
+      "jambs": [
+        [
+          1131.0,
+          777.5
+        ],
+        [
+          1131.0,
+          798.5
+        ]
+      ],
+      "connects": [
+        "Stair D",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "stair_access"
+    },
+    {
+      "jambs": [
+        [
+          459.0,
+          644.0
+        ],
+        [
+          493.0,
+          644.0
+        ]
+      ],
+      "connects": [
+        "Forum",
+        "Hall"
+      ],
+      "leaf_count": 2,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          717.0,
+          718.0
+        ],
+        [
+          717.0,
+          740.0
+        ]
+      ],
+      "connects": [
+        "Forum",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    },
+    {
+      "jambs": [
+        [
+          774.5,
+          640.0
+        ],
+        [
+          791.5,
+          640.0
+        ]
+      ],
+      "connects": [
+        "Bath",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "Stair C-flight",
+      "owner": "Stair C",
+      "kind": "single",
+      "visible_runs": 1,
+      "run_bboxes": [
+        [
+          184,
+          653,
+          262,
+          755
+        ]
+      ],
+      "landing_probe": [
+        223,
+        773
+      ],
+      "bbox": [
+        133,
+        586,
+        303,
+        837
+      ]
+    },
+    {
+      "id": "Stair D-flight",
+      "owner": "Stair D",
+      "kind": "offset",
+      "visible_runs": 2,
+      "run_bboxes": [
+        [
+          1146,
+          744,
+          1239,
+          796
+        ],
+        [
+          1289,
+          715,
+          1372,
+          783
+        ]
+      ],
+      "landing_probe": [
+        1262,
+        809
+      ],
+      "bbox": [
+        1131,
+        663,
+        1399,
+        858
+      ]
+    }
+  ],
+  "stair_enclosures": {
+    "Stair C": {
+      "seed": [
+        151,
+        606
+      ],
+      "bbox": [
+        133,
+        586,
+        303,
+        837
+      ]
+    },
+    "Stair D": {
+      "seed": [
+        1149,
+        683
+      ],
+      "bbox": [
+        1131,
+        663,
+        1399,
+        858
+      ]
+    }
+  },
+  "structures": [
+    {
+      "kind": "column",
+      "bbox": [
+        145,
+        212,
+        159,
+        228
+      ],
+      "seed": [
+        152.0,
+        220.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        211,
+        212,
+        225,
+        228
+      ],
+      "seed": [
+        218.0,
+        220.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        277,
+        212,
+        291,
+        228
+      ],
+      "seed": [
+        284.0,
+        220.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "rectangular pier",
+      "bbox": [
+        343,
+        212,
+        372,
+        228
+      ],
+      "seed": [
+        357.5,
+        220.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        463,
+        511,
+        481,
+        529
+      ],
+      "seed": [
+        472.0,
+        520.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        655,
+        511,
+        673,
+        529
+      ],
+      "seed": [
+        664.0,
+        520.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        847,
+        511,
+        865,
+        529
+      ],
+      "seed": [
+        856.0,
+        520.0
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "column",
+      "bbox": [
+        1039,
+        511,
+        1057,
+        529
+      ],
+      "seed": [
+        1048.0,
+        520.0
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "shafts": [
+    {
+      "kind": "shaft",
+      "bbox": [
+        757,
+        232,
+        791,
+        258
+      ],
+      "seed": [
+        774.0,
+        245.0
+      ],
+      "role": "lift shaft"
+    },
+    {
+      "kind": "shaft",
+      "bbox": [
+        799,
+        232,
+        833,
+        258
+      ],
+      "seed": [
+        816.0,
+        245.0
+      ],
+      "role": "lift shaft"
+    },
+    {
+      "kind": "shaft",
+      "bbox": [
+        841,
+        232,
+        875,
+        258
+      ],
+      "seed": [
+        858.0,
+        245.0
+      ],
+      "role": "lift shaft"
+    }
+  ],
+  "voids": [],
+  "badges": [
+    {
+      "center": [
+        278,
+        814
+      ],
+      "symbol": "stairs-down",
+      "owner": "Stair C"
+    },
+    {
+      "center": [
+        806,
+        676
+      ],
+      "symbol": "bathroom-skirt",
+      "owner": "Bath"
+    }
+  ],
+  "same_space_probes": [
+    [
+      [
+        940,
+        305
+      ],
+      [
+        1060,
+        360
+      ],
+      [
+        1054,
+        404
+      ],
+      [
+        1189,
+        442
+      ]
+    ],
+    [
+      [
+        93,
+        509
+      ],
+      [
+        790,
+        470
+      ],
+      [
+        1260,
+        574
+      ],
+      [
+        1434,
+        868
+      ]
+    ]
+  ],
+  "checks": [],
+  "wall_crossings": [
+    {
+      "wall": "open-ended curved partition",
+      "segment": [
+        [
+          1060.9157051167965,
+          372.9077077125692
+        ],
+        [
+          1052.0842948832035,
+          388.5922922874308
+        ]
+      ],
+      "traversable": false
+    }
+  ],
+  "open_routes": [
+    {
+      "segment": [
+        [
+          948,
+          287
+        ],
+        [
+          948,
+          307
+        ]
+      ],
+      "space": "Hall",
+      "traversable": true,
+      "kind": "past free wall end"
+    },
+    {
+      "segment": [
+        [
+          1193,
+          408
+        ],
+        [
+          1193,
+          432
+        ]
+      ],
+      "space": "Hall",
+      "traversable": true,
+      "kind": "past free wall end"
+    }
+  ],
+  "label_owners": [],
+  "expected_counts": {
+    "rooms": 32,
+    "open_areas": 1,
+    "stair_enclosures": 2,
+    "stairs": 2,
+    "doors": 36,
+    "structures": 8,
+    "shafts": 3,
+    "stair_access_doors": 3
+  }
+}

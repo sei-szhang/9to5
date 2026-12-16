@@ -1,0 +1,187 @@
+{
+  "title": "Open hall with structural solids",
+  "width": 760,
+  "height": 480,
+  "rooms": {
+    "8401": [
+      119,
+      151
+    ],
+    "8402": [
+      654,
+      147
+    ]
+  },
+  "open_areas": {
+    "hall": [
+      363,
+      284
+    ]
+  },
+  "doors": [
+    {
+      "connects": [
+        "8401",
+        "hall"
+      ],
+      "jambs": [
+        [
+          173.56,
+          195.0
+        ],
+        [
+          153.56,
+          195.0
+        ]
+      ],
+      "hinge": [
+        173.56,
+        195.0
+      ],
+      "leaf_tip": [
+        159.42,
+        180.86
+      ]
+    },
+    {
+      "connects": [
+        "8402",
+        "hall"
+      ],
+      "jambs": [
+        [
+          662.0,
+          163.0
+        ],
+        [
+          646.0,
+          163.0
+        ]
+      ],
+      "hinge": [
+        662.0,
+        163.0
+      ],
+      "leaf_tip": [
+        650.69,
+        151.69
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        127,
+        220,
+        139,
+        232
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        250,
+        220,
+        262,
+        232
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        373,
+        220,
+        385,
+        232
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        496,
+        220,
+        508,
+        232
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        619,
+        220,
+        631,
+        232
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        204,
+        345,
+        244,
+        362
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        416,
+        345,
+        433,
+        374
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "wall-attached pier",
+      "bbox": [
+        45,
+        333,
+        64,
+        352
+      ],
+      "role": "solid wall geometry"
+    },
+    {
+      "kind": "wall-attached pier",
+      "bbox": [
+        694,
+        303,
+        716,
+        328
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "stairs": [],
+  "voids": [],
+  "shafts": [],
+  "badges": [],
+  "same_space_probes": [
+    [
+      [
+        103,
+        306
+      ],
+      [
+        307,
+        252
+      ],
+      [
+        554,
+        349
+      ],
+      [
+        587,
+        184
+      ]
+    ]
+  ]
+}

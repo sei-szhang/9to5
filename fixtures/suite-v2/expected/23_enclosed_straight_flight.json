@@ -1,0 +1,191 @@
+{
+  "title": "Single flight behind doors",
+  "width": 820,
+  "height": 550,
+  "rooms": {
+    "A01": [
+      552,
+      189
+    ]
+  },
+  "open_areas": {
+    "Hall": [
+      417,
+      290
+    ]
+  },
+  "spaces": {
+    "Hall": {
+      "type": "circulation",
+      "seed": [
+        417,
+        290
+      ]
+    },
+    "Stair A": {
+      "type": "stair_enclosure",
+      "seed": [
+        130,
+        155
+      ],
+      "bbox": [
+        112,
+        135,
+        289,
+        391
+      ]
+    },
+    "A01": {
+      "type": "room",
+      "seed": [
+        552,
+        189
+      ],
+      "bbox": [
+        445,
+        120,
+        659,
+        259
+      ]
+    }
+  },
+  "doors": [
+    {
+      "jambs": [
+        [
+          155.0,
+          135.0
+        ],
+        [
+          175.0,
+          135.0
+        ]
+      ],
+      "connects": [
+        "Stair A",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "stair_access"
+    },
+    {
+      "jambs": [
+        [
+          193.0,
+          391.0
+        ],
+        [
+          221.0,
+          391.0
+        ]
+      ],
+      "connects": [
+        "Stair A",
+        "Hall"
+      ],
+      "leaf_count": 2,
+      "kind": "stair_access"
+    },
+    {
+      "jambs": [
+        [
+          445.0,
+          195.5
+        ],
+        [
+          445.0,
+          214.5
+        ]
+      ],
+      "connects": [
+        "A01",
+        "Hall"
+      ],
+      "leaf_count": 1,
+      "kind": "room_access"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "Stair A-flight",
+      "owner": "Stair A",
+      "kind": "single",
+      "visible_runs": 1,
+      "run_bboxes": [
+        [
+          165,
+          204,
+          246,
+          308
+        ]
+      ],
+      "landing_probe": [
+        205,
+        326
+      ],
+      "bbox": [
+        112,
+        135,
+        289,
+        391
+      ]
+    }
+  ],
+  "stair_enclosures": {
+    "Stair A": {
+      "seed": [
+        130,
+        155
+      ],
+      "bbox": [
+        112,
+        135,
+        289,
+        391
+      ]
+    }
+  },
+  "structures": [
+    {
+      "kind": "column",
+      "bbox": [
+        495,
+        354,
+        516,
+        372
+      ],
+      "seed": [
+        505.5,
+        363.0
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "shafts": [],
+  "voids": [],
+  "badges": [
+    {
+      "center": [
+        264,
+        368
+      ],
+      "symbol": "stairs-down",
+      "owner": "Stair A"
+    }
+  ],
+  "same_space_probes": [],
+  "checks": [],
+  "wall_crossings": [],
+  "open_routes": [],
+  "label_owners": [],
+  "expected_counts": {
+    "rooms": 1,
+    "open_areas": 1,
+    "stair_enclosures": 1,
+    "stairs": 1,
+    "doors": 3,
+    "structures": 1,
+    "shafts": 0,
+    "stair_access_doors": 2
+  }
+}

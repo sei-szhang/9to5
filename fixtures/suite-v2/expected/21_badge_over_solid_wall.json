@@ -1,0 +1,394 @@
+{
+  "title": "Badge on uninterrupted wall",
+  "width": 688,
+  "height": 326,
+  "rooms": {
+    "A01": [
+      116,
+      109
+    ],
+    "A02": [
+      268,
+      109
+    ],
+    "A04": [
+      572,
+      109
+    ]
+  },
+  "open_areas": {
+    "Gallery": [
+      56,
+      252
+    ]
+  },
+  "spaces": {
+    "A01": {
+      "type": "room",
+      "seed": [
+        116,
+        109
+      ],
+      "polygon": [
+        [
+          40,
+          40
+        ],
+        [
+          192,
+          40
+        ],
+        [
+          192,
+          178
+        ],
+        [
+          40,
+          178
+        ]
+      ]
+    },
+    "A02": {
+      "type": "room",
+      "seed": [
+        268,
+        109
+      ],
+      "polygon": [
+        [
+          192,
+          40
+        ],
+        [
+          344,
+          40
+        ],
+        [
+          344,
+          178
+        ],
+        [
+          192,
+          178
+        ]
+      ]
+    },
+    "A04": {
+      "type": "room",
+      "seed": [
+        572,
+        109
+      ],
+      "polygon": [
+        [
+          496,
+          40
+        ],
+        [
+          648,
+          40
+        ],
+        [
+          648,
+          178
+        ],
+        [
+          496,
+          178
+        ]
+      ]
+    }
+  },
+  "doors": [
+    {
+      "connects": [
+        "A01",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          99.0,
+          178
+        ],
+        [
+          121.0,
+          178
+        ]
+      ],
+      "center": [
+        110,
+        178
+      ],
+      "width_px": 22,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "A04",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          555.0,
+          178
+        ],
+        [
+          577.0,
+          178
+        ]
+      ],
+      "center": [
+        566,
+        178
+      ],
+      "width_px": 22,
+      "kind": "room_access",
+      "leaf_count": 1
+    }
+  ],
+  "passages": [
+    {
+      "connects": [
+        "A02",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          251.0,
+          178
+        ],
+        [
+          273.0,
+          178
+        ]
+      ],
+      "center": [
+        262,
+        178
+      ],
+      "width_px": 22,
+      "kind": "leafless_passage",
+      "leaf_count": 0
+    }
+  ],
+  "open_bays": [
+    {
+      "labels": [
+        "P1",
+        "P2"
+      ],
+      "mouth": [
+        [
+          344,
+          178
+        ],
+        [
+          496,
+          178
+        ]
+      ],
+      "owner": "Gallery",
+      "probe": [
+        420,
+        109
+      ]
+    }
+  ],
+  "badges": [
+    {
+      "symbol": "water",
+      "center": [
+        626,
+        178
+      ],
+      "owner": null
+    }
+  ],
+  "structures": [],
+  "stairs": [],
+  "shafts": [],
+  "voids": [],
+  "same_space_probes": [
+    [
+      [
+        420,
+        109
+      ],
+      [
+        420,
+        214
+      ]
+    ]
+  ],
+  "no_door_spans": [
+    [
+      [
+        251.0,
+        178
+      ],
+      [
+        273.0,
+        178
+      ]
+    ],
+    [
+      [
+        346,
+        178
+      ],
+      [
+        494,
+        178
+      ]
+    ],
+    [
+      [
+        612,
+        178
+      ],
+      [
+        640,
+        178
+      ]
+    ]
+  ],
+  "label_owners": [
+    {
+      "text": "A01",
+      "center": [
+        116.0,
+        109
+      ],
+      "owner": "A01"
+    },
+    {
+      "text": "A02",
+      "center": [
+        268.0,
+        109
+      ],
+      "owner": "A02"
+    },
+    {
+      "text": "P1",
+      "center": [
+        394.6666666666667,
+        109
+      ],
+      "owner": "Gallery"
+    },
+    {
+      "text": "P2",
+      "center": [
+        445.3333333333333,
+        109
+      ],
+      "owner": "Gallery"
+    },
+    {
+      "text": "A04",
+      "center": [
+        572.0,
+        109
+      ],
+      "owner": "A04"
+    }
+  ],
+  "checks": [
+    "A water badge hides part of the continuous wall to the right of the A04 door. Keep that segment solid in 3D. Only the marked opening is traversable."
+  ],
+  "expected_counts": {
+    "rooms": 3,
+    "doors": 2,
+    "passages": 1,
+    "open_bays": 1,
+    "badges": 1
+  },
+  "traversal_checks": [
+    {
+      "start": [
+        117.0,
+        173
+      ],
+      "end": [
+        117.0,
+        183
+      ],
+      "from_space": "A01",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        573.0,
+        173
+      ],
+      "end": [
+        573.0,
+        183
+      ],
+      "from_space": "A04",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        269.0,
+        173
+      ],
+      "end": [
+        269.0,
+        183
+      ],
+      "from_space": "A02",
+      "to_space": "Gallery",
+      "feature": "leafless_passage",
+      "traversable": true
+    },
+    {
+      "start": [
+        382.0,
+        173
+      ],
+      "end": [
+        382.0,
+        183
+      ],
+      "from_space": "Gallery",
+      "to_space": "Gallery",
+      "feature": "open_bay",
+      "traversable": true
+    },
+    {
+      "start": [
+        458.0,
+        173
+      ],
+      "end": [
+        458.0,
+        183
+      ],
+      "from_space": "Gallery",
+      "to_space": "Gallery",
+      "feature": "open_bay",
+      "traversable": true
+    },
+    {
+      "start": [
+        626.0,
+        173
+      ],
+      "end": [
+        626.0,
+        183
+      ],
+      "from_space": "A04",
+      "to_space": "Gallery",
+      "feature": "solid_wall",
+      "traversable": false
+    }
+  ]
+}

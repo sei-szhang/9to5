@@ -1,0 +1,95 @@
+{
+  "title": "Corner lobby",
+  "width": 760,
+  "height": 480,
+  "rooms": {
+    "7201": [
+      181,
+      87
+    ]
+  },
+  "open_areas": {
+    "lobby": [
+      492,
+      233
+    ]
+  },
+  "doors": [
+    {
+      "connects": [
+        "7201",
+        "lobby"
+      ],
+      "jambs": [
+        [
+          108,
+          134
+        ],
+        [
+          132,
+          134
+        ]
+      ],
+      "hinge": [
+        132,
+        134
+      ],
+      "leaf_tip": [
+        115,
+        117
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "kind": "freestanding column",
+      "bbox": [
+        520,
+        182,
+        532,
+        194
+      ],
+      "role": "solid wall geometry"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "S1",
+      "kind": "curved fan of radial treads",
+      "bbox": [
+        171,
+        142,
+        313,
+        266
+      ],
+      "visible_runs": 1
+    }
+  ],
+  "voids": [],
+  "shafts": [],
+  "badges": [
+    {
+      "symbol": "stairs-down",
+      "center": [
+        156,
+        242
+      ]
+    }
+  ],
+  "same_space_probes": [
+    [
+      [
+        128,
+        272
+      ],
+      [
+        323,
+        203
+      ],
+      [
+        542,
+        241
+      ]
+    ]
+  ]
+}

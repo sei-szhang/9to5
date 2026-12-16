@@ -1,0 +1,1001 @@
+{
+  "title": "Mixed frontage concourse",
+  "width": 1485,
+  "height": 398,
+  "rooms": {
+    "D01": [
+      77,
+      201
+    ],
+    "D02": [
+      158,
+      195
+    ],
+    "D04": [
+      364,
+      204
+    ],
+    "D05": [
+      453,
+      189
+    ],
+    "Forum J": [
+      626,
+      145
+    ],
+    "D07": [
+      795,
+      197
+    ],
+    "D08": [
+      884,
+      194
+    ],
+    "D10": [
+      1145,
+      193
+    ],
+    "D11": [
+      1298,
+      163
+    ],
+    "D13": [
+      1419,
+      219
+    ]
+  },
+  "open_areas": {
+    "Gallery": [
+      56,
+      324
+    ]
+  },
+  "spaces": {
+    "D01": {
+      "type": "room",
+      "seed": [
+        77,
+        201
+      ],
+      "polygon": [
+        [
+          40,
+          153
+        ],
+        [
+          115,
+          153
+        ],
+        [
+          115,
+          250
+        ],
+        [
+          40,
+          250
+        ]
+      ]
+    },
+    "D02": {
+      "type": "room",
+      "seed": [
+        158,
+        195
+      ],
+      "polygon": [
+        [
+          115,
+          140
+        ],
+        [
+          202,
+          140
+        ],
+        [
+          202,
+          250
+        ],
+        [
+          115,
+          250
+        ]
+      ]
+    },
+    "D04": {
+      "type": "room",
+      "seed": [
+        364,
+        204
+      ],
+      "polygon": [
+        [
+          325,
+          159
+        ],
+        [
+          403,
+          159
+        ],
+        [
+          403,
+          250
+        ],
+        [
+          325,
+          250
+        ]
+      ]
+    },
+    "D05": {
+      "type": "room",
+      "seed": [
+        453,
+        189
+      ],
+      "polygon": [
+        [
+          403,
+          128
+        ],
+        [
+          504,
+          128
+        ],
+        [
+          504,
+          250
+        ],
+        [
+          403,
+          250
+        ]
+      ]
+    },
+    "Forum J": {
+      "type": "conference",
+      "seed": [
+        626,
+        145
+      ],
+      "polygon": [
+        [
+          504,
+          40
+        ],
+        [
+          749,
+          40
+        ],
+        [
+          749,
+          250
+        ],
+        [
+          504,
+          250
+        ]
+      ]
+    },
+    "D07": {
+      "type": "room",
+      "seed": [
+        795,
+        197
+      ],
+      "polygon": [
+        [
+          749,
+          144
+        ],
+        [
+          842,
+          144
+        ],
+        [
+          842,
+          250
+        ],
+        [
+          749,
+          250
+        ]
+      ]
+    },
+    "D08": {
+      "type": "room",
+      "seed": [
+        884,
+        194
+      ],
+      "polygon": [
+        [
+          842,
+          139
+        ],
+        [
+          927,
+          139
+        ],
+        [
+          927,
+          250
+        ],
+        [
+          842,
+          250
+        ]
+      ]
+    },
+    "D10": {
+      "type": "room",
+      "seed": [
+        1145,
+        193
+      ],
+      "polygon": [
+        [
+          1087,
+          137
+        ],
+        [
+          1203,
+          137
+        ],
+        [
+          1203,
+          250
+        ],
+        [
+          1087,
+          250
+        ]
+      ]
+    },
+    "D11": {
+      "type": "room",
+      "seed": [
+        1298,
+        163
+      ],
+      "polygon": [
+        [
+          1203,
+          77
+        ],
+        [
+          1393,
+          77
+        ],
+        [
+          1393,
+          250
+        ],
+        [
+          1203,
+          250
+        ]
+      ]
+    },
+    "D13": {
+      "type": "room",
+      "seed": [
+        1419,
+        219
+      ],
+      "polygon": [
+        [
+          1393,
+          189
+        ],
+        [
+          1445,
+          189
+        ],
+        [
+          1445,
+          250
+        ],
+        [
+          1393,
+          250
+        ]
+      ]
+    }
+  },
+  "doors": [
+    {
+      "connects": [
+        "D01",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          85.0,
+          250
+        ],
+        [
+          97.0,
+          250
+        ]
+      ],
+      "center": [
+        91,
+        250
+      ],
+      "width_px": 12,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "D04",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          347.0,
+          250
+        ],
+        [
+          363.0,
+          250
+        ]
+      ],
+      "center": [
+        355,
+        250
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "D05",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          439.0,
+          250
+        ],
+        [
+          469.0,
+          250
+        ]
+      ],
+      "center": [
+        454,
+        250
+      ],
+      "width_px": 30,
+      "kind": "room_access",
+      "leaf_count": 2
+    },
+    {
+      "connects": [
+        "D07",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          813.0,
+          250
+        ],
+        [
+          831.0,
+          250
+        ]
+      ],
+      "center": [
+        822,
+        250
+      ],
+      "width_px": 18,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "D08",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          853.0,
+          250
+        ],
+        [
+          869.0,
+          250
+        ]
+      ],
+      "center": [
+        861,
+        250
+      ],
+      "width_px": 16,
+      "kind": "room_access",
+      "leaf_count": 1
+    },
+    {
+      "connects": [
+        "D11",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          1268.0,
+          250
+        ],
+        [
+          1306.0,
+          250
+        ]
+      ],
+      "center": [
+        1287,
+        250
+      ],
+      "width_px": 38,
+      "kind": "room_access",
+      "leaf_count": 2
+    },
+    {
+      "connects": [
+        "D13",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          1412.0,
+          250
+        ],
+        [
+          1426.0,
+          250
+        ]
+      ],
+      "center": [
+        1419,
+        250
+      ],
+      "width_px": 14,
+      "kind": "room_access",
+      "leaf_count": 1
+    }
+  ],
+  "passages": [
+    {
+      "connects": [
+        "D02",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          148.0,
+          250
+        ],
+        [
+          162.0,
+          250
+        ]
+      ],
+      "center": [
+        155,
+        250
+      ],
+      "width_px": 14,
+      "kind": "leafless_passage",
+      "leaf_count": 0
+    },
+    {
+      "connects": [
+        "Forum J",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          621.0,
+          250
+        ],
+        [
+          681.0,
+          250
+        ]
+      ],
+      "center": [
+        651,
+        250
+      ],
+      "width_px": 60,
+      "kind": "leafless_passage",
+      "leaf_count": 0
+    },
+    {
+      "connects": [
+        "D10",
+        "Gallery"
+      ],
+      "jambs": [
+        [
+          1151.0,
+          250
+        ],
+        [
+          1171.0,
+          250
+        ]
+      ],
+      "center": [
+        1161,
+        250
+      ],
+      "width_px": 20,
+      "kind": "leafless_passage",
+      "leaf_count": 0
+    }
+  ],
+  "open_bays": [
+    {
+      "labels": [
+        "W1",
+        "W2"
+      ],
+      "mouth": [
+        [
+          202,
+          250
+        ],
+        [
+          325,
+          250
+        ]
+      ],
+      "owner": "Gallery",
+      "probe": [
+        263,
+        197
+      ]
+    },
+    {
+      "labels": [
+        "W3",
+        "W4"
+      ],
+      "mouth": [
+        [
+          927,
+          250
+        ],
+        [
+          1087,
+          250
+        ]
+      ],
+      "owner": "Gallery",
+      "probe": [
+        1007,
+        186
+      ]
+    }
+  ],
+  "badges": [
+    {
+      "symbol": "water",
+      "center": [
+        364,
+        231
+      ],
+      "owner": "D04"
+    }
+  ],
+  "structures": [],
+  "stairs": [],
+  "shafts": [],
+  "voids": [],
+  "same_space_probes": [
+    [
+      [
+        263,
+        197
+      ],
+      [
+        263,
+        286
+      ]
+    ],
+    [
+      [
+        1007,
+        186
+      ],
+      [
+        1007,
+        286
+      ]
+    ]
+  ],
+  "no_door_spans": [
+    [
+      [
+        148.0,
+        250
+      ],
+      [
+        162.0,
+        250
+      ]
+    ],
+    [
+      [
+        204,
+        250
+      ],
+      [
+        323,
+        250
+      ]
+    ],
+    [
+      [
+        621.0,
+        250
+      ],
+      [
+        681.0,
+        250
+      ]
+    ],
+    [
+      [
+        929,
+        250
+      ],
+      [
+        1085,
+        250
+      ]
+    ],
+    [
+      [
+        1151.0,
+        250
+      ],
+      [
+        1171.0,
+        250
+      ]
+    ]
+  ],
+  "label_owners": [
+    {
+      "text": "D01",
+      "center": [
+        77.5,
+        201
+      ],
+      "owner": "D01"
+    },
+    {
+      "text": "D02",
+      "center": [
+        158.5,
+        195
+      ],
+      "owner": "D02"
+    },
+    {
+      "text": "W1",
+      "center": [
+        243.0,
+        197
+      ],
+      "owner": "Gallery"
+    },
+    {
+      "text": "W2",
+      "center": [
+        284.0,
+        197
+      ],
+      "owner": "Gallery"
+    },
+    {
+      "text": "D04",
+      "center": [
+        364.0,
+        204
+      ],
+      "owner": "D04"
+    },
+    {
+      "text": "D05",
+      "center": [
+        453.5,
+        189
+      ],
+      "owner": "D05"
+    },
+    {
+      "text": "Forum J",
+      "center": [
+        626.5,
+        145
+      ],
+      "owner": "Forum J"
+    },
+    {
+      "text": "D07",
+      "center": [
+        795.5,
+        197
+      ],
+      "owner": "D07"
+    },
+    {
+      "text": "D08",
+      "center": [
+        884.5,
+        194
+      ],
+      "owner": "D08"
+    },
+    {
+      "text": "W3",
+      "center": [
+        980.3333333333334,
+        186
+      ],
+      "owner": "Gallery"
+    },
+    {
+      "text": "W4",
+      "center": [
+        1033.6666666666667,
+        186
+      ],
+      "owner": "Gallery"
+    },
+    {
+      "text": "D10",
+      "center": [
+        1145.0,
+        193
+      ],
+      "owner": "D10"
+    },
+    {
+      "text": "D11",
+      "center": [
+        1266.3333333333333,
+        163
+      ],
+      "owner": "D11"
+    },
+    {
+      "text": "D12",
+      "center": [
+        1329.6666666666667,
+        163
+      ],
+      "owner": "D11"
+    },
+    {
+      "text": "D13",
+      "center": [
+        1419.0,
+        219
+      ],
+      "owner": "D13"
+    }
+  ],
+  "checks": [
+    "Score open frontage, doorless room access and hinged doors separately in the same concourse."
+  ],
+  "expected_counts": {
+    "rooms": 10,
+    "doors": 7,
+    "passages": 3,
+    "open_bays": 2,
+    "badges": 1
+  },
+  "traversal_checks": [
+    {
+      "start": [
+        94.8,
+        245
+      ],
+      "end": [
+        94.8,
+        255
+      ],
+      "from_space": "D01",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        360.1,
+        245
+      ],
+      "end": [
+        360.1,
+        255
+      ],
+      "from_space": "D04",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        454.0,
+        245
+      ],
+      "end": [
+        454.0,
+        255
+      ],
+      "from_space": "D05",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        827.8,
+        245
+      ],
+      "end": [
+        827.8,
+        255
+      ],
+      "from_space": "D07",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        866.1,
+        245
+      ],
+      "end": [
+        866.1,
+        255
+      ],
+      "from_space": "D08",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        1287.0,
+        245
+      ],
+      "end": [
+        1287.0,
+        255
+      ],
+      "from_space": "D11",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        1423.5,
+        245
+      ],
+      "end": [
+        1423.5,
+        255
+      ],
+      "from_space": "D13",
+      "to_space": "Gallery",
+      "feature": "room_access",
+      "traversable": true
+    },
+    {
+      "start": [
+        159.5,
+        245
+      ],
+      "end": [
+        159.5,
+        255
+      ],
+      "from_space": "D02",
+      "to_space": "Gallery",
+      "feature": "leafless_passage",
+      "traversable": true
+    },
+    {
+      "start": [
+        670.2,
+        245
+      ],
+      "end": [
+        670.2,
+        255
+      ],
+      "from_space": "Forum J",
+      "to_space": "Gallery",
+      "feature": "leafless_passage",
+      "traversable": true
+    },
+    {
+      "start": [
+        1167.4,
+        245
+      ],
+      "end": [
+        1167.4,
+        255
+      ],
+      "from_space": "D10",
+      "to_space": "Gallery",
+      "feature": "leafless_passage",
+      "traversable": true
+    },
+    {
+      "start": [
+        232.75,
+        245
+      ],
+      "end": [
+        232.75,
+        255
+      ],
+      "from_space": "Gallery",
+      "to_space": "Gallery",
+      "feature": "open_bay",
+      "traversable": true
+    },
+    {
+      "start": [
+        294.25,
+        245
+      ],
+      "end": [
+        294.25,
+        255
+      ],
+      "from_space": "Gallery",
+      "to_space": "Gallery",
+      "feature": "open_bay",
+      "traversable": true
+    },
+    {
+      "start": [
+        967.0,
+        245
+      ],
+      "end": [
+        967.0,
+        255
+      ],
+      "from_space": "Gallery",
+      "to_space": "Gallery",
+      "feature": "open_bay",
+      "traversable": true
+    },
+    {
+      "start": [
+        1047.0,
+        245
+      ],
+      "end": [
+        1047.0,
+        255
+      ],
+      "from_space": "Gallery",
+      "to_space": "Gallery",
+      "feature": "open_bay",
+      "traversable": true
+    }
+  ]
+}

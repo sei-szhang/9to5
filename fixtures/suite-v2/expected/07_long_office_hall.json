@@ -1,0 +1,919 @@
+{
+  "title": "Long office hall",
+  "width": 1280,
+  "height": 585,
+  "rooms": {
+    "P01": [
+      90,
+      125
+    ],
+    "P02": [
+      190,
+      125
+    ],
+    "P03": [
+      290,
+      125
+    ],
+    "P04": [
+      390,
+      125
+    ],
+    "P05": [
+      490,
+      125
+    ],
+    "P06": [
+      590,
+      125
+    ],
+    "P07": [
+      690,
+      125
+    ],
+    "P08": [
+      790,
+      125
+    ],
+    "P09": [
+      890,
+      125
+    ],
+    "P10": [
+      990,
+      125
+    ],
+    "P11": [
+      1090,
+      125
+    ],
+    "P12": [
+      1190,
+      125
+    ],
+    "Forum": [
+      226,
+      422
+    ],
+    "B1": [
+      468,
+      422
+    ],
+    "B2": [
+      582,
+      422
+    ],
+    "P13": [
+      694,
+      422
+    ],
+    "P14": [
+      802,
+      422
+    ],
+    "Summit": [
+      1048,
+      422
+    ]
+  },
+  "open_areas": {
+    "West_hall": [
+      340,
+      255
+    ],
+    "East_hall": [
+      940,
+      255
+    ]
+  },
+  "spaces": {
+    "West_hall": {
+      "type": "corridor",
+      "rectangles": [
+        [
+          40,
+          210,
+          640,
+          300
+        ]
+      ],
+      "seed": [
+        340,
+        255
+      ]
+    },
+    "East_hall": {
+      "type": "corridor",
+      "rectangles": [
+        [
+          640,
+          210,
+          1240,
+          300
+        ]
+      ],
+      "seed": [
+        940,
+        255
+      ]
+    },
+    "P01": {
+      "type": "office",
+      "rectangles": [
+        [
+          40,
+          40,
+          140,
+          210
+        ]
+      ],
+      "seed": [
+        90,
+        125
+      ]
+    },
+    "P02": {
+      "type": "office",
+      "rectangles": [
+        [
+          140,
+          40,
+          240,
+          210
+        ]
+      ],
+      "seed": [
+        190,
+        125
+      ]
+    },
+    "P03": {
+      "type": "office",
+      "rectangles": [
+        [
+          240,
+          40,
+          340,
+          210
+        ]
+      ],
+      "seed": [
+        290,
+        125
+      ]
+    },
+    "P04": {
+      "type": "office",
+      "rectangles": [
+        [
+          340,
+          40,
+          440,
+          210
+        ]
+      ],
+      "seed": [
+        390,
+        125
+      ]
+    },
+    "P05": {
+      "type": "office",
+      "rectangles": [
+        [
+          440,
+          40,
+          540,
+          210
+        ]
+      ],
+      "seed": [
+        490,
+        125
+      ]
+    },
+    "P06": {
+      "type": "office",
+      "rectangles": [
+        [
+          540,
+          40,
+          640,
+          210
+        ]
+      ],
+      "seed": [
+        590,
+        125
+      ]
+    },
+    "P07": {
+      "type": "office",
+      "rectangles": [
+        [
+          640,
+          40,
+          740,
+          210
+        ]
+      ],
+      "seed": [
+        690,
+        125
+      ]
+    },
+    "P08": {
+      "type": "office",
+      "rectangles": [
+        [
+          740,
+          40,
+          840,
+          210
+        ]
+      ],
+      "seed": [
+        790,
+        125
+      ]
+    },
+    "P09": {
+      "type": "office",
+      "rectangles": [
+        [
+          840,
+          40,
+          940,
+          210
+        ]
+      ],
+      "seed": [
+        890,
+        125
+      ]
+    },
+    "P10": {
+      "type": "office",
+      "rectangles": [
+        [
+          940,
+          40,
+          1040,
+          210
+        ]
+      ],
+      "seed": [
+        990,
+        125
+      ]
+    },
+    "P11": {
+      "type": "office",
+      "rectangles": [
+        [
+          1040,
+          40,
+          1140,
+          210
+        ]
+      ],
+      "seed": [
+        1090,
+        125
+      ]
+    },
+    "P12": {
+      "type": "office",
+      "rectangles": [
+        [
+          1140,
+          40,
+          1240,
+          210
+        ]
+      ],
+      "seed": [
+        1190,
+        125
+      ]
+    },
+    "Forum": {
+      "type": "conference",
+      "rectangles": [
+        [
+          40,
+          300,
+          412,
+          545
+        ]
+      ],
+      "seed": [
+        226,
+        422
+      ]
+    },
+    "B1": {
+      "type": "bathroom",
+      "rectangles": [
+        [
+          412,
+          300,
+          524,
+          545
+        ]
+      ],
+      "seed": [
+        468,
+        422
+      ]
+    },
+    "B2": {
+      "type": "bathroom",
+      "rectangles": [
+        [
+          524,
+          300,
+          640,
+          545
+        ]
+      ],
+      "seed": [
+        582,
+        422
+      ]
+    },
+    "P13": {
+      "type": "office",
+      "rectangles": [
+        [
+          640,
+          300,
+          748,
+          545
+        ]
+      ],
+      "seed": [
+        694,
+        422
+      ]
+    },
+    "P14": {
+      "type": "office",
+      "rectangles": [
+        [
+          748,
+          300,
+          856,
+          545
+        ]
+      ],
+      "seed": [
+        802,
+        422
+      ]
+    },
+    "Summit": {
+      "type": "conference",
+      "rectangles": [
+        [
+          856,
+          300,
+          1240,
+          545
+        ]
+      ],
+      "seed": [
+        1048,
+        422
+      ]
+    }
+  },
+  "doors": [
+    {
+      "connects": [
+        "P01",
+        "West_hall"
+      ],
+      "center": [
+        123,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": true,
+      "kind": "room_access",
+      "jambs": [
+        [
+          114.0,
+          210
+        ],
+        [
+          132.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P02",
+        "West_hall"
+      ],
+      "center": [
+        157,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          148.0,
+          210
+        ],
+        [
+          166.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P03",
+        "West_hall"
+      ],
+      "center": [
+        323,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": true,
+      "kind": "room_access",
+      "jambs": [
+        [
+          314.0,
+          210
+        ],
+        [
+          332.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P04",
+        "West_hall"
+      ],
+      "center": [
+        357,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          348.0,
+          210
+        ],
+        [
+          366.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P05",
+        "West_hall"
+      ],
+      "center": [
+        523,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": true,
+      "kind": "room_access",
+      "jambs": [
+        [
+          514.0,
+          210
+        ],
+        [
+          532.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P06",
+        "West_hall"
+      ],
+      "center": [
+        557,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          548.0,
+          210
+        ],
+        [
+          566.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P07",
+        "East_hall"
+      ],
+      "center": [
+        723,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": true,
+      "kind": "room_access",
+      "jambs": [
+        [
+          714.0,
+          210
+        ],
+        [
+          732.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P08",
+        "East_hall"
+      ],
+      "center": [
+        757,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          748.0,
+          210
+        ],
+        [
+          766.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P09",
+        "East_hall"
+      ],
+      "center": [
+        923,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": true,
+      "kind": "room_access",
+      "jambs": [
+        [
+          914.0,
+          210
+        ],
+        [
+          932.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P10",
+        "East_hall"
+      ],
+      "center": [
+        957,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          948.0,
+          210
+        ],
+        [
+          966.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P11",
+        "East_hall"
+      ],
+      "center": [
+        1123,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": true,
+      "kind": "room_access",
+      "jambs": [
+        [
+          1114.0,
+          210
+        ],
+        [
+          1132.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P12",
+        "East_hall"
+      ],
+      "center": [
+        1157,
+        210
+      ],
+      "width": 18,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          1148.0,
+          210
+        ],
+        [
+          1166.0,
+          210
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Forum",
+        "West_hall"
+      ],
+      "center": [
+        72,
+        300
+      ],
+      "width": 28,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          58.0,
+          300
+        ],
+        [
+          86.0,
+          300
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "B1",
+        "West_hall"
+      ],
+      "center": [
+        444,
+        300
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          434.0,
+          300
+        ],
+        [
+          454.0,
+          300
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "B2",
+        "West_hall"
+      ],
+      "center": [
+        556,
+        300
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          546.0,
+          300
+        ],
+        [
+          566.0,
+          300
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P13",
+        "East_hall"
+      ],
+      "center": [
+        672,
+        300
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          662.0,
+          300
+        ],
+        [
+          682.0,
+          300
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "P14",
+        "East_hall"
+      ],
+      "center": [
+        780,
+        300
+      ],
+      "width": 20,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          770.0,
+          300
+        ],
+        [
+          790.0,
+          300
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "Summit",
+        "East_hall"
+      ],
+      "center": [
+        888,
+        300
+      ],
+      "width": 28,
+      "leaf_count": 1,
+      "reverse": false,
+      "kind": "room_access",
+      "jambs": [
+        [
+          874.0,
+          300
+        ],
+        [
+          902.0,
+          300
+        ]
+      ]
+    },
+    {
+      "connects": [
+        "West_hall",
+        "East_hall"
+      ],
+      "center": [
+        640,
+        255
+      ],
+      "width": 42,
+      "leaf_count": 2,
+      "reverse": false,
+      "kind": "corridor_to_corridor",
+      "jambs": [
+        [
+          640,
+          234.0
+        ],
+        [
+          640,
+          276.0
+        ]
+      ]
+    }
+  ],
+  "badges": [
+    {
+      "symbol": "bathroom-skirt",
+      "center": [
+        468,
+        365
+      ],
+      "owner": "B1",
+      "scope": "entire_room"
+    },
+    {
+      "symbol": "bathroom-straight",
+      "center": [
+        580,
+        365
+      ],
+      "owner": "B2",
+      "scope": "entire_room"
+    }
+  ],
+  "bathroom_probes": {
+    "B1": [
+      [
+        421,
+        309
+      ],
+      [
+        515,
+        536
+      ]
+    ],
+    "B2": [
+      [
+        533,
+        309
+      ],
+      [
+        631,
+        536
+      ]
+    ]
+  },
+  "furniture": [
+    {
+      "kind": "conference table",
+      "bbox": [
+        101,
+        459,
+        326,
+        500
+      ]
+    },
+    {
+      "kind": "conference table",
+      "bbox": [
+        920,
+        459,
+        1143,
+        500
+      ]
+    }
+  ],
+  "checks": [
+    "The paired door in the corridor is one opening between two circulation spaces.",
+    "P01 and P02 have adjacent entrances on opposite sides of their shared wall."
+  ],
+  "structures": [],
+  "stairs": [],
+  "voids": [],
+  "shafts": []
+}

@@ -29,6 +29,7 @@ export const PALETTE = {
 /** Base colors of the procedural props (doc 07 §3). */
 export const PROP_COLORS: Record<PropKind, string> = {
   desk: "#B08A62",
+  computer: "#2F6F8F",
   printer: "#D7D9DC",
   water: "#7FB3D5",
   counter: "#C9B79C",

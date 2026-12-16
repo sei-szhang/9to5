@@ -1,5 +1,11 @@
 import { planToPixel, type BuildingSpec, type Vec2 } from "../core";
-import { Navigator, toGameSpec, type FloorModel, type SpawnPoint } from "../world";
+import {
+  Navigator,
+  STATION_POI_SUFFIX,
+  toGameSpec,
+  type FloorModel,
+  type SpawnPoint,
+} from "../world";
 
 /** Where the computer station stands (issue #40): beside the day's start point. */
 export interface ComputerStation {
@@ -43,7 +49,7 @@ export function placeStation(
   if (!floor) return { spec, station: { floorId: spawn.floorId, position } };
   const px = planToPixel(floor.transform, position);
   const poi = {
-    id: `${floor.id}-poi-station`,
+    id: `${floor.id}${STATION_POI_SUFFIX}`,
     origin: "manual" as const,
     confidence: 1,
     kind: "workstation" as const,

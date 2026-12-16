@@ -13,6 +13,8 @@ export {
 export {
   planMesh,
   rotationFacing,
+  isStationPoi,
+  STATION_POI_SUFFIX,
   rotationForDirection,
   type BoxInstance,
   type BoxKind,

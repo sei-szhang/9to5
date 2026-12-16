@@ -526,8 +526,14 @@ export class GameSession {
     if (!hit) return false;
     if (picked.objectPoint && this.nearStation(picked.objectPoint, STATION_CLICK_M)) {
       this.options.onObjectMenu?.(undefined);
-      this.options.onComputer?.();
-      return true;
+      // Only within reach (issue #2 feedback); from afar a click walks toward the desk.
+      if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
+        this.options.onComputer?.();
+        return true;
+      }
+      this.route = undefined;
+      this.moveTo(hit, false);
+      return false;
     }
     const info =
       this.options.onObjectMenu && picked.objectPoint

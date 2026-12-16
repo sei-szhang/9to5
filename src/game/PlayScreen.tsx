@@ -21,6 +21,8 @@ export interface PlayScreenProps {
   readonly spec: BuildingSpec;
   readonly graphics: PlayGraphics;
   readonly seed: number;
+  /** Real minutes per workday for the 9to5 clock; undefined = no clock (Free Play). */
+  readonly dayLengthMinutes?: number | undefined;
   /** Saves graphics changes made from the pause menu. */
   readonly onGraphics: (graphics: PlayGraphics) => void;
   readonly onQuit: () => void;
@@ -86,6 +88,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
           }}
         />
       )}
+      {hud?.clock ? <DayClock clock={hud.clock} /> : null}
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       {hud?.choice && !paused ? (
         <FloorPicker
@@ -190,6 +193,7 @@ function useGameSession(
       quality: props.graphics.quality,
       lowWalls: props.graphics.lowWalls,
       seed: props.seed,
+      dayLengthMinutes: props.dayLengthMinutes,
       onHud: setHud,
       onNotice: props.onNotice,
       onObjectMenu: setMenu,
@@ -436,5 +440,21 @@ function DebugOverlay({ info }: { readonly info: DebugInfo }): JSX.Element {
         `cell   ${info.cellFlags}`,
       ].join("\n")}
     </pre>
+  );
+}
+
+/** The 9to5 clock at the bottom: day, ticking digital time and the workday's progress (#29). */
+function DayClock({ clock }: { readonly clock: NonNullable<HudState["clock"]> }): JSX.Element {
+  const pct = Math.floor(clock.progress * 100);
+  return (
+    <div class="play__clock" role="timer" aria-label={`${clock.dayName} ${clock.label}`}>
+      <span class="play__clock-time">
+        {clock.dayName} {clock.label}
+      </span>
+      <span class="play__clock-bar" aria-hidden="true">
+        <span class="play__clock-fill" style={{ width: `${pct}%` }} />
+      </span>
+      <span class="play__clock-pct">{pct}%</span>
+    </div>
   );
 }

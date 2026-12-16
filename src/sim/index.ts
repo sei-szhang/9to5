@@ -30,3 +30,4 @@ export function createSimulation(
 ): Simulation {
   return new Simulation(spec, models, { ...options, systems: defaultSystems() });
 }
+export { clockLabel, DAY_GAME_MINUTES, DAY_START_MINUTE, dayTime, type DayTime } from "./day-clock";

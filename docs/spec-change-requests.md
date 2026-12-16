@@ -128,3 +128,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: When the game builds a floor, a room with no door or opening within 0.6 m of its outline becomes a solid block: it is drawn and collides like a column (an obstacle of kind `other`) and is not a room in play. The spawn point must lie in the floor's largest connected walkable region; a marker or start desk in an isolated pocket is skipped for the next rule.
 - Reason: The human's real plans produced enclosed rooms (and voids such as "Open to below") that the player could spawn in or see as empty floor.
 - Impact on other modules / phases: `world` only; the saved `BuildingSpec` is unchanged (the room stays editable). Render shows the block through the existing obstacle path.
+
+## SCR-026: Phase 1 day clock and rollover
+- Date / milestone: 2026-12-16 / Phase 1 (issue #29)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 08 §8 (Phase 1 HUD), doc 09 §14 (day timing)
+- Change: Phase 1 Play shows a 9-to-5 clock at the bottom (weekday, digital time, progress bar with %). Its real-time length is the existing `game.dayLengthMinutes` setting. At 17:00 the screen fades to dark and the next weekday starts at 9:00 with the player back at the same start point (one start point per session, all week). There is no end-of-day screen and no gameplay.
+- Reason: The human's Phase 1 scope: a basic clock and day rollover, the minimal loop off the table.
+- Impact on other modules / phases: `sim` gains `dayTime` and `Simulation.respawn`; `game` HUD gains `clock`. Phase 2 rules can replace the rollover with an end-of-day flow. Free Play (#39) runs without the clock.

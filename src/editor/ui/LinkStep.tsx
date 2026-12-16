@@ -98,8 +98,8 @@ function PlanSection({ store }: { readonly store: EditorStore }): JSX.Element | 
       title="Place on the plan"
       description={
         mode === "start"
-          ? "Click the plan to add a start point; click a blue start point to remove it."
-          : "Click a stairs or elevator mark (purple), then its match on another floor. Linked marks have an orange ring."
+          ? "Click inside the building to add a start point; click a blue start point to remove it. Points you add replace the automatic ones."
+          : "Click a stairs or elevator (purple marks, or anywhere inside the building), then where it lands on another floor. Linked stops show their name."
       }
     >
       <p>
@@ -116,51 +116,82 @@ function PlanSection({ store }: { readonly store: EditorStore }): JSX.Element | 
           </Button>
         ))}
       </p>
-      <p>
-        <Button
-          small
-          variant={mode === "start" ? "primary" : "ghost"}
-          onClick={() => {
-            setMode("start");
-            setStatus("");
-          }}
-        >
-          Start points
-        </Button>{" "}
-        <Button
-          small
-          variant={mode === "link" ? "primary" : "ghost"}
-          onClick={() => {
-            setMode("link");
-            setStatus("");
-          }}
-        >
-          Link stairs and elevators
-        </Button>{" "}
-        <Button
-          small
-          variant="ghost"
-          onClick={() => {
-            store.run(
-              { type: "markers", markers: { ...draft.markers, startDesks: [] } },
-              "Clear start points",
-            );
-          }}
-        >
-          Clear start points
-        </Button>
-      </p>
+      <ModeButtons
+        store={store}
+        mode={mode}
+        onMode={(m) => {
+          setMode(m);
+          setStatus("");
+        }}
+      />
       {status ? <p class="muted">{status}</p> : null}
       <PlanView
         floor={floor}
         markers={draft.markers}
         connectors={draft.connectors}
         pending={store.pendingLink.value}
-        onClick={(p) => {
-          if (mode === "start") store.toggleStartPoint(floor.id, p);
-          else setStatus(store.linkClick(floor.id, p));
+        onClick={(p, radiusPx) => {
+          if (mode === "start") {
+            setStatus(store.toggleStartPoint(floor.id, p));
+            return;
+          }
+          setStatus(store.linkClick(floor.id, p, radiusPx));
+          // After the first pick, move on to the next floor so its match can be clicked.
+          if (store.pendingLink.value?.floorId === floor.id) {
+            const i = draft.floors.indexOf(floor);
+            const next = draft.floors[i + 1] ?? draft.floors[i - 1];
+            if (next) setFloorId(next.id);
+          }
         }}
       />
     </Section>
+  );
+}
+
+/** Start points / Link mode switch and the Clear start points button. */
+function ModeButtons({
+  store,
+  mode,
+  onMode,
+}: {
+  readonly store: EditorStore;
+  readonly mode: "start" | "link";
+  readonly onMode: (mode: "start" | "link") => void;
+}): JSX.Element | null {
+  const draft = store.draft.value;
+  if (!draft) return null;
+  return (
+    <p>
+      <Button
+        small
+        variant={mode === "start" ? "primary" : "ghost"}
+        onClick={() => {
+          onMode("start");
+        }}
+      >
+        Start points
+      </Button>{" "}
+      <Button
+        small
+        variant={mode === "link" ? "primary" : "ghost"}
+        onClick={() => {
+          onMode("link");
+        }}
+      >
+        Link stairs and elevators
+      </Button>{" "}
+      <Button
+        small
+        variant="ghost"
+        onClick={() => {
+          store.run(
+            { type: "markers", markers: { ...draft.markers, startDesks: [] } },
+            "Clear start points",
+          );
+        }}
+      >
+        Clear start points
+      </Button>
+    </p>
   );
 }

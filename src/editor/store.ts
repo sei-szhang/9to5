@@ -24,7 +24,15 @@ import { draftToSpec, validateDraft, type DraftIssue } from "./model/draft-to-sp
 import { labelRoom, type EditResult } from "./model/edits";
 import { repairDoors } from "./model/door-repair";
 import { alignFloors, prefillStartDesks, readiness, suggestConnectors } from "./model/link";
-import { linkPicks, pickConnector, toggleStartPoint, type ConnectorPick } from "./model/plan-picks";
+import {
+  insideBuilding,
+  linkPicks,
+  nextConnectorName,
+  PICK_RADIUS_PX,
+  pickConnector,
+  toggleStartPoint,
+  type ConnectorPick,
+} from "./model/plan-picks";
 
 /** Wizard steps of the minimal editor (doc 06 §3, scoped for M4). */
 export const STEPS = ["floors", "extract", "rooms", "link", "save"] as const;
@@ -312,34 +320,55 @@ export class EditorStore {
   /** Stairs or elevator picked first on the plan, waiting for its match on another floor (#36). */
   readonly pendingLink = signal<ConnectorPick | undefined>(undefined);
 
-  /** Adds a start point at a plan click, or removes the one clicked (issue #36). */
-  toggleStartPoint(floorId: string, position: Vec2): void {
+  /**
+   * Adds a start point at a plan click, or removes the one clicked (issue #36). A click outside
+   * the building adds nothing. Returns a short status for the user.
+   */
+  toggleStartPoint(floorId: string, position: Vec2): string {
     const d = this.draft.value;
-    if (d) {
-      this.run({ type: "markers", markers: toggleStartPoint(d, floorId, position) }, "Start point");
-    }
+    const floor = d?.floors.find((f) => f.id === floorId);
+    if (!d || !floor) return "";
+    const markers = toggleStartPoint(d, floorId, position);
+    if (markers.startDesks.length > d.markers.startDesks.length && !insideBuilding(floor, position))
+      return "That spot is outside the building. Click inside a room or corridor.";
+    this.run({ type: "markers", markers }, "Start point");
+    return "";
   }
 
   /**
    * A plan click in link mode (issue #36): the first click picks a stairs or elevator mark, a click
    * on a mark on another floor links the two. Returns a short status for the user.
    */
-  linkClick(floorId: string, position: Vec2): string {
+  linkClick(floorId: string, position: Vec2, radiusPx = PICK_RADIUS_PX): string {
     const d = this.draft.value;
     const floor = d?.floors.find((f) => f.id === floorId);
     if (!d || !floor) return "";
-    const pick = pickConnector(floor, position);
-    if (!pick) return "Click a stairs or elevator mark.";
+    // No detected mark nearby: a click inside the building places a stairs stop there.
+    const pick =
+      pickConnector(floor, position, radiusPx) ??
+      (insideBuilding(floor, position)
+        ? { floorId, kind: "stairs" as const, position: [position[0], position[1]] as Vec2 }
+        : undefined);
+    if (!pick) return "Click a stairs or elevator inside the building.";
     const first = this.pendingLink.value;
     if (!first || first.floorId === floorId) {
       this.pendingLink.value = pick;
-      return `Picked ${pick.kind} on ${floor.name}. Now click its match on another floor.`;
+      const name = nextConnectorName(pick.kind, d.connectors);
+      return `${name} picked on ${floor.name}. Now pick another floor above and click where ${name} lands.`;
     }
     const connectors = linkPicks(d, first, pick);
     this.pendingLink.value = undefined;
     if (!connectors) return "";
     this.run({ type: "connectors", connectors }, "Link floors");
-    return `Linked ${first.kind} to ${floor.name}.`;
+    const linked = connectors.find((c) =>
+      c.stops.some(
+        (s) =>
+          s.floorId === floorId &&
+          s.position[0] === pick.position[0] &&
+          s.position[1] === pick.position[1],
+      ),
+    );
+    return `Linked ${linked?.name ?? first.kind} to ${floor.name}.`;
   }
 
   /** Renames a connector. */

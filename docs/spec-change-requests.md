@@ -136,3 +136,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Phase 1 Play shows a 9-to-5 clock at the bottom (weekday, digital time, progress bar with %). Its real-time length is the existing `game.dayLengthMinutes` setting. At 17:00 the screen fades to dark and the next weekday starts at 9:00 with the player back at the same start point (one start point per session, all week). There is no end-of-day screen and no gameplay.
 - Reason: The human's Phase 1 scope: a basic clock and day rollover, the minimal loop off the table.
 - Impact on other modules / phases: `sim` gains `dayTime` and `Simulation.respawn`; `game` HUD gains `clock`. Phase 2 rules can replace the rollover with an end-of-day flow. Free Play (#39) runs without the clock.
+
+## SCR-027: Computer station with an AI Chat app
+- Date / milestone: 2026-12-16 / Phase 1 (issue #40)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 08 §8 (Play screen, interactions), doc 10 (LLM use in Phase 1)
+- Change: Every Play session places a computer station beside the start point. Using it opens a simulated computer screen with apps; "AI Chat" is a plain chat with the configured LLM endpoint and is grayed out without one. No other gameplay is attached.
+- Reason: The human wants to test the LLM in game and have a starting point for computer use.
+- Impact on other modules / phases: `game` only (UI and session); the LLM is passed in from `app` as a `ChatPort`. Phase 2 can add apps and tie the station to a desk.

@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import type { BuildingSpec } from "../../core";
-import { PlayScreen, type PlayGraphics } from "../../game";
+import { isLlmConfigured, type BuildingSpec, type LlmPort } from "../../core";
+import { PlayScreen, type ChatPort, type PlayGraphics } from "../../game";
 import type { AppServices } from "../composition-root";
 import { hrefFor, playModeOf } from "../router";
 import { loadPlayable } from "./building-catalog";
@@ -57,6 +57,7 @@ export function PlayRoute(props: {
       dayLengthMinutes={
         playModeOf(location.hash) === "free" ? undefined : settings.game.dayLengthMinutes
       }
+      chat={chatPort(services.llm, isLlmConfigured(settings))}
       onGraphics={saveGraphics}
       onQuit={() => {
         location.hash = hrefFor("play");
@@ -71,4 +72,12 @@ export function PlayRoute(props: {
 /** A fresh seed when the settings do not fix one (doc 08 §1). */
 function randomSeed(): number {
   return crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
+}
+
+/** The AI Chat app's view of the LLM endpoint (issue #40). */
+function chatPort(llm: LlmPort, available: boolean): ChatPort {
+  return {
+    available,
+    send: async (messages, signal) => (await llm.complete({ messages }, signal)).text,
+  };
 }

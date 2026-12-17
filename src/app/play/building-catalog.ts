@@ -10,7 +10,7 @@ export interface PresetEntry {
   readonly floors: number;
 }
 
-/** One row of the Play lobby: a bundled preset or a building saved in the editor. */
+/** One row of the Play lobby: a bundled preset or a saved building (from a floorplan spec). */
 export interface PlayableBuilding {
   readonly id: string;
   readonly name: string;

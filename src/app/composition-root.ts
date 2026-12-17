@@ -1,7 +1,6 @@
 import {
   APP_CONFIG,
   Logger,
-  type BlueprintFolderPort,
   type CapabilityReport,
   type CodeRunnerPort,
   type FilePort,
@@ -9,14 +8,12 @@ import {
   type StoragePort,
 } from "../core";
 import {
-  BrowserBlueprintFolder,
   BrowserFiles,
   IdbStorage,
   type LlmConnection,
   MemoryStorage,
   OpenAiLlmClient,
   SystemClock,
-  TesseractRecognizer,
   WorkerCodeRunner,
   probeCapabilities,
 } from "../platform";
@@ -32,12 +29,8 @@ export interface AppServices {
   readonly llm: LlmPort;
   /** Client for unsaved connection values, used by "Test connection" in Settings. */
   readonly llmFor: (connection: LlmConnection) => LlmPort;
-  /** Created on first use: OCR is heavy and only the importer and SP-1 need it. */
-  readonly ocr: () => TesseractRecognizer;
   readonly probeCapabilities: () => Promise<CapabilityReport>;
   readonly files: FilePort;
-  /** Remembered folder of floor plan screenshots outside the app (SCR-013). */
-  readonly blueprints: BlueprintFolderPort;
   /** Sandboxed JavaScript runner (ADR-014), used by the content validator. */
   readonly codeRunner: CodeRunnerPort;
   /** Bundled and imported content packs (FR-CNT-02). */
@@ -62,17 +55,14 @@ export async function createServices(): Promise<AppServices> {
   const codeRunner = new WorkerCodeRunner();
   const packs = new PackCatalog(storage, codeRunner, logger);
   await packs.refresh();
-  let recognizer: TesseractRecognizer | undefined;
   return {
     logger,
     storage,
     settings,
     llm,
     llmFor: (connection) => new OpenAiLlmClient(() => connection),
-    ocr: () => (recognizer ??= new TesseractRecognizer(logger)),
     probeCapabilities,
     files: new BrowserFiles(),
-    blueprints: new BrowserBlueprintFolder(logger),
     codeRunner,
     packs,
     status: new StatusStore(APP_CONFIG),

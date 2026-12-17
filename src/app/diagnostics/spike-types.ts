@@ -1,5 +1,5 @@
 /** Spike identifiers (doc 01 §8). */
-export type SpikeId = "sp1" | "sp2" | "sp3" | "sp4" | "sp5";
+export type SpikeId = "sp2" | "sp3" | "sp4" | "sp5";
 
 /** Outcome of one spike run. `pass: null` means "needs another step" (e.g. restart Chrome). */
 export interface SpikeResult {
@@ -20,12 +20,6 @@ export interface SpikeInfo {
 
 /** The spikes in doc 01 §8. SP-5 arrived with the code runner in M2. */
 export const SPIKES: readonly SpikeInfo[] = [
-  {
-    id: "sp1",
-    title: "SP-1 Offline OCR",
-    question: "Does Tesseract.js run fully offline inside 9to5.html from file://?",
-    passCondition: "Fixture room labels are read with the network disabled.",
-  },
   {
     id: "sp2",
     title: "SP-2 Storage persistence",

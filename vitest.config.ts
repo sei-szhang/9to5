@@ -34,7 +34,6 @@ export default defineConfig({
         "src/**/*.test.ts",
         "src/**/index.ts",
         "src/**/*.d.ts",
-        "src/importer/worker.ts",
         // Browser-bound code (IndexedDB, WebGL, workers, DOM). Verified in real Chrome by
         // `npm run spikes` and the smoke checklist; see docs/decisions-log.md (D-009).
         "src/app/main.tsx",
@@ -60,7 +59,6 @@ export default defineConfig({
       thresholds: {
         lines: 70,
         "src/core/**": DOMAIN_THRESHOLD,
-        "src/importer/**": DOMAIN_THRESHOLD,
         "src/plan/**": DOMAIN_THRESHOLD,
         "src/world/**": DOMAIN_THRESHOLD,
         "src/sim/**": DOMAIN_THRESHOLD,

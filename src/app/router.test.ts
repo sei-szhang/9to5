@@ -11,7 +11,7 @@ describe("router (FR-APP-01)", () => {
   });
 
   it("builds hashes that parse back to the same route", () => {
-    for (const route of ["menu", "play", "editor", "settings", "about", "diagnostics"] as const) {
+    for (const route of ["menu", "play", "plans", "settings", "about", "diagnostics"] as const) {
       expect(parseRoute(hrefFor(route))).toBe(route);
     }
   });

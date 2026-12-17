@@ -10,11 +10,13 @@ import { hrefFor, playModeOf, type Route } from "./router";
 import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
 import { EditorRoute } from "./editor/EditorRoute";
+import { PlanViewerScreen } from "./plans/PlanViewerScreen";
 import { SettingsScreen } from "./settings/SettingsScreen";
 
 const TITLES: Record<Route, string> = {
   menu: "Directory",
   play: "Play",
+  plans: "Floor Plans",
   editor: "Building Editor",
   settings: "Settings",
   about: "About",
@@ -77,6 +79,8 @@ function renderScreen(
           buildingId={param}
         />
       );
+    case "plans":
+      return <PlanViewerScreen services={services} />;
     case "editor":
       return <EditorRoute key={param ?? ""} services={services} buildingId={param} />;
     case "settings":

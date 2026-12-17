@@ -153,7 +153,11 @@ export function describeGeometry(
     })),
     walls,
     boxes: [
-      { kind: "lintel", instances: doors.map((d) => lintel(d, floor, config)) },
+      // No lintel over open passages (issue #2 feedback 4): it hid the view between open areas.
+      {
+        kind: "lintel",
+        instances: doors.filter((d) => d.kind !== "opening").map((d) => lintel(d, floor, config)),
+      },
       {
         kind: "door-leaf",
         instances: doors
@@ -465,43 +469,77 @@ function props(
   return out;
 }
 
-/** Room plaques beside each labeled room's nearest door, on the side facing away from the room. */
+/** How far a wall runs on unbroken from a door's jamb toward `side` (±1 along `dir`), up to 3 m. */
+function flatRun(
+  door: PlanDoor,
+  side: 1 | -1,
+  walls: readonly WallPiece[],
+  doors: readonly PlanDoor[],
+): number {
+  for (let t = 0.1; t <= 3; t += 0.1) {
+    const along = door.width / 2 + t;
+    const p: Vec2 = [
+      door.center[0] + door.dir[0] * side * along,
+      door.center[1] + door.dir[1] * side * along,
+    ];
+    const onWall = walls.some((w) => distanceToSegment(p, w.a, w.b) < 0.06);
+    const inDoor = doors.some(
+      (d) => d !== door && Math.hypot(p[0] - d.center[0], p[1] - d.center[1]) < d.width / 2 + 0.1,
+    );
+    if (!onWall || inDoor) return t - 0.1;
+  }
+  return 3;
+}
+
+/** One plaque for a door into a room: outside the room, on the jamb side with the longer flat wall. */
+function doorPlaque(
+  room: FloorSpec["rooms"][number],
+  centroid: Vec2,
+  door: PlanDoor,
+  walls: readonly WallPiece[],
+  doors: readonly PlanDoor[],
+): GeometryDescription["plaques"][number] {
+  const toRoom =
+    (centroid[0] - door.center[0]) * door.normal[0] +
+    (centroid[1] - door.center[1]) * door.normal[1];
+  const out_: Vec2 = toRoom > 0 ? [-door.normal[0], -door.normal[1]] : door.normal;
+  const half =
+    (walls.find((w) => distanceToSegment(door.center, w.a, w.b) < door.width)?.thickness ?? 0.12) /
+    2;
+  const plus = flatRun(door, 1, walls, doors);
+  const minus = flatRun(door, -1, walls, doors);
+  const side = plus >= minus ? 1 : -1;
+  const offset = (door.width / 2 + Math.min(0.35, Math.max(plus, minus) / 2)) * side;
+  return {
+    text: room.label ?? "",
+    subtext: room.restricted ? "Closed Area" : room.name,
+    position: [
+      door.center[0] + door.dir[0] * offset + out_[0] * (half + 0.02),
+      1.55,
+      door.center[1] + door.dir[1] * offset + out_[1] * (half + 0.02),
+    ],
+    rotationY: rotationFacing(out_),
+    closed: room.restricted,
+  };
+}
+
+/**
+ * Room plaques beside every door into each labeled room (issue #2 feedback 7), outside the room,
+ * on the side of the door with the longer flat wall run.
+ */
 function plaques(
   floor: FloorSpec,
   doors: readonly PlanDoor[],
   walls: readonly WallPiece[],
 ): GeometryDescription["plaques"] {
-  const out: GeometryDescription["plaques"][number][] = [];
-  for (const room of floor.rooms) {
-    if (!room.label) continue;
+  return floor.rooms.flatMap((room) => {
+    if (!room.label) return [];
     const polygon = polygonToPlan(floor, room.polygon);
     const centroid = polygonCentroid(polygon);
-    const door = doors
-      .map((d) => ({ d, gap: edgeDistance(polygon, d.center) }))
-      .filter((x) => x.gap < 0.5)
-      .sort((x, y) => x.gap - y.gap)[0]?.d;
-    if (!door) continue;
-    const toRoom =
-      (centroid[0] - door.center[0]) * door.normal[0] +
-      (centroid[1] - door.center[1]) * door.normal[1];
-    const out_: Vec2 = toRoom > 0 ? [-door.normal[0], -door.normal[1]] : door.normal;
-    const half =
-      (walls.find((w) => distanceToSegment(door.center, w.a, w.b) < door.width)?.thickness ??
-        0.12) / 2;
-    const offset = door.width / 2 + 0.35;
-    out.push({
-      text: room.label,
-      subtext: room.restricted ? "Closed Area" : room.name,
-      position: [
-        door.center[0] + door.dir[0] * offset + out_[0] * (half + 0.02),
-        1.55,
-        door.center[1] + door.dir[1] * offset + out_[1] * (half + 0.02),
-      ],
-      rotationY: rotationFacing(out_),
-      closed: room.restricted,
-    });
-  }
-  return out;
+    return doors
+      .filter((d) => edgeDistance(polygon, d.center) < 0.5)
+      .map((d) => doorPlaque(room, centroid, d, walls, doors));
+  });
 }
 
 function edgeDistance(polygon: readonly Vec2[], p: Vec2): number {

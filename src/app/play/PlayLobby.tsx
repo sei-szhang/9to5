@@ -37,8 +37,7 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
         <BuildingList items={saved} onDelete={remove} />
       ) : (
         <p class="muted">
-          Buildings you make in the <a href={hrefFor("editor")}>Building Editor</a> will appear
-          here.
+          Floorplan specs you save in <a href={hrefFor("plans")}>Floor Plans</a> will appear here.
         </p>
       )}
     </div>

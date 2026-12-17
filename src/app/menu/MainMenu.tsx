@@ -22,15 +22,6 @@ const GLYPHS = {
       stroke-linejoin="round"
     />
   ),
-  editor: (
-    <path
-      d="M6.5 16.5h3l7-7-3-3-7 7zM13.5 6.5l3 3"
-      stroke-width="1.6"
-      fill="none"
-      stroke="currentColor"
-      stroke-linejoin="round"
-    />
-  ),
   settings: (
     <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
       <path d="M6 8h12M6 12h12M6 16h12" />
@@ -61,13 +52,6 @@ const DESTINATIONS: readonly Destination[] = [
     description: "Check and play a floorplan spec made by any AI.",
     location: "Plan room",
     glyph: GLYPHS.plans,
-  },
-  {
-    route: "editor",
-    name: "Building Editor",
-    description: "Turn floor plan screenshots into a building.",
-    location: "Drafting room",
-    glyph: GLYPHS.editor,
   },
   {
     route: "settings",

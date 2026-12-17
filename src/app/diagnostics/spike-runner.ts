@@ -1,7 +1,6 @@
 import { signal, type ReadonlySignal } from "@preact/signals";
 import type { AppServices } from "../composition-root";
 import type { SpikeId, SpikeResult } from "./spike-types";
-import { runSp1 } from "./spikes/sp1-ocr";
 import { runSp2 } from "./spikes/sp2-storage";
 import { runSp3 } from "./spikes/sp3-llm";
 import { runSp4 } from "./spikes/sp4-webgl";
@@ -58,8 +57,6 @@ export class SpikeRunner {
 
   private dispatch(id: SpikeId, options: SpikeRunOptions): Promise<SpikeResult> {
     switch (id) {
-      case "sp1":
-        return runSp1(this.services.ocr());
       case "sp2":
         return runSp2(options.reset ?? false);
       case "sp3":

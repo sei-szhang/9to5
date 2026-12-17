@@ -9,7 +9,6 @@ import { MainMenu } from "./menu/MainMenu";
 import { hrefFor, playModeOf, type Route } from "./router";
 import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
-import { EditorRoute } from "./editor/EditorRoute";
 import { PlanViewerScreen } from "./plans/PlanViewerScreen";
 import { SettingsScreen } from "./settings/SettingsScreen";
 import { buildLabel } from "./build-info";
@@ -18,7 +17,6 @@ const TITLES: Record<Route, string> = {
   menu: "Directory",
   play: "Play",
   plans: "Floor Plans",
-  editor: "Building Editor",
   settings: "Settings",
   about: "About",
   diagnostics: "Diagnostics",
@@ -82,8 +80,6 @@ function renderScreen(
       );
     case "plans":
       return <PlanViewerScreen key={param ?? ""} services={services} buildingId={param} />;
-    case "editor":
-      return <EditorRoute key={param ?? ""} services={services} buildingId={param} />;
     case "settings":
       return <SettingsScreen services={services} />;
     case "about":

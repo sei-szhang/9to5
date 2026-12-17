@@ -64,8 +64,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/{core,importer,plan,world,sim,content,rules}/**/*.ts"],
-    ignores: ["src/importer/worker.ts"],
+    files: ["src/{core,plan,world,sim,content,rules}/**/*.ts"],
     rules: { "no-restricted-globals": ["error", ...DOM_GLOBALS] },
   },
   {

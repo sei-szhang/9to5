@@ -15,7 +15,6 @@ import {
   type TabSpec,
 } from "../../ui";
 import type { AppServices } from "../composition-root";
-import { BlueprintFolderSection } from "./BlueprintFolderSection";
 import { ContentSection } from "./ContentSection";
 
 /** Settings tabs, in display order. */
@@ -121,11 +120,6 @@ function settingsTabs(
       label: "Content",
       flagged: failsAt("content."),
       content: <ContentSection services={services} draft={draft} update={update} />,
-    },
-    {
-      id: "files",
-      label: "Files",
-      content: <BlueprintFolderSection services={services} />,
     },
   ];
 }

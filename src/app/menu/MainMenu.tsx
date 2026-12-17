@@ -13,6 +13,15 @@ interface Destination {
 /** Badge glyphs drawn like the plan's POI badges: white mark on a purple disk. */
 const GLYPHS = {
   play: <path d="M9 7.5v9l7.5-4.5z" />,
+  plans: (
+    <path
+      d="M6 6.5h12v11H6zM6 11h6v6.5M12 6.5v2.5"
+      stroke-width="1.6"
+      fill="none"
+      stroke="currentColor"
+      stroke-linejoin="round"
+    />
+  ),
   editor: (
     <path
       d="M6.5 16.5h3l7-7-3-3-7 7zM13.5 6.5l3 3"
@@ -45,6 +54,13 @@ const DESTINATIONS: readonly Destination[] = [
     description: "Walk a preset office or a building you made.",
     location: "All floors",
     glyph: GLYPHS.play,
+  },
+  {
+    route: "plans",
+    name: "Floor Plans",
+    description: "Open a floor-plan file, check it and play it.",
+    location: "Plan room",
+    glyph: GLYPHS.plans,
   },
   {
     route: "editor",

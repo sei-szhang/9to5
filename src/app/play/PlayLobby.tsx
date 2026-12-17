@@ -26,6 +26,11 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
         Pick a building to walk. Timed runs the 9-to-5 clock and starts a new day at 5 PM; Free Play
         has no clock. The presets are made from the sample floor plans.
       </p>
+      <p>
+        <a class="ui-button ui-button--primary" href={hrefFor("plans")}>
+          Open a floor-plan file…
+        </a>
+      </p>
       <BuildingList title="Preset offices" items={presets} />
       <h2 class="play-lobby__heading">Your buildings</h2>
       {saved.length > 0 ? (

@@ -1,0 +1,267 @@
+import {
+  BUILDING_DEFAULTS,
+  BUILDING_SCHEMA_VERSION,
+  distanceToSegment,
+  doorNearWall,
+  isCounterClockwise,
+  reversePolygon,
+  type BuildingSpec,
+  type DoorSpec,
+  type FloorSpec,
+  type RoomSpec,
+  type RoomType,
+  type Vec2,
+  type WallSpec,
+} from "../core";
+import {
+  OUTSIDE,
+  type FloorPlan,
+  type PlanConnection,
+  type PlanFloor,
+  type PlanSpace,
+} from "./schema";
+
+/** Compiled buildings use 1 px = 1 cm, so meters × 100 = pixels. */
+export const PX_PER_M = 100;
+/** Default wall thickness when a wall gives none. */
+export const DEFAULT_WALL_THICKNESS_M = 0.15;
+/** A door may sit this far from its host wall's centerline. */
+export const HOST_WALL_SLACK_M = 0.3;
+/** `profileId` stamped on compiled buildings. */
+export const FLOORPLAN_PROFILE_ID = "floorplan";
+
+const META = { origin: "manual" as const, confidence: 1 };
+/** Empty border around the building, so the game's outside flood starts outside the walls. */
+export const MARGIN_M = 2;
+type Pt = [number, number];
+const px = (p: readonly [number, number]): Pt => [
+  (p[0] + MARGIN_M) * PX_PER_M,
+  (p[1] + MARGIN_M) * PX_PER_M,
+];
+
+/** Options for {@link compileFloorPlan}. */
+export interface CompileOptions {
+  /** ISO time stamped as created/updated (the compiler is pure). */
+  readonly now: string;
+  /** App version stamped into `generator`. */
+  readonly appVersion: string;
+}
+
+interface Segment {
+  readonly id: string;
+  readonly a: Pt;
+  readonly b: Pt;
+  readonly thicknessPx: number;
+  readonly kind: "exterior" | "interior";
+}
+
+/** Splits every wall polyline into segments, in pixels. */
+function wallSegments(floor: PlanFloor): Segment[] {
+  return floor.walls.flatMap((w) =>
+    w.points.slice(1).map((p, i) => ({
+      id: w.points.length === 2 ? w.id : `${w.id}.${i + 1}`,
+      a: px(w.points[i] ?? p),
+      b: px(p),
+      thicknessPx: (w.thicknessM ?? DEFAULT_WALL_THICKNESS_M) * PX_PER_M,
+      kind: w.kind,
+    })),
+  );
+}
+
+/** Wall segments a connection sits on (within the slack of the centerline). */
+export function hostSegments<S extends { a: Vec2; b: Vec2 }>(
+  segments: readonly S[],
+  at: Vec2,
+): S[] {
+  return segments.filter((s) => distanceToSegment(at, s.a, s.b) <= HOST_WALL_SLACK_M * PX_PER_M);
+}
+
+function angleOf(a: Vec2, b: Vec2): number {
+  let angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  if (angle < 0) angle += Math.PI;
+  return angle >= Math.PI ? 0 : angle;
+}
+
+function parallel(a: number, b: number): boolean {
+  const d = Math.abs(a - b);
+  return Math.min(d, Math.PI - d) < 0.09;
+}
+
+/**
+ * Walls stay closed across doors, as the importer leaves them (D-074): the game carves each door
+ * into its host walls. Host walls are the parallel walls the connection sits on.
+ */
+function wallsAndDoors(floor: PlanFloor): { walls: WallSpec[]; doors: DoorSpec[] } {
+  const segments = wallSegments(floor);
+  const doors = floor.connections.map((c) => {
+    const at = px(c.at);
+    const widthPx = c.width * PX_PER_M;
+    const first = hostSegments(segments, at)[0];
+    const angle = first ? angleOf(first.a, first.b) : 0;
+    const hosts = segments.filter(
+      (s) =>
+        parallel(angleOf(s.a, s.b), angle) &&
+        doorNearWall(
+          at,
+          widthPx,
+          s,
+          BUILDING_DEFAULTS.doorHostWallToleranceThicknesses * s.thicknessPx,
+        ),
+    );
+    return toDoor(c, at, widthPx, angle, hosts);
+  });
+  const walls = segments.map((s) => ({
+    ...META,
+    id: s.id,
+    a: s.a,
+    b: s.b,
+    thicknessPx: s.thicknessPx,
+    kind: s.kind,
+  }));
+  return { walls, doors };
+}
+
+function toDoor(
+  c: PlanConnection,
+  at: Pt,
+  widthPx: number,
+  angle: number,
+  hosts: Segment[],
+): DoorSpec {
+  const kind = c.kind === "door" ? "single" : c.kind === "double-door" ? "double" : "opening";
+  return {
+    ...META,
+    id: c.id,
+    kind,
+    center: at,
+    widthPx,
+    wallAngleRad: angle,
+    swingSide: kind === "opening" ? 0 : 1,
+    hostWallIds: hosts.map((h) => h.id),
+    leadsOutside: c.connects.includes(OUTSIDE),
+  };
+}
+
+const KIND_TYPE: Record<PlanSpace["kind"], RoomType> = {
+  room: "unknown",
+  corridor: "corridor",
+  lobby: "lobby",
+  open: "open-work",
+};
+
+function toRoom(s: PlanSpace): RoomSpec {
+  return {
+    ...META,
+    id: s.id,
+    polygon: ccw(s.polygon),
+    ...(s.label !== undefined ? { label: s.label, labelSource: "user" as const } : {}),
+    ...(s.name !== undefined ? { name: s.name } : {}),
+    type: s.type ?? KIND_TYPE[s.kind],
+    bookable: false,
+    restricted: s.restricted,
+  };
+}
+
+function ccw(polygon: readonly (readonly [number, number])[]): Pt[] {
+  const poly = polygon.map(px);
+  return isCounterClockwise(poly) ? poly : reversePolygon(poly).map((q): Pt => [q[0], q[1]]);
+}
+
+function extent(floor: PlanFloor): Vec2 {
+  const pts = [...floor.walls.flatMap((w) => w.points), ...floor.spaces.flatMap((s) => s.polygon)];
+  const max = (i: 0 | 1): number =>
+    Math.max(1, ...pts.map((p) => Math.ceil((p[i] + 2 * MARGIN_M) * PX_PER_M)));
+  return [max(0), max(1)];
+}
+
+function toFloor(plan: FloorPlan, floor: PlanFloor, elevationM: number): FloorSpec {
+  const { walls, doors } = wallsAndDoors(floor);
+  const [w, h] = extent(floor);
+  const mpp = 1 / PX_PER_M;
+  return {
+    id: floor.id,
+    name: floor.name,
+    level: floor.level,
+    elevationM,
+    wallHeightM: floor.wallHeightM ?? plan.building.wallHeightM ?? BUILDING_DEFAULTS.wallHeightM,
+    source: { imageHash: `floorplan:${floor.id}`, widthPx: w, heightPx: h },
+    transform: { metersPerPixel: mpp, rotationRad: 0, translateM: [-MARGIN_M, -MARGIN_M] },
+    scaleEstimate: {
+      method: "manual",
+      metersPerPixel: mpp,
+      confidence: plan.building.scale.estimated ? 0.5 : 1,
+      samples: 0,
+    },
+    walls,
+    doors,
+    rooms: floor.spaces.map(toRoom),
+    pois: floor.pois.map((p) => ({
+      ...META,
+      id: p.id,
+      kind: p.kind,
+      position: px(p.at),
+      ...(p.space !== undefined ? { roomId: p.space } : {}),
+    })),
+    obstacles: [
+      ...floor.obstacles.map((o) => ({ ...META, id: o.id, kind: o.kind, polygon: ccw(o.polygon) })),
+      ...floor.voids.map((v) => ({
+        ...META,
+        id: v.id,
+        kind: "other" as const,
+        polygon: ccw(v.polygon),
+      })),
+    ],
+    bookableAreas: [],
+    restrictedAreas: [],
+    texts: [],
+  };
+}
+
+function slug(name: string): string {
+  const s = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return `plan-${s || "building"}`;
+}
+
+/**
+ * Compiles a parsed floor-plan file into a `BuildingSpec` (SCR-028). Deterministic and pure:
+ * meters become pixels at 1 cm, wall polylines become segments, connections become doors on
+ * their host walls, spaces become rooms, voids become obstacles, starts become spawn and start desks.
+ * Validate with {@link validateFloorPlan} first; this does not check the plan.
+ */
+export function compileFloorPlan(plan: FloorPlan, options: CompileOptions): BuildingSpec {
+  const floorToFloorM = plan.building.floorToFloorM ?? BUILDING_DEFAULTS.floorToFloorM;
+  const sorted = [...plan.floors].sort((a, b) => a.level - b.level);
+  const lowest = sorted[0]?.level ?? 0;
+  const starts = plan.starts.map((s) => ({ floorId: s.floor, position: px(s.at) }));
+  return {
+    schemaVersion: BUILDING_SCHEMA_VERSION,
+    id: plan.building.id ?? slug(plan.building.name),
+    name: plan.building.name,
+    createdAt: options.now,
+    updatedAt: options.now,
+    generator: { app: "9to5", version: options.appVersion },
+    profileId: FLOORPLAN_PROFILE_ID,
+    doorWidthM: BUILDING_DEFAULTS.doorWidthM,
+    defaults: {
+      wallHeightM: plan.building.wallHeightM ?? BUILDING_DEFAULTS.wallHeightM,
+      floorToFloorM,
+    },
+    floors: sorted.map((f) => toFloor(plan, f, f.elevationM ?? (f.level - lowest) * floorToFloorM)),
+    connectors: plan.connectors.map((c) => ({
+      id: c.id,
+      kind: c.kind,
+      name: c.name,
+      stops: c.stops.map((s) => ({ floorId: s.floor, position: px(s.at) })),
+    })),
+    markers: {
+      ...(starts[0] ? { spawn: starts[0] } : {}),
+      startDesks: starts,
+      npcHomes: {},
+      vendors: [],
+      extra: {},
+    },
+  };
+}

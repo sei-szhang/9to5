@@ -3,7 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import { isLlmConfigured, type BuildingSpec, type LlmPort } from "../../core";
 import { PlayScreen, type ChatPort, type PlayGraphics } from "../../game";
 import type { AppServices } from "../composition-root";
-import { hrefFor, playModeOf } from "../router";
+import { hrefFor, playModeOf, playStartOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 
 type LoadState =
@@ -54,6 +54,7 @@ export function PlayRoute(props: {
       spec={state.spec}
       graphics={settings.graphics}
       seed={seed}
+      start={playStartOf(location.hash) ?? "random"}
       dayLengthMinutes={
         playModeOf(location.hash) === "free" ? undefined : settings.game.dayLengthMinutes
       }

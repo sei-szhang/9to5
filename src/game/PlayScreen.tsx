@@ -8,7 +8,13 @@ import "./play.css";
 import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
 import { ComputerScreen, type ChatPort } from "./ComputerScreen";
-import { GameSession, type DebugInfo, type HudState, type ObjectMenu } from "./session";
+import {
+  GameSession,
+  type DebugInfo,
+  type HudState,
+  type ObjectMenu,
+  type SessionOptions,
+} from "./session";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -22,6 +28,8 @@ export interface PlayScreenProps {
   readonly spec: BuildingSpec;
   readonly graphics: PlayGraphics;
   readonly seed: number;
+  /** Start room or "random" (see `SessionOptions.start`). */
+  readonly start?: SessionOptions["start"];
   /** Real minutes per workday for the 9to5 clock; undefined = no clock (Free Play). */
   readonly dayLengthMinutes?: number | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
@@ -199,6 +207,7 @@ function useGameSession(
       quality: props.graphics.quality,
       lowWalls: props.graphics.lowWalls,
       seed: props.seed,
+      start: props.start,
       dayLengthMinutes: props.dayLengthMinutes,
       onHud: setHud,
       onNotice: props.onNotice,

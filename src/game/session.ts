@@ -22,6 +22,7 @@ import {
 import { placeStation, STATION_CLICK_M, STATION_USE_M, type ComputerStation } from "./computer";
 import {
   chooseSpawn,
+  roomSpawn,
   FloorModelCache,
   type ConnectorZone,
   type FloorModel,
@@ -59,6 +60,11 @@ export interface SessionOptions {
   readonly quality: QualityPreset;
   readonly lowWalls: boolean;
   readonly seed: number;
+  /**
+   * Where to start: a room (`{ floorId, roomId }`, the floorplan Test button), "random" for a
+   * random room (human feedback 5), or undefined for the building's spawn rules.
+   */
+  readonly start?: { readonly floorId: string; readonly roomId: string } | "random" | undefined;
   /** Real minutes per workday (settings `game.dayLengthMinutes`); undefined = no clock. */
   readonly dayLengthMinutes?: number | undefined;
   readonly onHud: (hud: HudState) => void;
@@ -148,7 +154,14 @@ export class GameSession {
     private readonly options: SessionOptions,
   ) {
     const base = new FloorModelCache(spec);
-    const spawn = chooseSpawn(spec, (id) => base.get(id), new Rng(options.seed));
+    const modelFor = (id: string) => base.get(id);
+    const rng = new Rng(options.seed);
+    const start = options.start;
+    const spawn =
+      (start === undefined
+        ? undefined
+        : roomSpawn(spec, modelFor, rng, start === "random" ? undefined : start)) ??
+      chooseSpawn(spec, modelFor, rng);
     this.spawn = spawn;
     // A computer station beside the start point (issue #40); session-only, never saved.
     const placed = placeStation(spec, spawn, base.get(spawn.floorId));

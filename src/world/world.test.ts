@@ -9,6 +9,7 @@ import {
   nearestPoi,
   pathDistance,
   roomAt,
+  roomSpawn,
   roomsWhere,
   triangulate,
 } from "./index";
@@ -217,5 +218,21 @@ describe("FloorModelCache", () => {
     small.get("f1");
     small.get("f2");
     expect(small.size).toBe(1);
+  });
+});
+
+describe("roomSpawn (human feedback 3, 5)", () => {
+  it("starts in a random open room, or in the picked room", () => {
+    const modelFor = (id: string) => cache.get(id);
+    for (const seed of [1, 2, 3, 4]) {
+      const s = roomSpawn(demo, modelFor, new Rng(seed))!;
+      const room = roomAt(cache.get(s.floorId), s.position)!;
+      expect(["corridor", "lobby", "stair", "elevator", "utility"]).not.toContain(room.type);
+      expect(room.restricted).toBe(false);
+    }
+    const target = f2.rooms.find((r) => r.label === "206")!;
+    const picked = roomSpawn(demo, modelFor, new Rng(1), { floorId: "f2", roomId: target.id })!;
+    expect(picked.floorId).toBe("f2");
+    expect(roomAt(f2, picked.position)?.id).toBe(target.id);
   });
 });

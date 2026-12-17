@@ -1,0 +1,76 @@
+import type { JSX } from "preact";
+import { useState } from "preact/hooks";
+import type { FloorPlan } from "../../plan";
+
+/** A start room: floor and space id. */
+export interface StartRoom {
+  readonly floorId: string;
+  readonly roomId: string;
+}
+
+/** Filterable list of every space (floor, id, kind, label, name) to pick a test start room. */
+export function StartPicker(props: {
+  readonly plan: FloorPlan;
+  readonly value: StartRoom | undefined;
+  readonly onChange: (room: StartRoom) => void;
+}): JSX.Element {
+  const [filter, setFilter] = useState("");
+  const rows = props.plan.floors.flatMap((f) =>
+    f.spaces.map((s) => ({
+      floorId: f.id,
+      floorName: f.name,
+      s,
+      text: [f.id, f.name, s.id, s.kind, s.label, s.name, s.type].join(" ").toLowerCase(),
+    })),
+  );
+  const words = filter.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = rows.filter((r) => words.every((w) => r.text.includes(w)));
+  return (
+    <div class="fp-picker">
+      <input
+        type="search"
+        placeholder="Filter by floor, id, kind, label, name…"
+        value={filter}
+        onInput={(e) => {
+          setFilter(e.currentTarget.value);
+        }}
+        aria-label="Filter start rooms"
+      />
+      <div class="fp-picker__list" role="listbox" aria-label="Start room">
+        <table>
+          <thead>
+            <tr>
+              <th>Floor</th>
+              <th>Id</th>
+              <th>Kind</th>
+              <th>Label</th>
+              <th>Name</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((r) => {
+              const selected = props.value?.floorId === r.floorId && props.value.roomId === r.s.id;
+              return (
+                <tr
+                  key={`${r.floorId}/${r.s.id}`}
+                  role="option"
+                  aria-selected={selected}
+                  class={selected ? "fp-picker__row--selected" : undefined}
+                  onClick={() => {
+                    props.onChange({ floorId: r.floorId, roomId: r.s.id });
+                  }}
+                >
+                  <td>{r.floorName}</td>
+                  <td>{r.s.id}</td>
+                  <td>{r.s.kind}</td>
+                  <td>{r.s.label ?? ""}</td>
+                  <td>{r.s.name ?? ""}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

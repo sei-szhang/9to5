@@ -41,9 +41,22 @@ export function playModeOf(hash: string): PlayMode {
   return new URLSearchParams(query).get("mode") === "free" ? "free" : "timed";
 }
 
-/** The hash that plays a building in a mode (issue #39). */
-export function playHref(buildingId: string, mode: PlayMode): string {
-  return `${hrefFor("play", buildingId)}?mode=${mode}`;
+/** The hash that plays a building in a mode (issue #39), optionally from a room (`floor/room`). */
+export function playHref(
+  buildingId: string,
+  mode: PlayMode,
+  start?: { readonly floorId: string; readonly roomId: string },
+): string {
+  const room = start ? `&start=${encodeURIComponent(`${start.floorId}/${start.roomId}`)}` : "";
+  return `${hrefFor("play", buildingId)}?mode=${mode}${room}`;
+}
+
+/** The start room in a play hash (`start=floor/room`), or undefined. */
+export function playStartOf(hash: string): { floorId: string; roomId: string } | undefined {
+  const value = new URLSearchParams(hash.split("?")[1] ?? "").get("start");
+  const slash = value?.indexOf("/") ?? -1;
+  if (!value || slash <= 0) return undefined;
+  return { floorId: value.slice(0, slash), roomId: value.slice(slash + 1) };
 }
 
 /** Builds the hash for a route. Hash routing works from `file://`. */

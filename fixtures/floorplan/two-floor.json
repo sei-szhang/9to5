@@ -1,0 +1,456 @@
+{
+  "format": "9to5-floorplan",
+  "version": 1,
+  "building": {
+    "id": "plan-two-floor-demo",
+    "name": "Two-floor demo",
+    "units": "m",
+    "scale": {
+      "method": "dimension",
+      "estimated": false,
+      "notes": "Synthetic test building; 20 m x 10 m."
+    }
+  },
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Floor 1",
+      "level": 1,
+      "walls": [
+        {
+          "id": "f1-ext",
+          "points": [
+            [0, 0],
+            [20, 0],
+            [20, 10],
+            [0, 10],
+            [0, 0]
+          ],
+          "kind": "exterior",
+          "thicknessM": 0.25
+        },
+        {
+          "id": "f1-n",
+          "points": [
+            [0, 4],
+            [12, 4]
+          ],
+          "kind": "interior"
+        },
+        {
+          "id": "f1-s",
+          "points": [
+            [0, 6],
+            [20, 6]
+          ],
+          "kind": "interior"
+        },
+        {
+          "id": "f1-p1",
+          "points": [
+            [6, 0],
+            [6, 4]
+          ],
+          "kind": "interior"
+        },
+        {
+          "id": "f1-p2",
+          "points": [
+            [12, 0],
+            [12, 4]
+          ],
+          "kind": "interior"
+        },
+        {
+          "id": "f1-p3",
+          "points": [
+            [10, 6],
+            [10, 10]
+          ],
+          "kind": "interior"
+        },
+        {
+          "id": "f1-p4",
+          "points": [
+            [14, 6],
+            [14, 10]
+          ],
+          "kind": "interior"
+        }
+      ],
+      "spaces": [
+        {
+          "id": "r101",
+          "kind": "room",
+          "polygon": [
+            [0, 0],
+            [6, 0],
+            [6, 4],
+            [0, 4]
+          ],
+          "label": "101",
+          "name": "Office",
+          "type": "office",
+          "restricted": false
+        },
+        {
+          "id": "r102",
+          "kind": "room",
+          "polygon": [
+            [6, 0],
+            [12, 0],
+            [12, 4],
+            [6, 4]
+          ],
+          "label": "102",
+          "name": "Office",
+          "type": "office",
+          "restricted": false
+        },
+        {
+          "id": "lobby1",
+          "kind": "lobby",
+          "polygon": [
+            [12, 0],
+            [20, 0],
+            [20, 4],
+            [12, 4]
+          ],
+          "label": "Lobby",
+          "restricted": false
+        },
+        {
+          "id": "cor1",
+          "kind": "corridor",
+          "polygon": [
+            [0, 4],
+            [20, 4],
+            [20, 6],
+            [0, 6]
+          ],
+          "restricted": false
+        },
+        {
+          "id": "r103",
+          "kind": "room",
+          "polygon": [
+            [0, 6],
+            [10, 6],
+            [10, 10],
+            [0, 10]
+          ],
+          "label": "103",
+          "name": "Conference",
+          "type": "conference",
+          "restricted": false
+        },
+        {
+          "id": "r104",
+          "kind": "room",
+          "polygon": [
+            [10, 6],
+            [14, 6],
+            [14, 10],
+            [10, 10]
+          ],
+          "label": "104",
+          "type": "restroom",
+          "restricted": false
+        },
+        {
+          "id": "st1",
+          "kind": "room",
+          "polygon": [
+            [14, 6],
+            [20, 6],
+            [20, 10],
+            [14, 10]
+          ],
+          "label": "Stair A",
+          "type": "stair",
+          "restricted": false
+        }
+      ],
+      "connections": [
+        {
+          "id": "d101",
+          "kind": "door",
+          "at": [3, 4],
+          "width": 0.9,
+          "connects": [
+            "r101",
+            "cor1"
+          ]
+        },
+        {
+          "id": "d102",
+          "kind": "door",
+          "at": [9, 4],
+          "width": 0.9,
+          "connects": [
+            "r102",
+            "cor1"
+          ]
+        },
+        {
+          "id": "o101",
+          "kind": "opening",
+          "at": [16, 4],
+          "width": 7.6,
+          "connects": [
+            "lobby1",
+            "cor1"
+          ],
+          "note": "Open passage, no wall."
+        },
+        {
+          "id": "d103",
+          "kind": "double-door",
+          "at": [5, 6],
+          "width": 1.8,
+          "connects": [
+            "r103",
+            "cor1"
+          ]
+        },
+        {
+          "id": "d104",
+          "kind": "door",
+          "at": [12, 6],
+          "width": 0.9,
+          "connects": [
+            "r104",
+            "cor1"
+          ]
+        },
+        {
+          "id": "o102",
+          "kind": "opening",
+          "at": [17, 6],
+          "width": 2,
+          "connects": [
+            "st1",
+            "cor1"
+          ]
+        },
+        {
+          "id": "d100",
+          "kind": "double-door",
+          "at": [20, 2],
+          "width": 1.8,
+          "connects": [
+            "lobby1",
+            "outside"
+          ]
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "f1-col1",
+          "kind": "column",
+          "polygon": [
+            [15.8, 1.8],
+            [16.2, 1.8],
+            [16.2, 2.2],
+            [15.8, 2.2]
+          ]
+        }
+      ],
+      "voids": [],
+      "pois": [
+        {
+          "id": "f1-water",
+          "kind": "water",
+          "at": [19, 5],
+          "space": "cor1"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "Floor 2",
+      "level": 2,
+      "walls": [
+        {
+          "id": "f2-ext",
+          "points": [
+            [0, 0],
+            [20, 0],
+            [20, 10],
+            [0, 10],
+            [0, 0]
+          ],
+          "kind": "exterior",
+          "thicknessM": 0.25
+        },
+        {
+          "id": "f2-n",
+          "points": [
+            [0, 4],
+            [20, 4]
+          ],
+          "kind": "interior"
+        },
+        {
+          "id": "f2-s",
+          "points": [
+            [0, 6],
+            [20, 6]
+          ],
+          "kind": "interior"
+        },
+        {
+          "id": "f2-p1",
+          "points": [
+            [10, 0],
+            [10, 4]
+          ],
+          "kind": "interior"
+        },
+        {
+          "id": "f2-p2",
+          "points": [
+            [14, 6],
+            [14, 10]
+          ],
+          "kind": "interior"
+        }
+      ],
+      "spaces": [
+        {
+          "id": "r201",
+          "kind": "room",
+          "polygon": [
+            [0, 0],
+            [10, 0],
+            [10, 4],
+            [0, 4]
+          ],
+          "label": "201",
+          "type": "open-work",
+          "restricted": false
+        },
+        {
+          "id": "r202",
+          "kind": "room",
+          "polygon": [
+            [10, 0],
+            [20, 0],
+            [20, 4],
+            [10, 4]
+          ],
+          "label": "202",
+          "type": "it",
+          "restricted": true
+        },
+        {
+          "id": "cor2",
+          "kind": "corridor",
+          "polygon": [
+            [0, 4],
+            [20, 4],
+            [20, 6],
+            [0, 6]
+          ],
+          "restricted": false
+        },
+        {
+          "id": "r203",
+          "kind": "room",
+          "polygon": [
+            [0, 6],
+            [14, 6],
+            [14, 10],
+            [0, 10]
+          ],
+          "label": "203",
+          "type": "kitchen",
+          "restricted": false
+        },
+        {
+          "id": "st2",
+          "kind": "room",
+          "polygon": [
+            [14, 6],
+            [20, 6],
+            [20, 10],
+            [14, 10]
+          ],
+          "label": "Stair A",
+          "type": "stair",
+          "restricted": false
+        }
+      ],
+      "connections": [
+        {
+          "id": "d201",
+          "kind": "door",
+          "at": [5, 4],
+          "width": 0.9,
+          "connects": [
+            "r201",
+            "cor2"
+          ]
+        },
+        {
+          "id": "d202",
+          "kind": "door",
+          "at": [15, 4],
+          "width": 0.9,
+          "connects": [
+            "r202",
+            "cor2"
+          ]
+        },
+        {
+          "id": "d203",
+          "kind": "door",
+          "at": [7, 6],
+          "width": 0.9,
+          "connects": [
+            "r203",
+            "cor2"
+          ]
+        },
+        {
+          "id": "o201",
+          "kind": "opening",
+          "at": [17, 6],
+          "width": 2,
+          "connects": [
+            "st2",
+            "cor2"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": []
+    }
+  ],
+  "connectors": [
+    {
+      "id": "stair-a",
+      "kind": "stairs",
+      "name": "Stair A",
+      "stops": [
+        {
+          "floor": "f1",
+          "at": [17, 8]
+        },
+        {
+          "floor": "f2",
+          "at": [17, 8]
+        }
+      ]
+    }
+  ],
+  "starts": [
+    {
+      "floor": "f1",
+      "at": [3, 2],
+      "name": "Office 101"
+    }
+  ],
+  "uncertain": []
+}

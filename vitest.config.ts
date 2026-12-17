@@ -60,6 +60,7 @@ export default defineConfig({
         lines: 70,
         "src/core/**": DOMAIN_THRESHOLD,
         "src/importer/**": DOMAIN_THRESHOLD,
+        "src/plan/**": DOMAIN_THRESHOLD,
         "src/world/**": DOMAIN_THRESHOLD,
         "src/sim/**": DOMAIN_THRESHOLD,
         "src/content/**": DOMAIN_THRESHOLD,

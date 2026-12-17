@@ -1,5 +1,5 @@
 import { nextLeg, type RouteLeg } from "./floor-map";
-import { objectAt, type ObjectAction, type ObjectInfo } from "./object-info";
+import { type ObjectAction, type ObjectInfo } from "./object-info";
 import { CellFlag, EventBus, Rng, type BuildingSpec, type CoreEvents, type Vec2 } from "../core";
 import {
   createRenderer,
@@ -529,8 +529,8 @@ export class GameSession {
   }
 
   /**
-   * A click on an object opens its info menu (SCR-020); a click on the floor walks there.
-   * Returns true when a menu opened.
+   * A click walks there (a click on a connector badge also uses it); a click on the computer
+   * within reach opens it. Returns true when the computer opened.
    */
   private clickAt(clientX: number, clientY: number): boolean {
     const rect = this.options.canvas.getBoundingClientRect();
@@ -548,17 +548,11 @@ export class GameSession {
       this.moveTo(hit, false);
       return false;
     }
-    const info =
-      this.options.onObjectMenu && picked.objectPoint
-        ? objectAt(this.spec, this.sim.model, picked.objectPoint)
-        : undefined;
-    if (info) {
-      this.options.onObjectMenu?.({ info, x: clientX, y: clientY });
-      return true;
-    }
+    // No info pop-up on click any more (issue #2 feedback 8): a click on an object walks there,
+    // and a click on a stair or elevator badge also uses it.
     this.options.onObjectMenu?.(undefined);
     this.route = undefined;
-    this.moveTo(hit, false);
+    this.moveTo(hit, picked.objectPoint !== undefined);
     return false;
   }
 

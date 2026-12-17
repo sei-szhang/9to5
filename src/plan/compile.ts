@@ -4,6 +4,7 @@ import {
   distanceToSegment,
   doorNearWall,
   isCounterClockwise,
+  polygonContains,
   reversePolygon,
   type BuildingSpec,
   type DoorSpec,
@@ -108,7 +109,7 @@ function wallsAndDoors(floor: PlanFloor): { walls: WallSpec[]; doors: DoorSpec[]
           BUILDING_DEFAULTS.doorHostWallToleranceThicknesses * s.thicknessPx,
         ),
     );
-    return toDoor(c, at, widthPx, angle, hosts);
+    return { ...toDoor(c, at, widthPx, angle, hosts), swingSide: swingInto(floor, c, angle) };
   });
   const walls = segments.map((s) => ({
     ...META,
@@ -119,6 +120,20 @@ function wallsAndDoors(floor: PlanFloor): { walls: WallSpec[]; doors: DoorSpec[]
     kind: s.kind,
   }));
   return { walls, doors };
+}
+
+/**
+ * Doors swing into the room, not into the corridor (issue #2 feedback 9): the side of the wall
+ * whose point half a meter off the center lies in the connected `room` space (the first one when
+ * both are rooms). Openings do not swing.
+ */
+function swingInto(floor: PlanFloor, c: PlanConnection, angle: number): 1 | -1 | 0 {
+  if (c.kind === "opening") return 0;
+  const spaces = c.connects.flatMap((id) => floor.spaces.filter((s) => s.id === id));
+  const room = spaces.find((s) => s.kind === "room") ?? spaces[0];
+  if (!room) return 1;
+  const probe: Vec2 = [c.at[0] - Math.sin(angle) * 0.5, c.at[1] + Math.cos(angle) * 0.5];
+  return polygonContains(room.polygon, probe) ? 1 : -1;
 }
 
 function toDoor(

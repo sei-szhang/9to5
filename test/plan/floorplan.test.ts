@@ -33,6 +33,15 @@ describe("two-floor synthetic plan (SCR-028 acceptance)", () => {
     expect(compileFloorPlan(check.plan!, OPTS)).toEqual(spec);
   });
 
+  it("swings doors into the room, not the corridor", () => {
+    const spec = compileFloorPlan(check.plan!, OPTS);
+    const d101 = spec.floors[0]!.doors.find((d) => d.id === "d101")!;
+    const d203 = spec.floors[1]!.doors.find((d) => d.id === "d203")!;
+    expect(d101.swingSide).toBe(-1); // r101 lies north (-y) of its wall
+    expect(d203.swingSide).toBe(1); // r203 lies south (+y)
+    expect(spec.floors[0]!.doors.find((d) => d.id === "o101")!.swingSide).toBe(0);
+  });
+
   it("lets the player walk from room 101 through the corridor to the stairs and on floor 2", () => {
     // k = 1 so plan meters are world meters (the game derives k > 1 for narrow corridors).
     const cache = new FloorModelCache({ ...compileFloorPlan(check.plan!, OPTS), worldScale: 1 });

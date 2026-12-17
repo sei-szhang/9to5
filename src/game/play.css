@@ -468,3 +468,37 @@
   border-color: var(--color-accent);
   background: var(--color-accent);
 }
+.play__loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #1e2127;
+  color: #fff;
+  z-index: 20;
+}
+.play__loading-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+.play__loading-bar {
+  width: min(24rem, 70vw);
+  height: 0.6rem;
+  background: #3a3f48;
+  border-radius: 0.3rem;
+  overflow: hidden;
+}
+.play__loading-fill {
+  height: 100%;
+  background: #7c5cff;
+  transition: width 0.2s;
+}
+.play__loading-label {
+  margin: 0;
+  color: #c9ccd3;
+  font-size: 0.9rem;
+}

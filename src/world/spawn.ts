@@ -213,21 +213,22 @@ export function roomSpawn(
   rng: Rng,
   pick?: { readonly floorId: string; readonly roomId: string },
 ): SpawnPoint | undefined {
+  // Candidates come from the spec, so only the chosen room's floor is built (large buildings).
   const candidates = building.floors.flatMap((f) =>
-    modelFor(f.id)
-      .rooms.filter((r) =>
+    f.rooms
+      .filter((r) =>
         pick
           ? f.id === pick.floorId && r.id === pick.roomId
           : !r.restricted && !NOT_A_START_ROOM.has(r.type),
       )
-      .map((r) => ({ floorId: f.id, room: r })),
+      .map((r) => ({ floorId: f.id, roomId: r.id })),
   );
   for (let left = candidates.length; left > 0; left -= 1) {
-    const i = pick ? 0 : rng.int(0, left - 1);
-    const [c] = candidates.splice(i, 1);
-    const at = c?.room.interiorPoint;
-    if (!c || !at) continue;
+    const [c] = candidates.splice(pick ? 0 : rng.int(0, left - 1), 1);
+    if (!c) continue;
     const model = modelFor(c.floorId);
+    const at = model.rooms.find((r) => r.id === c.roomId)?.interiorPoint;
+    if (!at) continue;
     const p = pick ? new Navigator(model).nearestStandable(at, 2) : standNear(model, at, 2);
     if (p)
       return {

@@ -14,6 +14,7 @@ import {
   type HudState,
   type ObjectMenu,
   type SessionOptions,
+  prepareSession,
 } from "./session";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
@@ -57,29 +58,23 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const session = useRef<GameSession | undefined>(undefined);
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const [paused, setPaused] = useState(false);
-  const [graphics, setGraphics] = useState(props.graphics);
+  const [graphics, changeGraphics] = useGraphics(props, session);
   const [showMap, setShowMap] = useState(props.graphics.minimap);
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
   const [computer, setComputer] = usePausingComputer(session, paused);
-
-  useGameSession(props, canvas, minimap, session, setHud, setMenu, setComputer);
-
+  const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
+  useGameSession(props, canvas, minimap, session, { setHud, setMenu, setComputer, setLoading });
   usePlayKeys(
     session,
     { menu: menu !== undefined, bigMap },
     { setMenu, setPaused, setShowMap, setBigMap },
   );
 
-  const changeGraphics = (next: PlayGraphics): void => {
-    setGraphics(next);
-    session.current?.applyGraphics(next.quality, next.lowWalls);
-    props.onGraphics(next);
-  };
-
   return (
     <div class="play">
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
+      {loading ? <LoadingScreen name={props.spec.name} loading={loading} /> : null}
       <Corner hud={hud} minimap={minimap} showMap={showMap} />
       {hud ? <Hud hud={hud} /> : null}
       {paused ? null : (
@@ -189,45 +184,113 @@ function isTyping(e: KeyboardEvent): boolean {
   return t?.tagName === "INPUT" || t?.tagName === "TEXTAREA";
 }
 
+/** Graphics state that also applies to the running session and is saved. */
+function useGraphics(
+  props: PlayScreenProps,
+  session: { current: GameSession | undefined },
+): [PlayGraphics, (next: PlayGraphics) => void] {
+  const [graphics, setGraphics] = useState(props.graphics);
+  const change = (next: PlayGraphics): void => {
+    setGraphics(next);
+    session.current?.applyGraphics(next.quality, next.lowWalls);
+    props.onGraphics(next);
+  };
+  return [graphics, change];
+}
+
+const FIRST_LOADING: Loading = { fraction: 0.1, label: "Loading…" };
+
+/** Loading progress: a fraction 0–1 and what is happening. */
+export interface Loading {
+  readonly fraction: number;
+  readonly label: string;
+}
+
+/** Simple loading screen with a progress bar while a building is prepared (human feedback 10). */
+export function LoadingScreen(props: {
+  readonly name: string;
+  readonly loading: Loading;
+}): JSX.Element {
+  const percent = Math.round(props.loading.fraction * 100);
+  return (
+    <div
+      class="play__loading"
+      role="progressbar"
+      aria-valuenow={percent}
+      aria-valuemin={0}
+      aria-valuemax={100}
+    >
+      <p class="play__loading-name">{props.name}</p>
+      <div class="play__loading-bar">
+        <div class="play__loading-fill" style={{ width: `${String(percent)}%` }} />
+      </div>
+      <p class="play__loading-label">{props.loading.label}</p>
+    </div>
+  );
+}
+
+interface SessionSetters {
+  readonly setHud: (hud: HudState) => void;
+  readonly setMenu: (menu: ObjectMenu | undefined) => void;
+  readonly setComputer: (open: boolean) => void;
+  readonly setLoading: (loading: Loading | undefined) => void;
+}
+
 /** Creates the session once the canvases exist and keeps the canvas size in sync. */
 function useGameSession(
   props: PlayScreenProps,
   canvas: { current: HTMLCanvasElement | null },
   minimap: { current: HTMLCanvasElement | null },
   session: { current: GameSession | undefined },
-  setHud: (hud: HudState) => void,
-  setMenu: (menu: ObjectMenu | undefined) => void,
-  setComputer: (open: boolean) => void,
+  set: SessionSetters,
 ): void {
   useEffect(() => {
-    if (!canvas.current || !minimap.current) return undefined;
-    const s = new GameSession(props.spec, {
-      canvas: canvas.current,
-      minimap: minimap.current,
-      quality: props.graphics.quality,
-      lowWalls: props.graphics.lowWalls,
-      seed: props.seed,
-      start: props.start,
-      dayLengthMinutes: props.dayLengthMinutes,
-      onHud: setHud,
-      onNotice: props.onNotice,
-      onObjectMenu: setMenu,
-      onComputer: () => {
-        setComputer(true);
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    const report = (fraction: number, label: string): void => {
+      if (!cancelled) set.setLoading({ fraction, label });
+    };
+    void prepareSession(props.spec, { seed: props.seed, start: props.start }, report).then(
+      (prepared) => {
+        if (cancelled || !canvas.current || !minimap.current) return;
+        const s = new GameSession(
+          props.spec,
+          {
+            canvas: canvas.current,
+            minimap: minimap.current,
+            quality: props.graphics.quality,
+            lowWalls: props.graphics.lowWalls,
+            seed: props.seed,
+            start: props.start,
+            dayLengthMinutes: props.dayLengthMinutes,
+            onHud: set.setHud,
+            onNotice: props.onNotice,
+            onObjectMenu: set.setMenu,
+            onComputer: () => {
+              set.setComputer(true);
+            },
+          },
+          prepared,
+        );
+        session.current = s;
+        const view = canvas.current;
+        const observer = new ResizeObserver(() => {
+          s.resize(view.clientWidth, view.clientHeight);
+        });
+        observer.observe(view);
+        s.resize(view.clientWidth, view.clientHeight);
+        s.start();
+        set.setLoading(undefined);
+        cleanup = () => {
+          observer.disconnect();
+          s.dispose();
+          session.current = undefined;
+        };
       },
-    });
-    session.current = s;
-    const view = canvas.current;
-    const observer = new ResizeObserver(() => {
-      s.resize(view.clientWidth, view.clientHeight);
-    });
-    observer.observe(view);
-    s.resize(view.clientWidth, view.clientHeight);
-    s.start();
+    );
     return () => {
-      observer.disconnect();
-      s.dispose();
-      session.current = undefined;
+      cancelled = true;
+      cleanup?.();
     };
   }, [props.spec]);
 }

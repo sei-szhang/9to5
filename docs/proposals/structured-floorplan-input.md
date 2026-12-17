@@ -1,6 +1,6 @@
 # Proposal: structured floor-plan input (replaces the image parser)
 
-Status: **proposed, revision 2, for the human's review**. No code changes yet. Becomes SCR-028
+Status: **proposed, revision 3, approved by the human 2026-12-17**. No code changes yet. Becomes SCR-028
 once approved. Revision 2 folds in the human's design review (meters only, explicit navigation,
 image-free tests).
 
@@ -61,17 +61,29 @@ second measurement, distortion check, `estimated`); order of work (frame and sca
 columns); a worked two-floor example; common mistakes; a self-check list matching section 2; and a
 copy-paste prompt asking for JSON only.
 
-## 4. Editor changes
+## 4. Workflow: viewer and verifier first, editor later
 
-1. **Open floor-plan file**; **issues panel** that jumps to each issue.
-2. **Optional image underlay per floor**, with its own image-to-plan transform: match two points to
-   place, rotate and uniformly scale the image; a third point reports the fit error. Moving the
-   underlay **never changes the geometry**.
-3. **Rescale geometry** is a separate, deliberate, undoable command: pick two points, enter the
-   measured distance, and every floor scales about the origin.
-4. **Edit tools**: walls and vertices; spaces (draw, reshape, label, kind); connections (click a
-   boundary to add, drag, set width/kind/`connects`); stairs and starts reuse the Link and Start steps.
-5. **Export floor-plan JSON** (round trip back to ChatGPT) and **Save and play**.
+1. **Draft.** ChatGPT gets the plans plus the authoring package (JSON Schema, prompt, ID and
+   geometry conventions, worked two-floor example) and returns a `9to5-floorplan` file. It lists
+   features it is unsure of.
+2. **Verify in 9to5.** Open the file in the **floor viewer** (floor switcher, pan and zoom, layer
+   toggles, optional underlay). The validator's **problem list** is the key output: each line has a
+   severity, code, floor id, element ids and a plain fix hint, e.g.
+   `ERROR connection-space-mismatch f1/c12: connects r101 and cor1 but does not touch cor1`.
+   The list can be copied or exported as text and pasted back to ChatGPT, which returns a corrected
+   file. Repeat until clean.
+3. **Play.** Errors block play; warnings do not. Play compiles the loaded file into a `BuildingSpec`.
+
+**Saving and versioning.** The JSON file is the source of truth, kept in Git or as named copies;
+the schema version names the format, not the plan revision. Exports always hold the whole building
+(stair links span floors), keep ids of unchanged elements, and use stable key order and number
+formatting, so an unchanged export has no diff and an edit shows as one. Images stay external.
+
+**Editor features come later, only for fixes ChatGPT cannot make.** Candidates, in order: move
+vertices; add, move or delete connections and set `connects`; labels and space kind; stair links;
+start points; undo; Save / Save As. Later still: split a merged space, snapping, exact distances,
+obstacles and voids. The underlay's 2+1 point alignment never moves geometry; rescale is a
+separate deliberate command.
 
 ## 5. The image importer
 
@@ -85,10 +97,12 @@ the last phase (the code stays in git history). That also cuts the single-file b
 - New suite of small hand-checked JSON fixtures: schema validation, compilation, editor export and
   reimport, in-game navigation.
 - **First acceptance test (image-free):** a synthetic two-floor file with a main corridor, an open
-  passage, a few doors and a stair. It must compile; geometry must survive an export/reimport round
-  trip; the player must start in a room, pass through the opening into the corridor and reach
-  floor 2 by the stairs (via the sim). A copy with one deliberately wrong `connects` must produce
-  exactly that connection's issue code.
+  passage, a few doors and a stair. It must compile, produce no problems, and export with no diff;
+  the player must start in a room, pass through the opening into the corridor and reach floor 2 by
+  the stairs (via the sim). A copy with one deliberately wrong `connects` must produce exactly that
+  connection's problem line. Editor round-trip tests (fix a connection, link a stair, save, reopen,
+  play; split a merged space) arrive with the editor features.
+- The suite's failure cases stay as examples for the authoring guide and future JSON scenarios.
 
 ## 7. Spec and module impact (SCR-028)
 
@@ -99,18 +113,12 @@ the last phase (the code stays in git history). That also cuts the single-file b
   `BuildingSpec` → floor-plan exporter. `editor → plan`; the `editor → importer` edge goes away.
   `world` drops the solid-room rule; `sim`, `render`, `game` are otherwise unchanged.
 
-## 8. Phases and rough size
+## 8. Phases
 
-| Phase | Delivers                                                                                                     | Size    |
-| ----- | ------------------------------------------------------------------------------------------------------------ | ------- |
-| A     | `plan` module, JSON Schema, two-floor fixture and acceptance test, "Open file → Play"; suite retired from CI | 1–2 PRs |
-| B     | Authoring guide with the worked example                                                                      | 1 PR    |
-| C     | Editor: open file, issues panel, underlay with 2+1 point alignment, rescale, export                          | 1 PR    |
-| D     | Editor edit tools (walls, spaces, connections)                                                               | 1–2 PRs |
-| E     | Importer and Tesseract removed from the build                                                                | 1 PR    |
+| Phase | Delivers                                                                                                                                                                                 | Size      |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 1     | `plan` module (schema, JSON Schema, compiler, validator, exporter), two-floor fixture and acceptance test, viewer with copyable problem list, Open file then Play; suite retired from CI | 2–3 PRs   |
+| 2     | Authoring package for ChatGPT (guide, prompt, worked example)                                                                                                                            | 1 PR      |
+| 3+    | Editor features from section 4, only where ChatGPT can't fix it; importer and Tesseract removed from the build                                                                           | as needed |
 
-After phase A the human can play a building straight from a ChatGPT file.
-
-## Open question for the human
-
-Origin and axes: building corner with y down as drawn (proposed), or y up (CAD convention)?
+Decided: y down as drawn, origin at a building corner.

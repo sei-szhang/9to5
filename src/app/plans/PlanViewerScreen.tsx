@@ -1,17 +1,21 @@
-import type { JSX } from "preact";
-import { useMemo, useState } from "preact/hooks";
+import type { JSX, RefObject } from "preact";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
   compileFloorPlan,
   type PlanFloor,
   formatProblem,
   formatProblemList,
   validateFloorPlanText,
+  type FloorPlan,
   type PlanCheck,
   type PlanProblem,
 } from "../../plan";
+import type { BuildingSpec } from "../../core";
 import type { AppServices } from "../composition-root";
 import { downloadText } from "../download";
-import { playHref } from "../router";
+import { hrefFor, playHref } from "../router";
+import { listSavedSpecs, loadSpecText, saveSpec } from "./spec-store";
+import { StartPicker, type StartRoom } from "./StartPicker";
 import { FloorSvg } from "./FloorSvg";
 import { floorPoints, placeIndex, viewBoxOf, type ElementPlace } from "./plan-geometry";
 import { AuthoringHelp } from "./AuthoringHelp";
@@ -19,25 +23,79 @@ import "./plans.css";
 
 interface Loaded {
   readonly name: string;
+  readonly text: string;
   readonly check: PlanCheck;
 }
 
-/** Floorplan spec viewer and verifier (SCR-028): open a spec, see its problems, play. */
-export function PlanViewerScreen({ services }: { readonly services: AppServices }): JSX.Element {
+/**
+ * Floorplan spec viewer and verifier (SCR-028): open, paste or reload a spec, edit its JSON, see
+ * its problems, save it and test it in Free Play from a chosen room (human feedback 3, 6).
+ */
+export function PlanViewerScreen(props: {
+  readonly services: AppServices;
+  readonly buildingId?: string | undefined;
+}): JSX.Element {
+  const { services, buildingId } = props;
   const [loaded, setLoaded] = useState<Loaded | undefined>();
-  const [paste, setPaste] = useState("");
+  const [note, setNote] = useState("");
+  const area = useRef<HTMLTextAreaElement>(null);
   const load = (name: string, text: string): void => {
-    setLoaded({ name, check: validateFloorPlanText(text) });
+    if (area.current) area.current.value = text;
+    setLoaded({ name, text, check: validateFloorPlanText(text) });
   };
+  useEffect(() => {
+    if (buildingId === undefined) return;
+    void loadSpecText(services.storage, buildingId).then((text) => {
+      if (text === undefined) setNote("That building has no saved floorplan spec.");
+      else load(buildingId, text);
+    });
+  }, [buildingId]);
   return (
     <div class="screen fp-screen">
       <p class="screen__lead">
         A <strong>floorplan spec</strong> is a JSON file that describes every floor of a building.
-        Open one to check it: 9to5 lists every problem, and you can play it once there are no
-        errors.
+        Open or paste one to check it: 9to5 lists every problem. Once there are no errors you can
+        save it and test it.
       </p>
-      <AuthoringHelp open={!loaded} />
-      <div class="fp-open">
+      <AuthoringHelp open={!loaded && buildingId === undefined} />
+      <SavedSpecs services={services} />
+      <SpecEditor area={area} onCheck={load} />
+      {note ? <p class="muted">{note}</p> : null}
+      {loaded ? <Report key={loaded.text} services={services} loaded={loaded} /> : null}
+    </div>
+  );
+}
+
+function SavedSpecs({ services }: { services: AppServices }): JSX.Element | null {
+  const [saved, setSaved] = useState<Awaited<ReturnType<typeof listSavedSpecs>>>([]);
+  useEffect(() => {
+    void listSavedSpecs(services.storage).then(setSaved);
+  }, []);
+  if (saved.length === 0) return null;
+  return (
+    <details class="fp-saved">
+      <summary>Saved specs ({saved.length})</summary>
+      <ul>
+        {saved.map((b) => (
+          <li key={b.id}>
+            <a href={hrefFor("plans", b.id)}>{b.name}</a>{" "}
+            <span class="muted">{b.updatedAt.slice(0, 16).replace("T", " ")}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+/** The spec's JSON: open a file into it, paste, edit, check, clear. Uncontrolled for speed. */
+function SpecEditor(props: {
+  readonly area: RefObject<HTMLTextAreaElement | null>;
+  readonly onCheck: (name: string, text: string) => void;
+}): JSX.Element {
+  const text = (): string => props.area.current?.value ?? "";
+  return (
+    <section class="fp-editor">
+      <div class="fp-actions">
         <label class="ui-button ui-button--primary">
           Open floorplan spec…
           <input
@@ -46,35 +104,50 @@ export function PlanViewerScreen({ services }: { readonly services: AppServices 
             hidden
             onChange={(e) => {
               const file = e.currentTarget.files?.[0];
+              e.currentTarget.value = "";
               if (file)
                 void file.text().then((t) => {
-                  load(file.name, t);
+                  props.onCheck(file.name, t);
                 });
             }}
           />
         </label>
-        <details class="fp-paste">
-          <summary>…or paste JSON</summary>
-          <textarea
-            rows={6}
-            value={paste}
-            onInput={(e) => {
-              setPaste(e.currentTarget.value);
-            }}
-          />
-          <button
-            type="button"
-            class="ui-button"
-            onClick={() => {
-              load("pasted JSON", paste);
-            }}
-          >
-            Check pasted JSON
-          </button>
-        </details>
+        <button
+          type="button"
+          class="ui-button"
+          onClick={() => {
+            props.onCheck("edited JSON", text());
+          }}
+        >
+          Check JSON
+        </button>
+        <button
+          type="button"
+          class="ui-button"
+          onClick={() => {
+            if (props.area.current) props.area.current.value = "";
+          }}
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          class="ui-button"
+          onClick={() => {
+            downloadText("floorplan-spec.json", text(), "application/json");
+          }}
+        >
+          Download JSON
+        </button>
       </div>
-      {loaded ? <Report services={services} loaded={loaded} /> : null}
-    </div>
+      <textarea
+        ref={props.area}
+        rows={8}
+        spellcheck={false}
+        placeholder="Paste or edit floorplan spec JSON here, then Check JSON."
+        aria-label="Floorplan spec JSON"
+      />
+    </section>
   );
 }
 
@@ -148,21 +221,20 @@ function Summary({ services, loaded }: { services: AppServices; loaded: Loaded }
   const { check, name } = loaded;
   const text = formatProblemList(check.problems);
   const [note, setNote] = useState("");
-  const play = (mode: "timed" | "free"): void => {
-    if (!check.plan) return;
-    const spec = compileFloorPlan(check.plan, {
-      now: new Date().toISOString(),
-      appVersion: __APP_VERSION__,
-    });
-    void services.storage.saveBuilding(spec).then(() => {
-      location.hash = playHref(spec.id, mode);
-    });
+  const compiled = (): BuildingSpec | undefined =>
+    check.plan
+      ? compileFloorPlan(check.plan, { now: new Date().toISOString(), appVersion: __APP_VERSION__ })
+      : undefined;
+  const save = async (): Promise<BuildingSpec | undefined> => {
+    const spec = compiled();
+    if (spec) await saveSpec(services.storage, spec, loaded.text);
+    return spec;
   };
   return (
     <div class="fp-summary">
       <p>
         <strong>{check.plan?.building.name ?? name}</strong> · {text.split("\n")[0]}
-        {check.playable ? "" : " Fix the errors to play."}
+        {check.playable ? "" : " Fix the errors to save and test."}
       </p>
       <div class="fp-actions">
         <button
@@ -195,25 +267,44 @@ function Summary({ services, loaded }: { services: AppServices; loaded: Loaded }
           class="ui-button ui-button--primary"
           disabled={!check.playable}
           onClick={() => {
-            play("timed");
+            void save().then((spec) => {
+              if (spec) setNote(`Saved "${spec.name}". Play it from Play, or reopen it here.`);
+            });
           }}
         >
-          Play (9to5)
-        </button>
-        <button
-          type="button"
-          class="ui-button"
-          disabled={!check.playable}
-          onClick={() => {
-            play("free");
-          }}
-        >
-          Free Play
+          Save
         </button>
         <span class="muted" aria-live="polite">
           {note}
         </span>
       </div>
+      {check.plan && check.playable ? <TestPanel plan={check.plan} save={save} /> : null}
+    </div>
+  );
+}
+
+function TestPanel(props: {
+  readonly plan: FloorPlan;
+  readonly save: () => Promise<BuildingSpec | undefined>;
+}): JSX.Element {
+  const [start, setStart] = useState<StartRoom | undefined>();
+  return (
+    <div class="fp-test">
+      <h3>Test in Free Play</h3>
+      <StartPicker plan={props.plan} value={start} onChange={setStart} />
+      <button
+        type="button"
+        class="ui-button"
+        disabled={!start}
+        onClick={() => {
+          void props.save().then((spec) => {
+            if (spec) location.hash = playHref(spec.id, "free", start);
+          });
+        }}
+      >
+        {start ? `Test from ${start.roomId}` : "Pick a start room to test"}
+      </button>
+      <span class="muted"> Testing also saves the spec.</span>
     </div>
   );
 }

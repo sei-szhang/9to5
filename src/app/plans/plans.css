@@ -135,3 +135,50 @@
   max-height: 20rem;
   overflow: auto;
 }
+.fp-editor textarea {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  font: 0.8rem monospace;
+  margin: 0.5rem 0;
+}
+.fp-saved {
+  margin: 0.5rem 0 1rem;
+}
+.fp-saved li {
+  margin: 0.25rem 0;
+}
+.fp-test {
+  margin-top: 0.75rem;
+  max-width: 60rem;
+}
+.fp-picker input {
+  width: 100%;
+  max-width: 30rem;
+  margin-bottom: 0.4rem;
+}
+.fp-picker__list {
+  max-height: 14rem;
+  overflow: auto;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+.fp-picker__list table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.fp-picker__list th,
+.fp-picker__list td {
+  text-align: left;
+  padding: 0.2rem 0.5rem;
+}
+.fp-picker__list tbody tr {
+  cursor: pointer;
+}
+.fp-picker__list tbody tr:hover {
+  background: #f0eefa;
+}
+.fp-picker__row--selected {
+  background: #ddd7f7 !important;
+}

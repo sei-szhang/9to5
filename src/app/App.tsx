@@ -81,7 +81,7 @@ function renderScreen(
         />
       );
     case "plans":
-      return <PlanViewerScreen services={services} />;
+      return <PlanViewerScreen key={param ?? ""} services={services} buildingId={param} />;
     case "editor":
       return <EditorRoute key={param ?? ""} services={services} buildingId={param} />;
     case "settings":

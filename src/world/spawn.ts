@@ -9,7 +9,7 @@ export interface SpawnPoint {
   readonly floorId: string;
   readonly position: Vec2;
   readonly facing: number;
-  readonly source: "spawn-marker" | "start-desk" | "exit-door" | "floor-center";
+  readonly source: "spawn-marker" | "start-desk" | "exit-door" | "floor-center" | "room";
   readonly startDeskIndex: number | undefined;
 }
 
@@ -197,4 +197,46 @@ function chairSide(model: FloorModel, p: Vec2): Vec2 {
     desk.position[0] + Math.sin(desk.rotationY) * DESK_STAND_OFFSET_M,
     desk.position[1] + Math.cos(desk.rotationY) * DESK_STAND_OFFSET_M,
   ];
+}
+
+/** Room types that are not a place to start a day in (corridors, stairs, lifts, plant). */
+const NOT_A_START_ROOM = new Set(["corridor", "lobby", "stair", "elevator", "utility"]);
+
+/**
+ * A start point inside a room (human feedback 3 and 5): the room `pick` names
+ * (`{ floorId, roomId }`), or with no pick a random open room reachable from the main halls.
+ * Undefined when no such room has a standable point; callers fall back to {@link chooseSpawn}.
+ */
+export function roomSpawn(
+  building: BuildingSpec,
+  modelFor: (floorId: string) => FloorModel,
+  rng: Rng,
+  pick?: { readonly floorId: string; readonly roomId: string },
+): SpawnPoint | undefined {
+  const candidates = building.floors.flatMap((f) =>
+    modelFor(f.id)
+      .rooms.filter((r) =>
+        pick
+          ? f.id === pick.floorId && r.id === pick.roomId
+          : !r.restricted && !NOT_A_START_ROOM.has(r.type),
+      )
+      .map((r) => ({ floorId: f.id, room: r })),
+  );
+  for (let left = candidates.length; left > 0; left -= 1) {
+    const i = pick ? 0 : rng.int(0, left - 1);
+    const [c] = candidates.splice(i, 1);
+    const at = c?.room.interiorPoint;
+    if (!c || !at) continue;
+    const model = modelFor(c.floorId);
+    const p = pick ? new Navigator(model).nearestStandable(at, 2) : standNear(model, at, 2);
+    if (p)
+      return {
+        floorId: c.floorId,
+        position: p,
+        facing: 0,
+        source: "room",
+        startDeskIndex: undefined,
+      };
+  }
+  return undefined;
 }

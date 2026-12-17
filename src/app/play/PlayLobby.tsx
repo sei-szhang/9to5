@@ -75,7 +75,7 @@ function BuildingList(props: {
             {props.onDelete ? (
               <a
                 class="play-lobby__edit"
-                href={hrefFor("editor", b.id)}
+                href={hrefFor("plans", b.id)}
                 aria-label={`Edit ${b.name}`}
               >
                 Edit

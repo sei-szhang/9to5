@@ -1,5 +1,5 @@
 /** Play mode (doc 08): session wiring and the Play screen. */
-export { PlayScreen, type PlayGraphics, type PlayScreenProps } from "./PlayScreen";
+export { LoadingScreen, PlayScreen, type PlayGraphics, type PlayScreenProps } from "./PlayScreen";
 export { ComputerScreen, type ChatPort } from "./ComputerScreen";
 export { placeStation, type ComputerStation } from "./computer";
 export {

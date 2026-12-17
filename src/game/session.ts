@@ -53,6 +53,62 @@ export interface DebugInfo {
   readonly cellFlags: string;
 }
 
+/** Start point, station and floor models, computed before the 3D scene (loading screen). */
+export interface PreparedSession {
+  readonly spawn: SpawnPoint;
+  readonly placed: ReturnType<typeof placeStation>;
+  readonly models: FloorModelCache;
+}
+
+function startSession(
+  spec: BuildingSpec,
+  options: Pick<SessionOptions, "seed" | "start">,
+): SpawnPoint {
+  const base = new FloorModelCache(spec);
+  const modelFor = (id: string) => base.get(id);
+  const rng = new Rng(options.seed);
+  const start = options.start;
+  return (
+    (start === undefined
+      ? undefined
+      : roomSpawn(spec, modelFor, rng, start === "random" ? undefined : start)) ??
+    chooseSpawn(spec, modelFor, rng)
+  );
+}
+
+function finishPrepare(spec: BuildingSpec, spawn: SpawnPoint): PreparedSession {
+  // A computer station beside the start point (issue #40); session-only, never saved.
+  const placed = placeStation(spec, spawn, new FloorModelCache(spec).get(spawn.floorId));
+  const models = new FloorModelCache(placed.spec);
+  models.get(spawn.floorId);
+  return { spawn, placed, models };
+}
+
+const nextFrame = (): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 0);
+  });
+
+/**
+ * Prepares a session in steps, yielding between them so a loading screen can paint its progress
+ * (human feedback 10). Pass the result to the {@link GameSession} constructor.
+ */
+export async function prepareSession(
+  spec: BuildingSpec,
+  options: Pick<SessionOptions, "seed" | "start">,
+  onProgress: (fraction: number, label: string) => void,
+): Promise<PreparedSession> {
+  onProgress(0.15, "Finding a start point…");
+  await nextFrame();
+  const spawn = startSession(spec, options);
+  onProgress(0.5, "Building the floor…");
+  await nextFrame();
+  const prepared = finishPrepare(spec, spawn);
+  onProgress(0.8, "Building the 3D scene…");
+  await nextFrame();
+  return prepared;
+}
+
 /** Options of {@link GameSession}. */
 export interface SessionOptions {
   readonly canvas: HTMLCanvasElement;
@@ -152,21 +208,12 @@ export class GameSession {
   constructor(
     readonly spec: BuildingSpec,
     private readonly options: SessionOptions,
+    prepared: PreparedSession = finishPrepare(spec, startSession(spec, options)),
   ) {
-    const base = new FloorModelCache(spec);
-    const modelFor = (id: string) => base.get(id);
-    const rng = new Rng(options.seed);
-    const start = options.start;
-    const spawn =
-      (start === undefined
-        ? undefined
-        : roomSpawn(spec, modelFor, rng, start === "random" ? undefined : start)) ??
-      chooseSpawn(spec, modelFor, rng);
+    const { spawn, placed } = prepared;
     this.spawn = spawn;
-    // A computer station beside the start point (issue #40); session-only, never saved.
-    const placed = placeStation(spec, spawn, base.get(spawn.floorId));
     this.station = placed.station;
-    this.models = new FloorModelCache(placed.spec);
+    this.models = prepared.models;
     this.sim = createSimulation(placed.spec, this.models, {
       seed: options.seed,
       spawn,

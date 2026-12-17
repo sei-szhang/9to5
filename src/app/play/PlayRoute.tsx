@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { isLlmConfigured, type BuildingSpec, type LlmPort } from "../../core";
-import { PlayScreen, type ChatPort, type PlayGraphics } from "../../game";
+import { LoadingScreen, PlayScreen, type ChatPort, type PlayGraphics } from "../../game";
 import type { AppServices } from "../composition-root";
 import { hrefFor, playModeOf, playStartOf } from "../router";
 import { loadPlayable } from "./building-catalog";
@@ -32,7 +32,10 @@ export function PlayRoute(props: {
     );
   }, [buildingId]);
 
-  if (state.t === "loading") return <p class="screen muted">Loading the building…</p>;
+  if (state.t === "loading")
+    return (
+      <LoadingScreen name="9to5" loading={{ fraction: 0.05, label: "Loading the building…" }} />
+    );
   if (state.t === "failed") {
     return (
       <div class="screen screen--narrow empty-state">

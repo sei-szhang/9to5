@@ -139,8 +139,9 @@ describe("geometry description (doc 07 §10)", () => {
   const g = f2.geometry;
   const count = (kind: string) => g.boxes.find((b) => b.kind === kind)?.instances.length ?? 0;
 
-  it("has one lintel per door and opening, and leaves for each door", () => {
-    expect(count("lintel")).toBe(7);
+  it("has one lintel per door (none over openings), and leaves for each door", () => {
+    const openings = floorSpec("f2").doors.filter((d) => d.kind === "opening").length;
+    expect(count("lintel")).toBe(7 - openings);
     // 4 open singles + 1 double (2 leaves) = 6 open leaves; SRV door is closed.
     expect(count("door-leaf")).toBe(6);
     expect(count("door-closed")).toBe(1);

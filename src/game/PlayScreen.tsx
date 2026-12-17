@@ -14,7 +14,10 @@ import {
   type HudState,
   type ObjectMenu,
   type SessionOptions,
+<<<<<<< HEAD
   prepareSession,
+=======
+>>>>>>> origin/main
 } from "./session";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
@@ -245,6 +248,7 @@ function useGameSession(
   set: SessionSetters,
 ): void {
   useEffect(() => {
+<<<<<<< HEAD
     let cleanup: (() => void) | undefined;
     let cancelled = false;
     const report = (fraction: number, label: string): void => {
@@ -286,6 +290,22 @@ function useGameSession(
           s.dispose();
           session.current = undefined;
         };
+=======
+    if (!canvas.current || !minimap.current) return undefined;
+    const s = new GameSession(props.spec, {
+      canvas: canvas.current,
+      minimap: minimap.current,
+      quality: props.graphics.quality,
+      lowWalls: props.graphics.lowWalls,
+      seed: props.seed,
+      start: props.start,
+      dayLengthMinutes: props.dayLengthMinutes,
+      onHud: setHud,
+      onNotice: props.onNotice,
+      onObjectMenu: setMenu,
+      onComputer: () => {
+        setComputer(true);
+>>>>>>> origin/main
       },
     );
     return () => {

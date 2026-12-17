@@ -210,19 +210,7 @@ export class GameSession {
     private readonly options: SessionOptions,
     prepared: PreparedSession = finishPrepare(spec, startSession(spec, options)),
   ) {
-<<<<<<< HEAD
     const { spawn, placed } = prepared;
-=======
-    const base = new FloorModelCache(spec);
-    const modelFor = (id: string) => base.get(id);
-    const rng = new Rng(options.seed);
-    const start = options.start;
-    const spawn =
-      (start === undefined
-        ? undefined
-        : roomSpawn(spec, modelFor, rng, start === "random" ? undefined : start)) ??
-      chooseSpawn(spec, modelFor, rng);
->>>>>>> origin/main
     this.spawn = spawn;
     this.station = placed.station;
     this.models = prepared.models;

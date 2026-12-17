@@ -11,7 +11,7 @@ import {
 } from "../../src/plan";
 import { FloorModelCache, pathDistance, roomAt } from "../../src/world";
 
-const TEXT = readFileSync("fixtures/floorplan/two-floor.json", "utf8");
+const TEXT = readFileSync("docs/floorplan-spec/example-two-floor.json", "utf8");
 const OPTS = { now: "2026-12-17T00:00:00.000Z", appVersion: "test" };
 const load = (): FloorPlan => JSON.parse(TEXT) as FloorPlan;
 
@@ -20,7 +20,7 @@ describe("two-floor synthetic plan (SCR-028 acceptance)", () => {
 
   it("validates with no problems and exports with no diff", () => {
     expect(formatProblemList(check.problems)).toBe(
-      "9to5-floorplan check: 0 error(s), 0 warning(s).",
+      "Floorplan spec check: 0 error(s), 0 warning(s).",
     );
     expect(check.playable).toBe(true);
     expect(serializeFloorPlan(check.plan!)).toBe(TEXT);

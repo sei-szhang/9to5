@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { validateFloorPlanText } from "../../plan";
 import { floorPoints, placeIndex, viewBoxOf } from "./plan-geometry";
 
-const plan = validateFloorPlanText(readFileSync("fixtures/floorplan/two-floor.json", "utf8")).plan!;
+const plan = validateFloorPlanText(
+  readFileSync("docs/floorplan-spec/example-two-floor.json", "utf8"),
+).plan!;
 
 describe("plan viewer geometry", () => {
   it("indexes elements by id and floor/id, including stair stops and starts", () => {

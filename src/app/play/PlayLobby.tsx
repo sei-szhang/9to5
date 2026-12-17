@@ -28,7 +28,7 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
       </p>
       <p>
         <a class="ui-button ui-button--primary" href={hrefFor("plans")}>
-          Open a floor-plan file…
+          Open a floorplan spec…
         </a>
       </p>
       <BuildingList title="Preset offices" items={presets} />

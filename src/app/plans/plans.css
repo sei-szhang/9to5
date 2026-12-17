@@ -118,3 +118,20 @@
     grid-template-columns: 1fr;
   }
 }
+.fp-help {
+  margin-bottom: 1rem;
+  max-width: 60rem;
+}
+.fp-help summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.fp-prompt {
+  white-space: pre-wrap;
+  font-size: 0.8rem;
+  background: #f4f4f6;
+  padding: 0.75rem;
+  border-radius: 4px;
+  max-height: 20rem;
+  overflow: auto;
+}

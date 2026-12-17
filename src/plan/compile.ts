@@ -226,7 +226,7 @@ function slug(name: string): string {
 }
 
 /**
- * Compiles a parsed floor-plan file into a `BuildingSpec` (SCR-028). Deterministic and pure:
+ * Compiles a parsed floorplan spec into a `BuildingSpec` (SCR-028). Deterministic and pure:
  * meters become pixels at 1 cm, wall polylines become segments, connections become doors on
  * their host walls, spaces become rooms, voids become obstacles, starts become spawn and start desks.
  * Validate with {@link validateFloorPlan} first; this does not check the plan.

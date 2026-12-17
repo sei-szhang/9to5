@@ -14,6 +14,6 @@ DOM-free. Area: **Editor** (shared with Shell).
   stay closed across doors; the game carves doors into their host walls.
 - **Problem codes** are stable kebab-case (`connection-space-mismatch`, `space-no-connection`,
   …); `build-*` codes come from `checkBuildingInvariants` on the compiled spec.
-- **Tests**: `npx vitest run --project unit test/plan` on `fixtures/floorplan/two-floor.json`
+- **Tests**: `npx vitest run --project unit test/plan` on `docs/floorplan-spec/example-two-floor.json`
   (acceptance: no problems, no-diff export, valid spec, walk room → corridor → stairs → floor 2,
   wrong `connects` → one error). Regenerate the fixture only through `serializeFloorPlan`.

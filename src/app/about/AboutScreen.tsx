@@ -5,6 +5,7 @@ import { Button, KeyValue, Section, StatusPill, Table, type PillTone } from "../
 import type { AppServices } from "../composition-root";
 import { downloadText } from "../download";
 import { hrefFor } from "../router";
+import { BUILD } from "../build-info";
 
 /** Number of log lines shown on screen; the export contains the whole buffer. */
 const VISIBLE_LOG_LINES = 40;
@@ -51,8 +52,9 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
         </p>
         <KeyValue
           items={[
-            ["Version", __APP_VERSION__],
-            ["Build", <code key="hash">{__BUILD_HASH__}</code>],
+            ["Version", BUILD.version],
+            ["Build", buildCell()],
+            ["Built", BUILD.date || "Unknown"],
             ["Opened from", report ? describeProtocol(report.protocol) : "…"],
             ["Browser", report?.userAgent ?? "…"],
           ]}
@@ -145,4 +147,9 @@ function describeProtocol(protocol: CapabilityReport["protocol"]): string {
   if (protocol === "file") return "Local file (file://)";
   if (protocol === "http") return "Local server (http)";
   return "Other";
+}
+
+/** The build hash, or a note when the file was built without git (D-080). */
+function buildCell(): JSX.Element | string {
+  return BUILD.hash === "dev" ? "Development build (no git)" : <code>{BUILD.hash}</code>;
 }

@@ -12,6 +12,7 @@ import { PlayRoute } from "./play/PlayRoute";
 import { EditorRoute } from "./editor/EditorRoute";
 import { PlanViewerScreen } from "./plans/PlanViewerScreen";
 import { SettingsScreen } from "./settings/SettingsScreen";
+import { buildLabel } from "./build-info";
 
 const TITLES: Record<Route, string> = {
   menu: "Directory",
@@ -54,7 +55,7 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
       <main class="app-main" id="main">
         {screen}
       </main>
-      <StatusArea store={services.status} context={`9to5 ${__APP_VERSION__}`} />
+      <StatusArea store={services.status} context={buildLabel()} />
       <ModalHost store={services.modals} />
     </div>
   );

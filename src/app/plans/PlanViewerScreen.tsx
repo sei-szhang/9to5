@@ -14,6 +14,7 @@ import { downloadText } from "../download";
 import { playHref } from "../router";
 import { FloorSvg } from "./FloorSvg";
 import { floorPoints, placeIndex, viewBoxOf, type ElementPlace } from "./plan-geometry";
+import { AuthoringHelp } from "./AuthoringHelp";
 import "./plans.css";
 
 interface Loaded {
@@ -21,7 +22,7 @@ interface Loaded {
   readonly check: PlanCheck;
 }
 
-/** Floor-plan viewer and verifier (SCR-028): open a `9to5-floorplan` file, see its problems, play. */
+/** Floorplan spec viewer and verifier (SCR-028): open a spec, see its problems, play. */
 export function PlanViewerScreen({ services }: { readonly services: AppServices }): JSX.Element {
   const [loaded, setLoaded] = useState<Loaded | undefined>();
   const [paste, setPaste] = useState("");
@@ -31,13 +32,14 @@ export function PlanViewerScreen({ services }: { readonly services: AppServices 
   return (
     <div class="screen fp-screen">
       <p class="screen__lead">
-        Open a <code>9to5-floorplan</code> JSON file (for example one ChatGPT wrote from your
-        plans). 9to5 checks it and lists every problem; copy the list back to ChatGPT, load the
-        corrected file, and play once there are no errors.
+        A <strong>floorplan spec</strong> is a JSON file that describes every floor of a building.
+        Open one to check it: 9to5 lists every problem, and you can play it once there are no
+        errors.
       </p>
+      <AuthoringHelp open={!loaded} />
       <div class="fp-open">
         <label class="ui-button ui-button--primary">
-          Open floor-plan file…
+          Open floorplan spec…
           <input
             type="file"
             accept=".json,application/json"

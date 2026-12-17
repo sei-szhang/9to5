@@ -9,3 +9,4 @@ export {
   type ProblemSeverity,
 } from "./problems";
 export { serializeFloorPlan } from "./serialize";
+export { AUTHORING_PROMPT } from "./authoring";

@@ -1,0 +1,27 @@
+# Floorplan spec
+
+A **floorplan spec** is the JSON file 9to5 builds a playable building from (`9to5-floorplan`
+v1, SCR-028). Any AI that can read floor plans can write one; 9to5 checks it, lists problems,
+and plays it. Not part of the spec package.
+
+| File                                                             | What                                                                                                                                                 |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`9to5-floorplan.v1.schema.json`](9to5-floorplan.v1.schema.json) | JSON Schema (generated from `src/plan/schema.ts`; `UPDATE_SCHEMA=1 npx vitest run --project unit test/plan` regenerates it, CI checks it is current) |
+| [`example-two-floor.json`](example-two-floor.json)               | Complete valid example: two floors, corridor, open passage, doors, a restricted room, stairs, a start (also the acceptance test fixture)             |
+| [`../../src/plan/authoring.ts`](../../src/plan/authoring.ts)     | The instructions for the AI (`AUTHORING_PROMPT`), also shown and copyable on the Floor Plans screen                                                  |
+
+## Workflow
+
+1. Give the AI the floor plans, the schema, the example and the instructions.
+2. In 9to5 open **Floor Plans** and open or paste the spec it returns.
+3. If there are problems, **Copy problem list** and paste it back to the AI; load the corrected spec.
+4. With no errors, **Play** or **Free Play**. Keep the final spec in Git; it is the source of truth.
+
+## Format in short
+
+Meters, one frame for all floors (origin at the top-left building corner, x right, y down).
+Per floor: `walls` (polylines), `spaces` (every walkable area: room, corridor, lobby, open),
+`connections` (door, double-door, opening; `at`, `width`, the two spaces it `connects` or
+`outside`), `obstacles`, `voids`, `pois`. Building-wide: `scale` (method, estimated),
+`connectors` (stairs and elevators, one stop per floor at the landing), `starts`, `uncertain`.
+Problem codes and the validator are described in [`src/plan/README.md`](../../src/plan/README.md).

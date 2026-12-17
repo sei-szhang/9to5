@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { finite, idSchema, POI_KINDS, ROOM_TYPES } from "../core";
 
-/** `format` value of a structured floor-plan file (SCR-028). */
+/** `format` value of a structured floorplan spec (SCR-028). */
 export const FLOORPLAN_FORMAT = "9to5-floorplan";
 /** Current `version` of the floor-plan format. */
 export const FLOORPLAN_VERSION = 1;
@@ -112,9 +112,9 @@ export const floorPlanSchema = z.strictObject({
   uncertain: z.array(z.string().max(400)).default([]),
 });
 
-/** A parsed floor-plan file. */
+/** A parsed floorplan spec. */
 export type FloorPlan = z.infer<typeof floorPlanSchema>;
-/** One floor of a floor-plan file. */
+/** One floor of a floorplan spec. */
 export type PlanFloor = FloorPlan["floors"][number];
 /** A walkable space (room, corridor, lobby, open area). */
 export type PlanSpace = PlanFloor["spaces"][number];

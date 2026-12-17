@@ -10,15 +10,28 @@ const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), 
   version: string;
 };
 
-/** Short git hash of HEAD, or "dev" outside a repository or before the first commit. */
-function buildHash(): string {
+/** Runs a git command; undefined outside a repository, before the first commit or without git. */
+function git(args: string): string | undefined {
   try {
-    const dirty = execSync("git status --porcelain", { encoding: "utf8" }).trim() !== "";
-    const hash = execSync("git rev-parse --short=10 HEAD", { encoding: "utf8" }).trim();
-    return dirty ? `${hash}-dirty` : hash;
+    return execSync(`git ${args}`, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
   } catch {
-    return "dev";
+    return undefined;
   }
+}
+
+/** Short git hash of HEAD (with "-dirty" for uncommitted changes), or "dev" without git. */
+function buildHash(): string {
+  const hash = git("rev-parse --short=7 HEAD");
+  if (!hash) return "dev";
+  return git("status --porcelain") ? `${hash}-dirty` : hash;
+}
+
+/** Build time in UTC, `YYYY-MM-DD HH:MM UTC` (human feedback: show when the file was built). */
+function buildDate(): string {
+  return `${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC`;
 }
 
 /**
@@ -71,6 +84,7 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_HASH__: JSON.stringify(buildHash()),
+    __BUILD_DATE__: JSON.stringify(buildDate()),
   },
   assetsInclude: ["**/*.gz"],
   // Classic workers: Chrome refuses module workers from blob: URLs on file:// (D-061).

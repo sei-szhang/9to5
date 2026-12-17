@@ -7,6 +7,7 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify("test"),
     __BUILD_HASH__: JSON.stringify("test"),
+    __BUILD_DATE__: JSON.stringify(""),
   },
   assetsInclude: ["**/*.gz"],
   test: {

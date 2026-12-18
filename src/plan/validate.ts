@@ -8,6 +8,7 @@ import {
 } from "../core";
 import { compileFloorPlan, hostSegments, PX_PER_M } from "./compile";
 import type { PlanProblem } from "./problems";
+import { checkContract } from "./validate-contract";
 import {
   floorPlanSchema,
   OUTSIDE,
@@ -202,15 +203,17 @@ function checkConnection(
         "Put the door center on the wall line, or make it an opening.",
       ),
     );
-  const touching = floor.spaces.filter((s) => touchesSpace(s, c.at, 0.25)).map((s) => s.id);
-  if (touching.length >= 3)
+  const extra = floor.spaces
+    .filter((s) => !c.connects.includes(s.id) && touchesSpace(s, c.at, 0.25))
+    .map((s) => s.id);
+  if (extra.length > 0)
     out.push(
       warn(
         "connection-ambiguous",
         floor.id,
-        [c.id, ...touching],
-        `Touches ${touching.length} spaces (${touching.join(", ")}).`,
-        "Move it so it lies between exactly the two spaces it connects.",
+        [c.id, ...extra],
+        `Also touches ${extra.join(", ")}, besides ${c.connects.join(" and ")}.`,
+        "Correct the space subdivision or move it so it touches exactly the spaces it connects.",
       ),
     );
   if (c.kind !== "opening" && (c.width < 0.7 || c.width > 2.0))
@@ -471,6 +474,7 @@ export function validateFloorPlan(json: unknown): PlanCheck {
   checkConnectors(plan, floors, out);
   checkStarts(plan, floors, out);
   checkReachability(plan, floors, out);
+  checkContract(plan, out);
   if (plan.building.scale.estimated)
     out.push(
       warn(

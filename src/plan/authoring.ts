@@ -1,33 +1,45 @@
 /**
- * Instructions for any AI that writes a floorplan spec from real floor plans (SCR-028). Shown on
- * the Floor Plans screen and repeated in `docs/floorplan-spec/README.md`. Keep the two in step.
+ * Instructions for any AI that writes a floorplan spec from real floor plans (SCR-028), taken from
+ * the "AI instructions" of `docs/floorplan-spec/authoring-handoff.md` (revised v1 contract). Shown
+ * on the Floor Plans screen. Keep the two in step.
  */
 export const AUTHORING_PROMPT = `You are writing a 9to5 floorplan spec: one JSON document that describes a building's floors for the 9to5 game.
-Inputs: the floor plan images or PDFs, the JSON Schema "9to5-floorplan.v1.schema.json" and the example "example-two-floor.json".
-Output: only the JSON document. It must validate against the schema ("format": "9to5-floorplan", "version": 1).
+Inputs: the floor plan images or PDFs, the JSON Schema "9to5-floorplan.v1.schema.json", the example "example-two-floor.json", any confirmed corrections and, when revising, the latest JSON.
 
-Coordinates
-- Units are meters. One frame for all floors: origin at the building's top-left corner as drawn, x to the right, y down.
-- Anything stacked between floors (stairs, elevators, shafts) has the same x, y on every floor.
+Deliverable and precedence
 
-Scale
-- Calibrate from a drawn dimension or a scale bar, and cross-check with a second one. Check scans and photos for distortion.
-- Record it in building.scale: method is "dimension", "scale-bar", "cad", "known-measurement" or "door-width". If only door widths were available, use "door-width" and set estimated to true.
+Write one complete JSON document for the 9to5 game. Use "format": "9to5-floorplan" and "version": 1. Return only the full JSON. Validate it against the supplied schema.
 
-What to list, per floor
-- walls: wall centerlines as polylines ("exterior" or "interior", optional thicknessM). Keep a wall continuous across its doors.
-- spaces: every walkable area as a polygon, not only rooms: kind "room", "corridor", "lobby" or "open". Room number in label, room name in name, optional type (office, conference, restroom, kitchen, stair, ...). restricted: true for badge-only rooms. Spaces must not overlap.
-- connections: every door ("door", "double-door") and every open passage with no door ("opening"). at = center of the gap on the wall line; width = clear width in meters; connects = the ids of the two spaces it joins, or "outside".
-- obstacles (column, shaft, fixture, other) and voids (areas open to the floor below) as polygons; pois (restroom, water, printer, ...) as points.
+Use confirmed corrections to interpret ambiguous or erroneous parts of the drawing. Preserve stable IDs and unrelated geometry when revising an existing file. If an ID changes, update every reference to it. Record a confirmed or inferred interpretation in the affected element's "note". Use "uncertain" for unresolved building-wide questions. If evidence is missing, describe the assumption and its limits. Do not invent room numbers, floors, stairs, or doors to clear a validator message.
 
-Building-wide
-- connectors: each stair or elevator, one stop per floor, placed at the landing inside a space.
-- starts: at least one start point inside a space.
-- uncertain: a list of anything you are not sure about, in plain words.
+Coordinates and scale
 
-Rules
-- Every id is unique across the file. Never use the id "outside".
-- A door must sit on a wall and touch both spaces it connects.
-- Every space should be reachable from a start through connections and stairs.
+Use meters in one shared building coordinate frame. Place the origin at the building's top-left as drawn, with x increasing right and y increasing down. Register the floors using repeated structural landmarks. Place vertically stacked features at matching x and y coordinates. Model stops at the actual landings, including an offset where the source shows a stair landing shifts between floors.
 
-When 9to5 reports problems, each line names the floor and the element ids. Fix each one and return the full corrected JSON only.`;
+Calibrate from CAD, a drawn dimension, a scale bar, or a known measurement, and cross-check with an independent reference when available. Inspect scan proportions and record any material registration or scale uncertainty. In "building.scale", use the supported method and document the basis in "notes". When measurements from a single room provide a provisional calibration, use "known-measurement" and keep "estimated: true" until independently checked. If door widths are the only reference, use "door-width" with "estimated: true". Apply scale consistently across all registered floors.
+
+Walls, spaces, and openings
+
+- Trace the actual interior profile. Where two drawn strokes represent one wall or enclose a non-walkable perimeter band, preserve the inner outline and represent one effective boundary. Keep recesses, curves, stepped returns, and trapezoidal profiles. Omit the closed gap between strokes as a walkable space.
+- Draw explicit wall centerlines as "exterior" or "interior" polylines. Keep a wall continuous across its doors so the importer can cut the opening. Door leaves and swing arcs identify thresholds. Preserve the underlying wall's alignment. A dashed line may be a physical wall. A colored security line may overlay a physical wall or mark only an access zone. Interpret it from the surrounding linework and any confirmed corrections.
+- Model all walkable areas as non-overlapping "room", "corridor", "lobby", or "open" polygons. Give each physical foyer or landing its own space when the plan shows one. Merge meaningless slivers created by tracing offsets or subdivision. Where multiple polygons represent a continuous open area, use wall-free "opening" connections across their shared seams.
+- Model each actual threshold as "door", "double-door", or "opening" according to the source. Set "at" to the threshold center and "width" to the positive clear width in meters. A door lies on a modeled wall. A wall-free opening lies on the shared boundary of the spaces it connects. Each threshold should touch exactly its intended pair within the importer's boundary tolerance. If an extra space touches it, correct the subdivision or recheck the source threshold.
+- Use "outside" as the second endpoint of a door that opens directly outdoors. An exterior stair court does not need an indoor corridor polygon. Use a physical obstacle for a column, shaft, or fixture, and a void for an area open to the floor below. A map icon that indicates a location or capability is a POI. Add an obstacle for the icon only when the drawing independently depicts a physical obstruction.
+
+IDs, names, and security
+
+- Every ID is unique throughout the document and starts with "fb-" or "f#-", where "#" is the floor number. Floor elements use their owning floor's prefix. Use the first served floor's prefix for a cross-floor connector. Use a stable, prefixed building ID. Reserve "outside" for exterior connection endpoints.
+- Every space has a readable "name" that is unique on its floor, ignoring case and extra whitespace. Put every numbered space's room number in its visible "name" as well as its "label". For example, use "Workshop X-742" with the fictional label "X-742". For spaces with multiple printed numbers, include all the displayed identifiers. Use location-specific names for split corridors. Keep descriptive names when a room number is unavailable.
+- Mark badge-only rooms and circulation spaces with "restricted: true". 9to5 derives a door's secure status from its connected spaces. If either connected space is restricted, the door is secure. Store security on spaces. Use a door's "note" to record source evidence or the author's interpretation of an ambiguous threshold.
+
+Connectors and starts
+
+Define a connector for each stair or elevator that links at least two modeled floors. Give it one stop on each served floor, inside the modeled landing or elevator car. Reference each floor by its exact ID. With only one modeled floor, trace the local stair or elevator and optionally mark its capability with a POI. Add a cross-floor connector after a second served floor is modeled.
+
+Provide at least one start inside a walkable space. Check that every intended walkable space is reachable in the topology, including paths through secure doors under authorized access. Keep this check separate from gameplay access for an unauthorized player.
+
+Validation and revision
+
+Check schema conformance, global ID uniqueness, local reference resolution, per-floor display-name uniqueness, room numbers in names, valid non-overlapping polygons, threshold alignment and reachability. Check that stairs and lifts land in the expected spaces. Investigate missing access rather than adding a door through solid linework.
+
+Compare the generated geometry against each source drawing. When available, review both the JSON viewer and gameplay. Inspect wall-free openings, solid walls at corridor seams, exits, security transitions, and stacked landings. If a wall is present in the spec but missing during play, check the runtime import or mesh generation before editing the source geometry. When 9to5 reports a problem, use the floor and element IDs to revise the affected geometry or data. Return the complete corrected JSON.`;

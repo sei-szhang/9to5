@@ -14,6 +14,7 @@ import {
   type Vec2,
   type WallSpec,
 } from "../core";
+import { isSecureConnection } from "./validate-contract";
 import {
   OUTSIDE,
   type FloorPlan,
@@ -92,7 +93,10 @@ function parallel(a: number, b: number): boolean {
  * Walls stay closed across doors, as the importer leaves them (D-074): the game carves each door
  * into its host walls. Host walls are the parallel walls the connection sits on.
  */
-function wallsAndDoors(floor: PlanFloor): { walls: WallSpec[]; doors: DoorSpec[] } {
+function wallsAndDoors(
+  plan: FloorPlan,
+  floor: PlanFloor,
+): { walls: WallSpec[]; doors: DoorSpec[] } {
   const segments = wallSegments(floor);
   const doors = floor.connections.map((c) => {
     const at = px(c.at);
@@ -109,7 +113,13 @@ function wallsAndDoors(floor: PlanFloor): { walls: WallSpec[]; doors: DoorSpec[]
           BUILDING_DEFAULTS.doorHostWallToleranceThicknesses * s.thicknessPx,
         ),
     );
-    return { ...toDoor(c, at, widthPx, angle, hosts), swingSide: swingInto(floor, c, angle) };
+    const elevatorId = c.kind === "opening" ? undefined : elevatorOf(plan, floor, c);
+    return {
+      ...toDoor(c, at, widthPx, angle, hosts),
+      swingSide: swingInto(floor, c, angle),
+      ...(isSecureConnection(floor, c) ? { secure: true } : {}),
+      ...(elevatorId !== undefined ? { elevatorId } : {}),
+    };
   });
   const walls = segments.map((s) => ({
     ...META,
@@ -120,6 +130,19 @@ function wallsAndDoors(floor: PlanFloor): { walls: WallSpec[]; doors: DoorSpec[]
     kind: s.kind,
   }));
   return { walls, doors };
+}
+
+/** The elevator connector whose stop on this floor lies in a space the door connects. */
+function elevatorOf(plan: FloorPlan, floor: PlanFloor, c: PlanConnection): string | undefined {
+  const spaces = floor.spaces.filter((s) => c.connects.includes(s.id));
+  return plan.connectors.find(
+    (k) =>
+      k.kind === "elevator" &&
+      k.stops.some(
+        (stop) =>
+          stop.floor === floor.id && spaces.some((s) => polygonContains(s.polygon, stop.at)),
+      ),
+  )?.id;
 }
 
 /**
@@ -170,7 +193,7 @@ function toRoom(s: PlanSpace): RoomSpec {
     id: s.id,
     polygon: ccw(s.polygon),
     ...(s.label !== undefined ? { label: s.label, labelSource: "user" as const } : {}),
-    ...(s.name !== undefined ? { name: s.name } : {}),
+    name: s.name,
     type: s.type ?? KIND_TYPE[s.kind],
     bookable: false,
     restricted: s.restricted,
@@ -190,7 +213,7 @@ function extent(floor: PlanFloor): Vec2 {
 }
 
 function toFloor(plan: FloorPlan, floor: PlanFloor, elevationM: number): FloorSpec {
-  const { walls, doors } = wallsAndDoors(floor);
+  const { walls, doors } = wallsAndDoors(plan, floor);
   const [w, h] = extent(floor);
   const mpp = 1 / PX_PER_M;
   return {

@@ -21,7 +21,8 @@ this repo.
 
 ## Format in short
 
-Meters, one frame for all floors (origin at the top-left building corner, x right, y down).
+IDs start with `fb-` or `f<n>-` (the owning floor's prefix); every space has a name unique on
+its floor, and a door is secure when a space it connects is `restricted`. Meters, one frame for all floors (origin at the top-left building corner, x right, y down).
 Per floor: `walls` (polylines), `spaces` (every walkable area: room, corridor, lobby, open),
 `connections` (door, double-door, opening; `at`, `width`, the two spaces it `connects` or
 `outside`), `obstacles`, `voids`, `pois`. Building-wide: `scale` (method, estimated),

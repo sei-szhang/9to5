@@ -9,4 +9,5 @@ export {
   type ProblemSeverity,
 } from "./problems";
 export { serializeFloorPlan } from "./serialize";
+export { isSecureConnection, nameHasNumber, overlapArea, roomNumbers } from "./validate-contract";
 export { AUTHORING_PROMPT } from "./authoring";

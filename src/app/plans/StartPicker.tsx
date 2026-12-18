@@ -64,7 +64,7 @@ export function StartPicker(props: {
                   <td>{r.s.id}</td>
                   <td>{r.s.kind}</td>
                   <td>{r.s.label ?? ""}</td>
-                  <td>{r.s.name ?? ""}</td>
+                  <td>{r.s.name}</td>
                 </tr>
               );
             })}

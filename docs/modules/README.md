@@ -13,12 +13,12 @@ READMEs freely.
 Implementation work is split into areas, each with its own working thread. An issue
 belongs to the area of the module it mostly changes.
 
-| Area                | Modules                                                                                                                                                        | Typical issues                                                                 |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Floor plans         | [`plan`](../../src/plan/README.md), `app/plans` (Floor Plans screen)                                                                                           | Floorplan spec schema, validator, compiler, viewer (SCR-028)                   |
-| World and rendering | [`world`](../../src/world/README.md), [`render`](../../src/render/README.md), [`game`](../../src/game/README.md), presets                                      | 3D view, camera, minimap, HUD, Play screen, presets (doc 07, 08 §8)            |
-| Simulation          | [`sim`](../../src/sim/README.md), [`content`](../../src/content/README.md), `rules` (Phase 2)                                                                  | Movement, collision, connectors, content packs, Phase 2 rules (doc 08, 09, 13) |
-| Shell (shared)      | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | Schemas, ports, settings, storage, routing, build                              |
+| Area                | Modules                                                                                                                                                        | Typical issues                                                                             |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Floor plans         | [`plan`](../../src/plan/README.md), `app/plans` (Floor Plans screen)                                                                                           | Floorplan spec schema, validator, compiler, viewer (SCR-028)                               |
+| World and rendering | [`world`](../../src/world/README.md), [`render`](../../src/render/README.md), [`game`](../../src/game/README.md), presets                                      | 3D view, camera, minimap, HUD, Play screen, presets (doc 07, 08 §8)                        |
+| Simulation          | [`sim`](../../src/sim/README.md), [`content`](../../src/content/README.md), `rules` (Work Week)                                                                | Movement, collision, connectors, and [Work Week rules and content](../workweek/handoff.md) |
+| Shell (shared)      | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | Schemas, ports, settings, storage, routing, build                                          |
 
 Shell changes are small and go with the area that needs them. A change to a persisted data
 format (`BuildingSpec`, `ImportProfile`, content pack, `SaveGame`) always needs an SCR.

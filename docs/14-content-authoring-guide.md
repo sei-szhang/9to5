@@ -1,5 +1,7 @@
 # 14 — Content Authoring Guide
 
+> **Work Week MVP:** This guide covers the legacy content-pack format. Use the [current Work Week guide](workweek/authoring-guide.md) for the MVP.
+
 How to write or generate a content pack (doc 13) that teaches something real and plays well.
 
 ## 1. Principles

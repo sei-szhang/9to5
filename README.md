@@ -1,7 +1,9 @@
 # Nine to Five (9to5)
 
-A browser game that turns office floor plan screenshots into a walkable multi-floor 3D building.
-Phase 1 ("Walk my building") is being built milestone by milestone against the spec in [`docs/`](docs/SPEC-README.md).
+A browser game that plays an office building from a floorplan spec (AI-authored JSON) as a
+walkable multi-floor 3D building, with a Work Week mode on top. Spec: [`docs/`](docs/SPEC-README.md);
+Work Week MVP: start with [`docs/workweek/handoff.md`](docs/workweek/handoff.md); floorplan
+contract: [`docs/floorplan-spec/`](docs/floorplan-spec/README.md).
 
 It ships as one self-contained file, `dist/9to5.html`, that runs from `file://` in Chrome with no
 network and no server.

@@ -1,0 +1,18 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "id": "demo-finishes",
+  "presets": [
+    {
+      "id": "office-neutral",
+      "label": "Neutral office",
+      "floorColor": "#929AA3",
+      "wallColor": "#E7E2D9"
+    },
+    {
+      "id": "conference-blue",
+      "label": "Cool conference",
+      "wallColor": "#DEE8EF"
+    }
+  ]
+}

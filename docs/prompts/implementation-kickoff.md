@@ -1,5 +1,7 @@
 # Implementation Kickoff Prompt — Nine to Five (9to5), Phase 1
 
+> **Scope:** This kickoff describes the original building-walker Phase 1. For Work Week, use the [current handoff](../workweek/handoff.md) and its separately numbered [Work Week subphases](../workweek/requirements.md).
+
 Give this prompt to each implementing model together with the **entire spec package** (docs, fixtures, tools). Use the same prompt and package for every model so the results are comparable.
 
 This file is the **authoritative** kickoff prompt. If a pasted copy differs from it, this file wins (D-001, SCR-006).

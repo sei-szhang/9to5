@@ -1,0 +1,21 @@
+{
+  "format": "9to5-building-finishes",
+  "version": 1,
+  "id": "demo-finishes-layout",
+  "buildingId": "fb-workweek-demo",
+  "decorationBank": "decoration-bank.json",
+  "defaultPresetId": "office-neutral",
+  "proceduralWindows": false,
+  "roomOverrides": [
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "presetId": "conference-blue"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-restroom",
+      "windows": false
+    }
+  ]
+}

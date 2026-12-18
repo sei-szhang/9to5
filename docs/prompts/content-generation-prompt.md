@@ -1,5 +1,7 @@
 # Content Pack Generation Prompt
 
+> **Scope:** This is the legacy content-pack prompt. Use [Work Week authoring](../workweek/authoring-guide.md) and its [schemas](../workweek/schemas) for the current MVP. The supplied Sudoku fixtures are ready for implementation.
+
 Use this with an approved LLM to turn workplace source documents into a 9to5 content pack. Attach: this prompt, `docs/13-content-packs.md` (schema), `docs/14-content-authoring-guide.md`, `content/sample-engineering.9to5pack.json` (example), and your source documents.
 
 ---

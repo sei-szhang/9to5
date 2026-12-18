@@ -1,0 +1,147 @@
+{
+  "format": "9to5-trivia-bank",
+  "version": 1,
+  "id": "demo-trivia",
+  "categories": [
+    {
+      "id": "agile",
+      "label": "Agile",
+      "subcategories": [
+        {
+          "id": "sprint-planning",
+          "label": "Sprint Planning"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "sprint-goal-purpose",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "easy",
+      "question": "What does the Sprint Goal primarily communicate?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Why this Sprint is valuable"
+        },
+        {
+          "id": "b",
+          "text": "Who will approve each pull request"
+        },
+        {
+          "id": "c",
+          "text": "Which day the review begins"
+        },
+        {
+          "id": "d",
+          "text": "How much budget remains"
+        },
+        {
+          "id": "e",
+          "text": "How many tickets each person owns"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Sprint Goal gives the Sprint a shared purpose and explains its value.",
+      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
+    },
+    {
+      "id": "sprint-work-selection",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "easy",
+      "question": "Who selects Product Backlog items for the Sprint through discussion with the Product Owner?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The external stakeholders"
+        },
+        {
+          "id": "b",
+          "text": "The Developers"
+        },
+        {
+          "id": "c",
+          "text": "The Scrum Master alone"
+        },
+        {
+          "id": "d",
+          "text": "The project sponsor"
+        },
+        {
+          "id": "e",
+          "text": "The most senior engineer alone"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "The Developers make the selection in discussion with the Product Owner, informed by capacity and the Definition of Done.",
+      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
+    },
+    {
+      "id": "delivery-plan",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "easy",
+      "question": "Who decides how the selected work will be turned into an Increment?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Product Owner alone"
+        },
+        {
+          "id": "b",
+          "text": "The customer advisory board"
+        },
+        {
+          "id": "c",
+          "text": "The Developers"
+        },
+        {
+          "id": "d",
+          "text": "The Scrum Master alone"
+        },
+        {
+          "id": "e",
+          "text": "A separate planning committee"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "The Developers plan how to deliver the selected work in a way that meets the Definition of Done.",
+      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
+    },
+    {
+      "id": "sprint-backlog-parts",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "medium",
+      "question": "Which group of items belongs together in the Sprint Backlog?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Budget, risk register, and approvals"
+        },
+        {
+          "id": "b",
+          "text": "Release forecast, payroll, and attendance"
+        },
+        {
+          "id": "c",
+          "text": "Roadmap, interview notes, and design sketches"
+        },
+        {
+          "id": "d",
+          "text": "Sprint Goal, selected items, and delivery plan"
+        },
+        {
+          "id": "e",
+          "text": "Daily Scrum notes, support rota, and vendor list"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "The Sprint Backlog combines why the Sprint is valuable, what was selected, and a plan for delivering it.",
+      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "id": "demo-dialogue",
+  "linePools": [
+    {
+      "id": "delivery-ambient",
+      "personalityId": "delivery-focused",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning. I’m clearing the handoff queue."
+        },
+        {
+          "id": "line-2",
+          "text": "The break room has fresh supplies."
+        }
+      ]
+    },
+    {
+      "id": "delivery-follow-up",
+      "personalityId": "delivery-focused",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Fair. I’ll bring that option to the team."
+        },
+        {
+          "id": "line-2",
+          "text": "Thanks for walking me through your reasoning."
+        }
+      ]
+    },
+    {
+      "id": "quality-ambient",
+      "personalityId": "risk-aware",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I’m reviewing the handoff notes."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll be here if you need a second look."
+        }
+      ]
+    },
+    {
+      "id": "quality-follow-up",
+      "personalityId": "risk-aware",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "That gives me something concrete to weigh."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll make a note of the tradeoff."
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "release-choice",
+      "personalityId": "delivery-focused",
+      "question": "We can share a small change today or wait for a coordinated update. What would you propose?",
+      "choices": [
+        {
+          "id": "move-fast",
+          "text": "Share the small change with clear limitations.",
+          "reputationDelta": 8
+        },
+        {
+          "id": "check-first",
+          "text": "Wait and bundle it with the coordinated update.",
+          "reputationDelta": -8
+        }
+      ],
+      "followUpPoolId": "delivery-follow-up"
+    },
+    {
+      "id": "handoff-choice",
+      "personalityId": "delivery-focused",
+      "question": "A partner wants early access before the full review. How would you handle the handoff?",
+      "choices": [
+        {
+          "id": "move-fast",
+          "text": "Offer a limited preview with an owner on call.",
+          "reputationDelta": 8
+        },
+        {
+          "id": "check-first",
+          "text": "Finish the review before opening access.",
+          "reputationDelta": -8
+        }
+      ],
+      "followUpPoolId": "delivery-follow-up"
+    },
+    {
+      "id": "sample-choice",
+      "personalityId": "risk-aware",
+      "question": "Two small samples point in different directions. How would you move forward?",
+      "choices": [
+        {
+          "id": "move-fast",
+          "text": "Pick a reversible next step while we gather more data.",
+          "reputationDelta": 8
+        },
+        {
+          "id": "check-first",
+          "text": "Gather a larger sample before recommending a direction.",
+          "reputationDelta": -8
+        }
+      ],
+      "followUpPoolId": "quality-follow-up"
+    },
+    {
+      "id": "review-choice",
+      "personalityId": "risk-aware",
+      "question": "The written checklist covers the common cases. A rare case remains unreviewed. What would you suggest?",
+      "choices": [
+        {
+          "id": "move-fast",
+          "text": "Ship the common path behind a reversible toggle.",
+          "reputationDelta": 8
+        },
+        {
+          "id": "check-first",
+          "text": "Review the rare case before changing the default.",
+          "reputationDelta": -8
+        }
+      ],
+      "followUpPoolId": "quality-follow-up"
+    }
+  ]
+}

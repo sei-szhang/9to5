@@ -58,6 +58,14 @@ interface GeometryDescription {
 }
 ```
 
+### Procedural exterior windows (Work Week 1.4)
+
+This is the separate renderer follow-up. Enable it with `proceduralWindows: true` in the building finishes file. Use one neutral default window appearance. Rooms with `windows: false` in their finishes override are skipped.
+
+Use boundaries of floorplan spaces with kind `room` and the rendered exterior wall segments to find overlapping exterior sides in game coordinates. Consider only side spans with an exterior wall. Interior sides and rooms with no qualifying exterior span get no windows. On each eligible side, subtract door and opening extents and choose the longest clear span, breaking ties by plan edge order. Center one basic framed window on that span. The baseline dimensions are 1.2 m wide, 0.9 m high and a 1.0 m sill in game space, with at least 0.2 m horizontal clearance at either end of its clear span. Skip the side if the window cannot fit inside the remaining wall height or span. A corner room can qualify on both exterior sides.
+
+Render windows as visual details that follow the host wall’s cutaway. Preserve the host wall’s collision and the navigation grid. Windows in this mode are inferred visuals. Exact authored glazing remains a separate feature.
+
 ## 3. Props (procedural, no external assets)
 
 | POI kind | Prop |
@@ -80,6 +88,8 @@ interface GeometryDescription {
 Props are built once per kind and drawn with instancing.
 
 ## 4. Visual style
+
+Work Week can supply floor and wall colors through [building finishes](workweek/content-formats.md#building-finishes). Color precedence is room preset, building default preset, then the existing renderer material. Use a shared wall’s adjacent room color on each room-facing side. These finishes leave collision, camera and cutaway geometry unchanged.
 
 - Clean low-poly office, flat shading, no textures except plaque text and the minimap.
 - Palette (CSS tokens shared with the UI theme, defined in `ui/theme.css` and mirrored in `render/materials.ts`):

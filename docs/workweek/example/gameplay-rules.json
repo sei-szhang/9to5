@@ -1,0 +1,49 @@
+{
+  "format": "9to5-gameplay-rules",
+  "version": 1,
+  "id": "demo-rules",
+  "clock": {
+    "dayStart": "09:00",
+    "dayEnd": "17:00",
+    "realMinutesPerDay": 6
+  },
+  "sustenance": {
+    "meter": {
+      "initial": 100,
+      "overnightGain": 20,
+      "decayPerGameHour": 12
+    },
+    "slowdown": [
+      {
+        "atOrBelow": 0,
+        "speedMultiplier": 0.65
+      },
+      {
+        "atOrBelow": 25,
+        "speedMultiplier": 0.8
+      }
+    ],
+    "waterGain": 35,
+    "foodGain": 55,
+    "waterReliefLoss": 12,
+    "foodReliefLoss": 8
+  },
+  "relief": {
+    "meter": {
+      "initial": 100,
+      "overnightGain": 20,
+      "decayPerGameHour": 13
+    },
+    "incidentMinutes": 120,
+    "restroomTarget": 100
+  },
+  "reputation": {
+    "start": 50,
+    "min": 0,
+    "max": 100
+  },
+  "meeting": {
+    "joinCutoffMinutes": 15,
+    "latestEnd": "16:30"
+  }
+}

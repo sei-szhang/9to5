@@ -1,6 +1,6 @@
 # 09 — Phase 2 Gameplay Design
 
-> **Status:** Design baseline (v1.1). Implement after Phase 1 acceptance. Numbers are starting values in `core/config` (game section) and are expected to change in playtesting. The content that drives this design is specified in doc 13 (schema) and doc 14 (authoring).
+> **Status: Historical design.** This is the previous gameplay design. Use the [Work Week MVP gameplay guide](workweek/gameplay-design.md) for implementation.
 
 ## 1. Vision
 

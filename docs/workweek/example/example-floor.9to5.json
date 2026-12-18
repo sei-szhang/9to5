@@ -1,0 +1,412 @@
+{
+  "format": "9to5-floorplan",
+  "version": 1,
+  "building": {
+    "id": "fb-workweek-demo",
+    "name": "Work Week demo office",
+    "units": "m",
+    "scale": {
+      "method": "dimension",
+      "estimated": false,
+      "notes": "Synthetic 24 m by 14 m test building."
+    }
+  },
+  "floors": [
+    {
+      "id": "f1-floor",
+      "name": "Floor 1",
+      "level": 1,
+      "walls": [
+        {
+          "id": "f1-exterior",
+          "kind": "exterior",
+          "thicknessM": 0.25,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              14
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f1-north-corridor",
+          "points": [
+            [
+              0,
+              6
+            ],
+            [
+              24,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f1-south-corridor",
+          "points": [
+            [
+              0,
+              8
+            ],
+            [
+              24,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "f1-north-partition-8",
+          "points": [
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f1-south-partition-8",
+          "points": [
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-north-partition-16",
+          "points": [
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f1-south-partition-16",
+          "points": [
+            [
+              16,
+              8
+            ],
+            [
+              16,
+              14
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f1-office-west",
+          "kind": "room",
+          "name": "West office",
+          "label": "101",
+          "type": "office",
+          "restricted": false,
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f1-office-east",
+          "kind": "room",
+          "name": "East office",
+          "label": "102",
+          "type": "office",
+          "restricted": false,
+          "polygon": [
+            [
+              8,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              6
+            ],
+            [
+              8,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f1-team-room",
+          "kind": "room",
+          "name": "Team office",
+          "label": "103",
+          "type": "office",
+          "restricted": false,
+          "polygon": [
+            [
+              16,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              16,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f1-conference",
+          "kind": "room",
+          "name": "Small conference room",
+          "label": "104",
+          "type": "conference",
+          "restricted": false,
+          "polygon": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-kitchen",
+          "kind": "room",
+          "name": "Break room",
+          "label": "105",
+          "type": "kitchen",
+          "restricted": false,
+          "polygon": [
+            [
+              8,
+              8
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              8,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-restroom",
+          "kind": "room",
+          "name": "Restroom",
+          "label": "106",
+          "type": "restroom",
+          "restricted": false,
+          "polygon": [
+            [
+              16,
+              8
+            ],
+            [
+              24,
+              8
+            ],
+            [
+              24,
+              14
+            ],
+            [
+              16,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-corridor",
+          "kind": "corridor",
+          "name": "Main corridor",
+          "polygon": [
+            [
+              0,
+              6
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              24,
+              8
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f1-door-office-west",
+          "kind": "door",
+          "at": [
+            4,
+            6
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-office-west",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-office-east",
+          "kind": "door",
+          "at": [
+            12,
+            6
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-office-east",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-team-room",
+          "kind": "door",
+          "at": [
+            20,
+            6
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-team-room",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-conference",
+          "kind": "door",
+          "at": [
+            4,
+            8
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-conference",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-kitchen",
+          "kind": "door",
+          "at": [
+            12,
+            8
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-kitchen",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-restroom",
+          "kind": "door",
+          "at": [
+            20,
+            8
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-restroom",
+            "f1-corridor"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": []
+    }
+  ],
+  "connectors": [],
+  "starts": [
+    {
+      "floor": "f1-floor",
+      "at": [
+        4,
+        3
+      ],
+      "name": "West office"
+    },
+    {
+      "floor": "f1-floor",
+      "at": [
+        12,
+        3
+      ],
+      "name": "East office"
+    }
+  ],
+  "uncertain": []
+}

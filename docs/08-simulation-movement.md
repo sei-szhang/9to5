@@ -45,7 +45,7 @@ function frame(nowMs: number) {
 - **Pause** when the tab is hidden (`visibilitychange`) or a modal UI is open; resume without a time jump.
 ### 2a. Game clock hook (FR-EXT-05)
 
-Physics always steps at the fixed rate. A separate **game clock** (Phase 2 `rules/clock.ts`) advances per tick by `STEP × gameMinutesPerRealSecond × modeRate`, where `modeRate` comes from the current time mode (doc 09 §3: roam 1.0, dialogue 0, decision 0.25, paused 0). Phase 1 provides the hook (a `TimeScaleProvider` consulted each tick, returning 1.0) and a `GameClock` interface. Fast-forwarded activities advance the clock in one step and play a short visual fast-forward.
+Physics always steps at the fixed rate. The Work Week clock advances at the configured free-roam rate and freezes during menus, dialogue, trivia, minigames, and meeting activities. Explicit fast-forwards process elapsed events and needs in order, capped at 17:00. See the [Work Week clock rules](workweek/gameplay-design.md#clock-and-daily-state).
 
 - **Snapshots:** after each tick, the sim publishes immutable `EntitySnapshot`s (previous and current) so the renderer can interpolate positions and facing by `alpha`.
 - **RNG:** `sim.rng` (seeded, e.g., mulberry32). The seed comes from `Settings.game.seed` or a random seed, recorded in the session.
@@ -138,14 +138,14 @@ Procedural low-poly humanoid built from primitives:
 - Torso: rounded box; head: icosphere; arms and legs: boxes pivoting at shoulders and hips; a flat ring under the player in the accent color.
 - **Idle:** subtle breathing (torso scale ±1.5 %, 0.25 Hz).
 - **Walk/hurry:** arm and leg swing by `sin(phase)`; phase advances with distance traveled (no foot sliding); slight body bob.
-- Colors from `Appearance`. The player uses the accent color; NPCs (Phase 2) use a seeded palette.
+- Colors from `Appearance`. The player uses the accent color. Work Week coworkers use their authored personality color with a text label.
 - Height 1.75 m. Shoulders 0.45 m (wider than the collider; fine at this camera distance).
 
 ## 8. Play screen composition (`game` module)
 
 - `PlayScreen` creates the sim, renderer, input handler, HUD and minimap; loads the `BuildingSpec`; spawns the player at `markers.spawn`, else at a seeded random `markers.startDesks` entry (standing next to the desk), else the first exit door's inside arrival point, else the walkable cell nearest the floor center.
 - **Phase 1 HUD:** floor name, room name/label under the player, interaction hint, minimap, pause menu (Resume, Settings, Quit to menu).
-- Phase 1 "free walk" has no clock or objectives. Phase 2 adds them through the extension points (doc 01 §5.8, doc 09 §18).
+- Free Play has no Work Week objectives. Work Week selects one eligible authored computer and returns the player there each morning. See the [Work Week requirements](workweek/requirements.md).
 
 ## 9. Testing requirements
 

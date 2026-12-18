@@ -5,7 +5,7 @@
 | ID | Goal |
 |---|---|
 | G1 | Turn real office floor plan screenshots into a playable multi-floor 3D building with minimal manual work. |
-| G2 | Provide a workplace-training roguelite (Phase 2): one work week per run (~30 min), with meaningful tradeoffs, that teaches real workplace knowledge from authored content packs. |
+| G2 | Provide a workplace-training roguelite: one Work Week run, Monday–Friday, with workplace knowledge from authored content and a final PP score. See the [Work Week MVP requirements](workweek/requirements.md). |
 | G3 | Be a showcase of software engineering practice: documented architecture, enforced module boundaries, automated tests against golden fixtures, CI, and a user manual. |
 | G4 | Run on a locked-down work laptop: Chrome only, no installs, no executables, integrated graphics, possibly offline. |
 
@@ -32,10 +32,10 @@
 | Phase | Name | Scope | Detail level in this package |
 |---|---|---|---|
 | 1 | Walk my building | App shell, import wizard, importer pipeline, `BuildingSpec` storage, 3D level generation, isometric camera with cutaway, character movement, multi-floor transitions, diagnostics, settings, CI | **Full** |
-| 2 | Work week | Run/day structure, time model, four needs, EP/PP economy, NPC archetypes, dialogue with LLM-graded open answers, Inbox, coding challenges, trainings, skills and vendors, Wednesday/Friday presentations, save slots, presenter tools | Design (doc 09) + content schema (doc 13) |
-| 3 | Backlog | Meta-progression, more challenge formats, roles, difficulty modes | List only (doc 09 §20) |
+| 2 | Work week | See [Work Week subphases](workweek/requirements.md) for interactions and Sudoku (1.1), full-week scoring and local LLM use (1.2), Calendar and meetings (1.3), and the separately scoped window renderer follow-up (1.4). | MVP design and acceptance cases |
+| 3 | Original backlog | Historical list in doc 09 §20. The current Work Week minigame scope is in the [minigames guide](workweek/minigames.md). | Backlog |
 
-Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added without restructuring.
+The extension points in §5.8 support Work Week. “Phase 1” in the building requirements below refers to the building walker. The [Work Week roadmap](workweek/requirements.md) numbers its increments separately. The image importer and wizard requirements in this document describe the original building-walker workflow. Work Week uses the current structured floorplan input and the synthetic demo.
 
 ## 5. Functional requirements — Phase 1
 
@@ -120,18 +120,18 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 
 | ID | Requirement |
 |---|---|
-| FR-PLT-01 | Settings: LLM endpoint URL, model name, API key (stored locally, masked), a "test connection" button, graphics quality, low walls, minimap, units, plus the Phase 2 settings stored but not yet used (day length, decision time scale, presenter tools, save policy, active content pack). |
-| FR-PLT-02 | An LLM client interface with an implementation for OpenAI-compatible chat completions. Phase 1 only uses it for "test connection". |
+| FR-PLT-01 | Settings: LLM endpoint URL, model name, API key (stored locally, masked), a "test connection" button, graphics quality, low walls, minimap and units. Work Week gameplay settings are defined by its [rules file](workweek/content-formats.md), with the configured local endpoint used for workstation Chat and Work Week 1.2 in-task Chat and Ask for help. |
+| FR-PLT-02 | An LLM client interface for OpenAI-compatible chat completions. Existing connection testing, Work Week workstation Chat and 1.2 in-task assistance use the configured local endpoint. The app grades tasks using authored answers and game rules. |
 | FR-PLT-03 | A storage interface over IndexedDB, with an in-memory implementation for tests. |
 | FR-PLT-04 | A capability check at startup (WebGL 2, IndexedDB, workers, OCR availability) shown in About, with clear fallbacks. |
 | FR-PLT-05 | Settings → Files: the user can choose a folder of floor plan screenshots once. The app remembers it in the browser, and the editor's Floors step lists its PNG, WebP and JPEG files in addition to paste, drag-and-drop and the file picker. The folder is read only; nothing is uploaded or written. Where the browser has no folder picker, the file picker is used. The folder is browser-local state, not part of `Settings`, `BuildingSpec` or any export (doc 02 §4 `BlueprintFolderPort`). |
 
-### 5.8 Content and Phase 2 extension points (CNT, EXT)
+### 5.8 Content and Work Week extension points (CNT, EXT)
 
 | ID | Requirement |
 |---|---|
-| FR-CNT-01 | A pure `content` module: Zod schema for doc 13, loader, and validator equivalent to `tools/validate-content-pack.mjs` (running challenge code through `CodeRunnerPort`). |
-| FR-CNT-02 | The sample pack is bundled and validated in CI. Settings → Content lists packs and imports `.9to5pack.json` files (stored in IndexedDB) with a validation report. |
+| FR-CNT-01 | Validate versioned Work Week banks and setup against the [schemas and reference rules](workweek/content-formats.md). The rules and fixtures use authored data. |
+| FR-CNT-02 | Load the Work Week [sample setup](workweek/example/setup.json) with useful validation diagnostics. Existing legacy pack workflows, where present, are separate from the MVP entry point. |
 | FR-EXT-01 | Sim/ECS: new component types and systems can be registered without editing existing ones (doc 08 §1–2). |
 | FR-EXT-02 | Typed event bus with `FloorChanged`, `PlayerInteracted`, `RoomEntered` emitted in Phase 1. |
 | FR-EXT-03 | Interactable kinds are an open registry. |
@@ -177,9 +177,9 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 |---|---|---|---|
 | SP-1 | Does Tesseract.js run fully offline inside `9to5.html` from `file://`? | OCR of the fixture labels succeeds with the network disabled. | OCR available only in `npm run serve` mode; manual labeling in `file://` mode. |
 | SP-2 | Does IndexedDB persist across sessions for `file://` pages on the work laptop? | Saved building present after restarting Chrome. | Export/import JSON becomes the primary persistence; a warning is shown. |
-| SP-3 | Can the browser call the LLM endpoint (CORS, from a `null` origin)? | "Test connection" succeeds. | Offline content packs (doc 09 §6). |
+| SP-3 | Can the browser call the LLM endpoint (CORS, from a null origin)? | "Test connection" succeeds. | Work Week gameplay uses offline authored content. |
 | SP-4 | WebGL 2 performance on the work laptop. | 10k instanced boxes at ≥ 50 FPS. | Lower default quality; merge more geometry. |
-| SP-5 | Can a blob-URL Web Worker run untrusted challenge code from `file://` with network APIs disabled and a hard timeout (Phase 2 challenges)? | Sample pack solutions pass; an infinite loop is terminated within 1.5 s. | Run code challenges only in `npm run serve` mode; offline, use predict/bug formats only. |
+| SP-5 | Can a blob-URL Web Worker run untrusted challenge code from `file://` with network APIs disabled and a hard timeout (legacy challenge design)? | Sample pack solutions pass; an infinite loop is terminated within 1.5 s. | Run code challenges only in `npm run serve` mode; offline, use predict/bug formats only. |
 
 ## 9. Risks
 
@@ -188,4 +188,4 @@ Phase 1 MUST implement the extension points in §5.8 so Phase 2 can be added wit
 | Real screenshots differ from the fixtures | Poor extraction | Configurable thresholds, review UI, the validation loop (doc 12), new fixtures added for each failure |
 | OCR misreads small labels | Manual corrections | Preprocessing, character whitelists, pattern validation, a quick review list |
 | Integrated GPU too slow | Choppy demo | Merged geometry, instancing, quality settings, SP-4 done early |
-| LLM endpoint unavailable on demo day | Missing flavor text | Cache, replay, offline content packs; the game never depends on it |
+| LLM endpoint unavailable on demo day | AI Chat and in-task help are unavailable | Work Week tasks, puzzle banks and scoring work offline. |

@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9to5 gameplay-rules version 1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "9to5-gameplay-rules"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "dayStart": {
+          "const": "09:00"
+        },
+        "dayEnd": {
+          "const": "17:00"
+        },
+        "realMinutesPerDay": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "dayStart",
+        "dayEnd",
+        "realMinutesPerDay"
+      ],
+      "additionalProperties": false
+    },
+    "sustenance": {
+      "type": "object",
+      "properties": {
+        "meter": {
+          "type": "object",
+          "properties": {
+            "initial": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "overnightGain": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "decayPerGameHour": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "initial",
+            "overnightGain",
+            "decayPerGameHour"
+          ],
+          "additionalProperties": false
+        },
+        "slowdown": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "atOrBelow": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "speedMultiplier": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "atOrBelow",
+              "speedMultiplier"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "waterGain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "foodGain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "waterReliefLoss": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "foodReliefLoss": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "meter",
+        "slowdown",
+        "waterGain",
+        "foodGain",
+        "waterReliefLoss",
+        "foodReliefLoss"
+      ],
+      "additionalProperties": false
+    },
+    "relief": {
+      "type": "object",
+      "properties": {
+        "meter": {
+          "type": "object",
+          "properties": {
+            "initial": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "overnightGain": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "decayPerGameHour": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "initial",
+            "overnightGain",
+            "decayPerGameHour"
+          ],
+          "additionalProperties": false
+        },
+        "incidentMinutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "restroomTarget": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "meter",
+        "incidentMinutes",
+        "restroomTarget"
+      ],
+      "additionalProperties": false
+    },
+    "reputation": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "min": {
+          "const": 0
+        },
+        "max": {
+          "const": 100
+        }
+      },
+      "required": [
+        "start",
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "meeting": {
+      "type": "object",
+      "properties": {
+        "joinCutoffMinutes": {
+          "const": 15
+        },
+        "latestEnd": {
+          "const": "16:30"
+        }
+      },
+      "required": [
+        "joinCutoffMinutes",
+        "latestEnd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "clock",
+    "sustenance",
+    "relief",
+    "reputation",
+    "meeting"
+  ],
+  "additionalProperties": false
+}

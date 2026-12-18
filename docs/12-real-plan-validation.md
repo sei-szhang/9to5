@@ -1,5 +1,7 @@
 # 12 — Real-Plan Validation and Data Handling
 
+> **Current Work Week scope:** Use structured floorplan JSON and invented fixtures for Claude, the repository, and shared tests. Keep actual plans and their derived JSON in the private authoring and local 9to5 workflow. The screenshot validation loop below documents the original importer.
+
 ## 1. Data-handling rules (MUST)
 
 1. Real floor plan screenshots are processed **only** on the user's work laptop, inside 9to5 (browser storage and user-exported files).

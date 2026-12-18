@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9to5 building-finishes version 1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "9to5-building-finishes"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "buildingId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "decorationBank": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*[.]json$"
+    },
+    "defaultPresetId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "proceduralWindows": {
+      "type": "boolean"
+    },
+    "roomOverrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "floorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "spaceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "presetId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "windows": {
+            "const": false
+          }
+        },
+        "required": [
+          "floorId",
+          "spaceId"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "presetId"
+            ]
+          },
+          {
+            "required": [
+              "windows"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "buildingId",
+    "roomOverrides"
+  ],
+  "additionalProperties": false
+}

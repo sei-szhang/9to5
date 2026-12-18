@@ -56,9 +56,10 @@ DOM globals in domain modules are additionally blocked by an ESLint `no-restrict
 | Integration | Editor stores and commands → `BuildingSpec`; sim walking on the bundled presets (doc 03 §9); save/load round trip with in-memory storage | Vitest (Node) | `test/integration/` |
 | Property | Collision invariant, polygon invariants, schema round trip (`fast-check`, dev-only, MIT) | Vitest | alongside units |
 | Content | Validator on the sample pack (0 errors); negative cases (broken references, wrong solutions, unreachable dialogue nodes) each produce the expected error | Vitest (Node) | `src/content/*.test.ts` |
-| Rules *(Phase 2)* | Headless full-run simulation with scripted inputs, fake LLM and fake code runner: time modes, needs, bladder failure, deadlines, exclusive branches, reward formula, presentation scoring, save/load state hash | Vitest (Node) | `test/rules/` |
-| Code runner *(Phase 2)* | Sample solutions pass; infinite loop terminated; `fetch`/`importScripts` blocked; console capture | Browser smoke + Vitest with a Node `worker_threads` shim | `test/platform/` |
-| Grading calibration *(Phase 2)* | Each rubric's calibration answers graded by the configured LLM within ±1 (≥ 80 %); injection answers ≤ 1. Manual: `npm run calibrate` (needs the endpoint); CI runs the same harness against `FakeLlm` | Script + Vitest | `tools/calibrate.ts` |
+| Rules *(Work Week)* | Headless time, task lifecycle, deadline, EP/PP, local LLM use, needs, Reputation, deterministic selection, checkpoint and meeting scenarios. Follow the [Work Week acceptance checks](workweek/acceptance-checks.md). | Vitest (Node) | `test/rules/` |
+| Code runner *(legacy content)* | Sample solutions pass; infinite loop terminated; `fetch`/`importScripts` blocked; console capture | Browser smoke + Vitest with a Node `worker_threads` shim | `test/platform/` |
+| Grading calibration *(legacy content)* | Each rubric's calibration answers graded by the configured LLM within ±1 (≥ 80 %); injection answers ≤ 1. Manual: `npm run calibrate` (needs the endpoint); CI runs the same harness against `FakeLlm` | Script + Vitest | `tools/calibrate.ts` |
+| Work Week content | Check the bundled [example and schemas](workweek/README.md) and test the configured setup through the app compiler and interaction paths. | Fixture check + app tests | `docs/workweek/` |
 | Performance | Importer on a 1,600 × 1,100 synthetic floor (< 5 s); A* query (< 10 ms); world build (< 300 ms) | Vitest timing tests (`npm run test:perf`) | `test/perf/` |
 | Browser smoke | Manual checklist (§6), run before each milestone and the demo | Human | `docs/test-checklist.md` |
 

@@ -1,11 +1,11 @@
 # Nine to Five (9to5) — Design Specification Package
 
-**Version:** 1.2 (2026-12-15). See `CHANGELOG.md`.
-**Status:** Phase 1 ready for implementation. Phase 2 designed (implement after Phase 1 acceptance).
+**Baseline version:** 1.2 (2026-12-15). See [SPEC-CHANGELOG.md](SPEC-CHANGELOG.md).
+**Work Week MVP:** Start with the [handoff](workweek/handoff.md) and [Work Week subphases](workweek/requirements.md).
 
 ## What 9to5 is
 
-Nine to Five is a **workplace-training roguelite** played in **your own office building**. You import screenshots of your building's floor plans (Zoom Workplace style), and a guided wizard converts them into a multi-floor 3D building. You then play a Diablo-style isometric character, a new software engineer, through one work week (Monday–Friday, 9–5, about 30 minutes in total). Each morning starts at a random desk with an Inbox briefing. During the day you take on quest chains, coding challenges and required trainings, deal with chatty colleagues, and manage hunger, thirst, bladder and happiness. You earn EP to buy skills and PP for your final score. The week ends with a Friday slide presentation to a panel. You can't do everything, so every run forces tradeoffs, and the player leaves knowing more about how the workplace works.
+Nine to Five is a **workplace-training roguelite** played in **your own office building**. Work Week uses a [floorplan spec](floorplan-spec/README.md), a fixed furnishing layout, and authored content. You return to the same office each morning, respond to coworkers and take tasks through Inbox. Performance Points determine the Friday result. The [gameplay guide](workweek/gameplay-design.md) describes the clock, needs, Reputation and meetings.
 
 It is meant to be meta, a bit humorous, educational, and safe for any office audience.
 
@@ -21,12 +21,12 @@ It is meant to be meta, a bit humorous, educational, and safe for any office aud
 | `docs/06-building-editor.md` | The Building Import Wizard (UX and behavior) |
 | `docs/07-world-rendering-camera.md` | Level generation, low-poly look, Diablo-style camera, wall cutaway, performance budgets |
 | `docs/08-simulation-movement.md` | Entity model, fixed-step simulation, controls, collision, pathfinding, floor transitions |
-| `docs/09-phase2-gameplay-design.md` | Phase 2 gameplay design: week structure, time model, needs, economy, NPCs, dialogue and LLM grading, Inbox, challenges, trainings, skills, presentations, saves |
+| `docs/09-phase2-gameplay-design.md` | Historical gameplay design. See [current Work Week gameplay](workweek/gameplay-design.md). |
 | `docs/10-quality-testing-ci.md` | Coding standards, testing strategy, golden tests, CI, LOC measurement, definition of done |
 | `docs/11-user-manual-outline.md` | Required structure of the user manual |
 | `docs/12-real-plan-validation.md` | Data-handling rules and the debugging loop for real floor plans |
-| `docs/13-content-packs.md` | Content pack schema (NPCs, dialogue, quests, emails, challenges, rubrics, trainings, skills, talking points, presentations) and validation rules |
-| `docs/14-content-authoring-guide.md` | How to write or generate content packs from source documents |
+| `docs/13-content-packs.md` | Legacy content-pack format. See [current Work Week formats](workweek/content-formats.md). |
+| `docs/14-content-authoring-guide.md` | Legacy content-pack authoring. See [Work Week authoring](workweek/authoring-guide.md). |
 | `content/sample-engineering.9to5pack.json` | Generic sample pack: a software engineer's first week at a fictional engineering company |
 | `tools/validate-content-pack.mjs` | Reference content validator (runs every challenge solution and snippet) |
 | `prompts/content-generation-prompt.md` | Prompt for generating a content pack from work documents with an approved LLM |
@@ -39,7 +39,7 @@ It is meant to be meta, a bit humorous, educational, and safe for any office aud
 
 ## Reading order
 
-For Phase 1 implementers: README → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 10 → 13 (the `content` module is part of Phase 1) → `fixtures/README.md`. Read 09 for awareness: it defines what Phase 1 must not block (§18 and doc 01 §5.8). Content authors: 13 → 14 → the sample pack.
+For Work Week implementers: [handoff](workweek/handoff.md) → [requirements](workweek/requirements.md) → [gameplay](workweek/gameplay-design.md) → [content formats](workweek/content-formats.md) → [acceptance checks](workweek/acceptance-checks.md). The numbered baseline docs remain useful for existing systems. The historical image notation, importer and wizard docs describe the workflow before structured floorplan input (SCR-028/029).
 
 ## Hard constraints (from the tasking)
 

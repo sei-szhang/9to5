@@ -1,0 +1,48 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "id": "demo-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Welcome to the office",
+      "body": "Start with a quick desk activity or walk to Devon in the team office."
+    },
+    {
+      "id": "puzzle-note",
+      "sender": "Office coordinator",
+      "subject": "A short puzzle break",
+      "body": "A new puzzle task is available this morning."
+    },
+    {
+      "id": "follow-up",
+      "sender": "Office coordinator",
+      "subject": "A second puzzle",
+      "body": "Another puzzle is available for the rest of the day."
+    },
+    {
+      "id": "planning-invite",
+      "sender": "Office coordinator",
+      "subject": "Planning invitation",
+      "body": "See the linked calendar appointment for the time and room."
+    }
+  ],
+  "meetings": [
+    {
+      "id": "sprint-planning",
+      "title": "Sprint Planning",
+      "taskIds": [
+        "meeting-purpose",
+        "meeting-delivery"
+      ]
+    },
+    {
+      "id": "planning-check-in",
+      "title": "Planning check-in",
+      "taskIds": [
+        "meeting-delivery"
+      ]
+    }
+  ]
+}

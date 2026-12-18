@@ -17,8 +17,8 @@ flowchart LR
     WLD[world<br/>BuildingSpec → nav grid, geometry]
     IMP[importer<br/>pipeline stages]
     PLT[platform<br/>adapters]
-    CNT[content<br/>packs: schema, validator]
-    RUL[rules<br/>run/day logic — Phase 2]
+    CNT[content<br/>bank and setup validation]
+    RUL[rules<br/>Work Week run and day logic]
     CORE[core<br/>types, schema, math, ports]
   end
   WRK[[Importer Web Worker]]
@@ -73,10 +73,10 @@ The repository is one Vite project. Each module is a folder under `src/` with an
 | `render` | Three.js scene from `world` geometry, materials, Diablo camera, cutaway, picking, minimap texture | `core`, `world` | Preact, `sim` internals (reads snapshots only) |
 | `ui` | Design-system components (buttons, panels, dialogs, forms, toasts, tables), theme tokens | `core` (types only) | Three.js, domain logic |
 | `editor` | Import wizard screens, review tools, command/undo stack, `ImportService` (worker client) | `core`, `importer` (types + worker factory), `world`, `render`, `ui` | `game`, `sim` |
-| `game` | Play mode: composes `sim` + `render` + input + HUD; in Phase 2 also `rules`, NPC agents, Inbox/dialogue/challenge/presentation panels | `core`, `world`, `sim`, `render`, `ui`, `content`, `rules` | `editor`, `importer` |
-| `content` | Content pack schema (doc 13), loader, validator, selector types, condition/effect vocabulary | `core` | DOM, Three.js, Preact |
-| `rules` *(Phase 2)* | Pure run/day state machine: time model, needs, economy, quests, Inbox scheduling, dialogue runner, trainings, skills, presentations, save serialization | `core`, `content`, `world` | DOM, Three.js, Preact |
-| `platform` | Adapters implementing core ports: IndexedDB storage, LLM client, LLM grader (Phase 2), Tesseract recognizer, code-runner sandbox worker (Phase 2), file import/export, capability probe | `core` | `editor`, `game`, `render`, `sim`, `rules` |
+| `game` | Play mode: composes `sim` + `render` + input + HUD. Work Week adds the computer/Inbox, dialogue, trivia, Sudoku and later Calendar. | `core`, `world`, `sim`, `render`, `ui`, `content`, `rules` | `editor`, `importer` |
+| `content` | Validates [Work Week banks and setup](workweek/content-formats.md). Existing legacy pack support can remain separate. | `core` | DOM, Three.js, Preact |
+| `rules` *(Work Week)* | Pure run/day state: clock, needs, Reputation, tasks, seeded selection, Inbox, meetings and checkpoints. | `core`, `content`, `world` | DOM, Three.js, Preact |
+| `platform` | Adapters implementing core ports: IndexedDB storage, LLM client, legacy LLM grader, Tesseract recognizer, legacy code-runner sandbox worker, file import/export, capability probe | `core` | `editor`, `game`, `render`, `sim`, `rules` |
 | `app` | Shell, routing, settings screen, **composition root** (creates adapters, injects them) | everything | — |
 
 `editor` and `game` never depend on each other. These rules are enforced by dependency-cruiser in CI (doc 10).
@@ -111,7 +111,7 @@ export interface TextRecognizerPort {
   recognize(crops: TextCrop[], options: OcrOptions): Promise<OcrResult[]>;
 }
 
-/** OpenAI-compatible chat completion client. Phase 1 uses testConnection only. */
+/** OpenAI-compatible chat completion client for endpoint testing, workstation Chat and Work Week 1.2 in-task assistance. */
 export interface LlmPort {
   testConnection(): Promise<LlmHealth>;
   complete(request: LlmRequest, signal?: AbortSignal): Promise<LlmResponse>;
@@ -120,13 +120,13 @@ export interface LlmPort {
 /** Monotonic time source; replaced by a manual clock in tests. */
 export interface ClockPort { now(): number; }
 
-/** Runs untrusted challenge code in an isolated worker with a time limit (Phase 2; validator in Phase 1). */
+/** Legacy pack support: runs challenge code in an isolated worker. */
 export interface CodeRunnerPort {
   runFunction(req: { code: string; functionName: string; tests: TestCase[]; timeLimitMs: number }): Promise<CodeRunResult>;
   runSnippet(req: { code: string; timeLimitMs: number }): Promise<SnippetResult>;   // captured console output
 }
 
-/** Grades an open answer against a rubric (Phase 2; built on LlmPort, with cache/replay). */
+/** Legacy pack support: grades an open answer against a rubric. */
 export interface GraderPort {
   grade(req: GradeRequest, signal?: AbortSignal): Promise<GradeResult>;
 }
@@ -176,6 +176,8 @@ sequenceDiagram
 - Long tasks report progress through a typed event stream. They are cancellable with `AbortSignal`.
 
 ## 6. Data flow
+
+The screenshot pipeline below describes the original building-walker workflow. Work Week loads structured floorplan JSON through the current compiler, then applies gameplay setup and the optional independent building finishes file.
 
 ```
 screenshot ─► importer (S0–S11) ─► FloorDraft ─► editor review ─► BuildingSpec ─► storage
@@ -232,12 +234,12 @@ Single-file rules:
 │  ├─ editor/      { steps/, tools/, commands/, import-service.ts, index.ts }
 │  ├─ game/        { play-screen.tsx, hud/, input.ts, index.ts }
 │  ├─ content/     { schema/, validate.ts, selectors.ts, conditions.ts, effects.ts, index.ts }
-│  ├─ rules/       (Phase 2) { run.ts, clock.ts, needs.ts, economy.ts, quests.ts, inbox.ts, dialogue.ts, trainings.ts, skills.ts, presentation.ts, save.ts, index.ts }
+│  ├─ rules/       (Work Week rules; see docs/workweek/requirements.md)
 │  ├─ platform/    { storage-idb.ts, blueprint-folder.ts, llm-openai.ts, grader.ts, ocr-tesseract.ts, code-runner.ts, files.ts, capabilities.ts, index.ts }
 │  └─ app/         { main.tsx, router.tsx, settings/, about/, composition-root.ts }
 ├─ test/           { golden/, fakes/, helpers/ }
 ├─ fixtures/       (copied from this spec package)
-├─ content/        (bundled content packs, e.g. sample-engineering.9to5pack.json)
+├─ content/        (bundled content; Work Week formats in docs/workweek/content-formats.md)
 ├─ presets/        (bundled preset BuildingSpecs + catalog.json; generated, see doc 03 §9)
 ├─ docs/           (this spec package + user manual + ADRs)
 ├─ tools/          { make-fixture-truth.mjs, make-presets.mjs, preset-loop-office.mjs, serve.mjs, size-budget.mjs }
@@ -247,6 +249,8 @@ Single-file rules:
 ```
 
 ## 10. Architecture Decision Records
+
+ADR-008 and ADR-012 through ADR-015 describe the earlier content and gameplay design. The [Work Week specification](workweek/handoff.md) defines the current MVP scope.
 
 | ADR | Title |
 |---|---|

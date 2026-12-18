@@ -1,0 +1,152 @@
+{
+  "format": "9to5-setup",
+  "version": 2,
+  "id": "demo-workweek-alternate-palettes",
+  "buildingId": "fb-workweek-demo",
+  "files": {
+    "floorplan": "example-floor.9to5.json",
+    "furnishingBank": "furnishing-bank.json",
+    "furnishingLayout": "furnishing-layout-palettes.json",
+    "peopleBank": "people-bank.json",
+    "dialogueBank": "dialogue-bank.json",
+    "triviaBank": "trivia-bank.json",
+    "taskBank": "task-bank.json",
+    "scheduleBank": "schedule-bank.json",
+    "playerSchedule": "player-schedule-setup.json",
+    "rules": "gameplay-rules.json"
+  },
+  "puzzleBanks": [
+    {
+      "gameType": "sudoku-6x6",
+      "file": "sudoku-puzzles-bank.json"
+    }
+  ],
+  "coworkerPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-team-room",
+      "at": [
+        18.5,
+        3.0
+      ],
+      "ambientPoolId": "delivery-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-draw",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            },
+            "reputation": {
+              "min": 55
+            }
+          }
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "mira-at-office",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-team-room",
+      "at": [
+        21.5,
+        3.5
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-check",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "deliver-notebook",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            },
+            "reputation": {
+              "max": 45
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [
+    {
+      "key": "meeting-room",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "entranceConnectionId": "f1-door-conference"
+    }
+  ],
+  "personBindings": [
+    {
+      "key": "delivery-contact",
+      "coworkerId": "devon-at-office"
+    },
+    {
+      "key": "quality-contact",
+      "coworkerId": "mira-at-office"
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "notebook-source",
+      "placementId": "break-shelf"
+    }
+  ]
+}

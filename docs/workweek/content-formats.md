@@ -1,0 +1,79 @@
+# Work Week content formats
+
+The [schema files](schemas) define structure. The rules below define cross-file and gameplay semantics. The [example setup](example/setup.json) is the bundle root. Each document has a format discriminator, schema version and stable document ID, except floorplan v1, which keeps its original structure.
+
+## Files and ownership
+
+| File | Owns | Resolves to |
+|---|---|---|
+| example-floor.9to5.json | Building geometry, spaces, connections and plan-only start points | Existing floorplan v1 |
+| setup.json | Gameplay bundle references, coworker placements and weekday offers, room/person/object aliases | Floorplan, furnishing layout, gameplay banks and player schedule |
+| furnishing-bank.json | Reusable furnishing types, metric footprints, collision and interaction metadata, and optional GLB paths | Bundled assets relative to the bank, or existing built-in visuals |
+| furnishing-layout.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
+| decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
+| building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Floorplan building/floor/space IDs and the optional decoration bank |
+| people-bank.json | Fictional people and personality display metadata | Personality IDs |
+| dialogue-bank.json | Ambient and follow-up pools, work prompts, signed Reputation choices | Personality IDs and follow-up pool IDs |
+| trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
+| sudoku-puzzles-bank.json | Two prebuilt 6×6 Sudoku levels with givens and completed grids | Shared puzzle-bank envelope and sudoku-6x6 module |
+| task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
+| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
+| player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
+| gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
+
+## EP and local LLM (Work Week 1.2)
+
+Use the existing `task.reward.ep` and coworker conversation `offer.ep` fields for EP awards. PP remains the Friday score. The LLM-use count is run state, persisted at the morning checkpoint.
+
+Ask for help assembles the prompt from the current trivia question and choices or the current Sudoku givens and entries. Chat uses the player’s message. Both use the configured local endpoint. The authored formats have no new LLM fields.
+
+## Building finishes
+
+The new sample uses [setup v2](schemas/setup.v2.schema.json) and [decoration bank v2](schemas/decoration-bank.v2.schema.json). Setup v2 moves appearance assignments out of gameplay, and decoration bank v2 carries floor and wall colors. The original v1 schemas remain available for existing files. If the current checkout already imports v1, preserve that import path alongside the v2 demo. The separate [building finishes format](schemas/building-finishes.v1.schema.json) starts at v1.
+
+Supply the optional finishes file separately to Play. The bundled demo loads the provided appearance file beside its setup. Custom play can load the floorplan with an explicit matching appearance file or use renderer defaults. The 1.1 demo uses bundled paths and requires no new file-picker UI. The appearance file’s `buildingId` must equal the floorplan’s building ID. Its optional decoration-bank basename resolves relative to the appearance file. A default or room preset requires that bank. Reject duplicate or unknown floor/space overrides and unresolved preset IDs when validating an explicitly supplied appearance file.
+
+For each surface color use the room preset’s field, then the building default preset’s field, then the existing renderer default. For a wall shared by rooms, each face uses the space it faces. One-sided or unassigned faces fall back to the building or renderer default. Furniture and physical decor remain explicit placements in the furnishing layout.
+
+`proceduralWindows` defaults to false. A room override may set `windows: false` to opt out when enabled. Window placement and visuals are defined in [the renderer follow-up](../07-world-rendering-camera.md#procedural-exterior-windows-work-week-14). The 1.1 sample renders authored floor and wall colors and keeps procedural windows off.
+
+## References and coordinates
+
+- Setup file references are JSON basenames, resolved relative to the setup. Packaged files are loaded as data. IDs for new content use lowercase kebab case. IDs from floorplan v1 are opaque and case-sensitive. Duplicate display labels are allowed.
+- A concrete space reference uses the setup building ID, floor ID and space ID. The same floor ID scopes entrance connection references. Layout and setup building IDs must equal the selected plan building ID. Preserve IDs during compile and rendering, including original IDs where runtime IDs differ. A setup requires a plan building ID even though floorplan v1 can support other plan-only inputs.
+- Floorplan coordinates use meters, x right and y down. Convert placement centers and explicit approaches with the same plan-to-world transform used by the associated space. [Furnishing placement](#furnishing-placement) defines the room-relative option and asset alignment.
+- The furnishing layout places every object explicitly, including plants. The separate appearance file applies color presets to surfaces.
+- A proposed future editor loads and saves the furnishing layout, preserving instance IDs when moving or rotating an existing item. The floor plan continues to describe built geometry. Game content remains in the respective banks and setup.
+- A task can use a logical room, coworker or pickup key independently of the building. These aliases are resolved once against setup. Unknown targets are errors, with no silent substitute room.
+- All weekday arrays contain five unique entries, Monday through Friday. A coworker's omitted daily offer is ambient only. Exactly one offer may exist for a single coworker and day. The authored schedule allows zero or more fixed-time email records and a meeting candidate pool with an explicit draw count.
+- All content IDs are unique within their collection. Question choice IDs and line IDs are local to their parent. Meeting candidate and email/offer occurrence IDs in the player schedule are unique across the week. Coworker offer IDs are derived deterministically from coworker instance ID and weekday. Meeting task instance IDs use occurrence ID plus task index. Reusing a task template produces a distinct attempt for each offer.
+
+## Furnishing placement
+
+The synthetic demo uses [furnishing bank v2](schemas/furnishing-bank.v2.schema.json) and [furnishing layout v2](schemas/furnishing-layout.v2.schema.json). The existing v1 schemas and meter-based behavior still apply to v1 files. A v2 placement also accepts the original meter coordinates.
+
+**Bank.** `assetPath` references a bundled glTF 2.0 binary file relative to the bank. Resolve it locally. The seven supplied GLBs are static triangle meshes with flat material colors, meter units, +Y up, +Z forward and a floor-level pivot at the center of the declared footprint. Load each asset directly. A definition with an asset and an unresolved path is an error. Definitions without an asset continue to use their existing built-in visual path.
+
+**Layout.** Supply exactly one of `at` or `atPct`. The former is a plan-meter point. The latter is `[xPct, yPct]` on 0–100 and resolves against the referenced space's axis-aligned bounding box in plan coordinates. Each axis resolves as min + (max − min) × percent / 100. Use the resolved point as the footprint center. `yawDeg` is clockwise from the plan +x axis. At yaw 0, GLB +X maps to plan +x, GLB +Z maps to plan +y, and GLB +Y is vertical. The local width axis follows yaw. Optional `scale` is one positive uniform multiplier, default 1. The same multiplier applies to the model, footprint, and bank approach offset. Keep the asset’s native size when only its percentage position changes.
+
+**Palettes.** An optional placement `paletteId` selects a named `KHR_materials_variants` variant in its referenced GLB. The seven supplied assets provide `warm` and `cool`, with colors for all material slots. Omit `paletteId` to render the GLB’s original materials. Report an unknown palette or a palette on a built-in prop with the placement ID. Apply each selected variant to that instance so two placements sharing one geometry can show different colors. Palettes change materials only. Geometry, footprints and approaches stay the same.
+
+**Interaction.** `interactionOffsetM` in the bank is a local `[width-axis, depth-axis]` offset from the pivot. Scale and rotate it with the asset so its approach follows the object. An explicit layout `interactionAt` overrides the bank default and is an absolute plan-meter point. Keep native meter sizes and offsets in the renderer's prop unit scale. The fixture checker evaluates plan-space fit at scale 1 before any world enlargement. The app verifies the resolved approaches and colliders in its actual navigation space.
+
+**Fit.** The percentages select a point. Validate the entire rotated, scaled footprint against the actual room polygon, solid neighbors, and accessible door clearance in the app. A percentage point can lie outside an irregular room. Diagnose the offending placement if it cannot fit. Placement code does not silently move or resize it.
+
+## Validation beyond JSON Schema
+
+Reject missing or incompatible files, duplicate IDs and weekdays, unresolved references, unknown game modules, invalid reward/reputation ranges, invalid question answer keys, invalid Sudoku solution grids or givens that disagree with the reference solution, empty or too-small task pools, and deadlines that are not strictly later than the offer time or are after 17:00. For a coworker slot use 09:00 as the earliest possible appearance. For meeting candidates enforce valid durations, earliest workday start, and latest end at 16:30. An invitation references a same-day candidate and must arrive before that candidate starts.
+
+Require at least one accessible author-marked workstation with a standable approach. Require all active coworkers, pickup points, refill and restroom approaches, and meeting entrances to be reachable from each candidate start under the game's actual navigation rules and collision footprints. Validate furnishing footprints and approaches against plan geometry and other solids. Validate that an entrance connection touches its referenced room and has a walkable approach. Gaps, restricted rooms, and unmapped IDs need diagnostics naming the file and affected ID. Work Week 1.1 validates the complete fixture and checks reachability. It implements only the 1.1 interactions.
+
+## Deterministic selection and availability
+
+- Initialize a seeded run from a stable ordered candidate list. Derive random streams or persisted draws scoped by logical event, such as an offer ID. Unrelated ambient interactions must not change calendar or task selections.
+- Fixed selectors preserve authored order. Draw selectors filter by the listed game type or trivia taxonomy and optional difficulty, then sample the declared count without replacement within that task. Across tasks, prefer unseen items when possible and allow reuse when the bank is too small; explicit selections override that preference. If a task pool cannot supply its count before applying any cross-task preference, fail setup validation. Persist the selected task data/IDs by instance and restore the same results on reload or reopen.
+- Pick one eligible authored computer at run start. Reuse its approach and instance all week. The plan-only start list is for unconfigured Play and Free Play.
+- Each day draw the specified count of nonoverlapping meeting candidates. Sort eligible candidates by ID, seed-shuffle, and select a feasible combination in that order, backtracking when a greedy choice would block the declared count. Back-to-back meetings use half-open intervals; adjacent times are allowed. Reject a setup with no feasible combination. Save selected IDs for the week. An invitation to an unselected occurrence is suppressed. Calendar is a view of the selected occurrences.
+- Resolve timed Inbox offers and coworker schedules from authored entries. Runtime randomizes eligible puzzle, question and conversation content and the candidate meetings. It keeps email times, furniture, finishes and coworker positions fixed. It does not generate new levels or resample a previously shown offer. See the [gameplay guide](gameplay-design.md) for the answered prompt exception.
+
+A bank revision can change without changing its schema version. Use a build/content fingerprint across the gameplay setup and its referenced gameplay data, including the floor plan, to bind checkpoints to the authored inputs. Keep the separate finishes file and decoration bank out of that fingerprint. A gameplay mismatch should offer a clear fresh-start path.

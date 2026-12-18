@@ -159,7 +159,7 @@ interface ConnectorSpec {
   stops: { floorId: string; position: Vec2Px; poiId?: string }[];  // sorted by floor level
 }
 
-/** Gameplay anchors. Phase 1 uses spawn/startDesks for walking; Phase 2 uses all of them. */
+/** Legacy gameplay anchors; Work Week uses its authored setup and furnishing layout. */
 interface GameplayMarkers {
   spawn?: { floorId: string; position: Vec2Px };            // optional; default = first start desk
   startDesks: { floorId: string; poiId?: string; position: Vec2Px }[];   // random morning start points (≥ 3 recommended)
@@ -213,6 +213,8 @@ A **default profile** ships with the app, built from doc 04 and from the glyphs 
 
 ## 5. `Settings`
 
+The interface below describes existing settings. Work Week mechanics load their authored [gameplay rules](workweek/content-formats.md). Legacy decision speed and presentation settings are outside Work Week.
+
 ```ts
 interface Settings {
   schemaVersion: 1;
@@ -230,7 +232,9 @@ interface Settings {
 }
 ```
 
-## 5a. `SaveGame` (Phase 2)
+## 5a. Legacy `SaveGame` proposal
+
+The Work Week MVP resumes from a saved morning with the same authored inputs and resolved selections. See [clock and daily state](workweek/gameplay-design.md#clock-and-daily-state) for checkpoint behavior and [building finishes](workweek/content-formats.md#building-finishes) for the independently loaded appearance data. The gameplay checkpoint retains the run’s LLM-use count.
 
 ```ts
 /** Complete, versioned run state. A load reproduces the exact situation. */

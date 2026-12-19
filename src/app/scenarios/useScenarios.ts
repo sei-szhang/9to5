@@ -3,10 +3,11 @@ import type { StoragePort } from "../../core";
 import { listPlayable } from "../play/building-catalog";
 import { summarizeScenario, type ScenarioSummary } from "./analyze";
 import { bundledSummaries, summarizeFolder } from "./bundled";
-import { chosenFolders } from "./folder";
+import { chosenFolders, restoreFolders } from "./folder";
 
 /** Every scenario row: bundled demos and `content/user`, chosen folders, presets, saved buildings. */
 export async function listScenarios(storage: StoragePort): Promise<ScenarioSummary[]> {
+  await restoreFolders(storage).catch(() => undefined);
   const bundled = bundledSummaries();
   const folders = chosenFolders().map((f) => summarizeFolder(f, "folder"));
   const saved = (await listPlayable(storage))

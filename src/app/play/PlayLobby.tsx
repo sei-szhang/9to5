@@ -4,6 +4,8 @@ import type { StoragePort } from "../../core";
 import { hrefFor, playHref } from "../router";
 import {
   isEditable,
+  forgetFolder,
+  persistFolders,
   readFolders,
   ScenarioTable,
   useScenarios,
@@ -27,11 +29,12 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
   };
   const chooseFolder = (files: FileList | null): void => {
     if (!files || files.length === 0) return;
-    void readFolders(Array.from(files)).then((found) => {
+    void readFolders(Array.from(files)).then(async (found) => {
+      await persistFolders(storage, found).catch(() => undefined);
       setNote(
         found.length === 0
           ? "That folder has no JSON files."
-          : `Added ${String(found.length)} scenario${found.length === 1 ? "" : "s"} from the folder (until you reload the page).`,
+          : `Added ${String(found.length)} scenario${found.length === 1 ? "" : "s"} from the folder (remembered in this browser).`,
       );
       setVersion((v) => v + 1);
     });
@@ -40,6 +43,11 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
     <RowActions
       row={row}
       confirming={confirming === row.id}
+      onForget={() => {
+        void forgetFolder(storage, row.id).then(() => {
+          setVersion((v) => v + 1);
+        });
+      }}
       onDelete={() => {
         if (confirming === row.id) {
           setConfirming(undefined);
@@ -85,6 +93,7 @@ function RowActions(props: {
   readonly row: ScenarioSummary;
   readonly confirming: boolean;
   readonly onDelete: () => void;
+  readonly onForget: () => void;
 }): JSX.Element {
   const { row } = props;
   return (
@@ -103,6 +112,11 @@ function RowActions(props: {
           </a>
         </>
       )}
+      {row.source === "folder" ? (
+        <button type="button" class="ui-button" onClick={props.onForget}>
+          Forget
+        </button>
+      ) : null}
       {isEditable(row) ? (
         <>
           <a class="ui-button" href={hrefFor("plans", row.id)} aria-label={`Edit ${row.name}`}>

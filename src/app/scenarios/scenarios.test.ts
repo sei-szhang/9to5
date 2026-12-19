@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ELEMENTS, isComplete, isEditable, presentCount, summarizeScenario } from "./analyze";
 import { bundledFolder, bundledFolders, bundledSummaries, presetSummaries } from "./bundled";
-import { chosenFolder, readFolders } from "./folder";
+import { MemoryStorage } from "../../platform";
+import { chosenFolder, forgetFolder, persistFolders, readFolders, restoreFolders } from "./folder";
 import { openFolder } from "./open";
 
 const STAMP = { now: "2026-12-19T00:00:00.000Z", appVersion: "test" };
@@ -91,5 +92,28 @@ describe("choosing a folder", () => {
     expect(found.map((f) => f.id)).toEqual(["folder:mine/office"]);
     expect([...(found[0]?.files.keys() ?? [])]).toEqual(["office.json"]);
     expect(chosenFolder("folder:mine/office")).toBe(found[0]);
+  });
+});
+
+describe("remembered folders and the two-floor example", () => {
+  it("keeps the content copy of the two-floor example identical to the docs copy", () => {
+    expect(readFileSync("content/two-floor-example/floorplan.json", "utf8")).toBe(
+      readFileSync("docs/floorplan-spec/example-two-floor.json", "utf8"),
+    );
+    const row = bundledSummaries().find((s) => s.id === "two-floor-example");
+    expect(row?.floors).toBe(2);
+    expect(row && presentCount(row)).toBe(1);
+  });
+
+  it("persists a chosen folder, restores it and forgets it", async () => {
+    const storage = new MemoryStorage();
+    const demo = bundledFolder("work-week-demo");
+    if (!demo) throw new Error("demo missing");
+    const folder = { ...demo, id: "folder:copy" };
+    await persistFolders(storage, [folder]);
+    await restoreFolders(storage);
+    expect(chosenFolder("folder:copy")?.assets.size).toBe(7);
+    await forgetFolder(storage, "folder:copy");
+    expect(chosenFolder("folder:copy")).toBeUndefined();
   });
 });

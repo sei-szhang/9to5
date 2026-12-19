@@ -1,9 +1,16 @@
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { BuildingSpec, Vec2 } from "../core";
-import { drawMinimapBase, drawMinimapPlayer, fromMinimap, type MinimapTransform } from "../render";
+import {
+  drawMinimapBase,
+  drawMinimapPlayer,
+  fromMinimap,
+  toMinimap,
+  type MinimapTransform,
+} from "../render";
 import { Button, Segmented } from "../ui";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
+import { drawMarkers, markerAt, type MapMarker } from "./discovery";
 import { drawMapLabels, drawRoomOutlines, fitPlan, searchRooms, type RoomHit } from "./floor-map";
 import { roomTitle } from "./object-info";
 import type { GameSession } from "./session";
@@ -24,7 +31,8 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   const { spec, session } = props;
   const [floorId, setFloorId] = useState(() => session.mapView().floorId);
   const [query, setQuery] = useState("");
-  const [hover, setHover] = useState<string | undefined>(undefined);
+  const symbolRef = useRef<string | undefined>(undefined);
+  const [hover, setHover] = useState<string>();
   const model = session.floorModel(floorId);
   const hits = useMemo(
     () => searchRooms(spec, (id) => session.floorModel(id), query),
@@ -32,27 +40,23 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   );
   const highlight = useMemo(() => highlighted(model, hits, hover), [model, hits, hover]);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const transform = useMapCanvas(canvas, session, model, highlight);
-
+  const transform = useMapCanvas(canvas, session, model, highlight, symbolRef);
   const go = (target: RoomHit | { floorId: string; point: Vec2 }): void => {
     walkTo(session, target);
     props.onClose();
   };
 
   const planAt = (e: MouseEvent): Vec2 | undefined => {
-    const t = transform.current;
-    const el = canvas.current;
-    if (!t || !el) return undefined;
-    const rect = el.getBoundingClientRect();
-    return fromMinimap(t, [e.clientX - rect.left, e.clientY - rect.top]);
+    const rect = canvas.current?.getBoundingClientRect();
+    if (!transform.current || !rect) return undefined;
+    return fromMinimap(transform.current, [e.clientX - rect.left, e.clientY - rect.top]);
   };
 
-  const floors = [...spec.floors].sort((a, b) => a.level - b.level);
   return (
     <div class="play__map-scrim">
       <div class="play__map" role="dialog" aria-modal="true" aria-label="Building map">
         <MapHeader
-          floors={floors}
+          floors={[...spec.floors].sort((a, b) => a.level - b.level)}
           floorId={floorId}
           query={query}
           onFloor={setFloorId}
@@ -71,6 +75,9 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
               onPointerMove={(e) => {
                 const p = planAt(e);
                 setHover(p ? roomAt(model, p)?.id : undefined);
+                const m = p && symbolAt(session, floorId, p, transform.current);
+                symbolRef.current = m ? m.id : undefined;
+                e.currentTarget.title = m ? m.label : "";
               }}
               onPointerLeave={() => {
                 setHover(undefined);
@@ -96,12 +103,29 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
             />
           ) : null}
         </div>
-        <p class="play__map-hint">
-          Click a room to walk there. Rooms on other floors are reached by stairs or elevator.
-        </p>
+        <MapHint />
       </div>
     </div>
   );
+}
+
+function MapHint(): JSX.Element {
+  return (
+    <p class="play__map-hint">
+      Click a room to walk there. Symbols mark computers and people in rooms you have explored;
+      hover one to see what it is. Rooms on other floors are reached by stairs or elevator.
+    </p>
+  );
+}
+
+/** The explored-room symbol near plan point `p`, if any. */
+function symbolAt(
+  session: GameSession,
+  floorId: string,
+  p: Vec2,
+  t: MinimapTransform | undefined,
+): MapMarker | undefined {
+  return markerAt(session.discoveredMarkers(floorId), p, 10 / (t?.scale ?? 1));
 }
 
 /** Walks to a room (its interior point) or, for a click outside rooms, to the point. */
@@ -206,6 +230,7 @@ function useMapCanvas(
   session: GameSession,
   model: FloorModel,
   highlight: readonly RoomInfo[],
+  symbol: { current: string | undefined },
 ): { current: MinimapTransform | undefined } {
   const transform = useRef<MinimapTransform | undefined>(undefined);
   const outline = useRef(highlight);
@@ -243,6 +268,13 @@ function useMapCanvas(
       ctx.drawImage(base, 0, 0);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawRoomOutlines(ctx, outline.current, t);
+      drawMarkers(
+        ctx,
+        session.discoveredMarkers(model.floorId),
+        (p) => toMinimap(t, p),
+        7,
+        symbol.current,
+      );
       const view = session.mapView();
       if (view.floorId === model.floorId) {
         drawMinimapPlayer(ctx, t, view.pos, view.facing, view.viewDir);

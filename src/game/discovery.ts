@@ -1,0 +1,115 @@
+import type { Vec2 } from "../core";
+
+/** What a map symbol stands for. */
+export type MarkerKind = "computer" | "person";
+
+/** An interactable thing that can show up on the maps once its room has been explored. */
+export interface MapMarker {
+  readonly id: string;
+  readonly floorId: string;
+  /** The room it stands in; the marker appears once this room is discovered. */
+  readonly roomId: string;
+  readonly position: Vec2;
+  readonly kind: MarkerKind;
+  /** "Your computer", or the person's name. */
+  readonly label: string;
+}
+
+/** Serializable form of {@link Discovery}, small enough to put into a save. */
+export interface DiscoveryState {
+  /** Discovered rooms as `floorId/roomId`, sorted. */
+  readonly rooms: readonly string[];
+}
+
+const key = (floorId: string, roomId: string): string => `${floorId}/${roomId}`;
+
+/**
+ * Which rooms the player has explored in this run (human feedback item 4). A room counts once its
+ * contents are shown: the player is inside it or one of its doors is open. It never resets, so it
+ * carries over from day to day.
+ */
+export class Discovery {
+  private readonly rooms = new Set<string>();
+  /** Bumps whenever a room is added, so drawing code can cache. */
+  revision = 0;
+
+  constructor(state?: DiscoveryState) {
+    for (const r of state?.rooms ?? []) this.rooms.add(r);
+  }
+
+  /** Marks rooms of `floorId` as explored. Returns true when any was new. */
+  discover(floorId: string, roomIds: Iterable<string>): boolean {
+    let added = false;
+    for (const id of roomIds) {
+      const k = key(floorId, id);
+      if (!this.rooms.has(k)) {
+        this.rooms.add(k);
+        added = true;
+      }
+    }
+    if (added) this.revision += 1;
+    return added;
+  }
+
+  has(floorId: string, roomId: string): boolean {
+    return this.rooms.has(key(floorId, roomId));
+  }
+
+  /** The markers on `floorId` whose room has been explored. */
+  visible(markers: readonly MapMarker[], floorId: string): MapMarker[] {
+    return markers.filter((m) => m.floorId === floorId && this.has(floorId, m.roomId));
+  }
+
+  toJSON(): DiscoveryState {
+    return { rooms: [...this.rooms].sort() };
+  }
+}
+
+/** Marker nearest to `p` (plan meters) within `radius`, for hover text. */
+export function markerAt(
+  markers: readonly MapMarker[],
+  p: Vec2,
+  radius: number,
+): MapMarker | undefined {
+  let best: { m: MapMarker; d: number } | undefined;
+  for (const m of markers) {
+    const d = Math.hypot(m.position[0] - p[0], m.position[1] - p[1]);
+    if (d <= radius && (!best || d < best.d)) best = { m, d };
+  }
+  return best?.m;
+}
+
+/** Draws marker symbols with `toPx` mapping plan meters to canvas pixels. */
+export function drawMarkers(
+  ctx: CanvasRenderingContext2D,
+  markers: readonly MapMarker[],
+  toPx: (p: Vec2) => Vec2,
+  size = 5,
+  highlightId?: string,
+): void {
+  for (const m of markers) {
+    const q = toPx(m.position);
+    const hot = m.id === highlightId;
+    const r = hot ? size * 1.5 : size;
+    ctx.lineWidth = hot ? 2 : 1.25;
+    ctx.strokeStyle = hot ? "#f2c94c" : "#ffffff";
+    if (m.kind === "computer") {
+      ctx.fillStyle = "#e07a00";
+      ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
+      ctx.strokeRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
+      ctx.fillStyle = "#4fc3f7";
+      ctx.fillRect(q[0] - r * 0.6, q[1] - r * 0.6, r * 1.2, r * 0.8);
+    } else {
+      ctx.fillStyle = "#d9534f";
+      ctx.beginPath();
+      ctx.arc(q[0], q[1], r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(q[0], q[1] - r * 0.3, r * 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(q[0] - r * 0.45, q[1] + r * 0.05, r * 0.9, r * 0.4);
+    }
+  }
+}

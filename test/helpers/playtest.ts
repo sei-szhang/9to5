@@ -1,0 +1,374 @@
+/**
+ * Headless playtest harness: plays a Work Week scenario without rendering, the way a person would.
+ *
+ * It drives the real `Simulation` (movement, collision, doors, stairs, elevators), the real
+ * `WorkWeekRun` (mail, offers, tasks, coworkers) and the real `Discovery`, with the same reach
+ * rules and notifications as the Play screen. It never touches the DOM or WebGL. Everything is
+ * deterministic for a seed. See docs/playtest-harness.md for how to add a scenario test.
+ */
+import { EventBus, type CoreEvents, type Vec2 } from "../../src/core";
+import { STATION_USE_M } from "../../src/game/computer";
+import { Discovery, shownRooms } from "../../src/game/discovery";
+import { nextLeg } from "../../src/game/floor-map";
+import {
+  sessionScene,
+  SPOT_USE_M,
+  type SessionScene,
+  type Spot,
+} from "../../src/game/workweek-scene";
+import {
+  CommandQueue,
+  createSimulation,
+  dayTime,
+  DAY_START_MINUTE,
+  type Simulation,
+} from "../../src/sim";
+import { FloorModelCache } from "../../src/world";
+import {
+  WorkWeekRun,
+  type CoworkerView,
+  type InboxMessage,
+  type Scenario,
+  type TaskAttempt,
+} from "../../src/workweek";
+import { rewardNotice } from "../../src/game/WorkWeekLayer";
+
+/** Ticks one `walk` may take before it gives up (about 3 game minutes at 30 Hz). */
+const MAX_WALK_TICKS = 30 * 180;
+/** Distance (m) at which a walk counts as arrived. */
+const ARRIVE_M = 0.6;
+
+/** A notification the Play screen would show. */
+export interface Notification {
+  readonly kind: "mail" | "reward";
+  readonly text: string;
+  readonly day: number;
+  readonly minute: number;
+}
+
+/** Options of {@link Playtest}. */
+export interface PlaytestOptions {
+  readonly seed?: number;
+  /** Real minutes per workday; only sets how fast `wait` moves the game clock. Default 8. */
+  readonly dayLengthMinutes?: number;
+}
+
+/** A readable snapshot of the whole game for assertions. */
+export interface PlaytestState {
+  readonly floorId: string;
+  readonly roomId: string | undefined;
+  readonly position: Vec2;
+  readonly day: number;
+  readonly minute: number;
+  readonly clockLabel: string;
+  readonly unreadMail: number;
+  readonly discoveredRooms: readonly string[];
+  readonly activeTasks: readonly string[];
+  readonly completedTasks: readonly string[];
+  readonly reputation: number;
+  readonly openDoors: readonly string[];
+}
+
+/** One playthrough of a scenario. Create a fresh one per test. */
+export class Playtest {
+  readonly sim: Simulation;
+  readonly run: WorkWeekRun;
+  readonly scene: SessionScene;
+  readonly discovery = new Discovery();
+  readonly notifications: Notification[] = [];
+  private readonly queue = new CommandQueue();
+  readonly models: FloorModelCache;
+  private readonly dayLengthMinutes: number;
+  private day = 0;
+  private dayStartSeconds = 0;
+  private minute = DAY_START_MINUTE;
+
+  constructor(
+    readonly scenario: Scenario,
+    options: PlaytestOptions = {},
+  ) {
+    const seed = options.seed ?? 7;
+    this.dayLengthMinutes = options.dayLengthMinutes ?? 8;
+    const scene = sessionScene(scenario, seed, new Map());
+    if (!scene) throw new Error("The scenario has no start computer.");
+    this.scene = scene;
+    this.models = new FloorModelCache(scenario.world.spec);
+    this.sim = createSimulation(scenario.world.spec, this.models, {
+      seed,
+      spawn: scene.spawn,
+      events: new EventBus<CoreEvents>(),
+    });
+    const labels = new Map<string, string>();
+    for (const f of scenario.plan.floors)
+      for (const sp of f.spaces) labels.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
+    this.run = new WorkWeekRun(scenario.files, seed, labels);
+    this.run.onCompleted((a) => {
+      this.notify("reward", rewardNotice(a));
+    });
+    this.syncWorld();
+    this.deliver();
+  }
+
+  // ---- Time -------------------------------------------------------------------------------
+
+  /** Runs `n` fixed simulation steps (30 per second), keeping clock, mail and doors in step. */
+  step(n = 1): void {
+    for (let i = 0; i < n; i += 1) {
+      this.sim.step(this.queue.drain(this.sim.tick));
+      this.sim.notices.length = 0;
+      this.syncWorld();
+      this.syncClock();
+    }
+  }
+
+  /** Lets `gameMinutes` of game time pass while standing wherever the player is. */
+  wait(gameMinutes: number): void {
+    const realSeconds = (gameMinutes / 480) * this.dayLengthMinutes * 60;
+    // One extra tick, so the clock (which rounds down to whole minutes) reaches the target.
+    this.step(Math.ceil(realSeconds * this.sim.config.tickHz) + 1);
+  }
+
+  /** Jumps the clock to `minute` (minutes since midnight, 540 = 09:00) of `day` (0 = Monday). */
+  skipTo(day: number, minute: number): void {
+    if (day < this.day || (day === this.day && minute < this.currentMinute()))
+      throw new Error("The clock only runs forward.");
+    if (day > this.day) {
+      // Day changes go through nextDay so the player is back at the start computer.
+      while (this.day < day) this.nextDay();
+    }
+    // Move the day's origin so sim time and clock agree from here on.
+    const len = this.dayLengthMinutes * 60;
+    const into = ((minute - DAY_START_MINUTE) / 480) * len;
+    this.dayStartSeconds = this.sim.gameSeconds - into;
+    this.minute = minute;
+    this.deliver();
+  }
+
+  /** Ends the day as the Play screen does: back at the start computer, next day at 09:00. */
+  nextDay(): void {
+    this.sim.respawn(this.scene.spawn);
+    this.queue.drain(Number.MAX_SAFE_INTEGER);
+    this.day += 1;
+    this.dayStartSeconds = this.sim.gameSeconds;
+    this.minute = DAY_START_MINUTE;
+    this.syncWorld();
+    this.deliver();
+  }
+
+  private currentMinute(): number {
+    return this.minute;
+  }
+
+  private syncClock(): void {
+    const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, this.dayLengthMinutes, this.day);
+    if (t.minuteOfDay === this.minute) return;
+    this.minute = t.minuteOfDay;
+    this.deliver();
+  }
+
+  private deliver(): void {
+    const fresh = this.run.advance(this.day, this.minute);
+    if (fresh.length > 0)
+      this.notify("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
+  }
+
+  private notify(kind: Notification["kind"], text: string): void {
+    this.notifications.push({ kind, text, day: this.day, minute: this.minute });
+  }
+
+  /** Exploration and doors, as the session's `syncDoors` does it. */
+  private syncWorld(): void {
+    const model = this.sim.model;
+    const open = this.sim.doors.openOn(model.floorId);
+    this.discovery.discover(model.floorId, shownRooms(model, open, this.sim.currentRoom()?.id));
+  }
+
+  // ---- Movement ---------------------------------------------------------------------------
+
+  /** Where the player is. */
+  position(): Vec2 {
+    return this.sim.playerTransform().pos;
+  }
+
+  /** The floor the player is on. */
+  floorId(): string {
+    return this.sim.model.floorId;
+  }
+
+  /** Distance in meters from the player to `p`. */
+  distanceTo(p: Vec2): number {
+    const q = this.position();
+    return Math.hypot(p[0] - q[0], p[1] - q[1]);
+  }
+
+  /**
+   * Walks to a point on any floor, taking stairs and elevators on the way, as a click on the map
+   * does. Returns true when the player ends up within reach of `target`.
+   */
+  walkTo(floorId: string, target: Vec2): boolean {
+    for (let legs = 0; legs < 8 && this.floorId() !== floorId; legs += 1) {
+      const leg = nextLeg(this.scenario.world.spec, this.sim.model, this.position(), floorId);
+      if (!leg) return false;
+      this.queue.push({
+        t: "MoveTo",
+        tick: this.sim.tick,
+        target: leg.position,
+        interact: leg.connectorId,
+      });
+      if (!this.stepUntil(() => this.sim.choice !== undefined || this.floorId() !== leg.floorId))
+        return false;
+      if (this.sim.choice) {
+        this.queue.push({
+          t: "ChooseFloor",
+          tick: this.sim.tick,
+          connectorId: leg.connectorId,
+          floorId: leg.floorId,
+        });
+        if (!this.stepUntil(() => this.floorId() === leg.floorId && this.idle())) return false;
+      } else if (!this.stepUntil(() => this.idle())) return false;
+    }
+    if (this.floorId() !== floorId) return false;
+    this.queue.push({ t: "MoveTo", tick: this.sim.tick, target });
+    this.stepUntil(() => !this.sim.entities.path.has(this.sim.player));
+    return this.distanceTo(target) <= ARRIVE_M;
+  }
+
+  /** Walks into a room on any floor (to its interior point). */
+  walkToRoom(floorId: string, roomId: string): boolean {
+    const room = this.models.get(floorId).rooms.find((r) => r.id === roomId);
+    if (!room?.interiorPoint) throw new Error(`No walkable room ${floorId}/${roomId}`);
+    return this.walkTo(floorId, room.interiorPoint);
+  }
+
+  /** Walks up to the start computer. */
+  walkToComputer(): boolean {
+    const s = this.scene.station;
+    return this.walkTo(s.floorId, this.scene.spawn.position);
+  }
+
+  /** Walks up to a coworker (their approach point). */
+  walkToCoworker(id: string): boolean {
+    const spot = this.spot(id);
+    return this.walkTo(spot.floorId, spot.approach);
+  }
+
+  private idle(): boolean {
+    return this.sim.transition.phase === "idle" && this.sim.choice === undefined;
+  }
+
+  /** Steps until `done()`; false when the walk takes too long. */
+  private stepUntil(done: () => boolean): boolean {
+    for (let i = 0; i < MAX_WALK_TICKS; i += 1) {
+      this.step();
+      if (done()) return true;
+    }
+    return false;
+  }
+
+  // ---- Interaction ------------------------------------------------------------------------
+
+  private spot(id: string): Spot {
+    const s = this.scene.spots.find((x) => x.id === id);
+    if (!s) throw new Error(`No coworker ${id}`);
+    return s;
+  }
+
+  /** True when the player is within talking reach of the coworker (on the same floor). */
+  canTalkTo(id: string): boolean {
+    const s = this.spot(id);
+    return s.floorId === this.floorId() && this.distanceTo(s.position) <= SPOT_USE_M;
+  }
+
+  /**
+   * Talks to a coworker as the Play screen does on E or a click: only within reach. Returns what
+   * the conversation panel would show, or undefined when too far away.
+   */
+  talkTo(id: string): CoworkerView | undefined {
+    return this.canTalkTo(id) ? this.run.view(id) : undefined;
+  }
+
+  /** True when the player is close enough to the start computer to use it. */
+  canUseComputer(): boolean {
+    const s = this.scene.station;
+    return s.floorId === this.floorId() && this.distanceTo(s.position) <= STATION_USE_M;
+  }
+
+  /** Opens the start computer's Inbox: its messages, or undefined when out of reach. */
+  useComputer(): readonly InboxMessage[] | undefined {
+    return this.canUseComputer() ? this.run.inbox : undefined;
+  }
+
+  // ---- Playing tasks ----------------------------------------------------------------------
+
+  /** Accepts an offer (from the Inbox or a coworker). Undefined when it cannot be accepted. */
+  accept(offerId: string): TaskAttempt | undefined {
+    return this.run.accept(offerId);
+  }
+
+  /** Answers every question of a trivia task, right or wrong; completes it. */
+  answerTrivia(attemptId: string, correct = true): void {
+    const q = this.run.attempts.get(attemptId)?.trivia?.questions ?? [];
+    for (const question of q) {
+      const wrong = question.choices.find((c) => c.id !== question.correctChoiceId);
+      this.run.answer(
+        attemptId,
+        question.id,
+        (correct ? question.correctChoiceId : wrong?.id) ?? question.correctChoiceId,
+      );
+    }
+  }
+
+  /** Fills in and submits the task's Sudoku (the right solution, or a broken board). */
+  playSudoku(attemptId: string, solve = true): "solved" | "failed" | undefined {
+    const puzzleId = this.run.attempts.get(attemptId)?.sudoku?.puzzleId;
+    const bank = this.scenario.files.puzzleBanks.find((b) =>
+      b.puzzles.some((p) => p.id === puzzleId),
+    );
+    const solution = bank?.puzzles.find((p) => p.id === puzzleId)?.solution;
+    if (!solution) return undefined;
+    this.run.setBoard(
+      attemptId,
+      solve ? solution : solution.map((row, r) => (r === 0 ? [...row].reverse() : row)),
+    );
+    return this.run.submitSudoku(attemptId);
+  }
+
+  // ---- Reading state ----------------------------------------------------------------------
+
+  /** The player's current room id, if any. */
+  roomId(): string | undefined {
+    return this.sim.currentRoom()?.id;
+  }
+
+  /** Attempts of tasks, newest last. */
+  tasks(status?: TaskAttempt["status"]): TaskAttempt[] {
+    return [...this.run.attempts.values()].filter(
+      (a) => status === undefined || a.status === status,
+    );
+  }
+
+  /** True once the room has been explored. */
+  discovered(floorId: string, roomId: string): boolean {
+    return this.discovery.has(floorId, roomId);
+  }
+
+  /** A plain snapshot for assertions. */
+  state(): PlaytestState {
+    const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, this.dayLengthMinutes, this.day);
+    const open = this.sim.doors.openOn(this.floorId());
+    return {
+      floorId: this.floorId(),
+      roomId: this.roomId(),
+      position: this.position(),
+      day: this.day,
+      minute: this.minute,
+      clockLabel: t.label,
+      unreadMail: this.run.unread(),
+      discoveredRooms: this.discovery.toJSON().rooms,
+      activeTasks: this.tasks("active").map((a) => a.id),
+      completedTasks: this.tasks("completed").map((a) => a.id),
+      reputation: this.run.reputation,
+      openDoors: [...open].sort(),
+    };
+  }
+}

@@ -86,6 +86,17 @@ jobs:
           (cd dist && sha256sum 9to5.html > 9to5.html.sha256)
           echo "Built \`9to5.html\`: $(du -h dist/9to5.html | cut -f1), commit ${GITHUB_SHA::10}" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Browser smoke test
+        run: npm run smoke
+      - name: Upload smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: smoke-screenshots
+          path: test-output/smoke/
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Upload 9to5.html
         uses: actions/upload-artifact@v5
         with:

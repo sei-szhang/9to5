@@ -5,6 +5,9 @@ import { startSpawn, type PlacedFurnishing, type Scenario } from "../workweek";
 import type { ComputerStation } from "./computer";
 import type { MapMarker } from "./discovery";
 
+/** How close (m) the player must stand to a coworker to talk. */
+export const SPOT_USE_M = 1.8;
+
 /** Something the player can walk up to and use (a coworker), in game meters. */
 export interface Spot {
   readonly id: string;

@@ -1,0 +1,55 @@
+# Playtest harness and smoke test
+
+Two checks play the game beyond unit tests. Neither changes game behavior.
+
+## 1. Headless playtest (`test/helpers/playtest.ts`)
+
+`Playtest` plays a Work Week scenario the way a person would, with no rendering and no DOM. It
+runs the real `Simulation` (movement, collision, doors, stairs and elevators), the real
+`WorkWeekRun` (mail, offers, tasks, coworkers) and the real `Discovery`, with the Play screen's
+reach rules (talk within 1.8 m, use the computer within 1.8 m) and its notifications. It is
+deterministic for a seed (default 7), so a script always gives the same result.
+
+```ts
+import { demoScenario } from "../helpers/demo-scenario"; // the bundled Work Week Demo, loaded once
+import { Playtest } from "../helpers/playtest";
+
+const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough per test
+```
+
+| Group | Calls |
+| --- | --- |
+| Time | `step(n)` (30 steps = 1 s), `wait(gameMinutes)`, `skipTo(day, minute)` (0 = Monday, 540 = 09:00), `nextDay()` (back at the start computer, 09:00) |
+| Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToCoworker(id)`; each returns true on arrival |
+| Interacting | `canTalkTo(id)`, `talkTo(id)` (coworker panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
+| Tasks | `accept(offerId)`, `answerTrivia(attemptId, correct?)`, `playSudoku(attemptId, solve?)`; anything else is on `g.run` (`WorkWeekRun`: `confirmTalk`, `answerPrompt`, `abandon`, `badge`, `offers`, `attempts`) |
+| Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `notifications` (mail and reward toasts) |
+| Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (coworker spots, start computer) |
+
+Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Work Week Demo script
+is `test/e2e/work-week-demo.test.ts`. Real floor plans never go in tests; use synthetic scenarios.
+
+### Adding a test for something new
+
+- **New interactable or coworker:** add it to the scenario (or to a small synthetic one), then
+  `walkTo…` it, check `canTalkTo` / your own reach rule is false from far away and true up close,
+  and check what the interaction returns. If the Play screen has a reach rule that the harness
+  does not know yet, put the rule in a shared pure function (as `SPOT_USE_M` and `shownRooms` are)
+  and use it from both the screen and `Playtest`, so the test cannot drift from the game.
+- **New task or minigame:** accept it (`g.accept(offerId)`), play it through `g.run` or a small
+  helper next to `playSudoku`, then assert `g.tasks("completed")`, the reward notification in
+  `g.notifications`, and the reputation in `g.state()`. Cover failing and abandoning, too.
+- **New schedule or mail:** `g.skipTo(day, minute)` and assert `g.notifications`, `g.run.offers`.
+- **New map symbol, door or room rule:** walk there and assert `g.discovered(...)`, `g.state()`.
+- Keep each test about one behavior, start every test with a fresh `Playtest`, and compare
+  results with `toEqual` on `g.state()` fields rather than on rendered text.
+
+## 2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)
+
+After `npm run build`, it opens `dist/9to5.html` from `file://` in headless Chromium and visits
+the menu, the Play lobby, the Work Week Demo (waits for the 3D view and the 9to5 clock) and the
+Scenario Editor. It saves a PNG of each to `test-output/smoke/` and fails on any page error or
+console error. CI runs it in the build job and uploads the screenshots as the `smoke-screenshots`
+artifact (kept 14 days). Locally, Playwright's Chromium is used, or set `CHROME_PATH`.
+To cover another screen, add a step with `page.goto`/clicks, a `waitFor` on something that only
+exists when it works, and a `shot("n-name")`.

@@ -16,6 +16,10 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
   `WorkWeekUi.tsx` (Inbox, offer cards, task list) and `WorkWeekPanels.tsx` (coworker, quiz,
   Sudoku) pause the session while open. Panels swallow keys at the window in the capture phase,
   so a panel that needs keys (Sudoku digits) listens there too, registered before the panel.
+- **Map symbols** (D-089): `discovery.ts` keeps explored rooms (`Discovery`, serializable via
+  `toJSON`) and draws `MapMarker` symbols (start computer, coworkers) on the minimap and full map
+  for discovered rooms only; a save should store `session.discovery.toJSON()` and call
+  `restoreDiscovery`.
 - **Imports**: `core`, `world`, `sim`, `render`, `ui`, `content`, `workweek`. Not `editor` or `importer`.
 - **Entry**: `app/play/PlayRoute.tsx` mounts `PlayScreen` at `#/play/<buildingId>` (D-041).
 - **Tests**: `npx vitest run --project unit src/game`; the screen itself is checked in headless

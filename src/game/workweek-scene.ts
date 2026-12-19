@@ -3,6 +3,7 @@ import type { CoworkerVisual, FurnishingVisual, SceneDecor } from "../render";
 import type { SpawnPoint } from "../world";
 import { startSpawn, type PlacedFurnishing, type Scenario } from "../workweek";
 import type { ComputerStation } from "./computer";
+import type { MapMarker } from "./discovery";
 
 /** Something the player can walk up to and use (a coworker), in game meters. */
 export interface Spot {
@@ -23,6 +24,8 @@ export interface SessionScene {
   readonly spots: readonly Spot[];
   /** The start computer's placement id. */
   readonly startId: string;
+  /** Map symbols: the start computer and the people (shown once their room is explored). */
+  readonly markers: readonly MapMarker[];
 }
 
 /** Picks the run's start computer from the eligible ones with the run seed. */
@@ -60,6 +63,16 @@ export function sessionScene(
   }));
   const coworkers: CoworkerVisual[] = [];
   const spots: Spot[] = [];
+  const markers: MapMarker[] = [
+    {
+      id: start.id,
+      floorId: start.floorId,
+      roomId: start.spaceId,
+      position: start.position,
+      kind: "computer",
+      label: "Your computer",
+    },
+  ];
   for (const c of scenario.world.coworkers) {
     const person = people.get(c.placement.personId);
     const personality = personalities.get(person?.personalityId ?? "");
@@ -72,6 +85,14 @@ export function sessionScene(
       facing: c.facing,
       name,
       personality: { label: personality?.label ?? "", color: personality?.color ?? "#888888" },
+    });
+    markers.push({
+      id: c.placement.id,
+      floorId: c.placement.floorId,
+      roomId: c.placement.spaceId,
+      position: c.position,
+      kind: "person",
+      label: name,
     });
     spots.push({
       id: c.placement.id,
@@ -87,5 +108,6 @@ export function sessionScene(
     station: { floorId: start.floorId, position: start.position },
     spots,
     startId: start.id,
+    markers,
   };
 }

@@ -14,7 +14,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #70 | `src/workweek` module: scenario loader, schema checks (zod `fromJSONSchema`, no Ajv because of CSP), cross-file checks, furnishing placement and reachability | SCR-033 |
 | #71 | GLB furnishings with palettes, finishes, coworkers with badges, the "Work Week Demo" lobby card (bundled synthetic scenario) | SCR-033 |
 | #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 6x6 Sudoku; UI in `src/game/WorkWeek*.tsx` | D-085 |
-| #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `scorecard.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-038, D-091 |
+| #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `scorecard.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-039, D-092 |
 
 How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and Free Play still work.
 
@@ -23,13 +23,13 @@ How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and 
 - `workweek` is DOM-free and may import only `core`, `plan` and `world` (dependency-cruiser).
 - Solid furnishings and coworkers become `furnishing` obstacles. The loader checks that each footprint fits its room, that furnishings don't overlap, that door clearance is 0.75 m, and that every approach point can be reached from every start.
 - The demo world scale is pinned by the scenario (k = 1.6). Furnishings keep their GLB size.
-- Reputation is tracked from 1.1 (starts at 50, clamped to 0–100). EP and PP are awarded per the "Rewards" rules (SCR-038).
+- Reputation is tracked from 1.1 (starts at 50, clamped to 0–100). EP and PP are awarded per the "Rewards" rules (SCR-039).
 - At 17:00 the run holds on the scorecard; Friday's scorecard ends the run. Saves are morning checkpoints kept in memory for the run on screen only.
 - Real floor plans and their JSON never go to GitHub. Fixtures are synthetic only.
 
 ## Known gaps (Work Week 1.2 and later)
 
-- 1.2: needs, skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload, local Chat and Ask for help in quiz and Sudoku.
+- 1.2: needs, skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload, Ask for help in quiz and Sudoku. Local chat (Enter) exists: SCR-038, D-091.
 - 1.3: Calendar and meetings. Meeting invites are not delivered yet.
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 - Lighting: floors look dark in every building (this was already true before this work).

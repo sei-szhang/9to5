@@ -82,7 +82,7 @@ export interface Earning {
 }
 
 /**
- * Everything a run changes, copied at a day boundary so the run can go back to it (SCR-038).
+ * Everything a run changes, copied at a day boundary so the run can go back to it (SCR-039).
  * Opaque to callers: pass it back to {@link WorkWeekRun.restore} of the same scenario.
  */
 export interface RunSnapshot {
@@ -97,6 +97,7 @@ export interface RunSnapshot {
   readonly talked: Set<string>;
   readonly ambientCount: Map<string, number>;
   readonly earnings: Earning[];
+  readonly aiMessages: number;
 }
 
 /**
@@ -156,9 +157,11 @@ export class WorkWeekRun {
   readonly inbox: InboxMessage[] = [];
   readonly offers = new Map<string, Offer>();
   readonly attempts = new Map<string, TaskAttempt>();
-  /** EP and PP earned so far, in order (SCR-038). */
+  /** EP and PP earned so far, in order (SCR-039). */
   readonly earnings: Earning[] = [];
   reputation: number;
+  /** LLM replies received in chat (local chat and AI Chat); the end-of-day scorecard reads it. */
+  aiMessages = 0;
   /** Week minute of the last {@link advance}. */
   now = weekMinute(0, "09:00");
   private readonly delivered = new Set<string>();
@@ -193,6 +196,11 @@ export class WorkWeekRun {
     return () => this.completedListeners.delete(fn);
   }
 
+  /** Counts one AI message (a reply from the LLM). */
+  countAiMessage(): void {
+    this.aiMessages += 1;
+  }
+
   private changed(): void {
     for (const fn of this.listeners) fn();
   }
@@ -207,7 +215,7 @@ export class WorkWeekRun {
     return this.earnings.reduce((s, e) => s + e.pp, 0);
   }
 
-  /** A deep copy of the run's state (a save point at a day boundary, SCR-038). */
+  /** A deep copy of the run's state (a save point at a day boundary, SCR-039). */
   snapshot(): RunSnapshot {
     return structuredClone({
       inbox: this.inbox,
@@ -221,6 +229,7 @@ export class WorkWeekRun {
       talked: this.talked,
       ambientCount: this.ambientCount,
       earnings: this.earnings,
+      aiMessages: this.aiMessages,
     });
   }
 
@@ -246,6 +255,7 @@ export class WorkWeekRun {
     reset(this.talked, s.talked);
     this.reputation = s.reputation;
     this.now = s.now;
+    this.aiMessages = s.aiMessages;
     this.changed();
   }
 

@@ -22,7 +22,7 @@ const emptyDay = (): DayTally => ({
   rooms: [],
 });
 
-/** A copy of {@link RunStats}, kept with a save (SCR-038). */
+/** A copy of {@link RunStats}, kept with a save (SCR-039). */
 export interface StatsSnapshot {
   readonly day: number;
   readonly days: readonly DayTally[];

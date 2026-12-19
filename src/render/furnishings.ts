@@ -3,6 +3,7 @@ import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js"
 import type { Vec2 } from "../core";
 import { Character } from "./character";
 import { drawBadge, type CoworkerBadge } from "./badge";
+import { drawSpeech } from "./speech";
 
 /** A placed furnishing as the renderer sees it (Work Week layout, SCR-033). */
 export interface FurnishingVisual {
@@ -153,8 +154,15 @@ export class FurnishingLayer {
   private items: { object: THREE.Object3D; roomId: string; own: boolean }[] = [];
   private people = new Map<
     string,
-    { character: Character; badge: THREE.Sprite; visual: CoworkerVisual }
+    {
+      character: Character;
+      badge: THREE.Sprite;
+      visual: CoworkerVisual;
+      bubble: THREE.Sprite | undefined;
+    }
   >();
+  /** Text of each coworker's speech bubble (chat), kept across floor changes. */
+  private speech = new Map<string, string>();
   private badges = new Map<string, CoworkerBadge | undefined>();
   private hidden: ReadonlySet<string> = new Set();
 
@@ -220,9 +228,48 @@ export class FurnishingLayer {
     );
     badge.renderOrder = 5;
     badge.position.set(c.position[0], this.elevation + 2.35, c.position[1]);
-    this.people.set(c.id, { character, badge, visual: c });
+    this.people.set(c.id, { character, badge, visual: c, bubble: undefined });
     this.group.add(character.root, badge);
     this.paintBadge(c.id);
+    this.paintSpeech(c.id);
+  }
+
+  /** Puts a chat bubble over a coworker (undefined clears it). */
+  setSpeech(id: string, text: string | undefined): void {
+    if (text === undefined) this.speech.delete(id);
+    else this.speech.set(id, text);
+    this.paintSpeech(id);
+  }
+
+  private paintSpeech(id: string): void {
+    const p = this.people.get(id);
+    if (!p) return;
+    if (p.bubble) {
+      this.group.remove(p.bubble);
+      p.bubble.material.map?.dispose();
+      p.bubble.material.dispose();
+      p.bubble = undefined;
+    }
+    const text = this.speech.get(id);
+    if (text === undefined) return;
+    const canvas = drawSpeech(text, p.visual.personality.color);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const bubble = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map, depthTest: false, transparent: true }),
+    );
+    bubble.renderOrder = 6;
+    const h = canvas.height / 110;
+    bubble.scale.set(canvas.width / 110, h, 1);
+    // Above the badge (which spans 2.35 m up), the tail pointing down at the head.
+    bubble.position.set(
+      p.visual.position[0],
+      this.elevation + 2.35 + 0.45 + h / 2,
+      p.visual.position[1],
+    );
+    bubble.visible = !this.hidden.has(p.visual.roomId);
+    p.bubble = bubble;
+    this.group.add(bubble);
   }
 
   /** Sets what each coworker's badge shows (undefined hides it). */
@@ -251,6 +298,7 @@ export class FurnishingLayer {
       const shown = !hidden.has(p.visual.roomId);
       p.character.root.visible = shown;
       p.badge.visible = shown;
+      if (p.bubble) p.bubble.visible = shown;
     }
   }
 
@@ -285,6 +333,11 @@ export class FurnishingLayer {
     }
     for (const p of this.people.values()) {
       this.group.remove(p.character.root, p.badge);
+      if (p.bubble) {
+        this.group.remove(p.bubble);
+        p.bubble.material.map?.dispose();
+        p.bubble.material.dispose();
+      }
       p.character.dispose();
       p.badge.material.map?.dispose();
       p.badge.material.dispose();

@@ -14,7 +14,7 @@ export function weekdayName(day: number): string {
 }
 
 /**
- * A save made on the scorecard (SCR-038): the state at the start of `day` (the next morning).
+ * A save made on the scorecard (SCR-039): the state at the start of `day` (the next morning).
  * Saves live only as long as the run on screen; quitting to the menu drops them.
  */
 export interface RunSave {

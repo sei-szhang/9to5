@@ -314,3 +314,49 @@
   height: 100%;
   background: #4fc3f7;
 }
+
+/* Chat: the log (bottom left, above the menu buttons) and the Enter input (WW1.1 playtest 18). */
+.chat__log {
+  position: absolute;
+  left: var(--space-4);
+  bottom: 4rem;
+  width: min(24rem, 40%);
+  max-height: 11rem;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgb(20 24 30 / 0.72);
+  color: #fff;
+  font-size: var(--text-sm);
+}
+.chat__line {
+  margin: 0 0 var(--space-1);
+  overflow-wrap: anywhere;
+}
+.chat__line--you {
+  color: #ffe08a;
+}
+.chat__line--npc {
+  color: #bfe6ff;
+}
+.chat__line--system {
+  color: #ff9fb0;
+  font-style: italic;
+}
+.chat__input {
+  position: absolute;
+  left: 50%;
+  bottom: 7rem;
+  width: min(32rem, calc(100% - 2 * var(--space-4)));
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.chat__input input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: #1b1f27;
+  font-size: var(--text-base, 1rem);
+}

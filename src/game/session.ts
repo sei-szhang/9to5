@@ -29,6 +29,7 @@ import {
   type FloorModel,
   type SpawnPoint,
 } from "../world";
+import type { ChatSpot } from "./chat";
 import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
 import type { MapMarker } from "./discovery";
 import type { SessionScene, Spot } from "./workweek-scene";
@@ -173,7 +174,7 @@ export interface SessionOptions {
    * next day starts by itself.
    */
   readonly onDayEnd?: (day: number) => void;
-  /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-038). */
+  /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-039). */
   readonly stats?: RunStats;
 }
 
@@ -477,6 +478,17 @@ export class GameSession {
     this.renderer.setCoworkerBadges(badges);
   }
 
+  /** A chat bubble over the player (`"player"`) or a coworker; undefined clears it. */
+  setSpeech(who: string, text: string | undefined): void {
+    this.renderer.setSpeech(who, text);
+  }
+
+  /** Floor, room and position of the player, for chat. */
+  chatSpot(): ChatSpot {
+    const t = this.sim.playerTransform();
+    return { floorId: t.floorId, roomId: this.sim.currentRoom()?.id, pos: t.pos };
+  }
+
   private hint(near: ConnectorZone | undefined): string | undefined {
     const pos = this.sim.playerTransform().pos;
     if (this.nearStation(pos, STATION_USE_M)) {
@@ -589,7 +601,7 @@ export class GameSession {
 
   /**
    * Starts `day` at 9:00 from the start point right away (a save, or the start of the run;
-   * SCR-038), fading in from dark.
+   * SCR-039), fading in from dark.
    */
   restartAt(day: number): void {
     this.dayOver = false;

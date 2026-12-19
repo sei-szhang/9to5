@@ -36,6 +36,8 @@ import {
   type RunSave,
   type RunSaves,
 } from "./Scorecard";
+import { ChatLayer } from "./ChatLayer";
+import type { ChatPerson } from "./chat";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -105,7 +107,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
     openMap,
     openSpot: (id) => {
       recap.stats.talkedTo(id);
-      ww.setModal({ t: "coworker", id });
+      ww.openSpot(id);
     },
     recap,
   });
@@ -127,25 +129,26 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
           session={session.current}
           bigMap={bigMap}
           menu={menu}
-          onCloseMap={() => {
-            setBigMap(false);
-          }}
-          onCloseMenu={() => {
-            setMenu(undefined);
-          }}
+          setBigMap={setBigMap}
+          setMenu={setMenu}
         />
       )}
+      <PlayChat
+        props={props}
+        session={session}
+        ww={ww}
+        recap={recap}
+        blocked={paused || bigMap || menu !== undefined || hud?.choice !== undefined}
+      />
       <DayAndComputer
         hud={hud}
         computer={ww.computer}
-        chat={props.chat}
+        chat={countedChat(props.chat, recap.countAi)}
         ww={ww}
         paused={paused}
         session={session}
         recap={recap}
-        notify={(kind, text) => {
-          props.onNotify?.(kind, text);
-        }}
+        notify={props.onNotify}
         onCloseComputer={ww.setComputer}
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
@@ -157,7 +160,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   );
 }
 
-/** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-038). */
+/** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-039). */
 interface Recap {
   readonly stats: RunStats;
   readonly saves: RunSaves;
@@ -166,6 +169,8 @@ interface Recap {
   readonly setDayEnd: (day: number | undefined) => void;
   /** Resumes a save, or the start of the run with undefined. */
   readonly resume: (save: RunSave | undefined) => void;
+  /** Counts one AI reply (AI Chat or a coworker's chat answer) on the run and today's column. */
+  readonly countAi: () => void;
 }
 
 /** Counters, saves and the end-of-day scorecard of the run on screen (human feedback 26). */
@@ -184,6 +189,10 @@ function useRecap(
     saves,
     dayEnd,
     setDayEnd,
+    countAi: () => {
+      run.current?.countAiMessage();
+      stats.aiReplies(1);
+    },
     onDayEnd: (day) => {
       stats.endDay(run.current?.reputation);
       closeAll();
@@ -232,6 +241,58 @@ function RecapCard(props: {
       onQuit={props.onQuit}
     />
   );
+}
+
+/** Enter-to-chat: bubbles, the chat log and coworker replies. */
+function PlayChat(props: {
+  readonly props: PlayScreenProps;
+  readonly session: { current: GameSession | undefined };
+  readonly ww: PlayWorkWeek;
+  /** Counts each coworker LLM reply; no chat while its scorecard is up. */
+  readonly recap: Recap;
+  /** The pause menu, full map, object menu or floor choice is open. */
+  readonly blocked: boolean;
+}): JSX.Element {
+  const { ww, recap } = props;
+  const { chat, scene } = props.props;
+  const people = useMemo(() => chatPeople(scene), [scene]);
+  return (
+    <ChatLayer
+      llm={chat}
+      people={people}
+      spot={() => props.session.current?.chatSpot()}
+      speak={(who, text) => {
+        props.session.current?.setSpeech(who, text);
+      }}
+      onAiMessage={recap.countAi}
+      busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
+    />
+  );
+}
+
+/** The coworkers chat can reach: who they are and where they stand. */
+function chatPeople(scene: SessionScene | undefined): ChatPerson[] {
+  return (scene?.decor.coworkers ?? []).map((c) => ({
+    id: c.id,
+    name: c.name,
+    personality: c.personality.label,
+    floorId: c.floorId,
+    roomId: c.roomId,
+    position: c.position,
+  }));
+}
+
+/** The AI Chat port, counting each reply as an AI message (run and scorecard). */
+function countedChat(chat: ChatPort | undefined, count: () => void): ChatPort | undefined {
+  if (!chat) return chat;
+  return {
+    ...chat,
+    send: async (messages, signal) => {
+      const reply = await chat.send(messages, signal);
+      count();
+      return reply;
+    },
+  };
 }
 
 /** The pause menu for this screen. */
@@ -485,13 +546,21 @@ function Popups(props: {
   readonly session: GameSession | undefined;
   readonly bigMap: boolean;
   readonly menu: ObjectMenu | undefined;
-  readonly onCloseMap: () => void;
-  readonly onCloseMenu: () => void;
+  readonly setBigMap: (open: boolean) => void;
+  readonly setMenu: (menu: ObjectMenu | undefined) => void;
 }): JSX.Element | null {
   const { session, menu } = props;
   if (!session) return null;
   if (props.bigMap) {
-    return <FloorMap spec={props.spec} session={session} onClose={props.onCloseMap} />;
+    return (
+      <FloorMap
+        spec={props.spec}
+        session={session}
+        onClose={() => {
+          props.setBigMap(false);
+        }}
+      />
+    );
   }
   if (!menu) return null;
   return (
@@ -500,7 +569,9 @@ function Popups(props: {
       onAction={(action) => {
         session.runObjectAction(menu.info, action);
       }}
-      onClose={props.onCloseMenu}
+      onClose={() => {
+        props.setMenu(undefined);
+      }}
     />
   );
 }
@@ -646,6 +717,7 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["Tab, or click the minimap", "Open the floor map"],
   ["Q", "Open or close the task list"],
   ["M, or the minimap button", "Show or hide the minimap"],
+  ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
   ["Esc", "Close a map or dialog, else open this menu"],
 ];
 
@@ -754,6 +826,8 @@ interface PlayWorkWeek {
   readonly setModal: (m: WorkWeekModal | undefined) => void;
   readonly computer: boolean;
   readonly setComputer: (open: boolean) => void;
+  /** Opens a coworker's panel. */
+  readonly openSpot: (id: string) => void;
 }
 
 /** The run, the open Work Week panel, and the computer; the clock holds while either is open. */
@@ -765,7 +839,10 @@ function usePlayWorkWeek(
   const run = useWorkWeekRun(props.scenario, props.seed);
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
   const [computer, setComputer] = usePausingComputer(session, paused || modal !== undefined);
-  return { run, modal, setModal, computer, setComputer };
+  const openSpot = (id: string): void => {
+    setModal({ t: "coworker", id });
+  };
+  return { run, modal, setModal, computer, setComputer, openSpot };
 }
 
 /** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */
@@ -776,19 +853,13 @@ function DayAndComputer(props: {
   readonly ww: PlayWorkWeek;
   readonly paused: boolean;
   readonly session: { current: GameSession | undefined };
-  /** While a scorecard is up the task-list key does nothing; AI replies are counted. */
+  /** While a scorecard is up the task-list key does nothing. */
   readonly recap: Recap;
-  readonly notify: WorkWeekNotify;
+  readonly notify: WorkWeekNotify | undefined;
   readonly onCloseComputer: (open: boolean) => void;
 }): JSX.Element {
   const { run, setModal } = props.ww;
-  const [history, setHistoryState] = useState<LlmMessage[]>([]);
-  const replies = (ms: readonly LlmMessage[]): number =>
-    ms.filter((m) => m.role === "assistant").length;
-  const setHistory = (next: LlmMessage[]): void => {
-    props.recap.stats.aiReplies(replies(next) - replies(history));
-    setHistoryState(next);
-  };
+  const [history, setHistory] = useState<LlmMessage[]>([]);
   const apps: ComputerApp[] = workWeekApps(run, (id) => {
     props.onCloseComputer(false);
     setModal({ t: "task", id });
@@ -806,7 +877,9 @@ function DayAndComputer(props: {
           keysBusy={
             props.computer || props.recap.dayEnd !== undefined || props.hud?.choice !== undefined
           }
-          notify={props.notify}
+          notify={(kind, text) => {
+            props.notify?.(kind, text);
+          }}
           setBadges={(b) => {
             props.session.current?.setCoworkerBadges(b);
           }}

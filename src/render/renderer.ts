@@ -31,6 +31,7 @@ import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
 import { FurnishingLayer, type SceneDecor } from "./furnishings";
 import type { CoworkerBadge } from "./badge";
+import { drawSpeech } from "./speech";
 
 /** Graphics presets (doc 07 §9). */
 export type QualityPreset = "low" | "medium" | "high";
@@ -86,6 +87,8 @@ export interface RenderHandle {
   setDecor(decor: SceneDecor): void;
   /** What each coworker's badge shows (undefined hides it). */
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void;
+  /** A chat bubble over the player (`"player"`) or a coworker id; undefined clears it. */
+  setSpeech(who: string, text: string | undefined): void;
   zoomBy(steps: number): void;
   /** Plan direction the camera looks along (for the minimap view cone). */
   viewDirection(): Vec2;
@@ -136,6 +139,8 @@ class ThreeRenderer implements RenderHandle {
   private readonly camera: THREE.PerspectiveCamera;
   private readonly sun: THREE.DirectionalLight;
   private readonly player = new Character("#3a4a5c", PALETTE.accent);
+  private playerBubble: THREE.Sprite | undefined;
+  private playerXZ: Vec2 = [0, 0];
   private readonly highlightRing: THREE.Mesh;
   private readonly marker: THREE.Mesh;
   private floorGroup = new THREE.Group();
@@ -271,6 +276,12 @@ class ThreeRenderer implements RenderHandle {
         (followed.current.position[1] - followed.previous.position[1]) * a;
       const facing = lerpAngle(followed.previous.facing, followed.current.facing, a);
       this.player.update(x, this.elevation, z, facing, followed.pose, frame.dt);
+      this.playerXZ = [x, z];
+      this.playerBubble?.position.set(
+        x,
+        this.elevation + 2.0 + (this.playerBubble.userData.height as number) / 2,
+        z,
+      );
       this.updateCamera(x, z, facing, followed.pose.state !== "idle", frame.dt);
       this.updateCutaway([x, z], frame.dt);
     }
@@ -365,6 +376,36 @@ class ThreeRenderer implements RenderHandle {
 
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
     this.furnish.setBadges(badges);
+  }
+
+  setSpeech(who: string, text: string | undefined): void {
+    if (who !== "player") {
+      this.furnish.setSpeech(who, text);
+      return;
+    }
+    if (this.playerBubble) {
+      this.scene.remove(this.playerBubble);
+      this.playerBubble.material.map?.dispose();
+      this.playerBubble.material.dispose();
+      this.playerBubble = undefined;
+    }
+    if (text === undefined) return;
+    const canvas = drawSpeech(text, PALETTE.accent);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const sprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map, depthTest: false, transparent: true }),
+    );
+    sprite.renderOrder = 6;
+    sprite.scale.set(canvas.width / 110, canvas.height / 110, 1);
+    sprite.userData.height = canvas.height / 110;
+    sprite.position.set(
+      this.playerXZ[0],
+      this.elevation + 2.0 + canvas.height / 220,
+      this.playerXZ[1],
+    );
+    this.playerBubble = sprite;
+    this.scene.add(sprite);
   }
 
   setHiddenRooms(hidden: ReadonlySet<string>): void {

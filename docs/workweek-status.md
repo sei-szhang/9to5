@@ -14,7 +14,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #70 | `src/workweek` module: scenario loader, schema checks (zod `fromJSONSchema`, no Ajv because of CSP), cross-file checks, furnishing placement and reachability | SCR-033 |
 | #71 | GLB furnishings with palettes, finishes, coworkers with badges, the "Work Week Demo" lobby card (bundled synthetic scenario) | SCR-033 |
 | #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 6x6 Sudoku; UI in `src/game/WorkWeek*.tsx` | D-085 |
-| #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `scorecard.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-039, D-092 |
+| #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `scorecard.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-039, D-093 |
 
 How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and Free Play still work.
 
@@ -34,3 +34,8 @@ How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and 
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 - Lighting: floors look dark in every building (this was already true before this work).
 - Picking hits only the floor plane.
+
+## Testing
+
+- Unit and scripted playthrough tests run in CI (`test/workweek`, `test/e2e`). `test/helpers/playtest.ts` is a headless playtest API (walk, talk, accept and complete tasks, move the clock and the day, read state); see `docs/playtest-harness.md` for how to add a test for each new interactable, minigame or task.
+- `npm run smoke` is a browser smoke test with screenshots (CI artifact `smoke-screenshots`).

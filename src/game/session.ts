@@ -32,13 +32,12 @@ import {
 import type { ChatSpot } from "./chat";
 import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
 import type { MapMarker } from "./discovery";
-import type { SessionScene, Spot } from "./workweek-scene";
-import { Discovery, drawMarkers, markerAt, type DiscoveryState } from "./discovery";
+import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
+import { Discovery, drawMarkers, markerAt, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge } from "../render";
 import type { RunStats } from "./scorecard";
 
-/** How close (m) the player must stand to a coworker to talk. */
-export const SPOT_USE_M = 1.8;
+export { SPOT_USE_M };
 /** How close (m) a click must land to a coworker to pick them. */
 const SPOT_CLICK_M = 0.8;
 
@@ -404,9 +403,7 @@ export class GameSession {
     this.doorKey = key;
     const open = this.sim.doors.openOn(model.floorId);
     this.renderer.setOpenDoors(open);
-    const shown = new Set<string>(room !== undefined ? [room] : []);
-    for (const d of model.geometry.doors)
-      if (open.has(d.door.id)) for (const r of d.roomIds) shown.add(r);
+    const shown = shownRooms(model, open, room);
     this.discovery.discover(model.floorId, shown);
     this.renderer.setHiddenRooms(
       new Set(

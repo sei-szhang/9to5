@@ -1,4 +1,5 @@
 import type { Vec2 } from "../core";
+import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
 export type MarkerKind = "computer" | "person";
@@ -119,4 +120,20 @@ export function drawMarkers(
       ctx.fillRect(q[0] - r * 0.45, q[1] + r * 0.05, r * 0.9, r * 0.4);
     }
   }
+}
+
+/**
+ * The rooms whose contents are shown on a floor: the one the player stands in and every room
+ * behind an open door (SCR-031). The session uses it for rendering and for {@link Discovery}; the
+ * headless playtest harness (`test/helpers/playtest.ts`) uses it to explore exactly the same way.
+ */
+export function shownRooms(
+  model: FloorModel,
+  openDoorIds: ReadonlySet<string>,
+  currentRoomId: string | undefined,
+): Set<string> {
+  const shown = new Set<string>(currentRoomId !== undefined ? [currentRoomId] : []);
+  for (const d of model.geometry.doors)
+    if (openDoorIds.has(d.door.id)) for (const r of d.roomIds) shown.add(r);
+  return shown;
 }

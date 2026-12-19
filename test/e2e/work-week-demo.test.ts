@@ -1,0 +1,105 @@
+import { describe, expect, it } from "vitest";
+import { demoScenario } from "../helpers/demo-scenario";
+import { Playtest } from "../helpers/playtest";
+
+const FLOOR = "f1-floor";
+const MON = 0;
+const TUE = 1;
+
+describe("Work Week Demo, scripted playthrough", () => {
+  it("starts at the computer on Monday 09:00 with the welcome mail", () => {
+    const g = new Playtest(demoScenario());
+    const s = g.state();
+    expect(s.clockLabel).toBe("9:00 AM");
+    expect(s.day).toBe(MON);
+    expect(s.unreadMail).toBe(1);
+    expect(g.notifications.map((n) => n.text)).toEqual(["New mail: Welcome to the office"]);
+    expect(g.canUseComputer()).toBe(true);
+    expect(g.useComputer()?.[0]?.subject).toBe("Welcome to the office");
+    // Only the start room is explored, and nobody is in reach to talk to.
+    expect(s.discoveredRooms).toEqual([`${FLOOR}/f1-office-east`]);
+    expect(g.canTalkTo("devon-at-office")).toBe(false);
+    expect(g.talkTo("devon-at-office")).toBeUndefined();
+  });
+
+  it("explores by walking: doors open and rooms are discovered on the way", () => {
+    const g = new Playtest(demoScenario());
+    expect(g.discovered(FLOOR, "f1-kitchen")).toBe(false);
+    expect(g.walkToRoom(FLOOR, "f1-kitchen")).toBe(true);
+    expect(g.roomId()).toBe("f1-kitchen");
+    expect(g.discovered(FLOOR, "f1-kitchen")).toBe(true);
+    expect(g.discovered(FLOOR, "f1-corridor")).toBe(true);
+    // Walking takes game time: the clock moved on from 09:00.
+    expect(g.state().minute).toBeGreaterThan(540);
+    // The way back works too, and discovery is never forgotten.
+    expect(g.walkToComputer()).toBe(true);
+    expect(g.canUseComputer()).toBe(true);
+    expect(g.discovered(FLOOR, "f1-kitchen")).toBe(true);
+  });
+
+  it("walks to a coworker, talks, confirms the talk task and gets the reward notice", () => {
+    const g = new Playtest(demoScenario());
+    expect(g.accept("mon-talk")?.status).toBe("active");
+    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    const view = g.talkTo("devon-at-office");
+    expect(view?.name).toBeTruthy();
+    expect(view?.talkTasks.map((t) => t.id)).toEqual(["mon-talk"]);
+    expect(g.run.confirmTalk("mon-talk")).toBe(true);
+    expect(g.tasks("completed").map((t) => t.id)).toEqual(["mon-talk"]);
+    expect(g.notifications.at(-1)).toMatchObject({ kind: "reward" });
+    expect(g.notifications.at(-1)?.text).toContain("Task complete");
+  });
+
+  it("takes Mira's task offer in person and finishes the quiz", () => {
+    const g = new Playtest(demoScenario());
+    expect(g.run.badge("mira-at-office")).toBe("task");
+    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    const offer = g.talkTo("mira-at-office")?.offer;
+    expect(offer?.task.id).toBe("planning-check");
+    const attempt = g.accept(offer?.id ?? "");
+    expect(attempt?.trivia?.questions.length).toBe(1);
+    g.answerTrivia(attempt?.id ?? "", true);
+    expect(g.tasks("completed")).toHaveLength(1);
+    expect(g.tasks("completed")[0]?.quality).toBe(1);
+    expect(g.run.badge("mira-at-office")).toBe("ambient");
+  });
+
+  it("plays the Sudoku task from the inbox, failing once and then solving", () => {
+    const g = new Playtest(demoScenario());
+    g.skipTo(MON, 11 * 60 + 30);
+    expect(g.notifications.map((n) => n.text)).toContain("New mail: A short puzzle break");
+    const first = g.accept("mon-puzzle");
+    expect(g.playSudoku(first?.id ?? "", false)).toBe("failed");
+    const second = g.accept("mon-puzzle-two");
+    expect(g.playSudoku(second?.id ?? "", true)).toBe("solved");
+    expect(g.state().completedTasks).toEqual(["mon-puzzle", "mon-puzzle-two"]);
+  });
+
+  it("moves through the clock: timed mail, expiry and the next day", () => {
+    const g = new Playtest(demoScenario());
+    g.wait(60);
+    expect(g.state().clockLabel).toBe("10:00 AM");
+    expect(g.run.offers.get("mon-trivia")?.status).toBe("open");
+    g.skipTo(MON, 14 * 60 + 30);
+    expect(g.run.offers.get("mon-trivia")?.status).toBe("expired");
+    expect(g.accept("mon-trivia")).toBeUndefined();
+    // Walk away, then end the day: the player is back at the computer for Tuesday.
+    g.walkToRoom(FLOOR, "f1-kitchen");
+    g.nextDay();
+    const s = g.state();
+    expect(s).toMatchObject({ day: TUE, minute: 540, roomId: "f1-office-east" });
+    expect(g.canUseComputer()).toBe(true);
+    expect(s.discoveredRooms).toContain(`${FLOOR}/f1-kitchen`);
+    expect(g.run.offers.get("tue-puzzle")?.status).toBe("open");
+  });
+
+  it("is deterministic: the same script gives the same state", () => {
+    const script = (): unknown => {
+      const g = new Playtest(demoScenario(), { seed: 11 });
+      g.walkToCoworker("devon-at-office");
+      g.skipTo(MON, 12 * 60);
+      return [g.state(), g.notifications];
+    };
+    expect(script()).toEqual(script());
+  });
+});

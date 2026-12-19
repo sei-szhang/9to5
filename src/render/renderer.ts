@@ -30,6 +30,8 @@ import {
 } from "./picking";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
+import { FurnishingLayer, type SceneDecor } from "./furnishings";
+import type { CoworkerBadge } from "./badge";
 
 /** Graphics presets (doc 07 §9). */
 export type QualityPreset = "low" | "medium" | "high";
@@ -81,6 +83,10 @@ export interface RenderHandle {
   setOpenDoors(open: ReadonlySet<string>): void;
   /** Closed rooms whose contents are hidden: props are hidden and the floor is shaded (SCR-031). */
   setHiddenRooms(hidden: ReadonlySet<string>): void;
+  /** Work Week furnishings, coworkers and finishes (SCR-033); call before the first floor loads. */
+  setDecor(decor: SceneDecor): void;
+  /** What each coworker's badge shows (undefined hides it). */
+  setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void;
   zoomBy(steps: number): void;
   /** Plan direction the camera looks along (for the minimap view cone). */
   viewDirection(): Vec2;
@@ -134,6 +140,7 @@ class ThreeRenderer implements RenderHandle {
   private readonly highlightRing: THREE.Mesh;
   private readonly marker: THREE.Mesh;
   private floorGroup = new THREE.Group();
+  private readonly furnish = new FurnishingLayer();
   private walls: WallMesh | undefined;
   private doorBatches: DoorBatch[] = [];
   /** Current open amount (0..1) and target per usable door id. */
@@ -172,7 +179,13 @@ class ThreeRenderer implements RenderHandle {
     this.scene.add(new THREE.HemisphereLight("#ffffff", "#8a8f98", 1.6));
     this.sun = new THREE.DirectionalLight("#ffffff", 1.4);
     this.sun.shadow.mapSize.set(2048, 2048);
-    this.scene.add(this.sun, this.sun.target, this.floorGroup, this.player.root);
+    this.scene.add(
+      this.sun,
+      this.sun.target,
+      this.floorGroup,
+      this.player.root,
+      this.furnish.group,
+    );
     this.highlightRing = ring(0.9, 1.1, PALETTE.accent);
     this.marker = ring(0.18, 0.28, PALETTE.accent);
     this.scene.add(this.highlightRing, this.marker);
@@ -185,19 +198,10 @@ class ThreeRenderer implements RenderHandle {
     this.doorPoints = model.doors.map((d) => d.position);
     const g = model.geometry;
     const group = new THREE.Group();
-    const byMaterial = new Map<string, (typeof g.slabs)[number][]>();
-    for (const s of g.slabs) byMaterial.set(s.material, [...(byMaterial.get(s.material) ?? []), s]);
-    for (const [material, slabs] of byMaterial) {
-      const mesh = new THREE.Mesh(
-        planGeometry(slabs, this.elevation + 0.001),
-        new THREE.MeshLambertMaterial({
-          color: PALETTE.floor[material as keyof typeof PALETTE.floor],
-          side: THREE.DoubleSide,
-        }),
-      );
-      mesh.receiveShadow = true;
-      group.add(mesh);
-    }
+    const finishes = this.furnish.finishes();
+    const roomFinish = (roomId: string | undefined) =>
+      roomId === undefined ? undefined : finishes?.rooms.get(`${model.floorId}/${roomId}`);
+    this.addSlabs(group, g.slabs, (s) => roomFinish(s.roomId)?.floor ?? finishes?.defaultFloor);
     group.add(groundPlane(model, this.elevation));
     if (g.decals.length > 0) {
       const decal = new THREE.Mesh(
@@ -212,7 +216,12 @@ class ThreeRenderer implements RenderHandle {
       );
       group.add(decal);
     }
-    this.walls = new WallMesh(g.walls, this.elevation, CUTAWAY_CONFIG.cutHeightM);
+    this.walls = new WallMesh(
+      g.walls,
+      this.elevation,
+      CUTAWAY_CONFIG.cutHeightM,
+      (roomId) => roomFinish(roomId)?.wall ?? finishes?.defaultWall ?? PALETTE.wall,
+    );
     this.walls.mesh.userData.pick = "wall";
     this.walls.setMode(this.lowWalls ? "cut" : "fade");
     group.add(this.walls.mesh, this.walls.ghost);
@@ -245,6 +254,7 @@ class ThreeRenderer implements RenderHandle {
     for (const p of plaqueMeshes(g.plaques, this.elevation)) group.add(p);
     this.floorGroup = group;
     this.scene.add(group);
+    this.furnish.show(model.floorId, this.elevation);
     this.follow.ready = false;
   }
 
@@ -265,6 +275,7 @@ class ThreeRenderer implements RenderHandle {
       this.updateCutaway([x, z], frame.dt);
     }
     this.animateDoors(frame.dt);
+    this.furnish.update(frame.dt);
     placeRing(this.highlightRing, frame.highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
     this.renderer.render(this.scene, this.camera);
@@ -291,9 +302,11 @@ class ThreeRenderer implements RenderHandle {
   /** Wall, box and prop hits nearest first; walls count only below their cutaway height. */
   private sceneHits(ray: THREE.Raycaster): SceneHit[] {
     const targets: THREE.Object3D[] = [];
-    this.floorGroup.traverse((obj) => {
-      if (obj.visible && obj.userData.pick) targets.push(obj);
-    });
+    for (const root of [this.floorGroup, this.furnish.group]) {
+      root.traverseVisible((obj) => {
+        if (obj.userData.pick) targets.push(obj);
+      });
+    }
     const hits: SceneHit[] = [];
     for (const h of ray.intersectObjects(targets, false)) {
       const at: Vec2 = [h.point.x, h.point.z];
@@ -307,9 +320,11 @@ class ThreeRenderer implements RenderHandle {
       const anchor =
         h.instanceId !== undefined && anchors
           ? anchors[h.instanceId]
-          : h.object.userData.doorPart
-            ? nearestWithin(at, this.doorPoints, DOOR_PART_REACH_M)
-            : undefined;
+          : (h.object.userData.anchor as Vec2 | undefined)
+            ? (h.object.userData.anchor as Vec2)
+            : h.object.userData.doorPart
+              ? nearestWithin(at, this.doorPoints, DOOR_PART_REACH_M)
+              : undefined;
       hits.push({ kind: "object", distance: h.distance, at, ...(anchor ? { anchor } : {}) });
     }
     return hits;
@@ -343,8 +358,18 @@ class ThreeRenderer implements RenderHandle {
     for (const [id, s] of this.doorOpen) s.target = open.has(id) ? 1 : 0;
   }
 
+  setDecor(decor: SceneDecor): void {
+    // Finishes apply to floors loaded from now on; GLB furnishings appear once parsed.
+    void this.furnish.setDecor(decor);
+  }
+
+  setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
+    this.furnish.setBadges(badges);
+  }
+
   setHiddenRooms(hidden: ReadonlySet<string>): void {
     this.hiddenRooms = hidden;
+    this.furnish.setHidden(hidden);
     for (const [id, overlay] of this.roomOverlays) overlay.visible = hidden.has(id);
     const m = new THREE.Matrix4();
     const zero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -396,6 +421,7 @@ class ThreeRenderer implements RenderHandle {
 
   dispose(): void {
     this.disposeFloor();
+    this.furnish.dispose();
     this.player.dispose();
     this.renderer.dispose();
   }
@@ -529,6 +555,27 @@ class ThreeRenderer implements RenderHandle {
           s.target > s.now ? Math.min(s.target, s.now + step) : Math.max(s.target, s.now - step);
         this.placeDoor(batch, i, s.now);
       });
+  }
+
+  /** Room floors batched by color: a Work Week finish, else the room type's palette color. */
+  private addSlabs(
+    group: THREE.Group,
+    slabs: FloorModel["geometry"]["slabs"],
+    finish: (s: FloorModel["geometry"]["slabs"][number]) => string | undefined,
+  ): void {
+    const byColor = new Map<string, (typeof slabs)[number][]>();
+    for (const s of slabs) {
+      const color = finish(s) ?? PALETTE.floor[s.material];
+      byColor.set(color, [...(byColor.get(color) ?? []), s]);
+    }
+    for (const [color, list] of byColor) {
+      const mesh = new THREE.Mesh(
+        planGeometry(list, this.elevation + 0.001),
+        new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide }),
+      );
+      mesh.receiveShadow = true;
+      group.add(mesh);
+    }
   }
 
   /** A shaded slab over each closed room, shown while its contents are hidden (SCR-031). */

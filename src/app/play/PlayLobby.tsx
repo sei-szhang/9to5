@@ -3,6 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import { hrefFor, playHref } from "../router";
 import { listPlayable, PRESETS, type PlayableBuilding } from "./building-catalog";
+import { WORKWEEK_DEMO_ID } from "./workweek-bundle";
 
 /** Play lobby: bundled presets first, then saved buildings (FR-APP-02, SCR-014). */
 export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.Element {
@@ -31,6 +32,26 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
           Open a floorplan spec…
         </a>
       </p>
+      <section class="play-lobby__section">
+        <h2 class="play-lobby__heading">Work Week</h2>
+        <ul class="play-lobby__list">
+          <li>
+            <div class="play-lobby__card">
+              <span class="play-lobby__name">Work Week Demo</span>
+              <span class="play-lobby__floors">1 floor</span>
+              <span class="play-lobby__desc">
+                A synthetic office with furniture, two coworkers, Inbox tasks, a quiz and Sudoku.
+                Starts Monday 9:00 at your desk.
+              </span>
+              <span class="play-lobby__modes">
+                <a class="ui-button ui-button--primary" href={playHref(WORKWEEK_DEMO_ID, "timed")}>
+                  Play the week
+                </a>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </section>
       <BuildingList title="Preset offices" items={presets} />
       <h2 class="play-lobby__heading">Your buildings</h2>
       {saved.length > 0 ? (

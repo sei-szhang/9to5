@@ -9,7 +9,7 @@ export default defineConfig({
     __BUILD_HASH__: JSON.stringify("test"),
     __BUILD_DATE__: JSON.stringify(""),
   },
-  assetsInclude: ["**/*.gz"],
+  assetsInclude: ["**/*.gz", "**/*.glb"],
   test: {
     environment: "node",
     // Two projects: unit/golden tests (default) and timing budgets (`npm run test:perf`, D-030).

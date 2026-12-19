@@ -28,6 +28,13 @@ import {
   type SpawnPoint,
 } from "../world";
 import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
+import type { SessionScene, Spot } from "./workweek-scene";
+import type { CoworkerBadge } from "../render";
+
+/** How close (m) the player must stand to a coworker to talk. */
+export const SPOT_USE_M = 1.8;
+/** How close (m) a click must land to a coworker to pick them. */
+const SPOT_CLICK_M = 0.8;
 
 /** HUD state published to the Play screen (doc 08 §8). */
 export interface HudState {
@@ -39,7 +46,16 @@ export interface HudState {
   readonly debug: DebugInfo | undefined;
   /** The 9to5 clock (issue #29); undefined in Free Play. */
   readonly clock:
-    { readonly label: string; readonly dayName: string; readonly progress: number } | undefined;
+    | {
+        readonly label: string;
+        readonly dayName: string;
+        readonly progress: number;
+        /** 0-based weekday (0 = Monday), counting up past Friday. */
+        readonly day: number;
+        /** Minutes since midnight, 540 … 1020. */
+        readonly minute: number;
+      }
+    | undefined;
 }
 
 /** F3 overlay values (doc 07 §9). */
@@ -61,8 +77,9 @@ export interface PreparedSession {
 
 function startSession(
   spec: BuildingSpec,
-  options: Pick<SessionOptions, "seed" | "start">,
+  options: Pick<SessionOptions, "seed" | "start" | "scene">,
 ): SpawnPoint {
+  if (options.scene) return options.scene.spawn;
   const base = new FloorModelCache(spec);
   const modelFor = (id: string) => base.get(id);
   const rng = new Rng(options.seed);
@@ -75,9 +92,16 @@ function startSession(
   );
 }
 
-function finishPrepare(spec: BuildingSpec, spawn: SpawnPoint): PreparedSession {
-  // A computer station beside the start point (issue #40); session-only, never saved.
-  const placed = placeStation(spec, spawn, new FloorModelCache(spec).get(spawn.floorId));
+function finishPrepare(
+  spec: BuildingSpec,
+  spawn: SpawnPoint,
+  scene?: SessionScene,
+): PreparedSession {
+  // A Work Week scenario has its own start computer; otherwise a computer station is put beside
+  // the start point (issue #40), session-only and never saved.
+  const placed = scene
+    ? { spec, station: scene.station }
+    : placeStation(spec, spawn, new FloorModelCache(spec).get(spawn.floorId));
   const models = new FloorModelCache(placed.spec);
   models.get(spawn.floorId);
   return { spawn, placed, models };
@@ -94,7 +118,7 @@ const nextFrame = (): Promise<void> =>
  */
 export async function prepareSession(
   spec: BuildingSpec,
-  options: Pick<SessionOptions, "seed" | "start">,
+  options: Pick<SessionOptions, "seed" | "start" | "scene">,
   onProgress: (fraction: number, label: string) => void,
 ): Promise<PreparedSession> {
   onProgress(0.15, "Finding a start point…");
@@ -102,7 +126,7 @@ export async function prepareSession(
   const spawn = startSession(spec, options);
   onProgress(0.5, "Building the floor…");
   await nextFrame();
-  const prepared = finishPrepare(spec, spawn);
+  const prepared = finishPrepare(spec, spawn, options.scene);
   onProgress(0.8, "Building the 3D scene…");
   await nextFrame();
   return prepared;
@@ -130,6 +154,10 @@ export interface SessionOptions {
   readonly onNotice: (text: string) => void;
   /** Opens the computer station's screen (issue #40). */
   readonly onComputer?: () => void;
+  /** Work Week furnishings, coworkers, start computer and spawn (SCR-033). */
+  readonly scene?: SessionScene | undefined;
+  /** The player uses a spot (talks to a coworker) within reach. */
+  readonly onSpot?: (id: string) => void;
   /** A click on the minimap opens the full-floor map (human feedback). */
   readonly onOpenMap?: () => void;
   /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
@@ -213,7 +241,7 @@ export class GameSession {
   constructor(
     readonly spec: BuildingSpec,
     private readonly options: SessionOptions,
-    prepared: PreparedSession = finishPrepare(spec, startSession(spec, options)),
+    prepared: PreparedSession = finishPrepare(spec, startSession(spec, options), options.scene),
   ) {
     const { spawn, placed } = prepared;
     this.spawn = spawn;
@@ -231,6 +259,7 @@ export class GameSession {
       quality: options.quality,
       lowWalls: options.lowWalls,
     });
+    if (options.scene) this.renderer.setDecor(options.scene.decor);
     this.syncFloor();
     this.bindInput();
   }
@@ -383,10 +412,29 @@ export class GameSession {
     );
   }
 
+  /** The nearest spot (coworker) within `radius` of `p` on the current floor. */
+  private spotNear(p: Vec2, radius: number): Spot | undefined {
+    let best: { spot: Spot; d: number } | undefined;
+    for (const spot of this.options.scene?.spots ?? []) {
+      if (spot.floorId !== this.sim.model.floorId) continue;
+      const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
+      if (d <= radius && (!best || d < best.d)) best = { spot, d };
+    }
+    return best?.spot;
+  }
+
+  /** What each coworker's badge shows (Work Week). */
+  setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
+    this.renderer.setCoworkerBadges(badges);
+  }
+
   private hint(near: ConnectorZone | undefined): string | undefined {
-    if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
+    const pos = this.sim.playerTransform().pos;
+    if (this.nearStation(pos, STATION_USE_M)) {
       return "E — Use the computer";
     }
+    const spot = this.spotNear(pos, SPOT_USE_M);
+    if (spot) return `E — ${spot.label}`;
     if (!near) return undefined;
     return `E — ${near.kind === "elevator" ? "Call the elevator" : `Take ${near.name}`}`;
   }
@@ -416,7 +464,13 @@ export class GameSession {
     const len = this.options.dayLengthMinutes;
     if (len === undefined) return undefined;
     const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, len, this.day);
-    return { label: t.label, dayName: t.dayName, progress: t.progress };
+    return {
+      label: t.label,
+      dayName: t.dayName,
+      progress: t.progress,
+      day: this.day,
+      minute: t.minuteOfDay,
+    };
   }
 
   /**
@@ -654,6 +708,8 @@ export class GameSession {
       this.moveTo(hit, false);
       return false;
     }
+    const spot = picked.objectPoint ? this.spotNear(picked.objectPoint, SPOT_CLICK_M) : undefined;
+    if (spot) return this.clickSpot(spot);
     // A click on a door's leaves or frame opens or closes it within reach (SCR-031).
     const door = picked.objectPoint ? this.doorAt(picked.objectPoint) : undefined;
     if (door) {
@@ -666,6 +722,18 @@ export class GameSession {
     this.options.onObjectMenu?.(undefined);
     this.route = undefined;
     this.moveTo(hit, picked.objectPoint !== undefined);
+    return false;
+  }
+
+  /** A click on a coworker talks within reach and walks up to them otherwise. */
+  private clickSpot(spot: Spot): boolean {
+    this.options.onObjectMenu?.(undefined);
+    this.route = undefined;
+    if (this.spotNear(this.sim.playerTransform().pos, SPOT_USE_M) === spot) {
+      this.options.onSpot?.(spot.id);
+      return true;
+    }
+    this.moveTo(spot.approach, false);
     return false;
   }
 
@@ -808,8 +876,11 @@ export class GameSession {
       } else if (e.code === "KeyE" && !e.repeat) {
         const pos = this.sim.playerTransform().pos;
         const door = this.doorAt(pos);
+        const spot = this.spotNear(pos, SPOT_USE_M);
         if (this.nearStation(pos, STATION_USE_M)) {
           this.options.onComputer?.();
+        } else if (spot) {
+          this.options.onSpot?.(spot.id);
         } else if (door && !this.sim.nearbyConnector()) this.useDoor(door, undefined);
         else this.queue.push({ t: "Interact", tick: this.sim.tick });
       } else if (e.code === "Home") {

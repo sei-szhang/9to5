@@ -92,6 +92,8 @@ export class WallMesh {
     readonly pieces: readonly WallPiece[],
     elevation: number,
     cutHeightM: number,
+    /** Color of a face looking into a room (undefined: outside); default the palette wall. */
+    faceColor: (roomId: string | undefined) => string = () => PALETTE.wall,
   ) {
     const geometry = unitBox();
     const colors: number[] = [];
@@ -108,6 +110,16 @@ export class WallMesh {
     this.cutAttr = new THREE.InstancedBufferAttribute(this.cut, 2);
     this.cutAttr.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute("aCut", this.cutAttr);
+    // Each long face takes the finish of the room it looks into (Work Week finishes, SCR-033).
+    const sideP = new Float32Array(count * 3);
+    const sideN = new Float32Array(count * 3);
+    const tmp = new THREE.Color();
+    pieces.forEach((w, i) => {
+      tmp.set(faceColor(w.sides[0])).toArray(sideP, i * 3);
+      tmp.set(faceColor(w.sides[1])).toArray(sideN, i * 3);
+    });
+    geometry.setAttribute("aSideP", new THREE.InstancedBufferAttribute(sideP, 3));
+    geometry.setAttribute("aSideN", new THREE.InstancedBufferAttribute(sideN, 3));
     this.mesh = new THREE.InstancedMesh(geometry, this.material(false), count);
     this.ghost = new THREE.InstancedMesh(geometry, this.material(true), count);
     this.ghost.renderOrder = 2;
@@ -157,7 +169,11 @@ export class WallMesh {
       shader.vertexShader = shader.vertexShader
         .replace(
           "#include <common>",
-          "#include <common>\nattribute vec2 aCut;\nuniform float uFade;\nvarying float vCut;",
+          "#include <common>\nattribute vec2 aCut;\nattribute vec3 aSideP;\nattribute vec3 aSideN;\nuniform float uFade;\nvarying float vCut;",
+        )
+        .replace(
+          "#include <color_vertex>",
+          "#include <color_vertex>\nif (normal.z > 0.5) vColor.rgb = aSideP; else if (normal.z < -0.5) vColor.rgb = aSideN;",
         )
         .replace(
           "#include <begin_vertex>",

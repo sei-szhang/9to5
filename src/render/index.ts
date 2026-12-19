@@ -34,3 +34,10 @@ export {
   type PickResult,
   type SceneHit,
 } from "./picking";
+export {
+  type CoworkerVisual,
+  type FurnishingVisual,
+  type SceneDecor,
+  type SurfaceFinishes,
+} from "./furnishings";
+export type { CoworkerBadge } from "./badge";

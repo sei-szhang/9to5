@@ -1,7 +1,16 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { isLlmConfigured, type BuildingSpec, type LlmPort } from "../../core";
-import { LoadingScreen, PlayScreen, type ChatPort, type PlayGraphics } from "../../game";
+import {
+  LoadingScreen,
+  PlayScreen,
+  sessionScene,
+  type ChatPort,
+  type PlayGraphics,
+  type SessionScene,
+} from "../../game";
+import { formatScenarioProblem, type Scenario } from "../../workweek";
+import { demoAssets, loadDemoScenario, WORKWEEK_DEMO_ID } from "./workweek-bundle";
 import type { AppServices } from "../composition-root";
 import { hrefFor, playModeOf, playStartOf } from "../router";
 import { loadPlayable } from "./building-catalog";
@@ -10,8 +19,29 @@ import { SettingsForm } from "../settings/SettingsScreen";
 
 type LoadState =
   | { readonly t: "loading" }
-  | { readonly t: "ready"; readonly spec: BuildingSpec }
+  | {
+      readonly t: "ready";
+      readonly spec: BuildingSpec;
+      readonly scenario?: Scenario;
+      readonly scene?: SessionScene;
+    }
   | { readonly t: "failed"; readonly message: string };
+
+/** Loads the bundled Work Week Demo: the scenario and its session scene (WW1.1-01). */
+function loadDemo(seed: number): LoadState {
+  const assets = demoAssets();
+  const load = loadDemoScenario(assets);
+  const scenario = load.scenario;
+  const buffers = new Map([...assets].map(([k, v]) => [k, v.slice().buffer] as const));
+  const scene = scenario ? sessionScene(scenario, seed, buffers) : undefined;
+  if (!scenario || !scene) {
+    return {
+      t: "failed",
+      message: `The Work Week Demo has problems: ${load.problems.map(formatScenarioProblem).join(" ")}`,
+    };
+  }
+  return { t: "ready", spec: scenario.world.spec, scenario, scene };
+}
 
 /** Loads a building by id and starts Play mode (FR-APP-02). */
 export function PlayRoute(props: {
@@ -23,6 +53,10 @@ export function PlayRoute(props: {
   const [seed] = useState(() => services.settings.settings.value.game.seed ?? randomSeed());
   useEffect(() => {
     setState({ t: "loading" });
+    if (buildingId === WORKWEEK_DEMO_ID) {
+      setState(loadDemo(seed));
+      return;
+    }
     loadPlayable(services.storage, buildingId).then(
       (spec) => {
         services.logger.info("play", `Playing ${spec.id} with seed ${String(seed)}.`);
@@ -56,8 +90,13 @@ export function PlayRoute(props: {
       graphics={settings.graphics satisfies PlayGraphics}
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}
+      scene={state.scene}
       dayLengthMinutes={
-        playModeOf(location.hash) === "free" ? undefined : settings.game.dayLengthMinutes
+        state.scenario
+          ? state.scenario.files.rules.clock.realMinutesPerDay
+          : playModeOf(location.hash) === "free"
+            ? undefined
+            : settings.game.dayLengthMinutes
       }
       chat={chatPort(services.llm, isLlmConfigured(settings))}
       settingsPanel={<SettingsForm services={services} inRun className="play-settings" />}

@@ -68,6 +68,11 @@ export interface WallPiece {
    */
   readonly extendA: boolean;
   readonly extendB: boolean;
+  /**
+   * Rooms the two faces look into: `[0]` on the left of a → b (the box's local +z face), `[1]` on
+   * the right. Undefined for outside or unknown. Work Week finishes color each face (SCR-033).
+   */
+  readonly sides: readonly [string | undefined, string | undefined];
 }
 
 /** Triangulated plan polygon (x, z pairs) with triangle indices. */
@@ -168,8 +173,8 @@ export function describeGeometry(
     ...floor.restrictedAreas.map((a) => polygonToPlan(floor, a.polygon)),
   ];
   const doors = floor.doors.map((d) => planDoor(floor, d, restrictedPolys));
-  const walls = wallPieces(floor, doors, config);
   const rooms = floor.rooms.map((r) => ({ id: r.id, polygon: polygonToPlan(floor, r.polygon) }));
+  const walls = wallPieces(floor, doors, config, true, rooms);
   return {
     slabs: floor.rooms.map((r, i) => ({
       material: MATERIAL_BY_TYPE[r.type] ?? "base",
@@ -285,6 +290,7 @@ export function wallPieces(
   doors: readonly PlanDoor[],
   config: WorldConfig,
   cutClosed = true,
+  rooms: readonly { id: string; polygon: readonly Vec2[] }[] = [],
 ): WallPiece[] {
   const pieces: WallPiece[] = [];
   for (const wall of floor.walls) {
@@ -308,9 +314,12 @@ export function wallPieces(
     for (const [lo, hi] of [...cuts, [len, len] as const]) {
       const end = Math.min(lo, len);
       if (end - start > 0.01) {
+        const pa: Vec2 = [a[0] + u[0] * start, a[1] + u[1] * start];
+        const pb: Vec2 = [a[0] + u[0] * end, a[1] + u[1] * end];
         pieces.push({
-          a: [a[0] + u[0] * start, a[1] + u[1] * start],
-          b: [a[0] + u[0] * end, a[1] + u[1] * end],
+          a: pa,
+          b: pb,
+          sides: faceRooms(pa, pb, u, thickness, rooms),
           thickness,
           height: floor.wallHeightM,
           exterior: wall.kind === "exterior",
@@ -322,6 +331,23 @@ export function wallPieces(
     }
   }
   return pieces;
+}
+
+/** Rooms just off each face of a wall piece: left of a → b first (see `WallPiece.sides`). */
+function faceRooms(
+  a: Vec2,
+  b: Vec2,
+  u: Vec2,
+  thickness: number,
+  rooms: readonly { id: string; polygon: readonly Vec2[] }[],
+): [string | undefined, string | undefined] {
+  const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const off = thickness / 2 + 0.15;
+  const probe = (s: number): string | undefined => {
+    const p: Vec2 = [mid[0] - u[1] * off * s, mid[1] + u[0] * off * s];
+    return rooms.find((r) => polygonContains(r.polygon, p))?.id;
+  };
+  return [probe(1), probe(-1)];
 }
 
 function hostThickness(floor: FloorSpec, d: PlanDoor, config: WorldConfig): number {

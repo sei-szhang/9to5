@@ -19,5 +19,10 @@ rules. Pure and DOM-free. Area: **Simulation**.
 - **World**: solid furnishings and coworkers become `ObstacleSpec` of kind `furnishing` at their
   native size (the world scale moves centers, not sizes) and the world scale is pinned so the
   footprints cannot change it. The renderer draws them from the scenario, not as boxes.
+- **Run** (`run.ts`, Work Week 1.1): `WorkWeekRun(files, seed)`; call `advance(day, minute)` as
+  the clock moves (returns new mail). Offers, attempts, coworker `badge`/`view`/`nextAmbient`,
+  `answerPrompt`, `confirmTalk`, trivia `answer`, Sudoku `setBoard`/`submitSudoku`, `abandon`.
+  `subscribe` notifies the UI after each change. Every draw uses `hashString(seed:event)`.
 - **Tests**: `npx vitest run --project unit test/workweek` loads the bundled example and checks
-  the rejections listed in docs/workweek/acceptance-checks.md ("Ingest", "Furnishings").
+  the rejections listed in docs/workweek/acceptance-checks.md ("Ingest", "Furnishings");
+  `test/workweek/run.test.ts` covers the "Work Week 1.1" row.

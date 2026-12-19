@@ -1,0 +1,499 @@
+import { Rng } from "../core";
+import { puzzlePool, triviaPool } from "./check";
+import { isSolved, startBoard, type Board } from "./sudoku";
+import { deadlineMinute, minutesOf, weekMinute } from "./time";
+import {
+  WEEKDAYS,
+  type CoworkerPlacement,
+  type DayTime,
+  type DialogueLine,
+  type DialoguePrompt,
+  type ScenarioFiles,
+  type ScheduledEmail,
+  type TaskDefinition,
+  type TriviaQuestion,
+} from "./types";
+
+/** 17:00: no offer can be accepted or activity started at or after it. */
+const DAY_END = minutesOf("17:00");
+
+/** An offer from Inbox or a coworker (docs/workweek/gameplay-design.md, "Offers"). */
+export interface Offer {
+  readonly id: string;
+  readonly task: TaskDefinition;
+  readonly deadline: DayTime;
+  readonly source: "mail" | "coworker";
+  readonly coworkerId?: string;
+  status: "open" | "accepted" | "expired";
+}
+
+/** A delivered Inbox message. */
+export interface InboxMessage {
+  readonly id: string;
+  readonly day: number;
+  readonly at: string;
+  readonly sender: string;
+  readonly subject: string;
+  readonly body: string;
+  readonly offerIds: readonly string[];
+  read: boolean;
+}
+
+/** Trivia progress of an attempt: the selected questions and the answers given. */
+export interface TriviaState {
+  readonly questions: readonly TriviaQuestion[];
+  readonly answers: Record<string, string>;
+}
+
+/** Sudoku progress of an attempt: the selected puzzle and the current entries. */
+export interface SudokuState {
+  readonly puzzleId: string;
+  readonly givens: Board;
+  board: Board;
+}
+
+/** An accepted task (one attempt per offer). */
+export interface TaskAttempt {
+  readonly id: string;
+  readonly offer: Offer;
+  status: "active" | "completed" | "abandoned" | "expired";
+  /** For a completed attempt: base quality 0…1. */
+  quality?: number;
+  /** "solved", "failed" (submitted unsuccessful) or "done". */
+  outcome?: "solved" | "failed" | "done";
+  readonly trivia?: TriviaState;
+  readonly sudoku?: SudokuState;
+}
+
+/** The availability badge of a coworker. */
+export type BadgeKind = "ambient" | "conversation" | "task";
+
+/** What the coworker panel shows. */
+export interface CoworkerView {
+  readonly placement: CoworkerPlacement;
+  readonly name: string;
+  readonly title: string;
+  readonly personality: { readonly label: string; readonly color: string };
+  readonly badge: BadgeKind;
+  readonly prompt: DialoguePrompt | undefined;
+  readonly conversationEp: number | undefined;
+  readonly offer: Offer | undefined;
+  /** Active talk tasks whose objective is this coworker. */
+  readonly talkTasks: readonly TaskAttempt[];
+}
+
+/** Stable 32-bit hash of a string (FNV-1a), for per-event random streams. */
+export function hashString(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h;
+}
+
+function sample<T>(items: readonly T[], count: number, rng: Rng): T[] {
+  const pool = [...items];
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    const j = rng.int(0, i);
+    [pool[i], pool[j]] = [pool[j] as T, pool[i] as T];
+  }
+  return pool.slice(0, count);
+}
+
+/**
+ * One Work Week run (Work Week 1.1 rules): Inbox delivery, offers and their deadlines, task
+ * attempts with trivia and Sudoku state, coworker badges and work conversations. Time comes in
+ * through {@link advance}; every random choice uses a stream seeded by the run seed and the
+ * logical event (offer id, coworker/day), so unrelated actions never change it. Pure: no DOM.
+ */
+export class WorkWeekRun {
+  readonly inbox: InboxMessage[] = [];
+  readonly offers = new Map<string, Offer>();
+  readonly attempts = new Map<string, TaskAttempt>();
+  reputation: number;
+  /** Week minute of the last {@link advance}. */
+  now = weekMinute(0, "09:00");
+  private readonly delivered = new Set<string>();
+  private readonly retired = new Set<string>();
+  /** Frozen prompt per `coworker/day`, and conversations finished that day. */
+  private readonly prompts = new Map<string, string>();
+  private readonly talked = new Set<string>();
+  private readonly ambientCount = new Map<string, number>();
+  private readonly listeners = new Set<() => void>();
+  private readonly tasks: ReadonlyMap<string, TaskDefinition>;
+
+  constructor(
+    readonly files: ScenarioFiles,
+    readonly seed: number,
+  ) {
+    this.reputation = files.rules.reputation.start;
+    this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
+  }
+
+  /** Calls `fn` after every change; returns the unsubscribe function. */
+  subscribe(fn: () => void): () => void {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  private changed(): void {
+    for (const fn of this.listeners) fn();
+  }
+
+  private rng(event: string): Rng {
+    return new Rng(hashString(`${String(this.seed)}:${event}`));
+  }
+
+  /** The 0-based weekday and minute of day now. */
+  private today(): { day: number; minute: number } {
+    return { day: Math.floor(this.now / 1440), minute: this.now % 1440 };
+  }
+
+  /**
+   * Moves time to `day` (0 = Monday) at `minute` of the day: delivers mail and expires offers and
+   * tasks whose deadline passed, in time order. Returns the newly delivered messages.
+   */
+  advance(day: number, minute: number): InboxMessage[] {
+    const target = weekMinute(day, minute);
+    if (target < this.now) return [];
+    this.now = target;
+    const fresh = this.deliver(day, minute);
+    this.expire();
+    if (fresh.length > 0) this.changed();
+    return fresh;
+  }
+
+  private deliver(day: number, minute: number): InboxMessage[] {
+    const fresh: InboxMessage[] = [];
+    this.files.playerSchedule.days.forEach((d, i) => {
+      if (i > day) return;
+      for (const e of d.emails) {
+        if (this.delivered.has(e.id) || (i === day && minutesOf(e.at) > minute)) continue;
+        if (e.meetingCandidateId !== undefined) continue; // Calendar and meetings: Work Week 1.3
+        this.delivered.add(e.id);
+        const msg = this.message(e, i);
+        this.inbox.unshift(msg);
+        fresh.push(msg);
+      }
+    });
+    return fresh;
+  }
+
+  /** Builds a delivered message and opens its offers. */
+  private message(e: ScheduledEmail, day: number): InboxMessage {
+    const text = this.files.scheduleBank.emails.find((t) => t.id === e.emailId);
+    const offerIds: string[] = [];
+    for (const o of e.offers ?? []) {
+      const task = this.tasks.get(o.taskId);
+      if (!task) continue;
+      this.offers.set(o.id, {
+        id: o.id,
+        task,
+        deadline: o.deadline,
+        source: "mail",
+        status: "open",
+      });
+      offerIds.push(o.id);
+    }
+    return {
+      id: e.id,
+      day,
+      at: e.at,
+      sender: text?.sender ?? "",
+      subject: text?.subject ?? e.emailId,
+      body: text?.body ?? "",
+      offerIds,
+      read: false,
+    };
+  }
+
+  private expire(): void {
+    let changed = false;
+    for (const o of this.offers.values()) {
+      if (o.status === "open" && deadlineMinute(o.deadline) <= this.now) {
+        o.status = "expired";
+        changed = true;
+      }
+    }
+    for (const a of this.attempts.values()) {
+      if (a.status === "active" && deadlineMinute(a.offer.deadline) <= this.now) {
+        a.status = "expired";
+        changed = true;
+      }
+    }
+    if (changed) this.changed();
+  }
+
+  /** Number of unread Inbox messages. */
+  unread(): number {
+    return this.inbox.filter((m) => !m.read).length;
+  }
+
+  /** Marks a message read. */
+  markRead(id: string): void {
+    const m = this.inbox.find((x) => x.id === id);
+    if (m && !m.read) {
+      m.read = true;
+      this.changed();
+    }
+  }
+
+  /** True when the offer can be accepted now: open, before 17:00 and before its deadline. */
+  canAccept(offerId: string): boolean {
+    const o = this.offers.get(offerId);
+    const { minute } = this.today();
+    return o?.status === "open" && minute < DAY_END && deadlineMinute(o.deadline) > this.now;
+  }
+
+  /** Accepts an offer: starts an attempt and resolves its questions or puzzle once. */
+  accept(offerId: string): TaskAttempt | undefined {
+    const offer = this.offers.get(offerId);
+    if (!offer || !this.canAccept(offerId)) return undefined;
+    offer.status = "accepted";
+    const a = offer.task.activity;
+    const rng = this.rng(`select:${offerId}`);
+    const sudoku = a.type === "minigame" ? this.pickPuzzle(offer.task, rng) : undefined;
+    const attempt: TaskAttempt = {
+      id: offerId,
+      offer,
+      status: "active",
+      ...(a.type === "trivia" ? { trivia: this.pickTrivia(offer.task, rng) } : {}),
+      ...(sudoku ? { sudoku } : {}),
+    };
+    this.attempts.set(offerId, attempt);
+    this.changed();
+    return attempt;
+  }
+
+  private pickTrivia(task: TaskDefinition, rng: Rng): TriviaState {
+    const a = task.activity;
+    const pool = triviaPool(this.files, task);
+    const ids =
+      a.type === "trivia" && a.selection.mode === "draw"
+        ? sample(pool, a.selection.count, rng)
+        : pool;
+    const byId = new Map(this.files.triviaBank.questions.map((q) => [q.id, q]));
+    return { questions: ids.flatMap((id) => byId.get(id) ?? []), answers: {} };
+  }
+
+  private pickPuzzle(task: TaskDefinition, rng: Rng): SudokuState | undefined {
+    const a = task.activity;
+    if (a.type !== "minigame") return undefined;
+    const pool = puzzlePool(this.files, task);
+    const id = a.selection.mode === "draw" ? sample(pool, 1, rng)[0] : pool[0];
+    const bank = this.files.puzzleBanks.find((b) => b.gameType === a.gameType);
+    const puzzle = bank?.puzzles.find((p) => p.id === id);
+    if (!puzzle) return undefined;
+    return { puzzleId: puzzle.id, givens: puzzle.givens, board: startBoard(puzzle.givens) };
+  }
+
+  /** Active attempts, oldest first. */
+  activeAttempts(): TaskAttempt[] {
+    return [...this.attempts.values()].filter((a) => a.status === "active");
+  }
+
+  private canProgress(a: TaskAttempt | undefined): a is TaskAttempt {
+    return a?.status === "active" && deadlineMinute(a.offer.deadline) > this.now;
+  }
+
+  private finish(a: TaskAttempt, quality: number, outcome: TaskAttempt["outcome"]): void {
+    a.status = "completed";
+    a.quality = quality;
+    if (outcome) a.outcome = outcome;
+    this.changed();
+  }
+
+  /** Answers one trivia question; completes the task after the last answer. */
+  answer(attemptId: string, questionId: string, choiceId: string): boolean | undefined {
+    const a = this.attempts.get(attemptId);
+    if (!this.canProgress(a) || !a.trivia || a.trivia.answers[questionId] !== undefined)
+      return undefined;
+    const q = a.trivia.questions.find((x) => x.id === questionId);
+    if (!q) return undefined;
+    a.trivia.answers[questionId] = choiceId;
+    const qs = a.trivia.questions;
+    if (qs.every((x) => a.trivia?.answers[x.id] !== undefined)) {
+      const right = qs.filter((x) => a.trivia?.answers[x.id] === x.correctChoiceId).length;
+      this.finish(a, right / qs.length, "done");
+    } else this.changed();
+    return q.correctChoiceId === choiceId;
+  }
+
+  /** Keeps the current Sudoku entries (restored when the panel reopens). */
+  setBoard(attemptId: string, board: Board): void {
+    const a = this.attempts.get(attemptId);
+    if (a?.status === "active" && a.sudoku) a.sudoku.board = board;
+  }
+
+  /** Submits a filled Sudoku: solved or a failed attempt. */
+  submitSudoku(attemptId: string): "solved" | "failed" | undefined {
+    const a = this.attempts.get(attemptId);
+    if (!this.canProgress(a) || !a.sudoku) return undefined;
+    const solved = isSolved(a.sudoku.board);
+    this.finish(a, solved ? 1 : 0, solved ? "solved" : "failed");
+    return solved ? "solved" : "failed";
+  }
+
+  /** Explicitly abandons an attempt: no reward. */
+  abandon(attemptId: string): void {
+    const a = this.attempts.get(attemptId);
+    if (a?.status !== "active") return;
+    a.status = "abandoned";
+    this.changed();
+  }
+
+  private personKeyOf(coworkerId: string): string[] {
+    return this.files.setup.personBindings
+      .filter((b) => b.coworkerId === coworkerId)
+      .map((b) => b.key);
+  }
+
+  private gateOpen(g: { min?: number; max?: number } | undefined): boolean {
+    return (
+      (g?.min === undefined || this.reputation >= g.min) &&
+      (g?.max === undefined || this.reputation <= g.max)
+    );
+  }
+
+  private slot(c: CoworkerPlacement): { day: number; key: string } {
+    const { day } = this.today();
+    return { day, key: `${c.id}/${String(day)}` };
+  }
+
+  /** The coworker's task offer for today (created once), if any. */
+  private coworkerOffer(c: CoworkerPlacement): Offer | undefined {
+    const { day, key } = this.slot(c);
+    const entry = c.days[day % WEEKDAYS.length]?.offer;
+    if (entry?.type !== "task") return undefined;
+    const existing = this.offers.get(key);
+    if (existing) return existing;
+    const task = this.tasks.get(entry.taskId);
+    if (!task || !this.gateOpen(entry.reputation) || deadlineMinute(entry.deadline) <= this.now)
+      return undefined;
+    const offer: Offer = {
+      id: key,
+      task,
+      deadline: entry.deadline,
+      source: "coworker",
+      coworkerId: c.id,
+      status: "open",
+    };
+    this.offers.set(key, offer);
+    return offer;
+  }
+
+  /** Today's work conversation prompt, frozen once offered; undefined when none is left. */
+  private conversation(c: CoworkerPlacement): { prompt: DialoguePrompt; ep: number } | undefined {
+    const { day, key } = this.slot(c);
+    const entry = c.days[day % WEEKDAYS.length]?.offer;
+    if (entry?.type !== "conversation" || this.talked.has(key) || !this.gateOpen(entry.reputation))
+      return undefined;
+    const personality = this.personalityOf(c);
+    const frozen = this.prompts.get(key);
+    const all = this.files.dialogueBank.prompts;
+    if (frozen !== undefined && !this.retired.has(frozen)) {
+      const p = all.find((x) => x.id === frozen);
+      if (p) return { prompt: p, ep: entry.ep };
+    }
+    const open = all.filter((p) => p.personalityId === personality && !this.retired.has(p.id));
+    const pick = sample(open, 1, this.rng(`prompt:${key}:${frozen ?? ""}`))[0];
+    if (!pick) return undefined;
+    this.prompts.set(key, pick.id);
+    return { prompt: pick, ep: entry.ep };
+  }
+
+  private personalityOf(c: CoworkerPlacement): string | undefined {
+    return this.files.peopleBank.people.find((p) => p.id === c.personId)?.personalityId;
+  }
+
+  /** The availability badge: task offer, work conversation, or ambient chat. */
+  badge(coworkerId: string): BadgeKind {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    if (!c) return "ambient";
+    const offer = this.coworkerOffer(c);
+    if (offer?.status === "open" && this.canAccept(offer.id)) return "task";
+    if (this.today().minute < DAY_END && this.conversation(c)) return "conversation";
+    return "ambient";
+  }
+
+  /** Everything the coworker panel shows (the ambient line comes from {@link nextAmbient}). */
+  view(coworkerId: string): CoworkerView | undefined {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    if (!c) return undefined;
+    const { person, personality } = this.personOf(c);
+    const badge = this.badge(coworkerId);
+    const conv = badge === "conversation" ? this.conversation(c) : undefined;
+    const offer = this.coworkerOffer(c);
+    const keys = new Set(this.personKeyOf(coworkerId));
+    const talkTasks = this.activeAttempts().filter((a) => {
+      const act = a.offer.task.activity;
+      return act.type === "talk" && keys.has(act.personKey);
+    });
+    return {
+      placement: c,
+      name: person?.name ?? c.id,
+      title: person?.title ?? "",
+      personality,
+      badge,
+      prompt: conv?.prompt,
+      conversationEp: conv?.ep,
+      offer: offer?.status === "open" && this.canAccept(offer.id) ? offer : undefined,
+      talkTasks,
+    };
+  }
+
+  private personOf(c: CoworkerPlacement): {
+    person: ScenarioFiles["peopleBank"]["people"][number] | undefined;
+    personality: { label: string; color: string };
+  } {
+    const person = this.files.peopleBank.people.find((p) => p.id === c.personId);
+    const p = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
+    return { person, personality: { label: p?.label ?? "", color: p?.color ?? "#888888" } };
+  }
+
+  /** The coworker's next ambient line, from a stream of its own (it changes no other draw). */
+  nextAmbient(coworkerId: string): DialogueLine | undefined {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    return c ? this.ambientLine(c) : undefined;
+  }
+
+  private ambientLine(c: CoworkerPlacement): DialogueLine | undefined {
+    const pool = this.files.dialogueBank.linePools.find((p) => p.id === c.ambientPoolId);
+    const n = this.ambientCount.get(c.id) ?? 0;
+    this.ambientCount.set(c.id, n + 1);
+    return pool ? sample(pool.lines, 1, this.rng(`ambient:${c.id}:${String(n)}`))[0] : undefined;
+  }
+
+  /**
+   * Answers today's work conversation: applies the Reputation delta (clamped), retires the
+   * prompt for the run and returns a follow-up line. EP is awarded from Work Week 1.2.
+   */
+  answerPrompt(
+    coworkerId: string,
+    choiceId: string,
+  ): { line: DialogueLine | undefined; delta: number } | undefined {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    if (!c || this.today().minute >= DAY_END) return undefined;
+    const conv = this.conversation(c);
+    const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
+    if (!conv || !choice) return undefined;
+    const { key } = this.slot(c);
+    this.talked.add(key);
+    this.retired.add(conv.prompt.id);
+    const r = this.files.rules.reputation;
+    this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + choice.reputationDelta));
+    const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
+    const line = pool ? sample(pool.lines, 1, this.rng(`follow:${key}`))[0] : undefined;
+    this.changed();
+    return { line, delta: choice.reputationDelta };
+  }
+
+  /** Confirms a talk task's objective with its coworker (separate from the daily slot). */
+  confirmTalk(attemptId: string): boolean {
+    const a = this.attempts.get(attemptId);
+    if (!this.canProgress(a) || a.offer.task.activity.type !== "talk") return false;
+    this.finish(a, 1, "done");
+    return true;
+  }
+}

@@ -71,6 +71,13 @@ export interface TaskAttempt {
   readonly sudoku?: SudokuState;
 }
 
+/** A finished work conversation: who it was with and the EP it earned. */
+export interface TalkDone {
+  readonly coworkerId: string;
+  readonly name: string;
+  readonly ep: number;
+}
+
 /** EP and PP earned once, by a completed task or a finished work conversation. */
 export interface Earning {
   /** 0-based weekday it was earned on. */
@@ -172,6 +179,7 @@ export class WorkWeekRun {
   private readonly ambientCount = new Map<string, number>();
   private readonly listeners = new Set<() => void>();
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
+  private readonly talkListeners = new Set<(t: TalkDone) => void>();
   private readonly tasks: ReadonlyMap<string, TaskDefinition>;
 
   constructor(
@@ -194,6 +202,12 @@ export class WorkWeekRun {
   onCompleted(fn: (a: TaskAttempt) => void): () => void {
     this.completedListeners.add(fn);
     return () => this.completedListeners.delete(fn);
+  }
+
+  /** Calls `fn` when a work conversation is answered (it earned EP); returns the unsubscribe. */
+  onTalkDone(fn: (t: TalkDone) => void): () => void {
+    this.talkListeners.add(fn);
+    return () => this.talkListeners.delete(fn);
   }
 
   /** Counts one AI message (a reply from the LLM). */
@@ -624,6 +638,8 @@ export class WorkWeekRun {
     this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
     const line = pool ? sample(pool.lines, 1, this.rng(`follow:${key}`))[0] : undefined;
+    const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
+    for (const fn of this.talkListeners) fn({ coworkerId: c.id, name: who, ep: conv.ep });
     this.changed();
     return { line, delta: choice.reputationDelta };
   }

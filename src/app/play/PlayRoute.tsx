@@ -15,7 +15,6 @@ import { folderById, openFolder, type OpenedFolder } from "../scenarios";
 import type { AppServices } from "../composition-root";
 import { hrefFor, playModeOf, playStartOf } from "../router";
 import { loadPlayable } from "./building-catalog";
-import { buildLabel } from "../build-info";
 import type { TabSpec } from "../../ui";
 import { SettingsForm } from "../settings/SettingsScreen";
 
@@ -108,7 +107,6 @@ export function PlayRoute(props: {
       )}
       renderSettings={settingsRenderer(services)}
       log={services.logger}
-      version={buildLabel()}
       onQuit={() => {
         location.hash = hrefFor("play");
       }}

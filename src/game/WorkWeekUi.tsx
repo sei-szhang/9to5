@@ -5,7 +5,10 @@ import {
   DIFFICULTY_COLORS,
   dayName,
   rewardText,
-  timeLeftFraction,
+  minutesLeft,
+  STATUS_COLORS,
+  TYPE_COLORS,
+  formatTimeLeft,
   TYPE_LABELS,
   WEEKDAYS,
   type StatusFilter,
@@ -282,59 +285,62 @@ function TaskRow(props: {
   const { run, attempt: a } = props;
   const t = a.offer.task;
   const desk = a.trivia !== undefined || a.sudoku !== undefined;
-  const left = a.status === "active" ? timeLeftFraction(a, run.now) : 0;
   const fallback = a.offer.source === "mail" ? "Inbox" : "A coworker";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
   const accepted = `${dayName(WEEKDAYS[Math.floor(a.acceptedAt / 1440)] ?? "mon").slice(0, 3)} ${formatClock(a.acceptedAt % 1440)}`;
   return (
     <li class="ww-tasks__item">
-      <div class="ww-tasks__body">
+      <div class="ww-tasks__head">
         <strong>{t.title}</strong>
-        <span class="ww-tasks__meta">
-          <span
-            class="ww-tasks__diff"
-            style={{
-              color: DIFFICULTY_COLORS[t.difficulty],
-              borderColor: DIFFICULTY_COLORS[t.difficulty],
-            }}
-          >
-            {t.difficulty}
-          </span>{" "}
-          {TYPE_LABELS[t.activity.type]} · {rewardText(a)}
+        <span
+          class="ww-label"
+          style={{ color: STATUS_COLORS[a.status], borderColor: STATUS_COLORS[a.status] }}
+        >
+          {attemptStatus(a)}
         </span>
-        <span class="ww-tasks__meta">
-          From {from} · accepted {accepted}
-        </span>
-        <span class="ww-tasks__meta">
-          {attemptStatus(a)} · due {formatDeadline(a.offer.deadline)}
-        </span>
-        {a.status === "active" ? (
-          <>
-            <span class="ww-tasks__meta">{objective(a, run)}</span>
-            <div
-              class="ww-tasks__time"
-              role="progressbar"
-              aria-label="Time left"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(left * 100)}
-            >
-              <div style={{ width: `${String(left * 100)}%` }} />
-            </div>
-          </>
-        ) : null}
       </div>
-      {a.status === "active" && desk ? (
-        <button
-          type="button"
-          class="computer__button"
-          onClick={() => {
-            props.onOpen(a.id);
+      <span class="ww-tasks__meta">
+        <span
+          class="ww-tasks__diff"
+          style={{
+            color: DIFFICULTY_COLORS[t.difficulty],
+            borderColor: DIFFICULTY_COLORS[t.difficulty],
           }}
         >
-          Open
-        </button>
-      ) : null}
+          {t.difficulty}
+        </span>{" "}
+        From {from} · accepted {accepted}
+      </span>
+      <span class="ww-tasks__meta">
+        Due {formatDeadline(a.offer.deadline)}
+        {a.status === "active" ? ` · ${formatTimeLeft(minutesLeft(a, run.now))} left` : ""}
+      </span>
+      {a.status === "active" ? <span class="ww-tasks__meta">{objective(a, run)}</span> : null}
+      <div class="ww-tasks__foot">
+        <span class="ww-tasks__meta">
+          <strong>Rewards:</strong> {rewardText(a)}
+        </span>
+        {a.status === "active" && desk ? (
+          <button
+            type="button"
+            class="computer__button"
+            onClick={() => {
+              props.onOpen(a.id);
+            }}
+          >
+            Open
+          </button>
+        ) : null}
+        <span
+          class="ww-label"
+          style={{
+            color: TYPE_COLORS[t.activity.type],
+            borderColor: TYPE_COLORS[t.activity.type],
+          }}
+        >
+          {TYPE_LABELS[t.activity.type]}
+        </span>
+      </div>
     </li>
   );
 }

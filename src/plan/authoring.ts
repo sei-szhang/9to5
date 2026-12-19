@@ -4,7 +4,7 @@
  * on the Scenario Editor screen. Keep the two in step.
  */
 export const AUTHORING_PROMPT = `You are writing a 9to5 floorplan spec: one JSON document that describes a building's floors for the 9to5 game.
-Inputs: the floor plan images or PDFs, the JSON Schema "9to5-floorplan.v1.schema.json", the example "example-two-floor.json", any confirmed corrections and, when revising, the latest JSON.
+Inputs: the floor plan images or PDFs, the JSON Schema "9to5-floorplan.v1.schema.json", the example "schema-example.json", any confirmed corrections and, when revising, the latest JSON.
 
 Deliverable and precedence
 
@@ -34,7 +34,7 @@ IDs, names, and security
 
 Connectors and starts
 
-Define a connector for each stair or elevator that links at least two modeled floors. Give it one stop on each served floor, inside the modeled landing or elevator car. Reference each floor by its exact ID. With only one modeled floor, trace the local stair or elevator and optionally mark its capability with a POI. Add a cross-floor connector after a second served floor is modeled.
+Define a connector for each stair or elevator that links at least two modeled floors. Give it one stop on each served floor, inside the modeled landing or elevator car. Reference each floor by its exact ID. With only one modeled floor, trace the local stair or elevator and optionally mark its capability with a POI. Add a cross-floor connector after a second served floor is modeled. Model each stair as a space of type "stair" (the stairwell) and put each stop inside it, on the landing next to its door. The game draws the treads and the up or down badge from the stop, so do not model steps as obstacles.
 
 Provide at least one start inside a walkable space. Check that every intended walkable space is reachable in the topology, including paths through secure doors under authorized access. Keep this check separate from gameplay access for an unauthorized player.
 

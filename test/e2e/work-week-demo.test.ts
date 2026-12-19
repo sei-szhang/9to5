@@ -50,6 +50,25 @@ describe("Work Week Demo, scripted playthrough", () => {
     expect(g.notifications.at(-1)?.text).toContain("Task complete");
   });
 
+  it("lists mail, task rewards and a finished work talk as stamped events", () => {
+    const g = new Playtest(demoScenario());
+    g.skipTo(MON, 11 * 60 + 30);
+    g.walkToCoworker("devon-at-office");
+    const choice = g.talkTo("devon-at-office")?.prompt?.choices[0];
+    expect(choice).toBeDefined();
+    g.run.answerPrompt("devon-at-office", choice?.id ?? "");
+    const events = g.events.entries;
+    const talk = events.find((e) => e.text.startsWith("Work talk done"));
+    expect(talk).toMatchObject({ kind: "reward" });
+    expect(talk?.text).toContain("EP");
+    expect(events.some((e) => e.kind === "mail" && e.minute === MON * 1440 + 11 * 60 + 30)).toBe(
+      true,
+    );
+    expect(events.every((e) => e.minute !== undefined && e.minute >= MON * 1440 + 540)).toBe(true);
+    for (let i = 1; i < events.length; i++)
+      expect(events[i]?.minute ?? 0).toBeGreaterThanOrEqual(events[i - 1]?.minute ?? 0);
+  });
+
   it("takes Mira's task offer in person and finishes the quiz", () => {
     const g = new Playtest(demoScenario());
     expect(g.run.badge("mira-at-office")).toBe("task");

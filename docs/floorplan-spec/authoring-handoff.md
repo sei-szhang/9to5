@@ -7,7 +7,7 @@ This package defines the revised v1 floorplan contract. Use the schema, syntheti
 | File | Purpose |
 | --- | --- |
 | `9to5-floorplan.v1.schema.json` | Revised JSON Schema for import and authoring. |
-| `example-two-floor.json` | Small synthetic example with an inner wall profile, foyer, restricted archive, exterior café exit, atrium void, and aligned cross-floor stops. |
+| `schema-example.json` | Minimal synthetic schema example. It uses every kind and type value of the schema at least once: stairs in a stairwell, an elevator car with an elevator door, a restricted room, an exterior door, an opening, a void and aligned cross-floor stops. |
 | `9to5-floorplan-handoff.md` | Replacement instructions and implementation requirements. |
 
 ## Data boundary and workflow
@@ -48,7 +48,7 @@ Calibrate from CAD, a drawn dimension, a scale bar, or a known measurement, and 
 
 ### Connectors and starts
 
-Define a connector for each stair or elevator that links at least two modeled floors. Give it one stop on each served floor, inside the modeled landing or elevator car. Reference each floor by its exact ID. With only one modeled floor, trace the local stair or elevator and optionally mark its capability with a POI. Add a cross-floor connector after a second served floor is modeled.
+Define a connector for each stair or elevator that links at least two modeled floors. Give it one stop on each served floor, inside the modeled landing or elevator car. Reference each floor by its exact ID. With only one modeled floor, trace the local stair or elevator and optionally mark its capability with a POI. Add a cross-floor connector after a second served floor is modeled. Model each stair as a space of type "stair" (the stairwell) and put each stop inside it, on the landing next to its door. The game draws the treads and the up or down badge from the stop, so do not model steps as obstacles.
 
 Provide at least one start inside a walkable space. Check that every intended walkable space is reachable in the topology, including paths through secure doors under authorized access. Keep this check separate from gameplay access for an unauthorized player.
 
@@ -82,11 +82,12 @@ Render full-height walls from explicit wall geometry, including at adjacent corr
 
 | Fixture | Check |
 | --- | --- |
-| Two-floor example, Floor 1 north office | The stepped inside outline is preserved, with no walkable perimeter gap. |
-| Two-floor example, Floor 1 south lobby | The opening into the cross corridor has no wall or overhead header. |
-| Two-floor example, both elevator foyers | Two doors cut the same physical foyer wall. The three cars and connector stops align across floors. |
-| Two-floor example, archive doors | Both archive doors are secure solely because they connect to restricted spaces. Compare with the ordinary copy-room doors. |
-| Two-floor example, Floor 1 café and Floor 2 atrium | The café court door leads to `outside`. The area above the café is a void, with no walkable polygon inside it. |
-| Two-floor example, copy-room printer | The POI can be shown as a marker without creating a collision object. |
+| Schema example, Floor 1 and 2 stairwell | The stairs stop lies in a room of type `stair` on both floors. The game draws the treads and the up or down badge there. |
+| Schema example, elevator car | The `elevator-door` connects the car to the corridor. The car stops align across floors. |
+| Schema example, Floor 1 storage door | The door is secure solely because it connects a restricted space. Compare with the ordinary doors. |
+| Schema example, Floor 1 lobby exit | The double door leads to `outside`. |
+| Schema example, Floor 2 open workspace | The opening into the corridor has no wall or overhead header. |
+| Schema example, Floor 2 void | The area above the Floor 1 copy room is a void, with no walkable polygon inside it. |
+| Schema example, POIs | A POI is shown as a marker without creating a collision object. |
 
 Keep implementation scoped to the floorplan schema, validator, secure-door derivation, and rendering checks described here. For additional regression tests, create synthetic fixtures that reproduce the relevant geometry or access rule.

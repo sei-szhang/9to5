@@ -119,7 +119,7 @@ try {
     .getByRole("link", { name: "Inspect" })
     .click();
   await page.getByRole("tab", { name: "Floor Spec" }).waitFor({ timeout: TIMEOUT });
-  await page.getByRole("tab", { name: "Furnishings" }).click();
+  await page.getByRole("tab", { name: "Library" }).click();
   await page.getByText("furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
   await shot("5-scenario-viewer");
 } catch (e) {

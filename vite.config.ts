@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
+import { handleApi } from "./tools/scenario-api.mjs";
 
 /** Output file name of the single-file build (doc 02 §7). */
 const OUTPUT_HTML = "9to5.html";
@@ -80,6 +81,25 @@ function renameHtml(): Plugin {
   };
 }
 
+/**
+ * The local scenario API (list, save, import and delete `content/user/`) on the dev server too, so
+ * `npm run dev` has live Refresh, Save and Delete as well as hot reload of the code.
+ */
+function scenarioApi(): Plugin {
+  return {
+    name: "nine-to-five:scenario-api",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = new URL(req.url ?? "/", "http://x");
+        handleApi(req, res, url).then((handled) => {
+          if (!handled) next();
+        }, next);
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: "./",
   define: {
@@ -103,6 +123,8 @@ export default defineConfig({
     contentSecurityPolicy(),
     viteSingleFile({ removeViteModuleLoader: true }),
     renameHtml(),
+    scenarioApi(),
   ],
-  server: { port: 5173 },
+  // Saving into content/user/ must not hot-reload the page and lose unsaved edits in other tabs.
+  server: { port: 5173, watch: { ignored: ["**/content/user/**"] } },
 });

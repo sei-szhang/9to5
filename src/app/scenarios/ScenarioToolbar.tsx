@@ -1,10 +1,9 @@
 import type { ComponentChildren, JSX } from "preact";
-import { openUserFolder, refreshLive, userFolderPath } from "./live";
+import { refreshLive } from "./live";
 
 /**
- * Refresh and "Open scenarios folder" of the Play lobby and the Scenario Editor. A web page cannot
- * open the file explorer, so the folder opens through the local server (`npm run serve`) and
- * otherwise its path is copied (SCR-042).
+ * Refresh of the Play lobby and the Scenario Editor: re-reads `content/user/` through the local
+ * server (`npm run dev` or `npm run serve`, SCR-042, SCR-045).
  */
 export function ScenarioToolbar(props: {
   readonly onNote: (text: string) => void;
@@ -24,16 +23,6 @@ export function ScenarioToolbar(props: {
         }}
       >
         Refresh
-      </button>
-      <button
-        type="button"
-        class="ui-button"
-        title={userFolderPath()}
-        onClick={() => {
-          void openUserFolder().then(props.onNote);
-        }}
-      >
-        Open scenarios folder
       </button>
       {props.children}
     </p>

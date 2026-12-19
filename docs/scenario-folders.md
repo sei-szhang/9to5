@@ -68,9 +68,12 @@ Scenario Viewer's Info tab. The code is `src/app/scenarios/meta.ts`.
 
 ## Using a scenario
 
-- **Play** lists every scenario; presets are read-only; yours can be deleted (Delete).
-- **Scenario Editor → Inspect** opens the Scenario Viewer: an Info tab, a Floor Spec tab (with the
-  floor-plan guide) and one tab per element. Quizzes and puzzles have a nested tab per file. Edit a
-  JSON in place and press **Save scenario (zip)** to download the whole folder; unzip it into
-  `content/user/` and Refresh.
-- **Refresh**, **Open scenarios folder** and **Delete** are described in `content/README.md`.
+- **Play** lists every scenario with Timed Play and Free Play; presets are read-only. Deleting is
+  done in the Scenario Editor.
+- **Scenario Editor** lists scenarios, with **Create scenario** (from scratch) and **Import scenario
+  folder** (copies a folder's JSON files into `content/user/`; import a preset's folder to copy it
+  and edit the copy). **Inspect** opens the viewer: **Setup** (`scenario.json`, `setup.json` and the
+  files that say how the banks are used), **Floor Spec** (Edit / View, and Create a Floor Plan from
+  Image) and **Library** (one sub-tab per bank). Every file has Validate JSON and search. Save and
+  Discard changes are in the header (whole scenario) and in each tab; `*` marks unsaved edits.
+- **Refresh**, Save, Import and **Delete** are described in `content/README.md`.

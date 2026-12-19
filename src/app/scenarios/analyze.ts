@@ -211,3 +211,83 @@ export function presentCount(s: ScenarioSummary): number {
 export function isEditable(s: ScenarioSummary): boolean {
   return s.source === "saved";
 }
+
+/** Where a file sits in the Scenario Viewer: the floor plan, Setup or the Library of banks. */
+export type FileGroup = "floorplan" | "setup" | "library";
+
+/** The file formats that are banks: the repository of things the setup draws on. */
+const BANK_FORMATS: ReadonlySet<string> = new Set([
+  "9to5-furnishing-bank",
+  "9to5-decoration-bank",
+  "9to5-people-bank",
+  "9to5-dialogue-bank",
+  "9to5-task-bank",
+  "9to5-schedule-bank",
+  "9to5-trivia-bank",
+  "9to5-puzzle-bank",
+]);
+
+const BANK_KEYS = [
+  "furnishingBank",
+  "peopleBank",
+  "dialogueBank",
+  "triviaBank",
+  "taskBank",
+  "scheduleBank",
+];
+
+/** The viewer's three file lists for a scenario (SCR-045). */
+export interface FileLayout {
+  readonly floorplan: string | undefined;
+  /** `scenario.json`, `setup.json`, then the files that say how the banks are used. */
+  readonly setup: readonly string[];
+  /** One bank per file. */
+  readonly library: readonly string[];
+}
+
+/**
+ * Sorts a scenario's files into the floor plan, Setup (scenario.json, setup.json, layout,
+ * schedule setup, rules, finishes: how the banks get used) and the Library (the banks). Files the
+ * setup names but the folder lacks are listed too, so they show as missing. `docs` holds the parsed
+ * files, to read each one's `format`.
+ */
+export function layoutFiles(row: ScenarioSummary, docs: ReadonlyMap<string, unknown>): FileLayout {
+  const setupDoc = docs.get("setup.json");
+  const roles = new Map<string, FileGroup>();
+  if (isObject(setupDoc)) {
+    const f = isObject(setupDoc.files) ? setupDoc.files : {};
+    for (const [key, value] of Object.entries(f)) {
+      if (typeof value !== "string") continue;
+      roles.set(
+        value,
+        key === "floorplan" ? "floorplan" : BANK_KEYS.includes(key) ? "library" : "setup",
+      );
+    }
+    if (Array.isArray(setupDoc.puzzleBanks)) {
+      for (const p of setupDoc.puzzleBanks) {
+        if (isObject(p) && typeof p.file === "string") roles.set(p.file, "library");
+      }
+    }
+  }
+  const names = new Set<string>(row.files);
+  for (const el of ELEMENTS) for (const f of row.elements[el.id].files) names.add(f.name);
+  const groupOf = (name: string): FileGroup => {
+    const role = roles.get(name);
+    if (role) return role;
+    const format = formatOf(docs.get(name));
+    if (format === "9to5-floorplan" || name === BUILDING_FILE) return "floorplan";
+    return BANK_FORMATS.has(format) ? "library" : "setup";
+  };
+  const floor = [...names].filter((n) => groupOf(n) === "floorplan").sort();
+  const first = floor.find((n) => docs.has(n)) ?? floor[0];
+  const setupFiles = [...names].filter(
+    (n) => groupOf(n) === "setup" || (groupOf(n) === "floorplan" && n !== first),
+  );
+  const rank = (n: string): number => (n === META_FILE ? 0 : n === "setup.json" ? 1 : 2);
+  setupFiles.push(...(names.has(META_FILE) ? [] : [META_FILE]));
+  return {
+    floorplan: first,
+    setup: [...new Set(setupFiles)].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)),
+    library: [...names].filter((n) => groupOf(n) === "library").sort(),
+  };
+}

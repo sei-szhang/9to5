@@ -296,6 +296,7 @@ a.ui-button {
 
 .form-actions[hidden] {
   display: none;
+}
 
 .lobby__github {
   display: flex;

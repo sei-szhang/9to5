@@ -1,7 +1,12 @@
 import { Rng, type Vec2 } from "../core";
 import type { CoworkerVisual, FurnishingVisual, SceneDecor } from "../render";
-import type { SpawnPoint } from "../world";
-import { startSpawn, type PlacedFurnishing, type Scenario } from "../workweek";
+import type { FloorModelCache, SpawnPoint } from "../world";
+import {
+  formatScenarioProblem,
+  startSpawn,
+  type PlacedFurnishing,
+  type Scenario,
+} from "../workweek";
 import type { ComputerStation } from "./computer";
 import type { MapMarker } from "./discovery";
 
@@ -27,6 +32,10 @@ export interface SessionScene {
   readonly spots: readonly Spot[];
   /** The start computer's placement id. */
   readonly startId: string;
+  /** Floor models the scenario's checks built; the session reuses them (SCR-040). */
+  readonly models?: FloorModelCache;
+  /** Checks of a floor not checked at load, run on its first visit; returns problem lines. */
+  readonly checkFloor?: (floorId: string) => readonly string[];
   /** Map symbols: the start computer and the people (shown once their room is explored). */
   readonly markers: readonly MapMarker[];
 }
@@ -112,5 +121,7 @@ export function sessionScene(
     spots,
     startId: start.id,
     markers,
+    models: scenario.world.models,
+    checkFloor: (floorId) => scenario.world.checkFloor(floorId).map(formatScenarioProblem),
   };
 }

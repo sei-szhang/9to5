@@ -52,6 +52,12 @@ export interface ScenarioWorld {
   /** Eligible start computers (canStart workstations with a standable approach). */
   readonly starts: readonly PlacedFurnishing[];
   readonly problems: readonly ScenarioProblem[];
+  /** Floor models the checks built, for the play session to reuse (SCR-040). */
+  readonly models: FloorModelCache;
+  /** Floors not checked yet (a lazy load checks only the start computers' floors). */
+  readonly deferred: readonly string[];
+  /** Runs (once) and returns the checks of a floor, e.g. on its first visit. */
+  readonly checkFloor: (floorId: string) => readonly ScenarioProblem[];
 }
 
 const ccw = (poly: Vec2[]): [number, number][] =>
@@ -116,6 +122,8 @@ export function buildScenarioWorld(
   plan: FloorPlan,
   files: ScenarioFiles,
   furnishings: readonly Furnishing[],
+  /** Check only the start computers' floors now; the rest on demand (Play, SCR-040). */
+  lazy = false,
 ): ScenarioWorld {
   const k = resolveWorldScale(base).k;
   const pinned: BuildingSpec = { ...base, worldScale: k };
@@ -151,7 +159,7 @@ export function buildScenarioWorld(
       obstacles: [...f.obstacles, ...(extra.get(f.id) ?? [])],
     })),
   };
-  return checkWorld(spec, files, placed, coworkers);
+  return checkWorld(spec, files, placed, coworkers, lazy);
 }
 
 /** Coworkers face their room's center. */
@@ -168,62 +176,116 @@ function facingIntoRoom(plan: FloorPlan, c: CoworkerPlacement): number {
 /** Kinds whose approach the player must reach (refills, restroom, pickups, computers). */
 const REACHED_KINDS = new Set(["workstation", "water", "food", "restroom", "pickup"]);
 
+/** The start candidates: workstations that may start the run and have an approach. */
+const isStartCandidate = (f: PlacedFurnishing): boolean =>
+  f.canStart && f.def.kind === "workstation" && f.approach !== undefined;
+
+/** What the checks of one floor found. */
+interface FloorCheck {
+  readonly problems: readonly ScenarioProblem[];
+  /** Coworkers of the floor with their approach, by placement id. */
+  readonly coworkers: ReadonlyMap<string, PlacedCoworker>;
+  readonly starts: readonly PlacedFurnishing[];
+}
+
 function checkWorld(
   spec: BuildingSpec,
   files: ScenarioFiles,
   placed: readonly PlacedFurnishing[],
   coworkers0: readonly PlacedCoworker[],
+  lazy: boolean,
 ): ScenarioWorld {
-  const problems: ScenarioProblem[] = [];
   const models = new FloorModelCache(spec, Math.max(3, spec.floors.length));
-  const nav = new Map<string, Navigator>();
-  const navOf = (floorId: string): Navigator => {
-    const found = nav.get(floorId);
+  const checked = new Map<string, FloorCheck>();
+  const check = (floorId: string): FloorCheck => {
+    const found = checked.get(floorId);
     if (found) return found;
-    const n = new Navigator(models.get(floorId));
-    nav.set(floorId, n);
-    return n;
+    const result = checkFloor(spec, files, placed, coworkers0, floorId, models);
+    checked.set(floorId, result);
+    return result;
   };
+  // Floors with anything to check, in building order.
+  const busy = new Set<string>([
+    ...placed.map((f) => f.floorId),
+    ...coworkers0.map((c) => c.placement.floorId),
+    ...files.setup.roomBindings.map((r) => r.floorId),
+  ]);
+  const startFloors = new Set(placed.filter(isStartCandidate).map((f) => f.floorId));
+  const floors = spec.floors.map((f) => f.id).filter((id) => busy.has(id));
+  // In Play only the start computers' floors are built now; the rest wait for a visit (SCR-040).
+  const now = lazy ? floors.filter((id) => startFloors.has(id)) : floors;
+  const results = now.map(check);
+  const problems = results.flatMap((r) => r.problems);
+  const starts = results.flatMap((r) => r.starts);
+  if (starts.length === 0)
+    problems.push({
+      file: files.setup.files.furnishingLayout,
+      id: undefined,
+      message: "No start computer has a standable approach.",
+    });
+  const coworkers = coworkers0.map(
+    (c) => checked.get(c.placement.floorId)?.coworkers.get(c.placement.id) ?? c,
+  );
+  return {
+    spec,
+    furnishings: placed,
+    coworkers,
+    starts,
+    problems,
+    models,
+    deferred: floors.filter((id) => !now.includes(id)),
+    checkFloor: (floorId) => check(floorId).problems,
+  };
+}
+
+/**
+ * The checks of one floor: approaches can be stood at, coworkers have a spot next to them, and
+ * every target can be reached from each start computer of the floor.
+ */
+function checkFloor(
+  spec: BuildingSpec,
+  files: ScenarioFiles,
+  placed: readonly PlacedFurnishing[],
+  coworkers0: readonly PlacedCoworker[],
+  floorId: string,
+  models: FloorModelCache,
+): FloorCheck {
+  const problems: ScenarioProblem[] = [];
+  let navigator: Navigator | undefined;
+  const nav = (): Navigator => (navigator ??= new Navigator(models.get(floorId)));
   const layoutFile = files.setup.files.furnishingLayout;
-  const furnishings = placed.map((f): PlacedFurnishing => {
-    if (!f.approach || !REACHED_KINDS.has(f.def.kind)) return f;
-    const ok = navOf(f.floorId).canStand(f.approach);
-    if (!ok)
+  const furnishings = placed.filter((f) => f.floorId === floorId);
+  for (const f of furnishings) {
+    if (!f.approach || !REACHED_KINDS.has(f.def.kind)) continue;
+    if (!nav().canStand(f.approach))
       problems.push({
         file: layoutFile,
         id: f.id,
         message: "Nobody can stand at its approach point.",
       });
-    return f;
-  });
-  const coworkers = coworkers0.map((c) => {
-    const approach = coworkerApproach(navOf(c.placement.floorId), c);
-    if (!approach)
-      problems.push({
-        file: "setup.json",
-        id: c.placement.id,
-        message: "Nobody can stand next to this coworker.",
-      });
-    return { ...c, approach };
-  });
-  const starts = furnishings.filter(
-    (f) =>
-      f.canStart &&
-      f.def.kind === "workstation" &&
-      f.approach &&
-      navOf(f.floorId).canStand(f.approach),
-  );
-  if (starts.length === 0)
-    problems.push({
-      file: layoutFile,
-      id: undefined,
-      message: "No start computer has a standable approach.",
+  }
+  const coworkers = coworkers0
+    .filter((c) => c.placement.floorId === floorId)
+    .map((c) => {
+      const approach = coworkerApproach(nav(), c);
+      if (!approach)
+        problems.push({
+          file: "setup.json",
+          id: c.placement.id,
+          message: "Nobody can stand next to this coworker.",
+        });
+      return { ...c, approach };
     });
-  const targets = reachTargets(spec, files, furnishings, coworkers);
+  const starts = furnishings.filter(
+    (f) => isStartCandidate(f) && f.approach !== undefined && nav().canStand(f.approach),
+  );
+  const targets = reachTargets(spec, files, furnishings, coworkers).filter(
+    (t) => t.floorId === floorId,
+  );
   for (const s of starts) {
     for (const t of targets) {
-      if (t.floorId !== s.floorId || !s.approach) continue;
-      if (!navOf(s.floorId).find(s.approach, t.at).ok) {
+      if (!s.approach) continue;
+      if (!nav().find(s.approach, t.at).ok) {
         problems.push({
           file: t.file,
           id: t.id,
@@ -232,7 +294,7 @@ function checkWorld(
       }
     }
   }
-  return { spec, furnishings, coworkers, starts, problems };
+  return { problems, coworkers: new Map(coworkers.map((c) => [c.placement.id, c])), starts };
 }
 
 /** Where to stand to talk: about 0.9 m in front of the coworker, else the nearest free spot. */

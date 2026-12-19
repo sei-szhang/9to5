@@ -5,6 +5,7 @@ export type { DoorInfo } from "./doors";
 export {
   buildFloorModel,
   isTraversable,
+  withBuildingPois,
   type ConnectorZone,
   type FloorModel,
   type PoiInfo,

@@ -532,12 +532,12 @@ export class GameSession {
   private hint(near: ConnectorZone | undefined): string | undefined {
     const pos = this.sim.playerTransform().pos;
     if (this.nearStation(pos, STATION_USE_M)) {
-      return "E — Use the computer";
+      return "Click — Use the computer";
     }
     const spot = this.spotNear(pos, SPOT_USE_M);
-    if (spot) return `E — ${spot.label}`;
+    if (spot) return `Click — ${spot.label}`;
     if (!near) return undefined;
-    return `E — ${near.kind === "elevator" ? "Call the elevator" : `Take ${near.name}`}`;
+    return `Click — ${near.kind === "elevator" ? "Call the elevator" : `Take ${near.name}`}`;
   }
 
   private isBlocked(night: boolean): boolean {

@@ -84,7 +84,7 @@ const MINIMAP_PX = 200;
 
 /**
  * Fullscreen Play mode (doc 08 §8): 3D view, minimap, HUD, floor picker,
- * pause menu (Esc) with settings and controls, and the optional performance overlay.
+ * Settings dialog (T) with settings and controls, and the optional performance overlay.
  */
 export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -557,7 +557,7 @@ interface PlayKeySetters {
 
 /**
  * Esc closes the active dialog: the full-floor map, the Log, the Settings dialog, the object
- * menu, or the floor picker; with none open it opens Settings (the old menu). Tab toggles the full-floor map
+ * menu, or the floor picker; with none open it does nothing (T opens Settings, D-101). Tab toggles the full-floor map
  * (issue #23). M and L come from the start menu's entries.
  */
 function usePlayKeys(
@@ -577,7 +577,6 @@ function usePlayKeys(
         else if (current.current.paused) set.setPaused(() => false);
         else if (current.current.menu) set.setMenu(undefined);
         else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
-        else set.setPaused(() => true);
       } else if (e.code === "Tab") {
         e.preventDefault();
         if (e.repeat) return;
@@ -974,10 +973,10 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["L", "Open or close the log"],
   ["Menu button (bottom left)", "Map, Tasks, Chat, Log and Settings, each also on its key"],
   ["T", "Open Settings"],
-  ["Esc", "Close the open map or dialog; with none open, open Settings"],
+  ["Esc", "Close the open map, menu or dialog (never opens Settings; T does)"],
 ];
 
-/** The Settings dialog: settings tabs, then Saves and Controls (the start menu's Settings line, key T or Esc). */
+/** The Settings dialog: settings tabs, then Saves and Controls (the start menu's Settings line, or key T). */
 function SettingsDialog(props: {
   readonly name: string;
   readonly renderSettings: PlayScreenProps["renderSettings"];

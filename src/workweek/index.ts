@@ -34,6 +34,7 @@ export {
   type InboxMessage,
   type Offer,
   type SudokuState,
+  type TalkDone,
   type TaskAttempt,
   type TriviaState,
 } from "./run";

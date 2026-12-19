@@ -31,7 +31,8 @@ import {
   type Scenario,
   type TaskAttempt,
 } from "../../src/workweek";
-import { rewardNotice } from "../../src/game/WorkWeekLayer";
+import { EventLog } from "../../src/game/events";
+import { rewardNotice, talkNotice } from "../../src/game/WorkWeekLayer";
 
 /** Ticks one `walk` may take before it gives up (about 3 game minutes at 30 Hz). */
 const MAX_WALK_TICKS = 30 * 180;
@@ -76,6 +77,8 @@ export class Playtest {
   readonly scene: SessionScene;
   readonly discovery = new Discovery();
   readonly notifications: Notification[] = [];
+  /** The Events tab's history: every notification, stamped with the game time. */
+  readonly events = new EventLog(() => this.day * 1440 + this.minute);
   private readonly queue = new CommandQueue();
   readonly models: FloorModelCache;
   private readonly dayLengthMinutes: number;
@@ -102,6 +105,9 @@ export class Playtest {
     for (const f of scenario.plan.floors)
       for (const sp of f.spaces) labels.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
     this.run = new WorkWeekRun(scenario.files, seed, labels);
+    this.run.onTalkDone((t) => {
+      this.notify("reward", talkNotice(t));
+    });
     this.run.onCompleted((a) => {
       this.notify("reward", rewardNotice(a));
     });
@@ -174,6 +180,7 @@ export class Playtest {
 
   private notify(kind: Notification["kind"], text: string): void {
     this.notifications.push({ kind, text, day: this.day, minute: this.minute });
+    this.events.add(kind, text);
   }
 
   /** Exploration and doors, as the session's `syncDoors` does it. */

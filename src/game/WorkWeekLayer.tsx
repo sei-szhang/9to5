@@ -1,7 +1,14 @@
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
-import { basePp, WorkWeekRun, type BadgeKind, type Scenario, type TaskAttempt } from "../workweek";
+import {
+  basePp,
+  WorkWeekRun,
+  type BadgeKind,
+  type Scenario,
+  type TalkDone,
+  type TaskAttempt,
+} from "../workweek";
 import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
@@ -30,6 +37,11 @@ export function rewardNotice(a: TaskAttempt): string {
   const earned = `${String(reward.ep)} EP, ${String(pp)} PP`;
   if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
   return `Task complete: ${title}. Rewards: ${earned}.`;
+}
+
+/** The text of the notification for a finished work talk (it earned EP, no PP). */
+export function talkNotice(t: TalkDone): string {
+  return `Work talk done with ${t.name}. Rewards: ${String(t.ep)} EP.`;
 }
 
 /** The run of a Work Week scenario, made once per screen. */
@@ -77,8 +89,8 @@ export function workWeekApps(
 
 /**
  * The Work Week layer of the Play screen: moves the run's time with the clock, raises a
- * notification for new mail, keeps the coworker badges current, shows the top-left status and
- * the coworker, task and task-list panels (the clock is paused while one is open).
+ * notification for new mail, keeps the coworker badges current, shows the top-left inbox line and
+ * the coworker, task and task-list panels (the task list opens from the start menu or Q) (the clock is paused while one is open).
  */
 export function WorkWeekLayer(props: {
   readonly run: WorkWeekRun;
@@ -100,7 +112,6 @@ export function WorkWeekLayer(props: {
   const close = (): void => {
     setModal(undefined);
   };
-  const active = run.activeAttempts().length;
   const unread = run.unread();
   return (
     <>
@@ -108,15 +119,6 @@ export function WorkWeekLayer(props: {
         <span class="ww-hud__line">
           {unread > 0 ? `✉ ${String(unread)} unread · check your computer` : "✉ Inbox read"}
         </span>
-        <button
-          type="button"
-          class="play__pause-button"
-          onClick={() => {
-            setModal({ t: "tasks" });
-          }}
-        >
-          Tasks ({active})
-        </button>
       </div>
       <PausedContext.Provider value={props.paused}>
         <div class={props.paused ? "ww-inert" : undefined}>
@@ -209,13 +211,19 @@ function useNotifications(
     if (fresh.length === 0) return;
     send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
   }, [day, minute]);
-  useEffect(
-    () =>
+  useEffect(() => {
+    const offs = [
       run.onCompleted((a) => {
         send.current("reward", rewardNotice(a));
       }),
-    [run],
-  );
+      run.onTalkDone((t) => {
+        send.current("reward", talkNotice(t));
+      }),
+    ];
+    return () => {
+      for (const off of offs) off();
+    };
+  }, [run]);
 }
 
 /** Sends the coworker badges to the 3D view when they change. */

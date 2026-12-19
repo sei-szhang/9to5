@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 import { loadScenario, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
 
 const DIR = "docs/workweek/example/";
+let cached: ScenarioFiles | undefined;
+/** Loads the example once (the full load and reachability check is slow on CI); runs only read it. */
 function files(): ScenarioFiles {
+  if (cached) return cached;
   const r = loadScenario(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
     "setup.json",
@@ -15,7 +18,8 @@ function files(): ScenarioFiles {
     },
   );
   if (!r.scenario) throw new Error("fixture");
-  return r.scenario.files;
+  cached = r.scenario.files;
+  return cached;
 }
 const MON = 0;
 

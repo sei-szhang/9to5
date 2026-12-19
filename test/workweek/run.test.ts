@@ -118,3 +118,13 @@ describe("Work Week 1.1 run", () => {
     expect(pick(3)).toBe(pick(3));
   });
 });
+
+describe("AI message counter", () => {
+  it("starts at zero and counts each LLM reply", () => {
+    const run = new WorkWeekRun(files(), 7);
+    expect(run.aiMessages).toBe(0);
+    run.countAiMessage();
+    run.countAiMessage();
+    expect(run.aiMessages).toBe(2);
+  });
+});

@@ -116,6 +116,8 @@ export class WorkWeekRun {
   readonly offers = new Map<string, Offer>();
   readonly attempts = new Map<string, TaskAttempt>();
   reputation: number;
+  /** LLM replies received in chat (local chat and AI Chat); the end-of-day scorecard reads it. */
+  aiMessages = 0;
   /** Week minute of the last {@link advance}. */
   now = weekMinute(0, "09:00");
   private readonly delivered = new Set<string>();
@@ -148,6 +150,11 @@ export class WorkWeekRun {
   onCompleted(fn: (a: TaskAttempt) => void): () => void {
     this.completedListeners.add(fn);
     return () => this.completedListeners.delete(fn);
+  }
+
+  /** Counts one AI message (a reply from the LLM). */
+  countAiMessage(): void {
+    this.aiMessages += 1;
   }
 
   private changed(): void {

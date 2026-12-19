@@ -29,6 +29,7 @@ import {
   type FloorModel,
   type SpawnPoint,
 } from "../world";
+import type { ChatSpot } from "./chat";
 import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
 import type { MapMarker } from "./discovery";
 import type { SessionScene, Spot } from "./workweek-scene";
@@ -425,6 +426,17 @@ export class GameSession {
   /** What each coworker's badge shows (Work Week). */
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
     this.renderer.setCoworkerBadges(badges);
+  }
+
+  /** A chat bubble over the player (`"player"`) or a coworker; undefined clears it. */
+  setSpeech(who: string, text: string | undefined): void {
+    this.renderer.setSpeech(who, text);
+  }
+
+  /** Floor, room and position of the player, for chat. */
+  chatSpot(): ChatSpot {
+    const t = this.sim.playerTransform();
+    return { floorId: t.floorId, roomId: this.sim.currentRoom()?.id, pos: t.pos };
   }
 
   private hint(near: ConnectorZone | undefined): string | undefined {

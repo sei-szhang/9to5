@@ -27,7 +27,7 @@ How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and 
 
 ## Known gaps (Work Week 1.2 and later)
 
-- 1.2: EP/PP, deadlines, needs, global Reputation, fetch tasks (they can be accepted but never finish), seeded draws, morning checkpoints, a full week that ends with a recap (17:00 currently keeps rolling past Friday), local Chat and Ask for help in quiz and Sudoku.
+- 1.2: EP/PP, deadlines, needs, global Reputation, fetch tasks (they can be accepted but never finish), seeded draws, morning checkpoints, a full week that ends with a recap (17:00 currently keeps rolling past Friday), Ask for help in quiz and Sudoku. Local chat (Enter) exists: SCR-038, D-091.
 - 1.3: Calendar and meetings. Meeting invites are not delivered yet.
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 - Lighting: floors look dark in every building (this was already true before this work).

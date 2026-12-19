@@ -1,0 +1,179 @@
+import type { LlmMessage, Vec2 } from "../core";
+
+/** Longest text a speech bubble shows; the chat window keeps the full text. */
+export const BUBBLE_MAX_CHARS = 60;
+/** How long a bubble stays over a head. */
+export const BUBBLE_MS = 6000;
+/** Longest message the input box accepts. */
+export const CHAT_MAX_CHARS = 300;
+/** Chat lines (yours and replies) sent along as conversation memory. */
+const HISTORY_LINES = 8;
+
+/** Shown (in its own color) when nobody answered because no LLM is connected. */
+export const NO_ONE_HEARS = "No one, not even AI, hears you...";
+/** Shown when an LLM is connected but nobody is in the room. */
+export const NO_ONE_NEARBY = "No one is in the room to answer.";
+
+/** One line of the chat window. `system` lines are the game talking, in another color. */
+export interface ChatEntry {
+  readonly id: number;
+  readonly from: "you" | "npc" | "system";
+  readonly name: string;
+  readonly text: string;
+}
+
+/** A coworker who can answer, with where they stand. */
+export interface ChatPerson {
+  readonly id: string;
+  readonly name: string;
+  readonly personality: string;
+  readonly floorId: string;
+  readonly roomId: string;
+  readonly position: Vec2;
+}
+
+/** Where the player stands. */
+export interface ChatSpot {
+  readonly floorId: string;
+  readonly roomId: string | undefined;
+  readonly pos: Vec2;
+}
+
+/** The LLM as chat uses it; `available` is false without an endpoint. */
+export interface ChatLlm {
+  readonly available: boolean;
+  send(messages: readonly LlmMessage[], signal?: AbortSignal): Promise<string>;
+}
+
+/** Cuts text for a bubble over a head: at most `max` characters, ending in an ellipsis. */
+export function truncateBubble(text: string, max = BUBBLE_MAX_CHARS): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  return t.length <= max ? t : `${t.slice(0, Math.max(0, max - 1)).trimEnd()}…`;
+}
+
+/** The closest person standing in the player's room, if any. */
+export function nearestInRoom(
+  spot: ChatSpot,
+  people: readonly ChatPerson[],
+): ChatPerson | undefined {
+  if (spot.roomId === undefined) return undefined;
+  let best: { p: ChatPerson; d: number } | undefined;
+  for (const p of people) {
+    if (p.floorId !== spot.floorId || p.roomId !== spot.roomId) continue;
+    const d = Math.hypot(p.position[0] - spot.pos[0], p.position[1] - spot.pos[1]);
+    if (!best || d < best.d) best = { p, d };
+  }
+  return best?.p;
+}
+
+/** Prompt for the coworker's reply: who they are, then the recent conversation. */
+export function replyMessages(
+  person: ChatPerson,
+  log: readonly ChatEntry[],
+  text: string,
+): LlmMessage[] {
+  const persona = person.personality ? ` Your manner: ${person.personality}.` : "";
+  const system =
+    `You are ${person.name}, a coworker in an office in the 9to5 game. A colleague who just ` +
+    `walked into your room speaks to you.${persona} Answer in character, in one or two short ` +
+    `sentences, plain text only.`;
+  const recent = log
+    .filter((e) => e.from === "you" || (e.from === "npc" && e.name === person.name))
+    .slice(-HISTORY_LINES);
+  return [
+    { role: "system", content: system },
+    ...recent.map((e): LlmMessage => ({
+      role: e.from === "you" ? "user" : "assistant",
+      content: e.text,
+    })),
+    { role: "user", content: text },
+  ];
+}
+
+/** What the chat controller needs from the game. All of it is replaceable in tests. */
+export interface ChatDeps {
+  readonly llm: ChatLlm | undefined;
+  readonly spot: () => ChatSpot;
+  readonly people: readonly ChatPerson[];
+  /** Puts (or clears, with undefined) a bubble over the player or a coworker id. */
+  readonly speak: (who: string, text: string | undefined) => void;
+  /** Called for each reply that came from the LLM (the run's AI message counter). */
+  readonly onAiMessage: () => void;
+  readonly setTimer?: (fn: () => void, ms: number) => unknown;
+  readonly clearTimer?: (handle: unknown) => void;
+}
+
+/** Id used for the player's own bubble. */
+export const PLAYER_ID = "player";
+
+/**
+ * The chat: a persistent log, bubbles over heads, and the nearest coworker answering through the
+ * LLM. Free of the DOM so it can be tested with a fake LLM.
+ */
+export class ChatController {
+  readonly log: ChatEntry[] = [];
+  private nextId = 1;
+  private readonly listeners = new Set<() => void>();
+  private readonly timers = new Map<string, unknown>();
+
+  constructor(private readonly deps: ChatDeps) {}
+
+  /** Calls `fn` after the log changes; returns the unsubscribe function. */
+  subscribe(fn: () => void): () => void {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  /** Says `raw` as the player, then lets the closest person in the room reply. */
+  async say(raw: string): Promise<void> {
+    const text = raw.replace(/\s+/g, " ").trim().slice(0, CHAT_MAX_CHARS);
+    if (text === "") return;
+    const earlier = [...this.log];
+    this.add("you", "You", text);
+    this.bubble(PLAYER_ID, text);
+    const llm = this.deps.llm;
+    if (!llm?.available) {
+      this.add("system", "", NO_ONE_HEARS);
+      return;
+    }
+    const person = nearestInRoom(this.deps.spot(), this.deps.people);
+    if (!person) {
+      this.add("system", "", NO_ONE_NEARBY);
+      return;
+    }
+    try {
+      const reply = (await llm.send(replyMessages(person, earlier, text))).trim();
+      this.deps.onAiMessage();
+      if (reply === "") return;
+      this.add("npc", person.name, reply);
+      this.bubble(person.id, reply);
+    } catch (error) {
+      const why = error instanceof Error ? error.message : "unknown error";
+      this.add("system", "", `${person.name} did not answer (${why}).`);
+    }
+  }
+
+  private add(from: ChatEntry["from"], name: string, text: string): void {
+    this.log.push({ id: this.nextId++, from, name, text });
+    for (const fn of this.listeners) fn();
+  }
+
+  private bubble(who: string, text: string): void {
+    const set = this.deps.setTimer ?? ((fn, ms) => setTimeout(fn, ms));
+    const clear =
+      this.deps.clearTimer ??
+      ((h) => {
+        clearTimeout(h as number);
+      });
+    const old = this.timers.get(who);
+    if (old !== undefined) clear(old);
+    this.deps.speak(who, truncateBubble(text));
+    this.timers.set(
+      who,
+      set(() => {
+        this.timers.delete(who);
+        this.deps.speak(who, undefined);
+      }, BUBBLE_MS),
+    );
+  }
+}

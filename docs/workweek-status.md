@@ -18,7 +18,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
 | (menu PR) | Start menu (Map M, Tasks Q, Chat Enter, Log L, Settings T), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
 
-How to try it: Play → Work Week Demo → "Timed Play". Plan-only scenarios also offer Free Play. Content now lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `scenario.json` (SCR-041, `docs/scenario-folders.md`).
+How to try it: Play → Work Week Demo → "Timed Play". Every scenario also offers Free Play (no clock). Content now lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `scenario.json` (SCR-041, `docs/scenario-folders.md`).
 
 ## Key decisions
 

@@ -98,7 +98,7 @@ export function PlayRoute(props: {
       dayLengthMinutes={dayLengthFor(
         state.scenario,
         settings.game.dayLengthMinutes,
-        !state.scenario && playModeOf(location.hash) === "free",
+        playModeOf(location.hash) === "free",
       )}
       chat={chatPort(
         services.llm,

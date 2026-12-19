@@ -19,8 +19,8 @@ Shell, routing, screens and the composition root. Area: **Shell**.
   deleted scenarios; `open.ts` loads a folder as a Work Week scenario, a preset building or a lone
   floor plan; `ScenarioTable`, `ScenarioToolbar` and `ScenarioViewer` (a tab per element, `zip.ts`
   for Save) are the shared UI.
-- **Play lobby**: `play/PlayLobby.tsx` is the table, with Timed Play (and Free Play for plan-only
-  scenarios). `play/building-catalog.ts` only lists buildings saved in the browser.
+- **Play lobby**: `play/PlayLobby.tsx` is the table, with Timed Play and Free Play for every
+  scenario. `play/building-catalog.ts` only lists buildings saved in the browser.
 - **Main menu**: `menu/MainMenu.tsx`, with the GitHub link and a locally drawn QR code (`menu/qr.ts`).
 - **Tests**: `npx vitest run --project unit src/app`.
 - **Gotchas**: settings edits are a draft until "Save settings"; the Files tab acts immediately.

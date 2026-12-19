@@ -8,7 +8,7 @@ import {
   type ChatPerson,
   type ChatSpot,
 } from "./chat";
-import { formatStamp } from "../workweek/time";
+import { formatStamp } from "../workweek";
 import type { EventLog, GameEvent } from "./events";
 import "./workweek.css";
 

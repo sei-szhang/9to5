@@ -526,7 +526,7 @@
       "connections": [
         {
           "id": "f1-lift-1-door",
-          "kind": "double-door",
+          "kind": "elevator-door",
           "at": [
             10,
             2
@@ -539,7 +539,7 @@
         },
         {
           "id": "f1-lift-2-door",
-          "kind": "double-door",
+          "kind": "elevator-door",
           "at": [
             12,
             2
@@ -552,7 +552,7 @@
         },
         {
           "id": "f1-lift-3-door",
-          "kind": "double-door",
+          "kind": "elevator-door",
           "at": [
             14,
             2
@@ -1233,7 +1233,7 @@
       "connections": [
         {
           "id": "f2-lift-1-door",
-          "kind": "double-door",
+          "kind": "elevator-door",
           "at": [
             10,
             2
@@ -1246,7 +1246,7 @@
         },
         {
           "id": "f2-lift-2-door",
-          "kind": "double-door",
+          "kind": "elevator-door",
           "at": [
             12,
             2
@@ -1259,7 +1259,7 @@
         },
         {
           "id": "f2-lift-3-door",
-          "kind": "double-door",
+          "kind": "elevator-door",
           "at": [
             14,
             2

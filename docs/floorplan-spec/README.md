@@ -24,7 +24,7 @@ this repo.
 IDs start with `fb-` or `f<n>-` (the owning floor's prefix); every space has a name unique on
 its floor, and a door is secure when a space it connects is `restricted`. Meters, one frame for all floors (origin at the top-left building corner, x right, y down).
 Per floor: `walls` (polylines), `spaces` (every walkable area: room, corridor, lobby, open),
-`connections` (door, double-door, opening; `at`, `width`, the two spaces it `connects` or
+`connections` (door, double-door, elevator-door, opening; `at`, `width`, the two spaces it `connects` or
 `outside`), `obstacles`, `voids`, `pois`. Building-wide: `scale` (method, estimated),
 `connectors` (stairs and elevators, one stop per floor at the landing), `starts`, `uncertain`.
 Problem codes and the validator are described in [`src/plan/README.md`](../../src/plan/README.md).

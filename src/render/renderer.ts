@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import type { Vec2 } from "../core";
 import {
-  elevatorPanels,
   hingedLeaves,
   type DynamicDoor,
   type WorldConfig,
@@ -233,6 +232,7 @@ class ThreeRenderer implements RenderHandle {
       "door-closed": PALETTE.doorClosed,
       "restricted-frame": PALETTE.restrictedFrame,
       "elevator-frame": PALETTE.elevatorFrame,
+      "elevator-panel": PALETTE.elevatorPanel,
       column: PALETTE.column,
       shaft: PALETTE.shaft,
       stair: PALETTE.stair,
@@ -488,11 +488,11 @@ class ThreeRenderer implements RenderHandle {
     if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) this.walls.setCuts(this.cuts);
   }
 
-  /** Hinged leaves and elevator panels of the usable doors, all shut at first (SCR-031). */
+  /** Hinged leaves of the automatic doors, all shut at first (SCR-031). */
   private addDoors(group: THREE.Group, doors: readonly DynamicDoor[], config: WorldConfig): void {
     this.doorOpen = new Map(doors.map((d) => [d.door.id, { now: 0, target: 0 }]));
     const make = (
-      kind: "door-leaf" | "elevator-panel",
+      kind: "door-leaf",
       list: readonly DynamicDoor[],
       color: string,
       shape: DoorBatch["shape"],
@@ -521,18 +521,7 @@ class ThreeRenderer implements RenderHandle {
       this.doorBatches.push(batch);
       group.add(mesh);
     };
-    make(
-      "door-leaf",
-      doors.filter((d) => d.kind === "hinged"),
-      PALETTE.door,
-      (d, o) => hingedLeaves(d.door, config, o),
-    );
-    make(
-      "elevator-panel",
-      doors.filter((d) => d.kind === "elevator"),
-      PALETTE.elevatorPanel,
-      (d, o) => elevatorPanels(d.door, config, o),
-    );
+    make("door-leaf", doors, PALETTE.door, (d, o) => hingedLeaves(d.door, config, o));
   }
 
   private placeDoor(batch: DoorBatch, i: number, open: number): void {

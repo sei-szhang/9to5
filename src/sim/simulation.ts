@@ -131,7 +131,6 @@ export class Simulation {
     const dt = 1 / this.config.tickHz;
     this.pendingCommands = [...commands];
     for (const system of this.systems) system.run(this, dt);
-    this.doors.tick(dt, (floorId, doorId) => !this.playerInDoor(floorId, doorId));
     this.autoDoors();
     this.gameSeconds += dt * (this.options.timeScale?.scale() ?? 1);
     this.previous = this.current;
@@ -266,20 +265,10 @@ export class Simulation {
     return this.blockerCache.blockers;
   }
 
-  /** True when the player's circle overlaps the door's gap. */
-  private playerInDoor(floorId: string, doorId: string): boolean {
-    if (floorId !== this.currentModel.floorId) return false;
-    const d = this.currentModel.geometry.doors.find((x) => x.door.id === doorId);
-    if (!d) return false;
-    const b = doorBlocker(d);
-    const p = this.playerTransform().pos;
-    return distanceToSegment(p, b.a, b.b) < this.config.playerRadius + b.half + 0.05;
-  }
-
   /**
    * Doors are automatic (SCR-034): a closed ordinary door opens when the player bumps into it, and
    * an open one closes once the player is {@link DOOR_CONFIG.closeDistanceM} away. Elevator doors
-   * also open on a bump and close on their own timer.
+   * are static (SCR-037) and not part of this.
    */
   private autoDoors(): void {
     const floorId = this.currentModel.floorId;
@@ -290,7 +279,7 @@ export class Simulation {
       if (!open) {
         const reach = this.config.playerRadius + b.half + DOOR_CONFIG.bumpM;
         if (distanceToSegment(p, b.a, b.b) <= reach) this.doors.openDoor(floorId, d);
-      } else if (d.kind !== "elevator") {
+      } else {
         const c = d.door.center;
         if (Math.hypot(p[0] - c[0], p[1] - c[1]) > DOOR_CONFIG.closeDistanceM)
           this.doors.closeDoor(floorId, d.door.id);
@@ -311,9 +300,6 @@ export class Simulation {
       t.facing = zone?.arrivalFacing ?? t.facing;
     }
     this.roomId = undefined;
-    // The car's doors open on arrival and close by themselves (SCR-031).
-    for (const d of this.currentModel.geometry.doors)
-      if (d.door.elevatorId === via) this.doors.openDoor(to, d);
     this.options.events?.emit("FloorChanged", { from, to, via });
   }
 

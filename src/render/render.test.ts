@@ -98,6 +98,7 @@ describe("cutaway (doc 07 §6)", () => {
     b,
     thickness: 0.15,
     height: 2.7,
+    sides: [undefined, undefined],
     exterior: false,
     extendA: true,
     extendB: true,

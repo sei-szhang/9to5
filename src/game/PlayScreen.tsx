@@ -16,6 +16,7 @@ import {
   type SessionOptions,
   prepareSession,
 } from "./session";
+import type { SessionScene } from "./workweek-scene";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -37,6 +38,8 @@ export interface PlayScreenProps {
   readonly dayLengthMinutes?: number | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;
+  /** Work Week furnishings, coworkers and start computer (SCR-033). */
+  readonly scene?: SessionScene | undefined;
   /** The full settings form shown in the pause menu (human feedback); saved settings come back as props. */
   readonly settingsPanel?: ComponentChildren;
   /** Version line shown in the pause menu. */
@@ -270,47 +273,50 @@ function useGameSession(
     const report = (fraction: number, label: string): void => {
       if (!cancelled) set.setLoading({ fraction, label });
     };
-    void prepareSession(props.spec, { seed: props.seed, start: props.start }, report).then(
-      (prepared) => {
-        if (cancelled || !canvas.current || !minimap.current) return;
-        const s = new GameSession(
-          props.spec,
-          {
-            canvas: canvas.current,
-            minimap: minimap.current,
-            quality: props.graphics.quality,
-            lowWalls: props.graphics.lowWalls,
-            cameraRotationSpeed: props.graphics.cameraRotationSpeed,
-            perfStats: props.graphics.perfStats,
-            seed: props.seed,
-            start: props.start,
-            dayLengthMinutes: props.dayLengthMinutes,
-            onHud: set.setHud,
-            onNotice: props.onNotice,
-            onObjectMenu: set.setMenu,
-            onComputer: () => {
-              set.setComputer(true);
-            },
-            onOpenMap: set.openMap,
+    const options = { seed: props.seed, start: props.start, scene: props.scene };
+    void prepareSession(props.spec, options, report).then((prepared) => {
+      if (cancelled || !canvas.current || !minimap.current) return;
+      const s = new GameSession(
+        props.spec,
+        {
+          canvas: canvas.current,
+          minimap: minimap.current,
+          quality: props.graphics.quality,
+          lowWalls: props.graphics.lowWalls,
+          cameraRotationSpeed: props.graphics.cameraRotationSpeed,
+          perfStats: props.graphics.perfStats,
+          seed: props.seed,
+          start: props.start,
+          scene: props.scene,
+          onSpot: (id) => {
+            props.onNotice(`${props.scene?.spots.find((p) => p.id === id)?.label ?? id}…`);
           },
-          prepared,
-        );
-        session.current = s;
-        const view = canvas.current;
-        const observer = new ResizeObserver(() => {
-          s.resize(view.clientWidth, view.clientHeight);
-        });
-        observer.observe(view);
+          dayLengthMinutes: props.dayLengthMinutes,
+          onHud: set.setHud,
+          onNotice: props.onNotice,
+          onObjectMenu: set.setMenu,
+          onComputer: () => {
+            set.setComputer(true);
+          },
+          onOpenMap: set.openMap,
+        },
+        prepared,
+      );
+      session.current = s;
+      const view = canvas.current;
+      const observer = new ResizeObserver(() => {
         s.resize(view.clientWidth, view.clientHeight);
-        s.start();
-        set.setLoading(undefined);
-        cleanup = () => {
-          observer.disconnect();
-          s.dispose();
-          session.current = undefined;
-        };
-      },
-    );
+      });
+      observer.observe(view);
+      s.resize(view.clientWidth, view.clientHeight);
+      s.start();
+      set.setLoading(undefined);
+      cleanup = () => {
+        observer.disconnect();
+        s.dispose();
+        session.current = undefined;
+      };
+    });
     return () => {
       cancelled = true;
       cleanup?.();

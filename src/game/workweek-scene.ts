@@ -1,0 +1,91 @@
+import { Rng, type Vec2 } from "../core";
+import type { CoworkerVisual, FurnishingVisual, SceneDecor } from "../render";
+import type { SpawnPoint } from "../world";
+import { startSpawn, type PlacedFurnishing, type Scenario } from "../workweek";
+import type { ComputerStation } from "./computer";
+
+/** Something the player can walk up to and use (a coworker), in game meters. */
+export interface Spot {
+  readonly id: string;
+  readonly floorId: string;
+  readonly position: Vec2;
+  /** Where to walk to use it. */
+  readonly approach: Vec2;
+  /** "Talk to Devon Hale". */
+  readonly label: string;
+}
+
+/** What a Work Week scenario adds to a play session (SCR-033). */
+export interface SessionScene {
+  readonly decor: SceneDecor;
+  readonly spawn: SpawnPoint;
+  readonly station: ComputerStation;
+  readonly spots: readonly Spot[];
+  /** The start computer's placement id. */
+  readonly startId: string;
+}
+
+/** Picks the run's start computer from the eligible ones with the run seed. */
+export function pickStart(scenario: Scenario, seed: number): PlacedFurnishing | undefined {
+  const starts = [...scenario.world.starts].sort((a, b) => a.id.localeCompare(b.id));
+  if (starts.length === 0) return undefined;
+  return starts[new Rng(seed).int(0, starts.length - 1)];
+}
+
+/**
+ * Builds the session scene: furnishings and coworkers for the renderer, the spawn beside the
+ * seeded start computer, the computer station, and one spot per coworker.
+ */
+export function sessionScene(
+  scenario: Scenario,
+  seed: number,
+  assets: ReadonlyMap<string, ArrayBuffer>,
+): SessionScene | undefined {
+  const start = pickStart(scenario, seed);
+  if (!start) return undefined;
+  const people = new Map(scenario.files.peopleBank.people.map((p) => [p.id, p]));
+  const personalities = new Map(scenario.files.peopleBank.personalities.map((p) => [p.id, p]));
+  const furnishings: FurnishingVisual[] = scenario.world.furnishings.map((f) => ({
+    id: f.id,
+    floorId: f.floorId,
+    roomId: f.spaceId,
+    position: f.position,
+    rotationY: -f.yaw,
+    scale: f.scale,
+    size: f.size,
+    kind: f.def.kind,
+    ...(f.def.assetPath !== undefined ? { asset: f.def.assetPath } : {}),
+    ...(f.paletteId !== undefined ? { paletteId: f.paletteId } : {}),
+    ...(f.def.color !== undefined ? { color: f.def.color } : {}),
+  }));
+  const coworkers: CoworkerVisual[] = [];
+  const spots: Spot[] = [];
+  for (const c of scenario.world.coworkers) {
+    const person = people.get(c.placement.personId);
+    const personality = personalities.get(person?.personalityId ?? "");
+    const name = person?.name ?? c.placement.id;
+    coworkers.push({
+      id: c.placement.id,
+      floorId: c.placement.floorId,
+      roomId: c.placement.spaceId,
+      position: c.position,
+      facing: c.facing,
+      name,
+      personality: { label: personality?.label ?? "", color: personality?.color ?? "#888888" },
+    });
+    spots.push({
+      id: c.placement.id,
+      floorId: c.placement.floorId,
+      position: c.position,
+      approach: c.approach ?? c.position,
+      label: `Talk to ${name}`,
+    });
+  }
+  return {
+    decor: { finishes: scenario.finishes, furnishings, coworkers, assets },
+    spawn: startSpawn(start),
+    station: { floorId: start.floorId, position: start.position },
+    spots,
+    startId: start.id,
+  };
+}

@@ -23,3 +23,4 @@ export {
   type RoomHit,
   type RouteLeg,
 } from "./floor-map";
+export { pickStart, sessionScene, type SessionScene, type Spot } from "./workweek-scene";

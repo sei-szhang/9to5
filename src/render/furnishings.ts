@@ -1,0 +1,300 @@
+import * as THREE from "three";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import type { Vec2 } from "../core";
+import { Character } from "./character";
+import { drawBadge, type CoworkerBadge } from "./badge";
+
+/** A placed furnishing as the renderer sees it (Work Week layout, SCR-033). */
+export interface FurnishingVisual {
+  readonly id: string;
+  readonly floorId: string;
+  /** The room it stands in; it hides with that room's contents. */
+  readonly roomId: string;
+  /** Footprint center, game meters. */
+  readonly position: Vec2;
+  /** Three.js Y rotation (minus the plan yaw). */
+  readonly rotationY: number;
+  readonly scale: number;
+  /** Footprint (width, depth), meters, already scaled. */
+  readonly size: Vec2;
+  /** Key of a GLB in {@link SceneDecor.assets}; without it a built-in shape is drawn. */
+  readonly asset?: string;
+  /** `KHR_materials_variants` variant to show (palette). */
+  readonly paletteId?: string;
+  /** Furnishing kind, for the built-in shape. */
+  readonly kind: string;
+  readonly color?: string;
+}
+
+/** A coworker as the renderer sees it. */
+export interface CoworkerVisual {
+  readonly id: string;
+  readonly floorId: string;
+  readonly roomId: string;
+  readonly position: Vec2;
+  /** Plan facing angle. */
+  readonly facing: number;
+  readonly name: string;
+  readonly personality: { readonly label: string; readonly color: string };
+}
+
+/** Surface colors (keys `floorId/roomId`); unset fields use the renderer's palette. */
+export interface SurfaceFinishes {
+  readonly defaultFloor: string | undefined;
+  readonly defaultWall: string | undefined;
+  readonly rooms: ReadonlyMap<string, { readonly floor?: string; readonly wall?: string }>;
+}
+
+/** Furnishings, coworkers, finishes and GLB files of a Work Week scenario. */
+export interface SceneDecor {
+  readonly finishes: SurfaceFinishes | undefined;
+  readonly furnishings: readonly FurnishingVisual[];
+  readonly coworkers: readonly CoworkerVisual[];
+  readonly assets: ReadonlyMap<string, ArrayBuffer>;
+}
+
+/** Height of built-in shapes by furnishing kind. */
+const BUILT_IN_HEIGHT: Readonly<Record<string, number>> = {
+  food: 0.92,
+  pickup: 1.6,
+  furniture: 0.75,
+  workstation: 0.75,
+  seat: 0.45,
+  water: 1.0,
+  restroom: 0.45,
+};
+const BUILT_IN_COLOR: Readonly<Record<string, string>> = {
+  food: "#C9B79C",
+  pickup: "#9C8C74",
+  furniture: "#B08A62",
+  decor: "#4E8F5A",
+};
+
+/** One parsed GLB and its palette materials per mesh (in traversal order). */
+interface Template {
+  readonly scene: THREE.Group;
+  readonly variants: readonly string[];
+  /** For each mesh (traversal order): variant index → material. */
+  readonly mappings: readonly ReadonlyMap<number, THREE.Material>[];
+}
+
+async function parseTemplate(bytes: ArrayBuffer): Promise<Template> {
+  const gltf: GLTF = await new GLTFLoader().parseAsync(bytes, "");
+  const json = gltf.parser.json as {
+    extensions?: { KHR_materials_variants?: { variants?: { name: string }[] } };
+  };
+  const variants = (json.extensions?.KHR_materials_variants?.variants ?? []).map((v) => v.name);
+  const meshes: THREE.Mesh[] = [];
+  gltf.scene.traverse((o) => {
+    if (o instanceof THREE.Mesh) meshes.push(o as THREE.Mesh);
+  });
+  const mappings = await Promise.all(
+    meshes.map(async (mesh) => {
+      const ext = (mesh.userData.gltfExtensions as Record<string, unknown> | undefined)
+        ?.KHR_materials_variants as
+        { mappings?: { material: number; variants: number[] }[] } | undefined;
+      const map = new Map<number, THREE.Material>();
+      for (const m of ext?.mappings ?? []) {
+        const material = (await gltf.parser.getDependency(
+          "material",
+          m.material,
+        )) as THREE.Material;
+        for (const v of m.variants) map.set(v, material);
+      }
+      return map;
+    }),
+  );
+  return { scene: gltf.scene, variants, mappings };
+}
+
+/** A copy of a template with `paletteId`'s materials (or the original ones). */
+function instantiate(t: Template, paletteId: string | undefined): THREE.Object3D {
+  const copy = t.scene.clone(true);
+  const v = paletteId === undefined ? -1 : t.variants.indexOf(paletteId);
+  let i = 0;
+  copy.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    const material = t.mappings[i]?.get(v);
+    if (material) o.material = material;
+    i += 1;
+  });
+  return copy;
+}
+
+function builtIn(f: FurnishingVisual): THREE.Object3D {
+  const color = f.color ?? BUILT_IN_COLOR[f.kind] ?? "#B08A62";
+  const material = new THREE.MeshLambertMaterial({ color });
+  if (f.kind === "decor") {
+    const g = new THREE.Group();
+    const r = Math.min(f.size[0], f.size[1]) / 2;
+    const pot = new THREE.Mesh(
+      new THREE.CylinderGeometry(r * 0.7, r * 0.55, 0.4, 12),
+      new THREE.MeshLambertMaterial({ color: "#8A6A50" }),
+    );
+    pot.position.y = 0.2;
+    const leaves = new THREE.Mesh(new THREE.IcosahedronGeometry(r * 1.1, 1), material);
+    leaves.position.y = 0.4 + r;
+    g.add(pot, leaves);
+    return g;
+  }
+  const h = BUILT_IN_HEIGHT[f.kind] ?? 0.75;
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(f.size[0], h, f.size[1]), material);
+  mesh.position.y = h / 2;
+  return mesh;
+}
+
+/** Draws a scenario's furnishings and coworkers on the loaded floor (SCR-033). */
+export class FurnishingLayer {
+  readonly group = new THREE.Group();
+  private templates = new Map<string, Template>();
+  private decor: SceneDecor | undefined;
+  private floorId = "";
+  private elevation = 0;
+  private items: { object: THREE.Object3D; roomId: string; own: boolean }[] = [];
+  private people = new Map<
+    string,
+    { character: Character; badge: THREE.Sprite; visual: CoworkerVisual }
+  >();
+  private badges = new Map<string, CoworkerBadge | undefined>();
+  private hidden: ReadonlySet<string> = new Set();
+
+  /** Sets the scenario and parses its GLBs; redraws the floor when they are ready. */
+  async setDecor(decor: SceneDecor): Promise<void> {
+    this.decor = decor;
+    const parsed = await Promise.all(
+      [...decor.assets].map(async ([key, bytes]) => [key, await parseTemplate(bytes)] as const),
+    );
+    this.templates = new Map(parsed);
+    this.show(this.floorId, this.elevation);
+  }
+
+  /** The finishes of the scenario, if any. */
+  finishes(): SurfaceFinishes | undefined {
+    return this.decor?.finishes;
+  }
+
+  /** Shows the furnishings and coworkers of `floorId`. */
+  show(floorId: string, elevation: number): void {
+    this.clear();
+    this.floorId = floorId;
+    this.elevation = elevation;
+    const decor = this.decor;
+    if (!decor) return;
+    for (const f of decor.furnishings) {
+      if (f.floorId !== floorId) continue;
+      const template = f.asset !== undefined ? this.templates.get(f.asset) : undefined;
+      if (f.asset !== undefined && !template) continue; // still parsing
+      const object = template ? instantiate(template, f.paletteId) : builtIn(f);
+      if (template) object.scale.setScalar(f.scale);
+      object.position.set(f.position[0], elevation, f.position[1]);
+      object.rotation.y = f.rotationY;
+      object.traverse((o) => {
+        o.castShadow = true;
+        o.receiveShadow = true;
+        o.userData.pick = "box";
+        o.userData.anchor = f.position;
+      });
+      this.items.push({ object, roomId: f.roomId, own: !template });
+      this.group.add(object);
+    }
+    for (const c of decor.coworkers) if (c.floorId === floorId) this.addPerson(c);
+    this.setHidden(this.hidden);
+  }
+
+  private addPerson(c: CoworkerVisual): void {
+    const character = new Character("#5b6470", c.personality.color);
+    character.update(
+      c.position[0],
+      this.elevation,
+      c.position[1],
+      c.facing,
+      { state: "idle", phase: 0 },
+      0,
+    );
+    character.root.traverse((o) => {
+      o.userData.pick = "box";
+      o.userData.anchor = c.position;
+    });
+    const badge = new THREE.Sprite(
+      new THREE.SpriteMaterial({ depthTest: false, transparent: true }),
+    );
+    badge.renderOrder = 5;
+    badge.position.set(c.position[0], this.elevation + 2.35, c.position[1]);
+    this.people.set(c.id, { character, badge, visual: c });
+    this.group.add(character.root, badge);
+    this.paintBadge(c.id);
+  }
+
+  /** Sets what each coworker's badge shows (undefined hides it). */
+  setBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
+    this.badges = new Map(badges);
+    for (const id of this.people.keys()) this.paintBadge(id);
+  }
+
+  private paintBadge(id: string): void {
+    const p = this.people.get(id);
+    if (!p) return;
+    const material = p.badge.material;
+    material.map?.dispose();
+    const canvas = drawBadge(this.badges.get(id), p.visual.name, p.visual.personality);
+    material.map = new THREE.CanvasTexture(canvas);
+    material.map.colorSpace = THREE.SRGBColorSpace;
+    material.needsUpdate = true;
+    p.badge.scale.set(canvas.width / 110, canvas.height / 110, 1);
+  }
+
+  /** Hides furnishings and coworkers in closed rooms (SCR-031). */
+  setHidden(hidden: ReadonlySet<string>): void {
+    this.hidden = hidden;
+    for (const i of this.items) i.object.visible = !hidden.has(i.roomId);
+    for (const p of this.people.values()) {
+      const shown = !hidden.has(p.visual.roomId);
+      p.character.root.visible = shown;
+      p.badge.visible = shown;
+    }
+  }
+
+  /** Plays the coworkers' idle animation. */
+  update(dt: number): void {
+    for (const p of this.people.values()) {
+      const c = p.visual;
+      p.character.update(
+        c.position[0],
+        this.elevation,
+        c.position[1],
+        c.facing,
+        { state: "idle", phase: 0 },
+        dt,
+      );
+    }
+  }
+
+  private clear(): void {
+    for (const i of this.items) {
+      this.group.remove(i.object);
+      // Built-in shapes own their geometry; GLB copies share their template's.
+      if (i.own) {
+        i.object.traverse((o) => {
+          if (o instanceof THREE.Mesh) {
+            const mesh = o as THREE.Mesh;
+            mesh.geometry.dispose();
+            (mesh.material as THREE.Material).dispose();
+          }
+        });
+      }
+    }
+    for (const p of this.people.values()) {
+      this.group.remove(p.character.root, p.badge);
+      p.character.dispose();
+      p.badge.material.map?.dispose();
+      p.badge.material.dispose();
+    }
+    this.items = [];
+    this.people.clear();
+  }
+
+  /** Frees GPU resources. */
+  dispose(): void {
+    this.clear();
+  }
+}

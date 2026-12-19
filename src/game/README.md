@@ -8,7 +8,11 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
   SCR-020: a click on an object opens a menu of facts and actions; add new actions there),
   full-floor map (`FloorMap.tsx`, pure helpers in `floor-map.ts`: `fitPlan`, `mapLabels`,
   `searchRooms`, `nextLeg`; SCR-022).
-- **Imports**: `core`, `world`, `sim`, `render`, `ui`, `content`. Not `editor` or `importer`.
+- **Work Week** (SCR-033): `workweek-scene.ts` turns a loaded `Scenario` into a `SessionScene`
+  (render decor, the seeded start computer and its spawn, one `Spot` per coworker). With a scene
+  the session uses that computer instead of placing a station, and E or a click within 1.8 m of a
+  coworker calls `onSpot`.
+- **Imports**: `core`, `world`, `sim`, `render`, `ui`, `content`, `workweek`. Not `editor` or `importer`.
 - **Entry**: `app/play/PlayRoute.tsx` mounts `PlayScreen` at `#/play/<buildingId>` (D-041).
 - **Tests**: `npx vitest run --project unit src/game`; the screen itself is checked in headless
   Chrome (see `render`).

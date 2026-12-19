@@ -276,3 +276,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback items 4, 5, 10, 11, 12, 14 and 21.
 - Impact on other modules / phases: `game`: `ChatLayer.tsx` (window, tabs), `events.ts` (`EventLog`), `PlayScreen` wraps `onNotify`/`onNotice` so every notification is also an event; `PlayScreenProps.version` removed. `workweek`: `WorkWeekRun.onTalkDone`, `formatStamp`, `formatTimeLeft`, `minutesLeft` (replaces `timeLeftFraction`), `STATUS_COLORS`, `TYPE_COLORS`. The test harness (`Playtest`) records events (`g.events`).
 
+
+
+## SCR-044: Stairs in floorplan specs draw treads and a badge; the schema example
+- Date / milestone: 2026-12-19, human request (schema example with a stairwell)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/floorplan-spec compile rules (SCR-028), doc 07 (stair treads)
+- Change: The floorplan compiler turns every `stairs` connector stop that lies in a space into a `stair-treads` obstacle, the same obstacle the preset hallway stairs use, so the stairs render as a run of steps. The run follows the stairwell's longer side, keeps a 1.5 m landing at the stop's end and a 0.3 m margin, and rises away from the stop. If the stairwell has no `stairs-up` or `stairs-down` POI, the compiler adds one at the stop (up when the connector reaches a higher floor). A stairwell too small for a run gets no treads. The floorplan format itself does not change: authors model a stairwell as a space of type `stair` with the stop inside it and never draw steps. `example-two-floor.json` is replaced by `schema-example.json`, a minimal plan that uses every `kind` and `type` value of the schema except `building.scale.method` (one value per file); a test fails if a schema enum value is missing from it. AI instructions mention the stairwell rule.
+- Reason: Human asked for stairs inside a stairwell, drawn like the preset stairs, and for one minimal example that covers the whole schema.
+- Impact on other modules / phases: `plan` compile (`stairParts`) changes the compiled building of every scenario with a stairs connector (the Work Week demo too). `world` and `render` are unchanged. Tests that used the old example ids now use the schema example.

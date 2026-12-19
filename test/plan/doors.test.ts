@@ -5,9 +5,9 @@ import { compileFloorPlan, validateFloorPlanText } from "../../src/plan";
 import { createSimulation, DOOR_CONFIG, type Simulation } from "../../src/sim";
 import { FloorModelCache } from "../../src/world";
 
-/** Doors you open and close, elevator doors, labels and walls on the handoff example (SCR-031). */
+/** Doors you open and close, elevator doors, labels and walls on the schema example (SCR-031). */
 const plan = validateFloorPlanText(
-  readFileSync("docs/floorplan-spec/example-two-floor.json", "utf8"),
+  readFileSync("docs/floorplan-spec/schema-example.json", "utf8"),
 ).plan!;
 const spec = {
   ...compileFloorPlan(plan, { now: "2026-12-19T00:00:00.000Z", appVersion: "test" }),
@@ -34,48 +34,48 @@ function stand(s: Simulation, ticks = 30): void {
 }
 
 describe("automatic doors (SCR-034)", () => {
-  const door = "f1-copy-room-door";
+  const door = "f1-door-107";
 
   it("start closed and block", () => {
-    const s = sim([14, 6]);
+    const s = sim([15, 5.3]);
     expect(s.doors.isOpen("f1-floor", door)).toBe(false);
-    expect(walkSouth(s, 0.3)[1]).toBeLessThan(8);
+    expect(walkSouth(s, 0.3)[1]).toBeLessThan(7);
   });
 
   it("open when the player bumps into them, and let the player through", () => {
-    const s = sim([14, 7]);
+    const s = sim([15, 6]);
     walkSouth(s, 0.5);
     expect(s.doors.isOpen("f1-floor", door)).toBe(true);
     walkSouth(s, 1);
-    expect(s.playerTransform().pos[1]).toBeGreaterThan(8.6);
+    expect(s.playerTransform().pos[1]).toBeGreaterThan(7.6);
   });
 
   it("close again once the player is far enough away", () => {
-    const s = sim([14, 7]);
+    const s = sim([15, 6]);
     walkSouth(s, 0.6);
     expect(s.doors.isOpen("f1-floor", door)).toBe(true);
     // Keep walking south into the copy room, away from the door.
     for (let i = 0; i < 200 && s.doors.isOpen("f1-floor", door); i += 1) walkSouth(s, 0.1);
     const p = s.playerTransform().pos;
     expect(s.doors.isOpen("f1-floor", door)).toBe(false);
-    expect(Math.hypot(p[0] - 14, p[1] - 8)).toBeGreaterThan(DOOR_CONFIG.closeDistanceM);
+    expect(Math.hypot(p[0] - 15, p[1] - 7)).toBeGreaterThan(DOOR_CONFIG.closeDistanceM);
   });
 
   it("stay open while the player stands in the doorway", () => {
-    const s = sim([14, 7]);
-    for (let i = 0; i < 120 && s.playerTransform().pos[1] < 7.95; i += 1) walkSouth(s, 0.05);
+    const s = sim([15, 6]);
+    for (let i = 0; i < 120 && s.playerTransform().pos[1] < 6.95; i += 1) walkSouth(s, 0.05);
     stand(s);
-    expect(distanceToSegment(s.playerTransform().pos, [13.5, 8], [14.5, 8])).toBeLessThan(0.5);
+    expect(distanceToSegment(s.playerTransform().pos, [14.5, 7], [15.5, 7])).toBeLessThan(0.5);
     expect(s.doors.isOpen("f1-floor", door)).toBe(true);
   });
 
   it("all close when the day ends (respawn)", () => {
-    const s = sim([14, 7]);
+    const s = sim([15, 6]);
     walkSouth(s, 0.6);
     expect(s.doors.openOn("f1-floor").size).toBeGreaterThan(0);
     s.respawn({
       floorId: "f1-floor",
-      position: [3, 6.5],
+      position: [3, 6],
       facing: 0,
       source: "spawn-marker",
       startDeskIndex: undefined,
@@ -85,7 +85,7 @@ describe("automatic doors (SCR-034)", () => {
 
   it("leave secure doors out: the archive stays shut", () => {
     const model = new FloorModelCache(spec).get("f1-floor");
-    expect(model.geometry.doors.some((d) => d.door.id === "f1-archive-door")).toBe(false);
+    expect(model.geometry.doors.some((d) => d.door.id === "f1-door-105")).toBe(false);
   });
 
   it("elevator doors are static: no animated door, always passable, one assembly each (SCR-037)", () => {
@@ -93,18 +93,18 @@ describe("automatic doors (SCR-034)", () => {
     expect(model.geometry.doors.some((d) => d.door.id.includes("-lift-"))).toBe(false);
     const boxes = (kind: string): number =>
       model.geometry.boxes.find((b) => b.kind === kind)?.instances.length ?? 0;
-    expect(boxes("elevator-frame")).toBe(9);
-    expect(boxes("elevator-panel")).toBe(6);
-    const s = sim([10, 3]);
+    expect(boxes("elevator-frame")).toBe(3);
+    expect(boxes("elevator-panel")).toBe(2);
+    const s = sim([13, 3]);
     s.respawn({
       floorId: "f1-floor",
-      position: [10, 2],
+      position: [13, 2],
       facing: 0,
       source: "spawn-marker",
       startDeskIndex: undefined,
     });
     for (let i = 0; i < 60; i += 1) s.step([]);
-    expect(s.doors.openOn("f1-floor").has("f1-lift-1-door")).toBe(false);
+    expect(s.doors.openOn("f1-floor").has("f1-lift-door")).toBe(false);
   });
 });
 
@@ -112,7 +112,7 @@ describe("walls and labels", () => {
   const g = new FloorModelCache(spec).get("f1-floor").geometry;
 
   it("does not extend wall ends at door gaps (no overlap with lintels)", () => {
-    const door = g.doors.find((d) => d.door.id === "f1-copy-room-door")!.door;
+    const door = g.doors.find((d) => d.door.id === "f1-door-107")!.door;
     const atGap = g.walls.filter(
       (w) =>
         Math.min(

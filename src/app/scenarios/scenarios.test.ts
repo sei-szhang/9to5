@@ -94,11 +94,11 @@ describe("the content folder layout (SCR-042)", () => {
     }
   });
 
-  it("keeps the content copy of the two-floor example identical to the docs copy", () => {
-    expect(readFileSync("content/preset/two-floor-example/floorplan.json", "utf8")).toBe(
-      readFileSync("docs/floorplan-spec/example-two-floor.json", "utf8"),
+  it("keeps the content copy of the schema example identical to the docs copy", () => {
+    expect(readFileSync("content/preset/schema-example/floorplan.json", "utf8")).toBe(
+      readFileSync("docs/floorplan-spec/schema-example.json", "utf8"),
     );
-    const row = bundledSummaries().find((s) => s.id === "preset/two-floor-example");
+    const row = bundledSummaries().find((s) => s.id === "preset/schema-example");
     expect(row?.floors).toBe(2);
     expect(row && presentCount(row)).toBe(1);
   });

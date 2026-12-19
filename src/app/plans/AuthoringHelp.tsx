@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import schemaText from "../../../docs/floorplan-spec/9to5-floorplan.v1.schema.json?raw";
-import exampleText from "../../../docs/floorplan-spec/example-two-floor.json?raw";
+import exampleText from "../../../docs/floorplan-spec/schema-example.json?raw";
 import { AUTHORING_PROMPT } from "../../plan";
 import { downloadText } from "../download";
 
@@ -36,7 +36,7 @@ export function AuthoringHelp(): JSX.Element {
           type="button"
           class="ui-button"
           onClick={() => {
-            downloadText("example-two-floor.json", exampleText, "application/json");
+            downloadText("schema-example.json", exampleText, "application/json");
           }}
         >
           Download example

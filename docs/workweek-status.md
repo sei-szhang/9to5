@@ -19,7 +19,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (menu PR) | Start menu (Map M, Tasks Q, Chat Enter, Log L, Settings T), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
 | (chat PR) | Chat window above the Menu with Chat and Events tabs and in-game time stamps; work talks raise an event; task list with status/type labels, Rewards line and "hh:mm left"; Tasks button at top left removed; version line removed from Settings | SCR-043, D-099 |
 
-How to try it: Play → Work Week Demo → "Timed Play". Plan-only scenarios also offer Free Play. Content now lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `scenario.json` (SCR-041, `docs/scenario-folders.md`).
+How to try it: Play → Work Week Demo → "Timed Play". Every scenario also offers Free Play (no clock). Content now lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `scenario.json` (SCR-041, `docs/scenario-folders.md`).
 
 ## Key decisions
 

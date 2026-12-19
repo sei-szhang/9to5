@@ -74,11 +74,9 @@ function RowActions(props: {
       <a class="ui-button ui-button--primary" href={playHref(row.id, "timed")}>
         Timed Play
       </a>
-      {row.hasSetup ? null : (
-        <a class="ui-button" href={playHref(row.id, "free")}>
-          Free Play
-        </a>
-      )}
+      <a class="ui-button" href={playHref(row.id, "free")}>
+        Free Play
+      </a>
       {isEditable(row) ? (
         <a class="ui-button" href={hrefFor("plans", row.id)} aria-label={`Edit ${row.name}`}>
           Edit

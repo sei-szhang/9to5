@@ -23,7 +23,7 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 /** What the Work Week layer tells the player through the shared notification stack. */
 export type WorkWeekNotify = (kind: "mail" | "reward", text: string) => void;
 
-/** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-037). */
+/** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-038). */
 export function rewardNotice(a: TaskAttempt): string {
   const { title, reward } = a.offer.task;
   const pp = basePp(reward, a.quality ?? 0);

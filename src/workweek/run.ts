@@ -82,7 +82,7 @@ export interface Earning {
 }
 
 /**
- * Everything a run changes, copied at a day boundary so the run can go back to it (SCR-037).
+ * Everything a run changes, copied at a day boundary so the run can go back to it (SCR-038).
  * Opaque to callers: pass it back to {@link WorkWeekRun.restore} of the same scenario.
  */
 export interface RunSnapshot {
@@ -156,7 +156,7 @@ export class WorkWeekRun {
   readonly inbox: InboxMessage[] = [];
   readonly offers = new Map<string, Offer>();
   readonly attempts = new Map<string, TaskAttempt>();
-  /** EP and PP earned so far, in order (SCR-037). */
+  /** EP and PP earned so far, in order (SCR-038). */
   readonly earnings: Earning[] = [];
   reputation: number;
   /** Week minute of the last {@link advance}. */
@@ -207,7 +207,7 @@ export class WorkWeekRun {
     return this.earnings.reduce((s, e) => s + e.pp, 0);
   }
 
-  /** A deep copy of the run's state (a save point at a day boundary, SCR-037). */
+  /** A deep copy of the run's state (a save point at a day boundary, SCR-038). */
   snapshot(): RunSnapshot {
     return structuredClone({
       inbox: this.inbox,

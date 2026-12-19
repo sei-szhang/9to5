@@ -2,6 +2,7 @@ import type { JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
 import { Button } from "../ui";
 import type { RunSnapshot, WorkWeekRun } from "../workweek";
+import type { DiscoveryState } from "./discovery";
 import { RUN_DAYS, RunStats, scorecardRows, type StatsSnapshot } from "./scorecard";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
@@ -13,7 +14,7 @@ export function weekdayName(day: number): string {
 }
 
 /**
- * A save made on the scorecard (SCR-037): the state at the start of `day` (the next morning).
+ * A save made on the scorecard (SCR-038): the state at the start of `day` (the next morning).
  * Saves live only as long as the run on screen; quitting to the menu drops them.
  */
 export interface RunSave {
@@ -21,6 +22,8 @@ export interface RunSave {
   readonly day: number;
   readonly run: RunSnapshot | undefined;
   readonly stats: StatsSnapshot;
+  /** Explored rooms (map symbols, D-089); undefined before the 3D view exists. */
+  readonly discovery: DiscoveryState | undefined;
 }
 
 /** Saves of the current run and the state it started from. */
@@ -33,14 +36,28 @@ export interface RunSaves {
 }
 
 /** Keeps the run's saves (in memory only) and its starting state. */
-export function useRunSaves(run: WorkWeekRun | undefined, stats: RunStats): RunSaves {
+export function useRunSaves(
+  run: WorkWeekRun | undefined,
+  stats: RunStats,
+  discovery: () => DiscoveryState | undefined,
+): RunSaves {
   const start = useMemo<RunSave>(
-    () => ({ day: 0, run: run?.snapshot(), stats: new RunStats().snapshot() }),
+    () => ({
+      day: 0,
+      run: run?.snapshot(),
+      stats: new RunStats().snapshot(),
+      discovery: { rooms: [] },
+    }),
     [run],
   );
   const [list, setList] = useState<readonly RunSave[]>([]);
   const save = (endedDay: number): void => {
-    const next: RunSave = { day: endedDay + 1, run: run?.snapshot(), stats: stats.snapshot() };
+    const next: RunSave = {
+      day: endedDay + 1,
+      run: run?.snapshot(),
+      stats: stats.snapshot(),
+      discovery: discovery(),
+    };
     setList((old) =>
       [...old.filter((s) => s.day !== next.day), next].sort((a, b) => a.day - b.day),
     );

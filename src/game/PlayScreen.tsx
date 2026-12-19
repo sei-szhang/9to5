@@ -157,7 +157,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   );
 }
 
-/** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-037). */
+/** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-038). */
 interface Recap {
   readonly stats: RunStats;
   readonly saves: RunSaves;
@@ -175,7 +175,7 @@ function useRecap(
   closeAll: () => void,
 ): Recap {
   const stats = useMemo(() => new RunStats(), []);
-  const saves = useRunSaves(ww.run, stats);
+  const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON());
   const [dayEnd, setDayEnd] = useState<number | undefined>(undefined);
   const run = useRef(ww.run);
   run.current = ww.run;
@@ -192,6 +192,7 @@ function useRecap(
     resume: (save) => {
       const target = save ?? saves.start;
       applySave(target, ww.run, stats);
+      if (target.discovery) session.current?.restoreDiscovery(target.discovery);
       session.current?.restartAt(target.day);
       setDayEnd(undefined);
       ww.setModal(undefined);

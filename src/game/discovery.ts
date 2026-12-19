@@ -51,6 +51,13 @@ export class Discovery {
     return added;
   }
 
+  /** Forgets every explored room (before restoring an earlier save). */
+  clear(): void {
+    if (this.rooms.size === 0) return;
+    this.rooms.clear();
+    this.revision += 1;
+  }
+
   has(floorId: string, roomId: string): boolean {
     return this.rooms.has(key(floorId, roomId));
   }

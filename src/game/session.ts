@@ -173,7 +173,7 @@ export interface SessionOptions {
    * next day starts by itself.
    */
   readonly onDayEnd?: (day: number) => void;
-  /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-037). */
+  /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-038). */
   readonly stats?: RunStats;
 }
 
@@ -374,8 +374,9 @@ export class GameSession {
   /** Rooms explored so far; lives as long as the run, so it carries over between days. */
   readonly discovery = new Discovery();
 
-  /** Restores explored rooms from a save. */
+  /** Restores explored rooms from a save: exactly the save's rooms, nothing explored since. */
   restoreDiscovery(state: DiscoveryState): void {
+    this.discovery.clear();
     for (const k of state.rooms) {
       const i = k.indexOf("/");
       this.discovery.discover(k.slice(0, i), [k.slice(i + 1)]);
@@ -588,7 +589,7 @@ export class GameSession {
 
   /**
    * Starts `day` at 9:00 from the start point right away (a save, or the start of the run;
-   * SCR-037), fading in from dark.
+   * SCR-038), fading in from dark.
    */
   restartAt(day: number): void {
     this.dayOver = false;

@@ -1,5 +1,5 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { BuildingSpec, LlmMessage } from "../core";
 import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
@@ -26,6 +26,8 @@ import {
   type WorkWeekNotify,
 } from "./WorkWeekLayer";
 import type { ComputerApp } from "./ComputerScreen";
+import { ChatLayer } from "./ChatLayer";
+import type { ChatPerson } from "./chat";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -88,9 +90,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
     setComputer: ww.setComputer,
     setLoading,
     openMap,
-    openSpot: (id) => {
-      ww.setModal({ t: "coworker", id });
-    },
+    openSpot: ww.openSpot,
   });
   usePlayKeys(
     session,
@@ -118,10 +118,17 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
           }}
         />
       )}
+      <PlayChat
+        chat={props.chat}
+        scene={props.scene}
+        session={session}
+        ww={ww}
+        blocked={paused || bigMap || menu !== undefined || hud?.choice !== undefined}
+      />
       <DayAndComputer
         hud={hud}
         computer={ww.computer}
-        chat={props.chat}
+        chat={countedChat(props.chat, ww.run)}
         ww={ww}
         paused={paused}
         session={session}
@@ -141,6 +148,61 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
       {paused ? <PauseFor props={props} setPaused={setPaused} /> : null}
     </div>
   );
+}
+
+/** Enter-to-chat: bubbles, the chat log and coworker replies. */
+function PlayChat(props: {
+  readonly chat?: ChatPort | undefined;
+  readonly scene?: SessionScene | undefined;
+  readonly session: { current: GameSession | undefined };
+  readonly ww: PlayWorkWeek;
+  /** The pause menu, full map, object menu or floor choice is open. */
+  readonly blocked: boolean;
+}): JSX.Element {
+  const { ww } = props;
+  const people = useMemo(() => chatPeople(props.scene), [props.scene]);
+  return (
+    <ChatLayer
+      llm={props.chat}
+      people={people}
+      spot={() => props.session.current?.chatSpot()}
+      speak={(who, text) => {
+        props.session.current?.setSpeech(who, text);
+      }}
+      onAiMessage={() => {
+        ww.run?.countAiMessage();
+      }}
+      busy={props.blocked || ww.modal !== undefined || ww.computer}
+    />
+  );
+}
+
+/** The coworkers chat can reach: who they are and where they stand. */
+function chatPeople(scene: SessionScene | undefined): ChatPerson[] {
+  return (scene?.decor.coworkers ?? []).map((c) => ({
+    id: c.id,
+    name: c.name,
+    personality: c.personality.label,
+    floorId: c.floorId,
+    roomId: c.roomId,
+    position: c.position,
+  }));
+}
+
+/** The AI Chat port, counting each reply as an AI message on the run (scorecard). */
+function countedChat(
+  chat: ChatPort | undefined,
+  run: ReturnType<typeof useWorkWeekRun>,
+): ChatPort | undefined {
+  if (!chat || !run) return chat;
+  return {
+    ...chat,
+    send: async (messages, signal) => {
+      const reply = await chat.send(messages, signal);
+      run.countAiMessage();
+      return reply;
+    },
+  };
 }
 
 /** The pause menu for this screen. */
@@ -536,6 +598,7 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["Home", "Reset the camera"],
   ["Tab, or click the minimap", "Open the floor map"],
   ["Q", "Open or close the task list"],
+  ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
   ["M, or the minimap button", "Show or hide the minimap"],
   ["Esc", "Close a map or dialog, else open this menu"],
 ];
@@ -644,6 +707,8 @@ interface PlayWorkWeek {
   readonly setModal: (m: WorkWeekModal | undefined) => void;
   readonly computer: boolean;
   readonly setComputer: (open: boolean) => void;
+  /** Opens a coworker's panel. */
+  readonly openSpot: (id: string) => void;
 }
 
 /** The run, the open Work Week panel, and the computer; the clock holds while either is open. */
@@ -655,7 +720,10 @@ function usePlayWorkWeek(
   const run = useWorkWeekRun(props.scenario, props.seed);
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
   const [computer, setComputer] = usePausingComputer(session, paused || modal !== undefined);
-  return { run, modal, setModal, computer, setComputer };
+  const openSpot = (id: string): void => {
+    setModal({ t: "coworker", id });
+  };
+  return { run, modal, setModal, computer, setComputer, openSpot };
 }
 
 /** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */

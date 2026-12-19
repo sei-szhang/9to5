@@ -1,5 +1,6 @@
 import type { JSX } from "preact";
 import { hrefFor, type Route } from "../router";
+import { GITHUB_URL, qrModules, qrPath } from "./qr";
 
 /** One row of the lobby directory. */
 interface Destination {
@@ -98,6 +99,33 @@ export function MainMenu(): JSX.Element {
           ))}
         </ul>
       </nav>
+      <GithubLink />
     </div>
+  );
+}
+
+/** Link to the GitHub page with its QR code, drawn locally. */
+function GithubLink(): JSX.Element {
+  const modules = qrModules(GITHUB_URL);
+  const size = modules.length + 8;
+  return (
+    <footer class="lobby__github">
+      <svg
+        class="lobby__qr"
+        viewBox={`0 0 ${String(size)} ${String(size)}`}
+        role="img"
+        aria-label={`QR code for ${GITHUB_URL}`}
+        shape-rendering="crispEdges"
+      >
+        <rect width={size} height={size} fill="#fff" />
+        <path d={qrPath(modules)} fill="#000" />
+      </svg>
+      <p>
+        9to5 on GitHub:{" "}
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+          {GITHUB_URL.replace("https://", "")}
+        </a>
+      </p>
+    </footer>
   );
 }

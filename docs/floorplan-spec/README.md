@@ -10,6 +10,7 @@ this repo.
 | [`9to5-floorplan.v1.schema.json`](9to5-floorplan.v1.schema.json) | JSON Schema (generated from `src/plan/schema.ts`; `UPDATE_SCHEMA=1 npx vitest run --project unit test/plan` regenerates it, CI checks it is current)              |
 | [`example-two-floor.json`](example-two-floor.json)               | Complete valid example: two floors, corridor, open passage, doors, a restricted room, stairs, a start (also the acceptance test fixture)                          |
 | [`authoring-handoff.md`](authoring-handoff.md)                   | Revised v1 contract (2026-12-18): authoring rules for the AI and the cross-object checks 9to5 enforces (prefixed IDs, names, secure doors from restricted spaces) |
+| [`../scenario-folders.md`](../scenario-folders.md)               | Where a floorplan spec goes: one folder per scenario with a `scenario.json` metadata file (SCR-041)                                                                |
 | [`../../src/plan/authoring.ts`](../../src/plan/authoring.ts)     | The instructions for the AI (`AUTHORING_PROMPT`), also shown and copyable on the Floor Plans screen                                                               |
 
 ## Workflow

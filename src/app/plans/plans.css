@@ -227,3 +227,60 @@
 .fp-picker__row--selected {
   background: #ddd7f7 !important;
 }
+
+.fp-tabs {
+  flex-wrap: wrap;
+}
+.fp-tab--missing {
+  color: var(--color-ink-muted, #6b7280);
+  font-style: italic;
+}
+.fp-tabs--nested {
+  margin-top: 0;
+}
+.scn-viewer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.scn-viewer__head h2 {
+  margin: 0;
+  flex: 1;
+}
+.scn-panes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: 1rem;
+}
+.scn-pane__head {
+  margin-bottom: 0.25rem;
+}
+.scn-pane__text {
+  width: 100%;
+  min-height: 26rem;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.scn-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1rem;
+}
+.scn-meta dt {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.scn-meta dd {
+  margin: 0;
+}
+.scn-howto {
+  margin-top: 1.5rem;
+}
+.scn-howto summary {
+  cursor: pointer;
+  font-weight: 600;
+}

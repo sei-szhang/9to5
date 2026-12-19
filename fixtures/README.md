@@ -43,7 +43,7 @@ Scale is fixed by construction: a single door is a 24 SVG-unit opening with a 24
 
 ## Presets derived from the fixtures
 
-`npm run presets` (`tools/make-presets.mjs`) turns `truth/floor1.truth.json` and `truth/floor2.truth.json` into the bundled preset buildings `preset-floor-1`, `preset-floor-2` and `preset-demo-office` (doc 03 §9). When a truth file changes, regenerate the presets; CI fails if they are out of date (`--check`).
+`npm run presets` (`tools/make-presets.mjs`) turns `truth/floor1.truth.json` and `truth/floor2.truth.json` into the bundled preset building `preset-demo-office` (`content/preset/demo-office/`) and the single-floor test buildings `preset-floor-1` and `preset-floor-2` (`fixtures/buildings/`, not scenarios; doc 03 §9). When a truth file changes, regenerate the presets; CI fails if they are out of date (`--check`).
 
 ## Matching tolerances (used by the golden tests)
 

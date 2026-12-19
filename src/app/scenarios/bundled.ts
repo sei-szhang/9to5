@@ -1,19 +1,13 @@
-import { PRESETS } from "../play/building-catalog";
-import {
-  prettyName,
-  summarizeScenario,
-  type ScenarioSource,
-  type ScenarioSummary,
-} from "./analyze";
+import { summarizeScenario, type ScenarioSource, type ScenarioSummary } from "./analyze";
 
-/** Every JSON file under `content/` (presets included), embedded in the single HTML file. */
-const JSON_FILES = import.meta.glob<unknown>("../../../content/**/*.json", {
+/** Every JSON file one level inside a scenario folder (`content/<preset|user>/<name>/*.json`). */
+const JSON_FILES = import.meta.glob<unknown>("../../../content/*/*/*.json", {
   eager: true,
   import: "default",
 });
 
 /** Furnishing GLBs of every scenario, as data URLs. */
-const GLB_FILES = import.meta.glob<string>("../../../content/**/furnishing-assets/*.glb", {
+const GLB_FILES = import.meta.glob<string>("../../../content/*/*/furnishing-assets/*.glb", {
   eager: true,
   import: "default",
   query: "?inline",
@@ -21,7 +15,7 @@ const GLB_FILES = import.meta.glob<string>("../../../content/**/furnishing-asset
 
 const MARKER = "/content/";
 
-/** A scenario folder: its id (path under `content/`) and its parsed JSON files by name. */
+/** A scenario folder: its id (`preset/<name>` or `user/<name>`) and its parsed JSON files by name. */
 export interface ScenarioFolder {
   readonly id: string;
   readonly files: ReadonlyMap<string, unknown>;
@@ -42,20 +36,22 @@ function decodeDataUrl(url: string): Uint8Array {
   return out;
 }
 
-/** The scenario folders under `content/` (not the presets), by id; `user/<name>` is gitignored. */
+/** The scenario folders under `content/preset/` and `content/user/`, by id (`user/` is gitignored). */
 export function bundledFolders(): ScenarioFolder[] {
   const files = new Map<string, Map<string, unknown>>();
   for (const [path, doc] of Object.entries(JSON_FILES)) {
     const { dir, name } = split(path);
-    if (dir === "" || dir === "presets") continue;
     const folder = files.get(dir) ?? new Map<string, unknown>();
     folder.set(name, doc);
     files.set(dir, folder);
   }
   return [...files]
-    .sort(([a], [b]) => a.localeCompare(b))
+    .filter(([id]) => sourceOf(id) !== undefined)
+    .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
     .map(([id, docs]) => ({ id, files: docs, assets: assetsOf(id) }));
 }
+
+const rank = (id: string): number => (id.startsWith("preset/") ? 0 : 1);
 
 function assetsOf(id: string): Map<string, Uint8Array> {
   const out = new Map<string, Uint8Array>();
@@ -71,51 +67,23 @@ export function bundledFolder(id: string): ScenarioFolder | undefined {
   return bundledFolders().find((f) => f.id === id);
 }
 
-/** Where a bundled folder came from: `content/user/` is the player's own gitignored folder. */
-export function sourceOf(id: string): ScenarioSource {
-  return id.startsWith("user/") ? "user" : "demo";
+/** Where a folder came from: `content/preset/` ships with the game, `content/user/` is yours. */
+export function sourceOf(id: string): ScenarioSource | undefined {
+  if (id.startsWith("preset/")) return "preset";
+  if (id.startsWith("user/")) return "user";
+  return undefined;
 }
 
-/** Summary row of a folder (bundled or chosen). */
-export function summarizeFolder(folder: ScenarioFolder, source: ScenarioSource): ScenarioSummary {
+/** Summary row of a folder. */
+export function summarizeFolder(folder: ScenarioFolder): ScenarioSummary {
   return summarizeScenario({
     id: folder.id,
-    name: prettyName(folder.id.replace(/^folder:/, "")),
-    source,
+    source: sourceOf(folder.id) ?? "user",
     files: folder.files,
   });
 }
 
-/** The bundled presets as scenarios: each is a lone floor plan (a building), read-only. */
-export function presetSummaries(): ScenarioSummary[] {
-  return PRESETS.map((p) => {
-    const base = summarizeScenario({
-      id: p.id,
-      name: p.name,
-      description: p.description,
-      source: "preset",
-      files: new Map(),
-    });
-    const floorplan = {
-      id: "floorplan",
-      present: true,
-      files: [{ name: p.file, present: true }],
-    } as const;
-    return {
-      ...base,
-      floors: p.floors,
-      files: [p.file],
-      elements: { ...base.elements, floorplan },
-    };
-  });
-}
-
-/** Raw JSON of a preset file for the read-only viewer. */
-export function presetDocument(file: string): unknown {
-  return Object.entries(JSON_FILES).find(([p]) => p.endsWith(`/presets/${file}`))?.[1];
-}
-
-/** All bundled rows: scenarios (demos, user) then presets. */
+/** All bundled rows: presets, then the player's own. */
 export function bundledSummaries(): ScenarioSummary[] {
-  return [...bundledFolders().map((f) => summarizeFolder(f, sourceOf(f.id))), ...presetSummaries()];
+  return bundledFolders().map(summarizeFolder);
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { loadScenario, type Scenario } from "../../src/workweek";
 
-const DIR = "content/work-week-demo/";
+const DIR = "content/preset/work-week-demo/";
 let cached: Scenario | undefined;
 
 /**

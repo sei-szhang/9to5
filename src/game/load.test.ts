@@ -2,14 +2,15 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import type { BuildingSpec } from "../core";
 import { buildFloorModel, FloorModelCache, withBuildingPois } from "../world";
+import { presetPath } from "../../tools/make-presets.mjs";
 import { loadScenario } from "../workweek";
 import { prepareSession } from "./session";
 import { placeStation } from "./computer";
 
 const preset = (id: string): BuildingSpec =>
-  JSON.parse(readFileSync(`content/presets/${id}.building.json`, "utf8")) as BuildingSpec;
+  JSON.parse(readFileSync(presetPath(id), "utf8")) as BuildingSpec;
 
-const DIR = "content/work-week-demo/";
+const DIR = "content/preset/work-week-demo/";
 function demo(lazyFloors: boolean) {
   return loadScenario((n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown, "setup.json", {
     finishes: "building-finishes.json",

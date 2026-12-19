@@ -4,11 +4,9 @@ import { ELEMENTS, type ScenarioSource, type ScenarioSummary } from "./analyze";
 
 /** Labels of the scenario sources. */
 export const SOURCE_LABEL: Readonly<Record<ScenarioSource, string>> = {
-  demo: "Demo",
   preset: "Preset",
-  user: "Yours (content/user)",
-  folder: "Chosen folder",
-  saved: "Saved",
+  user: "Yours",
+  saved: "Saved in browser",
 };
 
 /** Table of scenarios with a present/missing cell per element (human feedback 13, 14). */

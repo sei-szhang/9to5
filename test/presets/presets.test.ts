@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checkBuildingInvariants, parseBuilding } from "../../src/core";
-import { buildAll, PRESETS } from "../../tools/make-presets.mjs";
+import { buildAll, presetPath, PRESETS } from "../../tools/make-presets.mjs";
 
-const read = (name: string): string =>
-  readFileSync(new URL(`../../content/presets/${name}`, import.meta.url), "utf8");
+const read = (path: string): string =>
+  readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
 describe("bundled presets (SCR-014)", () => {
   const files = buildAll();
@@ -15,14 +15,14 @@ describe("bundled presets (SCR-014)", () => {
 
   for (const def of PRESETS) {
     it(`${def.id} parses and meets the building invariants`, () => {
-      const parsed = parseBuilding(JSON.parse(read(`${def.id}.building.json`)));
+      const parsed = parseBuilding(JSON.parse(read(presetPath(def.id))));
       if (!parsed.ok) throw new Error(JSON.stringify(parsed.error));
       expect(checkBuildingInvariants(parsed.value)).toEqual([]);
     });
   }
 
   it("give every labeled fixture room a polygon and the demo office both connectors", () => {
-    const demo = JSON.parse(read("preset-demo-office.building.json")) as {
+    const demo = JSON.parse(read(presetPath("preset-demo-office"))) as {
       floors: { rooms: { label?: string }[] }[];
       connectors: { kind: string; stops: unknown[] }[];
     };

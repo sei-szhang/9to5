@@ -15,10 +15,11 @@ export const BUILD: BuildInfo = {
 };
 
 /**
- * One-line build label for the menu's status line: `9to5 0.1.0 · a1b2c3d · 2026-12-15`, or
- * `9to5 0.1.0 · dev build` when the file was built without git (D-080).
+ * One-line build label for the status line: `a1b2c3d · 2026-12-15`, or `dev build` when the file
+ * was built without git (D-080). The package version is not shown: it means nothing yet (human
+ * feedback 21).
  */
 export function buildLabel(info: BuildInfo = BUILD): string {
-  if (info.hash === "dev" || info.hash === "") return `9to5 ${info.version} · dev build`;
-  return [`9to5 ${info.version}`, info.hash, info.date].filter(Boolean).join(" · ");
+  if (info.hash === "dev" || info.hash === "") return "dev build";
+  return [info.hash, info.date].filter(Boolean).join(" · ");
 }

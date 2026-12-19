@@ -1,0 +1,10 @@
+{
+  "format": "9to5-scenario",
+  "version": 1,
+  "name": "Work Week Demo",
+  "description": "The synthetic Work Week scenario: a small two-floor office with coworkers, tasks, mail, a quiz and a Sudoku, played over Monday to Friday.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; no real floor plan or people).",
+  "created": "2026-12-18",
+  "modified": "2026-12-19"
+}

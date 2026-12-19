@@ -99,6 +99,8 @@ describe("cutaway (doc 07 §6)", () => {
     thickness: 0.15,
     height: 2.7,
     exterior: false,
+    extendA: true,
+    extendB: true,
   });
   it("cuts walls between camera and player and nearby walls on the camera side", () => {
     const walls = [

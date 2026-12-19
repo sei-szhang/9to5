@@ -69,15 +69,24 @@ export function planGeometry(meshes: readonly PlanMesh[], y: number): THREE.Buff
   return g;
 }
 
+/** Opacity of a wall faded out between the camera and the player (SCR-031). */
+export const WALL_FADE_OPACITY = 0.22;
+
 /**
- * Walls: one instanced mesh with a per-instance cut attribute (doc 07 §6). The vertex shader
- * scales height from `1` down to `cutRatio` (0.9 m / wall height) as `aCut` goes 0 → 1. Top
- * faces use the dark cap color through vertex colors.
+ * Walls: instanced meshes with a per-instance cut attribute (doc 07 §6, SCR-031). `aCut.x` (0..1)
+ * says how far a wall is out of the way; `aCut.y` is the cut ratio (0.9 m / wall height). In
+ * "cut" mode (Low walls) the vertex shader scales the height from 1 down to the ratio. In "fade"
+ * mode the wall keeps its height and turns see-through instead: the opaque mesh drops faded
+ * instances and a second, transparent mesh draws them. Top faces use the dark cap color.
  */
 export class WallMesh {
+  /** The opaque walls (the pick target). */
   readonly mesh: THREE.InstancedMesh;
+  /** Faded walls (fade mode only). */
+  readonly ghost: THREE.InstancedMesh;
   readonly cut: Float32Array;
   private readonly cutAttr: THREE.InstancedBufferAttribute;
+  private readonly fade = { value: 0 };
 
   constructor(
     readonly pieces: readonly WallPiece[],
@@ -99,38 +108,90 @@ export class WallMesh {
     this.cutAttr = new THREE.InstancedBufferAttribute(this.cut, 2);
     this.cutAttr.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute("aCut", this.cutAttr);
-    const material = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: false });
-    material.onBeforeCompile = (shader) => {
-      shader.vertexShader = shader.vertexShader
-        .replace("#include <common>", "#include <common>\nattribute vec2 aCut;")
-        .replace(
-          "#include <begin_vertex>",
-          "#include <begin_vertex>\ntransformed.y *= mix(1.0, aCut.y, aCut.x);",
-        );
-    };
-    this.mesh = new THREE.InstancedMesh(geometry, material, count);
+    this.mesh = new THREE.InstancedMesh(geometry, this.material(false), count);
+    this.ghost = new THREE.InstancedMesh(geometry, this.material(true), count);
+    this.ghost.renderOrder = 2;
     const m = new THREE.Matrix4();
     pieces.forEach((w, i) => {
       const dx = w.b[0] - w.a[0];
       const dz = w.b[1] - w.a[1];
       const len = Math.hypot(dx, dz);
+      // Corner ends extend by half the thickness so pieces meet; door-gap ends do not (SCR-031).
+      const ea = w.extendA ? w.thickness / 2 : 0;
+      const eb = w.extendB ? w.thickness / 2 : 0;
+      const ux = dx / (len || 1);
+      const uz = dz / (len || 1);
+      const mid = (eb - ea) / 2;
       boxMatrix(
         {
-          position: [(w.a[0] + w.b[0]) / 2, 0, (w.a[1] + w.b[1]) / 2],
-          // Extend by the thickness so pieces meet at corners without gaps.
-          size: [len + w.thickness, w.height, w.thickness],
+          position: [(w.a[0] + w.b[0]) / 2 + ux * mid, 0, (w.a[1] + w.b[1]) / 2 + uz * mid],
+          size: [len + ea + eb, w.height, w.thickness],
           rotationY: Math.atan2(-dz, dx),
         },
         elevation,
         m,
       );
       this.mesh.setMatrixAt(i, m);
+      this.ghost.setMatrixAt(i, m);
       this.cut[i * 2 + 1] = Math.min(1, cutHeightM / w.height);
     });
-    if (pieces.length === 0) this.mesh.count = 0;
+    if (pieces.length === 0) {
+      this.mesh.count = 0;
+      this.ghost.count = 0;
+    }
     this.mesh.instanceMatrix.needsUpdate = true;
+    this.ghost.instanceMatrix.needsUpdate = true;
     this.mesh.castShadow = true;
     this.mesh.receiveShadow = true;
+  }
+
+  private material(ghost: boolean): THREE.MeshLambertMaterial {
+    const material = new THREE.MeshLambertMaterial({
+      vertexColors: true,
+      transparent: ghost,
+      depthWrite: !ghost,
+    });
+    material.customProgramCacheKey = () => (ghost ? "wall-ghost" : "wall-solid");
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.uFade = this.fade;
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nattribute vec2 aCut;\nuniform float uFade;\nvarying float vCut;",
+        )
+        .replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\nvCut = aCut.x;\ntransformed.y *= mix(mix(1.0, aCut.y, aCut.x), 1.0, uFade);",
+        );
+      const drop = ghost
+        ? "if (uFade < 0.5 || vCut < 0.001) discard;"
+        : "if (uFade > 0.5 && vCut >= 0.001) discard;";
+      const alpha = ghost
+        ? `diffuseColor.a = mix(1.0, ${WALL_FADE_OPACITY.toFixed(2)}, vCut);`
+        : "";
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform float uFade;\nvarying float vCut;",
+        )
+        .replace(
+          "#include <clipping_planes_fragment>",
+          `#include <clipping_planes_fragment>\n${drop}`,
+        )
+        .replace("#include <color_fragment>", `#include <color_fragment>\n${alpha}`);
+    };
+    return material;
+  }
+
+  /** "cut" lowers walls (Low walls); "fade" makes them see-through (default, SCR-031). */
+  setMode(mode: "cut" | "fade"): void {
+    this.fade.value = mode === "fade" ? 1 : 0;
+    this.ghost.visible = mode === "fade";
+  }
+
+  /** True when piece `i` is faded out of the way (fade mode). */
+  faded(i: number): boolean {
+    return this.fade.value > 0.5 && (this.cut[i * 2] ?? 0) >= 0.001;
   }
 
   /** Copies cut amounts (0..1 per wall) to the GPU. */
@@ -143,5 +204,6 @@ export class WallMesh {
   dispose(): void {
     this.mesh.geometry.dispose();
     (this.mesh.material as THREE.Material).dispose();
+    (this.ghost.material as THREE.Material).dispose();
   }
 }

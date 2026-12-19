@@ -143,8 +143,8 @@ describe("geometry description (doc 07 §10)", () => {
   it("has one lintel per door (none over openings), and leaves for each door", () => {
     const openings = floorSpec("f2").doors.filter((d) => d.kind === "opening").length;
     expect(count("lintel")).toBe(7 - openings);
-    // 4 open singles + 1 double (2 leaves) = 6 open leaves; SRV door is closed.
-    expect(count("door-leaf")).toBe(6);
+    // 4 singles + 1 double are usable doors (SCR-031); the SRV door is secure and stays shut.
+    expect(g.doors.map((d) => d.kind)).toEqual(Array(5).fill("hinged"));
     expect(count("door-closed")).toBe(1);
     // The closed door into the restricted room gets a red frame: two posts and a head (#37).
     expect(count("restricted-frame")).toBe(3);
@@ -158,9 +158,9 @@ describe("geometry description (doc 07 §10)", () => {
     }
   });
 
-  it("has a slab per room, props for the badges and plaques for labeled rooms", () => {
+  it("has a slab per room, no props from POIs and plaques for labeled rooms", () => {
     expect(g.slabs.length).toBe(floorSpec("f2").rooms.length);
-    expect(g.props.filter((p) => p.kind === "desk").length).toBe(3);
+    expect(g.props).toEqual([]); // POIs are map markers only (SCR-031)
     expect(g.plaques.map((p) => p.text).sort()).toEqual([
       "201",
       "202",

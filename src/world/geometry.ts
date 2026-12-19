@@ -1,11 +1,11 @@
 import {
   closestPointOnSegment,
   distance,
+  polygonContains,
   distanceToSegment,
   polygonCentroid,
   type BuildingSpec,
   type FloorSpec,
-  type PoiKind,
   type RoomType,
   type Vec2,
 } from "../core";
@@ -19,7 +19,7 @@ export type FloorMaterial = "base" | "office" | "conference" | "kitchen" | "rest
 
 /** Box batches drawn with instancing. */
 export type BoxKind =
-  "lintel" | "door-leaf" | "door-closed" | "restricted-frame" | "column" | "shaft" | "stair";
+  "lintel" | "door-closed" | "restricted-frame" | "elevator-frame" | "column" | "shaft" | "stair";
 
 /** Procedural prop kinds (doc 07 §3). */
 export type PropKind =
@@ -62,6 +62,12 @@ export interface WallPiece {
   readonly thickness: number;
   readonly height: number;
   readonly exterior: boolean;
+  /**
+   * Whether each end is drawn extended by half the thickness so pieces meet at corners. Ends at a
+   * door gap are not, or they would overlap the lintel and z-fight (SCR-031).
+   */
+  readonly extendA: boolean;
+  readonly extendB: boolean;
 }
 
 /** Triangulated plan polygon (x, z pairs) with triangle indices. */
@@ -70,16 +76,34 @@ export interface PlanMesh {
   readonly indices: Uint32Array;
 }
 
+/**
+ * A door the player can open and close (SCR-031): ordinary hinged doors and elevator car doors.
+ * Secure doors stay closed and are static `door-closed` boxes instead.
+ */
+export interface DynamicDoor {
+  readonly door: PlanDoor;
+  readonly kind: "hinged" | "elevator";
+  /** Rooms on either side (ids), for hiding the contents of closed rooms. */
+  readonly roomIds: readonly string[];
+}
+
 /** Plain-data description of a floor's static geometry (doc 07 §2). No Three.js types. */
 export interface GeometryDescription {
-  readonly slabs: readonly (PlanMesh & { readonly material: FloorMaterial })[];
+  readonly slabs: readonly (PlanMesh & {
+    readonly material: FloorMaterial;
+    readonly roomId: string;
+    /** A closed room (not a corridor, lobby or open area): its contents hide while it is shut. */
+    readonly enclosed: boolean;
+  })[];
   readonly walls: readonly WallPiece[];
   readonly boxes: readonly { readonly kind: BoxKind; readonly instances: readonly BoxInstance[] }[];
   readonly props: readonly {
     readonly kind: PropKind;
     readonly position: Vec2;
     readonly rotationY: number;
+    readonly roomId: string | undefined;
   }[];
+  readonly doors: readonly DynamicDoor[];
   readonly plaques: readonly {
     readonly text: string;
     readonly subtext: string | undefined;
@@ -90,6 +114,21 @@ export interface GeometryDescription {
   readonly decals: readonly PlanMesh[];
 }
 
+/** Room types that are open circulation or open areas: never hidden (SCR-031). */
+export const OPEN_TYPES: ReadonlySet<RoomType> = new Set(["corridor", "lobby", "open-work"]);
+
+/** Rooms 0.5 m to either side of a door. */
+function sideRooms(
+  d: PlanDoor,
+  rooms: readonly { id: string; polygon: readonly Vec2[] }[],
+): string[] {
+  return [1, -1].flatMap((s) => {
+    const probe: Vec2 = [d.center[0] + d.normal[0] * s * 0.5, d.center[1] + d.normal[1] * s * 0.5];
+    const room = rooms.find((r) => polygonContains(r.polygon, probe));
+    return room ? [room.id] : [];
+  });
+}
+
 const MATERIAL_BY_TYPE: Partial<Record<RoomType, FloorMaterial>> = {
   office: "office",
   "open-work": "office",
@@ -98,22 +137,6 @@ const MATERIAL_BY_TYPE: Partial<Record<RoomType, FloorMaterial>> = {
   kitchen: "kitchen",
   break: "kitchen",
   restroom: "restroom",
-};
-
-const PROP_BY_POI: Partial<Record<PoiKind, PropKind>> = {
-  workstation: "desk",
-  printer: "printer",
-  water: "water",
-  food: "counter",
-  appliance: "fridge",
-  restroom: "restroom-sign",
-  mail: "mail",
-  recycling: "recycling",
-  seating: "sofa",
-  elevator: "elevator-doors",
-  "stairs-up": "stairs-arrow",
-  "stairs-down": "stairs-arrow",
-  exit: "exit-sign",
 };
 
 /** Id suffix of the session-only computer station POI (issue #40). */
@@ -146,10 +169,13 @@ export function describeGeometry(
   ];
   const doors = floor.doors.map((d) => planDoor(floor, d, restrictedPolys));
   const walls = wallPieces(floor, doors, config);
+  const rooms = floor.rooms.map((r) => ({ id: r.id, polygon: polygonToPlan(floor, r.polygon) }));
   return {
-    slabs: floor.rooms.map((r) => ({
+    slabs: floor.rooms.map((r, i) => ({
       material: MATERIAL_BY_TYPE[r.type] ?? "base",
-      ...planMesh(polygonToPlan(floor, r.polygon)),
+      roomId: r.id,
+      enclosed: !OPEN_TYPES.has(r.type),
+      ...planMesh(rooms[i]?.polygon ?? []),
     })),
     walls,
     boxes: [
@@ -159,10 +185,10 @@ export function describeGeometry(
         instances: doors.filter((d) => d.kind !== "opening").map((d) => lintel(d, floor, config)),
       },
       {
-        kind: "door-leaf",
+        kind: "elevator-frame",
         instances: doors
-          .filter((d) => !d.closed)
-          .flatMap((d) => leaves(d, config, config.doorOpenRad)),
+          .filter((d) => d.elevatorId !== undefined && !d.closed)
+          .flatMap((d) => elevatorFrame(d, floor, config)),
       },
       {
         kind: "door-closed",
@@ -174,7 +200,14 @@ export function describeGeometry(
       },
       ...obstacleBoxes(floor, config),
     ],
-    props: props(spec, floor, walls),
+    props: props(spec, floor, walls, rooms),
+    doors: doors
+      .filter((d) => d.kind !== "opening" && !d.closed)
+      .map((d) => ({
+        door: d,
+        kind: d.elevatorId !== undefined ? ("elevator" as const) : ("hinged" as const),
+        roomIds: sideRooms(d, rooms),
+      })),
     plaques: plaques(floor, doors, walls),
     decals: floor.bookableAreas.map((b) => planMesh(polygonToPlan(floor, b.polygon))),
   };
@@ -202,7 +235,10 @@ export interface PlanDoor {
   readonly swingSide: number;
   readonly hinge: "start" | "end" | undefined;
   readonly hostWallIds: readonly string[];
+  /** Secure: it stays shut (doc 07 §2, SCR-030). */
   readonly closed: boolean;
+  /** Elevator connector of the car this door opens into (SCR-030). */
+  readonly elevatorId: string | undefined;
 }
 
 /** Converts a door to plan meters; `closed` when it leads into a restricted room. */
@@ -225,6 +261,7 @@ export function planDoor(
     hinge: d.hinge,
     hostWallIds: d.hostWallIds,
     closed: d.kind !== "opening" && doorIntoRestricted(floor, d, restricted),
+    elevatorId: d.elevatorId,
   };
 }
 
@@ -277,6 +314,8 @@ export function wallPieces(
           thickness,
           height: floor.wallHeightM,
           exterior: wall.kind === "exterior",
+          extendA: start <= 1e-9,
+          extendB: end >= len - 1e-9,
         });
       }
       start = Math.max(start, hi);
@@ -292,13 +331,56 @@ function hostThickness(floor: FloorSpec, d: PlanDoor, config: WorldConfig): numb
     : config.minWallM;
 }
 
+/** Lintel over a door gap, a hair narrower and thinner than the gap and wall so no faces z-fight. */
 function lintel(d: PlanDoor, floor: FloorSpec, config: WorldConfig): BoxInstance {
-  const height = Math.max(floor.wallHeightM - config.lintelBottomM, 0.05);
+  const height = Math.max(floor.wallHeightM - config.lintelBottomM - 0.002, 0.05);
   return {
     position: [d.center[0], config.lintelBottomM, d.center[1]],
-    size: [d.width, height, hostThickness(floor, d, config)],
+    size: [d.width - 0.004, height, hostThickness(floor, d, config) - 0.006],
     rotationY: rotationForDirection(d.dir),
   };
+}
+
+/** Elevator assembly frame: two jamb posts and a header band, standing proud of the wall. */
+function elevatorFrame(d: PlanDoor, floor: FloorSpec, config: WorldConfig): BoxInstance[] {
+  const rotationY = rotationForDirection(d.dir);
+  const depth = hostThickness(floor, d, config) + 0.06;
+  const h = config.lintelBottomM;
+  const post = (t: number): BoxInstance => ({
+    position: [d.center[0] + d.dir[0] * t, 0, d.center[1] + d.dir[1] * t],
+    size: [0.1, h + 0.12, depth],
+    rotationY,
+  });
+  const half = d.width / 2 + 0.05;
+  return [
+    post(-half),
+    post(half),
+    {
+      position: [d.center[0], h, d.center[1]],
+      size: [d.width + 0.2, 0.12, depth],
+      rotationY,
+    },
+  ];
+}
+
+/**
+ * Elevator car door panels (SCR-031): two panels in the wall plane that slide apart into the
+ * jambs as `open` goes 0 → 1.
+ */
+export function elevatorPanels(d: PlanDoor, config: WorldConfig, open: number): BoxInstance[] {
+  const rotationY = rotationForDirection(d.dir);
+  const w = d.width / 2;
+  const shift = (w / 2) * (1 + Math.min(1, Math.max(0, open)) * 0.9);
+  return [-1, 1].map((s) => ({
+    position: [d.center[0] + d.dir[0] * shift * s, 0, d.center[1] + d.dir[1] * shift * s],
+    size: [w, config.lintelBottomM - 0.01, 0.05],
+    rotationY,
+  }));
+}
+
+/** Hinged door leaves opened by `open` (0 closed … 1 fully open) toward the swing side. */
+export function hingedLeaves(d: PlanDoor, config: WorldConfig, open: number): BoxInstance[] {
+  return leaves(d, config, config.doorOpenRad * Math.min(1, Math.max(0, open)));
 }
 
 /** Door leaves: hinged at the jamb, opened by `angle` toward the swing side (doc 07 §2). */
@@ -446,86 +528,115 @@ function awayFromNearestWall(p: Vec2, walls: readonly WallPiece[]): Vec2 {
   return best;
 }
 
+/**
+ * Props: only the session's computer station and legacy vendor markers. POIs are map markers
+ * only, never 3D objects (SCR-031); physical furnishings come from an authored layout.
+ */
 function props(
   spec: BuildingSpec,
   floor: FloorSpec,
   walls: readonly WallPiece[],
+  rooms: readonly { id: string; polygon: readonly Vec2[] }[],
 ): GeometryDescription["props"] {
-  const out: { kind: PropKind; position: Vec2; rotationY: number }[] = [];
-  for (const poi of floor.pois) {
-    const kind = isStationPoi(poi.id) ? "computer" : (PROP_BY_POI[poi.kind] ?? "marker");
-    const position = toPlan(floor, poi.position);
-    out.push({ kind, position, rotationY: rotationFacing(awayFromNearestWall(position, walls)) });
-  }
-  for (const v of spec.markers.vendors) {
-    if (v.floorId !== floor.id) continue;
-    const position = toPlan(floor, v.position);
+  const out: GeometryDescription["props"][number][] = [];
+  const place = (kind: PropKind, position: Vec2): void => {
     out.push({
-      kind: v.kind,
+      kind,
       position,
       rotationY: rotationFacing(awayFromNearestWall(position, walls)),
+      roomId: rooms.find((r) => polygonContains(r.polygon, position))?.id,
     });
-  }
+  };
+  for (const poi of floor.pois)
+    if (isStationPoi(poi.id)) place("computer", toPlan(floor, poi.position));
+  for (const v of spec.markers.vendors)
+    if (v.floorId === floor.id) place(v.kind, toPlan(floor, v.position));
   return out;
 }
 
-/** How far a wall runs on unbroken from a door's jamb toward `side` (±1 along `dir`), up to 3 m. */
-function flatRun(
+/** Plaque size on the wall (matches the rendered plaque) and its clearance from ends and joints. */
+const PLAQUE_HALF_M = 0.25;
+const PLAQUE_CLEAR_M = 0.08;
+
+/**
+ * Where a plaque centered `t` along the door line (from the door center) fits entirely on one
+ * flat wall piece (SCR-031): the piece is collinear with the door, the plaque keeps clear of the
+ * piece's ends (door gaps and corners) and of any wall joining its face on the `out` side.
+ */
+function plaqueFits(
   door: PlanDoor,
-  side: 1 | -1,
+  t: number,
+  out: Vec2,
   walls: readonly WallPiece[],
-  doors: readonly PlanDoor[],
-): number {
-  for (let t = 0.1; t <= 3; t += 0.1) {
-    const along = door.width / 2 + t;
-    const p: Vec2 = [
-      door.center[0] + door.dir[0] * side * along,
-      door.center[1] + door.dir[1] * side * along,
-    ];
-    const onWall = walls.some((w) => distanceToSegment(p, w.a, w.b) < 0.06);
-    const inDoor = doors.some(
-      (d) => d !== door && Math.hypot(p[0] - d.center[0], p[1] - d.center[1]) < d.width / 2 + 0.1,
-    );
-    if (!onWall || inDoor) return t - 0.1;
+): WallPiece | undefined {
+  const at = (s: number): Vec2 => [
+    door.center[0] + door.dir[0] * s,
+    door.center[1] + door.dir[1] * s,
+  ];
+  const host = walls.find((w) => {
+    const along = (p: Vec2) =>
+      (p[0] - door.center[0]) * door.dir[0] + (p[1] - door.center[1]) * door.dir[1];
+    const off = (p: Vec2) =>
+      Math.abs((p[0] - door.center[0]) * door.normal[0] + (p[1] - door.center[1]) * door.normal[1]);
+    if (off(w.a) > 0.05 || off(w.b) > 0.05) return false;
+    const lo = Math.min(along(w.a), along(w.b)) + w.thickness / 2 + PLAQUE_CLEAR_M;
+    const hi = Math.max(along(w.a), along(w.b)) - w.thickness / 2 - PLAQUE_CLEAR_M;
+    return t - PLAQUE_HALF_M >= lo && t + PLAQUE_HALF_M <= hi;
+  });
+  if (!host) return undefined;
+  const face = host.thickness / 2 + 0.05;
+  for (
+    let s = t - PLAQUE_HALF_M - PLAQUE_CLEAR_M;
+    s <= t + PLAQUE_HALF_M + PLAQUE_CLEAR_M;
+    s += 0.05
+  ) {
+    const p = at(s);
+    const q: Vec2 = [p[0] + out[0] * face, p[1] + out[1] * face];
+    if (walls.some((w) => w !== host && distanceToSegment(q, w.a, w.b) < w.thickness / 2 + 0.01))
+      return undefined;
   }
-  return 3;
+  return host;
 }
 
-/** One plaque for a door into a room: outside the room, on the jamb side with the longer flat wall. */
+/**
+ * One plaque for a door into a room: outside the room, on the nearest stretch beside the door
+ * where it fits on a single flat wall piece, clear of doors, gaps and corners (SCR-031).
+ * Undefined when no wall beside the door has room for it.
+ */
 function doorPlaque(
   room: FloorSpec["rooms"][number],
   centroid: Vec2,
   door: PlanDoor,
   walls: readonly WallPiece[],
-  doors: readonly PlanDoor[],
-): GeometryDescription["plaques"][number] {
+): GeometryDescription["plaques"][number] | undefined {
   const toRoom =
     (centroid[0] - door.center[0]) * door.normal[0] +
     (centroid[1] - door.center[1]) * door.normal[1];
   const out_: Vec2 = toRoom > 0 ? [-door.normal[0], -door.normal[1]] : door.normal;
-  const half =
-    (walls.find((w) => distanceToSegment(door.center, w.a, w.b) < door.width)?.thickness ?? 0.12) /
-    2;
-  const plus = flatRun(door, 1, walls, doors);
-  const minus = flatRun(door, -1, walls, doors);
-  const side = plus >= minus ? 1 : -1;
-  const offset = (door.width / 2 + Math.min(0.35, Math.max(plus, minus) / 2)) * side;
-  return {
-    text: room.label ?? "",
-    subtext: room.restricted ? "Closed Area" : room.name,
-    position: [
-      door.center[0] + door.dir[0] * offset + out_[0] * (half + 0.02),
-      1.55,
-      door.center[1] + door.dir[1] * offset + out_[1] * (half + 0.02),
-    ],
-    rotationY: rotationFacing(out_),
-    closed: room.restricted,
-  };
+  for (let d = door.width / 2 + PLAQUE_HALF_M + PLAQUE_CLEAR_M; d <= 4; d += 0.05)
+    for (const side of [1, -1]) {
+      const t = d * side;
+      const host = plaqueFits(door, t, out_, walls);
+      if (!host) continue;
+      const half = host.thickness / 2;
+      return {
+        text: room.label ?? "",
+        subtext: room.restricted ? "Closed Area" : room.name,
+        position: [
+          door.center[0] + door.dir[0] * t + out_[0] * (half + 0.02),
+          1.55,
+          door.center[1] + door.dir[1] * t + out_[1] * (half + 0.02),
+        ],
+        rotationY: rotationFacing(out_),
+        closed: room.restricted,
+      };
+    }
+  return undefined;
 }
 
 /**
  * Room plaques beside every door into each labeled room (issue #2 feedback 7), outside the room,
- * on the side of the door with the longer flat wall run.
+ * each on one flat wall piece (SCR-031).
  */
 function plaques(
   floor: FloorSpec,
@@ -538,7 +649,10 @@ function plaques(
     const centroid = polygonCentroid(polygon);
     return doors
       .filter((d) => edgeDistance(polygon, d.center) < 0.5)
-      .map((d) => doorPlaque(room, centroid, d, walls, doors));
+      .flatMap((d) => {
+        const plaque = doorPlaque(room, centroid, d, walls);
+        return plaque ? [plaque] : [];
+      });
   });
 }
 

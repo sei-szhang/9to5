@@ -19,6 +19,11 @@ export const PALETTE = {
   doorClosed: "#8A8F98",
   /** Frame around a door into a restricted area (issue #37). */
   restrictedFrame: "#D32F2F",
+  /** Elevator assembly frame and car door panels (SCR-031). */
+  elevatorFrame: "#5F6670",
+  elevatorPanel: "#B9C0C8",
+  /** Overlay on the floor of a closed room whose contents are hidden (SCR-031). */
+  hiddenRoom: "#2B3038",
   column: "#E4E2DC",
   shaft: "#A7ABB2",
   stair: "#CFCBC2",

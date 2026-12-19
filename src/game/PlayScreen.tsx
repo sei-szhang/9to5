@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { BuildingSpec, LlmMessage } from "../core";
 import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
-import { Button } from "../ui";
+import { Button, Tabs, type TabSpec } from "../ui";
 import "./play.css";
 import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
@@ -37,6 +37,8 @@ import {
   type RunSaves,
 } from "./Scorecard";
 import { ChatLayer } from "./ChatLayer";
+import { LogWindow, type LogPort } from "./LogWindow";
+import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
 import type { ChatPerson } from "./chat";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
@@ -62,10 +64,17 @@ export interface PlayScreenProps {
   readonly scene?: SessionScene | undefined;
   /** The Work Week scenario whose run this screen plays (Inbox, tasks, coworkers). */
   readonly scenario?: Scenario | undefined;
-  /** The full settings form shown in the pause menu (human feedback); saved settings come back as props. */
-  readonly settingsPanel?: ComponentChildren;
-  /** Version line shown in the pause menu. */
+  /**
+   * The settings form shown in the Settings dialog; it puts the given tabs (Saves, Controls)
+   * after its own. Saved settings come back as props.
+   */
+  readonly renderSettings?: (extraTabs: readonly TabSpec[]) => ComponentChildren;
+  /** Version line shown in the Settings dialog. */
   readonly version?: string;
+  /** The app log shown by the Log window (key L); without it the Log entry is greyed out. */
+  readonly log?: LogPort | undefined;
+  /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */
+  readonly menuEntries?: readonly StartMenuEntry[] | undefined;
   readonly onQuit: () => void;
   /** Mail and reward notifications, with the other notifications (bottom right). */
   readonly onNotify?: ((kind: "mail" | "reward", text: string) => void) | undefined;
@@ -83,11 +92,10 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const minimap = useRef<HTMLCanvasElement>(null);
   const session = useRef<GameSession | undefined>(undefined);
   const [hud, setHud] = useState<HudState | undefined>(undefined);
-  const [paused, setPaused] = useState(false);
-  const [showMap, setShowMap] = useState(true);
+  const o = useOverlayState();
+  const { paused, setPaused, logOpen, setLogOpen, chatOpen } = o;
+  const { menu, setMenu, bigMap, setBigMap, openMap } = o;
   useApplyGraphics(props.graphics, session);
-  const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
-  const [bigMap, setBigMap] = useState(false);
   const ww = usePlayWorkWeek(props, session, paused);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const recap = useRecap(ww, session, () => {
@@ -95,10 +103,6 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
     setBigMap(false);
     setPaused(false);
   });
-  const openMap = (): void => {
-    setMenu(undefined);
-    setBigMap(true);
-  };
   useGameSession(props, canvas, minimap, session, {
     setHud,
     setMenu,
@@ -111,18 +115,13 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
     },
     recap,
   });
-  usePlayKeys(
-    session,
-    { menu: menu !== undefined, bigMap, dayEnd: recap.dayEnd !== undefined },
-    { setMenu, setPaused, setShowMap, setBigMap },
-  );
-
+  const entries = usePlayInput(props, session, o, recap, ww, hud);
   return (
     <div class="play">
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
       <LoadingFor name={props.spec.name} loading={loading} hud={hud} />
-      <Corner hud={hud} minimap={minimap} showMap={showMap} setShowMap={setShowMap} />
-      {hud ? <Hud hud={hud} /> : null}
+      <Corner hud={hud} minimap={minimap} session={session} />
+      <Hud hud={hud} />
       {paused ? null : (
         <Popups
           spec={props.spec}
@@ -138,7 +137,8 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         session={session}
         ww={ww}
         recap={recap}
-        blocked={paused || bigMap || menu !== undefined || hud?.choice !== undefined}
+        blocked={paused || bigMap || logOpen || menu !== undefined || hud?.choice !== undefined}
+        openSignal={chatOpen}
       />
       <DayAndComputer
         hud={hud}
@@ -153,11 +153,168 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       <PickerAndStats hud={hud} paused={paused} session={session} />
-      <TopButtons onMap={openMap} setPaused={setPaused} />
-      <RecapCard recap={recap} run={ww.run} session={session} onQuit={props.onQuit} />
-      {paused ? <PauseFor props={props} setPaused={setPaused} recap={recap} /> : null}
+      <StartMenu entries={entries} />
+      <Dialogs
+        props={props}
+        recap={recap}
+        ww={ww}
+        session={session}
+        paused={paused}
+        setPaused={setPaused}
+        logOpen={logOpen}
+        setLogOpen={setLogOpen}
+      />
     </div>
   );
+}
+
+/** Esc/Tab keys and the start menu's entries with their hotkeys. */
+function usePlayInput(
+  props: PlayScreenProps,
+  session: { current: GameSession | undefined },
+  o: ReturnType<typeof useOverlayState>,
+  recap: Recap,
+  ww: PlayWorkWeek,
+  hud: HudState | undefined,
+): readonly StartMenuEntry[] {
+  const { paused, setPaused, logOpen, setLogOpen, setChatOpen, menu, setMenu } = o;
+  const { bigMap, setBigMap } = o;
+  usePlayKeys(
+    session,
+    { menu: menu !== undefined, bigMap, dayEnd: recap.dayEnd !== undefined, log: logOpen, paused },
+    { setMenu, setPaused, setBigMap, setLogOpen },
+  );
+  return useStartEntries({
+    ww,
+    log: props.log,
+    extra: props.menuEntries,
+    set: { setMenu, setBigMap, setChatOpen, setLogOpen, setPaused },
+    blocked: paused || recap.dayEnd !== undefined || hud?.choice !== undefined || ww.computer,
+  });
+}
+
+/** Which dialogs are open: Settings, Log, chat input, object menu and full-floor map. */
+function useOverlayState() {
+  const [paused, setPaused] = useState(false);
+  const [logOpen, setLogOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(0);
+  const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
+  const [bigMap, setBigMap] = useState(false);
+  const openMap = (): void => {
+    setMenu(undefined);
+    setBigMap(true);
+  };
+  return {
+    paused,
+    setPaused,
+    logOpen,
+    setLogOpen,
+    chatOpen,
+    setChatOpen,
+    menu,
+    setMenu,
+    bigMap,
+    setBigMap,
+    openMap,
+  };
+}
+
+/** The Log window, the end-of-day scorecard and the Settings dialog. */
+function Dialogs(p: {
+  readonly props: PlayScreenProps;
+  readonly recap: Recap;
+  readonly ww: PlayWorkWeek;
+  readonly session: { current: GameSession | undefined };
+  readonly paused: boolean;
+  readonly setPaused: (on: boolean) => void;
+  readonly logOpen: boolean;
+  readonly setLogOpen: (open: boolean) => void;
+}): JSX.Element {
+  return (
+    <>
+      {p.logOpen && p.props.log ? (
+        <LogWindow
+          log={p.props.log}
+          onClose={() => {
+            p.setLogOpen(false);
+          }}
+        />
+      ) : null}
+      <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
+      {p.paused ? <SettingsFor props={p.props} setPaused={p.setPaused} recap={p.recap} /> : null}
+    </>
+  );
+}
+
+/** What the start menu's entries need from the Play screen. */
+interface StartEntryDeps {
+  readonly ww: PlayWorkWeek;
+  readonly log: LogPort | undefined;
+  readonly extra: readonly StartMenuEntry[] | undefined;
+  readonly blocked: boolean;
+  readonly set: {
+    readonly setMenu: (m: ObjectMenu | undefined) => void;
+    readonly setBigMap: (update: (m: boolean) => boolean) => void;
+    readonly setChatOpen: (update: (n: number) => number) => void;
+    readonly setLogOpen: (update: (o: boolean) => boolean) => void;
+    readonly setPaused: (on: boolean) => void;
+  };
+}
+
+/** The start menu's lines (Map, Tasks, Chat, Log, Settings, then the extras) and their hotkeys. */
+function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
+  const { ww, set } = d;
+  const entries: readonly StartMenuEntry[] = [
+    {
+      id: "map",
+      label: "Map",
+      key: "M",
+      code: "KeyM",
+      run: () => {
+        set.setMenu(undefined);
+        set.setBigMap((m) => !m);
+      },
+    },
+    {
+      id: "tasks",
+      label: "Tasks",
+      key: "Q",
+      enabled: ww.run !== undefined,
+      run: () => {
+        ww.setModal({ t: "tasks" });
+      },
+    },
+    {
+      id: "chat",
+      label: "Chat",
+      key: "Enter",
+      run: () => {
+        set.setChatOpen((n) => n + 1);
+      },
+    },
+    {
+      id: "log",
+      label: "Log",
+      key: "L",
+      code: "KeyL",
+      enabled: d.log !== undefined,
+      run: () => {
+        set.setLogOpen((o) => !o);
+      },
+    },
+    {
+      id: "settings",
+      label: "Settings",
+      key: "T",
+      code: "KeyT",
+      run: () => {
+        set.setPaused(true);
+      },
+    },
+    ...(d.extra ?? []),
+  ];
+  useEntryHotkeys(entries, d.blocked);
+  return entries;
 }
 
 /** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-039). */
@@ -250,8 +407,10 @@ function PlayChat(props: {
   readonly ww: PlayWorkWeek;
   /** Counts each coworker LLM reply; no chat while its scorecard is up. */
   readonly recap: Recap;
-  /** The pause menu, full map, object menu or floor choice is open. */
+  /** The Settings dialog, a map, the Log, the object menu or a floor choice is open. */
   readonly blocked: boolean;
+  /** Counts up each time the start menu's Chat line is chosen. */
+  readonly openSignal: number;
 }): JSX.Element {
   const { ww, recap } = props;
   const { chat, scene } = props.props;
@@ -265,6 +424,7 @@ function PlayChat(props: {
         props.session.current?.setSpeech(who, text);
       }}
       onAiMessage={recap.countAi}
+      openSignal={props.openSignal}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
     />
   );
@@ -295,20 +455,20 @@ function countedChat(chat: ChatPort | undefined, count: () => void): ChatPort | 
   };
 }
 
-/** The pause menu for this screen. */
-function PauseFor(p: {
+/** The Settings dialog for this screen. */
+function SettingsFor(p: {
   readonly props: PlayScreenProps;
   readonly setPaused: (on: boolean) => void;
   readonly recap: Recap;
 }): JSX.Element {
   return (
-    <PauseMenu
+    <SettingsDialog
       name={p.props.spec.name}
       version={p.props.version}
-      settings={p.props.settingsPanel}
+      renderSettings={p.props.renderSettings}
       saves={p.recap.saves.list}
       onLoad={p.recap.resume}
-      onResume={() => {
+      onClose={() => {
         p.setPaused(false);
       }}
       onQuit={p.props.onQuit}
@@ -342,6 +502,9 @@ function PickerAndStats(props: {
 interface OpenOverlays {
   readonly menu: boolean;
   readonly bigMap: boolean;
+  readonly log: boolean;
+  /** The Settings dialog. */
+  readonly paused: boolean;
   /** The end-of-day scorecard is up: Esc and Tab do nothing. */
   readonly dayEnd: boolean;
 }
@@ -350,13 +513,14 @@ interface OpenOverlays {
 interface PlayKeySetters {
   readonly setMenu: (menu: ObjectMenu | undefined) => void;
   readonly setPaused: (update: (p: boolean) => boolean) => void;
-  readonly setShowMap: (update: (m: boolean) => boolean) => void;
   readonly setBigMap: (update: (m: boolean) => boolean) => void;
+  readonly setLogOpen: (open: boolean) => void;
 }
 
 /**
- * Esc closes the full-floor map, then the object menu, then the floor picker, else toggles
- * pause; M toggles the minimap; Tab the full-floor map (issue #23).
+ * Esc closes the active dialog: the full-floor map, the Log, the Settings dialog, the object
+ * menu, or the floor picker; with none open it opens Settings (the old menu). Tab toggles the full-floor map
+ * (issue #23). M and L come from the start menu's entries.
  */
 function usePlayKeys(
   session: { current: GameSession | undefined },
@@ -371,16 +535,16 @@ function usePlayKeys(
       if (e.code === "Escape") {
         if (isTyping(e)) return;
         if (current.current.bigMap) set.setBigMap(() => false);
+        else if (current.current.log) set.setLogOpen(false);
+        else if (current.current.paused) set.setPaused(() => false);
         else if (current.current.menu) set.setMenu(undefined);
         else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
-        else set.setPaused((p) => !p);
+        else set.setPaused(() => true);
       } else if (e.code === "Tab") {
         e.preventDefault();
         if (e.repeat) return;
         set.setMenu(undefined);
         set.setBigMap((m) => !m);
-      } else if (e.code === "KeyM" && !e.repeat && !isTyping(e)) {
-        set.setShowMap((m) => !m);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -526,31 +690,91 @@ function LoadingFor(props: {
 function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
-  readonly showMap: boolean;
-  readonly setShowMap: (update: (m: boolean) => boolean) => void;
+  readonly session: { current: GameSession | undefined };
 }): JSX.Element {
+  const [showMap, setShowMap] = useState(true);
+  const [locked, setLocked] = useState(false);
+  const ready = props.hud !== undefined;
+  const onReset = (): void => {
+    props.session.current?.resetCamera();
+  };
+  const onLock = (on: boolean): void => {
+    setLocked(on);
+    props.session.current?.setCameraLock(on);
+  };
   return (
     <div class="play__corner">
       {props.hud ? <Place hud={props.hud} /> : null}
-      <button
-        type="button"
-        class="play__minimap-toggle"
-        aria-pressed={props.showMap}
-        onClick={() => {
-          props.setShowMap((m) => !m);
-        }}
-      >
-        {props.showMap ? "Hide minimap" : "Show minimap"} <kbd>M</kbd>
-      </button>
+      <div class="play__icons">
+        <IconButton
+          label="Reset camera"
+          disabled={!ready}
+          onClick={onReset}
+          path="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"
+        />
+        <IconButton
+          label={locked ? "Unlock camera" : "Lock camera behind the player"}
+          pressed={locked}
+          disabled={!ready}
+          onClick={() => {
+            onLock(!locked);
+          }}
+          path={
+            locked
+              ? "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"
+              : "M7 11V8a5 5 0 0 1 9.5-2M5 11h14v9H5z"
+          }
+        />
+        <IconButton
+          label={showMap ? "Hide minimap" : "Show minimap"}
+          pressed={!showMap}
+          onClick={() => {
+            setShowMap((m) => !m);
+          }}
+          path={showMap ? "M3 5h18v14H3zM8 5v14M16 5v14" : "M3 5h18v14H3zM4 4l16 16"}
+        />
+      </div>
       <canvas
         ref={props.minimap}
         class="play__minimap"
         width={MINIMAP_PX}
         height={MINIMAP_PX}
-        hidden={!props.showMap}
+        hidden={!showMap}
         aria-label="Minimap. Click to open the floor map."
       />
     </div>
+  );
+}
+
+/** A small square button with a line icon (no hotkey); `pressed` shows it as switched on. */
+function IconButton(props: {
+  readonly label: string;
+  readonly path: string;
+  readonly onClick: () => void;
+  readonly pressed?: boolean;
+  readonly disabled?: boolean;
+}): JSX.Element {
+  return (
+    <button
+      type="button"
+      class="play__icon-button"
+      title={props.label}
+      aria-label={props.label}
+      aria-pressed={props.pressed}
+      disabled={props.disabled}
+      onClick={props.onClick}
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path
+          d={props.path}
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
   );
 }
 
@@ -590,29 +814,6 @@ function Popups(props: {
   );
 }
 
-/** Map and Menu buttons in the bottom-left corner. */
-function TopButtons(props: {
-  readonly onMap: () => void;
-  readonly setPaused: (on: boolean) => void;
-}) {
-  return (
-    <div class="play__top-buttons">
-      <button type="button" class="play__pause-button" onClick={props.onMap}>
-        Map <kbd>Tab</kbd>
-      </button>
-      <button
-        type="button"
-        class="play__pause-button"
-        onClick={() => {
-          props.setPaused(true);
-        }}
-      >
-        Menu <kbd>Esc</kbd>
-      </button>
-    </div>
-  );
-}
-
 function Place({ hud }: { readonly hud: HudState }): JSX.Element {
   return (
     <div class="play__place" aria-live="polite">
@@ -622,7 +823,8 @@ function Place({ hud }: { readonly hud: HudState }): JSX.Element {
   );
 }
 
-function Hud({ hud }: { readonly hud: HudState }): JSX.Element {
+function Hud({ hud }: { readonly hud: HudState | undefined }): JSX.Element | null {
+  if (!hud) return null;
   return (
     <>
       {/* Top left: EP, PP and needs (Work Week 1.2 fills this). */}
@@ -720,37 +922,54 @@ function FloorPicker({
   );
 }
 
-/** Every control, shown on the pause menu's Controls page (human feedback). */
+/** Every control, shown on the Settings dialog's Controls tab (human feedback). */
 export const CONTROLS: readonly (readonly [string, string])[] = [
   ["WASD or arrow keys", "Move (relative to the camera)"],
   ["Click or tap", "Walk there"],
   ["Click", "Use what you click: computer, coworker, stairs or elevator"],
   ["Right-drag, or press and drag (touch)", "Turn the camera"],
   ["Mouse wheel, or pinch (touch)", "Zoom"],
-  ["Home", "Reset the camera"],
-  ["Tab, or click the minimap", "Open the floor map"],
+  ["Camera buttons (top right)", "Reset the camera, lock it behind the player, hide the minimap"],
+  ["M, Tab, or click the minimap", "Open or close the floor map"],
   ["Q", "Open or close the task list"],
-  ["M, or the minimap button", "Show or hide the minimap"],
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
-  ["Esc", "Close a map or dialog, else open this menu"],
+  ["L", "Open or close the log"],
+  ["Menu button (bottom left)", "Map, Tasks, Chat, Log and Settings, each also on its key"],
+  ["T", "Open Settings"],
+  ["Esc", "Close the open map or dialog; with none open, open Settings"],
 ];
 
-type PauseTab = "game" | "settings" | "controls";
-
-function PauseMenu(props: {
+/** The Settings dialog: settings tabs, then Saves and Controls (the start menu's Settings line, key T or Esc). */
+function SettingsDialog(props: {
   readonly name: string;
   readonly version: string | undefined;
-  readonly settings: ComponentChildren;
+  readonly renderSettings: PlayScreenProps["renderSettings"];
   readonly saves: readonly RunSave[];
   readonly onLoad: (save: RunSave | undefined) => void;
-  readonly onResume: () => void;
+  readonly onClose: () => void;
   readonly onQuit: () => void;
 }): JSX.Element {
-  const [tab, setTab] = useState<PauseTab>("game");
-  const tabs: readonly (readonly [PauseTab, string])[] = [
-    ["game", "Game"],
-    ...(props.settings ? ([["settings", "Settings"]] as const) : []),
-    ["controls", "Controls"],
+  const [tab, setTab] = useState("saves");
+  const extra: readonly TabSpec[] = [
+    {
+      id: "saves",
+      label: "Saves",
+      content: <SavesList saves={props.saves} onResume={props.onLoad} />,
+    },
+    {
+      id: "controls",
+      label: "Controls",
+      content: (
+        <dl class="play__controls">
+          {CONTROLS.map(([keys, what]) => (
+            <div key={keys}>
+              <dt>{keys}</dt>
+              <dd>{what}</dd>
+            </div>
+          ))}
+        </dl>
+      ),
+    },
   ];
   return (
     <div class="play__scrim">
@@ -758,41 +977,20 @@ function PauseMenu(props: {
         class="play__dialog play__dialog--pause"
         role="dialog"
         aria-modal="true"
-        aria-label="Paused"
+        aria-label="Settings"
       >
-        <h2>Paused</h2>
+        <h2>Settings</h2>
         <p class="play__dialog-sub">{props.name}</p>
-        <div class="play__pause-tabs" role="tablist">
-          {tabs.map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              class={`play__pause-tab${tab === id ? " play__pause-tab--active" : ""}`}
-              onClick={() => {
-                setTab(id);
-              }}
-            >
-              {label}
-            </button>
-          ))}
+        <div class="play__pause-body">
+          {props.renderSettings ? (
+            props.renderSettings(extra)
+          ) : (
+            <Tabs label="Settings" tabs={extra} selected={tab} onSelect={setTab} />
+          )}
         </div>
-        {tab === "game" ? <SavesList saves={props.saves} onResume={props.onLoad} /> : null}
-        {tab === "settings" ? <div class="play__pause-body">{props.settings}</div> : null}
-        {tab === "controls" ? (
-          <dl class="play__controls">
-            {CONTROLS.map(([keys, what]) => (
-              <div key={keys}>
-                <dt>{keys}</dt>
-                <dd>{what}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
         <div class="play__pause-actions">
-          <Button variant="primary" onClick={props.onResume} autoFocus>
-            Resume
+          <Button variant="primary" onClick={props.onClose} autoFocus>
+            Close <kbd>Esc</kbd>
           </Button>
           <QuitButton saves={props.saves.length} onQuit={props.onQuit} />
         </div>

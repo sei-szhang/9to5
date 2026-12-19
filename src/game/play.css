@@ -45,16 +45,30 @@
 .play__stats:empty {
   display: none;
 }
-.play__minimap-toggle {
+.play__icons {
   align-self: flex-end;
-  padding: var(--space-1) var(--space-2);
+  display: flex;
+  gap: var(--space-1);
+}
+.play__icon-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-ink);
-  font: inherit;
-  font-size: var(--text-xs);
   cursor: pointer;
+}
+.play__icon-button[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: #fff;
+}
+.play__icon-button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 .play__minimap[hidden] {
   display: none;
@@ -134,15 +148,6 @@
   background: #111;
   pointer-events: none;
 }
-.play__top-buttons {
-  position: absolute;
-  bottom: var(--space-4);
-  left: var(--space-4);
-  display: flex;
-  gap: var(--space-2);
-  /* Above the task and coworker panels, so the game menu can open over them. */
-  z-index: 2;
-}
 .play__pause-button {
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-line-strong);
@@ -194,23 +199,6 @@
   width: min(40rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
   overflow: auto;
-}
-.play__pause-tabs {
-  display: flex;
-  gap: var(--space-1);
-  border-bottom: 1px solid var(--color-border, #d0d3d9);
-}
-.play__pause-tab {
-  border: none;
-  background: none;
-  padding: var(--space-2) var(--space-3);
-  font: inherit;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-}
-.play__pause-tab--active {
-  border-bottom-color: var(--color-accent);
-  font-weight: 600;
 }
 .play__pause-body .play-settings {
   display: grid;
@@ -638,4 +626,87 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Start menu: the Menu button with its launcher above it. */
+.play__start {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.play__start-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1);
+  min-width: 11rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
+}
+.play__start-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.play__start-item:hover:not(:disabled),
+.play__start-item:focus-visible {
+  background: var(--color-accent);
+  color: #fff;
+}
+.play__start-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Log window. */
+.logwin__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.logwin__lines {
+  height: 50vh;
+  overflow: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  font: var(--text-xs) var(--font-mono);
+}
+.logwin__line {
+  display: flex;
+  gap: var(--space-2);
+  white-space: pre-wrap;
+}
+.logwin__time,
+.logwin__source {
+  color: var(--color-ink-muted);
+  flex: none;
+}
+.logwin__level {
+  flex: none;
+  width: 4.5ch;
+  font-weight: 600;
+}
+.logwin__line--warn .logwin__level {
+  color: #b45309;
+}
+.logwin__line--error .logwin__level {
+  color: #b91c1c;
 }

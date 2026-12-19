@@ -30,8 +30,10 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
   the top-left keeps the interaction hint and the controls line.
 - **Gotchas**: commands go to the sim through `CommandQueue` with the current tick; never mutate
   sim state directly. The session pauses while hidden or while a dialog is open. Keys: Esc
-  pause or close, M minimap, F3 stats, E use, right-drag turns the camera,
-  Home resets it (SCR-019), Tab the full-floor map (SCR-022).
+  closes the active dialog (else opens Settings), M or Tab the full-floor map (SCR-022), L the
+  log, T Settings, F3 stats, E use, right-drag turns the camera (SCR-019). Camera reset and lock
+  are icon buttons by the minimap. The Menu button is a start menu (`StartMenu.tsx`,
+  `StartMenuEntry`); add a line through `PlayScreenProps.menuEntries` (SCR-041).
 - **Routes across floors**: `GameSession.goTo(floorId, point)` walks to a point on any floor. It
   takes one connector at a time (`nextLeg`) and answers the floor picker itself; WASD, clicks and
   "Stay here" cancel it. The floor picker must keep the sim stepping once answered (D-058).

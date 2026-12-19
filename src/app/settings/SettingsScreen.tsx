@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import type { JSX } from "preact";
-import { parseSettings, type LlmHealth, type Settings } from "../../core";
+import { defaultSettings, parseSettings, type LlmHealth, type Settings } from "../../core";
 import {
   Button,
   Field,
@@ -11,7 +11,9 @@ import {
   Segmented,
   StatusPill,
   Switch,
+  Tabs,
   TextInput,
+  type TabSpec,
 } from "../../ui";
 import type { AppServices } from "../composition-root";
 
@@ -34,12 +36,15 @@ export function SettingsForm(props: {
   readonly services: AppServices;
   readonly inRun?: boolean;
   readonly className?: string;
+  /** More tabs after the settings tabs (the in-game dialog adds Saves and Controls). They have no Save buttons. */
+  readonly extraTabs?: readonly TabSpec[];
 }): JSX.Element {
   const { services } = props;
   const inRun = props.inRun ?? false;
   const saved = services.settings.settings.value;
   const [draft, setDraft] = useState<Settings>(() => structuredClone(saved));
   const [saving, setSaving] = useState(false);
+  const [tab, setTab] = useState<string>("llm");
   const validation = parseSettings(draft);
   const error = validation.ok ? undefined : validation.error.message;
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
@@ -59,6 +64,27 @@ export function SettingsForm(props: {
       setSaving(false);
     }
   };
+  const extra = props.extraTabs ?? [];
+  const onSettingsTab = !extra.some((t) => t.id === tab);
+  const tabs: readonly TabSpec[] = [
+    {
+      id: "llm",
+      label: "Language model",
+      flagged: error !== undefined,
+      content: <LlmSection services={services} draft={draft} update={update} error={error} />,
+    },
+    {
+      id: "graphics",
+      label: "Graphics and display",
+      content: <GraphicsSection draft={draft} update={update} />,
+    },
+    {
+      id: "game",
+      label: "Game",
+      content: <GameSection draft={draft} update={update} inRun={inRun} />,
+    },
+    ...extra,
+  ];
   return (
     <form
       class={props.className ?? ""}
@@ -67,27 +93,20 @@ export function SettingsForm(props: {
         void save();
       }}
     >
-      <LlmSection services={services} draft={draft} update={update} error={error} />
-      <GraphicsSection draft={draft} update={update} />
-      <WorkWeekSection draft={draft} update={update} inRun={inRun} />
-      <div class="form-actions">
-        <Button type="submit" variant="primary" busy={saving} disabled={!dirty || !validation.ok}>
-          Save settings
-        </Button>
-        <Button
-          disabled={!dirty}
-          onClick={() => {
-            setDraft(structuredClone(saved));
-          }}
-        >
-          Discard changes
-        </Button>
-        {services.storageVolatile ? (
-          <StatusPill tone="warn">
-            Browser storage unavailable: settings last until reload
-          </StatusPill>
-        ) : null}
-      </div>
+      <Tabs label="Settings" tabs={tabs} selected={tab} onSelect={setTab} />
+      <FormActions
+        hidden={!onSettingsTab}
+        saving={saving}
+        saveable={dirty && validation.ok}
+        dirty={dirty}
+        volatile={services.storageVolatile}
+        onDiscard={() => {
+          setDraft(structuredClone(saved));
+        }}
+        onRestore={() => {
+          setDraft(restoreTab(draft, tab));
+        }}
+      />
     </form>
   );
 }
@@ -297,29 +316,43 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
   );
 }
 
-function WorkWeekSection({
+/** Restores the defaults of the settings the tab shows; the change stays a draft until saved. */
+export function restoreTab(draft: Settings, tab: string): Settings {
+  const defaults = defaultSettings();
+  const next = structuredClone(draft);
+  if (tab === "llm") next.llm = defaults.llm;
+  else if (tab === "graphics") {
+    next.graphics = defaults.graphics;
+    next.ui = defaults.ui;
+  } else if (tab === "game") next.game = defaults.game;
+  return next;
+}
+
+function GameSection({
   draft,
   update,
   inRun,
 }: SectionProps & { readonly inRun: boolean }): JSX.Element {
   return (
     <Section
-      title="Work week"
+      title="Gameplay"
       description={
-        inRun ? "Day length applies when the next run starts." : "Applies when a run starts."
+        inRun ? "Work week length applies when the next run starts." : "Applies when a run starts."
       }
     >
       <Field
         id="day-length"
-        label="Day length (real minutes)"
-        hint="6 minutes makes a 30-minute week."
+        label="Work week length"
+        hint="Real minutes per workday. 6 minutes makes a 30-minute week."
       >
-        <NumberInput
+        <RangeInput
           id="day-length"
           value={draft.game.dayLengthMinutes}
           min={1}
           max={60}
+          step={1}
           disabled={inRun}
+          format={(v) => `${String(v)} min per day (${String(v * 5)} min week)`}
           describedBy="day-length-hint"
           onChange={(v) => {
             update((s) => (s.game.dayLengthMinutes = v));
@@ -327,5 +360,30 @@ function WorkWeekSection({
         />
       </Field>
     </Section>
+  );
+}
+
+function FormActions(props: {
+  readonly hidden: boolean;
+  readonly saving: boolean;
+  readonly saveable: boolean;
+  readonly dirty: boolean;
+  readonly volatile: boolean;
+  readonly onDiscard: () => void;
+  readonly onRestore: () => void;
+}): JSX.Element {
+  return (
+    <div class="form-actions" hidden={props.hidden}>
+      <Button type="submit" variant="primary" busy={props.saving} disabled={!props.saveable}>
+        Save settings
+      </Button>
+      <Button disabled={!props.dirty} onClick={props.onDiscard}>
+        Discard changes
+      </Button>
+      <Button onClick={props.onRestore}>Restore defaults</Button>
+      {props.volatile ? (
+        <StatusPill tone="warn">Browser storage unavailable: settings last until reload</StatusPill>
+      ) : null}
+    </div>
   );
 }

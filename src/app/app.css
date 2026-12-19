@@ -293,3 +293,7 @@ a.ui-button {
   border-color: #b3261e;
   color: #b3261e;
 }
+
+.form-actions[hidden] {
+  display: none;
+}

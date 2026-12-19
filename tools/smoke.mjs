@@ -67,6 +67,33 @@ try {
   await page.waitForTimeout(1500);
   await shot("3-work-week-demo");
 
+  step = "start menu";
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.getByRole("menuitem", { name: /^Settings/ }).waitFor({ timeout: TIMEOUT });
+  await shot("3a-start-menu");
+  await page.getByRole("menuitem", { name: /^Log/ }).click();
+  await page.getByRole("dialog", { name: "Log" }).waitFor({ timeout: TIMEOUT });
+  await shot("3b-log");
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog", { name: "Log" }).waitFor({ state: "detached", timeout: TIMEOUT });
+  await page.keyboard.press("KeyT");
+  const settings = page.getByRole("dialog", { name: "Settings" });
+  await settings.waitFor({ timeout: TIMEOUT });
+  for (const tab of ["Language model", "Graphics and display", "Game", "Saves", "Controls"]) {
+    await settings.getByRole("tab", { name: tab }).waitFor({ timeout: TIMEOUT });
+  }
+  await settings.getByRole("tab", { name: "Saves" }).click();
+  await settings.getByRole("button", { name: /Start of the run/ }).waitFor({ timeout: TIMEOUT });
+  await shot("3c-settings-saves");
+  await settings.getByRole("tab", { name: "Game" }).click();
+  await settings.getByRole("slider").waitFor({ timeout: TIMEOUT });
+  await shot("3d-settings-game");
+  await page.keyboard.press("Escape");
+  await settings.waitFor({ state: "detached", timeout: TIMEOUT });
+  await page.keyboard.press("Escape");
+  await settings.waitFor({ timeout: TIMEOUT });
+  await page.keyboard.press("Escape");
+
   step = "scenario editor";
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Work Week Demo").first().waitFor({ timeout: TIMEOUT });

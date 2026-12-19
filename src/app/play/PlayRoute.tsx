@@ -16,6 +16,7 @@ import type { AppServices } from "../composition-root";
 import { hrefFor, playModeOf, playStartOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 import { buildLabel } from "../build-info";
+import type { TabSpec } from "../../ui";
 import { SettingsForm } from "../settings/SettingsScreen";
 
 type LoadState =
@@ -50,6 +51,7 @@ export function PlayRoute(props: {
     setState({ t: "loading" });
     const folder = bundledFolder(buildingId) ?? chosenFolder(buildingId);
     if (folder) {
+      services.logger.info("play", `Playing scenario ${buildingId} with seed ${String(seed)}.`);
       setState(
         stateOf(
           openFolder(folder, { now: new Date().toISOString(), appVersion: __APP_VERSION__ }, true),
@@ -104,7 +106,8 @@ export function PlayRoute(props: {
         settings.llm.endpoint,
         settings.llm.model,
       )}
-      settingsPanel={<SettingsForm services={services} inRun className="play-settings" />}
+      renderSettings={settingsRenderer(services)}
+      log={services.logger}
       version={buildLabel()}
       onQuit={() => {
         location.hash = hrefFor("play");
@@ -132,4 +135,11 @@ function chatPort(llm: LlmPort, available: boolean, endpoint: string, model: str
     model,
     send: async (messages, signal) => (await llm.complete({ messages }, signal)).text,
   };
+}
+
+/** The in-game Settings form, with the dialog's own tabs after its tabs. */
+function settingsRenderer(services: AppServices): (extra: readonly TabSpec[]) => JSX.Element {
+  return (extraTabs) => (
+    <SettingsForm services={services} inRun className="play-settings" extraTabs={extraTabs} />
+  );
 }

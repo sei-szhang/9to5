@@ -131,6 +131,7 @@ export interface RangeInputProps {
   readonly step: number;
   readonly onChange: (value: number) => void;
   readonly describedBy?: string;
+  readonly disabled?: boolean;
   /** Text shown beside the slider, e.g. "1.5×". */
   readonly format?: (value: number) => string;
 }
@@ -146,6 +147,7 @@ export function RangeInput(props: RangeInputProps): JSX.Element {
         max={props.max}
         step={props.step}
         value={props.value}
+        disabled={props.disabled}
         aria-describedby={props.describedBy}
         onInput={(e) => {
           const value = Number(e.currentTarget.value);

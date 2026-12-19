@@ -10,6 +10,7 @@ import {
   screenToPlanDirection,
   springStep,
   wrapAngle,
+  lockedYaw,
   yawAfterDrag,
 } from "./camera-math";
 import { animateCuts, cutTargets } from "./cutaway";
@@ -29,6 +30,14 @@ describe("camera math (doc 07 §5)", () => {
     expect(wrapAngle(-Math.PI)).toBeCloseTo(Math.PI, 9);
     expect(wrapAngle(3 * Math.PI + 0.5)).toBeCloseTo(-Math.PI + 0.5, 9);
     expect(wrapAngle(-0.25)).toBeCloseTo(-0.25, 9);
+  });
+
+  it("locks the camera behind the player: it looks along the player's facing", () => {
+    for (const facing of [0, 1, Math.PI / 2, -2.5, 3]) {
+      const yaw = lockedYaw(facing);
+      expect(-Math.sin(yaw)).toBeCloseTo(Math.cos(facing), 9);
+      expect(-Math.cos(yaw)).toBeCloseTo(Math.sin(facing), 9);
+    }
   });
 
   it("turns the yaw by the drag distance and keeps WASD camera-relative (SCR-019)", () => {

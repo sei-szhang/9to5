@@ -17,6 +17,9 @@ import {
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
+import type { Scenario } from "../workweek";
+import { useWorkWeekRun, WorkWeekLayer, workWeekApps, type WorkWeekModal } from "./WorkWeekLayer";
+import type { ComputerApp } from "./ComputerScreen";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -40,6 +43,8 @@ export interface PlayScreenProps {
   readonly chat?: ChatPort | undefined;
   /** Work Week furnishings, coworkers and start computer (SCR-033). */
   readonly scene?: SessionScene | undefined;
+  /** The Work Week scenario whose run this screen plays (Inbox, tasks, coworkers). */
+  readonly scenario?: Scenario | undefined;
   /** The full settings form shown in the pause menu (human feedback); saved settings come back as props. */
   readonly settingsPanel?: ComponentChildren;
   /** Version line shown in the pause menu. */
@@ -64,7 +69,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   useApplyGraphics(props.graphics, session, setShowMap);
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
-  const [computer, setComputer] = usePausingComputer(session, paused);
+  const ww = usePlayWorkWeek(props, session, paused);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const openMap = (): void => {
     setMenu(undefined);
@@ -73,9 +78,12 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   useGameSession(props, canvas, minimap, session, {
     setHud,
     setMenu,
-    setComputer,
+    setComputer: ww.setComputer,
     setLoading,
     openMap,
+    openSpot: (id) => {
+      ww.setModal({ t: "coworker", id });
+    },
   });
   usePlayKeys(
     session,
@@ -105,9 +113,12 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
       )}
       <DayAndComputer
         hud={hud}
-        computer={computer}
+        computer={ww.computer}
         chat={props.chat}
-        onCloseComputer={setComputer}
+        ww={ww}
+        paused={paused}
+        session={session}
+        onCloseComputer={ww.setComputer}
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       <PickerAndStats hud={hud} paused={paused} session={session} />
@@ -117,18 +128,26 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
           setPaused(true);
         }}
       />
-      {paused ? (
-        <PauseMenu
-          name={props.spec.name}
-          version={props.version}
-          settings={props.settingsPanel}
-          onResume={() => {
-            setPaused(false);
-          }}
-          onQuit={props.onQuit}
-        />
-      ) : null}
+      {paused ? <PauseFor props={props} setPaused={setPaused} /> : null}
     </div>
+  );
+}
+
+/** The pause menu for this screen. */
+function PauseFor(p: {
+  readonly props: PlayScreenProps;
+  readonly setPaused: (on: boolean) => void;
+}): JSX.Element {
+  return (
+    <PauseMenu
+      name={p.props.spec.name}
+      version={p.props.version}
+      settings={p.props.settingsPanel}
+      onResume={() => {
+        p.setPaused(false);
+      }}
+      onQuit={p.props.onQuit}
+    />
   );
 }
 
@@ -257,6 +276,7 @@ interface SessionSetters {
   readonly setComputer: (open: boolean) => void;
   readonly setLoading: (loading: Loading | undefined) => void;
   readonly openMap: () => void;
+  readonly openSpot: (id: string) => void;
 }
 
 /** Creates the session once the canvases exist and keeps the canvas size in sync. */
@@ -288,9 +308,7 @@ function useGameSession(
           seed: props.seed,
           start: props.start,
           scene: props.scene,
-          onSpot: (id) => {
-            props.onNotice(`${props.scene?.spots.find((p) => p.id === id)?.label ?? id}…`);
-          },
+          onSpot: set.openSpot,
           dayLengthMinutes: props.dayLengthMinutes,
           onHud: set.setHud,
           onNotice: props.onNotice,
@@ -603,19 +621,60 @@ function DayClock({ clock }: { readonly clock: NonNullable<HudState["clock"]> })
   );
 }
 
-/** The 9to5 clock and, when open, the computer station's screen (issues #29, #40). */
+/** Work Week state of the Play screen: the run, its open panel and the computer. */
+interface PlayWorkWeek {
+  readonly run: ReturnType<typeof useWorkWeekRun>;
+  readonly modal: WorkWeekModal | undefined;
+  readonly setModal: (m: WorkWeekModal | undefined) => void;
+  readonly computer: boolean;
+  readonly setComputer: (open: boolean) => void;
+}
+
+/** The run, the open Work Week panel, and the computer; the clock holds while either is open. */
+function usePlayWorkWeek(
+  props: PlayScreenProps,
+  session: { current: GameSession | undefined },
+  paused: boolean,
+): PlayWorkWeek {
+  const run = useWorkWeekRun(props.scenario, props.seed);
+  const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
+  const [computer, setComputer] = usePausingComputer(session, paused || modal !== undefined);
+  return { run, modal, setModal, computer, setComputer };
+}
+
+/** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */
 function DayAndComputer(props: {
   readonly hud: HudState | undefined;
   readonly computer: boolean;
   readonly chat: ChatPort | undefined;
+  readonly ww: PlayWorkWeek;
+  readonly paused: boolean;
+  readonly session: { current: GameSession | undefined };
   readonly onCloseComputer: (open: boolean) => void;
 }): JSX.Element {
+  const { run, setModal } = props.ww;
+  const apps: ComputerApp[] = workWeekApps(run, (id) => {
+    props.onCloseComputer(false);
+    setModal({ t: "task", id });
+  });
   return (
     <>
       {props.hud?.clock ? <DayClock clock={props.hud.clock} /> : null}
+      {run ? (
+        <WorkWeekLayer
+          run={run}
+          hud={props.hud}
+          modal={props.paused ? undefined : props.ww.modal}
+          setModal={setModal}
+          setBadges={(b) => {
+            props.session.current?.setCoworkerBadges(b);
+          }}
+        />
+      ) : null}
       {props.computer ? (
         <ComputerScreen
           chat={props.chat}
+          apps={apps}
           onClose={() => {
             props.onCloseComputer(false);
           }}

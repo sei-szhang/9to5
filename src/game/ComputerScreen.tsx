@@ -1,4 +1,4 @@
-import type { JSX } from "preact";
+import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { LlmMessage } from "../core";
 
@@ -8,6 +8,16 @@ export interface ChatPort {
   readonly available: boolean;
   /** Sends the conversation and resolves with the assistant's reply. */
   send(messages: readonly LlmMessage[], signal?: AbortSignal): Promise<string>;
+}
+
+/** An extra desktop app (Work Week Inbox and Tasks). */
+export interface ComputerApp {
+  readonly id: string;
+  readonly label: string;
+  readonly icon: string;
+  /** A count shown on the icon (unread mail, active tasks); 0 hides it. */
+  readonly badge?: number;
+  readonly render: () => ComponentChildren;
 }
 
 const SYSTEM_PROMPT =
@@ -20,8 +30,10 @@ const SYSTEM_PROMPT =
 export function ComputerScreen(props: {
   readonly chat: ChatPort | undefined;
   readonly onClose: () => void;
+  readonly apps?: readonly ComputerApp[];
 }): JSX.Element {
-  const [app, setApp] = useState<"desktop" | "chat">("desktop");
+  const [app, setApp] = useState<string>("desktop");
+  const extra = props.apps?.find((a) => a.id === app);
   const onClose = useRef(props.onClose);
   onClose.current = props.onClose;
   useEffect(() => {
@@ -40,9 +52,9 @@ export function ComputerScreen(props: {
     <div class="computer" role="dialog" aria-modal="true" aria-label="Computer">
       <div class="computer__screen">
         <div class="computer__bar">
-          <span>{app === "chat" ? "AI Chat" : "Desktop"}</span>
+          <span>{app === "chat" ? "AI Chat" : (extra?.label ?? "Desktop")}</span>
           <span class="computer__bar-actions">
-            {app === "chat" ? (
+            {app !== "desktop" ? (
               <button
                 type="button"
                 class="computer__button"
@@ -60,28 +72,57 @@ export function ComputerScreen(props: {
         </div>
         {app === "chat" && props.chat ? (
           <ChatApp chat={props.chat} />
+        ) : extra ? (
+          <div class="computer__app-body">{extra.render()}</div>
         ) : (
-          <div class="computer__desktop">
-            <button
-              type="button"
-              class="computer__app"
-              disabled={!chatOk}
-              title={chatOk ? "Chat with the AI" : "No LLM is set up. Add one in Settings."}
-              onClick={() => {
-                setApp("chat");
-              }}
-            >
-              <span class="computer__app-icon" aria-hidden="true">
-                AI
-              </span>
-              AI Chat
-            </button>
-            {chatOk ? null : (
-              <p class="computer__note">AI Chat needs an LLM endpoint (Settings → LLM).</p>
-            )}
-          </div>
+          <Desktop apps={props.apps ?? []} chatOk={chatOk} onOpen={setApp} />
         )}
       </div>
+    </div>
+  );
+}
+
+function Desktop(props: {
+  readonly apps: readonly ComputerApp[];
+  readonly chatOk: boolean;
+  readonly onOpen: (app: string) => void;
+}): JSX.Element {
+  const { chatOk } = props;
+  return (
+    <div class="computer__desktop">
+      {props.apps.map((a) => (
+        <button
+          key={a.id}
+          type="button"
+          class="computer__app"
+          onClick={() => {
+            props.onOpen(a.id);
+          }}
+        >
+          <span class="computer__app-icon computer__app-icon--plain" aria-hidden="true">
+            {a.icon}
+          </span>
+          {a.label}
+          {a.badge ? <span class="computer__app-badge">{a.badge}</span> : null}
+        </button>
+      ))}
+      <button
+        type="button"
+        class="computer__app"
+        disabled={!chatOk}
+        title={chatOk ? "Chat with the AI" : "No LLM is set up. Add one in Settings."}
+        onClick={() => {
+          props.onOpen("chat");
+        }}
+      >
+        <span class="computer__app-icon" aria-hidden="true">
+          AI
+        </span>
+        AI Chat
+      </button>
+      {chatOk ? null : (
+        <p class="computer__note">AI Chat needs an LLM endpoint (Settings → LLM).</p>
+      )}
     </div>
   );
 }

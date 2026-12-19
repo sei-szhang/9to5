@@ -91,6 +91,7 @@ export function PlayRoute(props: {
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}
       scene={state.scene}
+      scenario={state.scenario}
       dayLengthMinutes={
         state.scenario
           ? state.scenario.files.rules.clock.realMinutesPerDay

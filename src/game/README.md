@@ -11,7 +11,11 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
 - **Work Week** (SCR-033): `workweek-scene.ts` turns a loaded `Scenario` into a `SessionScene`
   (render decor, the seeded start computer and its spawn, one `Spot` per coworker). With a scene
   the session uses that computer instead of placing a station, and E or a click within 1.8 m of a
-  coworker calls `onSpot`.
+  coworker calls `onSpot`. `WorkWeekLayer.tsx` advances the run with the HUD clock, shows the
+  top-left Inbox/Tasks status and the mail toast, and pushes coworker badges to the renderer;
+  `WorkWeekUi.tsx` (Inbox, offer cards, task list) and `WorkWeekPanels.tsx` (coworker, quiz,
+  Sudoku) pause the session while open. Panels swallow keys at the window in the capture phase,
+  so a panel that needs keys (Sudoku digits) listens there too, registered before the panel.
 - **Imports**: `core`, `world`, `sim`, `render`, `ui`, `content`, `workweek`. Not `editor` or `importer`.
 - **Entry**: `app/play/PlayRoute.tsx` mounts `PlayScreen` at `#/play/<buildingId>` (D-041).
 - **Tests**: `npx vitest run --project unit src/game`; the screen itself is checked in headless

@@ -197,7 +197,7 @@ function checkWorld(
     return f;
   });
   const coworkers = coworkers0.map((c) => {
-    const approach = navOf(c.placement.floorId).nearestStandable(c.position, COWORKER_REACH_M);
+    const approach = coworkerApproach(navOf(c.placement.floorId), c);
     if (!approach)
       problems.push({
         file: "setup.json",
@@ -233,6 +233,16 @@ function checkWorld(
     }
   }
   return { spec, furnishings, coworkers, starts, problems };
+}
+
+/** Where to stand to talk: about 0.9 m in front of the coworker, else the nearest free spot. */
+function coworkerApproach(nav: Navigator, c: PlacedCoworker): Vec2 | undefined {
+  for (let k = 0; k < 8; k += 1) {
+    const a = c.facing + (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 4);
+    const p: Vec2 = [c.position[0] + Math.cos(a) * 0.9, c.position[1] + Math.sin(a) * 0.9];
+    if (nav.canStand(p)) return p;
+  }
+  return nav.nearestStandable(c.position, COWORKER_REACH_M);
 }
 
 interface Target {

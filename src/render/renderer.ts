@@ -1,6 +1,13 @@
 import * as THREE from "three";
 import type { Vec2 } from "../core";
-import type { FloorModel, PropKind } from "../world";
+import {
+  elevatorPanels,
+  hingedLeaves,
+  type DynamicDoor,
+  type WorldConfig,
+  type FloorModel,
+  type PropKind,
+} from "../world";
 import {
   CAMERA_CONFIG,
   cameraOffset,
@@ -12,7 +19,7 @@ import {
 } from "./camera-math";
 import { Character, type CharacterPose } from "./character";
 import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
-import { boxBatch, planGeometry, WallMesh } from "./meshes";
+import { boxBatch, boxMatrix, planGeometry, unitBox, WallMesh } from "./meshes";
 import { PALETTE } from "./palette";
 import {
   cutWallHeight,
@@ -70,6 +77,10 @@ export interface RenderHandle {
   pick(screenX: number, screenY: number): PickResult;
   setQuality(q: QualityPreset): void;
   setLowWalls(on: boolean): void;
+  /** Which usable doors of the loaded floor are open; doors swing or slide to match (SCR-031). */
+  setOpenDoors(open: ReadonlySet<string>): void;
+  /** Closed rooms whose contents are hidden: props are hidden and the floor is shaded (SCR-031). */
+  setHiddenRooms(hidden: ReadonlySet<string>): void;
   zoomBy(steps: number): void;
   /** Plan direction the camera looks along (for the minimap view cone). */
   viewDirection(): Vec2;
@@ -85,7 +96,25 @@ export interface RenderHandle {
 }
 
 /** Box kinds that belong to a door: a click on them selects that door (issue #20). */
-const DOOR_PARTS = new Set(["lintel", "door-leaf", "door-closed", "restricted-frame"]);
+const DOOR_PARTS = new Set([
+  "lintel",
+  "door-leaf",
+  "door-closed",
+  "restricted-frame",
+  "elevator-frame",
+  "elevator-panel",
+]);
+/** Seconds a door takes to swing or slide fully open or shut. */
+const DOOR_ANIMATE_S = 0.35;
+
+/** Instanced leaves (or panels) of the floor's usable doors, animated per door (SCR-031). */
+interface DoorBatch {
+  readonly mesh: THREE.InstancedMesh;
+  readonly doors: readonly DynamicDoor[];
+  /** First instance index of each door. */
+  readonly offsets: readonly number[];
+  readonly shape: (d: DynamicDoor, open: number) => ReturnType<typeof hingedLeaves>;
+}
 /** How far a door part reaches from its door's center (a leaf of a 2 m double door). */
 const DOOR_PART_REACH_M = 2;
 
@@ -106,6 +135,12 @@ class ThreeRenderer implements RenderHandle {
   private readonly marker: THREE.Mesh;
   private floorGroup = new THREE.Group();
   private walls: WallMesh | undefined;
+  private doorBatches: DoorBatch[] = [];
+  /** Current open amount (0..1) and target per usable door id. */
+  private doorOpen = new Map<string, { now: number; target: number }>();
+  private roomOverlays = new Map<string, THREE.Mesh>();
+  private propRooms: { mesh: THREE.InstancedMesh; rooms: readonly (string | undefined)[] }[] = [];
+  private hiddenRooms: ReadonlySet<string> = new Set();
   private doorPoints: readonly Vec2[] = [];
   private cuts = new Float32Array(0);
   private elevation = 0;
@@ -179,7 +214,8 @@ class ThreeRenderer implements RenderHandle {
     }
     this.walls = new WallMesh(g.walls, this.elevation, CUTAWAY_CONFIG.cutHeightM);
     this.walls.mesh.userData.pick = "wall";
-    group.add(this.walls.mesh);
+    this.walls.setMode(this.lowWalls ? "cut" : "fade");
+    group.add(this.walls.mesh, this.walls.ghost);
     this.cuts = new Float32Array(g.walls.length).fill(this.lowWalls ? 1 : 0);
     this.walls.setCuts(this.cuts);
     const colors: Record<string, string> = {
@@ -187,6 +223,7 @@ class ThreeRenderer implements RenderHandle {
       "door-leaf": PALETTE.door,
       "door-closed": PALETTE.doorClosed,
       "restricted-frame": PALETTE.restrictedFrame,
+      "elevator-frame": PALETTE.elevatorFrame,
       column: PALETTE.column,
       shaft: PALETTE.shaft,
       stair: PALETTE.stair,
@@ -202,6 +239,8 @@ class ThreeRenderer implements RenderHandle {
         group.add(mesh);
       }
     }
+    this.addDoors(group, g.doors, model.config);
+    this.addRoomOverlays(group, g.slabs);
     this.addProps(group, g.props);
     for (const p of plaqueMeshes(g.plaques, this.elevation)) group.add(p);
     this.floorGroup = group;
@@ -225,6 +264,7 @@ class ThreeRenderer implements RenderHandle {
       this.updateCamera(x, z, facing, followed.pose.state !== "idle", frame.dt);
       this.updateCutaway([x, z], frame.dt);
     }
+    this.animateDoors(frame.dt);
     placeRing(this.highlightRing, frame.highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
     this.renderer.render(this.scene, this.camera);
@@ -279,6 +319,7 @@ class ThreeRenderer implements RenderHandle {
   private wallCovers(i: number | undefined, y: number): boolean {
     const piece = i === undefined ? undefined : this.walls?.pieces[i];
     if (i === undefined || !piece || !this.walls) return false;
+    if (this.walls.faded(i)) return false;
     const ratio = this.walls.cut[i * 2 + 1] ?? 1;
     return y <= cutWallHeight(piece.height, this.cuts[i] ?? 0, ratio) + 1e-3;
   }
@@ -293,8 +334,27 @@ class ThreeRenderer implements RenderHandle {
 
   setLowWalls(on: boolean): void {
     this.lowWalls = on;
+    this.walls?.setMode(on ? "cut" : "fade");
     const lintels = this.floorGroup.getObjectByName("boxes:lintel");
     if (lintels) lintels.visible = !on;
+  }
+
+  setOpenDoors(open: ReadonlySet<string>): void {
+    for (const [id, s] of this.doorOpen) s.target = open.has(id) ? 1 : 0;
+  }
+
+  setHiddenRooms(hidden: ReadonlySet<string>): void {
+    this.hiddenRooms = hidden;
+    for (const [id, overlay] of this.roomOverlays) overlay.visible = hidden.has(id);
+    const m = new THREE.Matrix4();
+    const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    for (const { mesh, rooms } of this.propRooms) {
+      const base = mesh.userData.matrices as THREE.Matrix4[];
+      rooms.forEach((room, i) => {
+        mesh.setMatrixAt(i, room !== undefined && hidden.has(room) ? zero : (base[i] ?? m));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+    }
   }
 
   zoomBy(steps: number): void {
@@ -402,10 +462,98 @@ class ThreeRenderer implements RenderHandle {
     if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) this.walls.setCuts(this.cuts);
   }
 
+  /** Hinged leaves and elevator panels of the usable doors, all shut at first (SCR-031). */
+  private addDoors(group: THREE.Group, doors: readonly DynamicDoor[], config: WorldConfig): void {
+    this.doorOpen = new Map(doors.map((d) => [d.door.id, { now: 0, target: 0 }]));
+    const make = (
+      kind: "door-leaf" | "elevator-panel",
+      list: readonly DynamicDoor[],
+      color: string,
+      shape: DoorBatch["shape"],
+    ): void => {
+      if (list.length === 0) return;
+      const offsets: number[] = [];
+      let count = 0;
+      for (const d of list) {
+        offsets.push(count);
+        count += shape(d, 0).length;
+      }
+      const mesh = new THREE.InstancedMesh(
+        unitBox(),
+        new THREE.MeshLambertMaterial({ color }),
+        Math.max(1, count),
+      );
+      mesh.name = `boxes:${kind}`;
+      mesh.userData.pick = "box";
+      mesh.userData.doorPart = true;
+      mesh.castShadow = true;
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      const batch: DoorBatch = { mesh, doors: list, offsets, shape };
+      list.forEach((_, i) => {
+        this.placeDoor(batch, i, 0);
+      });
+      this.doorBatches.push(batch);
+      group.add(mesh);
+    };
+    make(
+      "door-leaf",
+      doors.filter((d) => d.kind === "hinged"),
+      PALETTE.door,
+      (d, o) => hingedLeaves(d.door, config, o),
+    );
+    make(
+      "elevator-panel",
+      doors.filter((d) => d.kind === "elevator"),
+      PALETTE.elevatorPanel,
+      (d, o) => elevatorPanels(d.door, config, o),
+    );
+  }
+
+  private placeDoor(batch: DoorBatch, i: number, open: number): void {
+    const d = batch.doors[i];
+    if (!d) return;
+    const m = new THREE.Matrix4();
+    batch.shape(d, open).forEach((box, k) => {
+      batch.mesh.setMatrixAt((batch.offsets[i] ?? 0) + k, boxMatrix(box, this.elevation, m));
+    });
+    batch.mesh.instanceMatrix.needsUpdate = true;
+  }
+
+  private animateDoors(dt: number): void {
+    const step = dt > 0 ? dt / DOOR_ANIMATE_S : 1;
+    for (const batch of this.doorBatches)
+      batch.doors.forEach((d, i) => {
+        const s = this.doorOpen.get(d.door.id);
+        if (!s || s.now === s.target) return;
+        s.now =
+          s.target > s.now ? Math.min(s.target, s.now + step) : Math.max(s.target, s.now - step);
+        this.placeDoor(batch, i, s.now);
+      });
+  }
+
+  /** A shaded slab over each closed room, shown while its contents are hidden (SCR-031). */
+  private addRoomOverlays(group: THREE.Group, slabs: FloorModel["geometry"]["slabs"]): void {
+    this.roomOverlays = new Map();
+    const material = new THREE.MeshBasicMaterial({
+      color: PALETTE.hiddenRoom,
+      transparent: true,
+      opacity: 0.55,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    for (const s of slabs) {
+      if (!s.enclosed) continue;
+      const mesh = new THREE.Mesh(planGeometry([s], this.elevation + 0.012), material);
+      mesh.visible = this.hiddenRooms.has(s.roomId);
+      mesh.renderOrder = 1;
+      this.roomOverlays.set(s.roomId, mesh);
+      group.add(mesh);
+    }
+  }
+
   private addProps(group: THREE.Group, props: FloorModel["geometry"]["props"]): void {
     const byKind = new Map<PropKind, (typeof props)[number][]>();
     for (const p of props) byKind.set(p.kind, [...(byKind.get(p.kind) ?? []), p]);
-    const m = new THREE.Matrix4();
     const q = new THREE.Quaternion();
     for (const [kind, list] of byKind) {
       const mesh = new THREE.InstancedMesh(
@@ -413,15 +561,19 @@ class ThreeRenderer implements RenderHandle {
         new THREE.MeshLambertMaterial({ vertexColors: true }),
         list.length,
       );
-      list.forEach((p, i) => {
+      const matrices = list.map((p) => {
         q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.rotationY);
-        m.compose(
+        return new THREE.Matrix4().compose(
           new THREE.Vector3(p.position[0], this.elevation, p.position[1]),
           q,
           new THREE.Vector3(1, 1, 1),
         );
-        mesh.setMatrixAt(i, m);
       });
+      matrices.forEach((mat, i) => {
+        mesh.setMatrixAt(i, mat);
+      });
+      mesh.userData.matrices = matrices;
+      this.propRooms.push({ mesh, rooms: list.map((p) => p.roomId) });
       mesh.castShadow = true;
       mesh.name = `props:${kind}`;
       mesh.userData.pick = "prop";
@@ -433,6 +585,9 @@ class ThreeRenderer implements RenderHandle {
   private disposeFloor(): void {
     this.scene.remove(this.floorGroup);
     this.walls = undefined;
+    this.doorBatches = [];
+    this.propRooms = [];
+    this.roomOverlays = new Map();
     this.floorGroup.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       const mesh = o as THREE.Mesh;

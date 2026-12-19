@@ -37,13 +37,15 @@ Real plans are drawn at real size, but a third-person game feels cramped at real
 | Element | Generation rule |
 |---|---|
 | **Floor slab** | One polygon per room, triangulated (earcut), material by room type (§4). Corridors and unknown rooms use the base floor material. A thin footprint slab (outer contour of all non-outside cells) sits 1 cm below. |
-| **Walls** | One box per wall segment: length = segment length, thickness = max(thickness, 0.12 m) capped at 0.45 m, height = `wallHeightM`. Door gaps are cut out by splitting the host wall at the gap. |
-| **Lintels** | Above each door and opening: a box from 2.1 m to wall height. |
-| **Door leaves** | Single: a 4 cm thick panel, hinge at the hinge end, opened 80° toward `swingSide`. Double: two half panels. Doors into restricted rooms: closed (0°), with a neutral "Closed Area" plaque. |
+| **Walls** | One box per wall segment: length = segment length, thickness = max(thickness, 0.12 m) capped at 0.45 m, height = `wallHeightM`. Door gaps are cut out by splitting the host wall at the gap. Piece ends at corners extend by half the thickness so pieces meet; ends at a door gap do not, so they never overlap the lintel (no z-fighting, SCR-031). |
+| **Lintels** | Above each door (not openings): a box from 2.1 m to wall height, a few millimeters narrower and thinner than the gap and wall so no faces coincide. |
+| **Door leaves** | Single: a 4 cm thick panel, hinge at the hinge end, swinging up to 80° toward `swingSide`. Double: two half panels. Every door starts **closed** (SCR-031): the player opens or closes it with a click (or E) within 1.8 m, and a closed door blocks movement. A door does not close on a player standing in it. A path the player clicked opens the closed ordinary doors it reaches. **Secure doors** (a connected space is restricted, SCR-030) never open and keep the red frame and "Closed Area" plaque. |
+| **Elevator assembly** | At each car door (`DoorSpec.elevatorId`, a door into a space holding an elevator connector stop): a dark frame (two jamb posts and a header) and two metal panels that slide apart. Car doors start closed; a click opens them (a call), the arrival car's doors open when the player arrives on a floor, and they close by themselves after 4 s unless the player stands in them. |
+| **Room contents** | No ceilings. A closed room (not a corridor, lobby or open area) hides its contents (props, furnishings, people) and shows a dark tint over its floor unless the player is inside or one of its doors is open (SCR-031). |
 | **Exterior** | Exterior walls 1.5× interior thickness with a darker cap color. |
 | **Obstacles** | Columns: boxes to full height. Shafts: closed boxes. Stair treads: a stepped block (8 steps) inside the obstacle polygon, rising toward the stairs badge direction if known. |
-| **Props** | At each POI (positions converted to meters), a procedural low-poly prop (§3). |
-| **Plaques** | For rooms with labels: a small plaque at the wall beside the main door, showing the label (and name) as a canvas-texture sprite. |
+| **Props** | POIs are map markers only and get no 3D object (SCR-031). Physical furnishings come from an authored furnishing layout (Work Week). The procedural props of §3 remain for the session's computer station and legacy vendor markers. |
+| **Plaques** | For rooms with labels: one plaque per door, outside the room, at the nearest place beside the door where the whole plaque fits on a single flat wall piece, clear of door gaps, corners and walls joining that face (SCR-031). A door with no such place gets no plaque. |
 | **Bookable areas** | A floor decal (slight tint plus outline) in a neutral teal. Booking color is not shown. |
 
 The geometry description is a list of typed batches:
@@ -124,21 +126,20 @@ Work Week can supply floor and wall colors through [building finishes](workweek/
 - WASD directions are camera-relative: W = screen up = world direction (−sin yaw, 0, −cos yaw) projected on the floor, using the **current** yaw. Held WASD input is re-applied while the camera turns.
 - The browser context menu is suppressed on the Play canvas. The sun keeps its place relative to the camera, so lighting looks the same at any yaw. Pitch and zoom are not changed by the drag. The controls hint lists "Right-drag turn · Home reset". Settings MAY later expose rotation speed and an inverted drag.
 
-## 6. Wall cutaway (FR-WLD-03)
+## 6. Wall see-through (FR-WLD-03, SCR-031)
 
-Walls are drawn as instanced boxes with a per-instance attribute `aCut ∈ [0, 1]`:
-- `height = mix(fullHeight, cutHeight = 0.9 m, aCut)`, done in the vertex shader by scaling the instance's Y from its base.
-- `opacity = mix(1.0, 0.35, aCut × fadeOnly)` for walls that should fade instead of drop (exterior walls on the High preset).
+Walls are drawn as instanced boxes with a per-instance attribute `aCut ∈ [0, 1]` (how far a wall is out of the way):
 
-Each sim tick (not each frame), compute the cut target for walls near the player:
+- **Default (see-through):** walls keep their full height. A wall with `aCut > 0` is drawn by a second, transparent instanced mesh with `opacity = mix(1.0, 0.22, aCut)` and no depth writes; the opaque mesh skips it. Room contents stay hidden by §2's rule, so seeing through a wall does not reveal a closed room.
+- **Low walls:** `height = mix(fullHeight, 0.9 m, aCut)` in the vertex shader, and every wall has `aCut = 1` (the earlier cutaway).
 
-1. **Occluders:** walls intersecting the segment from the camera to the player's head, chest and feet points → target 1.
+The target per wall:
+
+1. **Occluders:** walls intersecting the segment from the camera to the player (seen from above) → target 1.
 2. **Camera-side neighborhood:** walls whose closest point to the player is within `cutRadiusM = 7` **and** lies on the camera side of the player (dot product with the camera's horizontal forward < 0) → target 1.
 3. Otherwise → target 0.
 
-Both rules use the current camera position, so they work at any yaw (§5).
-
-`aCut` animates toward its target over 0.2 s. With "Low walls" enabled, all walls use `aCut = 1`. The editor preview uses no cutaway (free orbit).
+Both rules use the current camera position, so they work at any yaw (§5). `aCut` animates toward its target over 0.2 s. A see-through wall does not take clicks.
 
 ## 7. Minimap (FR-WLD-04)
 

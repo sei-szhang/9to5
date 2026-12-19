@@ -11,6 +11,9 @@ export {
   type RoomInfo,
 } from "./floor-model";
 export {
+  elevatorPanels,
+  hingedLeaves,
+  OPEN_TYPES,
   planMesh,
   rotationFacing,
   isStationPoi,
@@ -18,6 +21,8 @@ export {
   rotationForDirection,
   type BoxInstance,
   type BoxKind,
+  type DynamicDoor,
+  type PlanDoor,
   type FloorMaterial,
   type GeometryDescription,
   type PlanMesh,

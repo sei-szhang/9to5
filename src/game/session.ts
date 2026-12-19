@@ -280,6 +280,52 @@ export class GameSession {
     this.renderer.resize(width, height, window.devicePixelRatio || 1);
   }
 
+  private doorKey = "";
+  private floorLoads = 0;
+
+  /**
+   * Sends open doors and hidden rooms to the renderer when they change (SCR-031). A closed room's
+   * contents stay hidden unless the player is in it or one of its doors is open.
+   */
+  private syncDoors(): void {
+    const model = this.sim.model;
+    const room = this.sim.currentRoom()?.id;
+    const key = `${model.floorId}#${this.sim.doors.revision}#${room ?? ""}#${this.floorLoads}`;
+    if (key === this.doorKey) return;
+    this.doorKey = key;
+    const open = this.sim.doors.openOn(model.floorId);
+    this.renderer.setOpenDoors(open);
+    const shown = new Set<string>(room !== undefined ? [room] : []);
+    for (const d of model.geometry.doors)
+      if (open.has(d.door.id)) for (const r of d.roomIds) shown.add(r);
+    this.renderer.setHiddenRooms(
+      new Set(
+        model.geometry.slabs.filter((s) => s.enclosed && !shown.has(s.roomId)).map((s) => s.roomId),
+      ),
+    );
+  }
+
+  /** The usable door whose gap is under `p` (a click on its leaves or frame), if any. */
+  private doorAt(p: Vec2): string | undefined {
+    let best: { id: string; d: number } | undefined;
+    for (const d of this.sim.model.geometry.doors) {
+      const c = d.door.center;
+      const dist = Math.hypot(p[0] - c[0], p[1] - c[1]);
+      if (dist <= d.door.width / 2 + 0.6 && (!best || dist < best.d))
+        best = { id: d.door.id, d: dist };
+    }
+    return best?.id;
+  }
+
+  /** Opens or closes a door, or walks toward it when it is out of reach. */
+  private useDoor(id: string, walkTo: Vec2 | undefined): void {
+    const result = this.sim.toggleDoor(id);
+    if (result === "far" && walkTo) {
+      this.route = undefined;
+      this.moveTo(walkTo, false);
+    } else if (result === "blocked") this.options.onNotice("Step out of the doorway to close it.");
+  }
+
   private frame(now: number): void {
     if (!this.sim.choice) this.choiceAnswered = false;
     this.followRoute();
@@ -294,6 +340,7 @@ export class GameSession {
       if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
     }
     this.syncFloor();
+    this.syncDoors();
     for (const n of this.sim.notices.splice(0)) this.options.onNotice(n);
     const snaps = this.sim.snapshots();
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
@@ -434,6 +481,7 @@ export class GameSession {
     if (model.floorId === this.loadedFloor) return;
     this.loadedFloor = model.floorId;
     this.renderer.loadFloor(model);
+    this.floorLoads += 1;
     this.minimapT = minimapTransform(model, this.options.minimap.width);
     const ctx = this.options.minimap.getContext("2d");
     if (ctx) drawMinimapBase(ctx, model, this.minimapT);
@@ -595,6 +643,13 @@ export class GameSession {
       this.moveTo(hit, false);
       return false;
     }
+    // A click on a door's leaves or frame opens or closes it within reach (SCR-031).
+    const door = picked.objectPoint ? this.doorAt(picked.objectPoint) : undefined;
+    if (door) {
+      this.options.onObjectMenu?.(undefined);
+      this.useDoor(door, hit);
+      return false;
+    }
     // No info pop-up on click any more (issue #2 feedback 8): a click on an object walks there,
     // and a click on a stair or elevator badge also uses it.
     this.options.onObjectMenu?.(undefined);
@@ -685,9 +740,12 @@ export class GameSession {
         e.preventDefault();
         this.pushMoveDir();
       } else if (e.code === "KeyE" && !e.repeat) {
-        if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
+        const pos = this.sim.playerTransform().pos;
+        const door = this.doorAt(pos);
+        if (this.nearStation(pos, STATION_USE_M)) {
           this.options.onComputer?.();
-        } else this.queue.push({ t: "Interact", tick: this.sim.tick });
+        } else if (door && !this.sim.nearbyConnector()) this.useDoor(door, undefined);
+        else this.queue.push({ t: "Interact", tick: this.sim.tick });
       } else if (e.code === "Home") {
         e.preventDefault();
         this.renderer.resetYaw();

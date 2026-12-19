@@ -1,6 +1,7 @@
 import type { Vec2 } from "../core";
 import { CellFlag } from "../core";
 import type { FloorModel } from "../world";
+import { blockerOverlap, type DoorBlocker } from "./doors";
 
 /** Cell flags the circle's center may never be in. */
 const CENTER_BLOCKED = CellFlag.OUTSIDE | CellFlag.RESTRICTED | CellFlag.OBSTACLE;
@@ -9,9 +10,15 @@ const CENTER_BLOCKED = CellFlag.OUTSIDE | CellFlag.RESTRICTED | CellFlag.OBSTACL
  * How deep (meters) a circle reaches into walls, obstacles or restricted areas (exact geometry,
  * SCR-016). A center outside the building counts as fully blocked. 0 means free.
  */
-export function circleOverlap(model: FloorModel, p: Vec2, radius: number): number {
+export function circleOverlap(
+  model: FloorModel,
+  p: Vec2,
+  radius: number,
+  blockers: readonly DoorBlocker[] = [],
+): number {
   if ((model.grid.flagsAt(p) & CENTER_BLOCKED) !== 0) return radius * 2;
-  return Math.max(0, radius - model.collision.distance(p, radius + 0.5));
+  const walls = radius - model.collision.distance(p, radius + 0.5);
+  return Math.max(0, walls, blockerOverlap(blockers, p, radius));
 }
 
 /**
@@ -23,7 +30,11 @@ function sidestep(
   p: Vec2,
   blocked: Vec2,
   radius: number,
-  options: { readonly stepM: number; readonly tolerance: number },
+  options: {
+    readonly stepM: number;
+    readonly tolerance: number;
+    readonly blockers?: readonly DoorBlocker[];
+  },
   fits: (q: Vec2, current: number) => boolean,
 ): Vec2 {
   const len = Math.hypot(blocked[0], blocked[1]);
@@ -34,7 +45,7 @@ function sidestep(
     for (const s of [1, -1]) {
       const q: Vec2 = [p[0] + side[0] * shift * k * s, p[1] + side[1] * shift * k * s];
       const ahead: Vec2 = [q[0] + blocked[0], q[1] + blocked[1]];
-      const current = circleOverlap(model, p, radius);
+      const current = circleOverlap(model, p, radius, options.blockers);
       if (fits(ahead, current) && fits(q, current)) {
         // Take one shift now; the next sub-steps continue through the gap.
         return [p[0] + side[0] * shift * s, p[1] + side[1] * shift * s];
@@ -62,7 +73,13 @@ export function moveCircle(
   from: Vec2,
   delta: Vec2,
   radius: number,
-  options: { readonly stepM: number; readonly tolerance: number; readonly nudge: number },
+  options: {
+    readonly stepM: number;
+    readonly tolerance: number;
+    readonly nudge: number;
+    /** Closed doors (SCR-031). */
+    readonly blockers?: readonly DoorBlocker[];
+  },
 ): MoveResult {
   const dist = Math.hypot(delta[0], delta[1]);
   const steps = Math.max(1, Math.ceil(dist / options.stepM));
@@ -72,17 +89,17 @@ export function moveCircle(
   let blockedX = false;
   let blockedZ = false;
   const fits = (q: Vec2, current: number): boolean => {
-    const o = circleOverlap(model, q, radius);
+    const o = circleOverlap(model, q, radius, options.blockers);
     return o <= options.tolerance || o <= current;
   };
   for (let i = 0; i < steps; i += 1) {
-    const current = circleOverlap(model, p, radius);
+    const current = circleOverlap(model, p, radius, options.blockers);
     const tryX: Vec2 = [p[0] + sx, p[1]];
     const xOk = sx === 0 || fits(tryX, current);
     if (xOk) p = tryX;
     else blockedX = true;
     const tryZ: Vec2 = [p[0], p[1] + sz];
-    const zOk = sz === 0 || fits(tryZ, circleOverlap(model, p, radius));
+    const zOk = sz === 0 || fits(tryZ, circleOverlap(model, p, radius, options.blockers));
     if (zOk) p = tryZ;
     else blockedZ = true;
     if (!xOk && !zOk) {

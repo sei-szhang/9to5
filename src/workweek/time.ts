@@ -51,3 +51,16 @@ export function formatClock(minutes: number): string {
   const h12 = ((h + 11) % 12) + 1;
   return `${String(h12)}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 }
+
+/** "Mon 9:05 AM" for a week minute (chat and event time stamps). */
+export function formatStamp(weekMin: number): string {
+  const day = Math.min(4, Math.max(0, Math.floor(weekMin / 1440)));
+  const name = (["mon", "tue", "wed", "thu", "fri"] as const)[day] ?? "mon";
+  return `${dayName(name).slice(0, 3)} ${formatClock(((weekMin % 1440) + 1440) % 1440)}`;
+}
+
+/** "02:30" for the minutes left (never below zero), hours not wrapped at a day. */
+export function formatTimeLeft(minutes: number): string {
+  const m = Math.max(0, Math.ceil(minutes));
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}

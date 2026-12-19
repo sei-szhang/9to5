@@ -20,6 +20,8 @@ export interface ChatEntry {
   readonly from: "you" | "npc" | "system";
   readonly name: string;
   readonly text: string;
+  /** Week minute in game time; undefined without a clock (Free Play). */
+  readonly minute?: number | undefined;
 }
 
 /** A coworker who can answer, with where they stand. */
@@ -99,6 +101,8 @@ export interface ChatDeps {
   readonly speak: (who: string, text: string | undefined) => void;
   /** Called for each reply that came from the LLM (the run's AI message counter). */
   readonly onAiMessage: () => void;
+  /** The game's week minute now, for time stamps; undefined without a clock. */
+  readonly now?: () => number | undefined;
   readonly setTimer?: (fn: () => void, ms: number) => unknown;
   readonly clearTimer?: (handle: unknown) => void;
 }
@@ -154,7 +158,7 @@ export class ChatController {
   }
 
   private add(from: ChatEntry["from"], name: string, text: string): void {
-    this.log.push({ id: this.nextId++, from, name, text });
+    this.log.push({ id: this.nextId++, from, name, text, minute: this.deps.now?.() });
     for (const fn of this.listeners) fn();
   }
 

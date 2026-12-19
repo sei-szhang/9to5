@@ -8,6 +8,8 @@ import {
   type ChatPerson,
   type ChatSpot,
 } from "./chat";
+import { formatStamp } from "../workweek/time";
+import type { EventLog, GameEvent } from "./events";
 import "./workweek.css";
 
 /** What the chat needs from the Play screen. */
@@ -17,20 +19,128 @@ export interface ChatLayerProps {
   readonly spot: () => ChatSpot | undefined;
   readonly speak: (who: string, text: string | undefined) => void;
   readonly onAiMessage: () => void;
+  /** The notification history shown in the Events tab. */
+  readonly events: EventLog;
   /** Something else (a panel, the computer, a menu, a floor choice) owns the keyboard. */
   readonly busy: boolean;
-  /** Counts up each time something else (the start menu) asks to open the chat input. */
+  /** Counts up each time something else (the start menu) asks to open the chat. */
   readonly openSignal?: number;
 }
 
+type Tab = "chat" | "events";
+
 /**
- * Enter opens a small input; what you type shows in a bubble over your head and in the chat
- * window, and the closest coworker in the room answers through the LLM (WW1.1 playtest 18).
+ * The chat window, in the manner of an MMO: tabs Chat and Events above a scrolling history, and
+ * the input at the bottom. Enter (or the start menu's Chat line) opens it and focuses the input;
+ * what you type shows in a bubble over your head, and the closest coworker in the room answers
+ * through the LLM (WW1.1 playtest 18; WW1.1 round 2, 4, 10-12).
  */
-export function ChatLayer(props: ChatLayerProps): JSX.Element {
+export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
   const latest = useRef(props);
   latest.current = props;
-  const chat = useMemo(
+  const chat = useChatController(latest);
+  const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<Tab>("chat");
+  const [focusTick, setFocusTick] = useState(0);
+  const [, bump] = useState(0);
+  useEffect(
+    () =>
+      chat.subscribe(() => {
+        bump((n) => n + 1);
+      }),
+    [chat],
+  );
+  useEffect(
+    () =>
+      props.events.subscribe(() => {
+        bump((n) => n + 1);
+      }),
+    [props.events],
+  );
+  const show = (): void => {
+    setOpen(true);
+    setTab("chat");
+    setFocusTick((n) => n + 1);
+  };
+  const signal = useRef(props.openSignal ?? 0);
+  useEffect(() => {
+    if ((props.openSignal ?? 0) === signal.current) return;
+    signal.current = props.openSignal ?? 0;
+    if (!props.busy) show();
+  }, [props.openSignal]);
+  useEnterKey(latest, show);
+  if (!open) return null;
+  return (
+    <section class="chatwin" aria-label="Chat window">
+      <ChatBar
+        tab={tab}
+        onTab={(t) => {
+          setTab(t);
+          if (t === "chat") setFocusTick((n) => n + 1);
+        }}
+        onClose={() => {
+          setOpen(false);
+        }}
+      />
+      {tab === "chat" ? (
+        <>
+          <ChatLog entries={chat.log} />
+          <ChatInput
+            focusTick={focusTick}
+            onSend={(text) => {
+              void chat.say(text);
+            }}
+            onClose={() => {
+              setOpen(false);
+            }}
+          />
+        </>
+      ) : (
+        <EventsList entries={props.events.entries} />
+      )}
+    </section>
+  );
+}
+
+/** The tabs and the close button. */
+function ChatBar(props: {
+  readonly tab: Tab;
+  readonly onTab: (t: Tab) => void;
+  readonly onClose: () => void;
+}): JSX.Element {
+  return (
+    <div class="chatwin__bar">
+      <div role="tablist" class="chatwin__tabs">
+        {(["chat", "events"] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            role="tab"
+            class={`chatwin__tab${props.tab === t ? " is-on" : ""}`}
+            aria-selected={props.tab === t}
+            onClick={() => {
+              props.onTab(t);
+            }}
+          >
+            {t === "chat" ? "Chat" : "Events"}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        class="chatwin__close"
+        aria-label="Close chat window"
+        onClick={props.onClose}
+      >
+        ×
+      </button>
+    </div>
+  );
+}
+
+/** The one controller of this screen's chat, kept for as long as the screen lives. */
+function useChatController(latest: { current: ChatLayerProps }): ChatController {
+  return useMemo(
     () =>
       new ChatController({
         get llm() {
@@ -46,43 +156,9 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element {
         onAiMessage: () => {
           latest.current.onAiMessage();
         },
+        now: () => latest.current.events.now(),
       }),
     [],
-  );
-  const [open, setOpen] = useState(false);
-  const [, bump] = useState(0);
-  useEffect(
-    () =>
-      chat.subscribe(() => {
-        bump((n) => n + 1);
-      }),
-    [chat],
-  );
-  const signal = useRef(props.openSignal ?? 0);
-  useEffect(() => {
-    if ((props.openSignal ?? 0) === signal.current) return;
-    signal.current = props.openSignal ?? 0;
-    if (!props.busy) setOpen(true);
-  }, [props.openSignal]);
-  useEnterKey(latest, () => {
-    setOpen(true);
-  });
-  const send = (text: string): void => {
-    setOpen(false);
-    void chat.say(text);
-  };
-  return (
-    <>
-      <ChatLog entries={chat.log} />
-      {open && !props.busy ? (
-        <ChatInput
-          onSend={send}
-          onCancel={() => {
-            setOpen(false);
-          }}
-        />
-      ) : null}
-    </>
   );
 }
 
@@ -105,54 +181,100 @@ function useEnterKey(latest: { current: ChatLayerProps }, open: () => void): voi
   }, []);
 }
 
+/** The input line: Enter sends and hands the keys back to the game; Esc closes the window. */
 function ChatInput(props: {
+  readonly focusTick: number;
   readonly onSend: (text: string) => void;
-  readonly onCancel: () => void;
+  readonly onClose: () => void;
 }): JSX.Element {
   const field = useRef<HTMLInputElement>(null);
   useEffect(() => {
     field.current?.focus();
-  }, []);
+  }, [props.focusTick]);
   return (
     <form
-      class="chat__input"
+      class="chatwin__input"
       onSubmit={(e) => {
         e.preventDefault();
-        props.onSend(field.current?.value ?? "");
+        const f = field.current;
+        if (!f) return;
+        if (f.value.trim() !== "") props.onSend(f.value);
+        f.value = "";
+        f.blur();
       }}
     >
       <input
         ref={field}
         type="text"
         maxLength={CHAT_MAX_CHARS}
-        placeholder="Say something… (Enter sends, Esc cancels)"
+        placeholder="Say something… (Enter sends, Esc closes)"
         aria-label="Chat message"
         autocomplete="off"
         onKeyDown={(e) => {
-          // Keep movement, hotkeys and the pause key from seeing what is typed.
+          // Keep movement, hotkeys and the settings key from seeing what is typed.
           e.stopPropagation();
-          if (e.code === "Escape") props.onCancel();
+          if (e.code === "Escape") props.onClose();
         }}
       />
     </form>
   );
 }
 
-function ChatLog(props: { readonly entries: readonly ChatEntry[] }): JSX.Element | null {
+/** "[Mon 9:05 AM]", or nothing when the game has no clock. */
+function Stamp(props: { readonly minute: number | undefined }): JSX.Element | null {
+  if (props.minute === undefined) return null;
+  return <time class="chatwin__time">[{formatStamp(props.minute)}] </time>;
+}
+
+/** A scrolling list that stays at its end as lines are added. */
+function Scroller(props: {
+  readonly count: number;
+  readonly label: string;
+  readonly children: JSX.Element | JSX.Element[] | null;
+}): JSX.Element {
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
-  }, [props.entries.length]);
-  if (props.entries.length === 0) return null;
+  }, [props.count]);
   return (
-    <div class="chat__log" role="log" aria-label="Chat">
-      {props.entries.map((e) => (
-        <p key={e.id} class={`chat__line chat__line--${e.from}`}>
-          {e.name ? <strong>{e.name}: </strong> : null}
-          {e.text}
-        </p>
-      ))}
+    <div class="chatwin__body" role="log" aria-label={props.label}>
+      {props.children}
       <div ref={end} />
     </div>
+  );
+}
+
+function ChatLog(props: { readonly entries: readonly ChatEntry[] }): JSX.Element {
+  return (
+    <Scroller count={props.entries.length} label="Chat">
+      {props.entries.length === 0 ? (
+        <p class="chatwin__empty">Nothing said yet. Type below and press Enter.</p>
+      ) : (
+        props.entries.map((e) => (
+          <p key={e.id} class={`chat__line chat__line--${e.from}`}>
+            <Stamp minute={e.minute} />
+            {e.name ? <strong>{e.name}: </strong> : null}
+            {e.text}
+          </p>
+        ))
+      )}
+    </Scroller>
+  );
+}
+
+function EventsList(props: { readonly entries: readonly GameEvent[] }): JSX.Element {
+  return (
+    <Scroller count={props.entries.length} label="Events">
+      {props.entries.length === 0 ? (
+        <p class="chatwin__empty">No events yet. Mail and rewards are listed here.</p>
+      ) : (
+        props.entries.map((e) => (
+          <p key={e.id} class={`chat__line chat__line--event-${e.kind}`}>
+            <Stamp minute={e.minute} />
+            {e.text}
+          </p>
+        ))
+      )}
+    </Scroller>
   );
 }

@@ -220,11 +220,6 @@
 .play__controls dd {
   margin: 0;
 }
-.play__version {
-  margin: 0;
-  font-size: var(--text-xs);
-  text-align: center;
-}
 .play__dialog-sub {
   margin-top: calc(-1 * var(--space-3));
   color: var(--color-ink-muted);

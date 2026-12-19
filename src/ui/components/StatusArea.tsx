@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import type { StatusStore } from "../status-store";
+import type { StatusStore, ToastKind } from "../status-store";
 import { Button } from "./Button";
 import { ProgressBar } from "./ProgressBar";
 
@@ -9,6 +9,9 @@ export interface StatusAreaProps {
   /** Text shown at the left of the bar, e.g. the current building. */
   readonly context?: string;
 }
+
+/** Symbol before the text of toasts that stand out from plain game notices. */
+const TOAST_ICON: Partial<Record<ToastKind, string>> = { mail: "✉", reward: "★" };
 
 /** Persistent status bar plus toast stack (FR-APP-04). Never blocks the page. */
 export function StatusArea({ store, context }: StatusAreaProps): JSX.Element {
@@ -29,6 +32,11 @@ export function StatusArea({ store, context }: StatusAreaProps): JSX.Element {
       <div class="ui-toasts" role="status" aria-live="polite">
         {store.toasts.value.map((toast) => (
           <div key={toast.id} class={`ui-toast ui-toast--${toast.kind}`}>
+            {TOAST_ICON[toast.kind] ? (
+              <span class="ui-toast__icon" aria-hidden="true">
+                {TOAST_ICON[toast.kind]}
+              </span>
+            ) : null}
             <span class="ui-toast__text">{toast.text}</span>
             <Button
               variant="ghost"

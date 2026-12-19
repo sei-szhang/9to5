@@ -2,20 +2,14 @@ import { describe, expect, it } from "vitest";
 import { applyKey, directionFor, noKeys } from "./input";
 
 describe("play input (doc 08 §3)", () => {
-  it("tracks WASD and arrows; Shift toggles running", () => {
+  it("tracks WASD and arrows; there is no walk/run key (always run)", () => {
     const keys = noKeys();
     expect(applyKey(keys, "KeyW", true)).toBe(true);
-    expect(applyKey(keys, "ShiftLeft", true)).toBe(true);
+    expect(applyKey(keys, "ShiftLeft", true)).toBe(false);
     expect(applyKey(keys, "KeyE", true)).toBe(false);
-    expect(keys).toMatchObject({ up: true, hurry: true, down: false });
+    expect(keys).toMatchObject({ up: true, down: false });
     applyKey(keys, "ArrowUp", false);
     expect(keys.up).toBe(false);
-    applyKey(keys, "ShiftLeft", false);
-    expect(keys.hurry).toBe(true);
-    applyKey(keys, "ShiftLeft", true, true); // auto-repeat does not toggle
-    expect(keys.hurry).toBe(true);
-    applyKey(keys, "ShiftRight", true);
-    expect(keys.hurry).toBe(false);
   });
 
   it("turns held keys into a camera-relative unit direction", () => {

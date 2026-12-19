@@ -5,7 +5,8 @@ export const CAMERA_CONFIG = {
   fovDeg: 30,
   yawDeg: 45,
   pitchDeg: 55,
-  distance: 22,
+  /** Start all the way out (human playtest feedback 6). */
+  distance: 34,
   minDistance: 12,
   maxDistance: 34,
   followTimeConstant: 0.15,

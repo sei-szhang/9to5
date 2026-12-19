@@ -6,6 +6,7 @@ const DOMAIN_THRESHOLD = { lines: 85 };
 export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify("test"),
+    __USER_CONTENT_DIR__: JSON.stringify("/repo/content/user"),
     __BUILD_HASH__: JSON.stringify("test"),
     __BUILD_DATE__: JSON.stringify(""),
   },

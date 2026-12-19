@@ -1,5 +1,6 @@
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
@@ -83,6 +84,7 @@ export default defineConfig({
   base: "./",
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    __USER_CONTENT_DIR__: JSON.stringify(fileURLToPath(new URL("./content/user", import.meta.url))),
     __BUILD_HASH__: JSON.stringify(buildHash()),
     __BUILD_DATE__: JSON.stringify(buildDate()),
   },

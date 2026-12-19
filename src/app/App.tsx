@@ -44,10 +44,16 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
     <div class="app">
       {route === "menu" || fullscreen ? null : (
         <header class="app-header">
-          <a class="app-header__back" href={hrefFor(parent)}>
-            <span aria-hidden="true">‹</span> {TITLES[parent]}
+          <a
+            class="app-header__back"
+            href={hrefFor(route === "plans" && param !== undefined ? "plans" : parent)}
+          >
+            <span aria-hidden="true">‹</span>{" "}
+            {route === "plans" && param !== undefined ? TITLES.plans : TITLES[parent]}
           </a>
-          <h1 class="app-header__title">{TITLES[route]}</h1>
+          <h1 class="app-header__title">
+            {route === "plans" && param !== undefined ? "Scenario Viewer" : TITLES[route]}
+          </h1>
         </header>
       )}
       <main class="app-main" id="main">

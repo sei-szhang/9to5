@@ -1,3 +1,5 @@
+import { META_FILE, readMeta, type ScenarioMeta } from "./meta";
+
 /** The parts a scenario can have (human feedback 13/14, SCR-036). */
 export type ElementId =
   | "floorplan"
@@ -10,8 +12,11 @@ export type ElementId =
   | "rules"
   | "quizzes";
 
-/** Where a scenario comes from; only `saved` ones can be edited or deleted. */
-export type ScenarioSource = "demo" | "preset" | "user" | "folder" | "saved";
+/**
+ * Where a scenario comes from: `preset` (shipped in `content/preset/`, read-only), `user`
+ * (`content/user/`) or `saved` (a floorplan spec saved in this browser).
+ */
+export type ScenarioSource = "preset" | "user" | "saved";
 
 /** Column order of the scenario table: label and the file formats that make up each element. */
 export const ELEMENTS: readonly {
@@ -25,7 +30,11 @@ export const ELEMENTS: readonly {
     label: "Furnishings",
     formats: ["9to5-furnishing-bank", "9to5-furnishing-layout"],
   },
-  { id: "finishes", label: "Finishes", formats: ["9to5-building-finishes"] },
+  {
+    id: "finishes",
+    label: "Finishes",
+    formats: ["9to5-building-finishes", "9to5-decoration-bank"],
+  },
   { id: "people", label: "People", formats: ["9to5-people-bank"] },
   { id: "dialogue", label: "Dialogue", formats: ["9to5-dialogue-bank"] },
   { id: "tasks", label: "Tasks", formats: ["9to5-task-bank"] },
@@ -37,6 +46,9 @@ export const ELEMENTS: readonly {
   { id: "rules", label: "Rules", formats: ["9to5-gameplay-rules"] },
   { id: "quizzes", label: "Quizzes & puzzles", formats: ["9to5-trivia-bank", "9to5-puzzle-bank"] },
 ];
+
+/** A preset's building (a compiled BuildingSpec) stands in for a floor plan spec. */
+export const BUILDING_FILE = "building.json";
 
 /** One file of an element: present in the folder or only named by the setup. */
 export interface ElementFile {
@@ -63,6 +75,10 @@ export interface ScenarioSummary {
   readonly elements: Readonly<Record<ElementId, ElementState>>;
   /** Every JSON file of the scenario, by name. */
   readonly files: readonly string[];
+  /** The fields of `scenario.json` (empty when the file is missing). */
+  readonly meta: Partial<ScenarioMeta>;
+  /** Problems found in `scenario.json`, for the viewer. */
+  readonly metaProblems: readonly string[];
 }
 
 type Json = Record<string, unknown>;
@@ -122,11 +138,13 @@ function elementState(
   files: ReadonlyMap<string, unknown>,
 ): ElementState {
   const named = setup && el.id !== "finishes" ? namedFiles(setup, el.id) : undefined;
+  const isFloorplanFile = (name: string, d: unknown): boolean =>
+    el.id === "floorplan" && name === BUILDING_FILE && isObject(d);
   const list: ElementFile[] =
     named !== undefined
       ? named.map((name) => ({ name, present: files.has(name) }))
       : [...files]
-          .filter(([, d]) => el.formats.includes(formatOf(d)))
+          .filter(([name, d]) => el.formats.includes(formatOf(d)) || isFloorplanFile(name, d))
           .map(([name]) => ({ name, present: true }));
   return { id: el.id, present: list.length > 0 && list.every((f) => f.present), files: list };
 }
@@ -164,15 +182,18 @@ export function summarizeScenario(args: {
   const elements = {} as Record<ElementId, ElementState>;
   for (const el of ELEMENTS) elements[el.id] = elementState(el, setup, files);
   const { floors, title } = planInfo(elements.floorplan, files);
+  const { meta, problems } = readMeta(files.get(META_FILE));
   return {
     id: args.id,
-    name: args.name ?? prettyName(args.id),
-    description: args.description ?? title ?? "",
+    name: args.name ?? meta.name ?? prettyName(args.id),
+    description: args.description ?? meta.description ?? title ?? "",
     source: args.source,
     floors,
     hasSetup: setup !== undefined,
     elements,
     files: [...files.keys()].sort(),
+    meta,
+    metaProblems: problems,
   };
 }
 

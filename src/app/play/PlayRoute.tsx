@@ -11,7 +11,7 @@ import {
   type SessionScene,
 } from "../../game";
 import type { Scenario } from "../../workweek";
-import { bundledFolder, chosenFolder, openFolder, type OpenedFolder } from "../scenarios";
+import { folderById, openFolder, type OpenedFolder } from "../scenarios";
 import type { AppServices } from "../composition-root";
 import { hrefFor, playModeOf, playStartOf } from "../router";
 import { loadPlayable } from "./building-catalog";
@@ -49,7 +49,7 @@ export function PlayRoute(props: {
   const [seed] = useState(() => services.settings.settings.value.game.seed ?? randomSeed());
   useEffect(() => {
     setState({ t: "loading" });
-    const folder = bundledFolder(buildingId) ?? chosenFolder(buildingId);
+    const folder = folderById(buildingId);
     if (folder) {
       services.logger.info("play", `Playing scenario ${buildingId} with seed ${String(seed)}.`);
       setState(

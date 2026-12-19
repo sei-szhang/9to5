@@ -1,7 +1,7 @@
 import { compileFloorPlan, formatProblem, validateFloorPlan } from "../../plan";
-import type { BuildingSpec } from "../../core";
+import { parseBuilding, type BuildingSpec } from "../../core";
 import { formatScenarioProblem, loadScenario, type Scenario } from "../../workweek";
-import { formatOf } from "./analyze";
+import { BUILDING_FILE, formatOf } from "./analyze";
 import type { ScenarioFolder } from "./bundled";
 
 /** What a scenario folder opens as: a full Work Week scenario, a lone building, or problems. */
@@ -45,6 +45,13 @@ export function openFolder(
       kind: "failed",
       message: `This scenario has problems: ${load.problems.map(formatScenarioProblem).join(" ")}`,
     };
+  }
+  const building = files.get(BUILDING_FILE);
+  if (building !== undefined) {
+    const parsed = parseBuilding(structuredClone(building));
+    return parsed.ok
+      ? { kind: "building", spec: parsed.value }
+      : { kind: "failed", message: `The building file is invalid: ${parsed.error.message}` };
   }
   const planDoc = [...files.values()].find((d) => formatOf(d) === "9to5-floorplan");
   if (planDoc === undefined) {

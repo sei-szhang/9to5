@@ -1,7 +1,9 @@
-// Minimal static file server for `npm run serve` (doc 02 §7). Binds to localhost only.
+// Minimal static file server for `npm run serve` (doc 02 §7). Binds to localhost only. Also serves
+// the local scenario API (tools/scenario-api.mjs): live Refresh, "Open folder" and Delete.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
+import { handleApi } from "./scenario-api.mjs";
 
 const root = resolve(process.argv[2] ?? "dist");
 const port = Number(process.argv[3] ?? 5173);
@@ -12,7 +14,9 @@ const TYPES = {
 };
 
 createServer(async (req, res) => {
-  const urlPath = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname);
+  const url = new URL(req.url ?? "/", "http://x");
+  if (await handleApi(req, res, url)) return;
+  const urlPath = decodeURIComponent(url.pathname);
   const relative = urlPath === "/" ? "9to5.html" : urlPath.slice(1);
   const file = normalize(join(root, relative));
   if (!file.startsWith(root)) {

@@ -57,7 +57,7 @@ try {
 
   step = "work week demo";
   const row = page.locator("tr", { hasText: "Work Week Demo" }).first();
-  await row.getByRole("link", { name: "Play the week" }).click();
+  await row.getByRole("link", { name: "Timed Play" }).click();
   await page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
   // The 9to5 clock appears once the first HUD frame has been drawn.
   await page
@@ -98,6 +98,17 @@ try {
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Work Week Demo").first().waitFor({ timeout: TIMEOUT });
   await shot("4-scenario-editor");
+
+  step = "scenario viewer";
+  await page
+    .locator("tr", { hasText: "Work Week Demo" })
+    .first()
+    .getByRole("link", { name: "Inspect" })
+    .click();
+  await page.getByRole("tab", { name: "Floor Spec" }).waitFor({ timeout: TIMEOUT });
+  await page.getByRole("tab", { name: "Furnishings" }).click();
+  await page.getByText("furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
+  await shot("5-scenario-viewer");
 } catch (e) {
   await shot(`failed-${step.replaceAll(" ", "-")}`).catch(() => undefined);
   errors.push(`step "${step}": ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);

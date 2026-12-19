@@ -56,7 +56,7 @@ app       → everything             (composition root)
 | `npm run ci`                                             | Everything CI runs: lint, format, typecheck, boundaries, unit + golden, content, build, size budget |
 | `npx vitest run --project unit src/<module> test/<area>` | One module's tests                                                                                  |
 | `npm run test:perf`                                      | Timing budgets                                                                                      |
-| `npm run presets`                                        | Regenerate `content/presets/` (CI checks they are current)                                          |
+| `npm run presets`                                        | Regenerate the preset buildings (CI checks they are current)                                        |
 | `npm run build`                                          | `dist/9to5.html`, a single offline file                                                             |
 
 ## Process reminders

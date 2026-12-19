@@ -34,17 +34,18 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 ## Playing
 
-Main menu → **Play** lists the scenarios under `content/` in a table that shows which parts each
-has (floor plan, furnishings, people, tasks…): the Work Week Demo, the preset offices, your own
-folders in `content/user/` (git-ignored) and any buildings you saved. "Choose another folder…" (remembered until Forget) adds
-a scenario folder from anywhere on disk. Main menu → **Scenario Editor** shows what a scenario has
-and misses (read-only for now) and checks its floorplan spec. Controls: WASD or arrow keys
+Main menu → **Play** lists the scenarios in a table that shows which parts each has (floor plan,
+furnishings, people, tasks…): the presets in `content/preset/` and your own folders in
+`content/user/` (git-ignored), one folder per scenario with a `scenario.json`. **Timed Play** runs
+the 9-to-5 clock. **Refresh** and **Open scenarios folder** need `npm run serve` (see
+`content/README.md`). Main menu → **Scenario Editor** lists the same scenarios; **Inspect** opens
+the Scenario Viewer, a tab per part of the scenario, and checks its floorplan spec. Controls: WASD or arrow keys
 (camera-relative), click or hold to walk (always running), click stairs, elevators, computers and
 coworkers to use them, mouse wheel to zoom, Q for the task list, M for the floor map, L for the
 log, T (or Esc with nothing open) for Settings, F3 for the performance overlay. The Menu button
 (bottom left) opens all of these.
 
-Presets live in `content/presets/` and are generated from `fixtures/truth/` with `npm run presets`
+Preset buildings live in `content/preset/{demo,loop}-office/` and are generated from `fixtures/truth/` with `npm run presets`
 (`node tools/make-presets.mjs --check` verifies they are up to date). See SCR-014.
 
 ## Scripts

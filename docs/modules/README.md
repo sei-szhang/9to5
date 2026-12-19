@@ -17,7 +17,7 @@ belongs to the area of the module it mostly changes.
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Floor plans         | [`plan`](../../src/plan/README.md), `app/plans` (Floor Plans screen)                                                                                           | Floorplan spec schema, validator, compiler, viewer (SCR-028)                               |
 | World and rendering | [`world`](../../src/world/README.md), [`render`](../../src/render/README.md), [`game`](../../src/game/README.md), presets                                      | 3D view, camera, minimap, HUD, Play screen, presets (doc 07, 08 §8)                        |
-| Simulation          | [`sim`](../../src/sim/README.md), [`content`](../../src/content/README.md), `rules` (Work Week)                                                                | Movement, collision, connectors, and [Work Week rules and content](../workweek/handoff.md) |
+| Simulation          | [`sim`](../../src/sim/README.md), [`workweek`](../../src/workweek/README.md), [`content`](../../src/content/README.md)                                         | Movement, collision, connectors, and [Work Week rules and content](../workweek/handoff.md) |
 | Shell (shared)      | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | Schemas, ports, settings, storage, routing, build                                          |
 
 Shell changes are small and go with the area that needs them. A change to a persisted data
@@ -31,18 +31,19 @@ From doc 02 §3, enforced by `npm run boundaries` (`.dependency-cruiser.cjs`). A
 ```
 core      ← everything
 plan      → core                   (floor-plan file: schema, validator, compiler; SCR-028)
+workweek  → core, plan, world      (Work Week content, validation, run rules; SCR-033)
 world     → core
 sim       → core, world
 content   → core
 render    → core, world            (no Preact, no sim internals)
 ui        → core (types)           (no Three.js)
-game      → core, world, sim, render, ui, content
+game      → core, world, sim, render, ui, content, workweek
 platform  → core                   (adapters for core ports)
 app       → everything             (composition root)
 ```
 
 - Import another module only through its `index.ts`. Deep imports are refused.
-- `core`, `plan`, `world`, `sim`, `content` are DOM-free: no `window`, `document`,
+- `core`, `plan`, `world`, `sim`, `workweek`, `content` are DOM-free: no `window`, `document`,
   `performance`, `fetch`, `Worker` (inject a port, e.g. `ClockPort`). `Math.random` and
   `Date.now` are banned outside `core/rng` and `platform` (use `Rng`, `ClockPort`).
 - Lint: complexity ≤ 15, ≤ 80 lines per function, every export has a doc comment.

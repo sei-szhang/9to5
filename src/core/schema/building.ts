@@ -122,10 +122,13 @@ export const poiSchema = z.strictObject({
   roomId: idSchema.optional(),
 });
 
-/** Column, shaft, stair treads or fixture (`ObstacleSpec`). */
+/**
+ * Column, shaft, stair treads or fixture (`ObstacleSpec`). `furnishing` is a Work Week furnishing
+ * or coworker footprint: it blocks movement but is drawn by the furnishing layer (SCR-033).
+ */
 export const obstacleSchema = z.strictObject({
   ...elementMeta,
-  kind: z.enum(["column", "shaft", "stair-treads", "fixture", "other"]),
+  kind: z.enum(["column", "shaft", "stair-treads", "fixture", "other", "furnishing"]),
   polygon: polygonSchema,
 });
 

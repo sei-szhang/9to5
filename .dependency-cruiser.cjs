@@ -10,7 +10,7 @@ module.exports = {
     {
       name: "domain-no-dom-libs",
       severity: "error",
-      from: { path: "^src/(importer|plan|world|sim|content|rules)/" },
+      from: { path: "^src/(importer|plan|world|sim|content|rules|workweek)/" },
       to: { path: "three|preact|^src/(render|ui|editor|game|platform|app)" },
     },
     {
@@ -54,6 +54,12 @@ module.exports = {
       severity: "error",
       from: { path: "^src/importer/" },
       to: { path: "^src/(?!core|importer)" },
+    },
+    {
+      name: "workweek-scope",
+      severity: "error",
+      from: { path: "^src/workweek/" },
+      to: { path: "^src/(?!core|plan|world|workweek)" },
     },
     {
       name: "plan-scope",

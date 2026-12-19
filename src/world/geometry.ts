@@ -460,6 +460,8 @@ function obstacleBoxes(
   const shafts: BoxInstance[] = [];
   const stairs: BoxInstance[] = [];
   for (const o of floor.obstacles) {
+    // Furnishing footprints are drawn by the furnishing layer (SCR-033).
+    if (o.kind === "furnishing") continue;
     const poly = polygonToPlan(floor, o.polygon);
     const xs = poly.map((p) => p[0]);
     const zs = poly.map((p) => p[1]);

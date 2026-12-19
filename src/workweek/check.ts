@@ -1,0 +1,582 @@
+import { polygonContains } from "../core";
+import type { FloorPlan } from "../plan";
+import { givensMatch, isSolved } from "./sudoku";
+import { deadlineMinute, minutesOf, weekMinute } from "./time";
+import {
+  WEEKDAYS,
+  type DayTime,
+  type MeetingCandidate,
+  type ReputationGate,
+  type ScenarioFiles,
+  type ScenarioProblem,
+  type TaskDefinition,
+  type Weekday,
+} from "./types";
+
+type Out = ScenarioProblem[];
+const DAY_START = "09:00";
+const DAY_END = "17:00";
+
+/** Floors and spaces of the plan, for reference checks. */
+export interface PlanIndex {
+  readonly buildingId: string | undefined;
+  readonly spaces: ReadonlyMap<string, readonly (readonly [number, number])[]>;
+  readonly floors: ReadonlySet<string>;
+  /** Connection id → the two endpoints, per floor. */
+  readonly connections: ReadonlyMap<string, readonly string[]>;
+}
+
+const key = (floorId: string, id: string): string => `${floorId}/${id}`;
+
+/** Indexes a floor plan's floors, spaces and connections. */
+export function indexPlan(plan: FloorPlan): PlanIndex {
+  const spaces = new Map<string, readonly (readonly [number, number])[]>();
+  const connections = new Map<string, readonly string[]>();
+  for (const f of plan.floors) {
+    for (const s of f.spaces) spaces.set(key(f.id, s.id), s.polygon);
+    for (const c of f.connections) connections.set(key(f.id, c.id), c.connects);
+  }
+  return {
+    buildingId: plan.building.id,
+    spaces,
+    floors: new Set(plan.floors.map((f) => f.id)),
+    connections,
+  };
+}
+
+function duplicates(file: string, ids: readonly string[], what: string, out: Out): void {
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (seen.has(id)) out.push({ file, id, message: `Duplicate ${what} id.` });
+    seen.add(id);
+  }
+}
+
+function space(
+  plan: PlanIndex,
+  file: string,
+  id: string,
+  floorId: string,
+  spaceId: string,
+  out: Out,
+): readonly (readonly [number, number])[] | undefined {
+  if (!plan.floors.has(floorId)) {
+    out.push({ file, id, message: `Unknown floor "${floorId}".` });
+    return undefined;
+  }
+  const poly = plan.spaces.get(key(floorId, spaceId));
+  if (!poly) out.push({ file, id, message: `Unknown space "${spaceId}" on floor "${floorId}".` });
+  return poly;
+}
+
+function weekdays(file: string, id: string, days: readonly { day: Weekday }[], out: Out): void {
+  if (days.map((d) => d.day).join() !== WEEKDAYS.join()) {
+    out.push({ file, id, message: "Weekdays must be Monday through Friday, once each, in order." });
+  }
+}
+
+function gate(file: string, id: string, g: ReputationGate | undefined, out: Out): void {
+  if (g?.min !== undefined && g.max !== undefined && g.min > g.max) {
+    out.push({ file, id, message: "Reputation minimum is above its maximum." });
+  }
+}
+
+/** A deadline must be strictly after `from` (week minute) and no later than 17:00. */
+function deadline(file: string, id: string, d: DayTime, from: number, out: Out): void {
+  const at = minutesOf(d.at);
+  if (Number.isNaN(at) || at > minutesOf(DAY_END)) {
+    out.push({ file, id, message: `Deadline ${d.day} ${d.at} is not a time by 17:00.` });
+  } else if (deadlineMinute(d) <= from) {
+    out.push({ file, id, message: `Deadline ${d.day} ${d.at} is not after the offer time.` });
+  }
+}
+
+function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+  const s = f.setup;
+  const file = "setup.json";
+  if (plan.buildingId !== s.buildingId) {
+    out.push({
+      file,
+      id: s.buildingId,
+      message: "The setup's building id differs from the plan's.",
+    });
+  }
+  const people = new Set(f.peopleBank.people.map((p) => p.id));
+  const ambient = new Set(
+    f.dialogueBank.linePools.filter((p) => p.use === "ambient").map((p) => p.id),
+  );
+  const tasks = new Set(f.taskBank.tasks.map((t) => t.id));
+  const placements = new Set(f.furnishingLayout.placements.map((p) => p.id));
+  duplicates(
+    file,
+    s.coworkerPlacements.map((c) => c.id),
+    "coworker",
+    out,
+  );
+  for (const c of s.coworkerPlacements) {
+    if (!people.has(c.personId))
+      out.push({ file, id: c.id, message: `Unknown person "${c.personId}".` });
+    if (!ambient.has(c.ambientPoolId)) {
+      out.push({ file, id: c.id, message: `Unknown ambient pool "${c.ambientPoolId}".` });
+    }
+    const poly = space(plan, file, c.id, c.floorId, c.spaceId, out);
+    if (poly && !polygonContains(poly, c.at)) {
+      out.push({ file, id: c.id, message: "The coworker stands outside their space." });
+    }
+    weekdays(file, c.id, c.days, out);
+    for (const d of c.days) {
+      const o = d.offer;
+      if (!o) continue;
+      gate(file, c.id, o.reputation, out);
+      if (o.type !== "task") continue;
+      if (!tasks.has(o.taskId))
+        out.push({ file, id: c.id, message: `Unknown task "${o.taskId}".` });
+      deadline(file, `${c.id}/${d.day}`, o.deadline, weekMinute(d.day, DAY_START), out);
+    }
+  }
+  checkBindings(f, plan, placements, out);
+}
+
+function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string>, out: Out): void {
+  const s = f.setup;
+  const file = "setup.json";
+  const coworkers = new Set(s.coworkerPlacements.map((c) => c.id));
+  duplicates(
+    file,
+    [...s.roomBindings, ...s.personBindings, ...s.objectBindings].map((b) => b.key),
+    "binding key",
+    out,
+  );
+  for (const r of s.roomBindings) {
+    if (!space(plan, file, r.key, r.floorId, r.spaceId, out)) continue;
+    const ends = plan.connections.get(key(r.floorId, r.entranceConnectionId));
+    if (!ends)
+      out.push({ file, id: r.key, message: `Unknown connection "${r.entranceConnectionId}".` });
+    else if (!ends.includes(r.spaceId)) {
+      out.push({ file, id: r.key, message: "The entrance does not connect to the room." });
+    }
+  }
+  for (const p of s.personBindings)
+    if (!coworkers.has(p.coworkerId)) {
+      out.push({ file, id: p.key, message: `Unknown coworker "${p.coworkerId}".` });
+    }
+  for (const o of s.objectBindings)
+    if (!placements.has(o.placementId)) {
+      out.push({ file, id: o.key, message: `Unknown placement "${o.placementId}".` });
+    }
+}
+
+function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
+  const personalities = new Set(f.peopleBank.personalities.map((p) => p.id));
+  duplicates(
+    f.setup.files.peopleBank,
+    f.peopleBank.people.map((p) => p.id),
+    "person",
+    out,
+  );
+  duplicates(f.setup.files.peopleBank, [...personalities], "personality", out);
+  for (const p of f.peopleBank.people)
+    if (!personalities.has(p.personalityId)) {
+      out.push({
+        file: f.setup.files.peopleBank,
+        id: p.id,
+        message: `Unknown personality "${p.personalityId}".`,
+      });
+    }
+  const file = f.setup.files.dialogueBank;
+  const pools = f.dialogueBank.linePools;
+  duplicates(
+    file,
+    pools.map((p) => p.id),
+    "line pool",
+    out,
+  );
+  duplicates(
+    file,
+    f.dialogueBank.prompts.map((p) => p.id),
+    "prompt",
+    out,
+  );
+  for (const p of pools) {
+    if (!personalities.has(p.personalityId))
+      out.push({ file, id: p.id, message: "Unknown personality." });
+    duplicates(
+      file,
+      p.lines.map((l) => `${p.id}/${l.id}`),
+      "line",
+      out,
+    );
+  }
+  const followUps = new Set(pools.filter((p) => p.use === "follow-up").map((p) => p.id));
+  for (const p of f.dialogueBank.prompts) {
+    if (!personalities.has(p.personalityId))
+      out.push({ file, id: p.id, message: "Unknown personality." });
+    if (!followUps.has(p.followUpPoolId)) {
+      out.push({ file, id: p.id, message: `Unknown follow-up pool "${p.followUpPoolId}".` });
+    }
+    duplicates(
+      file,
+      p.choices.map((c) => `${p.id}/${c.id}`),
+      "choice",
+      out,
+    );
+  }
+}
+
+function checkTrivia(f: ScenarioFiles, out: Out): void {
+  const file = f.setup.files.triviaBank;
+  const cats = new Map(
+    f.triviaBank.categories.map((c) => [c.id, new Set((c.subcategories ?? []).map((s) => s.id))]),
+  );
+  duplicates(
+    file,
+    f.triviaBank.questions.map((q) => q.id),
+    "question",
+    out,
+  );
+  for (const q of f.triviaBank.questions) {
+    const subs = cats.get(q.categoryId);
+    if (!subs) out.push({ file, id: q.id, message: `Unknown category "${q.categoryId}".` });
+    else if (q.subcategoryId !== undefined && !subs.has(q.subcategoryId)) {
+      out.push({ file, id: q.id, message: `Unknown subcategory "${q.subcategoryId}".` });
+    }
+    duplicates(
+      file,
+      q.choices.map((c) => `${q.id}/${c.id}`),
+      "choice",
+      out,
+    );
+    if (!q.choices.some((c) => c.id === q.correctChoiceId)) {
+      out.push({ file, id: q.id, message: `The answer "${q.correctChoiceId}" is not a choice.` });
+    }
+  }
+}
+
+function checkPuzzles(f: ScenarioFiles, out: Out): void {
+  for (const bank of f.puzzleBanks) {
+    const file = f.setup.puzzleBanks.find((p) => p.gameType === bank.gameType)?.file ?? bank.id;
+    duplicates(
+      file,
+      bank.puzzles.map((p) => p.id),
+      "puzzle",
+      out,
+    );
+    for (const p of bank.puzzles) {
+      if (!isSolved(p.solution))
+        out.push({ file, id: p.id, message: "The solution is not a valid grid." });
+      else if (!givensMatch(p.givens, p.solution)) {
+        out.push({ file, id: p.id, message: "The givens disagree with the solution." });
+      }
+    }
+  }
+}
+
+/** Questions a trivia draw can pick from. */
+export function triviaPool(f: ScenarioFiles, t: TaskDefinition): readonly string[] {
+  const a = t.activity;
+  if (a.type !== "trivia") return [];
+  const s = a.selection;
+  if (s.mode === "fixed") return s.questionIds;
+  return f.triviaBank.questions
+    .filter(
+      (q) =>
+        q.categoryId === s.categoryId &&
+        (s.subcategoryId === undefined || q.subcategoryId === s.subcategoryId) &&
+        (s.difficulty === undefined || q.difficulty === s.difficulty),
+    )
+    .map((q) => q.id);
+}
+
+/** Puzzles a minigame draw can pick from. */
+export function puzzlePool(f: ScenarioFiles, t: TaskDefinition): readonly string[] {
+  const a = t.activity;
+  if (a.type !== "minigame") return [];
+  const s = a.selection;
+  if (s.mode === "fixed") return s.puzzleIds;
+  const bank = f.puzzleBanks.find((b) => b.gameType === a.gameType);
+  return (bank?.puzzles ?? [])
+    .filter((p) => s.difficulty === undefined || p.difficulty === s.difficulty)
+    .map((p) => p.id);
+}
+
+function checkTask(f: ScenarioFiles, t: TaskDefinition, out: Out): void {
+  const file = f.setup.files.taskBank;
+  const a = t.activity;
+  const people = new Set(f.setup.personBindings.map((b) => b.key));
+  const objects = new Set(f.setup.objectBindings.map((b) => b.key));
+  if (t.reward.ppMin > t.reward.ppMax)
+    out.push({ file, id: t.id, message: "PP minimum is above PP maximum." });
+  if (a.type === "talk" && !people.has(a.personKey)) {
+    out.push({ file, id: t.id, message: `Unknown person key "${a.personKey}".` });
+  }
+  if (a.type === "fetch") {
+    if (!objects.has(a.pickupKey))
+      out.push({ file, id: t.id, message: `Unknown pickup key "${a.pickupKey}".` });
+    if (!people.has(a.recipientKey)) {
+      out.push({ file, id: t.id, message: `Unknown recipient key "${a.recipientKey}".` });
+    }
+  }
+  if (a.type === "trivia") {
+    const known = new Set(f.triviaBank.questions.map((q) => q.id));
+    poolCheck(
+      file,
+      t.id,
+      triviaPool(f, t),
+      known,
+      a.selection.mode === "draw" ? a.selection.count : 0,
+      out,
+    );
+  }
+  if (a.type === "minigame") {
+    const bank = f.puzzleBanks.find((b) => b.gameType === a.gameType);
+    if (!bank) {
+      out.push({ file, id: t.id, message: `No puzzle bank for game "${a.gameType}".` });
+      return;
+    }
+    const known = new Set(bank.puzzles.map((p) => p.id));
+    poolCheck(
+      file,
+      t.id,
+      puzzlePool(f, t),
+      known,
+      a.selection.mode === "draw" ? a.selection.count : 0,
+      out,
+    );
+  }
+}
+
+function poolCheck(
+  file: string,
+  id: string,
+  pool: readonly string[],
+  known: ReadonlySet<string>,
+  count: number,
+  out: Out,
+): void {
+  for (const q of pool) if (!known.has(q)) out.push({ file, id, message: `Unknown item "${q}".` });
+  if (pool.length < count) {
+    out.push({
+      file,
+      id,
+      message: `The pool has ${String(pool.length)} items but the task draws ${String(count)}.`,
+    });
+  }
+}
+
+function checkTasks(f: ScenarioFiles, out: Out): void {
+  duplicates(
+    f.setup.files.taskBank,
+    f.taskBank.tasks.map((t) => t.id),
+    "task",
+    out,
+  );
+  for (const t of f.taskBank.tasks) checkTask(f, t, out);
+  const tasks = new Set(f.taskBank.tasks.map((t) => t.id));
+  const file = f.setup.files.scheduleBank;
+  duplicates(
+    file,
+    f.scheduleBank.emails.map((e) => e.id),
+    "email",
+    out,
+  );
+  duplicates(
+    file,
+    f.scheduleBank.meetings.map((m) => m.id),
+    "meeting",
+    out,
+  );
+  for (const m of f.scheduleBank.meetings)
+    for (const id of m.taskIds)
+      if (!tasks.has(id)) out.push({ file, id: m.id, message: `Unknown task "${id}".` });
+}
+
+/** True when `count` candidates can be picked without overlaps (half-open intervals). */
+export function meetingsFeasible(cands: readonly MeetingCandidate[], count: number): boolean {
+  const sorted = [...cands].sort((a, b) => minutesOf(a.start) - minutesOf(b.start));
+  const pick = (from: number, end: number, left: number): boolean => {
+    if (left === 0) return true;
+    for (let i = from; i < sorted.length; i += 1) {
+      const c = sorted[i];
+      if (c && minutesOf(c.start) >= end && pick(i + 1, minutesOf(c.end), left - 1)) return true;
+    }
+    return false;
+  };
+  return pick(0, 0, count);
+}
+
+function checkSchedule(f: ScenarioFiles, out: Out): void {
+  const file = f.setup.files.playerSchedule;
+  const days = f.playerSchedule.days;
+  weekdays(file, "days", days, out);
+  const emails = new Set(f.scheduleBank.emails.map((e) => e.id));
+  const tasks = new Set(f.taskBank.tasks.map((t) => t.id));
+  const ids: string[] = [];
+  for (const d of days) {
+    for (const e of d.emails) {
+      ids.push(e.id, ...(e.offers ?? []).map((o) => o.id));
+      if (!emails.has(e.emailId))
+        out.push({ file, id: e.id, message: `Unknown email "${e.emailId}".` });
+      const at = minutesOf(e.at);
+      if (!(at >= minutesOf(DAY_START) && at < minutesOf(DAY_END))) {
+        out.push({ file, id: e.id, message: `Mail time ${e.at} is outside 09:00–16:59.` });
+      }
+      for (const o of e.offers ?? []) {
+        if (!tasks.has(o.taskId))
+          out.push({ file, id: o.id, message: `Unknown task "${o.taskId}".` });
+        deadline(file, o.id, o.deadline, weekMinute(d.day, e.at), out);
+      }
+      inviteCheck(file, e, d.meetingCandidates, out);
+    }
+    ids.push(...d.meetingCandidates.map((c) => c.id));
+    checkCandidates(f, d.day, d.meetingCandidates, d.meetingsToSelect, out);
+  }
+  duplicates(file, ids, "occurrence", out);
+}
+
+function inviteCheck(
+  file: string,
+  e: { id: string; at: string; meetingCandidateId?: string },
+  cands: readonly MeetingCandidate[],
+  out: Out,
+): void {
+  if (e.meetingCandidateId === undefined) return;
+  const c = cands.find((x) => x.id === e.meetingCandidateId);
+  if (!c) out.push({ file, id: e.id, message: `No same-day meeting "${e.meetingCandidateId}".` });
+  else if (minutesOf(e.at) >= minutesOf(c.start)) {
+    out.push({ file, id: e.id, message: "The invitation arrives after the meeting starts." });
+  }
+}
+
+function checkCandidates(
+  f: ScenarioFiles,
+  day: Weekday,
+  cands: readonly MeetingCandidate[],
+  count: number,
+  out: Out,
+): void {
+  const file = f.setup.files.playerSchedule;
+  const meetings = new Set(f.scheduleBank.meetings.map((m) => m.id));
+  const rooms = new Set(f.setup.roomBindings.map((r) => r.key));
+  const latest = minutesOf(f.rules.meeting.latestEnd);
+  for (const c of cands) {
+    if (!meetings.has(c.meetingId))
+      out.push({ file, id: c.id, message: `Unknown meeting "${c.meetingId}".` });
+    if (!rooms.has(c.roomKey))
+      out.push({ file, id: c.id, message: `Unknown room key "${c.roomKey}".` });
+    const s = minutesOf(c.start);
+    const e = minutesOf(c.end);
+    if (!(s >= minutesOf(DAY_START) && e > s && e <= latest)) {
+      out.push({
+        file,
+        id: c.id,
+        message: `Meeting ${c.start}–${c.end} must start by 09:00 and end by ${f.rules.meeting.latestEnd}.`,
+      });
+    }
+  }
+  if (!meetingsFeasible(cands, count)) {
+    out.push({
+      file,
+      id: day,
+      message: `${String(count)} non-overlapping meetings cannot be picked.`,
+    });
+  }
+}
+
+function checkLayout(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+  const file = f.setup.files.furnishingLayout;
+  const bankFile = f.setup.files.furnishingBank;
+  if (f.furnishingLayout.buildingId !== plan.buildingId) {
+    out.push({
+      file,
+      id: f.furnishingLayout.buildingId,
+      message: "The layout's building id differs from the plan's.",
+    });
+  }
+  duplicates(
+    bankFile,
+    f.furnishingBank.definitions.map((d) => d.id),
+    "furnishing",
+    out,
+  );
+  for (const d of f.furnishingBank.definitions)
+    if (d.assetPath !== undefined && d.modelKey !== undefined) {
+      out.push({
+        file: bankFile,
+        id: d.id,
+        message: "Give an asset path or a model key, not both.",
+      });
+    }
+  const defs = new Map(f.furnishingBank.definitions.map((d) => [d.id, d]));
+  duplicates(
+    file,
+    f.furnishingLayout.placements.map((p) => p.id),
+    "placement",
+    out,
+  );
+  for (const p of f.furnishingLayout.placements) {
+    const def = defs.get(p.furnishingId);
+    if (!def) out.push({ file, id: p.id, message: `Unknown furnishing "${p.furnishingId}".` });
+    if ((p.at === undefined) === (p.atPct === undefined)) {
+      out.push({ file, id: p.id, message: "Give exactly one of at and atPct." });
+    }
+    if (p.paletteId !== undefined && def && def.assetPath === undefined) {
+      out.push({ file, id: p.id, message: "A palette needs a furnishing with a GLB asset." });
+    }
+    space(plan, file, p.id, p.floorId, p.spaceId, out);
+  }
+  if (
+    !f.furnishingLayout.placements.some(
+      (p) => p.canStart && defs.get(p.furnishingId)?.kind === "workstation",
+    )
+  ) {
+    out.push({ file, id: undefined, message: "No placement is a workstation marked canStart." });
+  }
+}
+
+function checkFinishes(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+  const fin = f.finishes;
+  if (!fin) return;
+  const file = "building-finishes.json";
+  if (fin.buildingId !== plan.buildingId) {
+    out.push({
+      file,
+      id: fin.buildingId,
+      message: "The finishes' building id differs from the plan's.",
+    });
+  }
+  const presets = new Set((f.decorationBank?.presets ?? []).map((p) => p.id));
+  const preset = (id: string | undefined, at: string): void => {
+    if (id !== undefined && !presets.has(id))
+      out.push({ file, id: at, message: `Unknown preset "${id}".` });
+  };
+  preset(fin.defaultPresetId, "defaultPresetId");
+  const overrides = fin.roomOverrides ?? [];
+  duplicates(
+    file,
+    overrides.map((o) => key(o.floorId, o.spaceId)),
+    "room override",
+    out,
+  );
+  for (const o of overrides) {
+    space(plan, file, o.spaceId, o.floorId, o.spaceId, out);
+    preset(o.presetId, o.spaceId);
+  }
+}
+
+/**
+ * Cross-file checks beyond JSON Schema (docs/workweek/content-formats.md, "Validation beyond
+ * JSON Schema"): references, answer keys, Sudoku grids, pool sizes, deadlines and meeting pools.
+ * World checks (footprints, approaches, reachability) are in {@link checkScenarioWorld}.
+ */
+export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProblem[] {
+  const out: Out = [];
+  checkSetup(f, plan, out);
+  checkPeopleAndDialogue(f, out);
+  checkTrivia(f, out);
+  checkPuzzles(f, out);
+  checkTasks(f, out);
+  checkSchedule(f, out);
+  checkLayout(f, plan, out);
+  checkFinishes(f, plan, out);
+  return out;
+}

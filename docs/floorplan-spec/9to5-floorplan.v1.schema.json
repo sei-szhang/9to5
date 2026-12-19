@@ -16,7 +16,8 @@
         "id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 200
+          "maxLength": 200,
+          "pattern": "^(?:fb|f[0-9]+)-\\S+$"
         },
         "name": {
           "type": "string",
@@ -77,7 +78,8 @@
           "id": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "pattern": "^(?:fb|f[0-9]+)-\\S+$"
           },
           "name": {
             "type": "string",
@@ -103,7 +105,8 @@
                 "id": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 200
+                  "maxLength": 200,
+                  "pattern": "^(?:fb|f[0-9]+)-\\S+$"
                 },
                 "points": {
                   "minItems": 2,
@@ -154,7 +157,8 @@
                 "id": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 200
+                  "maxLength": 200,
+                  "pattern": "^(?:fb|f[0-9]+)-\\S+$"
                 },
                 "kind": {
                   "type": "string",
@@ -189,7 +193,9 @@
                 },
                 "name": {
                   "type": "string",
-                  "maxLength": 120
+                  "minLength": 1,
+                  "maxLength": 120,
+                  "pattern": "\\S"
                 },
                 "type": {
                   "type": "string",
@@ -225,7 +231,8 @@
               "required": [
                 "id",
                 "kind",
-                "polygon"
+                "polygon",
+                "name"
               ],
               "additionalProperties": false
             }
@@ -238,7 +245,8 @@
                 "id": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 200
+                  "maxLength": 200,
+                  "pattern": "^(?:fb|f[0-9]+)-\\S+$"
                 },
                 "kind": {
                   "type": "string",
@@ -263,7 +271,8 @@
                   "maxItems": 2
                 },
                 "width": {
-                  "type": "number"
+                  "type": "number",
+                  "exclusiveMinimum": 0
                 },
                 "connects": {
                   "type": "array",
@@ -271,17 +280,20 @@
                     {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 200
+                      "maxLength": 200,
+                      "pattern": "^(?:outside|(?:fb|f[0-9]+)-\\S+)$"
                     },
                     {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 200
+                      "maxLength": 200,
+                      "pattern": "^(?:outside|(?:fb|f[0-9]+)-\\S+)$"
                     }
                   ],
                   "items": false,
                   "minItems": 2,
-                  "maxItems": 2
+                  "maxItems": 2,
+                  "uniqueItems": true
                 },
                 "note": {
                   "type": "string",
@@ -307,7 +319,8 @@
                 "id": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 200
+                  "maxLength": 200,
+                  "pattern": "^(?:fb|f[0-9]+)-\\S+$"
                 },
                 "kind": {
                   "type": "string",
@@ -358,7 +371,8 @@
                 "id": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 200
+                  "maxLength": 200,
+                  "pattern": "^(?:fb|f[0-9]+)-\\S+$"
                 },
                 "polygon": {
                   "minItems": 3,
@@ -403,7 +417,8 @@
                 "id": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 200
+                  "maxLength": 200,
+                  "pattern": "^(?:fb|f[0-9]+)-\\S+$"
                 },
                 "kind": {
                   "type": "string",
@@ -448,7 +463,8 @@
                 "space": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 200
+                  "maxLength": 200,
+                  "pattern": "^(?:fb|f[0-9]+)-\\S+$"
                 },
                 "note": {
                   "type": "string",
@@ -484,7 +500,8 @@
           "id": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "pattern": "^(?:fb|f[0-9]+)-\\S+$"
           },
           "kind": {
             "type": "string",
@@ -499,7 +516,7 @@
             "maxLength": 80
           },
           "stops": {
-            "minItems": 1,
+            "minItems": 2,
             "type": "array",
             "items": {
               "type": "object",
@@ -507,7 +524,8 @@
                 "floor": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 200
+                  "maxLength": 200,
+                  "pattern": "^(?:fb|f[0-9]+)-\\S+$"
                 },
                 "at": {
                   "type": "array",
@@ -529,7 +547,8 @@
                 "at"
               ],
               "additionalProperties": false
-            }
+            },
+            "uniqueItems": true
           },
           "note": {
             "type": "string",
@@ -546,6 +565,7 @@
       }
     },
     "starts": {
+      "minItems": 1,
       "type": "array",
       "items": {
         "type": "object",
@@ -553,7 +573,8 @@
           "floor": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "pattern": "^(?:fb|f[0-9]+)-\\S+$"
           },
           "at": {
             "type": "array",

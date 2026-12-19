@@ -11,9 +11,13 @@ const positive = finite.refine((v) => v > 0, { error: "must be > 0" });
 const point = z.tuple([finite, finite]);
 const polygon = z.array(point).min(3);
 const note = z.string().max(400).optional();
+/** Plan element ID: `fb-` (building-wide) or `f<n>-` (owned by floor n), globally unique. */
+const planId = idSchema.regex(/^(?:fb|f[0-9]+)-\S+$/);
+/** A connection endpoint: a space ID on the same floor, or `outside`. */
+const endpoint = idSchema.regex(/^(?:outside|(?:fb|f[0-9]+)-\S+)$/);
 
 const wall = z.strictObject({
-  id: idSchema,
+  id: planId,
   points: z.array(point).min(2),
   kind: z.enum(["exterior", "interior"]).default("interior"),
   thicknessM: positive.optional(),
@@ -21,49 +25,52 @@ const wall = z.strictObject({
 });
 
 const space = z.strictObject({
-  id: idSchema,
+  id: planId,
   kind: z.enum(["room", "corridor", "lobby", "open"]),
   polygon,
   label: z.string().max(40).optional(),
-  name: z.string().max(120).optional(),
+  name: z.string().min(1).max(120).regex(/\S/),
   type: z.enum(ROOM_TYPES).optional(),
   restricted: z.boolean().default(false),
   note,
 });
 
 const connection = z.strictObject({
-  id: idSchema,
+  id: planId,
   kind: z.enum(["door", "double-door", "opening"]),
   at: point,
-  width: positive,
-  connects: z.tuple([idSchema, idSchema]),
+  width: positive.meta({ exclusiveMinimum: 0 }),
+  connects: z
+    .tuple([endpoint, endpoint])
+    .refine(([a, b]) => a !== b, { error: "must name two different ends" })
+    .meta({ uniqueItems: true }),
   note,
 });
 
 const obstacle = z.strictObject({
-  id: idSchema,
+  id: planId,
   kind: z.enum(["column", "shaft", "fixture", "other"]),
   polygon,
   note,
 });
 
 const voidArea = z.strictObject({
-  id: idSchema,
+  id: planId,
   polygon,
   label: z.string().max(80).optional(),
   note,
 });
 
 const poi = z.strictObject({
-  id: idSchema,
+  id: planId,
   kind: z.enum(POI_KINDS),
   at: point,
-  space: idSchema.optional(),
+  space: planId.optional(),
   note,
 });
 
 const floor = z.strictObject({
-  id: idSchema,
+  id: planId,
   name: z.string().min(1).max(80),
   level: z.number().int(),
   elevationM: finite.optional(),
@@ -77,15 +84,18 @@ const floor = z.strictObject({
 });
 
 const connector = z.strictObject({
-  id: idSchema,
+  id: planId,
   kind: z.enum(["stairs", "elevator"]),
   name: z.string().min(1).max(80),
-  stops: z.array(z.strictObject({ floor: idSchema, at: point })).min(1),
+  stops: z
+    .array(z.strictObject({ floor: planId, at: point }))
+    .min(2)
+    .meta({ uniqueItems: true }),
   note,
 });
 
 const start = z.strictObject({
-  floor: idSchema,
+  floor: planId,
   at: point,
   name: z.string().max(80).optional(),
 });
@@ -95,7 +105,7 @@ export const floorPlanSchema = z.strictObject({
   format: z.literal(FLOORPLAN_FORMAT),
   version: z.literal(FLOORPLAN_VERSION),
   building: z.strictObject({
-    id: idSchema.optional(),
+    id: planId.optional(),
     name: z.string().min(1).max(120),
     units: z.literal("m").default("m"),
     scale: z.strictObject({
@@ -108,7 +118,7 @@ export const floorPlanSchema = z.strictObject({
   }),
   floors: z.array(floor).min(1),
   connectors: z.array(connector).default([]),
-  starts: z.array(start),
+  starts: z.array(start).min(1),
   uncertain: z.array(z.string().max(400)).default([]),
 });
 

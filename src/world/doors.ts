@@ -1,12 +1,16 @@
 import { polygonContains, type FloorSpec, type Vec2 } from "../core";
 import { directionToPlan, lengthToPlan, toPlan } from "./plan";
 
-/** True when the door opens into a restricted room (it stays closed, doc 07 §2). */
+/**
+ * True when the door is secure (it stays closed, doc 07 §2): the compiled `secure` flag when
+ * present (derived from the connected spaces, SCR-030), else a restricted room on either side.
+ */
 export function doorIntoRestricted(
   floor: FloorSpec,
   door: FloorSpec["doors"][number],
   restrictedPolygons: readonly (readonly Vec2[])[],
 ): boolean {
+  if (door.secure !== undefined) return door.secure;
   const center = toPlan(floor, door.center);
   const dir = directionToPlan(floor, door.wallAngleRad);
   const n: Vec2 = [-dir[1], dir[0]];

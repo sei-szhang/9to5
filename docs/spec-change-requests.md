@@ -202,3 +202,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Doors can no longer be used by click or E. They open when the player bumps into them, ordinary doors close once the player is 3 m away, elevator doors close on their timer, and all doors close at day end. The Shift walk/run toggle and the E (use) key are removed: the player always runs and interacts by clicking. Q toggles the Work Week task list. The camera starts fully zoomed out. The minimap is shown or hidden with a button on it, not a setting. The day-length setting now applies to scenario runs.
 - Reason: Human playtest feedback on the Work Week build.
 - Impact on other modules / phases: `Simulation.toggleDoor` is removed; `HeldKeys.hurry` removed; `Settings.graphics.minimap` is no longer read (field kept for stored settings); new toast kinds `mail` and `reward`; `WorkWeekRun.onCompleted` and `roomOf`.
+
+## SCR-035: Task list details, filters and sort
+- Date / milestone: 2026-12-19, Work Week 1.1 playtest polish (feedback items 8–10)
+- Status: implemented-pending-spec
+- Spec sections affected: `docs/workweek` task list UI notes (gameplay-design "Tasks")
+- Change: Each task row shows its origin (email sender or coworker name), when it was accepted, type, difficulty (color plus text), the EP reward and PP range, the status, the due time, and for active tasks a bar of the time left between acceptance and deadline (may span days). Quick filters: status (All, Open, Abandoned, Completed; default Open) and type. Quick sort: due time (soonest first), EP, max PP (highest first). Expired tasks count as Abandoned.
+- Reason: Human playtest feedback items 8–10.
+- Impact on other modules / phases: `Offer.origin` and `TaskAttempt.acceptedAt` added to the run; new pure helpers in `src/workweek/tasklist.ts`. No data-format change.

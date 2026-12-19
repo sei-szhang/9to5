@@ -5,6 +5,8 @@ import { LoadingScreen, PlayScreen, type ChatPort, type PlayGraphics } from "../
 import type { AppServices } from "../composition-root";
 import { hrefFor, playModeOf, playStartOf } from "../router";
 import { loadPlayable } from "./building-catalog";
+import { buildLabel } from "../build-info";
+import { SettingsForm } from "../settings/SettingsScreen";
 
 type LoadState =
   | { readonly t: "loading" }
@@ -48,21 +50,18 @@ export function PlayRoute(props: {
     );
   }
   const settings = services.settings.settings.value;
-  const saveGraphics = (g: PlayGraphics): void => {
-    const current = services.settings.settings.value;
-    void services.settings.save({ ...current, graphics: { ...current.graphics, ...g } });
-  };
   return (
     <PlayScreen
       spec={state.spec}
-      graphics={settings.graphics}
+      graphics={settings.graphics satisfies PlayGraphics}
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}
       dayLengthMinutes={
         playModeOf(location.hash) === "free" ? undefined : settings.game.dayLengthMinutes
       }
       chat={chatPort(services.llm, isLlmConfigured(settings))}
-      onGraphics={saveGraphics}
+      settingsPanel={<SettingsForm services={services} inRun className="play-settings" />}
+      version={buildLabel()}
       onQuit={() => {
         location.hash = hrefFor("play");
       }}

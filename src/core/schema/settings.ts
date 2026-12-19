@@ -8,9 +8,6 @@ export const SETTINGS_SCHEMA_VERSION = 1;
 /** Graphics quality presets (doc 07 §6). */
 export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
 
-/** LLM record/replay modes (doc 09). */
-export const LLM_REPLAY_MODES = ["off", "record", "replay"] as const;
-
 /** Display unit systems; internal units are always meters (doc 03 §1). */
 export const UNIT_SYSTEMS = ["imperial", "metric"] as const;
 
@@ -36,7 +33,8 @@ export const settingsSchema = z.object({
         .min(LLM_CONFIG.minTimeoutMs)
         .max(LLM_CONFIG.maxTimeoutMs)
         .default(LLM_CONFIG.defaultTimeoutMs),
-      replayMode: z.enum(LLM_REPLAY_MODES).default("off"),
+      /** Off keeps the connection settings but sends nothing (human feedback). */
+      enabled: z.boolean().default(true),
     })
     .prefault({}),
   graphics: z
@@ -44,18 +42,18 @@ export const settingsSchema = z.object({
       quality: z.enum(GRAPHICS_QUALITIES).default("medium"),
       lowWalls: z.boolean().default(false),
       minimap: z.boolean().default(true),
+      /** Camera turn speed multiplier for drags. */
+      cameraRotationSpeed: z.number().min(0.25).max(3).default(1),
+      /** Performance overlay while playing (replaces the F3 hotkey). */
+      perfStats: z.boolean().default(false),
     })
     .prefault({}),
   game: z
     .object({
       dayLengthMinutes: z.number().min(1).max(60).default(6),
-      decisionTimeScale: z.number().min(0).max(1).default(0.25),
       seed: z.number().int().nonnegative().optional(),
-      presenterTools: z.boolean().default(false),
-      savesAtDayStartOnly: z.boolean().default(false),
     })
     .prefault({}),
-  content: z.object({ activePackId: z.string().min(1).default("sample-engineering") }).prefault({}),
   ui: z.object({ units: z.enum(UNIT_SYSTEMS).default("imperial") }).prefault({}),
 });
 
@@ -82,5 +80,5 @@ export function parseSettings(data: unknown): Result<Settings> {
 
 /** True when an LLM endpoint is configured. */
 export function isLlmConfigured(settings: Settings): boolean {
-  return settings.llm.endpoint !== "";
+  return settings.llm.enabled && settings.llm.endpoint !== "";
 }

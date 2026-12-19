@@ -86,25 +86,25 @@ describe("automatic doors (SCR-034)", () => {
   it("leave secure doors out: the archive stays shut", () => {
     const model = new FloorModelCache(spec).get("f1-floor");
     expect(model.geometry.doors.some((d) => d.door.id === "f1-archive-door")).toBe(false);
-    expect(model.geometry.doors.find((d) => d.door.id === "f1-lift-1-door")?.kind).toBe("elevator");
   });
 
-  it("elevator doors open on a bump, close by themselves, and open on arrival", () => {
+  it("elevator doors are static: no animated door, always passable, one assembly each (SCR-037)", () => {
+    const model = new FloorModelCache(spec).get("f1-floor");
+    expect(model.geometry.doors.some((d) => d.door.id.includes("-lift-"))).toBe(false);
+    const boxes = (kind: string): number =>
+      model.geometry.boxes.find((b) => b.kind === kind)?.instances.length ?? 0;
+    expect(boxes("elevator-frame")).toBe(9);
+    expect(boxes("elevator-panel")).toBe(6);
     const s = sim([10, 3]);
-    const lift = s.model.geometry.doors.find((d) => d.door.id === "f1-lift-1-door")!;
     s.respawn({
       floorId: "f1-floor",
-      position: lift.door.center,
+      position: [10, 2],
       facing: 0,
       source: "spawn-marker",
       startDeskIndex: undefined,
     });
-    s.step([]);
-    expect(s.doors.isOpen("f1-floor", "f1-lift-1-door")).toBe(true);
-    s.arriveOnFloor("f2-floor", "f1-connector-elevator-1");
-    expect(s.doors.isOpen("f2-floor", "f2-lift-1-door")).toBe(true);
-    s.doors.tick(DOOR_CONFIG.elevatorOpenS + 1, () => true);
-    expect(s.doors.isOpen("f2-floor", "f2-lift-1-door")).toBe(false);
+    for (let i = 0; i < 60; i += 1) s.step([]);
+    expect(s.doors.openOn("f1-floor").has("f1-lift-1-door")).toBe(false);
   });
 });
 

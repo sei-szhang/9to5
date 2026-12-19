@@ -5,6 +5,8 @@ import {
   createRenderer,
   drawMinimapBase,
   drawMinimapPlayer,
+  fromMinimap,
+  toMinimap,
   minimapTransform,
   type MinimapTransform,
   type QualityPreset,
@@ -28,7 +30,9 @@ import {
   type SpawnPoint,
 } from "../world";
 import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
+import type { MapMarker } from "./discovery";
 import type { SessionScene, Spot } from "./workweek-scene";
+import { Discovery, drawMarkers, markerAt, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge } from "../render";
 import type { RunStats } from "./scorecard";
 
@@ -367,6 +371,22 @@ export class GameSession {
     this.renderer.resize(width, height, window.devicePixelRatio || 1);
   }
 
+  /** Rooms explored so far; lives as long as the run, so it carries over between days. */
+  readonly discovery = new Discovery();
+
+  /** Restores explored rooms from a save. */
+  restoreDiscovery(state: DiscoveryState): void {
+    for (const k of state.rooms) {
+      const i = k.indexOf("/");
+      this.discovery.discover(k.slice(0, i), [k.slice(i + 1)]);
+    }
+  }
+
+  /** Map symbols of explored rooms on `floorId`. */
+  discoveredMarkers(floorId: string): readonly MapMarker[] {
+    return this.discovery.visible(this.options.scene?.markers ?? [], floorId);
+  }
+
   private doorKey = "";
   private floorLoads = 0;
 
@@ -385,6 +405,7 @@ export class GameSession {
     const shown = new Set<string>(room !== undefined ? [room] : []);
     for (const d of model.geometry.doors)
       if (open.has(d.door.id)) for (const r of d.roomIds) shown.add(r);
+    this.discovery.discover(model.floorId, shown);
     this.renderer.setHiddenRooms(
       new Set(
         model.geometry.slabs.filter((s) => s.enclosed && !shown.has(s.roomId)).map((s) => s.roomId),
@@ -640,7 +661,17 @@ export class GameSession {
     if (!ctx || !this.minimapT || !this.baseImage) return;
     ctx.putImageData(this.baseImage, 0, 0);
     const t = this.sim.playerTransform();
+    const mt = this.minimapT;
+    drawMarkers(ctx, this.discoveredMarkers(this.sim.model.floorId), (p) => toMinimap(mt, p), 4);
     drawMinimapPlayer(ctx, this.minimapT, t.pos, t.facing, this.renderer.viewDirection());
+  }
+
+  /** Label of the discovered symbol under a minimap pixel, for hover text. */
+  minimapHover(px: Vec2): string | undefined {
+    if (!this.minimapT) return undefined;
+    const p = fromMinimap(this.minimapT, px);
+    return markerAt(this.discoveredMarkers(this.sim.model.floorId), p, 8 / this.minimapT.scale)
+      ?.label;
   }
 
   private countFps(now: number): void {
@@ -968,6 +999,12 @@ export class GameSession {
       this.renderer.zoomBy(Math.sign(e.deltaY));
     });
     // A click on the minimap opens the full-floor map; it no longer walks there.
+    on(this.options.minimap, "pointermove", (e) => {
+      const r = this.options.minimap.getBoundingClientRect();
+      const k = this.options.minimap.width / Math.max(r.width, 1);
+      const label = this.minimapHover([(e.clientX - r.left) * k, (e.clientY - r.top) * k]);
+      this.options.minimap.title = label ?? "";
+    });
     on(this.options.minimap, "pointerdown", () => {
       this.options.onOpenMap?.();
     });

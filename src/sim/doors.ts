@@ -7,8 +7,6 @@ export const DOOR_CONFIG = {
   bumpM: 0.3,
   /** An open ordinary door closes once the player is farther than this from its center. */
   closeDistanceM: 3,
-  /** Seconds an elevator car door stays open after a call or an arrival. */
-  elevatorOpenS: 4,
   /** Half thickness of the blocker across a closed door gap. */
   blockerHalfM: 0.06,
 } as const;
@@ -25,12 +23,12 @@ type DynamicDoor = FloorModel["geometry"]["doors"][number];
 /**
  * Open/closed state of the doors the player passes (SCR-031, SCR-034). Every door starts closed.
  * Ordinary doors open when the player bumps into them and close when the player walks away
- * ({@link DOOR_CONFIG.closeDistanceM}); elevator car doors close by themselves after
- * {@link DOOR_CONFIG.elevatorOpenS}. Secure doors are not here: they never open.
+ * ({@link DOOR_CONFIG.closeDistanceM}). Elevator doors are static (SCR-037) and secure doors never
+ * open, so neither is here.
  */
 export class DoorStates {
-  /** `floor/door` → seconds left open (Infinity: until closed). */
-  private readonly open = new Map<string, number>();
+  /** `floor/door` keys of the open doors. */
+  private readonly open = new Set<string>();
   private version = 0;
 
   private static key(floorId: string, doorId: string): string {
@@ -46,12 +44,11 @@ export class DoorStates {
     return this.open.has(DoorStates.key(floorId, doorId));
   }
 
-  /** Opens a door; elevator doors get a timer. */
+  /** Opens a door until it is closed. */
   openDoor(floorId: string, door: DynamicDoor): void {
-    const seconds = door.kind === "elevator" ? DOOR_CONFIG.elevatorOpenS : Infinity;
     const k = DoorStates.key(floorId, door.door.id);
     if (!this.open.has(k)) this.version += 1;
-    this.open.set(k, seconds);
+    this.open.add(k);
   }
 
   closeDoor(floorId: string, doorId: string): void {
@@ -62,22 +59,8 @@ export class DoorStates {
   openOn(floorId: string): Set<string> {
     const prefix = `${floorId}/`;
     const out = new Set<string>();
-    for (const k of this.open.keys()) if (k.startsWith(prefix)) out.add(k.slice(prefix.length));
+    for (const k of this.open) if (k.startsWith(prefix)) out.add(k.slice(prefix.length));
     return out;
-  }
-
-  /** Counts elevator timers down; a door closes only when `canClose` allows (nobody in it). */
-  tick(dt: number, canClose: (floorId: string, doorId: string) => boolean): void {
-    for (const [k, left] of this.open) {
-      if (left === Infinity) continue;
-      const next = left - dt;
-      const slash = k.indexOf("/");
-      if (next > 0) this.open.set(k, next);
-      else if (canClose(k.slice(0, slash), k.slice(slash + 1))) {
-        this.open.delete(k);
-        this.version += 1;
-      }
-    }
   }
 
   clear(): void {

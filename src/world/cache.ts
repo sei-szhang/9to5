@@ -21,13 +21,29 @@ export class FloorModelCache {
       return cached;
     }
     const model = buildFloorModel(this.spec, floorId, this.config);
-    this.models.set(floorId, model);
+    this.put(model);
+    return model;
+  }
+
+  /** True when the floor's model is built and cached (no build happens). */
+  has(floorId: string): boolean {
+    return this.models.has(floorId);
+  }
+
+  /** Caches a model built elsewhere (it must come from this cache's building). */
+  put(model: FloorModel): void {
+    this.models.delete(model.floorId);
+    this.models.set(model.floorId, model);
     while (this.models.size > this.capacity) {
       const oldest = this.models.keys().next().value;
       if (oldest === undefined) break;
       this.models.delete(oldest);
     }
-    return model;
+  }
+
+  /** The building this cache builds floors of. */
+  get building(): BuildingSpec {
+    return this.spec;
   }
 
   /** Number of cached floors. */

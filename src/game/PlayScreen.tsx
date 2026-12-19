@@ -120,7 +120,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   return (
     <div class="play">
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
-      {loading ? <LoadingScreen name={props.spec.name} loading={loading} /> : null}
+      <LoadingFor name={props.spec.name} loading={loading} hud={hud} />
       <Corner hud={hud} minimap={minimap} showMap={showMap} setShowMap={setShowMap} />
       {hud ? <Hud hud={hud} /> : null}
       {paused ? null : (
@@ -508,6 +508,20 @@ function useGameSession(
   }, [props.spec]);
 }
 
+/** The loading screen: the building at start, then each floor on its first visit (SCR-040). */
+function LoadingFor(props: {
+  readonly name: string;
+  readonly loading: Loading | undefined;
+  readonly hud: HudState | undefined;
+}): JSX.Element | null {
+  if (props.loading) return <LoadingScreen name={props.name} loading={props.loading} />;
+  const floor = props.hud?.loadingFloor;
+  if (floor === undefined) return null;
+  return (
+    <LoadingScreen name={props.name} loading={{ fraction: 0.6, label: `Loading ${floor}…` }} />
+  );
+}
+
 /** Floor and room name sit on top of the minimap as one corner block (D-057). */
 function Corner(props: {
   readonly hud: HudState | undefined;
@@ -795,6 +809,7 @@ function DebugOverlay({ info }: { readonly info: DebugInfo }): JSX.Element {
         `fps    ${info.fps.toFixed(0)}`,
         `frame  ${info.frameMs.toFixed(1)} ms`,
         `tick   ${info.tickMs.toFixed(2)} ms`,
+        `floor  ${info.floorLoadMs === undefined ? "–" : `${info.floorLoadMs.toFixed(0)} ms load`}`,
         `draws  ${String(info.drawCalls)}`,
         `tris   ${String(info.triangles)}`,
         `cell   ${info.cellFlags}`,

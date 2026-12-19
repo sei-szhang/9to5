@@ -21,6 +21,8 @@ export type OpenedFolder =
 export function openFolder(
   folder: ScenarioFolder,
   stamp: { readonly now: string; readonly appVersion: string },
+  /** For Play: build and check only the start floor now (SCR-040). */
+  lazyFloors = false,
 ): OpenedFolder {
   const { files } = folder;
   if (formatOf(files.get("setup.json")) === "9to5-setup") {
@@ -35,6 +37,7 @@ export function openFolder(
         ...(finishes !== undefined ? { finishes } : {}),
         asset: (path) => folder.assets.get(path),
         ...stamp,
+        lazyFloors,
       },
     );
     if (load.scenario) return { kind: "scenario", scenario: load.scenario, assets: folder.assets };

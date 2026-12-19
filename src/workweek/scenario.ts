@@ -60,6 +60,8 @@ export function loadScenario(
     readonly asset: (path: string) => Uint8Array | undefined;
     readonly now: string;
     readonly appVersion: string;
+    /** Check the world only on the start computers' floors; other floors on their first visit. */
+    readonly lazyFloors?: boolean;
   },
 ): ScenarioLoad {
   const loaded = loadScenarioFiles(reader, setupName, options.finishes);
@@ -77,7 +79,7 @@ export function loadScenario(
   const layout = resolveLayout(files, plan);
   problems.push(...layout.problems);
   const base = compileFloorPlan(plan, { now: options.now, appVersion: options.appVersion });
-  const world = buildScenarioWorld(base, plan, files, layout.furnishings);
+  const world = buildScenarioWorld(base, plan, files, layout.furnishings, options.lazyFloors);
   problems.push(...world.problems);
   if (problems.length > 0) return { scenario: undefined, problems };
   return { scenario: { files, plan, world, finishes: resolveFinishes(files) }, problems };

@@ -52,7 +52,7 @@ export function PlayRoute(props: {
     if (folder) {
       setState(
         stateOf(
-          openFolder(folder, { now: new Date().toISOString(), appVersion: __APP_VERSION__ }),
+          openFolder(folder, { now: new Date().toISOString(), appVersion: __APP_VERSION__ }, true),
           seed,
         ),
       );

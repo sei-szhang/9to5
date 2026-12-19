@@ -134,6 +134,27 @@ export function buildFloorModel(
   };
 }
 
+/**
+ * The model of a floor whose building gained points of interest only (the session's computer
+ * station): the POIs and the drawn geometry are redone, the navigation grid is kept. Much cheaper
+ * than {@link buildFloorModel}, which the station would otherwise need a second time.
+ */
+export function withBuildingPois(model: FloorModel, building: BuildingSpec): FloorModel {
+  const spec = toGameSpec(building, model.config);
+  const floor = spec.floors.find((f) => f.id === model.floorId);
+  if (!floor) throw new RangeError(`Unknown floor ${model.floorId}`);
+  return {
+    ...model,
+    pois: floor.pois.map((p) => ({
+      id: p.id,
+      kind: p.kind,
+      position: toPlan(floor, p.position),
+      roomId: p.roomId,
+    })),
+    geometry: describeGeometry(spec, floor, model.config),
+  };
+}
+
 /** True when an agent of `radius` fits somewhere in the cell under the plan point. */
 export function isTraversable(
   grid: NavGrid,

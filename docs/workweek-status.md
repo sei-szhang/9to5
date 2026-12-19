@@ -15,6 +15,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #71 | GLB furnishings with palettes, finishes, coworkers with badges, the "Work Week Demo" lobby card (bundled synthetic scenario) | SCR-033 |
 | #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 6x6 Sudoku; UI in `src/game/WorkWeek*.tsx` | D-085 |
 | #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `scorecard.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-039, D-093 |
+| #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
 
 How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and Free Play still work.
 
@@ -24,6 +25,7 @@ How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and 
 - Solid furnishings and coworkers become `furnishing` obstacles. The loader checks that each footprint fits its room, that furnishings don't overlap, that door clearance is 0.75 m, and that every approach point can be reached from every start.
 - The demo world scale is pinned by the scenario (k = 1.6). Furnishings keep their GLB size.
 - Reputation is tracked from 1.1 (starts at 50, clamped to 0–100). EP and PP are awarded per the "Rewards" rules (SCR-039).
+- Play builds only the start floor up front (SCR-040). Scenario checks for other floors run on their first visit; the Scenario Editor and tests still check everything.
 - At 17:00 the run holds on the scorecard; Friday's scorecard ends the run. Saves are morning checkpoints kept in memory for the run on screen only.
 - Real floor plans and their JSON never go to GitHub. Fixtures are synthetic only.
 

@@ -28,6 +28,7 @@ import {
   type ConnectorZone,
   type FloorModel,
   type SpawnPoint,
+  withBuildingPois,
 } from "../world";
 import type { ChatSpot } from "./chat";
 import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
@@ -49,6 +50,8 @@ export interface HudState {
   readonly choice: FloorChoice | undefined;
   readonly fade: number;
   readonly debug: DebugInfo | undefined;
+  /** A floor being built on its first visit (SCR-040): its name, for the loading screen. */
+  readonly loadingFloor?: string | undefined;
   /** The 9to5 clock (issue #29); undefined in Free Play. */
   readonly clock:
     | {
@@ -71,6 +74,8 @@ export interface DebugInfo {
   readonly triangles: number;
   readonly tickMs: number;
   readonly cellFlags: string;
+  /** How long the last floor took to load, ms (start floor or a floor's first visit). */
+  readonly floorLoadMs: number | undefined;
 }
 
 /** Start point, station and floor models, computed before the 3D scene (loading screen). */
@@ -78,14 +83,16 @@ export interface PreparedSession {
   readonly spawn: SpawnPoint;
   readonly placed: ReturnType<typeof placeStation>;
   readonly models: FloorModelCache;
+  /** Milliseconds spent preparing (start point and start floor). */
+  readonly loadMs?: number;
 }
 
 function startSession(
   spec: BuildingSpec,
   options: Pick<SessionOptions, "seed" | "start" | "scene">,
+  base: FloorModelCache,
 ): SpawnPoint {
   if (options.scene) return options.scene.spawn;
-  const base = new FloorModelCache(spec);
   const modelFor = (id: string) => base.get(id);
   const rng = new Rng(options.seed);
   const start = options.start;
@@ -97,19 +104,39 @@ function startSession(
   );
 }
 
+/**
+ * Builds only the start floor, once (SCR-040): a Work Week scenario brings the models its checks
+ * built; otherwise a computer station is put beside the start point (issue #40, session-only and
+ * never saved) and the start floor's model just gains the station, without a second build.
+ */
 function finishPrepare(
   spec: BuildingSpec,
   spawn: SpawnPoint,
+  base: FloorModelCache,
   scene?: SessionScene,
 ): PreparedSession {
-  // A Work Week scenario has its own start computer; otherwise a computer station is put beside
-  // the start point (issue #40), session-only and never saved.
-  const placed = scene
-    ? { spec, station: scene.station }
-    : placeStation(spec, spawn, new FloorModelCache(spec).get(spawn.floorId));
+  if (scene) {
+    base.get(spawn.floorId);
+    return { spawn, placed: { spec, station: scene.station }, models: base };
+  }
+  const placed = placeStation(spec, spawn, base.get(spawn.floorId));
   const models = new FloorModelCache(placed.spec);
-  models.get(spawn.floorId);
+  models.put(withBuildingPois(base.get(spawn.floorId), placed.spec));
   return { spawn, placed, models };
+}
+
+/** The model cache a session starts from: the scenario's, else a new one. */
+function baseModels(spec: BuildingSpec, scene: SessionScene | undefined): FloorModelCache {
+  return scene?.models ?? new FloorModelCache(spec);
+}
+
+/** {@link prepareSession} without the loading-screen steps. */
+function prepareNow(
+  spec: BuildingSpec,
+  options: Pick<SessionOptions, "seed" | "start" | "scene">,
+): PreparedSession {
+  const base = baseModels(spec, options.scene);
+  return finishPrepare(spec, startSession(spec, options, base), base, options.scene);
 }
 
 const nextFrame = (): Promise<void> =>
@@ -128,13 +155,15 @@ export async function prepareSession(
 ): Promise<PreparedSession> {
   onProgress(0.15, "Finding a start point…");
   await nextFrame();
-  const spawn = startSession(spec, options);
+  const t0 = performance.now();
+  const base = baseModels(spec, options.scene);
+  const spawn = startSession(spec, options, base);
   onProgress(0.5, "Building the floor…");
   await nextFrame();
-  const prepared = finishPrepare(spec, spawn, options.scene);
+  const prepared = finishPrepare(spec, spawn, base, options.scene);
   onProgress(0.8, "Building the 3D scene…");
   await nextFrame();
-  return prepared;
+  return { ...prepared, loadMs: performance.now() - t0 };
 }
 
 /** Options of {@link GameSession}. */
@@ -255,7 +284,7 @@ export class GameSession {
   constructor(
     readonly spec: BuildingSpec,
     private readonly options: SessionOptions,
-    prepared: PreparedSession = finishPrepare(spec, startSession(spec, options), options.scene),
+    prepared: PreparedSession = prepareNow(spec, options),
   ) {
     const { spawn, placed } = prepared;
     this.spawn = spawn;
@@ -263,6 +292,9 @@ export class GameSession {
     this.debug = options.perfStats ?? false;
     this.station = placed.station;
     this.models = prepared.models;
+    this.floorLoadMs = prepared.loadMs;
+    // The start floor was checked with the scenario.
+    this.checkedFloors.add(spawn.floorId);
     this.sim = createSimulation(placed.spec, this.models, {
       seed: options.seed,
       spawn,
@@ -361,6 +393,7 @@ export class GameSession {
 
   /** Stops the loop and frees GPU resources. */
   dispose(): void {
+    this.disposed = true;
     cancelAnimationFrame(this.frameHandle);
     for (const c of this.cleanups) c();
     this.renderer.dispose();
@@ -499,7 +532,54 @@ export class GameSession {
 
   private isBlocked(night: boolean): boolean {
     const waiting = this.sim.choice !== undefined && !this.choiceAnswered;
-    return this.paused || document.hidden || waiting || night;
+    return this.paused || document.hidden || waiting || night || this.holdForFloor();
+  }
+
+  /** The floor being loaded for a stairs or elevator trip, if any (SCR-040). */
+  private loadingFloor: { readonly floorId: string; readonly name: string } | undefined;
+  /** Floors whose deferred scenario checks have run (or that never needed them). */
+  private readonly checkedFloors = new Set<string>();
+  /** Milliseconds the last floor load took (perf overlay). */
+  floorLoadMs: number | undefined;
+  private disposed = false;
+
+  /**
+   * Floors load on their first visit (SCR-040): when a trip heads to a floor that is not built
+   * yet, the simulation holds, the loading screen paints, then the floor is built and the trip
+   * goes on. Returns true while that happens.
+   */
+  private holdForFloor(): boolean {
+    if (this.loadingFloor) return true;
+    const tr = this.sim.transition;
+    if (tr.phase !== "fading-out" || this.models.has(tr.to)) return false;
+    const name = this.spec.floors.find((f) => f.id === tr.to)?.name ?? tr.to;
+    this.loadingFloor = { floorId: tr.to, name };
+    this.options.onHud(this.hud(undefined));
+    // Two frames: one for the loading screen to render, one for it to paint.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (this.disposed) return;
+        this.loadFloorNow(tr.to);
+        this.loadingFloor = undefined;
+        this.loop.resume();
+      });
+    });
+    return true;
+  }
+
+  /** Builds a floor's model, timing it. */
+  private loadFloorNow(floorId: string): void {
+    const t0 = performance.now();
+    this.models.get(floorId);
+    this.floorLoadMs = performance.now() - t0;
+  }
+
+  /** Runs the deferred scenario checks of a floor on its first visit (SCR-040). */
+  private checkFloorOnce(floorId: string): void {
+    if (this.checkedFloors.has(floorId)) return;
+    this.checkedFloors.add(floorId);
+    const problems = this.options.scene?.checkFloor?.(floorId) ?? [];
+    if (problems.length > 0) this.options.onNotice(`Scenario problems: ${problems.join(" ")}`);
   }
 
   /** HUD updates every `HUD_INTERVAL_MS`, and every frame while the day turns over. */
@@ -631,6 +711,7 @@ export class GameSession {
       hint: this.hint(near),
       choice: this.sim.choice,
       fade: Math.max(this.sim.fade(), this.nightFade),
+      loadingFloor: this.loadingFloor?.name,
       clock: this.clock(),
       debug: this.debug
         ? {
@@ -639,6 +720,7 @@ export class GameSession {
             drawCalls: stats.drawCalls,
             triangles: stats.triangles,
             tickMs: this.tickMs,
+            floorLoadMs: this.floorLoadMs,
             cellFlags: this.cursorPlan
               ? describeFlags(this.sim.model.grid.flagsAt(this.cursorPlan))
               : "–",
@@ -651,6 +733,7 @@ export class GameSession {
     const model = this.sim.model;
     if (model.floorId === this.loadedFloor) return;
     this.loadedFloor = model.floorId;
+    this.checkFloorOnce(model.floorId);
     this.renderer.loadFloor(model);
     this.floorLoads += 1;
     this.minimapT = minimapTransform(model, this.options.minimap.width);
@@ -836,7 +919,12 @@ export class GameSession {
       this.options.onSpot?.(spot.id);
       return true;
     }
-    this.moveTo(spot.approach, false);
+    // A coworker on a floor checked lazily (SCR-040) may have no approach yet: stand nearby.
+    const nav = this.sim.nav;
+    const target = nav.canStand(spot.approach)
+      ? spot.approach
+      : (nav.nearestStandable(spot.approach, SPOT_USE_M) ?? spot.approach);
+    this.moveTo(target, false);
     return false;
   }
 

@@ -525,14 +525,24 @@ function obstacleBoxes(
   ];
 }
 
-/** A stepped block rising along the long axis, away from the nearest stairs badge. */
+/**
+ * A stepped block rising away from the nearest stairs badge (the landing at the stairwell door).
+ * The run lies along the axis in which the badge sits outside the block; without a badge outside
+ * (hallway presets) it follows the long axis.
+ */
 function stairSteps(floor: FloorSpec, min: Vec2, max: Vec2, config: WorldConfig): BoxInstance[] {
-  const alongX = max[0] - min[0] >= max[1] - min[1];
   const center: Vec2 = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2];
   const badges = floor.pois.filter((p) => p.kind === "stairs-up" || p.kind === "stairs-down");
   const nearest = badges
     .map((p) => toPlan(floor, p.position))
     .sort((p, q) => distance(p, center) - distance(q, center))[0];
+  let alongX = max[0] - min[0] >= max[1] - min[1];
+  if (nearest) {
+    const outX = Math.max(min[0] - nearest[0], nearest[0] - max[0], 0);
+    const outY = Math.max(min[1] - nearest[1], nearest[1] - max[1], 0);
+    if (outX > outY) alongX = true;
+    else if (outY > outX) alongX = false;
+  }
   const rising = nearest ? (alongX ? nearest[0] < center[0] : nearest[1] < center[1]) : true;
   const n = config.stairSteps;
   const length = alongX ? max[0] - min[0] : max[1] - min[1];

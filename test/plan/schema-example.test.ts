@@ -89,6 +89,11 @@ describe("schema example", () => {
         expect(b.position[0]).toBeLessThan(24);
         expect(b.position[2] + b.size[2] / 2).toBeLessThan(4.2);
       }
+      // The run faces the stairwell door in the south wall (human feedback 7, D-101): the steps
+      // are thin along y, spread along y, and the lowest step is the one nearest the door.
+      const sorted = [...boxes].sort((a, b) => a.position[2] - b.position[2]);
+      for (const b of boxes) expect(b.size[2]).toBeLessThan(b.size[0]);
+      expect(sorted[sorted.length - 1]!.size[1]).toBeLessThan(sorted[0]!.size[1]);
     }
   });
 });

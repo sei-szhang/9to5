@@ -90,9 +90,10 @@ try {
   await shot("3d-settings-game");
   await page.keyboard.press("Escape");
   await settings.waitFor({ state: "detached", timeout: TIMEOUT });
+  // Esc only closes things (D-101): with nothing open it must not bring up Settings.
   await page.keyboard.press("Escape");
-  await settings.waitFor({ timeout: TIMEOUT });
-  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  if (await settings.isVisible()) throw new Error("Esc opened Settings with nothing open");
 
   step = "chat window";
   await page.keyboard.press("Enter");

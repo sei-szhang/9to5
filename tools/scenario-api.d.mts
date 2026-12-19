@@ -12,3 +12,12 @@ export function originAllowed(origin: string | undefined): boolean;
 export function listFolders(dir?: string, prefix?: string): Promise<ApiFolder[]>;
 /** Deletes a scenario folder by plain name; false for any other name. */
 export function deleteFolder(name: string, dir?: string): Promise<boolean>;
+/** Writes JSON files and GLB assets (base64) into a scenario folder; false for a bad name. */
+export function writeFolder(name: string, body: unknown, dir?: string): Promise<boolean>;
+/** Handles `/api/...` requests of the local server; true when the request was an API call. */
+export function handleApi(
+  req: import("node:http").IncomingMessage,
+  res: import("node:http").ServerResponse,
+  url: URL,
+  options?: { readonly dir?: string },
+): Promise<boolean>;

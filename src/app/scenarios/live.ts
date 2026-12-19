@@ -48,21 +48,27 @@ export interface RefreshResult {
 const fromBase64 = (text: string): Uint8Array =>
   Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 
+/** Calls the local server; undefined when it cannot be reached (any HTTP answer is returned). */
 async function call(
   path: string,
   init: RequestInit | undefined,
   fetcher: typeof fetch,
   base: string,
+  timeoutMs = 2500,
 ): Promise<Response | undefined> {
   try {
-    const res = await fetcher(`${base}${path}`, {
-      ...init,
-      signal: AbortSignal.timeout(2500),
-    });
-    return res.ok ? res : undefined;
+    return await fetcher(`${base}${path}`, { ...init, signal: AbortSignal.timeout(timeoutMs) });
   } catch {
     return undefined;
   }
+}
+
+/** True once a refresh reached the local server: it then knows which user folders exist. */
+let serverSeen = false;
+
+/** Whether the local server answered the last refresh (its folder list is then authoritative). */
+export function serverAnswered(): boolean {
+  return serverSeen;
 }
 
 /** Re-reads `content/user/` from the local server, replacing the live folders. */
@@ -71,16 +77,19 @@ export async function refreshLive(
   base: string = serverBase(),
 ): Promise<RefreshResult> {
   const res = await call("/api/scenarios", undefined, fetcher, base);
-  if (!res) {
+  if (!res?.ok) {
+    serverSeen = false;
     return {
       server: false,
       message:
-        "The local server is not running, so only the scenarios built into this file are listed. " +
-        "Run `npm run serve` for live refresh, or rebuild after adding a folder.",
+        "The local server is not running, so only the scenarios built into this file and the ones " +
+        "saved in this browser are listed. Run `npm run dev` (hot reload) or `npm run serve` to " +
+        "read and write content/user/ directly; no rebuild is needed for scenario files.",
     };
   }
   const body = (await res.json().catch(() => undefined)) as
     { folders?: ServerFolder[] } | undefined;
+  serverSeen = true;
   live.clear();
   for (const f of body?.folders ?? []) {
     live.set(f.id, {
@@ -95,31 +104,54 @@ export async function refreshLive(
   };
 }
 
-/**
- * Opens `content/user/` in the file explorer. A web page cannot do that on its own, so the local
- * server does it. Without the server the path is copied so it can be pasted into the explorer.
- */
-export async function openUserFolder(
-  fetcher: typeof fetch = fetch,
-  base: string = serverBase(),
-  clipboard: Pick<Clipboard, "writeText"> = navigator.clipboard,
-): Promise<string> {
-  const res = await call("/api/open-folder", { method: "POST" }, fetcher, base);
-  if (res) return "Opened the scenarios folder in your file explorer.";
-  const path = userFolderPath();
-  const copied = await clipboard.writeText(path).then(
-    () => true,
-    () => false,
-  );
-  return `A web page cannot open the file explorer. ${copied ? "The folder path is copied: " : "The folder is at "}${path}`;
+/** Bytes as base64 (for the local server's JSON body). */
+export function toBase64(bytes: Uint8Array): string {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
 }
 
-/** Deletes a live user scenario through the local server; false when the server is not there. */
+/**
+ * Writes files into `content/user/<name>/` through the local server and re-reads the folder list.
+ * False when the server is not running or refuses.
+ */
+export async function writeLiveFolder(
+  id: string,
+  files: Readonly<Record<string, string>>,
+  assets: Readonly<Record<string, string>> = {},
+  fetcher: typeof fetch = fetch,
+  base: string = serverBase(),
+): Promise<boolean> {
+  const name = id.replace(/^user\//, "");
+  const res = await call(
+    `/api/scenarios/${encodeURIComponent(name)}`,
+    {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ files, assets }),
+    },
+    fetcher,
+    base,
+    30_000,
+  );
+  if (!res?.ok) return false;
+  await refreshLive(fetcher, base);
+  return true;
+}
+
+/** How a delete went: done, no server to ask, or the server could not remove everything. */
+export type DeleteResult =
+  | { readonly status: "deleted" | "no-server" }
+  | { readonly status: "failed"; readonly message: string };
+
+/** Deletes a user scenario folder, with everything in it, through the local server. */
 export async function deleteLiveFolder(
   id: string,
   fetcher: typeof fetch = fetch,
   base: string = serverBase(),
-): Promise<boolean> {
+): Promise<DeleteResult> {
   const name = id.replace(/^user\//, "");
   const res = await call(
     `/api/scenarios/${encodeURIComponent(name)}`,
@@ -127,8 +159,13 @@ export async function deleteLiveFolder(
     fetcher,
     base,
   );
-  if (res) live.delete(id);
-  return res !== undefined;
+  if (!res) return { status: "no-server" };
+  if (!res.ok) {
+    const body = (await res.json().catch(() => undefined)) as { error?: string } | undefined;
+    return { status: "failed", message: body?.error ?? `The server refused to delete ${name}.` };
+  }
+  live.delete(id);
+  return { status: "deleted" };
 }
 
 const HIDDEN_KEY = "scenarios:hidden";

@@ -15,10 +15,11 @@ Shell, routing, screens and the composition root. Area: **Shell**.
 - **Scenarios**: `scenarios/` (SCR-036, SCR-042). `analyze.ts` works out present/missing elements
   from a scenario's files; `meta.ts` reads `scenario.json`; `bundled.ts` groups
   `content/{preset,user}/<name>/` into folders (`preset/<name>`, `user/<name>`); `live.ts` talks to
-  the optional local server (`tools/scenario-api.mjs`: Refresh, Open folder, Delete) and hides
-  deleted scenarios; `open.ts` loads a folder as a Work Week scenario, a preset building or a lone
-  floor plan; `ScenarioTable`, `ScenarioToolbar` and `ScenarioViewer` (a tab per element, `zip.ts`
-  for Save) are the shared UI.
+  the optional local server (`tools/scenario-api.mjs`: Refresh, Save, Delete) and hides
+  deleted scenarios; `store.ts` saves, creates, imports and deletes (local server, else
+  `browser.ts` browser storage, SCR-045); `open.ts` loads a folder as a Work Week scenario, a preset building or a lone
+  floor plan; `ScenarioTable`, `ScenarioToolbar` and `ScenarioViewer` (Setup / Floor Spec / Library tabs with Save and
+  Discard, `JsonFile`, `zip.ts` for Export zip) are the shared UI.
 - **Play lobby**: `play/PlayLobby.tsx` is the table, with Timed Play and Free Play for every
   scenario. `play/building-catalog.ts` only lists buildings saved in the browser.
 - **Main menu**: `menu/MainMenu.tsx`, with the GitHub link and a locally drawn QR code (`menu/qr.ts`).

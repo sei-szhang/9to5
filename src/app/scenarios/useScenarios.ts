@@ -3,11 +3,21 @@ import type { StoragePort } from "../../core";
 import { listPlayable } from "../play/building-catalog";
 import { summarizeScenario, type ScenarioSummary } from "./analyze";
 import { bundledFolders, summarizeFolder, type ScenarioFolder } from "./bundled";
-import { hiddenIds, liveFolder, liveFolders } from "./live";
+import { browserFolders, loadBrowserFolders } from "./browser";
+import { hiddenIds, liveFolder, liveFolders, refreshLive, serverAnswered } from "./live";
 
-/** The bundled folders with the live ones (read through the local server) taking their place. */
+/**
+ * Every scenario folder: the ones built into this file, then the ones kept in this browser, then
+ * the live ones read through the local server. When the server has answered, it is the authority
+ * on `content/user/`: a user folder it does not list is gone from disk and is not shown.
+ */
 export function allFolders(): ScenarioFolder[] {
-  const byId = new Map(bundledFolders().map((f) => [f.id, f] as const));
+  const byId = new Map(
+    bundledFolders()
+      .filter((f) => !serverAnswered() || !f.id.startsWith("user/"))
+      .map((f) => [f.id, f] as const),
+  );
+  for (const f of browserFolders()) byId.set(f.id, f);
   for (const f of liveFolders()) byId.set(f.id, f);
   return [...byId.values()].sort(
     (a, b) =>
@@ -23,6 +33,7 @@ export function folderById(id: string): ScenarioFolder | undefined {
 
 /** Every scenario row: presets, then your own, then floor plans saved in this browser. */
 export async function listScenarios(storage: StoragePort): Promise<ScenarioSummary[]> {
+  await loadBrowserFolders(storage);
   const hidden = await hiddenIds(storage);
   const folders = allFolders()
     .filter((f) => !hidden.has(f.id))
@@ -61,8 +72,15 @@ function withFloorplan(s: ScenarioSummary, floors: number): ScenarioSummary {
 /** The scenario list, reloaded when `version` changes. */
 export function useScenarios(storage: StoragePort, version: number): readonly ScenarioSummary[] {
   const [rows, setRows] = useState<readonly ScenarioSummary[]>(allFolders().map(summarizeFolder));
+  const [synced, setSynced] = useState(0);
+  // Ask the local server once when a list opens, so folders added on disk show up without a click.
+  useEffect(() => {
+    void refreshLive().then(() => {
+      setSynced(1);
+    });
+  }, []);
   useEffect(() => {
     void listScenarios(storage).then(setRows);
-  }, [storage, version]);
+  }, [storage, version, synced]);
   return rows;
 }

@@ -67,11 +67,11 @@ export function FloorSpecPanel(props: {
       <section class="fp-editor">
         <div class="fp-actions">
           <button type="button" class="ui-button" onClick={check}>
-            Check JSON
+            Validate JSON
           </button>
           {readOnly ? <span class="muted">Presets are read-only.</span> : null}
         </div>
-        <JsonEditor area={area} />
+        <JsonEditor area={area} label="floorplan spec JSON" />
       </section>
       <Report key={loaded.text} services={services} loaded={loaded} />
     </div>

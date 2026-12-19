@@ -1,110 +1,425 @@
 import type { JSX } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
+import { compileFloorPlan, validateFloorPlanText } from "../../plan";
 import type { AppServices } from "../composition-root";
 import { downloadBytes } from "../download";
 import { AuthoringHelp } from "../plans/AuthoringHelp";
 import { FloorSpecPanel } from "../plans/FloorSpecPanel";
-import { loadSpecText } from "../plans/spec-store";
+import { checkJson } from "../plans/JsonEditor";
+import { loadSpecText, saveSpec } from "../plans/spec-store";
 import { hrefFor, playHref } from "../router";
-import { ELEMENTS, formatOf, type ElementId, type ScenarioSummary } from "./analyze";
+import { layoutFiles, type ScenarioSummary } from "./analyze";
+import { JsonFile } from "./JsonFile";
 import { META_FILE, newMeta } from "./meta";
+import { copyScenario, saveFolder, savedNote, textsOfFolder } from "./store";
 import { folderById } from "./useScenarios";
 import { makeZip, type ZipEntry } from "./zip";
 import type { ScenarioFolder } from "./bundled";
+import { newFloorPlanText } from "./template";
 
-/** The tabs of the viewer: the info tab, then one per scenario element (floor spec first). */
-type TabId = "info" | ElementId;
+type TabId = "setup" | "floorplan" | "library";
+type Texts = ReadonlyMap<string, string>;
 
-/** Pretty JSON text of every file of a folder, by name. */
-function textsOf(folder: ScenarioFolder): Map<string, string> {
-  return new Map([...folder.files].map(([n, d]) => [n, JSON.stringify(d, null, 2)] as const));
-}
+const TOP_LABEL: Readonly<Record<TabId, string>> = {
+  setup: "Setup",
+  floorplan: "Floor Spec",
+  library: "Library",
+};
 
 /**
- * Scenario Viewer: one scenario as a whole. A tab per element (Floor Spec, Furnishings, ...), with
- * the parts of an element side by side, and the nested tabs for quizzes and puzzles. Files of a
- * preset are read-only; others can be edited, and Save downloads the whole folder as a zip
- * (human feedback 7, 9; SCR-042).
+ * Scenario Viewer and editor: one scenario as a whole, in three tabs (SCR-045). **Setup** holds
+ * `scenario.json`, `setup.json` and the files that say how the banks are used; **Floor Spec** the
+ * floor plan (edit/view, or how to make one from an image); **Library** one sub-tab per bank.
+ * Presets are read-only. For the rest the header Save and Discard cover the whole scenario, each
+ * tab and sub-tab shows `*` while it has unsaved edits, and each tab has its own Save and Discard.
  */
 export function ScenarioViewer(props: {
   readonly services: AppServices;
   readonly row: ScenarioSummary;
+  readonly onSaved?: () => void;
 }): JSX.Element {
   const { row, services } = props;
-  const folder = folderById(row.id);
   const readOnly = row.source === "preset";
-  const [texts, setTexts] = useState<ReadonlyMap<string, string>>(() =>
-    folder ? textsOf(folder) : new Map(),
-  );
-  const [edited, setEdited] = useState<ReadonlySet<string>>(new Set());
+  const d = useDraft(props);
   const [tab, setTab] = useState<TabId>("floorplan");
-  const [note, setNote] = useState("");
-  // A plan saved in this browser has no folder: its text comes from storage.
-  useEffect(() => {
-    if (folder || row.source !== "saved") return;
-    void loadSpecText(services.storage, row.id).then((text) => {
-      if (text !== undefined) setTexts(new Map([["floorplan.json", text]]));
-    });
-  }, [row.id]);
-  const change = (name: string, text: string): void => {
-    setTexts((m) => new Map(m).set(name, text));
-    setEdited((s) => new Set(s).add(name));
-  };
-  const view = useMemo(() => (row.source === "saved" ? savedRow(row, texts) : row), [row, texts]);
-  const save = (): void => {
-    const root = zipRoot(row);
-    downloadBytes(`${root}.zip`, makeZip(zipEntries(row, texts, folder)), "application/zip");
-    setNote(`Saved ${root}.zip. Unzip it into content/user/ and refresh to use your edits.`);
-  };
+  const dirtyAll = d.dirtyIn(d.allNames);
   return (
     <section class="scn-viewer">
-      <header class="scn-viewer__head">
-        <a class="ui-button ui-button--small" href={hrefFor("plans")}>
-          ‹ All scenarios
-        </a>
-        <h2 class="scn-detail__title">{row.name}</h2>
-        <span class="scn-actions">
-          <a class="ui-button ui-button--primary" href={playHref(row.id, "timed")}>
-            Timed Play
-          </a>
-          <button type="button" class="ui-button" onClick={save}>
-            Save scenario (zip)
-          </button>
-        </span>
-      </header>
-      <p class="muted" aria-live="polite">
-        {readOnly ? "Presets are read-only. " : ""}
-        {note}
-      </p>
-      <div class="fp-tabs" role="tablist">
-        {tabsOf(view).map(([id, label, state]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            class={`fp-tab${tab === id ? " fp-tab--active" : ""}${state === "missing" ? " fp-tab--missing" : ""}`}
-            onClick={() => {
-              setTab(id);
-            }}
-          >
-            {label}
-            {state === "missing" ? " –" : ""}
-          </button>
-        ))}
-      </div>
-      <TabBody
-        key={tab}
-        tab={tab}
-        row={view}
-        texts={texts}
-        edited={edited}
+      <ViewerHeader
+        row={row}
+        d={d}
         readOnly={readOnly}
         services={services}
-        onChange={change}
-        onNote={setNote}
+        onSaved={props.onSaved}
+        dirty={dirtyAll}
       />
+      <p class="muted" aria-live="polite">
+        {readOnly ? "Presets are read-only; copy one to your scenarios to edit it. " : ""}
+        {d.note}
+      </p>
+      <Tabs
+        items={(["setup", "floorplan", "library"] as const).map((id) => ({
+          id,
+          label: TOP_LABEL[id],
+          dirty: d.dirtyIn(d.groups[id]).length > 0,
+          missing: id === "floorplan" && d.floorFile === undefined,
+        }))}
+        active={tab}
+        onPick={setTab}
+      />
+      {readOnly ? null : (
+        <TabScope
+          label={TOP_LABEL[tab]}
+          dirty={d.dirtyIn(d.groups[tab])}
+          onSave={() => {
+            void d.save(d.groups[tab]);
+          }}
+          onDiscard={() => {
+            d.discard(d.dirtyIn(d.groups[tab]));
+          }}
+        />
+      )}
+      <TabBody tab={tab} d={d} row={row} services={services} readOnly={readOnly} />
     </section>
+  );
+}
+
+type Draft = ReturnType<typeof useDraft>;
+
+function ViewerHeader(props: {
+  readonly row: ScenarioSummary;
+  readonly d: Draft;
+  readonly readOnly: boolean;
+  readonly services: AppServices;
+  readonly onSaved: (() => void) | undefined;
+  readonly dirty: readonly string[];
+}): JSX.Element {
+  const { row, d, readOnly, services } = props;
+  const dirtyAll = props.dirty;
+  return (
+    <header class="scn-viewer__head">
+      <a class="ui-button ui-button--small" href={hrefFor("plans")}>
+        ‹ All scenarios
+      </a>
+      <h2 class="scn-detail__title">
+        {row.name}
+        {dirtyAll.length > 0 ? " *" : ""}
+      </h2>
+      <span class="scn-actions">
+        <a class="ui-button ui-button--primary" href={playHref(row.id, "timed")}>
+          Timed Play
+        </a>
+        {readOnly ? (
+          <button
+            type="button"
+            class="ui-button"
+            onClick={() => {
+              void copyScenario(services.storage, row, d.texts).then((id) => {
+                location.hash = hrefFor("plans", id);
+                props.onSaved?.();
+              });
+            }}
+          >
+            Copy to my scenarios
+          </button>
+        ) : (
+          <ScopeButtons
+            label="scenario"
+            dirty={dirtyAll.length}
+            onSave={() => {
+              void d.save(d.allNames);
+            }}
+            onDiscard={() => {
+              d.discard(dirtyAll);
+            }}
+          />
+        )}
+        <button type="button" class="ui-button" onClick={d.exportZip}>
+          Export zip
+        </button>
+      </span>
+    </header>
+  );
+}
+
+function TabBody(props: {
+  readonly tab: TabId;
+  readonly d: Draft;
+  readonly row: ScenarioSummary;
+  readonly services: AppServices;
+  readonly readOnly: boolean;
+}): JSX.Element {
+  const { tab, d, row, services, readOnly } = props;
+  const shared = {
+    row,
+    texts: d.texts,
+    baseline: d.baseline,
+    epoch: d.epoch,
+    readOnly,
+    onChange: d.change,
+  };
+  return (
+    <>
+      {tab === "setup" ? (
+        <FileTabs
+          {...shared}
+          files={d.groups.setup}
+          empty="This scenario has no setup files."
+          addMeta={() => {
+            d.change(
+              META_FILE,
+              JSON.stringify(newMeta(row.name, new Date().toISOString().slice(0, 10)), null, 2),
+            );
+          }}
+        />
+      ) : null}
+      {tab === "floorplan" ? (
+        <FloorSpecTab
+          services={services}
+          file={d.floorFile}
+          text={d.floorFile === undefined ? undefined : d.texts.get(d.floorFile)}
+          baselineText={d.floorFile === undefined ? undefined : d.baseline.get(d.floorFile)}
+          epoch={d.epoch}
+          readOnly={readOnly}
+          onChange={d.change}
+          onAdd={(name) => {
+            d.change(name, newFloorPlanText(row.name));
+          }}
+        />
+      ) : null}
+      {tab === "library" ? (
+        <FileTabs {...shared} files={d.groups.library} empty="This scenario has no banks." />
+      ) : null}
+    </>
+  );
+}
+
+function TabScope(props: {
+  readonly label: string;
+  readonly dirty: readonly string[];
+  readonly onSave: () => void;
+  readonly onDiscard: () => void;
+}): JSX.Element {
+  return (
+    <div class="scn-scope">
+      <span class="muted">
+        {props.dirty.length > 0
+          ? `Unsaved changes in ${props.label}.`
+          : `No unsaved changes in ${props.label}.`}
+      </span>
+      <ScopeButtons
+        label="tab"
+        dirty={props.dirty.length}
+        onSave={props.onSave}
+        onDiscard={props.onDiscard}
+      />
+    </div>
+  );
+}
+
+/**
+ * The scenario's texts and their saved baseline: edit, discard and save by file name. A file is
+ * dirty while its text differs from the baseline; saving writes it (local server, else this
+ * browser) and makes it the new baseline.
+ */
+function useDraft(props: {
+  readonly services: AppServices;
+  readonly row: ScenarioSummary;
+  readonly onSaved?: (() => void) | undefined;
+}) {
+  const { row, services } = props;
+  const folder = folderById(row.id);
+  const [baseline, setBaseline] = useState<Texts>(() =>
+    folder ? textsOfFolder(folder) : new Map(),
+  );
+  const [texts, setTexts] = useState<Texts>(baseline);
+  const [epoch, setEpoch] = useState(0);
+  const [note, setNote] = useState("");
+  useSavedPlan(services, row, folder === undefined, (m) => {
+    setBaseline(m);
+    setTexts(m);
+  });
+  const layout = useMemo(() => layoutFiles(row, folder?.files ?? new Map()), [row, folder]);
+  const floorFile = row.source === "saved" ? "floorplan.json" : layout.floorplan;
+  const groups: Readonly<Record<TabId, readonly string[]>> = {
+    setup: row.source === "saved" ? [] : layout.setup,
+    floorplan: floorFile ? [floorFile] : [],
+    library: layout.library,
+  };
+  const dirtyIn = (names: readonly string[]): string[] =>
+    names.filter((n) => texts.get(n) !== baseline.get(n));
+  const change = (name: string, text: string): void => {
+    setTexts((m) => new Map(m).set(name, text));
+  };
+  const discard = (names: readonly string[]): void => {
+    setTexts((m) => restored(m, baseline, names));
+    setEpoch((e) => e + 1);
+    setNote("Discarded unsaved changes.");
+  };
+  const save = async (names: readonly string[]): Promise<void> => {
+    const changed = syntaxChecked(texts, dirtyIn(names));
+    if (typeof changed === "string") {
+      setNote(changed);
+      return;
+    }
+    if (changed.size === 0) return;
+    if (row.source === "saved") {
+      const message = await saveBrowserPlan(services, changed.get("floorplan.json") ?? "");
+      setNote(message);
+      if (!message.startsWith("Saved")) return;
+    } else {
+      const meta = texts.get(META_FILE);
+      if (meta !== undefined) changed.set(META_FILE, withModified(meta));
+      setNote(savedNote(await saveFolder(services.storage, row.id, changed), row.id));
+    }
+    setTexts((m) => new Map([...m, ...changed]));
+    setBaseline((b) => new Map([...b, ...changed]));
+    setEpoch((e) => e + 1);
+    props.onSaved?.();
+  };
+  const exportZip = (): void => {
+    const root = zipRoot(row);
+    downloadBytes(`${root}.zip`, makeZip(zipEntries(row, texts, folder)), "application/zip");
+    setNote(`Exported ${root}.zip. Unzip it into content/user/ to use it.`);
+  };
+  const allNames = [...groups.setup, ...groups.floorplan, ...groups.library];
+  return {
+    baseline,
+    texts,
+    epoch,
+    note,
+    groups,
+    floorFile,
+    allNames,
+    dirtyIn,
+    change,
+    discard,
+    save,
+    exportZip,
+  };
+}
+
+/** A plan saved in this browser has no folder: its text comes from storage. */
+function useSavedPlan(
+  services: AppServices,
+  row: ScenarioSummary,
+  noFolder: boolean,
+  onLoaded: (texts: Texts) => void,
+): void {
+  useEffect(() => {
+    if (!noFolder || row.source !== "saved") return;
+    void loadSpecText(services.storage, row.id).then((text) => {
+      if (text !== undefined) onLoaded(new Map([["floorplan.json", text]]));
+    });
+  }, [row.id]);
+}
+
+/** `texts` with the named files put back to their baseline (removed when they had none). */
+function restored(texts: Texts, baseline: Texts, names: readonly string[]): Map<string, string> {
+  const next = new Map(texts);
+  for (const n of names) {
+    const original = baseline.get(n);
+    if (original === undefined) next.delete(n);
+    else next.set(n, original);
+  }
+  return next;
+}
+
+/** The dirty files' texts, or a message naming the first one that is not valid JSON. */
+function syntaxChecked(texts: Texts, names: readonly string[]): Map<string, string> | string {
+  const out = new Map<string, string>();
+  for (const n of names) {
+    const text = texts.get(n);
+    if (text === undefined) continue;
+    const verdict = checkJson(text);
+    if (!verdict.ok) return `Not saved: ${n} is not valid JSON. ${verdict.message}`;
+    out.set(n, text);
+  }
+  return out;
+}
+
+/** Saves an edited floor plan kept in this browser (the plan must be playable). */
+async function saveBrowserPlan(services: AppServices, text: string): Promise<string> {
+  const check = validateFloorPlanText(text);
+  if (!check.plan || !check.playable) {
+    return "Not saved: fix the floor plan's errors first (Validate JSON lists them).";
+  }
+  const spec = compileFloorPlan(check.plan, {
+    now: new Date().toISOString(),
+    appVersion: __APP_VERSION__,
+  });
+  await saveSpec(services.storage, spec, text);
+  return `Saved "${spec.name}" in this browser.`;
+}
+
+/** Today as `YYYY-MM-DD`, written into `modified` of a scenario.json text when it parses. */
+function withModified(text: string): string {
+  try {
+    const doc = JSON.parse(text) as Record<string, unknown>;
+    return JSON.stringify({ ...doc, modified: new Date().toISOString().slice(0, 10) }, null, 2);
+  } catch {
+    return text;
+  }
+}
+
+function ScopeButtons(props: {
+  readonly label: string;
+  readonly dirty: number;
+  readonly onSave: () => void;
+  readonly onDiscard: () => void;
+}): JSX.Element {
+  return (
+    <span class="scn-actions">
+      <button
+        type="button"
+        class="ui-button ui-button--primary"
+        disabled={props.dirty === 0}
+        onClick={props.onSave}
+      >
+        Save {props.label}
+      </button>
+      <button
+        type="button"
+        class="ui-button"
+        disabled={props.dirty === 0}
+        onClick={props.onDiscard}
+      >
+        Discard changes
+      </button>
+    </span>
+  );
+}
+
+function Tabs<T extends string>(props: {
+  readonly items: readonly {
+    readonly id: T;
+    readonly label: string;
+    readonly dirty: boolean;
+    readonly missing?: boolean;
+  }[];
+  readonly active: T;
+  readonly onPick: (id: T) => void;
+  readonly nested?: boolean;
+}): JSX.Element {
+  return (
+    <div class={`fp-tabs${props.nested ? " fp-tabs--nested" : ""}`} role="tablist">
+      {props.items.map((t) => (
+        <button
+          key={t.id}
+          type="button"
+          role="tab"
+          aria-selected={props.active === t.id}
+          class={`fp-tab${props.active === t.id ? " fp-tab--active" : ""}${t.missing ? " fp-tab--missing" : ""}`}
+          onClick={() => {
+            props.onPick(t.id);
+          }}
+        >
+          {t.label}
+          {t.dirty ? " *" : ""}
+          {t.missing ? " –" : ""}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -116,7 +431,7 @@ function zipRoot(row: ScenarioSummary): string {
 /** Every file of the scenario with its edits, plus a `scenario.json` when it had none. */
 function zipEntries(
   row: ScenarioSummary,
-  texts: ReadonlyMap<string, string>,
+  texts: Texts,
   folder: ScenarioFolder | undefined,
 ): ZipEntry[] {
   const enc = new TextEncoder();
@@ -131,112 +446,65 @@ function zipEntries(
   return entries;
 }
 
-/** A saved browser plan has one file, which is its floor plan. */
-function savedRow(row: ScenarioSummary, texts: ReadonlyMap<string, string>): ScenarioSummary {
-  const present = texts.has("floorplan.json");
-  return {
-    ...row,
-    elements: {
-      ...row.elements,
-      floorplan: {
-        id: "floorplan",
-        present,
-        files: [{ name: "floorplan.json", present }],
-      },
-    },
-  };
-}
-
-function tabsOf(row: ScenarioSummary): readonly (readonly [TabId, string, "ok" | "missing"])[] {
-  const els = ELEMENTS.map(
-    (e) =>
-      [
-        e.id,
-        e.id === "floorplan" ? "Floor Spec" : e.label,
-        row.elements[e.id].present ? "ok" : "missing",
-      ] as const,
-  );
-  return [["info", "Info", "ok"] as const, ...els];
-}
-
-interface BodyProps {
-  readonly tab: TabId;
+interface FilesProps {
+  readonly files: readonly string[];
+  readonly empty: string;
   readonly row: ScenarioSummary;
-  readonly texts: ReadonlyMap<string, string>;
-  readonly edited: ReadonlySet<string>;
+  readonly texts: Texts;
+  readonly baseline: Texts;
+  readonly epoch: number;
   readonly readOnly: boolean;
-  readonly services: AppServices;
   readonly onChange: (name: string, text: string) => void;
-  readonly onNote: (text: string) => void;
+  readonly addMeta?: () => void;
 }
 
-function TabBody(props: BodyProps): JSX.Element {
-  const { tab, row, texts } = props;
-  if (tab === "info") return <InfoTab {...props} />;
-  const el = row.elements[tab];
-  if (tab === "floorplan") return <FloorSpecTab {...props} />;
-  if (el.files.length === 0) {
-    return (
-      <p class="muted">This scenario has no {tab === "quizzes" ? "quizzes or puzzles" : tab}.</p>
-    );
-  }
-  if (tab === "quizzes") return <NestedFiles {...props} names={el.files.map((f) => f.name)} />;
+/** A sub-tab per file, each with the shared JSON editor. */
+function FileTabs(props: FilesProps): JSX.Element {
+  const [name, setName] = useState(props.files[0] ?? "");
+  const current = props.files.includes(name) ? name : (props.files[0] ?? "");
+  if (props.files.length === 0) return <p class="muted">{props.empty}</p>;
+  const text = props.texts.get(current);
   return (
-    <div class="scn-panes">
-      {el.files.map((f) => (
-        <JsonPane
-          key={f.name}
-          name={f.name}
-          text={f.present ? texts.get(f.name) : undefined}
-          readOnly={props.readOnly}
-          onChange={(t) => {
-            props.onChange(f.name, t);
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-/** Floor Spec tab: the spec checker and viewer, then how to make a floor plan. */
-function FloorSpecTab(props: BodyProps): JSX.Element {
-  const { row, texts } = props;
-  const file = row.elements.floorplan.files.find((f) => f.present)?.name;
-  const text = file === undefined ? undefined : texts.get(file);
-  const isSpec = text !== undefined && formatOf(safeParse(text)) === "9to5-floorplan";
-  return (
-    <div class="scn-floor">
-      {file === undefined || text === undefined ? (
-        <p class="muted">This scenario has no floor plan yet.</p>
-      ) : isSpec ? (
-        <FloorSpecPanel
-          services={props.services}
-          name={file}
+    <div class="scn-nested">
+      <Tabs
+        nested
+        active={current}
+        onPick={setName}
+        items={props.files.map((n) => ({
+          id: n,
+          label: n,
+          dirty: props.texts.get(n) !== props.baseline.get(n),
+          missing: !props.texts.has(n),
+        }))}
+      />
+      {current === META_FILE ? <MetaSummary row={props.row} /> : null}
+      {text === undefined && current === META_FILE && !props.readOnly ? (
+        <p>
+          <span class="muted">This scenario has no {META_FILE} yet. </span>
+          <button type="button" class="ui-button" onClick={props.addMeta}>
+            Add {META_FILE}
+          </button>
+        </p>
+      ) : (
+        <JsonFile
+          key={`${current}:${String(props.epoch)}`}
+          name={current}
           text={text}
           readOnly={props.readOnly}
+          dirty={text !== props.baseline.get(current)}
           onChange={(t) => {
-            props.onChange(file, t);
+            props.onChange(current, t);
           }}
         />
-      ) : (
-        <JsonPane name={file} text={text} readOnly onChange={() => undefined} />
       )}
-      <details class="scn-howto">
-        <summary>How to make a floor plan</summary>
-        <AuthoringHelp />
-      </details>
     </div>
   );
 }
 
-/** Info tab: the metadata file, the setup and any file no element claims. */
-function InfoTab(props: BodyProps): JSX.Element {
-  const { row, texts } = props;
-  const claimed = new Set(ELEMENTS.flatMap((e) => row.elements[e.id].files.map((f) => f.name)));
-  const others = row.files.filter((n) => !claimed.has(n) && n !== META_FILE && n !== "setup.json");
+function MetaSummary({ row }: { readonly row: ScenarioSummary }): JSX.Element {
   const m = row.meta;
   return (
-    <div class="scn-info">
+    <>
       <dl class="scn-meta">
         {(
           [
@@ -258,25 +526,6 @@ function InfoTab(props: BodyProps): JSX.Element {
           <dd>{row.floors ?? "–"}</dd>
         </div>
       </dl>
-      {row.source !== "saved" && !texts.has(META_FILE) ? (
-        <p>
-          <span class="muted">This scenario has no {META_FILE} yet. </span>
-          {props.readOnly ? null : (
-            <button
-              type="button"
-              class="ui-button"
-              onClick={() => {
-                props.onChange(
-                  META_FILE,
-                  JSON.stringify(newMeta(row.name, new Date().toISOString().slice(0, 10)), null, 2),
-                );
-              }}
-            >
-              Add {META_FILE}
-            </button>
-          )}
-        </p>
-      ) : null}
       {row.metaProblems.length > 0 ? (
         <ul class="scn-detail__missing">
           {row.metaProblems.map((p) => (
@@ -284,122 +533,83 @@ function InfoTab(props: BodyProps): JSX.Element {
           ))}
         </ul>
       ) : null}
-      <div class="scn-panes">
-        {[META_FILE, "setup.json"]
-          .filter((n) => texts.has(n))
-          .map((n) => (
-            <JsonPane
-              key={n}
-              name={n}
-              text={texts.get(n)}
-              readOnly={props.readOnly}
-              onChange={(t) => {
-                props.onChange(n, t);
-              }}
-            />
-          ))}
-      </div>
-      {others.length > 0 ? (
-        <>
-          <h3>Other files</h3>
-          <NestedFiles {...props} names={others} />
-        </>
-      ) : null}
-    </div>
+    </>
   );
 }
 
-/** One nested tab per file (quizzes and puzzles have many JSON files). */
-function NestedFiles(props: BodyProps & { readonly names: readonly string[] }): JSX.Element {
-  const [name, setName] = useState(props.names[0] ?? "");
-  const current = props.names.includes(name) ? name : (props.names[0] ?? "");
-  const present = props.texts.has(current);
-  return (
-    <div class="scn-nested">
-      <div class="fp-tabs fp-tabs--nested" role="tablist">
-        {props.names.map((n) => (
-          <button
-            key={n}
-            type="button"
-            role="tab"
-            aria-selected={n === current}
-            class={`fp-tab${n === current ? " fp-tab--active" : ""}${props.texts.has(n) ? "" : " fp-tab--missing"}`}
-            onClick={() => {
-              setName(n);
-            }}
-          >
-            {n}
-          </button>
-        ))}
-      </div>
-      <JsonPane
-        key={current}
-        name={current}
-        text={present ? props.texts.get(current) : undefined}
-        readOnly={props.readOnly}
-        onChange={(t) => {
-          props.onChange(current, t);
-        }}
-      />
-    </div>
-  );
-}
+type FloorSub = "edit" | "image";
 
-function safeParse(text: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return undefined;
-  }
-}
-
-/** One JSON file: its name, whether it parses, and an editable (or read-only) text box. */
-export function JsonPane(props: {
-  readonly name: string;
+/** Floor Spec tab: Edit / View (checker, problem list and map) and Create a Floor Plan from Image. */
+function FloorSpecTab(props: {
+  readonly services: AppServices;
+  readonly file: string | undefined;
   readonly text: string | undefined;
+  readonly baselineText: string | undefined;
+  readonly epoch: number;
   readonly readOnly: boolean;
-  readonly onChange: (text: string) => void;
+  readonly onChange: (name: string, text: string) => void;
+  readonly onAdd: (name: string) => void;
 }): JSX.Element {
-  const { name, text } = props;
-  const [value, setValue] = useState(text ?? "");
-  useEffect(() => {
-    setValue(text ?? "");
-  }, [text === undefined]);
-  const error = useMemo(() => {
-    if (text === undefined) return "";
-    try {
-      JSON.parse(value);
-      return "";
-    } catch (e) {
-      return e instanceof Error ? e.message : "Not valid JSON.";
-    }
-  }, [value, text]);
+  const { file, text } = props;
+  const [sub, setSub] = useState<FloorSub>("edit");
+  // Decided once per file from its saved text, so a typo while editing never swaps the editor.
+  const isSpec = useMemo(
+    () => /"format"\s*:\s*"9to5-floorplan"/.test(props.baselineText ?? text ?? ""),
+    [file, props.epoch],
+  );
   return (
-    <div class="scn-pane">
-      <div class="scn-pane__head">
-        <strong>{name}</strong>
-        {text === undefined ? (
-          <span class="scn-detail__missing"> (missing)</span>
-        ) : error ? (
-          <span class="scn-detail__missing"> · {error}</span>
+    <div class="scn-floor">
+      <Tabs
+        nested
+        active={sub}
+        onPick={setSub}
+        items={[
+          { id: "edit" as const, label: "Edit / View", dirty: text !== props.baselineText },
+          { id: "image" as const, label: "Create a Floor Plan from Image", dirty: false },
+        ]}
+      />
+      <div hidden={sub !== "edit"}>
+        {file === undefined || text === undefined ? (
+          <p>
+            <span class="muted">This scenario has no floor plan yet. </span>
+            {props.readOnly ? null : (
+              <button
+                type="button"
+                class="ui-button"
+                onClick={() => {
+                  props.onAdd(file ?? "floorplan.json");
+                }}
+              >
+                Add a starting floor plan
+              </button>
+            )}
+          </p>
+        ) : isSpec ? (
+          <FloorSpecPanel
+            key={`${file}:${String(props.epoch)}`}
+            services={props.services}
+            name={file}
+            text={text}
+            readOnly={props.readOnly}
+            onChange={(t) => {
+              props.onChange(file, t);
+            }}
+          />
         ) : (
-          <span class="muted"> · valid JSON</span>
+          <JsonFile
+            key={`${file}:${String(props.epoch)}`}
+            name={file}
+            text={text}
+            readOnly={props.readOnly}
+            onChange={(t) => {
+              props.onChange(file, t);
+            }}
+          />
         )}
       </div>
-      {text === undefined ? null : (
-        <textarea
-          class="scn-pane__text"
-          spellcheck={false}
-          wrap="off"
-          readOnly={props.readOnly}
-          aria-label={`${name} JSON`}
-          value={value}
-          onInput={(e) => {
-            setValue(e.currentTarget.value);
-            props.onChange(e.currentTarget.value);
-          }}
-        />
-      )}
+      <div hidden={sub !== "image"}>
+        <AuthoringHelp />
+      </div>
     </div>
   );
 }

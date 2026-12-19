@@ -43,11 +43,13 @@ The formats are documented in `docs/workweek/content-formats.md`, the metadata f
 `python3 docs/workweek/tools/check_example.py content/preset/<folder>/setup.json`. Use synthetic
 data only in committed folders.
 
-## Refresh, open folder, delete
+## Refresh, save, import, delete
 
 A built `9to5.html` embeds `content/` at build time, so a new folder in `content/user/` shows up
-after `npm run build`. For live updates run `npm run serve` and open the page it prints: the
-**Refresh** button then re-reads `content/user/`, **Open scenarios folder** opens it in your file
-explorer, and **Delete** removes a user scenario's folder. Without the server a web page cannot
-touch the disk, so Open scenarios folder copies the folder's path instead and Delete hides the
-scenario in this browser (its files stay until you remove the folder).
+after `npm run build`. Scenario files need no rebuild if the page comes from a local server: run
+`npm run dev` (hot reload of the code too) or `npm run serve` (the built file) and open the page it
+prints. **Refresh** then re-reads `content/user/`, **Save**, **Create scenario** and **Import
+scenario folder** write there, and **Delete** removes a user scenario's whole folder. Opening
+`9to5.html` straight from disk has no server (Refresh says so): Save, Create and Import then keep
+the scenario in this browser, Export zip downloads it, and Delete hides a scenario built into the
+file.

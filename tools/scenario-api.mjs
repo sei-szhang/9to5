@@ -1,8 +1,7 @@
-// Local scenario API used by `npm run serve` (tools/serve.mjs): lists the folders of content/user/,
-// opens that folder in the file explorer and deletes a scenario folder. A built 9to5.html embeds
-// content/ at build time, so this is how Refresh, "Open folder" and Delete reach the disk.
-import { execFile } from "node:child_process";
-import { mkdir, readdir, readFile, rm } from "node:fs/promises";
+// Local scenario API used by `npm run serve` (tools/serve.mjs) and `npm run dev` (vite.config.ts):
+// lists the folders of content/user/, writes files into one and deletes one. A built 9to5.html
+// embeds content/ at build time, so this is how Refresh, Save, Import and Delete reach the disk.
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -58,19 +57,56 @@ export async function listFolders(dir = USER_DIR, prefix = "user") {
   return folders.sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** Deletes `<dir>/<name>`; false when the name is not a plain folder name. */
+/** Deletes `<dir>/<name>` with everything in it; false when the name is not a plain folder name. */
 export async function deleteFolder(name, dir = USER_DIR) {
   if (!NAME.test(name)) return false;
-  await rm(join(dir, name), { recursive: true, force: true });
+  await rm(join(dir, name), { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+  // Report a folder that is still there (a locked file, say) instead of claiming success.
+  const left = await stat(join(dir, name)).then(
+    () => true,
+    () => false,
+  );
+  if (left) throw new Error(`Could not delete everything in ${name}.`);
   return true;
 }
 
-/** Opens a folder in the platform's file explorer. */
-export async function openInExplorer(dir = USER_DIR, run = execFile) {
-  await mkdir(dir, { recursive: true });
-  const command =
-    process.platform === "win32" ? "explorer" : process.platform === "darwin" ? "open" : "xdg-open";
-  run(command, [dir], () => undefined).unref?.();
+const JSON_NAME = /^[\w][\w.-]*\.json$/;
+const ASSET = /^furnishing-assets\/[\w][\w.-]*\.glb$/;
+
+/**
+ * Writes files into `<dir>/<name>`: `files` maps JSON file names to text, `assets` maps
+ * `furnishing-assets/x.glb` to base64. Other names are refused; false when the name or any file name is bad.
+ */
+export async function writeFolder(name, body, dir = USER_DIR) {
+  if (!NAME.test(name) || typeof body !== "object" || body === null) return false;
+  const files = body.files ?? {};
+  const assets = body.assets ?? {};
+  const fileNames = Object.keys(files);
+  const assetNames = Object.keys(assets);
+  if (!fileNames.every((n) => JSON_NAME.test(n) && typeof files[n] === "string")) return false;
+  if (!assetNames.every((n) => ASSET.test(n) && typeof assets[n] === "string")) return false;
+  const base = join(dir, name);
+  await mkdir(base, { recursive: true });
+  for (const n of fileNames) await writeFile(join(base, n), files[n], "utf8");
+  if (assetNames.length > 0) await mkdir(join(base, "furnishing-assets"), { recursive: true });
+  for (const n of assetNames) await writeFile(join(base, n), Buffer.from(assets[n], "base64"));
+  return true;
+}
+
+/** Reads a request body as JSON (at most 256 MB); undefined when it is not JSON. */
+async function readJson(req) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > 256 * 1024 * 1024) return undefined;
+    chunks.push(chunk);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    return undefined;
+  }
 }
 
 /** Handles `/api/...`; returns true when the request was an API call. */
@@ -82,7 +118,7 @@ export async function handleApi(req, res, url, options = {}) {
     return true;
   }
   res.setHeader("access-control-allow-origin", origin ?? "*");
-  res.setHeader("access-control-allow-methods", "GET, POST, DELETE, OPTIONS");
+  res.setHeader("access-control-allow-methods", "GET, PUT, DELETE, OPTIONS");
   if (req.method === "OPTIONS") {
     res.writeHead(204).end();
     return true;
@@ -93,12 +129,16 @@ export async function handleApi(req, res, url, options = {}) {
   const dir = options.dir ?? USER_DIR;
   if (req.method === "GET" && url.pathname === "/api/scenarios") {
     json(200, { folders: await listFolders(dir) });
-  } else if (req.method === "POST" && url.pathname === "/api/open-folder") {
-    await openInExplorer(dir, options.run);
-    json(200, { ok: true });
+  } else if (req.method === "PUT" && url.pathname.startsWith("/api/scenarios/")) {
+    const name = decodeURIComponent(url.pathname.slice("/api/scenarios/".length));
+    json((await writeFolder(name, await readJson(req), dir)) ? 200 : 400, { ok: true });
   } else if (req.method === "DELETE" && url.pathname.startsWith("/api/scenarios/")) {
     const name = decodeURIComponent(url.pathname.slice("/api/scenarios/".length));
-    json((await deleteFolder(name, dir)) ? 200 : 400, { ok: true });
+    try {
+      json((await deleteFolder(name, dir)) ? 200 : 400, { ok: true });
+    } catch (e) {
+      json(500, { error: e instanceof Error ? e.message : "Delete failed." });
+    }
   } else {
     json(404, { error: "Not found" });
   }

@@ -4,7 +4,6 @@ import type { StoragePort } from "../../core";
 import { hrefFor, playHref } from "../router";
 import {
   isEditable,
-  removeScenario,
   ScenarioTable,
   ScenarioToolbar,
   useScenarios,
@@ -18,28 +17,11 @@ import {
 export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.Element {
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
-  const [confirming, setConfirming] = useState<string | undefined>();
   const rows = useScenarios(storage, version);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
-  const actions = (row: ScenarioSummary): JSX.Element => (
-    <RowActions
-      row={row}
-      confirming={confirming === row.id}
-      onDelete={() => {
-        if (confirming !== row.id) {
-          setConfirming(row.id);
-          return;
-        }
-        setConfirming(undefined);
-        void removeScenario(storage, row).then((message) => {
-          if (message) setNote(message);
-          bump();
-        });
-      }}
-    />
-  );
+  const actions = (row: ScenarioSummary): JSX.Element => <RowActions row={row} />;
   return (
     <div class="screen play-lobby">
       <p class="screen__lead">
@@ -63,12 +45,8 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
   );
 }
 
-function RowActions(props: {
-  readonly row: ScenarioSummary;
-  readonly confirming: boolean;
-  readonly onDelete: () => void;
-}): JSX.Element {
-  const { row } = props;
+/** Play buttons only: deleting and editing belong to the Scenario Editor (human feedback 9). */
+function RowActions({ row }: { readonly row: ScenarioSummary }): JSX.Element {
   return (
     <span class="scn-actions">
       <a class="ui-button ui-button--primary" href={playHref(row.id, "timed")}>
@@ -81,16 +59,6 @@ function RowActions(props: {
         <a class="ui-button" href={hrefFor("plans", row.id)} aria-label={`Edit ${row.name}`}>
           Edit
         </a>
-      ) : null}
-      {isEditable(row) || row.source === "user" ? (
-        <button
-          type="button"
-          class="ui-button"
-          aria-label={`Delete ${row.name}`}
-          onClick={props.onDelete}
-        >
-          {props.confirming ? "Click again to delete" : "Delete"}
-        </button>
       ) : null}
     </span>
   );

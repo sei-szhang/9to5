@@ -29,11 +29,17 @@ export function findMatch(text: string, query: string, from: number, backwards =
 }
 
 /**
- * The large floorplan spec JSON box (human feedback): built-in search (Enter / Shift+Enter, or
+ * The JSON box used for every scenario file (human feedback; SCR-045): built-in search (Enter / Shift+Enter, or
  * Ctrl+F in the box) and a status bar with the caret's line and column and the line count. The
  * textarea stays uncontrolled so large pastes stay fast.
  */
-export function JsonEditor({ area }: { area: RefObject<HTMLTextAreaElement | null> }): JSX.Element {
+export function JsonEditor({
+  area,
+  label = "JSON",
+}: {
+  readonly area: RefObject<HTMLTextAreaElement | null>;
+  readonly label?: string;
+}): JSX.Element {
   const [status, setStatus] = useState({ line: 1, col: 1, lines: 1 });
   const [query, setQuery] = useState("");
   const [found, setFound] = useState("");
@@ -75,8 +81,8 @@ export function JsonEditor({ area }: { area: RefObject<HTMLTextAreaElement | nul
         class="fp-json__text"
         spellcheck={false}
         wrap="off"
-        placeholder="Paste or edit floorplan spec JSON here, then Check JSON."
-        aria-label="Floorplan spec JSON"
+        placeholder={`Paste or edit the ${label} here, then Validate JSON.`}
+        aria-label={label}
         onInput={update}
         onKeyUp={update}
         onClick={update}
@@ -146,4 +152,32 @@ function SearchBar(props: {
       </span>
     </div>
   );
+}
+
+/** The result of a syntax check: ok, or what is wrong and where. */
+export type JsonCheck = { readonly ok: true } | { readonly ok: false; readonly message: string };
+
+/** Checks that `text` is JSON; on failure says what is wrong, with line and column when known. */
+export function checkJson(text: string): JsonCheck {
+  try {
+    JSON.parse(text);
+    return { ok: true };
+  } catch (e) {
+    const raw = e instanceof Error ? e.message : "Not valid JSON.";
+    const at = /position (\d+)/.exec(raw);
+    if (/line \d+/.test(raw)) return { ok: false, message: raw };
+    const offset = at ? Number(at[1]) : guessOffset(raw, text);
+    if (offset === undefined) return { ok: false, message: raw };
+    const { line, col } = caretInfo(text, offset);
+    return { ok: false, message: `${raw} (near line ${String(line)}, column ${String(col)})` };
+  }
+}
+
+/** Browsers that omit the position quote the text around the error; find that text in `text`. */
+function guessOffset(message: string, text: string): number | undefined {
+  const m = /Unexpected token '(.)', "(.*)" is not valid JSON/s.exec(message);
+  if (!m) return undefined;
+  const snippet = (m[2] ?? "").replace(/^\.\.\./, "").replace(/\.\.\.$/, "");
+  const at = text.indexOf(snippet);
+  return at < 0 ? undefined : at + Math.max(0, snippet.indexOf(m[1] ?? ""));
 }

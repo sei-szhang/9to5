@@ -5,7 +5,8 @@ import {
   hiddenIds,
   hideScenario,
   liveFolders,
-  openUserFolder,
+  serverAnswered,
+  writeLiveFolder,
   refreshLive,
   serverBase,
 } from "./live";
@@ -36,27 +37,36 @@ describe("live scenarios from the local server (SCR-042)", () => {
     expect([...(liveFolders()[0]?.assets.get("x.glb") ?? [])]).toEqual([1, 2, 3]);
     const none = await refreshLive(down, "http://x");
     expect(none.server).toBe(false);
-    expect(none.message).toMatch(/npm run serve/);
+    expect(none.message).toMatch(/npm run dev/);
     expect(liveFolders()).toHaveLength(1);
   });
 
-  it("opens the folder through the server, or copies its path", async () => {
-    expect(await openUserFolder(reply({ ok: true }), "http://x")).toMatch(/Opened/);
-    let copied = "";
-    const message = await openUserFolder(down, "http://x", {
-      writeText: (t: string) => {
-        copied = t;
-        return Promise.resolve();
-      },
-    });
-    expect(copied).toBe("/repo/content/user");
-    expect(message).toMatch(/cannot open the file explorer/);
+  it("writes files through the server and re-reads the folders", async () => {
+    const calls: string[] = [];
+    const fetcher: typeof fetch = (url, init) => {
+      calls.push(`${init?.method ?? "GET"} ${typeof url === "string" ? url : "?"}`);
+      return Promise.resolve(new Response(JSON.stringify({ ok: true, folders: [] })));
+    };
+    expect(await writeLiveFolder("user/mine", { "a.json": "{}" }, {}, fetcher, "http://x")).toBe(
+      true,
+    );
+    expect(calls).toEqual(["PUT http://x/api/scenarios/mine", "GET http://x/api/scenarios"]);
+    expect(serverAnswered()).toBe(true);
+    expect(await writeLiveFolder("user/mine", {}, {}, down, "http://x")).toBe(false);
   });
 
   it("deletes through the server and hides a scenario when it is not there", async () => {
-    expect(await deleteLiveFolder("user/mine", reply({ ok: true }), "http://x")).toBe(true);
+    expect(await deleteLiveFolder("user/mine", reply({ ok: true }), "http://x")).toEqual({
+      status: "deleted",
+    });
     expect(liveFolders()).toHaveLength(0);
-    expect(await deleteLiveFolder("user/mine", down, "http://x")).toBe(false);
+    expect(await deleteLiveFolder("user/mine", down, "http://x")).toEqual({ status: "no-server" });
+    const refused: typeof fetch = () =>
+      Promise.resolve(new Response(JSON.stringify({ error: "locked" }), { status: 500 }));
+    expect(await deleteLiveFolder("user/mine", refused, "http://x")).toEqual({
+      status: "failed",
+      message: "locked",
+    });
     const storage = new MemoryStorage();
     await hideScenario(storage, "user/mine");
     expect([...(await hiddenIds(storage))]).toEqual(["user/mine"]);

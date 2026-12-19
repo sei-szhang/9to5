@@ -6,6 +6,7 @@ const JOBS = [
   ["format", "npm run format:check"],
   ["typecheck", "npm run typecheck"],
   ["boundaries", "npm run boundaries"],
+  ["paths", "npm run paths"],
   ["unit_golden", "npm run test:coverage"],
   ["content", "npm run content:validate"],
   ["build", "npm run build"],

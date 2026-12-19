@@ -36,7 +36,7 @@ import type { MapMarker } from "./discovery";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, markerAt, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge } from "../render";
-import type { RunStats } from "./scorecard";
+import type { RunStats } from "./run-stats";
 
 export { SPOT_USE_M };
 /** How close (m) a click must land to a coworker to pick them. */

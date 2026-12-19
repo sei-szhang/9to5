@@ -14,7 +14,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #70 | `src/workweek` module: scenario loader, schema checks (zod `fromJSONSchema`, no Ajv because of CSP), cross-file checks, furnishing placement and reachability | SCR-033 |
 | #71 | GLB furnishings with palettes, finishes, coworkers with badges, the "Work Week Demo" lobby card (bundled synthetic scenario) | SCR-033 |
 | #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 6x6 Sudoku; UI in `src/game/WorkWeek*.tsx` | D-085 |
-| (this PR) | End-of-day scorecard (`src/game/Scorecard.tsx`, `scorecard.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-038, D-090 |
+| #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `scorecard.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-038, D-091 |
 
 How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and Free Play still work.
 

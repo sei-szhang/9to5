@@ -1,10 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
 const FLOOR = "f1-floor";
 const MON = 0;
 const TUE = 1;
+
+// Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
+vi.setConfig({ testTimeout: 30_000 });
 
 describe("Work Week Demo, scripted playthrough", () => {
   it("starts at the computer on Monday 09:00 with the welcome mail", () => {

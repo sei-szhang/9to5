@@ -39,7 +39,7 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
   const latest = useRef(props);
   latest.current = props;
   const chat = useChatController(latest);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [tab, setTab] = useState<Tab>("chat");
   const [focusTick, setFocusTick] = useState(0);
   const [, bump] = useState(0);
@@ -189,7 +189,8 @@ function ChatInput(props: {
 }): JSX.Element {
   const field = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    field.current?.focus();
+    // Open on the Chat tab from the start without taking the keys; focus only when asked.
+    if (props.focusTick > 0) field.current?.focus();
   }, [props.focusTick]);
   return (
     <form

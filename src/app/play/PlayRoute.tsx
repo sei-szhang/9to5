@@ -1,3 +1,4 @@
+import { dayLengthFor } from "./day-length";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { isLlmConfigured, type BuildingSpec, type LlmPort } from "../../core";
@@ -92,18 +93,24 @@ export function PlayRoute(props: {
       start={playStartOf(location.hash) ?? "random"}
       scene={state.scene}
       scenario={state.scenario}
-      dayLengthMinutes={
-        state.scenario
-          ? state.scenario.files.rules.clock.realMinutesPerDay
-          : playModeOf(location.hash) === "free"
-            ? undefined
-            : settings.game.dayLengthMinutes
-      }
-      chat={chatPort(services.llm, isLlmConfigured(settings))}
+      dayLengthMinutes={dayLengthFor(
+        state.scenario,
+        settings.game.dayLengthMinutes,
+        !state.scenario && playModeOf(location.hash) === "free",
+      )}
+      chat={chatPort(
+        services.llm,
+        isLlmConfigured(settings),
+        settings.llm.endpoint,
+        settings.llm.model,
+      )}
       settingsPanel={<SettingsForm services={services} inRun className="play-settings" />}
       version={buildLabel()}
       onQuit={() => {
         location.hash = hrefFor("play");
+      }}
+      onNotify={(kind, text) => {
+        services.status.notify(kind, text);
       }}
       onNotice={(text) => {
         services.status.notify("info", text);
@@ -118,9 +125,11 @@ function randomSeed(): number {
 }
 
 /** The AI Chat app's view of the LLM endpoint (issue #40). */
-function chatPort(llm: LlmPort, available: boolean): ChatPort {
+function chatPort(llm: LlmPort, available: boolean, endpoint: string, model: string): ChatPort {
   return {
     available,
+    endpoint,
+    model,
     send: async (messages, signal) => (await llm.complete({ messages }, signal)).text,
   };
 }

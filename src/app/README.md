@@ -7,12 +7,12 @@ Shell, routing, screens and the composition root. Area: **Shell**.
 - **Routing**: hash routes (`router.ts`, works from `file://`): menu, `#/play` lobby,
   `#/play/<id>` (D-041), settings (tabs, D-032), diagnostics (spikes), about.
 - **Scenario Editor**: `plans/` + `scenarios/ScenarioPanel.tsx` (`#/plans`, `#/plans/<buildingId>`):
-  a Scenario tab (which elements a scenario has or misses, read-only contents, SCR-034) and the
+  a Scenario tab (which elements a scenario has or misses, read-only contents, SCR-035) and the
   floor spec viewer: open, edit, check, save and test floorplan specs (SCR-028, D-081); spec text is
   kept in the storage blob store.
 - **Build info**: `build-info.ts` (`BUILD`, `buildLabel`) from Vite defines `__APP_VERSION__`,
   `__BUILD_HASH__`, `__BUILD_DATE__` (build time in UTC; "dev" and "" without git, D-080).
-- **Scenarios**: `scenarios/` (SCR-034). `analyze.ts` works out present/missing elements from a
+- **Scenarios**: `scenarios/` (SCR-035). `analyze.ts` works out present/missing elements from a
   scenario's files; `bundled.ts` groups `content/**` (demos, `content/user/`, presets) into
   folders; `folder.ts` reads a folder the player chooses (kept in memory); `open.ts` loads a
   folder as a Work Week scenario or a lone floor plan; `ScenarioTable` is the shared table.

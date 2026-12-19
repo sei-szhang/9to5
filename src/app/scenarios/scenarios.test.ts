@@ -9,7 +9,7 @@ const STAMP = { now: "2026-12-19T00:00:00.000Z", appVersion: "test" };
 const DEMO = "content/work-week-demo/";
 const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}example-floor.9to5.json`, "utf8"));
 
-describe("scenario summaries (SCR-034)", () => {
+describe("scenario summaries (SCR-035)", () => {
   it("shows the Work Week Demo as complete", () => {
     const demo = bundledSummaries().find((s) => s.id === "work-week-demo");
     expect(demo).toBeDefined();

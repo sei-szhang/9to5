@@ -195,7 +195,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Interactions (third PR): A DOM-free `WorkWeekRun` keeps run state: Inbox delivery by time (each message once), offers with exact EP, PP range and deadline, acceptance only before the deadline and 17:00, expiry, task attempts (active, completed with outcome, abandoned, expired) with their selected questions or puzzle and current entries, coworker badges (task offer, work talk, chat) and work conversations (prompt frozen per coworker and day, retired once answered, follow-up line, Reputation delta). Draws use streams seeded by run seed and event (offer id, coworker/day). The start computer has Inbox, Tasks and AI Chat; coworker panels show the badge text and the personality label beside its color; quiz (five choices, explanation) and 6×6 Sudoku (2×3 boxes, givens fixed, Submit when full, conflicts marked, entries kept on close) panels pause the clock.
 - Impact on other modules / phases: The legacy content packs stay for their validator only. Work Week 1.2 adds EP/PP, needs, fetch completion, checkpoints and the week end on top of `WorkWeekRun`.
 
-## SCR-034: `content/` layout, Scenario Editor and scenario table
+## SCR-034: Automatic doors, always-run, Q task list, minimap button, click-only interaction
+- Date / milestone: 2026-12-19, Work Week 1.1 playtest polish
+- Status: implemented-pending-spec
+- Spec sections affected: doc 08 §3 (input), SCR-031 (usable doors), doc 07 §5 (camera default), `docs/workweek` UI notes
+- Change: Doors can no longer be used by click or E. They open when the player bumps into them, ordinary doors close once the player is 3 m away, elevator doors close on their timer, and all doors close at day end. The Shift walk/run toggle and the E (use) key are removed: the player always runs and interacts by clicking. Q toggles the Work Week task list. The camera starts fully zoomed out. The minimap is shown or hidden with a button on it, not a setting. The day-length setting now applies to scenario runs.
+- Reason: Human playtest feedback on the Work Week build.
+- Impact on other modules / phases: `Simulation.toggleDoor` is removed; `HeldKeys.hurry` removed; `Settings.graphics.minimap` is no longer read (field kept for stored settings); new toast kinds `mail` and `reward`; `WorkWeekRun.onCompleted` and `roomOf`.
+
+## SCR-035: `content/` layout, Scenario Editor and scenario table
 - Date / milestone: 2026-12-19 / human feedback items 11-14 after Work Week 1.1
 - Status: implemented-pending-spec
 - Spec sections affected: docs/workweek/README.md and content-formats.md (example location), doc 13 (bundled pack), doc 02 §3 (repository layout), FR-APP-02 (Play lobby), FR-CNT-02

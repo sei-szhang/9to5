@@ -6,6 +6,9 @@ import type { LlmMessage } from "../core";
 export interface ChatPort {
   /** False when no LLM endpoint is configured: the app is grayed out. */
   readonly available: boolean;
+  /** Where messages go, shown in the app's intro (no key or secrets). */
+  readonly endpoint?: string;
+  readonly model?: string;
   /** Sends the conversation and resolves with the assistant's reply. */
   send(messages: readonly LlmMessage[], signal?: AbortSignal): Promise<string>;
 }
@@ -31,6 +34,9 @@ export function ComputerScreen(props: {
   readonly chat: ChatPort | undefined;
   readonly onClose: () => void;
   readonly apps?: readonly ComputerApp[];
+  /** The AI Chat conversation, kept by the caller so it survives closing the computer. */
+  readonly history: readonly LlmMessage[];
+  readonly onHistory: (messages: LlmMessage[]) => void;
 }): JSX.Element {
   const [app, setApp] = useState<string>("desktop");
   const extra = props.apps?.find((a) => a.id === app);
@@ -50,7 +56,7 @@ export function ComputerScreen(props: {
   const chatOk = props.chat?.available === true;
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label="Computer">
-      <div class="computer__screen">
+      <div class="computer__screen computer__screen--computer">
         <div class="computer__bar">
           <span>{app === "chat" ? "AI Chat" : (extra?.label ?? "Desktop")}</span>
           <span class="computer__bar-actions">
@@ -71,7 +77,7 @@ export function ComputerScreen(props: {
           </span>
         </div>
         {app === "chat" && props.chat ? (
-          <ChatApp chat={props.chat} />
+          <ChatApp chat={props.chat} messages={props.history} setMessages={props.onHistory} />
         ) : extra ? (
           <div class="computer__app-body">{extra.render()}</div>
         ) : (
@@ -127,8 +133,25 @@ function Desktop(props: {
   );
 }
 
-function ChatApp({ chat }: { readonly chat: ChatPort }): JSX.Element {
-  const [messages, setMessages] = useState<LlmMessage[]>([]);
+/** "Connected to <endpoint> (model <model>)", from the settings. */
+export function chatIntro(chat: ChatPort): string {
+  const where =
+    chat.endpoint === undefined || chat.endpoint === ""
+      ? "the configured LLM endpoint"
+      : chat.endpoint;
+  const model = chat.model === undefined || chat.model === "" ? "" : ` using model ${chat.model}`;
+  return `Connected to ${where}${model}. Messages you type here are sent there.`;
+}
+
+function ChatApp({
+  chat,
+  messages,
+  setMessages,
+}: {
+  readonly chat: ChatPort;
+  readonly messages: readonly LlmMessage[];
+  readonly setMessages: (m: LlmMessage[]) => void;
+}): JSX.Element {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -162,7 +185,7 @@ function ChatApp({ chat }: { readonly chat: ChatPort }): JSX.Element {
   return (
     <div class="computer__chat">
       <div class="computer__messages" ref={list}>
-        {messages.length === 0 ? <p class="computer__note">Ask the AI anything.</p> : null}
+        {messages.length === 0 ? <p class="computer__note">{chatIntro(chat)}</p> : null}
         {messages.map((m, i) => (
           <p key={i} class={`computer__msg computer__msg--${m.role}`}>
             {m.content}

@@ -9,6 +9,7 @@ export {
   TextInput,
   SecretInput,
   NumberInput,
+  RangeInput,
   Switch,
   Segmented,
   type SegmentOption,

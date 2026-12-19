@@ -1,0 +1,34 @@
+# Work Week implementation status (handoff)
+
+Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth: `docs/workweek/` (start at `handoff.md`). This file is status only. Do not edit the imported `docs/workweek/` files.
+
+## Done (merged to main)
+
+| PR | What | Record |
+| --- | --- | --- |
+| #65 | Work Week docs and revised floorplan handoff imported; the example's IDs were renamed to fit the schema | D-083 |
+| #66 | Revised floorplan v1 contract (validator, secure doors, elevator doors = doors into `elevator` spaces) | SCR-030 |
+| #67 | Usable doors, elevators, no ceilings, room contents hidden until opened, walls in front of the camera turn see-through | SCR-031 |
+| #68 | Floor Plans tabs, delete, JSON editor | D-084 |
+| #69 | Settings in the pause menu, HUD layout, touch, diagnostics | SCR-032 |
+| #70 | `src/workweek` module: scenario loader, schema checks (zod `fromJSONSchema`, no Ajv because of CSP), cross-file checks, furnishing placement and reachability | SCR-033 |
+| #71 | GLB furnishings with palettes, finishes, coworkers with badges, the "Work Week Demo" lobby card (bundled synthetic scenario) | SCR-033 |
+| #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 6x6 Sudoku; UI in `src/game/WorkWeek*.tsx` | D-085 |
+
+How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and Free Play still work.
+
+## Key decisions
+
+- `workweek` is DOM-free and may import only `core`, `plan` and `world` (dependency-cruiser).
+- Solid furnishings and coworkers become `furnishing` obstacles. The loader checks that each footprint fits its room, that furnishings don't overlap, that door clearance is 0.75 m, and that every approach point can be reached from every start.
+- The demo world scale is pinned by the scenario (k = 1.6). Furnishings keep their GLB size.
+- Reputation is tracked from 1.1 (starts at 50, clamped to 0–100). EP and PP are not awarded yet.
+- Real floor plans and their JSON never go to GitHub. Fixtures are synthetic only.
+
+## Known gaps (Work Week 1.2 and later)
+
+- 1.2: EP/PP, deadlines, needs, global Reputation, fetch tasks (they can be accepted but never finish), seeded draws, morning checkpoints, a full week that ends with a recap (17:00 currently keeps rolling past Friday), local Chat and Ask for help in quiz and Sudoku.
+- 1.3: Calendar and meetings. Meeting invites are not delivered yet.
+- Create Scenario (picking the individual files) is documented as a follow-up only.
+- Lighting: floors look dark in every building (this was already true before this work).
+- Picking hits only the floor plane.

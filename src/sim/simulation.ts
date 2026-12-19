@@ -132,7 +132,7 @@ export class Simulation {
     this.pendingCommands = [...commands];
     for (const system of this.systems) system.run(this, dt);
     this.doors.tick(dt, (floorId, doorId) => !this.playerInDoor(floorId, doorId));
-    if (this.entities.path.has(this.player)) this.openDoorsOnPath();
+    this.autoDoors();
     this.gameSeconds += dt * (this.options.timeScale?.scale() ?? 1);
     this.previous = this.current;
     this.current = this.takeSnapshots();
@@ -241,7 +241,7 @@ export class Simulation {
     const m = e.motion.get(this.player);
     if (m) m.vel = [0, 0];
     e.path.delete(this.player);
-    e.intent.set(this.player, { moveDir: [0, 0], hurry: false });
+    e.intent.set(this.player, { moveDir: [0, 0], hurry: true });
     this.transition = { phase: "idle" };
     this.choice = undefined;
     this.doors.clear();
@@ -266,26 +266,6 @@ export class Simulation {
     return this.blockerCache.blockers;
   }
 
-  /**
-   * Opens or closes a usable door on the current floor if the player is within reach
-   * (SCR-031). A door the player stands in does not close. Returns what happened.
-   */
-  toggleDoor(doorId: string): "opened" | "closed" | "far" | "blocked" | "none" {
-    const floorId = this.currentModel.floorId;
-    const d = this.currentModel.geometry.doors.find((x) => x.door.id === doorId);
-    if (!d) return "none";
-    const p = this.playerTransform().pos;
-    if (Math.hypot(p[0] - d.door.center[0], p[1] - d.door.center[1]) > DOOR_CONFIG.useRangeM)
-      return "far";
-    if (!this.doors.isOpen(floorId, doorId)) {
-      this.doors.openDoor(floorId, d);
-      return "opened";
-    }
-    if (this.playerInDoor(floorId, doorId)) return "blocked";
-    this.doors.closeDoor(floorId, doorId);
-    return "closed";
-  }
-
   /** True when the player's circle overlaps the door's gap. */
   private playerInDoor(floorId: string, doorId: string): boolean {
     if (floorId !== this.currentModel.floorId) return false;
@@ -296,15 +276,25 @@ export class Simulation {
     return distanceToSegment(p, b.a, b.b) < this.config.playerRadius + b.half + 0.05;
   }
 
-  /** A walking path (a click to go somewhere) opens the closed ordinary door it reaches. */
-  private openDoorsOnPath(): void {
+  /**
+   * Doors are automatic (SCR-034): a closed ordinary door opens when the player bumps into it, and
+   * an open one closes once the player is {@link DOOR_CONFIG.closeDistanceM} away. Elevator doors
+   * also open on a bump and close on their own timer.
+   */
+  private autoDoors(): void {
     const floorId = this.currentModel.floorId;
     const p = this.playerTransform().pos;
     for (const d of this.currentModel.geometry.doors) {
-      if (this.doors.isOpen(floorId, d.door.id)) continue;
-      const c = d.door.center;
-      if (Math.hypot(p[0] - c[0], p[1] - c[1]) <= DOOR_CONFIG.pathOpenM + d.door.width / 2)
-        this.doors.openDoor(floorId, d);
+      const open = this.doors.isOpen(floorId, d.door.id);
+      const b = doorBlocker(d);
+      if (!open) {
+        const reach = this.config.playerRadius + b.half + DOOR_CONFIG.bumpM;
+        if (distanceToSegment(p, b.a, b.b) <= reach) this.doors.openDoor(floorId, d);
+      } else if (d.kind !== "elevator") {
+        const c = d.door.center;
+        if (Math.hypot(p[0] - c[0], p[1] - c[1]) > DOOR_CONFIG.closeDistanceM)
+          this.doors.closeDoor(floorId, d.door.id);
+      }
     }
   }
 
@@ -361,7 +351,7 @@ export class Simulation {
     e.transform.set(id, { floorId: spawn.floorId, pos: spawn.position, facing: spawn.facing });
     e.motion.set(id, { vel: [0, 0], maxSpeed: this.config.walkSpeed, accel: this.config.accel });
     e.collider.set(id, { radius: this.config.playerRadius });
-    e.intent.set(id, { moveDir: [0, 0], hurry: false });
+    e.intent.set(id, { moveDir: [0, 0], hurry: true });
     e.animation.set(id, { state: "idle", phase: 0 });
     e.appearance.set(id, { bodyColor: "#3a4a5c", accentColor: "#2f80ed", scale: 1 });
     e.stats.set(id, {});

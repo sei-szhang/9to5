@@ -24,33 +24,63 @@ function sim(at: Vec2, floorId = "f1-floor"): Simulation {
 /** Walks with the keyboard toward +y for `seconds`; returns the end position. */
 function walkSouth(s: Simulation, seconds: number): Vec2 {
   for (let i = 0; i < seconds * s.config.tickHz; i += 1)
-    s.step([{ t: "MoveDir", tick: s.tick, dir: [0, 1], hurry: false }]);
+    s.step([{ t: "MoveDir", tick: s.tick, dir: [0, 1], hurry: true }]);
   return s.playerTransform().pos;
 }
 
-describe("usable doors", () => {
-  it("start closed and block, open on use within reach, and close again", () => {
-    // In the corridor north of the copy room door at [14, 8].
-    const s = sim([14, 7]);
-    expect(walkSouth(s, 2)[1]).toBeLessThan(8);
-    expect(s.toggleDoor("f1-copy-room-door")).toBe("opened");
-    for (let i = 0; i < 100 && s.playerTransform().pos[1] < 8.7; i += 1) walkSouth(s, 0.05);
-    expect(s.playerTransform().pos[1]).toBeGreaterThan(8.6);
-    s.step([{ t: "MoveDir", tick: s.tick, dir: [0, 0], hurry: false }]);
-    for (let i = 0; i < 30; i += 1) s.step([]); // come to a stop
-    expect(s.toggleDoor("f1-copy-room-door")).toBe("closed");
-    expect(s.doors.isOpen("f1-floor", "f1-copy-room-door")).toBe(false);
+function stand(s: Simulation, ticks = 30): void {
+  s.step([{ t: "MoveDir", tick: s.tick, dir: [0, 0], hurry: true }]);
+  for (let i = 0; i < ticks; i += 1) s.step([]);
+}
+
+describe("automatic doors (SCR-034)", () => {
+  const door = "f1-copy-room-door";
+
+  it("start closed and block", () => {
+    const s = sim([14, 6]);
+    expect(s.doors.isOpen("f1-floor", door)).toBe(false);
+    expect(walkSouth(s, 0.3)[1]).toBeLessThan(8);
   });
 
-  it("are out of reach from afar and never close on the player", () => {
-    const far = sim([3, 6.5]);
-    expect(far.toggleDoor("f1-copy-room-door")).toBe("far");
-    const s = sim([14, 7.6]);
-    s.toggleDoor("f1-copy-room-door");
-    walkSouth(s, 0.15);
+  it("open when the player bumps into them, and let the player through", () => {
+    const s = sim([14, 7]);
+    walkSouth(s, 0.5);
+    expect(s.doors.isOpen("f1-floor", door)).toBe(true);
+    walkSouth(s, 1);
+    expect(s.playerTransform().pos[1]).toBeGreaterThan(8.6);
+  });
+
+  it("close again once the player is far enough away", () => {
+    const s = sim([14, 7]);
+    walkSouth(s, 0.6);
+    expect(s.doors.isOpen("f1-floor", door)).toBe(true);
+    // Keep walking south into the copy room, away from the door.
+    for (let i = 0; i < 200 && s.doors.isOpen("f1-floor", door); i += 1) walkSouth(s, 0.1);
     const p = s.playerTransform().pos;
-    expect(distanceToSegment(p, [13.5, 8], [14.5, 8])).toBeLessThan(0.5);
-    expect(s.toggleDoor("f1-copy-room-door")).toBe("blocked");
+    expect(s.doors.isOpen("f1-floor", door)).toBe(false);
+    expect(Math.hypot(p[0] - 14, p[1] - 8)).toBeGreaterThan(DOOR_CONFIG.closeDistanceM);
+  });
+
+  it("stay open while the player stands in the doorway", () => {
+    const s = sim([14, 7]);
+    for (let i = 0; i < 120 && s.playerTransform().pos[1] < 7.95; i += 1) walkSouth(s, 0.05);
+    stand(s);
+    expect(distanceToSegment(s.playerTransform().pos, [13.5, 8], [14.5, 8])).toBeLessThan(0.5);
+    expect(s.doors.isOpen("f1-floor", door)).toBe(true);
+  });
+
+  it("all close when the day ends (respawn)", () => {
+    const s = sim([14, 7]);
+    walkSouth(s, 0.6);
+    expect(s.doors.openOn("f1-floor").size).toBeGreaterThan(0);
+    s.respawn({
+      floorId: "f1-floor",
+      position: [3, 6.5],
+      facing: 0,
+      source: "spawn-marker",
+      startDeskIndex: undefined,
+    });
+    expect(s.doors.openOn("f1-floor").size).toBe(0);
   });
 
   it("leave secure doors out: the archive stays shut", () => {
@@ -59,13 +89,22 @@ describe("usable doors", () => {
     expect(model.geometry.doors.find((d) => d.door.id === "f1-lift-1-door")?.kind).toBe("elevator");
   });
 
-  it("elevator doors close by themselves and open on arrival", () => {
+  it("elevator doors open on a bump, close by themselves, and open on arrival", () => {
     const s = sim([10, 3]);
-    expect(s.toggleDoor("f1-lift-1-door")).toBe("opened");
-    for (let i = 0; i < (DOOR_CONFIG.elevatorOpenS + 1) * s.config.tickHz; i += 1) s.step([]);
-    expect(s.doors.isOpen("f1-floor", "f1-lift-1-door")).toBe(false);
+    const lift = s.model.geometry.doors.find((d) => d.door.id === "f1-lift-1-door")!;
+    s.respawn({
+      floorId: "f1-floor",
+      position: lift.door.center,
+      facing: 0,
+      source: "spawn-marker",
+      startDeskIndex: undefined,
+    });
+    s.step([]);
+    expect(s.doors.isOpen("f1-floor", "f1-lift-1-door")).toBe(true);
     s.arriveOnFloor("f2-floor", "f1-connector-elevator-1");
     expect(s.doors.isOpen("f2-floor", "f2-lift-1-door")).toBe(true);
+    s.doors.tick(DOOR_CONFIG.elevatorOpenS + 1, () => true);
+    expect(s.doors.isOpen("f2-floor", "f2-lift-1-door")).toBe(false);
   });
 });
 

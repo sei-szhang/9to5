@@ -5,20 +5,15 @@ import {
   Button,
   Field,
   NumberInput,
+  RangeInput,
   Section,
   SecretInput,
   Segmented,
   StatusPill,
   Switch,
-  Tabs,
   TextInput,
-  type TabSpec,
 } from "../../ui";
 import type { AppServices } from "../composition-root";
-
-/** Settings tabs, in display order. */
-const TAB_IDS = ["llm", "graphics", "week"] as const;
-type TabId = (typeof TAB_IDS)[number];
 
 /** Props for {@link SettingsScreen}. */
 export interface SettingsScreenProps {
@@ -45,7 +40,6 @@ export function SettingsForm(props: {
   const saved = services.settings.settings.value;
   const [draft, setDraft] = useState<Settings>(() => structuredClone(saved));
   const [saving, setSaving] = useState(false);
-  const [tab, setTab] = useState<TabId>("llm");
   const validation = parseSettings(draft);
   const error = validation.ok ? undefined : validation.error.message;
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
@@ -73,14 +67,9 @@ export function SettingsForm(props: {
         void save();
       }}
     >
-      <Tabs
-        label="Settings"
-        selected={tab}
-        onSelect={(id) => {
-          setTab(TAB_IDS.find((t) => t === id) ?? "llm");
-        }}
-        tabs={settingsTabs({ services, draft, update, error, inRun })}
-      />
+      <LlmSection services={services} draft={draft} update={update} error={error} />
+      <GraphicsSection draft={draft} update={update} />
+      <WorkWeekSection draft={draft} update={update} inRun={inRun} />
       <div class="form-actions">
         <Button type="submit" variant="primary" busy={saving} disabled={!dirty || !validation.ok}>
           Save settings
@@ -101,39 +90,6 @@ export function SettingsForm(props: {
       </div>
     </form>
   );
-}
-
-/** The settings tabs; `flagged` marks a tab whose fields fail validation (D-032). */
-function settingsTabs(
-  props: SectionProps & {
-    readonly services: AppServices;
-    readonly error: string | undefined;
-    readonly inRun: boolean;
-  },
-): TabSpec[] {
-  const { services, draft, update, error, inRun } = props;
-  const failsAt = (...prefixes: string[]): boolean =>
-    prefixes.some((p) => error?.startsWith(p) ?? false);
-  return [
-    {
-      id: "llm",
-      label: "Language model",
-      flagged: failsAt("llm."),
-      content: <LlmSection services={services} draft={draft} update={update} error={error} />,
-    },
-    {
-      id: "graphics",
-      label: "Graphics and display",
-      flagged: failsAt("graphics.", "ui."),
-      content: <GraphicsSection draft={draft} update={update} />,
-    },
-    {
-      id: "week",
-      label: "Work week",
-      flagged: failsAt("game."),
-      content: <WorkWeekSection draft={draft} update={update} inRun={inRun} />,
-    },
-  ];
 }
 
 /** Shared props of the settings sections. */
@@ -301,12 +257,13 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
         label="Camera rotation speed"
         hint="How fast a drag turns the camera (1 = normal)."
       >
-        <NumberInput
+        <RangeInput
           id="camera-speed"
           value={draft.graphics.cameraRotationSpeed}
           min={0.25}
           max={3}
-          step={0.25}
+          step={0.05}
+          format={(v) => `${v.toFixed(2)}×`}
           describedBy="camera-speed-hint"
           onChange={(v) => {
             update((s) => (s.graphics.cameraRotationSpeed = v));
@@ -319,14 +276,6 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
         checked={draft.graphics.perfStats}
         onChange={(v) => {
           update((s) => (s.graphics.perfStats = v));
-        }}
-      />
-      <Switch
-        id="minimap"
-        label="Show the minimap"
-        checked={draft.graphics.minimap}
-        onChange={(v) => {
-          update((s) => (s.graphics.minimap = v));
         }}
       />
       <div class="ui-field">

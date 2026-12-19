@@ -6,11 +6,11 @@ import { AUTHORING_PROMPT } from "../../plan";
 import { downloadText } from "../download";
 
 /** How to get a floorplan spec from any AI: files to give it, the instructions, the loop. */
-export function AuthoringHelp({ open }: { readonly open: boolean }): JSX.Element {
+export function AuthoringHelp(): JSX.Element {
   const [note, setNote] = useState("");
   return (
-    <details class="fp-help" open={open}>
-      <summary>How to make a floorplan spec with an AI</summary>
+    <section class="fp-help">
+      <h2>How to make a floor plan with an AI</h2>
       <ol>
         <li>
           Give any AI that can read images or PDFs your floor plans plus these three things: the
@@ -62,6 +62,6 @@ export function AuthoringHelp({ open }: { readonly open: boolean }): JSX.Element
         </span>
       </div>
       <pre class="fp-prompt">{AUTHORING_PROMPT}</pre>
-    </details>
+    </section>
   );
 }

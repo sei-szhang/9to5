@@ -14,7 +14,8 @@ import type { BuildingSpec } from "../../core";
 import type { AppServices } from "../composition-root";
 import { downloadText } from "../download";
 import { hrefFor, playHref } from "../router";
-import { listSavedSpecs, loadSpecText, saveSpec } from "./spec-store";
+import { deleteSpec, listSavedSpecs, loadSpecText, saveSpec } from "./spec-store";
+import { JsonEditor } from "./JsonEditor";
 import { StartPicker, type StartRoom } from "./StartPicker";
 import { FloorSvg } from "./FloorSvg";
 import { floorPoints, placeIndex, viewBoxOf, type ElementPlace } from "./plan-geometry";
@@ -38,10 +39,15 @@ export function PlanViewerScreen(props: {
   const { services, buildingId } = props;
   const [loaded, setLoaded] = useState<Loaded | undefined>();
   const [note, setNote] = useState("");
+  const [tab, setTab] = useState<Tab>("viewer");
   const area = useRef<HTMLTextAreaElement>(null);
   const load = (name: string, text: string): void => {
-    if (area.current) area.current.value = text;
+    if (area.current) {
+      area.current.value = text;
+      area.current.dispatchEvent(new Event("input"));
+    }
     setLoaded({ name, text, check: validateFloorPlanText(text) });
+    setTab("viewer");
   };
   useEffect(() => {
     if (buildingId === undefined) return;
@@ -57,33 +63,72 @@ export function PlanViewerScreen(props: {
         Open or paste one to check it: 9to5 lists every problem. Once there are no errors you can
         save it and test it.
       </p>
-      <AuthoringHelp open={!loaded && buildingId === undefined} />
-      <SavedSpecs services={services} />
-      <SpecEditor area={area} onCheck={load} />
-      {note ? <p class="muted">{note}</p> : null}
-      {loaded ? <Report key={loaded.text} services={services} loaded={loaded} /> : null}
+      <div class="fp-tabs" role="tablist">
+        {TABS.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            class={`fp-tab${tab === id ? " fp-tab--active" : ""}`}
+            onClick={() => {
+              setTab(id);
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {tab === "howto" ? <AuthoringHelp /> : null}
+      {tab === "saved" ? <SavedSpecs services={services} /> : null}
+      {/* The viewer stays mounted (hidden) so the JSON box keeps its text across tabs. */}
+      <div hidden={tab !== "viewer"}>
+        <SpecEditor area={area} onCheck={load} />
+        {note ? <p class="muted">{note}</p> : null}
+        {loaded ? <Report key={loaded.text} services={services} loaded={loaded} /> : null}
+      </div>
     </div>
   );
 }
 
-function SavedSpecs({ services }: { services: AppServices }): JSX.Element | null {
+type Tab = "howto" | "saved" | "viewer";
+const TABS: readonly (readonly [Tab, string])[] = [
+  ["howto", "How to Make a Floor Plan"],
+  ["saved", "Saved Specs"],
+  ["viewer", "Floor Spec Viewer"],
+];
+
+function SavedSpecs({ services }: { services: AppServices }): JSX.Element {
   const [saved, setSaved] = useState<Awaited<ReturnType<typeof listSavedSpecs>>>([]);
-  useEffect(() => {
+  const [confirm, setConfirm] = useState<string | undefined>();
+  const refresh = (): void => {
     void listSavedSpecs(services.storage).then(setSaved);
-  }, []);
-  if (saved.length === 0) return null;
+  };
+  useEffect(refresh, []);
+  if (saved.length === 0) return <p class="muted">No saved specs yet. Save one from the viewer.</p>;
   return (
-    <details class="fp-saved">
-      <summary>Saved specs ({saved.length})</summary>
-      <ul>
-        {saved.map((b) => (
-          <li key={b.id}>
-            <a href={hrefFor("plans", b.id)}>{b.name}</a>{" "}
-            <span class="muted">{b.updatedAt.slice(0, 16).replace("T", " ")}</span>
-          </li>
-        ))}
-      </ul>
-    </details>
+    <ul class="fp-saved">
+      {saved.map((b) => (
+        <li key={b.id}>
+          <a href={hrefFor("plans", b.id)}>{b.name}</a>{" "}
+          <span class="muted">{b.updatedAt.slice(0, 16).replace("T", " ")}</span>{" "}
+          <button
+            type="button"
+            class="ui-button ui-button--small"
+            onClick={() => {
+              if (confirm !== b.id) {
+                setConfirm(b.id);
+                return;
+              }
+              setConfirm(undefined);
+              void deleteSpec(services.storage, b.id).then(refresh);
+            }}
+          >
+            {confirm === b.id ? "Click again to delete" : "Delete"}
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -125,7 +170,10 @@ function SpecEditor(props: {
           type="button"
           class="ui-button"
           onClick={() => {
-            if (props.area.current) props.area.current.value = "";
+            if (props.area.current) {
+              props.area.current.value = "";
+              props.area.current.dispatchEvent(new Event("input"));
+            }
           }}
         >
           Clear
@@ -140,13 +188,7 @@ function SpecEditor(props: {
           Download JSON
         </button>
       </div>
-      <textarea
-        ref={props.area}
-        rows={8}
-        spellcheck={false}
-        placeholder="Paste or edit floorplan spec JSON here, then Check JSON."
-        aria-label="Floorplan spec JSON"
-      />
+      <JsonEditor area={props.area} />
     </section>
   );
 }

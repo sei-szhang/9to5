@@ -19,7 +19,17 @@ export async function loadSpecText(
   storage: StoragePort,
   buildingId: string,
 ): Promise<string | undefined> {
-  return (await storage.getImage(key(buildingId)))?.text();
+  const text = await (await storage.getImage(key(buildingId)))?.text();
+  return text === "" ? undefined : text;
+}
+
+/**
+ * Deletes a saved spec and its building (it leaves Play). The blob store has no delete, so the
+ * spec text is blanked.
+ */
+export async function deleteSpec(storage: StoragePort, buildingId: string): Promise<void> {
+  await storage.putImage(key(buildingId), new Blob([], { type: "application/json" }));
+  await storage.deleteBuilding(buildingId);
 }
 
 /** Saved buildings made from a floorplan spec, newest first. */

@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
-import { WorkWeekRun, type BadgeKind, type Scenario, type TaskAttempt } from "../workweek";
+import { basePp, WorkWeekRun, type BadgeKind, type Scenario, type TaskAttempt } from "../workweek";
 import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
@@ -23,12 +23,13 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 /** What the Work Week layer tells the player through the shared notification stack. */
 export type WorkWeekNotify = (kind: "mail" | "reward", text: string) => void;
 
-/** The text of a task-completion notification: outcome and the rewards it carries. */
+/** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
 export function rewardNotice(a: TaskAttempt): string {
   const { title, reward } = a.offer.task;
-  if (a.outcome === "failed") return `${title}: submitted, not solved. No reward.`;
-  const pp = reward.ppMin === reward.ppMax ? `${reward.ppMin}` : `${reward.ppMin}–${reward.ppMax}`;
-  return `Task complete: ${title}. Rewards: ${reward.ep} EP, ${pp} PP.`;
+  const pp = basePp(reward, a.quality ?? 0);
+  const earned = `${String(reward.ep)} EP, ${String(pp)} PP`;
+  if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
+  return `Task complete: ${title}. Rewards: ${earned}.`;
 }
 
 /** The run of a Work Week scenario, made once per screen. */

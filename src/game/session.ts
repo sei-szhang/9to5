@@ -35,6 +35,7 @@ import type { MapMarker } from "./discovery";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, markerAt, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge } from "../render";
+import type { RunStats } from "./scorecard";
 
 export { SPOT_USE_M };
 /** How close (m) a click must land to a coworker to pick them. */
@@ -166,6 +167,14 @@ export interface SessionOptions {
   readonly onOpenMap?: () => void;
   /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
   readonly onObjectMenu?: (menu: ObjectMenu | undefined) => void;
+  /**
+   * The workday `day` (0-based) reached 17:00 (human feedback 26). With this set, the session holds
+   * at 17:00 until {@link GameSession.nextDay} or {@link GameSession.restartAt}; without it the
+   * next day starts by itself.
+   */
+  readonly onDayEnd?: (day: number) => void;
+  /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-039). */
+  readonly stats?: RunStats;
 }
 
 /** An open object info menu and the screen point (client pixels) it was opened at. */
@@ -198,6 +207,8 @@ const HUD_INTERVAL_MS = 100;
 const NIGHT_FADE_MS = 1000;
 const NIGHT_DARK_MS = 1000;
 const NIGHT_TOTAL_MS = 2 * NIGHT_FADE_MS + NIGHT_DARK_MS;
+/** A jump longer than this within one frame is a teleport, not walking (meters). */
+const MAX_STEP_M = 2;
 
 /** Screen darkness during the end-of-day transition, `t` ms after 17:00. */
 export function nightOpacity(t: number): number {
@@ -265,6 +276,43 @@ export class GameSession {
     if (options.scene) this.renderer.setDecor(options.scene.decor);
     this.syncFloor();
     this.bindInput();
+    const stats = options.stats;
+    if (stats) {
+      this.cleanups.push(
+        this.events.on("FloorChanged", () => {
+          stats.changedFloor();
+        }),
+      );
+      this.countRoom();
+    }
+  }
+
+  /** Last player position counted for distance walked, with its floor. */
+  private walkedFrom: { floorId: string; pos: Vec2 } | undefined;
+  private countedRoom = "";
+
+  /** Adds the distance walked since the last frame and the room entered (scorecard). */
+  private countWalk(): void {
+    const stats = this.options.stats;
+    if (!stats) return;
+    const t = this.sim.playerTransform();
+    const from = this.walkedFrom;
+    // A floor change or a respawn moves the player without walking.
+    if (from?.floorId === t.floorId) {
+      const d = Math.hypot(t.pos[0] - from.pos[0], t.pos[1] - from.pos[1]);
+      if (d < MAX_STEP_M) stats.walk(d);
+    }
+    this.walkedFrom = { floorId: t.floorId, pos: [t.pos[0], t.pos[1]] };
+    this.countRoom();
+  }
+
+  private countRoom(): void {
+    const room = this.sim.currentRoom()?.id;
+    if (room === undefined) return;
+    const key = `${this.sim.model.floorId}/${room}`;
+    if (key === this.countedRoom) return;
+    this.countedRoom = key;
+    this.options.stats?.enteredRoom(key);
   }
 
   /** Starts the frame loop. */
@@ -326,8 +374,9 @@ export class GameSession {
   /** Rooms explored so far; lives as long as the run, so it carries over between days. */
   readonly discovery = new Discovery();
 
-  /** Restores explored rooms from a save. */
+  /** Restores explored rooms from a save: exactly the save's rooms, nothing explored since. */
   restoreDiscovery(state: DiscoveryState): void {
+    this.discovery.clear();
     for (const k of state.rooms) {
       const i = k.indexOf("/");
       this.discovery.discover(k.slice(0, i), [k.slice(i + 1)]);
@@ -378,6 +427,7 @@ export class GameSession {
     }
     this.syncFloor();
     this.syncDoors();
+    this.countWalk();
     for (const n of this.sim.notices.splice(0)) this.options.onNotice(n);
     const snaps = this.sim.snapshots();
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
@@ -481,33 +531,81 @@ export class GameSession {
     };
   }
 
+  /** At 17:00 with `onDayEnd`: the session holds until the player moves on (human feedback 26). */
+  private dayOver = false;
+
   /**
    * At 17:00 the screen fades to dark, the player is put back at the day's start point and the next
-   * day begins at 9:00 (issue #29). Returns true while that happens (the simulation holds).
+   * day begins at 9:00 (issue #29). With `onDayEnd`, the session first holds at 17:00 and reports
+   * the day; {@link nextDay} then runs the fade. Returns true while either happens (the simulation
+   * holds).
    */
   private updateNight(now: number): boolean {
     const len = this.options.dayLengthMinutes;
     if (len === undefined) return false;
+    if (this.dayOver) return true;
     if (this.nightStart === undefined) {
       if (!dayTime(this.sim.gameSeconds - this.dayStartSeconds, len).ended) return false;
-      this.nightStart = now;
-      this.nightRespawned = false;
+      if (this.options.onDayEnd) {
+        this.dayOver = true;
+        this.options.onDayEnd(this.day);
+        return true;
+      }
+      this.startNight(now);
     }
-    const t = now - this.nightStart;
+    const t = now - (this.nightStart ?? now);
     if (t >= NIGHT_FADE_MS && !this.nightRespawned) {
       this.nightRespawned = true;
-      this.sim.respawn(this.spawn);
-      this.route = undefined;
-      this.marker = undefined;
-      this.day += 1;
-      this.dayStartSeconds = this.sim.gameSeconds;
-      this.loop.resume();
+      this.beginDay(this.day + 1);
     }
     this.nightFade = nightOpacity(t);
     if (t < NIGHT_TOTAL_MS) return true;
     this.nightStart = undefined;
     this.nightFade = 0;
     return false;
+  }
+
+  private startNight(now: number): void {
+    this.nightStart = now;
+    this.nightRespawned = false;
+  }
+
+  /** Respawns at the start point (doors close) and starts `day` at 9:00. */
+  private beginDay(day: number): void {
+    this.sim.respawn(this.spawn);
+    this.route = undefined;
+    this.marker = undefined;
+    this.walkedFrom = undefined;
+    this.countedRoom = "";
+    this.day = day;
+    this.dayStartSeconds = this.sim.gameSeconds;
+    if (this.options.stats) this.options.stats.day = day;
+    this.countRoom();
+    this.loop.resume();
+  }
+
+  /** The workday being played (0 = Monday). */
+  get currentDay(): number {
+    return this.day;
+  }
+
+  /** After the end-of-day scorecard: fade out, respawn and start the next day (issue #29). */
+  nextDay(): void {
+    if (!this.dayOver) return;
+    this.dayOver = false;
+    this.startNight(performance.now());
+  }
+
+  /**
+   * Starts `day` at 9:00 from the start point right away (a save, or the start of the run;
+   * SCR-039), fading in from dark.
+   */
+  restartAt(day: number): void {
+    this.dayOver = false;
+    this.beginDay(day);
+    // Pretend the night's dark part just ended, so the screen fades in.
+    this.nightRespawned = true;
+    this.nightStart = performance.now() - NIGHT_FADE_MS - NIGHT_DARK_MS;
   }
   private alpha = 0;
 

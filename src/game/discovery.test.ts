@@ -35,6 +35,13 @@ describe("Discovery", () => {
     expect(copy.toJSON()).toEqual(d.toJSON());
   });
 
+  it("clear forgets every room and bumps the revision", () => {
+    const d = new Discovery({ rooms: ["f1/a"] });
+    d.clear();
+    expect(d.has("f1", "a")).toBe(false);
+    expect(d.revision).toBe(1);
+  });
+
   it("finds the marker nearest a point", () => {
     expect(markerAt(markers, [1.2, 1], 0.5)?.id).toBe("pc");
     expect(markerAt(markers, [3, 3], 0.5)).toBeUndefined();

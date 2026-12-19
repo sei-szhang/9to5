@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadScenario, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
+import { basePp, loadScenario, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
 
 const DIR = "content/work-week-demo/";
 let cached: ScenarioFiles | undefined;
@@ -116,6 +116,60 @@ describe("Work Week 1.1 run", () => {
       return run.accept("tue-puzzle")?.sudoku?.puzzleId;
     };
     expect(pick(3)).toBe(pick(3));
+  });
+
+  it("scores PP from quality with halves rounded up, and full EP for any submitted result", () => {
+    expect(basePp({ ppMin: 2, ppMax: 8 }, 0.5)).toBe(5);
+    expect(basePp({ ppMin: 0, ppMax: 5 }, 0.5)).toBe(3);
+    expect(basePp({ ppMin: -3, ppMax: 0 }, 0.5)).toBe(-1);
+    expect(basePp({ ppMin: 1, ppMax: 9 }, 0)).toBe(1);
+    const run = new WorkWeekRun(files(), 7);
+    run.advance(MON, 540);
+    const q = run.accept("mon-trivia")?.trivia?.questions[0];
+    run.answer("mon-trivia", q?.id ?? "", "b");
+    const reward = run.attempts.get("mon-trivia")?.offer.task.reward;
+    expect(run.earnings).toEqual([
+      { day: MON, ep: reward?.ep, pp: reward?.ppMin, source: "mon-trivia" },
+    ]);
+    expect(run.attempts.get("mon-trivia")?.completedAt).toBe(540);
+  });
+
+  it("earns a conversation's EP with no PP", () => {
+    const run = new WorkWeekRun(files(), 7);
+    run.advance(MON, 600);
+    run.view("devon-at-office");
+    run.answerPrompt("devon-at-office", "move-fast");
+    expect(run.earnings).toHaveLength(1);
+    expect(run.earnings[0]).toMatchObject({ day: MON, pp: 0, source: "talk:devon-at-office/0" });
+    expect(run.ep).toBeGreaterThan(0);
+    expect(run.pp).toBe(0);
+  });
+
+  it("restores a snapshot: later actions are undone and the snapshot stays reusable", () => {
+    const run = new WorkWeekRun(files(), 7);
+    run.advance(MON, 540);
+    run.accept("mon-puzzle");
+    run.advance(MON, 1020);
+    const saved = run.snapshot();
+    const reputation = run.reputation;
+    run.advance(1, 540);
+    run.accept("tue-puzzle");
+    run.answerPrompt("devon-at-office", "move-fast");
+    expect(run.inbox.length).toBeGreaterThan(saved.inbox.length);
+    for (let i = 0; i < 2; i += 1) {
+      run.restore(saved);
+      expect(run.now).toBe(1020);
+      expect(run.reputation).toBe(reputation);
+      expect(run.inbox.length).toBe(saved.inbox.length);
+      expect(run.attempts.has("tue-puzzle")).toBe(false);
+      const a = run.attempts.get("mon-puzzle");
+      expect(a?.status).toBe(saved.attempts.get("mon-puzzle")?.status);
+      // The attempt and its offer stay one object, as before the snapshot.
+      expect(a?.offer).toBe(run.offers.get("mon-puzzle"));
+      // The next morning plays out again from the save.
+      expect(run.advance(1, 540).length).toBeGreaterThan(0);
+      expect(run.accept("tue-puzzle")?.status).toBe("active");
+    }
   });
 });
 

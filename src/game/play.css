@@ -583,3 +583,59 @@
 .computer__screen--task .computer__bar {
   background: rgb(0 40 10 / 0.4);
 }
+/* End-of-day scorecard (human feedback 26, SCR-039). */
+.scorecard {
+  width: min(48rem, calc(100vw - 2rem));
+}
+.scorecard__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.scorecard__table th,
+.scorecard__table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+  text-align: right;
+}
+.scorecard__table th[scope="row"],
+.scorecard__table thead th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.scorecard__today {
+  color: var(--color-accent);
+}
+.scorecard__total {
+  font-weight: 600;
+}
+.scorecard__hl {
+  background: var(--color-warn-soft);
+  font-size: 1.1em;
+}
+.scorecard__hl th[scope="row"],
+.scorecard__hl td {
+  font-weight: 700;
+  color: var(--color-warn);
+}
+.scorecard__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.scorecard__saves {
+  display: grid;
+  gap: var(--space-2);
+}
+.scorecard__saves h3,
+.scorecard__saves p {
+  margin: 0;
+}
+.scorecard__saves ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

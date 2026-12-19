@@ -24,9 +24,12 @@ export * from "./sudoku";
 export * from "./time";
 export { glbJson, glbVariants } from "./glb";
 export {
+  basePp,
   hashString,
   WorkWeekRun,
   type BadgeKind,
+  type Earning,
+  type RunSnapshot,
   type CoworkerView,
   type InboxMessage,
   type Offer,

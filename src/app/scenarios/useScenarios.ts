@@ -74,7 +74,9 @@ export function useScenarios(storage: StoragePort, version: number): readonly Sc
   const [rows, setRows] = useState<readonly ScenarioSummary[]>(allFolders().map(summarizeFolder));
   const [synced, setSynced] = useState(0);
   // Ask the local server once when a list opens, so folders added on disk show up without a click.
+  // A page opened from disk has no server of its own, so it waits for the Refresh button instead.
   useEffect(() => {
+    if (!location.protocol.startsWith("http")) return;
     void refreshLive().then(() => {
       setSynced(1);
     });

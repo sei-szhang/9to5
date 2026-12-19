@@ -131,7 +131,7 @@ The extension points in §5.8 support Work Week. “Phase 1” in the building r
 | ID | Requirement |
 |---|---|
 | FR-CNT-01 | Validate versioned Work Week banks and setup against the [schemas and reference rules](workweek/content-formats.md). The rules and fixtures use authored data. |
-| FR-CNT-02 | Load the Work Week [sample setup](workweek/example/setup.json) with useful validation diagnostics. Existing legacy pack workflows, where present, are separate from the MVP entry point. |
+| FR-CNT-02 | Load the Work Week [sample setup](../content/work-week-demo/setup.json) with useful validation diagnostics. Existing legacy pack workflows, where present, are separate from the MVP entry point. |
 | FR-EXT-01 | Sim/ECS: new component types and systems can be registered without editing existing ones (doc 08 §1–2). |
 | FR-EXT-02 | Typed event bus with `FloorChanged`, `PlayerInteracted`, `RoomEntered` emitted in Phase 1. |
 | FR-EXT-03 | Interactable kinds are an open registry. |

@@ -66,9 +66,13 @@ export class SpikeRunner {
       case "sp4":
         return runSp4();
       case "sp5":
-        return this.services.packs
-          .get("sample-engineering")
-          .then((pack) => runSp5(this.services.codeRunner, pack));
+        return this.services.packs.refresh().then(async () => {
+          const first = this.services.packs.packs.value[0];
+          return runSp5(
+            this.services.codeRunner,
+            first && (await this.services.packs.get(first.id)),
+          );
+        });
     }
   }
 }

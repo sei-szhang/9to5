@@ -15,7 +15,7 @@ belongs to the area of the module it mostly changes.
 
 | Area                | Modules                                                                                                                                                        | Typical issues                                                                             |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Floor plans         | [`plan`](../../src/plan/README.md), `app/plans` (Floor Plans screen)                                                                                           | Floorplan spec schema, validator, compiler, viewer (SCR-028)                               |
+| Floor plans         | [`plan`](../../src/plan/README.md), `app/plans` (Scenario Editor screen)                                                                                       | Floorplan spec schema, validator, compiler, viewer (SCR-028)                               |
 | World and rendering | [`world`](../../src/world/README.md), [`render`](../../src/render/README.md), [`game`](../../src/game/README.md), presets                                      | 3D view, camera, minimap, HUD, Play screen, presets (doc 07, 08 §8)                        |
 | Simulation          | [`sim`](../../src/sim/README.md), [`workweek`](../../src/workweek/README.md), [`content`](../../src/content/README.md)                                         | Movement, collision, connectors, and [Work Week rules and content](../workweek/handoff.md) |
 | Shell (shared)      | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | Schemas, ports, settings, storage, routing, build                                          |
@@ -56,7 +56,7 @@ app       → everything             (composition root)
 | `npm run ci`                                             | Everything CI runs: lint, format, typecheck, boundaries, unit + golden, content, build, size budget |
 | `npx vitest run --project unit src/<module> test/<area>` | One module's tests                                                                                  |
 | `npm run test:perf`                                      | Timing budgets                                                                                      |
-| `npm run presets`                                        | Regenerate `presets/` (CI checks they are current)                                                  |
+| `npm run presets`                                        | Regenerate `content/presets/` (CI checks they are current)                                          |
 | `npm run build`                                          | `dist/9to5.html`, a single offline file                                                             |
 
 ## Process reminders

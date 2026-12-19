@@ -34,12 +34,15 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 ## Playing
 
-Main menu → **Play** lists the preset offices (built from the sample floor plans, always
-available) and any buildings you saved. Controls: WASD or arrow keys (camera-relative), click or
+Main menu → **Play** lists the scenarios under `content/` in a table that shows which parts each
+has (floor plan, furnishings, people, tasks…): the Work Week Demo, the preset offices, your own
+folders in `content/user/` (git-ignored) and any buildings you saved. "Choose another folder…" adds
+a scenario folder from anywhere on disk. Main menu → **Scenario Editor** shows what a scenario has
+and misses (read-only for now) and checks its floorplan spec. Controls: WASD or arrow keys (camera-relative), click or
 hold to walk, Shift to hurry, E to use stairs and elevators, mouse wheel to zoom, M for the
 minimap, F3 for the performance overlay, Esc for the pause menu.
 
-Presets live in `presets/` and are generated from `fixtures/truth/` with `npm run presets`
+Presets live in `content/presets/` and are generated from `fixtures/truth/` with `npm run presets`
 (`node tools/make-presets.mjs --check` verifies they are up to date). See SCR-014.
 
 ## Scripts
@@ -50,7 +53,7 @@ Presets live in `presets/` and are generated from `fixtures/truth/` with `npm ru
 | `lint`, `format`, `format:check`, `typecheck` | ESLint (strict type-checked), Prettier, `tsc --noEmit`                                  |
 | `boundaries`                                  | dependency-cruiser module rules (doc 02 §3)                                             |
 | `test`, `test:coverage`, `test:perf`          | Vitest; coverage thresholds per doc 10 §3                                               |
-| `content:validate`                            | Reference validator on the bundled sample content pack                                  |
+| `content:validate`                            | Reference validator on the legacy sample content pack (test fixture `test/fixtures/`)   |
 | `spikes`                                      | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
 | `size-budget`                                 | Fails if `dist/9to5.html` exceeds 25 MB                                                 |
 | `loc`                                         | `cloc` report, app and tests separately (needs `cloc` installed)                        |

@@ -1,10 +1,9 @@
 import { signal, type ReadonlySignal } from "@preact/signals";
 import type { CodeRunnerPort, Logger, PackSummary, StoragePort } from "../core";
 import { loadPackText, toStoredPack, type ContentPack, type ValidationResult } from "../content";
-import samplePackJson from "../../content/sample-engineering.9to5pack.json";
 
-/** The pack shipped inside 9to5.html (FR-CNT-02). Validated in CI by the content tests. */
-const BUNDLED: readonly ContentPack[] = [samplePackJson as ContentPack];
+/** Packs shipped inside 9to5.html (FR-CNT-02). None since the sample pack was removed (D-NEXT). */
+const BUNDLED: readonly ContentPack[] = [];
 
 /** Outcome of importing a pack file. */
 export interface PackImportResult {

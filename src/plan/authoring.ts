@@ -1,7 +1,7 @@
 /**
  * Instructions for any AI that writes a floorplan spec from real floor plans (SCR-028), taken from
  * the "AI instructions" of `docs/floorplan-spec/authoring-handoff.md` (revised v1 contract). Shown
- * on the Floor Plans screen. Keep the two in step.
+ * on the Scenario Editor screen. Keep the two in step.
  */
 export const AUTHORING_PROMPT = `You are writing a 9to5 floorplan spec: one JSON document that describes a building's floors for the 9to5 game.
 Inputs: the floor plan images or PDFs, the JSON Schema "9to5-floorplan.v1.schema.json", the example "example-two-floor.json", any confirmed corrections and, when revising, the latest JSON.

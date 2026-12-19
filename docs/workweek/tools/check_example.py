@@ -569,7 +569,7 @@ def check(path, finishes_path=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    demo = WORKWEEK / "example" / "setup.json"
+    demo = WORKWEEK.parent.parent / "content" / "work-week-demo" / "setup.json"
     parser.add_argument("setup", nargs="?", type=Path, default=demo)
     parser.add_argument("--finishes", type=Path, help="independent building appearance file")
     args = parser.parse_args()

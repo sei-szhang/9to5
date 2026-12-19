@@ -1,0 +1,66 @@
+/* ---------- Scenario table (Play lobby and Scenario Editor) ---------- */
+.scn-table-wrap {
+  overflow-x: auto;
+}
+.scn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.scn-table th,
+.scn-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: middle;
+}
+.scn-table thead th {
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+.scn-table__name {
+  font-family: var(--font-sign);
+  font-size: var(--text-md, 1rem);
+}
+.scn-table__desc {
+  display: block;
+  color: var(--color-ink-muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+.scn-table__el {
+  text-align: center !important;
+}
+.scn-table__el--yes {
+  color: #2e7d32;
+  font-weight: 700;
+}
+.scn-table__el--no {
+  color: var(--color-ink-muted);
+}
+.scn-table__row--selected {
+  background: var(--color-accent-soft);
+}
+.scn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.scn-detail__file summary {
+  cursor: pointer;
+}
+.scn-detail__json {
+  max-height: 24rem;
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+.scn-detail__missing {
+  color: #b3261e;
+}

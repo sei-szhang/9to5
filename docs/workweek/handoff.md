@@ -7,7 +7,7 @@ The files under this directory specify the agreed Work Week MVP. The original do
 | Area | New authority for Work Week |
 |---|---|
 | Delivery phases and runtime behavior | [Phase requirements](requirements.md) and [gameplay design](gameplay-design.md) |
-| Content and placement | [Formats](content-formats.md), [authoring](authoring-guide.md), [schemas](schemas) and [example setup](example/setup.json) |
+| Content and placement | [Formats](content-formats.md), [authoring](authoring-guide.md), [schemas](schemas) and [example setup](../../content/work-week-demo/setup.json) |
 | Minigames | [Five-format scope, Work Week 1.1 fixture and offline sources](minigames.md) |
 | Verification | [Acceptance checks](acceptance-checks.md) |
 

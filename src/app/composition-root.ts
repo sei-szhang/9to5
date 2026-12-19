@@ -43,7 +43,11 @@ export interface AppServices {
 
 /** Creates adapters and stores. The only place that knows concrete implementations. */
 export async function createServices(): Promise<AppServices> {
-  const logger = new Logger(new SystemClock(), APP_CONFIG.logRingSize);
+  const logger = new Logger(
+    new SystemClock(),
+    APP_CONFIG.logRingSize,
+    () => performance.timeOrigin + performance.now(),
+  );
   logger.info(
     "app",
     `9to5 ${__APP_VERSION__} (${__BUILD_HASH__}) starting from ${location.protocol}`,

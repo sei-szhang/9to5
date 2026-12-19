@@ -11,6 +11,7 @@ import {
   CAMERA_CONFIG,
   cameraOffset,
   lerpAngle,
+  lockedYaw,
   rayPlaneY,
   springStep,
   wrapAngle,
@@ -98,6 +99,8 @@ export interface RenderHandle {
   rotateByDrag(dxPx: number): void;
   /** Eases the camera back to the default yaw (doc 07 §5). */
   resetYaw(): void;
+  /** Locks the camera behind the player: its yaw follows the player's facing (no drag turns it). */
+  setCameraLock(locked: boolean): void;
   resize(width: number, height: number, pixelRatio: number): void;
   stats(): RenderStats;
   dispose(): void;
@@ -167,6 +170,8 @@ class ThreeRenderer implements RenderHandle {
   private readonly defaultYaw = (CAMERA_CONFIG.yawDeg * Math.PI) / 180;
   private yawRad = this.defaultYaw;
   private targetYaw = this.defaultYaw;
+  /** The camera stays behind the player (camera lock button). */
+  private lockBehind = false;
   private readonly pitchRad = (CAMERA_CONFIG.pitchDeg * Math.PI) / 180;
 
   constructor(canvas: HTMLCanvasElement, options: RenderOptions) {
@@ -439,12 +444,18 @@ class ThreeRenderer implements RenderHandle {
   }
 
   rotateByDrag(dxPx: number): void {
+    if (this.lockBehind) return;
     this.yawRad = yawAfterDrag(this.yawRad, dxPx);
     this.targetYaw = this.yawRad;
   }
 
   resetYaw(): void {
     this.targetYaw = this.defaultYaw;
+  }
+
+  setCameraLock(locked: boolean): void {
+    this.lockBehind = locked;
+    this.targetYaw = locked ? this.yawRad : this.targetYaw;
   }
 
   resize(width: number, height: number, pixelRatio: number): void {
@@ -494,6 +505,7 @@ class ThreeRenderer implements RenderHandle {
     }
     const k = dt > 0 ? 1 - Math.exp(-dt / CAMERA_CONFIG.zoomTimeConstant) : 1;
     this.distance += (this.targetDistance - this.distance) * k;
+    if (this.lockBehind) this.targetYaw = lockedYaw(facing);
     const ky = dt > 0 ? 1 - Math.exp(-dt / CAMERA_CONFIG.yawTimeConstant) : 1;
     this.yawRad = wrapAngle(lerpAngle(this.yawRad, this.targetYaw, ky));
     if (Math.abs(wrapAngle(this.targetYaw - this.yawRad)) < 1e-4) this.yawRad = this.targetYaw;

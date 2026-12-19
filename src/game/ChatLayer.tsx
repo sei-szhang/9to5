@@ -19,6 +19,8 @@ export interface ChatLayerProps {
   readonly onAiMessage: () => void;
   /** Something else (a panel, the computer, a menu, a floor choice) owns the keyboard. */
   readonly busy: boolean;
+  /** Counts up each time something else (the start menu) asks to open the chat input. */
+  readonly openSignal?: number;
 }
 
 /**
@@ -56,6 +58,12 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element {
       }),
     [chat],
   );
+  const signal = useRef(props.openSignal ?? 0);
+  useEffect(() => {
+    if ((props.openSignal ?? 0) === signal.current) return;
+    signal.current = props.openSignal ?? 0;
+    if (!props.busy) setOpen(true);
+  }, [props.openSignal]);
   useEnterKey(latest, () => {
     setOpen(true);
   });

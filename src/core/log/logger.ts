@@ -7,6 +7,8 @@ export type LogLevel = "debug" | "info" | "warn" | "error";
 export interface LogEntry {
   readonly seq: number;
   readonly atMs: number;
+  /** Real (wall clock) time in epoch ms, when the logger has a wall clock. */
+  readonly atWallMs?: number;
   readonly level: LogLevel;
   readonly source: string;
   readonly message: string;
@@ -28,6 +30,8 @@ export class Logger {
   constructor(
     private readonly clock: ClockPort,
     private readonly capacity: number,
+    /** Real time in epoch ms for readable timestamps; omit in tests. */
+    private readonly wall?: () => number,
   ) {}
 
   /** Logs a debug message. */
@@ -76,10 +80,13 @@ export class Logger {
   /** Formats the buffer as plain text for export. */
   exportText(): string {
     return this.entries
-      .map(
-        (e) =>
-          `${e.atMs.toFixed(0).padStart(8)} ${e.level.toUpperCase().padEnd(5)} [${e.source}] ${e.message}`,
-      )
+      .map((e) => {
+        const at =
+          e.atWallMs === undefined
+            ? e.atMs.toFixed(0).padStart(8)
+            : new Date(e.atWallMs).toISOString();
+        return `${at} ${e.level.toUpperCase().padEnd(5)} [${e.source}] ${e.message}`;
+      })
       .join("\n");
   }
 
@@ -88,6 +95,7 @@ export class Logger {
     const entry: LogEntry = {
       seq: this.seq,
       atMs: this.clock.now(),
+      ...(this.wall ? { atWallMs: this.wall() } : {}),
       level,
       source,
       message: this.redact(message),

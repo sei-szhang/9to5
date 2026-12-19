@@ -58,4 +58,11 @@ describe("Logger (doc 02 §8)", () => {
     logger.error("app", "boom");
     expect(logger.exportText()).toBe("      42 ERROR [app] boom");
   });
+
+  it("records real time and exports it as an ISO timestamp", () => {
+    const logger = new Logger(manualClock(1), 10, () => Date.UTC(2026, 11, 19, 12, 0, 0));
+    logger.warn("app", "late");
+    expect(logger.snapshot()[0]?.atWallMs).toBe(Date.UTC(2026, 11, 19, 12, 0, 0));
+    expect(logger.exportText()).toBe("2026-12-19T12:00:00.000Z WARN  [app] late");
+  });
 });

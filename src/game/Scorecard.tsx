@@ -207,11 +207,13 @@ export function SavesList(props: {
   readonly saves: readonly RunSave[];
   readonly onResume: (save: RunSave | undefined) => void;
 }): JSX.Element | null {
-  if (props.saves.length === 0) return null;
   return (
     <section class="scorecard__saves" aria-label="Saves">
       <h3>Saves</h3>
-      <p class="muted">Saves last until you quit to the menu.</p>
+      <p class="muted">
+        The start of the run is always here. Saves made at the end of a day last until you quit to
+        the menu.
+      </p>
       <ul>
         <li>
           <Button

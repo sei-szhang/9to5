@@ -40,8 +40,9 @@ folders in `content/user/` (git-ignored) and any buildings you saved. "Choose an
 a scenario folder from anywhere on disk. Main menu → **Scenario Editor** shows what a scenario has
 and misses (read-only for now) and checks its floorplan spec. Controls: WASD or arrow keys
 (camera-relative), click or hold to walk (always running), click stairs, elevators, computers and
-coworkers to use them, mouse wheel to zoom, Q for the task list, M or the minimap button for the
-minimap, F3 for the performance overlay, Esc for the pause menu.
+coworkers to use them, mouse wheel to zoom, Q for the task list, M for the floor map, L for the
+log, T (or Esc with nothing open) for Settings, F3 for the performance overlay. The Menu button
+(bottom left) opens all of these.
 
 Presets live in `content/presets/` and are generated from `fixtures/truth/` with `npm run presets`
 (`node tools/make-presets.mjs --check` verifies they are up to date). See SCR-014.

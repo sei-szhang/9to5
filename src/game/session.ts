@@ -503,6 +503,16 @@ export class GameSession {
     return best?.spot;
   }
 
+  /** Eases the camera back to its default angle (the reset camera button). */
+  resetCamera(): void {
+    this.renderer.resetYaw();
+  }
+
+  /** Locks the camera behind the player, or frees it (the lock camera button). */
+  setCameraLock(locked: boolean): void {
+    this.renderer.setCameraLock(locked);
+  }
+
   /** What each coworker's badge shows (Work Week). */
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
     this.renderer.setCoworkerBadges(badges);
@@ -1064,9 +1074,6 @@ export class GameSession {
       if (applyKey(this.keys, e.code, true)) {
         e.preventDefault();
         this.pushMoveDir();
-      } else if (e.code === "Home") {
-        e.preventDefault();
-        this.renderer.resetYaw();
       }
     });
     on(window, "keyup", (e) => {

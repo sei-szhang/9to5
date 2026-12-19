@@ -99,3 +99,8 @@ export function lerpAngle(a: number, b: number, t: number): number {
   while (d < -Math.PI) d += 2 * Math.PI;
   return a + d * t;
 }
+
+/** Camera yaw that looks along a plan facing (0 = +x, π/2 = +z), so the camera sits behind it. */
+export function lockedYaw(facing: number): number {
+  return Math.atan2(-Math.cos(facing), -Math.sin(facing));
+}

@@ -16,6 +16,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 6x6 Sudoku; UI in `src/game/WorkWeek*.tsx` | D-085 |
 | #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `run-stats.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-039, D-093 |
 | #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
+| (menu PR) | Start menu (Map M, Tasks Q, Chat Enter, Log L, Settings T), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
 
 How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and Free Play still work.
 

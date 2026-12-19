@@ -1,0 +1,1520 @@
+{
+  "format": "9to5-floorplan",
+  "version": 1,
+  "building": {
+    "id": "fb-schema-example",
+    "name": "Schema example",
+    "units": "m",
+    "scale": {
+      "method": "cad",
+      "estimated": false,
+      "notes": "Synthetic geometry authored directly in meters."
+    }
+  },
+  "floors": [
+    {
+      "id": "f1-floor",
+      "name": "Floor 1",
+      "level": 1,
+      "walls": [
+        {
+          "id": "f1-perimeter",
+          "kind": "exterior",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-north",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              5
+            ],
+            [
+              24,
+              5
+            ]
+          ],
+          "note": "North side of the corridor. Doors into the north rooms sit on it."
+        },
+        {
+          "id": "f1-wall-south",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              7
+            ],
+            [
+              24,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-n4",
+          "kind": "interior",
+          "points": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-n8",
+          "kind": "interior",
+          "points": [
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-n12",
+          "kind": "interior",
+          "points": [
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-n14",
+          "kind": "interior",
+          "points": [
+            [
+              14,
+              0
+            ],
+            [
+              14,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-n17",
+          "kind": "interior",
+          "points": [
+            [
+              17,
+              0
+            ],
+            [
+              17,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-n20",
+          "kind": "interior",
+          "points": [
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-s6",
+          "kind": "interior",
+          "points": [
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-s12",
+          "kind": "interior",
+          "points": [
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-s18",
+          "kind": "interior",
+          "points": [
+            [
+              18,
+              7
+            ],
+            [
+              18,
+              12
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f1-lobby",
+          "kind": "lobby",
+          "name": "Lobby",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "type": "lobby"
+        },
+        {
+          "id": "f1-office",
+          "kind": "room",
+          "name": "Office 101",
+          "polygon": [
+            [
+              4,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "label": "101",
+          "type": "office"
+        },
+        {
+          "id": "f1-restroom",
+          "kind": "room",
+          "name": "Restroom 102",
+          "polygon": [
+            [
+              8,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              8,
+              5
+            ]
+          ],
+          "label": "102",
+          "type": "restroom"
+        },
+        {
+          "id": "f1-lift",
+          "kind": "room",
+          "name": "Elevator",
+          "polygon": [
+            [
+              12,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              12,
+              5
+            ]
+          ],
+          "type": "elevator",
+          "note": "An elevator car is a room of type elevator that holds one stop of an elevator connector."
+        },
+        {
+          "id": "f1-kitchen",
+          "kind": "room",
+          "name": "Kitchen 103",
+          "polygon": [
+            [
+              14,
+              0
+            ],
+            [
+              17,
+              0
+            ],
+            [
+              17,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          "label": "103",
+          "type": "kitchen"
+        },
+        {
+          "id": "f1-break",
+          "kind": "room",
+          "name": "Break room 104",
+          "polygon": [
+            [
+              17,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              17,
+              5
+            ]
+          ],
+          "label": "104",
+          "type": "break"
+        },
+        {
+          "id": "f1-stairwell",
+          "kind": "room",
+          "name": "Stairwell",
+          "polygon": [
+            [
+              20,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              20,
+              5
+            ]
+          ],
+          "type": "stair",
+          "note": "The stairs connector has a stop in this room on each floor. The game draws the treads and the up or down badge."
+        },
+        {
+          "id": "f1-corridor",
+          "kind": "corridor",
+          "name": "Corridor",
+          "polygon": [
+            [
+              0,
+              5
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "type": "corridor"
+        },
+        {
+          "id": "f1-storage",
+          "kind": "room",
+          "name": "Storage 105",
+          "polygon": [
+            [
+              0,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "label": "105",
+          "type": "storage",
+          "restricted": true,
+          "note": "Restricted: the door into it is a secure door."
+        },
+        {
+          "id": "f1-mail",
+          "kind": "room",
+          "name": "Mail room 106",
+          "polygon": [
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              6,
+              12
+            ]
+          ],
+          "label": "106",
+          "type": "mail"
+        },
+        {
+          "id": "f1-unknown",
+          "kind": "room",
+          "name": "Room 107",
+          "polygon": [
+            [
+              12,
+              7
+            ],
+            [
+              18,
+              7
+            ],
+            [
+              18,
+              12
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "label": "107",
+          "type": "unknown",
+          "note": "Use unknown when the drawing does not say what a room is."
+        },
+        {
+          "id": "f1-copy",
+          "kind": "room",
+          "name": "Copy room 108",
+          "polygon": [
+            [
+              18,
+              7
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              18,
+              12
+            ]
+          ],
+          "label": "108",
+          "type": "copy"
+        }
+      ],
+      "connections": [
+        {
+          "id": "f1-lobby-exit",
+          "kind": "double-door",
+          "at": [
+            0,
+            2.5
+          ],
+          "width": 1.6,
+          "connects": [
+            "f1-lobby",
+            "outside"
+          ]
+        },
+        {
+          "id": "f1-door-lobby",
+          "kind": "door",
+          "at": [
+            2,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-lobby",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-101",
+          "kind": "door",
+          "at": [
+            6,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-office",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-102",
+          "kind": "door",
+          "at": [
+            10,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-restroom",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-lift-door",
+          "kind": "elevator-door",
+          "at": [
+            13,
+            5
+          ],
+          "width": 1.15,
+          "connects": [
+            "f1-lift",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-103",
+          "kind": "door",
+          "at": [
+            15.5,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-kitchen",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-104",
+          "kind": "door",
+          "at": [
+            18.5,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-break",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-stairwell",
+          "kind": "door",
+          "at": [
+            22,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-stairwell",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-105",
+          "kind": "door",
+          "at": [
+            3,
+            7
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-storage",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-106",
+          "kind": "door",
+          "at": [
+            9,
+            7
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-mail",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-107",
+          "kind": "door",
+          "at": [
+            15,
+            7
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-unknown",
+            "f1-corridor"
+          ]
+        },
+        {
+          "id": "f1-door-108",
+          "kind": "door",
+          "at": [
+            21,
+            7
+          ],
+          "width": 0.9,
+          "connects": [
+            "f1-copy",
+            "f1-corridor"
+          ]
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "f1-column",
+          "kind": "column",
+          "polygon": [
+            [
+              11.85,
+              5.85
+            ],
+            [
+              12.15,
+              5.85
+            ],
+            [
+              12.15,
+              6.15
+            ],
+            [
+              11.85,
+              6.15
+            ]
+          ]
+        },
+        {
+          "id": "f1-counter",
+          "kind": "fixture",
+          "polygon": [
+            [
+              14.2,
+              0.3
+            ],
+            [
+              16.8,
+              0.3
+            ],
+            [
+              16.8,
+              0.9
+            ],
+            [
+              14.2,
+              0.9
+            ]
+          ],
+          "note": "A fixed counter that blocks walking."
+        },
+        {
+          "id": "f1-planter",
+          "kind": "other",
+          "polygon": [
+            [
+              0.4,
+              0.4
+            ],
+            [
+              1.2,
+              0.4
+            ],
+            [
+              1.2,
+              1.2
+            ],
+            [
+              0.4,
+              1.2
+            ]
+          ]
+        }
+      ],
+      "voids": [],
+      "pois": [
+        {
+          "id": "f1-poi-seating",
+          "kind": "seating",
+          "at": [
+            3,
+            4
+          ],
+          "space": "f1-lobby"
+        },
+        {
+          "id": "f1-poi-information",
+          "kind": "information",
+          "at": [
+            3,
+            1
+          ],
+          "space": "f1-lobby"
+        },
+        {
+          "id": "f1-poi-bicycle",
+          "kind": "bicycle",
+          "at": [
+            1,
+            4
+          ],
+          "space": "f1-lobby"
+        },
+        {
+          "id": "f1-poi-exit",
+          "kind": "exit",
+          "at": [
+            0.6,
+            2.5
+          ],
+          "space": "f1-lobby"
+        },
+        {
+          "id": "f1-poi-security",
+          "kind": "security",
+          "at": [
+            3.2,
+            2.5
+          ],
+          "space": "f1-lobby"
+        },
+        {
+          "id": "f1-poi-workstation",
+          "kind": "workstation",
+          "at": [
+            6,
+            2
+          ],
+          "space": "f1-office"
+        },
+        {
+          "id": "f1-poi-restroom",
+          "kind": "restroom",
+          "at": [
+            10,
+            2
+          ],
+          "space": "f1-restroom"
+        },
+        {
+          "id": "f1-poi-elevator",
+          "kind": "elevator",
+          "at": [
+            13,
+            1.5
+          ],
+          "space": "f1-lift"
+        },
+        {
+          "id": "f1-poi-water",
+          "kind": "water",
+          "at": [
+            16.5,
+            2
+          ],
+          "space": "f1-kitchen"
+        },
+        {
+          "id": "f1-poi-appliance",
+          "kind": "appliance",
+          "at": [
+            15,
+            2
+          ],
+          "space": "f1-kitchen"
+        },
+        {
+          "id": "f1-poi-food",
+          "kind": "food",
+          "at": [
+            18.5,
+            2
+          ],
+          "space": "f1-break"
+        },
+        {
+          "id": "f1-poi-recycling",
+          "kind": "recycling",
+          "at": [
+            19.3,
+            4
+          ],
+          "space": "f1-break"
+        },
+        {
+          "id": "f1-poi-stairs-up",
+          "kind": "stairs-up",
+          "at": [
+            22,
+            4.2
+          ],
+          "space": "f1-stairwell"
+        },
+        {
+          "id": "f1-poi-path",
+          "kind": "path",
+          "at": [
+            8,
+            6
+          ],
+          "space": "f1-corridor"
+        },
+        {
+          "id": "f1-poi-credential",
+          "kind": "credential",
+          "at": [
+            3.8,
+            6.6
+          ],
+          "space": "f1-corridor",
+          "note": "A badge reader beside the restricted storage door."
+        },
+        {
+          "id": "f1-poi-warning",
+          "kind": "warning",
+          "at": [
+            3,
+            10
+          ],
+          "space": "f1-storage"
+        },
+        {
+          "id": "f1-poi-mail",
+          "kind": "mail",
+          "at": [
+            9,
+            10
+          ],
+          "space": "f1-mail"
+        },
+        {
+          "id": "f1-poi-unknown",
+          "kind": "unknown",
+          "at": [
+            15,
+            10
+          ],
+          "space": "f1-unknown"
+        },
+        {
+          "id": "f1-poi-printer",
+          "kind": "printer",
+          "at": [
+            21,
+            10
+          ],
+          "space": "f1-copy"
+        }
+      ]
+    },
+    {
+      "id": "f2-floor",
+      "name": "Floor 2",
+      "level": 2,
+      "walls": [
+        {
+          "id": "f2-perimeter",
+          "kind": "exterior",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f2-wall-north",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              5
+            ],
+            [
+              24,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-wall-south",
+          "kind": "interior",
+          "points": [
+            [
+              12,
+              7
+            ],
+            [
+              24,
+              7
+            ]
+          ],
+          "note": "The wall stops at x 12: the open workspace has no wall to the corridor."
+        },
+        {
+          "id": "f2-wall-n4",
+          "kind": "interior",
+          "points": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-wall-n12",
+          "kind": "interior",
+          "points": [
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-wall-n14",
+          "kind": "interior",
+          "points": [
+            [
+              14,
+              0
+            ],
+            [
+              14,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-wall-n20",
+          "kind": "interior",
+          "points": [
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-wall-s12",
+          "kind": "interior",
+          "points": [
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f2-wall-s18",
+          "kind": "interior",
+          "points": [
+            [
+              18,
+              7
+            ],
+            [
+              18,
+              12
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f2-hoteling",
+          "kind": "room",
+          "name": "Hoteling 201",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "label": "201",
+          "type": "hoteling"
+        },
+        {
+          "id": "f2-conference",
+          "kind": "room",
+          "name": "Conference room 202",
+          "polygon": [
+            [
+              4,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "label": "202",
+          "type": "conference"
+        },
+        {
+          "id": "f2-lift",
+          "kind": "room",
+          "name": "Elevator",
+          "polygon": [
+            [
+              12,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              12,
+              5
+            ]
+          ],
+          "type": "elevator"
+        },
+        {
+          "id": "f2-it",
+          "kind": "room",
+          "name": "IT room 203",
+          "polygon": [
+            [
+              14,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          "label": "203",
+          "type": "it"
+        },
+        {
+          "id": "f2-stairwell",
+          "kind": "room",
+          "name": "Stairwell",
+          "polygon": [
+            [
+              20,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              20,
+              5
+            ]
+          ],
+          "type": "stair"
+        },
+        {
+          "id": "f2-corridor",
+          "kind": "corridor",
+          "name": "Corridor",
+          "polygon": [
+            [
+              0,
+              5
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "type": "corridor"
+        },
+        {
+          "id": "f2-open-work",
+          "kind": "open",
+          "name": "Open workspace 204",
+          "polygon": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "label": "204",
+          "type": "open-work",
+          "note": "An open space has no walls around it."
+        },
+        {
+          "id": "f2-utility",
+          "kind": "room",
+          "name": "Utility room 205",
+          "polygon": [
+            [
+              12,
+              7
+            ],
+            [
+              18,
+              7
+            ],
+            [
+              18,
+              12
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "label": "205",
+          "type": "utility"
+        }
+      ],
+      "connections": [
+        {
+          "id": "f2-door-201",
+          "kind": "door",
+          "at": [
+            2,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f2-hoteling",
+            "f2-corridor"
+          ]
+        },
+        {
+          "id": "f2-door-202",
+          "kind": "door",
+          "at": [
+            8,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f2-conference",
+            "f2-corridor"
+          ]
+        },
+        {
+          "id": "f2-lift-door",
+          "kind": "elevator-door",
+          "at": [
+            13,
+            5
+          ],
+          "width": 1.15,
+          "connects": [
+            "f2-lift",
+            "f2-corridor"
+          ]
+        },
+        {
+          "id": "f2-door-203",
+          "kind": "door",
+          "at": [
+            17,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f2-it",
+            "f2-corridor"
+          ]
+        },
+        {
+          "id": "f2-door-stairwell",
+          "kind": "door",
+          "at": [
+            22,
+            5
+          ],
+          "width": 0.9,
+          "connects": [
+            "f2-stairwell",
+            "f2-corridor"
+          ]
+        },
+        {
+          "id": "f2-opening-204",
+          "kind": "opening",
+          "at": [
+            6,
+            7
+          ],
+          "width": 5,
+          "connects": [
+            "f2-open-work",
+            "f2-corridor"
+          ],
+          "note": "A wall-free opening. It needs no wall."
+        },
+        {
+          "id": "f2-door-205",
+          "kind": "door",
+          "at": [
+            15,
+            7
+          ],
+          "width": 0.9,
+          "connects": [
+            "f2-utility",
+            "f2-corridor"
+          ]
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "f2-shaft",
+          "kind": "shaft",
+          "polygon": [
+            [
+              16,
+              10
+            ],
+            [
+              17.2,
+              10
+            ],
+            [
+              17.2,
+              11.2
+            ],
+            [
+              16,
+              11.2
+            ]
+          ]
+        }
+      ],
+      "voids": [
+        {
+          "id": "f2-void",
+          "label": "Open to the copy room below",
+          "polygon": [
+            [
+              18,
+              7
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              18,
+              12
+            ]
+          ],
+          "note": "Floor 2 has no space here. The corridor wall keeps it closed."
+        }
+      ],
+      "pois": [
+        {
+          "id": "f2-poi-workstation",
+          "kind": "workstation",
+          "at": [
+            3,
+            2.5
+          ],
+          "space": "f2-hoteling"
+        },
+        {
+          "id": "f2-poi-seating",
+          "kind": "seating",
+          "at": [
+            8,
+            2.5
+          ],
+          "space": "f2-conference"
+        },
+        {
+          "id": "f2-poi-elevator",
+          "kind": "elevator",
+          "at": [
+            13,
+            1.5
+          ],
+          "space": "f2-lift"
+        },
+        {
+          "id": "f2-poi-service",
+          "kind": "service",
+          "at": [
+            17,
+            2.5
+          ],
+          "space": "f2-it"
+        },
+        {
+          "id": "f2-poi-stairs-down",
+          "kind": "stairs-down",
+          "at": [
+            22,
+            4.2
+          ],
+          "space": "f2-stairwell"
+        },
+        {
+          "id": "f2-poi-workstation-open",
+          "kind": "workstation",
+          "at": [
+            4,
+            9
+          ],
+          "space": "f2-open-work"
+        },
+        {
+          "id": "f2-poi-service-utility",
+          "kind": "service",
+          "at": [
+            14,
+            9
+          ],
+          "space": "f2-utility"
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "f1-connector-stairs",
+      "kind": "stairs",
+      "name": "Stairs",
+      "stops": [
+        {
+          "floor": "f1-floor",
+          "at": [
+            22,
+            4.2
+          ]
+        },
+        {
+          "floor": "f2-floor",
+          "at": [
+            22,
+            4.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1-connector-elevator",
+      "kind": "elevator",
+      "name": "Elevator",
+      "stops": [
+        {
+          "floor": "f1-floor",
+          "at": [
+            13,
+            2.5
+          ]
+        },
+        {
+          "floor": "f2-floor",
+          "at": [
+            13,
+            2.5
+          ]
+        }
+      ]
+    }
+  ],
+  "starts": [
+    {
+      "floor": "f1-floor",
+      "at": [
+        2,
+        2.5
+      ],
+      "name": "Lobby"
+    }
+  ],
+  "uncertain": [
+    "This file is a synthetic schema example. It uses every kind and type value the schema allows, so it is not a realistic building."
+  ]
+}

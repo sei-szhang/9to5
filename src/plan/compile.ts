@@ -212,10 +212,87 @@ function extent(floor: PlanFloor): Vec2 {
   return [max(0), max(1)];
 }
 
+/** Landing kept clear at the stop's end of a stairwell, and the margin around the treads (m). */
+const STAIR_LANDING_M = 1.5;
+const STAIR_MARGIN_M = 0.3;
+
+/**
+ * The stair treads of every stairs connector that has a stop in a space of this floor (SCR-043),
+ * drawn like the hallway stairs of the presets: a run of steps along the stairwell's longer side,
+ * rising away from the stop, which keeps a clear landing. Where the stairwell has no stairs
+ * up or down badge, one is added at the stop (up if the connector reaches a higher floor).
+ */
+function stairParts(
+  plan: FloorPlan,
+  floor: PlanFloor,
+): { treads: FloorSpec["obstacles"]; badges: FloorSpec["pois"] } {
+  const treads: FloorSpec["obstacles"] = [];
+  const badges: FloorSpec["pois"] = [];
+  for (const c of plan.connectors) {
+    if (c.kind !== "stairs") continue;
+    const stop = c.stops.find((s) => s.floor === floor.id);
+    const space = stop && floor.spaces.find((s) => polygonContains(s.polygon, stop.at));
+    if (!stop || !space) continue;
+    const xs = space.polygon.map((q) => q[0]);
+    const ys = space.polygon.map((q) => q[1]);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const alongX = x1 - x0 > y1 - y0;
+    const [lo, hi, at] = alongX ? [x0, x1, stop.at[0]] : [y0, y1, stop.at[1]];
+    const [clo, chi] = alongX ? [y0, y1] : [x0, x1];
+    const landingAtHigh = hi - at <= at - lo;
+    const run = hi - lo - STAIR_LANDING_M - STAIR_MARGIN_M;
+    if (run >= 1 && chi - clo - 2 * STAIR_MARGIN_M >= 0.8) {
+      const [a, b] = landingAtHigh
+        ? [lo + STAIR_MARGIN_M, lo + STAIR_MARGIN_M + run]
+        : [hi - STAIR_MARGIN_M - run, hi - STAIR_MARGIN_M];
+      const [ca, cb] = [clo + STAIR_MARGIN_M, chi - STAIR_MARGIN_M];
+      const box: [number, number][] = alongX
+        ? [
+            [a, ca],
+            [b, ca],
+            [b, cb],
+            [a, cb],
+          ]
+        : [
+            [ca, a],
+            [cb, a],
+            [cb, b],
+            [ca, b],
+          ];
+      treads.push({
+        ...META,
+        id: `${floor.id}-stair-treads-${treads.length + 1}`,
+        kind: "stair-treads",
+        polygon: ccw(box),
+      });
+    }
+    const hasBadge = floor.pois.some(
+      (p) =>
+        (p.kind === "stairs-up" || p.kind === "stairs-down") &&
+        polygonContains(space.polygon, p.at),
+    );
+    if (!hasBadge) {
+      const higher = c.stops.some((s) => {
+        const level = plan.floors.find((f) => f.id === s.floor)?.level ?? floor.level;
+        return level > floor.level;
+      });
+      badges.push({
+        ...META,
+        id: `${floor.id}-stairs-badge-${badges.length + 1}`,
+        kind: higher ? "stairs-up" : "stairs-down",
+        position: px(stop.at),
+        roomId: space.id,
+      });
+    }
+  }
+  return { treads, badges };
+}
+
 function toFloor(plan: FloorPlan, floor: PlanFloor, elevationM: number): FloorSpec {
   const { walls, doors } = wallsAndDoors(plan, floor);
   const [w, h] = extent(floor);
   const mpp = 1 / PX_PER_M;
+  const stairs = stairParts(plan, floor);
   return {
     id: floor.id,
     name: floor.name,
@@ -233,14 +310,18 @@ function toFloor(plan: FloorPlan, floor: PlanFloor, elevationM: number): FloorSp
     walls,
     doors,
     rooms: floor.spaces.map(toRoom),
-    pois: floor.pois.map((p) => ({
-      ...META,
-      id: p.id,
-      kind: p.kind,
-      position: px(p.at),
-      ...(p.space !== undefined ? { roomId: p.space } : {}),
-    })),
+    pois: [
+      ...floor.pois.map((p) => ({
+        ...META,
+        id: p.id,
+        kind: p.kind,
+        position: px(p.at),
+        ...(p.space !== undefined ? { roomId: p.space } : {}),
+      })),
+      ...stairs.badges,
+    ],
     obstacles: [
+      ...stairs.treads,
       ...floor.obstacles.map((o) => ({ ...META, id: o.id, kind: o.kind, polygon: ccw(o.polygon) })),
       ...floor.voids.map((v) => ({
         ...META,

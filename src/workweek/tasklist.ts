@@ -17,6 +17,22 @@ export const TYPE_LABELS: Readonly<Record<TaskActivity["type"], string>> = {
   minigame: "Puzzle",
 };
 
+/** Type label color (the text is always written out, so color is never the only cue). */
+export const TYPE_COLORS: Readonly<Record<TaskActivity["type"], string>> = {
+  talk: "#4fc3f7",
+  fetch: "#ba68c8",
+  trivia: "#ffb74d",
+  minigame: "#4db6ac",
+};
+
+/** Status label color by the attempt's state. */
+export const STATUS_COLORS: Readonly<Record<TaskAttempt["status"], string>> = {
+  active: "#4fc3f7",
+  completed: "#66bb6a",
+  abandoned: "#9e9e9e",
+  expired: "#ef5350",
+};
+
 /** Difficulty color (also written out as text, so color is never the only cue). */
 export const DIFFICULTY_COLORS: Readonly<Record<Difficulty, string>> = {
   easy: "#66bb6a",
@@ -36,12 +52,9 @@ export function rewardText(a: TaskAttempt): string {
   return `EP ${String(ep)} · PP ${ppMin === ppMax ? String(ppMax) : `${String(ppMin)}–${String(ppMax)}`}`;
 }
 
-/** Fraction (0…1) of the accept-to-deadline span still left at week minute `now`. */
-export function timeLeftFraction(a: TaskAttempt, now: number): number {
-  const due = deadlineMinute(a.offer.deadline);
-  const span = due - a.acceptedAt;
-  if (span <= 0) return 0;
-  return Math.min(1, Math.max(0, (due - now) / span));
+/** Game minutes left until the deadline at week minute `now` (zero once due). */
+export function minutesLeft(a: TaskAttempt, now: number): number {
+  return Math.max(0, deadlineMinute(a.offer.deadline) - now);
 }
 
 /** Filters, then sorts (due soonest first; EP and max PP highest first; ties keep accept order). */

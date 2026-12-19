@@ -23,7 +23,7 @@ const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough pe
 | Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToCoworker(id)`; each returns true on arrival |
 | Interacting | `canTalkTo(id)`, `talkTo(id)` (coworker panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
 | Tasks | `accept(offerId)`, `answerTrivia(attemptId, correct?)`, `playSudoku(attemptId, solve?)`; anything else is on `g.run` (`WorkWeekRun`: `confirmTalk`, `answerPrompt`, `abandon`, `badge`, `offers`, `attempts`) |
-| Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `notifications` (mail and reward toasts) |
+| Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `notifications` (mail and reward toasts), `events` (the Events tab's history, stamped with the week minute) |
 | Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (coworker spots, start computer) |
 
 Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Work Week Demo script

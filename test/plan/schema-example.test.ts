@@ -69,7 +69,7 @@ describe("schema example", () => {
     expect(checkBuildingInvariants(spec)).toEqual([]);
   });
 
-  it("draws the stairs in the stairwell like the hallway stairs of the presets (SCR-043)", () => {
+  it("draws the stairs in the stairwell like the hallway stairs of the presets (SCR-044)", () => {
     const check = validateFloorPlanText(TEXT);
     const spec = {
       ...compileFloorPlan(check.plan!, { now: "2026-12-19T00:00:00.000Z", appVersion: "t" }),

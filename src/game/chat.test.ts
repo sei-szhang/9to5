@@ -64,6 +64,7 @@ function setup(llm: ChatLlm | undefined, people = [person("dev", "r1", 2)]) {
     spot: () => ({ floorId: "f1", roomId: "r1", pos: [0, 0] }),
     speak,
     onAiMessage,
+    now: () => 540,
   };
   return { chat: new ChatController(deps), speak, onAiMessage };
 }
@@ -121,5 +122,11 @@ describe("ChatController", () => {
     await chat.say("one");
     await chat.say("two");
     expect(send.mock.calls[1]?.[0]).toHaveLength(4); // system, one, ok, two
+  });
+
+  it("stamps every line with the game time", async () => {
+    const { chat } = setup({ available: true, send: () => Promise.resolve("hey") });
+    await chat.say("hi");
+    expect(chat.log.map((e) => e.minute)).toEqual([540, 540]);
   });
 });

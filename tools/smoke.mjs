@@ -94,6 +94,18 @@ try {
   await settings.waitFor({ timeout: TIMEOUT });
   await page.keyboard.press("Escape");
 
+  step = "chat window";
+  await page.keyboard.press("Enter");
+  const chat = page.getByRole("region", { name: "Chat window" });
+  await chat.waitFor({ timeout: TIMEOUT });
+  await chat.getByLabel("Chat message").fill("Hello");
+  await page.keyboard.press("Enter");
+  await chat.getByText("Hello").waitFor({ timeout: TIMEOUT });
+  await chat.getByRole("tab", { name: "Events" }).click();
+  await shot("3e-chat-events");
+  await chat.getByRole("button", { name: "Close chat window" }).click();
+  await chat.waitFor({ state: "detached", timeout: TIMEOUT });
+
   step = "scenario editor";
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Work Week Demo").first().waitFor({ timeout: TIMEOUT });

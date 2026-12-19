@@ -37,6 +37,7 @@ import {
   type RunSaves,
 } from "./Scorecard";
 import { ChatLayer } from "./ChatLayer";
+import { EventLog } from "./events";
 import { LogWindow, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
 import type { ChatPerson } from "./chat";
@@ -69,8 +70,6 @@ export interface PlayScreenProps {
    * after its own. Saved settings come back as props.
    */
   readonly renderSettings?: (extraTabs: readonly TabSpec[]) => ComponentChildren;
-  /** Version line shown in the Settings dialog. */
-  readonly version?: string;
   /** The app log shown by the Log window (key L); without it the Log entry is greyed out. */
   readonly log?: LogPort | undefined;
   /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */
@@ -87,28 +86,24 @@ const MINIMAP_PX = 200;
  * Fullscreen Play mode (doc 08 §8): 3D view, minimap, HUD, floor picker,
  * pause menu (Esc) with settings and controls, and the optional performance overlay.
  */
-export function PlayScreen(props: PlayScreenProps): JSX.Element {
+export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const canvas = useRef<HTMLCanvasElement>(null);
   const minimap = useRef<HTMLCanvasElement>(null);
   const session = useRef<GameSession | undefined>(undefined);
   const [hud, setHud] = useState<HudState | undefined>(undefined);
+  const { props, events } = useEventfulProps(rawProps, hud);
   const o = useOverlayState();
-  const { paused, setPaused, logOpen, setLogOpen, chatOpen } = o;
-  const { menu, setMenu, bigMap, setBigMap, openMap } = o;
+  const { paused, setPaused, logOpen, setLogOpen, chatOpen, menu, setMenu } = o;
   useApplyGraphics(props.graphics, session);
   const ww = usePlayWorkWeek(props, session, paused);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
-  const recap = useRecap(ww, session, () => {
-    setMenu(undefined);
-    setBigMap(false);
-    setPaused(false);
-  });
+  const recap = useRecap(ww, session, o.closeAll);
   useGameSession(props, canvas, minimap, session, {
     setHud,
     setMenu,
     setComputer: ww.setComputer,
     setLoading,
-    openMap,
+    openMap: o.openMap,
     openSpot: (id) => {
       recap.stats.talkedTo(id);
       ww.openSpot(id);
@@ -126,9 +121,9 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         <Popups
           spec={props.spec}
           session={session.current}
-          bigMap={bigMap}
+          bigMap={o.bigMap}
           menu={menu}
-          setBigMap={setBigMap}
+          setBigMap={o.setBigMap}
           setMenu={setMenu}
         />
       )}
@@ -137,8 +132,9 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         session={session}
         ww={ww}
         recap={recap}
-        blocked={paused || bigMap || logOpen || menu !== undefined || hud?.choice !== undefined}
+        blocked={paused || o.bigMap || logOpen || menu !== undefined || hud?.choice !== undefined}
         openSignal={chatOpen}
+        events={events}
       />
       <DayAndComputer
         hud={hud}
@@ -166,6 +162,39 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
       />
     </div>
   );
+}
+
+/**
+ * The screen's props with every notification (mail, rewards, notices) also written to the event
+ * history, stamped with the game's week minute (none without a clock).
+ */
+function useEventfulProps(
+  raw: PlayScreenProps,
+  hud: HudState | undefined,
+): { props: PlayScreenProps; events: EventLog } {
+  const clock = useRef(hud?.clock);
+  clock.current = hud?.clock;
+  const events = useMemo(
+    () =>
+      new EventLog(() =>
+        clock.current ? clock.current.day * 1440 + clock.current.minute : undefined,
+      ),
+    [],
+  );
+  const latest = useRef(raw);
+  latest.current = raw;
+  const props: PlayScreenProps = {
+    ...raw,
+    onNotify: (kind, text) => {
+      events.add(kind, text);
+      latest.current.onNotify?.(kind, text);
+    },
+    onNotice: (text) => {
+      events.add("info", text);
+      latest.current.onNotice(text);
+    },
+  };
+  return { props, events };
 }
 
 /** Esc/Tab keys and the start menu's entries with their hotkeys. */
@@ -204,7 +233,14 @@ function useOverlayState() {
     setMenu(undefined);
     setBigMap(true);
   };
+  /** Closes Settings, the object menu and the big map (a resumed save starts clean). */
+  const closeAll = (): void => {
+    setMenu(undefined);
+    setBigMap(false);
+    setPaused(false);
+  };
   return {
+    closeAll,
     paused,
     setPaused,
     logOpen,
@@ -411,6 +447,8 @@ function PlayChat(props: {
   readonly blocked: boolean;
   /** Counts up each time the start menu's Chat line is chosen. */
   readonly openSignal: number;
+  /** The notification history for the Events tab (also the source of time stamps). */
+  readonly events: EventLog;
 }): JSX.Element {
   const { ww, recap } = props;
   const { chat, scene } = props.props;
@@ -425,6 +463,7 @@ function PlayChat(props: {
       }}
       onAiMessage={recap.countAi}
       openSignal={props.openSignal}
+      events={props.events}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
     />
   );
@@ -464,7 +503,6 @@ function SettingsFor(p: {
   return (
     <SettingsDialog
       name={p.props.spec.name}
-      version={p.props.version}
       renderSettings={p.props.renderSettings}
       saves={p.recap.saves.list}
       onLoad={p.recap.resume}
@@ -942,7 +980,6 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
 /** The Settings dialog: settings tabs, then Saves and Controls (the start menu's Settings line, key T or Esc). */
 function SettingsDialog(props: {
   readonly name: string;
-  readonly version: string | undefined;
   readonly renderSettings: PlayScreenProps["renderSettings"];
   readonly saves: readonly RunSave[];
   readonly onLoad: (save: RunSave | undefined) => void;
@@ -994,7 +1031,6 @@ function SettingsDialog(props: {
           </Button>
           <QuitButton saves={props.saves.length} onQuit={props.onQuit} />
         </div>
-        {props.version ? <p class="play__version muted">{props.version}</p> : null}
       </div>
     </div>
   );

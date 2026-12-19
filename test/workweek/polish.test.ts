@@ -9,7 +9,9 @@ import {
   deadlineMinute,
   loadScenario,
   rewardText,
-  timeLeftFraction,
+  minutesLeft,
+  formatStamp,
+  formatTimeLeft,
   WorkWeekRun,
   type Scenario,
 } from "../../src/workweek";
@@ -84,15 +86,15 @@ describe("task list details, filters and sort (SCR-035)", () => {
     return run;
   }
 
-  it("records origin and acceptance time and computes the time-left fraction", () => {
+  it("records origin and acceptance time and computes the minutes left", () => {
     const run = runWith();
     const a = run.accept("mon-talk");
     expect(a).toBeDefined();
     if (!a) return;
     expect(a.acceptedAt).toBe(run.now);
     expect(a.offer.origin).toBeTruthy();
-    expect(timeLeftFraction(a, a.acceptedAt)).toBe(1);
-    expect(timeLeftFraction(a, deadlineMinute(a.offer.deadline))).toBe(0);
+    expect(minutesLeft(a, a.acceptedAt)).toBe(deadlineMinute(a.offer.deadline) - a.acceptedAt);
+    expect(minutesLeft(a, deadlineMinute(a.offer.deadline) + 5)).toBe(0);
     expect(rewardText(a)).toMatch(/^EP \d+ · PP \d+/);
   });
 
@@ -117,5 +119,16 @@ describe("task list details, filters and sort (SCR-035)", () => {
     expect(pp).toEqual([...pp].sort((x, y) => y - x));
     const due = arrangeTasks(all, "all", "all", "due").map((a) => deadlineMinute(a.offer.deadline));
     expect(due).toEqual([...due].sort((x, y) => x - y));
+  });
+});
+
+describe("time text", () => {
+  it("formats a week minute as a stamp and minutes left as hh:mm", () => {
+    expect(formatStamp(540)).toBe("Mon 9:00 AM");
+    expect(formatStamp(1440 + 15 * 60 + 5)).toBe("Tue 3:05 PM");
+    expect(formatTimeLeft(150)).toBe("02:30");
+    expect(formatTimeLeft(1500)).toBe("25:00");
+    expect(formatTimeLeft(-4)).toBe("00:00");
+    expect(formatTimeLeft(0.2)).toBe("00:01");
   });
 });

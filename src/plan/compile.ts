@@ -217,7 +217,7 @@ const STAIR_LANDING_M = 1.5;
 const STAIR_MARGIN_M = 0.3;
 
 /**
- * The stair treads of every stairs connector that has a stop in a space of this floor (SCR-043),
+ * The stair treads of every stairs connector that has a stop in a space of this floor (SCR-044),
  * drawn like the hallway stairs of the presets: a run of steps along the stairwell's longer side,
  * rising away from the stop, which keeps a clear landing. Where the stairwell has no stairs
  * up or down badge, one is added at the stop (up if the connector reaches a higher floor).

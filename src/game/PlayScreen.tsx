@@ -26,7 +26,7 @@ import {
   type WorkWeekNotify,
 } from "./WorkWeekLayer";
 import type { ComputerApp } from "./ComputerScreen";
-import { RunStats } from "./scorecard";
+import { RunStats } from "./run-stats";
 import {
   applySave,
   QuitButton,

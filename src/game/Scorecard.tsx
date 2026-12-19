@@ -3,7 +3,7 @@ import { useMemo, useState } from "preact/hooks";
 import { Button } from "../ui";
 import type { RunSnapshot, WorkWeekRun } from "../workweek";
 import type { DiscoveryState } from "./discovery";
-import { RUN_DAYS, RunStats, scorecardRows, type StatsSnapshot } from "./scorecard";
+import { RUN_DAYS, RunStats, scorecardRows, type StatsSnapshot } from "./run-stats";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;

@@ -17,6 +17,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "boundaries": "depcruise src --config .dependency-cruiser.cjs",
+    "paths": "node tools/check-paths.mjs",
     "test": "vitest run --project unit",
     "test:coverage": "vitest run --project unit --coverage",
     "test:perf": "vitest run --project perf",

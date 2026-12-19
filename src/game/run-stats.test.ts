@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadScenario, WorkWeekRun } from "../workweek";
-import { RunStats, scorecardRows } from "./scorecard";
+import { RunStats, scorecardRows } from "./run-stats";
 
 const DIR = "content/work-week-demo/";
 

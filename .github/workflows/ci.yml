@@ -40,6 +40,8 @@ jobs:
         run: npm run typecheck
       - name: Module boundaries
         run: npm run boundaries
+      - name: File names safe on case-insensitive disks (Windows, macOS)
+        run: npm run paths
       - name: Presets up to date
         run: node tools/make-presets.mjs --check
 

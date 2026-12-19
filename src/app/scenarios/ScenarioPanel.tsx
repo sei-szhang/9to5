@@ -5,7 +5,7 @@ import { loadSpecText } from "../plans/spec-store";
 import { PRESETS } from "../play/building-catalog";
 import { ELEMENTS, formatOf, isEditable, type ScenarioSummary } from "./analyze";
 import { bundledFolder, presetDocument } from "./bundled";
-import { chosenFolder, readFolders } from "./folder";
+import { chosenFolder, persistFolders, readFolders } from "./folder";
 import { ScenarioTable } from "./ScenarioTable";
 import { useScenarios } from "./useScenarios";
 
@@ -57,7 +57,8 @@ export function ScenarioPanel(props: {
               const input = e.currentTarget;
               const files = Array.from(input.files ?? []);
               input.value = "";
-              void readFolders(files).then((found) => {
+              void readFolders(files).then(async (found) => {
+                await persistFolders(storage, found).catch(() => undefined);
                 setVersion((v) => v + 1);
                 if (found[0]) setSelected(found[0].id);
               });

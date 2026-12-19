@@ -36,7 +36,7 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 Main menu → **Play** lists the scenarios under `content/` in a table that shows which parts each
 has (floor plan, furnishings, people, tasks…): the Work Week Demo, the preset offices, your own
-folders in `content/user/` (git-ignored) and any buildings you saved. "Choose another folder…" adds
+folders in `content/user/` (git-ignored) and any buildings you saved. "Choose another folder…" (remembered until Forget) adds
 a scenario folder from anywhere on disk. Main menu → **Scenario Editor** shows what a scenario has
 and misses (read-only for now) and checks its floorplan spec. Controls: WASD or arrow keys
 (camera-relative), click or hold to walk (always running), click stairs, elevators, computers and

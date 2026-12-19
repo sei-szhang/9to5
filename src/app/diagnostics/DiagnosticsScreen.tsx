@@ -16,9 +16,21 @@ export function DiagnosticsScreen({ runner }: DiagnosticsScreenProps): JSX.Eleme
     <div class="screen screen--narrow">
       <p class="screen__lead">
         Each check answers one question about this computer and browser. Run them on the work laptop
-        from the file you will demo, with the network disconnected for SP-1. Results also appear in
-        the log on the About page.
+        from the file you will demo. Results also appear in the log on the About page. To check the
+        language model connection, use Test connection in Settings.
       </p>
+      <div class="button-row">
+        <Button
+          variant="primary"
+          busy={active !== null}
+          disabled={active !== null}
+          onClick={() => {
+            void runner.runAll(SPIKES.map((s) => s.id));
+          }}
+        >
+          Run all
+        </Button>
+      </div>
       {SPIKES.map((spike) => (
         <SpikeSection
           key={spike.id}
@@ -69,7 +81,7 @@ function SpikeSection({ spike, result, busy, disabled, runner }: SpikeSectionPro
               run();
             }}
           >
-            Run {spike.id.toUpperCase()}
+            Run
           </Button>
         </div>
       }

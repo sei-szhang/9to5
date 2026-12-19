@@ -23,11 +23,16 @@ const KEY_MAP: Record<string, keyof HeldKeys | undefined> = {
   ShiftRight: "hurry",
 };
 
-/** Updates held keys for a key event; returns true when the key is a movement key. */
-export function applyKey(keys: HeldKeys, code: string, down: boolean): boolean {
+/**
+ * Updates held keys for a key event; returns true when the key is a movement key. Shift toggles
+ * between walking and running on each press (human feedback), so its release changes nothing.
+ */
+export function applyKey(keys: HeldKeys, code: string, down: boolean, repeat = false): boolean {
   const k = KEY_MAP[code];
   if (!k) return false;
-  keys[k] = down;
+  if (k === "hurry") {
+    if (down && !repeat) keys.hurry = !keys.hurry;
+  } else keys[k] = down;
   return true;
 }
 

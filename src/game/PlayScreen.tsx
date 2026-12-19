@@ -1,9 +1,9 @@
-import type { JSX } from "preact";
+import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { BuildingSpec } from "../core";
 import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
-import { Button, Segmented, Switch } from "../ui";
+import { Button } from "../ui";
 import "./play.css";
 import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
@@ -22,6 +22,8 @@ export interface PlayGraphics {
   readonly quality: QualityPreset;
   readonly lowWalls: boolean;
   readonly minimap: boolean;
+  readonly cameraRotationSpeed: number;
+  readonly perfStats: boolean;
 }
 
 /** Props for {@link PlayScreen}. */
@@ -35,22 +37,19 @@ export interface PlayScreenProps {
   readonly dayLengthMinutes?: number | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;
-  /** Saves graphics changes made from the pause menu. */
-  readonly onGraphics: (graphics: PlayGraphics) => void;
+  /** The full settings form shown in the pause menu (human feedback); saved settings come back as props. */
+  readonly settingsPanel?: ComponentChildren;
+  /** Version line shown in the pause menu. */
+  readonly version?: string;
   readonly onQuit: () => void;
   readonly onNotice: (text: string) => void;
 }
 
 const MINIMAP_PX = 200;
-const QUALITY_OPTIONS = [
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
-] as const;
 
 /**
  * Fullscreen Play mode (doc 08 §8): 3D view, minimap, HUD, floor picker,
- * pause menu (Esc) and the F3 overlay.
+ * pause menu (Esc) with settings and controls, and the optional performance overlay.
  */
 export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -58,13 +57,23 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const session = useRef<GameSession | undefined>(undefined);
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const [paused, setPaused] = useState(false);
-  const [graphics, changeGraphics] = useGraphics(props, session);
   const [showMap, setShowMap] = useState(props.graphics.minimap);
+  useApplyGraphics(props.graphics, session, setShowMap);
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
   const [computer, setComputer] = usePausingComputer(session, paused);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
-  useGameSession(props, canvas, minimap, session, { setHud, setMenu, setComputer, setLoading });
+  const openMap = (): void => {
+    setMenu(undefined);
+    setBigMap(true);
+  };
+  useGameSession(props, canvas, minimap, session, {
+    setHud,
+    setMenu,
+    setComputer,
+    setLoading,
+    openMap,
+  });
   usePlayKeys(
     session,
     { menu: menu !== undefined, bigMap },
@@ -98,20 +107,9 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         onCloseComputer={setComputer}
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
-      {hud?.choice && !paused ? (
-        <FloorPicker
-          choice={hud.choice}
-          onPick={(floorId) => {
-            session.current?.chooseFloor(floorId);
-          }}
-        />
-      ) : null}
-      {hud?.debug ? <DebugOverlay info={hud.debug} /> : null}
+      <PickerAndStats hud={hud} paused={paused} session={session} />
       <TopButtons
-        onMap={() => {
-          setMenu(undefined);
-          setBigMap(true);
-        }}
+        onMap={openMap}
         onMenu={() => {
           setPaused(true);
         }}
@@ -119,8 +117,8 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
       {paused ? (
         <PauseMenu
           name={props.spec.name}
-          graphics={graphics}
-          onGraphics={changeGraphics}
+          version={props.version}
+          settings={props.settingsPanel}
           onResume={() => {
             setPaused(false);
           }}
@@ -128,6 +126,28 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         />
       ) : null}
     </div>
+  );
+}
+
+/** The floor picker (stairs/elevator) and the performance overlay. */
+function PickerAndStats(props: {
+  readonly hud: HudState | undefined;
+  readonly paused: boolean;
+  readonly session: { current: GameSession | undefined };
+}): JSX.Element {
+  const { hud } = props;
+  return (
+    <>
+      {hud?.choice && !props.paused ? (
+        <FloorPicker
+          choice={hud.choice}
+          onPick={(floorId) => {
+            props.session.current?.chooseFloor(floorId);
+          }}
+        />
+      ) : null}
+      {hud?.debug ? <DebugOverlay info={hud.debug} /> : null}
+    </>
   );
 }
 
@@ -159,6 +179,7 @@ function usePlayKeys(
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (e.code === "Escape") {
+        if (isTyping(e)) return;
         if (current.current.bigMap) set.setBigMap(() => false);
         else if (current.current.menu) set.setMenu(undefined);
         else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
@@ -184,18 +205,16 @@ function isTyping(e: KeyboardEvent): boolean {
   return t?.tagName === "INPUT" || t?.tagName === "TEXTAREA";
 }
 
-/** Graphics state that also applies to the running session and is saved. */
-function useGraphics(
-  props: PlayScreenProps,
+/** Applies saved display settings to the running session whenever they change. */
+function useApplyGraphics(
+  g: PlayGraphics,
   session: { current: GameSession | undefined },
-): [PlayGraphics, (next: PlayGraphics) => void] {
-  const [graphics, setGraphics] = useState(props.graphics);
-  const change = (next: PlayGraphics): void => {
-    setGraphics(next);
-    session.current?.applyGraphics(next.quality, next.lowWalls);
-    props.onGraphics(next);
-  };
-  return [graphics, change];
+  setShowMap: (update: (m: boolean) => boolean) => void,
+): void {
+  useEffect(() => {
+    session.current?.applyGraphics(g);
+    setShowMap(() => g.minimap);
+  }, [g.quality, g.lowWalls, g.minimap, g.cameraRotationSpeed, g.perfStats]);
 }
 
 const FIRST_LOADING: Loading = { fraction: 0.1, label: "Loading…" };
@@ -234,6 +253,7 @@ interface SessionSetters {
   readonly setMenu: (menu: ObjectMenu | undefined) => void;
   readonly setComputer: (open: boolean) => void;
   readonly setLoading: (loading: Loading | undefined) => void;
+  readonly openMap: () => void;
 }
 
 /** Creates the session once the canvases exist and keeps the canvas size in sync. */
@@ -260,6 +280,8 @@ function useGameSession(
             minimap: minimap.current,
             quality: props.graphics.quality,
             lowWalls: props.graphics.lowWalls,
+            cameraRotationSpeed: props.graphics.cameraRotationSpeed,
+            perfStats: props.graphics.perfStats,
             seed: props.seed,
             start: props.start,
             dayLengthMinutes: props.dayLengthMinutes,
@@ -269,6 +291,7 @@ function useGameSession(
             onComputer: () => {
               set.setComputer(true);
             },
+            onOpenMap: set.openMap,
           },
           prepared,
         );
@@ -310,7 +333,7 @@ function Corner(props: {
         width={MINIMAP_PX}
         height={MINIMAP_PX}
         hidden={!props.showMap}
-        aria-label="Minimap. Click to walk there."
+        aria-label="Minimap. Click to open the floor map."
       />
     </div>
   );
@@ -342,7 +365,7 @@ function Popups(props: {
   );
 }
 
-/** Map and Menu buttons in the top-right corner. */
+/** Map and Menu buttons in the bottom-left corner. */
 function TopButtons(props: { readonly onMap: () => void; readonly onMenu: () => void }) {
   return (
     <div class="play__top-buttons">
@@ -367,13 +390,15 @@ function Place({ hud }: { readonly hud: HudState }): JSX.Element {
 
 function Hud({ hud }: { readonly hud: HudState }): JSX.Element {
   return (
-    <div class="play__hud" aria-live="polite">
-      {hud.hint ? <div class="play__hint">{hud.hint}</div> : null}
-      <div class="play__keys">
-        WASD or click to walk · Shift hurry · Right-drag turn · Home reset · E use · M minimap · Tab
-        map · F3 stats
-      </div>
-    </div>
+    <>
+      {/* Top left: EP, PP and needs (Work Week 1.2 fills this). */}
+      <div class="play__stats" aria-live="polite" />
+      {hud.hint ? (
+        <div class="play__hint" aria-live="polite">
+          {hud.hint}
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -461,14 +486,35 @@ function FloorPicker({
   );
 }
 
+/** Every control, shown on the pause menu's Controls page (human feedback). */
+export const CONTROLS: readonly (readonly [string, string])[] = [
+  ["WASD or arrow keys", "Walk (relative to the camera)"],
+  ["Shift", "Switch between walking and running"],
+  ["Click or tap", "Walk there; on a door within reach, open or close it"],
+  ["E", "Use what is near: computer, door, stairs or elevator"],
+  ["Right-drag, or press and drag (touch)", "Turn the camera"],
+  ["Mouse wheel, or pinch (touch)", "Zoom"],
+  ["Home", "Reset the camera"],
+  ["Tab, or click the minimap", "Open the floor map"],
+  ["M", "Show or hide the minimap"],
+  ["Esc", "Close a map or dialog, else open this menu"],
+];
+
+type PauseTab = "game" | "settings" | "controls";
+
 function PauseMenu(props: {
   readonly name: string;
-  readonly graphics: PlayGraphics;
-  readonly onGraphics: (g: PlayGraphics) => void;
+  readonly version: string | undefined;
+  readonly settings: ComponentChildren;
   readonly onResume: () => void;
   readonly onQuit: () => void;
 }): JSX.Element {
-  const g = props.graphics;
+  const [tab, setTab] = useState<PauseTab>("game");
+  const tabs: readonly (readonly [PauseTab, string])[] = [
+    ["game", "Game"],
+    ...(props.settings ? ([["settings", "Settings"]] as const) : []),
+    ["controls", "Controls"],
+  ];
   return (
     <div class="play__scrim">
       <div
@@ -479,23 +525,33 @@ function PauseMenu(props: {
       >
         <h2>Paused</h2>
         <p class="play__dialog-sub">{props.name}</p>
-        <Segmented
-          name="play-quality"
-          legend="Graphics quality"
-          value={g.quality}
-          options={QUALITY_OPTIONS}
-          onChange={(quality) => {
-            props.onGraphics({ ...g, quality });
-          }}
-        />
-        <Switch
-          id="play-low-walls"
-          label="Low walls everywhere"
-          checked={g.lowWalls}
-          onChange={(lowWalls) => {
-            props.onGraphics({ ...g, lowWalls });
-          }}
-        />
+        <div class="play__pause-tabs" role="tablist">
+          {tabs.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              class={`play__pause-tab${tab === id ? " play__pause-tab--active" : ""}`}
+              onClick={() => {
+                setTab(id);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {tab === "settings" ? <div class="play__pause-body">{props.settings}</div> : null}
+        {tab === "controls" ? (
+          <dl class="play__controls">
+            {CONTROLS.map(([keys, what]) => (
+              <div key={keys}>
+                <dt>{keys}</dt>
+                <dd>{what}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
         <div class="play__pause-actions">
           <Button variant="primary" onClick={props.onResume} autoFocus>
             Resume
@@ -504,6 +560,7 @@ function PauseMenu(props: {
             Quit to menu
           </Button>
         </div>
+        {props.version ? <p class="play__version muted">{props.version}</p> : null}
       </div>
     </div>
   );

@@ -15,10 +15,9 @@ import {
   type TabSpec,
 } from "../../ui";
 import type { AppServices } from "../composition-root";
-import { ContentSection } from "./ContentSection";
 
 /** Settings tabs, in display order. */
-const TAB_IDS = ["llm", "graphics", "week", "content", "files"] as const;
+const TAB_IDS = ["llm", "graphics", "week"] as const;
 type TabId = (typeof TAB_IDS)[number];
 
 /** Props for {@link SettingsScreen}. */
@@ -26,8 +25,23 @@ export interface SettingsScreenProps {
   readonly services: AppServices;
 }
 
-/** Edits a draft of the settings; nothing is stored until "Save settings" (FR-PLT-01). */
+/** The Settings screen of the main menu. */
 export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
+  return <SettingsForm services={services} className="screen screen--narrow" />;
+}
+
+/**
+ * Edits a draft of the settings; nothing is stored until "Save settings" (FR-PLT-01). Used by the
+ * Settings screen and the pause menu (human feedback): during a run (`inRun`) settings that only
+ * apply when a run starts, such as Day length, are shown but disabled.
+ */
+export function SettingsForm(props: {
+  readonly services: AppServices;
+  readonly inRun?: boolean;
+  readonly className?: string;
+}): JSX.Element {
+  const { services } = props;
+  const inRun = props.inRun ?? false;
   const saved = services.settings.settings.value;
   const [draft, setDraft] = useState<Settings>(() => structuredClone(saved));
   const [saving, setSaving] = useState(false);
@@ -53,7 +67,7 @@ export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
   };
   return (
     <form
-      class="screen screen--narrow"
+      class={props.className ?? ""}
       onSubmit={(e) => {
         e.preventDefault();
         void save();
@@ -65,7 +79,7 @@ export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
         onSelect={(id) => {
           setTab(TAB_IDS.find((t) => t === id) ?? "llm");
         }}
-        tabs={settingsTabs({ services, draft, update, error })}
+        tabs={settingsTabs({ services, draft, update, error, inRun })}
       />
       <div class="form-actions">
         <Button type="submit" variant="primary" busy={saving} disabled={!dirty || !validation.ok}>
@@ -91,9 +105,13 @@ export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
 
 /** The settings tabs; `flagged` marks a tab whose fields fail validation (D-032). */
 function settingsTabs(
-  props: SectionProps & { readonly services: AppServices; readonly error: string | undefined },
+  props: SectionProps & {
+    readonly services: AppServices;
+    readonly error: string | undefined;
+    readonly inRun: boolean;
+  },
 ): TabSpec[] {
-  const { services, draft, update, error } = props;
+  const { services, draft, update, error, inRun } = props;
   const failsAt = (...prefixes: string[]): boolean =>
     prefixes.some((p) => error?.startsWith(p) ?? false);
   return [
@@ -113,13 +131,7 @@ function settingsTabs(
       id: "week",
       label: "Work week",
       flagged: failsAt("game."),
-      content: <WorkWeekSection draft={draft} update={update} />,
-    },
-    {
-      id: "content",
-      label: "Content",
-      flagged: failsAt("content."),
-      content: <ContentSection services={services} draft={draft} update={update} />,
+      content: <WorkWeekSection draft={draft} update={update} inRun={inRun} />,
     },
   ];
 }
@@ -134,19 +146,20 @@ function LlmSection(
   props: SectionProps & { readonly services: AppServices; readonly error: string | undefined },
 ): JSX.Element {
   const { draft, update, services } = props;
-  const [health, setHealth] = useState<LlmHealth | undefined>();
-  const [testing, setTesting] = useState(false);
   const endpointError = props.error?.startsWith("llm.endpoint") ? props.error : undefined;
-  const test = async (): Promise<void> => {
-    setTesting(true);
-    setHealth(await services.llmFor(draft.llm).testConnection());
-    setTesting(false);
-  };
   return (
     <Section
       title="Language model"
-      description="Optional. Used later for conversation text and grading; the game never depends on it."
+      description="Optional. Used for workstation Chat and in-task help; the game never depends on it."
     >
+      <Switch
+        id="llm-enabled"
+        label="Enable LLM (off keeps these connection settings)"
+        checked={draft.llm.enabled}
+        onChange={(v) => {
+          update((s) => (s.llm.enabled = v));
+        }}
+      />
       <Field
         id="llm-endpoint"
         label="Endpoint URL"
@@ -187,6 +200,22 @@ function LlmSection(
           }}
         />
       </Field>
+      <TimeoutAndTest services={services} draft={draft} update={update} />
+    </Section>
+  );
+}
+
+function TimeoutAndTest(props: SectionProps & { readonly services: AppServices }): JSX.Element {
+  const { draft, update, services } = props;
+  const [health, setHealth] = useState<LlmHealth | undefined>();
+  const [testing, setTesting] = useState(false);
+  const test = async (): Promise<void> => {
+    setTesting(true);
+    setHealth(await services.llmFor(draft.llm).testConnection());
+    setTesting(false);
+  };
+  return (
+    <>
       <Field id="llm-timeout" label="Timeout (ms)">
         <NumberInput
           id="llm-timeout"
@@ -205,7 +234,7 @@ function LlmSection(
         </Button>
         <HealthLine health={health} model={draft.llm.model} />
       </div>
-    </Section>
+    </>
   );
 }
 
@@ -267,6 +296,31 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
           update((s) => (s.graphics.lowWalls = v));
         }}
       />
+      <Field
+        id="camera-speed"
+        label="Camera rotation speed"
+        hint="How fast a drag turns the camera (1 = normal)."
+      >
+        <NumberInput
+          id="camera-speed"
+          value={draft.graphics.cameraRotationSpeed}
+          min={0.25}
+          max={3}
+          step={0.25}
+          describedBy="camera-speed-hint"
+          onChange={(v) => {
+            update((s) => (s.graphics.cameraRotationSpeed = v));
+          }}
+        />
+      </Field>
+      <Switch
+        id="perf-stats"
+        label="Show performance stats"
+        checked={draft.graphics.perfStats}
+        onChange={(v) => {
+          update((s) => (s.graphics.perfStats = v));
+        }}
+      />
       <Switch
         id="minimap"
         label="Show the minimap"
@@ -294,11 +348,17 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
   );
 }
 
-function WorkWeekSection({ draft, update }: SectionProps): JSX.Element {
+function WorkWeekSection({
+  draft,
+  update,
+  inRun,
+}: SectionProps & { readonly inRun: boolean }): JSX.Element {
   return (
     <Section
       title="Work week"
-      description="Stored now and used when the work week gameplay arrives in Phase 2."
+      description={
+        inRun ? "Day length applies when the next run starts." : "Applies when a run starts."
+      }
     >
       <Field
         id="day-length"
@@ -310,61 +370,13 @@ function WorkWeekSection({ draft, update }: SectionProps): JSX.Element {
           value={draft.game.dayLengthMinutes}
           min={1}
           max={60}
+          disabled={inRun}
           describedBy="day-length-hint"
           onChange={(v) => {
             update((s) => (s.game.dayLengthMinutes = v));
           }}
         />
       </Field>
-      <Field
-        id="decision-scale"
-        label="Time speed while choosing"
-        hint="0.25 means game time runs at a quarter speed while you decide."
-      >
-        <NumberInput
-          id="decision-scale"
-          value={draft.game.decisionTimeScale}
-          min={0}
-          max={1}
-          step={0.05}
-          describedBy="decision-scale-hint"
-          onChange={(v) => {
-            update((s) => (s.game.decisionTimeScale = v));
-          }}
-        />
-      </Field>
-      <Switch
-        id="presenter-tools"
-        label="Presenter tools (skip time, jump to a day)"
-        checked={draft.game.presenterTools}
-        onChange={(v) => {
-          update((s) => (s.game.presenterTools = v));
-        }}
-      />
-      <Switch
-        id="saves-day-start"
-        label="Allow saving only at the start of a day"
-        checked={draft.game.savesAtDayStartOnly}
-        onChange={(v) => {
-          update((s) => (s.game.savesAtDayStartOnly = v));
-        }}
-      />
-      <div class="ui-field">
-        <span class="ui-field__label">Language model replies</span>
-        <Segmented
-          name="replay"
-          legend="Language model replies"
-          value={draft.llm.replayMode}
-          options={[
-            { value: "off", label: "Live" },
-            { value: "record", label: "Live and record" },
-            { value: "replay", label: "Replay recorded" },
-          ]}
-          onChange={(v) => {
-            update((s) => (s.llm.replayMode = v));
-          }}
-        />
-      </div>
     </Section>
   );
 }

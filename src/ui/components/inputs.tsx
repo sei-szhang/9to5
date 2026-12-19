@@ -96,6 +96,7 @@ export interface NumberInputProps {
   readonly step?: number;
   readonly onChange: (value: number) => void;
   readonly describedBy?: string;
+  readonly disabled?: boolean;
 }
 
 /** Numeric input that only reports finite values within range. */
@@ -109,6 +110,7 @@ export function NumberInput(props: NumberInputProps): JSX.Element {
       min={props.min}
       max={props.max}
       step={props.step ?? 1}
+      disabled={props.disabled}
       aria-describedby={props.describedBy}
       onChange={(e) => {
         const value = Number(e.currentTarget.value);

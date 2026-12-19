@@ -2,7 +2,6 @@ import { signal, type ReadonlySignal } from "@preact/signals";
 import type { AppServices } from "../composition-root";
 import type { SpikeId, SpikeResult } from "./spike-types";
 import { runSp2 } from "./spikes/sp2-storage";
-import { runSp3 } from "./spikes/sp3-llm";
 import { runSp4 } from "./spikes/sp4-webgl";
 import { runSp5 } from "./spikes/sp5-sandbox";
 
@@ -27,6 +26,11 @@ export class SpikeRunner {
   /** Spike currently running, if any. */
   get active(): ReadonlySignal<SpikeId | null> {
     return this.running;
+  }
+
+  /** Runs every check in order (Run all). */
+  async runAll(ids: readonly SpikeId[]): Promise<void> {
+    for (const id of ids) await this.run(id);
   }
 
   /** Runs one spike. Failures become a failed result, never an exception. */
@@ -59,8 +63,6 @@ export class SpikeRunner {
     switch (id) {
       case "sp2":
         return runSp2(options.reset ?? false);
-      case "sp3":
-        return runSp3(this.services.llm, this.services.settings.settings.value);
       case "sp4":
         return runSp4();
       case "sp5":

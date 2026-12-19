@@ -6,15 +6,15 @@ describe("Settings schema (doc 03 §5)", () => {
     const settings = defaultSettings();
     expect(settings).toEqual({
       schemaVersion: 1,
-      llm: { endpoint: "", model: "", apiKey: "", timeoutMs: 30_000, replayMode: "off" },
-      graphics: { quality: "medium", lowWalls: false, minimap: true },
-      game: {
-        dayLengthMinutes: 6,
-        decisionTimeScale: 0.25,
-        presenterTools: false,
-        savesAtDayStartOnly: false,
+      llm: { endpoint: "", model: "", apiKey: "", timeoutMs: 30_000, enabled: true },
+      graphics: {
+        quality: "medium",
+        lowWalls: false,
+        minimap: true,
+        cameraRotationSpeed: 1,
+        perfStats: false,
       },
-      content: { activePackId: "sample-engineering" },
+      game: { dayLengthMinutes: 6 },
       ui: { units: "imperial" },
     });
   });
@@ -25,6 +25,8 @@ describe("Settings schema (doc 03 §5)", () => {
       quality: "low",
       lowWalls: false,
       minimap: true,
+      cameraRotationSpeed: 1,
+      perfStats: false,
     });
   });
 
@@ -59,5 +61,7 @@ describe("Settings schema (doc 03 §5)", () => {
     expect(isLlmConfigured(settings)).toBe(false);
     settings.llm.endpoint = "http://localhost:3000/api";
     expect(isLlmConfigured(settings)).toBe(true);
+    settings.llm.enabled = false; // keeps the endpoint, sends nothing
+    expect(isLlmConfigured(settings)).toBe(false);
   });
 });

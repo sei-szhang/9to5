@@ -15,7 +15,7 @@
 .play__corner {
   position: absolute;
   right: var(--space-4);
-  bottom: var(--space-4);
+  top: var(--space-4);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -32,7 +32,8 @@
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
   cursor: crosshair;
 }
-.play__hud {
+/* Top left: EP, PP and needs (Work Week). */
+.play__stats {
   position: absolute;
   top: var(--space-4);
   left: var(--space-4);
@@ -40,6 +41,9 @@
   gap: var(--space-2);
   justify-items: start;
   pointer-events: none;
+}
+.play__stats:empty {
+  display: none;
 }
 .play__minimap[hidden] {
   display: none;
@@ -65,18 +69,16 @@
   color: #cfc3e3;
 }
 .play__hint {
+  position: absolute;
+  bottom: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-accent-ink);
   font-size: var(--text-sm);
-}
-.play__keys {
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: rgb(255 255 255 / 0.85);
-  color: var(--color-ink-muted);
-  font-size: var(--text-xs);
 }
 .play__clock {
   position: absolute;
@@ -123,8 +125,8 @@
 }
 .play__top-buttons {
   position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
+  bottom: var(--space-4);
+  left: var(--space-4);
   display: flex;
   gap: var(--space-2);
 }
@@ -175,6 +177,51 @@
   position: static;
   transform: none;
   justify-items: stretch;
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+}
+.play__pause-tabs {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--color-border, #d0d3d9);
+}
+.play__pause-tab {
+  border: none;
+  background: none;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.play__pause-tab--active {
+  border-bottom-color: var(--color-accent);
+  font-weight: 600;
+}
+.play__pause-body .play-settings {
+  display: grid;
+  gap: var(--space-3);
+}
+.play__controls {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.play__controls div {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: var(--space-3);
+}
+.play__controls dt {
+  font-weight: 600;
+}
+.play__controls dd {
+  margin: 0;
+}
+.play__version {
+  margin: 0;
+  font-size: var(--text-xs);
+  text-align: center;
 }
 .play__dialog-sub {
   margin-top: calc(-1 * var(--space-3));

@@ -5,7 +5,6 @@ import {
   createRenderer,
   drawMinimapBase,
   drawMinimapPlayer,
-  fromMinimap,
   minimapTransform,
   type MinimapTransform,
   type QualityPreset,
@@ -115,6 +114,10 @@ export interface SessionOptions {
   readonly minimap: HTMLCanvasElement;
   readonly quality: QualityPreset;
   readonly lowWalls: boolean;
+  /** Camera turn speed multiplier for drags (settings). */
+  readonly cameraRotationSpeed?: number;
+  /** Show the performance overlay (settings; no hotkey). */
+  readonly perfStats?: boolean;
   readonly seed: number;
   /**
    * Where to start: a room (`{ floorId, roomId }`, the floorplan Test button), "random" for a
@@ -127,6 +130,8 @@ export interface SessionOptions {
   readonly onNotice: (text: string) => void;
   /** Opens the computer station's screen (issue #40). */
   readonly onComputer?: () => void;
+  /** A click on the minimap opens the full-floor map (human feedback). */
+  readonly onOpenMap?: () => void;
   /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
   readonly onObjectMenu?: (menu: ObjectMenu | undefined) => void;
 }
@@ -212,6 +217,8 @@ export class GameSession {
   ) {
     const { spawn, placed } = prepared;
     this.spawn = spawn;
+    this.rotationSpeed = options.cameraRotationSpeed ?? 1;
+    this.debug = options.perfStats ?? false;
     this.station = placed.station;
     this.models = prepared.models;
     this.sim = createSimulation(placed.spec, this.models, {
@@ -257,16 +264,20 @@ export class GameSession {
     this.loop.resume();
   }
 
-  /** Applies graphics settings while playing. */
-  applyGraphics(quality: QualityPreset, lowWalls: boolean): void {
-    this.renderer.setQuality(quality);
-    this.renderer.setLowWalls(lowWalls);
+  /** Applies display settings while playing. */
+  applyGraphics(g: {
+    readonly quality: QualityPreset;
+    readonly lowWalls: boolean;
+    readonly cameraRotationSpeed: number;
+    readonly perfStats: boolean;
+  }): void {
+    this.renderer.setQuality(g.quality);
+    this.renderer.setLowWalls(g.lowWalls);
+    this.rotationSpeed = g.cameraRotationSpeed;
+    this.debug = g.perfStats;
   }
 
-  /** Toggles the F3 overlay. */
-  toggleDebug(): void {
-    this.debug = !this.debug;
-  }
+  private rotationSpeed = 1;
 
   /** Stops the loop and frees GPU resources. */
   dispose(): void {
@@ -708,7 +719,7 @@ export class GameSession {
     });
     listen("pointermove", (e) => {
       if (this.rotateFromX === undefined) return;
-      this.renderer.rotateByDrag(e.clientX - this.rotateFromX);
+      this.renderer.rotateByDrag((e.clientX - this.rotateFromX) * this.rotationSpeed);
       this.rotateFromX = e.clientX;
     });
     const stop = (e: PointerEvent): void => {
@@ -720,6 +731,61 @@ export class GameSession {
     listen("lostpointercapture", () => {
       this.rotateFromX = undefined;
     });
+  }
+
+  /**
+   * Touch (human feedback): a tap walks or uses, as a click does; press and drag turns the camera;
+   * two fingers pinch to zoom.
+   */
+  private bindTouch(): void {
+    const canvas = this.options.canvas;
+    const touches = new Map<number, Vec2>();
+    let start: { x: number; y: number; dragging: boolean } | undefined;
+    let pinch: number | undefined;
+    const spread = (): number => {
+      const [a, b] = [...touches.values()];
+      return a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0;
+    };
+    const listen = <K extends keyof HTMLElementEventMap>(
+      type: K,
+      fn: (e: HTMLElementEventMap[K]) => void,
+    ): void => {
+      canvas.addEventListener(type, fn);
+      this.cleanups.push(() => {
+        canvas.removeEventListener(type, fn);
+      });
+    };
+    listen("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      touches.set(e.pointerId, [e.clientX, e.clientY]);
+      if (touches.size === 1) start = { x: e.clientX, y: e.clientY, dragging: false };
+      else {
+        start = undefined;
+        pinch = spread();
+      }
+    });
+    listen("pointermove", (e) => {
+      const prev = touches.get(e.pointerId);
+      if (e.pointerType !== "touch" || !prev) return;
+      touches.set(e.pointerId, [e.clientX, e.clientY]);
+      if (touches.size >= 2 && pinch !== undefined) {
+        const now = spread();
+        if (now > 0 && pinch > 0) this.renderer.zoomBy(Math.log(pinch / now) / Math.log(1.1));
+        pinch = now;
+      } else if (start) {
+        if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) start.dragging = true;
+        if (start.dragging) this.renderer.rotateByDrag((e.clientX - prev[0]) * this.rotationSpeed);
+      }
+    });
+    const end = (e: PointerEvent): void => {
+      if (e.pointerType !== "touch") return;
+      touches.delete(e.pointerId);
+      if (e.type === "pointerup" && start && !start.dragging) this.clickAt(e.clientX, e.clientY);
+      if (touches.size < 2) pinch = undefined;
+      start = undefined;
+    };
+    listen("pointerup", end);
+    listen("pointercancel", end);
   }
 
   private bindInput(): void {
@@ -736,7 +802,7 @@ export class GameSession {
     };
     on(window, "keydown", (e) => {
       if (isTyping(e)) return;
-      if (applyKey(this.keys, e.code, true)) {
+      if (applyKey(this.keys, e.code, true, e.repeat)) {
         e.preventDefault();
         this.pushMoveDir();
       } else if (e.code === "KeyE" && !e.repeat) {
@@ -749,9 +815,6 @@ export class GameSession {
       } else if (e.code === "Home") {
         e.preventDefault();
         this.renderer.resetYaw();
-      } else if (e.code === "F3") {
-        e.preventDefault();
-        this.toggleDebug();
       }
     });
     on(window, "keyup", (e) => {
@@ -762,8 +825,9 @@ export class GameSession {
       this.pushMoveDir();
     });
     this.bindRotate();
+    this.bindTouch();
     on(canvas, "pointerdown", (e) => {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || e.pointerType === "touch") return;
       this.cursorScreen = [e.clientX, e.clientY];
       this.holding = !this.clickAt(e.clientX, e.clientY);
       this.lastHoldMs = performance.now();
@@ -780,15 +844,9 @@ export class GameSession {
       e.preventDefault();
       this.renderer.zoomBy(Math.sign(e.deltaY));
     });
-    on(this.options.minimap, "pointerdown", (e) => {
-      if (!this.minimapT) return;
-      this.route = undefined;
-      const rect = this.options.minimap.getBoundingClientRect();
-      const sx = this.options.minimap.width / rect.width;
-      this.moveTo(
-        fromMinimap(this.minimapT, [(e.clientX - rect.left) * sx, (e.clientY - rect.top) * sx]),
-        true,
-      );
+    // A click on the minimap opens the full-floor map; it no longer walks there.
+    on(this.options.minimap, "pointerdown", () => {
+      this.options.onOpenMap?.();
     });
     const origFrame = this.loop.frame.bind(this.loop);
     this.loop.frame = (now: number) => {

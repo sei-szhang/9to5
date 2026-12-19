@@ -9,4 +9,4 @@ effects vocabulary. Area: **Simulation**.
 - **Imports**: `core` only. DOM-free.
 - **Owns**: the content pack format. Changes to it are SCRs.
 - **Tests**: `npx vitest run --project unit src/content`; `npm run content:validate` checks
-  `content/sample-engineering.9to5pack.json`.
+  `test/fixtures/sample.9to5pack.json`.

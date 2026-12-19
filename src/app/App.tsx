@@ -16,7 +16,7 @@ import { buildLabel } from "./build-info";
 const TITLES: Record<Route, string> = {
   menu: "Directory",
   play: "Play",
-  plans: "Floor Plans",
+  plans: "Scenario Editor",
   settings: "Settings",
   about: "About",
   diagnostics: "Diagnostics",

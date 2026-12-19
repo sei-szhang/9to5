@@ -14,7 +14,7 @@ import {
   type Scenario,
 } from "../../src/workweek";
 
-const DIR = "docs/workweek/example/";
+const DIR = "content/work-week-demo/";
 function scenario(): Scenario {
   const r = loadScenario(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,

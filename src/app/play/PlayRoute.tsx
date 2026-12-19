@@ -10,8 +10,8 @@ import {
   type PlayGraphics,
   type SessionScene,
 } from "../../game";
-import { formatScenarioProblem, type Scenario } from "../../workweek";
-import { demoAssets, loadDemoScenario, WORKWEEK_DEMO_ID } from "./workweek-bundle";
+import type { Scenario } from "../../workweek";
+import { bundledFolder, chosenFolder, openFolder, type OpenedFolder } from "../scenarios";
 import type { AppServices } from "../composition-root";
 import { hrefFor, playModeOf, playStartOf } from "../router";
 import { loadPlayable } from "./building-catalog";
@@ -28,20 +28,14 @@ type LoadState =
     }
   | { readonly t: "failed"; readonly message: string };
 
-/** Loads the bundled Work Week Demo: the scenario and its session scene (WW1.1-01). */
-function loadDemo(seed: number): LoadState {
-  const assets = demoAssets();
-  const load = loadDemoScenario(assets);
-  const scenario = load.scenario;
-  const buffers = new Map([...assets].map(([k, v]) => [k, v.slice().buffer] as const));
-  const scene = scenario ? sessionScene(scenario, seed, buffers) : undefined;
-  if (!scenario || !scene) {
-    return {
-      t: "failed",
-      message: `The Work Week Demo has problems: ${load.problems.map(formatScenarioProblem).join(" ")}`,
-    };
-  }
-  return { t: "ready", spec: scenario.world.spec, scenario, scene };
+/** Turns an opened scenario folder into a load state (and its session scene for Work Week). */
+function stateOf(opened: OpenedFolder, seed: number): LoadState {
+  if (opened.kind === "failed") return { t: "failed", message: opened.message };
+  if (opened.kind === "building") return { t: "ready", spec: opened.spec };
+  const buffers = new Map([...opened.assets].map(([k, v]) => [k, v.slice().buffer] as const));
+  const scene = sessionScene(opened.scenario, seed, buffers);
+  if (!scene) return { t: "failed", message: "This scenario could not build its session." };
+  return { t: "ready", spec: opened.scenario.world.spec, scenario: opened.scenario, scene };
 }
 
 /** Loads a building by id and starts Play mode (FR-APP-02). */
@@ -54,8 +48,14 @@ export function PlayRoute(props: {
   const [seed] = useState(() => services.settings.settings.value.game.seed ?? randomSeed());
   useEffect(() => {
     setState({ t: "loading" });
-    if (buildingId === WORKWEEK_DEMO_ID) {
-      setState(loadDemo(seed));
+    const folder = bundledFolder(buildingId) ?? chosenFolder(buildingId);
+    if (folder) {
+      setState(
+        stateOf(
+          openFolder(folder, { now: new Date().toISOString(), appVersion: __APP_VERSION__ }),
+          seed,
+        ),
+      );
       return;
     }
     loadPlayable(services.storage, buildingId).then(

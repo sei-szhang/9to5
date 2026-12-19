@@ -5,7 +5,7 @@ import { join } from "node:path";
 import type { ContentPack } from "../../src/content";
 
 /** Path of the bundled sample pack. */
-export const SAMPLE_PACK_PATH = "content/sample-engineering.9to5pack.json";
+export const SAMPLE_PACK_PATH = "test/fixtures/sample.9to5pack.json";
 
 /** Fresh copy of the sample pack. */
 export function samplePack(): ContentPack {

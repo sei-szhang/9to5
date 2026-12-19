@@ -75,7 +75,7 @@ jobs:
 
       - name: Content packs
         shell: bash
-        run: for f in content/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
+        run: for f in test/fixtures/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
 
       - name: Build 9to5.html
         run: npm run build

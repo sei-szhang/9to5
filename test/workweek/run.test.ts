@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadScenario, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
 
-const DIR = "docs/workweek/example/";
+const DIR = "content/work-week-demo/";
 let cached: ScenarioFiles | undefined;
 /** Loads the example once (the full load and reachability check is slow on CI); runs only read it. */
 function files(): ScenarioFiles {

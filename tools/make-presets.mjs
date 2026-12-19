@@ -2,9 +2,9 @@
 // generated 3-floor loop office from tools/preset-loop-office.mjs (same truth format).
 // The truth files hold exact wall, door, badge and area geometry in raster pixels, so the presets
 // do not depend on importer quality. Rooms are found by flood-filling the wall raster from each
-// room label. Output: presets/<id>.building.json (committed; `npm run presets` regenerates).
+// room label. Output: content/presets/<id>.building.json (committed; `npm run presets` regenerates).
 //
-//   node tools/make-presets.mjs           write presets/
+//   node tools/make-presets.mjs           write content/presets/
 //   node tools/make-presets.mjs --check   fail when presets/ is out of date
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -676,7 +676,7 @@ function main() {
   const check = process.argv.includes("--check");
   let stale = 0;
   for (const [name, text] of Object.entries(files)) {
-    const path = resolve(ROOT, "presets", name);
+    const path = resolve(ROOT, "content/presets", name);
     if (check) {
       let current = "";
       try {
@@ -685,12 +685,12 @@ function main() {
         /* missing */
       }
       if (current !== text) {
-        console.error(`presets/${name} is out of date. Run: npm run presets`);
+        console.error(`content/presets/${name} is out of date. Run: npm run presets`);
         stale++;
       }
     } else {
       writeFileSync(path, text);
-      console.log(`wrote presets/${name}`);
+      console.log(`wrote content/presets/${name}`);
     }
   }
   if (stale) process.exit(1);

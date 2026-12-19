@@ -42,14 +42,14 @@ const DESTINATIONS: readonly Destination[] = [
   {
     route: "play",
     name: "Play",
-    description: "Walk a preset office or a building you made.",
+    description: "Pick a scenario from the table and play it.",
     location: "All floors",
     glyph: GLYPHS.play,
   },
   {
     route: "plans",
-    name: "Floor Plans",
-    description: "Check and play a floorplan spec made by any AI.",
+    name: "Scenario Editor",
+    description: "Inspect a scenario and check its floorplan spec.",
     location: "Plan room",
     glyph: GLYPHS.plans,
   },

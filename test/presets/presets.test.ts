@@ -4,7 +4,7 @@ import { checkBuildingInvariants, parseBuilding } from "../../src/core";
 import { buildAll, PRESETS } from "../../tools/make-presets.mjs";
 
 const read = (name: string): string =>
-  readFileSync(new URL(`../../presets/${name}`, import.meta.url), "utf8");
+  readFileSync(new URL(`../../content/presets/${name}`, import.meta.url), "utf8");
 
 describe("bundled presets (SCR-014)", () => {
   const files = buildAll();

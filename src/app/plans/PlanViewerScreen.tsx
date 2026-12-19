@@ -20,6 +20,7 @@ import { StartPicker, type StartRoom } from "./StartPicker";
 import { FloorSvg } from "./FloorSvg";
 import { floorPoints, placeIndex, viewBoxOf, type ElementPlace } from "./plan-geometry";
 import { AuthoringHelp } from "./AuthoringHelp";
+import { ScenarioPanel } from "../scenarios/ScenarioPanel";
 import "./plans.css";
 
 interface Loaded {
@@ -39,7 +40,7 @@ export function PlanViewerScreen(props: {
   const { services, buildingId } = props;
   const [loaded, setLoaded] = useState<Loaded | undefined>();
   const [note, setNote] = useState("");
-  const [tab, setTab] = useState<Tab>("viewer");
+  const [tab, setTab] = useState<Tab>("scenario");
   const area = useRef<HTMLTextAreaElement>(null);
   const load = (name: string, text: string): void => {
     if (area.current) {
@@ -59,9 +60,9 @@ export function PlanViewerScreen(props: {
   return (
     <div class="screen fp-screen">
       <p class="screen__lead">
-        A <strong>floorplan spec</strong> is a JSON file that describes every floor of a building.
-        Open or paste one to check it: 9to5 lists every problem. Once there are no errors you can
-        save it and test it.
+        A <strong>scenario</strong> is a floor plan spec plus the furnishings, people, tasks and
+        rules around it. Inspect a scenario in the Scenario tab; the floor spec, its main piece, can
+        be checked, edited, saved and tested in the Floor Spec Viewer.
       </p>
       <div class="fp-tabs" role="tablist">
         {TABS.map(([id, label]) => (
@@ -79,6 +80,9 @@ export function PlanViewerScreen(props: {
           </button>
         ))}
       </div>
+      {tab === "scenario" ? (
+        <ScenarioPanel storage={services.storage} onOpenFloorSpec={load} />
+      ) : null}
       {tab === "howto" ? <AuthoringHelp /> : null}
       {tab === "saved" ? <SavedSpecs services={services} /> : null}
       {/* The viewer stays mounted (hidden) so the JSON box keeps its text across tabs. */}
@@ -91,8 +95,9 @@ export function PlanViewerScreen(props: {
   );
 }
 
-type Tab = "howto" | "saved" | "viewer";
+type Tab = "scenario" | "howto" | "saved" | "viewer";
 const TABS: readonly (readonly [Tab, string])[] = [
+  ["scenario", "Scenario"],
   ["howto", "How to Make a Floor Plan"],
   ["saved", "Saved Specs"],
   ["viewer", "Floor Spec Viewer"],

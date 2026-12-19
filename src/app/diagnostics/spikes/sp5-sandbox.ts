@@ -18,7 +18,7 @@ export async function runSp5(
   pack: ContentPack | undefined,
 ): Promise<SpikeResult> {
   const started = performance.now();
-  if (!pack) throw new Error("The bundled sample pack is missing.");
+  if (!pack) throw new Error("Import a content pack in Settings first; none is bundled.");
   const validation = await validatePack(pack, { codeRunner: runner });
   const loop = await runner.runSnippet({
     code: INFINITE_LOOP,

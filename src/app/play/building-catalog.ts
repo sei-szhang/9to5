@@ -1,4 +1,4 @@
-import catalogJson from "../../../presets/catalog.json";
+import catalogJson from "../../../content/presets/catalog.json";
 import { parseBuilding, type BuildingSpec, type StoragePort } from "../../core";
 
 /** A bundled preset building (SCR-014), as listed in `presets/catalog.json`. */
@@ -20,7 +20,7 @@ export interface PlayableBuilding {
 }
 
 /** Raw preset documents keyed by file name, embedded in the single HTML file. */
-const PRESET_FILES = import.meta.glob<unknown>("../../../presets/*.building.json", {
+const PRESET_FILES = import.meta.glob<unknown>("../../../content/presets/*.building.json", {
   eager: true,
   import: "default",
 });

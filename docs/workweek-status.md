@@ -32,3 +32,8 @@ How to try it: Play → Work Week Demo → "Play the week". Plan-only demos and 
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 - Lighting: floors look dark in every building (this was already true before this work).
 - Picking hits only the floor plane.
+
+## Testing
+
+- Unit and scripted playthrough tests run in CI (`test/workweek`, `test/e2e`). `test/helpers/playtest.ts` is a headless playtest API (walk, talk, accept and complete tasks, move the clock and the day, read state); see `docs/playtest-harness.md` for how to add a test for each new interactable, minigame or task.
+- `npm run smoke` is a browser smoke test with screenshots (CI artifact `smoke-screenshots`).

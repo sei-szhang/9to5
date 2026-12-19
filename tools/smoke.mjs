@@ -1,0 +1,84 @@
+// Browser smoke test: opens dist/9to5.html in headless Chromium, visits the lobby, Play, the Work
+// Week Demo and the Scenario Editor, saves a screenshot of each to test-output/smoke/ and fails on
+// any page error or console error. Usage: npm run smoke (after npm run build).
+// Env: CHROME_PATH overrides the browser. The page is opened from file://, like a real download.
+import { mkdirSync, rmSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { chromium } from "playwright-core";
+
+const ROOT = resolve(import.meta.dirname, "..");
+const PAGE_URL = pathToFileURL(join(ROOT, "dist/9to5.html")).href;
+const OUT = join(ROOT, "test-output/smoke");
+const TIMEOUT = 30_000;
+
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+
+const browser = await chromium.launch({
+  headless: true,
+  // CI uses the runner's Google Chrome; elsewhere Playwright's own Chromium, or CHROME_PATH.
+  ...(process.env.CHROME_PATH
+    ? { executablePath: process.env.CHROME_PATH }
+    : process.env.CI
+      ? { channel: "chrome" }
+      : {}),
+  // No GPU on CI: WebGL runs on the software rasterizer.
+  args: [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--no-sandbox",
+  ],
+});
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+page.on("console", (m) => {
+  if (m.type() === "error") errors.push(`console: ${m.text()}`);
+});
+
+let step = "start";
+const shot = async (name) => {
+  await page.screenshot({ path: join(OUT, `${name}.png`) });
+  console.log(`ok  ${name}`);
+};
+
+try {
+  step = "menu";
+  await page.goto(PAGE_URL);
+  await page.getByRole("heading", { level: 1 }).waitFor({ timeout: TIMEOUT });
+  await shot("1-menu");
+
+  step = "play lobby";
+  await page.locator('a[href="#/play"]').first().click();
+  await page.getByText("Work Week Demo").first().waitFor({ timeout: TIMEOUT });
+  await shot("2-play-lobby");
+
+  step = "work week demo";
+  const row = page.locator("tr", { hasText: "Work Week Demo" }).first();
+  await row.getByRole("link", { name: "Play the week" }).click();
+  await page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
+  // The 9to5 clock appears once the first HUD frame has been drawn.
+  await page
+    .getByText(/\b\d{1,2}:\d{2} (AM|PM)\b/)
+    .first()
+    .waitFor({ timeout: TIMEOUT });
+  await page.waitForTimeout(1500);
+  await shot("3-work-week-demo");
+
+  step = "scenario editor";
+  await page.goto(`${PAGE_URL}#/plans`);
+  await page.getByText("Work Week Demo").first().waitFor({ timeout: TIMEOUT });
+  await shot("4-scenario-editor");
+} catch (e) {
+  await shot(`failed-${step.replaceAll(" ", "-")}`).catch(() => undefined);
+  errors.push(`step "${step}": ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);
+}
+await browser.close();
+
+if (errors.length > 0) {
+  console.error(`Smoke test failed:\n${errors.map((e) => `  - ${e}`).join("\n")}`);
+  process.exit(1);
+}
+console.log(`Smoke test passed; screenshots in ${OUT}`);

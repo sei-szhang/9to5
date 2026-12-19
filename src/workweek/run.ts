@@ -121,11 +121,14 @@ export class WorkWeekRun {
   private readonly talked = new Set<string>();
   private readonly ambientCount = new Map<string, number>();
   private readonly listeners = new Set<() => void>();
+  private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
   private readonly tasks: ReadonlyMap<string, TaskDefinition>;
 
   constructor(
     readonly files: ScenarioFiles,
     readonly seed: number,
+    /** Room number or name by `floorId/spaceId`, for "where is it" texts. */
+    private readonly roomLabels: ReadonlyMap<string, string> = new Map(),
   ) {
     this.reputation = files.rules.reputation.start;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
@@ -135,6 +138,12 @@ export class WorkWeekRun {
   subscribe(fn: () => void): () => void {
     this.listeners.add(fn);
     return () => this.listeners.delete(fn);
+  }
+
+  /** Calls `fn` whenever a task is completed (solved, failed or finished); returns the unsubscribe. */
+  onCompleted(fn: (a: TaskAttempt) => void): () => void {
+    this.completedListeners.add(fn);
+    return () => this.completedListeners.delete(fn);
   }
 
   private changed(): void {
@@ -288,6 +297,12 @@ export class WorkWeekRun {
     return { puzzleId: puzzle.id, givens: puzzle.givens, board: startBoard(puzzle.givens) };
   }
 
+  /** The room number (or name) a coworker sits in, if the plan labels it. */
+  roomOf(coworkerId: string): string | undefined {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    return c ? this.roomLabels.get(`${c.floorId}/${c.spaceId}`) : undefined;
+  }
+
   /** Active attempts, oldest first. */
   activeAttempts(): TaskAttempt[] {
     return [...this.attempts.values()].filter((a) => a.status === "active");
@@ -302,6 +317,7 @@ export class WorkWeekRun {
     a.quality = quality;
     if (outcome) a.outcome = outcome;
     this.changed();
+    for (const fn of this.completedListeners) fn(a);
   }
 
   /** Answers one trivia question; completes the task after the last answer. */

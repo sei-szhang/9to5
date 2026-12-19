@@ -203,26 +203,44 @@
 .ww-choice.is-wrong {
   background: #b71c1c;
 }
+/* The Sudoku panel fills the window; the board takes the full height, the pad the rest. */
+.ww-panel--full {
+  width: calc(100% - 2 * var(--space-4));
+  height: calc(100% - 2 * var(--space-4));
+}
+.ww-panel--full .ww-panel__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
 .ww-sudoku {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1;
+  min-height: 0;
   gap: var(--space-4);
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   outline: none;
 }
 .ww-sudoku__grid {
   display: grid;
-  grid-template-columns: repeat(6, 44px);
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
   border: 3px solid #fff;
 }
 .ww-sudoku__cell {
-  width: 44px;
-  height: 44px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
   border: 1px solid rgb(255 255 255 / 0.35);
   background: rgb(0 0 0 / 0.25);
   color: #ffe082;
   font: inherit;
-  font-size: 1.25rem;
+  font-size: clamp(1.25rem, 6vmin, 3.5rem);
   cursor: pointer;
 }
 .ww-sudoku__cell.is-given {
@@ -249,4 +267,9 @@
 }
 .ww-sudoku__pad .ww-offer__accept {
   grid-column: span 3;
+}
+
+/* The game menu sits on top of an open panel: the panel shows but takes no input. */
+.ww-inert {
+  pointer-events: none;
 }

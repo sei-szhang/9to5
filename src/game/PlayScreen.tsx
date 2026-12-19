@@ -1,6 +1,6 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { BuildingSpec } from "../core";
+import type { BuildingSpec, LlmMessage } from "../core";
 import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
 import { Button } from "../ui";
@@ -18,14 +18,19 @@ import {
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
 import type { Scenario } from "../workweek";
-import { useWorkWeekRun, WorkWeekLayer, workWeekApps, type WorkWeekModal } from "./WorkWeekLayer";
+import {
+  useWorkWeekRun,
+  WorkWeekLayer,
+  workWeekApps,
+  type WorkWeekModal,
+  type WorkWeekNotify,
+} from "./WorkWeekLayer";
 import type { ComputerApp } from "./ComputerScreen";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
   readonly quality: QualityPreset;
   readonly lowWalls: boolean;
-  readonly minimap: boolean;
   readonly cameraRotationSpeed: number;
   readonly perfStats: boolean;
 }
@@ -50,6 +55,8 @@ export interface PlayScreenProps {
   /** Version line shown in the pause menu. */
   readonly version?: string;
   readonly onQuit: () => void;
+  /** Mail and reward notifications, with the other notifications (bottom right). */
+  readonly onNotify?: ((kind: "mail" | "reward", text: string) => void) | undefined;
   readonly onNotice: (text: string) => void;
 }
 
@@ -65,8 +72,8 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const session = useRef<GameSession | undefined>(undefined);
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const [paused, setPaused] = useState(false);
-  const [showMap, setShowMap] = useState(props.graphics.minimap);
-  useApplyGraphics(props.graphics, session, setShowMap);
+  const [showMap, setShowMap] = useState(true);
+  useApplyGraphics(props.graphics, session);
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
   const ww = usePlayWorkWeek(props, session, paused);
@@ -95,7 +102,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
     <div class="play">
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
       {loading ? <LoadingScreen name={props.spec.name} loading={loading} /> : null}
-      <Corner hud={hud} minimap={minimap} showMap={showMap} />
+      <Corner hud={hud} minimap={minimap} showMap={showMap} setShowMap={setShowMap} />
       {hud ? <Hud hud={hud} /> : null}
       {paused ? null : (
         <Popups
@@ -118,6 +125,9 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         ww={ww}
         paused={paused}
         session={session}
+        notify={(kind, text) => {
+          props.onNotify?.(kind, text);
+        }}
         onCloseComputer={ww.setComputer}
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
@@ -228,15 +238,10 @@ function isTyping(e: KeyboardEvent): boolean {
 }
 
 /** Applies saved display settings to the running session whenever they change. */
-function useApplyGraphics(
-  g: PlayGraphics,
-  session: { current: GameSession | undefined },
-  setShowMap: (update: (m: boolean) => boolean) => void,
-): void {
+function useApplyGraphics(g: PlayGraphics, session: { current: GameSession | undefined }): void {
   useEffect(() => {
     session.current?.applyGraphics(g);
-    setShowMap(() => g.minimap);
-  }, [g.quality, g.lowWalls, g.minimap, g.cameraRotationSpeed, g.perfStats]);
+  }, [g.quality, g.lowWalls, g.cameraRotationSpeed, g.perfStats]);
 }
 
 const FIRST_LOADING: Loading = { fraction: 0.1, label: "Loading…" };
@@ -347,10 +352,21 @@ function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
   readonly showMap: boolean;
+  readonly setShowMap: (update: (m: boolean) => boolean) => void;
 }): JSX.Element {
   return (
     <div class="play__corner">
       {props.hud ? <Place hud={props.hud} /> : null}
+      <button
+        type="button"
+        class="play__minimap-toggle"
+        aria-pressed={props.showMap}
+        onClick={() => {
+          props.setShowMap((m) => !m);
+        }}
+      >
+        {props.showMap ? "Hide minimap" : "Show minimap"} <kbd>M</kbd>
+      </button>
       <canvas
         ref={props.minimap}
         class="play__minimap"
@@ -512,15 +528,15 @@ function FloorPicker({
 
 /** Every control, shown on the pause menu's Controls page (human feedback). */
 export const CONTROLS: readonly (readonly [string, string])[] = [
-  ["WASD or arrow keys", "Walk (relative to the camera)"],
-  ["Shift", "Switch between walking and running"],
-  ["Click or tap", "Walk there; on a door within reach, open or close it"],
-  ["E", "Use what is near: computer, door, stairs or elevator"],
+  ["WASD or arrow keys", "Move (relative to the camera)"],
+  ["Click or tap", "Walk there"],
+  ["Click", "Use what you click: computer, coworker, stairs or elevator"],
   ["Right-drag, or press and drag (touch)", "Turn the camera"],
   ["Mouse wheel, or pinch (touch)", "Zoom"],
   ["Home", "Reset the camera"],
   ["Tab, or click the minimap", "Open the floor map"],
-  ["M", "Show or hide the minimap"],
+  ["Q", "Open or close the task list"],
+  ["M, or the minimap button", "Show or hide the minimap"],
   ["Esc", "Close a map or dialog, else open this menu"],
 ];
 
@@ -650,9 +666,11 @@ function DayAndComputer(props: {
   readonly ww: PlayWorkWeek;
   readonly paused: boolean;
   readonly session: { current: GameSession | undefined };
+  readonly notify: WorkWeekNotify;
   readonly onCloseComputer: (open: boolean) => void;
 }): JSX.Element {
   const { run, setModal } = props.ww;
+  const [history, setHistory] = useState<LlmMessage[]>([]);
   const apps: ComputerApp[] = workWeekApps(run, (id) => {
     props.onCloseComputer(false);
     setModal({ t: "task", id });
@@ -664,8 +682,11 @@ function DayAndComputer(props: {
         <WorkWeekLayer
           run={run}
           hud={props.hud}
-          modal={props.paused ? undefined : props.ww.modal}
+          modal={props.ww.modal}
           setModal={setModal}
+          paused={props.paused}
+          keysBusy={props.computer || props.hud?.choice !== undefined}
+          notify={props.notify}
           setBadges={(b) => {
             props.session.current?.setCoworkerBadges(b);
           }}
@@ -675,6 +696,8 @@ function DayAndComputer(props: {
         <ComputerScreen
           chat={props.chat}
           apps={apps}
+          history={history}
+          onHistory={setHistory}
           onClose={() => {
             props.onCloseComputer(false);
           }}

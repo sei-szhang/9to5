@@ -122,6 +122,44 @@ export function NumberInput(props: NumberInputProps): JSX.Element {
   );
 }
 
+/** Props for {@link RangeInput}. */
+export interface RangeInputProps {
+  readonly id: string;
+  readonly value: number;
+  readonly min: number;
+  readonly max: number;
+  readonly step: number;
+  readonly onChange: (value: number) => void;
+  readonly describedBy?: string;
+  /** Text shown beside the slider, e.g. "1.5×". */
+  readonly format?: (value: number) => string;
+}
+
+/** Slider with its current value shown beside it. */
+export function RangeInput(props: RangeInputProps): JSX.Element {
+  return (
+    <span class="ui-range">
+      <input
+        id={props.id}
+        type="range"
+        min={props.min}
+        max={props.max}
+        step={props.step}
+        value={props.value}
+        aria-describedby={props.describedBy}
+        onInput={(e) => {
+          const value = Number(e.currentTarget.value);
+          if (Number.isFinite(value))
+            props.onChange(Math.min(props.max, Math.max(props.min, value)));
+        }}
+      />
+      <output for={props.id}>
+        {props.format ? props.format(props.value) : String(props.value)}
+      </output>
+    </span>
+  );
+}
+
 /** Props for {@link Switch}. */
 export interface SwitchProps {
   readonly id: string;

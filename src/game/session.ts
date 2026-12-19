@@ -216,7 +216,6 @@ export class GameSession {
   private readonly renderer: RenderHandle;
   private readonly keys: HeldKeys = noKeys();
   private lastDir: Vec2 = [0, 0];
-  private lastHurry = false;
   private loadedFloor = "";
   private minimapT: MinimapTransform | undefined;
   private frameHandle = 0;
@@ -343,27 +342,6 @@ export class GameSession {
         model.geometry.slabs.filter((s) => s.enclosed && !shown.has(s.roomId)).map((s) => s.roomId),
       ),
     );
-  }
-
-  /** The usable door whose gap is under `p` (a click on its leaves or frame), if any. */
-  private doorAt(p: Vec2): string | undefined {
-    let best: { id: string; d: number } | undefined;
-    for (const d of this.sim.model.geometry.doors) {
-      const c = d.door.center;
-      const dist = Math.hypot(p[0] - c[0], p[1] - c[1]);
-      if (dist <= d.door.width / 2 + 0.6 && (!best || dist < best.d))
-        best = { id: d.door.id, d: dist };
-    }
-    return best?.id;
-  }
-
-  /** Opens or closes a door, or walks toward it when it is out of reach. */
-  private useDoor(id: string, walkTo: Vec2 | undefined): void {
-    const result = this.sim.toggleDoor(id);
-    if (result === "far" && walkTo) {
-      this.route = undefined;
-      this.moveTo(walkTo, false);
-    } else if (result === "blocked") this.options.onNotice("Step out of the doorway to close it.");
   }
 
   private frame(now: number): void {
@@ -579,15 +557,9 @@ export class GameSession {
 
   private pushMoveDir(): void {
     const dir = directionFor(this.keys, this.renderer.yaw());
-    if (
-      dir[0] === this.lastDir[0] &&
-      dir[1] === this.lastDir[1] &&
-      this.keys.hurry === this.lastHurry
-    )
-      return;
+    if (dir[0] === this.lastDir[0] && dir[1] === this.lastDir[1]) return;
     this.lastDir = dir;
-    this.lastHurry = this.keys.hurry;
-    this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir, hurry: this.keys.hurry });
+    this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir, hurry: true });
     if (dir[0] !== 0 || dir[1] !== 0) {
       this.marker = undefined;
       this.route = undefined;
@@ -710,13 +682,6 @@ export class GameSession {
     }
     const spot = picked.objectPoint ? this.spotNear(picked.objectPoint, SPOT_CLICK_M) : undefined;
     if (spot) return this.clickSpot(spot);
-    // A click on a door's leaves or frame opens or closes it within reach (SCR-031).
-    const door = picked.objectPoint ? this.doorAt(picked.objectPoint) : undefined;
-    if (door) {
-      this.options.onObjectMenu?.(undefined);
-      this.useDoor(door, hit);
-      return false;
-    }
     // No info pop-up on click any more (issue #2 feedback 8): a click on an object walks there,
     // and a click on a stair or elevator badge also uses it.
     this.options.onObjectMenu?.(undefined);
@@ -870,19 +835,9 @@ export class GameSession {
     };
     on(window, "keydown", (e) => {
       if (isTyping(e)) return;
-      if (applyKey(this.keys, e.code, true, e.repeat)) {
+      if (applyKey(this.keys, e.code, true)) {
         e.preventDefault();
         this.pushMoveDir();
-      } else if (e.code === "KeyE" && !e.repeat) {
-        const pos = this.sim.playerTransform().pos;
-        const door = this.doorAt(pos);
-        const spot = this.spotNear(pos, SPOT_USE_M);
-        if (this.nearStation(pos, STATION_USE_M)) {
-          this.options.onComputer?.();
-        } else if (spot) {
-          this.options.onSpot?.(spot.id);
-        } else if (door && !this.sim.nearbyConnector()) this.useDoor(door, undefined);
-        else this.queue.push({ t: "Interact", tick: this.sim.tick });
       } else if (e.code === "Home") {
         e.preventDefault();
         this.renderer.resetYaw();

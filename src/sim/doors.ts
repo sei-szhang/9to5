@@ -3,12 +3,12 @@ import type { FloorModel } from "../world";
 
 /** Door behavior tunables (SCR-031). */
 export const DOOR_CONFIG = {
-  /** A click opens or closes a door within this distance of the player. */
-  useRangeM: 1.8,
+  /** An ordinary door swings open when the player's body comes this close to its closed gap. */
+  bumpM: 0.3,
+  /** An open ordinary door closes once the player is farther than this from its center. */
+  closeDistanceM: 3,
   /** Seconds an elevator car door stays open after a call or an arrival. */
   elevatorOpenS: 4,
-  /** A walking path opens a closed ordinary door the player comes within this distance of. */
-  pathOpenM: 0.9,
   /** Half thickness of the blocker across a closed door gap. */
   blockerHalfM: 0.06,
 } as const;
@@ -23,8 +23,9 @@ export interface DoorBlocker {
 type DynamicDoor = FloorModel["geometry"]["doors"][number];
 
 /**
- * Open/closed state of the doors the player can use (SCR-031). Every door starts closed. Ordinary
- * doors stay as the player leaves them; elevator car doors close by themselves after
+ * Open/closed state of the doors the player passes (SCR-031, SCR-034). Every door starts closed.
+ * Ordinary doors open when the player bumps into them and close when the player walks away
+ * ({@link DOOR_CONFIG.closeDistanceM}); elevator car doors close by themselves after
  * {@link DOOR_CONFIG.elevatorOpenS}. Secure doors are not here: they never open.
  */
 export class DoorStates {

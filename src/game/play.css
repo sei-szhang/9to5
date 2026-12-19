@@ -45,6 +45,17 @@
 .play__stats:empty {
   display: none;
 }
+.play__minimap-toggle {
+  align-self: flex-end;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
 .play__minimap[hidden] {
   display: none;
 }
@@ -129,6 +140,8 @@
   left: var(--space-4);
   display: flex;
   gap: var(--space-2);
+  /* Above the task and coworker panels, so the game menu can open over them. */
+  z-index: 2;
 }
 .play__pause-button {
   padding: var(--space-2) var(--space-3);
@@ -150,6 +163,7 @@
 }
 .play__scrim {
   position: absolute;
+  z-index: 3;
   inset: 0;
   display: grid;
   place-items: center;
@@ -548,4 +562,24 @@
   margin: 0;
   color: #c9ccd3;
   font-size: 0.9rem;
+}
+
+/* Distinct windows (playtest feedback 5): the computer is blue, a person warm, a task green. */
+.computer__screen--computer {
+  border-color: #1b2f45;
+}
+.computer__screen--person {
+  border-color: #5a3a1e;
+  background: linear-gradient(160deg, #8a4b2a, #c27c3a);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.computer__screen--person .computer__bar {
+  background: rgb(60 25 5 / 0.45);
+}
+.computer__screen--task {
+  border-color: #1e4a2b;
+  background: linear-gradient(160deg, #1f5c3a, #4a8f4f);
+}
+.computer__screen--task .computer__bar {
+  background: rgb(0 40 10 / 0.4);
 }

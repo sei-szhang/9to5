@@ -1,7 +1,7 @@
 import { signal, type ReadonlySignal } from "@preact/signals";
 
 /** Toast severity. */
-export type ToastKind = "info" | "success" | "warning" | "error";
+export type ToastKind = "info" | "success" | "warning" | "error" | "mail" | "reward";
 
 /** A transient message in the status area (FR-APP-04). */
 export interface Toast {

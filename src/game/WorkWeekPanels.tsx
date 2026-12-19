@@ -1,5 +1,5 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useContext, useEffect, useRef, useState } from "preact/hooks";
 import {
   conflicts,
   isFilled,
@@ -8,7 +8,7 @@ import {
   type TaskAttempt,
   type WorkWeekRun,
 } from "../workweek";
-import { OfferCard, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
+import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
 
 const BADGE_TEXT = { ambient: "Chat", conversation: "Work talk", task: "Task offer" } as const;
 
@@ -18,11 +18,17 @@ function Panel(props: {
   readonly onClose: () => void;
   readonly children: ComponentChildren;
   readonly actions?: JSX.Element | null;
+  /** Look of the window: a person talking, or a task. */
+  readonly theme: "person" | "task";
+  /** Fills the window (Sudoku). */
+  readonly full?: boolean;
 }): JSX.Element {
   useModalKeys(props.onClose);
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label={props.title}>
-      <div class="computer__screen ww-panel">
+      <div
+        class={`computer__screen computer__screen--${props.theme} ww-panel${props.full ? " ww-panel--full" : ""}`}
+      >
         <div class="computer__bar">
           <span>{props.title}</span>
           <span class="computer__bar-actions">
@@ -55,7 +61,7 @@ export function CoworkerPanel(props: {
   const view = run.view(coworkerId);
   if (!view) return null;
   return (
-    <Panel title={view.name} onClose={props.onClose}>
+    <Panel title={view.name} onClose={props.onClose} theme="person">
       <div class="ww-person">
         <span class="ww-person__swatch" style={{ background: view.personality.color }} />
         <span>
@@ -129,7 +135,13 @@ export function TaskPanel(props: {
       </button>
     ) : null;
   return (
-    <Panel title={a.offer.task.title} onClose={props.onClose} actions={abandon}>
+    <Panel
+      title={a.offer.task.title}
+      onClose={props.onClose}
+      actions={abandon}
+      full={!!a.sudoku}
+      theme="task"
+    >
       <p class="ww-tasks__meta">{attemptStatus(a)}</p>
       {a.trivia ? <Quiz run={run} attempt={a} /> : null}
       {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
@@ -200,9 +212,12 @@ function Sudoku({
   const [sel, setSel] = useState<[number, number] | undefined>();
   const [board, setBoard] = useState(s?.board ?? []);
   const putRef = useRef<(v: number) => void>(() => undefined);
+  const paused = useRef(false);
+  paused.current = useContext(PausedContext);
   // The panel swallows keys at the window (capture), so digits are read there, before it.
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
+      if (paused.current) return;
       const n = Number(e.key);
       if (n >= 1 && n <= 6) putRef.current(n);
       else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") putRef.current(0);

@@ -520,6 +520,18 @@ kbd,
 .ui-toast--error {
   border-left-color: var(--color-danger);
 }
+.ui-toast--mail {
+  border-left-color: #1f6fd0;
+  background: #e8f1fc;
+}
+.ui-toast--reward {
+  border-left-color: #c28a00;
+  background: #fff6d6;
+}
+.ui-toast__icon {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
 .ui-toast__text {
   flex: 1;
 }
@@ -564,4 +576,19 @@ kbd,
 }
 .ui-kv dd {
   margin: 0;
+}
+
+/* ---------- Slider (RangeInput) ---------- */
+.ui-range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.ui-range input[type="range"] {
+  flex: 1;
+  min-width: 8rem;
+}
+.ui-range output {
+  min-width: 3rem;
+  font-variant-numeric: tabular-nums;
 }

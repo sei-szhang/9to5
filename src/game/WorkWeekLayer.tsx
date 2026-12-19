@@ -1,10 +1,10 @@
 import type { JSX } from "preact";
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
-import { WorkWeekRun, type BadgeKind, type Scenario } from "../workweek";
+import { WorkWeekRun, type BadgeKind, type Scenario, type TaskAttempt } from "../workweek";
 import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
-import { InboxApp, TasksList, useRun } from "./WorkWeekUi";
+import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import type { ComputerApp } from "./ComputerScreen";
 import "./workweek.css";
 
@@ -19,14 +19,35 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
   conversation: "Work talk",
   task: "Task offer",
 };
-const TOAST_MS = 6000;
+
+/** What the Work Week layer tells the player through the shared notification stack. */
+export type WorkWeekNotify = (kind: "mail" | "reward", text: string) => void;
+
+/** The text of a task-completion notification: outcome and the rewards it carries. */
+export function rewardNotice(a: TaskAttempt): string {
+  const { title, reward } = a.offer.task;
+  if (a.outcome === "failed") return `${title}: submitted, not solved. No reward.`;
+  const pp = reward.ppMin === reward.ppMax ? `${reward.ppMin}` : `${reward.ppMin}–${reward.ppMax}`;
+  return `Task complete: ${title}. Rewards: ${reward.ep} EP, ${pp} PP.`;
+}
 
 /** The run of a Work Week scenario, made once per screen. */
 export function useWorkWeekRun(
   scenario: Scenario | undefined,
   seed: number,
 ): WorkWeekRun | undefined {
-  return useMemo(() => (scenario ? new WorkWeekRun(scenario.files, seed) : undefined), [scenario]);
+  return useMemo(
+    () => (scenario ? new WorkWeekRun(scenario.files, seed, roomLabels(scenario)) : undefined),
+    [scenario],
+  );
+}
+
+/** Room number (else name) of every space, by `floorId/spaceId`. */
+export function roomLabels(scenario: Scenario): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const f of scenario.plan.floors)
+    for (const sp of f.spaces) out.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
+  return out;
 }
 
 /** Inbox, Tasks and AI Chat on the start computer (WW1.1-02). */
@@ -64,11 +85,17 @@ export function WorkWeekLayer(props: {
   readonly setBadges: (badges: ReadonlyMap<string, CoworkerBadge | undefined>) => void;
   readonly modal: WorkWeekModal | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
+  /** The game menu is open on top: panels show but take no input. */
+  readonly paused: boolean;
+  /** Something else (the computer, a floor choice) owns the keyboard: Q does nothing. */
+  readonly keysBusy: boolean;
+  readonly notify: WorkWeekNotify;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
   useRun(run);
-  const toast = useMailToast(run, hud);
+  useNotifications(run, hud, props.notify);
   useBadges(run, hud, props.setBadges);
+  useTasksHotkey(modal, setModal, props.paused || props.keysBusy);
   const close = (): void => {
     setModal(undefined);
   };
@@ -90,26 +117,54 @@ export function WorkWeekLayer(props: {
           Tasks ({active})
         </button>
       </div>
-      {toast ? (
-        <div class="ww-toast" role="status">
-          {toast}
+      <PausedContext.Provider value={props.paused}>
+        <div class={props.paused ? "ww-inert" : undefined}>
+          {modal?.t === "coworker" ? (
+            <CoworkerPanel run={run} coworkerId={modal.id} onClose={close} />
+          ) : null}
+          {modal?.t === "task" ? (
+            <TaskPanel run={run} attemptId={modal.id} onClose={close} />
+          ) : null}
+          {modal?.t === "tasks" ? (
+            <TaskListPanel
+              run={run}
+              onClose={close}
+              onOpen={(id) => {
+                setModal({ t: "task", id });
+              }}
+            />
+          ) : null}
         </div>
-      ) : null}
-      {modal?.t === "coworker" ? (
-        <CoworkerPanel run={run} coworkerId={modal.id} onClose={close} />
-      ) : null}
-      {modal?.t === "task" ? <TaskPanel run={run} attemptId={modal.id} onClose={close} /> : null}
-      {modal?.t === "tasks" ? (
-        <TaskListPanel
-          run={run}
-          onClose={close}
-          onOpen={(id) => {
-            setModal({ t: "task", id });
-          }}
-        />
-      ) : null}
+      </PausedContext.Provider>
     </>
   );
+}
+
+/** Q opens the task list, and closes any open Work Week panel (typing in a field is exempt). */
+function useTasksHotkey(
+  modal: WorkWeekModal | undefined,
+  setModal: (m: WorkWeekModal | undefined) => void,
+  blocked: boolean,
+): void {
+  const state = useRef({ modal, setModal, blocked });
+  state.current = { modal, setModal, blocked };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.code !== "KeyQ" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.tagName === "INPUT" || t?.tagName === "TEXTAREA") return;
+      const s = state.current;
+      if (s.blocked) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      s.setModal(s.modal ? undefined : { t: "tasks" });
+    };
+    // Capture and registered at mount, so it runs before an open panel's own key trap.
+    window.addEventListener("keydown", onKey, { capture: true });
+    return () => {
+      window.removeEventListener("keydown", onKey, { capture: true });
+    };
+  }, []);
 }
 
 function TaskListPanel(props: {
@@ -119,7 +174,7 @@ function TaskListPanel(props: {
 }): JSX.Element {
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label="Tasks">
-      <div class="computer__screen ww-panel">
+      <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
           <span>Tasks</span>
           <button type="button" class="computer__button" onClick={props.onClose}>
@@ -134,29 +189,32 @@ function TaskListPanel(props: {
   );
 }
 
-/** Advances the run with the clock and shows "New mail: …" once per delivered message. */
-function useMailToast(run: WorkWeekRun, hud: HudState | undefined): string | undefined {
-  const [toast, setToast] = useState<string | undefined>();
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+/**
+ * Advances the run with the clock; raises a mail notification per delivered batch and a reward
+ * notification for every task completed (WW1.1 playtest 19, 21).
+ */
+function useNotifications(
+  run: WorkWeekRun,
+  hud: HudState | undefined,
+  notify: WorkWeekNotify,
+): void {
+  const send = useRef(notify);
+  send.current = notify;
   const day = hud?.clock?.day;
   const minute = hud?.clock?.minute;
   useEffect(() => {
     if (day === undefined || minute === undefined) return;
     const fresh = run.advance(day, minute);
     if (fresh.length === 0) return;
-    setToast(`New mail: ${fresh.map((m) => m.subject).join(", ")}`);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      setToast(undefined);
-    }, TOAST_MS);
+    send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
   }, [day, minute]);
   useEffect(
-    () => () => {
-      clearTimeout(timer.current);
-    },
-    [],
+    () =>
+      run.onCompleted((a) => {
+        send.current("reward", rewardNotice(a));
+      }),
+    [run],
   );
-  return toast;
 }
 
 /** Sends the coworker badges to the 3D view when they change. */

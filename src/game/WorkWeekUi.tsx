@@ -1,5 +1,5 @@
-import type { JSX } from "preact";
-import { useEffect, useReducer, useRef, useState } from "preact/hooks";
+import { createContext, type JSX } from "preact";
+import { useContext, useEffect, useReducer, useRef, useState } from "preact/hooks";
 import {
   formatClock,
   formatDeadline,
@@ -21,12 +21,21 @@ export function useRun(run: WorkWeekRun | undefined): void {
   );
 }
 
-/** Captures keys while a panel is open (typing never moves the player); Esc closes it. */
+/** True while the game menu is open on top of a panel: the panel shows but takes no input. */
+export const PausedContext = createContext(false);
+
+/**
+ * Captures keys while a panel is open (typing never moves the player); Esc closes it. While the
+ * game menu is on top of the panel it lets every key through to the menu.
+ */
 export function useModalKeys(onClose: () => void): void {
   const close = useRef(onClose);
   close.current = onClose;
+  const paused = useRef(false);
+  paused.current = useContext(PausedContext);
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
+      if (paused.current) return;
       e.stopImmediatePropagation();
       if (e.code === "Escape") close.current();
     };
@@ -161,9 +170,11 @@ function objective(a: TaskAttempt, run: WorkWeekRun): string {
     const coworker = run.files.setup.personBindings.find((b) => b.key === key)?.coworkerId;
     const person = run.files.setup.coworkerPlacements.find((c) => c.id === coworker)?.personId;
     const name = run.files.peopleBank.people.find((p) => p.id === person)?.name ?? key;
+    const room = coworker ? run.roomOf(coworker) : undefined;
+    const where = room ? ` in room ${room}` : "";
     return act.type === "talk"
-      ? `Find ${name} and confirm.`
-      : `Fetch tasks arrive in Work Week 1.2 (${name}).`;
+      ? `Find ${name}${where} and confirm.`
+      : `Fetch tasks arrive in Work Week 1.2 (${name}${where}).`;
   }
   return act.type === "trivia" ? "Answer the question." : "Solve the Sudoku.";
 }

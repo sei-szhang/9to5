@@ -19,7 +19,14 @@ export type FloorMaterial = "base" | "office" | "conference" | "kitchen" | "rest
 
 /** Box batches drawn with instancing. */
 export type BoxKind =
-  "lintel" | "door-closed" | "restricted-frame" | "elevator-frame" | "column" | "shaft" | "stair";
+  | "lintel"
+  | "door-closed"
+  | "restricted-frame"
+  | "elevator-frame"
+  | "elevator-panel"
+  | "column"
+  | "shaft"
+  | "stair";
 
 /** Procedural prop kinds (doc 07 §3). */
 export type PropKind =
@@ -82,12 +89,13 @@ export interface PlanMesh {
 }
 
 /**
- * A door the player can open and close (SCR-031): ordinary hinged doors and elevator car doors.
- * Secure doors stay closed and are static `door-closed` boxes instead.
+ * A door that opens and closes by itself (SCR-031, SCR-034): ordinary hinged doors. Secure doors
+ * stay closed and are static `door-closed` boxes; elevator doors are static open assemblies
+ * (SCR-037).
  */
 export interface DynamicDoor {
   readonly door: PlanDoor;
-  readonly kind: "hinged" | "elevator";
+  readonly kind: "hinged";
   /** Rooms on either side (ids), for hiding the contents of closed rooms. */
   readonly roomIds: readonly string[];
 }
@@ -196,6 +204,13 @@ export function describeGeometry(
           .flatMap((d) => elevatorFrame(d, floor, config)),
       },
       {
+        // Static elevator doors (SCR-037): panels parked open in the jambs, never animated.
+        kind: "elevator-panel",
+        instances: doors
+          .filter((d) => d.elevatorId !== undefined && !d.closed)
+          .flatMap((d) => elevatorPanels(d, config, 1)),
+      },
+      {
         kind: "door-closed",
         instances: doors.filter((d) => d.closed).flatMap((d) => leaves(d, config, 0)),
       },
@@ -207,10 +222,10 @@ export function describeGeometry(
     ],
     props: props(spec, floor, walls, rooms),
     doors: doors
-      .filter((d) => d.kind !== "opening" && !d.closed)
+      .filter((d) => d.kind !== "opening" && !d.closed && d.elevatorId === undefined)
       .map((d) => ({
         door: d,
-        kind: d.elevatorId !== undefined ? ("elevator" as const) : ("hinged" as const),
+        kind: "hinged" as const,
         roomIds: sideRooms(d, rooms),
       })),
     plaques: plaques(floor, doors, walls),

@@ -37,7 +37,7 @@ const space = z.strictObject({
 
 const connection = z.strictObject({
   id: planId,
-  kind: z.enum(["door", "double-door", "opening"]),
+  kind: z.enum(["door", "double-door", "elevator-door", "opening"]),
   at: point,
   width: positive.meta({ exclusiveMinimum: 0 }),
   connects: z

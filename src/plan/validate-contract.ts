@@ -1,6 +1,12 @@
 import { distanceToSegment, polygonContains, type Vec2 } from "../core";
 import type { PlanProblem } from "./problems";
-import { OUTSIDE, type FloorPlan, type PlanConnection, type PlanFloor } from "./schema";
+import {
+  OUTSIDE,
+  type FloorPlan,
+  type PlanConnection,
+  type PlanFloor,
+  type PlanSpace,
+} from "./schema";
 
 /**
  * Cross-object checks of the revised floorplan v1 contract (docs/floorplan-spec/authoring-handoff.md):
@@ -219,6 +225,65 @@ function checkElevatorStacks(plan: FloorPlan, out: Out): void {
   }
 }
 
+/** The elevator connector whose stop on this floor lies in the space, if any. */
+const carOf = (plan: FloorPlan, floorId: string, space: PlanSpace): string | undefined =>
+  plan.connectors.find(
+    (k) =>
+      k.kind === "elevator" &&
+      k.stops.some((st) => st.floor === floorId && polygonContains(space.polygon, st.at)),
+  )?.id;
+
+/**
+ * `elevator-door` connections (SCR-037): both ends must be spaces of this floor, and exactly one
+ * of them is an elevator car (holds a stop of an elevator connector). An ordinary door into a car
+ * still works, but as an ordinary door.
+ */
+function checkElevatorDoors(plan: FloorPlan, out: Out): void {
+  for (const f of plan.floors)
+    for (const c of f.connections) {
+      const ends = c.connects.map((id) => f.spaces.find((s) => s.id === id));
+      const cars = ends.flatMap((s) => (s && carOf(plan, f.id, s) ? [s.id] : []));
+      if (c.kind !== "elevator-door") {
+        if (c.kind !== "opening" && cars.length > 0)
+          out.push(
+            problem(
+              "warning",
+              "elevator-door-kind",
+              f.id,
+              [c.id, ...cars],
+              `${c.id} leads into elevator car ${cars.join(", ")} but is an ordinary ${c.kind}.`,
+              'Set its kind to "elevator-door" so it renders as an elevator door.',
+            ),
+          );
+        continue;
+      }
+      if (ends.some((s) => s === undefined)) {
+        out.push(
+          problem(
+            "error",
+            "elevator-door-outside",
+            f.id,
+            [c.id],
+            `${c.id} is an elevator-door but does not connect two spaces on ${f.id}.`,
+            'Connect the car and the foyer or corridor on the same floor; "outside" is not allowed.',
+          ),
+        );
+      } else if (cars.length !== 1)
+        out.push(
+          problem(
+            "error",
+            cars.length === 0 ? "elevator-door-no-car" : "elevator-door-two-cars",
+            f.id,
+            [c.id, ...cars],
+            cars.length === 0
+              ? `${c.id} is an elevator-door but neither connected space holds an elevator stop.`
+              : `${c.id} connects two elevator cars (${cars.join(", ")}).`,
+            "Exactly one connected space is the car, with its connector stop inside it.",
+          ),
+        );
+    }
+}
+
 function checkExits(floor: PlanFloor, out: Out): void {
   const exterior = floor.walls.filter((w) => w.kind === "exterior");
   for (const c of floor.connections) {
@@ -312,5 +377,6 @@ export function checkContract(plan: FloorPlan, out: Out): void {
     checkExits(f, out);
   }
   checkElevatorStacks(plan, out);
+  checkElevatorDoors(plan, out);
   checkGameplayAccess(plan, out);
 }

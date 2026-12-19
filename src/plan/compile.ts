@@ -113,7 +113,7 @@ function wallsAndDoors(
           BUILDING_DEFAULTS.doorHostWallToleranceThicknesses * s.thicknessPx,
         ),
     );
-    const elevatorId = c.kind === "opening" ? undefined : elevatorOf(plan, floor, c);
+    const elevatorId = c.kind === "elevator-door" ? elevatorOf(plan, floor, c) : undefined;
     return {
       ...toDoor(c, at, widthPx, angle, hosts),
       swingSide: swingInto(floor, c, angle),
@@ -166,7 +166,7 @@ function toDoor(
   angle: number,
   hosts: Segment[],
 ): DoorSpec {
-  const kind = c.kind === "door" ? "single" : c.kind === "double-door" ? "double" : "opening";
+  const kind = c.kind === "door" ? "single" : c.kind === "opening" ? "opening" : "double";
   return {
     ...META,
     id: c.id,

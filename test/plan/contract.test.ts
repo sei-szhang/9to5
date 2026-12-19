@@ -32,6 +32,34 @@ describe("regression cases from the handoff example", () => {
     expect(door(0, "f1-foyer-west-door").elevatorId).toBeUndefined();
   });
 
+  it("elevator-door validation (SCR-037)", () => {
+    expect(codes(load()).filter((c) => c.startsWith("elevator-door"))).toEqual([]);
+    const lift = (plan: FloorPlan) =>
+      plan.floors[0]!.connections.find((c) => c.id === "f1-lift-1-door")!;
+    const outside = load();
+    lift(outside).connects = ["f1-elevator-1", "outside"];
+    expect(codes(outside)).toContain("elevator-door-outside f1-lift-1-door");
+    const none = load();
+    lift(none).connects = ["f1-elevator-foyer", "f1-cross-corridor"];
+    expect(codes(none).some((c) => c.startsWith("elevator-door-no-car f1-lift-1-door"))).toBe(true);
+    const two = load();
+    lift(two).connects = ["f1-elevator-1", "f1-elevator-2"];
+    expect(codes(two).some((c) => c.startsWith("elevator-door-two-cars f1-lift-1-door"))).toBe(
+      true,
+    );
+  });
+
+  it("an ordinary door into a car still compiles, with a warning and no elevator assembly", () => {
+    const old = load();
+    old.floors[0]!.connections.find((c) => c.id === "f1-lift-1-door")!.kind = "double-door";
+    const result = validateFloorPlan(old);
+    expect(result.problems.map((p) => p.code)).toContain("elevator-door-kind");
+    const spec = compileFloorPlan(result.plan!, OPTS);
+    expect(spec.floors[0]!.doors.find((d) => d.id === "f1-lift-1-door")!.elevatorId).toBe(
+      undefined,
+    );
+  });
+
   it("the café court door leads outside; the lobby opening does not swing", () => {
     expect(door(0, "f1-cafe-court-exit").leadsOutside).toBe(true);
     expect(door(0, "f1-lobby-opening").kind).toBe("opening");

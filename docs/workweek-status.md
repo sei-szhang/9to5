@@ -7,7 +7,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | PR | What | Record |
 | --- | --- | --- |
 | #65 | Work Week docs and revised floorplan handoff imported; the example's IDs were renamed to fit the schema | D-083 |
-| #66 | Revised floorplan v1 contract (validator, secure doors, elevator doors = doors into `elevator` spaces) | SCR-030 |
+| #66 | Revised floorplan v1 contract (validator, secure doors, elevator doors = doors into `elevator` spaces; replaced by the `elevator-door` kind in SCR-037) | SCR-030 |
 | #67 | Usable doors, elevators, no ceilings, room contents hidden until opened, walls in front of the camera turn see-through | SCR-031 |
 | #68 | Floor Plans tabs, delete, JSON editor | D-084 |
 | #69 | Settings in the pause menu, HUD layout, touch, diagnostics | SCR-032 |

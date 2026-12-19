@@ -1,0 +1,163 @@
+import type { WorkWeekRun } from "../workweek";
+
+/** Days in the run: Monday to Friday (docs/workweek/gameplay-design.md). */
+export const RUN_DAYS = 5;
+
+/** What the session counts for one day (the run counts tasks, mail, EP and PP). */
+interface DayTally {
+  distanceM: number;
+  floorChanges: number;
+  aiMessages: number;
+  readonly people: string[];
+  readonly rooms: string[];
+  /** Reputation when the day ended (Work Week only). */
+  reputation?: number;
+}
+
+const emptyDay = (): DayTally => ({
+  distanceM: 0,
+  floorChanges: 0,
+  aiMessages: 0,
+  people: [],
+  rooms: [],
+});
+
+/** A copy of {@link RunStats}, kept with a save (SCR-037). */
+export interface StatsSnapshot {
+  readonly day: number;
+  readonly days: readonly DayTally[];
+}
+
+/**
+ * Per-day counters of one run for the end-of-day scorecard (human feedback 26): distance walked,
+ * people talked to, rooms visited, floor changes and AI replies. Days past Friday count on Friday.
+ */
+export class RunStats {
+  private days: DayTally[] = Array.from({ length: RUN_DAYS }, emptyDay);
+  /** 0-based weekday being played. */
+  day = 0;
+
+  private get today(): DayTally {
+    return this.days[Math.min(this.day, RUN_DAYS - 1)] ?? emptyDay();
+  }
+
+  /** Adds meters walked today. */
+  walk(meters: number): void {
+    if (meters > 0) this.today.distanceM += meters;
+  }
+
+  /** Counts a coworker talked to (each person once a day). */
+  talkedTo(id: string): void {
+    if (!this.today.people.includes(id)) this.today.people.push(id);
+  }
+
+  /** Counts a room entered (each room once a day). */
+  enteredRoom(key: string): void {
+    if (!this.today.rooms.includes(key)) this.today.rooms.push(key);
+  }
+
+  /** Counts a trip by stairs or elevator. */
+  changedFloor(): void {
+    this.today.floorChanges += 1;
+  }
+
+  /** Counts AI Chat replies shown. */
+  aiReplies(n: number): void {
+    if (n > 0) this.today.aiMessages += n;
+  }
+
+  /** Notes the Reputation at the end of the day. */
+  endDay(reputation: number | undefined): void {
+    if (reputation === undefined) delete this.today.reputation;
+    else this.today.reputation = reputation;
+  }
+
+  /** The counters of `day` (0-based). */
+  of(day: number): Readonly<DayTally> {
+    return this.days[day] ?? emptyDay();
+  }
+
+  snapshot(): StatsSnapshot {
+    return structuredClone({ day: this.day, days: this.days });
+  }
+
+  restore(s: StatsSnapshot): void {
+    const copy = structuredClone(s);
+    this.day = copy.day;
+    this.days = [...copy.days];
+  }
+}
+
+/** One scorecard row: a value per day (undefined = not played yet) and the total. */
+export interface ScoreRow {
+  readonly id: string;
+  readonly label: string;
+  readonly values: readonly (number | undefined)[];
+  readonly total: number | undefined;
+  /** EP and PP stand out (human feedback 26). */
+  readonly highlight?: boolean;
+  /** Shown with a unit, e.g. "m". */
+  readonly unit?: string;
+}
+
+const sum = (xs: readonly (number | undefined)[]): number =>
+  xs.reduce<number>((s, x) => s + (x ?? 0), 0);
+
+/**
+ * The scorecard rows after `lastDay` (0-based, the day that just ended): one column per weekday
+ * and a total. Days after `lastDay` are blank. Work Week rows appear only with a run.
+ */
+export function scorecardRows(
+  stats: RunStats,
+  lastDay: number,
+  run: WorkWeekRun | undefined,
+): ScoreRow[] {
+  const days = Array.from({ length: RUN_DAYS }, (_, d) => d);
+  const played = (d: number): boolean => d <= lastDay;
+  const row = (
+    id: string,
+    label: string,
+    value: (d: number) => number,
+    extra: Partial<Pick<ScoreRow, "highlight" | "unit">> = {},
+  ): ScoreRow => {
+    const values = days.map((d) => (played(d) ? value(d) : undefined));
+    return { id, label, values, total: sum(values), ...extra };
+  };
+  const rows: ScoreRow[] = [];
+  if (run) {
+    const earned = (d: number, key: "ep" | "pp"): number =>
+      run.earnings.filter((e) => e.day === d).reduce((s, e) => s + e[key], 0);
+    const attempts = [...run.attempts.values()];
+    const dayOf = (weekMinute: number): number => Math.floor(weekMinute / 1440);
+    rows.push(
+      row("ep", "EP earned", (d) => earned(d, "ep"), { highlight: true }),
+      row("pp", "PP earned", (d) => earned(d, "pp"), { highlight: true }),
+      row(
+        "completed",
+        "Tasks completed",
+        (d) =>
+          attempts.filter((a) => a.completedAt !== undefined && dayOf(a.completedAt) === d).length,
+      ),
+      row(
+        "accepted",
+        "Tasks accepted",
+        (d) => attempts.filter((a) => dayOf(a.acceptedAt) === d).length,
+      ),
+      row("mail", "Emails received", (d) => run.inbox.filter((m) => m.day === d).length),
+      row("people", "People talked to", (d) => stats.of(d).people.length),
+    );
+  }
+  rows.push(
+    row("distance", "Distance walked", (d) => Math.round(stats.of(d).distanceM), { unit: "m" }),
+    row("rooms", "Rooms visited", (d) => stats.of(d).rooms.length),
+    row("floors", "Floor changes", (d) => stats.of(d).floorChanges),
+    row("ai", "AI messages", (d) => stats.of(d).aiMessages),
+  );
+  if (run) {
+    // Reputation is a level, not a count: the total column shows the latest value.
+    const values = days.map((d) => (played(d) ? stats.of(d).reputation : undefined));
+    const latest = [...values].reverse().find((v) => v !== undefined);
+    rows.push({ id: "reputation", label: "Reputation (end of day)", values, total: latest });
+  }
+  return rows;
+}

@@ -1,5 +1,5 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { BuildingSpec, LlmMessage } from "../core";
 import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
@@ -26,6 +26,16 @@ import {
   type WorkWeekNotify,
 } from "./WorkWeekLayer";
 import type { ComputerApp } from "./ComputerScreen";
+import { RunStats } from "./scorecard";
+import {
+  applySave,
+  QuitButton,
+  SavesList,
+  Scorecard,
+  useRunSaves,
+  type RunSave,
+  type RunSaves,
+} from "./Scorecard";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -78,6 +88,11 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
   const [bigMap, setBigMap] = useState(false);
   const ww = usePlayWorkWeek(props, session, paused);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
+  const recap = useRecap(ww, session, () => {
+    setMenu(undefined);
+    setBigMap(false);
+    setPaused(false);
+  });
   const openMap = (): void => {
     setMenu(undefined);
     setBigMap(true);
@@ -89,12 +104,14 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
     setLoading,
     openMap,
     openSpot: (id) => {
+      recap.stats.talkedTo(id);
       ww.setModal({ t: "coworker", id });
     },
+    recap,
   });
   usePlayKeys(
     session,
-    { menu: menu !== undefined, bigMap },
+    { menu: menu !== undefined, bigMap, dayEnd: recap.dayEnd !== undefined },
     { setMenu, setPaused, setShowMap, setBigMap },
   );
 
@@ -125,6 +142,7 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
         ww={ww}
         paused={paused}
         session={session}
+        recap={recap}
         notify={(kind, text) => {
           props.onNotify?.(kind, text);
         }}
@@ -132,14 +150,86 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       <PickerAndStats hud={hud} paused={paused} session={session} />
-      <TopButtons
-        onMap={openMap}
-        onMenu={() => {
-          setPaused(true);
-        }}
-      />
-      {paused ? <PauseFor props={props} setPaused={setPaused} /> : null}
+      <TopButtons onMap={openMap} setPaused={setPaused} />
+      <RecapCard recap={recap} run={ww.run} session={session} onQuit={props.onQuit} />
+      {paused ? <PauseFor props={props} setPaused={setPaused} recap={recap} /> : null}
     </div>
+  );
+}
+
+/** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-037). */
+interface Recap {
+  readonly stats: RunStats;
+  readonly saves: RunSaves;
+  readonly dayEnd: number | undefined;
+  readonly onDayEnd: (day: number) => void;
+  readonly setDayEnd: (day: number | undefined) => void;
+  /** Resumes a save, or the start of the run with undefined. */
+  readonly resume: (save: RunSave | undefined) => void;
+}
+
+/** Counters, saves and the end-of-day scorecard of the run on screen (human feedback 26). */
+function useRecap(
+  ww: PlayWorkWeek,
+  session: { current: GameSession | undefined },
+  closeAll: () => void,
+): Recap {
+  const stats = useMemo(() => new RunStats(), []);
+  const saves = useRunSaves(ww.run, stats);
+  const [dayEnd, setDayEnd] = useState<number | undefined>(undefined);
+  const run = useRef(ww.run);
+  run.current = ww.run;
+  return {
+    stats,
+    saves,
+    dayEnd,
+    setDayEnd,
+    onDayEnd: (day) => {
+      stats.endDay(run.current?.reputation);
+      closeAll();
+      setDayEnd(day);
+    },
+    resume: (save) => {
+      const target = save ?? saves.start;
+      applySave(target, ww.run, stats);
+      session.current?.restartAt(target.day);
+      setDayEnd(undefined);
+      ww.setModal(undefined);
+      ww.setComputer(false);
+      closeAll();
+    },
+  };
+}
+
+/** The scorecard while a day has ended. */
+function RecapCard(props: {
+  readonly recap: Recap;
+  readonly run: PlayWorkWeek["run"];
+  readonly session: { current: GameSession | undefined };
+  readonly onQuit: () => void;
+}): JSX.Element | null {
+  const { recap } = props;
+  const day = recap.dayEnd;
+  if (day === undefined) return null;
+  return (
+    <Scorecard
+      day={day}
+      stats={recap.stats}
+      run={props.run}
+      saved={recap.saves.list.some((x) => x.day === day + 1)}
+      saveCount={recap.saves.list.length}
+      onSave={() => {
+        recap.saves.save(day);
+      }}
+      onNextDay={() => {
+        recap.setDayEnd(undefined);
+        props.session.current?.nextDay();
+      }}
+      onRestart={() => {
+        recap.resume(undefined);
+      }}
+      onQuit={props.onQuit}
+    />
   );
 }
 
@@ -147,12 +237,15 @@ export function PlayScreen(props: PlayScreenProps): JSX.Element {
 function PauseFor(p: {
   readonly props: PlayScreenProps;
   readonly setPaused: (on: boolean) => void;
+  readonly recap: Recap;
 }): JSX.Element {
   return (
     <PauseMenu
       name={p.props.spec.name}
       version={p.props.version}
       settings={p.props.settingsPanel}
+      saves={p.recap.saves.list}
+      onLoad={p.recap.resume}
       onResume={() => {
         p.setPaused(false);
       }}
@@ -187,6 +280,8 @@ function PickerAndStats(props: {
 interface OpenOverlays {
   readonly menu: boolean;
   readonly bigMap: boolean;
+  /** The end-of-day scorecard is up: Esc and Tab do nothing. */
+  readonly dayEnd: boolean;
 }
 
 /** Setters the play keys use. */
@@ -210,6 +305,7 @@ function usePlayKeys(
   current.current = open;
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
+      if (current.current.dayEnd) return;
       if (e.code === "Escape") {
         if (isTyping(e)) return;
         if (current.current.bigMap) set.setBigMap(() => false);
@@ -282,6 +378,7 @@ interface SessionSetters {
   readonly setLoading: (loading: Loading | undefined) => void;
   readonly openMap: () => void;
   readonly openSpot: (id: string) => void;
+  readonly recap: Pick<Recap, "stats" | "onDayEnd">;
 }
 
 /** Creates the session once the canvases exist and keeps the canvas size in sync. */
@@ -314,6 +411,8 @@ function useGameSession(
           start: props.start,
           scene: props.scene,
           onSpot: set.openSpot,
+          stats: set.recap.stats,
+          onDayEnd: set.recap.onDayEnd,
           dayLengthMinutes: props.dayLengthMinutes,
           onHud: set.setHud,
           onNotice: props.onNotice,
@@ -406,13 +505,22 @@ function Popups(props: {
 }
 
 /** Map and Menu buttons in the bottom-left corner. */
-function TopButtons(props: { readonly onMap: () => void; readonly onMenu: () => void }) {
+function TopButtons(props: {
+  readonly onMap: () => void;
+  readonly setPaused: (on: boolean) => void;
+}) {
   return (
     <div class="play__top-buttons">
       <button type="button" class="play__pause-button" onClick={props.onMap}>
         Map <kbd>Tab</kbd>
       </button>
-      <button type="button" class="play__pause-button" onClick={props.onMenu}>
+      <button
+        type="button"
+        class="play__pause-button"
+        onClick={() => {
+          props.setPaused(true);
+        }}
+      >
         Menu <kbd>Esc</kbd>
       </button>
     </div>
@@ -546,6 +654,8 @@ function PauseMenu(props: {
   readonly name: string;
   readonly version: string | undefined;
   readonly settings: ComponentChildren;
+  readonly saves: readonly RunSave[];
+  readonly onLoad: (save: RunSave | undefined) => void;
   readonly onResume: () => void;
   readonly onQuit: () => void;
 }): JSX.Element {
@@ -581,6 +691,7 @@ function PauseMenu(props: {
             </button>
           ))}
         </div>
+        {tab === "game" ? <SavesList saves={props.saves} onResume={props.onLoad} /> : null}
         {tab === "settings" ? <div class="play__pause-body">{props.settings}</div> : null}
         {tab === "controls" ? (
           <dl class="play__controls">
@@ -596,9 +707,7 @@ function PauseMenu(props: {
           <Button variant="primary" onClick={props.onResume} autoFocus>
             Resume
           </Button>
-          <Button variant="secondary" onClick={props.onQuit}>
-            Quit to menu
-          </Button>
+          <QuitButton saves={props.saves.length} onQuit={props.onQuit} />
         </div>
         {props.version ? <p class="play__version muted">{props.version}</p> : null}
       </div>
@@ -666,11 +775,19 @@ function DayAndComputer(props: {
   readonly ww: PlayWorkWeek;
   readonly paused: boolean;
   readonly session: { current: GameSession | undefined };
+  /** While a scorecard is up the task-list key does nothing; AI replies are counted. */
+  readonly recap: Recap;
   readonly notify: WorkWeekNotify;
   readonly onCloseComputer: (open: boolean) => void;
 }): JSX.Element {
   const { run, setModal } = props.ww;
-  const [history, setHistory] = useState<LlmMessage[]>([]);
+  const [history, setHistoryState] = useState<LlmMessage[]>([]);
+  const replies = (ms: readonly LlmMessage[]): number =>
+    ms.filter((m) => m.role === "assistant").length;
+  const setHistory = (next: LlmMessage[]): void => {
+    props.recap.stats.aiReplies(replies(next) - replies(history));
+    setHistoryState(next);
+  };
   const apps: ComputerApp[] = workWeekApps(run, (id) => {
     props.onCloseComputer(false);
     setModal({ t: "task", id });
@@ -685,7 +802,9 @@ function DayAndComputer(props: {
           modal={props.ww.modal}
           setModal={setModal}
           paused={props.paused}
-          keysBusy={props.computer || props.hud?.choice !== undefined}
+          keysBusy={
+            props.computer || props.recap.dayEnd !== undefined || props.hud?.choice !== undefined
+          }
           notify={props.notify}
           setBadges={(b) => {
             props.session.current?.setCoworkerBadges(b);

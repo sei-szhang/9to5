@@ -61,12 +61,53 @@ export interface TaskAttempt {
   status: "active" | "completed" | "abandoned" | "expired";
   /** Week minute at which the offer was accepted. */
   readonly acceptedAt: number;
+  /** Week minute at which it was completed (solved, failed or done). */
+  completedAt?: number;
   /** For a completed attempt: base quality 0…1. */
   quality?: number;
   /** "solved", "failed" (submitted unsuccessful) or "done". */
   outcome?: "solved" | "failed" | "done";
   readonly trivia?: TriviaState;
   readonly sudoku?: SudokuState;
+}
+
+/** EP and PP earned once, by a completed task or a finished work conversation. */
+export interface Earning {
+  /** 0-based weekday it was earned on. */
+  readonly day: number;
+  readonly ep: number;
+  readonly pp: number;
+  /** The attempt id, or `talk:<coworker>/<day>` for a conversation. */
+  readonly source: string;
+}
+
+/**
+ * Everything a run changes, copied at a day boundary so the run can go back to it (SCR-037).
+ * Opaque to callers: pass it back to {@link WorkWeekRun.restore} of the same scenario.
+ */
+export interface RunSnapshot {
+  readonly inbox: InboxMessage[];
+  readonly offers: Map<string, Offer>;
+  readonly attempts: Map<string, TaskAttempt>;
+  readonly reputation: number;
+  readonly now: number;
+  readonly delivered: Set<string>;
+  readonly retired: Set<string>;
+  readonly prompts: Map<string, string>;
+  readonly talked: Set<string>;
+  readonly ambientCount: Map<string, number>;
+  readonly earnings: Earning[];
+}
+
+/**
+ * Base PP of a submitted result (docs/workweek/gameplay-design.md, "Rewards"): PP min plus quality
+ * times the range, to the nearest integer with exact halves rounded up. May be negative.
+ */
+export function basePp(
+  reward: { readonly ppMin: number; readonly ppMax: number },
+  quality: number,
+): number {
+  return Math.floor(reward.ppMin + quality * (reward.ppMax - reward.ppMin) + 0.5);
 }
 
 /** The availability badge of a coworker. */
@@ -115,6 +156,8 @@ export class WorkWeekRun {
   readonly inbox: InboxMessage[] = [];
   readonly offers = new Map<string, Offer>();
   readonly attempts = new Map<string, TaskAttempt>();
+  /** EP and PP earned so far, in order (SCR-037). */
+  readonly earnings: Earning[] = [];
   reputation: number;
   /** Week minute of the last {@link advance}. */
   now = weekMinute(0, "09:00");
@@ -152,6 +195,58 @@ export class WorkWeekRun {
 
   private changed(): void {
     for (const fn of this.listeners) fn();
+  }
+
+  /** Total EP earned. */
+  get ep(): number {
+    return this.earnings.reduce((s, e) => s + e.ep, 0);
+  }
+
+  /** Total PP earned. */
+  get pp(): number {
+    return this.earnings.reduce((s, e) => s + e.pp, 0);
+  }
+
+  /** A deep copy of the run's state (a save point at a day boundary, SCR-037). */
+  snapshot(): RunSnapshot {
+    return structuredClone({
+      inbox: this.inbox,
+      offers: this.offers,
+      attempts: this.attempts,
+      reputation: this.reputation,
+      now: this.now,
+      delivered: this.delivered,
+      retired: this.retired,
+      prompts: this.prompts,
+      talked: this.talked,
+      ambientCount: this.ambientCount,
+      earnings: this.earnings,
+    });
+  }
+
+  /** Puts the run back to a {@link snapshot}; the snapshot itself stays reusable. */
+  restore(snapshot: RunSnapshot): void {
+    const s = structuredClone(snapshot);
+    const refill = <K, V>(into: Map<K, V>, from: Map<K, V>): void => {
+      into.clear();
+      for (const [k, v] of from) into.set(k, v);
+    };
+    const reset = <T>(into: Set<T>, from: Set<T>): void => {
+      into.clear();
+      for (const v of from) into.add(v);
+    };
+    this.inbox.splice(0, this.inbox.length, ...s.inbox);
+    this.earnings.splice(0, this.earnings.length, ...s.earnings);
+    refill(this.offers, s.offers);
+    refill(this.attempts, s.attempts);
+    refill(this.prompts, s.prompts);
+    refill(this.ambientCount, s.ambientCount);
+    reset(this.delivered, s.delivered);
+    reset(this.retired, s.retired);
+    reset(this.talked, s.talked);
+    this.reputation = s.reputation;
+    this.now = s.now;
+    this.changed();
   }
 
   private rng(event: string): Rng {
@@ -321,7 +416,16 @@ export class WorkWeekRun {
   private finish(a: TaskAttempt, quality: number, outcome: TaskAttempt["outcome"]): void {
     a.status = "completed";
     a.quality = quality;
+    a.completedAt = this.now;
     if (outcome) a.outcome = outcome;
+    // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
+    const reward = a.offer.task.reward;
+    this.earnings.push({
+      day: this.today().day,
+      ep: reward.ep,
+      pp: basePp(reward, quality),
+      source: a.id,
+    });
     this.changed();
     for (const fn of this.completedListeners) fn(a);
   }
@@ -490,7 +594,7 @@ export class WorkWeekRun {
 
   /**
    * Answers today's work conversation: applies the Reputation delta (clamped), retires the
-   * prompt for the run and returns a follow-up line. EP is awarded from Work Week 1.2.
+   * prompt for the run, earns the conversation's EP and returns a follow-up line.
    */
   answerPrompt(
     coworkerId: string,
@@ -506,6 +610,8 @@ export class WorkWeekRun {
     this.retired.add(conv.prompt.id);
     const r = this.files.rules.reputation;
     this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + choice.reputationDelta));
+    // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
+    this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
     const line = pool ? sample(pool.lines, 1, this.rng(`follow:${key}`))[0] : undefined;
     this.changed();

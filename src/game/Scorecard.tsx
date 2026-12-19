@@ -1,0 +1,224 @@
+import type { JSX } from "preact";
+import { useMemo, useState } from "preact/hooks";
+import { Button } from "../ui";
+import type { RunSnapshot, WorkWeekRun } from "../workweek";
+import { RUN_DAYS, RunStats, scorecardRows, type StatsSnapshot } from "./scorecard";
+
+const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
+const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
+
+/** "Monday" for 0; days past Friday read as Friday. */
+export function weekdayName(day: number): string {
+  return DAY_NAMES[Math.min(Math.max(0, day), RUN_DAYS - 1)] ?? "Monday";
+}
+
+/**
+ * A save made on the scorecard (SCR-037): the state at the start of `day` (the next morning).
+ * Saves live only as long as the run on screen; quitting to the menu drops them.
+ */
+export interface RunSave {
+  /** The 0-based weekday the save resumes at 9:00. */
+  readonly day: number;
+  readonly run: RunSnapshot | undefined;
+  readonly stats: StatsSnapshot;
+}
+
+/** Saves of the current run and the state it started from. */
+export interface RunSaves {
+  readonly list: readonly RunSave[];
+  /** Saves the state after `endedDay` as the start of the next day; replaces an older save of it. */
+  readonly save: (endedDay: number) => void;
+  /** The state at Monday 9:00, before anything happened. */
+  readonly start: RunSave;
+}
+
+/** Keeps the run's saves (in memory only) and its starting state. */
+export function useRunSaves(run: WorkWeekRun | undefined, stats: RunStats): RunSaves {
+  const start = useMemo<RunSave>(
+    () => ({ day: 0, run: run?.snapshot(), stats: new RunStats().snapshot() }),
+    [run],
+  );
+  const [list, setList] = useState<readonly RunSave[]>([]);
+  const save = (endedDay: number): void => {
+    const next: RunSave = { day: endedDay + 1, run: run?.snapshot(), stats: stats.snapshot() };
+    setList((old) =>
+      [...old.filter((s) => s.day !== next.day), next].sort((a, b) => a.day - b.day),
+    );
+  };
+  return { list, save, start };
+}
+
+/** Puts the run and the counters back to a save. */
+export function applySave(save: RunSave, run: WorkWeekRun | undefined, stats: RunStats): void {
+  if (run && save.run) run.restore(save.run);
+  stats.restore(save.stats);
+  stats.day = save.day;
+}
+
+/**
+ * The end-of-day scorecard (human feedback 26): one row per metric, a column per weekday and a
+ * total, EP and PP highlighted. Monday–Thursday offer Save and the next day; Friday ends the run.
+ */
+export function Scorecard(props: {
+  readonly day: number;
+  readonly stats: RunStats;
+  readonly run: WorkWeekRun | undefined;
+  /** True once this day's save exists. */
+  readonly saved: boolean;
+  /** Saves the run has (quitting asks first when there are any). */
+  readonly saveCount: number;
+  readonly onSave: () => void;
+  readonly onNextDay: () => void;
+  readonly onRestart: () => void;
+  readonly onQuit: () => void;
+}): JSX.Element {
+  const { day } = props;
+  const last = day >= RUN_DAYS - 1;
+  const rows = scorecardRows(props.stats, day, props.run);
+  const title = last ? "The week is over" : `End of ${weekdayName(day)}`;
+  return (
+    <div class="play__scrim">
+      <div
+        class="play__dialog play__dialog--pause scorecard"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+      >
+        <h2>{title}</h2>
+        <p class="play__dialog-sub">
+          {last
+            ? "Your week, day by day."
+            : "Your day so far. Save to come back to tomorrow morning."}
+        </p>
+        <table class="scorecard__table">
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              {DAY_LABELS.map((d, i) => (
+                <th
+                  key={d}
+                  scope="col"
+                  class={i === Math.min(day, RUN_DAYS - 1) ? "scorecard__today" : undefined}
+                >
+                  {d}
+                </th>
+              ))}
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id} class={r.highlight ? "scorecard__hl" : undefined}>
+                <th scope="row">{r.label}</th>
+                {r.values.map((v, i) => (
+                  <td key={i}>{v === undefined ? "–" : withUnit(v, r.unit)}</td>
+                ))}
+                <td class="scorecard__total">
+                  {r.total === undefined ? "–" : withUnit(r.total, r.unit)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="play__pause-actions">
+          {last ? (
+            <Button variant="primary" onClick={props.onRestart} autoFocus>
+              Play the week again
+            </Button>
+          ) : (
+            <>
+              <Button variant="secondary" onClick={props.onSave} disabled={props.saved}>
+                {props.saved ? "Saved ✓" : "Save"}
+              </Button>
+              <Button variant="primary" onClick={props.onNextDay} autoFocus>
+                Start {weekdayName(day + 1)}
+              </Button>
+            </>
+          )}
+          <QuitButton saves={props.saveCount} onQuit={props.onQuit} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function withUnit(v: number, unit: string | undefined): string {
+  return unit ? `${String(v)} ${unit}` : String(v);
+}
+
+/** "Quit to menu", which asks first while the run has saves (they are lost on quitting). */
+export function QuitButton(props: {
+  readonly saves: number;
+  readonly onQuit: () => void;
+}): JSX.Element {
+  const [asking, setAsking] = useState(false);
+  if (!asking || props.saves === 0) {
+    return (
+      <Button
+        variant="secondary"
+        onClick={() => {
+          if (props.saves > 0) setAsking(true);
+          else props.onQuit();
+        }}
+      >
+        Quit to menu
+      </Button>
+    );
+  }
+  return (
+    <div class="scorecard__confirm" role="alertdialog" aria-label="Quit and lose saves?">
+      <span>
+        Quitting deletes this run's {props.saves === 1 ? "save" : `${String(props.saves)} saves`}.
+      </span>
+      <Button variant="danger" onClick={props.onQuit} autoFocus>
+        Quit anyway
+      </Button>
+      <Button
+        variant="ghost"
+        onClick={() => {
+          setAsking(false);
+        }}
+      >
+        Stay
+      </Button>
+    </div>
+  );
+}
+
+/** The Game tab's saves: resume at the start of the run or at the morning after a saved day. */
+export function SavesList(props: {
+  readonly saves: readonly RunSave[];
+  readonly onResume: (save: RunSave | undefined) => void;
+}): JSX.Element | null {
+  if (props.saves.length === 0) return null;
+  return (
+    <section class="scorecard__saves" aria-label="Saves">
+      <h3>Saves</h3>
+      <p class="muted">Saves last until you quit to the menu.</p>
+      <ul>
+        <li>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              props.onResume(undefined);
+            }}
+          >
+            Start of the run (Monday 9:00 AM)
+          </Button>
+        </li>
+        {props.saves.map((s) => (
+          <li key={s.day}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                props.onResume(s);
+              }}
+            >
+              {weekdayName(s.day)} 9:00 AM (saved after {weekdayName(s.day - 1)})
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

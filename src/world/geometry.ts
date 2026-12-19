@@ -690,13 +690,78 @@ function plaques(
     if (!room.label) return [];
     const polygon = polygonToPlan(floor, room.polygon);
     const centroid = polygonCentroid(polygon);
-    return doors
+    const byDoor = doors
       .filter((d) => edgeDistance(polygon, d.center) < 0.5)
       .flatMap((d) => {
         const plaque = doorPlaque(room, centroid, d, walls);
         return plaque ? [plaque] : [];
       });
+    if (byDoor.length > 0) return byDoor;
+    // No door (an alcove or open bay): label the nearest flat wall inside the room instead.
+    const inside = alcovePlaque(room, polygon, centroid, walls);
+    return inside ? [inside] : [];
   });
+}
+
+/**
+ * Plaque for a room without a usable door (an alcove or opening): on the flat wall piece along the
+ * room's edge that is nearest the room's center, facing into the room, clear of piece ends and
+ * of walls joining its face.
+ */
+function alcovePlaque(
+  room: FloorSpec["rooms"][number],
+  polygon: readonly Vec2[],
+  centroid: Vec2,
+  walls: readonly WallPiece[],
+): GeometryDescription["plaques"][number] | undefined {
+  let best: { pos: Vec2; normal: Vec2; half: number; d: number } | undefined;
+  for (const w of walls) {
+    if (edgeDistance(polygon, w.a) > 0.2 || edgeDistance(polygon, w.b) > 0.2) continue;
+    const len = distance(w.a, w.b);
+    const dir: Vec2 = [(w.b[0] - w.a[0]) / len, (w.b[1] - w.a[1]) / len];
+    let normal: Vec2 = [-dir[1], dir[0]];
+    const mid: Vec2 = [(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2];
+    if ((centroid[0] - mid[0]) * normal[0] + (centroid[1] - mid[1]) * normal[1] < 0)
+      normal = [-normal[0], -normal[1]];
+    const lo = w.thickness / 2 + PLAQUE_CLEAR_M + PLAQUE_HALF_M;
+    const hi = len - lo;
+    if (hi < lo) continue;
+    const ideal = (centroid[0] - w.a[0]) * dir[0] + (centroid[1] - w.a[1]) * dir[1];
+    const t0 = Math.min(Math.max(ideal, lo), hi);
+    const face = w.thickness / 2 + 0.05;
+    const fits = (t: number): boolean =>
+      [-1, -0.5, 0, 0.5, 1].every((f) => {
+        const s = t + f * (PLAQUE_HALF_M + PLAQUE_CLEAR_M);
+        const q: Vec2 = [
+          w.a[0] + dir[0] * s + normal[0] * face,
+          w.a[1] + dir[1] * s + normal[1] * face,
+        ];
+        return !walls.some(
+          (o) => o !== w && distanceToSegment(q, o.a, o.b) < o.thickness / 2 + 0.01,
+        );
+      });
+    // Closest fitting spot to the room's center along this piece.
+    for (let k = 0; k <= (hi - lo) / 0.05 + 1; k++) {
+      const t = [t0 + k * 0.05, t0 - k * 0.05].find((c) => c >= lo && c <= hi && fits(c));
+      if (t === undefined) continue;
+      const pos: Vec2 = [w.a[0] + dir[0] * t, w.a[1] + dir[1] * t];
+      const d = distance(pos, centroid);
+      if (!best || d < best.d) best = { pos, normal, half: w.thickness / 2, d };
+      break;
+    }
+  }
+  if (!best) return undefined;
+  return {
+    text: room.label ?? "",
+    subtext: room.restricted ? "Closed Area" : room.name,
+    position: [
+      best.pos[0] + best.normal[0] * (best.half + 0.02),
+      1.55,
+      best.pos[1] + best.normal[1] * (best.half + 0.02),
+    ],
+    rotationY: rotationFacing(best.normal),
+    closed: room.restricted,
+  };
 }
 
 function edgeDistance(polygon: readonly Vec2[], p: Vec2): number {

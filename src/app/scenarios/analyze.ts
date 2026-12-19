@@ -1,4 +1,4 @@
-/** The parts a scenario can have (human feedback 13/14, SCR-035). */
+/** The parts a scenario can have (human feedback 13/14, SCR-036). */
 export type ElementId =
   | "floorplan"
   | "furnishings"

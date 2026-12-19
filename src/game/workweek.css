@@ -273,3 +273,44 @@
 .ww-inert {
   pointer-events: none;
 }
+
+.ww-tasks__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+.ww-chip {
+  padding: 2px var(--space-3);
+  border-radius: 999px;
+  border: 1px solid currentcolor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ww-chip--on {
+  background: rgb(255 255 255 / 0.2);
+  font-weight: 700;
+}
+.ww-tasks__body {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+}
+.ww-tasks__diff {
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  padding: 0 6px;
+  text-transform: capitalize;
+}
+.ww-tasks__time {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.15);
+  overflow: hidden;
+}
+.ww-tasks__time > div {
+  height: 100%;
+  background: #4fc3f7;
+}

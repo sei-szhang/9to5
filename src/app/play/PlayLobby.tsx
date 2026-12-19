@@ -13,7 +13,7 @@ import {
 /**
  * Play lobby: a table of the scenarios under `content/` (demos, presets, your own), any folder the
  * player chooses, and buildings saved in the browser. Presets and demos cannot be edited or
- * deleted (FR-APP-02, SCR-014, SCR-035).
+ * deleted (FR-APP-02, SCR-014, SCR-036).
  */
 export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.Element {
   const [version, setVersion] = useState(0);

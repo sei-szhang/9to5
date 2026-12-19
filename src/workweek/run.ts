@@ -24,6 +24,8 @@ export interface Offer {
   readonly deadline: DayTime;
   readonly source: "mail" | "coworker";
   readonly coworkerId?: string;
+  /** Who it came from: the email's sender or the coworker's name. */
+  readonly origin?: string;
   status: "open" | "accepted" | "expired";
 }
 
@@ -57,6 +59,8 @@ export interface TaskAttempt {
   readonly id: string;
   readonly offer: Offer;
   status: "active" | "completed" | "abandoned" | "expired";
+  /** Week minute at which the offer was accepted. */
+  readonly acceptedAt: number;
   /** For a completed attempt: base quality 0…1. */
   quality?: number;
   /** "solved", "failed" (submitted unsuccessful) or "done". */
@@ -201,6 +205,7 @@ export class WorkWeekRun {
         task,
         deadline: o.deadline,
         source: "mail",
+        origin: text?.sender ?? "",
         status: "open",
       });
       offerIds.push(o.id);
@@ -267,6 +272,7 @@ export class WorkWeekRun {
       id: offerId,
       offer,
       status: "active",
+      acceptedAt: this.now,
       ...(a.type === "trivia" ? { trivia: this.pickTrivia(offer.task, rng) } : {}),
       ...(sudoku ? { sudoku } : {}),
     };
@@ -393,6 +399,7 @@ export class WorkWeekRun {
       deadline: entry.deadline,
       source: "coworker",
       coworkerId: c.id,
+      origin: this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? "",
       status: "open",
     };
     this.offers.set(key, offer);

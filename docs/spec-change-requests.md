@@ -203,7 +203,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human playtest feedback on the Work Week build.
 - Impact on other modules / phases: `Simulation.toggleDoor` is removed; `HeldKeys.hurry` removed; `Settings.graphics.minimap` is no longer read (field kept for stored settings); new toast kinds `mail` and `reward`; `WorkWeekRun.onCompleted` and `roomOf`.
 
-## SCR-035: `content/` layout, Scenario Editor and scenario table
+## SCR-035: Task list details, filters and sort
+- Date / milestone: 2026-12-19, Work Week 1.1 playtest polish (feedback items 8–10)
+- Status: implemented-pending-spec
+- Spec sections affected: `docs/workweek` task list UI notes (gameplay-design "Tasks")
+- Change: Each task row shows its origin (email sender or coworker name), when it was accepted, type, difficulty (color plus text), the EP reward and PP range, the status, the due time, and for active tasks a bar of the time left between acceptance and deadline (may span days). Quick filters: status (All, Open, Abandoned, Completed; default Open) and type. Quick sort: due time (soonest first), EP, max PP (highest first). Expired tasks count as Abandoned.
+- Reason: Human playtest feedback items 8–10.
+- Impact on other modules / phases: `Offer.origin` and `TaskAttempt.acceptedAt` added to the run; new pure helpers in `src/workweek/tasklist.ts`. No data-format change.
+
+## SCR-036: `content/` layout, Scenario Editor and scenario table
 - Date / milestone: 2026-12-19 / human feedback items 11-14 after Work Week 1.1
 - Status: implemented-pending-spec
 - Spec sections affected: docs/workweek/README.md and content-formats.md (example location), doc 13 (bundled pack), doc 02 §3 (repository layout), FR-APP-02 (Play lobby), FR-CNT-02

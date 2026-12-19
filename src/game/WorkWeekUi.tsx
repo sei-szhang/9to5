@@ -1,6 +1,17 @@
 import { createContext, type JSX } from "preact";
 import { useContext, useEffect, useReducer, useRef, useState } from "preact/hooks";
 import {
+  arrangeTasks,
+  DIFFICULTY_COLORS,
+  dayName,
+  rewardText,
+  timeLeftFraction,
+  TYPE_LABELS,
+  WEEKDAYS,
+  type StatusFilter,
+  type TaskActivity,
+  type TaskSort,
+  type TypeFilter,
   formatClock,
   formatDeadline,
   minutesOf,
@@ -179,46 +190,151 @@ function objective(a: TaskAttempt, run: WorkWeekRun): string {
   return act.type === "trivia" ? "Answer the question." : "Solve the Sudoku.";
 }
 
-/** Task list: active tasks (with Open for quizzes and puzzles), then finished ones. */
+const STATUS_OPTIONS: readonly [StatusFilter, string][] = [
+  ["all", "All"],
+  ["open", "Open"],
+  ["abandoned", "Abandoned"],
+  ["completed", "Completed"],
+];
+const SORT_OPTIONS: readonly [TaskSort, string][] = [
+  ["due", "Due time"],
+  ["ep", "EP"],
+  ["pp", "PP (max)"],
+];
+const TYPE_OPTIONS: readonly [TypeFilter, string][] = [
+  ["all", "All types"],
+  ...(Object.entries(TYPE_LABELS) as [TaskActivity["type"], string][]),
+];
+
+/** Task list with quick filters (status, type) and sort (due, EP, max PP). */
 export function TasksList(props: {
   readonly run: WorkWeekRun;
   readonly onOpen: (attemptId: string) => void;
 }): JSX.Element {
   const { run } = props;
   useRun(run);
+  const [status, setStatus] = useState<StatusFilter>("open");
+  const [type, setType] = useState<TypeFilter>("all");
+  const [sort, setSort] = useState<TaskSort>("due");
   const all = [...run.attempts.values()];
   if (all.length === 0) {
     return <p class="computer__note">No tasks yet. Accept offers in Inbox or from coworkers.</p>;
   }
+  const shown = arrangeTasks(all, status, type, sort);
   return (
-    <ul class="ww-tasks">
-      {all.map((a) => {
-        const desk = a.trivia !== undefined || a.sudoku !== undefined;
-        return (
-          <li key={a.id} class="ww-tasks__item">
-            <div>
-              <strong>{a.offer.task.title}</strong>
-              <span class="ww-tasks__meta">
-                {attemptStatus(a)} · due {formatDeadline(a.offer.deadline)}
-              </span>
-              {a.status === "active" ? (
-                <span class="ww-tasks__meta">{objective(a, run)}</span>
-              ) : null}
+    <div class="ww-tasklist">
+      <div class="ww-tasks__bar" role="group" aria-label="Task filters">
+        {STATUS_OPTIONS.map(([v, label]) => (
+          <button
+            key={v}
+            type="button"
+            class={`ww-chip${status === v ? " ww-chip--on" : ""}`}
+            aria-pressed={status === v}
+            onClick={() => {
+              setStatus(v);
+            }}
+          >
+            {label}
+          </button>
+        ))}
+        <select
+          aria-label="Task type"
+          value={type}
+          onChange={(e) => {
+            setType(e.currentTarget.value as TypeFilter);
+          }}
+        >
+          {TYPE_OPTIONS.map(([v, label]) => (
+            <option key={v} value={v}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Sort tasks"
+          value={sort}
+          onChange={(e) => {
+            setSort(e.currentTarget.value as TaskSort);
+          }}
+        >
+          {SORT_OPTIONS.map(([v, label]) => (
+            <option key={v} value={v}>
+              Sort: {label}
+            </option>
+          ))}
+        </select>
+      </div>
+      {shown.length === 0 ? <p class="computer__note">No tasks match these filters.</p> : null}
+      <ul class="ww-tasks">
+        {shown.map((a) => (
+          <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function TaskRow(props: {
+  readonly run: WorkWeekRun;
+  readonly attempt: TaskAttempt;
+  readonly onOpen: (attemptId: string) => void;
+}): JSX.Element {
+  const { run, attempt: a } = props;
+  const t = a.offer.task;
+  const desk = a.trivia !== undefined || a.sudoku !== undefined;
+  const left = a.status === "active" ? timeLeftFraction(a, run.now) : 0;
+  const fallback = a.offer.source === "mail" ? "Inbox" : "A coworker";
+  const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
+  const accepted = `${dayName(WEEKDAYS[Math.floor(a.acceptedAt / 1440)] ?? "mon").slice(0, 3)} ${formatClock(a.acceptedAt % 1440)}`;
+  return (
+    <li class="ww-tasks__item">
+      <div class="ww-tasks__body">
+        <strong>{t.title}</strong>
+        <span class="ww-tasks__meta">
+          <span
+            class="ww-tasks__diff"
+            style={{
+              color: DIFFICULTY_COLORS[t.difficulty],
+              borderColor: DIFFICULTY_COLORS[t.difficulty],
+            }}
+          >
+            {t.difficulty}
+          </span>{" "}
+          {TYPE_LABELS[t.activity.type]} · {rewardText(a)}
+        </span>
+        <span class="ww-tasks__meta">
+          From {from} · accepted {accepted}
+        </span>
+        <span class="ww-tasks__meta">
+          {attemptStatus(a)} · due {formatDeadline(a.offer.deadline)}
+        </span>
+        {a.status === "active" ? (
+          <>
+            <span class="ww-tasks__meta">{objective(a, run)}</span>
+            <div
+              class="ww-tasks__time"
+              role="progressbar"
+              aria-label="Time left"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(left * 100)}
+            >
+              <div style={{ width: `${String(left * 100)}%` }} />
             </div>
-            {a.status === "active" && desk ? (
-              <button
-                type="button"
-                class="computer__button"
-                onClick={() => {
-                  props.onOpen(a.id);
-                }}
-              >
-                Open
-              </button>
-            ) : null}
-          </li>
-        );
-      })}
-    </ul>
+          </>
+        ) : null}
+      </div>
+      {a.status === "active" && desk ? (
+        <button
+          type="button"
+          class="computer__button"
+          onClick={() => {
+            props.onOpen(a.id);
+          }}
+        >
+          Open
+        </button>
+      ) : null}
+    </li>
   );
 }

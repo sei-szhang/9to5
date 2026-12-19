@@ -1,0 +1,374 @@
+/**
+ * Work Week content as the game reads it (docs/workweek/content-formats.md). The JSON schemas in
+ * docs/workweek/schemas are the authority; these types cover the fields the game uses and are
+ * only applied to documents that passed those schemas.
+ */
+
+export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
+/** Workdays in order, Monday first. */
+export const WEEKDAYS: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri"];
+/** Authored difficulty of a task, question or puzzle. */
+export type Difficulty = "easy" | "medium" | "hard";
+/** A plan point or size pair, meters. */
+export type Pt = readonly [number, number];
+
+/** A weekday and "HH:MM" time. */
+export interface DayTime {
+  readonly day: Weekday;
+  readonly at: string;
+}
+
+/** Inclusive Reputation bounds that gate a coworker entry. */
+export interface ReputationGate {
+  readonly min?: number;
+  readonly max?: number;
+}
+
+/** A coworker's nonambient entry for one day: a work conversation or a task offer. */
+export type CoworkerOffer =
+  | { readonly type: "conversation"; readonly ep: number; readonly reputation?: ReputationGate }
+  | {
+      readonly type: "task";
+      readonly taskId: string;
+      readonly deadline: DayTime;
+      readonly reputation?: ReputationGate;
+    };
+
+/** A coworker: a person placed in a space, with an ambient pool and five daily entries. */
+export interface CoworkerPlacement {
+  readonly id: string;
+  readonly personId: string;
+  readonly floorId: string;
+  readonly spaceId: string;
+  readonly at: Pt;
+  readonly ambientPoolId: string;
+  readonly days: readonly { readonly day: Weekday; readonly offer?: CoworkerOffer }[];
+}
+
+/** `9to5-setup` v2: the scenario root that names every other file. */
+export interface SetupV2 {
+  readonly format: "9to5-setup";
+  readonly version: 2;
+  readonly id: string;
+  readonly buildingId: string;
+  readonly files: {
+    readonly floorplan: string;
+    readonly furnishingBank: string;
+    readonly furnishingLayout: string;
+    readonly peopleBank: string;
+    readonly dialogueBank: string;
+    readonly triviaBank: string;
+    readonly taskBank: string;
+    readonly scheduleBank: string;
+    readonly playerSchedule: string;
+    readonly rules: string;
+  };
+  readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
+  readonly coworkerPlacements: readonly CoworkerPlacement[];
+  readonly roomBindings: readonly {
+    readonly key: string;
+    readonly floorId: string;
+    readonly spaceId: string;
+    readonly entranceConnectionId: string;
+  }[];
+  readonly personBindings: readonly { readonly key: string; readonly coworkerId: string }[];
+  readonly objectBindings: readonly { readonly key: string; readonly placementId: string }[];
+}
+
+/** What a furnishing is for (interaction kind). */
+export type FurnishingKind =
+  "workstation" | "seat" | "water" | "food" | "restroom" | "pickup" | "decor" | "furniture";
+
+/** A reusable furnishing type from the furnishing bank. */
+export interface FurnishingDefinition {
+  readonly id: string;
+  readonly label: string;
+  readonly kind: FurnishingKind;
+  readonly sizeM: Pt;
+  readonly solid: boolean;
+  readonly color?: string;
+  readonly modelKey?: string;
+  readonly assetPath?: string;
+  readonly interactionOffsetM?: Pt;
+}
+
+/** `9to5-furnishing-bank`. */
+export interface FurnishingBank {
+  readonly format: "9to5-furnishing-bank";
+  readonly version: 1 | 2;
+  readonly id: string;
+  readonly definitions: readonly FurnishingDefinition[];
+}
+
+/** One placed furnishing instance from the layout. */
+export interface FurnishingPlacement {
+  readonly id: string;
+  readonly furnishingId: string;
+  readonly floorId: string;
+  readonly spaceId: string;
+  readonly at?: Pt;
+  readonly atPct?: Pt;
+  readonly yawDeg: number;
+  readonly interactionAt?: Pt;
+  readonly canStart?: boolean;
+  readonly scale?: number;
+  readonly paletteId?: string;
+}
+
+/** `9to5-furnishing-layout`. */
+export interface FurnishingLayout {
+  readonly format: "9to5-furnishing-layout";
+  readonly version: 1 | 2;
+  readonly id: string;
+  readonly buildingId: string;
+  readonly placements: readonly FurnishingPlacement[];
+}
+
+/** `9to5-decoration-bank` v2: floor and wall color presets. */
+export interface DecorationBank {
+  readonly format: "9to5-decoration-bank";
+  readonly version: 2;
+  readonly id: string;
+  readonly presets: readonly {
+    readonly id: string;
+    readonly label: string;
+    readonly floorColor?: string;
+    readonly wallColor?: string;
+  }[];
+}
+
+/** `9to5-building-finishes`: default and per-room color presets. */
+export interface BuildingFinishes {
+  readonly format: "9to5-building-finishes";
+  readonly version: 1;
+  readonly id: string;
+  readonly buildingId: string;
+  readonly decorationBank?: string;
+  readonly defaultPresetId?: string;
+  readonly proceduralWindows?: boolean;
+  readonly roomOverrides?: readonly {
+    readonly floorId: string;
+    readonly spaceId: string;
+    readonly presetId?: string;
+    readonly windows?: boolean;
+  }[];
+}
+
+/** `9to5-people-bank`: fictional people and personalities. */
+export interface PeopleBank {
+  readonly format: "9to5-people-bank";
+  readonly personalities: readonly {
+    readonly id: string;
+    readonly label: string;
+    readonly color: string;
+  }[];
+  readonly people: readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly title: string;
+    readonly personalityId: string;
+  }[];
+}
+
+/** One line of an ambient or follow-up pool. */
+export interface DialogueLine {
+  readonly id: string;
+  readonly text: string;
+}
+
+/** A work conversation prompt with signed Reputation choices. */
+export interface DialoguePrompt {
+  readonly id: string;
+  readonly personalityId: string;
+  readonly question: string;
+  readonly choices: readonly {
+    readonly id: string;
+    readonly text: string;
+    readonly reputationDelta: number;
+  }[];
+  readonly followUpPoolId: string;
+}
+
+/** `9to5-dialogue-bank`. */
+export interface DialogueBank {
+  readonly format: "9to5-dialogue-bank";
+  readonly linePools: readonly {
+    readonly id: string;
+    readonly personalityId: string;
+    readonly use: "ambient" | "follow-up";
+    readonly lines: readonly DialogueLine[];
+  }[];
+  readonly prompts: readonly DialoguePrompt[];
+}
+
+/** A five-choice question. */
+export interface TriviaQuestion {
+  readonly id: string;
+  readonly categoryId: string;
+  readonly subcategoryId?: string;
+  readonly difficulty: Difficulty;
+  readonly question: string;
+  readonly choices: readonly { readonly id: string; readonly text: string }[];
+  readonly correctChoiceId: string;
+  readonly explanation: string;
+  readonly sourceUrl?: string;
+}
+
+/** `9to5-trivia-bank`. */
+export interface TriviaBank {
+  readonly format: "9to5-trivia-bank";
+  readonly categories: readonly {
+    readonly id: string;
+    readonly label: string;
+    readonly subcategories?: readonly { readonly id: string; readonly label: string }[];
+  }[];
+  readonly questions: readonly TriviaQuestion[];
+}
+
+/** One prebuilt 6×6 Sudoku level. */
+export interface SudokuPuzzle {
+  readonly id: string;
+  readonly difficulty: Difficulty;
+  readonly givens: readonly (readonly number[])[];
+  readonly solution: readonly (readonly number[])[];
+}
+
+/** `9to5-puzzle-bank` (Sudoku levels in Work Week 1.1). */
+export interface PuzzleBank {
+  readonly format: "9to5-puzzle-bank";
+  readonly gameType: string;
+  readonly id: string;
+  readonly puzzles: readonly SudokuPuzzle[];
+}
+
+/** How a trivia task picks its questions. */
+export type TriviaSelection =
+  | { readonly mode: "fixed"; readonly questionIds: readonly string[] }
+  | {
+      readonly mode: "draw";
+      readonly categoryId: string;
+      readonly subcategoryId?: string;
+      readonly count: number;
+      readonly difficulty?: Difficulty;
+    };
+
+/** How a minigame task picks its puzzles. */
+export type PuzzleSelection =
+  | { readonly mode: "fixed"; readonly puzzleIds: readonly string[] }
+  | { readonly mode: "draw"; readonly count: number; readonly difficulty?: Difficulty };
+
+/** What a task asks the player to do. */
+export type TaskActivity =
+  | { readonly type: "talk"; readonly personKey: string }
+  | {
+      readonly type: "fetch";
+      readonly pickupKey: string;
+      readonly recipientKey: string;
+      readonly itemLabel: string;
+    }
+  | { readonly type: "trivia"; readonly selection: TriviaSelection }
+  | { readonly type: "minigame"; readonly gameType: string; readonly selection: PuzzleSelection };
+
+/** A reusable task from the task bank. */
+export interface TaskDefinition {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly difficulty: Difficulty;
+  readonly activity: TaskActivity;
+  readonly reward: { readonly ep: number; readonly ppMin: number; readonly ppMax: number };
+}
+
+/** `9to5-task-bank`. */
+export interface TaskBank {
+  readonly format: "9to5-task-bank";
+  readonly tasks: readonly TaskDefinition[];
+}
+
+/** `9to5-schedule-bank`: email texts and meeting definitions. */
+export interface ScheduleBank {
+  readonly format: "9to5-schedule-bank";
+  readonly emails: readonly {
+    readonly id: string;
+    readonly sender: string;
+    readonly subject: string;
+    readonly body: string;
+  }[];
+  readonly meetings: readonly {
+    readonly id: string;
+    readonly title: string;
+    readonly taskIds: readonly string[];
+  }[];
+}
+
+/** A task offer attached to a scheduled email. */
+export interface ScheduledOffer {
+  readonly id: string;
+  readonly taskId: string;
+  readonly deadline: DayTime;
+}
+
+/** An email occurrence at a fixed time of a weekday. */
+export interface ScheduledEmail {
+  readonly id: string;
+  readonly emailId: string;
+  readonly at: string;
+  readonly offers?: readonly ScheduledOffer[];
+  readonly meetingCandidateId?: string;
+}
+
+/** A meeting occurrence that the day may draw. */
+export interface MeetingCandidate {
+  readonly id: string;
+  readonly meetingId: string;
+  readonly start: string;
+  readonly end: string;
+  readonly roomKey: string;
+}
+
+/** `9to5-player-schedule-setup`: the week of mail and meeting pools. */
+export interface PlayerSchedule {
+  readonly format: "9to5-player-schedule-setup";
+  readonly days: readonly {
+    readonly day: Weekday;
+    readonly emails: readonly ScheduledEmail[];
+    readonly meetingsToSelect: number;
+    readonly meetingCandidates: readonly MeetingCandidate[];
+  }[];
+}
+
+/** `9to5-gameplay-rules`: clock and system constants. */
+export interface GameplayRules {
+  readonly format: "9to5-gameplay-rules";
+  readonly clock: {
+    readonly dayStart: string;
+    readonly dayEnd: string;
+    readonly realMinutesPerDay: number;
+  };
+  readonly reputation: { readonly start: number; readonly min: number; readonly max: number };
+  readonly meeting: { readonly joinCutoffMinutes: number; readonly latestEnd: string };
+}
+
+/** Every file of a loaded scenario, after schema validation. */
+export interface ScenarioFiles {
+  readonly setup: SetupV2;
+  readonly furnishingBank: FurnishingBank;
+  readonly furnishingLayout: FurnishingLayout;
+  readonly peopleBank: PeopleBank;
+  readonly dialogueBank: DialogueBank;
+  readonly triviaBank: TriviaBank;
+  readonly taskBank: TaskBank;
+  readonly scheduleBank: ScheduleBank;
+  readonly playerSchedule: PlayerSchedule;
+  readonly rules: GameplayRules;
+  readonly puzzleBanks: readonly PuzzleBank[];
+  readonly finishes: BuildingFinishes | undefined;
+  readonly decorationBank: DecorationBank | undefined;
+}
+
+/** A problem found while loading a scenario, naming the file and the affected ID. */
+export interface ScenarioProblem {
+  readonly file: string;
+  readonly id: string | undefined;
+  readonly message: string;
+}

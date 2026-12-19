@@ -1,0 +1,25 @@
+/** Public API of `workweek`: Work Week content loading, validation and run rules (SCR-033). */
+export * from "./types";
+export { checkDocument, schemaFor } from "./schemas";
+export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
+export { checkScenario, indexPlan, meetingsFeasible, puzzlePool, triviaPool } from "./check";
+export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from "./furnish";
+export {
+  buildScenarioWorld,
+  startSpawn,
+  COWORKER_REACH_M,
+  type PlacedCoworker,
+  type PlacedFurnishing,
+  type ScenarioWorld,
+} from "./world";
+export {
+  formatScenarioProblem,
+  loadScenario,
+  resolveFinishes,
+  type Finishes,
+  type Scenario,
+  type ScenarioLoad,
+} from "./scenario";
+export * from "./sudoku";
+export * from "./time";
+export { glbJson, glbVariants } from "./glb";

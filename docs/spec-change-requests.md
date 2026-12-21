@@ -399,6 +399,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3, item 33 and answers.
 - Impact on other modules / phases: `workweek` (run, help, types), `game` (WorkWeekPanels), the demo's gameplay-rules.json. The character sheet will show the cooldown once it exists. #99 is replaced by this; #100 shrinks to the existing count of workstation AI Chat replies.
 
+## SCR-070: Sudoku becomes 4×4 (solvable in under 30 seconds)
+- Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3 (minigame scope)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/minigames.md, gameplay-design.md (Sudoku task), content-formats.md, acceptance-checks.md; schema `sudoku-puzzles-bank.v1.schema.json`.
+- Change: New game type `sudoku-4x4` (2×2 boxes, digits 1–4), now used by the demo bank with four levels of 4–6 blanks. `sudoku-6x6` stays valid; the board size comes from the grid and the checker rejects a grid whose size does not match the game type. The bank schema accepts both game types and grids of 4 to 6 rows. The offline checker (`check_example.py`) verifies both sizes. Sudoku help leaves exactly one blank on small boards (never fewer than one when something was left to fill). The UI draws the grid, box borders and number pad from the board size.
+- Reason: Human: minigames should take under 30 seconds, with a mix of genres; Sudoku stays but must be easier.
+- Impact on other modules / phases: `workweek` (sudoku, help, check, load), `game` (WorkWeekPanels, CSS), the demo's puzzle bank, task bank and `.scnr`. Existing scenarios with `sudoku-6x6` keep working.
+
 ## SCR-060: Day-end auto-save, End run, quit confirmation, scenario settings and Data tab
 - Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3b (items 6, 12, 13, 19)
 - Status: implemented-pending-spec

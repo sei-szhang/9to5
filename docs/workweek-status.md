@@ -13,7 +13,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #69 | Settings in the pause menu, HUD layout, touch, diagnostics | SCR-032 |
 | #70 | `src/workweek` module: scenario loader, schema checks (zod `fromJSONSchema`, no Ajv because of CSP), cross-file checks, furnishing placement and reachability | SCR-033 |
 | #71 | GLB furnishings with palettes, finishes, coworkers with badges, the "Work Week Demo" lobby card (bundled synthetic scenario) | SCR-033 |
-| #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 6x6 Sudoku; UI in `src/game/WorkWeek*.tsx` | D-085 |
+| #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 4x4 Sudoku (6x6 still supported); UI in `src/game/WorkWeek*.tsx` | D-085 |
 | #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `run-stats.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-039, D-093 |
 | #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
 | (menu PR) | Start menu (Map M, Tasks T, Chat Enter, Log L, Settings G; Esc opens the Menu since SCR-046), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |

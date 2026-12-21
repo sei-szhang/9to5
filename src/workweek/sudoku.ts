@@ -1,52 +1,74 @@
 /**
- * 6×6 Sudoku with 2-row by 3-column boxes (docs/workweek/minigames.md). Boards are 6 rows of 6
- * numbers; 0 is an empty cell.
+ * Small Sudoku boards (docs/workweek/minigames.md): 4×4 with 2×2 boxes (the default, solvable in
+ * well under 30 seconds) and 6×6 with 2-row by 3-column boxes. The size comes from the board
+ * itself. Boards are rows of numbers; 0 is an empty cell.
  */
-export const SUDOKU_SIZE = 6;
-const BOX_ROWS = 2;
-const BOX_COLS = 3;
+export const SUDOKU_SIZES = [4, 6] as const;
 
-/** A 6×6 board, rows of numbers; 0 is empty. */
+/** A board, rows of numbers; 0 is empty. */
 export type Board = readonly (readonly number[])[];
 
-/** The 18 groups (rows, columns, boxes) as cell lists. */
-const GROUPS: readonly (readonly (readonly [number, number])[])[] = (() => {
+/** Rows and columns per box for a supported size (4 → 2×2, 6 → 2×3), else undefined. */
+export function boxShape(size: number): { rows: number; cols: number } | undefined {
+  if (size === 4) return { rows: 2, cols: 2 };
+  if (size === 6) return { rows: 2, cols: 3 };
+  return undefined;
+}
+
+/** The game type string of a board size, e.g. `sudoku-4x4`. */
+export function gameTypeOf(size: number): string {
+  return `sudoku-${String(size)}x${String(size)}`;
+}
+
+/** The board size of a game type (`sudoku-4x4` → 4), or undefined when it is not supported. */
+export function sizeOfGameType(gameType: string): number | undefined {
+  return SUDOKU_SIZES.find((n) => gameTypeOf(n) === gameType);
+}
+
+/** The groups (rows, columns, boxes) of a `size`×`size` board as cell lists. */
+function groupsOf(size: number): readonly (readonly (readonly [number, number])[])[] {
+  const shape = boxShape(size);
+  if (!shape) return [];
   const groups: [number, number][][] = [];
-  for (let i = 0; i < SUDOKU_SIZE; i += 1) {
-    groups.push(Array.from({ length: SUDOKU_SIZE }, (_, j): [number, number] => [i, j]));
-    groups.push(Array.from({ length: SUDOKU_SIZE }, (_, j): [number, number] => [j, i]));
+  for (let i = 0; i < size; i += 1) {
+    groups.push(Array.from({ length: size }, (_, j): [number, number] => [i, j]));
+    groups.push(Array.from({ length: size }, (_, j): [number, number] => [j, i]));
   }
-  for (let br = 0; br < SUDOKU_SIZE; br += BOX_ROWS) {
-    for (let bc = 0; bc < SUDOKU_SIZE; bc += BOX_COLS) {
+  for (let br = 0; br < size; br += shape.rows) {
+    for (let bc = 0; bc < size; bc += shape.cols) {
       const box: [number, number][] = [];
-      for (let r = 0; r < BOX_ROWS; r += 1)
-        for (let c = 0; c < BOX_COLS; c += 1) box.push([br + r, bc + c]);
+      for (let r = 0; r < shape.rows; r += 1)
+        for (let c = 0; c < shape.cols; c += 1) box.push([br + r, bc + c]);
       groups.push(box);
     }
   }
   return groups;
-})();
+}
+
+/** The size of a square board (its row count). */
+export const sizeOf = (board: Board): number => board.length;
 
 const cell = (b: Board, r: number, c: number): number => b[r]?.[c] ?? 0;
 
-/** True when every cell holds 1–6. */
+/** True when the board is square and every cell holds 1 to its size. */
 export function isFilled(board: Board): boolean {
-  return (
-    board.length === SUDOKU_SIZE &&
-    board.every((row) => row.length === SUDOKU_SIZE && row.every((v) => v >= 1 && v <= 6))
-  );
+  const n = sizeOf(board);
+  return n > 0 && board.every((row) => row.length === n && row.every((v) => v >= 1 && v <= n));
 }
 
-/** True when the board is filled and every row, column and box holds 1–6 once. */
+/** True when the board is filled and every row, column and box holds 1 to the size once. */
 export function isSolved(board: Board): boolean {
-  if (!isFilled(board)) return false;
-  return GROUPS.every((g) => new Set(g.map(([r, c]) => cell(board, r, c))).size === SUDOKU_SIZE);
+  const n = sizeOf(board);
+  if (!boxShape(n) || !isFilled(board)) return false;
+  return groupsOf(n).every((g) => new Set(g.map(([r, c]) => cell(board, r, c))).size === n);
 }
 
 /** True when `givens` only has non-zero cells where `solution` has the same value. */
 export function givensMatch(givens: Board, solution: Board): boolean {
-  for (let r = 0; r < SUDOKU_SIZE; r += 1)
-    for (let c = 0; c < SUDOKU_SIZE; c += 1) {
+  const n = sizeOf(solution);
+  if (sizeOf(givens) !== n) return false;
+  for (let r = 0; r < n; r += 1)
+    for (let c = 0; c < n; c += 1) {
       const g = cell(givens, r, c);
       if (g !== 0 && g !== cell(solution, r, c)) return false;
     }
@@ -56,7 +78,7 @@ export function givensMatch(givens: Board, solution: Board): boolean {
 /** Cells (row, column) that repeat a value in one of their groups: shown as conflicts. */
 export function conflicts(board: Board): Set<string> {
   const out = new Set<string>();
-  for (const g of GROUPS) {
+  for (const g of groupsOf(sizeOf(board))) {
     const seen = new Map<number, [number, number][]>();
     for (const [r, c] of g) {
       const v = cell(board, r, c);

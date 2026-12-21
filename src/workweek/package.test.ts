@@ -40,7 +40,7 @@ describe("the .scnr package (SCR-050)", () => {
       decorationBank: "lib/decoration-bank.json",
     });
     expect(m?.puzzleBanks).toEqual([
-      { gameType: "sudoku-6x6", file: "lib/sudoku-puzzles-bank.json" },
+      { gameType: "sudoku-4x4", file: "lib/sudoku-puzzles-bank.json" },
     ]);
   });
 

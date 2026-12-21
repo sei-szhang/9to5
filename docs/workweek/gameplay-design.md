@@ -26,7 +26,7 @@ An accepted task can move through active, completed (including a submitted unsuc
 | Talk task | Reach the bound coworker and confirm the active objective. The player's daily social/offer slot is independent of task turn-in. | 1 on completion |
 | Fetch task | Interact with the bound pickup, carry its task-owned item and turn it in to the bound coworker. Track pickup by task instance. | 1 on delivery |
 | Trivia task | Submit one answer per question, with five choices and exactly one correct answer each. Show explanations after answers; award on completing the task. | Fraction correct |
-| Sudoku task | Fill the 6×6 grid and submit. A valid completed grid solves the puzzle. A filled invalid grid is a submitted failure. | Fraction of puzzles solved |
+| Sudoku task | Fill the 4×4 grid (2×2 boxes, 4–6 blanks, solvable in under 30 seconds) and submit; 6×6 boards are still supported. A valid completed grid solves the puzzle. A filled invalid grid is a submitted failure. | Fraction of puzzles solved |
 
 Use the full fixed EP for every submitted task result, including wrong answers or a failed puzzle. Let base PP be the nearest integer to PP min plus quality times the difference between PP max and PP min, with exact half ties rounded toward the higher integer. PP may be negative. Skill purchases, difficulty multipliers and active-play time bonuses are deferred. Set rewards in the task bank. Completed conversation prompts have their own EP in the coworker setup and grant zero PP.
 

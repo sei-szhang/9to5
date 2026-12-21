@@ -27,7 +27,7 @@ ROLE_SCHEMAS = {
     "playerSchedule": "player-schedule-setup",
     "rules": "gameplay-rules",
 }
-PUZZLE_SCHEMAS = {"sudoku-6x6": "sudoku-puzzles-bank"}
+PUZZLE_SCHEMAS = {"sudoku-4x4": "sudoku-puzzles-bank", "sudoku-6x6": "sudoku-puzzles-bank"}
 
 
 def require(condition, message):
@@ -291,31 +291,35 @@ def verify_floor_and_setup(bundle, setup):
     return furnishing, placements, people, room_bindings
 
 
-def sudoku_units():
-    rows = [[(r, c) for c in range(6)] for r in range(6)]
-    columns = [[(r, c) for r in range(6)] for c in range(6)]
-    boxes = [[(r, c) for r in range(row, row + 2) for c in range(col, col + 3)]
-             for row in range(0, 6, 2) for col in range(0, 6, 3)]
+def sudoku_units(size):
+    """Rows, columns and boxes: 4x4 has 2x2 boxes, 6x6 has 2-row by 3-column boxes."""
+    box_cols = 2 if size == 4 else 3
+    rows = [[(r, c) for c in range(size)] for r in range(size)]
+    columns = [[(r, c) for r in range(size)] for c in range(size)]
+    boxes = [[(r, c) for r in range(row, row + 2) for c in range(col, col + box_cols)]
+             for row in range(0, size, 2) for col in range(0, size, box_cols)]
     return rows + columns + boxes
 
 
 def verify_sudoku(puzzle):
     """Verify the supplied reference and reject puzzles with another solution."""
     givens, solution = puzzle["givens"], puzzle["solution"]
-    units = sudoku_units()
-    symbols = set(range(1, 7))
+    size = len(solution)
+    require(size in (4, 6), f"{puzzle['id']}: Sudoku must be 4x4 or 6x6")
+    units = sudoku_units(size)
+    symbols = set(range(1, size + 1))
     label = puzzle["id"]
     require(all({solution[r][c] for r, c in unit} == symbols for unit in units),
             f"{label}: invalid Sudoku reference solution")
-    require(all(givens[r][c] in (0, solution[r][c]) for r in range(6) for c in range(6)),
+    require(all(givens[r][c] in (0, solution[r][c]) for r in range(size) for c in range(size)),
             f"{label}: a given differs from the reference solution")
     grid = [row[:] for row in givens]
     peers = {(r, c): set().union(*(unit for unit in units if (r, c) in unit)) - {(r, c)}
-             for r in range(6) for c in range(6)}
+             for r in range(size) for c in range(size)}
 
     def count():
         choices = [(symbols - {grid[pr][pc] for pr, pc in peers[r, c]}, r, c)
-                   for r in range(6) for c in range(6) if grid[r][c] == 0]
+                   for r in range(size) for c in range(size) if grid[r][c] == 0]
         if not choices:
             return 1
         values, r, c = min(choices, key=lambda entry: len(entry[0]))

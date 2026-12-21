@@ -19,7 +19,10 @@ const SLOTS: readonly (readonly [keyof ScenarioPaths, string])[] = [
 ];
 
 /** Puzzle module schemas by game type (docs/workweek/minigames.md). */
-const PUZZLE_SCHEMAS: Readonly<Record<string, string>> = { "sudoku-6x6": "sudoku-puzzles-bank" };
+const PUZZLE_SCHEMAS: Readonly<Record<string, string>> = {
+  "sudoku-4x4": "sudoku-puzzles-bank",
+  "sudoku-6x6": "sudoku-puzzles-bank",
+};
 
 /** Result of {@link loadScenarioFiles}: the files when every schema check passed. */
 export interface LoadedFiles {

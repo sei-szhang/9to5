@@ -76,7 +76,7 @@ function renderScreen(
       return <MainMenu />;
     case "play":
       return param === undefined ? (
-        <PlayLobby storage={services.storage} />
+        <PlayLobby storage={services.storage} modals={services.modals} />
       ) : (
         <PlayRoute
           key={`${param}:${playModeOf(location.hash)}`}

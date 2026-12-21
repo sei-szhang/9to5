@@ -74,10 +74,26 @@ export interface PlayScreenProps {
   readonly log?: LogPort | undefined;
   /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */
   readonly menuEntries?: readonly StartMenuEntry[] | undefined;
+  /** Scores and the morning checkpoint kept between plays (round-3 15, 23, #98). */
+  readonly progress?: PlayProgress | undefined;
   readonly onQuit: () => void;
   /** Mail and reward notifications, with the other notifications (bottom right). */
   readonly onNotify?: ((kind: "mail" | "reward", text: string) => void) | undefined;
   readonly onNotice: (text: string) => void;
+}
+
+/** What the app keeps between plays of a scenario. */
+export interface PlayProgress {
+  /** A morning checkpoint to continue from when the screen opens. */
+  readonly resume?: RunSave | undefined;
+  /** A day ended (its scorecard is up) with the run's EP and PP so far. */
+  readonly onDayEnd: (info: {
+    readonly day: number;
+    readonly ep: number;
+    readonly pp: number;
+  }) => void;
+  /** The player saved a morning checkpoint on the scorecard. */
+  readonly onCheckpoint: (save: RunSave) => void;
 }
 
 const MINIMAP_PX = 200;
@@ -97,7 +113,8 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   useApplyGraphics(props.graphics, session);
   const ww = usePlayWorkWeek(props, session, paused);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
-  const recap = useRecap(ww, session, o.closeAll);
+  const recap = useRecap(ww, session, o.closeAll, props.progress);
+  useResumeCheckpoint(hud !== undefined, props.progress, recap);
   useGameSession(props, canvas, minimap, session, {
     setHud,
     setMenu,
@@ -371,10 +388,26 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   return entries;
 }
 
+/** Applies the morning checkpoint the player chose to continue from, once the session is up. */
+function useResumeCheckpoint(
+  ready: boolean,
+  progress: PlayProgress | undefined,
+  recap: Recap,
+): void {
+  const resumed = useRef(false);
+  useEffect(() => {
+    const save = progress?.resume;
+    if (!ready || !save || resumed.current) return;
+    resumed.current = true;
+    recap.resume(save);
+  }, [ready]);
+}
+
 /** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-039). */
 interface Recap {
   readonly stats: RunStats;
   readonly saves: RunSaves;
+  readonly progress: PlayProgress | undefined;
   readonly dayEnd: number | undefined;
   readonly onDayEnd: (day: number) => void;
   readonly setDayEnd: (day: number | undefined) => void;
@@ -389,6 +422,7 @@ function useRecap(
   ww: PlayWorkWeek,
   session: { current: GameSession | undefined },
   closeAll: () => void,
+  progress?: PlayProgress,
 ): Recap {
   const stats = useMemo(() => new RunStats(), []);
   const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON());
@@ -398,6 +432,7 @@ function useRecap(
   return {
     stats,
     saves,
+    progress,
     dayEnd,
     setDayEnd,
     countAi: () => {
@@ -406,6 +441,7 @@ function useRecap(
     },
     onDayEnd: (day) => {
       stats.endDay(run.current?.reputation);
+      if (run.current) progress?.onDayEnd({ day, ep: run.current.ep, pp: run.current.pp });
       closeAll();
       setDayEnd(day);
     },
@@ -440,7 +476,7 @@ function RecapCard(props: {
       saved={recap.saves.list.some((x) => x.day === day + 1)}
       saveCount={recap.saves.list.length}
       onSave={() => {
-        recap.saves.save(day);
+        recap.progress?.onCheckpoint(recap.saves.save(day));
       }}
       onNextDay={() => {
         recap.setDayEnd(undefined);

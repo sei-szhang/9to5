@@ -196,3 +196,24 @@
   flex-direction: column;
   gap: var(--space-2);
 }
+
+.scn-filters {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.scn-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  border-radius: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #3b5ba9;
+  color: #fff;
+}
+
+.scn-badge--updated {
+  background: #b36b00;
+}

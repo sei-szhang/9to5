@@ -23,6 +23,7 @@ import {
   applyDayEnd,
   clearCheckpoint,
   restoreUserFolder,
+  markPlayed,
   updateProgress,
   type OpenedFolder,
 } from "../scenarios";
@@ -149,6 +150,11 @@ function progressOf(
       services.status.notify("warning", "Scores could not be saved; they last until you leave.");
     }
   };
+  void updateProgress(services.storage, id, (p) => markPlayed(p, new Date().toISOString())).then(
+    (r) => {
+      failed(r.saved);
+    },
+  );
   return {
     resume,
     onDayEnd: ({ day, ep, pp, save }) => {

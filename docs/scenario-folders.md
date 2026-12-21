@@ -237,3 +237,7 @@ Check a package outside the game with `python docs/workweek/tools/check_example.
   - A version check lists files whose `format` or `version` does not match the current schemas;
     fix them by hand or give them to an AI with the zip.
 - **Delete** removes a user scenario's whole folder (or its copy in this browser).
+
+## Focused test presets (SCR-150)
+
+Besides the Full Scenario Test, `content/preset/test-minigames/` ("Test: Minigames") and `content/preset/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. A thread that changes a preset sets `modified` in its `.scnr` to today, so the lobby shows "Updated" until it is played again.

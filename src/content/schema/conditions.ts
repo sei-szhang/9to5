@@ -1,7 +1,5 @@
 import { z } from "zod";
-import { meterSchema, timeSchema } from "./common";
-
-const meterThreshold = z.strictObject({ meter: meterSchema, value: z.number() });
+import { timeSchema } from "./common";
 
 /** Condition vocabulary (doc 13 §3). Recursive through all/any/not. */
 export const conditionSchema = z.union([
@@ -26,8 +24,6 @@ export const conditionSchema = z.union([
   z.strictObject({ dayAtMost: z.number().int() }),
   z.strictObject({ timeAfter: timeSchema }),
   z.strictObject({ timeBefore: timeSchema }),
-  z.strictObject({ meterBelow: meterThreshold }),
-  z.strictObject({ meterAbove: meterThreshold }),
   z.strictObject({ epAtLeast: z.number() }),
   z.strictObject({ skill: z.string() }),
   z.strictObject({ item: z.string() }),

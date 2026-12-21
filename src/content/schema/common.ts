@@ -4,13 +4,6 @@ import { POI_KINDS, ROOM_TYPES } from "../../core";
 /** "HH:MM" game time. The 09:00–17:00 range is checked by the validator, like the reference. */
 export const timeSchema = z.string().regex(/^\d{2}:\d{2}$/, { error: "time must be HH:MM" });
 
-/** Need meters (doc 09 §5). */
-export const METERS = ["thirst", "hunger", "bladder", "happiness"] as const;
-/** Meter name. */
-export type Meter = (typeof METERS)[number];
-/** Zod enum of meters. */
-export const meterSchema = z.enum(METERS);
-
 /** Non-empty string. */
 export const text = z.string().min(1);
 

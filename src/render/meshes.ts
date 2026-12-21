@@ -58,7 +58,7 @@ export function planGeometry(meshes: readonly PlanMesh[], y: number): THREE.Buff
     for (let i = 0; i < m.positions.length; i += 2)
       positions.push(m.positions[i] ?? 0, y, m.positions[i + 1] ?? 0);
     // Wind every triangle counter-clockwise seen from above. A DoubleSide material flips the
-    // normal of a back face, which lit the floors from below (ground color, no sun: D-104).
+    // normal of a back face, which lit the floors from below (ground color, no sun: D-105).
     for (let t = 0; t + 2 < m.indices.length; t += 3) {
       const [a, b, c] = [m.indices[t] ?? 0, m.indices[t + 1] ?? 0, m.indices[t + 2] ?? 0];
       const at = (k: number, o: number): number => m.positions[k * 2 + o] ?? 0;

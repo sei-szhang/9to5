@@ -239,7 +239,7 @@ describe("roomSpawn (human feedback 3, 5)", () => {
   });
 });
 
-describe("stairs by direction (D-104)", () => {
+describe("stairs by direction (D-105)", () => {
   it("is up, down or both depending on the levels the stairwell reaches", () => {
     expect(stairKind(1, [1, 2])).toBe("up");
     expect(stairKind(2, [1, 2])).toBe("down");

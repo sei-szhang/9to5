@@ -297,7 +297,7 @@
         "bye": {
           "type": "line",
           "speaker": "npc-marcus",
-          "text": "Hi back. Go drink some water — debugging while thirsty is a bad time.",
+          "text": "Hi back. Take a short break — debugging while tired is a bad time.",
           "next": "end"
         },
         "end": {
@@ -375,12 +375,7 @@
           "options": [
             {
               "text": "Listen politely and share how your week is going.",
-              "effects": [
-                {
-                  "meter": "happiness",
-                  "delta": 4
-                }
-              ],
+              "effects": [],
               "next": "d1"
             },
             {
@@ -446,12 +441,7 @@
         },
         "gift": {
           "type": "effect",
-          "effects": [
-            {
-              "meter": "happiness",
-              "delta": 3
-            }
-          ],
+          "effects": [],
           "next": "end"
         },
         "end": {
@@ -1268,12 +1258,7 @@
             },
             {
               "text": "When is the next raise cycle?",
-              "effects": [
-                {
-                  "meter": "happiness",
-                  "delta": -3
-                }
-              ],
+              "effects": [],
               "next": "raise"
             }
           ]
@@ -1954,10 +1939,6 @@
       "onComplete": [
         {
           "grantTalkingPoint": "tp-docs"
-        },
-        {
-          "meter": "happiness",
-          "delta": 5
         }
       ]
     },
@@ -2047,14 +2028,6 @@
         "ep": 15
       },
       "onComplete": [
-        {
-          "meter": "hunger",
-          "delta": 50
-        },
-        {
-          "meter": "happiness",
-          "delta": 10
-        },
         {
           "grantTalkingPoint": "tp-continuous-learning"
         }
@@ -2533,12 +2506,7 @@
       "reward": {
         "ep": 6
       },
-      "onComplete": [
-        {
-          "meter": "happiness",
-          "delta": 5
-        }
-      ]
+      "onComplete": []
     },
     {
       "id": "q-cer-retro",
@@ -2639,12 +2607,7 @@
           "people"
         ]
       },
-      "onComplete": [
-        {
-          "meter": "happiness",
-          "delta": 5
-        }
-      ]
+      "onComplete": []
     },
     {
       "id": "q-cust-1",
@@ -2683,12 +2646,7 @@
       "reward": {
         "ep": 4
       },
-      "onComplete": [
-        {
-          "meter": "happiness",
-          "delta": 5
-        }
-      ]
+      "onComplete": []
     }
   ],
   "emails": [
@@ -4536,20 +4494,6 @@
       ]
     },
     {
-      "id": "sk-hydration-habit",
-      "name": "Hydration Habit",
-      "branch": "wellbeing",
-      "costEP": 15,
-      "description": "Thirst decays 30% slower.",
-      "effects": [
-        {
-          "type": "needDecay",
-          "meter": "thirst",
-          "multiplier": 0.7
-        }
-      ]
-    },
-    {
       "id": "sk-lunch-planner",
       "name": "Lunch Planner",
       "branch": "wellbeing",
@@ -4562,20 +4506,6 @@
           "multiplier": 0.6
         }
       ]
-    },
-    {
-      "id": "sk-steady-routine",
-      "name": "Steady Routine",
-      "branch": "wellbeing",
-      "costEP": 20,
-      "description": "Restroom breaks are needed 20% less often.",
-      "effects": [
-        {
-          "type": "needDecay",
-          "meter": "bladder",
-          "multiplier": 0.8
-        }
-      ]
     }
   ],
   "items": [
@@ -4584,13 +4514,7 @@
       "name": "Coffee",
       "description": "+40 thirst and 15% faster walking for 20 minutes. Counts as a drink.",
       "consumable": true,
-      "activity": "water",
-      "effects": [
-        {
-          "meter": "thirst",
-          "delta": 40
-        }
-      ],
+      "effects": [],
       "buff": {
         "effect": {
           "type": "moveSpeed",
@@ -4604,30 +4528,14 @@
       "name": "Snack",
       "description": "+25 hunger.",
       "consumable": true,
-      "activity": "snack",
-      "effects": [
-        {
-          "meter": "hunger",
-          "delta": 25
-        }
-      ]
+      "effects": []
     },
     {
       "id": "it-energy-bar",
       "name": "Energy Bar",
       "description": "+15 hunger and +5 happiness.",
       "consumable": true,
-      "activity": "snack",
-      "effects": [
-        {
-          "meter": "hunger",
-          "delta": 15
-        },
-        {
-          "meter": "happiness",
-          "delta": 5
-        }
-      ]
+      "effects": []
     }
   ],
   "talkingPoints": [

@@ -144,7 +144,6 @@ export const itemSchema = z.strictObject({
   consumable: z.boolean(),
   effects: effectsSchema.optional(),
   buff: z.strictObject({ effect: skillEffectSchema, durationMinutes: z.number().positive() }).optional(),
-  activity: z.enum(["water", "snack"]).optional(),
 });
 
 /** Talking point (doc 13 §12). */

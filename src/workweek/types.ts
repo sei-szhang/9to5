@@ -76,8 +76,7 @@ export interface SetupV2 {
 }
 
 /** What a furnishing is for (interaction kind). */
-export type FurnishingKind =
-  "workstation" | "seat" | "water" | "food" | "restroom" | "pickup" | "decor" | "furniture";
+export type FurnishingKind = "workstation" | "seat" | "pickup" | "decor" | "furniture";
 
 /** A reusable furnishing type from the furnishing bank. */
 export interface FurnishingDefinition {

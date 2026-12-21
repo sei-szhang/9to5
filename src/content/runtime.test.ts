@@ -20,7 +20,6 @@ const state: ConditionState = {
   flags: new Set(["met-dana"]),
   day: 3,
   minuteOfDay: 13 * 60 + 30,
-  meters: { thirst: 40, hunger: 70, bladder: 20, happiness: 90 },
   ep: 25,
   skills: new Set(["sk-brisk-walker"]),
   items: new Map([
@@ -44,8 +43,6 @@ describe("evaluateCondition (doc 13 §3)", () => {
     [{ dayAtMost: 2 }, false],
     [{ timeAfter: "13:30" }, true],
     [{ timeBefore: "13:30" }, false],
-    [{ meterBelow: { meter: "bladder", value: 25 } }, true],
-    [{ meterAbove: { meter: "thirst", value: 50 } }, false],
     [{ epAtLeast: 25 }, true],
     [{ skill: "sk-brisk-walker" }, true],
     [{ item: "it-coffee" }, true],

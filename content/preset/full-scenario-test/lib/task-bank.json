@@ -66,7 +66,7 @@
       "difficulty": "easy",
       "activity": {
         "type": "minigame",
-        "gameType": "sudoku-6x6",
+        "gameType": "sudoku-4x4",
         "selection": {
           "mode": "fixed",
           "puzzleIds": [
@@ -87,7 +87,7 @@
       "difficulty": "easy",
       "activity": {
         "type": "minigame",
-        "gameType": "sudoku-6x6",
+        "gameType": "sudoku-4x4",
         "selection": {
           "mode": "draw",
           "count": 1,
@@ -107,7 +107,7 @@
       "difficulty": "easy",
       "activity": {
         "type": "minigame",
-        "gameType": "sudoku-6x6",
+        "gameType": "sudoku-4x4",
         "selection": {
           "mode": "fixed",
           "puzzleIds": [
@@ -229,7 +229,7 @@
       "difficulty": "medium",
       "activity": {
         "type": "minigame",
-        "gameType": "sudoku-6x6",
+        "gameType": "sudoku-4x4",
         "selection": {
           "mode": "draw",
           "count": 1,
@@ -249,7 +249,7 @@
       "difficulty": "hard",
       "activity": {
         "type": "minigame",
-        "gameType": "sudoku-6x6",
+        "gameType": "sudoku-4x4",
         "selection": {
           "mode": "draw",
           "count": 1,

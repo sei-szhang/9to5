@@ -15,7 +15,7 @@ The [schema files](schemas) define structure. The rules below define cross-file 
 | people-bank.json | Fictional people, personality display metadata and optional looks (`person`: height, size, skin, clothing and hair colors, hair, face; SCR-052) | Personality IDs |
 | dialogue-bank.json | Ambient and follow-up pools, work prompts, signed Reputation choices | Personality IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
-| sudoku-puzzles-bank.json | Two prebuilt 6×6 Sudoku levels with givens and completed grids | Shared puzzle-bank envelope and sudoku-6x6 module |
+| sudoku-puzzles-bank.json | Four prebuilt 4×4 Sudoku levels (4–6 blanks; the `sudoku-6x6` game type is still accepted) with givens and completed grids | Shared puzzle-bank envelope and sudoku-6x6 module |
 | task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
 | schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
 | player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |

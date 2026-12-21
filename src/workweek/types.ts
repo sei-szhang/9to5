@@ -240,7 +240,7 @@ export interface TriviaBank {
   readonly questions: readonly TriviaQuestion[];
 }
 
-/** One prebuilt 6×6 Sudoku level. */
+/** One prebuilt Sudoku level (4×4 or 6×6). */
 export interface SudokuPuzzle {
   readonly id: string;
   readonly difficulty: Difficulty;

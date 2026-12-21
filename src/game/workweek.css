@@ -224,8 +224,8 @@
 }
 .ww-sudoku__grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(6, 1fr);
+  grid-template-columns: repeat(var(--ww-sudoku-n, 4), 1fr);
+  grid-template-rows: repeat(var(--ww-sudoku-n, 4), 1fr);
   height: 100%;
   max-width: 100%;
   aspect-ratio: 1;

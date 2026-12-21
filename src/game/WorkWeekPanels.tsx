@@ -2,6 +2,7 @@ import type { ComponentChildren, JSX } from "preact";
 import { useContext, useEffect, useRef, useState } from "preact/hooks";
 import {
   conflicts,
+  boxShape,
   isFilled,
   setCell,
   type DialogueLine,
@@ -308,6 +309,8 @@ function Sudoku({
   if (!s) return <></>;
   const active = attempt.status === "active";
   const bad = conflicts(board);
+  const n = board.length;
+  const shape = boxShape(n) ?? { rows: 2, cols: 2 };
   const put = (v: number): void => {
     if (!sel || !active) return;
     const next = setCell(s.givens, board, sel[0], sel[1], v);
@@ -317,7 +320,12 @@ function Sudoku({
   putRef.current = put;
   return (
     <div class="ww-sudoku">
-      <div class="ww-sudoku__grid" role="grid" aria-label="Sudoku, 6 by 6">
+      <div
+        class="ww-sudoku__grid"
+        role="grid"
+        aria-label={`Sudoku, ${String(n)} by ${String(n)}`}
+        style={{ "--ww-sudoku-n": n }}
+      >
         {board.map((row, r) =>
           row.map((v, c) => {
             const given = (s.givens[r]?.[c] ?? 0) !== 0;
@@ -326,8 +334,8 @@ function Sudoku({
               given ? "is-given" : "",
               sel?.[0] === r && sel[1] === c ? "is-selected" : "",
               bad.has(`${String(r)},${String(c)}`) ? "is-conflict" : "",
-              c === 2 ? "box-right" : "",
-              r % 2 === 1 && r < 5 ? "box-bottom" : "",
+              c % shape.cols === shape.cols - 1 && c < n - 1 ? "box-right" : "",
+              r % shape.rows === shape.rows - 1 && r < n - 1 ? "box-bottom" : "",
             ].join(" ");
             return (
               <button
@@ -355,6 +363,7 @@ function Sudoku({
         }}
       />
       <SudokuPad
+        size={n}
         active={active}
         filled={isFilled(board)}
         onPut={put}
@@ -367,6 +376,7 @@ function Sudoku({
 }
 
 function SudokuPad(props: {
+  readonly size: number;
   readonly active: boolean;
   readonly filled: boolean;
   readonly onPut: (n: number) => void;
@@ -375,7 +385,7 @@ function SudokuPad(props: {
   const { active } = props;
   return (
     <div class="ww-sudoku__pad">
-      {[1, 2, 3, 4, 5, 6].map((n) => (
+      {Array.from({ length: props.size }, (_, i) => i + 1).map((n) => (
         <button
           key={n}
           type="button"

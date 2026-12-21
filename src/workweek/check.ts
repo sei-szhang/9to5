@@ -1,6 +1,6 @@
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
-import { givensMatch, isSolved } from "./sudoku";
+import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
@@ -261,8 +261,15 @@ function checkPuzzles(f: ScenarioFiles, out: Out): void {
       "puzzle",
       out,
     );
+    const size = sizeOfGameType(bank.gameType);
     for (const p of bank.puzzles) {
-      if (!isSolved(p.solution))
+      if (size !== undefined && p.solution.length !== size)
+        out.push({
+          file,
+          id: p.id,
+          message: `The grid must be ${String(size)} by ${String(size)}.`,
+        });
+      else if (!isSolved(p.solution))
         out.push({ file, id: p.id, message: "The solution is not a valid grid." });
       else if (!givensMatch(p.givens, p.solution)) {
         out.push({ file, id: p.id, message: "The givens disagree with the solution." });

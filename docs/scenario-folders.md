@@ -57,7 +57,7 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
 `scheduleBank` (required), `decorationBank` (optional, used by building finishes) and
-`puzzleBanks` (a list of `{ "gameType": "sudoku-6x6", "file": "lib/..." }`).
+`puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`).
 
 **`variants`**: each variant uses the same blueprint and library with its own configs and its own
 player. Variant ids are unique, lower-case words with dashes.
@@ -111,7 +111,7 @@ The Full Scenario Test's package and its variants file, shortened:
     "triviaBank": "lib/trivia-bank.json",
     "taskBank": "lib/task-bank.json",
     "scheduleBank": "lib/schedule-bank.json",
-    "puzzleBanks": [{ "gameType": "sudoku-6x6", "file": "lib/sudoku-puzzles-bank.json" }]
+    "puzzleBanks": [{ "gameType": "sudoku-4x4", "file": "lib/sudoku-puzzles-bank.json" }]
   },
   "variants": "cfg/variants.json"
 }

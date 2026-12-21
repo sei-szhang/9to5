@@ -135,7 +135,8 @@ describe("Full Scenario Test (as Alice), scripted playthrough", () => {
     const before = empty();
     expect(g.run.helpSudoku(id)).toBe(true);
     expect(empty()).toBeLessThan(before);
-    expect(empty()).toBeLessThanOrEqual(Math.ceil(before * 0.3));
+    expect(before).toBeGreaterThanOrEqual(4); // 4x4 levels have 4-6 blanks
+    expect(empty()).toBe(1); // help leaves exactly one blank to finish
     expect(g.run.help.ready).toBe(false);
     expect(g.run.helpSudoku(id)).toBe(false);
     expect(g.run.submitSudoku(id)).toBe("failed"); // not filled: the player still has to finish

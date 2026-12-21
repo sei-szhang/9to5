@@ -14,7 +14,10 @@
       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
     },
     "gameType": {
-      "const": "sudoku-6x6"
+      "enum": [
+        "sudoku-4x4",
+        "sudoku-6x6"
+      ]
     },
     "puzzles": {
       "type": "array",
@@ -34,11 +37,11 @@
           },
           "givens": {
             "type": "array",
-            "minItems": 6,
+            "minItems": 4,
             "maxItems": 6,
             "items": {
               "type": "array",
-              "minItems": 6,
+              "minItems": 4,
               "maxItems": 6,
               "items": {
                 "type": "integer",
@@ -49,11 +52,11 @@
           },
           "solution": {
             "type": "array",
-            "minItems": 6,
+            "minItems": 4,
             "maxItems": 6,
             "items": {
               "type": "array",
-              "minItems": 6,
+              "minItems": 4,
               "maxItems": 6,
               "items": {
                 "type": "integer",

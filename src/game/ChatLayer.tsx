@@ -201,7 +201,12 @@ function ChatInput(props: {
     if (props.focusTick > 0) field.current?.focus();
   }, [props.focusTick]);
   // The triangle goes away if the input disappears while it still has the keys.
-  useEffect(() => () => { props.onAim(false); }, []);
+  useEffect(
+    () => () => {
+      props.onAim(false);
+    },
+    [],
+  );
   return (
     <form
       class="chatwin__input"
@@ -221,8 +226,12 @@ function ChatInput(props: {
         placeholder="Say something… (Enter sends, Esc closes)"
         aria-label="Chat message"
         autocomplete="off"
-        onFocus={() => { props.onAim(true); }}
-        onBlur={() => { props.onAim(false); }}
+        onFocus={() => {
+          props.onAim(true);
+        }}
+        onBlur={() => {
+          props.onAim(false);
+        }}
         onKeyDown={(e) => {
           // Keep movement, hotkeys and the settings key from seeing what is typed.
           e.stopPropagation();

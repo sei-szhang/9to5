@@ -12,7 +12,7 @@ export interface NavigationIo {
 }
 
 /**
- * Asks before the hash changes while a screen has unsaved edits (SCR-051). The router calls
+ * Asks before the hash changes while a screen has unsaved edits (SCR-054). The router calls
  * {@link NavGuard.onChange} on each hash change: it returns true to let the change through; when it
  * returns false the old hash is put back and, if the person confirms, the new one is opened.
  */

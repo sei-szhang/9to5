@@ -5,7 +5,7 @@ import { checkVersions, currentVersion } from "./versions";
 const check = (name: string, text: string): string[] =>
   checkVersions(new Map([[name, text]])).map((p) => p.message);
 
-describe("JSON version check (SCR-051)", () => {
+describe("JSON version check (SCR-054)", () => {
   it("accepts files at the current version", () => {
     const text = JSON.stringify({ format: "9to5-setup", version: currentVersion("9to5-setup") });
     expect(check("cfg/setup.json", text)).toEqual([]);

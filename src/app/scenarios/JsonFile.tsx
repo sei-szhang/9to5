@@ -13,7 +13,7 @@ export function JsonFile(props: {
   readonly text: string | undefined;
   readonly readOnly: boolean;
   readonly dirty?: boolean;
-  /** Short name for the buttons: "Save Layout" (SCR-051). Without `onSave` there are none. */
+  /** Short name for the buttons: "Save Layout" (SCR-054). Without `onSave` there are none. */
   readonly saveLabel?: string;
   readonly onSave?: () => void;
   readonly onDiscard?: () => void;
@@ -81,7 +81,7 @@ export function JsonFile(props: {
   );
 }
 
-/** Save and Discard for one JSON file, next to Validate JSON (SCR-051). */
+/** Save and Discard for one JSON file, next to Validate JSON (SCR-054). */
 export function FileActions(props: {
   readonly label: string;
   readonly dirty: boolean;

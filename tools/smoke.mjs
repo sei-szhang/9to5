@@ -275,7 +275,9 @@ try {
   await mine.getByRole("button", { name: /Delete/ }).click();
 } catch (e) {
   await shot(`failed-${step.replaceAll(" ", "-")}`).catch(() => undefined);
-  errors.push(`step "${step}": ${e instanceof Error ? e.message.split("\n").slice(0, 4).join(" | ") : String(e)}`);
+  errors.push(
+    `step "${step}": ${e instanceof Error ? e.message.split("\n").slice(0, 4).join(" | ") : String(e)}`,
+  );
 }
 await browser.close();
 

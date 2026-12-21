@@ -5,7 +5,7 @@ import { buildAiPack, type AiScope } from "./ai-pack";
 import { makeZip } from "./zip";
 
 /**
- * Create from AI (SCR-051): two buttons for any AI that writes this JSON, or the whole scenario.
+ * Create from AI (SCR-054): two buttons for any AI that writes this JSON, or the whole scenario.
  * **Download spec** is one zip with the schema, an example and the current JSON (plus the files it
  * depends on); **Copy AI instructions** puts the matching instructions on the clipboard.
  */

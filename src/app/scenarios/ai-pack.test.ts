@@ -20,7 +20,7 @@ const FILES = new Map<string, string>(
 const paths = (scope: Parameters<typeof buildAiPack>[0]): string[] =>
   (buildAiPack(scope, FILES)?.entries ?? []).map((e) => e.path).sort();
 
-describe("Create from AI packs (SCR-051)", () => {
+describe("Create from AI packs (SCR-054)", () => {
   it("zips a layout with its schema, example, current JSON and the files it depends on", () => {
     const pack = buildAiPack({ kind: "file", name: "cfg/furnishing-layout.json" }, FILES);
     expect(pack?.zipName).toBe("9to5-create-from-ai-layout.zip");

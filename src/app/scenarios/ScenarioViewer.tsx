@@ -32,7 +32,7 @@ const TOP_LABEL: Readonly<Record<TabId, string>> = {
 };
 
 /**
- * Scenario Editor: one scenario as a whole, in four tabs (SCR-045, SCR-051). **Config** holds the
+ * Scenario Editor: one scenario as a whole, in four tabs (SCR-045, SCR-054). **Config** holds the
  * variant configs (`cfg/`); **Floor Spec** the building (edit/view, or Create from AI); **Library**
  * one sub-tab per bank; **Create from AI** the spec for a whole scenario. The `.scnr` package shows
  * in a box above the section buttons, so it stays visible on every sub-tab, with only its
@@ -95,7 +95,7 @@ export function ScenarioViewer(props: {
   );
 }
 
-/** Asks before the page changes or closes while the scenario has unsaved edits (SCR-051). */
+/** Asks before the page changes or closes while the scenario has unsaved edits (SCR-054). */
 function useLeaveGuard(services: AppServices, name: string, dirty: boolean): void {
   const state = useRef({ dirty, name });
   state.current = { dirty, name };

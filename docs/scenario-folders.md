@@ -150,6 +150,16 @@ picker on the Play screen comes later.
   folder it is opened; otherwise the browser asks for the folder around it (the folder picker opens
   there) and the folder is copied into your scenarios, with the `.scnr` renamed to match its new
   folder. Browsers without File System Access import a `.zip` of a scenario folder instead.
-  **Inspect** opens one: **Setup** (the `.scnr` and `cfg/`), **Floor Spec** and **Library**
-  (`lib/`), each file with Validate JSON and search, Save and Discard changes.
+  **Inspect** opens it in the **Scenario Editor** (SCR-054):
+  - Tabs: **Floor Spec**, **Config** (`cfg/`), **Library** (`lib/`) and **Create from AI**. Sub-tabs
+    use short names from each file's format (Furnishings, Decor, People, Dialogue, Tasks, Schedule,
+    Trivia, Puzzles; Coworkers, Layout, Day plan, Rules, Finishes); the file name is in bold inside.
+  - The `.scnr` shows in a box above the section buttons on every tab. Name, description, author and
+    source are editable.
+  - Each file has Validate JSON, search, and its own Save and Discard. The section button reads
+    "Save Config", "Save Floor Spec" or "Save Library". Leaving with unsaved edits asks first.
+  - **Create from AI**: every file, and the whole scenario, has **Download spec** (a zip with the
+    schema, an example, the current JSON and the files it depends on) and **Copy AI instructions**.
+  - A version check lists files whose `format` or `version` does not match the current schemas;
+    fix them by hand or give them to an AI with the zip.
 - **Delete** removes a user scenario's whole folder (or its copy in this browser).

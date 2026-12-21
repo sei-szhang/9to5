@@ -18,7 +18,7 @@ function setup(dirty: boolean, answer: boolean) {
   return { guard, io, calls };
 }
 
-describe("leaving with unsaved edits (SCR-051)", () => {
+describe("leaving with unsaved edits (SCR-054)", () => {
   it("lets a clean screen go", () => {
     const { guard, io, calls } = setup(false, true);
     expect(guard.onChange("#/", io)).toBe(true);

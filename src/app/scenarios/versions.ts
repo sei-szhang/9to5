@@ -25,7 +25,7 @@ export function currentVersion(format: string): number | undefined {
 
 /**
  * Checks each file's own `format` and `version` against the current schemas, so a scenario made
- * for an older (or newer) 9to5 shows a clear message instead of failing later (SCR-051). Files
+ * for an older (or newer) 9to5 shows a clear message instead of failing later (SCR-054). Files
  * that are not valid JSON are left to Validate JSON.
  */
 export function checkVersions(texts: ReadonlyMap<string, string>): VersionProblem[] {

@@ -1,6 +1,6 @@
 import { PACKAGE_FORMAT } from "../../workweek";
 
-/** Where a file sits in the Scenario Editor (SCR-051). */
+/** Where a file sits in the Scenario Editor (SCR-054). */
 export type FormatGroup = "package" | "floorplan" | "library" | "config";
 
 /** What the editor knows about one JSON format: its short name, group and what it depends on. */

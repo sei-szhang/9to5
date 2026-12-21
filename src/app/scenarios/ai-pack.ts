@@ -167,7 +167,7 @@ function wholePack(files: ReadonlyMap<string, string>): AiPack {
 }
 
 /**
- * The Create from AI pack of a tab (SCR-051). It holds the schema, the example and the current
+ * The Create from AI pack of a tab (SCR-054). It holds the schema, the example and the current
  * JSON, plus the files this one depends on (floor spec or banks). `files` is the scenario's
  * current texts by path. Undefined when the file's format is unknown.
  */

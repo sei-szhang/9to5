@@ -96,7 +96,7 @@ export const doorSchema = z.strictObject({
   leafLengthPx: positive.optional(),
   hostWallIds: z.array(idSchema),
   leadsOutside: z.boolean(),
-  /** Secure (badge) door: a connected space is restricted (floorplan spec, SCR-030). */
+  /** Secure (badge) door: a connected space is restricted (blueprint, SCR-030). */
   secure: z.boolean().optional(),
   /** Elevator car door: the connector id of the car it opens into (SCR-030). */
   elevatorId: idSchema.optional(),

@@ -26,6 +26,6 @@ export function formatProblem(p: PlanProblem): string {
 export function formatProblemList(problems: readonly PlanProblem[]): string {
   const errors = problems.filter((p) => p.severity === "error");
   const warnings = problems.filter((p) => p.severity === "warning");
-  const head = `Floorplan spec check: ${errors.length} error(s), ${warnings.length} warning(s).`;
+  const head = `Blueprint spec check: ${errors.length} error(s), ${warnings.length} warning(s).`;
   return [head, ...[...errors, ...warnings].map(formatProblem)].join("\n");
 }

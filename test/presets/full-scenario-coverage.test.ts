@@ -15,35 +15,35 @@ const isObject = (v: unknown): v is Json =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
 const ONE_SCALE =
-  "A building has one scale method; the Floor Spec Schema preset samples the others (it uses cad).";
+  "A building has one scale method; the Blueprint Schema preset samples the others (it uses cad).";
 const DEFAULT_FIGURE =
   "Two variants cannot show all three values; medium and neutral are what an omitted field gives.";
 
 /** Schema keys that need no sample, each with the reason. */
 const EXEMPT: Readonly<Record<string, string>> = {
-  "floorplan/building/scale/method = cad": ONE_SCALE,
-  "floorplan/building/scale/method = door-width": ONE_SCALE,
-  "floorplan/building/scale/method = known-measurement": ONE_SCALE,
-  "floorplan/building/scale/method = scale-bar": ONE_SCALE,
-  "scenario/variants[]/player/person/face = neutral": DEFAULT_FIGURE,
-  "scenario/variants[]/player/person/height = medium": DEFAULT_FIGURE,
-  "scenario/variants[]/player/person/size = medium": DEFAULT_FIGURE,
+  "blueprint/building/scale/method = cad": ONE_SCALE,
+  "blueprint/building/scale/method = door-width": ONE_SCALE,
+  "blueprint/building/scale/method = known-measurement": ONE_SCALE,
+  "blueprint/building/scale/method = scale-bar": ONE_SCALE,
+  "variants/variants[]/player/person/face = neutral": DEFAULT_FIGURE,
+  "variants/variants[]/player/person/height = medium": DEFAULT_FIGURE,
+  "variants/variants[]/player/person/size = medium": DEFAULT_FIGURE,
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .scnr (the loader ignores it).",
 };
 
 function schemaOf(doc: Json): { name: string; schema: Json } {
   const format = String(doc.format).replace(/^9to5-/, "");
-  if (format === "floorplan") {
+  if (format === "blueprint") {
     return {
-      name: "floorplan",
-      schema: JSON.parse(read("docs/floorplan-spec/9to5-floorplan.v1.schema.json")) as Json,
+      name: "blueprint",
+      schema: JSON.parse(read("docs/blueprint-spec/9to5-blueprint.v1.schema.json")) as Json,
     };
   }
   if (format === "scenario") {
     return {
       name: "scenario",
-      schema: JSON.parse(read("docs/workweek/schemas/scenario.v2.schema.json")) as Json,
+      schema: JSON.parse(read("docs/workweek/schemas/scenario.v3.schema.json")) as Json,
     };
   }
   const file = `docs/workweek/schemas/${format}.v${String(doc.version)}.schema.json`;
@@ -142,12 +142,17 @@ class Coverage {
 function scenarioDocs(): Json[] {
   const pkg = JSON.parse(read(`${FOLDER}full-scenario-test.scnr`)) as Json;
   const lib = pkg.library as Json;
-  const files = new Set<string>([pkg.floorSpec as string]);
+  const files = new Set<string>([pkg.blueprint as string]);
   for (const v of Object.values(lib)) {
     if (typeof v === "string") files.add(v);
     else for (const p of v as { file: string }[]) files.add(p.file);
   }
-  for (const variant of pkg.variants as { config: Record<string, string> }[]) {
+  const variantsFile = pkg.variants as string;
+  files.add(variantsFile);
+  const variants = JSON.parse(read(`${FOLDER}${variantsFile}`)) as {
+    variants: { config: Record<string, string> }[];
+  };
+  for (const variant of variants.variants) {
     for (const f of Object.values(variant.config)) files.add(f);
   }
   return [pkg, ...[...files].map((f) => JSON.parse(read(`${FOLDER}${f}`)) as Json)];

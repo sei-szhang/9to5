@@ -61,7 +61,7 @@ export interface PlayScreenProps {
   readonly seed: number;
   /** Start room or "random" (see `SessionOptions.start`). */
   readonly start?: SessionOptions["start"];
-  /** Real minutes per workday for the 9to5 clock; undefined = no clock (Free Play). */
+  /** Real minutes per workday for the 9to5 clock; undefined = no clock. */
   readonly dayLengthMinutes?: number | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;

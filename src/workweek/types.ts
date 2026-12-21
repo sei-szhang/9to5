@@ -51,7 +51,7 @@ export interface CoworkerPlacement {
 export interface ScenarioPaths {
   /** The variant's `9to5-setup` file (cfg/). */
   readonly setup: string;
-  readonly floorplan: string;
+  readonly blueprint: string;
   readonly furnishingBank: string;
   readonly furnishingLayout: string;
   readonly peopleBank: string;
@@ -367,7 +367,6 @@ export interface GameplayRules {
   readonly clock: {
     readonly dayStart: string;
     readonly dayEnd: string;
-    readonly realMinutesPerDay: number;
   };
   readonly reputation: { readonly start: number; readonly min: number; readonly max: number };
   readonly meeting: { readonly joinCutoffMinutes: number; readonly latestEnd: string };

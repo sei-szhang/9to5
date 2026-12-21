@@ -1,4 +1,4 @@
-import { compileFloorPlan, formatProblem, validateFloorPlan } from "../../plan";
+import { compileBlueprint, formatProblem, validateBlueprint } from "../../plan";
 import type { BuildingSpec } from "../../core";
 import {
   dirOf,
@@ -12,7 +12,7 @@ import {
 } from "../../workweek";
 import type { ScenarioFolder } from "./bundled";
 
-/** What a scenario folder opens as: a full scenario, a lone floor spec, or problems. */
+/** What a scenario folder opens as: a full scenario, a lone blueprint, or problems. */
 export type OpenedFolder =
   | {
       readonly kind: "scenario";
@@ -33,12 +33,14 @@ export function packageFileOf(folder: ScenarioFolder): string | undefined {
 /** The folder's parsed package, when it has a valid one. */
 export function packageOf(folder: ScenarioFolder): ScenarioPackage | undefined {
   const file = packageFileOf(folder);
-  return file === undefined ? undefined : readPackage(file, folder.files.get(file)).pkg;
+  return file === undefined
+    ? undefined
+    : readPackage(file, folder.files.get(file), (n) => folder.files.get(n)).pkg;
 }
 
 /**
  * Loads and validates a scenario folder through its `.scnr` package (SCR-050). A package with
- * variants loads the variant `variantId` (else the first); one without is a floor spec alone,
+ * variants loads the variant `variantId` (else the first); one without is a blueprint alone,
  * which stays playable.
  */
 export function openFolder(
@@ -53,7 +55,7 @@ export function openFolder(
   if (file === undefined) {
     return { kind: "failed", message: `This folder has no ${packageName(folder.id)} file.` };
   }
-  const read = readPackage(file, files.get(file));
+  const read = readPackage(file, files.get(file), (n) => files.get(n));
   if (!read.pkg) {
     return {
       kind: "failed",
@@ -89,11 +91,11 @@ export function openFolder(
     );
     return { kind: "scenario", scenario: load.scenario, assets };
   }
-  const planDoc = files.get(pkg.floorSpec);
+  const planDoc = files.get(pkg.blueprint);
   if (planDoc === undefined) {
-    return { kind: "failed", message: `The floor spec ${pkg.floorSpec} is missing.` };
+    return { kind: "failed", message: `The blueprint ${pkg.blueprint} is missing.` };
   }
-  const check = validateFloorPlan(structuredClone(planDoc));
+  const check = validateBlueprint(structuredClone(planDoc));
   if (!check.plan || !check.playable) {
     return {
       kind: "failed",
@@ -103,5 +105,5 @@ export function openFolder(
         .join(" ")}`,
     };
   }
-  return { kind: "building", spec: compileFloorPlan(check.plan, stamp) };
+  return { kind: "building", spec: compileBlueprint(check.plan, stamp) };
 }

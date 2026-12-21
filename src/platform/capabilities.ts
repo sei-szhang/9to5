@@ -15,7 +15,7 @@ export async function probeCapabilities(): Promise<CapabilityReport> {
   return {
     protocol: protocolOf(location.protocol),
     userAgent: navigator.userAgent,
-    items: [probeWebGl2(), indexedDb, persistent, workers, wasm, ocrStatus(workers, wasm)],
+    items: [probeWebGl2(), indexedDb, persistent, workers, wasm],
   };
 }
 
@@ -99,25 +99,6 @@ function probeWasm(): CapabilityStatus {
   return valid
     ? { id: "wasm", label: "WebAssembly", state: "ok", detail: "Available" }
     : { id: "wasm", label: "WebAssembly", state: "missing", detail: "Not available" };
-}
-
-/** OCR needs workers and WebAssembly; the full check is spike SP-1 in Diagnostics. */
-function ocrStatus(workers: CapabilityStatus, wasm: CapabilityStatus): CapabilityStatus {
-  if (workers.state === "ok" && wasm.state === "ok") {
-    return {
-      id: "ocr",
-      label: "OCR (Tesseract)",
-      state: "ok",
-      detail: "Bundled English model. Run the SP-1 self-test in Diagnostics to confirm.",
-    };
-  }
-  return {
-    id: "ocr",
-    label: "OCR (Tesseract)",
-    state: "missing",
-    detail: "Requires Web Workers and WebAssembly.",
-    fallback: "Room labels are entered by hand in the wizard.",
-  };
 }
 
 async function settle(

@@ -1,8 +1,8 @@
 {
   "format": "9to5-furnishing-layout",
   "version": 2,
-  "id": "demo-layout-alternate-palettes",
-  "buildingId": "fb-workweek-demo",
+  "id": "fst-layout",
+  "buildingId": "fb-full-scenario-test",
   "placements": [
     {
       "id": "west-desk",
@@ -15,7 +15,7 @@
         50.0,
         33.333333
       ],
-      "paletteId": "cool"
+      "paletteId": "warm"
     },
     {
       "id": "east-desk",
@@ -28,7 +28,7 @@
         50.0,
         33.333333
       ],
-      "paletteId": "warm"
+      "paletteId": "cool"
     },
     {
       "id": "team-chair",
@@ -40,7 +40,7 @@
         75.0,
         33.333333
       ],
-      "paletteId": "warm"
+      "paletteId": "cool"
     },
     {
       "id": "break-water",
@@ -52,7 +52,7 @@
         25.0,
         80.0
       ],
-      "paletteId": "warm"
+      "paletteId": "cool"
     },
     {
       "id": "break-counter",
@@ -79,7 +79,7 @@
         50.0,
         75.0
       ],
-      "paletteId": "cool"
+      "paletteId": "warm"
     },
     {
       "id": "break-shelf",
@@ -117,7 +117,7 @@
         37.5,
         31.666667
       ],
-      "paletteId": "cool"
+      "paletteId": "warm"
     },
     {
       "id": "break-fridge",
@@ -129,7 +129,7 @@
         87.5,
         40.0
       ],
-      "paletteId": "warm"
+      "paletteId": "cool"
     },
     {
       "id": "conference-table-center",
@@ -142,7 +142,7 @@
         50.0,
         51.666667
       ],
-      "paletteId": "cool"
+      "paletteId": "warm"
     },
     {
       "id": "conference-chair-north",
@@ -154,7 +154,7 @@
         50.0,
         32.333333
       ],
-      "paletteId": "cool"
+      "paletteId": "warm"
     },
     {
       "id": "conference-chair-south",
@@ -166,7 +166,7 @@
         50.0,
         71.0
       ],
-      "paletteId": "warm"
+      "paletteId": "cool"
     },
     {
       "id": "lobby-plant",

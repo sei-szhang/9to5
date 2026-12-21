@@ -7,7 +7,7 @@ const RECENT_EVENTS = 5;
 /** The workday ends at 17:00 (minutes after midnight). */
 const DAY_END_MINUTE = 17 * 60;
 
-/** One line of the AI Chat conversation, stamped with the game's week minute (none in Free Play). */
+/** One line of the AI Chat conversation, stamped with the game's week minute. */
 export interface AiLine {
   readonly role: "user" | "assistant";
   readonly content: string;

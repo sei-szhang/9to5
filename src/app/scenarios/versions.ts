@@ -1,4 +1,4 @@
-import floorSchemaText from "../../../docs/floorplan-spec/9to5-floorplan.v1.schema.json?raw";
+import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v1.schema.json?raw";
 import { latestVersion, PACKAGE_FORMAT, PACKAGE_VERSION } from "../../workweek";
 import { infoOf, peekFormat } from "./formats";
 
@@ -8,9 +8,12 @@ export interface VersionProblem {
   readonly message: string;
 }
 
+/** The format id the blueprint had before it was renamed (SCR-061). */
+const LEGACY_BLUEPRINT_FORMAT = "9to5-floorplan";
+
 const FIX = "Fix it by hand, or give it to an AI with the zip from its Create from AI tab.";
 
-/** The version of the floor spec schema (`const` in the schema file). */
+/** The version of the blueprint schema (`const` in the schema file). */
 const FLOOR_VERSION = ((): number => {
   const doc = JSON.parse(floorSchemaText) as { properties?: { version?: { const?: number } } };
   return doc.properties?.version?.const ?? 1;
@@ -20,7 +23,7 @@ const FLOOR_VERSION = ((): number => {
 export function currentVersion(format: string): number | undefined {
   // The .scnr has a JSON Schema like every other file; fall back to the code's version.
   if (format === PACKAGE_FORMAT) return latestVersion(format) ?? PACKAGE_VERSION;
-  if (format === "9to5-floorplan") return FLOOR_VERSION;
+  if (format === "9to5-blueprint") return FLOOR_VERSION;
   return latestVersion(format);
 }
 
@@ -42,7 +45,12 @@ export function checkVersions(texts: ReadonlyMap<string, string>): VersionProble
       continue;
     }
     const current = infoOf(format) ? currentVersion(format) : undefined;
-    if (current === undefined) {
+    if (format === LEGACY_BLUEPRINT_FORMAT) {
+      out.push({
+        file,
+        message: `${file} uses the old format "${LEGACY_BLUEPRINT_FORMAT}". The floor spec is now called the blueprint: change "format" to "9to5-blueprint" and put the file in bp/. ${FIX}`,
+      });
+    } else if (current === undefined) {
       out.push({
         file,
         message: `${file} has the format "${format}", which this 9to5 does not know. ${FIX}`,

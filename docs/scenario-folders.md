@@ -15,42 +15,43 @@ folder looks like this:
 
 ```
 content/user/my-office/
-  my-office.scnr           the package: metadata, every file of the scenario, the variants
-  floor-spec.json          the floor spec (next to the .scnr)
+  my-office.scnr           the package: metadata and the path of every file of the scenario
+  bp/blueprint.json        the blueprint (the building), in bp/ next to cfg/ and lib/
   lib/                     the library: banks shared by every variant
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  sudoku-puzzles-bank.json
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     configs: how a variant uses the library
-    setup.json  furnishing-layout.json  player-schedule-setup.json
+    variants.json            the variants (who plays, where, with which configs)
+    setup.json  furnishings.json  player-schedule-setup.json
     gameplay-rules.json  building-finishes.json
 ```
 
 The `.scnr` file is named after its folder (`my-office/my-office.scnr`) and works like a C#
 `.csproj`: it is the one file that ties the folder together. Every other file is found through it,
 by its path relative to the folder, so the names inside `lib/` and `cfg/` are up to you. A folder
-with only a `.scnr` and a floor spec is playable (walk the building, no gameplay).
+with only a `.scnr` and a blueprint is playable (walk the building, no gameplay).
 
 ## The `.scnr` file
 
-JSON, format `9to5-scenario`, version 2. Code: `src/workweek/package.ts` (zod schema); the JSON Schema
-`docs/workweek/schemas/scenario.v2.schema.json` is generated from it (`UPDATE_SCHEMAS=1 npm test` rewrites
+JSON, format `9to5-scenario`, version 3. Code: `src/workweek/package.ts` (zod schema); the JSON Schema
+`docs/workweek/schemas/scenario.v3.schema.json` is generated from it (`UPDATE_SCHEMAS=1 npm test` rewrites
 it; a test fails when they differ). The Scenario Editor's version check and the whole-scenario Create
 from AI zip use it like every other schema.
 
 | Field         | Required | Meaning                                                                   |
 | ------------- | -------- | ------------------------------------------------------------------------- |
 | `format`      | yes      | `"9to5-scenario"`                                                          |
-| `version`     | yes      | `2`                                                                        |
+| `version`     | yes      | `3`                                                                        |
 | `name`        | yes      | Title shown in the lists                                                   |
 | `description` | no       | One or two sentences                                                       |
 | `author`      | no       | Person, team or tool that made it                                          |
 | `source`      | no       | Where the content came from (hand-written, AI and prompt, generator, ...)  |
 | `created`     | no       | `YYYY-MM-DD`                                                               |
 | `modified`    | no       | `YYYY-MM-DD` (set by the Scenario Editor on save)                             |
-| `floorSpec`   | yes      | Path of the floor spec (`floor-spec.json`)                                 |
+| `blueprint`   | yes      | Path of the blueprint (`bp/blueprint.json`)                                 |
 | `library`     | with variants | Paths of the banks (below)                                            |
-| `variants`    | no       | The ways to play the scenario (below); none means floor spec only          |
+| `variants`    | with library | Path of the variants file (`cfg/variants.json`, below); none means blueprint only |
 
 Paths are relative to the folder, lower-case, `/` between folders, ending in `.json`, never `..`.
 
@@ -58,7 +59,7 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 `scheduleBank` (required), `decorationBank` (optional, used by building finishes) and
 `puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`).
 
-**`variants`**: each variant uses the same floor spec and library with its own configs and its own
+**`variants`**: each variant uses the same blueprint and library with its own configs and its own
 player. Variant ids are unique, lower-case words with dashes.
 
 | Field                   | Meaning                                                                    |
@@ -69,20 +70,39 @@ player. Variant ids are unique, lower-case words with dashes.
 | `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
 | `player.person`         | Looks (SCR-052): `height` short/medium/tall, `size` small/medium/large, `skinColor`, `clothingColor` (the "body color"), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
 | `config.setup`          | `9to5-setup` version 3: coworker placements and bindings (no file list)    |
-| `config.furnishingLayout` | Furnishing layout                                                       |
+| `config.furnishingLayout` | Furnishings layout                                                     |
 | `config.playerSchedule` | Player schedule setup                                                      |
 | `config.rules`          | Gameplay rules                                                             |
 | `config.finishes`       | Building finishes (optional)                                               |
 
-The Full Scenario Test's package, shortened:
+**The variants file** (`cfg/variants.json`, format `9to5-variants`, version 1; JSON Schema
+`docs/workweek/schemas/variants.v1.schema.json`, also generated from `src/workweek/package.ts`) holds
+`{ "format", "version", "id" (optional), "variants": [...] }`. The Scenario Editor shows it as the
+Variants tab under Config. Each variant uses the same blueprint and library with its own configs
+and its own player. Variant ids are unique, lower-case words with dashes.
+
+| Field                   | Meaning                                                                    |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `id`                    | `alice`                                                                    |
+| `player.name`           | The player's name                                                          |
+| `player.title`          | Job title                                                                  |
+| `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
+| `player.person`         | Looks (SCR-052): `height` short/medium/tall, `size` small/medium/large, `skinColor`, `clothingColor` (the "body color"), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
+| `config.setup`          | `9to5-setup` version 3: coworker placements and bindings (no file list)    |
+| `config.furnishingLayout` | The Furnishings layout: where each furnishing goes. One layout takes any mix of `paletteId` values, so a scenario needs one, shared by its variants |
+| `config.playerSchedule` | The Schedule: which schedule entries the player's day uses                 |
+| `config.rules`          | Gameplay rules (no day length: that is a game setting)                     |
+| `config.finishes`       | Building finishes (optional)                                               |
+
+The Full Scenario Test's package and its variants file, shortened:
 
 ```json
 {
   "format": "9to5-scenario",
-  "version": 2,
+  "version": 3,
   "name": "Full Scenario Test",
   "author": "9to5 project",
-  "floorSpec": "floor-spec.json",
+  "blueprint": "bp/blueprint.json",
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",
     "decorationBank": "lib/decoration-bank.json",
@@ -93,6 +113,14 @@ The Full Scenario Test's package, shortened:
     "scheduleBank": "lib/schedule-bank.json",
     "puzzleBanks": [{ "gameType": "sudoku-4x4", "file": "lib/sudoku-puzzles-bank.json" }]
   },
+  "variants": "cfg/variants.json"
+}
+```
+
+```json
+{
+  "format": "9to5-variants",
+  "version": 1,
   "variants": [
     {
       "id": "alice",
@@ -107,7 +135,7 @@ The Full Scenario Test's package, shortened:
       },
       "config": {
         "setup": "cfg/setup.json",
-        "furnishingLayout": "cfg/furnishing-layout.json",
+        "furnishingLayout": "cfg/furnishings.json",
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json"
@@ -117,11 +145,13 @@ The Full Scenario Test's package, shortened:
 }
 ```
 
-Bob, the second variant, starts in `f1-office-east` and uses `cfg/furnishing-layout-palettes.json`.
-A file the package names that is missing, a wrong path, a duplicate variant id or a start room with
-no start computer are reported when the scenario loads (Scenario Inspector, Play). Play uses the
-first variant, or the one in the link (`#/play/preset%2Ffull-scenario-test?mode=timed&variant=bob`); a variant
-picker on the Play screen comes later.
+Bob, the second variant, starts in `f1-office-east` and looks different. A file the package names
+that is missing, a wrong path, a duplicate variant id or a start room with no start computer are
+reported when the scenario loads (Scenario Inspector, Play). Play uses the variant picked in the
+lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob`).
+
+**Old files.** `9to5-floorplan` files (now `9to5-blueprint`), `.scnr` version 2 and `floor-spec.json`
+are flagged by the editor's version check; convert them by hand or with Create from AI.
 
 ## The Full Scenario Test and its coverage
 
@@ -133,7 +163,7 @@ and the scenario does not use. It lists each exception with its reason (a buildi
 method; two variants cannot show three values of a look field; the legacy finishes `decorationBank`).
 It also fails when a newly bundled schema has no file in the scenario.
 
-**Building** (36 m by 14 m, two floors, `fb-workweek-demo`). One long corridor runs along y = 6 to 8 on both floors; both start
+**Building** (36 m by 14 m, three floors (floor 3 covers only the north part), `fb-full-scenario-test`). One long corridor runs along y = 6 to 8 on every floor; both start
 rooms are on it.
 
 | Floor 1 (west to east)                                                                                  | Floor 2 (west to east)                                                              |
@@ -146,7 +176,7 @@ rooms are on it.
 It also holds a column, a fixed counter, a planter (`other`) and a shaft (obstacles), every POI kind,
 the stairs and elevator connectors, notes, wall and floor heights, and the wall kinds. Routes from
 Bob's desk (x 12): break room 4 m, the east wing (stairs, lift, storage) 14 to 24 m along the
-corridor, lobby 22 m. Floor 2 is reached by the stairs or lift at x 25 to 28.
+corridor, lobby 22 m. Floors 2 and 3 are reached by the stairs or lift at x 25 to 28. Floor 3 has Lounge 301, Library 302 and Corner office 303; the stairs there go both up and down on floor 2 (it has a stairs-up and a stairs-down badge).
 
 **Finishes**: the default preset has white walls (`#FFFFFF`) and gray floors (`#8C8C8C`). Five
 rooms use slightly different presets (conference blue, warm kitchen, stone lobby, a darker floor in
@@ -163,7 +193,7 @@ Check a package outside the game with `python docs/workweek/tools/check_example.
 ## For an AI writing a scenario
 
 1. Make one folder named in lower-case words with dashes (`my-office`).
-2. Write the floor spec by `docs/floorplan-spec/authoring-handoff.md` as `floor-spec.json`, the banks
+2. Write the blueprint by `docs/blueprint-spec/authoring-handoff.md` as `bp/blueprint.json`, the banks
    into `lib/` and the configs into `cfg/` by `docs/workweek/authoring-guide.md`. The setup is
    version 3: leave out `files` and `puzzleBanks` (they are in the `.scnr`), and building finishes
    need no `decorationBank` field.
@@ -184,20 +214,20 @@ Check a package outside the game with `python docs/workweek/tools/check_example.
 
 ## Using a scenario
 
-- **Play** lists every scenario with Timed Play and Free Play; presets are read-only.
-- **Scenario Inspector** (the list) has **Create scenario** (a `.scnr` and a small floor spec) and
+- **Play** lists every scenario with a Play button; presets are read-only.
+- **Scenario Inspector** (the list) has **Create scenario** (a `.scnr` and a small blueprint) and
   **Import scenario**: pick a `.scnr` file. If it is already in the connected `content/user/`
   folder it is opened; otherwise the browser asks for the folder around it (the folder picker opens
   there) and the folder is copied into your scenarios, with the `.scnr` renamed to match its new
   folder. Browsers without File System Access import a `.zip` of a scenario folder instead.
   **Inspect** opens it in the **Scenario Editor** (SCR-054):
-  - Tabs: **Floor Spec**, **Config** (`cfg/`), **Library** (`lib/`) and **Create from AI**. Sub-tabs
+  - Tabs: **Blueprint**, **Config** (`cfg/`), **Library** (`lib/`) and **Create from AI**. Sub-tabs
     use short names from each file's format (Furnishings, Decor, People, Dialogue, Tasks, Schedule,
-    Trivia, Puzzles; Coworkers, Layout, Day plan, Rules, Finishes); the file name is in bold inside.
+    Trivia, Puzzles; Coworkers, Furnishings, Schedule, Rules, Finishes, and Variants); the file name is in bold inside.
   - The `.scnr` shows in a box above the section buttons on every tab. Name, description, author and
     source are editable.
   - Each file has Validate JSON, search, and its own Save and Discard. The section button reads
-    "Save Config", "Save Floor Spec" or "Save Library". Leaving with unsaved edits asks first.
+    "Save Config", "Save Blueprint" or "Save Library". Leaving with unsaved edits asks first.
   - **Create from AI**: every file, and the whole scenario, has **Download spec** (a zip with the
     schema, an example, the current JSON and the files it depends on) and **Copy AI instructions**.
   - A version check lists files whose `format` or `version` does not match the current schemas;

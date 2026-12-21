@@ -37,12 +37,11 @@ function scenario(): Scenario {
 }
 
 describe("playtest polish (SCR-034)", () => {
-  it("the day-length setting decides a scenario run, not the scenario's own default", () => {
+  it("the day-length setting decides a run, and the rules have no day length", () => {
     const sc = scenario();
-    const own = sc.files.rules.clock.realMinutesPerDay;
-    expect(dayLengthFor(sc, 1, false)).toBe(1);
-    expect(dayLengthFor(sc, undefined, false)).toBe(own);
-    expect(dayLengthFor(undefined, 6, true)).toBeUndefined();
+    expect(dayLengthFor(1)).toBe(1);
+    expect(dayLengthFor(undefined)).toBeGreaterThan(0);
+    expect(sc.files.rules.clock).not.toHaveProperty("realMinutesPerDay");
   });
 
   it("a completed task raises a reward notice with EP and PP", () => {

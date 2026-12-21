@@ -15,7 +15,7 @@ const MAX_LISTED = 5;
 
 /** What every prompt knows about the world right now. */
 export interface WorldContext {
-  /** Week minute; undefined in Free Play, which has no clock. */
+  /** Week minute. */
   readonly minute?: number | undefined;
   readonly player?: { readonly name: string; readonly title: string } | undefined;
   /** Name of the building or scenario, if known. */

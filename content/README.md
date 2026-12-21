@@ -12,14 +12,14 @@ Bundled into `9to5.html` at build time (only the presets):
 
 | Preset folder           | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |
-| `full-scenario-test/`   | "Full Scenario Test": the synthetic scenario with floor spec, library, configs, GLBs and two variants (Alice, Bob) |
-| `floor-spec-schema/`    | "Floor Spec Schema": the floorplan spec schema example (floor spec only; uses every kind and type the schema allows; copy of `docs/floorplan-spec/schema-example.json`) |
+| `full-scenario-test/`   | "Full Scenario Test": the synthetic scenario with blueprint, library, configs, GLBs and two variants (Alice, Bob) |
+| `blueprint-schema/`    | "Blueprint Schema": the blueprint schema example (blueprint only; uses every kind and type the schema allows; copy of `docs/blueprint-spec/schema-example.json`) |
 
 A **scenario** is one folder. It holds:
 
-- `<folder>.scnr`: the package (format `9to5-scenario` version 2): metadata, every file of the
-  scenario and its variants. Every scenario has one; `docs/scenario-folders.md` describes it.
-- The floor spec (`9to5-floorplan`) next to the `.scnr`. A folder with only these two is playable.
+- `<folder>.scnr`: the package (format `9to5-scenario` version 3): metadata and the path of every file of the
+  scenario, including `cfg/variants.json`. Every scenario has one; `docs/scenario-folders.md` describes it.
+- The blueprint (`9to5-blueprint`) in `bp/blueprint.json`. A folder with only the `.scnr` and a blueprint is playable.
 - `lib/`: the banks and `lib/assets/*.glb`, shared by every variant.
 - `cfg/`: each variant's configs (setup v3, furnishing layout, player schedule, rules, finishes).
 
@@ -28,7 +28,7 @@ worked out from the files the `.scnr` names):
 
 | Element           | Files (formats)                                                      |
 | ----------------- | -------------------------------------------------------------------- |
-| Floor plan        | the floor spec (`9to5-floorplan`)                                    |
+| Blueprint        | the blueprint (`9to5-blueprint`)                                    |
 | Furnishings       | furnishing bank and layout, plus `lib/assets/*.glb`                  |
 | Finishes          | `building-finishes` and its decoration bank                          |
 | People            | people bank (coworker placements are in `cfg/setup.json`)            |

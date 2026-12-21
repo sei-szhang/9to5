@@ -11,7 +11,7 @@ reach rules (talk within 1.8 m, use the computer within 1.8 m) and its notificat
 deterministic for a seed (default 7), so a script always gives the same result.
 
 ```ts
-import { demoScenario } from "../helpers/demo-scenario"; // the bundled Work Week Demo, loaded once
+import { demoScenario } from "../helpers/demo-scenario"; // the bundled Full Scenario Test, loaded once
 import { Playtest } from "../helpers/playtest";
 
 const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough per test
@@ -27,7 +27,7 @@ const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough pe
 | First person | `setFirstPerson(on)`, `holdFirstPerson({ forward, strafe, turn }, seconds)` (W/S, Q/E, A/D as the Play screen steps them), `stepFirstPerson(input, dt)`, `startWalk(point)` (click-walk without waiting), `g.fp` (heading and look-around); see `test/e2e/first-person.test.ts` |
 | Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (coworker spots, start computer) |
 
-Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Work Week Demo script
+Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Full Scenario Test script
 is `test/e2e/full-scenario-test.test.ts`. Real floor plans never go in tests; use synthetic scenarios.
 
 ### Adding a test for something new
@@ -48,7 +48,7 @@ is `test/e2e/full-scenario-test.test.ts`. Real floor plans never go in tests; us
 ## 2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)
 
 After `npm run build`, it opens `dist/9to5.html` from `file://` in headless Chromium and visits
-the menu, the Play lobby, the Work Week Demo (waits for the 3D view and the 9to5 clock), a coworker click, the first-person
+the menu, the Play lobby, the Full Scenario Test (waits for the 3D view and the 9to5 clock), a coworker click, the first-person
 view (eye button; S walks back, D turns) and the Scenario Inspector. It saves a PNG of each to `test-output/smoke/` and fails on any page error or
 console error. CI runs it in the build job and uploads the screenshots as the `smoke-screenshots`
 artifact (kept 14 days). Locally, Playwright's Chromium is used, or set `CHROME_PATH`.

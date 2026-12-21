@@ -1,14 +1,14 @@
 /**
- * Instructions for any AI that writes a floorplan spec from real floor plans (SCR-028), taken from
- * the "AI instructions" of `docs/floorplan-spec/authoring-handoff.md` (revised v1 contract). Shown
+ * Instructions for any AI that writes a blueprint from real floor plans (SCR-028), taken from
+ * the "AI instructions" of `docs/blueprint-spec/authoring-handoff.md` (revised v1 contract). Shown
  * on the Scenario Inspector screen. Keep the two in step.
  */
-export const AUTHORING_PROMPT = `You are writing a 9to5 floorplan spec: one JSON document that describes a building's floors for the 9to5 game.
-Inputs: the floor plan images or PDFs, the JSON Schema "9to5-floorplan.v1.schema.json", the example "schema-example.json", any confirmed corrections and, when revising, the latest JSON.
+export const AUTHORING_PROMPT = `You are writing a 9to5 blueprint: one JSON document that describes a building's floors for the 9to5 game.
+Inputs: the floor plan images or PDFs, the JSON Schema "9to5-blueprint.v1.schema.json", the example "schema-example.json", any confirmed corrections and, when revising, the latest JSON.
 
 Deliverable and precedence
 
-Write one complete JSON document for the 9to5 game. Use "format": "9to5-floorplan" and "version": 1. Return only the full JSON. Validate it against the supplied schema.
+Write one complete JSON document for the 9to5 game. Use "format": "9to5-blueprint" and "version": 1. Return only the full JSON. Validate it against the supplied schema.
 
 Use confirmed corrections to interpret ambiguous or erroneous parts of the drawing. Preserve stable IDs and unrelated geometry when revising an existing file. If an ID changes, update every reference to it. Record a confirmed or inferred interpretation in the affected element's "note". Use "uncertain" for unresolved building-wide questions. If evidence is missing, describe the assumption and its limits. Do not invent room numbers, floors, stairs, or doors to clear a validator message.
 

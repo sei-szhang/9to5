@@ -11,7 +11,7 @@ The files under this directory specify the agreed Work Week MVP. The original do
 | Minigames | [Five-format scope, Work Week 1.1 fixture and offline sources](minigames.md) |
 | Verification | [Acceptance checks](acceptance-checks.md) |
 
-Work Week subphases **1.1–1.4** are scoped increments for this handoff. Keep the repo’s existing milestone names and use the explicitly requested increment. The original project phases and legacy gameplay/content designs retain their historical meaning. If their Work Week instructions conflict, the current requirements and gameplay guide take precedence. Use the structured floorplan JSON path and synthetic fixtures for Claude and GitHub. Real plans and their derived JSON remain in the private authoring and local-play workflow.
+Work Week subphases **1.1–1.4** are scoped increments for this handoff. Keep the repo’s existing milestone names and use the explicitly requested increment. The original project phases and legacy gameplay/content designs retain their historical meaning. If their Work Week instructions conflict, the current requirements and gameplay guide take precedence. Use the structured blueprint JSON path and synthetic fixtures for Claude and GitHub. Real plans and their derived JSON remain in the private authoring and local-play workflow.
 
 ## What to implement
 

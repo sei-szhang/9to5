@@ -1,7 +1,7 @@
 {
   "format": "9to5-player-schedule-setup",
   "version": 1,
-  "id": "demo-schedule",
+  "id": "fst-schedule",
   "days": [
     {
       "day": "mon",

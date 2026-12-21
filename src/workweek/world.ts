@@ -8,7 +8,7 @@ import {
   type ObstacleSpec,
   type Vec2,
 } from "../core";
-import { PX_PER_M, type FloorPlan } from "../plan";
+import { PX_PER_M, type Blueprint } from "../plan";
 import {
   FloorModelCache,
   Navigator,
@@ -119,7 +119,7 @@ function square(c: Vec2, h: number): Vec2[] {
  */
 export function buildScenarioWorld(
   base: BuildingSpec,
-  plan: FloorPlan,
+  plan: Blueprint,
   files: ScenarioFiles,
   furnishings: readonly Furnishing[],
   /** Check only the start computers' floors now; the rest on demand (Play, SCR-040). */
@@ -163,7 +163,7 @@ export function buildScenarioWorld(
 }
 
 /** Coworkers face their room's center. */
-function facingIntoRoom(plan: FloorPlan, c: CoworkerPlacement): number {
+function facingIntoRoom(plan: Blueprint, c: CoworkerPlacement): number {
   const poly =
     plan.floors.find((f) => f.id === c.floorId)?.spaces.find((s) => s.id === c.spaceId)?.polygon ??
     [];

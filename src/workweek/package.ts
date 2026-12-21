@@ -5,12 +5,17 @@ import type { ScenarioPaths, ScenarioProblem } from "./types";
 /**
  * The `.scnr` scenario package (SCR-050, docs/scenario-folders.md): a JSON file named after its
  * folder (`full-scenario-test/full-scenario-test.scnr`) that says who made the scenario, lists
- * every file it is made of, and holds its variants. Like a C# `.csproj`, it is the one file that
- * ties the folder together: the floor spec sits next to it, banks in `lib/`, configs in `cfg/`.
+ * every file it is made of, and names its variants file. Like a C# `.csproj`, it is the one file
+ * that ties the folder together: the blueprint sits in `bp/`, banks in `lib/`, configs (and the
+ * variants file) in `cfg/`.
  */
 export const PACKAGE_FORMAT = "9to5-scenario";
 /** The package version this build reads. */
-export const PACKAGE_VERSION = 2;
+export const PACKAGE_VERSION = 3;
+/** Format id of the variants file (`cfg/variants.json`, SCR-061). */
+export const VARIANTS_FORMAT = "9to5-variants";
+/** The variants file version this build reads. */
+export const VARIANTS_VERSION = 1;
 /** File extension of a scenario package. */
 export const PACKAGE_EXT = ".scnr";
 
@@ -70,7 +75,15 @@ const variant = z.strictObject({
   config,
 });
 
-/** The zod schema of a `.scnr` file, version 2. */
+/** The zod schema of a variants file (`cfg/variants.json`), version 1. */
+export const variantsSchema = z.strictObject({
+  format: z.literal(VARIANTS_FORMAT),
+  version: z.literal(VARIANTS_VERSION),
+  id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
+  variants: z.array(variant).min(1),
+});
+
+/** The zod schema of a `.scnr` file, version 3. */
 export const packageSchema = z.strictObject({
   format: z.literal(PACKAGE_FORMAT),
   version: z.literal(PACKAGE_VERSION),
@@ -80,13 +93,20 @@ export const packageSchema = z.strictObject({
   source: text.optional(),
   created: date.optional(),
   modified: date.optional(),
-  floorSpec: path,
+  blueprint: path,
   library: library.optional(),
-  variants: z.array(variant).default([]),
+  /** Path of the variants file (`cfg/variants.json`); needed with a library. */
+  variants: path.optional(),
 });
 
-/** A parsed `.scnr` file. */
-export type ScenarioPackage = z.infer<typeof packageSchema>;
+/** A parsed `.scnr` file, as stored (the variants are only named). */
+export type PackageFile = z.infer<typeof packageSchema>;
+/** A package with its variants file read: `variants` holds the variants themselves. */
+export interface ScenarioPackage extends Omit<PackageFile, "variants"> {
+  /** Path of the variants file, when the package names one. */
+  readonly variantsFile: string | undefined;
+  readonly variants: readonly ScenarioVariant[];
+}
 /** One variant: a player identity and the configs it plays with. */
 export type ScenarioVariant = z.infer<typeof variant>;
 /** Who the player is in a variant. */
@@ -108,11 +128,36 @@ export function isPackageFile(name: string): boolean {
   return !name.includes("/") && name.endsWith(PACKAGE_EXT);
 }
 
+/** Reads a file of the scenario folder by its path: the parsed JSON, or undefined when missing. */
+export type PathReader = (path: string) => unknown;
+
+/** Parses and checks a variants document; the variants, or the problems. */
+export function readVariants(
+  file: string,
+  doc: unknown,
+): { readonly variants: readonly ScenarioVariant[]; readonly problems: ScenarioProblem[] } {
+  const parsed = variantsSchema.safeParse(doc);
+  const issues = (list: readonly { path: PropertyKey[]; message: string }[]): ScenarioProblem[] =>
+    list.slice(0, 8).map((i) => ({
+      file,
+      id: undefined,
+      message: `${i.path.length > 0 ? `${i.path.map(String).join(".")}: ` : ""}${i.message}`,
+    }));
+  if (!parsed.success) return { variants: [], problems: issues(parsed.error.issues) };
+  const problems: ScenarioProblem[] = [];
+  const seen = new Set<string>();
+  for (const v of parsed.data.variants) {
+    if (seen.has(v.id)) problems.push({ file, id: v.id, message: "Duplicate variant id." });
+    seen.add(v.id);
+  }
+  return { variants: parsed.data.variants, problems };
+}
+
 /**
- * Parses and checks a `.scnr` document: the schema, unique variant ids, and that a package with
- * variants has a library (and the reverse).
+ * Parses and checks a `.scnr` document: the schema, then the variants file it names (read with
+ * `read`), and that a package with variants has a library (and the reverse).
  */
-export function readPackage(file: string, doc: unknown): PackageResult {
+export function readPackage(file: string, doc: unknown, read: PathReader): PackageResult {
   const parsed = packageSchema.safeParse(doc);
   if (!parsed.success) {
     return {
@@ -124,30 +169,42 @@ export function readPackage(file: string, doc: unknown): PackageResult {
       })),
     };
   }
-  const pkg = parsed.data;
+  const { variants: variantsFile, ...rest } = parsed.data;
   const problems: ScenarioProblem[] = [];
-  const seen = new Set<string>();
-  for (const v of pkg.variants) {
-    if (seen.has(v.id)) problems.push({ file, id: v.id, message: "Duplicate variant id." });
-    seen.add(v.id);
+  let variants: readonly ScenarioVariant[] = [];
+  if (variantsFile !== undefined) {
+    const text = read(variantsFile);
+    if (text === undefined) {
+      problems.push({
+        file: variantsFile,
+        id: undefined,
+        message: "The variants file is missing.",
+      });
+    } else {
+      const r = readVariants(variantsFile, text);
+      variants = r.variants;
+      problems.push(...r.problems);
+    }
   }
-  if (pkg.variants.length > 0 && !pkg.library) {
+  if (variantsFile !== undefined && !rest.library) {
     problems.push({ file, id: undefined, message: "Variants need a library of banks." });
   }
-  if (pkg.library && pkg.variants.length === 0) {
-    problems.push({ file, id: undefined, message: "A library needs at least one variant." });
+  if (rest.library && variantsFile === undefined) {
+    problems.push({ file, id: undefined, message: "A library needs a variants file." });
   }
+  const pkg: ScenarioPackage = { ...rest, variantsFile, variants };
   return { pkg: problems.length === 0 ? pkg : undefined, problems };
 }
 
-/** The variant with `id`, else the first one; undefined for a floor-spec-only package. */
+/** The variant with `id`, else the first one; undefined for a blueprint-only package. */
 export function pickVariant(pkg: ScenarioPackage, id?: string): ScenarioVariant | undefined {
   return pkg.variants.find((v) => v.id === id) ?? pkg.variants[0];
 }
 
-/** Every file a package names (floor spec, library, every variant's configs), without repeats. */
+/** Every file a package names (blueprint, library, every variant's configs), without repeats. */
 export function packageFiles(pkg: ScenarioPackage): string[] {
-  const out = new Set<string>([pkg.floorSpec]);
+  const out = new Set<string>([pkg.blueprint]);
+  if (pkg.variantsFile !== undefined) out.add(pkg.variantsFile);
   if (pkg.library) {
     const { puzzleBanks, ...banks } = pkg.library;
     for (const p of Object.values(banks)) if (p !== undefined) out.add(p);
@@ -170,7 +227,7 @@ export function manifestOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadManife
   if (!lib) return undefined;
   const paths: ScenarioPaths = {
     setup: v.config.setup,
-    floorplan: pkg.floorSpec,
+    blueprint: pkg.blueprint,
     furnishingBank: lib.furnishingBank,
     furnishingLayout: v.config.furnishingLayout,
     peopleBank: lib.peopleBank,

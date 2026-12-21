@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import type { FloorPlan, PlanFloor } from "../../plan";
+import type { Blueprint, PlanFloor } from "../../plan";
 
 type P = readonly [number, number];
 const pts = (points: readonly P[]): string => points.map((p) => `${p[0]},${p[1]}`).join(" ");
@@ -11,7 +11,7 @@ const centroid = (poly: readonly P[]): P => [
 
 /** Props for {@link FloorSvg}. */
 export interface FloorSvgProps {
-  readonly plan: FloorPlan;
+  readonly plan: Blueprint;
   readonly floor: PlanFloor;
   readonly viewBox: string;
   /** Element ids to highlight (from the selected problem). */

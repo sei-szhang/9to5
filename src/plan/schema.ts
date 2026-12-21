@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { finite, idSchema, POI_KINDS, ROOM_TYPES } from "../core";
 
-/** `format` value of a structured floorplan spec (SCR-028). */
-export const FLOORPLAN_FORMAT = "9to5-floorplan";
+/** `format` value of a structured blueprint (SCR-028). */
+export const BLUEPRINT_FORMAT = "9to5-blueprint";
 /** Current `version` of the floor-plan format. */
-export const FLOORPLAN_VERSION = 1;
+export const BLUEPRINT_VERSION = 1;
 
 const positive = finite.refine((v) => v > 0, { error: "must be > 0" });
 /** `[x, y]` in meters, building frame: origin at a building corner, x right, y down. */
@@ -100,10 +100,10 @@ const start = z.strictObject({
   name: z.string().max(80).optional(),
 });
 
-/** Schema of a `9to5-floorplan` v1 file. Strict: unknown fields are problems, not ignored. */
-export const floorPlanSchema = z.strictObject({
-  format: z.literal(FLOORPLAN_FORMAT),
-  version: z.literal(FLOORPLAN_VERSION),
+/** Schema of a `9to5-blueprint` v1 file. Strict: unknown fields are problems, not ignored. */
+export const blueprintSchema = z.strictObject({
+  format: z.literal(BLUEPRINT_FORMAT),
+  version: z.literal(BLUEPRINT_VERSION),
   building: z.strictObject({
     id: planId.optional(),
     name: z.string().min(1).max(120),
@@ -122,10 +122,10 @@ export const floorPlanSchema = z.strictObject({
   uncertain: z.array(z.string().max(400)).default([]),
 });
 
-/** A parsed floorplan spec. */
-export type FloorPlan = z.infer<typeof floorPlanSchema>;
-/** One floor of a floorplan spec. */
-export type PlanFloor = FloorPlan["floors"][number];
+/** A parsed blueprint. */
+export type Blueprint = z.infer<typeof blueprintSchema>;
+/** One floor of a blueprint. */
+export type PlanFloor = Blueprint["floors"][number];
 /** A walkable space (room, corridor, lobby, open area). */
 export type PlanSpace = PlanFloor["spaces"][number];
 /** A door or opening between two spaces. */

@@ -1,10 +1,10 @@
 /**
  * A small valid floor plan spec to start a new scenario from: one floor with a lobby and an
- * office, an exterior door, an interior door and a start point. Edit it in the Floor Spec tab, or
+ * office, an exterior door, an interior door and a start point. Edit it in the Blueprint tab, or
  * replace it with a plan an AI wrote from the instructions under Create a Floor Plan from Image.
  */
 const TEMPLATE = `{
-  "format": "9to5-floorplan",
+  "format": "9to5-blueprint",
   "version": 1,
   "building": {
     "id": "fb-new-scenario",
@@ -161,6 +161,6 @@ const TEMPLATE = `{
 }`;
 
 /** The starting floor plan spec text for a new scenario called `title`. */
-export function newFloorPlanText(title: string): string {
+export function newBlueprintText(title: string): string {
   return TEMPLATE.replace('"__NAME__"', JSON.stringify(title));
 }

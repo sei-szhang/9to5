@@ -90,7 +90,7 @@ describe("the content/user folder (SCR-050)", () => {
   it("reads each scenario folder with its lib/ and cfg/ files and GLBs", async () => {
     const root = new FakeDir("user")
       .put("mine/mine.scnr", '{"format":"9to5-scenario"}')
-      .put("mine/floor-spec.json", "{}")
+      .put("mine/bp/blueprint.json", "{}")
       .put("mine/lib/people-bank.json", '{"a":1}')
       .put("mine/lib/assets/chair.glb", new Uint8Array([1, 2]))
       .put("mine/cfg/setup.json", "not json")
@@ -101,7 +101,7 @@ describe("the content/user folder (SCR-050)", () => {
     expect(rest).toEqual([]);
     expect(folder?.id).toBe("user/mine");
     expect([...(folder?.files.keys() ?? [])].sort()).toEqual([
-      "floor-spec.json",
+      "bp/blueprint.json",
       "lib/people-bank.json",
       "mine.scnr",
     ]);

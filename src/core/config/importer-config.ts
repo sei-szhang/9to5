@@ -20,7 +20,6 @@ export const IMPORTER_CONFIG = {
   legendMaxSidePx: 30,
   textMinHeightPx: 4,
   textMaxHeightPx: 20,
-  ocrUpscale: 3,
   minInkComponentPx: 12,
   dashMaxLenPx: 10,
   rdpEpsilonPx: 1.5,

@@ -21,16 +21,8 @@ export const LLM_CONFIG = {
   probeMaxTokens: 8,
 } as const;
 
-/** Parameters of the feasibility spikes (doc 01 §8). */
+/** Parameters of the frame-rate spike (doc 01 §8). */
 export const SPIKE_CONFIG = {
-  /** SP-1: minimum share of fixture room labels OCR must read exactly. */
-  sp1MinLabelRecall: 0.8,
-  /** SP-1: crop around a label anchor (the text baseline), in source pixels. */
-  sp1CropHalfWidthPx: 30,
-  sp1CropAbovePx: 16,
-  sp1CropBelowPx: 4,
-  /** SP-1: upscale factor applied to crops before recognition (ADR-009). */
-  sp1UpscaleFactor: 3,
   /** SP-4: instanced boxes drawn and the frame-rate pass mark. */
   sp4BoxCount: 10_000,
   sp4TargetFps: 50,

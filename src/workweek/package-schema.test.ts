@@ -1,28 +1,49 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { PACKAGE_VERSION, packageSchema } from "./package";
+import {
+  PACKAGE_VERSION,
+  packageSchema,
+  VARIANTS_FORMAT,
+  VARIANTS_VERSION,
+  variantsSchema,
+} from "./package";
 
-const FILE = new URL("../../docs/workweek/schemas/scenario.v2.schema.json", import.meta.url);
+const dir = "../../docs/workweek/schemas/";
+const PACKAGE_FILE = new URL(
+  `${dir}scenario.v${String(PACKAGE_VERSION)}.schema.json`,
+  import.meta.url,
+);
+const VARIANTS_FILE = new URL(
+  `${dir}variants.v${String(VARIANTS_VERSION)}.schema.json`,
+  import.meta.url,
+);
 
-/** The JSON Schema of the `.scnr` file, generated from the zod schema (round 3, 14a). */
-function generated(): string {
-  const schema = z.toJSONSchema(packageSchema, { io: "input" });
-  return `${JSON.stringify(schema, null, 2)}\n`;
+/** The JSON Schema of a file format, generated from its zod schema (round 3, 14a). */
+function generated(schema: z.ZodType): string {
+  return `${JSON.stringify(z.toJSONSchema(schema, { io: "input" }), null, 2)}\n`;
 }
 
-describe(".scnr JSON Schema", () => {
-  it("is up to date with the zod schema (run with UPDATE_SCHEMAS=1 to rewrite it)", () => {
-    if (process.env.UPDATE_SCHEMAS === "1") writeFileSync(FILE, generated());
-    expect(readFileSync(FILE, "utf8")).toBe(generated());
+describe("the .scnr and variants JSON Schemas", () => {
+  it("are up to date with the zod schemas (run with UPDATE_SCHEMAS=1 to rewrite them)", () => {
+    if (process.env.UPDATE_SCHEMAS === "1") {
+      writeFileSync(PACKAGE_FILE, generated(packageSchema));
+      writeFileSync(VARIANTS_FILE, generated(variantsSchema));
+    }
+    expect(readFileSync(PACKAGE_FILE, "utf8")).toBe(generated(packageSchema));
+    expect(readFileSync(VARIANTS_FILE, "utf8")).toBe(generated(variantsSchema));
   });
 
-  it("is named for the package version", () => {
-    expect(FILE.pathname.endsWith(`scenario.v${String(PACKAGE_VERSION)}.schema.json`)).toBe(true);
-    const doc = JSON.parse(readFileSync(FILE, "utf8")) as {
-      properties: { format: { const: string }; version: { const: number } };
-    };
-    expect(doc.properties.format.const).toBe("9to5-scenario");
-    expect(doc.properties.version.const).toBe(PACKAGE_VERSION);
+  it("are named for their versions", () => {
+    const read = (url: URL) =>
+      JSON.parse(readFileSync(url, "utf8")) as {
+        properties: { format: { const: string }; version: { const: number } };
+      };
+    const pkg = read(PACKAGE_FILE);
+    expect(pkg.properties.format.const).toBe("9to5-scenario");
+    expect(pkg.properties.version.const).toBe(PACKAGE_VERSION);
+    const variants = read(VARIANTS_FILE);
+    expect(variants.properties.format.const).toBe(VARIANTS_FORMAT);
+    expect(variants.properties.version.const).toBe(VARIANTS_VERSION);
   });
 });

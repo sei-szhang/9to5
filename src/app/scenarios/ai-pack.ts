@@ -1,5 +1,5 @@
-import floorSchemaText from "../../../docs/floorplan-spec/9to5-floorplan.v1.schema.json?raw";
-import floorExampleText from "../../../docs/floorplan-spec/schema-example.json?raw";
+import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v1.schema.json?raw";
+import floorExampleText from "../../../docs/blueprint-spec/schema-example.json?raw";
 import authoringGuide from "../../../docs/workweek/authoring-guide.md?raw";
 import scenarioFolders from "../../../docs/scenario-folders.md?raw";
 import { AUTHORING_PROMPT } from "../../plan";
@@ -21,7 +21,7 @@ export type AiScope =
   | {
       readonly kind: "file";
       readonly name: string;
-      /** The format to use when the file is missing or empty (a scenario with no floor spec yet). */
+      /** The format to use when the file is missing or empty (a scenario with no blueprint yet). */
       readonly format?: string;
     }
   | { readonly kind: "all" };
@@ -32,7 +32,7 @@ const PRESET = "preset/full-scenario-test";
 
 /** The schema file of a format at its current version: `[zip path, text]`, or undefined. */
 function schemaOf(format: string): [string, string] | undefined {
-  if (format === "9to5-floorplan") return ["schema/9to5-floorplan.v1.schema.json", floorSchemaText];
+  if (format === "9to5-blueprint") return ["schema/9to5-blueprint.v1.schema.json", floorSchemaText];
   const version = currentVersion(format);
   const found = bundledSchemas().find((s) => s.format === format && s.version === version);
   if (!found) return undefined;
@@ -42,10 +42,10 @@ function schemaOf(format: string): [string, string] | undefined {
   ];
 }
 
-/** A worked example of a format: the floor spec example, or the same file in the Full Scenario Test. */
+/** A worked example of a format: the blueprint example, or the same file in the Full Scenario Test. */
 function exampleOf(format: string): [string, string] | undefined {
   const name = format.replace(/^9to5-/, "");
-  if (format === "9to5-floorplan") return [`example/${name}.example.json`, floorExampleText];
+  if (format === "9to5-blueprint") return [`example/${name}.example.json`, floorExampleText];
   const folder = bundledFolder(PRESET);
   for (const doc of folder?.files.values() ?? []) {
     if (peekFormat(JSON.stringify(doc)).format === format) {
@@ -98,7 +98,7 @@ function simpleInstructions(
   return lines.join("\n");
 }
 
-/** Instructions and files for one file of the scenario (a library bank, a config or the floor spec). */
+/** Instructions and files for one file of the scenario (a library bank, a config or the blueprint). */
 function filePack(
   name: string,
   hint: string | undefined,
@@ -122,7 +122,7 @@ function filePack(
   }
   const version = currentVersion(info.format) ?? 1;
   const instructions =
-    info.format === "9to5-floorplan"
+    info.format === "9to5-blueprint"
       ? AUTHORING_PROMPT
       : simpleInstructions(info, name, version, deps);
   entries.set("INSTRUCTIONS.md", entry("INSTRUCTIONS.md", instructions));
@@ -141,10 +141,10 @@ function wholePack(files: ReadonlyMap<string, string>): AiPack {
   entries.set("docs/scenario-folders.md", entry("docs/scenario-folders.md", scenarioFolders));
   entries.set("docs/authoring-guide.md", entry("docs/authoring-guide.md", authoringGuide));
   const lines = [
-    "You are writing a complete 9to5 scenario: a folder with one <name>.scnr package, a floor spec, banks in lib/ and configs in cfg/.",
+    "You are writing a complete 9to5 scenario: a folder with one <name>.scnr package, a blueprint, banks in lib/ and configs in cfg/.",
     "",
     "The attached zip holds:",
-    "- schema/ and example/: for every JSON format, the JSON Schema and a working example (including the .scnr: scenario.v2.schema.json; docs/scenario-folders.md explains it).",
+    "- schema/ and example/: for every JSON format, the JSON Schema and a working example (including the .scnr: scenario.v3.schema.json; docs/scenario-folders.md explains it).",
     "- current/: the scenario's files as they are now. Revise them and keep what works; if it is empty, start from the examples.",
     "- docs/: scenario-folders.md (layout and the .scnr) and authoring-guide.md.",
     "",
@@ -153,7 +153,7 @@ function wholePack(files: ReadonlyMap<string, string>): AiPack {
     "",
     'Return every file with its path in the folder. Each file must validate against its schema and carry its own "format" and "version". List every file in the .scnr by its relative path.',
     "",
-    "For the floor spec, follow these instructions:",
+    "For the blueprint, follow these instructions:",
     "",
     AUTHORING_PROMPT,
   ];
@@ -168,7 +168,7 @@ function wholePack(files: ReadonlyMap<string, string>): AiPack {
 
 /**
  * The Create from AI pack of a tab (SCR-054). It holds the schema, the example and the current
- * JSON, plus the files this one depends on (floor spec or banks). `files` is the scenario's
+ * JSON, plus the files this one depends on (blueprint or banks). `files` is the scenario's
  * current texts by path. Undefined when the file's format is unknown.
  */
 export function buildAiPack(

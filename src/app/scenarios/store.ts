@@ -3,8 +3,8 @@ import { isPackageFile, PACKAGE_EXT } from "../../workweek";
 import type { ScenarioSummary } from "./analyze";
 import { deleteBrowserFolder, putBrowserFolder, storedFolder, type StoredFolder } from "./browser";
 import type { ScenarioFolder } from "./bundled";
-import { FLOOR_SPEC_FILE, metaFileOf, newMeta } from "./meta";
-import { newFloorPlanText } from "./template";
+import { BLUEPRINT_FILE, metaFileOf, newMeta } from "./meta";
+import { newBlueprintText } from "./template";
 import { allFolders, folderById } from "./useScenarios";
 import {
   refreshUserFolder,
@@ -117,14 +117,14 @@ export function savedNote(where: SavedTo, id: string): string {
         "Export zip to get them.";
 }
 
-/** Creates a new user scenario holding `<name>.scnr` and a small starting floor spec. */
+/** Creates a new user scenario holding `<name>.scnr` and a small starting blueprint. */
 export async function createScenario(storage: StoragePort, title: string): Promise<string> {
   const name = freeName(folderName(title), takenIds());
   const today = new Date().toISOString().slice(0, 10);
   const id = `user/${name}`;
   const files = new Map([
     [metaFileOf(id), JSON.stringify(newMeta(title.trim() || "New scenario", today), null, 2)],
-    [FLOOR_SPEC_FILE, newFloorPlanText(title.trim() || "New scenario")],
+    [BLUEPRINT_FILE, newBlueprintText(title.trim() || "New scenario")],
   ]);
   await saveFolder(storage, id, files);
   return id;

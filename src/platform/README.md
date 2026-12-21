@@ -3,7 +3,7 @@
 Browser adapters for the `core` ports (ADR-005). Area: **Shell**.
 
 - **Public API** (`index.ts`): `SystemClock`, `IdbStorage` and `MemoryStorage`, `BrowserFiles`,
-  `BrowserBlueprintFolder` (SCR-013, D-033), `OpenAiLlmClient`, `TesseractRecognizer`,
+  `BrowserBlueprintFolder` (SCR-013, D-033), `OpenAiLlmClient`,
   `WorkerCodeRunner`, `probeCapabilities`.
 - **Imports**: `core` only. May use the DOM, `performance`, `Date.now`.
 - **Owns**: the IndexedDB layout (database version, stores). Storage changes are SCRs.

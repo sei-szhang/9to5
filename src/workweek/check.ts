@@ -1,5 +1,5 @@
 import { polygonContains } from "../core";
-import type { FloorPlan } from "../plan";
+import type { Blueprint } from "../plan";
 import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
@@ -29,7 +29,7 @@ export interface PlanIndex {
 const key = (floorId: string, id: string): string => `${floorId}/${id}`;
 
 /** Indexes a floor plan's floors, spaces and connections. */
-export function indexPlan(plan: FloorPlan): PlanIndex {
+export function indexPlan(plan: Blueprint): PlanIndex {
   const spaces = new Map<string, readonly (readonly [number, number])[]>();
   const connections = new Map<string, readonly string[]>();
   for (const f of plan.floors) {

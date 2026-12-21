@@ -9,7 +9,7 @@ describe("scenario file layout (SCR-045)", () => {
     expect(folder).toBeDefined();
     if (!folder) return;
     const layout = layoutFiles(summarizeFolder(folder), folder.files);
-    expect(layout.floorplan).toBe("floor-spec.json");
+    expect(layout.blueprint).toBe("bp/blueprint.json");
     expect(layout.library).toEqual([
       "lib/decoration-bank.json",
       "lib/dialogue-bank.json",
@@ -20,9 +20,13 @@ describe("scenario file layout (SCR-045)", () => {
       "lib/task-bank.json",
       "lib/trivia-bank.json",
     ]);
-    expect(layout.setup.slice(0, 2)).toEqual(["full-scenario-test.scnr", "cfg/setup.json"]);
-    expect(layout.setup).toContain("cfg/furnishing-layout.json");
-    expect(layout.setup).toContain("cfg/furnishing-layout-palettes.json");
+    expect(layout.setup.slice(0, 3)).toEqual([
+      "full-scenario-test.scnr",
+      "cfg/variants.json",
+      "cfg/setup.json",
+    ]);
+    expect(layout.setup).toContain("cfg/furnishings.json");
+    expect(layout.setup).not.toContain("cfg/furnishing-layout-palettes.json");
     expect(layout.setup).toContain("cfg/player-schedule-setup.json");
     expect(layout.setup).toContain("cfg/gameplay-rules.json");
     expect(layout.setup).toContain("cfg/building-finishes.json");

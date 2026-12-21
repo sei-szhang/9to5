@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { dayLengthFor } from "./day-length";
 
 describe("day length", () => {
-  it("has no clock in Free Play, with or without a scenario", () => {
-    expect(dayLengthFor(undefined, 12, true)).toBeUndefined();
+  it("uses the setting", () => {
+    expect(dayLengthFor(12)).toBe(12);
   });
-  it("uses the setting in timed runs", () => {
-    expect(dayLengthFor(undefined, 12, false)).toBe(12);
+  it("falls back to a default when the setting is missing", () => {
+    expect(dayLengthFor(undefined)).toBe(6);
   });
 });

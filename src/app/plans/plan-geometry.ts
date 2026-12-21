@@ -1,4 +1,4 @@
-import type { FloorPlan, PlanFloor } from "../../plan";
+import type { Blueprint, PlanFloor } from "../../plan";
 
 type P = readonly [number, number];
 
@@ -26,7 +26,7 @@ function floorPlaces(floor: PlanFloor, out: Map<string, ElementPlace>): void {
 }
 
 /** Index of element ids (and `floor/id`) to their place, for zooming to a problem. */
-export function placeIndex(plan: FloorPlan): Map<string, ElementPlace> {
+export function placeIndex(plan: Blueprint): Map<string, ElementPlace> {
   const out = new Map<string, ElementPlace>();
   plan.floors.forEach((f) => {
     floorPlaces(f, out);

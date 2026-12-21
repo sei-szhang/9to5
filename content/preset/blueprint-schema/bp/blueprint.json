@@ -1,5 +1,5 @@
 {
-  "format": "9to5-floorplan",
+  "format": "9to5-blueprint",
   "version": 1,
   "building": {
     "id": "fb-schema-example",

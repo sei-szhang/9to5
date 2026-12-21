@@ -1,16 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { distanceToSegment, type Vec2 } from "../../src/core";
-import { compileFloorPlan, validateFloorPlanText } from "../../src/plan";
+import { compileBlueprint, validateBlueprintText } from "../../src/plan";
 import { createSimulation, DOOR_CONFIG, type Simulation } from "../../src/sim";
 import { FloorModelCache } from "../../src/world";
 
 /** Doors you open and close, elevator doors, labels and walls on the schema example (SCR-031). */
-const plan = validateFloorPlanText(
-  readFileSync("docs/floorplan-spec/schema-example.json", "utf8"),
+const plan = validateBlueprintText(
+  readFileSync("docs/blueprint-spec/schema-example.json", "utf8"),
 ).plan!;
 const spec = {
-  ...compileFloorPlan(plan, { now: "2026-12-19T00:00:00.000Z", appVersion: "test" }),
+  ...compileBlueprint(plan, { now: "2026-12-19T00:00:00.000Z", appVersion: "test" }),
   worldScale: 1,
 };
 

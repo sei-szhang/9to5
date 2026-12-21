@@ -1,8 +1,8 @@
 import type { BuildingSpec, StoragePort } from "../../core";
-import { FLOORPLAN_PROFILE_ID } from "../../plan";
+import { BLUEPRINT_PROFILE_ID } from "../../plan";
 
 /** Key of a saved spec's JSON text in the storage blob store (D-081). */
-const key = (buildingId: string): string => `floorplan-spec:${buildingId}`;
+const key = (buildingId: string): string => `blueprint-spec:${buildingId}`;
 
 /** Saves the compiled building (it appears in Play) and the spec text it came from. */
 export async function saveSpec(
@@ -32,14 +32,14 @@ export async function deleteSpec(storage: StoragePort, buildingId: string): Prom
   await storage.deleteBuilding(buildingId);
 }
 
-/** Saved buildings made from a floorplan spec, newest first. */
+/** Saved buildings made from a blueprint, newest first. */
 export async function listSavedSpecs(
   storage: StoragePort,
 ): Promise<{ readonly id: string; readonly name: string; readonly updatedAt: string }[]> {
   const all = await storage.listBuildings();
   const specs = await Promise.all(
     all.map(async (b) =>
-      (await storage.loadBuilding(b.id)).profileId === FLOORPLAN_PROFILE_ID ? b : undefined,
+      (await storage.loadBuilding(b.id)).profileId === BLUEPRINT_PROFILE_ID ? b : undefined,
     ),
   );
   return specs

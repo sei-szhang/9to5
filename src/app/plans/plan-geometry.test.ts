@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { validateFloorPlanText } from "../../plan";
+import { validateBlueprintText } from "../../plan";
 import { floorPoints, placeIndex, viewBoxOf } from "./plan-geometry";
 
-const plan = validateFloorPlanText(
-  readFileSync("docs/floorplan-spec/schema-example.json", "utf8"),
+const plan = validateBlueprintText(
+  readFileSync("docs/blueprint-spec/schema-example.json", "utf8"),
 ).plan!;
 
 describe("plan viewer geometry", () => {

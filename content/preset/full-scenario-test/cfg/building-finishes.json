@@ -1,8 +1,8 @@
 {
   "format": "9to5-building-finishes",
   "version": 1,
-  "id": "demo-finishes-layout",
-  "buildingId": "fb-workweek-demo",
+  "id": "fst-finishes-layout",
+  "buildingId": "fb-full-scenario-test",
   "defaultPresetId": "office-neutral",
   "proceduralWindows": true,
   "roomOverrides": [

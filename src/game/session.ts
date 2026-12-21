@@ -68,7 +68,7 @@ export interface HudState {
   readonly debug: DebugInfo | undefined;
   /** A floor being built on its first visit (SCR-040): its name, for the loading screen. */
   readonly loadingFloor?: string | undefined;
-  /** The 9to5 clock (issue #29); undefined in Free Play. */
+  /** The 9to5 clock (issue #29). */
   readonly clock:
     | {
         readonly label: string;
@@ -210,7 +210,7 @@ export interface SessionOptions {
   readonly perfStats?: boolean;
   readonly seed: number;
   /**
-   * Where to start: a room (`{ floorId, roomId }`, the floorplan Test button), "random" for a
+   * Where to start: a room (`{ floorId, roomId }`, the blueprint Test button), "random" for a
    * random room (human feedback 5), or undefined for the building's spawn rules.
    */
   readonly start?: { readonly floorId: string; readonly roomId: string } | "random" | undefined;

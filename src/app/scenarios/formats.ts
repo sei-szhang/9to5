@@ -1,7 +1,7 @@
-import { PACKAGE_FORMAT } from "../../workweek";
+import { PACKAGE_FORMAT, VARIANTS_FORMAT } from "../../workweek";
 
 /** Where a file sits in the Scenario Editor (SCR-054). */
-export type FormatGroup = "package" | "floorplan" | "library" | "config";
+export type FormatGroup = "package" | "blueprint" | "library" | "config";
 
 /** What the editor knows about one JSON format: its short name, group and what it depends on. */
 export interface FormatInfo {
@@ -15,7 +15,7 @@ export interface FormatInfo {
   readonly about: string;
 }
 
-const FLOOR = "9to5-floorplan";
+const FLOOR = "9to5-blueprint";
 
 /** Every JSON format a scenario uses, in the order an AI should write them. */
 export const FORMATS: readonly FormatInfo[] = [
@@ -24,12 +24,13 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Package",
     group: "package",
     depends: [],
-    about: "the scenario package: name, author, the list of files and the variants",
+    about:
+      "the scenario package: name, author, the list of files and the name of the variants file",
   },
   {
     format: FLOOR,
-    label: "Floor spec",
-    group: "floorplan",
+    label: "Blueprint",
+    group: "blueprint",
     depends: [],
     about: "the building: floors, walls, spaces, doors, stairs and elevators",
   },
@@ -99,14 +100,14 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-furnishing-layout",
-    label: "Layout",
+    label: "Furnishings",
     group: "config",
     depends: [FLOOR, "9to5-furnishing-bank"],
-    about: "where each furnishing goes in which room",
+    about: "where each furnishing goes in which room, with any mix of palettes (paletteId)",
   },
   {
     format: "9to5-player-schedule-setup",
-    label: "Day plan",
+    label: "Schedule",
     group: "config",
     depends: [FLOOR, "9to5-schedule-bank", "9to5-task-bank"],
     about: "which schedule entries the player's day uses and where they happen",
@@ -124,6 +125,21 @@ export const FORMATS: readonly FormatInfo[] = [
     group: "config",
     depends: [FLOOR, "9to5-decoration-bank"],
     about: "which finish each room, wall and floor gets",
+  },
+  {
+    format: VARIANTS_FORMAT,
+    label: "Variants",
+    group: "config",
+    depends: [
+      FLOOR,
+      "9to5-setup",
+      "9to5-furnishing-layout",
+      "9to5-player-schedule-setup",
+      "9to5-gameplay-rules",
+      "9to5-building-finishes",
+    ],
+    about:
+      "the ways to play the scenario: who the player is, where the day starts and which configs it uses",
   },
 ];
 

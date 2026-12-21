@@ -20,7 +20,7 @@ export interface SpikeInfo {
 
 /**
  * The checks shown in Diagnostics, numbered 1–3 (human feedback). They are the remaining spikes of
- * doc 01 §8 and keep those ids in code: SP-1 (OCR) went with Tesseract (SCR-029), and SP-3 was
+ * doc 01 §8 and keep those ids in code: SP-1 (text recognition) was retired (SCR-029), and SP-3 was
  * removed because it made the same request as Settings › Test connection from the same page.
  */
 export const SPIKES: readonly SpikeInfo[] = [

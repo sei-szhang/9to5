@@ -45,7 +45,7 @@ export function PlanViewerScreen(props: {
     <div class="screen fp-screen">
       <p class="screen__lead">
         A <strong>scenario</strong> is a folder with a <code>&lt;name&gt;.scnr</code> file that
-        lists everything in it: the floor spec next to it, the banks in <code>lib/</code>{" "}
+        lists everything in it: the blueprint next to it, the banks in <code>lib/</code>{" "}
         (furnishings, people, dialogue, tasks, schedules, quizzes) and, for each variant, the
         configs in <code>cfg/</code> that say how the banks are used. Create one from scratch, or
         import a <code>.scnr</code> (a preset's works too) to copy it into your own scenarios, in{" "}

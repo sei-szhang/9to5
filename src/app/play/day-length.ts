@@ -1,16 +1,10 @@
-import type { Scenario } from "../../workweek";
+/** Real minutes per workday when the player's setting is missing. */
+export const DEFAULT_DAY_MINUTES = 6;
 
 /**
- * Real minutes per workday for a run. The player's setting (`game.dayLengthMinutes`) decides for
- * every timed run, scenarios included; the scenario's own `clock.realMinutesPerDay` is only the
- * fallback when the setting is missing (SCR-034: the setting was ignored in scenarios). Free Play
- * has no clock.
+ * Real minutes per workday for a run: the player's setting (`game.dayLengthMinutes`). The length of
+ * a day is a game setting, not scenario content, so the rules file has no say in it.
  */
-export function dayLengthFor(
-  scenario: Scenario | undefined,
-  settingMinutes: number | undefined,
-  freePlay: boolean,
-): number | undefined {
-  if (freePlay) return undefined;
-  return settingMinutes ?? scenario?.files.rules.clock.realMinutesPerDay;
+export function dayLengthFor(settingMinutes: number | undefined): number {
+  return settingMinutes ?? DEFAULT_DAY_MINUTES;
 }

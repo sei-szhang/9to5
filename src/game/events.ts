@@ -6,7 +6,7 @@ export interface GameEvent {
   readonly id: number;
   readonly kind: EventKind;
   readonly text: string;
-  /** Week minute in game time; undefined without a clock (Free Play). */
+  /** Week minute in game time; undefined without a clock. */
   readonly minute: number | undefined;
 }
 
@@ -18,7 +18,7 @@ export class EventLog {
   readonly entries: GameEvent[] = [];
   private nextId = 1;
 
-  /** `clock` gives the game's week minute now (undefined without a clock, as in Free Play). */
+  /** `clock` gives the game's week minute now (undefined without a clock). */
   constructor(private readonly clock: () => number | undefined) {}
 
   /** The game's week minute now, for time stamps. */

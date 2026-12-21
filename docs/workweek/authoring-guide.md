@@ -1,6 +1,6 @@
 # Authoring and iterating
 
-1. Copy the synthetic example. Load the floorplan v1 by itself and check the architecture and IDs.
+1. Copy the synthetic example. Load the blueprint v1 by itself and check the architecture and IDs.
 2. Author the furnishing bank and fixed layout. Walk from each starting office to every interactive approach and test doors. Iterate on furnishing layout independently of the work schedule. Assign color presets with the separate building finishes file. Keep physical decor in the furnishing layout. Use plans, dimensions and stable placement IDs to describe wanted changes.
 3. Add fictional people, personality colors and labels. Use one distinct work stance per personality and author plausible tradeoffs with both positive and negative Reputation choices. Add ambient and follow-up lines in their own role-specific pools. Avoid a universal “correct” Reputation response.
 4. Author clearly tagged trivia and use prebuilt puzzle banks. Five plausible choices with one clear answer, an explanation, and a source when applicable make factual questions reviewable. Fit question subject and wording to the task context. For minigames, use the supplied fixtures or offline banks and generators from the [minigames guide](minigames.md). The implementation phase does not include level authoring.

@@ -18,7 +18,7 @@ export interface ChatEntry {
   readonly from: "you" | "npc" | "system";
   readonly name: string;
   readonly text: string;
-  /** Week minute in game time; undefined without a clock (Free Play). */
+  /** Week minute in game time; undefined without a clock. */
   readonly minute?: number | undefined;
 }
 

@@ -8,7 +8,7 @@ Play a Monday–Friday office run in an authored building and maximize Performan
 
 | ID | Requirement and acceptance |
 |---|---|
-| WW1.1-01 | From the existing Play entry point, open **Work Week Demo** with the supplied synthetic floorplan, setup and fixed furnishing layout. Start at an eligible authored computer. Verify references and reachability across the fixture, including both starting offices. Exercise only the interactions listed for 1.1. Plan-only Free Play still loads. |
+| WW1.1-01 | From the existing Play entry point, open **Work Week Demo** with the supplied synthetic blueprint, setup and fixed furnishing layout. Start at an eligible authored computer. Verify references and reachability across the fixture, including both starting offices. Exercise only the interactions listed for 1.1. Plan-only Free Play still loads. |
 | WW1.1-02 | Open Inbox and AI Chat from the starting computer. Inbox shows Monday's 09:00 message and task offers. The timed 11:30 message arrives once and raises a notification. AI Chat uses the existing configured endpoint when enabled and cannot affect game results. |
 | WW1.1-03 | Accept the talk task, walk to Devon and confirm the handoff. Starting a social conversation with Devon is a separate action from turning in a talk task. |
 | WW1.1-04 | Answer a five-choice question. Play two Sudoku tasks using different bank entries through the same module. Exercise solved, submitted unsuccessful, and abandoned outcomes across attempts. Score UI and reward accounting arrive in Work Week 1.2. |

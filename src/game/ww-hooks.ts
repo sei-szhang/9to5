@@ -1,0 +1,40 @@
+import { createContext } from "preact";
+import { useContext, useEffect, useReducer, useRef } from "preact/hooks";
+import type { WorkWeekRun } from "../workweek";
+
+/** Re-renders the caller whenever the run changes. */
+export function useRun(run: WorkWeekRun | undefined): void {
+  const [, bump] = useReducer((n: number) => n + 1, 0);
+  useEffect(
+    () =>
+      run?.subscribe(() => {
+        bump(undefined);
+      }),
+    [run],
+  );
+}
+
+/** True while the game menu is open on top of a panel: the panel shows but takes no input. */
+export const PausedContext = createContext(false);
+
+/**
+ * Captures keys while a panel is open (typing never moves the player); Esc closes it. While the
+ * game menu is on top of the panel it lets every key through to the menu.
+ */
+export function useModalKeys(onClose: () => void): void {
+  const close = useRef(onClose);
+  close.current = onClose;
+  const paused = useRef(false);
+  paused.current = useContext(PausedContext);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      if (paused.current) return;
+      e.stopImmediatePropagation();
+      if (e.code === "Escape") close.current();
+    };
+    window.addEventListener("keydown", onKey, { capture: true });
+    return () => {
+      window.removeEventListener("keydown", onKey, { capture: true });
+    };
+  }, []);
+}

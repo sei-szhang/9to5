@@ -37,7 +37,13 @@ describe("Start-of-run popup and Help! app (round 3b item 7)", () => {
 
   it("pages forward and back through the manual within its bounds", () => {
     const n = HELP_PAGES.length;
-    expect(HELP_PAGES.map((p) => p.id)).toEqual(["objective", "controls", "tasks", "points"]);
+    expect(HELP_PAGES.map((p) => p.id)).toEqual([
+      "objective",
+      "controls",
+      "tasks",
+      "points",
+      "calendar",
+    ]);
     expect(new Set(HELP_PAGES.map((p) => p.id)).size).toBe(n);
     for (const p of HELP_PAGES) expect(p.points.length).toBeGreaterThan(0);
     let i = 0;

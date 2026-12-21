@@ -134,6 +134,14 @@ try {
   await tasks.waitFor({ timeout: TIMEOUT });
   await page.keyboard.press("Escape");
   await tasks.waitFor({ state: "detached", timeout: TIMEOUT });
+  step = "calendar: C opens, week view, Esc closes";
+  const calendar = page.getByRole("dialog", { name: "Calendar" });
+  await page.keyboard.press("KeyC");
+  await calendar.waitFor({ timeout: TIMEOUT });
+  await calendar.getByRole("button", { name: "Week" }).click();
+  await shot("calendar-week");
+  await page.keyboard.press("Escape");
+  await calendar.waitFor({ state: "detached", timeout: TIMEOUT });
   // G opens Settings.
   await page.keyboard.press("KeyG");
   await settings.waitFor({ timeout: TIMEOUT });

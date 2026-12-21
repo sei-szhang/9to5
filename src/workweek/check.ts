@@ -454,9 +454,36 @@ function checkSchedule(f: ScenarioFiles, out: Out): void {
       inviteCheck(file, e, d.meetingCandidates, out);
     }
     ids.push(...d.meetingCandidates.map((c) => c.id));
+    appearsCheck(file, d.meetingCandidates, d.emails, out);
     checkCandidates(f, d.day, d.meetingCandidates, d.meetingsToSelect, out);
   }
   duplicates(file, ids, "occurrence", out);
+}
+
+/** An unannounced meeting's `appearsAt` is in the workday, before its start, and has no invitation. */
+function appearsCheck(
+  file: string,
+  cands: readonly MeetingCandidate[],
+  emails: readonly { meetingCandidateId?: string }[],
+  out: Out,
+): void {
+  for (const c of cands) {
+    if (c.appearsAt === undefined) continue;
+    if (emails.some((e) => e.meetingCandidateId === c.id))
+      out.push({
+        file,
+        id: c.id,
+        message:
+          "A meeting with an invitation cannot also have appearsAt (the invitation announces it).",
+      });
+    const at = minutesOf(c.appearsAt);
+    if (!(at >= minutesOf(DAY_START) && at < minutesOf(c.start)))
+      out.push({
+        file,
+        id: c.id,
+        message: `appearsAt ${c.appearsAt} must be from 09:00 and before the meeting starts (${c.start}).`,
+      });
+  }
 }
 
 function inviteCheck(

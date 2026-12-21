@@ -1,5 +1,5 @@
 /** The diagram each Help! page shows (drawn as inline SVG in `HelpApp.tsx`). */
-export type HelpDiagram = "flow" | "controls" | "tasks" | "points";
+export type HelpDiagram = "flow" | "controls" | "tasks" | "points" | "calendar";
 
 /** One page of the Help! manual. */
 export interface HelpPage {
@@ -36,7 +36,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "Click or tap the floor to walk there; click a computer, coworker, stairs or elevator to use it.",
       "WASD or the arrow keys move you; right-drag turns the camera; the mouse wheel zooms.",
-      "Esc opens the Menu. M map, T tasks, Enter chat, L log, G settings.",
+      "Esc opens the Menu. M map, T tasks, C calendar, Enter chat, L log, G settings.",
       "The eye button switches to first person, where A/D turn and the chat reaches whoever you face.",
     ],
     diagram: "controls",
@@ -64,6 +64,19 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Your best PP and the furthest day you reached are kept for each variant.",
     ],
     diagram: "points",
+  },
+  {
+    id: "calendar",
+    title: "Calendar and meetings",
+    lead: "Meetings are on your Calendar: press C, or open it from the Menu, anywhere.",
+    points: [
+      "Some meetings arrive as an invitation in your Inbox; accept or decline it there. Others just appear on your calendar, sometimes during the day.",
+      "Each entry shows the meeting, its room, time and length, how many meeting tasks it has and the rewards they can pay.",
+      "The Day view has a line at the current time. The Week view shows everything you know of so far; more can still come.",
+      "A meeting is Not started, then Starting for its first 15 minutes, then Started, then Done. While it is starting you can teleport to the room's door once.",
+      "Meeting rooms have a purple calendar symbol on the maps.",
+    ],
+    diagram: "calendar",
   },
 ];
 

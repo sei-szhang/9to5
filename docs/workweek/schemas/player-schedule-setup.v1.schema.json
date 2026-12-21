@@ -132,6 +132,11 @@
                 "roomKey": {
                   "type": "string",
                   "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "appearsAt": {
+                  "description": "Only for a meeting no invitation points to: the time on its day when it appears on the calendar unannounced (from 09:00, before start). Leave out to show it on the calendar from the start of the run.",
+                  "type": "string",
+                  "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
                 }
               },
               "required": [

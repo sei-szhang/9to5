@@ -25,6 +25,7 @@ const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough pe
 | Tasks | `accept(offerId)`, `answerTrivia(attemptId, correct?)`, `playSudoku(attemptId, solve?)`; anything else is on `g.run` (`WorkWeekRun`: `confirmTalk`, `answerPrompt`, `abandon`, `badge`, `offers`, `attempts`) |
 | Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `notifications` (mail and reward toasts), `events` (the Events tab's history, stamped with the week minute) |
 | First person | `setFirstPerson(on)`, `holdFirstPerson({ forward, strafe, turn }, seconds)` (W/S, Q/E, A/D as the Play screen steps them), `stepFirstPerson(input, dt)`, `startWalk(point)` (click-walk without waiting), `g.fp` (heading and look-around); see `test/e2e/first-person.test.ts` |
+| Meetings | `calendar(day?)` (known meetings with status, state, room, task count), `teleportToMeeting(id)` (the Calendar's teleport: undefined on success, else the refusal text); on `g.run`: `meetings`, `respondToInvitation`, `statusOf`, `onMeetingStatus`, `meetingTasks`, `setAttendance`; see `test/e2e/meetings-calendar.test.ts` |
 | Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (coworker spots, start computer) |
 
 Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Full Scenario Test script

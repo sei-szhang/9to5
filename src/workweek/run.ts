@@ -22,6 +22,13 @@ import {
   type SocialRanges,
   type SocialScores,
 } from "./social";
+import {
+  DEFAULT_JOIN_MINUTES,
+  meetingStatus,
+  resolveMeetings,
+  type Meeting,
+  type MeetingStatus,
+} from "./meetings";
 import { isSolved, startBoard, type Board } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
@@ -60,8 +67,46 @@ export interface InboxMessage {
   readonly subject: string;
   readonly body: string;
   readonly offerIds: readonly string[];
+  /** For a meeting invitation: the meeting occurrence it invites to. */
+  readonly meetingId?: string;
   read: boolean;
 }
+
+/** What the player did about a meeting (round 3 items 27–29). */
+export interface MeetingState {
+  /** Answer to the invitation: none yet, accepted or declined. */
+  rsvp: "none" | "accepted" | "declined";
+  /** The calendar teleport to the entrance was used (once per meeting). */
+  teleported: boolean;
+  /** Attendance, set by the meeting flow: joined (in the room), abandoned or attended. */
+  attendance: "none" | "joined" | "abandoned" | "attended";
+}
+
+/** A known meeting as the calendar shows it. */
+export interface CalendarEntry {
+  readonly meeting: Meeting;
+  readonly status: MeetingStatus;
+  readonly state: Readonly<MeetingState>;
+  /** Room number or name, when the plan has one. */
+  readonly room: string | undefined;
+  readonly taskCount: number;
+}
+
+/** A meeting status change seen by {@link WorkWeekRun.advance}. */
+export interface MeetingStatusChange {
+  readonly meeting: Meeting;
+  readonly status: MeetingStatus;
+  readonly previous: MeetingStatus | undefined;
+}
+
+/** Whether the calendar teleport may be used now, and why not. */
+export type TeleportCheck =
+  | { readonly ok: true; readonly meeting: Meeting }
+  | {
+      readonly ok: false;
+      readonly reason: "unknown" | "not-starting" | "used" | "declined";
+      readonly message: string;
+    };
 
 /** Trivia progress of an attempt: the selected questions and the answers given. */
 export interface TriviaState {
@@ -133,6 +178,9 @@ export interface RunSnapshot {
   /** Social capital totals and awards (SCR-090); absent in older saves. */
   readonly social?: Record<SocialAxis, number>;
   readonly socialAwards?: SocialAward[];
+  /** Meeting answers, teleports and attendance, and the meetings already announced (SCR-140). */
+  readonly meetingStates?: Map<string, MeetingState>;
+  readonly revealed?: Set<string>;
 }
 
 /**
@@ -221,6 +269,14 @@ export class WorkWeekRun {
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
   private readonly talkListeners = new Set<(t: TalkDone) => void>();
   private readonly tasks: ReadonlyMap<string, TaskDefinition>;
+  /** The week's meetings, resolved at run start from the Schedule config (SCR-140). */
+  readonly meetings: readonly Meeting[];
+  private readonly meetingStates = new Map<string, MeetingState>();
+  /** Meetings already on the calendar (announced once). */
+  private readonly revealed = new Set<string>();
+  private readonly lastStatus = new Map<string, MeetingStatus>();
+  private readonly revealListeners = new Set<(m: Meeting) => void>();
+  private readonly statusListeners = new Set<(c: MeetingStatusChange) => void>();
 
   constructor(
     readonly files: ScenarioFiles,
@@ -230,6 +286,8 @@ export class WorkWeekRun {
   ) {
     this.reputation = files.rules.reputation.start;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
+    this.meetings = resolveMeetings(files, (event) => this.rng(event));
+    this.syncMeetings(false);
   }
 
   /** Calls `fn` after every change; returns the unsubscribe function. */
@@ -351,6 +409,8 @@ export class WorkWeekRun {
       aiMessages: this.aiMessages,
       social: this.social,
       socialAwards: this.socialAwards,
+      meetingStates: this.meetingStates,
+      revealed: this.revealed,
     });
   }
 
@@ -380,6 +440,10 @@ export class WorkWeekRun {
     this.aiMessages = s.aiMessages;
     this.social = s.social ?? zeroScores();
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
+    refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
+    reset(this.revealed, s.revealed ?? new Set<string>());
+    this.lastStatus.clear();
+    this.syncMeetings(false);
     this.changed();
   }
 
@@ -402,7 +466,8 @@ export class WorkWeekRun {
     this.now = target;
     const fresh = this.deliver(day, minute);
     this.expire();
-    if (fresh.length > 0) this.changed();
+    const meetingsChanged = this.syncMeetings(true);
+    if (fresh.length > 0 || meetingsChanged) this.changed();
     return fresh;
   }
 
@@ -412,8 +477,9 @@ export class WorkWeekRun {
       if (i > day) return;
       for (const e of d.emails) {
         if (this.delivered.has(e.id) || (i === day && minutesOf(e.at) > minute)) continue;
-        if (e.meetingCandidateId !== undefined) continue; // Calendar and meetings: Work Week 1.3
         this.delivered.add(e.id);
+        // An invitation to a meeting the seed did not pick is never sent (content-formats "Runtime").
+        if (e.meetingCandidateId !== undefined && !this.meeting(e.meetingCandidateId)) continue;
         const msg = this.message(e, i);
         this.inbox.unshift(msg);
         fresh.push(msg);
@@ -447,8 +513,163 @@ export class WorkWeekRun {
       subject: text?.subject ?? e.emailId,
       body: text?.body ?? "",
       offerIds,
+      ...(e.meetingCandidateId !== undefined ? { meetingId: e.meetingCandidateId } : {}),
       read: false,
     };
+  }
+
+  // ---- Meetings (round 3 item 27, #102, #103; SCR-140) ------------------------------------
+
+  /** Length of the "starting" window in minutes (gameplay rules `meeting.joinCutoffMinutes`). */
+  get joinMinutes(): number {
+    return this.files.rules.meeting.joinCutoffMinutes || DEFAULT_JOIN_MINUTES;
+  }
+
+  /** A resolved meeting by occurrence id. */
+  meeting(id: string): Meeting | undefined {
+    return this.meetings.find((m) => m.id === id);
+  }
+
+  /** True once the player knows of the meeting: its invitation arrived, or it is on the calendar. */
+  knows(m: Meeting): boolean {
+    if (m.invitationId !== undefined) return this.delivered.has(m.invitationId);
+    return this.now >= m.appearsAt;
+  }
+
+  /** The status of a meeting now. */
+  statusOf(id: string): MeetingStatus | undefined {
+    const m = this.meeting(id);
+    return m ? meetingStatus(m, this.now, this.joinMinutes) : undefined;
+  }
+
+  /** The player's answer, teleport and attendance for a meeting. */
+  meetingState(id: string): MeetingState {
+    let st = this.meetingStates.get(id);
+    if (!st) {
+      st = { rsvp: "none", teleported: false, attendance: "none" };
+      this.meetingStates.set(id, st);
+    }
+    return st;
+  }
+
+  /** The known meetings, in time order; only day `day` (0-based) when given. */
+  calendar(day?: number): CalendarEntry[] {
+    return this.meetings
+      .filter((m) => this.knows(m) && (day === undefined || m.day === day))
+      .map((m) => ({
+        meeting: m,
+        status: meetingStatus(m, this.now, this.joinMinutes),
+        state: this.meetingStates.get(m.id) ?? {
+          rsvp: "none",
+          teleported: false,
+          attendance: "none",
+        },
+        room: this.roomLabels.get(`${m.floorId}/${m.spaceId}`),
+        taskCount: m.taskIds.length,
+      }));
+  }
+
+  /** The meeting's ordered tasks, from its template (the meeting flow runs them in order). */
+  meetingTasks(id: string): TaskDefinition[] {
+    const m = this.meeting(id);
+    if (!m) return [];
+    return m.taskIds.flatMap((t) => {
+      const task = this.tasks.get(t);
+      return task ? [task] : [];
+    });
+  }
+
+  /** Answers a meeting invitation; false when there is nothing to answer any more. */
+  respondToInvitation(id: string, accept: boolean): boolean {
+    const m = this.meeting(id);
+    if (m?.invitationId === undefined || !this.knows(m)) return false;
+    const status = meetingStatus(m, this.now, this.joinMinutes);
+    if (status === "done" || status === "started") return false;
+    const st = this.meetingState(id);
+    if (st.attendance !== "none") return false;
+    st.rsvp = accept ? "accepted" : "declined";
+    this.changed();
+    return true;
+  }
+
+  /** Whether the calendar teleport to the meeting's entrance can be used now. */
+  canTeleport(id: string): TeleportCheck {
+    const m = this.meeting(id);
+    if (!m || !this.knows(m))
+      return { ok: false, reason: "unknown", message: "That meeting is not on your calendar." };
+    const st = this.meetingStates.get(id);
+    if (st?.rsvp === "declined")
+      return { ok: false, reason: "declined", message: "You declined this meeting." };
+    if (st?.teleported)
+      return {
+        ok: false,
+        reason: "used",
+        message: "You already used the teleport for this meeting.",
+      };
+    if (meetingStatus(m, this.now, this.joinMinutes) !== "starting")
+      return {
+        ok: false,
+        reason: "not-starting",
+        message: `Teleport works only while the meeting is starting (the first ${String(this.joinMinutes)} minutes).`,
+      };
+    return { ok: true, meeting: m };
+  }
+
+  /**
+   * Uses the meeting's one teleport: the caller moves the player to the entrance
+   * ({@link entranceSpot}). Returns the check; on success the teleport is spent.
+   */
+  teleport(id: string): TeleportCheck {
+    const check = this.canTeleport(id);
+    if (!check.ok) return check;
+    this.meetingState(id).teleported = true;
+    this.changed();
+    return check;
+  }
+
+  /** Records attendance (the meeting flow: joined, abandoned, attended). */
+  setAttendance(id: string, attendance: MeetingState["attendance"]): void {
+    if (!this.meeting(id)) return;
+    this.meetingState(id).attendance = attendance;
+    this.changed();
+  }
+
+  /** Calls `fn` when a meeting appears on the calendar unannounced; returns the unsubscribe. */
+  onMeetingRevealed(fn: (m: Meeting) => void): () => void {
+    this.revealListeners.add(fn);
+    return () => this.revealListeners.delete(fn);
+  }
+
+  /** Calls `fn` when a known meeting's status changes (e.g. to "starting"); returns the unsubscribe. */
+  onMeetingStatus(fn: (c: MeetingStatusChange) => void): () => void {
+    this.statusListeners.add(fn);
+    return () => this.statusListeners.delete(fn);
+  }
+
+  /**
+   * Announces meetings that became known and reports status changes. With `emit` false (run start,
+   * restore) it only records the current state. Returns true when anything changed.
+   */
+  private syncMeetings(emit: boolean): boolean {
+    let changed = false;
+    for (const m of this.meetings) {
+      if (!this.knows(m)) continue;
+      if (!this.revealed.has(m.id)) {
+        this.revealed.add(m.id);
+        changed = true;
+        // Meetings known from the start and invitations (mail already says so) stay quiet.
+        if (emit && m.notice === "calendar" && m.appearsAt > 0)
+          for (const fn of this.revealListeners) fn(m);
+      }
+      const status = meetingStatus(m, this.now, this.joinMinutes);
+      const previous = this.lastStatus.get(m.id);
+      if (status === previous) continue;
+      this.lastStatus.set(m.id, status);
+      if (previous === undefined && !emit) continue;
+      changed = true;
+      if (emit) for (const fn of this.statusListeners) fn({ meeting: m, status, previous });
+    }
+    return changed;
   }
 
   private expire(): void {

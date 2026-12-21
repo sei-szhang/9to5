@@ -35,7 +35,9 @@ import {
 import { EventLog } from "../../src/game/events";
 import { recordInteraction } from "../../src/game/interactions";
 import { RunStats } from "../../src/game/run-stats";
-import { rewardNotice, talkNotice } from "../../src/game/WorkWeekLayer";
+import { revealNotice, rewardNotice, talkNotice } from "../../src/game/WorkWeekLayer";
+import { teleportToMeeting } from "../../src/game/meeting-teleport";
+import { entranceSpot, type CalendarEntry } from "../../src/workweek";
 
 /** Ticks one `walk` may take before it gives up (about 3 game minutes at 30 Hz). */
 const MAX_WALK_TICKS = 30 * 180;
@@ -115,6 +117,9 @@ export class Playtest {
     });
     this.run.onCompleted((a) => {
       this.notify("reward", rewardNotice(a));
+    });
+    this.run.onMeetingRevealed((m) => {
+      this.notify("mail", revealNotice(m));
     });
     this.syncWorld();
     this.deliver();
@@ -392,6 +397,32 @@ export class Playtest {
   }
 
   // ---- Reading state ----------------------------------------------------------------------
+
+  // ---- Calendar and meetings (SCR-140) ----------------------------------------------------
+
+  /** The calendar as the Calendar window shows it: known meetings, one day or the whole week. */
+  calendar(day?: number): CalendarEntry[] {
+    return this.run.calendar(day);
+  }
+
+  /**
+   * Uses the calendar teleport to a meeting room's door, as the Teleport button does. Returns
+   * undefined when it worked, else the refusal text the player sees.
+   */
+  teleportToMeeting(meetingId: string): string | undefined {
+    return teleportToMeeting(
+      this.run,
+      {
+        entranceSpot: (e) => entranceSpot(this.models.get(e.floorId), e),
+        teleportTo: (spot) => {
+          this.sim.respawn(spot);
+          this.queue.drain(Number.MAX_SAFE_INTEGER);
+          this.syncWorld();
+        },
+      },
+      meetingId,
+    );
+  }
 
   /** The player's current room id, if any. */
   roomId(): string | undefined {

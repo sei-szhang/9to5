@@ -53,6 +53,7 @@ import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, markerAt, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge, FirstPersonCamera } from "../render";
 import type { RunStats } from "./run-stats";
+import { entranceSpot, type RoomEntrance } from "../workweek";
 
 export { SPOT_USE_M };
 /** How close (m) a click must land to a coworker to pick them. */
@@ -876,6 +877,23 @@ export class GameSession {
     if (this.options.stats) this.options.stats.day = day;
     this.countRoom();
     this.loop.resume();
+  }
+
+  /** Where the player would stand outside a room's entrance (builds that floor if needed). */
+  entranceSpot(entrance: RoomEntrance): SpawnPoint | undefined {
+    return entranceSpot(this.models.get(entrance.floorId), entrance);
+  }
+
+  /**
+   * Moves the player straight to `spot`, on any floor (the meeting teleport, SCR-140). Any walk or
+   * route stops and doors close, as at a respawn.
+   */
+  teleportTo(spot: SpawnPoint): void {
+    this.sim.respawn(spot);
+    this.route = undefined;
+    this.marker = undefined;
+    this.walkedFrom = undefined;
+    this.countRoom();
   }
 
   /** The workday being played (0 = Monday). */

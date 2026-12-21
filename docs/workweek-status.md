@@ -33,6 +33,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (editor round 2 PR) | Scenario map page behind a Help button, Blueprint Edit/View tabs, `.scnr` panel above the tabs, Library Assets tab with GLB preview and Add GLB, a save is blocked while any cross-reference is broken, per-scenario Refresh with a conflict dialog (deleted files can be saved again) | SCR-100–103, D-160 |
 | (social capital PR) | Social capital: competence, warmth, assertiveness, conventionality (-100..100) as colored bars under Reputation on the HUD, character sheet (with every award) and scorecard; LLM scores each chat message (strict JSON, guardrails: manner and leanings, no repeats, no halo); without an LLM "Test social interaction" in the coworker dialog rolls the people bank's preset ranges; 3 awards per coworker per run, shown as circles by their badge; kept in checkpoints | SCR-090, D-150 |
 | (intro PR) | Start-of-run "Welcome" popup from each variant's `intro` (background, level, role, goal) and a Help! app on the computer with a paged manual (objective and flow, controls, tasks, EP and PP) | SCR-120, D-180 |
+| (meetings PR) | Meetings resolved with the run seed (no overlaps, end by 16:30); invitations in the Inbox (Accept/Decline) or meetings that just appear on the calendar (`appearsAt`, unannounced); Calendar (C) with Day/Week views and a current-time line; one teleport to the room's door while a meeting is starting; meeting rooms on the maps; Help! page | SCR-140, D-200 |
 
 How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Play". Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 
@@ -50,7 +51,7 @@ How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Pl
 ## Known gaps (Work Week 1.2 and later)
 
 - 1.2: skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload. Local chat (Enter) exists: SCR-038, D-091.
-- 1.3: Calendar and meetings. Meeting invites are not delivered yet.
+- 1.3: joining a meeting, its activity and rewards (#104, #105). The Calendar, invitations and the teleport are done (SCR-140); `WorkWeekRun` has the API for the flow (`onMeetingStatus`, `meetingTasks`, `setAttendance`, `entranceSpot`).
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 
 ## Testing

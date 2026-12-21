@@ -521,3 +521,127 @@
 .ww-social__rolls {
   margin-top: 0.5rem;
 }
+
+/* Calendar (round 3 item 27, SCR-140) */
+.ww-cal__days {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+.ww-cal__day {
+  padding: 2px var(--space-2);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ww-cal__day.is-on {
+  background: rgb(255 255 255 / 0.18);
+}
+.ww-cal__day.is-today,
+.ww-cal__label.is-today {
+  font-weight: 700;
+}
+.ww-cal__grid {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+.ww-cal__row {
+  display: contents;
+}
+.ww-cal__label {
+  font-size: var(--text-sm);
+}
+.ww-cal__scale {
+  position: relative;
+  height: 1rem;
+  font-size: var(--text-sm);
+  color: rgb(255 255 255 / 0.75);
+}
+.ww-cal__scale span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.ww-cal__strip {
+  position: relative;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 0.25);
+}
+.ww-cal__hour {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.12);
+}
+.ww-cal__block {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  overflow: hidden;
+  padding: 0 4px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 4px;
+  background: #7e57c2;
+  color: #fff;
+  font-size: var(--text-sm);
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.ww-cal__block.is-starting {
+  background: #f9a825;
+  color: #1b2433;
+}
+.ww-cal__block.is-started {
+  background: #5e35b1;
+}
+.ww-cal__block.is-done {
+  opacity: 0.45;
+}
+.ww-cal__block.is-selected {
+  outline: 2px solid #ffd54f;
+}
+.ww-cal__now {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: #e53935;
+  pointer-events: none;
+}
+.ww-cal__status {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.ww-cal__status.is-starting {
+  color: #ffd54f;
+}
+.ww-cal__status.is-done {
+  color: rgb(255 255 255 / 0.6);
+}
+.ww-cal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ww-cal__teleport {
+  background: #f9a825;
+  color: #1b2433;
+}
+.ww-cal__teleport:disabled {
+  opacity: 0.5;
+}
+.ww-cal__heading {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-md, 1rem);
+}
+.ww-cal .computer__button.is-on {
+  background: rgb(255 255 255 / 0.3);
+  font-weight: 700;
+}

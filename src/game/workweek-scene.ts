@@ -6,6 +6,7 @@ import {
   startSpawn,
   type PlacedFurnishing,
   type Scenario,
+  roomCenter,
 } from "../workweek";
 import type { ComputerStation } from "./computer";
 import type { MapMarker } from "./discovery";
@@ -140,6 +141,7 @@ export function sessionScene(
       label: `Talk to ${name}`,
     });
   }
+  markers.push(...meetingRoomMarkers(scenario));
   return {
     decor: {
       finishes: scenario.finishes,
@@ -156,4 +158,31 @@ export function sessionScene(
     models: scenario.world.models,
     checkFloor: (floorId) => scenario.world.checkFloor(floorId).map(formatScenarioProblem),
   };
+}
+
+/** A map symbol on every room that hosts a meeting, shown from the start (SCR-140). */
+export function meetingRoomMarkers(scenario: Scenario): MapMarker[] {
+  const keys = new Set(
+    scenario.files.playerSchedule.days.flatMap((d) => d.meetingCandidates.map((c) => c.roomKey)),
+  );
+  return scenario.files.setup.roomBindings.flatMap((r) => {
+    if (!keys.has(r.key)) return [];
+    const position = roomCenter(scenario.world.spec, r.floorId, r.spaceId);
+    if (!position) return [];
+    const space = scenario.plan.floors
+      .find((f) => f.id === r.floorId)
+      ?.spaces.find((sp) => sp.id === r.spaceId);
+    const name = space?.label ?? space?.name;
+    return [
+      {
+        id: `meeting:${r.key}`,
+        floorId: r.floorId,
+        roomId: r.spaceId,
+        position,
+        kind: "meeting" as const,
+        label: name ? `Meeting room ${name}` : "Meeting room",
+        always: true,
+      },
+    ];
+  });
 }

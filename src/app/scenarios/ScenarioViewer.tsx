@@ -1,11 +1,9 @@
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { compileBlueprint, validateBlueprintText } from "../../plan";
 import type { AppServices } from "../composition-root";
 import { downloadBytes } from "../download";
-import { BlueprintPanel } from "../plans/BlueprintPanel";
-import { checkJson } from "../plans/JsonEditor";
-import { loadSpecText, saveSpec } from "../plans/spec-store";
+import { BlueprintEdit, BlueprintView, viewableCheck } from "../plans/BlueprintPanel";
+import { loadSpecText } from "../plans/spec-store";
 import { hrefFor, playHref } from "../router";
 import { navGuard } from "../leave-guard";
 import { isPackageFile } from "../../workweek";
@@ -15,7 +13,10 @@ import { peekFormat, tabLabels } from "./formats";
 import { checkVersions, type VersionProblem } from "./versions";
 import { FileActions, JsonFile } from "./JsonFile";
 import { metaFileOf, newMeta } from "./meta";
-import { copyScenario, saveFolder, savedNote, textsOfFolder } from "./store";
+import { copyScenario, textsOfFolder } from "./store";
+import { refreshDraft, saveDraft, type DraftState } from "./draft-ops";
+import { AssetsTab } from "./AssetsTab";
+import { MapHelp } from "./MapHelp";
 import { folderById } from "./useScenarios";
 import { makeZip, type ZipEntry } from "./zip";
 import type { ScenarioFolder } from "./bundled";
@@ -67,17 +68,18 @@ export function ScenarioViewer(props: {
         {d.note}
       </p>
       <VersionList problems={d.versionProblems} />
+      <BrokenLinks problems={d.refProblems} />
+      <ScnrBox row={row} d={d} readOnly={readOnly} />
       <Tabs
         items={(["blueprint", "config", "library", "ai"] as const).map((id) => ({
           id,
           label: TOP_LABEL[id],
-          dirty: id !== "ai" && d.dirtyIn(d.groups[id]).length > 0,
+          dirty: id !== "ai" && d.tabDirty(id),
           missing: id === "blueprint" && d.floorFile === undefined,
         }))}
         active={tab}
         onPick={setTab}
       />
-      <ScnrBox row={row} d={d} readOnly={readOnly} />
       {readOnly || tab === "ai" ? null : (
         <TabScope
           label={TOP_LABEL[tab]}
@@ -144,6 +146,18 @@ function useLeaveGuard(services: AppServices, name: string, dirty: boolean): voi
       window.removeEventListener("beforeunload", warn);
     };
   }, []);
+}
+
+/** The broken links that stopped a save (SCR-103), one per line. */
+function BrokenLinks({ problems }: { readonly problems: readonly string[] }): JSX.Element | null {
+  if (problems.length === 0) return null;
+  return (
+    <ul class="scn-detail__missing" aria-label="Broken links">
+      {problems.map((p) => (
+        <li key={p}>{p}</li>
+      ))}
+    </ul>
+  );
 }
 
 /** Files whose `format` or `version` does not match the current schemas, with how to fix them. */
@@ -321,9 +335,7 @@ function ViewerHeader(props: {
             }}
           />
         )}
-        <button type="button" class="ui-button" onClick={d.exportZip}>
-          Export zip
-        </button>
+        <HeaderTools d={d} services={services} readOnly={readOnly} />
       </span>
     </header>
   );
@@ -376,7 +388,16 @@ function TabBody(props: {
         />
       ) : null}
       {tab === "library" ? (
-        <FileTabs {...shared} files={d.groups.library} empty="This scenario has no banks." />
+        <FileTabs
+          {...shared}
+          files={d.groups.library}
+          empty="This scenario has no banks."
+          assets={{
+            files: d.assets,
+            unsaved: new Set(d.unsavedAssets),
+            onAdd: d.addAsset,
+          }}
+        />
       ) : null}
       {tab === "ai" ? (
         <AiPane scope={{ kind: "all" }} files={d.texts} what="whole scenario" />
@@ -465,43 +486,41 @@ function useDraft(props: {
   const [texts, setTexts] = useState<Texts>(baseline);
   const [epoch, setEpoch] = useState(0);
   const [note, setNote] = useState("");
+  const [refProblems, setRefProblems] = useState<readonly string[]>([]);
+  const gl = useAssetDraft(folder);
   useSavedPlan(services, row, folder === undefined, (m) => {
     setBaseline(m);
     setTexts(m);
   });
   const g = useGroups(row, folder, baseline, texts);
   const { groups, floorFile, metaFile, scopeOf, labels, versionProblems, allNames } = g;
+  const state: DraftState = {
+    services,
+    row,
+    folder,
+    metaFile,
+    texts,
+    baseline,
+    added: gl.added,
+    savedAdded: gl.savedAdded,
+  };
   const dirtyIn = (names: readonly string[]): string[] =>
-    names.filter((n) => texts.get(n) !== baseline.get(n));
+    names.filter((n) =>
+      gl.added.has(n) ? !gl.savedAdded.has(n) : texts.get(n) !== baseline.get(n),
+    );
+  /** A section has unsaved edits: in its files, and for the Library in its added GLBs. */
+  const tabDirty = (id: keyof typeof groups): boolean =>
+    dirtyIn([...groups[id], ...(id === "library" ? gl.unsaved : [])]).length > 0;
   const change = (name: string, text: string): void => {
     setTexts((m) => new Map(m).set(name, text));
   };
-  const discard = (names: readonly string[]): void => {
-    setTexts((m) => restored(m, baseline, names));
-    setEpoch((e) => e + 1);
-    setNote("Discarded unsaved changes.");
-  };
-  const save = async (names: readonly string[]): Promise<void> => {
-    const changed = syntaxChecked(texts, dirtyIn(names));
-    if (typeof changed === "string") {
-      setNote(changed);
-      return;
-    }
-    if (changed.size === 0) return;
-    if (row.source === "saved") {
-      const message = await saveBrowserPlan(services, changed.get("blueprint.json") ?? "");
-      setNote(message);
-      if (!message.startsWith("Saved")) return;
-    } else {
-      const meta = texts.get(metaFile);
-      if (meta !== undefined) changed.set(metaFile, withModified(meta));
-      setNote(savedNote(await saveFolder(services.storage, row.id, changed), row.id));
-    }
-    setTexts((m) => new Map([...m, ...changed]));
-    setBaseline((b) => new Map([...b, ...changed]));
-    setEpoch((e) => e + 1);
-    props.onSaved?.();
-  };
+  const { discard, save, refresh } = useDraftActions({
+    state,
+    gl,
+    dirtyIn,
+    set: { setTexts, setBaseline, setEpoch, setNote, setRefProblems },
+    onSaved: props.onSaved,
+  });
   const exportZip = (): void => {
     setNote(exportScenarioZip(row, texts, folder));
   };
@@ -511,16 +530,112 @@ function useDraft(props: {
     epoch,
     note,
     groups,
-    scopeOf,
+    scopeOf: (id: keyof typeof groups): readonly string[] => [
+      ...scopeOf(id),
+      ...(id === "library" ? gl.unsaved : []),
+    ],
     labels,
     versionProblems,
     floorFile,
-    allNames,
+    allNames: [...allNames, ...gl.unsaved],
+    assets: gl.assets,
+    unsavedAssets: gl.unsaved,
+    refProblems,
+    tabDirty,
     dirtyIn,
     change,
+    addAsset: gl.add,
     discard,
     save,
+    refresh,
     exportZip,
+  };
+}
+
+/** The setters and facts the draft's save, discard and refresh need. */
+interface ActionArgs {
+  readonly state: DraftState;
+  readonly gl: ReturnType<typeof useAssetDraft>;
+  readonly dirtyIn: (names: readonly string[]) => string[];
+  readonly set: {
+    readonly setTexts: (m: Texts | ((m: Texts) => Texts)) => void;
+    readonly setBaseline: (m: Texts | ((m: Texts) => Texts)) => void;
+    readonly setEpoch: (f: (e: number) => number) => void;
+    readonly setNote: (s: string) => void;
+    readonly setRefProblems: (p: readonly string[]) => void;
+  };
+  readonly onSaved: (() => void) | undefined;
+}
+
+/** Discard, Save and Refresh of one scenario draft (SCR-101, SCR-103). */
+function useDraftActions(a: ActionArgs) {
+  const { state, gl, set } = a;
+  const { services, row, baseline } = state;
+  const discard = (names: readonly string[]): void => {
+    gl.discard(names);
+    set.setTexts((m) =>
+      restored(
+        m,
+        baseline,
+        names.filter((n) => !gl.added.has(n)),
+      ),
+    );
+    set.setEpoch((e) => e + 1);
+    set.setNote("Discarded unsaved changes.");
+  };
+  const save = async (names: readonly string[]): Promise<void> => {
+    const out = await saveDraft(state, a.dirtyIn(names));
+    if (!out) return;
+    set.setNote(out.note);
+    if (!out.saved) {
+      set.setRefProblems(out.problems);
+      return;
+    }
+    set.setRefProblems([]);
+    set.setTexts((m) => new Map([...m, ...out.changed]));
+    set.setBaseline((b) => new Map([...b, ...out.changed]));
+    gl.markSaved(out.assetNames);
+    set.setEpoch((e) => e + 1);
+    a.onSaved?.();
+  };
+  const refresh = async (): Promise<void> => {
+    if (row.source !== "user") return;
+    const out = await refreshDraft(state, (c) => askRefreshChoice(services, c));
+    set.setNote(out.note);
+    if (!out.merged) return;
+    set.setBaseline(out.next.baseline);
+    set.setTexts(out.next.texts);
+    gl.markSaved(out.nowSaved);
+    set.setRefProblems([]);
+    set.setEpoch((e) => e + 1);
+    a.onSaved?.();
+  };
+  return { discard, save, refresh };
+}
+
+/** GLBs added in the editor, which of them are saved by now, and all the scenario's GLBs (SCR-102). */
+function useAssetDraft(folder: ScenarioFolder | undefined) {
+  const [added, setAdded] = useState<ReadonlyMap<string, Uint8Array>>(new Map());
+  const [savedAdded, setSavedAdded] = useState<ReadonlySet<string>>(new Set());
+  const assets = useMemo(
+    () => new Map<string, Uint8Array>([...(folder?.assets ?? []), ...added]),
+    [folder, added],
+  );
+  return {
+    added,
+    savedAdded,
+    assets,
+    unsaved: [...added.keys()].filter((n) => !savedAdded.has(n)),
+    add: (path: string, bytes: Uint8Array): void => {
+      setAdded((m) => new Map(m).set(path, bytes));
+      setSavedAdded((s) => new Set([...s].filter((n) => n !== path)));
+    },
+    markSaved: (names: readonly string[]): void => {
+      setSavedAdded((s) => new Set([...s, ...names]));
+    },
+    discard: (names: readonly string[]): void => {
+      setAdded((m) => new Map([...m].filter(([k]) => !names.includes(k))));
+    },
   };
 }
 
@@ -548,43 +663,6 @@ function restored(texts: Texts, baseline: Texts, names: readonly string[]): Map<
     else next.set(n, original);
   }
   return next;
-}
-
-/** The dirty files' texts, or a message naming the first one that is not valid JSON. */
-function syntaxChecked(texts: Texts, names: readonly string[]): Map<string, string> | string {
-  const out = new Map<string, string>();
-  for (const n of names) {
-    const text = texts.get(n);
-    if (text === undefined) continue;
-    const verdict = checkJson(text);
-    if (!verdict.ok) return `Not saved: ${n} is not valid JSON. ${verdict.message}`;
-    out.set(n, text);
-  }
-  return out;
-}
-
-/** Saves an edited floor plan kept in this browser (the plan must be playable). */
-async function saveBrowserPlan(services: AppServices, text: string): Promise<string> {
-  const check = validateBlueprintText(text);
-  if (!check.plan || !check.playable) {
-    return "Not saved: fix the floor plan's errors first (Validate JSON lists them).";
-  }
-  const spec = compileBlueprint(check.plan, {
-    now: new Date().toISOString(),
-    appVersion: __APP_VERSION__,
-  });
-  await saveSpec(services.storage, spec, text);
-  return `Saved "${spec.name}" in this browser.`;
-}
-
-/** Today as `YYYY-MM-DD`, written into `modified` of a `.scnr` text when it parses. */
-function withModified(text: string): string {
-  try {
-    const doc = JSON.parse(text) as Record<string, unknown>;
-    return JSON.stringify({ ...doc, modified: new Date().toISOString().slice(0, 10) }, null, 2);
-  } catch {
-    return text;
-  }
 }
 
 function ScopeButtons(props: {
@@ -621,6 +699,8 @@ function Tabs<T extends string>(props: {
     readonly label: string;
     readonly dirty: boolean;
     readonly missing?: boolean;
+    readonly disabled?: boolean;
+    readonly hint?: string | undefined;
   }[];
   readonly active: T;
   readonly onPick: (id: T) => void;
@@ -634,6 +714,8 @@ function Tabs<T extends string>(props: {
           type="button"
           role="tab"
           aria-selected={props.active === t.id}
+          disabled={t.disabled === true}
+          title={t.hint}
           class={`fp-tab${props.active === t.id ? " fp-tab--active" : ""}${t.missing ? " fp-tab--missing" : ""}`}
           onClick={() => {
             props.onPick(t.id);
@@ -682,7 +764,15 @@ function zipEntries(
   return entries;
 }
 
+/** The Library's Assets tab: GLB models, with the ones added and not saved yet (SCR-102). */
+interface AssetsProps {
+  readonly files: ReadonlyMap<string, Uint8Array>;
+  readonly unsaved: ReadonlySet<string>;
+  readonly onAdd: (path: string, bytes: Uint8Array) => void;
+}
+
 interface FilesProps {
+  readonly assets?: AssetsProps;
   readonly files: readonly string[];
   readonly empty: string;
   readonly row: ScenarioSummary;
@@ -699,28 +789,110 @@ interface FilesProps {
 
 type FileSub = "edit" | "ai";
 
+/** Refresh, Export zip and Help of the scenario header (SCR-100, SCR-101). */
+function HeaderTools(props: {
+  readonly d: Draft;
+  readonly services: AppServices;
+  readonly readOnly: boolean;
+}): JSX.Element {
+  const { d, services } = props;
+  return (
+    <>
+      {props.readOnly ? null : (
+        <button
+          type="button"
+          class="ui-button"
+          title="Read the saved files again, for changes made outside the editor"
+          onClick={() => {
+            void d.refresh();
+          }}
+        >
+          Refresh
+        </button>
+      )}
+      <button type="button" class="ui-button" onClick={d.exportZip}>
+        Export zip
+      </button>
+      <button
+        type="button"
+        class="ui-button"
+        title="How the files of a scenario fit together"
+        onClick={() => {
+          void services.modals.open<boolean>({
+            title: "How a scenario fits together",
+            dismissResult: false,
+            render: (close) => (
+              <>
+                <MapHelp />
+                <p class="scn-actions">
+                  <button
+                    type="button"
+                    class="ui-button ui-button--primary"
+                    onClick={() => {
+                      close(true);
+                    }}
+                  >
+                    Close
+                  </button>
+                </p>
+              </>
+            ),
+          });
+        }}
+      >
+        Help
+      </button>
+    </>
+  );
+}
+
+const ASSETS_TAB = "assets:";
+
 /** A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. */
 function FileTabs(props: FilesProps): JSX.Element {
-  const [name, setName] = useState(props.files[0] ?? "");
-  const [sub, setSub] = useState<FileSub>("edit");
+  const [name, setName] = useState(props.files[0] ?? ASSETS_TAB);
+  const { assets } = props;
+  const assetsOn = name === ASSETS_TAB || props.files.length === 0 ? assets : undefined;
   const current = props.files.includes(name) ? name : (props.files[0] ?? "");
-  if (props.files.length === 0) return <p class="muted">{props.empty}</p>;
-  const text = props.texts.get(current);
-  const label = props.labels.get(current) ?? current;
-  const dirty = text !== props.baseline.get(current);
+  if (props.files.length === 0 && !assets) return <p class="muted">{props.empty}</p>;
   return (
     <div class="scn-nested">
       <Tabs
         nested
-        active={current}
+        active={assetsOn ? ASSETS_TAB : current}
         onPick={setName}
-        items={props.files.map((n) => ({
-          id: n,
-          label: props.labels.get(n) ?? n,
-          dirty: props.texts.get(n) !== props.baseline.get(n),
-          missing: !props.texts.has(n),
-        }))}
+        items={[
+          ...props.files.map((n) => ({
+            id: n,
+            label: props.labels.get(n) ?? n,
+            dirty: props.texts.get(n) !== props.baseline.get(n),
+            missing: !props.texts.has(n),
+          })),
+          ...(assets ? [{ id: ASSETS_TAB, label: "Assets", dirty: assets.unsaved.size > 0 }] : []),
+        ]}
       />
+      {assetsOn ? (
+        <AssetsTab
+          assets={assetsOn.files}
+          unsaved={assetsOn.unsaved}
+          readOnly={props.readOnly}
+          onAdd={assetsOn.onAdd}
+        />
+      ) : (
+        <FileBody {...props} current={current} />
+      )}
+    </div>
+  );
+}
+
+/** One file of the Library or Config: Edit and Create from AI. */
+function FileBody(props: FilesProps & { readonly current: string }): JSX.Element {
+  const { current } = props;
+  const [sub, setSub] = useState<FileSub>("edit");
+  const text = props.texts.get(current);
+  const dirty = text !== props.baseline.get(current);
+  return (
+    <>
       <Tabs
         nested
         active={sub}
@@ -753,10 +925,10 @@ function FileTabs(props: FilesProps): JSX.Element {
         <AiPane
           scope={{ kind: "file", name: current }}
           files={props.texts}
-          what={`${label} file`}
+          what={`${props.labels.get(current) ?? current} file`}
         />
       )}
-    </div>
+    </>
   );
 }
 
@@ -786,13 +958,12 @@ function FloorEdit(
           )}
         </p>
       ) : isSpec ? (
-        <BlueprintPanel
+        <BlueprintEdit
           key={`${file}:${String(props.epoch)}`}
-          services={props.services}
           name={file}
           text={text}
           readOnly={props.readOnly}
-          extra={props.readOnly ? null : actions}
+          extra={actions}
           onChange={(t) => {
             props.onChange(file, t);
           }}
@@ -820,9 +991,23 @@ function FloorEdit(
   );
 }
 
-type FloorSub = "edit" | "ai";
+type FloorSub = "edit" | "view" | "ai";
 
-/** Blueprint tab: Edit / View (checker, problem list and map) and Create from AI. */
+/** Whether the blueprint text can be shown as a map; re-checked shortly after typing stops. */
+function useViewable(text: string | undefined): boolean {
+  const [ok, setOk] = useState(() => text !== undefined && viewableCheck(text) !== undefined);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setOk(text !== undefined && viewableCheck(text) !== undefined);
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [text]);
+  return ok;
+}
+
+/** Blueprint tab: Edit (JSON and its controls), View (map, problems, Test in Play) and Create from AI. */
 function FloorSpecTab(props: {
   readonly services: AppServices;
   readonly file: string | undefined;
@@ -843,6 +1028,7 @@ function FloorSpecTab(props: {
     () => /"format"\s*:\s*"9to5-blueprint"/.test(props.baselineText ?? text ?? ""),
     [file, props.epoch],
   );
+  const viewable = useViewable(isSpec ? text : undefined);
   const dirty = text !== props.baselineText;
   const actions =
     file === undefined ? undefined : (
@@ -857,21 +1043,36 @@ function FloorSpecTab(props: {
         }}
       />
     );
+  const active = sub === "view" && !viewable ? "edit" : sub;
   return (
     <div class="scn-floor">
       <Tabs
         nested
-        active={sub}
+        active={active}
         onPick={setSub}
         items={[
-          { id: "edit" as const, label: "Edit / View", dirty },
+          { id: "edit" as const, label: "Edit", dirty },
+          ...(isSpec
+            ? [
+                {
+                  id: "view" as const,
+                  label: "View",
+                  dirty: false,
+                  disabled: !viewable,
+                  hint: viewable ? undefined : "Fix the JSON in Edit to see the map",
+                },
+              ]
+            : []),
           { id: "ai" as const, label: "Create from AI", dirty: false },
         ]}
       />
-      <div hidden={sub !== "edit"}>
+      <div hidden={active !== "edit"}>
         <FloorEdit {...props} dirty={dirty} isSpec={isSpec} actions={actions} />
       </div>
-      {sub === "ai" ? (
+      {active === "view" && file !== undefined && text !== undefined ? (
+        <BlueprintView services={props.services} name={file} text={text} />
+      ) : null}
+      {active === "ai" ? (
         <AiPane
           scope={{ kind: "file", name: file ?? "bp/blueprint.json", format: "9to5-blueprint" }}
           files={props.files}
@@ -880,4 +1081,60 @@ function FloorSpecTab(props: {
       ) : null}
     </div>
   );
+}
+
+/** The three-way choice when a refresh finds files changed on disk and in the editor (SCR-101). */
+function askRefreshChoice(
+  services: AppServices,
+  conflicts: readonly string[],
+): Promise<"mine" | "disk" | "cancel"> {
+  return services.modals.open<"mine" | "disk" | "cancel">({
+    title: "Changes in two places",
+    dismissResult: "cancel",
+    render: (close) => (
+      <div class="scn-leave" data-testid="refresh-conflict">
+        <p>
+          {conflicts.length === 1 ? "This file has" : "These files have"} unsaved changes in the
+          editor and were also changed outside it:
+        </p>
+        <ul>
+          {conflicts.map((c) => (
+            <li key={c}>
+              <code>{c}</code>
+            </li>
+          ))}
+        </ul>
+        <p>Which copy do you want to keep?</p>
+        <span class="scn-actions">
+          <button
+            type="button"
+            class="ui-button ui-button--primary"
+            onClick={() => {
+              close("mine");
+            }}
+          >
+            Keep my edits
+          </button>
+          <button
+            type="button"
+            class="ui-button"
+            onClick={() => {
+              close("disk");
+            }}
+          >
+            Use the saved files
+          </button>
+          <button
+            type="button"
+            class="ui-button"
+            onClick={() => {
+              close("cancel");
+            }}
+          >
+            Cancel
+          </button>
+        </span>
+      </div>
+    ),
+  });
 }

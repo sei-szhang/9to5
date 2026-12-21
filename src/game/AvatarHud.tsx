@@ -3,12 +3,12 @@ import { useEffect, useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
 import { Avatar } from "./Avatar";
 import type { PlayerCard } from "./CharacterSheet";
+import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
 /**
  * Top-left player block (round-3 item 22): the avatar (click for the character sheet), EP and PP
- * as numbers and a Reputation bar. Four social capital bars go in the marked slot later; they
- * reuse {@link StatBar}.
+ * as numbers, a Reputation bar and the four social capital bars under it (SCR-090).
  */
 export function AvatarHud(props: {
   readonly player: PlayerCard;
@@ -49,7 +49,7 @@ export function AvatarHud(props: {
             </span>
           </p>
           <StatBar label="Rep" value={run.reputation} min={rep.min} max={rep.max} />
-          <div class="avatarhud__social" data-slot="social-capital" />
+          <SocialBars values={run.social} variant="hud" />
         </div>
       ) : null}
     </div>

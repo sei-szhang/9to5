@@ -91,4 +91,33 @@ describe("Create from AI packs (SCR-054)", () => {
     expect(text("schema/people-bank.v1.schema.json")).toContain('"person"');
     expect(text("example/people-bank.example.json")).toContain('"person"');
   });
+
+  it("hands over every file of a dependency's format and every dependency present (SCR-100)", () => {
+    const two = new Map(FILES);
+    two.set("cfg/furnishings-b.json", read("cfg/furnishings.json"));
+    const pack = buildAiPack({ kind: "file", name: "cfg/setup.json" }, two);
+    const names = (pack?.entries ?? []).map((e) => e.path);
+    for (const dep of [
+      "bp/blueprint.json",
+      "lib/people-bank.json",
+      "lib/dialogue-bank.json",
+      "lib/task-bank.json",
+    ]) {
+      expect(names).toContain(`current/${dep}`);
+    }
+    const layout = buildAiPack({ kind: "file", name: "lib/furnishing-bank.json" }, two);
+    expect(layout?.entries.some((e) => e.path.startsWith("current/lib/furnishing-bank"))).toBe(
+      true,
+    );
+    // Two layouts: both reach a pack that depends on the layout format.
+    const withBoth = new Map(two);
+    withBoth.set(
+      "cfg/variants.json",
+      JSON.stringify({ format: "9to5-variants", version: 1, variants: [] }),
+    );
+    const variants = buildAiPack({ kind: "file", name: "cfg/variants.json" }, withBoth);
+    const got = (variants?.entries ?? []).map((e) => e.path);
+    expect(got).toContain("current/cfg/furnishings.json");
+    expect(got).toContain("current/cfg/furnishings-b.json");
+  });
 });

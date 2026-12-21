@@ -2,10 +2,18 @@ import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { resolveLook, type PersonLookInput } from "../core";
 import { Button } from "../ui";
-import type { WorkWeekRun } from "../workweek";
+import {
+  formatStamp,
+  signed,
+  SOCIAL_AWARD_CAP,
+  SOCIAL_AXES,
+  SOCIAL_AXIS_INFO,
+  type WorkWeekRun,
+} from "../workweek";
 import { Avatar } from "./Avatar";
 import { InteractionLog } from "./InteractionLog";
 import { scorecardRows, type RunStats } from "./run-stats";
+import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
 /** Who the player is (a variant's identity). */
@@ -93,7 +101,7 @@ export function CharacterSheet(props: {
   );
 }
 
-/** The Reputation tab: person attributes, EP, PP and the Reputation bar. */
+/** The Reputation tab: person attributes, EP, PP, the Reputation bar and social capital. */
 function IdentityTab(props: {
   readonly player: PlayerCard;
   readonly run: WorkWeekRun | undefined;
@@ -121,10 +129,62 @@ function IdentityTab(props: {
             </span>
           </p>
           <StatBar label="Reputation" value={run.reputation} min={rep.min} max={rep.max} />
-          {/* Social capital bars go here, under Reputation. */}
+          <h3>Social capital</h3>
+          <SocialBars values={run.social} variant="full" />
+          <SocialAwards run={run} />
         </section>
       ) : null}
     </>
+  );
+}
+
+/** Every social capital award of the run, newest first: who, when, how, and the deltas. */
+export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element {
+  const { run } = props;
+  const awards = [...run.socialAwards].reverse();
+  if (awards.length === 0) {
+    return (
+      <p class="charsheet__empty" data-testid="social-awards-empty">
+        No social capital yet. Chat with coworkers (or use Test social interaction in their dialog
+        when no AI is connected); each coworker counts up to {SOCIAL_AWARD_CAP} times.
+      </p>
+    );
+  }
+  return (
+    <table class="social-awards" data-testid="social-awards">
+      <thead>
+        <tr>
+          <th scope="col">Who</th>
+          <th scope="col">When</th>
+          {SOCIAL_AXES.map((a) => (
+            <th
+              key={a}
+              scope="col"
+              class="num"
+              style={{ borderBottomColor: SOCIAL_AXIS_INFO[a].color }}
+            >
+              {SOCIAL_AXIS_INFO[a].short}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {awards.map((w, i) => (
+          <tr key={`${w.coworkerId}-${String(i)}`}>
+            <td>
+              {run.view(w.coworkerId)?.name ?? w.coworkerId}
+              {w.source === "test" ? " (test)" : ""}
+            </td>
+            <td>{formatStamp(w.minute)}</td>
+            {SOCIAL_AXES.map((a) => (
+              <td key={a} class="num">
+                {signed(w.scores[a])}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

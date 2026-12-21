@@ -7,6 +7,7 @@ import {
   type ChatCone,
   type ChatLlm,
   type ChatPerson,
+  type ChatSocial,
   type ChatSpot,
 } from "./chat";
 import { formatStamp } from "../workweek";
@@ -31,6 +32,8 @@ export interface ChatLayerProps {
   readonly onInteraction?: (personId: string) => void;
   /** The player's line is addressed to this coworker (walkers stop, SCR-110). */
   readonly onAddress?: (personId: string) => void;
+  /** Social capital scoring of chat messages (SCR-090); left out, chat scores nothing. */
+  readonly social?: ChatSocial | undefined;
   /** The notification history shown in the Events tab. */
   readonly events: EventLog;
   /** Something else (a panel, the computer, a menu, a floor choice) owns the keyboard. */
@@ -178,6 +181,9 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
         },
         now: () => latest.current.events.now(),
         world: () => latest.current.world?.() ?? {},
+        get social() {
+          return latest.current.social;
+        },
       }),
     [],
   );

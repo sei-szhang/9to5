@@ -2,7 +2,7 @@
 // Week Demo and the Scenario Inspector, saves a screenshot of each to test-output/smoke/ and fails on
 // any page error or console error. Usage: npm run smoke (after npm run build).
 // Env: CHROME_PATH overrides the browser. The page is opened from file://, like a real download.
-import { mkdirSync, rmSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
@@ -177,7 +177,24 @@ try {
   await close.waitFor({ timeout: TIMEOUT });
   await page.getByText("Delivery lead").first().waitFor({ timeout: TIMEOUT });
   await shot("3f-click-coworker");
+
+  step = "test social interaction";
+  // No LLM in the smoke test: the dialog offers "Test social interaction" three times (SCR-090).
+  const test = page.getByTestId("social-test");
+  for (let i = 0; i < 3; i += 1) await test.click();
+  await page
+    .getByTestId("social-count")
+    .getByText("No more this run")
+    .waitFor({ timeout: TIMEOUT });
+  if (!(await test.isDisabled())) throw new Error("Test social interaction still enabled after 3");
+  const rolls = await page.getByTestId("social-rolls").locator("tbody tr").count();
+  if (rolls !== 3) throw new Error(`expected 3 social rolls, saw ${String(rolls)}`);
+  if ((await page.getByTestId("social-hud").getByRole("meter").count()) !== 4) {
+    throw new Error("the HUD does not show four social capital bars");
+  }
+  await shot("3f2-social-capital");
   await close.click();
+  await shot("3f3-social-circles");
 
   step = "character sheet";
   // The avatar at the top left opens the character sheet, which lists the talk with Devon.
@@ -188,6 +205,9 @@ try {
   await sheet.getByText("1 conversation", { exact: true }).waitFor({ timeout: TIMEOUT });
   await sheet.getByText("Devon", { exact: false }).first().waitFor({ timeout: TIMEOUT });
   await shot("3g-character-sheet");
+  await sheet.getByRole("tab", { name: "Reputation" }).click();
+  await sheet.getByTestId("social-awards").waitFor({ timeout: TIMEOUT });
+  await shot("3g2-character-sheet-social");
   await page.keyboard.press("Escape");
   await sheet.waitFor({ state: "detached", timeout: TIMEOUT });
 
@@ -337,6 +357,35 @@ try {
   for (let i = 0; i < 100 && (await save.first().isEnabled()); i += 1)
     await page.waitForTimeout(100);
   if (await save.first().isEnabled()) throw new Error("Save did not finish");
+  step = "scenario editor blueprint view and help";
+  await page.getByRole("tab", { name: "View" }).click();
+  await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
+  await page.getByRole("button", { name: "Copy problem list" }).waitFor({ timeout: TIMEOUT });
+  await shot("5d-blueprint-view");
+  await page.getByRole("tab", { name: "Edit" }).first().click();
+  await page.getByRole("button", { name: "Help", exact: true }).click();
+  await page.getByText("What depends on what").waitFor({ timeout: TIMEOUT });
+  await shot("5e-scenario-map-help");
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+
+  step = "scenario editor assets";
+  const glbDir = join(ROOT, "content/preset/full-scenario-test/lib/assets");
+  const glb = readdirSync(glbDir).find((n) => n.endsWith(".glb"));
+  const bad = join(OUT, "not-a-model.glb");
+  writeFileSync(bad, "this is not a model");
+  await page.getByRole("tab", { name: "Library" }).click();
+  await page.getByRole("tab", { name: "Assets" }).click();
+  const addGlb = page.getByTestId("add-glb");
+  await addGlb.setInputFiles(bad);
+  await page.getByText(/not a valid GLB/).waitFor({ timeout: TIMEOUT });
+  await addGlb.setInputFiles(join(glbDir, glb));
+  await page.getByText(/Save the scenario to keep it/).waitFor({ timeout: TIMEOUT });
+  await page.getByTestId("glb-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  await shot("5f-assets-preview");
+  await save.first().click();
+  for (let i = 0; i < 100 && (await save.first().isEnabled()); i += 1)
+    await page.waitForTimeout(100);
+  if (await save.first().isEnabled()) throw new Error("Save did not keep the added GLB");
   // Nothing unsaved now, so leaving asks nothing.
   await page.getByRole("link", { name: /Scenario Inspector/ }).click();
   await page.getByRole("button", { name: "Create scenario" }).waitFor({ timeout: TIMEOUT });

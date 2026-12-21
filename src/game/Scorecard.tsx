@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { SocialBars } from "./SocialBars";
 import { useMemo, useState } from "preact/hooks";
 import { Button } from "../ui";
 import type { RunSnapshot, WorkWeekRun } from "../workweek";
@@ -107,6 +108,16 @@ export function Scorecard(props: {
             : `Your day so far. Saved: ${weekdayName(day + 1)} morning is your checkpoint, and your EP and PP are banked.`}
         </p>
         <ScoreTable day={day} rows={rows} />
+        {props.run ? (
+          <section class="scorecard__social" aria-label="Social capital">
+            <h3>Social capital</h3>
+            <SocialBars
+              values={props.run.social}
+              change={props.run.socialOnDay(day)}
+              variant="full"
+            />
+          </section>
+        ) : null}
         <InteractionLog log={props.stats.interactionLog()} />
         <div class="play__pause-actions">
           {last ? (

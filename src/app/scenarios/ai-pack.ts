@@ -55,12 +55,12 @@ function exampleOf(format: string): [string, string] | undefined {
   return undefined;
 }
 
-/** The first file (by name) of each format in the scenario's current texts. */
-function filesByFormat(files: ReadonlyMap<string, string>): Map<string, string> {
-  const out = new Map<string, string>();
+/** Every file (by name) of each format in the scenario's current texts: two layouts are two files. */
+function filesByFormat(files: ReadonlyMap<string, string>): Map<string, string[]> {
+  const out = new Map<string, string[]>();
   for (const name of [...files.keys()].sort()) {
     const { format } = peekFormat(files.get(name));
-    if (format !== undefined && !out.has(format)) out.set(format, name);
+    if (format !== undefined) out.set(format, [...(out.get(format) ?? []), name]);
   }
   return out;
 }
@@ -114,11 +114,14 @@ function filePack(
   const byFormat = filesByFormat(files);
   const deps: string[] = [];
   for (const dep of info.depends) {
-    const file = byFormat.get(dep);
-    if (file === undefined) continue;
+    const found = byFormat.get(dep) ?? [];
+    if (found.length === 0) continue;
     addFormat(entries, dep);
-    entries.set(`current/${file}`, entry(`current/${file}`, files.get(file) ?? ""));
-    deps.push(file);
+    for (const file of found) {
+      if (file === name) continue;
+      entries.set(`current/${file}`, entry(`current/${file}`, files.get(file) ?? ""));
+      deps.push(file);
+    }
   }
   const version = currentVersion(info.format) ?? 1;
   const instructions =

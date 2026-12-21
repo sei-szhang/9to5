@@ -3,6 +3,31 @@ export interface CoworkerBadge {
   readonly kind: "ambient" | "conversation" | "task";
   /** Text beside the icon, e.g. "Task offer". */
   readonly label: string;
+  /** Social capital awards this coworker gave the player, 0..3: drawn as circles (SCR-090). */
+  readonly social?: number;
+}
+
+/** Radius and gap of the social capital circles, in canvas pixels. */
+const DOT_R = 8;
+const DOT_GAP = 6;
+
+/** Up to three filled circles starting at `x`, centered on row `y`. */
+function drawDots(g: CanvasRenderingContext2D, count: number, x: number, y: number): void {
+  for (let i = 0; i < Math.min(3, count); i += 1) {
+    g.beginPath();
+    g.arc(x + DOT_R + i * (2 * DOT_R + DOT_GAP), y, DOT_R, 0, Math.PI * 2);
+    g.fillStyle = "#F2C14E";
+    g.fill();
+    g.lineWidth = 2.5;
+    g.strokeStyle = "rgba(20, 24, 30, 0.85)";
+    g.stroke();
+  }
+}
+
+/** Width of `count` circles. */
+function dotsWidth(count: number): number {
+  const n = Math.min(3, count);
+  return n <= 0 ? 0 : n * 2 * DOT_R + (n - 1) * DOT_GAP;
 }
 
 const W = 300;
@@ -66,7 +91,8 @@ const KIND_FILL: Readonly<Record<CoworkerBadge["kind"], string>> = {
 
 /**
  * The label over a coworker: the availability badge (icon and text) on top, then a personality
- * color swatch with the name and title (the swatch color stays the personality cue).
+ * color swatch with the name and title (the swatch color stays the personality cue). Social
+ * capital circles (none until the first award) sit right of the availability badge.
  */
 export function drawBadge(
   badge: CoworkerBadge | undefined,
@@ -83,14 +109,16 @@ export function drawBadge(
   g.textBaseline = "middle";
   if (badge) {
     const text = badge.label;
+    const dots = badge.social ?? 0;
     const w = Math.min(W, 52 + g.measureText(text).width + 14);
-    const x = (W - w) / 2;
+    const x = (W - w - (dots > 0 ? dotsWidth(dots) + 10 : 0)) / 2;
     g.fillStyle = KIND_FILL[badge.kind];
     roundRect(g, x, 2, w, 38, 10);
     g.fill();
     drawIcon(g, badge.kind, x + 12, 6);
     g.fillStyle = "#ffffff";
     g.fillText(text, x + 50, 22);
+    if (dots > 0) drawDots(g, dots, x + w + 10, 21);
   }
   g.font = "500 17px system-ui, sans-serif";
   const line = title ? `${name} · ${title}` : name;

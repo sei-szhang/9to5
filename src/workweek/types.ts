@@ -4,6 +4,7 @@
  * only applied to documents that passed those schemas.
  */
 import type { PersonLookInput } from "../core";
+import type { SocialRanges } from "./social";
 
 /** A workday. */
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
@@ -210,6 +211,11 @@ export interface PeopleBank {
     readonly personalityId: string;
     /** Looks (SCR-052); any field left out takes the default figure's. */
     readonly person?: PersonLookInput | undefined;
+    /**
+     * Social capital preset ranges (SCR-090): three ranges per axis for the rolls of "Test social
+     * interaction" without an LLM, and the coworker's leanings in the LLM scoring prompt.
+     */
+    readonly socialCapital?: Partial<SocialRanges> | undefined;
   }[];
 }
 

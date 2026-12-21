@@ -10,6 +10,10 @@ export interface StatBarProps {
   readonly color?: string;
   /** Show the number next to the label. Default true. */
   readonly showValue?: boolean;
+  /** Fill from 0 (the middle of a -100..100 bar) to the value instead of from the left end. */
+  readonly fromZero?: boolean;
+  /** Poles under the bar, e.g. ["cold", "friendly"]. */
+  readonly poles?: readonly [string, string];
 }
 
 /** Where `value` sits on the bar, 0..1. */
@@ -20,11 +24,16 @@ export function barFraction(value: number, min: number, max: number): number {
 
 /**
  * A labeled bar with a number and a sliding vertical marker. The one bar of the HUD and the
- * character sheet: Reputation uses it now, social capital (-100..100) reuses it later.
+ * character sheet: Reputation, and the four social capital axes (-100..100, filled from 0).
  */
 export function StatBar(props: StatBarProps): JSX.Element {
   const f = barFraction(props.value, props.min, props.max);
   const pct = `${String(Math.round(f * 1000) / 10)}%`;
+  const zero = props.fromZero ? barFraction(0, props.min, props.max) : 0;
+  const fill = {
+    left: `${String(Math.round(Math.min(f, zero) * 1000) / 10)}%`,
+    width: `${String(Math.round(Math.abs(f - zero) * 1000) / 10)}%`,
+  };
   return (
     <div
       class="statbar"
@@ -40,9 +49,15 @@ export function StatBar(props: StatBarProps): JSX.Element {
         <span class="statbar__value">{String(Math.round(props.value))}</span>
       )}
       <span class="statbar__track">
-        <span class="statbar__fill" style={{ width: pct }} />
+        <span class="statbar__fill" style={fill} />
         <span class="statbar__marker" style={{ left: pct }} />
       </span>
+      {props.poles ? (
+        <span class="statbar__poles">
+          <span>{props.poles[0]}</span>
+          <span>{props.poles[1]}</span>
+        </span>
+      ) : null}
     </div>
   );
 }

@@ -493,3 +493,31 @@
   font-style: italic;
   opacity: 0.8;
 }
+.ww-social {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgb(128 128 128 / 0.35);
+}
+.ww-social__head,
+.ww-social__hint {
+  margin: 0 0 0.4rem;
+}
+.ww-social__dots {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+}
+.ww-social__dot {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.ww-social__dot.is-on {
+  background: currentColor;
+  opacity: 1;
+}
+.ww-social__rolls {
+  margin-top: 0.5rem;
+}

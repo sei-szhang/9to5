@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_LOOK, FACES, HEIGHTS, SIZES, lookParams, resolveLook } from "./person";
+import { DEFAULT_LOOK, eyeHeightM, FACES, HEIGHTS, SIZES, lookParams, resolveLook } from "./person";
 
 describe("person look", () => {
   it("fills gaps with the default look", () => {
@@ -33,5 +33,11 @@ describe("person look", () => {
       hairColor: "#ff0000",
       face: "happy",
     });
+  });
+
+  it("scales eye height with the height attribute", () => {
+    expect(eyeHeightM(undefined)).toBeCloseTo(1.6);
+    expect(eyeHeightM({ height: "short" })).toBeLessThan(eyeHeightM({ height: "medium" }));
+    expect(eyeHeightM({ height: "tall" })).toBeGreaterThan(eyeHeightM({ height: "medium" }));
   });
 });

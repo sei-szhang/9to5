@@ -22,10 +22,22 @@ const emptyDay = (): DayTally => ({
   rooms: [],
 });
 
+/** One conversation with a coworker: a dialog opened or a chat answered (round-3 item 30). */
+export interface Interaction {
+  readonly personId: string;
+  readonly name: string;
+  /** Where it happened, e.g. "Floor 2 · 2.14". */
+  readonly place: string;
+  /** Week minute in game time; undefined without a clock (Free Play). */
+  readonly minute: number | undefined;
+}
+
 /** A copy of {@link RunStats}, kept with a save (SCR-039). */
 export interface StatsSnapshot {
   readonly day: number;
   readonly days: readonly DayTally[];
+  /** Every interaction of the run, oldest first (absent in older saves). */
+  readonly interactions?: readonly Interaction[];
 }
 
 /**
@@ -36,6 +48,7 @@ export class RunStats {
   private days: DayTally[] = Array.from({ length: RUN_DAYS }, emptyDay);
   /** 0-based weekday being played. */
   day = 0;
+  private interactions: Interaction[] = [];
 
   private get today(): DayTally {
     return this.days[Math.min(this.day, RUN_DAYS - 1)] ?? emptyDay();
@@ -49,6 +62,16 @@ export class RunStats {
   /** Counts a coworker talked to (each person once a day). */
   talkedTo(id: string): void {
     if (!this.today.people.includes(id)) this.today.people.push(id);
+  }
+
+  /** Logs a conversation with a coworker (every one counts, not once a day). */
+  interacted(entry: Interaction): void {
+    this.interactions.push(entry);
+  }
+
+  /** Every interaction of the run, newest first. */
+  interactionLog(): readonly Interaction[] {
+    return [...this.interactions].reverse();
   }
 
   /** Counts a room entered (each room once a day). */
@@ -78,13 +101,14 @@ export class RunStats {
   }
 
   snapshot(): StatsSnapshot {
-    return structuredClone({ day: this.day, days: this.days });
+    return structuredClone({ day: this.day, days: this.days, interactions: this.interactions });
   }
 
   restore(s: StatsSnapshot): void {
     const copy = structuredClone(s);
     this.day = copy.day;
     this.days = [...copy.days];
+    this.interactions = [...(copy.interactions ?? [])];
   }
 }
 

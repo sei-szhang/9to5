@@ -10,8 +10,6 @@ export const SAVE_SLOTS = ["auto", "m1", "m2", "m3", "m4", "m5", "m6"] as const;
 /** Save slot name. */
 export type SaveSlot = (typeof SAVE_SLOTS)[number];
 
-const meter = z.enum(["thirst", "hunger", "bladder", "happiness"]);
-
 /** Complete run state for Phase 2 (`SaveGame`). Validated in Phase 1 so storage is ready. */
 export const saveGameSchema = z.strictObject({
   schemaVersion: z.literal(SAVE_SCHEMA_VERSION),
@@ -31,7 +29,6 @@ export const saveGameSchema = z.strictObject({
     facing: finite,
     startDeskIndex: z.number().int().nonnegative(),
   }),
-  meters: z.record(meter, finite),
   ep: finite,
   pp: finite,
   skills: z.array(idSchema),

@@ -52,11 +52,11 @@ try {
 
   step = "play lobby";
   await page.locator('a[href="#/play"]').first().click();
-  await page.getByText("Work Week Demo").first().waitFor({ timeout: TIMEOUT });
+  await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
   await shot("2-play-lobby");
 
   step = "work week demo";
-  const row = page.locator("tr", { hasText: "Work Week Demo" }).first();
+  const row = page.locator("tr", { hasText: "Full Scenario Test" }).first();
   await row.getByRole("link", { name: "Timed Play" }).click();
   await page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
   // The 9to5 clock appears once the first HUD frame has been drawn.
@@ -130,12 +130,12 @@ try {
 
   step = "scenario editor";
   await page.goto(`${PAGE_URL}#/plans`);
-  await page.getByText("Work Week Demo").first().waitFor({ timeout: TIMEOUT });
+  await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
   await shot("4-scenario-editor");
 
   step = "scenario viewer";
   await page
-    .locator("tr", { hasText: "Work Week Demo" })
+    .locator("tr", { hasText: "Full Scenario Test" })
     .first()
     .getByRole("link", { name: "Inspect" })
     .click();

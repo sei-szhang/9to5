@@ -243,7 +243,6 @@ describe("ImportProfile and SaveGame schemas", () => {
       day: 3,
       gameMinute: 295,
       player: { floorId: "f1", pos: [1, 2], facing: 0, startDeskIndex: 0 },
-      meters: { thirst: 80, hunger: 70, bladder: 60, happiness: 90 },
       ep: 10,
       pp: 142,
       skills: [],

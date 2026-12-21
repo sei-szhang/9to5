@@ -173,8 +173,8 @@ function facingIntoRoom(plan: FloorPlan, c: CoworkerPlacement): number {
   return Math.atan2(cy - c.at[1], cx - c.at[0]);
 }
 
-/** Kinds whose approach the player must reach (refills, restroom, pickups, computers). */
-const REACHED_KINDS = new Set(["workstation", "water", "food", "restroom", "pickup"]);
+/** Kinds whose approach the player must reach (pickups, computers). */
+const REACHED_KINDS = new Set(["workstation", "pickup"]);
 
 /** The start candidates: workstations that may start the run and have an approach. */
 const isStartCandidate = (f: PlacedFurnishing): boolean =>

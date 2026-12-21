@@ -36,6 +36,8 @@ export interface CoworkerVisual {
   /** Plan facing angle. */
   readonly facing: number;
   readonly name: string;
+  /** Job title shown under the name (empty hides it). */
+  readonly title?: string;
   readonly personality: { readonly label: string; readonly color: string };
 }
 
@@ -283,7 +285,12 @@ export class FurnishingLayer {
     if (!p) return;
     const material = p.badge.material;
     material.map?.dispose();
-    const canvas = drawBadge(this.badges.get(id), p.visual.name, p.visual.personality);
+    const canvas = drawBadge(
+      this.badges.get(id),
+      p.visual.name,
+      p.visual.title ?? "",
+      p.visual.personality,
+    );
     material.map = new THREE.CanvasTexture(canvas);
     material.map.colorSpace = THREE.SRGBColorSpace;
     material.needsUpdate = true;

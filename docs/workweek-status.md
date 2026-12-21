@@ -16,7 +16,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #72 | `WorkWeekRun` (`src/workweek/run.ts`): Inbox, timed mail, offers, coworker talk, quiz, 6x6 Sudoku; UI in `src/game/WorkWeek*.tsx` | D-085 |
 | #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `run-stats.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-039, D-093 |
 | #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
-| (menu PR) | Start menu (Map M, Tasks Q, Chat Enter, Log L, Settings T), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
+| (menu PR) | Start menu (Map M, Tasks T, Chat Enter, Log L, Settings G; Esc opens the Menu since SCR-046), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
 | (chat PR) | Chat window above the Menu with Chat and Events tabs and in-game time stamps; work talks raise an event; task list with status/type labels, Rewards line and "hh:mm left"; Tasks button at top left removed; version line removed from Settings | SCR-043, D-099 |
 
 How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Timed Play". Every scenario also offers Free Play (no clock). Content now lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `scenario.json` (SCR-041, `docs/scenario-folders.md`).
@@ -44,6 +44,6 @@ How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Time
 - Unit and scripted playthrough tests run in CI (`test/workweek`, `test/e2e`). `test/helpers/playtest.ts` is a headless playtest API (walk, talk, accept and complete tasks, move the clock and the day, read state); see `docs/playtest-harness.md` for how to add a test for each new interactable, minigame or task.
 - `npm run smoke` is a browser smoke test with screenshots (CI artifact `smoke-screenshots`).
 
-## Removed (SCR-046, 2026-12-21)
+## Removed (SCR-047, 2026-12-21)
 
 The needs system is gone (code, schema fields, banks). Only two presets ship: Floor Spec Schema and Full Scenario Test. The prose in `docs/workweek/` (imported) still describes needs; ignore those parts.

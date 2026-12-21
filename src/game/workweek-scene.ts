@@ -96,6 +96,7 @@ export function sessionScene(
       position: c.position,
       facing: c.facing,
       name,
+      title: person?.title ?? "",
       personality: { label: personality?.label ?? "", color: personality?.color ?? "#888888" },
     });
     markers.push({

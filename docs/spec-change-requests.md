@@ -295,7 +295,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Impact on other modules / phases: `app/scenarios` (`ScenarioViewer`, `JsonFile`, `store.ts`, `browser.ts`, `template.ts`, `live.ts`, `useScenarios.ts`; `remove.ts` replaced by `store.ts`), `app/plans` (`PlanViewerScreen`, `JsonEditor`, `FloorSpecPanel`), `app/play/PlayLobby`, `tools/scenario-api.mjs`, `vite.config.ts`. Scenario files kept in this browser (no server) are stored under the storage key `scenarios:browser`.
 
 
-## SCR-046: Remove the needs system; bundle only two presets
+## SCR-046: Hotkeys T and G, Esc toggles the Menu, seconds on the clock, answer letters, name and title label
+- Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3 (items 9, 10, 12, 20, 21, 31, 36)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (task list, HUD, computer apps, multiple choice), doc 07 (HUD)
+- Change: The task list opens and closes with T (Q is removed), Settings opens with G. Esc closes any open dialog; with none open it opens or closes the Menu (D-101's "Esc opens nothing" is replaced). The inbox line moves to the bottom, right of the Menu button. The 9to5 clock shows seconds. The computer has no Tasks app. Every multiple-choice answer has a letter. The label over a coworker shows name and title instead of name and personality label.
+- Reason: Human feedback round 3.
+- Impact on other modules / phases: `game` (PlayScreen, StartMenu, WorkWeekLayer, panels), `sim/day-clock`, `render/badge`; none on data formats.
+
+## SCR-047: Remove the needs system; bundle only two presets
 - Date / milestone: 2026-12-21, round-3 feedback items 38 and 13.
 - Status: implemented-pending-spec
 - Spec sections affected: docs/workweek/ (gameplay-design.md "needs", requirements.md WW1.2/WW1.3 needs items, acceptance-checks.md "Needs"), docs/workweek/schemas/gameplay-rules.v1 and furnishing-bank v1/v2, docs/13-content-packs.md and docs/09 (meters), docs/03-data-model.md (`SaveGame.meters`).

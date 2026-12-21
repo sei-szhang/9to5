@@ -53,3 +53,7 @@ console error. CI runs it in the build job and uploads the screenshots as the `s
 artifact (kept 14 days). Locally, Playwright's Chromium is used, or set `CHROME_PATH`.
 To cover another screen, add a step with `page.goto`/clicks, a `waitFor` on something that only
 exists when it works, and a `shot("n-name")`.
+
+## Timeouts
+
+The unit project (which includes `test/e2e/`) uses a 20 s test timeout and a 30 s hook timeout (`vitest.config.ts`, #112). Loading a whole scenario took up to 6 s on a busy CI runner, which flaked the old 5 s default.

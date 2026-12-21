@@ -149,7 +149,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       <PickerAndStats hud={hud} paused={paused} session={session} />
-      <StartMenu entries={entries} />
+      <StartMenu entries={entries} open={o.startOpen} onOpenChange={o.setStartOpen} />
       <Dialogs
         props={props}
         recap={recap}
@@ -210,8 +210,23 @@ function usePlayInput(
   const { bigMap, setBigMap } = o;
   usePlayKeys(
     session,
-    { menu: menu !== undefined, bigMap, dayEnd: recap.dayEnd !== undefined, log: logOpen, paused },
-    { setMenu, setPaused, setBigMap, setLogOpen },
+    {
+      menu: menu !== undefined,
+      bigMap,
+      dayEnd: recap.dayEnd !== undefined,
+      log: logOpen,
+      paused,
+      other: ww.computer || ww.modal !== undefined,
+    },
+    {
+      setMenu,
+      setPaused,
+      setBigMap,
+      setLogOpen,
+      toggleStart: () => {
+        o.setStartOpen((s) => !s);
+      },
+    },
   );
   return useStartEntries({
     ww,
@@ -229,6 +244,7 @@ function useOverlayState() {
   const [chatOpen, setChatOpen] = useState(0);
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
+  const [startOpen, setStartOpen] = useState(false);
   const openMap = (): void => {
     setMenu(undefined);
     setBigMap(true);
@@ -251,6 +267,8 @@ function useOverlayState() {
     setMenu,
     bigMap,
     setBigMap,
+    startOpen,
+    setStartOpen,
     openMap,
   };
 }
@@ -314,7 +332,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     {
       id: "tasks",
       label: "Tasks",
-      key: "Q",
+      key: "T",
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "tasks" });
@@ -341,8 +359,8 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     {
       id: "settings",
       label: "Settings",
-      key: "T",
-      code: "KeyT",
+      key: "G",
+      code: "KeyG",
       run: () => {
         set.setPaused(true);
       },
@@ -545,6 +563,8 @@ interface OpenOverlays {
   readonly paused: boolean;
   /** The end-of-day scorecard is up: Esc and Tab do nothing. */
   readonly dayEnd: boolean;
+  /** The computer or a Work Week panel is open (it handles its own Esc). */
+  readonly other: boolean;
 }
 
 /** Setters the play keys use. */
@@ -553,11 +573,13 @@ interface PlayKeySetters {
   readonly setPaused: (update: (p: boolean) => boolean) => void;
   readonly setBigMap: (update: (m: boolean) => boolean) => void;
   readonly setLogOpen: (open: boolean) => void;
+  /** Opens the start menu, or closes it. */
+  readonly toggleStart: () => void;
 }
 
 /**
  * Esc closes the active dialog: the full-floor map, the Log, the Settings dialog, the object
- * menu, or the floor picker; with none open it does nothing (T opens Settings, D-101). Tab toggles the full-floor map
+ * menu, or the floor picker; with none open it opens (or closes) the start menu (D-103). Tab toggles the full-floor map
  * (issue #23). M and L come from the start menu's entries.
  */
 function usePlayKeys(
@@ -577,6 +599,7 @@ function usePlayKeys(
         else if (current.current.paused) set.setPaused(() => false);
         else if (current.current.menu) set.setMenu(undefined);
         else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
+        else if (!current.current.other) set.toggleStart();
       } else if (e.code === "Tab") {
         e.preventDefault();
         if (e.repeat) return;
@@ -968,15 +991,18 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["Mouse wheel, or pinch (touch)", "Zoom"],
   ["Camera buttons (top right)", "Reset the camera, lock it behind the player, hide the minimap"],
   ["M, Tab, or click the minimap", "Open or close the floor map"],
-  ["Q", "Open or close the task list"],
+  ["T", "Open or close the task list (Esc also closes it)"],
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
   ["L", "Open or close the log"],
-  ["Menu button (bottom left)", "Map, Tasks, Chat, Log and Settings, each also on its key"],
-  ["T", "Open Settings"],
-  ["Esc", "Close the open map, menu or dialog (never opens Settings; T does)"],
+  [
+    "Menu button (bottom left)",
+    "Map (M), Tasks (T), Chat (Enter), Log (L) and Settings (G); Esc opens it",
+  ],
+  ["G", "Open Settings"],
+  ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],
 ];
 
-/** The Settings dialog: settings tabs, then Saves and Controls (the start menu's Settings line, or key T). */
+/** The Settings dialog: settings tabs, then Saves and Controls (the start menu's Settings line, or key G). */
 function SettingsDialog(props: {
   readonly name: string;
   readonly renderSettings: PlayScreenProps["renderSettings"];
@@ -1055,9 +1081,9 @@ function DebugOverlay({ info }: { readonly info: DebugInfo }): JSX.Element {
 function DayClock({ clock }: { readonly clock: NonNullable<HudState["clock"]> }): JSX.Element {
   const pct = Math.floor(clock.progress * 100);
   return (
-    <div class="play__clock" role="timer" aria-label={`${clock.dayName} ${clock.label}`}>
+    <div class="play__clock" role="timer" aria-label={`${clock.dayName} ${clock.labelSeconds}`}>
       <span class="play__clock-time">
-        {clock.dayName} {clock.label}
+        {clock.dayName} {clock.labelSeconds}
       </span>
       <span class="play__clock-bar" aria-hidden="true">
         <span class="play__clock-fill" style={{ width: `${pct}%` }} />
@@ -1108,10 +1134,7 @@ function DayAndComputer(props: {
 }): JSX.Element {
   const { run, setModal } = props.ww;
   const [history, setHistory] = useState<LlmMessage[]>([]);
-  const apps: ComputerApp[] = workWeekApps(run, (id) => {
-    props.onCloseComputer(false);
-    setModal({ t: "task", id });
-  });
+  const apps: ComputerApp[] = workWeekApps(run);
   return (
     <>
       {props.hud?.clock ? <DayClock clock={props.hud.clock} /> : null}

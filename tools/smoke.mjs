@@ -277,6 +277,34 @@ try {
   await page.getByRole("button", { name: "Third-person view" }).click();
   if ((await e2e()).fp) throw new Error("the eye button did not switch back to third person");
 
+  step = "windows";
+  // The west office has windows on its north wall (SCR-180): the floor draws some, and the
+  // view from the south shows them.
+  const windows = await page.evaluate(() => globalThis.__nineToFiveE2E.windowCount());
+  if (windows < 5)
+    throw new Error(`the floor draws ${String(windows)} windows, expected 5 or more`);
+  // Walk to the middle of the west office, south of its manual north window, for the picture.
+  const spot = [3, 6];
+  await page.evaluate((p) => globalThis.__nineToFiveE2E.walkTo(p), spot);
+  for (let i = 0; i < 120; i += 1) {
+    const s = await e2e();
+    if (Math.hypot(s.pos[0] - spot[0], s.pos[1] - spot[1]) < 0.6) break;
+    await page.waitForTimeout(500);
+  }
+  await page.waitForTimeout(1200);
+  await shot("3i-windows");
+  // Walls in front of the camera fade and take their windows with them; first person shows the
+  // north wall's windows at eye height.
+  await page.getByRole("button", { name: "First-person view" }).click();
+  const north = -Math.PI / 2;
+  let facing = (await e2e()).facing;
+  for (let i = 0; i < 12 && angle(facing, north) > 0.25; i += 1) {
+    facing = (await hold("KeyD", (s) => angle(s.facing, north) <= 0.25)).facing;
+  }
+  await page.waitForTimeout(600);
+  await shot("3i2-windows-first-person");
+  await page.getByRole("button", { name: "Third-person view" }).click();
+
   step = "walking coworker";
   // Lena walks her route at fixed times, the first at 09:05 (SCR-110): once she is on her way,
   // a click on her stops her and she turns toward the player.

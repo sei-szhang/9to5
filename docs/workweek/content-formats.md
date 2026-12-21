@@ -36,7 +36,7 @@ Supply the optional finishes file separately to Play. The bundled demo loads the
 
 For each surface color use the room preset’s field, then the building default preset’s field, then the existing renderer default. For a wall shared by rooms, each face uses the space it faces. One-sided or unassigned faces fall back to the building or renderer default. Furniture and physical decor remain explicit placements in the furnishing layout.
 
-`proceduralWindows` defaults to false. A room override may set `windows: false` to opt out when enabled. Window placement and visuals are defined in [the renderer follow-up](../07-world-rendering-camera.md#procedural-exterior-windows-work-week-14). The 1.1 sample renders authored floor and wall colors and keeps procedural windows off.
+`proceduralWindows` defaults to false. A room override may set `windows: false` to opt out when enabled. A top-level `windows` array places windows by hand (SCR-180): each has an `id`, `floorId`, `spaceId`, a compass `side` of the room (`north` is the top of the plan) and optional `offsetM` (game meters from the room's west edge for north and south sides, north edge for east and west sides; default centered on the longest wall stretch), `widthM` (1.2), `heightM` (0.9) and `sillM` (1.0). Manual windows must be on an exterior wall, wholly inside a stretch between doors and corners, and a side with one gets no procedural window. Window placement and visuals are defined in [the renderer follow-up](../07-world-rendering-camera.md#procedural-exterior-windows-work-week-14). The 1.1 sample renders authored floor and wall colors and keeps procedural windows off.
 
 ## References and coordinates
 

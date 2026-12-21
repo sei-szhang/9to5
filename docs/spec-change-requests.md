@@ -533,3 +533,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Testing walking coworkers in the Full Scenario Test meant walking across the floor and waiting; this preset shows every kind within the first minutes.
 - Impact on other modules / phases: content only; preset count tests and `test/e2e/play-presets.test.ts` include it.
 
+
+## SCR-180: Windows (procedural and manual)
+- Date / milestone: 2026-12-21, round-3 item 26 and issue #109.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md ("Procedural exterior windows"), docs/workweek/content-formats.md ("Building finishes"), `building-finishes.v1.schema.json` (new optional `windows`), docs/scenario-folders.md.
+- Change: `proceduralWindows` now renders. Per room (not corridor, stair or elevator) and per compass side that has an exterior wall, one 1.2 m x 0.9 m window with a 1.0 m sill is centered on the longest clear stretch of that wall beside the room (stretches stop at doors and corners) when it is at least 1.6 m long. A room override `windows: false` skips the room. New optional `windows` array in the finishes places a window by hand: `id`, `floorId`, `spaceId`, `side` (north, south, east, west), optional `offsetM`, `widthM`, `heightM`, `sillM`; a side with a manual window gets no procedural one. Loader checks (Scenario Inspector problem list): unknown room, duplicate id, no wall on that side, window above the wall, a window on an interior wall, a window over a door or past the end of its wall. Windows are drawn as glass plus a frame, with no collision and no navigation effect, hidden with the host wall in the cutaway and visible in first person. Not shown on the map.
+- Reason: Human feedback round 3 item 26.
+- Impact on other modules / phases: `world` (`windows.ts`, pure placement), `render` (`windows.ts`), `workweek` (finishes resolve, checks), Full Scenario Test finishes. Schema stays version 1 (new optional field).

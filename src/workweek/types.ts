@@ -4,6 +4,7 @@
  * only applied to documents that passed those schemas.
  */
 import type { PersonLookInput } from "../core";
+import type { ManualWindow } from "../world";
 import type { SocialQuestionBank, SocialRanges } from "./social";
 
 /** A workday. */
@@ -189,6 +190,8 @@ export interface BuildingFinishes {
   readonly decorationBank?: string;
   readonly defaultPresetId?: string;
   readonly proceduralWindows?: boolean;
+  /** Windows set by hand on a room's exterior wall (SCR-180). */
+  readonly windows?: readonly ManualWindow[];
   readonly roomOverrides?: readonly {
     readonly floorId: string;
     readonly spaceId: string;

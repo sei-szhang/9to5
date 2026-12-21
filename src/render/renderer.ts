@@ -2,6 +2,7 @@ import * as THREE from "three";
 import type { Vec2 } from "../core";
 import {
   hingedLeaves,
+  placeWindows,
   type DynamicDoor,
   type WorldConfig,
   type FloorModel,
@@ -28,6 +29,7 @@ import {
   type PickResult,
   type SceneHit,
 } from "./picking";
+import { WindowMeshes } from "./windows";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
 import { FurnishingLayer, type SceneDecor } from "./furnishings";
@@ -111,6 +113,8 @@ export interface RenderHandle {
   setHiddenRooms(hidden: ReadonlySet<string>): void;
   /** Work Week furnishings, coworkers and finishes (SCR-033); call before the first floor loads. */
   setDecor(decor: SceneDecor): void;
+  /** How many windows the loaded floor draws (SCR-180). */
+  windowCount(): number;
   /** What each coworker's badge shows (undefined hides it). */
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void;
   /** A chat bubble over the player (`"player"`) or a coworker id; undefined clears it. */
@@ -187,6 +191,7 @@ class ThreeRenderer implements RenderHandle {
   private floorGroup = new THREE.Group();
   private readonly furnish = new FurnishingLayer();
   private walls: WallMesh | undefined;
+  private windows: WindowMeshes | undefined;
   private doorBatches: DoorBatch[] = [];
   /** Current open amount (0..1) and target per usable door id. */
   private doorOpen = new Map<string, { now: number; target: number }>();
@@ -239,6 +244,11 @@ class ThreeRenderer implements RenderHandle {
     this.marker = ring(0.18, 0.28, PALETTE.accent);
     this.scene.add(this.highlightRing, this.marker);
     this.setQuality(options.quality);
+  }
+
+  /** Windows drawn on the floor on screen (SCR-180). */
+  windowCount(): number {
+    return this.windows?.count ?? 0;
   }
 
   loadFloor(model: FloorModel): void {
@@ -298,6 +308,19 @@ class ThreeRenderer implements RenderHandle {
         if (batch.kind === "lintel") mesh.visible = !this.lowWalls;
         group.add(mesh);
       }
+    }
+    const windowConfig = finishes?.windows;
+    if (windowConfig) {
+      const placed = placeWindows(
+        model.floorId,
+        g.walls,
+        model.rooms,
+        windowConfig,
+        model.wallHeightM,
+      );
+      this.windows = new WindowMeshes(placed.placements, this.elevation);
+      this.windows.setCuts(this.cuts);
+      group.add(this.windows.group);
     }
     this.addDoors(group, g.doors, model.config);
     this.addRoomOverlays(group, g.slabs);
@@ -686,7 +709,10 @@ class ThreeRenderer implements RenderHandle {
       : this.firstPerson
         ? new Uint8Array(this.cuts.length)
         : cutTargets(this.walls.pieces, player, [this.camera.position.x, this.camera.position.z]);
-    if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) this.walls.setCuts(this.cuts);
+    if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) {
+      this.walls.setCuts(this.cuts);
+      this.windows?.setCuts(this.cuts);
+    }
   }
 
   /** Hinged leaves of the automatic doors, all shut at first (SCR-031). */
@@ -822,6 +848,8 @@ class ThreeRenderer implements RenderHandle {
   private disposeFloor(): void {
     this.scene.remove(this.floorGroup);
     this.walls = undefined;
+    this.windows?.dispose();
+    this.windows = undefined;
     this.doorBatches = [];
     this.propRooms = [];
     this.roomOverlays = new Map();

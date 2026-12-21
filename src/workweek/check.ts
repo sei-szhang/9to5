@@ -645,6 +645,14 @@ function checkFinishes(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     space(plan, file, o.spaceId, o.floorId, o.spaceId, out);
     preset(o.presetId, o.spaceId);
   }
+  const windows = fin.windows ?? [];
+  duplicates(
+    file,
+    windows.map((w) => w.id),
+    "window",
+    out,
+  );
+  for (const w of windows) space(plan, file, w.id, w.floorId, w.spaceId, out);
 }
 
 /**

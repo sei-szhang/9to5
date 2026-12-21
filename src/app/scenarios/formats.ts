@@ -134,7 +134,7 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Finishes",
     group: "config",
     depends: [FLOOR, "9to5-decoration-bank"],
-    about: "which finish each room, wall and floor gets",
+    about: "which finish each room, wall and floor gets, and its windows (procedural and manual)",
   },
   {
     format: VARIANTS_FORMAT,

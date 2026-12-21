@@ -1,0 +1,188 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "test-social-reputation-setup",
+  "buildingId": "fb-full-scenario-test",
+  "coworkerPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2.0,
+        4.6
+      ],
+      "ambientPoolId": "delivery-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "min": 55
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "min": 55
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mira-at-office",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        4.0,
+        4.9
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "max": 45
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "max": 45
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sam-in-kitchen",
+      "personId": "sam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        6.0,
+        4.6
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [
+    {
+      "key": "meeting-room",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "entranceConnectionId": "f1-door-conference"
+    }
+  ],
+  "personBindings": [
+    {
+      "key": "delivery-contact",
+      "coworkerId": "devon-at-office"
+    },
+    {
+      "key": "quality-contact",
+      "coworkerId": "mira-at-office"
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "notebook-source",
+      "placementId": "break-shelf"
+    }
+  ]
+}

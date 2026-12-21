@@ -14,6 +14,8 @@ export function ScenarioTable(props: {
   readonly rows: readonly ScenarioSummary[];
   readonly actions: (row: ScenarioSummary) => JSX.Element | null;
   readonly selectedId?: string | undefined;
+  /** A small mark shown beside the scenario name (the New and Updated icons). */
+  readonly badge?: (row: ScenarioSummary) => JSX.Element | null;
   readonly caption?: string;
 }): JSX.Element {
   return (
@@ -40,6 +42,7 @@ export function ScenarioTable(props: {
             <tr key={row.id} class={row.id === props.selectedId ? "scn-table__row--selected" : ""}>
               <th scope="row" class="scn-table__name">
                 {row.name}
+                {props.badge?.(row)}
                 {row.description ? <span class="scn-table__desc">{row.description}</span> : null}
               </th>
               <td>{SOURCE_LABEL[row.source]}</td>

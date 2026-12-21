@@ -7,11 +7,16 @@ import { hrefFor, playHref } from "../router";
 import { pickJustPlay } from "./just-play";
 import {
   emptyProgress,
+  filterRows,
   resetEp,
   resetPp,
   isEditable,
   loadProgress,
   randomVariant,
+  rowBadge,
+  SOURCE_FILTERS,
+  type SourceFilter,
+  type ScenarioBadge,
   type BestScore,
   type ScenarioProgress,
   saveProgress,
@@ -34,7 +39,10 @@ export function PlayLobby({
 }): JSX.Element {
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
-  const rows = useScenarios(storage, version);
+  const [filter, setFilter] = useState<SourceFilter>("all");
+  const all = useScenarios(storage, version);
+  const rows = filterRows(all, filter);
+  const played = useLastPlayed(storage, all);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
@@ -56,7 +64,11 @@ export function PlayLobby({
           onClick={() => {
             const pick = pickJustPlay(rows);
             if (!pick) {
-              setNote("No scenario with a variant to play yet.");
+              setNote(
+                filter === "all"
+                  ? "No scenario with a variant to play yet."
+                  : `No ${filter} scenario with a variant to play.`,
+              );
               return;
             }
             location.hash = playHref(pick.row.id, undefined, pick.variant);
@@ -73,7 +85,87 @@ export function PlayLobby({
           {note}
         </p>
       ) : null}
-      <ScenarioTable rows={rows} actions={actions} />
+      <FilterButtons
+        filter={filter}
+        onChange={(f) => {
+          setFilter(f);
+          setNote("");
+        }}
+      />
+      <ScenarioTable
+        rows={rows}
+        actions={actions}
+        badge={(row) => (
+          <BadgeIcon badge={rowBadge(row, played.get(row.id))} loaded={played.has(row.id)} />
+        )}
+      />
+    </div>
+  );
+}
+
+/**
+ * When each scenario was last played ("" for never), read from its progress. Rows read later than
+ * the first render show no badge until their progress is known.
+ */
+function useLastPlayed(
+  storage: StoragePort,
+  rows: readonly ScenarioSummary[],
+): ReadonlyMap<string, string | undefined> {
+  const [map, setMap] = useState<ReadonlyMap<string, string | undefined>>(new Map());
+  const key = rows.map((r) => r.id).join("|");
+  useEffect(() => {
+    let live = true;
+    void Promise.all(
+      rows.map(async (r) => [r.id, (await loadProgress(storage, r.id)).lastPlayed] as const),
+    ).then((pairs) => {
+      if (live) setMap(new Map(pairs));
+    });
+    return () => {
+      live = false;
+    };
+  }, [key]);
+  return map;
+}
+
+const BADGE_TEXT: Readonly<Record<ScenarioBadge, { icon: string; label: string; tip: string }>> = {
+  new: { icon: "✨", label: "New", tip: "Never played" },
+  updated: { icon: "🔄", label: "Updated", tip: "Changed since you last played it" },
+};
+
+/** The New or Updated mark beside a scenario's name. */
+function BadgeIcon(props: {
+  readonly badge: ScenarioBadge | undefined;
+  readonly loaded: boolean;
+}): JSX.Element | null {
+  if (!props.loaded || !props.badge) return null;
+  const b = BADGE_TEXT[props.badge];
+  return (
+    <span class={`scn-badge scn-badge--${props.badge}`} title={b.tip}>
+      <span aria-hidden="true">{b.icon}</span> {b.label}
+    </span>
+  );
+}
+
+/** The All / Preset / User quick filters. */
+function FilterButtons(props: {
+  readonly filter: SourceFilter;
+  readonly onChange: (f: SourceFilter) => void;
+}): JSX.Element {
+  return (
+    <div class="scn-filters" role="group" aria-label="Show scenarios">
+      {SOURCE_FILTERS.map((f) => (
+        <button
+          key={f.id}
+          type="button"
+          class={`ui-button${props.filter === f.id ? " ui-button--primary" : ""}`}
+          aria-pressed={props.filter === f.id}
+          onClick={() => {
+            props.onChange(f.id);
+          }}
+        >
+          {f.label}
+        </button>
+      ))}
     </div>
   );
 }

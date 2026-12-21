@@ -12,3 +12,4 @@ export * from "./ScenarioTable";
 export * from "./useScenarios";
 export * from "./progress";
 export * from "./data";
+export * from "./badges";

@@ -500,6 +500,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A scenario file on disk (or in browser storage) that is not valid JSON is no longer skipped. The folder keeps its raw text, the editor opens it as text, Refresh does not treat it as deleted, and the scenario's problem list names it with the parser's message. Saving it still needs valid JSON.
 - Reason: Human feedback round 3b item 24: edit the files in the editor or in your own editor.
 - Impact on other modules / phases: `app/scenarios` (`ScenarioFolder.raw`, `textsOfFolder`, `summarizeScenario`). Play still cannot load such a scenario.
+
+## SCR-150: Play filters, New and Updated marks, focused test presets
+- Date / milestone: 2026-12-21, round-3c (Play menu).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (presets, progress file), Play lobby.
+- Change: The Play lobby has quick filters All, Preset and User (User also covers plans saved in the browser); Just Play draws only from the rows the filter shows. A scenario's progress file gains `lastPlayed` (ISO time, set when a run starts; kept by resets). A scenario row shows "New" when it was never played and "Updated" when its `.scnr` `modified` date (set by threads when they change a preset, by the editor on save) is later than the day it was last played. Focused test presets reuse the Full Scenario Test blueprint (a byte-identical copy in `bp/`): "Test: Minigames" (Sudoku and trivia offered every day by three coworkers beside the start desk) and "Test: Social & reputation" (conversations, some gated by Reputation, for the social capital bars).
+- Reason: Human feedback round 3c: test one area without waiting, and see what changed after pulling a new build.
+- Impact on other modules / phases: `app/scenarios` (`badges.ts`, progress), `app/play` (PlayLobby, PlayRoute records last played). Progress file stays version 1 (new optional field). Later presets (meetings, access, epics, NPC behaviours) are added by their own threads and add a line to `modified` when changed.
 ## SCR-140: Meetings resolved with the run seed, invitations, unannounced meetings and the Calendar
 - Date / milestone: 2026-12-21, round 3 item 27, issues #102 and #103 (Increment 3).
 - Status: implemented-pending-spec

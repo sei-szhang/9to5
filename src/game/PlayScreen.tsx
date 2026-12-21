@@ -27,7 +27,7 @@ import {
   type WorkWeekNotify,
 } from "./WorkWeekLayer";
 import type { ComputerApp } from "./ComputerScreen";
-import { RunStats } from "./run-stats";
+import { RUN_DAYS, RunStats } from "./run-stats";
 import {
   applySave,
   QuitButton,
@@ -90,14 +90,18 @@ export interface PlayScreenProps {
 export interface PlayProgress {
   /** A morning checkpoint to continue from when the screen opens. */
   readonly resume?: RunSave | undefined;
-  /** A day ended (its scorecard is up) with the run's EP and PP so far. */
+  /**
+   * A day ended (its scorecard is up) with the run's EP and PP so far. `save` is the next
+   * morning's checkpoint, made on its own (none after the last day).
+   */
   readonly onDayEnd: (info: {
     readonly day: number;
     readonly ep: number;
     readonly pp: number;
+    readonly save: RunSave | undefined;
   }) => void;
-  /** The player saved a morning checkpoint on the scorecard. */
-  readonly onCheckpoint: (save: RunSave) => void;
+  /** "End run" on the scorecard: the run is over and its checkpoint is dropped. */
+  readonly onEndRun: () => void;
 }
 
 const MINIMAP_PX = 200;
@@ -336,7 +340,9 @@ function Dialogs(p: {
         />
       ) : null}
       <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
-      {p.paused ? <SettingsFor props={p.props} setPaused={p.setPaused} recap={p.recap} /> : null}
+      {p.paused ? (
+        <SettingsFor props={p.props} setPaused={p.setPaused} recap={p.recap} run={p.ww.run} />
+      ) : null}
     </>
   );
 }
@@ -469,7 +475,8 @@ function useRecap(
     },
     onDayEnd: (day) => {
       stats.endDay(run.current?.reputation);
-      if (run.current) progress?.onDayEnd({ day, ep: run.current.ep, pp: run.current.pp });
+      const save = day < RUN_DAYS - 1 ? saves.save(day) : undefined;
+      if (run.current) progress?.onDayEnd({ day, ep: run.current.ep, pp: run.current.pp, save });
       closeAll();
       setDayEnd(day);
     },
@@ -501,11 +508,6 @@ function RecapCard(props: {
       day={day}
       stats={recap.stats}
       run={props.run}
-      saved={recap.saves.list.some((x) => x.day === day + 1)}
-      saveCount={recap.saves.list.length}
-      onSave={() => {
-        recap.progress?.onCheckpoint(recap.saves.save(day));
-      }}
       onNextDay={() => {
         recap.setDayEnd(undefined);
         props.session.current?.nextDay();
@@ -513,7 +515,10 @@ function RecapCard(props: {
       onRestart={() => {
         recap.resume(undefined);
       }}
-      onQuit={props.onQuit}
+      onEndRun={() => {
+        recap.progress?.onEndRun();
+        props.onQuit();
+      }}
     />
   );
 }
@@ -590,6 +595,7 @@ function SettingsFor(p: {
   readonly props: PlayScreenProps;
   readonly setPaused: (on: boolean) => void;
   readonly recap: Recap;
+  readonly run: PlayWorkWeek["run"];
 }): JSX.Element {
   return (
     <SettingsDialog
@@ -597,6 +603,8 @@ function SettingsFor(p: {
       renderSettings={p.props.renderSettings}
       saves={p.recap.saves.list}
       onLoad={p.recap.resume}
+      ep={p.run?.ep ?? 0}
+      pp={p.run?.pp ?? 0}
       onClose={() => {
         p.setPaused(false);
       }}
@@ -1172,6 +1180,9 @@ function SettingsDialog(props: {
   readonly name: string;
   readonly renderSettings: PlayScreenProps["renderSettings"];
   readonly saves: readonly RunSave[];
+  /** The run's EP and PP, for the quit confirmation. */
+  readonly ep: number;
+  readonly pp: number;
   readonly onLoad: (save: RunSave | undefined) => void;
   readonly onClose: () => void;
   readonly onQuit: () => void;
@@ -1219,7 +1230,7 @@ function SettingsDialog(props: {
           <Button variant="primary" onClick={props.onClose} autoFocus>
             Close <kbd>Esc</kbd>
           </Button>
-          <QuitButton saves={props.saves.length} onQuit={props.onQuit} />
+          <QuitButton ep={props.ep} pp={props.pp} onQuit={props.onQuit} />
         </div>
       </div>
     </div>

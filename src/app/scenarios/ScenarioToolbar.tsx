@@ -1,6 +1,7 @@
 import type { ComponentChildren, JSX } from "preact";
 import {
   connectUserFolder,
+  folderPicker,
   reconnectUserFolder,
   refreshUserFolder,
   storageLabel,
@@ -74,6 +75,20 @@ export function ScenarioToolbar(props: {
             }}
           >
             Connect content/user folder
+          </button>
+        ) : null}
+        {state.kind !== "browser" && folderPicker() !== undefined ? (
+          <button
+            type="button"
+            class="ui-button ui-button--small"
+            title="Pick another content/user folder if this is the wrong one"
+            onClick={() => {
+              void connectUserFolder().then((ok) => {
+                if (ok) done("Now using the new content/user folder.");
+              });
+            }}
+          >
+            Change folder
           </button>
         ) : null}
         {state.kind === "browser" && !state.canConnect ? (

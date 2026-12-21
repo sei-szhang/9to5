@@ -37,6 +37,8 @@ export interface ScenarioProgress {
   readonly ep: number;
   readonly best: Readonly<Record<string, BestScore>>;
   readonly checkpoint?: StoredCheckpoint;
+  /** When a run of the scenario last started (ISO time); absent when it was never played. */
+  readonly lastPlayed?: string;
 }
 
 /** Nothing earned, nothing saved. */
@@ -69,6 +71,7 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
       best,
       ...(ok ? { checkpoint: c } : {}),
+      ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
     };
   } catch {
     return emptyProgress();
@@ -112,6 +115,11 @@ export function resetEp(p: ScenarioProgress): ScenarioProgress {
 /** Every variant's best PP back to zero (and its furthest day); the EP bank stays. */
 export function resetPp(p: ScenarioProgress): ScenarioProgress {
   return { ...p, best: {} };
+}
+
+/** A run started at `at` (ISO time): the scenario's last played time (round-3c, SCR-150). */
+export function markPlayed(p: ScenarioProgress, at: string): ScenarioProgress {
+  return { ...p, lastPlayed: at };
 }
 
 /** Drops the morning checkpoint (the run was ended). */

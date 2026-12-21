@@ -142,6 +142,7 @@ try {
   await shot("calendar-week");
   await page.keyboard.press("Escape");
   await calendar.waitFor({ state: "detached", timeout: TIMEOUT });
+  step = "G opens Settings";
   // G opens Settings.
   await page.keyboard.press("KeyG");
   await settings.waitFor({ timeout: TIMEOUT });
@@ -373,7 +374,7 @@ try {
   await mine.getByRole("button", { name: /Delete/ }).click();
   await mine.getByRole("button", { name: /Delete/ }).click();
 } catch (e) {
-  await shot(`failed-${step.replaceAll(" ", "-")}`).catch(() => undefined);
+  await shot(`failed-${step.replace(/[^a-z0-9]+/gi, "-")}`).catch(() => undefined);
   errors.push(
     `step "${step}": ${e instanceof Error ? e.message.split("\n").slice(0, 4).join(" | ") : String(e)}`,
   );

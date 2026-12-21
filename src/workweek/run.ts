@@ -778,6 +778,22 @@ export class WorkWeekRun {
     return c ? this.ambientLine(c) : undefined;
   }
 
+  /**
+   * The coworker's greeting for today, drawn by personality on a stream of the run seed and the
+   * day (no LLM, SCR-170); undefined when they do not greet or have no greeting pool.
+   */
+  greetingLine(coworkerId: string): DialogueLine | undefined {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    if (!c?.greets) return undefined;
+    const { person } = this.personOf(c);
+    const pools = this.files.dialogueBank.linePools.filter(
+      (p) => p.use === "greeting" && p.personalityId === person?.personalityId,
+    );
+    const lines = pools.flatMap((p) => p.lines);
+    const { day } = this.today();
+    return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
+  }
+
   private ambientLine(c: CoworkerPlacement): DialogueLine | undefined {
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === c.ambientPoolId);
     const n = this.ambientCount.get(c.id) ?? 0;

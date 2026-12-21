@@ -49,6 +49,7 @@ import {
   type FirstPersonInput,
 } from "./first-person";
 import type { MapMarker } from "./discovery";
+import { GreetingWatcher } from "../workweek";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, markerAt, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge, FirstPersonCamera } from "../render";
@@ -225,6 +226,8 @@ export interface SessionOptions {
   readonly onComputer?: () => void;
   /** Work Week furnishings, coworkers, start computer and spawn (SCR-033). */
   readonly scene?: SessionScene | undefined;
+  /** A coworker who greets says hello to the player (once a day each, SCR-170). */
+  readonly onGreet?: (coworkerId: string) => void;
   /** The player uses a spot (talks to a coworker) within reach. */
   readonly onSpot?: (id: string) => void;
   /** A click on the minimap opens the full-floor map (human feedback). */
@@ -550,6 +553,21 @@ export class GameSession {
     });
   }
 
+  private greetings: GreetingWatcher | undefined;
+
+  /** Coworkers who greet say hello when the player enters their cone or comes close (SCR-170). */
+  private checkGreetings(): void {
+    const scene = this.options.scene;
+    const onGreet = this.options.onGreet;
+    if (!scene || !onGreet || scene.greeters.size === 0 || this.dayOver) return;
+    this.greetings ??= new GreetingWatcher(scene.greeters);
+    const t = this.sim.playerTransform();
+    const player = { floorId: t.floorId, roomId: this.sim.currentRoom()?.id, position: t.pos };
+    for (const id of this.greetings.update(this.day, player, scene.walkers.poses().values())) {
+      onGreet(id);
+    }
+  }
+
   /**
    * Doors a walker is passing through on the current floor: drawn open, but they reveal nothing
    * (only the player's own doors explore rooms, SCR-110).
@@ -607,6 +625,7 @@ export class GameSession {
       const { steps } = this.loop.frame(now);
       if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
       this.stepWalkers(steps / this.sim.config.tickHz);
+      this.checkGreetings();
     }
     this.syncFloor();
     this.syncDoors();

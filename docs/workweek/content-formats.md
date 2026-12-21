@@ -81,6 +81,14 @@ A coworker placement may add `walk`; without it the coworker stays at `at` all d
 - Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
 - A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.
 
+## Greeting coworkers (SCR-170)
+
+A coworker placement may add `"greets": true`. Once per game day that coworker says hello to the player, with no LLM: a bubble over their head and a line in the chat.
+
+- A coworker who is walking greets when the player enters their frontal cone (35° either side, 4 m, same room). One who stands still (or is between walks) greets when the player is within 2.5 m in the same room.
+- The line is drawn from a dialogue bank line pool with `"use": "greeting"` whose `personalityId` is the coworker's personality (all such pools are merged). Each greeter's personality needs at least one greeting pool with lines.
+- A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
+
 ## Validation beyond JSON Schema
 
 Reject missing or incompatible files, duplicate IDs and weekdays, unresolved references, unknown game modules, invalid reward/reputation ranges, invalid question answer keys, invalid Sudoku solution grids or givens that disagree with the reference solution, empty or too-small task pools, and deadlines that are not strictly later than the offer time or are after 17:00. For a coworker slot use 09:00 as the earliest possible appearance. For meeting candidates enforce valid durations, earliest workday start, and latest end at 16:30. An invitation references a same-day candidate and must arrive before that candidate starts.

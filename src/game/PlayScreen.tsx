@@ -125,6 +125,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen || o.introOpen);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const recap = useRecap(ww, session, o.closeAll, props.progress, () => events.now());
+  const greet = useGreeting(ww.run);
   useResumeCheckpoint(hud !== undefined, props.progress, recap);
   useGameSession(props, canvas, minimap, session, {
     setHud,
@@ -134,6 +135,9 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     openMap: o.openMap,
     openSpot: (id) => {
       logInteraction(props, recap, id, ww.openSpot);
+    },
+    greet: (id) => {
+      greet.say(id);
     },
     recap,
   });
@@ -162,6 +166,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         recap={recap}
         blocked={paused || o.bigMap || logOpen || menu !== undefined || hud?.choice !== undefined}
         openSignal={chatOpen}
+        greetSink={greet.sink}
         events={events}
       />
       <DayAndComputer
@@ -548,6 +553,7 @@ function PlayChat(props: {
   readonly blocked: boolean;
   /** Counts up each time the start menu's Chat line is chosen. */
   readonly openSignal: number;
+  readonly greetSink: { current: ((id: string, text: string) => void) | undefined };
   /** The notification history for the Events tab (also the source of time stamps). */
   readonly events: EventLog;
 }): JSX.Element {
@@ -576,6 +582,7 @@ function PlayChat(props: {
       }}
       social={ww.run ? runSocial(ww.run) : undefined}
       openSignal={props.openSignal}
+      greetSink={props.greetSink}
       events={props.events}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
     />
@@ -774,7 +781,25 @@ interface SessionSetters {
   readonly setLoading: (loading: Loading | undefined) => void;
   readonly openMap: () => void;
   readonly openSpot: (id: string) => void;
+  readonly greet: (id: string) => void;
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
+}
+
+/** Coworker greetings (SCR-170): the line comes from the run, the chat shows it. */
+function useGreeting(run: WorkWeekRun | undefined): {
+  readonly sink: { current: ((id: string, text: string) => void) | undefined };
+  readonly say: (id: string) => void;
+} {
+  const sink = useRef<((id: string, text: string) => void) | undefined>(undefined);
+  const latest = useRef(run);
+  latest.current = run;
+  return {
+    sink,
+    say: (id) => {
+      const line = latest.current?.greetingLine(id);
+      if (line) sink.current?.(id, line.text);
+    },
+  };
 }
 
 /** Creates the session once the canvases exist and keeps the canvas size in sync. */
@@ -807,6 +832,7 @@ function useGameSession(
           start: props.start,
           scene: props.scene,
           onSpot: set.openSpot,
+          onGreet: set.greet,
           stats: set.recap.stats,
           onDayEnd: set.recap.onDayEnd,
           dayLengthMinutes: props.dayLengthMinutes,

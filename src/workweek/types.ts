@@ -74,6 +74,8 @@ export interface CoworkerPlacement {
   readonly days: readonly { readonly day: Weekday; readonly offer?: CoworkerOffer }[];
   /** Walks around the floor; omitted = stays at `at` all day (SCR-110). */
   readonly walk?: CoworkerWalk;
+  /** Greets the player once a day (SCR-170); needs a greeting pool for their personality. */
+  readonly greets?: boolean;
 }
 
 /** Where each file of a loaded scenario came from: paths relative to the scenario folder. */
@@ -220,7 +222,7 @@ export interface PeopleBank {
   }[];
 }
 
-/** One line of an ambient or follow-up pool. */
+/** One line of an ambient, follow-up or greeting pool. */
 export interface DialogueLine {
   readonly id: string;
   readonly text: string;
@@ -254,7 +256,7 @@ export interface DialogueBank {
   readonly linePools: readonly {
     readonly id: string;
     readonly personalityId: string;
-    readonly use: "ambient" | "follow-up";
+    readonly use: "ambient" | "follow-up" | "greeting";
     readonly lines: readonly DialogueLine[];
   }[];
   readonly prompts: readonly DialoguePrompt[];

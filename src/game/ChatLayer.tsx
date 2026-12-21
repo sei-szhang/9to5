@@ -4,6 +4,7 @@ import {
   CHAT_MAX_CHARS,
   ChatController,
   type ChatEntry,
+  type ChatCone,
   type ChatLlm,
   type ChatPerson,
   type ChatSpot,
@@ -17,6 +18,10 @@ export interface ChatLayerProps {
   readonly llm: ChatLlm | undefined;
   readonly people: readonly ChatPerson[];
   readonly spot: () => ChatSpot | undefined;
+  /** The player's frontal cone, or undefined when not in play. */
+  readonly cone: () => ChatCone | undefined;
+  /** The input has the keys: show (true) or hide (false) the aiming triangle on the ground. */
+  readonly onAim?: (on: boolean) => void;
   readonly speak: (who: string, text: string | undefined) => void;
   readonly onAiMessage: () => void;
   /** The notification history shown in the Events tab. */
@@ -32,7 +37,7 @@ type Tab = "chat" | "events";
 /**
  * The chat window, in the manner of an MMO: tabs Chat and Events above a scrolling history, and
  * the input at the bottom. Enter (or the start menu's Chat line) opens it and focuses the input;
- * what you type shows in a bubble over your head, and the closest coworker in the room answers
+ * what you type shows in a bubble over your head, and the nearest coworker in the frontal cone answers
  * through the LLM (WW1.1 playtest 18; WW1.1 round 2, 4, 10-12).
  */
 export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
@@ -87,6 +92,7 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
           <ChatLog entries={chat.log} />
           <ChatInput
             focusTick={focusTick}
+            onAim={(on) => latest.current.onAim?.(on)}
             onSend={(text) => {
               void chat.say(text);
             }}
@@ -150,6 +156,7 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
           return latest.current.people;
         },
         spot: () => latest.current.spot() ?? { floorId: "", roomId: undefined, pos: [0, 0] },
+        cone: () => latest.current.cone(),
         speak: (who, text) => {
           latest.current.speak(who, text);
         },
@@ -184,6 +191,7 @@ function useEnterKey(latest: { current: ChatLayerProps }, open: () => void): voi
 /** The input line: Enter sends and hands the keys back to the game; Esc closes the window. */
 function ChatInput(props: {
   readonly focusTick: number;
+  readonly onAim: (on: boolean) => void;
   readonly onSend: (text: string) => void;
   readonly onClose: () => void;
 }): JSX.Element {
@@ -192,6 +200,13 @@ function ChatInput(props: {
     // Open on the Chat tab from the start without taking the keys; focus only when asked.
     if (props.focusTick > 0) field.current?.focus();
   }, [props.focusTick]);
+  // The triangle goes away if the input disappears while it still has the keys.
+  useEffect(
+    () => () => {
+      props.onAim(false);
+    },
+    [],
+  );
   return (
     <form
       class="chatwin__input"
@@ -211,6 +226,12 @@ function ChatInput(props: {
         placeholder="Say something… (Enter sends, Esc closes)"
         aria-label="Chat message"
         autocomplete="off"
+        onFocus={() => {
+          props.onAim(true);
+        }}
+        onBlur={() => {
+          props.onAim(false);
+        }}
         onKeyDown={(e) => {
           // Keep movement, hotkeys and the settings key from seeing what is typed.
           e.stopPropagation();

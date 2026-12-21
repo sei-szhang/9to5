@@ -53,6 +53,47 @@ export function pickStart(scenario: Scenario, seed: number): PlacedFurnishing | 
   return starts[new Rng(seed).int(0, starts.length - 1)];
 }
 
+/** The renderer's view of one placed furnishing. */
+function furnishingVisual(f: PlacedFurnishing): FurnishingVisual {
+  return {
+    id: f.id,
+    floorId: f.floorId,
+    roomId: f.spaceId,
+    position: f.position,
+    rotationY: -f.yaw,
+    scale: f.scale,
+    size: f.size,
+    kind: f.def.kind,
+    ...(f.def.assetPath !== undefined ? { asset: f.def.assetPath } : {}),
+    ...(f.paletteId !== undefined ? { paletteId: f.paletteId } : {}),
+    ...(f.def.color !== undefined ? { color: f.def.color } : {}),
+  };
+}
+
+type PeopleBankPerson = Scenario["files"]["peopleBank"]["people"][number];
+type Personality = Scenario["files"]["peopleBank"]["personalities"][number];
+
+/** The renderer's view of one placed coworker: name, title, personality and looks. */
+function coworkerVisual(
+  c: Scenario["world"]["coworkers"][number],
+  people: ReadonlyMap<string, PeopleBankPerson>,
+  personalities: ReadonlyMap<string, Personality>,
+): CoworkerVisual {
+  const person = people.get(c.placement.personId);
+  const personality = personalities.get(person?.personalityId ?? "");
+  return {
+    id: c.placement.id,
+    floorId: c.placement.floorId,
+    roomId: c.placement.spaceId,
+    position: c.position,
+    facing: c.facing,
+    name: person?.name ?? c.placement.id,
+    title: person?.title ?? "",
+    personality: { label: personality?.label ?? "", color: personality?.color ?? "#888888" },
+    look: person?.person,
+  };
+}
+
 /**
  * Builds the session scene: furnishings and coworkers for the renderer, the spawn beside the
  * seeded start computer, the computer station, and one spot per coworker.
@@ -66,19 +107,7 @@ export function sessionScene(
   if (!start) return undefined;
   const people = new Map(scenario.files.peopleBank.people.map((p) => [p.id, p]));
   const personalities = new Map(scenario.files.peopleBank.personalities.map((p) => [p.id, p]));
-  const furnishings: FurnishingVisual[] = scenario.world.furnishings.map((f) => ({
-    id: f.id,
-    floorId: f.floorId,
-    roomId: f.spaceId,
-    position: f.position,
-    rotationY: -f.yaw,
-    scale: f.scale,
-    size: f.size,
-    kind: f.def.kind,
-    ...(f.def.assetPath !== undefined ? { asset: f.def.assetPath } : {}),
-    ...(f.paletteId !== undefined ? { paletteId: f.paletteId } : {}),
-    ...(f.def.color !== undefined ? { color: f.def.color } : {}),
-  }));
+  const furnishings = scenario.world.furnishings.map(furnishingVisual);
   const coworkers: CoworkerVisual[] = [];
   const spots: Spot[] = [];
   const markers: MapMarker[] = [
@@ -92,19 +121,9 @@ export function sessionScene(
     },
   ];
   for (const c of scenario.world.coworkers) {
-    const person = people.get(c.placement.personId);
-    const personality = personalities.get(person?.personalityId ?? "");
-    const name = person?.name ?? c.placement.id;
-    coworkers.push({
-      id: c.placement.id,
-      floorId: c.placement.floorId,
-      roomId: c.placement.spaceId,
-      position: c.position,
-      facing: c.facing,
-      name,
-      title: person?.title ?? "",
-      personality: { label: personality?.label ?? "", color: personality?.color ?? "#888888" },
-    });
+    const visual = coworkerVisual(c, people, personalities);
+    const name = visual.name;
+    coworkers.push(visual);
     markers.push({
       id: c.placement.id,
       floorId: c.placement.floorId,
@@ -122,7 +141,13 @@ export function sessionScene(
     });
   }
   return {
-    decor: { finishes: scenario.finishes, furnishings, coworkers, assets },
+    decor: {
+      finishes: scenario.finishes,
+      furnishings,
+      coworkers,
+      assets,
+      playerLook: scenario.variant?.player.person,
+    },
     spawn: startSpawn(start),
     station: { floorId: start.floorId, position: start.position },
     spots,

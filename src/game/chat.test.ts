@@ -4,14 +4,16 @@ import {
   BUBBLE_MS,
   ChatController,
   NO_ONE_HEARS,
-  NO_ONE_NEARBY,
-  nearestInRoom,
+  NO_ONE_IN_FRONT,
+  nearestInCone,
+  type ChatCone,
   replyMessages,
   truncateBubble,
   type ChatDeps,
   type ChatLlm,
   type ChatPerson,
 } from "./chat";
+import { inViewCone } from "./first-person";
 
 const person = (id: string, roomId: string, x: number, floorId = "f1"): ChatPerson => ({
   id,
@@ -31,17 +33,31 @@ describe("truncateBubble", () => {
   });
 });
 
-describe("nearestInRoom", () => {
-  const people = [person("far", "r1", 9), person("near", "r1", 2), person("other", "r2", 1)];
-  it("picks the closest person in the same room", () => {
-    expect(nearestInRoom({ floorId: "f1", roomId: "r1", pos: [0, 0] }, people)?.id).toBe("near");
+/** A cone at the origin facing +x (35 degrees each side, 4 m). */
+const cone = (floorId = "f1"): ChatCone => ({
+  floorId,
+  origin: [0, 0],
+  contains: (p) => inViewCone([0, 0], 0, p),
+});
+
+describe("nearestInCone", () => {
+  const people = [
+    person("far", "r1", 3.5),
+    person("near", "r1", 2),
+    person("behind", "r1", -1),
+    person("tooFar", "r1", 6),
+    person("other", "r2", 1),
+  ];
+  it("picks the closest person in front, in the same room", () => {
+    expect(nearestInCone(cone(), "r1", people)?.id).toBe("near");
   });
-  it("ignores other rooms, other floors and the corridor", () => {
-    expect(nearestInRoom({ floorId: "f2", roomId: "r1", pos: [0, 0] }, people)).toBeUndefined();
-    expect(nearestInRoom({ floorId: "f1", roomId: "r3", pos: [0, 0] }, people)).toBeUndefined();
-    expect(
-      nearestInRoom({ floorId: "f1", roomId: undefined, pos: [0, 0] }, people),
-    ).toBeUndefined();
+  it("ignores people behind, out of range, to the side, in other rooms or floors", () => {
+    expect(nearestInCone(cone(), "r1", [people[2]!, people[3]!])).toBeUndefined();
+    const side: ChatPerson = { ...person("side", "r1", 0), position: [1, 2] };
+    expect(nearestInCone(cone(), "r1", [side])).toBeUndefined();
+    expect(nearestInCone(cone(), "r2", [people[0]!])).toBeUndefined();
+    expect(nearestInCone(cone("f2"), "r1", people)).toBeUndefined();
+    expect(nearestInCone(cone(), undefined, people)).toBeUndefined();
   });
 });
 
@@ -62,6 +78,7 @@ function setup(llm: ChatLlm | undefined, people = [person("dev", "r1", 2)]) {
     llm,
     people,
     spot: () => ({ floorId: "f1", roomId: "r1", pos: [0, 0] }),
+    cone: () => cone(),
     speak,
     onAiMessage,
     now: () => 540,
@@ -105,7 +122,12 @@ describe("ChatController", () => {
     const send = vi.fn(() => Promise.resolve("x"));
     const alone = setup({ available: true, send }, []);
     await alone.chat.say("hello?");
-    expect(alone.chat.log.at(-1)).toMatchObject({ from: "system", text: NO_ONE_NEARBY });
+    expect(alone.chat.log.at(-1)).toMatchObject({ from: "system", text: NO_ONE_IN_FRONT });
+    expect(send).not.toHaveBeenCalled();
+
+    const behind = setup({ available: true, send }, [person("dev", "r1", -2)]);
+    await behind.chat.say("hello?");
+    expect(behind.chat.log.at(-1)).toMatchObject({ from: "system", text: NO_ONE_IN_FRONT });
     expect(send).not.toHaveBeenCalled();
 
     const failing = setup({ available: true, send: () => Promise.reject(new Error("boom")) });

@@ -33,7 +33,15 @@
           "floorId": "f1-floor",
           "spaceId": "f1-office-west"
         },
-        "person": {}
+        "person": {
+          "height": "short",
+          "size": "small",
+          "skinColor": "#f1c9a5",
+          "clothingColor": "#7A4FA3",
+          "hair": true,
+          "hairColor": "#6b3e26",
+          "face": "happy"
+        }
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -52,7 +60,15 @@
           "floorId": "f1-floor",
           "spaceId": "f1-office-east"
         },
-        "person": {}
+        "person": {
+          "height": "tall",
+          "size": "large",
+          "skinColor": "#8d5524",
+          "clothingColor": "#C2403A",
+          "hair": false,
+          "hairColor": "#000000",
+          "face": "sad"
+        }
       },
       "config": {
         "setup": "cfg/setup.json",

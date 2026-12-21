@@ -51,6 +51,14 @@ export interface RenderEntity {
   readonly pose: CharacterPose;
 }
 
+/** The ground triangle chat aims with: where it starts, which way it points, how wide and far. */
+export interface ChatConeShape {
+  readonly origin: Vec2;
+  readonly facing: number;
+  readonly halfAngle: number;
+  readonly range: number;
+}
+
 /** Per-frame input (doc 07 §8). */
 export interface FrameInput {
   readonly entities: readonly RenderEntity[];
@@ -107,6 +115,8 @@ export interface RenderHandle {
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void;
   /** A chat bubble over the player (`"player"`) or a coworker id; undefined clears it. */
   setSpeech(who: string, text: string | undefined): void;
+  /** Shows the flashing chat triangle on the ground (undefined hides it); round-3 item 17. */
+  setChatCone(cone: ChatConeShape | undefined): void;
   zoomBy(steps: number): void;
   /** Plan direction the camera looks along (for the minimap view cone). */
   viewDirection(): Vec2;
@@ -166,8 +176,11 @@ class ThreeRenderer implements RenderHandle {
   private readonly scene = new THREE.Scene();
   private readonly camera: THREE.PerspectiveCamera;
   private readonly sun: THREE.DirectionalLight;
-  private readonly player = new Character("#3a4a5c", PALETTE.accent);
+  private player = new Character({ clothingColor: "#3a4a5c" }, PALETTE.accent);
   private playerBubble: THREE.Sprite | undefined;
+  private coneMesh: THREE.Mesh | undefined;
+  private coneShape: ChatConeShape | undefined;
+  private coneClock = 0;
   private playerXZ: Vec2 = [0, 0];
   private readonly highlightRing: THREE.Mesh;
   private readonly marker: THREE.Mesh;
@@ -320,6 +333,7 @@ class ThreeRenderer implements RenderHandle {
       this.updateCutaway([x, z], frame.dt);
     }
     this.animateDoors(frame.dt);
+    this.updateChatCone(frame.dt);
     this.furnish.update(frame.dt);
     placeRing(this.highlightRing, frame.highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
@@ -406,10 +420,68 @@ class ThreeRenderer implements RenderHandle {
   setDecor(decor: SceneDecor): void {
     // Finishes apply to floors loaded from now on; GLB furnishings appear once parsed.
     void this.furnish.setDecor(decor);
+    if (decor.playerLook) {
+      // The player's look comes with the variant: swap the figure for one that matches.
+      const old = this.player;
+      this.player = new Character(decor.playerLook, PALETTE.accent);
+      this.player.root.visible = old.root.visible;
+      this.scene.remove(old.root);
+      old.dispose();
+      this.scene.add(this.player.root);
+    }
   }
 
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
     this.furnish.setBadges(badges);
+  }
+
+  setChatCone(cone: ChatConeShape | undefined): void {
+    this.coneShape = cone;
+    if (!cone && this.coneMesh) this.coneMesh.visible = false;
+  }
+
+  /** Lays the translucent triangle on the floor in front of the player and pulses it. */
+  private updateChatCone(dt: number): void {
+    const c = this.coneShape;
+    if (!c) return;
+    if (!this.coneMesh) {
+      this.coneMesh = new THREE.Mesh(
+        new THREE.BufferGeometry(),
+        new THREE.MeshBasicMaterial({
+          color: "#ffd24a",
+          transparent: true,
+          opacity: 0.3,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        }),
+      );
+      this.coneMesh.renderOrder = 5;
+      this.scene.add(this.coneMesh);
+    }
+    // A fan of thin triangles from the player out to the arc, so the edge matches the cone test.
+    const steps = 8;
+    const pts: number[] = [];
+    for (let i = 0; i < steps; i += 1) {
+      const a0 = c.facing - c.halfAngle + (2 * c.halfAngle * i) / steps;
+      const a1 = c.facing - c.halfAngle + (2 * c.halfAngle * (i + 1)) / steps;
+      pts.push(
+        c.origin[0],
+        0,
+        c.origin[1],
+        c.origin[0] + Math.cos(a0) * c.range,
+        0,
+        c.origin[1] + Math.sin(a0) * c.range,
+        c.origin[0] + Math.cos(a1) * c.range,
+        0,
+        c.origin[1] + Math.sin(a1) * c.range,
+      );
+    }
+    this.coneMesh.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    this.coneMesh.position.y = this.elevation + 0.03;
+    this.coneMesh.visible = true;
+    this.coneClock += dt;
+    (this.coneMesh.material as THREE.MeshBasicMaterial).opacity =
+      0.28 + 0.2 * Math.sin(this.coneClock * 7);
   }
 
   setSpeech(who: string, text: string | undefined): void {

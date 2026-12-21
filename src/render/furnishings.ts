@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { Vec2 } from "../core";
+import type { PersonLookInput, Vec2 } from "../core";
 import { Character } from "./character";
 import { drawBadge, type CoworkerBadge } from "./badge";
 import { drawSpeech } from "./speech";
@@ -39,6 +39,8 @@ export interface CoworkerVisual {
   /** Job title shown under the name (empty hides it). */
   readonly title?: string;
   readonly personality: { readonly label: string; readonly color: string };
+  /** Looks (height, size, colors, hair, face); the default figure when unset. */
+  readonly look?: PersonLookInput | undefined;
 }
 
 /** Surface colors (keys `floorId/roomId`); unset fields use the renderer's palette. */
@@ -54,6 +56,8 @@ export interface SceneDecor {
   readonly furnishings: readonly FurnishingVisual[];
   readonly coworkers: readonly CoworkerVisual[];
   readonly assets: ReadonlyMap<string, ArrayBuffer>;
+  /** How the player looks (the variant's person); the default figure when unset. */
+  readonly playerLook?: PersonLookInput | undefined;
 }
 
 /** Height of built-in shapes by furnishing kind. */
@@ -212,7 +216,7 @@ export class FurnishingLayer {
   }
 
   private addPerson(c: CoworkerVisual): void {
-    const character = new Character("#5b6470", c.personality.color);
+    const character = new Character(c.look, c.personality.color);
     character.update(
       c.position[0],
       this.elevation,

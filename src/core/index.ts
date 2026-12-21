@@ -17,3 +17,4 @@ export * from "./ports/code-runner";
 export type * from "./ports/grader";
 export type * from "./ports/text-recognizer";
 export type * from "./types/capabilities";
+export * from "./person";

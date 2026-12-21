@@ -326,6 +326,22 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3, item 16.
 - Impact on other modules / phases: `render` (`setFirstPerson` on the render handle), `game` (`first-person.ts`, `input.ts`, session, Play screen); `GameSession.playerFacing()` and `viewCone()` for item 17. None on data formats or the simulation.
 
+## SCR-052: Person attributes on the player and coworkers
+- Date / milestone: 2026-12-21, round-3 feedback item 14 (second)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (people-bank format, `.scnr` variant `player.person`)
+- Change: A person has optional looks: height (short, medium, tall), size (small, medium, large), skin color, clothing color ("body color"), hair (yes or no), hair color and face (sad, neutral, happy). They are set in `lib/people-bank.json` (`people[].person`) for coworkers and in the `.scnr` (`variants[].player.person`) for the player. Missing fields take the default figure's. The renderer draws them procedurally: height and size scale the body, colors tint skin, clothes and a hair cap, and the face is a small eyes-and-mouth decal on the head. The people-bank schema stays version 1 (the field is optional). The Full Scenario Test gives Alice and Bob different looks, adds a third coworker (Sam, in the kitchen, no offers) and spreads the three coworkers over every height, size and face value.
+- Reason: Human feedback round 3, item 14 (second).
+- Impact on other modules / phases: `core` (`person`), `render` (`Character`, `SceneDecor.playerLook`, `CoworkerVisual.look`), `workweek` (types, `.scnr` schema, people-bank JSON schema), `game` (scene). The avatar HUD (item 22) can reuse `PersonLook`.
+
+## SCR-051: Chat reaches the nearest coworker in a frontal cone
+- Date / milestone: 2026-12-21, round-3 feedback item 17
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (chat)
+- Change: A chat message is answered by the nearest coworker inside the player's frontal view cone (35° half angle, 4 m), in the player's own room, instead of the nearest coworker in the room. While the chat input has the keys (after Enter) a translucent yellow triangle flashes on the floor in front of the player, showing the cone. With nobody in the cone the log says "No one in front of you. Face someone nearby and try again." and the LLM is not called. In first person the cone follows the view heading; in third person it follows the body's facing.
+- Reason: Human feedback round 3, item 17 (needed for first person).
+- Impact on other modules / phases: `game` (`nearestInCone`, `ChatDeps.cone`, `GameSession.setChatAim`), `render` (`setChatCone`). The cone helper takes any cone, so NPC greetings (item 35) can pass an NPC's own cone.
+
 ## SCR-050: Scenario packages (`.scnr`) with variants, `lib/` and `cfg/`, the content/user folder grant
 - Date / milestone: 2026-12-21, round-3 feedback items 1, 2, 3 and 13 (variants); backlog #97 (start office), #98 (storage part).
 - Status: implemented-pending-spec

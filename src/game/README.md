@@ -31,8 +31,11 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
 - **Gotchas**: commands go to the sim through `CommandQueue` with the current tick; never mutate
   sim state directly. The session pauses while hidden or while a dialog is open. Keys: Esc
   closes the active dialog (else opens or closes the start menu), M or Tab the full-floor map (SCR-022), L the
-  log, T tasks, G Settings, F3 stats, E use, right-drag turns the camera (SCR-019). Camera reset and lock
-  are icon buttons by the minimap. The Menu button is a start menu (`StartMenu.tsx`,
+  log, T tasks, G Settings, F3 stats, E use, right-drag turns the camera (SCR-019). Camera reset, first
+  person and lock are icon buttons by the minimap. First person (SCR-049, `first-person.ts`):
+  the heading and look-around live in `FirstPersonView`, the session steps it each frame and
+  hands the renderer a `FirstPersonCamera`; `playerFacing()` / `viewCone()` give the facing and
+  frontal cone for the chat cone. The Menu button is a start menu (`StartMenu.tsx`,
   `StartMenuEntry`); add a line through `PlayScreenProps.menuEntries` (SCR-041).
 - **Routes across floors**: `GameSession.goTo(floorId, point)` walks to a point on any floor. It
   takes one connector at a time (`nextLeg`) and answers the floor picker itself; WASD, clicks and

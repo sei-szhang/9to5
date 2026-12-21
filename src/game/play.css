@@ -705,3 +705,27 @@
 .logwin__line--error .logwin__level {
   color: #b91c1c;
 }
+/* First-person joystick on touch screens (SCR-049): translucent, on the left. */
+.play__joystick {
+  position: fixed;
+  left: var(--space-4);
+  top: 50%;
+  width: 128px;
+  height: 128px;
+  margin-top: -64px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: 50%;
+  background: rgb(20 24 30 / 0.22);
+  touch-action: none;
+  z-index: 5;
+}
+.play__joystick-knob {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}

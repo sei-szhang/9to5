@@ -66,6 +66,23 @@ export interface FrameInput {
   readonly marker: Vec2 | undefined;
 }
 
+/** Where the first-person camera looks (SCR-049). */
+export interface FirstPersonCamera {
+  /** Plan angle of the view (0 = +x, π/2 = +z). */
+  readonly yaw: number;
+  /** Radians above (positive) or below the horizon. */
+  readonly pitch: number;
+  /** Eye height above the floor (m). */
+  readonly eyeHeightM: number;
+  /** Vertical field of view (degrees). */
+  readonly fovDeg: number;
+}
+
+/** Near plane of the first-person camera, so walls right in front of the eye still show. */
+const FIRST_PERSON_NEAR_M = 0.05;
+/** Near plane of the third-person camera. */
+const THIRD_PERSON_NEAR_M = 0.5;
+
 /** Renderer counters for the F3 overlay. */
 export interface RenderStats {
   readonly drawCalls: number;
@@ -103,6 +120,12 @@ export interface RenderHandle {
   resetYaw(): void;
   /** Locks the camera behind the player: its yaw follows the player's facing (no drag turns it). */
   setCameraLock(locked: boolean): void;
+  /**
+   * First-person view at head height (SCR-049), or undefined for the third-person camera. The
+   * player's own body and speech bubble are hidden, and no wall is cut away (none stands between
+   * the eye and the player).
+   */
+  setFirstPerson(view: FirstPersonCamera | undefined): void;
   resize(width: number, height: number, pixelRatio: number): void;
   stats(): RenderStats;
   dispose(): void;
@@ -175,6 +198,8 @@ class ThreeRenderer implements RenderHandle {
   /** The camera stays behind the player (camera lock button). */
   private lockBehind = false;
   private readonly pitchRad = (CAMERA_CONFIG.pitchDeg * Math.PI) / 180;
+  /** The first-person view, when on (SCR-049). */
+  private firstPerson: FirstPersonCamera | undefined;
 
   constructor(canvas: HTMLCanvasElement, options: RenderOptions) {
     this.quality = options.quality;
@@ -186,7 +211,7 @@ class ThreeRenderer implements RenderHandle {
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.setClearColor(PALETTE.background);
-    this.camera = new THREE.PerspectiveCamera(CAMERA_CONFIG.fovDeg, 1, 0.5, 200);
+    this.camera = new THREE.PerspectiveCamera(CAMERA_CONFIG.fovDeg, 1, THIRD_PERSON_NEAR_M, 200);
     this.scene.add(new THREE.HemisphereLight("#ffffff", "#8a8f98", 1.6));
     this.sun = new THREE.DirectionalLight("#ffffff", 1.4);
     this.sun.shadow.mapSize.set(2048, 2048);
@@ -290,7 +315,8 @@ class ThreeRenderer implements RenderHandle {
         this.elevation + 2.0 + (this.playerBubble.userData.height as number) / 2,
         z,
       );
-      this.updateCamera(x, z, facing, followed.pose.state !== "idle", frame.dt);
+      if (this.firstPerson) this.updateFirstPersonCamera(x, z, this.firstPerson);
+      else this.updateCamera(x, z, facing, followed.pose.state !== "idle", frame.dt);
       this.updateCutaway([x, z], frame.dt);
     }
     this.animateDoors(frame.dt);
@@ -412,6 +438,7 @@ class ThreeRenderer implements RenderHandle {
       this.elevation + 2.0 + canvas.height / 220,
       this.playerXZ[1],
     );
+    sprite.visible = !this.firstPerson;
     this.playerBubble = sprite;
     this.scene.add(sprite);
   }
@@ -446,11 +473,29 @@ class ThreeRenderer implements RenderHandle {
   }
 
   viewDirection(): Vec2 {
+    if (this.firstPerson) return [Math.cos(this.firstPerson.yaw), Math.sin(this.firstPerson.yaw)];
     return [-Math.sin(this.yawRad), -Math.cos(this.yawRad)];
   }
 
   yaw(): number {
-    return this.yawRad;
+    return this.firstPerson ? lockedYaw(this.firstPerson.yaw) : this.yawRad;
+  }
+
+  setFirstPerson(view: FirstPersonCamera | undefined): void {
+    const was = this.firstPerson;
+    this.firstPerson = view;
+    if (Boolean(was) === Boolean(view)) return;
+    this.player.root.visible = !view;
+    if (this.playerBubble) this.playerBubble.visible = !view;
+    this.camera.fov = view ? view.fovDeg : CAMERA_CONFIG.fovDeg;
+    this.camera.near = view ? FIRST_PERSON_NEAR_M : THIRD_PERSON_NEAR_M;
+    this.camera.updateProjectionMatrix();
+    if (!view && was) {
+      // Back in third person: start behind where the player was looking, no spring from afar.
+      this.yawRad = lockedYaw(was.yaw);
+      this.targetYaw = this.yawRad;
+      this.follow.ready = false;
+    }
   }
 
   rotateByDrag(dxPx: number): void {
@@ -523,6 +568,10 @@ class ThreeRenderer implements RenderHandle {
     const y = this.elevation + 1.0;
     this.camera.position.set(this.follow.x + off[0], y + off[1], this.follow.z + off[2]);
     this.camera.lookAt(this.follow.x, y, this.follow.z);
+    this.placeSun();
+  }
+
+  private placeSun(): void {
     // The sun keeps its place relative to the camera (upper left) at any yaw.
     const turn = this.yawRad - this.defaultYaw;
     const [sx, sz] = [
@@ -543,11 +592,28 @@ class ThreeRenderer implements RenderHandle {
     cam.updateProjectionMatrix();
   }
 
+  /** Head-height camera looking along the first-person view (SCR-049). */
+  private updateFirstPersonCamera(x: number, z: number, view: FirstPersonCamera): void {
+    const y = this.elevation + view.eyeHeightM;
+    const c = Math.cos(view.pitch);
+    this.camera.position.set(x, y, z);
+    this.camera.lookAt(
+      x + Math.cos(view.yaw) * c,
+      y + Math.sin(view.pitch),
+      z + Math.sin(view.yaw) * c,
+    );
+    // Shadows follow the player; the sun stays where the third-person camera left it.
+    this.follow = { x, z, vx: 0, vz: 0, ready: true };
+    this.placeSun();
+  }
+
   private updateCutaway(player: Vec2, dt: number): void {
     if (!this.walls) return;
     const targets = this.lowWalls
       ? new Uint8Array(this.cuts.length).fill(1)
-      : cutTargets(this.walls.pieces, player, [this.camera.position.x, this.camera.position.z]);
+      : this.firstPerson
+        ? new Uint8Array(this.cuts.length)
+        : cutTargets(this.walls.pieces, player, [this.camera.position.x, this.camera.position.z]);
     if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) this.walls.setCuts(this.cuts);
   }
 

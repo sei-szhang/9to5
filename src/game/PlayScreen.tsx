@@ -753,10 +753,16 @@ function Corner(props: {
   readonly session: { current: GameSession | undefined };
 }): JSX.Element {
   const [showMap, setShowMap] = useState(true);
+  const [firstPerson, setFirstPerson] = useState(false);
   const [locked, setLocked] = useState(false);
   const ready = props.hud !== undefined;
   const onReset = (): void => {
     props.session.current?.resetCamera();
+  };
+  const onFirstPerson = (): void => {
+    const on = !firstPerson;
+    props.session.current?.setFirstPerson(on);
+    setFirstPerson(on);
   };
   const onLock = (on: boolean): void => {
     setLocked(on);
@@ -764,6 +770,7 @@ function Corner(props: {
   };
   return (
     <div class="play__corner">
+      {firstPerson && ready && TOUCH_SCREEN ? <Joystick session={props.session} /> : null}
       {props.hud ? <Place hud={props.hud} /> : null}
       <div class="play__icons">
         <IconButton
@@ -773,9 +780,16 @@ function Corner(props: {
           path="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"
         />
         <IconButton
+          label={firstPerson ? "Third-person view" : "First-person view"}
+          pressed={firstPerson}
+          disabled={!ready}
+          onClick={onFirstPerson}
+          path="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"
+        />
+        <IconButton
           label={locked ? "Unlock camera" : "Lock camera behind the player"}
           pressed={locked}
-          disabled={!ready}
+          disabled={!ready || firstPerson}
           onClick={() => {
             onLock(!locked);
           }}
@@ -982,14 +996,90 @@ function FloorPicker({
   );
 }
 
+/** True on phones and tablets: the first-person view shows a joystick (SCR-049). */
+const TOUCH_SCREEN =
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(any-pointer: coarse)").matches;
+
+/** Joystick radius in CSS pixels (the knob travels this far from the center). */
+const JOYSTICK_RADIUS_PX = 48;
+
+/**
+ * Translucent joystick on the left for moving in first person on touch screens (SCR-049): up
+ * and down walk forward and back, sideways turns (as W/S and A/D do).
+ */
+function Joystick(props: { readonly session: { current: GameSession | undefined } }): JSX.Element {
+  const [knob, setKnob] = useState<readonly [number, number]>([0, 0]);
+  const center = useRef<readonly [number, number] | undefined>(undefined);
+  const send = (x: number, y: number): void => {
+    setKnob([x, y]);
+    const r = JOYSTICK_RADIUS_PX;
+    const dead = 0.15;
+    const axis = (v: number): number => (Math.abs(v / r) < dead ? 0 : v / r);
+    props.session.current?.setJoystick(axis(x), -axis(y));
+  };
+  const move = (e: PointerEvent): void => {
+    const c = center.current;
+    if (!c) return;
+    let dx = e.clientX - c[0];
+    let dy = e.clientY - c[1];
+    const len = Math.hypot(dx, dy);
+    if (len > JOYSTICK_RADIUS_PX) {
+      dx = (dx / len) * JOYSTICK_RADIUS_PX;
+      dy = (dy / len) * JOYSTICK_RADIUS_PX;
+    }
+    send(dx, dy);
+  };
+  const end = (): void => {
+    center.current = undefined;
+    send(0, 0);
+  };
+  useEffect(
+    () => () => {
+      props.session.current?.setJoystick(0, 0);
+    },
+    [],
+  );
+  return (
+    <div
+      class="play__joystick"
+      role="application"
+      aria-label="Move joystick"
+      onPointerDown={(e) => {
+        const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+        center.current = [r.left + r.width / 2, r.top + r.height / 2];
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        move(e);
+      }}
+      onPointerMove={move}
+      onPointerUp={end}
+      onPointerCancel={end}
+      onLostPointerCapture={end}
+    >
+      <div
+        class="play__joystick-knob"
+        style={{ transform: `translate(${knob[0]}px, ${knob[1]}px)` }}
+      />
+    </div>
+  );
+}
+
 /** Every control, shown on the Settings dialog's Controls tab (human feedback). */
 export const CONTROLS: readonly (readonly [string, string])[] = [
   ["WASD or arrow keys", "Move (relative to the camera)"],
+  ["Eye button (top right)", "First-person view at head height, and back"],
+  ["W/S, A/D, Q/E (first person)", "Walk forward and back, turn, step sideways"],
+  ["Right-drag (first person)", "Look around; the view eases back to ahead as you walk"],
+  ["Joystick, left (first person, touch)", "Walk forward and back, turn"],
   ["Click or tap", "Walk there"],
   ["Click", "Use what you click: computer, coworker, stairs or elevator"],
   ["Right-drag, or press and drag (touch)", "Turn the camera"],
   ["Mouse wheel, or pinch (touch)", "Zoom"],
-  ["Camera buttons (top right)", "Reset the camera, lock it behind the player, hide the minimap"],
+  [
+    "Camera buttons (top right)",
+    "Reset the camera, first person, lock it behind the player, hide the minimap",
+  ],
   ["M, Tab, or click the minimap", "Open or close the floor map"],
   ["T", "Open or close the task list (Esc also closes it)"],
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],

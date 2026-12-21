@@ -213,7 +213,7 @@ describe("picking (issue #20)", () => {
   });
 });
 
-describe("floor slabs face up (D-105, issue #110)", () => {
+describe("floor slabs face up (D-106, issue #110)", () => {
   it("winds every triangle counter-clockwise seen from above, whatever the polygon winding", () => {
     for (const positions of [
       [0, 0, 4, 0, 4, 3, 0, 3], // y-down winding

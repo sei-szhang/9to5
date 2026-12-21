@@ -66,11 +66,12 @@ const KIND_FILL: Readonly<Record<CoworkerBadge["kind"], string>> = {
 
 /**
  * The label over a coworker: the availability badge (icon and text) on top, then a personality
- * color swatch with the name and personality label, so color is never the only cue.
+ * color swatch with the name and title (the swatch color stays the personality cue).
  */
 export function drawBadge(
   badge: CoworkerBadge | undefined,
   name: string,
+  title: string,
   personality: { readonly label: string; readonly color: string },
 ): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
@@ -92,7 +93,7 @@ export function drawBadge(
     g.fillText(text, x + 50, 22);
   }
   g.font = "500 17px system-ui, sans-serif";
-  const line = `${name} · ${personality.label}`;
+  const line = title ? `${name} · ${title}` : name;
   const lw = Math.min(W, g.measureText(line).width + 40);
   const lx = (W - lw) / 2;
   g.fillStyle = "rgba(20, 24, 30, 0.78)";

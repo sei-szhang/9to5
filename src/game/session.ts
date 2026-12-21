@@ -15,6 +15,7 @@ import {
 import {
   CommandQueue,
   createSimulation,
+  clockLabelSeconds,
   dayTime,
   FixedStepLoop,
   type FloorChoice,
@@ -62,6 +63,8 @@ export interface HudState {
         readonly day: number;
         /** Minutes since midnight, 540 … 1020. */
         readonly minute: number;
+        /** The label with seconds ("9:05:09 AM"), for the clock bar. */
+        readonly labelSeconds: string;
       }
     | undefined;
 }
@@ -614,6 +617,7 @@ export class GameSession {
     const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, len, this.day);
     return {
       label: t.label,
+      labelSeconds: clockLabelSeconds(t.minuteOfDay, t.second),
       dayName: t.dayName,
       progress: t.progress,
       day: this.day,

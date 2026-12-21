@@ -1,8 +1,10 @@
 /* Work Week panels and HUD (SCR-033). Panels reuse the computer screen's frame. */
+/* The mail line sits right of the Menu button, below the chat window (round 3, item 10). */
 .ww-hud {
   position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
+  bottom: var(--space-4);
+  left: 6.5rem;
+  z-index: 1;
   display: grid;
   gap: var(--space-2);
   justify-items: start;
@@ -400,4 +402,9 @@
 }
 .chat__line--event-info {
   color: #fff;
+}
+
+.ww-choice__letter {
+  display: inline-block;
+  min-width: 1.4em;
 }

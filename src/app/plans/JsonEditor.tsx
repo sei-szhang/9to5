@@ -28,6 +28,20 @@ export function findMatch(text: string, query: string, from: number, backwards =
   return i !== -1 ? i : hay.indexOf(needle);
 }
 
+/** Number of matches of `query` in `text` (case ignored, not overlapping), and which one (1-based) starts at `at`. */
+export function matchCount(text: string, query: string, at: number): { n: number; total: number } {
+  if (!query) return { n: 0, total: 0 };
+  const hay = text.toLowerCase();
+  const needle = query.toLowerCase();
+  let total = 0;
+  let n = 0;
+  for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + needle.length)) {
+    total += 1;
+    if (i <= at) n = total;
+  }
+  return { n, total };
+}
+
 /**
  * The JSON box used for every scenario file (human feedback; SCR-045): built-in search (Enter / Shift+Enter, or
  * Ctrl+F in the box) and a status bar with the caret's line and column and the line count. The
@@ -62,7 +76,8 @@ export function JsonEditor({
     const { line } = caretInfo(el.value, at);
     const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 16;
     el.scrollTop = Math.max(0, (line - 1) * lineHeight - el.clientHeight / 3);
-    setFound("");
+    const { n, total } = matchCount(el.value, query, at);
+    setFound(`${String(n)}/${String(total)}`);
     update();
   };
   return (

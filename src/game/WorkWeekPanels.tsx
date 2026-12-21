@@ -84,7 +84,7 @@ export function CoworkerPanel(props: {
           <p>
             <strong>Work talk:</strong> {view.prompt.question}
           </p>
-          {view.prompt.choices.map((c) => (
+          {view.prompt.choices.map((c, i) => (
             <button
               key={c.id}
               type="button"
@@ -93,7 +93,7 @@ export function CoworkerPanel(props: {
                 setReply(run.answerPrompt(coworkerId, c.id));
               }}
             >
-              {c.text}
+              <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
             </button>
           ))}
         </div>
@@ -167,7 +167,7 @@ function Quiz({
             <p>
               <strong>{q.question}</strong>
             </p>
-            {q.choices.map((c) => {
+            {q.choices.map((c, i) => {
               const mark =
                 given === undefined
                   ? ""
@@ -184,7 +184,7 @@ function Quiz({
                   disabled={given !== undefined || attempt.status !== "active"}
                   onClick={() => run.answer(attempt.id, q.id, c.id)}
                 >
-                  {c.text}
+                  <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
                 </button>
               );
             })}
@@ -322,4 +322,9 @@ function SudokuPad(props: {
       </button>
     </div>
   );
+}
+
+/** "A", "B", "C"… for the nth answer of a multiple-choice question. */
+export function choiceLetter(index: number): string {
+  return String.fromCharCode(65 + (index % 26));
 }

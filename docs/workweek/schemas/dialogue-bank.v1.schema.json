@@ -29,7 +29,8 @@
           "use": {
             "enum": [
               "ambient",
-              "follow-up"
+              "follow-up",
+              "greeting"
             ]
           },
           "lines": {

@@ -26,6 +26,7 @@ import {
 } from "../../src/sim";
 import { FloorModelCache } from "../../src/world";
 import {
+  GreetingWatcher,
   WorkWeekRun,
   type CoworkerPose,
   type CoworkerView,
@@ -85,6 +86,9 @@ export class Playtest {
   readonly notifications: Notification[] = [];
   /** The Events tab's history: every notification, stamped with the game time. */
   readonly events = new EventLog(() => this.day * 1440 + this.minute);
+  /** Every greeting so far, in order: who, on which day, and the line shown (SCR-170). */
+  readonly greetings: { readonly id: string; readonly day: number; readonly text: string }[] = [];
+  private readonly greetWatcher: GreetingWatcher;
   private readonly queue = new CommandQueue();
   readonly models: FloorModelCache;
   private readonly dayLengthMinutes: number;
@@ -101,6 +105,7 @@ export class Playtest {
     const scene = sessionScene(scenario, seed, new Map());
     if (!scene) throw new Error("The scenario has no start computer.");
     this.scene = scene;
+    this.greetWatcher = new GreetingWatcher(scene.greeters);
     this.models = new FloorModelCache(scenario.world.spec);
     this.sim = createSimulation(scenario.world.spec, this.models, {
       seed,
@@ -179,6 +184,15 @@ export class Playtest {
       this.models,
       { floorId: p.floorId, position: p.pos },
     );
+    const player = { floorId: p.floorId, roomId: this.sim.currentRoom()?.id, position: p.pos };
+    for (const id of this.greetWatcher.update(
+      this.day,
+      player,
+      this.scene.walkers.poses().values(),
+    )) {
+      const text = this.run.greetingLine(id)?.text;
+      if (text) this.greetings.push({ id, day: this.day, text });
+    }
   }
 
   /** A coworker's live pose (room, position, facing, walking) and whether a talk holds them. */

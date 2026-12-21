@@ -37,6 +37,8 @@ export interface SessionScene {
   readonly walkers: Walkers;
   /** The start computer's placement id. */
   readonly startId: string;
+  /** Coworkers flagged `greets` (SCR-170). */
+  readonly greeters: ReadonlySet<string>;
   /** Floor models the scenario's checks built; the session reuses them (SCR-040). */
   readonly models?: FloorModelCache;
   /** Checks of a floor not checked at load, run on its first visit; returns problem lines. */
@@ -117,6 +119,13 @@ function coworkerVisual(
   };
 }
 
+/** Coworkers flagged `greets` (SCR-170). */
+function greeterIds(scenario: Scenario): ReadonlySet<string> {
+  return new Set(
+    scenario.world.coworkers.filter((c) => c.placement.greets).map((c) => c.placement.id),
+  );
+}
+
 /**
  * Builds the session scene: furnishings and coworkers for the renderer, the spawn beside the
  * seeded start computer, the computer station, and one spot per coworker.
@@ -194,6 +203,7 @@ export function sessionScene(
     station: { floorId: start.floorId, position: start.position },
     spots,
     walkers,
+    greeters: greeterIds(scenario),
     startId: start.id,
     markers,
     models: scenario.world.models,

@@ -24,6 +24,7 @@ export {
   type Scenario,
   type ScenarioLoad,
 } from "./scenario";
+export * from "./greeting";
 export * from "./social";
 export * from "./sudoku";
 export * from "./time";

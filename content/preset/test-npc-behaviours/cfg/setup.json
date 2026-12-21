@@ -61,7 +61,8 @@
         {
           "day": "fri"
         }
-      ]
+      ],
+      "greets": true
     },
     {
       "id": "mira-at-office",
@@ -256,7 +257,8 @@
             "max": 10
           }
         }
-      }
+      },
+      "greets": true
     },
     {
       "id": "lena-meetings",

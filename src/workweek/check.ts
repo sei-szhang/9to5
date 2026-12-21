@@ -126,6 +126,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
       out.push({ file, id: c.id, message: "The coworker stands outside their space." });
     }
     weekdays(file, c.id, c.days, out);
+    if (c.greets) checkGreeter(f, c, out);
     if (c.walk) checkWalk(file, plan, c, s.personBindings, out);
     for (const d of c.days) {
       const o = d.offer;
@@ -138,6 +139,22 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     }
   }
   checkBindings(f, plan, placements, out);
+}
+
+/** A greeting coworker (SCR-170) needs a greeting pool for their personality. */
+function checkGreeter(f: ScenarioFiles, c: CoworkerPlacement, out: Out): void {
+  const person = f.peopleBank.people.find((p) => p.id === c.personId);
+  if (!person) return;
+  const has = f.dialogueBank.linePools.some(
+    (p) => p.use === "greeting" && p.personalityId === person.personalityId && p.lines.length > 0,
+  );
+  if (!has) {
+    out.push({
+      file: f.setup.files.setup,
+      id: `${c.id}/greets`,
+      message: `No greeting pool for personality "${person.personalityId}".`,
+    });
+  }
 }
 
 /**

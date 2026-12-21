@@ -8,7 +8,7 @@ export interface VersionProblem {
   readonly message: string;
 }
 
-/** The format id the blueprint had before it was renamed (SCR-060). */
+/** The format id the blueprint had before it was renamed (SCR-061). */
 const LEGACY_BLUEPRINT_FORMAT = "9to5-floorplan";
 
 const FIX = "Fix it by hand, or give it to an AI with the zip from its Create from AI tab.";

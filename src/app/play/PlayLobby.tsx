@@ -2,13 +2,16 @@ import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { ModalStore } from "../../ui";
+import { Tabs } from "../../ui";
 import { hrefFor, playHref } from "../router";
+import { pickJustPlay } from "./just-play";
 import {
   emptyProgress,
+  resetEp,
+  resetPp,
   isEditable,
   loadProgress,
   randomVariant,
-  resetScores,
   type BestScore,
   type ScenarioProgress,
   saveProgress,
@@ -47,6 +50,20 @@ export function PlayLobby({
         <code>content/user/&lt;name&gt;/</code>, one folder each.
       </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
+        <button
+          type="button"
+          class="ui-button ui-button--primary"
+          onClick={() => {
+            const pick = pickJustPlay(rows);
+            if (!pick) {
+              setNote("No scenario with a variant to play yet.");
+              return;
+            }
+            location.hash = playHref(pick.row.id, undefined, pick.variant);
+          }}
+        >
+          Just Play
+        </button>
         <a class="ui-button" href={hrefFor("plans")}>
           Open the Scenario Inspector
         </a>
@@ -102,14 +119,12 @@ function RowActions(props: {
         <ScenarioSettings
           variants={variants}
           progress={progress}
-          onReset={() => {
-            const next = resetScores(progress);
+          onChange={(next) => {
             void saveProgress(storage, row.id, next);
             setProgress(next);
-            close(true);
           }}
-          onCancel={() => {
-            close(false);
+          onClose={() => {
+            close(true);
           }}
         />
       ),
@@ -141,30 +156,51 @@ function RowActions(props: {
 
 const RANDOM = "$random";
 
-/** The scenario settings dialog: what is banked and the reset button. */
+/**
+ * The scenario settings dialog (round-3b 13): Skills (empty for now, EP will buy in-game skills
+ * here) and Reset (EP and PP separately, each asking first).
+ */
 function ScenarioSettings(props: {
   readonly variants: ScenarioSummary["variants"];
   readonly progress: ScenarioProgress;
-  readonly onReset: () => void;
-  readonly onCancel: () => void;
+  readonly onChange: (next: ScenarioProgress) => void;
+  readonly onClose: () => void;
 }): JSX.Element {
-  const { progress } = props;
+  const [progress, setProgress] = useState(props.progress);
+  const [tab, setTab] = useState("skills");
+  const apply = (next: ScenarioProgress): void => {
+    setProgress(next);
+    props.onChange(next);
+  };
   return (
     <div class="scn-settings">
+      <Tabs
+        label="Scenario settings"
+        selected={tab}
+        onSelect={setTab}
+        tabs={[
+          {
+            id: "skills",
+            label: "Skills",
+            content: (
+              <p class="muted">
+                Nothing to spend EP on yet. Skills you buy with EP, which change how you play, will
+                appear here. You have {String(progress.ep)} EP banked.
+              </p>
+            ),
+          },
+          {
+            id: "reset",
+            label: "Reset",
+            content: <ResetTab variants={props.variants} progress={progress} onApply={apply} />,
+          },
+        ]}
+      />
       <p>
-        EP in the bank: <strong>{String(progress.ep)}</strong>. Best PP:{" "}
-        {props.variants
-          .map((v) => `${v.name} ${String(progress.best[v.id]?.pp ?? "–")}`)
-          .join(", ")}
-        .
+        <button type="button" class="ui-button" onClick={props.onClose}>
+          Close
+        </button>
       </p>
-      <p>Resetting sets the EP bank and every variant's best PP back to zero.</p>
-      <button type="button" class="ui-button ui-button--primary" onClick={props.onReset}>
-        Reset EP and PP
-      </button>{" "}
-      <button type="button" class="ui-button" onClick={props.onCancel}>
-        Cancel
-      </button>
     </div>
   );
 }
@@ -196,8 +232,10 @@ function VariantPicker(props: {
         <option value={RANDOM}>Random variant</option>
       </select>
       <span class="muted scn-variant__score">
-        {best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"} · EP bank{" "}
-        {String(props.ep)}
+        {best
+          ? `Best ${String(best.pp)} PP (${dayOf(best.at)})${best.day > 0 ? `, furthest day ${String(best.day)}` : ""}`
+          : "No best PP yet"}{" "}
+        · EP bank {String(props.ep)}
       </span>
       <button
         type="button"
@@ -208,5 +246,71 @@ function VariantPicker(props: {
         ⚙
       </button>
     </span>
+  );
+}
+
+/** The Reset tab: EP and PP are reset separately, each after a confirmation. */
+function ResetTab(props: {
+  readonly variants: ScenarioSummary["variants"];
+  readonly progress: ScenarioProgress;
+  readonly onApply: (next: ScenarioProgress) => void;
+}): JSX.Element {
+  const { progress } = props;
+  const [asking, setAsking] = useState<"ep" | "pp" | undefined>(undefined);
+  const best = props.variants
+    .map((v) => `${v.name} ${String(progress.best[v.id]?.pp ?? "–")}`)
+    .join(", ");
+  return (
+    <div>
+      <p>
+        EP in the bank: <strong>{String(progress.ep)}</strong>. Best PP: {best}.
+      </p>
+      <p>
+        <button
+          type="button"
+          class="ui-button"
+          onClick={() => {
+            setAsking("ep");
+          }}
+        >
+          Reset EP
+        </button>{" "}
+        <button
+          type="button"
+          class="ui-button"
+          onClick={() => {
+            setAsking("pp");
+          }}
+        >
+          Reset PP
+        </button>
+      </p>
+      {asking ? (
+        <p role="alertdialog" aria-label={`Reset ${asking.toUpperCase()}?`}>
+          {asking === "ep"
+            ? "Reset the EP bank to zero? Best PP stays."
+            : "Reset every variant's best PP and furthest day? The EP bank stays."}{" "}
+          <button
+            type="button"
+            class="ui-button ui-button--primary"
+            onClick={() => {
+              props.onApply(asking === "ep" ? resetEp(progress) : resetPp(progress));
+              setAsking(undefined);
+            }}
+          >
+            Yes, reset {asking.toUpperCase()}
+          </button>{" "}
+          <button
+            type="button"
+            class="ui-button"
+            onClick={() => {
+              setAsking(undefined);
+            }}
+          >
+            Cancel
+          </button>
+        </p>
+      ) : null}
+    </div>
   );
 }

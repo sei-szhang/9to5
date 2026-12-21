@@ -11,10 +11,14 @@ import { userRoot, type DirEntry } from "./user-folder";
 
 export const PROGRESS_FILE = ".progress.json";
 
-/** The best PP of a variant and the day it was reached (ISO date and time). */
+/**
+ * The best PP of a variant and when it was reached (ISO date and time), with the furthest
+ * in-game day (1 = Monday) any run of the variant has finished; 0 when unknown (older saves).
+ */
 export interface BestScore {
   readonly pp: number;
   readonly at: string;
+  readonly day: number;
 }
 
 /** The morning checkpoint: the variant and seed it belongs to and the save as text. */
@@ -38,16 +42,26 @@ export interface ScenarioProgress {
 /** Nothing earned, nothing saved. */
 export const emptyProgress = (): ScenarioProgress => ({ version: 1, ep: 0, best: {} });
 
+/** The best scores of a progress file, leaving out entries that are not scores. */
+function parseBest(
+  raw: Readonly<Record<string, Partial<BestScore>>> | undefined,
+): Record<string, BestScore> {
+  const best: Record<string, BestScore> = {};
+  for (const [k, v] of Object.entries(raw ?? {})) {
+    if (typeof v.pp === "number" && typeof v.at === "string") {
+      best[k] = { pp: v.pp, at: v.at, day: typeof v.day === "number" && v.day > 0 ? v.day : 0 };
+    }
+  }
+  return best;
+}
+
 /** Reads progress text; anything unusable gives an empty progress. */
 export function parseProgress(text: string | undefined): ScenarioProgress {
   if (!text) return emptyProgress();
   try {
     const d = JSON.parse(text) as Partial<ScenarioProgress> | null;
     if (d?.version !== 1) return emptyProgress();
-    const best: Record<string, BestScore> = {};
-    for (const [k, v] of Object.entries(d.best ?? {})) {
-      if (typeof v.pp === "number" && typeof v.at === "string") best[k] = { pp: v.pp, at: v.at };
-    }
+    const best = parseBest(d.best);
     const c = d.checkpoint;
     const ok = c !== undefined && typeof c.save === "string" && typeof c.variant === "string";
     return {
@@ -72,17 +86,62 @@ export function recordDay(
     readonly pp: number;
     readonly epGain: number;
     readonly at: string;
+    /** The 1-based in-game day that just ended (1 = Monday). */
+    readonly day?: number;
   },
 ): ScenarioProgress {
   const old = p.best[day.variant];
-  const best =
-    !old || day.pp > old.pp ? { ...p.best, [day.variant]: { pp: day.pp, at: day.at } } : p.best;
-  return { ...p, ep: p.ep + Math.max(0, day.epGain), best };
+  const reached = Math.max(old?.day ?? 0, day.day ?? 0);
+  const better = !old || day.pp > old.pp;
+  const entry: BestScore = better
+    ? { pp: day.pp, at: day.at, day: reached }
+    : { ...old, day: reached };
+  return { ...p, ep: p.ep + Math.max(0, day.epGain), best: { ...p.best, [day.variant]: entry } };
 }
 
-/** The scenario's EP and every variant's best PP back to nothing (the checkpoint stays). */
+/** The scenario's EP and every variant's best PP and furthest day back to nothing (the checkpoint stays). */
 export function resetScores(p: ScenarioProgress): ScenarioProgress {
   return { ...p, ep: 0, best: {} };
+}
+
+/** The EP bank back to zero; best PP and days stay. */
+export function resetEp(p: ScenarioProgress): ScenarioProgress {
+  return { ...p, ep: 0 };
+}
+
+/** Every variant's best PP back to zero (and its furthest day); the EP bank stays. */
+export function resetPp(p: ScenarioProgress): ScenarioProgress {
+  return { ...p, best: {} };
+}
+
+/** Drops the morning checkpoint (the run was ended). */
+export function clearCheckpoint(p: ScenarioProgress): ScenarioProgress {
+  const { checkpoint: _dropped, ...rest } = p;
+  return rest;
+}
+
+/**
+ * A day ended (round-3b 12): banks its EP, raises the variant's best PP and furthest day, and keeps
+ * the next morning as the checkpoint, all at once. After the last day (`save` undefined) the week
+ * is over and the checkpoint goes.
+ */
+export function applyDayEnd(
+  p: ScenarioProgress,
+  end: {
+    readonly variant: string;
+    readonly seed: number;
+    /** 0-based weekday that ended. */
+    readonly day: number;
+    readonly pp: number;
+    readonly epGain: number;
+    readonly at: string;
+    readonly save: RunSave | undefined;
+  },
+): ScenarioProgress {
+  const scored = recordDay(p, { ...end, day: end.day + 1 });
+  return end.save
+    ? withCheckpoint(scored, end.variant, end.seed, end.save)
+    : clearCheckpoint(scored);
 }
 
 /** Keeps a morning save as the checkpoint of `variant`. */
@@ -100,7 +159,9 @@ export function checkpointSave(p: ScenarioProgress, variant: string): RunSave | 
   return p.checkpoint?.variant === variant ? decodeSave(p.checkpoint.save) : undefined;
 }
 
-const key = (id: string): string => `progress:${id}`;
+/** Key prefix of a scenario's progress in the blob store. */
+export const PROGRESS_PREFIX = "progress:";
+const key = (id: string): string => `${PROGRESS_PREFIX}${id}`;
 
 /** Where progress of scenario `id` is kept: the folder on disk, or this browser. */
 async function onDisk(id: string): Promise<{ root: DirEntry; name: string } | undefined> {

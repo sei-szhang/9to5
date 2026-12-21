@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { JSX } from "preact";
 import { defaultSettings, parseSettings, type LlmHealth, type Settings } from "../../core";
 import {
@@ -16,6 +16,16 @@ import {
   type TabSpec,
 } from "../../ui";
 import type { AppServices } from "../composition-root";
+import {
+  DATA_CATEGORIES,
+  DATA_LABELS,
+  describeData,
+  disconnectUserFolder,
+  resetData,
+  userFolderState,
+  type DataCategory,
+  type DataEntry,
+} from "../scenarios";
 
 /** Props for {@link SettingsScreen}. */
 export interface SettingsScreenProps {
@@ -65,7 +75,7 @@ export function SettingsForm(props: {
     }
   };
   const extra = props.extraTabs ?? [];
-  const onSettingsTab = !extra.some((t) => t.id === tab);
+  const onSettingsTab = !extra.some((t) => t.id === tab) && tab !== "data";
   const tabs: readonly TabSpec[] = [
     {
       id: "llm",
@@ -83,6 +93,7 @@ export function SettingsForm(props: {
       label: "Game",
       content: <GameSection draft={draft} update={update} inRun={inRun} />,
     },
+    { id: "data", label: "Data", content: <DataSection services={services} /> },
     ...extra,
   ];
   return (
@@ -385,5 +396,117 @@ function FormActions(props: {
         <StatusPill tone="warn">Browser storage unavailable: settings last until reload</StatusPill>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * Settings → Data (round-3b 19): what this browser has cached for 9to5, with a reset per category
+ * or for all of it. Files on disk are never touched.
+ */
+function DataSection({ services }: { readonly services: AppServices }): JSX.Element {
+  const [entries, setEntries] = useState<readonly DataEntry[]>([]);
+  const [asking, setAsking] = useState<readonly DataCategory[] | undefined>(undefined);
+  const [version, setVersion] = useState(0);
+  const folder = userFolderState.value;
+  const changed =
+    JSON.stringify(services.settings.settings.value) !== JSON.stringify(defaultSettings());
+  const folderName = folder.kind === "browser" ? undefined : folder.name;
+  useEffect(() => {
+    let live = true;
+    void describeData(services.storage, { settingsChanged: changed, folderName }).then((e) => {
+      if (live) setEntries(e);
+    });
+    return () => {
+      live = false;
+    };
+  }, [version, changed, folderName]);
+  const reset = async (cats: readonly DataCategory[]): Promise<void> => {
+    try {
+      await resetData(services.storage, cats, {
+        resetSettings: () => services.settings.save(defaultSettings()),
+        forgetFolder: disconnectUserFolder,
+      });
+      services.status.notify("success", "Data reset.");
+    } catch (e) {
+      services.status.notify("error", `Data was not reset: ${String(e)}`);
+    }
+    setAsking(undefined);
+    setVersion((v) => v + 1);
+  };
+  const all = DATA_CATEGORIES.filter((c) => entries.find((e) => e.id === c)?.count);
+  return (
+    <Section
+      title="Data"
+      description="What 9to5 keeps in this browser. Scenarios saved to disk are not touched; the Scenario Inspector manages those."
+    >
+      <DataTable
+        entries={entries}
+        onReset={(c) => {
+          setAsking([c]);
+        }}
+      />
+      <div class="button-row">
+        <Button
+          variant="danger"
+          disabled={all.length === 0}
+          onClick={() => {
+            setAsking(all);
+          }}
+        >
+          Reset everything
+        </Button>
+      </div>
+      {asking ? (
+        <div class="button-row" role="alertdialog" aria-label="Confirm reset">
+          <span>
+            Reset {asking.map((c) => DATA_LABELS[c].label.toLowerCase()).join(", ")}? This cannot be
+            undone.
+          </span>
+          <Button variant="danger" autoFocus onClick={() => void reset(asking)}>
+            Yes, reset
+          </Button>
+          <Button
+            onClick={() => {
+              setAsking(undefined);
+            }}
+          >
+            Cancel
+          </Button>
+        </div>
+      ) : null}
+    </Section>
+  );
+}
+
+/** The categories of cached data with a Reset button each. */
+function DataTable(props: {
+  readonly entries: readonly DataEntry[];
+  readonly onReset: (category: DataCategory) => void;
+}): JSX.Element {
+  const { entries } = props;
+  return (
+    <table class="data-table" aria-label="Cached data">
+      <tbody>
+        {entries.map((e) => (
+          <tr key={e.id}>
+            <th scope="row">
+              {DATA_LABELS[e.id].label}
+              <span class="muted"> {DATA_LABELS[e.id].what}</span>
+            </th>
+            <td>{e.summary}</td>
+            <td>
+              <Button
+                disabled={e.count === 0}
+                onClick={() => {
+                  props.onReset(e.id);
+                }}
+              >
+                Reset
+              </Button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

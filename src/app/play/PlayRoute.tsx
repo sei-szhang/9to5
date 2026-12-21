@@ -20,10 +20,10 @@ import {
   openFolder,
   checkpointSave,
   loadProgress,
-  recordDay,
+  applyDayEnd,
+  clearCheckpoint,
   restoreUserFolder,
   updateProgress,
-  withCheckpoint,
   type OpenedFolder,
 } from "../scenarios";
 import type { AppServices } from "../composition-root";
@@ -132,8 +132,9 @@ async function savedCheckpoint(
 
 /**
  * What Play keeps of this run: each day's EP goes to the scenario bank once (a high-water mark,
- * so replaying a day after loading a save does not bank it twice), the best PP of the variant,
- * and the morning checkpoint (round-3 15, 23, #98).
+ * so replaying a day after loading a save does not bank it twice), the best PP and furthest day of
+ * the variant, and the morning checkpoint, all saved by themselves when a day ends (round-3 15,
+ * 23, #98; round-3b 12).
  */
 function progressOf(
   services: AppServices,
@@ -150,21 +151,27 @@ function progressOf(
   };
   return {
     resume,
-    onDayEnd: ({ ep, pp }) => {
+    onDayEnd: ({ day, ep, pp, save }) => {
       const gain = Math.max(0, ep - banked);
       banked = Math.max(banked, ep);
       void updateProgress(services.storage, id, (p) =>
-        recordDay(p, { variant, pp, epGain: gain, at: new Date().toISOString() }),
+        applyDayEnd(p, {
+          variant,
+          seed,
+          day,
+          pp,
+          epGain: gain,
+          at: new Date().toISOString(),
+          save,
+        }),
       ).then((r) => {
         failed(r.saved);
       });
     },
-    onCheckpoint: (save) => {
-      void updateProgress(services.storage, id, (p) => withCheckpoint(p, variant, seed, save)).then(
-        (r) => {
-          failed(r.saved);
-        },
-      );
+    onEndRun: () => {
+      void updateProgress(services.storage, id, clearCheckpoint).then((r) => {
+        failed(r.saved);
+      });
     },
   };
 }

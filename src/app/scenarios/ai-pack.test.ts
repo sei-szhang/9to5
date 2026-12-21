@@ -81,4 +81,12 @@ describe("Create from AI packs (SCR-054)", () => {
     const files = new Map([["x.json", '{"format":"nope","version":1}']]);
     expect(buildAiPack({ kind: "file", name: "x.json" }, files)).toBeUndefined();
   });
+
+  it("carries the optional person field of people-bank entries in schema and example", () => {
+    const pack = buildAiPack({ kind: "file", name: "lib/people-bank.json" }, FILES);
+    const text = (path: string): string =>
+      new TextDecoder().decode(pack?.entries.find((e) => e.path === path)?.data);
+    expect(text("schema/people-bank.v1.schema.json")).toContain('"person"');
+    expect(text("example/people-bank.example.json")).toContain('"person"');
+  });
 });

@@ -255,7 +255,7 @@ try {
   await page.getByLabel("Scenario name").fill("Smoke Edit");
   await page.getByRole("button", { name: "Create", exact: true }).click();
   await page.getByRole("tab", { name: "Floor Spec" }).waitFor({ timeout: TIMEOUT });
-  const save = page.getByRole("button", { name: "Save floor-spec.json" });
+  const save = page.getByRole("button", { name: "Save", exact: true });
   const discard = page.getByRole("button", { name: "Discard changes" });
   const box = page.locator(".fp-editor textarea").first();
   const dirtyEdit = async () => {

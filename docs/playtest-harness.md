@@ -45,6 +45,8 @@ is `test/e2e/full-scenario-test.test.ts`. Real floor plans never go in tests; us
 - Keep each test about one behavior, start every test with a fresh `Playtest`, and compare
   results with `toEqual` on `g.state()` fields rather than on rendered text.
 
+- **New feature the player must learn:** add a page to `HELP_PAGES` in `src/game/help-pages.ts` (and a diagram in `src/game/HelpApp.tsx` when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
+
 ## 2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)
 
 After `npm run build`, it opens `dist/9to5.html` from `file://` in headless Chromium and visits

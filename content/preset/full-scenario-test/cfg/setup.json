@@ -105,6 +105,34 @@
           }
         }
       ]
+    },
+    {
+      "id": "sam-in-kitchen",
+      "personId": "sam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "at": [
+        12.0,
+        11.0
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
     }
   ],
   "roomBindings": [

@@ -3,7 +3,9 @@
  * docs/workweek/schemas are the authority; these types cover the fields the game uses and are
  * only applied to documents that passed those schemas.
  */
+import type { PersonLookInput } from "../core";
 
+/** A workday. */
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
 /** Workdays in order, Monday first. */
 export const WEEKDAYS: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri"];
@@ -178,6 +180,8 @@ export interface PeopleBank {
     readonly name: string;
     readonly title: string;
     readonly personalityId: string;
+    /** Looks (SCR-052); any field left out takes the default figure's. */
+    readonly person?: PersonLookInput | undefined;
   }[];
 }
 

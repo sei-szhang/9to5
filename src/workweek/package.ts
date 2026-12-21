@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FACES, HEIGHTS, SIZES } from "../core";
 import type { ScenarioPaths, ScenarioProblem } from "./types";
 
 /**
@@ -33,12 +34,26 @@ const library = z.strictObject({
   puzzleBanks: z.array(z.strictObject({ gameType: z.string().min(1), file: path })).default([]),
 });
 
+const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "must be a color such as #C46A39");
+
+/** Person attributes (SCR-052). Every field is optional; a missing one takes the default figure's. */
+export const personLookSchema = z.strictObject({
+  height: z.enum(HEIGHTS).optional(),
+  size: z.enum(SIZES).optional(),
+  skinColor: color.optional(),
+  /** The color of the clothes ("body color"). */
+  clothingColor: color.optional(),
+  hair: z.boolean().optional(),
+  hairColor: color.optional(),
+  face: z.enum(FACES).optional(),
+});
+
 const player = z.strictObject({
   name: z.string().min(1).max(60),
   title: z.string().max(80).default(""),
   startRoom: z.strictObject({ floorId: z.string().min(1), spaceId: z.string().min(1) }).optional(),
-  /** Looks (height, size, colors, hair, face): filled in by a later change (round 3, item 14). */
-  person: z.record(z.string(), z.unknown()).default({}),
+  /** Looks: height, size, skin, clothing, hair, hair color and face (SCR-052). */
+  person: personLookSchema.default({}),
 });
 
 const config = z.strictObject({

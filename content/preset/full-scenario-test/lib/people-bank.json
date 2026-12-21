@@ -19,13 +19,46 @@
       "id": "devon",
       "name": "Devon Hale",
       "title": "Delivery lead",
-      "personalityId": "delivery-focused"
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12",
+        "face": "happy"
+      }
     },
     {
       "id": "mira",
       "name": "Mira Chen",
       "title": "Quality engineer",
-      "personalityId": "risk-aware"
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "sam",
+      "name": "Sam Ortiz",
+      "title": "Facilities coordinator",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#5B8C5A",
+        "hair": true,
+        "hairColor": "#d9b45a",
+        "face": "sad"
+      }
     }
   ]
 }

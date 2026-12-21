@@ -55,7 +55,7 @@ describe("Work Week fixture", () => {
     const world = r.scenario?.world;
     expect(world?.starts.map((s) => s.id)).toEqual(["west-desk", "east-desk"]);
     expect(world?.coworkers.every((c) => c.approach !== undefined)).toBe(true);
-    expect(world?.spec.floors[0]?.obstacles.filter((o) => o.kind === "furnishing").length).toBe(15);
+    expect(world?.spec.floors[0]?.obstacles.filter((o) => o.kind === "furnishing").length).toBe(16);
   });
 
   it("loads variant Bob (alternate palettes) with his identity", () => {

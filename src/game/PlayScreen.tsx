@@ -476,6 +476,10 @@ function PlayChat(props: {
       llm={chat}
       people={people}
       spot={() => props.session.current?.chatSpot()}
+      cone={() => props.session.current?.viewCone()}
+      onAim={(on) => {
+        props.session.current?.setChatAim(on);
+      }}
       speak={(who, text) => {
         props.session.current?.setSpeech(who, text);
       }}

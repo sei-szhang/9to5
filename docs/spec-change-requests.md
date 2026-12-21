@@ -326,6 +326,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3, item 16.
 - Impact on other modules / phases: `render` (`setFirstPerson` on the render handle), `game` (`first-person.ts`, `input.ts`, session, Play screen); `GameSession.playerFacing()` and `viewCone()` for item 17. None on data formats or the simulation.
 
+## SCR-051: Chat reaches the nearest coworker in a frontal cone
+- Date / milestone: 2026-12-21, round-3 feedback item 17
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (chat)
+- Change: A chat message is answered by the nearest coworker inside the player's frontal view cone (35° half angle, 4 m), in the player's own room, instead of the nearest coworker in the room. While the chat input has the keys (after Enter) a translucent yellow triangle flashes on the floor in front of the player, showing the cone. With nobody in the cone the log says "No one in front of you. Face someone nearby and try again." and the LLM is not called. In first person the cone follows the view heading; in third person it follows the body's facing.
+- Reason: Human feedback round 3, item 17 (needed for first person).
+- Impact on other modules / phases: `game` (`nearestInCone`, `ChatDeps.cone`, `GameSession.setChatAim`), `render` (`setChatCone`). The cone helper takes any cone, so NPC greetings (item 35) can pass an NPC's own cone.
+
 ## SCR-050: Scenario packages (`.scnr`) with variants, `lib/` and `cfg/`, the content/user folder grant
 - Date / milestone: 2026-12-21, round-3 feedback items 1, 2, 3 and 13 (variants); backlog #97 (start office), #98 (storage part).
 - Status: implemented-pending-spec

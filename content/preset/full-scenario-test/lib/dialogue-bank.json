@@ -62,6 +62,44 @@
           "text": "I’ll make a note of the tradeoff."
         }
       ]
+    },
+    {
+      "id": "delivery-greeting",
+      "personalityId": "delivery-focused",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning! Handoffs are moving today."
+        },
+        {
+          "id": "line-2",
+          "text": "Hey there. Keeping the queue short, as usual."
+        },
+        {
+          "id": "line-3",
+          "text": "Good to see you. Shout if anything slips."
+        }
+      ]
+    },
+    {
+      "id": "risk-greeting",
+      "personalityId": "risk-aware",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hello. Mind the checklist today."
+        },
+        {
+          "id": "line-2",
+          "text": "Oh, hi. I was just double-checking something."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning. Let me know if you spot a risk."
+        }
+      ]
     }
   ],
   "prompts": [

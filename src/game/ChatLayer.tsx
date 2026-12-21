@@ -40,6 +40,8 @@ export interface ChatLayerProps {
   readonly busy: boolean;
   /** Counts up each time something else (the start menu) asks to open the chat. */
   readonly openSignal?: number;
+  /** Filled with a function that shows a coworker's greeting (bubble and chat line, SCR-170). */
+  readonly greetSink?: { current: ((personId: string, text: string) => void) | undefined };
 }
 
 type Tab = "chat" | "events";
@@ -54,6 +56,16 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
   const latest = useRef(props);
   latest.current = props;
   const chat = useChatController(latest);
+  useEffect(() => {
+    const sink = latest.current.greetSink;
+    if (sink)
+      sink.current = (id, text) => {
+        chat.greet(id, text);
+      };
+    return () => {
+      if (sink) sink.current = undefined;
+    };
+  }, [chat]);
   const [open, setOpen] = useState(true);
   const [tab, setTab] = useState<Tab>("chat");
   const [focusTick, setFocusTick] = useState(0);

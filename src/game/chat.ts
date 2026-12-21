@@ -230,6 +230,13 @@ export class ChatController {
     await this.score(llm, person, text);
   }
 
+  /** A coworker greets the player (SCR-170): a bubble over their head and a line in the chat. */
+  greet(personId: string, text: string): void {
+    const person = this.deps.people.find((p) => p.id === personId);
+    this.add("npc", person?.name ?? personId, text);
+    this.bubble(personId, text);
+  }
+
   /**
    * Scores `text` for social capital as `person` perceives it (SCR-090). Skipped when the
    * coworker is capped or the message repeats one they already scored (no LLM call then); an

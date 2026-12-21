@@ -391,7 +391,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3 items 18 and 19; round-3 follow-up item 5.
 - Impact on other modules / phases: `game` (`llm-context`, `ai-chat`, `chat`, `ChatLayer`, `ComputerScreen`, `PlayScreen`), `app/play` (log wrapper). No data format changed. The help code paths are untouched.
 
-## SCR-056: Help button with a shared cooldown replaces LLM help in tasks
+## SCR-058: Help button with a shared cooldown replaces LLM help in tasks
 - Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3 (item 33), issues #99 and #100
 - Status: implemented-pending-spec
 - Spec sections affected: docs/workweek/gameplay-design.md ("Local LLM", in-task Chat and Ask for help), requirements.md WW1.2-06, minigames.md, acceptance-checks.md (LLM); gameplay-rules.v1 schema.
@@ -399,7 +399,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3, item 33 and answers.
 - Impact on other modules / phases: `workweek` (run, help, types), `game` (WorkWeekPanels), the demo's gameplay-rules.json. The character sheet will show the cooldown once it exists. #99 is replaced by this; #100 shrinks to the existing count of workstation AI Chat replies.
 
-## SCR-058: Character sheet tabs, Task Help Request bar, first-person turns the body, HUD polish
+## SCR-059: Character sheet tabs, Task Help Request bar, first-person turns the body, HUD polish
 - Date / milestone: 2026-12-21, round-3b items 1, 3, 4, 15 and 16.
 - Status: implemented-pending-spec
 - Spec sections affected: docs/workweek/gameplay-design.md ("HUD", "First person"), docs/workweek/requirements.md (HUD, scorecard).

@@ -274,7 +274,8 @@ try {
     clicked = await page.evaluate(() => {
       const h = globalThis.__nineToFiveE2E;
       const at = h.spotScreen("lena-meetings");
-      if (!at || document.elementFromPoint(at[0], at[1])?.tagName !== "CANVAS") return false;
+      if (!at || globalThis.document.elementFromPoint(at[0], at[1])?.tagName !== "CANVAS")
+        return false;
       const hit = h.pick(at[0], at[1]);
       const p = h.coworker("lena-meetings").position;
       if (

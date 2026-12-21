@@ -8,7 +8,7 @@ Shared foundation (doc 02 §3, doc 03). Every module may import it; it imports n
   `checkBuildingInvariants`, `parseBuilding`); geometry (`Vec2`, polygons, segments,
   `pixelToPlan`); grids (`FlagGrid`, `CellFlag`, `BLOCKED_MASK`); A* (`path/`); seeded `Rng`;
   `EventBus` and `CoreEvents`; `Logger`; **port interfaces** (`ports/`: clock, storage, LLM,
-  files, blueprint folder, code runner, grader, text recognizer).
+  files, blueprint folder, code runner, grader).
 - **Owns**: every persisted data format. A change to `schema/` that alters what is stored is an
   SCR, and usually needs a migration in `schema/migrations.ts`.
 - **Must not**: touch the DOM, Three.js, Preact or workers.

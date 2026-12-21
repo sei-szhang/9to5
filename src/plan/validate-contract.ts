@@ -2,14 +2,14 @@ import { distanceToSegment, polygonContains, type Vec2 } from "../core";
 import type { PlanProblem } from "./problems";
 import {
   OUTSIDE,
-  type FloorPlan,
+  type Blueprint,
   type PlanConnection,
   type PlanFloor,
   type PlanSpace,
 } from "./schema";
 
 /**
- * Cross-object checks of the revised floorplan v1 contract (docs/floorplan-spec/authoring-handoff.md):
+ * Cross-object checks of the revised blueprint v1 contract (docs/blueprint-spec/authoring-handoff.md):
  * ID prefixes, display names, room numbers in names, overlaps, stacked elevator stops, exits and
  * gameplay access through secure doors. JSON Schema cannot express these.
  */
@@ -42,7 +42,7 @@ export function isSecureConnection(floor: PlanFloor, c: PlanConnection): boolean
   );
 }
 
-function checkPrefixes(plan: FloorPlan, out: Out): void {
+function checkPrefixes(plan: Blueprint, out: Out): void {
   const owners = new Map<string, string>();
   for (const f of plan.floors) {
     const prefix = idPrefix(f.id);
@@ -203,7 +203,7 @@ function checkOverlaps(floor: PlanFloor, out: Out): void {
 
 const STACK_TOLERANCE_M = 0.3;
 
-function checkElevatorStacks(plan: FloorPlan, out: Out): void {
+function checkElevatorStacks(plan: Blueprint, out: Out): void {
   for (const c of plan.connectors) {
     if (c.kind !== "elevator") continue;
     const [first, ...rest] = c.stops;
@@ -226,7 +226,7 @@ function checkElevatorStacks(plan: FloorPlan, out: Out): void {
 }
 
 /** The elevator connector whose stop on this floor lies in the space, if any. */
-const carOf = (plan: FloorPlan, floorId: string, space: PlanSpace): string | undefined =>
+const carOf = (plan: Blueprint, floorId: string, space: PlanSpace): string | undefined =>
   plan.connectors.find(
     (k) =>
       k.kind === "elevator" &&
@@ -238,7 +238,7 @@ const carOf = (plan: FloorPlan, floorId: string, space: PlanSpace): string | und
  * of them is an elevator car (holds a stop of an elevator connector). An ordinary door into a car
  * still works, but as an ordinary door.
  */
-function checkElevatorDoors(plan: FloorPlan, out: Out): void {
+function checkElevatorDoors(plan: Blueprint, out: Out): void {
   for (const f of plan.floors)
     for (const c of f.connections) {
       const ends = c.connects.map((id) => f.spaces.find((s) => s.id === id));
@@ -305,7 +305,7 @@ function checkExits(floor: PlanFloor, out: Out): void {
   }
 }
 
-const spaceAtStop = (plan: FloorPlan, s: { floor: string; at: P }) =>
+const spaceAtStop = (plan: Blueprint, s: { floor: string; at: P }) =>
   plan.floors.find((x) => x.id === s.floor)?.spaces.find((x) => polygonContains(x.polygon, s.at));
 
 /** Breadth-first search over an undirected edge list. */
@@ -325,7 +325,7 @@ function reach(
 }
 
 /** Spaces that are not restricted but can only be reached through a secure door. */
-function checkGameplayAccess(plan: FloorPlan, out: Out): void {
+function checkGameplayAccess(plan: Blueprint, out: Out): void {
   const key = (f: string, s: string): string => `${f}/${s}`;
   const edges = new Map<string, string[]>();
   const connected = new Set<string>();
@@ -369,7 +369,7 @@ function checkGameplayAccess(plan: FloorPlan, out: Out): void {
 }
 
 /** Runs the revised-contract checks on a schema-valid plan. */
-export function checkContract(plan: FloorPlan, out: Out): void {
+export function checkContract(plan: Blueprint, out: Out): void {
   checkPrefixes(plan, out);
   for (const f of plan.floors) {
     checkNames(f, out);

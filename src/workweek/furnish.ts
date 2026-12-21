@@ -1,5 +1,5 @@
 import { polygonContains, segmentsIntersect, type Vec2 } from "../core";
-import type { FloorPlan } from "../plan";
+import type { Blueprint } from "../plan";
 import type {
   FurnishingDefinition,
   FurnishingPlacement,
@@ -158,7 +158,7 @@ function distanceToQuad(p: Vec2, quad: readonly Vec2[]): number {
  */
 export function resolveLayout(
   files: ScenarioFiles,
-  plan: FloorPlan,
+  plan: Blueprint,
 ): { readonly furnishings: readonly Furnishing[]; readonly problems: readonly ScenarioProblem[] } {
   const file = files.setup.files.furnishingLayout;
   const defs = new Map(files.furnishingBank.definitions.map((d) => [d.id, d]));

@@ -11,8 +11,8 @@ export function metaFileOf(id: string): string {
 /** The `format` value of the package file. */
 export const META_FORMAT = PACKAGE_FORMAT;
 
-/** Where a new scenario keeps its floor spec, next to the `.scnr`. */
-export const FLOOR_SPEC_FILE = "floor-spec.json";
+/** Where a new scenario keeps its blueprint, next to the `.scnr`. */
+export const BLUEPRINT_FILE = "bp/blueprint.json";
 
 /**
  * Who made a scenario and where it came from. It holds only what the contents cannot say:
@@ -64,7 +64,7 @@ export function readMeta(doc: unknown): MetaResult {
   return { meta, problems };
 }
 
-/** A new `.scnr` document: metadata and a floor spec, no library or variants yet. */
+/** A new `.scnr` document: metadata and a blueprint, no library or variants yet. */
 export function newMeta(name: string, today: string): Record<string, unknown> {
   return {
     format: META_FORMAT,
@@ -75,6 +75,6 @@ export function newMeta(name: string, today: string): Record<string, unknown> {
     source: "",
     created: today,
     modified: today,
-    floorSpec: FLOOR_SPEC_FILE,
+    blueprint: BLUEPRINT_FILE,
   };
 }

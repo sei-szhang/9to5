@@ -1,7 +1,7 @@
 {
   "format": "9to5-furnishing-bank",
   "version": 2,
-  "id": "demo-furnishings",
+  "id": "fst-furnishings",
   "definitions": [
     {
       "id": "desk-computer",

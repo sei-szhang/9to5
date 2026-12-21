@@ -1,7 +1,7 @@
 {
   "format": "9to5-trivia-bank",
   "version": 1,
-  "id": "demo-trivia",
+  "id": "fst-trivia",
   "categories": [
     {
       "id": "agile",

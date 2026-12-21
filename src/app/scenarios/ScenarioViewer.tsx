@@ -1,9 +1,9 @@
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { compileFloorPlan, validateFloorPlanText } from "../../plan";
+import { compileBlueprint, validateBlueprintText } from "../../plan";
 import type { AppServices } from "../composition-root";
 import { downloadBytes } from "../download";
-import { FloorSpecPanel } from "../plans/FloorSpecPanel";
+import { BlueprintPanel } from "../plans/BlueprintPanel";
 import { checkJson } from "../plans/JsonEditor";
 import { loadSpecText, saveSpec } from "../plans/spec-store";
 import { hrefFor, playHref } from "../router";
@@ -19,21 +19,21 @@ import { copyScenario, saveFolder, savedNote, textsOfFolder } from "./store";
 import { folderById } from "./useScenarios";
 import { makeZip, type ZipEntry } from "./zip";
 import type { ScenarioFolder } from "./bundled";
-import { newFloorPlanText } from "./template";
+import { newBlueprintText } from "./template";
 
-type TabId = "config" | "floorplan" | "library" | "ai";
+type TabId = "config" | "blueprint" | "library" | "ai";
 type Texts = ReadonlyMap<string, string>;
 
 const TOP_LABEL: Readonly<Record<TabId, string>> = {
   config: "Config",
-  floorplan: "Floor Spec",
+  blueprint: "Blueprint",
   library: "Library",
   ai: "Create from AI",
 };
 
 /**
  * Scenario Editor: one scenario as a whole, in four tabs (SCR-045, SCR-054). **Config** holds the
- * variant configs (`cfg/`); **Floor Spec** the building (edit/view, or Create from AI); **Library**
+ * variant configs (`cfg/`); **Blueprint** the building (edit/view, or Create from AI); **Library**
  * one sub-tab per bank; **Create from AI** the spec for a whole scenario. The `.scnr` package shows
  * in a box above the section buttons, so it stays visible on every sub-tab, with only its
  * author-style fields editable. Presets are read-only. For the rest the header Save and Discard
@@ -48,7 +48,7 @@ export function ScenarioViewer(props: {
   const { row, services } = props;
   const readOnly = row.source === "preset";
   const d = useDraft(props);
-  const [tab, setTab] = useState<TabId>("floorplan");
+  const [tab, setTab] = useState<TabId>("blueprint");
   const dirtyAll = d.dirtyIn(d.allNames);
   useLeaveGuard(services, row.name, dirtyAll.length > 0);
   const scope = tab === "ai" ? [] : d.scopeOf(tab);
@@ -68,11 +68,11 @@ export function ScenarioViewer(props: {
       </p>
       <VersionList problems={d.versionProblems} />
       <Tabs
-        items={(["floorplan", "config", "library", "ai"] as const).map((id) => ({
+        items={(["blueprint", "config", "library", "ai"] as const).map((id) => ({
           id,
           label: TOP_LABEL[id],
           dirty: id !== "ai" && d.dirtyIn(d.groups[id]).length > 0,
-          missing: id === "floorplan" && d.floorFile === undefined,
+          missing: id === "blueprint" && d.floorFile === undefined,
         }))}
         active={tab}
         onPick={setTab}
@@ -293,8 +293,8 @@ function ViewerHeader(props: {
         {dirtyAll.length > 0 ? " *" : ""}
       </h2>
       <span class="scn-actions">
-        <a class="ui-button ui-button--primary" href={playHref(row.id, "timed")}>
-          Timed Play
+        <a class="ui-button ui-button--primary" href={playHref(row.id)}>
+          Play
         </a>
         {readOnly ? (
           <button
@@ -358,7 +358,7 @@ function TabBody(props: {
       {tab === "config" ? (
         <FileTabs {...shared} files={d.groups.config} empty="This scenario has no configs." />
       ) : null}
-      {tab === "floorplan" ? (
+      {tab === "blueprint" ? (
         <FloorSpecTab
           services={services}
           file={d.floorFile}
@@ -371,7 +371,7 @@ function TabBody(props: {
           onSave={shared.onSave}
           onDiscard={shared.onDiscard}
           onAdd={(name) => {
-            d.change(name, newFloorPlanText(row.name));
+            d.change(name, newBlueprintText(row.name));
           }}
         />
       ) : null}
@@ -416,11 +416,11 @@ function useGroups(
   texts: Texts,
 ) {
   const layout = useMemo(() => layoutFiles(row, folder?.files ?? new Map()), [row, folder]);
-  const floorFile = row.source === "saved" ? "floorplan.json" : layout.floorplan;
+  const floorFile = row.source === "saved" ? "blueprint.json" : layout.blueprint;
   const groups = {
     // The .scnr is not a sub-tab: it shows in the box above the section buttons.
     config: row.source === "saved" ? [] : layout.setup.filter((n) => !isPackageFile(n)),
-    floorplan: floorFile ? [floorFile] : [],
+    blueprint: floorFile ? [floorFile] : [],
     library: layout.library,
   } as const;
   const metaFile = metaFileOf(row.id);
@@ -430,7 +430,7 @@ function useGroups(
   const labels = useMemo(
     () =>
       tabLabels(
-        [...new Set([...groups.config, ...groups.library, ...groups.floorplan])],
+        [...new Set([...groups.config, ...groups.library, ...groups.blueprint])],
         (n) => peekFormat(baseline.get(n) ?? texts.get(n)).format,
       ),
     [baseline, groups.config.join("|"), groups.library.join("|")],
@@ -439,7 +439,7 @@ function useGroups(
   const allNames = [
     ...new Set([
       ...groups.config,
-      ...groups.floorplan,
+      ...groups.blueprint,
       ...groups.library,
       ...(row.source === "saved" ? [] : [metaFile]),
     ]),
@@ -489,7 +489,7 @@ function useDraft(props: {
     }
     if (changed.size === 0) return;
     if (row.source === "saved") {
-      const message = await saveBrowserPlan(services, changed.get("floorplan.json") ?? "");
+      const message = await saveBrowserPlan(services, changed.get("blueprint.json") ?? "");
       setNote(message);
       if (!message.startsWith("Saved")) return;
     } else {
@@ -534,7 +534,7 @@ function useSavedPlan(
   useEffect(() => {
     if (!noFolder || row.source !== "saved") return;
     void loadSpecText(services.storage, row.id).then((text) => {
-      if (text !== undefined) onLoaded(new Map([["floorplan.json", text]]));
+      if (text !== undefined) onLoaded(new Map([["blueprint.json", text]]));
     });
   }, [row.id]);
 }
@@ -565,11 +565,11 @@ function syntaxChecked(texts: Texts, names: readonly string[]): Map<string, stri
 
 /** Saves an edited floor plan kept in this browser (the plan must be playable). */
 async function saveBrowserPlan(services: AppServices, text: string): Promise<string> {
-  const check = validateFloorPlanText(text);
+  const check = validateBlueprintText(text);
   if (!check.plan || !check.playable) {
     return "Not saved: fix the floor plan's errors first (Validate JSON lists them).";
   }
-  const spec = compileFloorPlan(check.plan, {
+  const spec = compileBlueprint(check.plan, {
     now: new Date().toISOString(),
     appVersion: __APP_VERSION__,
   });
@@ -772,21 +772,21 @@ function FloorEdit(
     <>
       {file === undefined || text === undefined ? (
         <p>
-          <span class="muted">This scenario has no floor spec yet. </span>
+          <span class="muted">This scenario has no blueprint yet. </span>
           {props.readOnly ? null : (
             <button
               type="button"
               class="ui-button"
               onClick={() => {
-                props.onAdd(file ?? "floor-spec.json");
+                props.onAdd(file ?? "bp/blueprint.json");
               }}
             >
-              Add a starting floor spec
+              Add a starting blueprint
             </button>
           )}
         </p>
       ) : isSpec ? (
-        <FloorSpecPanel
+        <BlueprintPanel
           key={`${file}:${String(props.epoch)}`}
           services={props.services}
           name={file}
@@ -822,7 +822,7 @@ function FloorEdit(
 
 type FloorSub = "edit" | "ai";
 
-/** Floor Spec tab: Edit / View (checker, problem list and map) and Create from AI. */
+/** Blueprint tab: Edit / View (checker, problem list and map) and Create from AI. */
 function FloorSpecTab(props: {
   readonly services: AppServices;
   readonly file: string | undefined;
@@ -840,7 +840,7 @@ function FloorSpecTab(props: {
   const [sub, setSub] = useState<FloorSub>("edit");
   // Decided once per file from its saved text, so a typo while editing never swaps the editor.
   const isSpec = useMemo(
-    () => /"format"\s*:\s*"9to5-floorplan"/.test(props.baselineText ?? text ?? ""),
+    () => /"format"\s*:\s*"9to5-blueprint"/.test(props.baselineText ?? text ?? ""),
     [file, props.epoch],
   );
   const dirty = text !== props.baselineText;
@@ -873,9 +873,9 @@ function FloorSpecTab(props: {
       </div>
       {sub === "ai" ? (
         <AiPane
-          scope={{ kind: "file", name: file ?? "floor-spec.json", format: "9to5-floorplan" }}
+          scope={{ kind: "file", name: file ?? "bp/blueprint.json", format: "9to5-blueprint" }}
           files={props.files}
-          what="floor spec"
+          what="blueprint"
         />
       ) : null}
     </div>

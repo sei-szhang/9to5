@@ -28,7 +28,7 @@ export interface Interaction {
   readonly name: string;
   /** Where it happened, e.g. "Floor 2 · 2.14". */
   readonly place: string;
-  /** Week minute in game time; undefined without a clock (Free Play). */
+  /** Week minute in game time; undefined without a clock. */
   readonly minute: number | undefined;
 }
 

@@ -17,7 +17,7 @@ import {
 import { isSecureConnection } from "./validate-contract";
 import {
   OUTSIDE,
-  type FloorPlan,
+  type Blueprint,
   type PlanConnection,
   type PlanFloor,
   type PlanSpace,
@@ -30,7 +30,7 @@ export const DEFAULT_WALL_THICKNESS_M = 0.15;
 /** A door may sit this far from its host wall's centerline. */
 export const HOST_WALL_SLACK_M = 0.3;
 /** `profileId` stamped on compiled buildings. */
-export const FLOORPLAN_PROFILE_ID = "floorplan";
+export const BLUEPRINT_PROFILE_ID = "blueprint";
 
 const META = { origin: "manual" as const, confidence: 1 };
 /** Empty border around the building, so the game's outside flood starts outside the walls. */
@@ -41,7 +41,7 @@ const px = (p: readonly [number, number]): Pt => [
   (p[1] + MARGIN_M) * PX_PER_M,
 ];
 
-/** Options for {@link compileFloorPlan}. */
+/** Options for {@link compileBlueprint}. */
 export interface CompileOptions {
   /** ISO time stamped as created/updated (the compiler is pure). */
   readonly now: string;
@@ -94,7 +94,7 @@ function parallel(a: number, b: number): boolean {
  * into its host walls. Host walls are the parallel walls the connection sits on.
  */
 function wallsAndDoors(
-  plan: FloorPlan,
+  plan: Blueprint,
   floor: PlanFloor,
 ): { walls: WallSpec[]; doors: DoorSpec[] } {
   const segments = wallSegments(floor);
@@ -133,7 +133,7 @@ function wallsAndDoors(
 }
 
 /** The elevator connector whose stop on this floor lies in a space the door connects. */
-function elevatorOf(plan: FloorPlan, floor: PlanFloor, c: PlanConnection): string | undefined {
+function elevatorOf(plan: Blueprint, floor: PlanFloor, c: PlanConnection): string | undefined {
   const spaces = floor.spaces.filter((s) => c.connects.includes(s.id));
   return plan.connectors.find(
     (k) =>
@@ -223,7 +223,7 @@ const STAIR_MARGIN_M = 0.3;
  * up or down badge, one is added at the stop (up if the connector reaches a higher floor).
  */
 function stairParts(
-  plan: FloorPlan,
+  plan: Blueprint,
   floor: PlanFloor,
 ): { treads: FloorSpec["obstacles"]; badges: FloorSpec["pois"] } {
   const treads: FloorSpec["obstacles"] = [];
@@ -288,7 +288,7 @@ function stairParts(
   return { treads, badges };
 }
 
-function toFloor(plan: FloorPlan, floor: PlanFloor, elevationM: number): FloorSpec {
+function toFloor(plan: Blueprint, floor: PlanFloor, elevationM: number): FloorSpec {
   const { walls, doors } = wallsAndDoors(plan, floor);
   const [w, h] = extent(floor);
   const mpp = 1 / PX_PER_M;
@@ -299,7 +299,7 @@ function toFloor(plan: FloorPlan, floor: PlanFloor, elevationM: number): FloorSp
     level: floor.level,
     elevationM,
     wallHeightM: floor.wallHeightM ?? plan.building.wallHeightM ?? BUILDING_DEFAULTS.wallHeightM,
-    source: { imageHash: `floorplan:${floor.id}`, widthPx: w, heightPx: h },
+    source: { imageHash: `blueprint:${floor.id}`, widthPx: w, heightPx: h },
     transform: { metersPerPixel: mpp, rotationRad: 0, translateM: [-MARGIN_M, -MARGIN_M] },
     scaleEstimate: {
       method: "manual",
@@ -345,12 +345,12 @@ function slug(name: string): string {
 }
 
 /**
- * Compiles a parsed floorplan spec into a `BuildingSpec` (SCR-028). Deterministic and pure:
+ * Compiles a parsed blueprint into a `BuildingSpec` (SCR-028). Deterministic and pure:
  * meters become pixels at 1 cm, wall polylines become segments, connections become doors on
  * their host walls, spaces become rooms, voids become obstacles, starts become spawn and start desks.
- * Validate with {@link validateFloorPlan} first; this does not check the plan.
+ * Validate with {@link validateBlueprint} first; this does not check the plan.
  */
-export function compileFloorPlan(plan: FloorPlan, options: CompileOptions): BuildingSpec {
+export function compileBlueprint(plan: Blueprint, options: CompileOptions): BuildingSpec {
   const floorToFloorM = plan.building.floorToFloorM ?? BUILDING_DEFAULTS.floorToFloorM;
   const sorted = [...plan.floors].sort((a, b) => a.level - b.level);
   const lowest = sorted[0]?.level ?? 0;
@@ -362,7 +362,7 @@ export function compileFloorPlan(plan: FloorPlan, options: CompileOptions): Buil
     createdAt: options.now,
     updatedAt: options.now,
     generator: { app: "9to5", version: options.appVersion },
-    profileId: FLOORPLAN_PROFILE_ID,
+    profileId: BLUEPRINT_PROFILE_ID,
     doorWidthM: BUILDING_DEFAULTS.doorWidthM,
     defaults: {
       wallHeightM: plan.building.wallHeightM ?? BUILDING_DEFAULTS.wallHeightM,

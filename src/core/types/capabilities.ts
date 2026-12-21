@@ -1,6 +1,6 @@
 /** Capabilities probed at startup (FR-PLT-04). */
 export type CapabilityId =
-  "webgl2" | "indexedDb" | "persistentStorage" | "workers" | "wasm" | "ocr" | "clipboardImages";
+  "webgl2" | "indexedDb" | "persistentStorage" | "workers" | "wasm" | "clipboardImages";
 
 /** Probe outcome. `degraded` means the app works with a documented fallback. */
 export type CapabilityState = "ok" | "degraded" | "missing";

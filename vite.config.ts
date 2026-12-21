@@ -37,7 +37,7 @@ function buildDate(): string {
 /**
  * Content Security Policy for the built file (doc 02 §8). `connect-src` allows any http(s)
  * origin because the LLM endpoint is configured at run time in Settings, after the policy is
- * fixed; see docs/decisions-log.md. `wasm-unsafe-eval` is needed by the OCR engine (ADR-009).
+ * fixed; see docs/decisions-log.md.
  */
 const CSP = [
   "default-src 'none'",

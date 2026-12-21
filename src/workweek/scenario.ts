@@ -1,4 +1,4 @@
-import { compileFloorPlan, formatProblem, validateFloorPlan, type FloorPlan } from "../plan";
+import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import { checkScenario, indexPlan } from "./check";
 import { resolveLayout } from "./furnish";
 import { glbJson, glbVariants } from "./glb";
@@ -25,7 +25,7 @@ export interface Finishes {
 /** A loaded, validated Work Week scenario. */
 export interface Scenario {
   readonly files: ScenarioFiles;
-  readonly plan: FloorPlan;
+  readonly plan: Blueprint;
   readonly world: ScenarioWorld;
   readonly finishes: Finishes;
   /** The variant played (SCR-050): its id and the player's identity. */
@@ -79,8 +79,8 @@ export function loadScenario(
   options: LoadOptions,
 ): ScenarioLoad {
   const loaded = loadScenarioFiles(reader, manifest);
-  const check = loaded.floorplan === undefined ? undefined : validateFloorPlan(loaded.floorplan);
-  const planFile = loaded.files?.setup.files.floorplan ?? "floorplan";
+  const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
+  const planFile = loaded.files?.setup.files.blueprint ?? "blueprint";
   const planProblems: ScenarioProblem[] = (check?.problems ?? [])
     .filter((p) => p.severity === "error")
     .map((p) => ({ file: planFile, id: p.ids[0], message: formatProblem(p) }));
@@ -92,7 +92,7 @@ export function loadScenario(
   if (problems.length > 0) return { scenario: undefined, problems };
   const layout = resolveLayout(files, plan);
   problems.push(...layout.problems);
-  const base = compileFloorPlan(plan, { now: options.now, appVersion: options.appVersion });
+  const base = compileBlueprint(plan, { now: options.now, appVersion: options.appVersion });
   const world = buildScenarioWorld(base, plan, files, layout.furnishings, options.lazyFloors);
   problems.push(...world.problems, ...checkStartRoom(files, world, options.variant));
   if (problems.length > 0) return { scenario: undefined, problems };
@@ -124,7 +124,7 @@ function checkStartRoom(
 /**
  * Loads a scenario folder through its `.scnr` package: reads the package, picks the variant
  * (`variantId`, else the first) and loads it. Assets are read by their path in the folder.
- * A package without variants is a floor spec only and gives a problem here (open it as a plan).
+ * A package without variants is a blueprint only and gives a problem here (open it as a plan).
  */
 export function loadPackage(
   reader: FileReader,
@@ -135,7 +135,7 @@ export function loadPackage(
     readonly asset: (path: string) => Uint8Array | undefined;
   },
 ): ScenarioLoad {
-  const read = readPackage(packageFile, reader(packageFile));
+  const read = readPackage(packageFile, reader(packageFile), reader);
   if (!read.pkg) return { scenario: undefined, problems: read.problems };
   const v = pickVariant(read.pkg, options.variantId);
   const manifest = v ? manifestOf(read.pkg, v) : undefined;

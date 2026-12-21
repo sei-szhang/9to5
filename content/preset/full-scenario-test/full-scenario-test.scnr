@@ -1,13 +1,13 @@
 {
   "format": "9to5-scenario",
-  "version": 2,
+  "version": 3,
   "name": "Full Scenario Test",
-  "description": "The synthetic Work Week scenario: a small two-floor office with coworkers, tasks, mail, a quiz and a Sudoku, played over Monday to Friday.",
+  "description": "The synthetic Full Scenario Test: a small two-floor office with coworkers, tasks, mail, a quiz and a Sudoku, played over Monday to Friday.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; no real floor plan or people).",
   "created": "2026-12-18",
   "modified": "2026-12-21",
-  "floorSpec": "floor-spec.json",
+  "blueprint": "bp/blueprint.json",
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",
     "decorationBank": "lib/decoration-bank.json",
@@ -23,60 +23,5 @@
       }
     ]
   },
-  "variants": [
-    {
-      "id": "alice",
-      "player": {
-        "name": "Alice",
-        "title": "Analyst",
-        "startRoom": {
-          "floorId": "f1-floor",
-          "spaceId": "f1-office-west"
-        },
-        "person": {
-          "height": "short",
-          "size": "small",
-          "skinColor": "#f1c9a5",
-          "clothingColor": "#7A4FA3",
-          "hair": true,
-          "hairColor": "#6b3e26",
-          "face": "happy"
-        }
-      },
-      "config": {
-        "setup": "cfg/setup.json",
-        "furnishingLayout": "cfg/furnishing-layout.json",
-        "playerSchedule": "cfg/player-schedule-setup.json",
-        "rules": "cfg/gameplay-rules.json",
-        "finishes": "cfg/building-finishes.json"
-      }
-    },
-    {
-      "id": "bob",
-      "player": {
-        "name": "Bob",
-        "title": "Coordinator",
-        "startRoom": {
-          "floorId": "f1-floor",
-          "spaceId": "f1-office-east"
-        },
-        "person": {
-          "height": "tall",
-          "size": "large",
-          "skinColor": "#8d5524",
-          "clothingColor": "#C2403A",
-          "hair": false,
-          "hairColor": "#000000",
-          "face": "sad"
-        }
-      },
-      "config": {
-        "setup": "cfg/setup.json",
-        "furnishingLayout": "cfg/furnishing-layout-palettes.json",
-        "playerSchedule": "cfg/player-schedule-setup.json",
-        "rules": "cfg/gameplay-rules.json",
-        "finishes": "cfg/building-finishes.json"
-      }
-    }
-  ]
+  "variants": "cfg/variants.json"
 }

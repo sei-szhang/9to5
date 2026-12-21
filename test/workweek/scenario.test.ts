@@ -58,13 +58,11 @@ describe("Work Week fixture", () => {
     expect(world?.spec.floors[0]?.obstacles.filter((o) => o.kind === "furnishing").length).toBe(17);
   });
 
-  it("loads variant Bob (alternate palettes) with his identity", () => {
+  it("loads variant Bob with his identity", () => {
     const r = load(undefined, undefined, "bob");
     expect(messages(r)).toEqual([]);
     expect(r.scenario?.variant?.player.name).toBe("Bob");
-    expect(r.scenario?.files.setup.files.furnishingLayout).toBe(
-      "cfg/furnishing-layout-palettes.json",
-    );
+    expect(r.scenario?.files.setup.files.furnishingLayout).toBe("cfg/furnishings.json");
   });
 
   it("resolves finishes: white walls, gray floors, a few rooms slightly different", () => {
@@ -96,7 +94,7 @@ describe("Work Week rejections", () => {
     ],
     [
       "invalid floor",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => (d.placements[0].floorId = "f9-floor"),
       /Unknown floor "f9-floor"/,
     ],
@@ -160,43 +158,43 @@ describe("Work Week rejections", () => {
     ],
     [
       "unknown palette",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => (d.placements[0].paletteId = "neon"),
       /Unknown palette "neon"/,
     ],
     [
       "palette on a built-in prop",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => (d.placements[4].paletteId = "warm"),
       /palette needs a furnishing with a GLB/,
     ],
     [
       "at and atPct together",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => (d.placements[0].at = [4, 2]),
       /exactly one of at and atPct/,
     ],
     [
       "placement outside its room",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => (d.placements[0].atPct = [99, 50]),
       /does not fit inside its room/,
     ],
     [
       "rotated footprint that cannot fit",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => ((d.placements[10].yawDeg = 90), (d.placements[10].scale = 2.4)),
       /does not fit|overlaps/,
     ],
     [
       "footprint on a door",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => (d.placements[0].atPct = [50, 92]),
       /blocks door "f1-door-office-west"/,
     ],
     [
       "overlapping furnishings",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => (d.placements[11].atPct = [50, 51.666667]),
       /overlaps/,
     ],
@@ -208,7 +206,7 @@ describe("Work Week rejections", () => {
     ],
     [
       "wrong building id",
-      "cfg/furnishing-layout.json",
+      "cfg/furnishings.json",
       (d) => (d.buildingId = "fb-other"),
       /building id differs/,
     ],
@@ -232,14 +230,19 @@ describe("Work Week rejections", () => {
     ],
     [
       "a path that leaves the folder",
-      PACKAGE,
+      "cfg/variants.json",
       (d) => (d.variants[0].config.rules = "../rules.json"),
       /variants.0.config.rules/,
     ],
-    ["duplicate variant ids", PACKAGE, (d) => (d.variants[1].id = "alice"), /Duplicate variant id/],
+    [
+      "duplicate variant ids",
+      "cfg/variants.json",
+      (d) => (d.variants[1].id = "alice"),
+      /Duplicate variant id/,
+    ],
     [
       "a start room without a start computer",
-      PACKAGE,
+      "cfg/variants.json",
       (d) => (d.variants[0].player.startRoom.spaceId = "f1-kitchen"),
       /start room "f1-floor\/f1-kitchen" has no start computer/,
     ],

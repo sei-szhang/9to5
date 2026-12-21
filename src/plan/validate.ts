@@ -6,13 +6,13 @@ import {
   polygonContains,
   type Vec2,
 } from "../core";
-import { compileFloorPlan, hostSegments, PX_PER_M } from "./compile";
+import { compileBlueprint, hostSegments, PX_PER_M } from "./compile";
 import type { PlanProblem } from "./problems";
 import { checkContract } from "./validate-contract";
 import {
-  floorPlanSchema,
+  blueprintSchema,
   OUTSIDE,
-  type FloorPlan,
+  type Blueprint,
   type PlanConnection,
   type PlanFloor,
   type PlanSpace,
@@ -56,7 +56,7 @@ export function touchesSpace(space: PlanSpace, p: P, reach = CONNECTION_REACH_M)
 const spaceAt = (floor: PlanFloor, p: P): PlanSpace | undefined =>
   floor.spaces.find((s) => polygonContains(s.polygon, p));
 
-function checkIds(plan: FloorPlan, out: Out): void {
+function checkIds(plan: Blueprint, out: Out): void {
   const seen = new Map<string, string>();
   const levels = new Set<number>();
   const visit = (id: string, floorId?: string): void => {
@@ -261,7 +261,7 @@ function checkFloor(floor: PlanFloor, out: Out): void {
   }
 }
 
-function checkConnectors(plan: FloorPlan, floors: Map<string, PlanFloor>, out: Out): void {
+function checkConnectors(plan: Blueprint, floors: Map<string, PlanFloor>, out: Out): void {
   for (const c of plan.connectors) {
     const used = new Set<string>();
     for (const stop of c.stops) {
@@ -313,7 +313,7 @@ function checkConnectors(plan: FloorPlan, floors: Map<string, PlanFloor>, out: O
   }
 }
 
-function checkStarts(plan: FloorPlan, floors: Map<string, PlanFloor>, out: Out): void {
+function checkStarts(plan: Blueprint, floors: Map<string, PlanFloor>, out: Out): void {
   if (plan.starts.length === 0)
     out.push(
       err(
@@ -350,7 +350,7 @@ function checkStarts(plan: FloorPlan, floors: Map<string, PlanFloor>, out: Out):
 }
 
 /** Reachability over the connection graph plus connectors, from every start. */
-function checkReachability(plan: FloorPlan, floors: Map<string, PlanFloor>, out: Out): void {
+function checkReachability(plan: Blueprint, floors: Map<string, PlanFloor>, out: Out): void {
   const key = (f: string, s: string): string => `${f}/${s}`;
   const edges = new Map<string, string[]>();
   const link = (a: string, b: string): void => {
@@ -404,8 +404,8 @@ function checkReachability(plan: FloorPlan, floors: Map<string, PlanFloor>, out:
 
 const describe = (s: PlanSpace): string => `Space ${s.id}${s.label ? ` ("${s.label}")` : ""}`;
 
-function checkCompiled(plan: FloorPlan, out: Out): void {
-  const spec = compileFloorPlan(plan, { now: "2000-01-01T00:00:00.000Z", appVersion: "check" });
+function checkCompiled(plan: Blueprint, out: Out): void {
+  const spec = compileBlueprint(plan, { now: "2000-01-01T00:00:00.000Z", appVersion: "check" });
   for (const issue of checkBuildingInvariants(spec))
     out.push(
       err(
@@ -418,17 +418,17 @@ function checkCompiled(plan: FloorPlan, out: Out): void {
     );
 }
 
-/** Result of {@link validateFloorPlan}. */
+/** Result of {@link validateBlueprint}. */
 export interface PlanCheck {
   /** The parsed plan, when the file matched the schema. */
-  readonly plan?: FloorPlan;
+  readonly plan?: Blueprint;
   readonly problems: readonly PlanProblem[];
   /** True when there are no errors (warnings allowed): the plan can be played. */
   readonly playable: boolean;
 }
 
 /** Parses untrusted JSON text and checks it against the schema and the geometry rules (SCR-028). */
-export function validateFloorPlanText(text: string): PlanCheck {
+export function validateBlueprintText(text: string): PlanCheck {
   let json: unknown;
   try {
     json = JSON.parse(text);
@@ -446,12 +446,12 @@ export function validateFloorPlanText(text: string): PlanCheck {
       playable: false,
     };
   }
-  return validateFloorPlan(json);
+  return validateBlueprint(json);
 }
 
 /** Checks a parsed JSON value. Schema problems stop the check; geometry problems are all listed. */
-export function validateFloorPlan(json: unknown): PlanCheck {
-  const parsed = floorPlanSchema.safeParse(json);
+export function validateBlueprint(json: unknown): PlanCheck {
+  const parsed = blueprintSchema.safeParse(json);
   if (!parsed.success) {
     const problems = parsed.error.issues.map((i) =>
       err(
@@ -459,7 +459,7 @@ export function validateFloorPlan(json: unknown): PlanCheck {
         undefined,
         [i.path.join(".") || "(root)"],
         i.message,
-        "Match the 9to5-floorplan JSON Schema.",
+        "Match the 9to5-blueprint JSON Schema.",
       ),
     );
     return { problems, playable: false };

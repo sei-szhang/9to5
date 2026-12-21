@@ -21,16 +21,11 @@
         },
         "dayEnd": {
           "const": "17:00"
-        },
-        "realMinutesPerDay": {
-          "type": "number",
-          "exclusiveMinimum": 0
         }
       },
       "required": [
         "dayStart",
-        "dayEnd",
-        "realMinutesPerDay"
+        "dayEnd"
       ],
       "additionalProperties": false
     },

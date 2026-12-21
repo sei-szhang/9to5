@@ -9,8 +9,8 @@ describe("JSON version check (SCR-054)", () => {
   it("accepts files at the current version", () => {
     const text = JSON.stringify({ format: "9to5-setup", version: currentVersion("9to5-setup") });
     expect(check("cfg/setup.json", text)).toEqual([]);
-    expect(check("a.scnr", '{"format":"9to5-scenario","version":2}')).toEqual([]);
-    expect(check("f.json", '{"format":"9to5-floorplan","version":1}')).toEqual([]);
+    expect(check("a.scnr", '{"format":"9to5-scenario","version":3}')).toEqual([]);
+    expect(check("f.json", '{"format":"9to5-blueprint","version":1}')).toEqual([]);
   });
 
   it("flags an older version with the current one and how to fix it", () => {
@@ -25,6 +25,7 @@ describe("JSON version check (SCR-054)", () => {
     expect(check("a.json", '{"format":"9to5-setup"}')[0]).toContain('no numeric "version"');
     expect(check("a.json", "{}")[0]).toContain('no "format"');
     expect(check("a.json", '{"format":"other","version":1}')[0]).toContain("does not know");
+    expect(check("a.json", '{"format":"9to5-floorplan","version":1}')[0]).toContain("blueprint");
   });
 
   it("leaves invalid JSON to Validate JSON", () => {
@@ -37,12 +38,12 @@ describe("short tab names", () => {
     const formats: Record<string, string> = {
       "lib/people-bank.json": "9to5-people-bank",
       "cfg/a.json": "9to5-furnishing-layout",
-      "cfg/b-palettes.json": "9to5-furnishing-layout",
+      "cfg/b-extra.json": "9to5-furnishing-layout",
     };
     const labels = tabLabels(Object.keys(formats), (n) => formats[n]);
     expect(labels.get("lib/people-bank.json")).toBe("People");
-    expect(labels.get("cfg/a.json")).toBe("Layout: a");
-    expect(labels.get("cfg/b-palettes.json")).toBe("Layout: b-palettes");
+    expect(labels.get("cfg/a.json")).toBe("Furnishings: a");
+    expect(labels.get("cfg/b-extra.json")).toBe("Furnishings: b-extra");
   });
 });
 

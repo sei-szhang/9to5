@@ -42,8 +42,8 @@ export function PlayLobby({
     <div class="screen play-lobby">
       <p class="screen__lead">
         Pick a scenario to play. A ✓ marks the parts it has; a – marks what is missing, and a
-        scenario with only a floor plan is still playable. Timed Play runs the 9-to-5 clock and
-        starts a new day at 5 PM. Presets are read-only. Your own scenarios go in{" "}
+        scenario with only a blueprint is still playable. Play runs the 9-to-5 clock and starts a
+        new day at 5 PM. Presets are read-only. Your own scenarios go in{" "}
         <code>content/user/&lt;name&gt;/</code>, one folder each.
       </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
@@ -87,11 +87,11 @@ function RowActions(props: {
       live = false;
     };
   }, [row.id, variants.length]);
-  const play = (mode: "timed" | "free") => (e: Event) => {
+  const play = (e: Event): void => {
     if (variants.length === 0) return;
     e.preventDefault();
     const id = choice === RANDOM ? randomVariant(variants.map((v) => v.id)) : choice;
-    location.hash = `${playHref(row.id, mode)}&variant=${encodeURIComponent(id ?? "")}`;
+    location.hash = playHref(row.id, undefined, id ?? "");
   };
   const best = choice === RANDOM ? undefined : progress.best[choice];
   const openSettings = (): void => {
@@ -127,15 +127,8 @@ function RowActions(props: {
           onSettings={openSettings}
         />
       ) : null}
-      <a
-        class="ui-button ui-button--primary"
-        href={playHref(row.id, "timed")}
-        onClick={play("timed")}
-      >
-        Timed Play
-      </a>
-      <a class="ui-button" href={playHref(row.id, "free")} onClick={play("free")}>
-        Free Play
+      <a class="ui-button ui-button--primary" href={playHref(row.id)} onClick={play}>
+        Play
       </a>
       {isEditable(row) ? (
         <a class="ui-button" href={hrefFor("plans", row.id)} aria-label={`Edit ${row.name}`}>

@@ -1,23 +1,23 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  compileFloorPlan,
+  compileBlueprint,
   nameHasNumber,
   roomNumbers,
-  validateFloorPlan,
-  type FloorPlan,
+  validateBlueprint,
+  type Blueprint,
 } from "../../src/plan";
 
-/** Revised floorplan v1 contract (docs/floorplan-spec/authoring-handoff.md). */
-const TEXT = readFileSync("docs/floorplan-spec/schema-example.json", "utf8");
-const load = (): FloorPlan => JSON.parse(TEXT) as FloorPlan;
+/** Revised blueprint v1 contract (docs/blueprint-spec/authoring-handoff.md). */
+const TEXT = readFileSync("docs/blueprint-spec/schema-example.json", "utf8");
+const load = (): Blueprint => JSON.parse(TEXT) as Blueprint;
 const OPTS = { now: "2026-12-18T00:00:00.000Z", appVersion: "test" };
 const codes = (plan: unknown): string[] =>
-  validateFloorPlan(plan).problems.map((p) => `${p.code} ${p.ids.join(",")}`);
+  validateBlueprint(plan).problems.map((p) => `${p.code} ${p.ids.join(",")}`);
 
 describe("regression cases from the schema example", () => {
-  const plan = validateFloorPlan(load()).plan!;
-  const spec = compileFloorPlan(plan, OPTS);
+  const plan = validateBlueprint(load()).plan!;
+  const spec = compileBlueprint(plan, OPTS);
   const door = (floor: number, id: string) => spec.floors[floor]!.doors.find((d) => d.id === id)!;
 
   it("storage doors are secure only because they connect restricted spaces", () => {
@@ -33,7 +33,7 @@ describe("regression cases from the schema example", () => {
 
   it("elevator-door validation (SCR-037)", () => {
     expect(codes(load()).filter((c) => c.startsWith("elevator-door"))).toEqual([]);
-    const lift = (plan: FloorPlan) =>
+    const lift = (plan: Blueprint) =>
       plan.floors[0]!.connections.find((c) => c.id === "f1-lift-door")!;
     const outside = load();
     lift(outside).connects = ["f1-lift", "outside"];
@@ -58,9 +58,9 @@ describe("regression cases from the schema example", () => {
   it("an ordinary door into a car still compiles, with a warning and no elevator assembly", () => {
     const old = load();
     old.floors[0]!.connections.find((c) => c.id === "f1-lift-door")!.kind = "double-door";
-    const result = validateFloorPlan(old);
+    const result = validateBlueprint(old);
     expect(result.problems.map((p) => p.code)).toContain("elevator-door-kind");
-    const spec = compileFloorPlan(result.plan!, OPTS);
+    const spec = compileBlueprint(result.plan!, OPTS);
     expect(spec.floors[0]!.doors.find((d) => d.id === "f1-lift-door")!.elevatorId).toBe(undefined);
   });
 
@@ -92,7 +92,7 @@ describe("contract checks", () => {
     plan.floors[0]!.spaces[0]!.id = "office";
     plan.floors[0]!.spaces[1]!.name = "   ";
     plan.floors[0]!.connections[0]!.connects = ["outside", "outside"];
-    const paths = validateFloorPlan(plan).problems.map((p) => p.ids[0]);
+    const paths = validateBlueprint(plan).problems.map((p) => p.ids[0]);
     expect(paths).toEqual(
       expect.arrayContaining([
         "floors.0.spaces.0.id",

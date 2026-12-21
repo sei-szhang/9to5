@@ -1,11 +1,10 @@
 {
   "format": "9to5-gameplay-rules",
   "version": 1,
-  "id": "demo-rules",
+  "id": "fst-rules",
   "clock": {
     "dayStart": "09:00",
-    "dayEnd": "17:00",
-    "realMinutesPerDay": 6
+    "dayEnd": "17:00"
   },
   "reputation": {
     "start": 50,

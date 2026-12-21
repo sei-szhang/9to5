@@ -13,7 +13,7 @@ appVersion })` reads the `.scnr` package (`package.ts`, SCR-050) and loads one v
 - **Imports**: `core`, `plan`, `world`.
 - **Validation layers**: (1) each file against its JSON schema in `docs/workweek/schemas`
   (embedded and converted with `z.fromJSONSchema`; two keyword forms Zod cannot read are checked by
-  hand in `check.ts`), (2) the floorplan validator, (3) cross-file rules in `check.ts`
+  hand in `check.ts`), (2) the blueprint validator, (3) cross-file rules in `check.ts`
   (references, answer keys, Sudoku grids, pool sizes, deadlines, meeting pools), (4) GLB assets
   and palettes, (5) furnishing fit in plan meters (`furnish.ts`: room polygon, overlaps, door
   clearance 0.75 m), (6) approaches and reachability from every start computer with the game's

@@ -7,13 +7,13 @@ import { openFolder } from "./open";
 const STAMP = { now: "2026-12-19T00:00:00.000Z", appVersion: "test" };
 const DEMO_ID = "preset/full-scenario-test";
 const DEMO = "content/preset/full-scenario-test/";
-const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}floor-spec.json`, "utf8"));
-/** A `.scnr` with a floor spec only. */
-const soloPackage = (name: string, floorSpec = "office.json"): unknown => ({
+const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}bp/blueprint.json`, "utf8"));
+/** A `.scnr` with a blueprint only. */
+const soloPackage = (name: string, blueprint = "office.json"): unknown => ({
   format: "9to5-scenario",
-  version: 2,
+  version: 3,
   name,
-  floorSpec,
+  blueprint,
 });
 
 describe("scenario summaries (SCR-036, SCR-042)", () => {
@@ -25,15 +25,15 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     expect(demo?.name).toBe("Full Scenario Test");
     expect(demo?.meta.author).toBe("9to5 project");
     expect(demo?.metaProblems).toEqual([]);
-    expect(demo?.floors).toBe(2);
+    expect(demo?.floors).toBe(3);
     expect(demo && isEditable(demo)).toBe(false);
   });
 
-  it("bundles exactly two presets: the floor spec schema example and the full scenario test", () => {
+  it("bundles exactly two presets: the blueprint schema example and the full scenario test", () => {
     const ids = bundledSummaries()
       .filter((s) => s.source === "preset")
       .map((s) => s.id);
-    expect(ids.sort()).toEqual(["preset/floor-spec-schema", "preset/full-scenario-test"]);
+    expect(ids.sort()).toEqual(["preset/blueprint-schema", "preset/full-scenario-test"]);
   });
 
   it("has no single-floor presets any more (human feedback 19)", () => {
@@ -53,9 +53,9 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     expect(s.hasSetup).toBe(false);
     expect(s.variants).toEqual([]);
     expect(s.name).toBe("Solo");
-    expect(s.elements.floorplan.present).toBe(true);
+    expect(s.elements.blueprint.present).toBe(true);
     expect(ELEMENTS.filter((e) => s.elements[e.id].present).map((e) => e.id)).toEqual([
-      "floorplan",
+      "blueprint",
     ]);
   });
 
@@ -111,10 +111,10 @@ describe("the content folder layout (SCR-042)", () => {
   });
 
   it("keeps the content copy of the schema example identical to the docs copy", () => {
-    expect(readFileSync("content/preset/floor-spec-schema/floor-spec.json", "utf8")).toBe(
-      readFileSync("docs/floorplan-spec/schema-example.json", "utf8"),
+    expect(readFileSync("content/preset/blueprint-schema/bp/blueprint.json", "utf8")).toBe(
+      readFileSync("docs/blueprint-spec/schema-example.json", "utf8"),
     );
-    const row = bundledSummaries().find((s) => s.id === "preset/floor-spec-schema");
+    const row = bundledSummaries().find((s) => s.id === "preset/blueprint-schema");
     expect(row?.floors).toBe(2);
     expect(row && presentCount(row)).toBe(1);
   });
@@ -139,7 +139,7 @@ describe("opening a scenario folder", () => {
     expect(opened?.kind === "scenario" && opened.scenario.variant?.id).toBe("bob");
   });
 
-  it("opens a lone floor spec, and reports a missing .scnr or plan", () => {
+  it("opens a lone blueprint, and reports a missing .scnr or plan", () => {
     const solo = {
       id: "user/solo",
       files: new Map([

@@ -55,9 +55,9 @@ try {
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
   await shot("2-play-lobby");
 
-  step = "work week demo";
+  step = "full scenario test";
   const row = page.locator("tr", { hasText: "Full Scenario Test" }).first();
-  await row.getByRole("link", { name: "Timed Play" }).click();
+  await row.getByRole("link", { name: "Play" }).click();
   await page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
   // The 9to5 clock appears once the first HUD frame has been drawn.
   await page
@@ -65,7 +65,7 @@ try {
     .first()
     .waitFor({ timeout: TIMEOUT });
   await page.waitForTimeout(1500);
-  await shot("3-work-week-demo");
+  await shot("3-full-scenario-test");
 
   step = "start menu";
   await page.getByRole("button", { name: "Menu", exact: true }).click();
@@ -238,7 +238,7 @@ try {
     .first()
     .getByRole("link", { name: "Inspect" })
     .click();
-  await page.getByRole("tab", { name: "Floor Spec" }).waitFor({ timeout: TIMEOUT });
+  await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Library" }).click();
   await page.getByRole("tab", { name: "Furnishings" }).click();
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
@@ -259,8 +259,8 @@ try {
   await page.getByRole("button", { name: "Create scenario" }).click();
   await page.getByLabel("Scenario name").fill("Smoke Edit");
   await page.getByRole("button", { name: "Create", exact: true }).click();
-  await page.getByRole("tab", { name: "Floor Spec" }).waitFor({ timeout: TIMEOUT });
-  const save = page.getByRole("button", { name: "Save floor-spec.json" });
+  await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
+  const save = page.getByRole("button", { name: "Save blueprint.json" });
   const discard = page.getByRole("button", { name: "Discard changes" });
   const box = page.locator(".fp-editor textarea").first();
   const dirtyEdit = async () => {

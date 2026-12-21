@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
-import type { FloorPlan } from "../../plan";
+import type { Blueprint } from "../../plan";
 
 /** A start room: floor and space id. */
 export interface StartRoom {
@@ -10,7 +10,7 @@ export interface StartRoom {
 
 /** Filterable list of every space (floor, id, kind, label, name) to pick a test start room. */
 export function StartPicker(props: {
-  readonly plan: FloorPlan;
+  readonly plan: Blueprint;
   readonly value: StartRoom | undefined;
   readonly onChange: (room: StartRoom) => void;
 }): JSX.Element {

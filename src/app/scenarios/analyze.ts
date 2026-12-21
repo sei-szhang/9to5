@@ -3,7 +3,7 @@ import { metaFileOf, readMeta, type ScenarioMeta } from "./meta";
 
 /** The parts a scenario can have (human feedback 13/14, SCR-036). */
 export type ElementId =
-  | "floorplan"
+  | "blueprint"
   | "furnishings"
   | "finishes"
   | "people"
@@ -15,7 +15,7 @@ export type ElementId =
 
 /**
  * Where a scenario comes from: `preset` (shipped in `content/preset/`, read-only), `user`
- * (`content/user/`) or `saved` (a floorplan spec saved in this browser).
+ * (`content/user/`) or `saved` (a blueprint saved in this browser).
  */
 export type ScenarioSource = "preset" | "user" | "saved";
 
@@ -25,7 +25,7 @@ export const ELEMENTS: readonly {
   readonly label: string;
   readonly formats: readonly string[];
 }[] = [
-  { id: "floorplan", label: "Floor plan", formats: ["9to5-floorplan"] },
+  { id: "blueprint", label: "Blueprint", formats: ["9to5-blueprint"] },
   {
     id: "furnishings",
     label: "Furnishings",
@@ -71,7 +71,7 @@ export interface ScenarioSummary {
   readonly description: string;
   readonly source: ScenarioSource;
   readonly floors: number | undefined;
-  /** The `.scnr` has variants (setups); without them only the floor spec can be played. */
+  /** The `.scnr` has variants (setups); without them only the blueprint can be played. */
   readonly hasSetup: boolean;
   /** The variants of the `.scnr` (id and player name), in file order. */
   readonly variants: readonly { readonly id: string; readonly name: string }[];
@@ -116,7 +116,7 @@ type CfgKey = "furnishingLayout" | "playerSchedule" | "rules" | "finishes";
 
 /** Which library and config entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
-  Record<Exclude<ElementId, "floorplan">, readonly [readonly LibKey[], readonly CfgKey[]]>
+  Record<Exclude<ElementId, "blueprint">, readonly [readonly LibKey[], readonly CfgKey[]]>
 > = {
   furnishings: [["furnishingBank"], ["furnishingLayout"]],
   finishes: [["decorationBank"], ["finishes"]],
@@ -130,7 +130,7 @@ const ELEMENT_FILES: Readonly<
 
 /** The files a package names for an element (every variant's configs together). */
 function namedFiles(pkg: ScenarioPackage, id: ElementId): readonly string[] {
-  if (id === "floorplan") return [pkg.floorSpec];
+  if (id === "blueprint") return [pkg.blueprint];
   const [libKeys, cfgKeys] = ELEMENT_FILES[id];
   const out: string[] = [];
   for (const k of libKeys) {
@@ -159,23 +159,23 @@ function elementState(
   files: ReadonlyMap<string, unknown>,
 ): ElementState {
   const named = pkg ? namedFiles(pkg, el.id) : undefined;
-  const isFloorplanFile = (name: string, d: unknown): boolean =>
-    el.id === "floorplan" && name === BUILDING_FILE && isObject(d);
+  const isBlueprintFile = (name: string, d: unknown): boolean =>
+    el.id === "blueprint" && name === BUILDING_FILE && isObject(d);
   const list: ElementFile[] =
     named !== undefined
       ? named.map((name) => ({ name, present: files.has(name) }))
       : [...files]
-          .filter(([name, d]) => el.formats.includes(formatOf(d)) || isFloorplanFile(name, d))
+          .filter(([name, d]) => el.formats.includes(formatOf(d)) || isBlueprintFile(name, d))
           .map(([name]) => ({ name, present: true }));
   return { id: el.id, present: list.length > 0 && list.every((f) => f.present), files: list };
 }
 
 /** Floor count and building name of the first present floor plan file. */
 function planInfo(
-  floorplan: ElementState,
+  blueprint: ElementState,
   files: ReadonlyMap<string, unknown>,
 ): { floors: number | undefined; title: string | undefined } {
-  const name = floorplan.files.find((f) => f.present)?.name;
+  const name = blueprint.files.find((f) => f.present)?.name;
   const plan = name === undefined ? undefined : files.get(name);
   if (!isObject(plan)) return { floors: undefined, title: undefined };
   const building = isObject(plan.building) ? plan.building : undefined;
@@ -192,7 +192,7 @@ function packageInfo(
 ): { pkg: ScenarioPackage | undefined; meta: Partial<ScenarioMeta>; problems: string[] } {
   const pkgFile = packageFileIn(id, files);
   const pkgDoc = files.get(pkgFile);
-  const read = pkgDoc === undefined ? undefined : readPackage(pkgFile, pkgDoc);
+  const read = pkgDoc === undefined ? undefined : readPackage(pkgFile, pkgDoc, (n) => files.get(n));
   const metaRead = readMeta(pkgDoc);
   const problems =
     metaRead.problems.length > 0
@@ -217,7 +217,7 @@ export function summarizeScenario(args: {
   const { pkg, meta, problems } = packageInfo(args.id, files);
   const elements = {} as Record<ElementId, ElementState>;
   for (const el of ELEMENTS) elements[el.id] = elementState(el, pkg, files);
-  const { floors, title } = planInfo(elements.floorplan, files);
+  const { floors, title } = planInfo(elements.blueprint, files);
   return {
     id: args.id,
     name: args.name ?? meta.name ?? prettyName(args.id),
@@ -249,7 +249,7 @@ export function isEditable(s: ScenarioSummary): boolean {
 }
 
 /** Where a file sits in the Scenario Editor: the floor plan, Setup or the Library of banks. */
-export type FileGroup = "floorplan" | "setup" | "library";
+export type FileGroup = "blueprint" | "setup" | "library";
 
 /** The file formats that are banks: the repository of things the setup draws on. */
 const BANK_FORMATS: ReadonlySet<string> = new Set([
@@ -265,16 +265,17 @@ const BANK_FORMATS: ReadonlySet<string> = new Set([
 
 /** The viewer's three file lists for a scenario (SCR-045). */
 export interface FileLayout {
-  readonly floorplan: string | undefined;
+  readonly blueprint: string | undefined;
   /** The `.scnr`, `cfg/setup.json`, then the files that say how the banks are used. */
   readonly setup: readonly string[];
   /** One bank per file. */
   readonly library: readonly string[];
 }
 
-/** The group of each file a package names: floor spec, library banks, variant configs. */
+/** The group of each file a package names: blueprint, library banks, variant configs. */
 function rolesOf(pkg: ScenarioPackage): Map<string, FileGroup> {
-  const roles = new Map<string, FileGroup>([[pkg.floorSpec, "floorplan"]]);
+  const roles = new Map<string, FileGroup>([[pkg.blueprint, "blueprint"]]);
+  if (pkg.variantsFile !== undefined) roles.set(pkg.variantsFile, "setup");
   if (pkg.library) {
     const { puzzleBanks, ...banks } = pkg.library;
     for (const p of Object.values(banks)) if (p !== undefined) roles.set(p, "library");
@@ -293,7 +294,7 @@ function rolesOf(pkg: ScenarioPackage): Map<string, FileGroup> {
  */
 export function layoutFiles(row: ScenarioSummary, docs: ReadonlyMap<string, unknown>): FileLayout {
   const pkgFile = packageFileIn(row.id, docs);
-  const pkg = readPackage(pkgFile, docs.get(pkgFile)).pkg;
+  const pkg = readPackage(pkgFile, docs.get(pkgFile), (n) => docs.get(n)).pkg;
   const roles = pkg ? rolesOf(pkg) : new Map<string, FileGroup>();
   const names = new Set<string>(row.files);
   for (const el of ELEMENTS) for (const f of row.elements[el.id].files) names.add(f.name);
@@ -301,23 +302,29 @@ export function layoutFiles(row: ScenarioSummary, docs: ReadonlyMap<string, unkn
     const role = roles.get(name);
     if (role) return role;
     const format = formatOf(docs.get(name));
-    if (format === "9to5-floorplan" || name === BUILDING_FILE) return "floorplan";
+    if (format === "9to5-blueprint" || name === BUILDING_FILE) return "blueprint";
     return BANK_FORMATS.has(format) ? "library" : "setup";
   };
-  const floor = [...names].filter((n) => groupOf(n) === "floorplan").sort();
+  const floor = [...names].filter((n) => groupOf(n) === "blueprint").sort();
   const first =
-    (pkg && names.has(pkg.floorSpec) ? pkg.floorSpec : undefined) ??
+    (pkg && names.has(pkg.blueprint) ? pkg.blueprint : undefined) ??
     floor.find((n) => docs.has(n)) ??
     floor[0];
   const setupFiles = [...names].filter(
-    (n) => groupOf(n) === "setup" || (groupOf(n) === "floorplan" && n !== first),
+    (n) => groupOf(n) === "setup" || (groupOf(n) === "blueprint" && n !== first),
   );
   const meta = metaFileOf(row.id);
   const rank = (n: string): number =>
-    isPackageFile(n) ? 0 : n.split("/").pop() === "setup.json" ? 1 : 2;
+    isPackageFile(n)
+      ? 0
+      : n.split("/").pop() === "variants.json"
+        ? 1
+        : n.split("/").pop() === "setup.json"
+          ? 2
+          : 3;
   setupFiles.push(...([...names].some(isPackageFile) ? [] : [meta]));
   return {
-    floorplan: first,
+    blueprint: first,
     setup: [...new Set(setupFiles)].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)),
     library: [...names].filter((n) => groupOf(n) === "library").sort(),
   };

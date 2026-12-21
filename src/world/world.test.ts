@@ -19,8 +19,8 @@ const demo = loadPreset("preset-demo-office");
 const cache = new FloorModelCache(demo);
 const f1 = cache.get("f1");
 const f2 = cache.get("f2");
-const floorSpec = (id: string) => demo.floors.find((f) => f.id === id)!;
-const px = (floorId: string, p: Vec2): Vec2 => pixelToPlan(floorSpec(floorId).transform, p);
+const blueprint = (id: string) => demo.floors.find((f) => f.id === id)!;
+const px = (floorId: string, p: Vec2): Vec2 => pixelToPlan(blueprint(floorId).transform, p);
 
 describe("FloorModel nav grid (doc 07 §10)", () => {
   it("marks every non-restricted door center as DOOR and passable", () => {
@@ -29,7 +29,7 @@ describe("FloorModel nav grid (doc 07 §10)", () => {
       [f2, "f2"],
     ] as const) {
       const restrictedDoors = new Set(["f2-door-0001"]); // into SRV (201)
-      for (const door of floorSpec(id).doors) {
+      for (const door of blueprint(id).doors) {
         if (id === "f1" && door.center[0] > 512 && door.center[1] > 270) continue; // IT (106)
         if (restrictedDoors.has(door.id)) continue;
         const flags = model.grid.flagsAt(px(id, door.center));
@@ -142,7 +142,7 @@ describe("geometry description (doc 07 §10)", () => {
   const count = (kind: string) => g.boxes.find((b) => b.kind === kind)?.instances.length ?? 0;
 
   it("has one lintel per door (none over openings), and leaves for each door", () => {
-    const openings = floorSpec("f2").doors.filter((d) => d.kind === "opening").length;
+    const openings = blueprint("f2").doors.filter((d) => d.kind === "opening").length;
     expect(count("lintel")).toBe(7 - openings);
     // 4 singles + 1 double are usable doors (SCR-031); the SRV door is secure and stays shut.
     expect(g.doors.map((d) => d.kind)).toEqual(Array(5).fill("hinged"));
@@ -152,7 +152,7 @@ describe("geometry description (doc 07 §10)", () => {
   });
 
   it("splits walls at door gaps and has no zero-length or non-finite pieces", () => {
-    expect(g.walls.length).toBeGreaterThan(floorSpec("f2").walls.length);
+    expect(g.walls.length).toBeGreaterThan(blueprint("f2").walls.length);
     for (const w of g.walls) {
       expect(Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1])).toBeGreaterThan(0.01);
       expect([...w.a, ...w.b, w.thickness, w.height].every(Number.isFinite)).toBe(true);
@@ -160,7 +160,7 @@ describe("geometry description (doc 07 §10)", () => {
   });
 
   it("has a slab per room, no props from POIs and plaques for labeled rooms", () => {
-    expect(g.slabs.length).toBe(floorSpec("f2").rooms.length);
+    expect(g.slabs.length).toBe(blueprint("f2").rooms.length);
     expect(g.props).toEqual([]); // POIs are map markers only (SCR-031)
     expect(g.plaques.map((p) => p.text).sort()).toEqual([
       "201",

@@ -1,7 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
-  "id": "demo-sudoku-puzzles",
+  "id": "fst-sudoku-puzzles",
   "gameType": "sudoku-6x6",
   "puzzles": [
     {

@@ -25,23 +25,17 @@ export function parseLocation(hash: string): RouteState {
   return { route: name as Route, param };
 }
 
-/** Play mode in a play hash (issue #39): `?mode=free` is Free Play, anything else Timed (9to5). */
-export type PlayMode = "timed" | "free";
-
-/** Reads the play mode from a location hash such as `#/play/preset-floor-1?mode=free`. */
-export function playModeOf(hash: string): PlayMode {
-  const query = hash.split("?")[1] ?? "";
-  return new URLSearchParams(query).get("mode") === "free" ? "free" : "timed";
-}
-
-/** The hash that plays a building in a mode (issue #39), optionally from a room (`floor/room`). */
+/** The hash that plays a scenario, optionally as a variant and from a room (`floor/room`). */
 export function playHref(
   buildingId: string,
-  mode: PlayMode,
   start?: { readonly floorId: string; readonly roomId: string },
+  variantId?: string,
 ): string {
-  const room = start ? `&start=${encodeURIComponent(`${start.floorId}/${start.roomId}`)}` : "";
-  return `${hrefFor("play", buildingId)}?mode=${mode}${room}`;
+  const query = new URLSearchParams();
+  if (start) query.set("start", `${start.floorId}/${start.roomId}`);
+  if (variantId !== undefined) query.set("variant", variantId);
+  const q = query.toString();
+  return `${hrefFor("play", buildingId)}${q ? `?${q}` : ""}`;
 }
 
 /** The variant in a play hash (`variant=bob`, SCR-050), or undefined for the first one. */

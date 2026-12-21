@@ -32,7 +32,7 @@ export async function listScenarios(storage: StoragePort): Promise<ScenarioSumma
   await restoreUserFolder();
   const folders = allFolders().map(summarizeFolder);
   const saved = (await listPlayable(storage)).map((b) =>
-    withFloorplan(
+    withBlueprint(
       summarizeScenario({
         id: b.id,
         name: b.name,
@@ -47,16 +47,16 @@ export async function listScenarios(storage: StoragePort): Promise<ScenarioSumma
 }
 
 /** A saved building is a lone floor plan. */
-function withFloorplan(s: ScenarioSummary, floors: number): ScenarioSummary {
+function withBlueprint(s: ScenarioSummary, floors: number): ScenarioSummary {
   return {
     ...s,
     floors,
     elements: {
       ...s.elements,
-      floorplan: {
-        id: "floorplan",
+      blueprint: {
+        id: "blueprint",
         present: true,
-        files: [{ name: "floorplan spec", present: true }],
+        files: [{ name: "blueprint", present: true }],
       },
     },
   };

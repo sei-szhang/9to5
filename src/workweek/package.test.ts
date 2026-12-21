@@ -5,10 +5,18 @@ import { manifestOf, packageFiles, packageName, pickVariant, readPackage } from 
 const DIR = "content/preset/full-scenario-test/";
 const doc = (): Record<string, unknown> =>
   JSON.parse(readFileSync(`${DIR}full-scenario-test.scnr`, "utf8")) as Record<string, unknown>;
+/** Reads a file of the preset folder, as a scenario reader does. */
+const read = (path: string): unknown => {
+  try {
+    return JSON.parse(readFileSync(DIR + path, "utf8")) as unknown;
+  } catch {
+    return undefined;
+  }
+};
 
 describe("the .scnr package (SCR-050)", () => {
   it("reads the Full Scenario Test with variants Alice and Bob", () => {
-    const { pkg, problems } = readPackage("full-scenario-test.scnr", doc());
+    const { pkg, problems } = readPackage("full-scenario-test.scnr", doc(), read);
     expect(problems).toEqual([]);
     expect(pkg?.variants.map((v) => [v.id, v.player.name, v.player.startRoom?.spaceId])).toEqual([
       ["alice", "Alice", "f1-office-west"],
@@ -20,23 +28,24 @@ describe("the .scnr package (SCR-050)", () => {
   });
 
   it("names every file of the folder, and each one exists at its path", () => {
-    const pkg = readPackage("x.scnr", doc()).pkg;
+    const pkg = readPackage("x.scnr", doc(), read).pkg;
     const files = pkg ? packageFiles(pkg) : [];
-    expect(files).toContain("floor-spec.json");
+    expect(files).toContain("bp/blueprint.json");
     expect(files.filter((f) => f.startsWith("lib/")).length).toBe(8);
+    expect(files).toContain("cfg/variants.json");
     expect(files.filter((f) => f.startsWith("cfg/")).length).toBe(6);
     for (const f of files) expect(() => readFileSync(DIR + f), f).not.toThrow();
   });
 
   it("builds a variant's manifest from the library and its configs", () => {
-    const pkg = readPackage("x.scnr", doc()).pkg;
+    const pkg = readPackage("x.scnr", doc(), read).pkg;
     const bob = pkg && pickVariant(pkg, "bob");
     const m = pkg && bob ? manifestOf(pkg, bob) : undefined;
     expect(m?.paths).toMatchObject({
       setup: "cfg/setup.json",
-      floorplan: "floor-spec.json",
+      blueprint: "bp/blueprint.json",
       furnishingBank: "lib/furnishing-bank.json",
-      furnishingLayout: "cfg/furnishing-layout-palettes.json",
+      furnishingLayout: "cfg/furnishings.json",
       decorationBank: "lib/decoration-bank.json",
     });
     expect(m?.puzzleBanks).toEqual([
@@ -44,18 +53,34 @@ describe("the .scnr package (SCR-050)", () => {
     ]);
   });
 
-  it("accepts a floor spec alone and rejects broken packages", () => {
+  it("accepts a blueprint alone and rejects broken packages", () => {
     expect(
-      readPackage("a.scnr", { format: "9to5-scenario", version: 2, name: "A", floorSpec: "a.json" })
-        .problems,
+      readPackage(
+        "a.scnr",
+        { format: "9to5-scenario", version: 3, name: "A", blueprint: "a.json" },
+        read,
+      ).problems,
     ).toEqual([]);
-    const bad = (d: Record<string, unknown>): string[] =>
-      readPackage("a.scnr", d).problems.map((p) => p.message);
-    expect(bad({ ...doc(), version: 1 }).join()).toMatch(/version/);
-    expect(bad({ ...doc(), floorSpec: "../x.json" }).join()).toMatch(/floorSpec/);
+    const bad = (d: Record<string, unknown>, r = read): string[] =>
+      readPackage("a.scnr", d, r).problems.map((p) => p.message);
+    expect(bad({ ...doc(), version: 2 }).join()).toMatch(/version/);
+    expect(bad({ ...doc(), blueprint: "../x.json" }).join()).toMatch(/blueprint/);
     expect(bad({ ...doc(), library: undefined })).toEqual(["Variants need a library of banks."]);
-    expect(bad({ ...doc(), variants: [] })).toEqual(["A library needs at least one variant."]);
+    expect(bad({ ...doc(), variants: undefined })).toEqual(["A library needs a variants file."]);
+    expect(bad({ ...doc(), variants: "cfg/nope.json" })).toEqual(["The variants file is missing."]);
     expect(bad({ ...doc(), extra: 1 }).join()).toMatch(/extra|Unrecognized/);
+  });
+
+  it("rejects a variants file with a duplicate id or no variants", () => {
+    const file = read("cfg/variants.json") as { variants: { id: string }[] };
+    const dup = structuredClone(file);
+    dup.variants[1]!.id = "alice";
+    const withFile = (v: unknown) => (p: string) => (p === "cfg/variants.json" ? v : read(p));
+    expect(readPackage("a.scnr", doc(), withFile(dup)).problems.map((p) => p.message)).toEqual([
+      "Duplicate variant id.",
+    ]);
+    const none = { ...file, variants: [] };
+    expect(readPackage("a.scnr", doc(), withFile(none)).pkg).toBeUndefined();
   });
 
   it("is named after its folder", () => {

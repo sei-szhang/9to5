@@ -4,7 +4,7 @@
   "properties": {
     "format": {
       "type": "string",
-      "const": "9to5-floorplan"
+      "const": "9to5-blueprint"
     },
     "version": {
       "type": "number",

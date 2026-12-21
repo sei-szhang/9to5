@@ -1,13 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checkBuildingInvariants } from "../../src/core";
-import { compileFloorPlan, validateFloorPlanText } from "../../src/plan";
+import { compileBlueprint, validateBlueprintText } from "../../src/plan";
 import { FloorModelCache } from "../../src/world";
 
 const SCHEMA = JSON.parse(
-  readFileSync("docs/floorplan-spec/9to5-floorplan.v1.schema.json", "utf8"),
+  readFileSync("docs/blueprint-spec/9to5-blueprint.v1.schema.json", "utf8"),
 ) as unknown;
-const TEXT = readFileSync("docs/floorplan-spec/schema-example.json", "utf8");
+const TEXT = readFileSync("docs/blueprint-spec/schema-example.json", "utf8");
 const EXAMPLE = JSON.parse(TEXT) as unknown;
 
 type Json = Record<string, unknown>;
@@ -60,9 +60,9 @@ describe("schema example", () => {
   });
 
   it("validates cleanly and compiles to a valid building", () => {
-    const check = validateFloorPlanText(TEXT);
+    const check = validateBlueprintText(TEXT);
     expect(check.problems).toEqual([]);
-    const spec = compileFloorPlan(check.plan!, {
+    const spec = compileBlueprint(check.plan!, {
       now: "2026-12-19T00:00:00.000Z",
       appVersion: "t",
     });
@@ -70,9 +70,9 @@ describe("schema example", () => {
   });
 
   it("draws the stairs in the stairwell like the hallway stairs of the presets (SCR-044)", () => {
-    const check = validateFloorPlanText(TEXT);
+    const check = validateBlueprintText(TEXT);
     const spec = {
-      ...compileFloorPlan(check.plan!, { now: "2026-12-19T00:00:00.000Z", appVersion: "t" }),
+      ...compileBlueprint(check.plan!, { now: "2026-12-19T00:00:00.000Z", appVersion: "t" }),
       worldScale: 1,
     };
     const cache = new FloorModelCache(spec);

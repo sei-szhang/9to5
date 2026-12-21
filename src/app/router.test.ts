@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hrefFor, parseLocation, parseRoute, playHref, playModeOf, playStartOf } from "./router";
+import { hrefFor, parseLocation, parseRoute, playHref, playStartOf, playVariantOf } from "./router";
 
 describe("router (FR-APP-01)", () => {
   it("parses known routes and defaults to the menu", () => {
@@ -30,24 +30,19 @@ describe("route parameters (SCR-014)", () => {
   });
 });
 
-describe("play modes (issue #39)", () => {
-  it("reads Free Play from the hash and defaults to Timed", () => {
-    expect(playModeOf("#/play/preset-floor-1?mode=free")).toBe("free");
-    expect(playModeOf("#/play/preset-floor-1?mode=timed")).toBe("timed");
-    expect(playModeOf("#/play/preset-floor-1")).toBe("timed");
-  });
-
+describe("play links", () => {
   it("builds play links that still parse to the building", () => {
-    const href = playHref("my building", "free");
+    const href = playHref("my building");
     expect(parseLocation(href)).toEqual({ route: "play", param: "my building" });
-    expect(playModeOf(href)).toBe("free");
+    expect(playVariantOf(playHref("b1", undefined, "bob"))).toBe("bob");
+    expect(playVariantOf(href)).toBeUndefined();
   });
 });
 
 describe("play start room (human feedback 3)", () => {
   it("round-trips floor/room through the play hash", () => {
-    const href = playHref("b1", "free", { floorId: "f2", roomId: "r 203/x" });
+    const href = playHref("b1", { floorId: "f2", roomId: "r 203/x" });
     expect(playStartOf(href)).toEqual({ floorId: "f2", roomId: "r 203/x" });
-    expect(playStartOf(playHref("b1", "timed"))).toBeUndefined();
+    expect(playStartOf(playHref("b1"))).toBeUndefined();
   });
 });

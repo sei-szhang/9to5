@@ -1,17 +1,17 @@
 # Work Week content formats
 
-The [schema files](schemas) define structure. The rules below define cross-file and gameplay semantics. The [example setup](../../content/preset/full-scenario-test/full-scenario-test.scnr) is the bundle root. Each document has a format discriminator, schema version and stable document ID, except floorplan v1, which keeps its original structure.
+The [schema files](schemas) define structure. The rules below define cross-file and gameplay semantics. The [example setup](../../content/preset/full-scenario-test/full-scenario-test.scnr) is the bundle root. Each document has a format discriminator, schema version and stable document ID, except blueprint v1, which keeps its original structure.
 
 ## Files and ownership
 
 | File | Owns | Resolves to |
 |---|---|---|
-| example-floor.9to5.json | Building geometry, spaces, connections and plan-only start points | Existing floorplan v1 |
-| setup.json | Gameplay bundle references, coworker placements and weekday offers, room/person/object aliases | Floorplan, furnishing layout, gameplay banks and player schedule |
+| example-floor.9to5.json | Building geometry, spaces, connections and plan-only start points | Existing blueprint v1 |
+| setup.json | Gameplay bundle references, coworker placements and weekday offers, room/person/object aliases | Blueprint, furnishing layout, gameplay banks and player schedule |
 | furnishing-bank.json | Reusable furnishing types, metric footprints, collision and interaction metadata, and optional GLB paths | Bundled assets relative to the bank, or existing built-in visuals |
 | furnishing-layout.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
-| building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Floorplan building/floor/space IDs and the optional decoration bank |
+| building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | people-bank.json | Fictional people, personality display metadata and optional looks (`person`: height, size, skin, clothing and hair colors, hair, face; SCR-052) | Personality IDs |
 | dialogue-bank.json | Ambient and follow-up pools, work prompts, signed Reputation choices | Personality IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
@@ -31,7 +31,7 @@ Ask for help assembles the prompt from the current trivia question and choices o
 
 The new sample uses [setup v2](schemas/setup.v2.schema.json) and [decoration bank v2](schemas/decoration-bank.v2.schema.json). Setup v2 moves appearance assignments out of gameplay, and decoration bank v2 carries floor and wall colors. The original v1 schemas remain available for existing files. If the current checkout already imports v1, preserve that import path alongside the v2 demo. The separate [building finishes format](schemas/building-finishes.v1.schema.json) starts at v1.
 
-Supply the optional finishes file separately to Play. The bundled demo loads the provided appearance file beside its setup. Custom play can load the floorplan with an explicit matching appearance file or use renderer defaults. The 1.1 demo uses bundled paths and requires no new file-picker UI. The appearance file’s `buildingId` must equal the floorplan’s building ID. Its optional decoration-bank basename resolves relative to the appearance file. A default or room preset requires that bank. Reject duplicate or unknown floor/space overrides and unresolved preset IDs when validating an explicitly supplied appearance file.
+Supply the optional finishes file separately to Play. The bundled demo loads the provided appearance file beside its setup. Custom play can load the blueprint with an explicit matching appearance file or use renderer defaults. The 1.1 demo uses bundled paths and requires no new file-picker UI. The appearance file’s `buildingId` must equal the blueprint’s building ID. Its optional decoration-bank basename resolves relative to the appearance file. A default or room preset requires that bank. Reject duplicate or unknown floor/space overrides and unresolved preset IDs when validating an explicitly supplied appearance file.
 
 For each surface color use the room preset’s field, then the building default preset’s field, then the existing renderer default. For a wall shared by rooms, each face uses the space it faces. One-sided or unassigned faces fall back to the building or renderer default. Furniture and physical decor remain explicit placements in the furnishing layout.
 
@@ -39,9 +39,9 @@ For each surface color use the room preset’s field, then the building default 
 
 ## References and coordinates
 
-- Setup file references are JSON basenames, resolved relative to the setup. Packaged files are loaded as data. IDs for new content use lowercase kebab case. IDs from floorplan v1 are opaque and case-sensitive. Duplicate display labels are allowed.
-- A concrete space reference uses the setup building ID, floor ID and space ID. The same floor ID scopes entrance connection references. Layout and setup building IDs must equal the selected plan building ID. Preserve IDs during compile and rendering, including original IDs where runtime IDs differ. A setup requires a plan building ID even though floorplan v1 can support other plan-only inputs.
-- Floorplan coordinates use meters, x right and y down. Convert placement centers and explicit approaches with the same plan-to-world transform used by the associated space. [Furnishing placement](#furnishing-placement) defines the room-relative option and asset alignment.
+- Setup file references are JSON basenames, resolved relative to the setup. Packaged files are loaded as data. IDs for new content use lowercase kebab case. IDs from blueprint v1 are opaque and case-sensitive. Duplicate display labels are allowed.
+- A concrete space reference uses the setup building ID, floor ID and space ID. The same floor ID scopes entrance connection references. Layout and setup building IDs must equal the selected plan building ID. Preserve IDs during compile and rendering, including original IDs where runtime IDs differ. A setup requires a plan building ID even though blueprint v1 can support other plan-only inputs.
+- Blueprint coordinates use meters, x right and y down. Convert placement centers and explicit approaches with the same plan-to-world transform used by the associated space. [Furnishing placement](#furnishing-placement) defines the room-relative option and asset alignment.
 - The furnishing layout places every object explicitly, including plants. The separate appearance file applies color presets to surfaces.
 - A proposed future editor loads and saves the furnishing layout, preserving instance IDs when moving or rotating an existing item. The floor plan continues to describe built geometry. Game content remains in the respective banks and setup.
 - A task can use a logical room, coworker or pickup key independently of the building. These aliases are resolved once against setup. Unknown targets are errors, with no silent substitute room.

@@ -1,14 +1,14 @@
 {
-  "format": "9to5-floorplan",
+  "format": "9to5-blueprint",
   "version": 1,
   "building": {
-    "id": "fb-workweek-demo",
+    "id": "fb-full-scenario-test",
     "name": "Full Scenario Test office",
     "units": "m",
     "scale": {
       "method": "dimension",
       "estimated": false,
-      "notes": "Synthetic 36 m by 14 m test building, two floors."
+      "notes": "Synthetic 36 m by 14 m test building, three floors (the top floor covers the north part only)."
     },
     "wallHeightM": 3.0,
     "floorToFloorM": 3.6
@@ -220,7 +220,7 @@
         {
           "id": "f1-office-west",
           "kind": "room",
-          "name": "West office",
+          "name": "West office 101",
           "label": "101",
           "type": "office",
           "restricted": false,
@@ -246,7 +246,7 @@
         {
           "id": "f1-office-east",
           "kind": "room",
-          "name": "East office",
+          "name": "East office 102",
           "label": "102",
           "type": "office",
           "restricted": false,
@@ -272,7 +272,7 @@
         {
           "id": "f1-team-room",
           "kind": "room",
-          "name": "Team office",
+          "name": "Team office 103",
           "label": "103",
           "type": "office",
           "restricted": false,
@@ -298,7 +298,7 @@
         {
           "id": "f1-conference",
           "kind": "room",
-          "name": "Small conference room",
+          "name": "Small conference room 104",
           "label": "104",
           "type": "conference",
           "restricted": false,
@@ -324,7 +324,7 @@
         {
           "id": "f1-kitchen",
           "kind": "room",
-          "name": "Break room",
+          "name": "Break room 105",
           "label": "105",
           "type": "kitchen",
           "restricted": false,
@@ -350,7 +350,7 @@
         {
           "id": "f1-restroom",
           "kind": "room",
-          "name": "Restroom",
+          "name": "Restroom 106",
           "label": "106",
           "type": "restroom",
           "restricted": false,
@@ -399,7 +399,7 @@
         {
           "id": "f1-stairwell",
           "kind": "room",
-          "name": "Stairwell",
+          "name": "Stairwell 107",
           "label": "107",
           "type": "stair",
           "restricted": false,
@@ -477,7 +477,7 @@
         {
           "id": "f1-storage",
           "kind": "room",
-          "name": "Supply storage",
+          "name": "Supply storage 108",
           "label": "108",
           "type": "storage",
           "restricted": true,
@@ -504,7 +504,7 @@
         {
           "id": "f1-mail",
           "kind": "room",
-          "name": "Mail room",
+          "name": "Mail room 109",
           "label": "109",
           "type": "mail",
           "restricted": false,
@@ -530,7 +530,7 @@
         {
           "id": "f1-copy",
           "kind": "room",
-          "name": "Copy room",
+          "name": "Copy room 110",
           "label": "110",
           "type": "copy",
           "restricted": false,
@@ -1166,7 +1166,7 @@
         {
           "id": "f2-hoteling",
           "kind": "room",
-          "name": "Hoteling room",
+          "name": "Hoteling room 201",
           "label": "201",
           "type": "hoteling",
           "restricted": false,
@@ -1192,7 +1192,7 @@
         {
           "id": "f2-conference",
           "kind": "room",
-          "name": "Large conference room",
+          "name": "Large conference room 202",
           "label": "202",
           "type": "conference",
           "restricted": false,
@@ -1218,7 +1218,7 @@
         {
           "id": "f2-break",
           "kind": "room",
-          "name": "Break room",
+          "name": "Break room 203",
           "label": "203",
           "type": "break",
           "restricted": false,
@@ -1294,7 +1294,7 @@
         {
           "id": "f2-it",
           "kind": "room",
-          "name": "IT room",
+          "name": "IT room 204",
           "label": "204",
           "type": "it",
           "restricted": false,
@@ -1345,7 +1345,7 @@
         {
           "id": "f2-open-work",
           "kind": "open",
-          "name": "Open work area",
+          "name": "Open work area 205",
           "label": "205",
           "type": "open-work",
           "restricted": false,
@@ -1372,7 +1372,7 @@
         {
           "id": "f2-unknown",
           "kind": "room",
-          "name": "Unlabeled room",
+          "name": "Unlabeled room 206",
           "label": "206",
           "type": "unknown",
           "restricted": false,
@@ -1399,7 +1399,7 @@
         {
           "id": "f2-utility",
           "kind": "room",
-          "name": "Utility room",
+          "name": "Utility room 207",
           "label": "207",
           "type": "utility",
           "restricted": false,
@@ -1672,6 +1672,407 @@
             11
           ],
           "space": "f2-utility"
+        },
+        {
+          "id": "f2-poi-stairs-up",
+          "kind": "stairs-up",
+          "at": [
+            25.5,
+            2.2
+          ],
+          "space": "f2-stairwell"
+        }
+      ]
+    },
+    {
+      "id": "f3-floor",
+      "name": "Floor 3",
+      "level": 3,
+      "elevationM": 7.2,
+      "wallHeightM": 3.0,
+      "walls": [
+        {
+          "id": "f3-exterior",
+          "kind": "exterior",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              36,
+              0
+            ],
+            [
+              36,
+              8
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "thicknessM": 0.25
+        },
+        {
+          "id": "f3-north-corridor",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              6
+            ],
+            [
+              36,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-partition-12",
+          "kind": "interior",
+          "points": [
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-partition-24",
+          "kind": "interior",
+          "points": [
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-partition-27",
+          "kind": "interior",
+          "points": [
+            [
+              27,
+              0
+            ],
+            [
+              27,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-partition-29",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              0
+            ],
+            [
+              29,
+              6
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f3-lounge",
+          "kind": "room",
+          "name": "Lounge 301",
+          "label": "301",
+          "type": "break",
+          "restricted": false,
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-library",
+          "kind": "room",
+          "name": "Library 302",
+          "label": "302",
+          "type": "storage",
+          "restricted": false,
+          "polygon": [
+            [
+              12,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              12,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-stairwell",
+          "kind": "room",
+          "name": "Stairwell",
+          "type": "stair",
+          "restricted": false,
+          "polygon": [
+            [
+              24,
+              0
+            ],
+            [
+              27,
+              0
+            ],
+            [
+              27,
+              6
+            ],
+            [
+              24,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-lift",
+          "kind": "room",
+          "name": "Elevator",
+          "type": "elevator",
+          "restricted": false,
+          "polygon": [
+            [
+              27,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              29,
+              6
+            ],
+            [
+              27,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-office",
+          "kind": "room",
+          "name": "Corner office 303",
+          "label": "303",
+          "type": "office",
+          "restricted": false,
+          "polygon": [
+            [
+              29,
+              0
+            ],
+            [
+              36,
+              0
+            ],
+            [
+              36,
+              6
+            ],
+            [
+              29,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "f3-corridor",
+          "kind": "corridor",
+          "name": "Top corridor",
+          "type": "corridor",
+          "restricted": false,
+          "polygon": [
+            [
+              0,
+              6
+            ],
+            [
+              36,
+              6
+            ],
+            [
+              36,
+              8
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f3-door-lounge",
+          "kind": "door",
+          "at": [
+            6,
+            6
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-lounge",
+            "f3-corridor"
+          ]
+        },
+        {
+          "id": "f3-door-library",
+          "kind": "door",
+          "at": [
+            18,
+            6
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-library",
+            "f3-corridor"
+          ]
+        },
+        {
+          "id": "f3-door-stairwell",
+          "kind": "door",
+          "at": [
+            25.5,
+            6
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-stairwell",
+            "f3-corridor"
+          ]
+        },
+        {
+          "id": "f3-door-lift",
+          "kind": "elevator-door",
+          "at": [
+            28,
+            6
+          ],
+          "width": 1.15,
+          "connects": [
+            "f3-lift",
+            "f3-corridor"
+          ]
+        },
+        {
+          "id": "f3-door-office",
+          "kind": "door",
+          "at": [
+            32.5,
+            6
+          ],
+          "width": 0.9,
+          "connects": [
+            "f3-office",
+            "f3-corridor"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [
+        {
+          "id": "f3-void",
+          "label": "Open to the floors below",
+          "polygon": [
+            [
+              0,
+              8
+            ],
+            [
+              36,
+              8
+            ],
+            [
+              36,
+              14
+            ],
+            [
+              0,
+              14
+            ]
+          ],
+          "note": "The top floor covers only the north part of the building."
+        }
+      ],
+      "pois": [
+        {
+          "id": "f3-poi-seating",
+          "kind": "seating",
+          "at": [
+            6,
+            3
+          ],
+          "space": "f3-lounge"
+        },
+        {
+          "id": "f3-poi-workstation",
+          "kind": "workstation",
+          "at": [
+            32.5,
+            3
+          ],
+          "space": "f3-office"
+        },
+        {
+          "id": "f3-poi-stairs-down",
+          "kind": "stairs-down",
+          "at": [
+            25.5,
+            4.2
+          ],
+          "space": "f3-stairwell"
+        },
+        {
+          "id": "f3-poi-elevator",
+          "kind": "elevator",
+          "at": [
+            28,
+            1.5
+          ],
+          "space": "f3-lift"
         }
       ]
     }
@@ -1695,6 +2096,13 @@
             25.5,
             4.2
           ]
+        },
+        {
+          "floor": "f3-floor",
+          "at": [
+            25.5,
+            4.2
+          ]
         }
       ],
       "note": "The game draws the treads and the up or down badge."
@@ -1713,6 +2121,13 @@
         },
         {
           "floor": "f2-floor",
+          "at": [
+            28,
+            2.5
+          ]
+        },
+        {
+          "floor": "f3-floor",
           "at": [
             28,
             2.5

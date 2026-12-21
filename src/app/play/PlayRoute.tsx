@@ -27,7 +27,7 @@ import {
   type OpenedFolder,
 } from "../scenarios";
 import type { AppServices } from "../composition-root";
-import { hrefFor, playModeOf, playStartOf, playVariantOf } from "../router";
+import { hrefFor, playStartOf, playVariantOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 import type { TabSpec } from "../../ui";
 import { SettingsForm } from "../settings/SettingsScreen";
@@ -104,7 +104,7 @@ async function withProgress(
   const variant = opened.kind === "scenario" ? opened.scenario.variant?.id : undefined;
   if (variant === undefined) return stateOf(opened, seed);
   const saved = checkpoint === "fresh" ? undefined : await savedCheckpoint(services, id, variant);
-  if (saved && checkpoint === "ask" && playModeOf(location.hash) !== "free") {
+  if (saved && checkpoint === "ask") {
     return { t: "offer", save: saved.save, seed: saved.seed };
   }
   const resume = checkpoint === "continue" ? saved : undefined;
@@ -249,11 +249,7 @@ export function PlayRoute(props: {
       scene={state.scene}
       scenario={state.scenario}
       progress={state.progress}
-      dayLengthMinutes={dayLengthFor(
-        state.scenario,
-        settings.game.dayLengthMinutes,
-        playModeOf(location.hash) === "free",
-      )}
+      dayLengthMinutes={dayLengthFor(settings.game.dayLengthMinutes)}
       chat={chatPort(
         services.llm,
         isLlmConfigured(settings),

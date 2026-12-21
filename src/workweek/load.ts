@@ -24,8 +24,8 @@ const PUZZLE_SCHEMAS: Readonly<Record<string, string>> = { "sudoku-6x6": "sudoku
 /** Result of {@link loadScenarioFiles}: the files when every schema check passed. */
 export interface LoadedFiles {
   readonly files: ScenarioFiles | undefined;
-  /** The floorplan document named by the setup (checked by the floorplan validator). */
-  readonly floorplan: unknown;
+  /** The blueprint document named by the setup (checked by the blueprint validator). */
+  readonly blueprint: unknown;
   readonly problems: readonly ScenarioProblem[];
 }
 
@@ -82,11 +82,11 @@ export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): L
     paths.decorationBank !== undefined
       ? read(reader, paths.decorationBank, "9to5-decoration-bank", problems)
       : undefined;
-  const floorplan = reader(paths.floorplan);
-  if (floorplan === undefined) {
-    problems.push({ file: paths.floorplan, id: undefined, message: "The file is missing." });
+  const blueprint = reader(paths.blueprint);
+  if (blueprint === undefined) {
+    problems.push({ file: paths.blueprint, id: undefined, message: "The file is missing." });
   }
-  if (!setupDoc || problems.length > 0) return { files: undefined, floorplan, problems };
+  if (!setupDoc || problems.length > 0) return { files: undefined, blueprint, problems };
   const setup: Setup = { ...setupDoc, files: paths, puzzleBanks: manifest.puzzleBanks };
   return {
     files: {
@@ -96,7 +96,7 @@ export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): L
       finishes: finishes as ScenarioFiles["finishes"],
       decorationBank: decorationBank as ScenarioFiles["decorationBank"],
     },
-    floorplan,
+    blueprint,
     problems,
   };
 }

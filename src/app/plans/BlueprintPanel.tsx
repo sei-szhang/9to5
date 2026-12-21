@@ -1,12 +1,12 @@
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
-  compileFloorPlan,
+  compileBlueprint,
   type PlanFloor,
   formatProblem,
   formatProblemList,
-  validateFloorPlanText,
-  type FloorPlan,
+  validateBlueprintText,
+  type Blueprint,
   type PlanCheck,
   type PlanProblem,
 } from "../../plan";
@@ -28,10 +28,10 @@ interface Loaded {
 }
 
 /**
- * The floor spec of a scenario: its JSON, problem list, map and Free Play test (SCR-028). Edits
+ * The blueprint of a scenario: its JSON, problem list, map and Test in Play (SCR-028). Edits
  * go back to the viewer through `onChange`; a preset's text cannot be edited.
  */
-export function FloorSpecPanel(props: {
+export function BlueprintPanel(props: {
   readonly services: AppServices;
   readonly name: string;
   readonly text: string;
@@ -44,7 +44,7 @@ export function FloorSpecPanel(props: {
   const [loaded, setLoaded] = useState<Loaded>(() => ({
     name,
     text,
-    check: validateFloorPlanText(text),
+    check: validateBlueprintText(text),
   }));
   const area = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -62,7 +62,7 @@ export function FloorSpecPanel(props: {
   }, []);
   const check = (): void => {
     const current = area.current?.value ?? text;
-    setLoaded({ name, text: current, check: validateFloorPlanText(current) });
+    setLoaded({ name, text: current, check: validateBlueprintText(current) });
   };
   return (
     <div>
@@ -74,7 +74,7 @@ export function FloorSpecPanel(props: {
           {props.extra}
           {readOnly ? <span class="muted">Presets are read-only.</span> : null}
         </div>
-        <JsonEditor area={area} label="floorplan spec JSON" />
+        <JsonEditor area={area} label="blueprint JSON" />
       </section>
       <Report key={loaded.text} services={services} loaded={loaded} />
     </div>
@@ -153,7 +153,7 @@ function Summary({ services, loaded }: { services: AppServices; loaded: Loaded }
   const [note, setNote] = useState("");
   const compiled = (): BuildingSpec | undefined =>
     check.plan
-      ? compileFloorPlan(check.plan, { now: new Date().toISOString(), appVersion: __APP_VERSION__ })
+      ? compileBlueprint(check.plan, { now: new Date().toISOString(), appVersion: __APP_VERSION__ })
       : undefined;
   const save = async (): Promise<BuildingSpec | undefined> => {
     const spec = compiled();
@@ -187,7 +187,7 @@ function Summary({ services, loaded }: { services: AppServices; loaded: Loaded }
           type="button"
           class="ui-button"
           onClick={() => {
-            downloadText("floorplan-problems.txt", text);
+            downloadText("blueprint-problems.txt", text);
           }}
         >
           Download problem list
@@ -214,13 +214,13 @@ function Summary({ services, loaded }: { services: AppServices; loaded: Loaded }
 }
 
 function TestPanel(props: {
-  readonly plan: FloorPlan;
+  readonly plan: Blueprint;
   readonly save: () => Promise<BuildingSpec | undefined>;
 }): JSX.Element {
   const [start, setStart] = useState<StartRoom | undefined>();
   return (
     <div class="fp-test">
-      <h3>Test in Free Play</h3>
+      <h3>Test in Play</h3>
       <StartPicker plan={props.plan} value={start} onChange={setStart} />
       <button
         type="button"
@@ -228,7 +228,7 @@ function TestPanel(props: {
         disabled={!start}
         onClick={() => {
           void props.save().then((spec) => {
-            if (spec) location.hash = playHref(spec.id, "free", start);
+            if (spec) location.hash = playHref(spec.id, start);
           });
         }}
       >

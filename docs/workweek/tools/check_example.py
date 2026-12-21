@@ -13,10 +13,10 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 WORKWEEK = Path(__file__).resolve().parents[1]
 SCHEMAS = WORKWEEK / "schemas"
-PLAN_SCHEMA = WORKWEEK.parent / "floorplan-spec" / "9to5-floorplan.v1.schema.json"
+PLAN_SCHEMA = WORKWEEK.parent / "blueprint-spec" / "9to5-blueprint.v1.schema.json"
 DAYS = ("mon", "tue", "wed", "thu", "fri")
 ROLE_SCHEMAS = {
-    "floorplan": PLAN_SCHEMA,
+    "blueprint": PLAN_SCHEMA,
     "furnishingBank": "furnishing-bank",
     "furnishingLayout": "furnishing-layout",
     "peopleBank": "people-bank",
@@ -182,7 +182,7 @@ def overlap(left, right):
 
 
 def verify_floor_and_setup(bundle, setup):
-    plan = bundle["floorplan"]
+    plan = bundle["blueprint"]
     layout = bundle["furnishingLayout"]
     require(setup["buildingId"] == plan["building"].get("id") == layout["buildingId"],
             "setup, plan and layout building IDs differ")
@@ -528,13 +528,13 @@ def verify_furnishing_assets(bank_path, bank, layout):
 
 
 def check_variant(root, pkg, variant, schemas, puzzles_cache):
-    """Checks one variant of a scenario package: its configs against the shared floor spec and library."""
+    """Checks one variant of a scenario package: its configs against the shared blueprint and library."""
     config = variant["config"]
     setup = read_json(root / config["setup"])
     validate(setup, schemas["setup.v3"], config["setup"])
     lib = pkg["library"]
     names = {
-        "floorplan": pkg["floorSpec"],
+        "blueprint": pkg["blueprint"],
         "furnishingBank": lib["furnishingBank"],
         "furnishingLayout": config["furnishingLayout"],
         "peopleBank": lib["peopleBank"],
@@ -569,7 +569,7 @@ def check_variant(root, pkg, variant, schemas, puzzles_cache):
     verify_schedule(bundle, tasks, rooms)
     count = len(bundle) + len(puzzles) + 1
     if "finishes" in config:
-        count += verify_finishes(root / config["finishes"], bundle["floorplan"], schemas,
+        count += verify_finishes(root / config["finishes"], bundle["blueprint"], schemas,
                                  root / lib["decorationBank"] if "decorationBank" in lib else None)
     return count, assets
 

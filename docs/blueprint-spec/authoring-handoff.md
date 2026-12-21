@@ -1,14 +1,14 @@
-# 9to5 floorplan authoring handoff
+# 9to5 blueprint authoring handoff
 
-This package defines the revised v1 floorplan contract. Use the schema, synthetic example, and authoring instructions together. Keep the format identifier `9to5-floorplan` and version `1`.
+This package defines the revised v1 blueprint contract. Use the schema, synthetic example, and authoring instructions together. Keep the format identifier `9to5-blueprint` and version `1`.
 
 ## Package contents
 
 | File | Purpose |
 | --- | --- |
-| `9to5-floorplan.v1.schema.json` | Revised JSON Schema for import and authoring. |
+| `9to5-blueprint.v1.schema.json` | Revised JSON Schema for import and authoring. |
 | `schema-example.json` | Minimal synthetic schema example. It uses every kind and type value of the schema at least once: stairs in a stairwell, an elevator car with an elevator door, a restricted room, an exterior door, an opening, a void and aligned cross-floor stops. |
-| `9to5-floorplan-handoff.md` | Replacement instructions and implementation requirements. |
+| `9to5-blueprint-handoff.md` | Replacement instructions and implementation requirements. |
 
 ## Data boundary and workflow
 
@@ -22,7 +22,7 @@ Use the following text with the source plans, the revised schema and example, an
 
 ### Deliverable and precedence
 
-Write one complete JSON document for the 9to5 game. Use `"format": "9to5-floorplan"` and `"version": 1`. Return only the full JSON. Validate it against the supplied schema.
+Write one complete JSON document for the 9to5 game. Use `"format": "9to5-blueprint"` and `"version": 1`. Return only the full JSON. Validate it against the supplied schema.
 
 Use confirmed corrections to interpret ambiguous or erroneous parts of the drawing. Preserve stable IDs and unrelated geometry when revising an existing file. If an ID changes, update every reference to it. Record a confirmed or inferred interpretation in the affected element’s `note`. Use `uncertain` for unresolved building-wide questions. If evidence is missing, describe the assumption and its limits. Do not invent room numbers, floors, stairs, or doors to clear a validator message.
 
@@ -64,7 +64,7 @@ Compare the generated geometry against each source drawing. When available, revi
 
 The revised JSON Schema requires a nonblank space name, floor-prefixed IDs and references, a positive connection width, distinct entries in each connection’s endpoint list, at least one start, and at least two connector stops. It keeps the existing object fields. There is no new per-door access field.
 
-Implement checks that compare values across objects in the importer or existing floorplan validator. JSON Schema alone does not enforce these relationships:
+Implement checks that compare values across objects in the importer or existing blueprint validator. JSON Schema alone does not enforce these relationships:
 
 - Check global ID uniqueness, floor ownership prefixes, floor references, and same-floor space references. Accept the literal `outside` only as a connection endpoint. Reject a connection whose two endpoints are both exterior.
 - Normalize space names for case and whitespace when checking uniqueness per floor. Check that each room number from a numbered label appears in the visible name as an identifier, so `341` does not match `3410`. Accept letter suffixes and grouped labels.
@@ -90,4 +90,4 @@ Render full-height walls from explicit wall geometry, including at adjacent corr
 | Schema example, Floor 2 void | The area above the Floor 1 copy room is a void, with no walkable polygon inside it. |
 | Schema example, POIs | A POI is shown as a marker without creating a collision object. |
 
-Keep implementation scoped to the floorplan schema, validator, secure-door derivation, and rendering checks described here. For additional regression tests, create synthetic fixtures that reproduce the relevant geometry or access rule.
+Keep implementation scoped to the blueprint schema, validator, secure-door derivation, and rendering checks described here. For additional regression tests, create synthetic fixtures that reproduce the relevant geometry or access rule.

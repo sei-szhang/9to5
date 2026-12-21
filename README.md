@@ -1,9 +1,9 @@
 # Nine to Five (9to5)
 
-A browser game that plays an office building from a floorplan spec (AI-authored JSON) as a
+A browser game that plays an office building from a blueprint (AI-authored JSON) as a
 walkable multi-floor 3D building, with a Work Week mode on top. Spec: [`docs/`](docs/SPEC-README.md);
-Work Week MVP: start with [`docs/workweek/handoff.md`](docs/workweek/handoff.md); floorplan
-contract: [`docs/floorplan-spec/`](docs/floorplan-spec/README.md).
+Work Week MVP: start with [`docs/workweek/handoff.md`](docs/workweek/handoff.md); blueprint
+contract: [`docs/blueprint-spec/`](docs/blueprint-spec/README.md).
 
 It ships as one self-contained file, `dist/9to5.html`, that runs from `file://` in Chrome with no
 network and no server.
@@ -37,10 +37,10 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 Main menu → **Play** lists the scenarios in a table that shows which parts each has (floor plan,
 furnishings, people, tasks…): the presets in `content/preset/` and your own folders in
 `content/user/` (git-ignored), one folder per scenario with a `<name>.scnr` package that lists its
-files and variants (`docs/scenario-folders.md`). **Timed Play** runs the 9-to-5 clock. In Chrome or
+files and variants (`docs/scenario-folders.md`). **Play** runs the 9-to-5 clock. In Chrome or
 Edge, **Connect content/user folder** lets Refresh, Save, Create, Import and Delete work on
 `content/user/` directly; elsewhere your scenarios are kept in the browser (see `content/README.md`). Main menu → **Scenario Inspector** lists the same scenarios; **Inspect** opens
-the Scenario Editor, a tab per part of the scenario, and checks its floorplan spec. Controls: WASD or arrow keys
+the Scenario Editor, a tab per part of the scenario, and checks its blueprint. Controls: WASD or arrow keys
 (camera-relative), click or hold to walk (always running), click stairs, elevators, computers and
 coworkers to use them, mouse wheel to zoom, T for the task list, M for the floor map, L for the
 log, G for Settings, Esc for the Menu, F3 for the performance overlay. The eye button by the
@@ -97,7 +97,7 @@ proposed changes go to [spec change requests](docs/spec-change-requests.md).
 | [01 Requirements](docs/01-requirements.md)                       | Phases, functional and non-functional requirements, acceptance criteria, spikes |
 | [02 Architecture](docs/02-architecture.md)                       | Modules and their boundaries, ports, tech stack, security                       |
 | [03 Data model](docs/03-data-model.md)                           | `BuildingSpec`, `ImportProfile`, `SaveGame`, settings, invariants               |
-| [04 Notation reference](docs/04-notation-reference.md)           | Floor plan symbols, colors and badges the importer reads                        |
+| [04 Notation reference](docs/04-notation-reference.md)           | Blueprint symbols, colors and badges the importer reads                         |
 | [05 Importer pipeline](docs/05-importer-pipeline.md)             | Importer stages S0–S11                                                          |
 | [06 Building editor](docs/06-building-editor.md)                 | Import wizard steps, editor tools, validation                                   |
 | [07 World, rendering, camera](docs/07-world-rendering-camera.md) | 3D level generation, materials, isometric camera, cutaway                       |
@@ -117,14 +117,13 @@ proposed changes go to [spec change requests](docs/spec-change-requests.md).
 src/
   core/       schemas + migrations + invariants, geometry, grids, pathfinding, RNG, events, config, ports (pure)
   content/    content pack schema, validator, conditions, room selectors (pure)
-  platform/   adapters: IndexedDB, files, code sandbox, OpenAI-compatible LLM client, Tesseract OCR, capability probe
+  platform/   adapters: IndexedDB, files, code sandbox, OpenAI-compatible LLM client, capability probe
   ui/         design system: theme tokens (light/dark from the OS), components, status and modal stores
   app/        shell, routing, screens, composition root, diagnostics (spikes)
 docs/         spec package, ADRs, decisions log, spec change requests, spike results
 scripts/      Git Bash helpers: build.sh, test.sh, sloc.sh
 fixtures/     synthetic floor plans and truth files (never real plans)
 content/      bundled content packs
-vendor/       vendored Tesseract language data
 test/         fakes for every port, fixtures helpers, perf budgets
 tools/        build, CI and spike helpers
 ```

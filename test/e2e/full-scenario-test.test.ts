@@ -157,13 +157,13 @@ describe("Full Scenario Test variants (SCR-050)", () => {
     expect(g.state()).toMatchObject({ day: TUE, minute: 540, roomId: room });
   });
 
-  it("plays Bob with his own furnishing palettes", () => {
+  it("plays every variant on one Furnishings layout that mixes palettes", () => {
     const alice = demoScenario("alice");
     const bob = demoScenario("bob");
-    expect(bob.files.setup.files.furnishingLayout).toBe("cfg/furnishing-layout-palettes.json");
-    const palettes = (s: typeof alice): (string | undefined)[] =>
-      s.world.furnishings.map((f) => f.paletteId);
-    expect(palettes(bob)).not.toEqual(palettes(alice));
+    expect(bob.files.setup.files.furnishingLayout).toBe("cfg/furnishings.json");
+    expect(alice.files.setup.files.furnishingLayout).toBe("cfg/furnishings.json");
+    const palettes = new Set(alice.world.furnishings.map((f) => f.paletteId));
+    expect(palettes.has("warm") && palettes.has("cool")).toBe(true);
   });
 });
 

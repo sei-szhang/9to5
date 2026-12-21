@@ -6,8 +6,8 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 
 | PR | What | Record |
 | --- | --- | --- |
-| #65 | Work Week docs and revised floorplan handoff imported; the example's IDs were renamed to fit the schema | D-083 |
-| #66 | Revised floorplan v1 contract (validator, secure doors, elevator doors = doors into `elevator` spaces; replaced by the `elevator-door` kind in SCR-037) | SCR-030 |
+| #65 | Work Week docs and revised blueprint handoff imported; the example's IDs were renamed to fit the schema | D-083 |
+| #66 | Revised blueprint v1 contract (validator, secure doors, elevator doors = doors into `elevator` spaces; replaced by the `elevator-door` kind in SCR-037) | SCR-030 |
 | #67 | Usable doors, elevators, no ceilings, room contents hidden until opened, walls in front of the camera turn see-through | SCR-031 |
 | #68 | Floor Plans tabs, delete, JSON editor | D-084 |
 | #69 | Settings in the pause menu, HUD layout, touch, diagnostics | SCR-032 |
@@ -22,12 +22,12 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (first-person PR) | First-person view: eye button next to the camera buttons; W/S walk, A/D turn, Q/E strafe, right-drag looks around and eases back while walking; touch joystick; `GameSession.playerFacing()` / `viewCone()` for the chat cone | SCR-049, D-107 |
 | (chat cone PR) | Local chat is answered by the nearest coworker in a frontal cone (35°, 4 m, same room); Enter shows a flashing triangle on the floor; "No one in front of you" hint | SCR-051, D-109 |
 | (person looks PR) | People and variants have optional looks (height, size, skin, clothing color, hair, hair color, face) drawn procedurally on the player and every coworker; Alice and Bob differ, the three coworkers cover every height, size and face value; new coworker Sam (kitchen, no offers) | SCR-052, D-110 |
-| (scnr PR) | Scenario packages: `<folder>.scnr` lists the files (floor spec, `lib/` banks and GLBs, `cfg/` configs) and the variants; Full Scenario Test variants Alice and Bob; setup v3; `content/user/` folder grant with browser storage fallback and a status line; Import takes a `.scnr` (or a .zip); local scenario API removed | SCR-050, D-108 |
+| (scnr PR) | Scenario packages: `<folder>.scnr` lists the files (blueprint, `lib/` banks and GLBs, `cfg/` configs) and the variants; Full Scenario Test variants Alice and Bob; setup v3; `content/user/` folder grant with browser storage fallback and a status line; Import takes a `.scnr` (or a .zip); local scenario API removed | SCR-050, D-108 |
 | (editor PR) | Scenario Inspector (list) and Scenario Editor (one scenario): Config tab, `.scnr` box, per-file Save/Discard, leave confirm, Create from AI zips and instructions, version check | SCR-054, D-112 |
 | (progress PR) | Play lists variants and "Random variant"; best PP per variant, scenario EP bank and a reset dialog; the morning save survives a reload (continue prompt) | SCR-053, D-111 |
 | (avatar PR) | Avatar HUD (avatar, EP/PP, Reputation bar, slot for social capital), character sheet on avatar click, NPC interaction log on the sheet, the scorecard and in saves; first-person eye height follows the height attribute | SCR-055, D-113 |
 
-How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Timed Play". Every scenario also offers Free Play (no clock). Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (floor spec next to it, banks in `lib/`, configs in `cfg/`) and its variants; the Full Scenario Test has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
+How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Play". Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 
 ## Key decisions
 
@@ -53,4 +53,4 @@ How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Time
 
 ## Removed (SCR-047, 2026-12-21)
 
-The needs system is gone (code, schema fields, banks). Only two presets ship: Floor Spec Schema and Full Scenario Test. The prose in `docs/workweek/` (imported) still describes needs; ignore those parts.
+The needs system is gone (code, schema fields, banks). Only two presets ship: Blueprint Schema and Full Scenario Test. The prose in `docs/workweek/` (imported) still describes needs; ignore those parts.

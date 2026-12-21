@@ -14,7 +14,7 @@ describe("scenario metadata (SCR-042)", () => {
 
   it("lists what is wrong", () => {
     expect(readMeta([]).problems).toEqual(["The .scnr file must be a JSON object."]);
-    const r = readMeta({ format: "9to5-scenario", version: 2, created: "last week", author: 3 });
+    const r = readMeta({ format: "9to5-scenario", version: 3, created: "last week", author: 3 });
     expect(r.problems).toEqual([
       '"name" is required.',
       '"author" must be a text value.',

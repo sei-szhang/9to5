@@ -13,7 +13,7 @@ export function AiPane(props: {
   readonly scope: AiScope;
   /** The scenario's files with their current text, by path. */
   readonly files: ReadonlyMap<string, string>;
-  /** What the AI makes, in the person's words ("floor spec", "People"). */
+  /** What the AI makes, in the person's words ("blueprint", "People"). */
   readonly what: string;
 }): JSX.Element {
   const [note, setNote] = useState("");

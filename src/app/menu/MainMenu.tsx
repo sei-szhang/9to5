@@ -50,7 +50,7 @@ const DESTINATIONS: readonly Destination[] = [
   {
     route: "plans",
     name: "Scenario Inspector",
-    description: "Inspect a scenario and check its floorplan spec.",
+    description: "Inspect a scenario and check its blueprint.",
     location: "Plan room",
     glyph: GLYPHS.plans,
   },

@@ -13,7 +13,7 @@ export function JsonFile(props: {
   readonly text: string | undefined;
   readonly readOnly: boolean;
   readonly dirty?: boolean;
-  /** Short name for the buttons: "Save Layout" (SCR-054). Without `onSave` there are none. */
+  /** Name of the file the buttons act on (they read just "Save"). Without `onSave` there are none. */
   readonly saveLabel?: string;
   readonly onSave?: () => void;
   readonly onDiscard?: () => void;
@@ -96,7 +96,7 @@ export function FileActions(props: {
         disabled={!props.dirty}
         onClick={props.onSave}
       >
-        Save {props.label}
+        Save
       </button>
       <button type="button" class="ui-button" disabled={!props.dirty} onClick={props.onDiscard}>
         Discard changes

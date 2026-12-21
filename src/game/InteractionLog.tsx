@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { formatStamp } from "../workweek";
-import { interactionCount } from "./interactions";
+import { groupInteractions, interactionCount } from "./interactions";
 import type { Interaction } from "./run-stats";
 
 /**
@@ -13,7 +13,8 @@ export function InteractionLog(props: {
   /** Shows only this many lines (the total still counts all). */
   readonly limit?: number;
 }): JSX.Element {
-  const shown = props.limit === undefined ? props.log : props.log.slice(0, props.limit);
+  const groups = groupInteractions(props.log);
+  const shown = props.limit === undefined ? groups : groups.slice(0, props.limit);
   return (
     <section class="ilog" aria-label="NPC interactions">
       <h3>
@@ -23,13 +24,14 @@ export function InteractionLog(props: {
         <p class="muted">Nobody yet. Click a coworker or press Enter and talk.</p>
       ) : (
         <ol class="ilog__list">
-          {shown.map((e, i) => (
-            <li key={props.log.length - i}>
-              {e.minute === undefined ? null : (
-                <time class="ilog__time">{formatStamp(e.minute)}</time>
+          {shown.map((g, i) => (
+            <li key={groups.length - i} data-count={g.count}>
+              {g.latest.minute === undefined ? null : (
+                <time class="ilog__time">{formatStamp(g.latest.minute)}</time>
               )}
-              <strong>{e.name}</strong>
-              {e.place ? <span class="ilog__place"> · {e.place}</span> : null}
+              <strong>{g.latest.name}</strong>
+              {g.count > 1 ? <span class="ilog__count"> ({String(g.count)})</span> : null}
+              {g.latest.place ? <span class="ilog__place"> · {g.latest.place}</span> : null}
             </li>
           ))}
         </ol>

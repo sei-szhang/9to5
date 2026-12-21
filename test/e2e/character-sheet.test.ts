@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { interactionCount, placeName } from "../../src/game/interactions";
+import { groupInteractions, interactionCount, placeName } from "../../src/game/interactions";
 import { RunStats, scorecardRows } from "../../src/game/run-stats";
 import { barFraction } from "../../src/game/StatBar";
 import { demoScenario } from "../helpers/demo-scenario";
@@ -33,6 +33,32 @@ describe("Character sheet data (round-3 item 22, 30)", () => {
     const { interactions: _drop, ...old } = g.stats.snapshot();
     restored.restore(old);
     expect(restored.interactionLog()).toEqual([]);
+  });
+
+  it("groups consecutive talks with one coworker into the latest time and a count", () => {
+    const g = new Playtest(demoScenario("alice"));
+    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    g.talkTo("mira-at-office");
+    g.wait(2);
+    g.talkTo("mira-at-office");
+    g.wait(2);
+    g.talkTo("mira-at-office");
+    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    g.talkTo("devon-at-office");
+    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    g.talkTo("mira-at-office");
+
+    const log = g.stats.interactionLog();
+    const groups = groupInteractions(log);
+    expect(groups.map((x) => [x.latest.personId, x.count])).toEqual([
+      ["mira-at-office", 1],
+      ["devon-at-office", 1],
+      ["mira-at-office", 3],
+    ]);
+    // The group shows the latest time of its run.
+    const run = log.filter((e) => e.personId === "mira-at-office");
+    expect(groups[2]?.latest.minute).toBe(run[1]?.minute);
+    expect(interactionCount(log)).toBe("5 conversations");
   });
 
   it("names the place and positions the bar marker", () => {

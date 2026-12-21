@@ -279,6 +279,7 @@ export class Playtest {
     const motion = this.sim.entities.motion.get(this.sim.player);
     const speed = motion ? Math.hypot(motion.vel[0], motion.vel[1]) : 0;
     this.fp?.update(dt, input, { moving: speed > 0.05, facing: this.sim.playerTransform().facing });
+    if (this.fp && speed <= 0.05) this.sim.setPlayerFacing(this.fp.heading);
   }
 
   /** Starts a click-to-walk toward `target` on the current floor without waiting to arrive. */

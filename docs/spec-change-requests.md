@@ -407,6 +407,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human: minigames should take under 30 seconds, with a mix of genres; Sudoku stays but must be easier.
 - Impact on other modules / phases: `workweek` (sudoku, help, check, load), `game` (WorkWeekPanels, CSS), the demo's puzzle bank, task bank and `.scnr`. Existing scenarios with `sudoku-6x6` keep working.
 
+## SCR-060: Day-end auto-save, End run, quit confirmation, scenario settings and Data tab
+- Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3b (items 6, 12, 13, 19)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/gameplay-design.md (end of day, saves, scores); the scenario progress file (`.progress.json`, app-level, not a spec format).
+- Change: The morning checkpoint is saved by itself when a day ends; the scorecard has no Save button. After Friday the checkpoint is dropped. The scorecard offers "Start <next day>" (or "Play the week again") and "End run", which returns to the menu keeping the banked EP and PP and dropping the checkpoint. Quit to menu from Settings asks first when the run has any EP or PP (EP and PP are banked at day end, so a mid-day quit drops what was earned since). The best-PP record gains `day`, the furthest in-game day finished (1 = Monday), shown in the Play list. The scenario settings dialog has two tabs: Skills (empty, a note) and Reset (EP and PP reset separately, each confirmed). Settings has a Data tab listing the browser-cached categories (scenarios, EP/PP progress, checkpoints, settings, remembered folder grant) with a reset for each and for all. Files on disk are never touched. Play has "Change folder" (re-picks the content/user folder) and "Just Play" (random scenario that has variants, random variant, timed).
+- Reason: Human feedback round 3b items 6, 12, 13, 19 and the answer on checkpoint auto-save.
+- Impact on other modules / phases: `app` (play, scenarios progress and data, settings), `game` (Scorecard, PlayScreen: `PlayProgress.onDayEnd` now carries the save, `onCheckpoint` is replaced by `onEndRun`), `core` StoragePort gains `listImageKeys` and `deleteImage`. `.progress.json` best entries gain an optional `day` (older files read as 0).
+
 ## SCR-059: Character sheet tabs, Task Help Request bar, first-person turns the body, HUD polish
 - Date / milestone: 2026-12-21, round-3b items 1, 3, 4, 15 and 16.
 - Status: implemented-pending-spec

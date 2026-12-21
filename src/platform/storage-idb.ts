@@ -15,7 +15,7 @@ import {
   type StoragePort,
   type StoredPack,
 } from "../core";
-import { IDB_STORES, idbGet, idbGetAll, idbWrite, openDatabase } from "./idb";
+import { IDB_STORES, requestToPromise, idbGet, idbGetAll, idbWrite, openDatabase } from "./idb";
 import {
   checkedBuilding,
   checkedPack,
@@ -84,6 +84,20 @@ export class IdbStorage implements StoragePort {
   async getImage(hash: string): Promise<Blob | undefined> {
     const raw = await idbGet(await this.db(), IDB_STORES.images, hash);
     return raw instanceof Blob ? raw : undefined;
+  }
+
+  /** Lists the keys of every stored blob. */
+  async listImageKeys(): Promise<string[]> {
+    const db = await this.db();
+    const keys = await requestToPromise(
+      db.transaction(IDB_STORES.images, "readonly").objectStore(IDB_STORES.images).getAllKeys(),
+    );
+    return keys.map(String);
+  }
+
+  /** Removes a stored blob. */
+  async deleteImage(hash: string): Promise<void> {
+    await idbWrite(await this.db(), IDB_STORES.images, (s) => s.delete(hash));
   }
 
   /** Loads settings; invalid or missing data yields defaults and a warning (FR-BLD-03). */

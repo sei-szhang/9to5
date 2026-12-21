@@ -9,6 +9,8 @@ import {
   loadProgress,
   randomVariant,
   resetScores,
+  type BestScore,
+  type ScenarioProgress,
   saveProgress,
   ScenarioTable,
   ScenarioToolbar,
@@ -97,68 +99,33 @@ function RowActions(props: {
       title: `${row.name} settings`,
       dismissResult: false,
       render: (close) => (
-        <div class="scn-settings">
-          <p>
-            EP in the bank: <strong>{String(progress.ep)}</strong>. Best PP:{" "}
-            {variants.map((v) => `${v.name} ${String(progress.best[v.id]?.pp ?? "–")}`).join(", ")}.
-          </p>
-          <p>Resetting sets the EP bank and every variant's best PP back to zero.</p>
-          <button
-            type="button"
-            class="ui-button ui-button--primary"
-            onClick={() => {
-              const next = resetScores(progress);
-              void saveProgress(storage, row.id, next);
-              setProgress(next);
-              close(true);
-            }}
-          >
-            Reset EP and PP
-          </button>{" "}
-          <button
-            type="button"
-            class="ui-button"
-            onClick={() => {
-              close(false);
-            }}
-          >
-            Cancel
-          </button>
-        </div>
+        <ScenarioSettings
+          variants={variants}
+          progress={progress}
+          onReset={() => {
+            const next = resetScores(progress);
+            void saveProgress(storage, row.id, next);
+            setProgress(next);
+            close(true);
+          }}
+          onCancel={() => {
+            close(false);
+          }}
+        />
       ),
     });
   };
   return (
     <span class="scn-actions">
       {variants.length > 0 ? (
-        <span class="scn-variant">
-          <select
-            aria-label={`Variant of ${row.name}`}
-            value={choice}
-            onChange={(e) => {
-              setChoice((e.target as HTMLSelectElement).value);
-            }}
-          >
-            {variants.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.name}
-              </option>
-            ))}
-            <option value={RANDOM}>Random variant</option>
-          </select>
-          <span class="muted scn-variant__score">
-            {best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"} · EP bank{" "}
-            {String(progress.ep)}
-          </span>
-          <button
-            type="button"
-            class="ui-button"
-            aria-label={`Settings of ${row.name}`}
-            onClick={openSettings}
-          >
-            ⚙
-          </button>
-        </span>
+        <VariantPicker
+          row={row}
+          choice={choice}
+          best={best}
+          ep={progress.ep}
+          onChoice={setChoice}
+          onSettings={openSettings}
+        />
       ) : null}
       <a
         class="ui-button ui-button--primary"
@@ -180,3 +147,73 @@ function RowActions(props: {
 }
 
 const RANDOM = "$random";
+
+/** The scenario settings dialog: what is banked and the reset button. */
+function ScenarioSettings(props: {
+  readonly variants: ScenarioSummary["variants"];
+  readonly progress: ScenarioProgress;
+  readonly onReset: () => void;
+  readonly onCancel: () => void;
+}): JSX.Element {
+  const { progress } = props;
+  return (
+    <div class="scn-settings">
+      <p>
+        EP in the bank: <strong>{String(progress.ep)}</strong>. Best PP:{" "}
+        {props.variants
+          .map((v) => `${v.name} ${String(progress.best[v.id]?.pp ?? "–")}`)
+          .join(", ")}
+        .
+      </p>
+      <p>Resetting sets the EP bank and every variant's best PP back to zero.</p>
+      <button type="button" class="ui-button ui-button--primary" onClick={props.onReset}>
+        Reset EP and PP
+      </button>{" "}
+      <button type="button" class="ui-button" onClick={props.onCancel}>
+        Cancel
+      </button>
+    </div>
+  );
+}
+
+/** The variant list with "Random variant", its best PP, the EP bank and the settings button. */
+function VariantPicker(props: {
+  readonly row: ScenarioSummary;
+  readonly choice: string;
+  readonly best: BestScore | undefined;
+  readonly ep: number;
+  readonly onChoice: (id: string) => void;
+  readonly onSettings: () => void;
+}): JSX.Element {
+  const { row, best } = props;
+  return (
+    <span class="scn-variant">
+      <select
+        aria-label={`Variant of ${row.name}`}
+        value={props.choice}
+        onChange={(e) => {
+          props.onChoice((e.target as HTMLSelectElement).value);
+        }}
+      >
+        {row.variants.map((v) => (
+          <option key={v.id} value={v.id}>
+            {v.name}
+          </option>
+        ))}
+        <option value={RANDOM}>Random variant</option>
+      </select>
+      <span class="muted scn-variant__score">
+        {best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"} · EP bank{" "}
+        {String(props.ep)}
+      </span>
+      <button
+        type="button"
+        class="ui-button"
+        aria-label={`Settings of ${row.name}`}
+        onClick={props.onSettings}
+      >
+        ⚙
+      </button>
+    </span>
+  );
+}

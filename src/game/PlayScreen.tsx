@@ -114,13 +114,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const ww = usePlayWorkWeek(props, session, paused);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const recap = useRecap(ww, session, o.closeAll, props.progress);
-  const resumed = useRef(false);
-  useEffect(() => {
-    const save = props.progress?.resume;
-    if (hud === undefined || !save || resumed.current) return;
-    resumed.current = true;
-    recap.resume(save);
-  }, [hud]);
+  useResumeCheckpoint(hud !== undefined, props.progress, recap);
   useGameSession(props, canvas, minimap, session, {
     setHud,
     setMenu,
@@ -392,6 +386,21 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   ];
   useEntryHotkeys(entries, d.blocked);
   return entries;
+}
+
+/** Applies the morning checkpoint the player chose to continue from, once the session is up. */
+function useResumeCheckpoint(
+  ready: boolean,
+  progress: PlayProgress | undefined,
+  recap: Recap,
+): void {
+  const resumed = useRef(false);
+  useEffect(() => {
+    const save = progress?.resume;
+    if (!ready || !save || resumed.current) return;
+    resumed.current = true;
+    recap.resume(save);
+  }, [ready]);
 }
 
 /** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-039). */

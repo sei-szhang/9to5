@@ -82,23 +82,7 @@ async function loadState(
       "play",
       `Playing scenario ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
     );
-    const variant = opened.kind === "scenario" ? opened.scenario.variant?.id : undefined;
-    if (variant === undefined) return stateOf(opened, seed);
-    const saved =
-      checkpoint === "fresh" ? undefined : await savedCheckpoint(services, buildingId, variant);
-    if (saved && checkpoint === "ask" && playModeOf(location.hash) !== "free") {
-      return { t: "offer", save: saved.save, seed: saved.seed };
-    }
-    const resume = checkpoint === "continue" ? saved : undefined;
-    const useSeed = resume ? resume.seed : seed;
-    const state = stateOf(opened, useSeed);
-    return state.t === "ready"
-      ? {
-          ...state,
-          seed: useSeed,
-          progress: progressOf(services, buildingId, variant, useSeed, resume?.save),
-        }
-      : state;
+    return withProgress(services, buildingId, opened, seed, checkpoint);
   }
   try {
     const spec = await loadPlayable(services.storage, buildingId);
@@ -107,6 +91,32 @@ async function loadState(
   } catch (error) {
     return { t: "failed", message: error instanceof Error ? error.message : String(error) };
   }
+}
+
+/** The opened scenario as a load state with its progress, or an offer to continue a checkpoint. */
+async function withProgress(
+  services: AppServices,
+  id: string,
+  opened: OpenedFolder,
+  seed: number,
+  checkpoint: "ask" | "continue" | "fresh",
+): Promise<LoadState> {
+  const variant = opened.kind === "scenario" ? opened.scenario.variant?.id : undefined;
+  if (variant === undefined) return stateOf(opened, seed);
+  const saved = checkpoint === "fresh" ? undefined : await savedCheckpoint(services, id, variant);
+  if (saved && checkpoint === "ask" && playModeOf(location.hash) !== "free") {
+    return { t: "offer", save: saved.save, seed: saved.seed };
+  }
+  const resume = checkpoint === "continue" ? saved : undefined;
+  const useSeed = resume ? resume.seed : seed;
+  const state = stateOf(opened, useSeed);
+  return state.t === "ready"
+    ? {
+        ...state,
+        seed: useSeed,
+        progress: progressOf(services, id, variant, useSeed, resume?.save),
+      }
+    : state;
 }
 
 /** The stored morning checkpoint of a variant, with the seed it was made under. */
@@ -159,6 +169,41 @@ function progressOf(
   };
 }
 
+/** Asks whether to continue from the saved morning or start the week over. */
+function ContinueOffer(props: {
+  readonly day: number;
+  readonly onChoose: (how: "continue" | "fresh") => void;
+}): JSX.Element {
+  const name = weekdayName(props.day);
+  return (
+    <div class="screen screen--narrow empty-state">
+      <h2>Continue where you left off?</h2>
+      <p>
+        You saved the morning of {name}. Continue from it, or start the week over (your saved
+        morning stays until you save another).
+      </p>
+      <button
+        type="button"
+        class="ui-button ui-button--primary"
+        onClick={() => {
+          props.onChoose("continue");
+        }}
+      >
+        Continue from {name} morning
+      </button>{" "}
+      <button
+        type="button"
+        class="ui-button"
+        onClick={() => {
+          props.onChoose("fresh");
+        }}
+      >
+        Start over
+      </button>
+    </div>
+  );
+}
+
 /** Loads a building by id and starts Play mode (FR-APP-02). */
 export function PlayRoute(props: {
   readonly services: AppServices;
@@ -181,33 +226,7 @@ export function PlayRoute(props: {
       setState({ t: "loading" });
       void loadState(services, buildingId, seed, how).then(setState);
     };
-    return (
-      <div class="screen screen--narrow empty-state">
-        <h2>Continue where you left off?</h2>
-        <p>
-          You saved the morning of {weekdayName(state.save.day)}. Continue from it, or start the
-          week over (your saved morning stays until you save another).
-        </p>
-        <button
-          type="button"
-          class="ui-button ui-button--primary"
-          onClick={() => {
-            go("continue");
-          }}
-        >
-          Continue from {weekdayName(state.save.day)} morning
-        </button>{" "}
-        <button
-          type="button"
-          class="ui-button"
-          onClick={() => {
-            go("fresh");
-          }}
-        >
-          Start over
-        </button>
-      </div>
-    );
+    return <ContinueOffer day={state.save.day} onChoose={go} />;
   }
   if (state.t === "failed") {
     return (

@@ -1,6 +1,10 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { LlmMessage } from "../core";
+import { askAssistant, type AiContext, type AiLine } from "./ai-chat";
+import { HOW_AM_I_DOING, stampOf } from "./llm-context";
+
+export type { AiContext, AiLine };
 
 /** The LLM endpoint as the in-game AI Chat app sees it (issue #40). */
 export interface ChatPort {
@@ -35,8 +39,10 @@ export function ComputerScreen(props: {
   readonly onClose: () => void;
   readonly apps?: readonly ComputerApp[];
   /** The AI Chat conversation, kept by the caller so it survives closing the computer. */
-  readonly history: readonly LlmMessage[];
-  readonly onHistory: (messages: LlmMessage[]) => void;
+  readonly history: readonly AiLine[];
+  readonly onHistory: (messages: AiLine[]) => void;
+  /** Game state for the assistant's prompt; without it the assistant knows nothing of the game. */
+  readonly context?: () => AiContext;
 }): JSX.Element {
   const [app, setApp] = useState<string>("desktop");
   const extra = props.apps?.find((a) => a.id === app);
@@ -77,7 +83,12 @@ export function ComputerScreen(props: {
           </span>
         </div>
         {app === "chat" && props.chat ? (
-          <ChatApp chat={props.chat} messages={props.history} setMessages={props.onHistory} />
+          <ChatApp
+            chat={props.chat}
+            messages={props.history}
+            setMessages={props.onHistory}
+            context={props.context}
+          />
         ) : extra ? (
           <div class="computer__app-body">{extra.render()}</div>
         ) : (
@@ -143,14 +154,78 @@ export function chatIntro(chat: ChatPort): string {
   return `Connected to ${where}${model}. Messages you type here are sent there.`;
 }
 
+/** The conversation, each line with its in-game day and time. */
+function AiLines(props: { readonly lines: readonly AiLine[] }): JSX.Element {
+  return (
+    <>
+      {props.lines.map((m, i) => (
+        <p key={i} class={`computer__msg computer__msg--${m.role}`}>
+          {m.minute === undefined ? null : (
+            <time class="computer__stamp">[{stampOf(m.minute)}] </time>
+          )}
+          {m.content}
+        </p>
+      ))}
+    </>
+  );
+}
+
+/** The message box with Send and, when the assistant knows the game, "How am I doing?". */
+function AiInput(props: {
+  readonly draft: string;
+  readonly busy: boolean;
+  readonly withHelper: boolean;
+  readonly onDraft: (text: string) => void;
+  readonly onSend: (text?: string) => void;
+}): JSX.Element {
+  const { draft, busy } = props;
+  return (
+    <form
+      class="computer__input"
+      onSubmit={(e) => {
+        e.preventDefault();
+        props.onSend();
+      }}
+    >
+      <input
+        class="ui-input"
+        aria-label="Message"
+        value={draft}
+        maxLength={2000}
+        autoFocus
+        onInput={(e) => {
+          props.onDraft(e.currentTarget.value);
+        }}
+      />
+      <button type="submit" class="computer__button" disabled={busy || !draft.trim()}>
+        Send
+      </button>
+      {props.withHelper ? (
+        <button
+          type="button"
+          class="computer__button"
+          disabled={busy}
+          onClick={() => {
+            props.onSend(HOW_AM_I_DOING);
+          }}
+        >
+          How am I doing?
+        </button>
+      ) : null}
+    </form>
+  );
+}
+
 function ChatApp({
   chat,
   messages,
   setMessages,
+  context,
 }: {
   readonly chat: ChatPort;
-  readonly messages: readonly LlmMessage[];
-  readonly setMessages: (m: LlmMessage[]) => void;
+  readonly messages: readonly AiLine[];
+  readonly setMessages: (m: AiLine[]) => void;
+  readonly context?: (() => AiContext) | undefined;
 }): JSX.Element {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -161,21 +236,23 @@ function ChatApp({
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight });
   }, [messages, busy]);
-  const send = async (): Promise<void> => {
-    const text = draft.trim();
+  const send = async (override?: string): Promise<void> => {
+    const text = (override ?? draft).trim();
     if (!text || busy) return;
-    const next: LlmMessage[] = [...messages, { role: "user", content: text }];
-    setMessages(next);
     setDraft("");
     setBusy(true);
     setError(undefined);
     abort.current = new AbortController();
     try {
-      const reply = await chat.send(
-        [{ role: "system", content: SYSTEM_PROMPT }, ...next],
-        abort.current.signal,
-      );
-      setMessages([...next, { role: "assistant", content: reply }]);
+      await askAssistant({
+        lines: messages,
+        text,
+        context,
+        fallbackSystem: SYSTEM_PROMPT,
+        send: (m, sig) => chat.send(m, sig),
+        onLines: setMessages,
+        signal: abort.current.signal,
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -186,35 +263,19 @@ function ChatApp({
     <div class="computer__chat">
       <div class="computer__messages" ref={list}>
         {messages.length === 0 ? <p class="computer__note">{chatIntro(chat)}</p> : null}
-        {messages.map((m, i) => (
-          <p key={i} class={`computer__msg computer__msg--${m.role}`}>
-            {m.content}
-          </p>
-        ))}
+        <AiLines lines={messages} />
         {busy ? <p class="computer__note">Thinking…</p> : null}
         {error ? <p class="computer__error">{error}</p> : null}
       </div>
-      <form
-        class="computer__input"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void send();
+      <AiInput
+        draft={draft}
+        busy={busy}
+        withHelper={context !== undefined}
+        onDraft={setDraft}
+        onSend={(t) => {
+          void send(t);
         }}
-      >
-        <input
-          class="ui-input"
-          aria-label="Message"
-          value={draft}
-          maxLength={2000}
-          autoFocus
-          onInput={(e) => {
-            setDraft(e.currentTarget.value);
-          }}
-        />
-        <button type="submit" class="computer__button" disabled={busy || !draft.trim()}>
-          Send
-        </button>
-      </form>
+      />
     </div>
   );
 }

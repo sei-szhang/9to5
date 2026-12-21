@@ -391,7 +391,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3 items 18 and 19; round-3 follow-up item 5.
 - Impact on other modules / phases: `game` (`llm-context`, `ai-chat`, `chat`, `ChatLayer`, `ComputerScreen`, `PlayScreen`), `app/play` (log wrapper). No data format changed. The help code paths are untouched.
 
-## SCR-056: Help button with a shared cooldown replaces LLM help in tasks
+## SCR-058: Help button with a shared cooldown replaces LLM help in tasks
 - Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3 (item 33), issues #99 and #100
 - Status: implemented-pending-spec
 - Spec sections affected: docs/workweek/gameplay-design.md ("Local LLM", in-task Chat and Ask for help), requirements.md WW1.2-06, minigames.md, acceptance-checks.md (LLM); gameplay-rules.v1 schema.

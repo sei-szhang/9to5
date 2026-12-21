@@ -359,7 +359,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3 (2, 4-8) and the 16:52 note on the zip contents and the version check.
 - Impact on other modules / phases: `app` only (`scenarios/ScenarioViewer`, `AiPane`, `ai-pack`, `formats`, `versions`, `leave-guard`, `router`); `workweek/schemas` exports `bundledSchemas` and `latestVersion`. No data format changed.
 
-## SCR-055: `.scnr` JSON Schema and a Full Scenario Test that samples every schema feature
+## SCR-056: `.scnr` JSON Schema and a Full Scenario Test that samples every schema feature
 - Date / milestone: 2026-12-21, round-3 feedback item 14 (and the 16:37 note on finishes).
 - Status: implemented-pending-spec
 - Spec sections affected: docs/scenario-folders.md (the `.scnr` and a new Full Scenario Test section), docs/workweek/tools/check_example.py (now takes a `.scnr`), docs/workweek/README.md.

@@ -94,8 +94,10 @@ describe("lazy floor loading (SCR-040)", () => {
     const world = lazy.scenario?.world;
     const start = world?.starts[0]?.floorId ?? "";
     expect(world?.models.has(start)).toBe(true);
-    expect(world?.deferred).toEqual([]);
+    // The second floor is built when the player first goes there.
+    expect(world?.deferred).toEqual(["f2-floor"]);
     expect(world?.checkFloor(start)).toEqual([]);
+    expect(world?.checkFloor("f2-floor")).toEqual([]);
     expect(world?.coworkers.every((c) => c.approach !== undefined)).toBe(true);
   }, 30000);
 });

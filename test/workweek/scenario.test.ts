@@ -55,7 +55,7 @@ describe("Work Week fixture", () => {
     const world = r.scenario?.world;
     expect(world?.starts.map((s) => s.id)).toEqual(["west-desk", "east-desk"]);
     expect(world?.coworkers.every((c) => c.approach !== undefined)).toBe(true);
-    expect(world?.spec.floors[0]?.obstacles.filter((o) => o.kind === "furnishing").length).toBe(16);
+    expect(world?.spec.floors[0]?.obstacles.filter((o) => o.kind === "furnishing").length).toBe(17);
   });
 
   it("loads variant Bob (alternate palettes) with his identity", () => {
@@ -67,11 +67,14 @@ describe("Work Week fixture", () => {
     );
   });
 
-  it("resolves finishes: the conference room keeps the default floor", () => {
+  it("resolves finishes: white walls, gray floors, a few rooms slightly different", () => {
     const f = load().scenario?.finishes;
-    expect(f?.defaultFloor).toBe("#929AA3");
-    expect(f?.rooms.get("f1-floor/f1-conference")).toEqual({ wall: "#DEE8EF" });
-    expect(f?.rooms.has("f1-floor/f1-kitchen")).toBe(false);
+    expect(f?.defaultFloor).toBe("#8C8C8C");
+    expect(f?.defaultWall).toBe("#FFFFFF");
+    expect(f?.rooms.get("f1-floor/f1-conference")).toEqual({ floor: "#8A8F96", wall: "#EAF1F8" });
+    expect(f?.rooms.get("f1-floor/f1-kitchen")).toEqual({ wall: "#FBF1E2" });
+    expect(f?.rooms.get("f2-floor/f2-it")).toEqual({ floor: "#6E7378", wall: "#F4F4F4" });
+    expect(f?.rooms.has("f1-floor/f1-office-west")).toBe(false);
   });
 
   it("has valid Sudoku solutions and a feasible meeting pool", () => {

@@ -33,7 +33,10 @@ with only a `.scnr` and a floor spec is playable (walk the building, no gameplay
 
 ## The `.scnr` file
 
-JSON, format `9to5-scenario`, version 2. Code: `src/workweek/package.ts` (zod schema).
+JSON, format `9to5-scenario`, version 2. Code: `src/workweek/package.ts` (zod schema); the JSON Schema
+`docs/workweek/schemas/scenario.v2.schema.json` is generated from it (`UPDATE_SCHEMAS=1 npm test` rewrites
+it; a test fails when they differ). The Scenario Editor's version check and the whole-scenario Create
+from AI zip use it like every other schema.
 
 | Field         | Required | Meaning                                                                   |
 | ------------- | -------- | ------------------------------------------------------------------------- |
@@ -119,6 +122,43 @@ A file the package names that is missing, a wrong path, a duplicate variant id o
 no start computer are reported when the scenario loads (Scenario Inspector, Play). Play uses the
 first variant, or the one in the link (`#/play/preset%2Ffull-scenario-test?mode=timed&variant=bob`); a variant
 picker on the Play screen comes later.
+
+## The Full Scenario Test and its coverage
+
+`content/preset/full-scenario-test/` is the baseline for testing every schema and config (round 3,
+14a). When a feature changes or adds a schema field or enum value, put a sample of it in this
+scenario in the same change. `test/presets/full-scenario-coverage.test.ts` walks each schema
+against the scenario's files and fails for any property, enum value or `const` the schemas offer
+and the scenario does not use. It lists each exception with its reason (a building has one scale
+method; two variants cannot show three values of a look field; the legacy finishes `decorationBank`).
+It also fails when a newly bundled schema has no file in the scenario.
+
+**Building** (36 m by 14 m, two floors, `fb-workweek-demo`). One long corridor runs along y = 6 to 8 on both floors; both start
+rooms are on it.
+
+| Floor 1 (west to east)                                                                                  | Floor 2 (west to east)                                                              |
+| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| West office 101 (Alice), East office 102 (Bob), Team office 103                                          | Hoteling 201, Large conference 202 (double door), Break room 203                    |
+| Stairwell 107 (stairs up), Elevator (elevator door), **Lobby** (kind lobby, double door to outside)      | Stairwell (stairs down), Elevator, IT room 204                                      |
+| Small conference 104, Break room 105, Restroom 106                                                       | Open work area 205 (kind `open`, 8 m `opening`), Unlabeled room 206 (`unknown`)    |
+| Supply storage 108 (restricted), Mail 109, Copy 110                                                     | Utility 207 and a void over the mail and copy rooms                                  |
+
+It also holds a column, a fixed counter, a planter (`other`) and a shaft (obstacles), every POI kind,
+the stairs and elevator connectors, notes, wall and floor heights, and the wall kinds. Routes from
+Bob's desk (x 12): break room 4 m, the east wing (stairs, lift, storage) 14 to 24 m along the
+corridor, lobby 22 m. Floor 2 is reached by the stairs or lift at x 25 to 28.
+
+**Finishes**: the default preset has white walls (`#FFFFFF`) and gray floors (`#8C8C8C`). Five
+rooms use slightly different presets (conference blue, warm kitchen, stone lobby, a darker floor in
+the IT room); the restroom and the second-floor conference room have their windows off.
+`proceduralWindows` is on (the renderer ignores it until the windows work lands).
+
+**Content**: every difficulty (easy, medium, hard) has a trivia question, a Sudoku and a task; a
+task offer or schedule email deadline falls on each weekday; a conversation offer carries a
+reputation range; a furnishing placement uses an absolute `at`; definitions use `color` and `modelKey`.
+
+Check a package outside the game with `python docs/workweek/tools/check_example.py [path/to.scnr]`
+(needs Python 3.9+ and `jsonschema`; it checks every variant and defaults to this scenario).
 
 ## For an AI writing a scenario
 

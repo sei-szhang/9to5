@@ -25,7 +25,7 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     expect(demo?.name).toBe("Full Scenario Test");
     expect(demo?.meta.author).toBe("9to5 project");
     expect(demo?.metaProblems).toEqual([]);
-    expect(demo?.floors).toBe(1);
+    expect(demo?.floors).toBe(2);
     expect(demo && isEditable(demo)).toBe(false);
   });
 

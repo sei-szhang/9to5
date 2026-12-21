@@ -37,13 +37,25 @@
           }
         },
         {
-          "day": "wed"
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-medium",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "thu",
           "offer": {
             "type": "conversation",
-            "ep": 2
+            "ep": 2,
+            "reputation": {
+              "min": 30,
+              "max": 90
+            }
           }
         },
         {
@@ -95,7 +107,15 @@
           }
         },
         {
-          "day": "thu"
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "review-hard",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "fri",
@@ -130,7 +150,15 @@
           "day": "thu"
         },
         {
-          "day": "fri"
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-hard",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
         }
       ]
     }

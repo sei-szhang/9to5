@@ -18,6 +18,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
 | (menu PR) | Start menu (Map M, Tasks T, Chat Enter, Log L, Settings G; Esc opens the Menu since SCR-046), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
 | (table PR) | Task list is a sortable table with quick filters; lifecycle tests for #95 | SCR-048, D-105 |
+| (help PR) | Help button with a shared 2 h cooldown in quiz and Sudoku (no LLM help or in-task chat) | SCR-056, D-114 |
 | (chat PR) | Chat window above the Menu with Chat and Events tabs and in-game time stamps; work talks raise an event; task list with status/type labels, Rewards line and "hh:mm left"; Tasks button at top left removed; version line removed from Settings | SCR-043, D-099 |
 | (first-person PR) | First-person view: eye button next to the camera buttons; W/S walk, A/D turn, Q/E strafe, right-drag looks around and eases back while walking; touch joystick; `GameSession.playerFacing()` / `viewCone()` for the chat cone | SCR-049, D-107 |
 | (chat cone PR) | Local chat is answered by the nearest coworker in a frontal cone (35°, 4 m, same room); Enter shows a flashing triangle on the floor; "No one in front of you" hint | SCR-051, D-109 |
@@ -43,7 +44,7 @@ How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Time
 
 ## Known gaps (Work Week 1.2 and later)
 
-- 1.2: skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload, Ask for help in quiz and Sudoku. Local chat (Enter) exists: SCR-038, D-091.
+- 1.2: skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload. Local chat (Enter) exists: SCR-038, D-091.
 - 1.3: Calendar and meetings. Meeting invites are not delivered yet.
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 

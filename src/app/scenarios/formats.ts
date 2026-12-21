@@ -87,7 +87,7 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Puzzles",
     group: "library",
     depends: [],
-    about: "the minigame boards (6x6 Sudoku)",
+    about: "the minigame boards (4x4 Sudoku; 6x6 also works)",
   },
   {
     format: "9to5-setup",

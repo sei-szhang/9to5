@@ -1,6 +1,5 @@
 import type { Rng } from "../core";
 import type { Board } from "./sudoku";
-import { SUDOKU_SIZE } from "./sudoku";
 
 /** Cooldown after any help, in in-game minutes, when the gameplay rules do not set one (2 h). */
 export const DEFAULT_HELP_COOLDOWN_MINUTES = 120;
@@ -39,14 +38,18 @@ export function boostedProbability(p: number, boost: number): number {
 
 /**
  * Fills most of a Sudoku: about three quarters of the cells that are empty or wrong get the
- * solution's value, the rest stay as they were. Correct entries are kept.
+ * solution's value, the rest stay as they were, but at least one (and on small boards exactly
+ * one) stays open so the player still finishes it. Correct entries are kept.
  */
 export function solveMost(board: Board, solution: Board, rng: Rng): Board {
   const todo: [number, number][] = [];
-  for (let r = 0; r < SUDOKU_SIZE; r += 1)
-    for (let c = 0; c < SUDOKU_SIZE; c += 1)
-      if (board[r]?.[c] !== solution[r]?.[c]) todo.push([r, c]);
-  const keep = todo.length - Math.ceil(todo.length * SUDOKU_HELP_SHARE);
+  const n = solution.length;
+  for (let r = 0; r < n; r += 1)
+    for (let c = 0; c < n; c += 1) if (board[r]?.[c] !== solution[r]?.[c]) todo.push([r, c]);
+  const keep = Math.min(
+    todo.length,
+    Math.max(1, todo.length - Math.ceil(todo.length * SUDOKU_HELP_SHARE)),
+  );
   const fill = [...todo];
   for (let i = 0; i < keep; i += 1) fill.splice(rng.int(0, fill.length - 1), 1);
   const next = board.map((row) => [...row]);

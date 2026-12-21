@@ -18,7 +18,7 @@
     "scheduleBank": "lib/schedule-bank.json",
     "puzzleBanks": [
       {
-        "gameType": "sudoku-6x6",
+        "gameType": "sudoku-4x4",
         "file": "lib/sudoku-puzzles-bank.json"
       }
     ]

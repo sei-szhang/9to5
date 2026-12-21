@@ -10,6 +10,7 @@ import {
   type ChatSpot,
 } from "./chat";
 import { formatStamp } from "../workweek";
+import type { WorldContext } from "./llm-context";
 import type { EventLog, GameEvent } from "./events";
 import "./workweek.css";
 
@@ -17,6 +18,8 @@ import "./workweek.css";
 export interface ChatLayerProps {
   readonly llm: ChatLlm | undefined;
   readonly people: readonly ChatPerson[];
+  /** The world as the NPC prompt sees it (time, player identity). */
+  readonly world?: () => WorldContext;
   readonly spot: () => ChatSpot | undefined;
   /** The player's frontal cone, or undefined when not in play. */
   readonly cone: () => ChatCone | undefined;
@@ -169,6 +172,7 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
           latest.current.onInteraction?.(id);
         },
         now: () => latest.current.events.now(),
+        world: () => latest.current.world?.() ?? {},
       }),
     [],
   );

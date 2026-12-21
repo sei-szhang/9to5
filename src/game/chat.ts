@@ -1,4 +1,5 @@
 import type { LlmMessage, Vec2 } from "../core";
+import { npcMessages, type WorldContext } from "./llm-context";
 
 /** Longest text a speech bubble shows; the chat window keeps the full text. */
 export const BUBBLE_MAX_CHARS = 60;
@@ -6,9 +7,6 @@ export const BUBBLE_MAX_CHARS = 60;
 export const BUBBLE_MS = 6000;
 /** Longest message the input box accepts. */
 export const CHAT_MAX_CHARS = 300;
-/** Chat lines (yours and replies) sent along as conversation memory. */
-const HISTORY_LINES = 8;
-
 /** Shown (in its own color) when nobody answered because no LLM is connected. */
 export const NO_ONE_HEARS = "No one, not even AI, hears you...";
 /** Shown when an LLM is connected but nobody is in the room. */
@@ -28,6 +26,7 @@ export interface ChatEntry {
 export interface ChatPerson {
   readonly id: string;
   readonly name: string;
+  readonly title?: string | undefined;
   readonly personality: string;
   readonly floorId: string;
   readonly roomId: string;
@@ -80,28 +79,25 @@ export function nearestInCone(
   return best?.p;
 }
 
-/** Prompt for the coworker's reply: who they are, then the recent conversation. */
+/** Prompt for the coworker's reply: world and NPC context, guardrails, the last few lines. */
 export function replyMessages(
   person: ChatPerson,
   log: readonly ChatEntry[],
   text: string,
+  world: WorldContext = {},
 ): LlmMessage[] {
-  const persona = person.personality ? ` Your manner: ${person.personality}.` : "";
-  const system =
-    `You are ${person.name}, a coworker in an office in the 9to5 game. A colleague who just ` +
-    `walked into your room speaks to you.${persona} Answer in character, in one or two short ` +
-    `sentences, plain text only.`;
   const recent = log
     .filter((e) => e.from === "you" || (e.from === "npc" && e.name === person.name))
-    .slice(-HISTORY_LINES);
-  return [
-    { role: "system", content: system },
-    ...recent.map((e): LlmMessage => ({
-      role: e.from === "you" ? "user" : "assistant",
+    .map((e) => ({
+      role: e.from === "you" ? ("user" as const) : ("assistant" as const),
       content: e.text,
-    })),
-    { role: "user", content: text },
-  ];
+    }));
+  return npcMessages(
+    world,
+    { name: person.name, title: person.title, personality: person.personality },
+    recent,
+    text,
+  );
 }
 
 /** What the chat controller needs from the game. All of it is replaceable in tests. */
@@ -119,6 +115,8 @@ export interface ChatDeps {
   readonly onInteraction?: (personId: string) => void;
   /** The game's week minute now, for time stamps; undefined without a clock. */
   readonly now?: () => number | undefined;
+  /** The world as prompts see it (time, player identity); read at each send. */
+  readonly world?: () => WorldContext;
   readonly setTimer?: (fn: () => void, ms: number) => unknown;
   readonly clearTimer?: (handle: unknown) => void;
 }
@@ -165,7 +163,9 @@ export class ChatController {
       return;
     }
     try {
-      const reply = (await llm.send(replyMessages(person, earlier, text))).trim();
+      const reply = (
+        await llm.send(replyMessages(person, earlier, text, this.deps.world?.()))
+      ).trim();
       this.deps.onAiMessage();
       if (reply === "") return;
       this.deps.onInteraction?.(person.id);

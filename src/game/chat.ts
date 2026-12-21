@@ -159,6 +159,8 @@ export interface ChatDeps {
   readonly onAiMessage: () => void;
   /** Called when a coworker answered the player (a conversation for the NPC interaction log). */
   readonly onInteraction?: (personId: string) => void;
+  /** The player's line is addressed to this coworker (a walker stops to listen, SCR-110). */
+  readonly onAddress?: (personId: string) => void;
   /** The game's week minute now, for time stamps; undefined without a clock. */
   readonly now?: () => number | undefined;
   /** The world as prompts see it (time, player identity); read at each send. */
@@ -210,6 +212,7 @@ export class ChatController {
       this.add("system", "", NO_ONE_IN_FRONT);
       return;
     }
+    this.deps.onAddress?.(person.id);
     try {
       const reply = (
         await llm.send(replyMessages(person, earlier, text, this.deps.world?.()))

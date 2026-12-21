@@ -4,11 +4,13 @@ import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
+  type CoworkerPlacement,
   type DayTime,
   type MeetingCandidate,
   type ReputationGate,
   type ScenarioFiles,
   type ScenarioProblem,
+  type Setup,
   type TaskDefinition,
   type Weekday,
 } from "./types";
@@ -124,6 +126,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
       out.push({ file, id: c.id, message: "The coworker stands outside their space." });
     }
     weekdays(file, c.id, c.days, out);
+    if (c.walk) checkWalk(file, plan, c, s.personBindings, out);
     for (const d of c.days) {
       const o = d.offer;
       if (!o) continue;
@@ -135,6 +138,42 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     }
   }
   checkBindings(f, plan, placements, out);
+}
+
+/**
+ * A walking coworker (SCR-110): rooms on their own floor, sensible times, and no task that sends
+ * the player to them (a bound person must be found where the setup puts them).
+ */
+function checkWalk(
+  file: string,
+  plan: PlanIndex,
+  c: CoworkerPlacement,
+  bindings: Setup["personBindings"],
+  out: Out,
+): void {
+  const walk = c.walk;
+  if (!walk) return;
+  const id = `${c.id}/walk`;
+  for (const room of walk.where.rooms) space(plan, file, id, c.floorId, room, out);
+  if (walk.where.type === "random" && walk.where.rooms.every((r) => r === c.spaceId))
+    out.push({ file, id, message: "A random walk needs a room other than the coworker's own." });
+  const when = walk.when;
+  if (when.type === "random" && when.everyMinutes.min > when.everyMinutes.max)
+    out.push({ file, id, message: "everyMinutes.min is larger than everyMinutes.max." });
+  if (when.type === "scheduled") {
+    for (const t of when.times) {
+      const m = minutesOf(t);
+      if (!(m >= minutesOf(DAY_START) && m < minutesOf(DAY_END)))
+        out.push({ file, id, message: `Walk time ${t} is outside the workday (09:00–16:59).` });
+    }
+  }
+  for (const b of bindings)
+    if (b.coworkerId === c.id)
+      out.push({
+        file,
+        id,
+        message: `Binding "${b.key}" sends the player to this coworker, so they must not walk.`,
+      });
 }
 
 function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string>, out: Out): void {

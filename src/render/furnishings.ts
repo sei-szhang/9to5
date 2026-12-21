@@ -41,6 +41,10 @@ export interface CoworkerVisual {
   readonly personality: { readonly label: string; readonly color: string };
   /** Looks (height, size, colors, hair, face); the default figure when unset. */
   readonly look?: PersonLookInput | undefined;
+  /** Walking right now (walkers, SCR-110); position, facing and room are then read every frame. */
+  readonly moving?: boolean;
+  /** Walk cycle phase (radians). */
+  readonly phase?: number;
 }
 
 /** Surface colors (keys `floorId/roomId`); unset fields use the renderer's palette. */
@@ -150,6 +154,14 @@ function builtIn(f: FurnishingVisual): THREE.Object3D {
   return mesh;
 }
 
+/** A drawn coworker. */
+interface PersonView {
+  character: Character;
+  badge: THREE.Sprite;
+  visual: CoworkerVisual;
+  bubble: THREE.Sprite | undefined;
+}
+
 /** Draws a scenario's furnishings and coworkers on the loaded floor (SCR-033). */
 export class FurnishingLayer {
   readonly group = new THREE.Group();
@@ -158,15 +170,7 @@ export class FurnishingLayer {
   private floorId = "";
   private elevation = 0;
   private items: { object: THREE.Object3D; roomId: string; own: boolean }[] = [];
-  private people = new Map<
-    string,
-    {
-      character: Character;
-      badge: THREE.Sprite;
-      visual: CoworkerVisual;
-      bubble: THREE.Sprite | undefined;
-    }
-  >();
+  private people = new Map<string, PersonView>();
   /** Text of each coworker's speech bubble (chat), kept across floor changes. */
   private speech = new Map<string, string>();
   private badges = new Map<string, CoworkerBadge | undefined>();
@@ -305,26 +309,40 @@ export class FurnishingLayer {
   setHidden(hidden: ReadonlySet<string>): void {
     this.hidden = hidden;
     for (const i of this.items) i.object.visible = !hidden.has(i.roomId);
-    for (const p of this.people.values()) {
-      const shown = !hidden.has(p.visual.roomId);
-      p.character.root.visible = shown;
-      p.badge.visible = shown;
-      if (p.bubble) p.bubble.visible = shown;
-    }
+    for (const p of this.people.values()) this.showPerson(p);
   }
 
-  /** Plays the coworkers' idle animation. */
+  private showPerson(p: PersonView): void {
+    // A walker who left the floor (or the scene) is not drawn here.
+    const shown = p.visual.floorId === this.floorId && !this.hidden.has(p.visual.roomId);
+    p.character.root.visible = shown;
+    p.badge.visible = shown;
+    if (p.bubble) p.bubble.visible = shown;
+  }
+
+  /**
+   * Plays the coworkers' idle or walk animation and keeps walkers' badges, bubbles, pick anchors
+   * and room visibility where they are now (SCR-110).
+   */
   update(dt: number): void {
     for (const p of this.people.values()) {
       const c = p.visual;
+      const [x, z] = c.position;
       p.character.update(
-        c.position[0],
+        x,
         this.elevation,
-        c.position[1],
+        z,
         c.facing,
-        { state: "idle", phase: 0 },
+        c.moving ? { state: "walk", phase: c.phase ?? 0 } : { state: "idle", phase: 0 },
         dt,
       );
+      if (c.moving === undefined) continue;
+      p.badge.position.set(x, p.badge.position.y, z);
+      if (p.bubble) p.bubble.position.set(x, p.bubble.position.y, z);
+      p.character.root.traverse((o) => {
+        o.userData.anchor = c.position;
+      });
+      this.showPerson(p);
     }
   }
 

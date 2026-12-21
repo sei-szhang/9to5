@@ -75,7 +75,7 @@ An arrow means "refers to ids in". If you rename or delete an id, fix everything
 **Configs** (one file per variant, or shared)
 
 - `variants.json`: the ways to play: player name, title, looks, start room and the config files used.
-- `setup.json`: which coworker stands where, and which dialogue and tasks they are bound to.
+- `setup.json`: which coworker stands where (or walks around their floor, `walk`), and which dialogue and tasks they are bound to.
 - `furnishings.json`: where each furnishing goes; any mix of palettes.
 - `player-schedule-setup.json`: which schedule entries your day uses and where they happen.
 - `gameplay-rules.json`: the numbers behind rewards, penalties and timing.

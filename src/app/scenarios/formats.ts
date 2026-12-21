@@ -105,7 +105,8 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Coworkers",
     group: "config",
     depends: [FLOOR, "9to5-people-bank", "9to5-dialogue-bank", "9to5-task-bank"],
-    about: "where coworkers stand and which dialogue and tasks they are bound to",
+    about:
+      "where coworkers stand or walk (random rooms or a route, at random or scheduled times) and which dialogue and tasks they are bound to",
   },
   {
     format: "9to5-furnishing-layout",

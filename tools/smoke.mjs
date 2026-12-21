@@ -179,6 +179,37 @@ try {
   await shot("3f-click-coworker");
   await close.click();
 
+  step = "first person";
+  // The eye button switches to first person at head height (SCR-049): S backs away from Devon
+  // (the way we came), D turns in place, and the button switches back.
+  const e2e = () =>
+    page.evaluate(() => {
+      const h = globalThis.__nineToFiveE2E;
+      return { fp: h.firstPerson(), facing: h.facing(), pos: h.playerPos() };
+    });
+  await page.getByRole("button", { name: "First-person view" }).click();
+  const fp0 = await e2e();
+  if (!fp0.fp) throw new Error("the eye button did not switch to first person");
+  await page.keyboard.down("KeyS");
+  await page.waitForTimeout(400);
+  await page.keyboard.up("KeyS");
+  await page.waitForTimeout(300);
+  const fp1 = await e2e();
+  if (Math.hypot(fp1.pos[0] - fp0.pos[0], fp1.pos[1] - fp0.pos[1]) < 0.3) {
+    throw new Error("S did not walk backward in first person");
+  }
+  await page.keyboard.down("KeyD");
+  await page.waitForTimeout(500);
+  await page.keyboard.up("KeyD");
+  const fp2 = await e2e();
+  const turned = Math.abs(
+    Math.atan2(Math.sin(fp2.facing - fp1.facing), Math.cos(fp2.facing - fp1.facing)),
+  );
+  if (turned < 0.4) throw new Error("D did not turn in first person");
+  await shot("3g-first-person");
+  await page.getByRole("button", { name: "Third-person view" }).click();
+  if ((await e2e()).fp) throw new Error("the eye button did not switch back to third person");
+
   step = "scenario editor";
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });

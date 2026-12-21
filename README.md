@@ -42,7 +42,9 @@ the 9-to-5 clock. **Refresh**, Save, Create, Import and Delete write `content/us
 the Scenario Viewer, a tab per part of the scenario, and checks its floorplan spec. Controls: WASD or arrow keys
 (camera-relative), click or hold to walk (always running), click stairs, elevators, computers and
 coworkers to use them, mouse wheel to zoom, T for the task list, M for the floor map, L for the
-log, G for Settings, Esc for the Menu, F3 for the performance overlay. The Menu button
+log, G for Settings, Esc for the Menu, F3 for the performance overlay. The eye button by the
+minimap switches to first person (W/S walk, A/D turn, Q/E strafe, right-drag looks around; a
+joystick on touch screens). The Menu button
 (bottom left) opens all of these.
 
 Preset buildings live in `content/preset/{demo,loop}-office/` and are generated from `fixtures/truth/` with `npm run presets`

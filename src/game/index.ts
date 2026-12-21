@@ -10,9 +10,17 @@ export {
   type MapView,
   type ObjectMenu,
   type SessionOptions,
+  type ViewCone,
 } from "./session";
+export {
+  FIRST_PERSON_CONFIG,
+  FirstPersonView,
+  easeToward,
+  inViewCone,
+  type FirstPersonInput,
+} from "./first-person";
 export { objectAt, roomTitle, type ObjectAction, type ObjectInfo } from "./object-info";
-export { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
+export { applyKey, directionFor, firstPersonInput, noKeys, type HeldKeys } from "./input";
 export {
   drawMapLabels,
   fitPlan,

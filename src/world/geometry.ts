@@ -27,7 +27,7 @@ export type BoxKind =
   | "column"
   | "shaft"
   | "stair"
-  /** Treads that descend from the landing (stairs down, D-105). */
+  /** Treads that descend from the landing (stairs down, D-106). */
   | "stair-down";
 
 /** Procedural prop kinds (doc 07 §3). */
@@ -534,7 +534,7 @@ function obstacleBoxes(
   ];
 }
 
-/** Which way a flight of stairs leads from a floor (D-105). */
+/** Which way a flight of stairs leads from a floor (D-106). */
 export type StairKind = "up" | "down" | "both";
 
 /**

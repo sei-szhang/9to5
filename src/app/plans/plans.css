@@ -178,6 +178,12 @@
   tab-size: 2;
   white-space: pre;
 }
+/* Read-only viewers (presets, the .scnr text) are light gray: not editable. */
+.fp-json__text:read-only,
+.scn-scnr__text:read-only {
+  background: #ececec;
+  color: #333;
+}
 .fp-json__status {
   font: 0.75rem monospace;
   color: #5c6370;

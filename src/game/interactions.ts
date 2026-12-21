@@ -36,3 +36,23 @@ export function recordInteraction(
     minute,
   });
 }
+
+/** Consecutive conversations with the same coworker, shown once (round-3b item 1). */
+export interface InteractionGroup {
+  /** The latest conversation of the run of conversations. */
+  readonly latest: Interaction;
+  /** How many conversations in a row. */
+  readonly count: number;
+}
+
+/** Folds a newest-first log: adjacent entries with the same person become one group. */
+export function groupInteractions(log: readonly Interaction[]): InteractionGroup[] {
+  const out: InteractionGroup[] = [];
+  for (const e of log) {
+    const last = out[out.length - 1];
+    if (last?.latest.personId === e.personId)
+      out[out.length - 1] = { latest: last.latest, count: last.count + 1 };
+    else out.push({ latest: e, count: 1 });
+  }
+  return out;
+}

@@ -601,7 +601,7 @@ function ScopeButtons(props: {
         disabled={props.dirty === 0}
         onClick={props.onSave}
       >
-        Save {props.label}
+        Save
       </button>
       <button
         type="button"

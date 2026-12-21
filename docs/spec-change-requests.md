@@ -517,3 +517,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3 item 25.
 - Impact on other modules / phases: `workweek` (`walking.ts`, `walk-config.ts`, types, checks, world obstacles), `game` (scene poses are live: spots, map symbols, chat people and the renderer read them; session steps walkers, opens doors they pass for drawing only, `pauseCoworker`, `coworkerCone` for greetings), `render` (walk animation and moving badges), headless playtest (`coworker(id)`). Schema: setup v3 gains an optional field (no version bump; older files stay valid).
 
+## SCR-111: "Test: NPC behaviours" preset
+- Date / milestone: 2026-12-21, round-3 item 25 follow-up (focused presets, SCR-150).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (presets).
+- Change: A new bundled preset `content/preset/test-npc-behaviours/` reuses the Full Scenario Test blueprint and library with its own `cfg/setup.json` and the Alice variant only. Devon stands still in the west office; Priya walks to random rooms every 5–10 minutes, Theo walks a route (east office, conference room, west office, corridor) every 5–10 minutes, and Lena walks a route at fixed times from 09:02. All start in or beside the west office, next to Alice's desk.
+- Reason: Testing walking coworkers in the Full Scenario Test meant walking across the floor and waiting; this preset shows every kind within the first minutes.
+- Impact on other modules / phases: content only; preset count tests and `test/e2e/play-presets.test.ts` include it.
+

@@ -115,3 +115,17 @@
 .scn-leave p {
   margin-top: 0;
 }
+.scn-variant {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 0.5rem;
+}
+.scn-variant__score {
+  font-size: 0.85em;
+}
+.scn-settings {
+  display: grid;
+  gap: 0.6rem;
+}

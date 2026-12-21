@@ -30,7 +30,7 @@ export interface RunSave {
 export interface RunSaves {
   readonly list: readonly RunSave[];
   /** Saves the state after `endedDay` as the start of the next day; replaces an older save of it. */
-  readonly save: (endedDay: number) => void;
+  readonly save: (endedDay: number) => RunSave;
   /** The state at Monday 9:00, before anything happened. */
   readonly start: RunSave;
 }
@@ -51,7 +51,7 @@ export function useRunSaves(
     [run],
   );
   const [list, setList] = useState<readonly RunSave[]>([]);
-  const save = (endedDay: number): void => {
+  const save = (endedDay: number): RunSave => {
     const next: RunSave = {
       day: endedDay + 1,
       run: run?.snapshot(),
@@ -61,6 +61,7 @@ export function useRunSaves(
     setList((old) =>
       [...old.filter((s) => s.day !== next.day), next].sort((a, b) => a.day - b.day),
     );
+    return next;
   };
   return { list, save, start };
 }

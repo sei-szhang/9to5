@@ -60,3 +60,31 @@ describe("Calendar and meetings (round 3 item 27, #102, #103)", () => {
     expect(g.calendar(WED)[0]?.state.rsvp).toBe("accepted");
   });
 });
+
+describe("Test: Meetings preset", () => {
+  it("has an invitation meeting and an unannounced one soon after 9:00, near the start", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { loadPackage } = await import("../../src/workweek");
+    const dir = "content/preset/test-meetings/";
+    const load = loadPackage(
+      (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
+      "test-meetings.scnr",
+      {
+        asset: (p) => new Uint8Array(readFileSync(dir + p)),
+        now: "2000-01-01T00:00:00.000Z",
+        appVersion: "test",
+      },
+    );
+    if (!load.scenario) throw new Error(JSON.stringify(load.problems));
+    const g = new Playtest(load.scenario);
+    g.skipTo(MON, 9 * 60 + 5);
+    const ids = g.calendar(MON).map((e) => [e.meeting.id, e.meeting.notice]);
+    expect(ids).toEqual([
+      ["mon-sync", "invitation"],
+      ["mon-huddle", "calendar"],
+    ]);
+    g.skipTo(MON, 9 * 60 + 12);
+    expect(g.teleportToMeeting("mon-sync")).toBeUndefined();
+    expect(g.floorId()).toBe("f1-floor");
+  });
+});

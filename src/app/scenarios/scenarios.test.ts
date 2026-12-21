@@ -36,6 +36,7 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     expect(ids.sort()).toEqual([
       "preset/blueprint-schema",
       "preset/full-scenario-test",
+      "preset/test-meetings",
       "preset/test-minigames",
       "preset/test-social-reputation",
     ]);
@@ -102,7 +103,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per scenario, each with a valid <folder>.scnr", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(4);
+    expect(folders.length).toBe(5);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeScenario({ id: f.id, source: "preset", files: f.files });

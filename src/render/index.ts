@@ -1,6 +1,7 @@
 /** Public API of `render`: Three.js scene from `world` geometry, camera, cutaway, minimap (doc 07). */
 export {
   createRenderer,
+  type FirstPersonCamera,
   type FrameInput,
   type QualityPreset,
   type RenderEntity,

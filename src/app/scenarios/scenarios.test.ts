@@ -5,9 +5,16 @@ import { bundledFolder, bundledFolders, bundledSummaries, sourceOf } from "./bun
 import { openFolder } from "./open";
 
 const STAMP = { now: "2026-12-19T00:00:00.000Z", appVersion: "test" };
-const DEMO_ID = "preset/work-week-demo";
-const DEMO = "content/preset/work-week-demo/";
-const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}example-floor.9to5.json`, "utf8"));
+const DEMO_ID = "preset/full-scenario-test";
+const DEMO = "content/preset/full-scenario-test/";
+const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}floor-spec.json`, "utf8"));
+/** A `.scnr` with a floor spec only. */
+const soloPackage = (name: string, floorSpec = "office.json"): unknown => ({
+  format: "9to5-scenario",
+  version: 2,
+  name,
+  floorSpec,
+});
 
 describe("scenario summaries (SCR-036, SCR-042)", () => {
   it("shows the Full Scenario Test as a complete preset, named by its metadata", () => {
@@ -26,7 +33,7 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     const ids = bundledSummaries()
       .filter((s) => s.source === "preset")
       .map((s) => s.id);
-    expect(ids.sort()).toEqual(["preset/schema-example", "preset/work-week-demo"]);
+    expect(ids.sort()).toEqual(["preset/floor-spec-schema", "preset/full-scenario-test"]);
   });
 
   it("has no single-floor presets any more (human feedback 19)", () => {
@@ -38,9 +45,13 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     const s = summarizeScenario({
       id: "user/solo",
       source: "user",
-      files: new Map([["office.json", plan()]]),
+      files: new Map([
+        ["solo.scnr", soloPackage("Solo")],
+        ["office.json", plan()],
+      ]),
     });
     expect(s.hasSetup).toBe(false);
+    expect(s.variants).toEqual([]);
     expect(s.name).toBe("Solo");
     expect(s.elements.floorplan.present).toBe(true);
     expect(ELEMENTS.filter((e) => s.elements[e.id].present).map((e) => e.id)).toEqual([
@@ -48,13 +59,21 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     ]);
   });
 
-  it("counts a file the setup names but the folder lacks as missing", () => {
+  it("lists the variants of the Full Scenario Test", () => {
+    const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
+    expect(demo?.variants).toEqual([
+      { id: "alice", name: "Alice" },
+      { id: "bob", name: "Bob" },
+    ]);
+  });
+
+  it("counts a file the .scnr names but the folder lacks as missing", () => {
     const folder = bundledFolder(DEMO_ID);
     const files = new Map(folder?.files);
-    files.delete("task-bank.json");
-    const s = summarizeScenario({ id: "user/x", source: "user", files });
+    files.delete("lib/task-bank.json");
+    const s = summarizeScenario({ id: DEMO_ID, source: "user", files });
     expect(s.elements.tasks.present).toBe(false);
-    expect(s.elements.tasks.files).toEqual([{ name: "task-bank.json", present: false }]);
+    expect(s.elements.tasks.files).toEqual([{ name: "lib/task-bank.json", present: false }]);
     expect(s.elements.people.present).toBe(true);
     expect(isComplete(s)).toBe(false);
   });
@@ -63,7 +82,7 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     const s = summarizeScenario({
       id: "user/odd-one",
       source: "user",
-      files: new Map([["scenario.json", { format: "nope", version: 2 }]]),
+      files: new Map([["odd-one.scnr", { format: "nope", version: 1 }]]),
     });
     expect(s.metaProblems.length).toBeGreaterThanOrEqual(3);
     expect(s.name).toBe("Odd One");
@@ -76,13 +95,14 @@ describe("the content folder layout (SCR-042)", () => {
     expect(dirs.map((d) => d.name).sort()).toEqual(["preset", "user"]);
   });
 
-  it("holds one folder per scenario, each with a valid scenario.json", () => {
+  it("holds one folder per scenario, each with a valid <folder>.scnr", () => {
     const folders = bundledFolders();
     expect(folders.length).toBe(2);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeScenario({ id: f.id, source: "preset", files: f.files });
-      expect(f.files.has("scenario.json"), `${f.id} has scenario.json`).toBe(true);
+      const scnr = `${f.id.slice(f.id.indexOf("/") + 1)}.scnr`;
+      expect(f.files.has(scnr), `${f.id} has ${scnr}`).toBe(true);
       expect(s.metaProblems, f.id).toEqual([]);
     }
     for (const entry of readdirSync("content/preset", { withFileTypes: true })) {
@@ -91,28 +111,51 @@ describe("the content folder layout (SCR-042)", () => {
   });
 
   it("keeps the content copy of the schema example identical to the docs copy", () => {
-    expect(readFileSync("content/preset/schema-example/floorplan.json", "utf8")).toBe(
+    expect(readFileSync("content/preset/floor-spec-schema/floor-spec.json", "utf8")).toBe(
       readFileSync("docs/floorplan-spec/schema-example.json", "utf8"),
     );
-    const row = bundledSummaries().find((s) => s.id === "preset/schema-example");
+    const row = bundledSummaries().find((s) => s.id === "preset/floor-spec-schema");
     expect(row?.floors).toBe(2);
     expect(row && presentCount(row)).toBe(1);
   });
 });
 
 describe("opening a scenario folder", () => {
-  it("opens the demo with its seven GLBs", () => {
+  it("opens the demo with its seven GLBs in lib/assets, as the bank names them", () => {
     const folder = bundledFolder(DEMO_ID);
     expect(folder?.assets.size).toBe(7);
+    expect(folder?.assets.has("lib/assets/chair.glb")).toBe(true);
     const opened = folder && openFolder(folder, STAMP);
     expect(opened?.kind).toBe("scenario");
-    if (opened?.kind === "scenario") expect(opened.scenario.world.starts.length).toBe(2);
+    if (opened?.kind !== "scenario") return;
+    expect(opened.scenario.world.starts.length).toBe(2);
+    expect(opened.assets.has("assets/chair.glb")).toBe(true);
+    expect(opened.scenario.variant?.player.name).toBe("Alice");
   });
 
-  it("opens a lone floor plan, and reports a missing plan", () => {
-    const solo = { id: "user/solo", files: new Map([["office.json", plan()]]), assets: new Map() };
+  it("opens the variant asked for", () => {
+    const folder = bundledFolder(DEMO_ID);
+    const opened = folder && openFolder(folder, STAMP, false, "bob");
+    expect(opened?.kind === "scenario" && opened.scenario.variant?.id).toBe("bob");
+  });
+
+  it("opens a lone floor spec, and reports a missing .scnr or plan", () => {
+    const solo = {
+      id: "user/solo",
+      files: new Map([
+        ["solo.scnr", soloPackage("Solo")],
+        ["office.json", plan()],
+      ]),
+      assets: new Map(),
+    };
     expect(openFolder(solo, STAMP).kind).toBe("building");
-    const empty = { id: "user/none", files: new Map([["a.json", {}]]), assets: new Map() };
-    expect(openFolder(empty, STAMP)).toMatchObject({ kind: "failed" });
+    const noPkg = { id: "user/none", files: new Map([["office.json", plan()]]), assets: new Map() };
+    expect(openFolder(noPkg, STAMP)).toMatchObject({ kind: "failed" });
+    const noPlan = {
+      id: "user/none",
+      files: new Map([["none.scnr", soloPackage("None")]]),
+      assets: new Map(),
+    };
+    expect(openFolder(noPlan, STAMP)).toMatchObject({ kind: "failed" });
   });
 });

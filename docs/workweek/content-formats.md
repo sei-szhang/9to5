@@ -1,6 +1,6 @@
 # Work Week content formats
 
-The [schema files](schemas) define structure. The rules below define cross-file and gameplay semantics. The [example setup](../../content/preset/work-week-demo/setup.json) is the bundle root. Each document has a format discriminator, schema version and stable document ID, except floorplan v1, which keeps its original structure.
+The [schema files](schemas) define structure. The rules below define cross-file and gameplay semantics. The [example setup](../../content/preset/full-scenario-test/full-scenario-test.scnr) is the bundle root. Each document has a format discriminator, schema version and stable document ID, except floorplan v1, which keeps its original structure.
 
 ## Files and ownership
 
@@ -12,7 +12,7 @@ The [schema files](schemas) define structure. The rules below define cross-file 
 | furnishing-layout.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Floorplan building/floor/space IDs and the optional decoration bank |
-| people-bank.json | Fictional people and personality display metadata | Personality IDs |
+| people-bank.json | Fictional people, personality display metadata and optional looks (`person`: height, size, skin, clothing and hair colors, hair, face; SCR-052) | Personality IDs |
 | dialogue-bank.json | Ambient and follow-up pools, work prompts, signed Reputation choices | Personality IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Two prebuilt 6×6 Sudoku levels with givens and completed grids | Shared puzzle-bank envelope and sudoku-6x6 module |

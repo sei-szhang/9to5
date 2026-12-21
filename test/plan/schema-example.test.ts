@@ -81,7 +81,7 @@ describe("schema example", () => {
         .find((f) => f.id === id)!
         .obstacles.filter((o) => o.kind === "stair-treads");
       expect(treads).toHaveLength(1);
-      // The stairs rise from floor 1 and lead down from floor 2 (D-105).
+      // The stairs rise from floor 1 and lead down from floor 2 (D-106).
       const kind = id === "f1-floor" ? "stair" : "stair-down";
       const boxes = cache.get(id).geometry.boxes.find((b) => b.kind === kind)!.instances;
       expect(boxes).toHaveLength(8);

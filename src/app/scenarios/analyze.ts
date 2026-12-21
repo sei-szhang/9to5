@@ -1,4 +1,5 @@
-import { META_FILE, readMeta, type ScenarioMeta } from "./meta";
+import { isPackageFile, packageName, readPackage, type ScenarioPackage } from "../../workweek";
+import { metaFileOf, readMeta, type ScenarioMeta } from "./meta";
 
 /** The parts a scenario can have (human feedback 13/14, SCR-036). */
 export type ElementId =
@@ -70,14 +71,16 @@ export interface ScenarioSummary {
   readonly description: string;
   readonly source: ScenarioSource;
   readonly floors: number | undefined;
-  /** A `setup.json` ties the files together; without it only a floor plan can be played. */
+  /** The `.scnr` has variants (setups); without them only the floor spec can be played. */
   readonly hasSetup: boolean;
+  /** The variants of the `.scnr` (id and player name), in file order. */
+  readonly variants: readonly { readonly id: string; readonly name: string }[];
   readonly elements: Readonly<Record<ElementId, ElementState>>;
   /** Every JSON file of the scenario, by name. */
   readonly files: readonly string[];
-  /** The fields of `scenario.json` (empty when the file is missing). */
+  /** The metadata fields of the `.scnr` (empty when the file is missing). */
   readonly meta: Partial<ScenarioMeta>;
-  /** Problems found in `scenario.json`, for the viewer. */
+  /** Problems found in the `.scnr`, for the viewer. */
   readonly metaProblems: readonly string[];
 }
 
@@ -90,7 +93,7 @@ export function formatOf(doc: unknown): string {
   return isObject(doc) && typeof doc.format === "string" ? doc.format : "";
 }
 
-/** "work-week-demo" becomes "Work Week Demo". */
+/** "full-scenario-test" becomes "Full Scenario Test". */
 export function prettyName(id: string): string {
   const last = id.slice(id.lastIndexOf("/") + 1);
   return last
@@ -100,44 +103,62 @@ export function prettyName(id: string): string {
     .join(" ");
 }
 
-/** The files the setup names for an element, or undefined when it names none. */
-function namedFiles(setup: Json, id: ElementId): readonly string[] {
-  const f = isObject(setup.files) ? setup.files : {};
-  const pick = (...keys: string[]): string[] =>
-    keys.flatMap((k) => (typeof f[k] === "string" ? [f[k]] : []));
-  const puzzles = Array.isArray(setup.puzzleBanks)
-    ? setup.puzzleBanks.flatMap((p: unknown) =>
-        isObject(p) && typeof p.file === "string" ? [p.file] : [],
-      )
-    : [];
-  switch (id) {
-    case "floorplan":
-      return pick("floorplan");
-    case "furnishings":
-      return pick("furnishingBank", "furnishingLayout");
-    case "people":
-      return pick("peopleBank");
-    case "dialogue":
-      return pick("dialogueBank");
-    case "tasks":
-      return pick("taskBank");
-    case "schedule":
-      return pick("scheduleBank", "playerSchedule");
-    case "rules":
-      return pick("rules");
-    case "quizzes":
-      return [...pick("triviaBank"), ...puzzles];
-    case "finishes":
-      return [];
+type LibKey =
+  | "furnishingBank"
+  | "decorationBank"
+  | "peopleBank"
+  | "dialogueBank"
+  | "triviaBank"
+  | "taskBank"
+  | "scheduleBank"
+  | "puzzleBanks";
+type CfgKey = "furnishingLayout" | "playerSchedule" | "rules" | "finishes";
+
+/** Which library and config entries of a `.scnr` make up each element. */
+const ELEMENT_FILES: Readonly<
+  Record<Exclude<ElementId, "floorplan">, readonly [readonly LibKey[], readonly CfgKey[]]>
+> = {
+  furnishings: [["furnishingBank"], ["furnishingLayout"]],
+  finishes: [["decorationBank"], ["finishes"]],
+  people: [["peopleBank"], []],
+  dialogue: [["dialogueBank"], []],
+  tasks: [["taskBank"], []],
+  schedule: [["scheduleBank"], ["playerSchedule"]],
+  rules: [[], ["rules"]],
+  quizzes: [["triviaBank", "puzzleBanks"], []],
+};
+
+/** The files a package names for an element (every variant's configs together). */
+function namedFiles(pkg: ScenarioPackage, id: ElementId): readonly string[] {
+  if (id === "floorplan") return [pkg.floorSpec];
+  const [libKeys, cfgKeys] = ELEMENT_FILES[id];
+  const out: string[] = [];
+  for (const k of libKeys) {
+    const v = pkg.library?.[k];
+    if (typeof v === "string") out.push(v);
+    else if (Array.isArray(v)) out.push(...v.map((p) => p.file));
   }
+  for (const v of pkg.variants) {
+    for (const k of cfgKeys) {
+      const path = v.config[k];
+      if (path !== undefined) out.push(path);
+    }
+  }
+  return [...new Set(out)];
+}
+
+/** The `.scnr` file name of a folder's files: `<folder>.scnr`, else the only one at the top. */
+export function packageFileIn(id: string, files: ReadonlyMap<string, unknown>): string {
+  const own = packageName(id);
+  return files.has(own) ? own : ([...files.keys()].find(isPackageFile) ?? own);
 }
 
 function elementState(
   el: (typeof ELEMENTS)[number],
-  setup: Json | undefined,
+  pkg: ScenarioPackage | undefined,
   files: ReadonlyMap<string, unknown>,
 ): ElementState {
-  const named = setup && el.id !== "finishes" ? namedFiles(setup, el.id) : undefined;
+  const named = pkg ? namedFiles(pkg, el.id) : undefined;
   const isFloorplanFile = (name: string, d: unknown): boolean =>
     el.id === "floorplan" && name === BUILDING_FILE && isObject(d);
   const list: ElementFile[] =
@@ -164,10 +185,26 @@ function planInfo(
   };
 }
 
+/** The folder's package, its metadata, and what is wrong with it (metadata first). */
+function packageInfo(
+  id: string,
+  files: ReadonlyMap<string, unknown>,
+): { pkg: ScenarioPackage | undefined; meta: Partial<ScenarioMeta>; problems: string[] } {
+  const pkgFile = packageFileIn(id, files);
+  const pkgDoc = files.get(pkgFile);
+  const read = pkgDoc === undefined ? undefined : readPackage(pkgFile, pkgDoc);
+  const metaRead = readMeta(pkgDoc);
+  const problems =
+    metaRead.problems.length > 0
+      ? [...metaRead.problems]
+      : (read?.problems ?? []).map((p) => `${p.id ? `${p.id}: ` : ""}${p.message}`);
+  return { pkg: read?.pkg, meta: metaRead.meta, problems };
+}
+
 /**
- * Works out which elements a scenario folder has. With a `setup.json` (format `9to5-setup`) the
- * setup names each element's files, so a named file that is not there counts as missing; without
- * one, an element is present when a file of its format is. `files` maps file names to parsed JSON.
+ * Works out which elements a scenario folder has. With a valid `.scnr` the package names each
+ * element's files, so a named file that is not there counts as missing; without one, an element
+ * is present when a file of its format is. `files` maps paths in the folder to parsed JSON.
  */
 export function summarizeScenario(args: {
   readonly id: string;
@@ -177,19 +214,18 @@ export function summarizeScenario(args: {
   readonly files: ReadonlyMap<string, unknown>;
 }): ScenarioSummary {
   const { files } = args;
-  const setupDoc = files.get("setup.json");
-  const setup = formatOf(setupDoc) === "9to5-setup" && isObject(setupDoc) ? setupDoc : undefined;
+  const { pkg, meta, problems } = packageInfo(args.id, files);
   const elements = {} as Record<ElementId, ElementState>;
-  for (const el of ELEMENTS) elements[el.id] = elementState(el, setup, files);
+  for (const el of ELEMENTS) elements[el.id] = elementState(el, pkg, files);
   const { floors, title } = planInfo(elements.floorplan, files);
-  const { meta, problems } = readMeta(files.get(META_FILE));
   return {
     id: args.id,
     name: args.name ?? meta.name ?? prettyName(args.id),
     description: args.description ?? meta.description ?? title ?? "",
     source: args.source,
     floors,
-    hasSetup: setup !== undefined,
+    hasSetup: (pkg?.variants.length ?? 0) > 0,
+    variants: pkg?.variants.map((v) => ({ id: v.id, name: v.player.name })) ?? [],
     elements,
     files: [...files.keys()].sort(),
     meta,
@@ -212,7 +248,7 @@ export function isEditable(s: ScenarioSummary): boolean {
   return s.source === "saved";
 }
 
-/** Where a file sits in the Scenario Viewer: the floor plan, Setup or the Library of banks. */
+/** Where a file sits in the Scenario Editor: the floor plan, Setup or the Library of banks. */
 export type FileGroup = "floorplan" | "setup" | "library";
 
 /** The file formats that are banks: the repository of things the setup draws on. */
@@ -227,48 +263,38 @@ const BANK_FORMATS: ReadonlySet<string> = new Set([
   "9to5-puzzle-bank",
 ]);
 
-const BANK_KEYS = [
-  "furnishingBank",
-  "peopleBank",
-  "dialogueBank",
-  "triviaBank",
-  "taskBank",
-  "scheduleBank",
-];
-
 /** The viewer's three file lists for a scenario (SCR-045). */
 export interface FileLayout {
   readonly floorplan: string | undefined;
-  /** `scenario.json`, `setup.json`, then the files that say how the banks are used. */
+  /** The `.scnr`, `cfg/setup.json`, then the files that say how the banks are used. */
   readonly setup: readonly string[];
   /** One bank per file. */
   readonly library: readonly string[];
 }
 
+/** The group of each file a package names: floor spec, library banks, variant configs. */
+function rolesOf(pkg: ScenarioPackage): Map<string, FileGroup> {
+  const roles = new Map<string, FileGroup>([[pkg.floorSpec, "floorplan"]]);
+  if (pkg.library) {
+    const { puzzleBanks, ...banks } = pkg.library;
+    for (const p of Object.values(banks)) if (p !== undefined) roles.set(p, "library");
+    for (const p of puzzleBanks) roles.set(p.file, "library");
+  }
+  for (const v of pkg.variants)
+    for (const p of Object.values(v.config)) if (p !== undefined) roles.set(p, "setup");
+  return roles;
+}
+
 /**
- * Sorts a scenario's files into the floor plan, Setup (scenario.json, setup.json, layout,
+ * Sorts a scenario's files into the floor plan, Setup (the .scnr, cfg/setup.json, layout,
  * schedule setup, rules, finishes: how the banks get used) and the Library (the banks). Files the
  * setup names but the folder lacks are listed too, so they show as missing. `docs` holds the parsed
  * files, to read each one's `format`.
  */
 export function layoutFiles(row: ScenarioSummary, docs: ReadonlyMap<string, unknown>): FileLayout {
-  const setupDoc = docs.get("setup.json");
-  const roles = new Map<string, FileGroup>();
-  if (isObject(setupDoc)) {
-    const f = isObject(setupDoc.files) ? setupDoc.files : {};
-    for (const [key, value] of Object.entries(f)) {
-      if (typeof value !== "string") continue;
-      roles.set(
-        value,
-        key === "floorplan" ? "floorplan" : BANK_KEYS.includes(key) ? "library" : "setup",
-      );
-    }
-    if (Array.isArray(setupDoc.puzzleBanks)) {
-      for (const p of setupDoc.puzzleBanks) {
-        if (isObject(p) && typeof p.file === "string") roles.set(p.file, "library");
-      }
-    }
-  }
+  const pkgFile = packageFileIn(row.id, docs);
+  const pkg = readPackage(pkgFile, docs.get(pkgFile)).pkg;
+  const roles = pkg ? rolesOf(pkg) : new Map<string, FileGroup>();
   const names = new Set<string>(row.files);
   for (const el of ELEMENTS) for (const f of row.elements[el.id].files) names.add(f.name);
   const groupOf = (name: string): FileGroup => {
@@ -279,12 +305,17 @@ export function layoutFiles(row: ScenarioSummary, docs: ReadonlyMap<string, unkn
     return BANK_FORMATS.has(format) ? "library" : "setup";
   };
   const floor = [...names].filter((n) => groupOf(n) === "floorplan").sort();
-  const first = floor.find((n) => docs.has(n)) ?? floor[0];
+  const first =
+    (pkg && names.has(pkg.floorSpec) ? pkg.floorSpec : undefined) ??
+    floor.find((n) => docs.has(n)) ??
+    floor[0];
   const setupFiles = [...names].filter(
     (n) => groupOf(n) === "setup" || (groupOf(n) === "floorplan" && n !== first),
   );
-  const rank = (n: string): number => (n === META_FILE ? 0 : n === "setup.json" ? 1 : 2);
-  setupFiles.push(...(names.has(META_FILE) ? [] : [META_FILE]));
+  const meta = metaFileOf(row.id);
+  const rank = (n: string): number =>
+    isPackageFile(n) ? 0 : n.split("/").pop() === "setup.json" ? 1 : 2;
+  setupFiles.push(...([...names].some(isPackageFile) ? [] : [meta]));
   return {
     floorplan: first,
     setup: [...new Set(setupFiles)].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)),

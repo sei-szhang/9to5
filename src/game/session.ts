@@ -1,6 +1,14 @@
 import { nextLeg, type RouteLeg } from "./floor-map";
 import { type ObjectAction, type ObjectInfo } from "./object-info";
-import { CellFlag, EventBus, Rng, type BuildingSpec, type CoreEvents, type Vec2 } from "../core";
+import {
+  CellFlag,
+  EventBus,
+  Rng,
+  eyeHeightM,
+  type BuildingSpec,
+  type CoreEvents,
+  type Vec2,
+} from "../core";
 import {
   createRenderer,
   drawMinimapBase,
@@ -32,11 +40,18 @@ import {
   withBuildingPois,
 } from "../world";
 import type { ChatSpot } from "./chat";
-import { applyKey, directionFor, noKeys, type HeldKeys } from "./input";
+import { applyKey, directionFor, firstPersonInput, noKeys, type HeldKeys } from "./input";
+import {
+  FIRST_PERSON_CONFIG,
+  FirstPersonView,
+  inViewCone,
+  planVector,
+  type FirstPersonInput,
+} from "./first-person";
 import type { MapMarker } from "./discovery";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, markerAt, shownRooms, type DiscoveryState } from "./discovery";
-import type { CoworkerBadge } from "../render";
+import type { CoworkerBadge, FirstPersonCamera } from "../render";
 import type { RunStats } from "./run-stats";
 
 export { SPOT_USE_M };
@@ -169,6 +184,20 @@ export async function prepareSession(
   return { ...prepared, loadMs: performance.now() - t0 };
 }
 
+/** The player's frontal view cone (SCR-049; the chat cone of round-3 item 17 uses it). */
+export interface ViewCone {
+  readonly floorId: string;
+  readonly origin: Vec2;
+  /** Plan angle the player faces. */
+  readonly facing: number;
+  /** Unit plan vector of `facing`. */
+  readonly direction: Vec2;
+  readonly halfAngle: number;
+  readonly range: number;
+  /** True when a plan point on `floorId` lies in the cone. */
+  readonly contains: (p: Vec2) => boolean;
+}
+
 /** Options of {@link GameSession}. */
 export interface SessionOptions {
   readonly canvas: HTMLCanvasElement;
@@ -263,6 +292,12 @@ export class GameSession {
   private readonly renderer: RenderHandle;
   private readonly keys: HeldKeys = noKeys();
   private lastDir: Vec2 = [0, 0];
+  /** First-person view, when on (SCR-049). */
+  private fp: FirstPersonView | undefined;
+  /** Touch joystick deflection (x right, y up), first person only. */
+  private joystick: Vec2 = [0, 0];
+  /** Screen y of the last right-button drag event (first person looks up and down too). */
+  private rotateFromY: number | undefined;
   private loadedFloor = "";
   private minimapT: MinimapTransform | undefined;
   private frameHandle = 0;
@@ -309,6 +344,7 @@ export class GameSession {
       lowWalls: options.lowWalls,
     });
     if (options.scene) this.renderer.setDecor(options.scene.decor);
+    this.eyeHeightM = eyeHeightM(options.scene?.decor.playerLook);
     this.syncFloor();
     this.bindInput();
     const stats = options.stats;
@@ -395,6 +431,10 @@ export class GameSession {
       },
       spots: () => this.options.scene?.spots ?? [],
       playerPos: () => this.sim.playerTransform().pos,
+      /** First-person state and where the player faces (SCR-049). */
+      firstPerson: () => this.fp !== undefined,
+      facing: () => this.playerFacing(),
+      viewDirection: () => this.renderer.viewDirection(),
       floorId: () => this.sim.model.floorId,
     };
   }
@@ -509,13 +549,24 @@ export class GameSession {
     const snaps = this.sim.snapshots();
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
     if (this.marker && !this.sim.entities.path.has(this.sim.player)) this.marker = undefined;
+    const dt = this.frameDt(now);
+    this.updateFirstPerson(blocked ? 0 : dt);
+    if (this.chatAim) {
+      const c = this.viewCone();
+      this.renderer.setChatCone({
+        origin: c.origin,
+        facing: c.facing,
+        halfAngle: c.halfAngle,
+        range: c.range,
+      });
+    }
     this.renderer.update({
       entities: snaps.current.map((c) => {
         const p = snaps.previous.find((x) => x.id === c.id) ?? c;
         return { id: c.id, previous: p, current: c, pose: c.anim };
       }),
       alpha: blocked ? 1 : this.loopAlpha(),
-      dt: this.frameDt(now),
+      dt,
       followId: this.sim.player,
       highlight: near?.position,
       marker: this.marker,
@@ -547,9 +598,100 @@ export class GameSession {
     return best?.spot;
   }
 
-  /** Eases the camera back to its default angle (the reset camera button). */
+  /**
+   * Eases the camera back to its default angle (the reset camera button). In first person it
+   * looks straight ahead of the character, level with the horizon.
+   */
   resetCamera(): void {
-    this.renderer.resetYaw();
+    if (this.fp) this.fp.reset();
+    else this.renderer.resetYaw();
+  }
+
+  /** True while the first-person view is on (SCR-049). */
+  isFirstPerson(): boolean {
+    return this.fp !== undefined;
+  }
+
+  /**
+   * Switches between the third-person camera and the first-person view at head height
+   * (SCR-049). Works while moving: held keys keep moving, now relative to the new view.
+   */
+  setFirstPerson(on: boolean): void {
+    if (on === Boolean(this.fp)) return;
+    if (on) {
+      this.fp = new FirstPersonView(this.sim.playerTransform().facing);
+    } else {
+      this.fp = undefined;
+      this.joystick = [0, 0];
+      this.keys.strafeLeft = false;
+      this.keys.strafeRight = false;
+    }
+    this.rotateFromX = undefined;
+    this.rotateFromY = undefined;
+    this.renderer.setFirstPerson(this.fpCamera());
+    this.pushMoveDir();
+  }
+
+  /** Touch joystick deflection in first person: x right (turn), y up (forward), each −1..1. */
+  setJoystick(x: number, y: number): void {
+    this.joystick = this.fp ? [x, y] : [0, 0];
+  }
+
+  /**
+   * The direction the player faces (plan angle, 0 = +x, π/2 = +z): the first-person heading,
+   * else the body's facing. For the frontal chat cone (round-3 item 17).
+   */
+  playerFacing(): number {
+    return this.fp ? this.fp.heading : this.sim.playerTransform().facing;
+  }
+
+  /**
+   * The player's frontal view cone on the current floor: position, facing, half angle and range,
+   * plus a test for a plan point (round-3 item 17 builds the chat cone on it).
+   */
+  viewCone(
+    halfAngle: number = FIRST_PERSON_CONFIG.coneHalfAngleRad,
+    range: number = FIRST_PERSON_CONFIG.coneRangeM,
+  ): ViewCone {
+    const t = this.sim.playerTransform();
+    const facing = this.playerFacing();
+    return {
+      floorId: t.floorId,
+      origin: t.pos,
+      facing,
+      direction: planVector(facing),
+      halfAngle,
+      range,
+      contains: (p: Vec2) => inViewCone(t.pos, facing, p, halfAngle, range),
+    };
+  }
+
+  /** Eye height of the first-person camera: scales with the player's height attribute. */
+  private eyeHeightM: number = FIRST_PERSON_CONFIG.eyeHeightM;
+
+  private fpInput(): FirstPersonInput {
+    return firstPersonInput(this.keys, this.joystick);
+  }
+
+  private fpCamera(): FirstPersonCamera | undefined {
+    const fp = this.fp;
+    return fp
+      ? {
+          yaw: fp.viewYaw(),
+          pitch: fp.lookPitch,
+          eyeHeightM: this.eyeHeightM,
+          fovDeg: FIRST_PERSON_CONFIG.fovDeg,
+        }
+      : undefined;
+  }
+
+  private updateFirstPerson(dt: number): void {
+    if (!this.fp) return;
+    const t = this.sim.playerTransform();
+    const moving = this.sim.entities.motion.get(this.sim.player);
+    const speed = moving ? Math.hypot(moving.vel[0], moving.vel[1]) : 0;
+    this.fp.update(dt, this.fpInput(), { moving: speed > 0.05, facing: t.facing });
+    this.renderer.setFirstPerson(this.fpCamera());
   }
 
   /** Locks the camera behind the player, or frees it (the lock camera button). */
@@ -566,6 +708,14 @@ export class GameSession {
   setSpeech(who: string, text: string | undefined): void {
     this.renderer.setSpeech(who, text);
   }
+
+  /** Shows (or hides) the flashing chat triangle in front of the player (round-3 item 17). */
+  setChatAim(on: boolean): void {
+    this.chatAim = on;
+    if (!on) this.renderer.setChatCone(undefined);
+  }
+
+  private chatAim = false;
 
   /** Floor, room and position of the player, for chat. */
   chatSpot(): ChatSpot {
@@ -832,8 +982,15 @@ export class GameSession {
   }
 
   private pushMoveDir(): void {
-    const dir = directionFor(this.keys, this.renderer.yaw());
+    const dir = this.fp
+      ? this.fp.moveDir(this.fpInput())
+      : directionFor(this.keys, this.renderer.yaw());
     if (dir[0] === this.lastDir[0] && dir[1] === this.lastDir[1]) return;
+    // Turning in first person changes the direction a little every frame; skip tiny changes.
+    const turned =
+      Math.abs(dir[0] - this.lastDir[0]) + Math.abs(dir[1] - this.lastDir[1]) < 0.01 &&
+      (dir[0] !== 0 || dir[1] !== 0);
+    if (this.fp && turned) return;
     this.lastDir = dir;
     this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir, hurry: true });
     if (dir[0] !== 0 || dir[1] !== 0) {
@@ -1029,22 +1186,42 @@ export class GameSession {
     listen("pointerdown", (e) => {
       if (e.button !== 2) return;
       this.rotateFromX = e.clientX;
+      this.rotateFromY = e.clientY;
+      if (this.fp) this.fp.looking = true;
       canvas.setPointerCapture(e.pointerId);
     });
     listen("pointermove", (e) => {
       if (this.rotateFromX === undefined) return;
-      this.renderer.rotateByDrag((e.clientX - this.rotateFromX) * this.rotationSpeed);
+      this.dragView(e.clientX - this.rotateFromX, e.clientY - (this.rotateFromY ?? e.clientY));
       this.rotateFromX = e.clientX;
+      this.rotateFromY = e.clientY;
     });
     const stop = (e: PointerEvent): void => {
       if (e.button !== 2 && e.type === "pointerup") return;
-      this.rotateFromX = undefined;
+      this.endDrag();
     };
     listen("pointerup", stop);
     listen("pointercancel", stop);
     listen("lostpointercapture", () => {
-      this.rotateFromX = undefined;
+      this.endDrag();
     });
+  }
+
+  /**
+   * A view drag: turns the third-person camera around the player, or looks around in first
+   * person (right button held, SCR-049).
+   */
+  private dragView(dxPx: number, dyPx: number): void {
+    if (this.fp) {
+      this.fp.looking = true;
+      this.fp.look(dxPx * this.rotationSpeed, dyPx * this.rotationSpeed);
+    } else this.renderer.rotateByDrag(dxPx * this.rotationSpeed);
+  }
+
+  private endDrag(): void {
+    this.rotateFromX = undefined;
+    this.rotateFromY = undefined;
+    if (this.fp) this.fp.looking = false;
   }
 
   /**
@@ -1088,7 +1265,7 @@ export class GameSession {
         pinch = now;
       } else if (start) {
         if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) start.dragging = true;
-        if (start.dragging) this.renderer.rotateByDrag((e.clientX - prev[0]) * this.rotationSpeed);
+        if (start.dragging) this.dragView(e.clientX - prev[0], e.clientY - prev[1]);
       }
     });
     const end = (e: PointerEvent): void => {
@@ -1096,6 +1273,7 @@ export class GameSession {
       touches.delete(e.pointerId);
       if (e.type === "pointerup" && start && !start.dragging) this.clickAt(e.clientX, e.clientY);
       if (touches.size < 2) pinch = undefined;
+      if (start?.dragging && this.fp) this.fp.looking = false;
       start = undefined;
     };
     listen("pointerup", end);
@@ -1116,13 +1294,13 @@ export class GameSession {
     };
     on(window, "keydown", (e) => {
       if (isTyping(e)) return;
-      if (applyKey(this.keys, e.code, true)) {
+      if (applyKey(this.keys, e.code, true, this.fp !== undefined)) {
         e.preventDefault();
         this.pushMoveDir();
       }
     });
     on(window, "keyup", (e) => {
-      if (applyKey(this.keys, e.code, false)) this.pushMoveDir();
+      if (applyKey(this.keys, e.code, false, this.fp !== undefined)) this.pushMoveDir();
     });
     on(window, "blur", () => {
       Object.assign(this.keys, noKeys());
@@ -1146,7 +1324,7 @@ export class GameSession {
     });
     on(canvas, "wheel", (e) => {
       e.preventDefault();
-      this.renderer.zoomBy(Math.sign(e.deltaY));
+      if (!this.fp) this.renderer.zoomBy(Math.sign(e.deltaY));
     });
     // A click on the minimap opens the full-floor map; it no longer walks there.
     on(this.options.minimap, "pointermove", (e) => {

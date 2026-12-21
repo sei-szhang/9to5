@@ -1,4 +1,5 @@
 import { signal, type ReadonlySignal } from "@preact/signals";
+import { navGuard } from "./leave-guard";
 
 /** Top-level screens. */
 export type Route = "menu" | "play" | "plans" | "settings" | "about" | "diagnostics";
@@ -43,6 +44,11 @@ export function playHref(
   return `${hrefFor("play", buildingId)}?mode=${mode}${room}`;
 }
 
+/** The variant in a play hash (`variant=bob`, SCR-050), or undefined for the first one. */
+export function playVariantOf(hash: string): string | undefined {
+  return new URLSearchParams(hash.split("?")[1] ?? "").get("variant") ?? undefined;
+}
+
 /** The start room in a play hash (`start=floor/room`), or undefined. */
 export function playStartOf(hash: string): { floorId: string; roomId: string } | undefined {
   const value = new URLSearchParams(hash.split("?")[1] ?? "").get("start");
@@ -61,7 +67,15 @@ export function hrefFor(route: Route, param?: string): string {
 export function createRouter(): ReadonlySignal<RouteState> {
   const current = signal<RouteState>(parseLocation(location.hash));
   window.addEventListener("hashchange", () => {
-    current.value = parseLocation(location.hash);
+    const allowed = navGuard.onChange(location.hash, {
+      restore: (hash) => {
+        history.replaceState(null, "", hash || "#/");
+      },
+      go: (hash) => {
+        location.hash = hash;
+      },
+    });
+    if (allowed) current.value = parseLocation(location.hash);
   });
   return current;
 }

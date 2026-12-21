@@ -51,6 +51,14 @@ export interface RenderEntity {
   readonly pose: CharacterPose;
 }
 
+/** The ground triangle chat aims with: where it starts, which way it points, how wide and far. */
+export interface ChatConeShape {
+  readonly origin: Vec2;
+  readonly facing: number;
+  readonly halfAngle: number;
+  readonly range: number;
+}
+
 /** Per-frame input (doc 07 §8). */
 export interface FrameInput {
   readonly entities: readonly RenderEntity[];
@@ -65,6 +73,23 @@ export interface FrameInput {
   /** Click-to-move marker, if any. */
   readonly marker: Vec2 | undefined;
 }
+
+/** Where the first-person camera looks (SCR-049). */
+export interface FirstPersonCamera {
+  /** Plan angle of the view (0 = +x, π/2 = +z). */
+  readonly yaw: number;
+  /** Radians above (positive) or below the horizon. */
+  readonly pitch: number;
+  /** Eye height above the floor (m). */
+  readonly eyeHeightM: number;
+  /** Vertical field of view (degrees). */
+  readonly fovDeg: number;
+}
+
+/** Near plane of the first-person camera, so walls right in front of the eye still show. */
+const FIRST_PERSON_NEAR_M = 0.05;
+/** Near plane of the third-person camera. */
+const THIRD_PERSON_NEAR_M = 0.5;
 
 /** Renderer counters for the F3 overlay. */
 export interface RenderStats {
@@ -90,6 +115,8 @@ export interface RenderHandle {
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void;
   /** A chat bubble over the player (`"player"`) or a coworker id; undefined clears it. */
   setSpeech(who: string, text: string | undefined): void;
+  /** Shows the flashing chat triangle on the ground (undefined hides it); round-3 item 17. */
+  setChatCone(cone: ChatConeShape | undefined): void;
   zoomBy(steps: number): void;
   /** Plan direction the camera looks along (for the minimap view cone). */
   viewDirection(): Vec2;
@@ -103,6 +130,12 @@ export interface RenderHandle {
   resetYaw(): void;
   /** Locks the camera behind the player: its yaw follows the player's facing (no drag turns it). */
   setCameraLock(locked: boolean): void;
+  /**
+   * First-person view at head height (SCR-049), or undefined for the third-person camera. The
+   * player's own body and speech bubble are hidden, and no wall is cut away (none stands between
+   * the eye and the player).
+   */
+  setFirstPerson(view: FirstPersonCamera | undefined): void;
   resize(width: number, height: number, pixelRatio: number): void;
   stats(): RenderStats;
   dispose(): void;
@@ -143,8 +176,11 @@ class ThreeRenderer implements RenderHandle {
   private readonly scene = new THREE.Scene();
   private readonly camera: THREE.PerspectiveCamera;
   private readonly sun: THREE.DirectionalLight;
-  private readonly player = new Character("#3a4a5c", PALETTE.accent);
+  private player = new Character({ clothingColor: "#3a4a5c" }, PALETTE.accent);
   private playerBubble: THREE.Sprite | undefined;
+  private coneMesh: THREE.Mesh | undefined;
+  private coneShape: ChatConeShape | undefined;
+  private coneClock = 0;
   private playerXZ: Vec2 = [0, 0];
   private readonly highlightRing: THREE.Mesh;
   private readonly marker: THREE.Mesh;
@@ -175,6 +211,8 @@ class ThreeRenderer implements RenderHandle {
   /** The camera stays behind the player (camera lock button). */
   private lockBehind = false;
   private readonly pitchRad = (CAMERA_CONFIG.pitchDeg * Math.PI) / 180;
+  /** The first-person view, when on (SCR-049). */
+  private firstPerson: FirstPersonCamera | undefined;
 
   constructor(canvas: HTMLCanvasElement, options: RenderOptions) {
     this.quality = options.quality;
@@ -186,7 +224,7 @@ class ThreeRenderer implements RenderHandle {
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.setClearColor(PALETTE.background);
-    this.camera = new THREE.PerspectiveCamera(CAMERA_CONFIG.fovDeg, 1, 0.5, 200);
+    this.camera = new THREE.PerspectiveCamera(CAMERA_CONFIG.fovDeg, 1, THIRD_PERSON_NEAR_M, 200);
     this.scene.add(new THREE.HemisphereLight("#ffffff", "#8a8f98", 1.6));
     this.sun = new THREE.DirectionalLight("#ffffff", 1.4);
     this.sun.shadow.mapSize.set(2048, 2048);
@@ -290,10 +328,12 @@ class ThreeRenderer implements RenderHandle {
         this.elevation + 2.0 + (this.playerBubble.userData.height as number) / 2,
         z,
       );
-      this.updateCamera(x, z, facing, followed.pose.state !== "idle", frame.dt);
+      if (this.firstPerson) this.updateFirstPersonCamera(x, z, this.firstPerson);
+      else this.updateCamera(x, z, facing, followed.pose.state !== "idle", frame.dt);
       this.updateCutaway([x, z], frame.dt);
     }
     this.animateDoors(frame.dt);
+    this.updateChatCone(frame.dt);
     this.furnish.update(frame.dt);
     placeRing(this.highlightRing, frame.highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
@@ -380,10 +420,68 @@ class ThreeRenderer implements RenderHandle {
   setDecor(decor: SceneDecor): void {
     // Finishes apply to floors loaded from now on; GLB furnishings appear once parsed.
     void this.furnish.setDecor(decor);
+    if (decor.playerLook) {
+      // The player's look comes with the variant: swap the figure for one that matches.
+      const old = this.player;
+      this.player = new Character(decor.playerLook, PALETTE.accent);
+      this.player.root.visible = old.root.visible;
+      this.scene.remove(old.root);
+      old.dispose();
+      this.scene.add(this.player.root);
+    }
   }
 
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
     this.furnish.setBadges(badges);
+  }
+
+  setChatCone(cone: ChatConeShape | undefined): void {
+    this.coneShape = cone;
+    if (!cone && this.coneMesh) this.coneMesh.visible = false;
+  }
+
+  /** Lays the translucent triangle on the floor in front of the player and pulses it. */
+  private updateChatCone(dt: number): void {
+    const c = this.coneShape;
+    if (!c) return;
+    if (!this.coneMesh) {
+      this.coneMesh = new THREE.Mesh(
+        new THREE.BufferGeometry(),
+        new THREE.MeshBasicMaterial({
+          color: "#ffd24a",
+          transparent: true,
+          opacity: 0.3,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        }),
+      );
+      this.coneMesh.renderOrder = 5;
+      this.scene.add(this.coneMesh);
+    }
+    // A fan of thin triangles from the player out to the arc, so the edge matches the cone test.
+    const steps = 8;
+    const pts: number[] = [];
+    for (let i = 0; i < steps; i += 1) {
+      const a0 = c.facing - c.halfAngle + (2 * c.halfAngle * i) / steps;
+      const a1 = c.facing - c.halfAngle + (2 * c.halfAngle * (i + 1)) / steps;
+      pts.push(
+        c.origin[0],
+        0,
+        c.origin[1],
+        c.origin[0] + Math.cos(a0) * c.range,
+        0,
+        c.origin[1] + Math.sin(a0) * c.range,
+        c.origin[0] + Math.cos(a1) * c.range,
+        0,
+        c.origin[1] + Math.sin(a1) * c.range,
+      );
+    }
+    this.coneMesh.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    this.coneMesh.position.y = this.elevation + 0.03;
+    this.coneMesh.visible = true;
+    this.coneClock += dt;
+    (this.coneMesh.material as THREE.MeshBasicMaterial).opacity =
+      0.28 + 0.2 * Math.sin(this.coneClock * 7);
   }
 
   setSpeech(who: string, text: string | undefined): void {
@@ -412,6 +510,7 @@ class ThreeRenderer implements RenderHandle {
       this.elevation + 2.0 + canvas.height / 220,
       this.playerXZ[1],
     );
+    sprite.visible = !this.firstPerson;
     this.playerBubble = sprite;
     this.scene.add(sprite);
   }
@@ -446,11 +545,29 @@ class ThreeRenderer implements RenderHandle {
   }
 
   viewDirection(): Vec2 {
+    if (this.firstPerson) return [Math.cos(this.firstPerson.yaw), Math.sin(this.firstPerson.yaw)];
     return [-Math.sin(this.yawRad), -Math.cos(this.yawRad)];
   }
 
   yaw(): number {
-    return this.yawRad;
+    return this.firstPerson ? lockedYaw(this.firstPerson.yaw) : this.yawRad;
+  }
+
+  setFirstPerson(view: FirstPersonCamera | undefined): void {
+    const was = this.firstPerson;
+    this.firstPerson = view;
+    if (Boolean(was) === Boolean(view)) return;
+    this.player.root.visible = !view;
+    if (this.playerBubble) this.playerBubble.visible = !view;
+    this.camera.fov = view ? view.fovDeg : CAMERA_CONFIG.fovDeg;
+    this.camera.near = view ? FIRST_PERSON_NEAR_M : THIRD_PERSON_NEAR_M;
+    this.camera.updateProjectionMatrix();
+    if (!view && was) {
+      // Back in third person: start behind where the player was looking, no spring from afar.
+      this.yawRad = lockedYaw(was.yaw);
+      this.targetYaw = this.yawRad;
+      this.follow.ready = false;
+    }
   }
 
   rotateByDrag(dxPx: number): void {
@@ -523,6 +640,10 @@ class ThreeRenderer implements RenderHandle {
     const y = this.elevation + 1.0;
     this.camera.position.set(this.follow.x + off[0], y + off[1], this.follow.z + off[2]);
     this.camera.lookAt(this.follow.x, y, this.follow.z);
+    this.placeSun();
+  }
+
+  private placeSun(): void {
     // The sun keeps its place relative to the camera (upper left) at any yaw.
     const turn = this.yawRad - this.defaultYaw;
     const [sx, sz] = [
@@ -543,11 +664,28 @@ class ThreeRenderer implements RenderHandle {
     cam.updateProjectionMatrix();
   }
 
+  /** Head-height camera looking along the first-person view (SCR-049). */
+  private updateFirstPersonCamera(x: number, z: number, view: FirstPersonCamera): void {
+    const y = this.elevation + view.eyeHeightM;
+    const c = Math.cos(view.pitch);
+    this.camera.position.set(x, y, z);
+    this.camera.lookAt(
+      x + Math.cos(view.yaw) * c,
+      y + Math.sin(view.pitch),
+      z + Math.sin(view.yaw) * c,
+    );
+    // Shadows follow the player; the sun stays where the third-person camera left it.
+    this.follow = { x, z, vx: 0, vz: 0, ready: true };
+    this.placeSun();
+  }
+
   private updateCutaway(player: Vec2, dt: number): void {
     if (!this.walls) return;
     const targets = this.lowWalls
       ? new Uint8Array(this.cuts.length).fill(1)
-      : cutTargets(this.walls.pieces, player, [this.camera.position.x, this.camera.position.z]);
+      : this.firstPerson
+        ? new Uint8Array(this.cuts.length)
+        : cutTargets(this.walls.pieces, player, [this.camera.position.x, this.camera.position.z]);
     if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) this.walls.setCuts(this.cuts);
   }
 

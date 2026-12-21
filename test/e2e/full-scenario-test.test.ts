@@ -16,7 +16,7 @@ const TUE = 1;
 // Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
 vi.setConfig({ testTimeout: 30_000 });
 
-describe("Work Week Demo, scripted playthrough", () => {
+describe("Full Scenario Test (as Alice), scripted playthrough", () => {
   it("starts at the computer on Monday 09:00 with the welcome mail", () => {
     const g = new Playtest(demoScenario());
     const s = g.state();
@@ -26,8 +26,8 @@ describe("Work Week Demo, scripted playthrough", () => {
     expect(g.notifications.map((n) => n.text)).toEqual(["New mail: Welcome to the office"]);
     expect(g.canUseComputer()).toBe(true);
     expect(g.useComputer()?.[0]?.subject).toBe("Welcome to the office");
-    // Only the start room is explored, and nobody is in reach to talk to.
-    expect(s.discoveredRooms).toEqual([`${FLOOR}/f1-office-east`]);
+    // Only Alice's start room is explored, and nobody is in reach to talk to.
+    expect(s.discoveredRooms).toEqual([`${FLOOR}/f1-office-west`]);
     expect(g.canTalkTo("devon-at-office")).toBe(false);
     expect(g.talkTo("devon-at-office")).toBeUndefined();
   });
@@ -153,7 +153,7 @@ describe("Work Week Demo, scripted playthrough", () => {
     g.walkToRoom(FLOOR, "f1-kitchen");
     g.nextDay();
     const s = g.state();
-    expect(s).toMatchObject({ day: TUE, minute: 540, roomId: "f1-office-east" });
+    expect(s).toMatchObject({ day: TUE, minute: 540, roomId: "f1-office-west" });
     expect(g.canUseComputer()).toBe(true);
     expect(s.discoveredRooms).toContain(`${FLOOR}/f1-kitchen`);
     expect(g.run.offers.get("tue-puzzle")?.status).toBe("open");
@@ -167,6 +167,40 @@ describe("Work Week Demo, scripted playthrough", () => {
       return [g.state(), g.notifications];
     };
     expect(script()).toEqual(script());
+  });
+});
+
+describe("Full Scenario Test variants (SCR-050)", () => {
+  it.each([
+    ["alice", "Alice", "f1-office-west", "west-desk"],
+    ["bob", "Bob", "f1-office-east", "east-desk"],
+  ])("plays as %s: starts in the variant's room at its computer", (id, name, room, desk) => {
+    const scenario = demoScenario(id);
+    expect(scenario.variant?.player.name).toBe(name);
+    for (const seed of [1, 2, 3, 99]) {
+      const g = new Playtest(scenario, { seed });
+      expect(g.scene.startId).toBe(desk);
+      expect(g.state().roomId).toBe(room);
+      expect(g.canUseComputer()).toBe(true);
+    }
+    // The run plays the same week: welcome mail, then a walk to a coworker and a talk.
+    const g = new Playtest(scenario);
+    expect(g.useComputer()?.[0]?.subject).toBe("Welcome to the office");
+    expect(g.accept("mon-talk")?.status).toBe("active");
+    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    expect(g.talkTo("devon-at-office")?.talkTasks.map((t) => t.id)).toEqual(["mon-talk"]);
+    // The next morning starts in the variant's room again.
+    g.nextDay();
+    expect(g.state()).toMatchObject({ day: TUE, minute: 540, roomId: room });
+  });
+
+  it("plays Bob with his own furnishing palettes", () => {
+    const alice = demoScenario("alice");
+    const bob = demoScenario("bob");
+    expect(bob.files.setup.files.furnishingLayout).toBe("cfg/furnishing-layout-palettes.json");
+    const palettes = (s: typeof alice): (string | undefined)[] =>
+      s.world.furnishings.map((f) => f.paletteId);
+    expect(palettes(bob)).not.toEqual(palettes(alice));
   });
 });
 

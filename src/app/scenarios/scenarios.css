@@ -1,4 +1,4 @@
-/* ---------- Scenario table (Play lobby and Scenario Editor) ---------- */
+/* ---------- Scenario table (Play lobby and Scenario Inspector) ---------- */
 .scn-table-wrap {
   overflow-x: auto;
 }
@@ -63,4 +63,69 @@
 }
 .scn-detail__missing {
   color: #b3261e;
+}
+
+/* Where scenarios are saved (SCR-050). */
+.scn-storage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+.scn-storage__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #9aa0a6;
+}
+.scn-storage__dot--folder {
+  background: #2e9d5b;
+}
+.scn-storage__dot--reconnect {
+  background: #d9902f;
+}
+
+/* The .scnr box above the section buttons (SCR-054). */
+.scn-scnr {
+  border: 1px solid var(--border, #c9cdd3);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  margin: 0.5rem 0;
+}
+.scn-scnr__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.4rem 0.8rem;
+  margin: 0.4rem 0;
+}
+.scn-scnr__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+}
+.scn-scnr__text {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  resize: vertical;
+}
+.scn-leave p {
+  margin-top: 0;
+}
+.scn-variant {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 0.5rem;
+}
+.scn-variant__score {
+  font-size: 0.85em;
+}
+.scn-settings {
+  display: grid;
+  gap: 0.6rem;
 }

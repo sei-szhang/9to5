@@ -3,7 +3,9 @@
  * docs/workweek/schemas are the authority; these types cover the fields the game uses and are
  * only applied to documents that passed those schemas.
  */
+import type { PersonLookInput } from "../core";
 
+/** A workday. */
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
 /** Workdays in order, Monday first. */
 export const WEEKDAYS: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri"];
@@ -45,24 +47,36 @@ export interface CoworkerPlacement {
   readonly days: readonly { readonly day: Weekday; readonly offer?: CoworkerOffer }[];
 }
 
-/** `9to5-setup` v2: the scenario root that names every other file. */
-export interface SetupV2 {
+/** Where each file of a loaded scenario came from: paths relative to the scenario folder. */
+export interface ScenarioPaths {
+  /** The variant's `9to5-setup` file (cfg/). */
+  readonly setup: string;
+  readonly floorplan: string;
+  readonly furnishingBank: string;
+  readonly furnishingLayout: string;
+  readonly peopleBank: string;
+  readonly dialogueBank: string;
+  readonly triviaBank: string;
+  readonly taskBank: string;
+  readonly scheduleBank: string;
+  readonly playerSchedule: string;
+  readonly rules: string;
+  readonly finishes?: string;
+  readonly decorationBank?: string;
+}
+
+/**
+ * `9to5-setup` v3 (SCR-050): how one variant sets up the scenario (coworkers and bindings). The
+ * file list moved to the `.scnr` package; the loader fills in `files` and `puzzleBanks` from it.
+ */
+export interface Setup {
   readonly format: "9to5-setup";
-  readonly version: 2;
+  readonly version: 3;
   readonly id: string;
   readonly buildingId: string;
-  readonly files: {
-    readonly floorplan: string;
-    readonly furnishingBank: string;
-    readonly furnishingLayout: string;
-    readonly peopleBank: string;
-    readonly dialogueBank: string;
-    readonly triviaBank: string;
-    readonly taskBank: string;
-    readonly scheduleBank: string;
-    readonly playerSchedule: string;
-    readonly rules: string;
-  };
+  /** From the `.scnr` package (not in the setup file). */
+  readonly files: ScenarioPaths;
+  /** From the `.scnr` package's library (not in the setup file). */
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
   readonly coworkerPlacements: readonly CoworkerPlacement[];
   readonly roomBindings: readonly {
@@ -166,6 +180,8 @@ export interface PeopleBank {
     readonly name: string;
     readonly title: string;
     readonly personalityId: string;
+    /** Looks (SCR-052); any field left out takes the default figure's. */
+    readonly person?: PersonLookInput | undefined;
   }[];
 }
 
@@ -352,7 +368,7 @@ export interface GameplayRules {
 
 /** Every file of a loaded scenario, after schema validation. */
 export interface ScenarioFiles {
-  readonly setup: SetupV2;
+  readonly setup: Setup;
   readonly furnishingBank: FurnishingBank;
   readonly furnishingLayout: FurnishingLayout;
   readonly peopleBank: PeopleBank;

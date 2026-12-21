@@ -10,6 +10,7 @@ import { EventBus, type CoreEvents, type Vec2 } from "../../src/core";
 import { STATION_USE_M } from "../../src/game/computer";
 import { Discovery, shownRooms } from "../../src/game/discovery";
 import { nextLeg } from "../../src/game/floor-map";
+import { FirstPersonView, type FirstPersonInput } from "../../src/game/first-person";
 import {
   sessionScene,
   SPOT_USE_M,
@@ -32,6 +33,8 @@ import {
   type TaskAttempt,
 } from "../../src/workweek";
 import { EventLog } from "../../src/game/events";
+import { recordInteraction } from "../../src/game/interactions";
+import { RunStats } from "../../src/game/run-stats";
 import { rewardNotice, talkNotice } from "../../src/game/WorkWeekLayer";
 
 /** Ticks one `walk` may take before it gives up (about 3 game minutes at 30 Hz). */
@@ -76,6 +79,8 @@ export class Playtest {
   readonly run: WorkWeekRun;
   readonly scene: SessionScene;
   readonly discovery = new Discovery();
+  /** The scorecard counters and the NPC interaction log, as the Play screen keeps them. */
+  readonly stats = new RunStats();
   readonly notifications: Notification[] = [];
   /** The Events tab's history: every notification, stamped with the game time. */
   readonly events = new EventLog(() => this.day * 1440 + this.minute);
@@ -240,6 +245,47 @@ export class Playtest {
     return this.distanceTo(target) <= ARRIVE_M;
   }
 
+  // ---- First person (SCR-049) -------------------------------------------------------------
+
+  /** The first-person view, when on. */
+  fp: FirstPersonView | undefined;
+
+  /** Turns the first-person view on (facing where the body faces) or off, as the eye button does. */
+  setFirstPerson(on: boolean): void {
+    this.fp = on ? new FirstPersonView(this.sim.playerTransform().facing) : undefined;
+  }
+
+  /**
+   * Holds first-person input (W/S = forward, Q/E = strafe, A/D = turn) for `seconds`, stepping the
+   * view and the body each tick as the Play screen does, then lets go.
+   */
+  holdFirstPerson(input: Partial<FirstPersonInput>, seconds: number): void {
+    const fp = this.fp;
+    if (!fp) throw new Error("First person is off.");
+    const full: FirstPersonInput = { forward: 0, strafe: 0, turn: 0, ...input };
+    const dt = 1 / this.sim.config.tickHz;
+    const steps = Math.round(seconds * this.sim.config.tickHz);
+    for (let i = 0; i < steps; i += 1) {
+      this.stepFirstPerson(full, dt);
+      this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir: fp.moveDir(full), hurry: true });
+      this.step();
+    }
+    this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir: [0, 0], hurry: true });
+    this.step();
+  }
+
+  /** Updates the first-person view for one frame of `dt` seconds, as the Play screen does. */
+  stepFirstPerson(input: FirstPersonInput, dt: number): void {
+    const motion = this.sim.entities.motion.get(this.sim.player);
+    const speed = motion ? Math.hypot(motion.vel[0], motion.vel[1]) : 0;
+    this.fp?.update(dt, input, { moving: speed > 0.05, facing: this.sim.playerTransform().facing });
+  }
+
+  /** Starts a click-to-walk toward `target` on the current floor without waiting to arrive. */
+  startWalk(target: Vec2): void {
+    this.queue.push({ t: "MoveTo", tick: this.sim.tick, target });
+  }
+
   /** Walks into a room on any floor (to its interior point). */
   walkToRoom(floorId: string, roomId: string): boolean {
     const room = this.models.get(floorId).rooms.find((r) => r.id === roomId);
@@ -291,7 +337,11 @@ export class Playtest {
    * the conversation panel would show, or undefined when too far away.
    */
   talkTo(id: string): CoworkerView | undefined {
-    return this.canTalkTo(id) ? this.run.view(id) : undefined;
+    if (!this.canTalkTo(id)) return undefined;
+    const c = this.scene.decor.coworkers.find((x) => x.id === id);
+    this.stats.talkedTo(id);
+    if (c) recordInteraction(this.stats, this.scenario, c, this.day * 1440 + this.minute);
+    return this.run.view(id);
   }
 
   /** True when the player is close enough to the start computer to use it. */

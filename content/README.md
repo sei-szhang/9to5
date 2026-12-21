@@ -8,47 +8,46 @@ scenario:
 | `preset/`   | Scenarios that ship with the game. Read-only in the app. Synthetic data only.                         |
 | `user/`     | Your own scenarios, one folder each (`content/user/my-office/`). Git ignores this folder.             |
 
-Bundled into `9to5.html` at build time:
+Bundled into `9to5.html` at build time (only the presets):
 
 | Preset folder           | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |
-| `work-week-demo/`       | "Full Scenario Test": the synthetic scenario with floor plan, setup, banks, layout, finishes, GLBs    |
-| `schema-example/`       | "Floor Spec Schema": the floorplan spec schema example (floor plan only; uses every kind and type the schema allows; copy of `docs/floorplan-spec/schema-example.json`) |
+| `full-scenario-test/`   | "Full Scenario Test": the synthetic scenario with floor spec, library, configs, GLBs and two variants (Alice, Bob) |
+| `floor-spec-schema/`    | "Floor Spec Schema": the floorplan spec schema example (floor spec only; uses every kind and type the schema allows; copy of `docs/floorplan-spec/schema-example.json`) |
 
 A **scenario** is one folder. It holds:
 
-- `scenario.json`: the metadata file (format `9to5-scenario`, below). Every scenario has one.
-- `setup.json` (format `9to5-setup`): names the files that make the scenario up. A folder with only
-  a floor plan (`9to5-floorplan`) is still playable.
-- The spec files and `furnishing-assets/*.glb`. Files sit directly in the scenario folder.
+- `<folder>.scnr`: the package (format `9to5-scenario` version 2): metadata, every file of the
+  scenario and its variants. Every scenario has one; `docs/scenario-folders.md` describes it.
+- The floor spec (`9to5-floorplan`) next to the `.scnr`. A folder with only these two is playable.
+- `lib/`: the banks and `lib/assets/*.glb`, shared by every variant.
+- `cfg/`: each variant's configs (setup v3, furnishing layout, player schedule, rules, finishes).
 
-The Play screen and the Scenario Editor show which of these elements each scenario has (this is
-worked out from the files, never written in `scenario.json`):
+The Play screen and the Scenario Inspector show which of these elements each scenario has (this is
+worked out from the files the `.scnr` names):
 
 | Element           | Files (formats)                                                      |
 | ----------------- | -------------------------------------------------------------------- |
-| Floor plan        | the floorplan spec (`9to5-floorplan`), or a preset's `building.json`  |
-| Furnishings       | furnishing bank and layout, plus `furnishing-assets/*.glb`           |
+| Floor plan        | the floor spec (`9to5-floorplan`)                                    |
+| Furnishings       | furnishing bank and layout, plus `lib/assets/*.glb`                  |
 | Finishes          | `building-finishes` and its decoration bank                          |
-| People            | people bank (coworker placements are in `setup.json`)                |
+| People            | people bank (coworker placements are in `cfg/setup.json`)            |
 | Dialogue          | dialogue bank                                                        |
 | Tasks             | task bank                                                            |
 | Schedule          | schedule bank and the player schedule                                |
 | Rules             | gameplay rules                                                       |
 | Quizzes & puzzles | trivia bank and puzzle banks                                         |
 
-The formats are documented in `docs/workweek/content-formats.md`, the metadata file in
-`docs/scenario-folders.md`, and the JSON Schemas in `docs/workweek/schemas/`. Check a scenario with
-`python3 docs/workweek/tools/check_example.py content/preset/<folder>/setup.json`. Use synthetic
-data only in committed folders.
+The formats are documented in `docs/workweek/content-formats.md`, the package in
+`docs/scenario-folders.md`, and the JSON Schemas in `docs/workweek/schemas/` (setup version 3 is
+`setup.v3.schema.json`). Use synthetic data only in committed folders.
 
 ## Refresh, save, import, delete
 
-A built `9to5.html` embeds `content/` at build time, so a new folder in `content/user/` shows up
-after `npm run build`. Scenario files need no rebuild if the page comes from a local server: run
-`npm run dev` (hot reload of the code too) or `npm run serve` (the built file) and open the page it
-prints. **Refresh** then re-reads `content/user/`, **Save**, **Create scenario** and **Import
-scenario folder** write there, and **Delete** removes a user scenario's whole folder. Opening
-`9to5.html` straight from disk has no server (Refresh says so): Save, Create and Import then keep
-the scenario in this browser, Export zip downloads it, and Delete hides a scenario built into the
-file.
+Your scenarios are not built into `9to5.html`. In Chrome or Edge, **Connect content/user folder**
+(Play or Scenario Inspector) gives the game your `content/user/` folder: **Refresh** re-reads it, and
+**Save**, **Create scenario**, **Import scenario** and **Delete** change files there. The browser
+remembers the folder; after a reload it may ask once more (**Reconnect**). Without a connected
+folder (other browsers, or the GitHub-hosted page) your scenarios are kept in this browser and
+**Export zip** downloads one. The line under Refresh says which is in use. No local server is
+needed (the old `npm run serve` scenario API is gone).

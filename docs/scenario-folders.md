@@ -1,6 +1,6 @@
-# Scenario folders and `scenario.json`
+# Scenario folders and the `.scnr` package
 
-This page is for people and for any AI asked to write or package a 9to5 scenario.
+This page is for people and for any AI asked to write or package a 9to5 scenario (SCR-050).
 
 ## Layout
 
@@ -11,69 +11,155 @@ content/
 ```
 
 `content/` holds only those two folders, and each holds nothing but scenario folders. A scenario
-folder contains the spec files directly (no sub-folders except `furnishing-assets/` for GLBs):
+folder looks like this:
 
 ```
 content/user/my-office/
-  scenario.json            metadata (this page)
-  setup.json               9to5-setup: names the other files (optional for a floor-plan-only scenario)
-  floorplan.json           the floorplan spec (any file name; found by its format)
-  furnishing-bank.json ... the Work Week spec files (docs/workweek/content-formats.md)
-  furnishing-assets/*.glb
+  my-office.scnr           the package: metadata, every file of the scenario, the variants
+  floor-spec.json          the floor spec (next to the .scnr)
+  lib/                     the library: banks shared by every variant
+    furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
+    schedule-bank.json  trivia-bank.json  decoration-bank.json  sudoku-puzzles-bank.json
+    assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
+  cfg/                     configs: how a variant uses the library
+    setup.json  furnishing-layout.json  player-schedule-setup.json
+    gameplay-rules.json  building-finishes.json
 ```
 
-A scenario with only a floor plan and `scenario.json` is playable. Preset building scenarios hold a
-generated `building.json` instead of a floorplan spec.
+The `.scnr` file is named after its folder (`my-office/my-office.scnr`) and works like a C#
+`.csproj`: it is the one file that ties the folder together. Every other file is found through it,
+by its path relative to the folder, so the names inside `lib/` and `cfg/` are up to you. A folder
+with only a `.scnr` and a floor spec is playable (walk the building, no gameplay).
 
-## `scenario.json`
+## The `.scnr` file
 
-Format `9to5-scenario`, version 1. It says who made the scenario and where it came from. It holds
-**nothing that the files already say**: floors, rooms, elements, people and task counts are worked
-out from the contents.
+JSON, format `9to5-scenario`, version 2. Code: `src/workweek/package.ts` (zod schema).
 
-| Field         | Required | Meaning                                                                  |
-| ------------- | -------- | ------------------------------------------------------------------------ |
-| `format`      | yes      | `"9to5-scenario"`                                                         |
-| `version`     | yes      | `1`                                                                       |
-| `name`        | yes      | Title shown in the lists                                                  |
-| `description` | no       | One or two sentences                                                      |
-| `author`      | no       | Person, team or tool that made it                                         |
-| `source`      | no       | Where the content came from (hand-written, AI and prompt, generator, ...) |
-| `created`     | no       | `YYYY-MM-DD`                                                              |
-| `modified`    | no       | `YYYY-MM-DD`                                                              |
+| Field         | Required | Meaning                                                                   |
+| ------------- | -------- | ------------------------------------------------------------------------- |
+| `format`      | yes      | `"9to5-scenario"`                                                          |
+| `version`     | yes      | `2`                                                                        |
+| `name`        | yes      | Title shown in the lists                                                   |
+| `description` | no       | One or two sentences                                                       |
+| `author`      | no       | Person, team or tool that made it                                          |
+| `source`      | no       | Where the content came from (hand-written, AI and prompt, generator, ...)  |
+| `created`     | no       | `YYYY-MM-DD`                                                               |
+| `modified`    | no       | `YYYY-MM-DD` (set by the Scenario Editor on save)                             |
+| `floorSpec`   | yes      | Path of the floor spec (`floor-spec.json`)                                 |
+| `library`     | with variants | Paths of the banks (below)                                            |
+| `variants`    | no       | The ways to play the scenario (below); none means floor spec only          |
+
+Paths are relative to the folder, lower-case, `/` between folders, ending in `.json`, never `..`.
+
+**`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
+`scheduleBank` (required), `decorationBank` (optional, used by building finishes) and
+`puzzleBanks` (a list of `{ "gameType": "sudoku-6x6", "file": "lib/..." }`).
+
+**`variants`**: each variant uses the same floor spec and library with its own configs and its own
+player. Variant ids are unique, lower-case words with dashes.
+
+| Field                   | Meaning                                                                    |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `id`                    | `alice`                                                                    |
+| `player.name`           | The player's name                                                          |
+| `player.title`          | Job title                                                                  |
+| `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
+| `player.person`         | Looks (SCR-052): `height` short/medium/tall, `size` small/medium/large, `skinColor`, `clothingColor` (the "body color"), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
+| `config.setup`          | `9to5-setup` version 3: coworker placements and bindings (no file list)    |
+| `config.furnishingLayout` | Furnishing layout                                                       |
+| `config.playerSchedule` | Player schedule setup                                                      |
+| `config.rules`          | Gameplay rules                                                             |
+| `config.finishes`       | Building finishes (optional)                                               |
+
+The Full Scenario Test's package, shortened:
 
 ```json
 {
   "format": "9to5-scenario",
-  "version": 1,
-  "name": "My Office",
-  "description": "Our second floor, with the kitchen and two meeting rooms.",
-  "author": "Alex",
-  "source": "Floor plan written by an AI from a PDF, then corrected by hand.",
-  "created": "2026-12-19",
-  "modified": "2026-12-19"
+  "version": 2,
+  "name": "Full Scenario Test",
+  "author": "9to5 project",
+  "floorSpec": "floor-spec.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json",
+    "puzzleBanks": [{ "gameType": "sudoku-6x6", "file": "lib/sudoku-puzzles-bank.json" }]
+  },
+  "variants": [
+    {
+      "id": "alice",
+      "player": {
+        "name": "Alice",
+        "title": "Analyst",
+        "startRoom": { "floorId": "f1-floor", "spaceId": "f1-office-west" },
+        "person": {
+          "height": "short", "size": "small", "skinColor": "#f1c9a5", "clothingColor": "#7A4FA3",
+          "hair": true, "hairColor": "#6b3e26", "face": "happy"
+        }
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishing-layout.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json"
+      }
+    }
+  ]
 }
 ```
 
-A missing file is allowed (the folder name becomes the title); a wrong one is reported in the
-Scenario Viewer's Info tab. The code is `src/app/scenarios/meta.ts`.
+Bob, the second variant, starts in `f1-office-east` and uses `cfg/furnishing-layout-palettes.json`.
+A file the package names that is missing, a wrong path, a duplicate variant id or a start room with
+no start computer are reported when the scenario loads (Scenario Inspector, Play). Play uses the
+first variant, or the one in the link (`#/play/preset%2Ffull-scenario-test?mode=timed&variant=bob`); a variant
+picker on the Play screen comes later.
 
 ## For an AI writing a scenario
 
 1. Make one folder named in lower-case words with dashes (`my-office`).
-2. Write the floorplan spec by `docs/floorplan-spec/authoring-handoff.md`, and the other spec files
-   by `docs/workweek/authoring-guide.md`.
-3. Write `scenario.json` as above. Do not copy counts or element lists into it.
-4. Return the folder as separate files with their names, so they can be saved side by side.
+2. Write the floor spec by `docs/floorplan-spec/authoring-handoff.md` as `floor-spec.json`, the banks
+   into `lib/` and the configs into `cfg/` by `docs/workweek/authoring-guide.md`. The setup is
+   version 3: leave out `files` and `puzzleBanks` (they are in the `.scnr`), and building finishes
+   need no `decorationBank` field.
+3. Write `my-office.scnr` as above, with at least one variant. Do not copy counts or element lists
+   into it.
+4. Return the folder as separate files with their paths, or as a .zip of the folder.
+
+## Where your scenarios are kept
+
+- **Connected folder** (Chrome and Edge): **Connect content/user folder** on the Scenario Inspector
+  or Play screen asks for your `content/user/` folder (picking `content/` or the repository folder
+  works too). The game then reads it on Refresh, and Save, Create, Import and Delete change files
+  there. The browser remembers the grant; after a reload it may ask once more (**Reconnect**).
+- **This browser**: without a connected folder (other browsers, or the GitHub-hosted page) your
+  scenarios are kept in browser storage. **Export zip** downloads one.
+- The status line under Refresh says which one is in use. Presets are built into `9to5.html`;
+  your own scenarios are not.
 
 ## Using a scenario
 
-- **Play** lists every scenario with Timed Play and Free Play; presets are read-only. Deleting is
-  done in the Scenario Editor.
-- **Scenario Editor** lists scenarios, with **Create scenario** (from scratch) and **Import scenario
-  folder** (copies a folder's JSON files into `content/user/`; import a preset's folder to copy it
-  and edit the copy). **Inspect** opens the viewer: **Setup** (`scenario.json`, `setup.json` and the
-  files that say how the banks are used), **Floor Spec** (Edit / View, and Create a Floor Plan from
-  Image) and **Library** (one sub-tab per bank). Every file has Validate JSON and search. Save and
-  Discard changes are in the header (whole scenario) and in each tab; `*` marks unsaved edits.
-- **Refresh**, Save, Import and **Delete** are described in `content/README.md`.
+- **Play** lists every scenario with Timed Play and Free Play; presets are read-only.
+- **Scenario Inspector** (the list) has **Create scenario** (a `.scnr` and a small floor spec) and
+  **Import scenario**: pick a `.scnr` file. If it is already in the connected `content/user/`
+  folder it is opened; otherwise the browser asks for the folder around it (the folder picker opens
+  there) and the folder is copied into your scenarios, with the `.scnr` renamed to match its new
+  folder. Browsers without File System Access import a `.zip` of a scenario folder instead.
+  **Inspect** opens it in the **Scenario Editor** (SCR-054):
+  - Tabs: **Floor Spec**, **Config** (`cfg/`), **Library** (`lib/`) and **Create from AI**. Sub-tabs
+    use short names from each file's format (Furnishings, Decor, People, Dialogue, Tasks, Schedule,
+    Trivia, Puzzles; Coworkers, Layout, Day plan, Rules, Finishes); the file name is in bold inside.
+  - The `.scnr` shows in a box above the section buttons on every tab. Name, description, author and
+    source are editable.
+  - Each file has Validate JSON, search, and its own Save and Discard. The section button reads
+    "Save Config", "Save Floor Spec" or "Save Library". Leaving with unsaved edits asks first.
+  - **Create from AI**: every file, and the whole scenario, has **Download spec** (a zip with the
+    schema, an example, the current JSON and the files it depends on) and **Copy AI instructions**.
+  - A version check lists files whose `format` or `version` does not match the current schemas;
+    fix them by hand or give them to an AI with the zip.
+- **Delete** removes a user scenario's whole folder (or its copy in this browser).

@@ -705,3 +705,174 @@
 .logwin__line--error .logwin__level {
   color: #b91c1c;
 }
+/* First-person joystick on touch screens (SCR-049): translucent, on the left. */
+.play__joystick {
+  position: fixed;
+  left: var(--space-4);
+  top: 50%;
+  width: 128px;
+  height: 128px;
+  margin-top: -64px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: 50%;
+  background: rgb(20 24 30 / 0.22);
+  touch-action: none;
+  z-index: 5;
+}
+.play__joystick-knob {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
+/* Avatar HUD and character sheet (round-3 item 22). */
+.avatarhud {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  max-width: 14rem;
+}
+.avatarhud__avatar {
+  padding: 0;
+  border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+}
+.avatarhud__avatar:hover,
+.avatarhud__avatar:focus-visible {
+  border-color: var(--color-accent);
+}
+.avatarhud__stats {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 7rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: var(--text-sm);
+}
+.avatarhud__pts,
+.charsheet__pts {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.avatarhud__social:empty {
+  display: none;
+}
+.statbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+  --statbar-color: var(--color-accent);
+}
+.statbar__label {
+  font-size: 0.85em;
+}
+.statbar__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.statbar__track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(128 128 128 / 0.35);
+}
+.statbar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: var(--statbar-color);
+  opacity: 0.55;
+}
+.statbar__marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--statbar-color);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.8);
+  transition: left 0.3s;
+}
+.charsheet {
+  width: min(36rem, calc(100vw - 2rem));
+}
+.charsheet__head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+.charsheet__head h2,
+.charsheet__title {
+  margin: 0;
+}
+.charsheet__attrs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.charsheet__attrs dt {
+  font-size: 0.8em;
+  color: var(--color-ink-muted);
+}
+.charsheet__attrs dd {
+  margin: 0;
+  font-weight: 600;
+}
+.charsheet__stats th,
+.charsheet__stats td {
+  text-align: left;
+}
+.charsheet__stats td {
+  text-align: right;
+}
+.ilog h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 var(--space-1);
+}
+.ilog__total {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+.ilog__list {
+  margin: 0;
+  padding-left: var(--space-4);
+  max-height: 10rem;
+  overflow: auto;
+}
+.ilog__time {
+  margin-right: var(--space-2);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-muted);
+}
+.ilog__place {
+  color: var(--color-ink-muted);
+}
+@media (max-width: 40rem) {
+  .avatarhud {
+    top: var(--space-2);
+    left: var(--space-2);
+  }
+  .charsheet__attrs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -129,3 +129,70 @@
   display: grid;
   gap: 0.6rem;
 }
+
+/* Scenario map (Help) and the Assets tab (SCR-100, SCR-102). */
+.scn-map {
+  max-height: 70vh;
+  overflow: auto;
+  max-width: 60rem;
+}
+.scn-map__diagram {
+  overflow-x: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+.scn-assets {
+  display: grid;
+  grid-template-columns: minmax(12rem, 20rem) 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.scn-assets__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 24rem;
+  overflow: auto;
+}
+.scn-assets__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  cursor: pointer;
+}
+.scn-assets__item--active {
+  background: var(--color-accent-soft);
+}
+.scn-assets__preview {
+  width: 100%;
+  height: 20rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: #eef0f3;
+}
+.scn-assets__preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scn-floor__view {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(18rem, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+.scn-floor__problems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

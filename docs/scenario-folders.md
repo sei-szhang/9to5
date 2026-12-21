@@ -1,6 +1,6 @@
 # Scenario folders and the `.scnr` package
 
-This page is for people and for any AI asked to write or package a 9to5 scenario (SCR-050).
+This page is for people and for any AI asked to write or package a 9to5 scenario (SCR-050). For a diagram of how the files depend on each other see `docs/scenario-map.md` (the Scenario Editor shows it behind its Help button).
 
 ## Layout
 

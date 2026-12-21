@@ -437,6 +437,38 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A work-talk prompt has exactly three answers (lettered A to C). Each answer has a `reward` and a `penalty`, each `{ reputation, percent }`: the reward amount is positive, the penalty amount negative, and the two percents add up to 100 (checked on load). `reputationDelta` is gone. The dialog shows both outcomes on every answer, the run rolls once on a stream of the run seed (`roll:<coworker>/<day>:<choice>`), applies the reward or the penalty (clamped to the rules) and shows which happened with its chance. The bank mixes high-reward/high-risk and low-reward/low-risk answers. Reputation-question help (SCR-058) now calls `reputationHelpBoost` through `WorkWeekRun.helpPrompt`: it raises every answer's reward chance by 5 to 25 points (capped at 95%) for that prompt, once, and starts the shared cooldown; the boost is part of save points. Min/max Reputation gates stay inclusive and answered prompts stay retired. When a coworker has today's or a later entry that is closed at the present Reputation, the dialog says which Reputation it needs (`CoworkerView.gateHint`).
 - Reason: Human feedback round 3, items 32 and 33; backlog #96.
 - Impact on other modules / phases: `workweek` (types, run, check, help), `game` (WorkWeekPanels, CSS), the dialogue-bank schema, the Full Scenario Test dialogue bank (answer ids are now `bold`, `steady`, `safe`), the dialogue "about" text in the Create from AI pack. Older dialogue banks with `reputationDelta` no longer validate.
+
+## SCR-100: Scenario map page, Blueprint Edit/View tabs and per-section AI packs
+- Date / milestone: 2026-12-21, round-3b items 11, 14, 20 and 21.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (new link to the map), docs/workweek/authoring-guide.md (none), the Scenario Editor (not a spec document).
+- Change: `docs/scenario-map.md` is a player-facing page with a block diagram of the `.scnr`, the blueprint, the configs and the library, what depends on what and what each file does; it opens from a **Help** button next to Export zip in the Scenario Editor. The Blueprint tab has **Edit** (JSON box with Validate JSON, Save and Discard below it), **View** (only while the JSON reads as a blueprint: floor map at the top left, problems to its right with Copy and Download problem list above them, Test in Play at the bottom; the extra Save is gone) and Create from AI. Create from AI packs now include every file of each format a file depends on (two layouts are both included, not only the first). Import picks only a `.scnr` (a `.zip` stays as the fallback for browsers that cannot read the files next to a `.scnr`; no individual JSON files). The `.scnr` panel sits once above the tabs.
+- Reason: Human feedback round 3b items 11, 14, 20, 21.
+- Impact on other modules / phases: `app` (ScenarioViewer, plans/BlueprintPanel, ai-pack, MapHelp). No format changes.
+
+## SCR-101: Scenario Refresh with a conflict choice
+- Date / milestone: 2026-12-21, round-3b item 24.
+- Status: implemented-pending-spec
+- Spec sections affected: none (Scenario Editor behavior).
+- Change: Each editable scenario has a **Refresh** button that reads the saved files again (the connected content/user folder, else browser storage). A file with no edits in the editor takes the saved text; a file you edited that also changed on disk opens a dialog (keep my edits, use the saved files, cancel); a file deleted on disk stays in the editor as an unsaved file, so Save writes it again, and a scenario folder deleted on disk can be saved back whole. A file edited on disk loads into the editor. After a refresh the saved files are the baseline.
+- Reason: Human feedback round 3b item 24: the files can be edited in the editor or in the person's own editor.
+- Impact on other modules / phases: `app/scenarios` (refresh.ts, draft-ops.ts, ScenarioViewer). A file on disk that is not valid JSON is not listed by the folder reader, so it counts as deleted until it is fixed.
+
+## SCR-102: Library Assets tab
+- Date / milestone: 2026-12-21, round-3b item 22.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (`lib/assets/*.glb`, unchanged paths).
+- Change: The Library has an **Assets** tab: the scenario's GLBs in a list, a click shows the model turning slowly in a preview on the right (three.js; size and palettes below it), and **Add GLB** opens a file dialog. A file is added only when it is a valid GLB and is stored under `lib/assets/` (or where the scenario's GLBs already are) with a lower-case name; it is saved with the scenario and listed with `*` until then.
+- Reason: Human feedback round 3b item 22.
+- Impact on other modules / phases: `app/scenarios` (AssetsTab, GlbPreview). `saveFolder` already wrote assets.
+
+## SCR-103: Saving checks every cross-reference
+- Date / milestone: 2026-12-21, round-3b item 23.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md (cross-file rules are unchanged; they now also gate a save).
+- Change: Saving checks that each saved file is valid JSON and that the scenario as it will be on disk has no broken link: every file the `.scnr` names exists, every variant's files pass their schemas, every id one file names exists in the file it points to, every room exists in the blueprint, every start room exists and every GLB the furnishing bank names is present and valid. Otherwise nothing is written; the editor lists the problems. The world is not built for this check (a layout that does not fit is not a broken link and still shows when the scenario loads). `checkReferences` in `workweek/scenario.ts` does the work and is DOM-free.
+- Reason: Human feedback round 3b item 23: never save a scenario with broken links.
+- Impact on other modules / phases: `workweek` (new export), `app/scenarios`. Saving one tab fails while another tab still breaks a link; the header Save saves the whole scenario together.
 ## SCR-090: Social capital (four axes, LLM scoring, preset test rolls, 3 awards per coworker per run)
 - Date / milestone: 2026-12-21, round-3 item 37 and the human's answer on social capital without an LLM.
 - Status: implemented-pending-spec

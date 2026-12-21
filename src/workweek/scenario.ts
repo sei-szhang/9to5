@@ -103,6 +103,86 @@ export function loadScenario(
   };
 }
 
+/**
+ * Every link between the files of a scenario (SCR-100): the package's files exist, and for each
+ * variant the schemas pass, every id one file names exists in the file it points to, rooms exist in
+ * the blueprint and every GLB is there. The world (footprints, reachability) is not built, so a
+ * layout that merely does not fit is not a broken link. A blueprint that cannot be read at all is
+ * reported when a variant needs it. `asset` reads a GLB by its path in the scenario folder.
+ */
+export function checkReferences(
+  packageFile: string,
+  reader: FileReader,
+  asset: (path: string) => Uint8Array | undefined,
+): ScenarioProblem[] {
+  const read = readPackage(packageFile, reader(packageFile), reader);
+  const pkg = read.pkg;
+  if (!pkg) return [...read.problems];
+  const out: ScenarioProblem[] = [];
+  if (reader(pkg.blueprint) === undefined) {
+    out.push({ file: pkg.blueprint, id: undefined, message: "The file is missing." });
+  }
+  const seen = new Set<string>();
+  const add = (list: readonly ScenarioProblem[], variantId: string): void => {
+    for (const p of list) {
+      const key = `${p.file}|${p.id ?? ""}|${p.message}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(
+        pkg.variants.length > 1 ? { ...p, message: `${p.message} (variant ${variantId})` } : p,
+      );
+    }
+  };
+  for (const v of pkg.variants) {
+    const manifest = manifestOf(pkg, v);
+    if (!manifest) continue;
+    const loaded = loadScenarioFiles(reader, manifest);
+    add(loaded.problems, v.id);
+    const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
+    if (!loaded.files) continue;
+    if (!check?.plan) {
+      add(
+        [
+          {
+            file: pkg.blueprint,
+            id: undefined,
+            message: "The blueprint cannot be read, so room references cannot be checked.",
+          },
+        ],
+        v.id,
+      );
+      continue;
+    }
+    const bankDir = dirOf(manifest.paths.furnishingBank);
+    add(
+      [
+        ...checkScenario(loaded.files, indexPlan(check.plan)),
+        ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
+      ],
+      v.id,
+    );
+    const room = v.player.startRoom;
+    if (
+      room &&
+      !check.plan.floors.some(
+        (f) => f.id === room.floorId && f.spaces.some((s) => s.id === room.spaceId),
+      )
+    ) {
+      add(
+        [
+          {
+            file: pkg.variantsFile ?? packageFile,
+            id: v.id,
+            message: `The start room "${room.floorId}/${room.spaceId}" is not in the blueprint.`,
+          },
+        ],
+        v.id,
+      );
+    }
+  }
+  return out;
+}
+
 /** A variant's start room must hold a start computer (SCR-050). */
 function checkStartRoom(
   files: ScenarioFiles,

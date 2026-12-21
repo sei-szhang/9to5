@@ -167,6 +167,61 @@
         71.0
       ],
       "paletteId": "cool"
+    },
+    {
+      "id": "lobby-plant",
+      "furnishingId": "plant",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "yawDeg": 0,
+      "at": [
+        34.4,
+        5.0
+      ]
+    },
+    {
+      "id": "hoteling-desk",
+      "furnishingId": "desk-computer",
+      "floorId": "f2-floor",
+      "spaceId": "f2-hoteling",
+      "yawDeg": 0,
+      "atPct": [
+        50.0,
+        40.0
+      ]
+    },
+    {
+      "id": "conference-table-upstairs",
+      "furnishingId": "conference-table",
+      "floorId": "f2-floor",
+      "spaceId": "f2-conference",
+      "yawDeg": 0,
+      "atPct": [
+        50.0,
+        50.0
+      ]
+    },
+    {
+      "id": "upstairs-fridge",
+      "furnishingId": "refrigerator",
+      "floorId": "f2-floor",
+      "spaceId": "f2-break",
+      "yawDeg": 90,
+      "atPct": [
+        87.5,
+        40.0
+      ]
+    },
+    {
+      "id": "it-chair",
+      "furnishingId": "guest-chair",
+      "floorId": "f2-floor",
+      "spaceId": "f2-it",
+      "yawDeg": 180,
+      "atPct": [
+        50.0,
+        50.0
+      ]
     }
   ]
 }

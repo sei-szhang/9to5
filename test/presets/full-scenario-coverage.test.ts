@@ -1,0 +1,209 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+/**
+ * Coverage ratchet for the Full Scenario Test (round 3, 14a): every property and every enum or
+ * const value its schemas offer must appear somewhere in the scenario's files. A new schema
+ * feature therefore fails this test until the Full Scenario Test samples it (docs/scenario-folders.md).
+ */
+const ROOT = new URL("../../", import.meta.url);
+const read = (path: string): string => readFileSync(new URL(path, ROOT), "utf8");
+const FOLDER = "content/preset/full-scenario-test/";
+
+type Json = Record<string, unknown>;
+const isObject = (v: unknown): v is Json =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+const ONE_SCALE =
+  "A building has one scale method; the Floor Spec Schema preset samples the others (it uses cad).";
+const DEFAULT_FIGURE =
+  "Two variants cannot show all three values; medium and neutral are what an omitted field gives.";
+
+/** Schema keys that need no sample, each with the reason. */
+const EXEMPT: Readonly<Record<string, string>> = {
+  "floorplan/building/scale/method = cad": ONE_SCALE,
+  "floorplan/building/scale/method = door-width": ONE_SCALE,
+  "floorplan/building/scale/method = known-measurement": ONE_SCALE,
+  "floorplan/building/scale/method = scale-bar": ONE_SCALE,
+  "scenario/variants[]/player/person/face = neutral": DEFAULT_FIGURE,
+  "scenario/variants[]/player/person/height = medium": DEFAULT_FIGURE,
+  "scenario/variants[]/player/person/size = medium": DEFAULT_FIGURE,
+  "building-finishes/decorationBank":
+    "Superseded by library.decorationBank in the .scnr (the loader ignores it).",
+};
+
+function schemaOf(doc: Json): { name: string; schema: Json } {
+  const format = String(doc.format).replace(/^9to5-/, "");
+  if (format === "floorplan") {
+    return {
+      name: "floorplan",
+      schema: JSON.parse(read("docs/floorplan-spec/9to5-floorplan.v1.schema.json")) as Json,
+    };
+  }
+  if (format === "scenario") {
+    return {
+      name: "scenario",
+      schema: JSON.parse(read("docs/workweek/schemas/scenario.v2.schema.json")) as Json,
+    };
+  }
+  const file = `docs/workweek/schemas/${format}.v${String(doc.version)}.schema.json`;
+  return { name: format, schema: JSON.parse(read(file)) as Json };
+}
+
+class Coverage {
+  /** Every property and value the schema offers, and those the scenario uses. */
+  readonly offered = new Set<string>();
+  readonly used = new Set<string>();
+
+  constructor(
+    private readonly name: string,
+    readonly top: Json,
+  ) {}
+
+  private resolve(s: unknown): unknown {
+    let cur = s;
+    while (isObject(cur) && typeof cur.$ref === "string") {
+      let node: unknown = this.top;
+      for (const part of cur.$ref.replace(/^#\//, "").split("/")) {
+        node = (node as Json)[part];
+      }
+      cur = node;
+    }
+    return cur;
+  }
+
+  /** Branch `b` of a oneOf/anyOf fits `inst` unless a constant or enum property disagrees. */
+  private fits(b: Json, inst: unknown): boolean {
+    if (!isObject(inst)) return true;
+    for (const [k, sub] of Object.entries((b.properties ?? {}) as Json)) {
+      const s = this.resolve(sub);
+      if (!isObject(s) || !(k in inst)) continue;
+      if ("const" in s && s.const !== inst[k]) return false;
+      if (Array.isArray(s.enum) && !s.enum.includes(inst[k])) return false;
+    }
+    return true;
+  }
+
+  private key(path: string, value?: string): string {
+    return `${this.name}${path}${value === undefined ? "" : ` = ${value}`}`;
+  }
+
+  /** Records what the schema offers; `inst` is undefined when no document reaches this node. */
+  visit(s0: unknown, path: string, inst: unknown, seen: ReadonlySet<unknown> = new Set()): void {
+    const s = this.resolve(s0);
+    if (!isObject(s) || seen.has(s)) return;
+    const here = new Set(seen).add(s);
+    const has = inst !== undefined;
+    for (const kw of ["oneOf", "anyOf", "allOf"] as const) {
+      const branches = s[kw];
+      if (!Array.isArray(branches)) continue;
+      branches.forEach((raw: unknown, i) => {
+        const b = this.resolve(raw);
+        const ok = isObject(b) && (kw === "allOf" || this.fits(b, inst));
+        this.visit(
+          raw,
+          `${path}/${kw === "allOf" ? "" : `${kw}${String(i)}`}`,
+          ok ? inst : undefined,
+          here,
+        );
+      });
+    }
+    const values: unknown[] = Array.isArray(s.enum) ? s.enum : "const" in s ? [s.const] : [];
+    if (values.length > 0 && !/\/(format|version)$/.test(path)) {
+      for (const v of values) this.offered.add(this.key(path, String(v)));
+      if (has && values.includes(inst))
+        this.used.add(this.key(path, JSON.stringify(inst).replace(/^"|"$/g, "")));
+    }
+    for (const [k, sub] of Object.entries((s.properties ?? {}) as Json)) {
+      if (k === "format" || k === "version") continue;
+      const p = `${path}/${k}`;
+      this.offered.add(this.key(p));
+      const child = isObject(inst) ? inst[k] : undefined;
+      if (child !== undefined) this.used.add(this.key(p));
+      this.visit(sub, p, child, here);
+    }
+    if (s.items !== undefined) {
+      const items = Array.isArray(inst) ? inst : [undefined];
+      for (const x of items.length > 0 ? items : [undefined])
+        this.visit(s.items, `${path}[]`, x, here);
+    }
+    if (isObject(s.additionalProperties)) {
+      const entries = isObject(inst)
+        ? Object.entries(inst).filter(([k]) => !(k in ((s.properties ?? {}) as Json)))
+        : [];
+      for (const [, v] of entries.length > 0 ? entries : [[undefined, undefined] as const]) {
+        this.visit(s.additionalProperties, `${path}/*`, v, here);
+      }
+    }
+  }
+}
+
+/** Every JSON file of the Full Scenario Test, read through its `.scnr`. */
+function scenarioDocs(): Json[] {
+  const pkg = JSON.parse(read(`${FOLDER}full-scenario-test.scnr`)) as Json;
+  const lib = pkg.library as Json;
+  const files = new Set<string>([pkg.floorSpec as string]);
+  for (const v of Object.values(lib)) {
+    if (typeof v === "string") files.add(v);
+    else for (const p of v as { file: string }[]) files.add(p.file);
+  }
+  for (const variant of pkg.variants as { config: Record<string, string> }[]) {
+    for (const f of Object.values(variant.config)) files.add(f);
+  }
+  return [pkg, ...[...files].map((f) => JSON.parse(read(`${FOLDER}${f}`)) as Json)];
+}
+
+/** What the schemas offer and the scenario does not use, one line each. */
+function coverage(): { missing: string[]; offered: Set<string> } {
+  const offered = new Set<string>();
+  const byName = new Map<string, Coverage>();
+  const docsByName = new Map<string, Json[]>();
+  for (const doc of scenarioDocs()) {
+    const { name, schema } = schemaOf(doc);
+    if (!byName.has(name)) byName.set(name, new Coverage(name, schema));
+    docsByName.set(name, [...(docsByName.get(name) ?? []), doc]);
+  }
+  const missing: string[] = [];
+  for (const [name, cov] of byName) {
+    const schema = cov.top;
+    cov.visit(schema, "", undefined);
+    for (const doc of docsByName.get(name) ?? []) {
+      const one = new Coverage(name, schema);
+      one.visit(schema, "", doc);
+      for (const k of one.used) cov.used.add(k);
+    }
+    for (const k of cov.offered) {
+      offered.add(k);
+      if (!cov.used.has(k) && !(k in EXEMPT)) missing.push(k);
+    }
+  }
+  return { missing: missing.sort(), offered };
+}
+
+describe("Full Scenario Test coverage (round 3, 14a)", () => {
+  it("samples every property and enum value its schemas offer", () => {
+    const { missing } = coverage();
+    expect(missing, `Add these to the Full Scenario Test:\n${missing.join("\n")}`).toEqual([]);
+  });
+
+  it("covers every format that has a bundled schema, at its newest version", () => {
+    const newest = new Map<string, number>();
+    for (const f of readdirSync(new URL("docs/workweek/schemas/", ROOT))) {
+      const m = /^([a-z-]+)\.v(\d+)\.schema\.json$/.exec(f);
+      if (m?.[1] && m[2]) newest.set(m[1], Math.max(newest.get(m[1]) ?? 0, Number(m[2])));
+    }
+    const used = new Set(scenarioDocs().map((d) => `${schemaOf(d).name}.v${String(d.version)}`));
+    // sudoku-puzzles-bank is the old name of puzzle-bank, kept for old files.
+    newest.delete("sudoku-puzzles-bank");
+    for (const [name, version] of newest) {
+      expect(used.has(`${name}.v${String(version)}`), `${name} version ${String(version)}`).toBe(
+        true,
+      );
+    }
+  });
+
+  it("every exemption names a real schema key", () => {
+    const { offered } = coverage();
+    for (const k of Object.keys(EXEMPT)) expect(offered.has(k), k).toBe(true);
+  });
+});

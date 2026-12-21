@@ -73,6 +73,8 @@ describe("Create from AI packs (SCR-054)", () => {
     expect(all.filter((p) => p.startsWith("schema/")).length).toBeGreaterThanOrEqual(13);
     expect(all.filter((p) => p.startsWith("example/")).length).toBeGreaterThanOrEqual(13);
     expect(all).toContain("current/full-scenario-test.scnr");
+    expect(all).toContain("schema/scenario.v2.schema.json");
+    expect(all).toContain("example/scenario.example.json");
     expect(all).toContain("docs/scenario-folders.md");
     expect(all).toContain("INSTRUCTIONS.md");
   });

@@ -11,6 +11,6 @@ Load [content/preset/full-scenario-test/full-scenario-test.scnr](../../content/p
 
 ## Verification
 
-Run **python docs/workweek/tools/check_example.py** from the archive root. It requires Python 3.9+ and jsonschema. A custom setup path can be supplied as an argument. Add `--finishes path/to/building-finishes.json` to validate an independently supplied appearance file. The checker validates authored data, bundled GLB presence and headers, placement palette names, and fixture geometry. The production plan validator, collision, actual navigation and runtime flows are verified during app implementation.
+Run **python docs/workweek/tools/check_example.py** from the archive root. It requires Python 3.9+ and jsonschema. A custom `.scnr` package path can be supplied as an argument; every variant of the package is checked. The checker validates authored data, bundled GLB presence and headers, placement palette names, and fixture geometry. The production plan validator, collision, actual navigation and runtime flows are verified during app implementation.
 
 Time and meter values here are initial test settings. The [gameplay guide](gameplay-design.md) defines behavior. The [content contract](content-formats.md) describes semantic checks that complement JSON Schema.

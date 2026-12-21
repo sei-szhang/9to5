@@ -23,6 +23,12 @@
           "face": "happy"
         }
       },
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
+        "level": "Level 1: the west office. A friendly, compact workplace with a handful of coworkers, simple tasks and plenty of time between deadlines.",
+        "role": "You are Alice, an Analyst who sits in the west office on the first floor.",
+        "goal": "Get through the work week. Accept tasks from your Inbox and coworkers, finish them before their deadlines and earn as much EP and PP as you can while keeping your Reputation up."
+      },
       "config": {
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
@@ -50,6 +56,12 @@
           "hairColor": "#000000",
           "face": "sad"
         }
+      },
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
+        "level": "Level 2: the east office. The same building from the other side, with a different desk, different neighbors and a livelier inbox.",
+        "role": "You are Bob, a Coordinator who sits in the east office on the first floor and keeps the team's requests moving.",
+        "goal": "Keep requests moving all week. Take on tasks, meet your deadlines, talk to coworkers to build Reputation and finish the week with the highest PP you can."
       },
       "config": {
         "setup": "cfg/setup.json",

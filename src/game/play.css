@@ -385,6 +385,8 @@
 .computer {
   position: absolute;
   inset: 0;
+  /* Above the chat window and the HUD, so its buttons are never covered. */
+  z-index: 30;
   display: grid;
   place-items: center;
   background: rgb(0 0 0 / 0.55);
@@ -963,4 +965,51 @@
 .social-awards td.num {
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+/* The start-of-run popup and the Help! app (round 3b item 7). */
+.intro {
+  max-width: 34rem;
+  text-align: left;
+  align-items: stretch;
+}
+.intro__section h3 {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.intro__section p {
+  margin: 0.15rem 0 0.6rem;
+}
+.intro__hint {
+  font-weight: 600;
+}
+.help {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+.help h3 {
+  margin: 0;
+}
+.help__lead {
+  margin: 0;
+  font-weight: 600;
+}
+.help__diagram svg {
+  width: 100%;
+  max-height: 72px;
+}
+.help__points {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.help__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.intro-scrim {
+  z-index: 30;
 }

@@ -1,0 +1,73 @@
+/** The diagram each Help! page shows (drawn as inline SVG in `HelpApp.tsx`). */
+export type HelpDiagram = "flow" | "controls" | "tasks" | "points";
+
+/** One page of the Help! manual. */
+export interface HelpPage {
+  readonly id: string;
+  readonly title: string;
+  /** A short lead line. */
+  readonly lead: string;
+  /** Short bullet points. */
+  readonly points: readonly string[];
+  readonly diagram: HelpDiagram;
+}
+
+/**
+ * The pages of the Help! app, in order. Add a page here for every new feature (and a diagram key
+ * with its SVG in `HelpApp.tsx` when a picture helps): docs/playtest-harness.md says so.
+ */
+export const HELP_PAGES: readonly HelpPage[] = [
+  {
+    id: "objective",
+    title: "Objective and flow",
+    lead: "Work from 9:00 to 5:00 each day, Monday to Friday, and finish the week with as many points as you can.",
+    points: [
+      "Your Inbox and your coworkers offer tasks. Accept the ones you can finish before their deadline.",
+      "Complete tasks to earn EP (experience, kept for the scenario) and PP (performance, your score for this run).",
+      "Talk to coworkers to build Reputation and social capital; a higher Reputation unlocks better work.",
+      "At 5 PM a scorecard shows your day. The next morning starts again at your computer.",
+    ],
+    diagram: "flow",
+  },
+  {
+    id: "controls",
+    title: "Controls",
+    lead: "Click to walk, drag to look, and press the keys below.",
+    points: [
+      "Click or tap the floor to walk there; click a computer, coworker, stairs or elevator to use it.",
+      "WASD or the arrow keys move you; right-drag turns the camera; the mouse wheel zooms.",
+      "Esc opens the Menu. M map, T tasks, Enter chat, L log, G settings.",
+      "The eye button switches to first person, where A/D turn and the chat reaches whoever you face.",
+    ],
+    diagram: "controls",
+  },
+  {
+    id: "tasks",
+    title: "Tasks",
+    lead: "A task is a small job with a deadline: a quiz, a puzzle or an errand.",
+    points: [
+      "Open the task list with T. Offers arrive by mail or from coworkers; read the reward before you accept.",
+      "Accepted tasks stay active until you finish them, abandon them or their deadline passes.",
+      "Stuck? Task Help Request lets you ask for a hint; it then needs a cooldown before you can ask again.",
+      "Closing a task window does not abandon it. Reopen it from the task list.",
+    ],
+    diagram: "tasks",
+  },
+  {
+    id: "points",
+    title: "Earning EP and PP",
+    lead: "Every submitted task pays EP. PP depends on how well you did.",
+    points: [
+      "EP is a fixed amount per task, even when the answer is wrong. It carries over between runs of a scenario.",
+      "PP runs from a minimum to a maximum by quality; a poor result can even cost you.",
+      "Answering coworkers well changes Reputation, and some work only opens at a high Reputation.",
+      "Your best PP and the furthest day you reached are kept for each variant.",
+    ],
+    diagram: "points",
+  },
+];
+
+/** The page index after moving `delta` pages (Back is -1, Next is +1), kept within the list. */
+export function pageAfter(index: number, delta: number, count: number): number {
+  return Math.min(Math.max(index + delta, 0), Math.max(count - 1, 0));
+}

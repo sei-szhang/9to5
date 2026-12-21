@@ -10,6 +10,7 @@ import {
   readPackage,
   type LoadManifest,
   type PlayerIdentity,
+  type VariantIntro,
 } from "./package";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
 import { buildScenarioWorld, type ScenarioWorld } from "./world";
@@ -34,6 +35,7 @@ export interface Scenario {
     readonly player: PlayerIdentity;
     /** Help cooldown in in-game hours (1 to 8). */
     readonly helpCooldownHours?: number;
+    readonly intro?: VariantIntro | undefined;
   };
 }
 
@@ -75,6 +77,7 @@ export interface LoadOptions {
     readonly player: PlayerIdentity;
     /** Help cooldown in in-game hours (1 to 8). */
     readonly helpCooldownHours?: number;
+    readonly intro?: VariantIntro | undefined;
   };
 }
 
@@ -239,7 +242,12 @@ export function loadPackage(
   return loadScenario(reader, manifest, {
     ...options,
     asset: (p) => options.asset(bankDir + p),
-    variant: { id: v.id, player: v.player, helpCooldownHours: v.helpCooldownHours },
+    variant: {
+      id: v.id,
+      player: v.player,
+      helpCooldownHours: v.helpCooldownHours,
+      intro: v.intro,
+    },
   });
 }
 

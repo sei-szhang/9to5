@@ -1,5 +1,5 @@
 import type { LlmMessage } from "../core";
-import { formatClock } from "../workweek/time";
+import { formatClock } from "../workweek";
 
 /**
  * Compact, in-world context for every LLM call (round-3 items 18 and 19). One shared base block

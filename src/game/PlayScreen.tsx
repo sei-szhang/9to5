@@ -114,9 +114,7 @@ const MINIMAP_PX = 200;
  * Settings dialog (T) with settings and controls, and the optional performance overlay.
  */
 export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const minimap = useRef<HTMLCanvasElement>(null);
-  const session = useRef<GameSession | undefined>(undefined);
+  const { canvas, minimap, session } = useViewRefs();
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const { props, events } = useEventfulProps(rawProps, hud);
   const o = useOverlayState(props.scenario !== undefined && props.progress?.resume === undefined);
@@ -136,9 +134,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     openSpot: (id) => {
       logInteraction(props, recap, id, ww.openSpot);
     },
-    greet: (id) => {
-      greet.say(id);
-    },
+    greet: greet.say,
     recap,
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud);
@@ -783,6 +779,19 @@ interface SessionSetters {
   readonly openSpot: (id: string) => void;
   readonly greet: (id: string) => void;
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
+}
+
+/** The 3D canvas, the minimap canvas and the session they host. */
+function useViewRefs(): {
+  readonly canvas: { current: HTMLCanvasElement | null };
+  readonly minimap: { current: HTMLCanvasElement | null };
+  readonly session: { current: GameSession | undefined };
+} {
+  return {
+    canvas: useRef<HTMLCanvasElement>(null),
+    minimap: useRef<HTMLCanvasElement>(null),
+    session: useRef<GameSession | undefined>(undefined),
+  };
 }
 
 /** Coworker greetings (SCR-170): the line comes from the run, the chat shows it. */

@@ -1,12 +1,13 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import type { BuildingSpec, LlmMessage } from "../core";
+import type { BuildingSpec } from "../core";
 import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
 import { Button, Tabs, type TabSpec } from "../ui";
 import "./play.css";
 import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
+import { aiContext, worldContext, type AiContext, type AiLine } from "./ai-chat";
 import { ComputerScreen, type ChatPort } from "./ComputerScreen";
 import {
   GameSession,
@@ -164,8 +165,8 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         paused={paused}
         session={session}
         recap={recap}
+        ai={() => aiContext(props.scenario, ww.run, events)}
         notify={props.onNotify}
-        onCloseComputer={ww.setComputer}
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       <PickerAndStats hud={hud} paused={paused} session={session} />
@@ -537,6 +538,7 @@ function PlayChat(props: {
   return (
     <ChatLayer
       llm={chat}
+      world={() => worldContext(props.props.scenario, props.events.now())}
       people={people}
       spot={() => props.session.current?.chatSpot()}
       cone={() => props.session.current?.viewCone()}
@@ -562,6 +564,7 @@ function chatPeople(scene: SessionScene | undefined): ChatPerson[] {
   return (scene?.decor.coworkers ?? []).map((c) => ({
     id: c.id,
     name: c.name,
+    title: c.title,
     personality: c.personality.label,
     floorId: c.floorId,
     roomId: c.roomId,
@@ -1291,11 +1294,12 @@ function DayAndComputer(props: {
   readonly session: { current: GameSession | undefined };
   /** While a scorecard is up the task-list key does nothing. */
   readonly recap: Recap;
+  /** The assistant's game state, read at each send. */
+  readonly ai: () => AiContext;
   readonly notify: WorkWeekNotify | undefined;
-  readonly onCloseComputer: (open: boolean) => void;
 }): JSX.Element {
   const { run, setModal } = props.ww;
-  const [history, setHistory] = useState<LlmMessage[]>([]);
+  const [history, setHistory] = useState<AiLine[]>([]);
   const apps: ComputerApp[] = workWeekApps(run);
   return (
     <>
@@ -1324,8 +1328,9 @@ function DayAndComputer(props: {
           apps={apps}
           history={history}
           onHistory={setHistory}
+          context={props.ai}
           onClose={() => {
-            props.onCloseComputer(false);
+            props.ww.setComputer(false);
           }}
         />
       ) : null}

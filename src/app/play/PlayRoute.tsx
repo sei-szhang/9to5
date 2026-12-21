@@ -1,7 +1,7 @@
 import { dayLengthFor } from "./day-length";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { isLlmConfigured, type BuildingSpec, type LlmPort } from "../../core";
+import { isLlmConfigured, type BuildingSpec, type LlmPort, type Logger } from "../../core";
 import {
   LoadingScreen,
   PlayScreen,
@@ -259,6 +259,7 @@ export function PlayRoute(props: {
         isLlmConfigured(settings),
         settings.llm.endpoint,
         settings.llm.model,
+        services.logger,
       )}
       renderSettings={settingsRenderer(services)}
       log={services.logger}
@@ -280,14 +281,35 @@ function randomSeed(): number {
   return crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
 }
 
-/** The AI Chat app's view of the LLM endpoint (issue #40). */
-function chatPort(llm: LlmPort, available: boolean, endpoint: string, model: string): ChatPort {
+/** The LLM endpoint as chat sees it; every send and receive goes to the game log at debug level. */
+function chatPort(
+  llm: LlmPort,
+  available: boolean,
+  endpoint: string,
+  model: string,
+  logger?: Pick<Logger, "debug">,
+): ChatPort {
   return {
     available,
     endpoint,
     model,
-    send: async (messages, signal) => (await llm.complete({ messages }, signal)).text,
+    send: async (messages, signal) => {
+      logger?.debug("llm", `send: ${clip(JSON.stringify(messages))}`);
+      try {
+        const text = (await llm.complete({ messages }, signal)).text;
+        logger?.debug("llm", `recv: ${clip(text)}`);
+        return text;
+      } catch (e) {
+        logger?.debug("llm", `error: ${e instanceof Error ? e.message : String(e)}`);
+        throw e;
+      }
+    },
   };
+}
+
+/** Keeps one log entry readable. */
+function clip(text: string, max = 4000): string {
+  return text.length <= max ? text : `${text.slice(0, max)}… (${String(text.length)} chars)`;
 }
 
 /** The in-game Settings form, with the dialog's own tabs after its tabs. */

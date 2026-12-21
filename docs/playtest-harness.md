@@ -49,7 +49,7 @@ is `test/e2e/full-scenario-test.test.ts`. Real floor plans never go in tests; us
 
 After `npm run build`, it opens `dist/9to5.html` from `file://` in headless Chromium and visits
 the menu, the Play lobby, the Work Week Demo (waits for the 3D view and the 9to5 clock), a coworker click, the first-person
-view (eye button; S walks back, D turns) and the Scenario Editor. It saves a PNG of each to `test-output/smoke/` and fails on any page error or
+view (eye button; S walks back, D turns) and the Scenario Inspector. It saves a PNG of each to `test-output/smoke/` and fails on any page error or
 console error. CI runs it in the build job and uploads the screenshots as the `smoke-screenshots`
 artifact (kept 14 days). Locally, Playwright's Chromium is used, or set `CHROME_PATH`.
 To cover another screen, add a step with `page.goto`/clicks, a `waitFor` on something that only

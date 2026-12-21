@@ -12,8 +12,8 @@ import { useScenarios } from "../scenarios/useScenarios";
 import "./plans.css";
 
 /**
- * Scenario Editor: the table of scenarios, with Create and Import, and with an id
- * (`#/plans/<id>`) the Scenario Viewer of one scenario (human feedback; SCR-042, SCR-045).
+ * Scenario Inspector: the table of scenarios, with Create and Import, and with an id
+ * (`#/plans/<id>`) the Scenario Editor of one scenario (human feedback; SCR-042, SCR-045).
  */
 export function PlanViewerScreen(props: {
   readonly services: AppServices;

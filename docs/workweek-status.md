@@ -23,6 +23,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (chat cone PR) | Local chat is answered by the nearest coworker in a frontal cone (35°, 4 m, same room); Enter shows a flashing triangle on the floor; "No one in front of you" hint | SCR-051, D-109 |
 | (person looks PR) | People and variants have optional looks (height, size, skin, clothing color, hair, hair color, face) drawn procedurally on the player and every coworker; Alice and Bob differ, the three coworkers cover every height, size and face value; new coworker Sam (kitchen, no offers) | SCR-052, D-110 |
 | (scnr PR) | Scenario packages: `<folder>.scnr` lists the files (floor spec, `lib/` banks and GLBs, `cfg/` configs) and the variants; Full Scenario Test variants Alice and Bob; setup v3; `content/user/` folder grant with browser storage fallback and a status line; Import takes a `.scnr` (or a .zip); local scenario API removed | SCR-050, D-108 |
+| (editor PR) | Scenario Inspector (list) and Scenario Editor (one scenario): Config tab, `.scnr` box, per-file Save/Discard, leave confirm, Create from AI zips and instructions, version check | SCR-054, D-112 |
 
 How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Timed Play". Every scenario also offers Free Play (no clock). Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (floor spec next to it, banks in `lib/`, configs in `cfg/`) and its variants; the Full Scenario Test has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 
@@ -33,7 +34,7 @@ How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Time
 - The demo world scale is pinned by the scenario (k = 1.6). Furnishings keep their GLB size.
 - Reputation is tracked from 1.1 (starts at 50, clamped to 0–100). EP and PP are awarded per the "Rewards" rules (SCR-039).
 - A variant's `player.startRoom` fixes the start computer's room; the run seed still picks among start computers in it and draws bank entries (SCR-050).
-- Play builds only the start floor up front (SCR-040). Scenario checks for other floors run on their first visit; the Scenario Editor and tests still check everything.
+- Play builds only the start floor up front (SCR-040). Scenario checks for other floors run on their first visit; the Scenario Inspector and tests still check everything.
 - At 17:00 the run holds on the scorecard; Friday's scorecard ends the run. Saves are morning checkpoints kept in memory for the run on screen only.
 - Real floor plans and their JSON never go to GitHub. Fixtures are synthetic only.
 

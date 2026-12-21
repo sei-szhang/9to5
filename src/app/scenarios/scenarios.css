@@ -1,4 +1,4 @@
-/* ---------- Scenario table (Play lobby and Scenario Editor) ---------- */
+/* ---------- Scenario table (Play lobby and Scenario Inspector) ---------- */
 .scn-table-wrap {
   overflow-x: auto;
 }
@@ -84,4 +84,34 @@
 }
 .scn-storage__dot--reconnect {
   background: #d9902f;
+}
+
+/* The .scnr box above the section buttons (SCR-054). */
+.scn-scnr {
+  border: 1px solid var(--border, #c9cdd3);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  margin: 0.5rem 0;
+}
+.scn-scnr__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.4rem 0.8rem;
+  margin: 0.4rem 0;
+}
+.scn-scnr__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+}
+.scn-scnr__text {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  resize: vertical;
+}
+.scn-leave p {
+  margin-top: 0;
 }

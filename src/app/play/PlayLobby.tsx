@@ -32,7 +32,7 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
       </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
         <a class="ui-button" href={hrefFor("plans")}>
-          Open the Scenario Editor
+          Open the Scenario Inspector
         </a>
       </ScenarioToolbar>
       {note ? (
@@ -45,7 +45,7 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
   );
 }
 
-/** Play buttons only: deleting and editing belong to the Scenario Editor (human feedback 9). */
+/** Play buttons only: deleting and editing belong to the Scenario Inspector (human feedback 9). */
 function RowActions({ row }: { readonly row: ScenarioSummary }): JSX.Element {
   return (
     <span class="scn-actions">

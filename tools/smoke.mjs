@@ -1,5 +1,5 @@
 // Browser smoke test: opens dist/9to5.html in headless Chromium, visits the lobby, Play, the Work
-// Week Demo and the Scenario Editor, saves a screenshot of each to test-output/smoke/ and fails on
+// Week Demo and the Scenario Inspector, saves a screenshot of each to test-output/smoke/ and fails on
 // any page error or console error. Usage: npm run smoke (after npm run build).
 // Env: CHROME_PATH overrides the browser. The page is opened from file://, like a real download.
 import { mkdirSync, rmSync } from "node:fs";
@@ -223,11 +223,61 @@ try {
     .click();
   await page.getByRole("tab", { name: "Floor Spec" }).waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Library" }).click();
-  await page.getByText("furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
+  await page.getByRole("tab", { name: "Furnishings" }).click();
+  await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
   await shot("5-scenario-viewer");
+
+  step = "scenario editor create from ai";
+  await page.getByRole("tab", { name: "Create from AI" }).first().click();
+  const [download] = await Promise.all([
+    page.waitForEvent("download", { timeout: TIMEOUT }),
+    page.getByRole("button", { name: "Download spec" }).click(),
+  ]);
+  if (!download.suggestedFilename().endsWith(".zip")) throw new Error("Download spec is not a zip");
+  await page.getByRole("button", { name: "Copy AI instructions" }).waitFor();
+  await shot("5b-create-from-ai");
+
+  step = "scenario editor unsaved changes";
+  await page.goto(`${PAGE_URL}#/plans`);
+  await page.getByRole("button", { name: "Create scenario" }).click();
+  await page.getByLabel("Scenario name").fill("Smoke Edit");
+  await page.getByRole("button", { name: "Create", exact: true }).click();
+  await page.getByRole("tab", { name: "Floor Spec" }).waitFor({ timeout: TIMEOUT });
+  const save = page.getByRole("button", { name: "Save floor-spec.json" });
+  const discard = page.getByRole("button", { name: "Discard changes" });
+  const box = page.locator(".fp-editor textarea").first();
+  const dirtyEdit = async () => {
+    await box.click();
+    await page.keyboard.press("Control+End");
+    await page.keyboard.type(" ");
+  };
+  if (await save.first().isEnabled()) throw new Error("Save is enabled with no edits");
+  await dirtyEdit();
+  if (!(await save.first().isEnabled())) throw new Error("an edit did not enable Save");
+  await discard.last().click();
+  if (await save.first().isEnabled()) throw new Error("Discard did not clear the edit");
+  await dirtyEdit();
+  await page.getByRole("link", { name: /Scenario Inspector/ }).click();
+  await page.getByRole("dialog").getByText("Unsaved changes").waitFor({ timeout: TIMEOUT });
+  await shot("5c-unsaved-changes");
+  await page.getByRole("button", { name: "Stay and keep editing" }).click();
+  if (!page.url().includes("#/plans/")) throw new Error("Stay left the editor");
+  await save.first().click();
+  for (let i = 0; i < 100 && (await save.first().isEnabled()); i += 1)
+    await page.waitForTimeout(100);
+  if (await save.first().isEnabled()) throw new Error("Save did not finish");
+  // Nothing unsaved now, so leaving asks nothing.
+  await page.getByRole("link", { name: /Scenario Inspector/ }).click();
+  await page.getByRole("button", { name: "Create scenario" }).waitFor({ timeout: TIMEOUT });
+  // Delete the scenario again so the run leaves nothing behind.
+  const mine = page.locator("tr", { hasText: "Smoke Edit" }).first();
+  await mine.getByRole("button", { name: /Delete/ }).click();
+  await mine.getByRole("button", { name: /Delete/ }).click();
 } catch (e) {
   await shot(`failed-${step.replaceAll(" ", "-")}`).catch(() => undefined);
-  errors.push(`step "${step}": ${e instanceof Error ? e.message.split("\n")[0] : String(e)}`);
+  errors.push(
+    `step "${step}": ${e instanceof Error ? e.message.split("\n").slice(0, 4).join(" | ") : String(e)}`,
+  );
 }
 await browser.close();
 

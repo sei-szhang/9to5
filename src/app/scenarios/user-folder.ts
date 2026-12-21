@@ -203,7 +203,7 @@ export function folderPicker(): Picker | undefined {
 let root: DirEntry | undefined;
 let folders: ScenarioFolder[] = [];
 
-/** Where scenarios are kept now; the Play list and the Scenario Editor list show it. */
+/** Where scenarios are kept now; the Play list and the Scenario Inspector list show it. */
 export const userFolderState = signal<UserFolderState>({
   kind: "browser",
   canConnect: folderPicker() !== undefined,

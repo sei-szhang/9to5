@@ -44,7 +44,7 @@ JSON, format `9to5-scenario`, version 2. Code: `src/workweek/package.ts` (zod sc
 | `author`      | no       | Person, team or tool that made it                                          |
 | `source`      | no       | Where the content came from (hand-written, AI and prompt, generator, ...)  |
 | `created`     | no       | `YYYY-MM-DD`                                                               |
-| `modified`    | no       | `YYYY-MM-DD` (set by the Scenario Editor on save)                          |
+| `modified`    | no       | `YYYY-MM-DD` (set by the Scenario Editor on save)                             |
 | `floorSpec`   | yes      | Path of the floor spec (`floor-spec.json`)                                 |
 | `library`     | with variants | Paths of the banks (below)                                            |
 | `variants`    | no       | The ways to play the scenario (below); none means floor spec only          |
@@ -116,7 +116,7 @@ The Full Scenario Test's package, shortened:
 
 Bob, the second variant, starts in `f1-office-east` and uses `cfg/furnishing-layout-palettes.json`.
 A file the package names that is missing, a wrong path, a duplicate variant id or a start room with
-no start computer are reported when the scenario loads (Scenario Editor, Play). Play uses the
+no start computer are reported when the scenario loads (Scenario Inspector, Play). Play uses the
 first variant, or the one in the link (`#/play/preset%2Ffull-scenario-test?mode=timed&variant=bob`); a variant
 picker on the Play screen comes later.
 
@@ -133,7 +133,7 @@ picker on the Play screen comes later.
 
 ## Where your scenarios are kept
 
-- **Connected folder** (Chrome and Edge): **Connect content/user folder** on the Scenario Editor
+- **Connected folder** (Chrome and Edge): **Connect content/user folder** on the Scenario Inspector
   or Play screen asks for your `content/user/` folder (picking `content/` or the repository folder
   works too). The game then reads it on Refresh, and Save, Create, Import and Delete change files
   there. The browser remembers the grant; after a reload it may ask once more (**Reconnect**).
@@ -145,11 +145,21 @@ picker on the Play screen comes later.
 ## Using a scenario
 
 - **Play** lists every scenario with Timed Play and Free Play; presets are read-only.
-- **Scenario Editor** (the list) has **Create scenario** (a `.scnr` and a small floor spec) and
+- **Scenario Inspector** (the list) has **Create scenario** (a `.scnr` and a small floor spec) and
   **Import scenario**: pick a `.scnr` file. If it is already in the connected `content/user/`
   folder it is opened; otherwise the browser asks for the folder around it (the folder picker opens
   there) and the folder is copied into your scenarios, with the `.scnr` renamed to match its new
   folder. Browsers without File System Access import a `.zip` of a scenario folder instead.
-  **Inspect** opens one: **Setup** (the `.scnr` and `cfg/`), **Floor Spec** and **Library**
-  (`lib/`), each file with Validate JSON and search, Save and Discard changes.
+  **Inspect** opens it in the **Scenario Editor** (SCR-054):
+  - Tabs: **Floor Spec**, **Config** (`cfg/`), **Library** (`lib/`) and **Create from AI**. Sub-tabs
+    use short names from each file's format (Furnishings, Decor, People, Dialogue, Tasks, Schedule,
+    Trivia, Puzzles; Coworkers, Layout, Day plan, Rules, Finishes); the file name is in bold inside.
+  - The `.scnr` shows in a box above the section buttons on every tab. Name, description, author and
+    source are editable.
+  - Each file has Validate JSON, search, and its own Save and Discard. The section button reads
+    "Save Config", "Save Floor Spec" or "Save Library". Leaving with unsaved edits asks first.
+  - **Create from AI**: every file, and the whole scenario, has **Download spec** (a zip with the
+    schema, an example, the current JSON and the files it depends on) and **Copy AI instructions**.
+  - A version check lists files whose `format` or `version` does not match the current schemas;
+    fix them by hand or give them to an AI with the zip.
 - **Delete** removes a user scenario's whole folder (or its copy in this browser).

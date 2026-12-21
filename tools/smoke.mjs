@@ -184,6 +184,7 @@ try {
   await page.getByTestId("avatar-button").click();
   const sheet = page.getByRole("dialog", { name: "Character sheet" });
   await sheet.waitFor({ timeout: TIMEOUT });
+  await sheet.getByRole("tab", { name: "NPC interactions" }).click();
   await sheet.getByText("1 conversation", { exact: true }).waitFor({ timeout: TIMEOUT });
   await sheet.getByText("Devon", { exact: false }).first().waitFor({ timeout: TIMEOUT });
   await shot("3g-character-sheet");

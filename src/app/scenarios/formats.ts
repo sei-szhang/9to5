@@ -59,7 +59,8 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Dialogue",
     group: "library",
     depends: [],
-    about: "what coworkers say, grouped by personality and situation",
+    about:
+      "what coworkers say, grouped by personality and situation; each work-talk prompt has exactly three answers with a Reputation reward and penalty, each with its chance (adding to 100), mixing risky and safe answers",
   },
   {
     format: "9to5-task-bank",

@@ -25,7 +25,7 @@ export function pickEliminations(wrongIds: readonly string[], rng: Rng): string[
 
 /**
  * Hook for the reputation question: a random amount (0.05 to 0.25) by which help raises the
- * probability of the positive outcome. The risky-answer rework (round 3, item 32) will call it.
+ * probability of the positive outcome. Called by `WorkWeekRun.helpPrompt` (SCR-080).
  */
 export function reputationHelpBoost(rng: Rng): number {
   return 0.05 + rng.int(0, 20) / 100;

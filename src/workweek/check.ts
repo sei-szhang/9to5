@@ -220,6 +220,15 @@ function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
       "choice",
       out,
     );
+    for (const c of p.choices) {
+      if (c.reward.percent + c.penalty.percent !== 100) {
+        out.push({
+          file,
+          id: `${p.id}/${c.id}`,
+          message: "The reward and penalty chances must add up to 100%.",
+        });
+      }
+    }
   }
 }
 

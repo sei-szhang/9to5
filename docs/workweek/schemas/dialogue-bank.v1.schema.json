@@ -98,21 +98,57 @@
                   "minLength": 1,
                   "maxLength": 240
                 },
-                "reputationDelta": {
-                  "type": "integer",
-                  "minimum": -100,
-                  "maximum": 100
+                "reward": {
+                  "type": "object",
+                  "properties": {
+                    "reputation": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "percent": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "reputation",
+                    "percent"
+                  ],
+                  "additionalProperties": false
+                },
+                "penalty": {
+                  "type": "object",
+                  "properties": {
+                    "reputation": {
+                      "type": "integer",
+                      "minimum": -100,
+                      "maximum": -1
+                    },
+                    "percent": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "reputation",
+                    "percent"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [
                 "id",
                 "text",
-                "reputationDelta"
+                "reward",
+                "penalty"
               ],
               "additionalProperties": false
             },
-            "minItems": 2,
-            "maxItems": 5
+            "minItems": 3,
+            "maxItems": 3
           },
           "followUpPoolId": {
             "type": "string",

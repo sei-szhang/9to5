@@ -5,6 +5,7 @@ import {
   boxShape,
   isFilled,
   setCell,
+  type CoworkerView,
   type DialogueLine,
   type TaskAttempt,
   type WorkWeekRun,
@@ -58,7 +59,7 @@ export function CoworkerPanel(props: {
   const { run, coworkerId } = props;
   useRun(run);
   const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(coworkerId));
-  const [reply, setReply] = useState<{ line: DialogueLine | undefined; delta: number }>();
+  const [reply, setReply] = useState<ReturnType<WorkWeekRun["answerPrompt"]>>();
   const view = run.view(coworkerId);
   if (!view) return null;
   return (
@@ -80,36 +81,71 @@ export function CoworkerPanel(props: {
           </button>
         </div>
       ))}
-      {view.prompt && !reply ? (
-        <div class="ww-prompt">
-          <p>
-            <strong>Work talk:</strong> {view.prompt.question}
-          </p>
-          {view.prompt.choices.map((c, i) => (
-            <button
-              key={c.id}
-              type="button"
-              class="computer__button ww-choice"
-              onClick={() => {
-                setReply(run.answerPrompt(coworkerId, c.id));
-              }}
-            >
-              <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      {view.prompt && !reply ? <WorkTalkPrompt run={run} view={view} onAnswer={setReply} /> : null}
       {reply ? (
         <p class="ww-line">
           “{reply.line?.text ?? "Thanks."}”{" "}
-          <span class="ww-delta">
-            Reputation {reply.delta >= 0 ? "+" : ""}
-            {reply.delta}
+          <span class="ww-delta" data-testid="prompt-result">
+            {reply.won ? "Paid off" : "Backfired"}: Reputation {signed(reply.delta)} (
+            {reply.percent}% chance)
           </span>
+        </p>
+      ) : null}
+      {view.gateHint ? (
+        <p class="ww-gatehint" data-testid="gate-hint">
+          {view.gateHint}
         </p>
       ) : null}
       {view.offer ? <OfferCard run={run} offer={view.offer} /> : null}
     </Panel>
+  );
+}
+
+/** A work talk: the question, three answers with both outcomes, and the Help button. */
+function WorkTalkPrompt(props: {
+  readonly run: WorkWeekRun;
+  readonly view: CoworkerView;
+  readonly onAnswer: (r: ReturnType<WorkWeekRun["answerPrompt"]>) => void;
+}): JSX.Element | null {
+  const { run, view } = props;
+  if (!view.prompt) return null;
+  const coworkerId = view.placement.id;
+  return (
+    <div class="ww-prompt">
+      <p>
+        <strong>Work talk:</strong> {view.prompt.question}
+      </p>
+      {view.prompt.choices.map((c, i) => {
+        const win = view.promptOdds[c.id] ?? c.reward.percent;
+        return (
+          <button
+            key={c.id}
+            type="button"
+            class="computer__button ww-choice"
+            data-testid={`prompt-choice-${c.id}`}
+            onClick={() => {
+              props.onAnswer(run.answerPrompt(coworkerId, c.id));
+            }}
+          >
+            <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
+            <span class="ww-odds">
+              <span class="ww-odds__win">
+                {signed(c.reward.reputation)}R ({win}%)
+              </span>
+              <span class="ww-odds__lose">
+                {signed(c.penalty.reputation)}R ({100 - win}%)
+              </span>
+            </span>
+          </button>
+        );
+      })}
+      <HelpButton
+        run={run}
+        active={!view.promptHelped}
+        effect="Raises the chance of the good outcome of every answer by a random amount."
+        onConfirm={() => run.helpPrompt(coworkerId)}
+      />
+    </div>
   );
 }
 
@@ -418,6 +454,11 @@ function SudokuPad(props: {
       </button>
     </div>
   );
+}
+
+/** A signed number with a real minus sign. */
+function signed(n: number): string {
+  return n >= 0 ? `+${String(n)}` : `\u2212${String(-n)}`;
 }
 
 /** "A", "B", "C"… for the nth answer of a multiple-choice question. */

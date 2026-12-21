@@ -191,7 +191,15 @@ export interface DialogueLine {
   readonly text: string;
 }
 
-/** A work conversation prompt with signed Reputation choices. */
+/** One possible Reputation result of a work-talk answer: a signed amount and its chance. */
+export interface ReputationOutcome {
+  /** Reputation points (positive for a reward, negative for a penalty). */
+  readonly reputation: number;
+  /** Chance in percent (0 to 100). The reward and penalty chances of a choice add up to 100. */
+  readonly percent: number;
+}
+
+/** A work conversation prompt: exactly three lettered choices that each risk Reputation. */
 export interface DialoguePrompt {
   readonly id: string;
   readonly personalityId: string;
@@ -199,7 +207,8 @@ export interface DialoguePrompt {
   readonly choices: readonly {
     readonly id: string;
     readonly text: string;
-    readonly reputationDelta: number;
+    readonly reward: ReputationOutcome;
+    readonly penalty: ReputationOutcome;
   }[];
   readonly followUpPoolId: string;
 }

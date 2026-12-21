@@ -46,7 +46,7 @@ export function PlayLobby({
       </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
         <a class="ui-button" href={hrefFor("plans")}>
-          Open the Scenario Editor
+          Open the Scenario Inspector
         </a>
       </ScenarioToolbar>
       {note ? (

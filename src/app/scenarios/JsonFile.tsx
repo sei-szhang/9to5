@@ -13,6 +13,12 @@ export function JsonFile(props: {
   readonly text: string | undefined;
   readonly readOnly: boolean;
   readonly dirty?: boolean;
+  /** Short name for the buttons: "Save Layout" (SCR-054). Without `onSave` there are none. */
+  readonly saveLabel?: string;
+  readonly onSave?: () => void;
+  readonly onDiscard?: () => void;
+  /** A version problem found by the check, shown under the buttons. */
+  readonly problem?: string | undefined;
   readonly onChange: (text: string) => void;
   readonly extra?: JSX.Element | null;
 }): JSX.Element {
@@ -54,14 +60,47 @@ export function JsonFile(props: {
             <button type="button" class="ui-button" onClick={validate}>
               Validate JSON
             </button>
+            {props.onSave && props.onDiscard && !readOnly ? (
+              <FileActions
+                label={props.saveLabel ?? name}
+                dirty={props.dirty === true}
+                onSave={props.onSave}
+                onDiscard={props.onDiscard}
+              />
+            ) : null}
             {props.extra}
             <span class={bad ? "scn-detail__missing" : "muted"} aria-live="polite">
               {verdict}
             </span>
           </div>
+          {props.problem ? <p class="scn-detail__missing">{props.problem}</p> : null}
           <JsonEditor area={area} label={name} />
         </>
       )}
     </div>
+  );
+}
+
+/** Save and Discard for one JSON file, next to Validate JSON (SCR-054). */
+export function FileActions(props: {
+  readonly label: string;
+  readonly dirty: boolean;
+  readonly onSave: () => void;
+  readonly onDiscard: () => void;
+}): JSX.Element {
+  return (
+    <>
+      <button
+        type="button"
+        class="ui-button ui-button--primary"
+        disabled={!props.dirty}
+        onClick={props.onSave}
+      >
+        Save {props.label}
+      </button>
+      <button type="button" class="ui-button" disabled={!props.dirty} onClick={props.onDiscard}>
+        Discard changes
+      </button>
+    </>
   );
 }

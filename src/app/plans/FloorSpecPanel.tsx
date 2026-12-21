@@ -36,6 +36,8 @@ export function FloorSpecPanel(props: {
   readonly name: string;
   readonly text: string;
   readonly readOnly: boolean;
+  /** Buttons next to Validate JSON (the file's own Save and Discard). */
+  readonly extra?: JSX.Element | null | undefined;
   readonly onChange: (text: string) => void;
 }): JSX.Element {
   const { services, name, text, readOnly } = props;
@@ -69,6 +71,7 @@ export function FloorSpecPanel(props: {
           <button type="button" class="ui-button" onClick={check}>
             Validate JSON
           </button>
+          {props.extra}
           {readOnly ? <span class="muted">Presets are read-only.</span> : null}
         </div>
         <JsonEditor area={area} label="floorplan spec JSON" />

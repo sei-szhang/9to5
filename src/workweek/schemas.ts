@@ -96,3 +96,23 @@ function issue(file: string, i: z.core.$ZodIssue): ScenarioProblem {
   const path = i.path.map(String).join(".");
   return { file, id: undefined, message: `${path ? `${path}: ` : ""}${i.message}` };
 }
+
+const SCHEMA_NAME = /\/([a-z-]+)\.v(\d+)\.schema\.json$/;
+
+/** The bundled schema documents as `{ format, version, doc }`, formats spelled `9to5-<name>`. */
+export function bundledSchemas(): readonly { format: string; version: number; doc: Json }[] {
+  const out: { format: string; version: number; doc: Json }[] = [];
+  for (const [path, doc] of Object.entries(SCHEMA_FILES)) {
+    const m = SCHEMA_NAME.exec(path);
+    if (m?.[1] && m[2]) out.push({ format: `9to5-${m[1]}`, version: Number(m[2]), doc });
+  }
+  return out;
+}
+
+/** The newest bundled schema version of `format`, or undefined when none is bundled. */
+export function latestVersion(format: string): number | undefined {
+  const versions = bundledSchemas()
+    .filter((s) => s.format === format)
+    .map((s) => s.version);
+  return versions.length > 0 ? Math.max(...versions) : undefined;
+}

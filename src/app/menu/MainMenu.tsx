@@ -49,7 +49,7 @@ const DESTINATIONS: readonly Destination[] = [
   },
   {
     route: "plans",
-    name: "Scenario Editor",
+    name: "Scenario Inspector",
     description: "Inspect a scenario and check its floorplan spec.",
     location: "Plan room",
     glyph: GLYPHS.plans,

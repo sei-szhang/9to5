@@ -23,7 +23,7 @@ A **scenario** is one folder. It holds:
 - `lib/`: the banks and `lib/assets/*.glb`, shared by every variant.
 - `cfg/`: each variant's configs (setup v3, furnishing layout, player schedule, rules, finishes).
 
-The Play screen and the Scenario Editor show which of these elements each scenario has (this is
+The Play screen and the Scenario Inspector show which of these elements each scenario has (this is
 worked out from the files the `.scnr` names):
 
 | Element           | Files (formats)                                                      |
@@ -45,7 +45,7 @@ The formats are documented in `docs/workweek/content-formats.md`, the package in
 ## Refresh, save, import, delete
 
 Your scenarios are not built into `9to5.html`. In Chrome or Edge, **Connect content/user folder**
-(Play or Scenario Editor) gives the game your `content/user/` folder: **Refresh** re-reads it, and
+(Play or Scenario Inspector) gives the game your `content/user/` folder: **Refresh** re-reads it, and
 **Save**, **Create scenario**, **Import scenario** and **Delete** change files there. The browser
 remembers the folder; after a reload it may ask once more (**Reconnect**). Without a connected
 folder (other browsers, or the GitHub-hosted page) your scenarios are kept in this browser and

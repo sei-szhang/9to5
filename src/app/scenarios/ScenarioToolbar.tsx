@@ -8,7 +8,7 @@ import {
 } from "./user-folder";
 
 /**
- * Refresh of the Play lobby and the Scenario Editor list, with where scenarios are saved: the
+ * Refresh of the Play lobby and the Scenario Inspector list, with where scenarios are saved: the
  * connected `content/user/` folder or this browser (SCR-050). Refresh re-reads the folder.
  */
 export function ScenarioToolbar(props: {

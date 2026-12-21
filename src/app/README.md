@@ -6,7 +6,7 @@ Shell, routing, screens and the composition root. Area: **Shell**.
   injects them as `AppServices` (only `app` may import everything).
 - **Routing**: hash routes (`router.ts`, works from `file://`): menu, `#/play` lobby,
   `#/play/<id>` (D-041), settings (tabs, D-032), diagnostics (spikes), about.
-- **Scenario Editor**: `plans/` + `scenarios/ScenarioPanel.tsx` (`#/plans`, `#/plans/<buildingId>`):
+- **Scenario Inspector**: `plans/` + `scenarios/ScenarioPanel.tsx` (`#/plans`, `#/plans/<buildingId>`):
   a Scenario tab (which elements a scenario has or misses, read-only contents, SCR-036) and the
   floor spec viewer: open, edit, check, save and test floorplan specs (SCR-028, D-081); spec text is
   kept in the storage blob store.

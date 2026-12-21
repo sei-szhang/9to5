@@ -16,7 +16,7 @@ import { buildLabel } from "./build-info";
 const TITLES: Record<Route, string> = {
   menu: "Directory",
   play: "Play",
-  plans: "Scenario Editor",
+  plans: "Scenario Inspector",
   settings: "Settings",
   about: "About",
   diagnostics: "Diagnostics",
@@ -52,7 +52,7 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
             {route === "plans" && param !== undefined ? TITLES.plans : TITLES[parent]}
           </a>
           <h1 class="app-header__title">
-            {route === "plans" && param !== undefined ? "Scenario Viewer" : TITLES[route]}
+            {route === "plans" && param !== undefined ? "Scenario Editor" : TITLES[route]}
           </h1>
         </header>
       )}

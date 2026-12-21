@@ -131,15 +131,15 @@ describe("cross-reference check (SCR-103)", () => {
 
   it("saves an edit whose links hold, and stamps the package", async () => {
     const rules = JSON.parse(opened().texts.get("cfg/gameplay-rules.json") ?? "{}") as {
-      help: { cooldownMinutes: number };
+      reputation: { start: number };
     };
-    rules.help.cooldownMinutes = 90;
+    rules.reputation.start = 55;
     const out = await saveDraft(
       opened({ "cfg/gameplay-rules.json": JSON.stringify(rules, null, 2) }),
       ["cfg/gameplay-rules.json"],
     );
     expect(out?.saved).toBe(true);
-    expect(await diskText("cfg/gameplay-rules.json")).toContain("90");
+    expect(await diskText("cfg/gameplay-rules.json")).toContain("55");
     expect(await diskText("mine.scnr")).toContain("modified");
   });
 

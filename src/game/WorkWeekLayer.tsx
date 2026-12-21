@@ -50,7 +50,15 @@ export function useWorkWeekRun(
   seed: number,
 ): WorkWeekRun | undefined {
   return useMemo(
-    () => (scenario ? new WorkWeekRun(scenario.files, seed, roomLabels(scenario)) : undefined),
+    () =>
+      scenario
+        ? new WorkWeekRun(
+            scenario.files,
+            seed,
+            roomLabels(scenario),
+            scenario.variant?.helpCooldownHours,
+          )
+        : undefined,
     [scenario],
   );
 }

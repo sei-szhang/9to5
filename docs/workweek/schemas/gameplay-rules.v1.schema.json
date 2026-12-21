@@ -51,19 +51,6 @@
       ],
       "additionalProperties": false
     },
-    "help": {
-      "type": "object",
-      "properties": {
-        "cooldownMinutes": {
-          "type": "number",
-          "minimum": 0
-        }
-      },
-      "required": [
-        "cooldownMinutes"
-      ],
-      "additionalProperties": false
-    },
     "meeting": {
       "type": "object",
       "properties": {

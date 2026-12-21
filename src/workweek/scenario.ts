@@ -33,6 +33,8 @@ export interface Scenario {
   readonly variant?: {
     readonly id: string;
     readonly player: PlayerIdentity;
+    /** Help cooldown in in-game hours (1 to 8). */
+    readonly helpCooldownHours?: number;
     readonly intro?: VariantIntro | undefined;
   };
 }
@@ -73,6 +75,8 @@ export interface LoadOptions {
   readonly variant?: {
     readonly id: string;
     readonly player: PlayerIdentity;
+    /** Help cooldown in in-game hours (1 to 8). */
+    readonly helpCooldownHours?: number;
     readonly intro?: VariantIntro | undefined;
   };
 }
@@ -238,7 +242,12 @@ export function loadPackage(
   return loadScenario(reader, manifest, {
     ...options,
     asset: (p) => options.asset(bankDir + p),
-    variant: { id: v.id, player: v.player, intro: v.intro },
+    variant: {
+      id: v.id,
+      player: v.player,
+      helpCooldownHours: v.helpCooldownHours,
+      intro: v.intro,
+    },
   });
 }
 

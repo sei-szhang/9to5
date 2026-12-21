@@ -27,6 +27,11 @@ export interface ScenarioFolder {
   readonly files: ReadonlyMap<string, unknown>;
   /** GLBs by path in the folder (`lib/assets/chair.glb`). */
   readonly assets: ReadonlyMap<string, Uint8Array>;
+  /**
+   * Files that are not valid JSON, as their raw text (SCR-131): the editor loads them as text and
+   * the problem list names them, so they can be fixed and saved there.
+   */
+  readonly raw?: ReadonlyMap<string, string>;
 }
 
 /** `preset/<name>` and the path inside that folder. */
@@ -96,6 +101,7 @@ export function summarizeFolder(folder: ScenarioFolder): ScenarioSummary {
     id: folder.id,
     source: sourceOf(folder.id) ?? "user",
     files: folder.files,
+    raw: folder.raw ?? new Map(),
   });
 }
 

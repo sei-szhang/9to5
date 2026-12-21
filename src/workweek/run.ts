@@ -227,7 +227,13 @@ export class WorkWeekRun {
     readonly seed: number,
     /** Room number or name by `floorId/spaceId`, for "where is it" texts. */
     private readonly roomLabels: ReadonlyMap<string, string> = new Map(),
+    /** The variant's Task Help Request cooldown in in-game hours (1 to 8, default 2). */
+    helpCooldownHours?: number,
   ) {
+    this.helpCooldownMinutes =
+      helpCooldownHours === undefined
+        ? DEFAULT_HELP_COOLDOWN_MINUTES
+        : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
     this.reputation = files.rules.reputation.start;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
   }
@@ -255,10 +261,8 @@ export class WorkWeekRun {
   /** Times help was used in this run. */
   helpUses = 0;
 
-  /** Help cooldown in in-game minutes (gameplay rules `help.cooldownMinutes`, default 2 h). */
-  get helpCooldownMinutes(): number {
-    return this.files.rules.help?.cooldownMinutes ?? DEFAULT_HELP_COOLDOWN_MINUTES;
-  }
+  /** Help cooldown in in-game minutes (the variant's `helpCooldownHours`, default 2 h). */
+  readonly helpCooldownMinutes: number;
 
   /** The help cooldown state: ready now, or minutes left. */
   get help(): { readonly ready: boolean; readonly minutesLeft: number; readonly uses: number } {
@@ -399,6 +403,8 @@ export class WorkWeekRun {
   advance(day: number, minute: number): InboxMessage[] {
     const target = weekMinute(day, minute);
     if (target < this.now) return [];
+    // Help is ready again at the start of every day.
+    if (Math.floor(target / 1440) > Math.floor(this.now / 1440)) this.helpReadyAt = 0;
     this.now = target;
     const fresh = this.deliver(day, minute);
     this.expire();

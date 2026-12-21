@@ -39,3 +39,4 @@ export {
   type TriviaState,
 } from "./run";
 export * from "./tasklist";
+export * from "./help";

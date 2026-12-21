@@ -381,8 +381,6 @@ export interface GameplayRules {
   };
   readonly reputation: { readonly start: number; readonly min: number; readonly max: number };
   readonly meeting: { readonly joinCutoffMinutes: number; readonly latestEnd: string };
-  /** Help button cooldown (round 3, item 33); absent means 120 in-game minutes. */
-  readonly help?: { readonly cooldownMinutes: number };
 }
 
 /** Every file of a loaded scenario, after schema validation. */

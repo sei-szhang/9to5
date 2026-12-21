@@ -1,4 +1,5 @@
 import { isPackageFile, packageName, readPackage, type ScenarioPackage } from "../../workweek";
+import { checkJson } from "../plans/JsonEditor";
 import { metaFileOf, readMeta, type ScenarioMeta } from "./meta";
 
 /** The parts a scenario can have (human feedback 13/14, SCR-036). */
@@ -212,9 +213,19 @@ export function summarizeScenario(args: {
   readonly description?: string;
   readonly source: ScenarioSource;
   readonly files: ReadonlyMap<string, unknown>;
+  /** Files that are not valid JSON, by path (SCR-131): listed, and named in the problems. */
+  readonly raw?: ReadonlyMap<string, string>;
 }): ScenarioSummary {
   const { files } = args;
-  const { pkg, meta, problems } = packageInfo(args.id, files);
+  const raw = args.raw ?? new Map<string, string>();
+  const { pkg, meta, problems: found } = packageInfo(args.id, files);
+  const problems = [
+    ...found,
+    ...[...raw].map(([name, text]) => {
+      const v = checkJson(text);
+      return `${name} is not valid JSON${v.ok ? "" : `: ${v.message}`}`;
+    }),
+  ];
   const elements = {} as Record<ElementId, ElementState>;
   for (const el of ELEMENTS) elements[el.id] = elementState(el, pkg, files);
   const { floors, title } = planInfo(elements.blueprint, files);
@@ -227,7 +238,7 @@ export function summarizeScenario(args: {
     hasSetup: (pkg?.variants.length ?? 0) > 0,
     variants: pkg?.variants.map((v) => ({ id: v.id, name: v.player.name })) ?? [],
     elements,
-    files: [...files.keys()].sort(),
+    files: [...new Set([...files.keys(), ...raw.keys()])].sort(),
     meta,
     metaProblems: problems,
   };

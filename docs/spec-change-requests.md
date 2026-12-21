@@ -485,6 +485,21 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3b item 7: onboarding for new players.
 - Impact on other modules / phases: `workweek` (variant schema, `Scenario.variant.intro`), `game` (IntroPopup, HelpApp, intro.ts, help-pages.ts, PlayScreen), Full Scenario Test variants (distinct texts for Alice and Bob). Schema: variants v1 gains an optional field (no version bump; older files stay valid). The computer and the intro now sit above the chat window (z-index).
 
+## SCR-130: Task Help Request cooldown per variant
+- Date / milestone: 2026-12-21, round-3b item 2.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/gameplay-design.md (help), `gameplay-rules.v1.schema.json` (the `help` object is removed), `variants.v1.schema.json`.
+- Change: The Task Help Request cooldown is a field of each variant, `helpCooldownHours`, 1 to 8 in-game hours, default 2. It is the difficulty knob. Help is ready again at the start of every day, whatever is left of the cooldown. The character sheet bar spans the variant's cooldown. The gameplay rules no longer hold a cooldown. Full Scenario Test: Alice 2 h, Bob 5 h.
+- Reason: Human feedback round 3b item 2.
+- Impact on other modules / phases: `workweek` (package schema, `WorkWeekRun` takes the hours, `advance` resets help on a new day), `game` (CharacterSheet, WorkWeekLayer). A rules file with a `help` object no longer loads.
+
+## SCR-131: A JSON file with a syntax error loads into the editor as text
+- Date / milestone: 2026-12-21, round-3b item 24 follow-up.
+- Status: implemented-pending-spec
+- Spec sections affected: none (Scenario Editor behavior).
+- Change: A scenario file on disk (or in browser storage) that is not valid JSON is no longer skipped. The folder keeps its raw text, the editor opens it as text, Refresh does not treat it as deleted, and the scenario's problem list names it with the parser's message. Saving it still needs valid JSON.
+- Reason: Human feedback round 3b item 24: edit the files in the editor or in your own editor.
+- Impact on other modules / phases: `app/scenarios` (`ScenarioFolder.raw`, `textsOfFolder`, `summarizeScenario`). Play still cannot load such a scenario.
 ## SCR-140: Meetings resolved with the run seed, invitations, unannounced meetings and the Calendar
 - Date / milestone: 2026-12-21, round 3 item 27, issues #102 and #103 (Increment 3).
 - Status: implemented-pending-spec

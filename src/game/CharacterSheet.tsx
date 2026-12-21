@@ -68,7 +68,7 @@ export function CharacterSheet(props: {
           </div>
           <HelpCooldown
             remainingMin={run?.help.minutesLeft ?? 0}
-            totalMin={Math.max(HELP_BAR_MINUTES, run?.helpCooldownMinutes ?? 0)}
+            totalMin={run?.helpCooldownMinutes ?? HELP_BAR_MINUTES}
           />
         </header>
         <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
@@ -195,12 +195,12 @@ const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
   { id: "npc", label: "NPC interactions" },
 ];
 
-/** The bar shows this many game minutes of cooldown (2 hours). */
+/** Bar length, in game minutes, when there is no run (the 2-hour default). */
 const HELP_BAR_MINUTES = 120;
 
 /**
  * Task Help Request cooldown, top right: a bar shaded by the fraction of the cooldown still left
- * (empty = ready). The bar spans the 2-hour minimum and stretches for longer cooldowns.
+ * (empty = ready). The bar spans the variant's whole cooldown (1 to 8 hours).
  */
 export function HelpCooldown(props: {
   readonly remainingMin: number;

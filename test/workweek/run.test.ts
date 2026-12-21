@@ -1,17 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { basePp, loadScenario, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
+import { basePp, loadPackage, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
 
-const DIR = "content/preset/work-week-demo/";
+const DIR = "content/preset/full-scenario-test/";
 let cached: ScenarioFiles | undefined;
 /** Loads the example once (the full load and reachability check is slow on CI); runs only read it. */
 function files(): ScenarioFiles {
   if (cached) return cached;
-  const r = loadScenario(
+  const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "setup.json",
+    "full-scenario-test.scnr",
     {
-      finishes: "building-finishes.json",
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",

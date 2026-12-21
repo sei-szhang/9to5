@@ -1,21 +1,37 @@
 import type { StoragePort } from "../../core";
+import { isPackageFile, PACKAGE_EXT } from "../../workweek";
 import type { ScenarioSummary } from "./analyze";
 import { deleteBrowserFolder, putBrowserFolder, storedFolder, type StoredFolder } from "./browser";
 import type { ScenarioFolder } from "./bundled";
-import { deleteLiveFolder, hideScenario, toBase64, userFolderPath, writeLiveFolder } from "./live";
-import { META_FILE, newMeta } from "./meta";
+import { FLOOR_SPEC_FILE, metaFileOf, newMeta } from "./meta";
 import { newFloorPlanText } from "./template";
 import { allFolders, folderById } from "./useScenarios";
+import {
+  refreshUserFolder,
+  removeScenarioDir,
+  userFolders,
+  userRoot,
+  writeScenarioFiles,
+} from "./user-folder";
 
-/** Where a write went: the `content/user/` folder on disk (local server) or this browser. */
-export type SavedTo = "disk" | "browser";
+/** Where a write went: the connected `content/user/` folder, or this browser. */
+export type SavedTo = "folder" | "browser";
 
-/** Pretty JSON text of every file of a folder, by name. */
+/** Pretty JSON text of every file of a folder, by path. */
 export function textsOfFolder(folder: ScenarioFolder): Map<string, string> {
   return new Map([...folder.files].map(([n, d]) => [n, JSON.stringify(d, null, 2)] as const));
 }
 
 const toRecord = <T>(m: ReadonlyMap<string, T>): Record<string, T> => Object.fromEntries(m);
+
+/** Bytes as base64 (for browser storage). */
+export function toBase64(bytes: Uint8Array): string {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
 
 /** A folder name from a title: lower-case letters, digits, dash; "scenario" when nothing is left. */
 export function folderName(title: string): string {
@@ -23,6 +39,7 @@ export function folderName(title: string): string {
     .trim()
     .toLowerCase()
     .replace(/[^\w.-]+/g, "-")
+    .replace(/[._]+/g, "-")
     .replace(/^[^a-z0-9]+|-+$/g, "");
   return slug || "scenario";
 }
@@ -40,10 +57,23 @@ export function takenIds(): Set<string> {
   return new Set(allFolders().map((f) => f.id));
 }
 
+/** The texts with the top-level `.scnr` renamed to `<name>.scnr` (it must match its folder). */
+export function withPackageName(
+  texts: ReadonlyMap<string, string>,
+  name: string,
+): Map<string, string> {
+  const own = `${name}${PACKAGE_EXT}`;
+  const pkg = [...texts.keys()].find(isPackageFile);
+  if (pkg === undefined || pkg === own) return new Map(texts);
+  return new Map([...texts].map(([k, v]) => [k === pkg ? own : k, v] as const));
+}
+
+const isOnDisk = (id: string): boolean => userFolders().some((f) => f.id === id);
+
 /**
- * Writes `changed` (file name → text) into the user scenario `id`. The local server writes just
- * those files; without it the whole folder (the base folder with the changes) is kept in this
- * browser. `assets` are GLBs by path, for a folder that is new.
+ * Writes `changed` (path → text) into the user scenario `id`: into `content/user/<name>/` when
+ * that folder is connected, else into this browser (the whole folder, the base with the changes).
+ * `assets` are GLBs by path, for a folder that is new.
  */
 export async function saveFolder(
   storage: StoragePort,
@@ -51,10 +81,21 @@ export async function saveFolder(
   changed: ReadonlyMap<string, string>,
   assets?: ReadonlyMap<string, Uint8Array>,
 ): Promise<SavedTo> {
-  const assetsB64 = assets ? Object.fromEntries([...assets].map(([k, v]) => [k, toBase64(v)])) : {};
-  if (await writeLiveFolder(id, toRecord(changed), assetsB64)) return "disk";
+  const name = id.replace(/^user\//, "");
   const base = folderById(id);
   const kept: StoredFolder | undefined = storedFolder(id);
+  const root = userRoot();
+  if (root) {
+    // A scenario kept in this browser moves to disk whole on its first save after connecting.
+    const whole = !isOnDisk(id) && base !== undefined;
+    const texts = whole ? new Map([...textsOfFolder(base), ...changed]) : changed;
+    const bins = new Map([...(whole ? base.assets : []), ...(assets ?? [])]);
+    await writeScenarioFiles(root, name, texts, bins);
+    if (kept) await deleteBrowserFolder(storage, id);
+    await refreshUserFolder();
+    return "folder";
+  }
+  const assetsB64 = assets ? Object.fromEntries([...assets].map(([k, v]) => [k, toBase64(v)])) : {};
   const files = kept ? { ...kept.files } : base ? toRecord(textsOfFolder(base)) : {};
   const keptAssets = kept
     ? kept.assets
@@ -70,62 +111,63 @@ export async function saveFolder(
 
 /** Words for where a save went. */
 export function savedNote(where: SavedTo, id: string): string {
-  return where === "disk"
-    ? `Saved to ${userFolderPath()}/${id.replace(/^user\//, "")}.`
-    : "Saved in this browser (the local server is not running, so content/user/ was not written). " +
-        "Use Export zip to get the files.";
+  return where === "folder"
+    ? `Saved to content/user/${id.replace(/^user\//, "")}.`
+    : "Saved in this browser. Connect your content/user folder to save files on disk, or use " +
+        "Export zip to get them.";
 }
 
-/** Creates a new user scenario holding `scenario.json` and a small starting floor plan. */
+/** Creates a new user scenario holding `<name>.scnr` and a small starting floor spec. */
 export async function createScenario(storage: StoragePort, title: string): Promise<string> {
   const name = freeName(folderName(title), takenIds());
   const today = new Date().toISOString().slice(0, 10);
+  const id = `user/${name}`;
   const files = new Map([
-    [META_FILE, JSON.stringify(newMeta(title.trim() || "New scenario", today), null, 2)],
-    ["floorplan.json", newFloorPlanText(title.trim() || "New scenario")],
+    [metaFileOf(id), JSON.stringify(newMeta(title.trim() || "New scenario", today), null, 2)],
+    [FLOOR_SPEC_FILE, newFloorPlanText(title.trim() || "New scenario")],
   ]);
-  await saveFolder(storage, `user/${name}`, files);
-  return `user/${name}`;
+  await saveFolder(storage, id, files);
+  return id;
 }
 
-/** Picks the scenario files out of the files of a chosen folder (`webkitRelativePath`). */
-export async function readImport(
-  files: readonly File[],
-): Promise<
-  { name: string; texts: Map<string, string>; assets: Map<string, Uint8Array> } | undefined
-> {
-  const texts = new Map<string, string>();
-  const assets = new Map<string, Uint8Array>();
-  let root = "";
-  for (const file of files) {
-    const parts = (file.webkitRelativePath || file.name).split("/");
-    root = parts.length > 1 ? (parts[0] ?? "") : root;
-    const rel = parts.slice(1);
-    if (rel.length === 1 && /^[\w][\w.-]*\.json$/.test(rel[0] ?? "")) {
-      texts.set(rel[0] ?? "", await file.text());
-    } else if (
-      rel.length === 2 &&
-      rel[0] === "furnishing-assets" &&
-      /^[\w][\w.-]*\.glb$/.test(rel[1] ?? "")
-    ) {
-      assets.set(rel.join("/"), new Uint8Array(await file.arrayBuffer()));
-    }
-  }
-  return texts.size === 0 ? undefined : { name: root || "imported", texts, assets };
+/** A scenario read for import: a name and its files by path in the folder. */
+export interface ImportedScenario {
+  readonly name: string;
+  readonly texts: ReadonlyMap<string, string>;
+  readonly assets: ReadonlyMap<string, Uint8Array>;
 }
 
-/** Copies the files of a chosen folder into a new user scenario; returns its id. */
+/**
+ * Finds the scenario in a tree of files (a picked folder or an unzipped archive): the folder that
+ * holds a `.scnr` at its top, with the paths made relative to it. `want` names the `.scnr` the
+ * player picked; undefined when there is no such file.
+ */
+export function scenarioInTree(
+  texts: ReadonlyMap<string, string>,
+  assets: ReadonlyMap<string, Uint8Array>,
+  want?: string,
+): ImportedScenario | undefined {
+  const pkgs = [...texts.keys()].filter(
+    (p) => p.endsWith(PACKAGE_EXT) && (want === undefined || p.split("/").pop() === want),
+  );
+  const pkg = pkgs.sort((a, b) => a.split("/").length - b.split("/").length)[0];
+  if (pkg === undefined) return undefined;
+  const dir = pkg.slice(0, pkg.lastIndexOf("/") + 1);
+  const inside = <T>(m: ReadonlyMap<string, T>): Map<string, T> =>
+    new Map(
+      [...m].filter(([k]) => k.startsWith(dir)).map(([k, v]) => [k.slice(dir.length), v] as const),
+    );
+  const name = (pkg.split("/").pop() ?? "imported").slice(0, -PACKAGE_EXT.length);
+  return { name, texts: inside(texts), assets: inside(assets) };
+}
+
+/** Copies an imported scenario into a new user scenario; returns its id. */
 export async function importScenario(
   storage: StoragePort,
-  imported: { name: string; texts: Map<string, string>; assets: Map<string, Uint8Array> },
+  imported: ImportedScenario,
 ): Promise<string> {
   const name = freeName(folderName(imported.name), takenIds());
-  const texts = new Map(imported.texts);
-  if (!texts.has(META_FILE)) {
-    const today = new Date().toISOString().slice(0, 10);
-    texts.set(META_FILE, JSON.stringify(newMeta(imported.name, today), null, 2));
-  }
-  await saveFolder(storage, `user/${name}`, texts, imported.assets);
+  await saveFolder(storage, `user/${name}`, withPackageName(imported.texts, name), imported.assets);
   return `user/${name}`;
 }
 
@@ -137,14 +179,14 @@ export async function copyScenario(
 ): Promise<string> {
   const folder = folderById(from.id);
   const name = freeName(folderName(from.name), takenIds());
-  await saveFolder(storage, `user/${name}`, texts, folder?.assets);
+  await saveFolder(storage, `user/${name}`, withPackageName(texts, name), folder?.assets);
   return `user/${name}`;
 }
 
 /**
- * Deletes a scenario completely: the saved browser plan, or the user folder with every file in it.
- * Without the local server a folder that is only in this browser is removed; a folder built into
- * this file can only be hidden. Returns what happened, in words.
+ * Deletes a scenario completely: the saved browser plan, or the user folder with every file in it
+ * (on disk when it is in the connected folder, and any copy in this browser). Returns what
+ * happened, in words.
  */
 export async function deleteScenario(
   storage: StoragePort,
@@ -155,13 +197,17 @@ export async function deleteScenario(
     return undefined;
   }
   if (row.source !== "user") return undefined;
-  const result = await deleteLiveFolder(row.id);
+  const root = userRoot();
   const inBrowser = await deleteBrowserFolder(storage, row.id);
-  if (result.status === "failed") return `${row.name} was not fully deleted: ${result.message}`;
-  if (result.status === "deleted") return `Deleted ${row.name} and all its files.`;
-  if (inBrowser && !bundledHas(row.id)) return `Deleted ${row.name} from this browser.`;
-  await hideScenario(storage, row.id);
-  return `${row.name} is hidden in this browser. The local server is not running, so its files stay in ${userFolderPath()}; run \`npm run dev\` or \`npm run serve\` and delete it again to remove them.`;
+  if (root && isOnDisk(row.id)) {
+    try {
+      await removeScenarioDir(root, row.id.replace(/^user\//, ""));
+    } catch (error) {
+      await refreshUserFolder();
+      return `${row.name} was not fully deleted: ${error instanceof Error ? error.message : String(error)}`;
+    }
+    await refreshUserFolder();
+    return `Deleted ${row.name} and all its files from content/user.`;
+  }
+  return inBrowser ? `Deleted ${row.name} from this browser.` : undefined;
 }
-
-const bundledHas = (id: string): boolean => allFolders().some((f) => f.id === id);

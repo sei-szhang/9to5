@@ -12,7 +12,7 @@ import {
   type TaskFilters,
   type TaskSort,
   deadlineMinute,
-  loadScenario,
+  loadPackage,
   rewardText,
   minutesLeft,
   formatStamp,
@@ -21,13 +21,12 @@ import {
   type Scenario,
 } from "../../src/workweek";
 
-const DIR = "content/preset/work-week-demo/";
+const DIR = "content/preset/full-scenario-test/";
 function scenario(): Scenario {
-  const r = loadScenario(
+  const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "setup.json",
+    "full-scenario-test.scnr",
     {
-      finishes: "building-finishes.json",
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",

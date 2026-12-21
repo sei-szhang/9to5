@@ -64,3 +64,24 @@
 .scn-detail__missing {
   color: #b3261e;
 }
+
+/* Where scenarios are saved (SCR-050). */
+.scn-storage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+.scn-storage__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #9aa0a6;
+}
+.scn-storage__dot--folder {
+  background: #2e9d5b;
+}
+.scn-storage__dot--reconnect {
+  background: #d9902f;
+}

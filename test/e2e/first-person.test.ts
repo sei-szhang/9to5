@@ -9,6 +9,8 @@ vi.setConfig({ testTimeout: 30_000 });
 
 const FLOOR = "f1-floor";
 const ROOM = "f1-kitchen";
+/** These walks were tuned from the east office, which is variant Bob's start room (SCR-050). */
+const START = "bob";
 
 /** Wraps an angle into (−π, π]. */
 function wrap(a: number): number {
@@ -34,7 +36,7 @@ function openHeading(g: Playtest, p: Vec2, clear = 1.6): number {
 
 /** Walks into the test room and turns on first person, facing open floor. */
 function inRoom(): { g: Playtest; heading: number } {
-  const g = new Playtest(demoScenario());
+  const g = new Playtest(demoScenario(START));
   expect(g.walkToRoom(FLOOR, ROOM)).toBe(true);
   g.setFirstPerson(true);
   const heading = openHeading(g, g.position());
@@ -50,7 +52,7 @@ function moved(from: Vec2, to: Vec2): Vec2 {
 
 describe("First-person mode (SCR-049)", () => {
   it("starts facing where the body faces", () => {
-    const g = new Playtest(demoScenario());
+    const g = new Playtest(demoScenario(START));
     const facing = g.sim.playerTransform().facing;
     g.setFirstPerson(true);
     expect(g.fp?.heading).toBeCloseTo(wrap(facing), 9);
@@ -115,7 +117,7 @@ describe("First-person mode (SCR-049)", () => {
   });
 
   it("switches while walking: a click-walk keeps going and the view follows the body", () => {
-    const g = new Playtest(demoScenario());
+    const g = new Playtest(demoScenario(START));
     const room = g.models.get(FLOOR).rooms.find((r) => r.id === ROOM);
     if (!room?.interiorPoint) throw new Error("no kitchen");
     g.startWalk(room.interiorPoint);

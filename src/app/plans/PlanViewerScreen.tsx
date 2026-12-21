@@ -3,7 +3,8 @@ import { useRef, useState } from "preact/hooks";
 import type { AppServices } from "../composition-root";
 import { hrefFor } from "../router";
 import type { ScenarioSummary } from "../scenarios/analyze";
-import { createScenario, deleteScenario, importScenario, readImport } from "../scenarios/store";
+import { canPickScnr, importFromFile, pickAndImport, type ImportResult } from "../scenarios/import";
+import { createScenario, deleteScenario } from "../scenarios/store";
 import { ScenarioTable } from "../scenarios/ScenarioTable";
 import { ScenarioToolbar } from "../scenarios/ScenarioToolbar";
 import { ScenarioViewer } from "../scenarios/ScenarioViewer";
@@ -43,10 +44,11 @@ export function PlanViewerScreen(props: {
   return (
     <div class="screen fp-screen">
       <p class="screen__lead">
-        A <strong>scenario</strong> is a folder: a floor plan spec, a setup that says how the banks
-        (furnishings, people, dialogue, tasks, schedules, quizzes) are used, and a{" "}
-        <code>scenario.json</code> that says who made it. Create one from scratch, or import a
-        folder (a preset's folder works too) to copy it into your own scenarios, in{" "}
+        A <strong>scenario</strong> is a folder with a <code>&lt;name&gt;.scnr</code> file that
+        lists everything in it: the floor spec next to it, the banks in <code>lib/</code>{" "}
+        (furnishings, people, dialogue, tasks, schedules, quizzes) and, for each variant, the
+        configs in <code>cfg/</code> that say how the banks are used. Create one from scratch, or
+        import a <code>.scnr</code> (a preset's works too) to copy it into your own scenarios, in{" "}
         <code>content/user/&lt;name&gt;/</code>. Inspect opens one to view or edit.
       </p>
       <NewScenario services={services} onNote={setNote} onChanged={bump} />
@@ -65,7 +67,7 @@ export function PlanViewerScreen(props: {
   );
 }
 
-/** Refresh, Create scenario (from scratch) and Import scenario folder (copied into your own). */
+/** Refresh, Create scenario (from scratch) and Import scenario (a .scnr, copied into your own). */
 function NewScenario(props: {
   readonly services: AppServices;
   readonly onNote: (text: string) => void;
@@ -78,14 +80,9 @@ function NewScenario(props: {
     props.onChanged();
     location.hash = hrefFor("plans", id);
   };
-  const onPicked = (files: File[]): void => {
-    void readImport(files).then(async (imported) => {
-      if (!imported) {
-        props.onNote("That folder holds no scenario JSON files, so nothing was imported.");
-        return;
-      }
-      open(await importScenario(services.storage, imported));
-    });
+  const finish = (r: ImportResult): void => {
+    if (r.message) props.onNote(r.message);
+    if (r.id !== undefined) open(r.id);
   };
   return (
     <>
@@ -102,22 +99,27 @@ function NewScenario(props: {
         <button
           type="button"
           class="ui-button"
-          title="Pick a scenario folder (scenario.json, setup.json, the banks...) to copy into your scenarios"
-          onClick={() => picker.current?.click()}
+          title={
+            canPickScnr()
+              ? "Pick a scenario's .scnr file to copy the scenario into your own"
+              : "Pick a .zip of a scenario folder (this browser cannot read the files next to a .scnr)"
+          }
+          onClick={() => {
+            if (canPickScnr()) void pickAndImport(services.storage).then(finish);
+            else picker.current?.click();
+          }}
         >
-          Import scenario folder
+          Import scenario
         </button>
         <input
           ref={picker}
           type="file"
           hidden
-          // @ts-expect-error webkitdirectory is not in the DOM typings
-          webkitdirectory=""
-          multiple
+          accept=".scnr,.zip"
           onChange={(e) => {
-            const files = [...(e.currentTarget.files ?? [])];
+            const file = e.currentTarget.files?.[0];
             e.currentTarget.value = "";
-            onPicked(files);
+            if (file) void importFromFile(services.storage, file).then(finish);
           }}
         />
       </ScenarioToolbar>

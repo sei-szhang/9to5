@@ -11,9 +11,15 @@ import {
   type SessionScene,
 } from "../../game";
 import type { Scenario } from "../../workweek";
-import { folderById, openFolder, type OpenedFolder } from "../scenarios";
+import {
+  folderById,
+  loadBrowserFolders,
+  openFolder,
+  restoreUserFolder,
+  type OpenedFolder,
+} from "../scenarios";
 import type { AppServices } from "../composition-root";
-import { hrefFor, playModeOf, playStartOf } from "../router";
+import { hrefFor, playModeOf, playStartOf, playVariantOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 import type { TabSpec } from "../../ui";
 import { SettingsForm } from "../settings/SettingsScreen";
@@ -38,6 +44,40 @@ function stateOf(opened: OpenedFolder, seed: number): LoadState {
   return { t: "ready", spec: opened.scenario.world.spec, scenario: opened.scenario, scene };
 }
 
+/**
+ * Opens a scenario folder (its variant from `?variant=`, SCR-050) or a plan saved in this
+ * browser, once your scenarios (browser storage, the connected content/user folder) are read.
+ */
+async function loadState(
+  services: AppServices,
+  buildingId: string,
+  seed: number,
+): Promise<LoadState> {
+  await Promise.all([loadBrowserFolders(services.storage), restoreUserFolder()]);
+  const folder = folderById(buildingId);
+  if (folder) {
+    const opened = openFolder(
+      folder,
+      { now: new Date().toISOString(), appVersion: __APP_VERSION__ },
+      true,
+      playVariantOf(location.hash),
+    );
+    const who = opened.kind === "scenario" ? opened.scenario.variant?.player.name : undefined;
+    services.logger.info(
+      "play",
+      `Playing scenario ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
+    );
+    return stateOf(opened, seed);
+  }
+  try {
+    const spec = await loadPlayable(services.storage, buildingId);
+    services.logger.info("play", `Playing ${spec.id} with seed ${String(seed)}.`);
+    return { t: "ready", spec };
+  } catch (error) {
+    return { t: "failed", message: error instanceof Error ? error.message : String(error) };
+  }
+}
+
 /** Loads a building by id and starts Play mode (FR-APP-02). */
 export function PlayRoute(props: {
   readonly services: AppServices;
@@ -48,26 +88,7 @@ export function PlayRoute(props: {
   const [seed] = useState(() => services.settings.settings.value.game.seed ?? randomSeed());
   useEffect(() => {
     setState({ t: "loading" });
-    const folder = folderById(buildingId);
-    if (folder) {
-      services.logger.info("play", `Playing scenario ${buildingId} with seed ${String(seed)}.`);
-      setState(
-        stateOf(
-          openFolder(folder, { now: new Date().toISOString(), appVersion: __APP_VERSION__ }, true),
-          seed,
-        ),
-      );
-      return;
-    }
-    loadPlayable(services.storage, buildingId).then(
-      (spec) => {
-        services.logger.info("play", `Playing ${spec.id} with seed ${String(seed)}.`);
-        setState({ t: "ready", spec });
-      },
-      (error: unknown) => {
-        setState({ t: "failed", message: error instanceof Error ? error.message : String(error) });
-      },
-    );
+    void loadState(services, buildingId, seed).then(setState);
   }, [buildingId]);
 
   if (state.t === "loading")

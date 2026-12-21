@@ -93,7 +93,7 @@ function deadline(file: string, id: string, d: DayTime, from: number, out: Out):
 
 function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   const s = f.setup;
-  const file = "setup.json";
+  const file = f.setup.files.setup;
   if (plan.buildingId !== s.buildingId) {
     out.push({
       file,
@@ -139,7 +139,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
 
 function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string>, out: Out): void {
   const s = f.setup;
-  const file = "setup.json";
+  const file = f.setup.files.setup;
   const coworkers = new Set(s.coworkerPlacements.map((c) => c.id));
   duplicates(
     file,

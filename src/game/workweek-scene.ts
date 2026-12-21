@@ -40,9 +40,15 @@ export interface SessionScene {
   readonly markers: readonly MapMarker[];
 }
 
-/** Picks the run's start computer from the eligible ones with the run seed. */
+/**
+ * Picks the run's start computer with the run seed: from those in the variant's start room when
+ * it names one (SCR-050), else from every eligible one.
+ */
 export function pickStart(scenario: Scenario, seed: number): PlacedFurnishing | undefined {
-  const starts = [...scenario.world.starts].sort((a, b) => a.id.localeCompare(b.id));
+  const room = scenario.variant?.player.startRoom;
+  const starts = scenario.world.starts
+    .filter((s) => !room || (s.floorId === room.floorId && s.spaceId === room.spaceId))
+    .sort((a, b) => a.id.localeCompare(b.id));
   if (starts.length === 0) return undefined;
   return starts[new Rng(seed).int(0, starts.length - 1)];
 }

@@ -270,7 +270,7 @@ function checkFloor(
       const approach = coworkerApproach(nav(), c);
       if (!approach)
         problems.push({
-          file: "setup.json",
+          file: files.setup.files.setup,
           id: c.placement.id,
           message: "Nobody can stand next to this coworker.",
         });
@@ -328,7 +328,7 @@ function reachTargets(
   for (const c of coworkers)
     if (c.approach)
       out.push({
-        file: "setup.json",
+        file: files.setup.files.setup,
         id: c.placement.id,
         floorId: c.placement.floorId,
         at: c.approach,
@@ -339,7 +339,7 @@ function reachTargets(
     const door = floor?.doors.find((d) => d.id === r.entranceConnectionId);
     if (floor && door)
       out.push({
-        file: "setup.json",
+        file: files.setup.files.setup,
         id: r.key,
         floorId: r.floorId,
         at: pixelToPlan(floor.transform, door.center),

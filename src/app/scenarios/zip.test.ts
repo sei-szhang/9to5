@@ -10,8 +10,8 @@ describe("zip writer", () => {
 
   it("writes stored entries that a reader can find again", () => {
     const zip = makeZip([
-      { path: "mine/scenario.json", data: text("{}") },
-      { path: "mine/furnishing-assets/a.glb", data: new Uint8Array([1, 2, 3]) },
+      { path: "mine/mine.scnr", data: text("{}") },
+      { path: "mine/lib/assets/a.glb", data: new Uint8Array([1, 2, 3]) },
     ]);
     const view = new DataView(zip.buffer);
     const end = zip.length - 22;
@@ -27,6 +27,6 @@ describe("zip writer", () => {
       expect(view.getUint32(local, true)).toBe(0x04034b50);
       at += 46 + nameLen;
     }
-    expect(names).toEqual(["mine/scenario.json", "mine/furnishing-assets/a.glb"]);
+    expect(names).toEqual(["mine/mine.scnr", "mine/lib/assets/a.glb"]);
   });
 });

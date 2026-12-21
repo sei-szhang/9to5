@@ -1,7 +1,7 @@
 # Your scenarios
 
 Put each of your own scenarios in its own folder here, for example `content/user/my-office/`, with
-a `scenario.json` metadata file inside (see `../README.md` and `docs/scenario-folders.md`).
+a `my-office.scnr` package file inside (see `../README.md` and `docs/scenario-folders.md`).
 Everything in this folder except this file is ignored by git (private floor plans stay private).
-The Play screen and the Scenario Editor list them after you rebuild (`npm run build`), or at once
-with Refresh when the page is served by `npm run serve`.
+In Chrome or Edge, **Connect content/user folder** (Play or Scenario Editor) lets the game read and
+write this folder directly; Refresh re-reads it. Your scenarios are not built into `9to5.html`.

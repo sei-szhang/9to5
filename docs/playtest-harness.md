@@ -28,7 +28,7 @@ const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough pe
 | Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (coworker spots, start computer) |
 
 Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Work Week Demo script
-is `test/e2e/work-week-demo.test.ts`. Real floor plans never go in tests; use synthetic scenarios.
+is `test/e2e/full-scenario-test.test.ts`. Real floor plans never go in tests; use synthetic scenarios.
 
 ### Adding a test for something new
 

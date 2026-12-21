@@ -3,22 +3,25 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { BuildingSpec } from "../core";
 import { buildFloorModel, FloorModelCache, withBuildingPois } from "../world";
 import { presetPath } from "../../tools/make-presets.mjs";
-import { loadScenario } from "../workweek";
+import { loadPackage } from "../workweek";
 import { prepareSession } from "./session";
 import { placeStation } from "./computer";
 
 const preset = (id: string): BuildingSpec =>
   JSON.parse(readFileSync(presetPath(id), "utf8")) as BuildingSpec;
 
-const DIR = "content/preset/work-week-demo/";
+const DIR = "content/preset/full-scenario-test/";
 function demo(lazyFloors: boolean) {
-  return loadScenario((n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown, "setup.json", {
-    finishes: "building-finishes.json",
-    asset: (p) => new Uint8Array(readFileSync(DIR + p)),
-    now: "2000-01-01T00:00:00.000Z",
-    appVersion: "test",
-    lazyFloors,
-  });
+  return loadPackage(
+    (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
+    "full-scenario-test.scnr",
+    {
+      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
+      now: "2000-01-01T00:00:00.000Z",
+      appVersion: "test",
+      lazyFloors,
+    },
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/unbound-method -- restored after each test

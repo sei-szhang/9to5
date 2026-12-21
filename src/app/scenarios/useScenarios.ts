@@ -4,21 +4,16 @@ import { listPlayable } from "../play/building-catalog";
 import { summarizeScenario, type ScenarioSummary } from "./analyze";
 import { bundledFolders, summarizeFolder, type ScenarioFolder } from "./bundled";
 import { browserFolders, loadBrowserFolders } from "./browser";
-import { hiddenIds, liveFolder, liveFolders, refreshLive, serverAnswered } from "./live";
+import { restoreUserFolder, userFolders, userFolderState } from "./user-folder";
 
 /**
- * Every scenario folder: the ones built into this file, then the ones kept in this browser, then
- * the live ones read through the local server. When the server has answered, it is the authority
- * on `content/user/`: a user folder it does not list is gone from disk and is not shown.
+ * Every scenario folder: the presets built into this file, then the ones kept in this browser,
+ * then the ones read from the connected `content/user/` folder (which win on the same name).
  */
 export function allFolders(): ScenarioFolder[] {
-  const byId = new Map(
-    bundledFolders()
-      .filter((f) => !serverAnswered() || !f.id.startsWith("user/"))
-      .map((f) => [f.id, f] as const),
-  );
+  const byId = new Map(bundledFolders().map((f) => [f.id, f] as const));
   for (const f of browserFolders()) byId.set(f.id, f);
-  for (const f of liveFolders()) byId.set(f.id, f);
+  for (const f of userFolders()) byId.set(f.id, f);
   return [...byId.values()].sort(
     (a, b) =>
       Number(a.id.startsWith("user/")) - Number(b.id.startsWith("user/")) ||
@@ -26,18 +21,16 @@ export function allFolders(): ScenarioFolder[] {
   );
 }
 
-/** One scenario folder by id: live first, then bundled. */
+/** One scenario folder by id. */
 export function folderById(id: string): ScenarioFolder | undefined {
-  return liveFolder(id) ?? allFolders().find((f) => f.id === id);
+  return allFolders().find((f) => f.id === id);
 }
 
 /** Every scenario row: presets, then your own, then floor plans saved in this browser. */
 export async function listScenarios(storage: StoragePort): Promise<ScenarioSummary[]> {
   await loadBrowserFolders(storage);
-  const hidden = await hiddenIds(storage);
-  const folders = allFolders()
-    .filter((f) => !hidden.has(f.id))
-    .map(summarizeFolder);
+  await restoreUserFolder();
+  const folders = allFolders().map(summarizeFolder);
   const saved = (await listPlayable(storage)).map((b) =>
     withFloorplan(
       summarizeScenario({
@@ -69,20 +62,12 @@ function withFloorplan(s: ScenarioSummary, floors: number): ScenarioSummary {
   };
 }
 
-/** The scenario list, reloaded when `version` changes. */
+/** The scenario list, reloaded when `version` changes or the user folder connects. */
 export function useScenarios(storage: StoragePort, version: number): readonly ScenarioSummary[] {
   const [rows, setRows] = useState<readonly ScenarioSummary[]>(allFolders().map(summarizeFolder));
-  const [synced, setSynced] = useState(0);
-  // Ask the local server once when a list opens, so folders added on disk show up without a click.
-  // A page opened from disk has no server of its own, so it waits for the Refresh button instead.
-  useEffect(() => {
-    if (!location.protocol.startsWith("http")) return;
-    void refreshLive().then(() => {
-      setSynced(1);
-    });
-  }, []);
+  const state = userFolderState.value;
   useEffect(() => {
     void listScenarios(storage).then(setRows);
-  }, [storage, version, synced]);
+  }, [storage, version, state]);
   return rows;
 }

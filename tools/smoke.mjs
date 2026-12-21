@@ -64,8 +64,32 @@ try {
     .getByText(/\b\d{1,2}:\d{2} (AM|PM)\b/)
     .first()
     .waitFor({ timeout: TIMEOUT });
+  step = "intro popup and help app";
+  // A fresh run opens with the intro (item 7); the clock waits until it is closed.
+  const intro = page.getByRole("dialog", { name: "Welcome" });
+  await intro.waitFor({ timeout: TIMEOUT });
+  await intro.getByText("Your goal").waitFor({ timeout: TIMEOUT });
+  await intro.getByText(/click the computer/i).waitFor({ timeout: TIMEOUT });
+  await shot("3-intro");
+  await intro.getByRole("button", { name: /^Start/ }).click();
+  await intro.waitFor({ state: "detached", timeout: TIMEOUT });
   await page.waitForTimeout(1500);
   await shot("3-full-scenario-test");
+  const station = await page.evaluate(() => globalThis.__nineToFiveE2E.stationScreen());
+  if (!station) throw new Error("the start computer is not on screen");
+  await page.mouse.click(station[0], station[1]);
+  const computer = page.getByRole("dialog", { name: "Computer" });
+  await computer.waitFor({ timeout: TIMEOUT });
+  await computer.getByRole("button", { name: /Help!/ }).click();
+  const helpTitle = computer.getByTestId("help-title");
+  await helpTitle.getByText("Objective and flow").waitFor({ timeout: TIMEOUT });
+  await shot("3-help-app");
+  await computer.getByTestId("help-app").getByRole("button", { name: "Next" }).click();
+  await helpTitle.getByText("Controls").waitFor({ timeout: TIMEOUT });
+  await computer.getByTestId("help-app").getByRole("button", { name: "Back" }).click();
+  await helpTitle.getByText("Objective and flow").waitFor({ timeout: TIMEOUT });
+  await page.keyboard.press("Escape");
+  await computer.waitFor({ state: "detached", timeout: TIMEOUT });
 
   step = "start menu";
   await page.getByRole("button", { name: "Menu", exact: true }).click();

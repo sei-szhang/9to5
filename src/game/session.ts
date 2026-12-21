@@ -415,6 +415,14 @@ export class GameSession {
         const r = canvas.getBoundingClientRect();
         return [r.left + px[0], r.top + px[1]];
       },
+      /** Client pixel of the start computer, or undefined when it is off screen. */
+      stationScreen: (): Vec2 | undefined => {
+        const station = this.options.scene?.station;
+        const px = station && this.renderer.screenOf(station.position, 0.8);
+        if (!px) return undefined;
+        const r = canvas.getBoundingClientRect();
+        return [r.left + px[0], r.top + px[1]];
+      },
       /** Client pixel of a point on the floor, for walking there by clicking. */
       floorScreen: (p: Vec2): Vec2 | undefined => {
         const px = this.renderer.screenOf(p, 0);

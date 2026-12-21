@@ -10,6 +10,7 @@ import {
   readPackage,
   type LoadManifest,
   type PlayerIdentity,
+  type VariantIntro,
 } from "./package";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
 import { buildScenarioWorld, type ScenarioWorld } from "./world";
@@ -29,7 +30,11 @@ export interface Scenario {
   readonly world: ScenarioWorld;
   readonly finishes: Finishes;
   /** The variant played (SCR-050): its id and the player's identity. */
-  readonly variant?: { readonly id: string; readonly player: PlayerIdentity };
+  readonly variant?: {
+    readonly id: string;
+    readonly player: PlayerIdentity;
+    readonly intro?: VariantIntro | undefined;
+  };
 }
 
 /** Result of {@link loadScenario}. */
@@ -65,7 +70,11 @@ export interface LoadOptions {
   /** Check the world only on the start computers' floors; other floors on their first visit. */
   readonly lazyFloors?: boolean;
   /** The variant played; its start room limits the start computers. */
-  readonly variant?: { readonly id: string; readonly player: PlayerIdentity };
+  readonly variant?: {
+    readonly id: string;
+    readonly player: PlayerIdentity;
+    readonly intro?: VariantIntro | undefined;
+  };
 }
 
 /**
@@ -229,7 +238,7 @@ export function loadPackage(
   return loadScenario(reader, manifest, {
     ...options,
     asset: (p) => options.asset(bankDir + p),
-    variant: { id: v.id, player: v.player },
+    variant: { id: v.id, player: v.player, intro: v.intro },
   });
 }
 

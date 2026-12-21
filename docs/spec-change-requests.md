@@ -477,6 +477,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3 item 37; answer: rewards at most 3 times per NPC per run, preset ranges and a test button when the LLM is off.
 - Impact on other modules / phases: `workweek` (`social.ts`, `WorkWeekRun` social state and snapshot, people bank type and check), `game` (`chat.ts` scoring after replies, `llm-context.ts` scoring prompt, `SocialBars`, `StatBar` from-zero fill and poles, HUD, character sheet, scorecard, coworker panel), `render` (`CoworkerBadge.social` circles). Schema: people bank v1 gains an optional field (no version bump; older files stay valid). The AI usage counter still counts chat replies only; scorer calls are logged at debug level like every LLM call.
 
+## SCR-120: Start-of-run intro popup and the Help! app
+- Date / milestone: 2026-12-21, round 3b item 7.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (variants file), `variants.v1.schema.json`, docs/workweek/gameplay-design.md (start of run, computer apps).
+- Change: Each variant of the variants file may carry `intro` with the optional text fields `background` (the scenario's story), `level` (what this level is), `role` (who the player is) and `goal` (what to do). When a fresh run starts (not when it resumes a checkpoint) a "Welcome" popup shows those fields (a missing `role` falls back to the player's name and title) plus "First time? Click the computer in front of you, then open the Help! app for a short manual."; the clock waits until it is closed (Start, Enter or Esc). The start computer's desktop gets a "Help!" app: a short manual paged with Back and Next (pages: objective and flow, controls, tasks, earning EP and PP, each with a small inline diagram). The page list is data (`src/game/help-pages.ts`); each new feature adds a page. The variant's start room already holds the start computer and the player spawns beside it.
+- Reason: Human feedback round 3b item 7: onboarding for new players.
+- Impact on other modules / phases: `workweek` (variant schema, `Scenario.variant.intro`), `game` (IntroPopup, HelpApp, intro.ts, help-pages.ts, PlayScreen), Full Scenario Test variants (distinct texts for Alice and Bob). Schema: variants v1 gains an optional field (no version bump; older files stay valid). The computer and the intro now sit above the chat window (z-index).
+
 ## SCR-110: Walking coworkers
 - Date / milestone: 2026-12-21, round-3 item 25.
 - Status: implemented-pending-spec

@@ -69,9 +69,23 @@ const config = z.strictObject({
   finishes: path.optional(),
 });
 
+/** The text of the popup shown when a run starts (round 3b item 7). Every field is optional. */
+const intro = z.strictObject({
+  /** The scenario's background story: where and why. */
+  background: z.string().min(1).max(900).optional(),
+  /** What this level is (its setting and difficulty). */
+  level: z.string().min(1).max(600).optional(),
+  /** Who the player is in this variant. */
+  role: z.string().min(1).max(600).optional(),
+  /** What the player is trying to do. */
+  goal: z.string().min(1).max(600).optional(),
+});
+
 const variant = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes"),
   player,
+  /** The start-of-run popup text. */
+  intro: intro.optional(),
   config,
 });
 
@@ -109,6 +123,8 @@ export interface ScenarioPackage extends Omit<PackageFile, "variants"> {
 }
 /** One variant: a player identity and the configs it plays with. */
 export type ScenarioVariant = z.infer<typeof variant>;
+/** The start-of-run popup text of a variant. */
+export type VariantIntro = z.infer<typeof intro>;
 /** Who the player is in a variant. */
 export type PlayerIdentity = z.infer<typeof player>;
 

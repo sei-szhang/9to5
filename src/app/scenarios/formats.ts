@@ -141,7 +141,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-building-finishes",
     ],
     about:
-      "the ways to play the scenario: who the player is, where the day starts and which configs it uses",
+      "the ways to play the scenario: who the player is, the intro popup text (background, level, role, goal), where the day starts and which configs it uses",
   },
 ];
 

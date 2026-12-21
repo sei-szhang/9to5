@@ -27,6 +27,9 @@ import {
   type WorkWeekNotify,
 } from "./WorkWeekLayer";
 import type { ComputerApp } from "./ComputerScreen";
+import { HelpApp } from "./HelpApp";
+import { IntroPopup } from "./IntroPopup";
+import { introOf } from "./intro";
 import { RUN_DAYS, RunStats } from "./run-stats";
 import {
   applySave,
@@ -116,10 +119,10 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const session = useRef<GameSession | undefined>(undefined);
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const { props, events } = useEventfulProps(rawProps, hud);
-  const o = useOverlayState();
+  const o = useOverlayState(props.scenario !== undefined && props.progress?.resume === undefined);
   const { paused, setPaused, logOpen, setLogOpen, chatOpen, menu, setMenu } = o;
   useApplyGraphics(props.graphics, session);
-  const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen);
+  const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen || o.introOpen);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const recap = useRecap(ww, session, o.closeAll, props.progress, () => events.now());
   useResumeCheckpoint(hud !== undefined, props.progress, recap);
@@ -184,8 +187,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         setPaused={setPaused}
         logOpen={logOpen}
         setLogOpen={setLogOpen}
-        sheetOpen={o.sheetOpen}
-        setSheetOpen={o.setSheetOpen}
+        overlays={o}
       />
     </div>
   );
@@ -267,7 +269,7 @@ function usePlayInput(
 }
 
 /** Which dialogs are open: Settings, Log, chat input, object menu and full-floor map. */
-function useOverlayState() {
+function useOverlayState(intro: boolean) {
   const [paused, setPaused] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(0);
@@ -275,6 +277,8 @@ function useOverlayState() {
   const [bigMap, setBigMap] = useState(false);
   const [startOpen, setStartOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  /** The start-of-run popup (item 7): open at the start of a fresh run, not when resuming a save. */
+  const [introOpen, setIntroOpen] = useState(intro);
   const openMap = (): void => {
     setMenu(undefined);
     setBigMap(true);
@@ -287,6 +291,8 @@ function useOverlayState() {
     setSheetOpen(false);
   };
   return {
+    introOpen,
+    setIntroOpen,
     sheetOpen,
     setSheetOpen,
     closeAll,
@@ -316,8 +322,8 @@ function Dialogs(p: {
   readonly setPaused: (on: boolean) => void;
   readonly logOpen: boolean;
   readonly setLogOpen: (open: boolean) => void;
-  readonly sheetOpen: boolean;
-  readonly setSheetOpen: (open: boolean) => void;
+  /** The character sheet and the intro popup are among these. */
+  readonly overlays: ReturnType<typeof useOverlayState>;
 }): JSX.Element {
   return (
     <>
@@ -329,13 +335,21 @@ function Dialogs(p: {
           }}
         />
       ) : null}
-      {p.sheetOpen && p.recap.dayEnd === undefined ? (
+      {p.overlays.sheetOpen && p.recap.dayEnd === undefined ? (
         <CharacterSheet
           player={playerCard(p.props.scenario)}
           run={p.ww.run}
           stats={p.recap.stats}
           onClose={() => {
-            p.setSheetOpen(false);
+            p.overlays.setSheetOpen(false);
+          }}
+        />
+      ) : null}
+      {p.overlays.introOpen && p.recap.dayEnd === undefined ? (
+        <IntroPopup
+          intro={introOf(p.props.scenario, p.props.spec.name)}
+          onClose={() => {
+            p.overlays.setIntroOpen(false);
           }}
         />
       ) : null}
@@ -1322,7 +1336,7 @@ function DayAndComputer(props: {
 }): JSX.Element {
   const { run, setModal } = props.ww;
   const [history, setHistory] = useState<AiLine[]>([]);
-  const apps: ComputerApp[] = workWeekApps(run);
+  const apps: ComputerApp[] = [...workWeekApps(run), helpApp()];
   return (
     <>
       {props.hud?.clock ? <DayClock clock={props.hud.clock} /> : null}
@@ -1412,4 +1426,9 @@ function PlayerHud(props: {
       }}
     />
   );
+}
+
+/** The Help! app on the computer's desktop (item 7). */
+function helpApp(): ComputerApp {
+  return { id: "help", label: "Help!", icon: "?", render: () => <HelpApp /> };
 }

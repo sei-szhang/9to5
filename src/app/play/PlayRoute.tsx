@@ -8,6 +8,9 @@ import {
   sessionScene,
   type ChatPort,
   type PlayGraphics,
+  type PlayProgress,
+  type RunSave,
+  weekdayName,
   type SessionScene,
 } from "../../game";
 import type { Scenario } from "../../workweek";
@@ -15,7 +18,12 @@ import {
   folderById,
   loadBrowserFolders,
   openFolder,
+  checkpointSave,
+  loadProgress,
+  recordDay,
   restoreUserFolder,
+  updateProgress,
+  withCheckpoint,
   type OpenedFolder,
 } from "../scenarios";
 import type { AppServices } from "../composition-root";
@@ -31,7 +39,12 @@ type LoadState =
       readonly spec: BuildingSpec;
       readonly scenario?: Scenario;
       readonly scene?: SessionScene;
+      readonly progress?: PlayProgress;
+      /** The seed the scene was built with (a continued checkpoint's, else the run's). */
+      readonly seed?: number;
     }
+  /** A morning checkpoint of this variant exists: continue from it or start over. */
+  | { readonly t: "offer"; readonly save: RunSave; readonly seed: number }
   | { readonly t: "failed"; readonly message: string };
 
 /** Turns an opened scenario folder into a load state (and its session scene for Work Week). */
@@ -52,6 +65,8 @@ async function loadState(
   services: AppServices,
   buildingId: string,
   seed: number,
+  /** How to treat a morning checkpoint: ask (first load), continue from it or start over. */
+  checkpoint: "ask" | "continue" | "fresh" = "fresh",
 ): Promise<LoadState> {
   await Promise.all([loadBrowserFolders(services.storage), restoreUserFolder()]);
   const folder = folderById(buildingId);
@@ -67,7 +82,23 @@ async function loadState(
       "play",
       `Playing scenario ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
     );
-    return stateOf(opened, seed);
+    const variant = opened.kind === "scenario" ? opened.scenario.variant?.id : undefined;
+    if (variant === undefined) return stateOf(opened, seed);
+    const saved =
+      checkpoint === "fresh" ? undefined : await savedCheckpoint(services, buildingId, variant);
+    if (saved && checkpoint === "ask" && playModeOf(location.hash) !== "free") {
+      return { t: "offer", save: saved.save, seed: saved.seed };
+    }
+    const resume = checkpoint === "continue" ? saved : undefined;
+    const useSeed = resume ? resume.seed : seed;
+    const state = stateOf(opened, useSeed);
+    return state.t === "ready"
+      ? {
+          ...state,
+          seed: useSeed,
+          progress: progressOf(services, buildingId, variant, useSeed, resume?.save),
+        }
+      : state;
   }
   try {
     const spec = await loadPlayable(services.storage, buildingId);
@@ -76,6 +107,56 @@ async function loadState(
   } catch (error) {
     return { t: "failed", message: error instanceof Error ? error.message : String(error) };
   }
+}
+
+/** The stored morning checkpoint of a variant, with the seed it was made under. */
+async function savedCheckpoint(
+  services: AppServices,
+  id: string,
+  variant: string,
+): Promise<{ readonly save: RunSave; readonly seed: number } | undefined> {
+  const progress = await loadProgress(services.storage, id);
+  const save = checkpointSave(progress, variant);
+  return save && progress.checkpoint ? { save, seed: progress.checkpoint.seed } : undefined;
+}
+
+/**
+ * What Play keeps of this run: each day's EP goes to the scenario bank once (a high-water mark,
+ * so replaying a day after loading a save does not bank it twice), the best PP of the variant,
+ * and the morning checkpoint (round-3 15, 23, #98).
+ */
+function progressOf(
+  services: AppServices,
+  id: string,
+  variant: string,
+  seed: number,
+  resume: RunSave | undefined,
+): PlayProgress {
+  let banked = resume?.run?.earnings.reduce((n, e) => n + e.ep, 0) ?? 0;
+  const failed = (saved: boolean): void => {
+    if (!saved) {
+      services.status.notify("warning", "Scores could not be saved; they last until you leave.");
+    }
+  };
+  return {
+    resume,
+    onDayEnd: ({ ep, pp }) => {
+      const gain = Math.max(0, ep - banked);
+      banked = Math.max(banked, ep);
+      void updateProgress(services.storage, id, (p) =>
+        recordDay(p, { variant, pp, epGain: gain, at: new Date().toISOString() }),
+      ).then((r) => {
+        failed(r.saved);
+      });
+    },
+    onCheckpoint: (save) => {
+      void updateProgress(services.storage, id, (p) => withCheckpoint(p, variant, seed, save)).then(
+        (r) => {
+          failed(r.saved);
+        },
+      );
+    },
+  };
 }
 
 /** Loads a building by id and starts Play mode (FR-APP-02). */
@@ -88,13 +169,46 @@ export function PlayRoute(props: {
   const [seed] = useState(() => services.settings.settings.value.game.seed ?? randomSeed());
   useEffect(() => {
     setState({ t: "loading" });
-    void loadState(services, buildingId, seed).then(setState);
+    void loadState(services, buildingId, seed, "ask").then(setState);
   }, [buildingId]);
 
   if (state.t === "loading")
     return (
       <LoadingScreen name="9to5" loading={{ fraction: 0.05, label: "Loading the building…" }} />
     );
+  if (state.t === "offer") {
+    const go = (how: "continue" | "fresh"): void => {
+      setState({ t: "loading" });
+      void loadState(services, buildingId, seed, how).then(setState);
+    };
+    return (
+      <div class="screen screen--narrow empty-state">
+        <h2>Continue where you left off?</h2>
+        <p>
+          You saved the morning of {weekdayName(state.save.day)}. Continue from it, or start the
+          week over (your saved morning stays until you save another).
+        </p>
+        <button
+          type="button"
+          class="ui-button ui-button--primary"
+          onClick={() => {
+            go("continue");
+          }}
+        >
+          Continue from {weekdayName(state.save.day)} morning
+        </button>{" "}
+        <button
+          type="button"
+          class="ui-button"
+          onClick={() => {
+            go("fresh");
+          }}
+        >
+          Start over
+        </button>
+      </div>
+    );
+  }
   if (state.t === "failed") {
     return (
       <div class="screen screen--narrow empty-state">
@@ -111,10 +225,11 @@ export function PlayRoute(props: {
     <PlayScreen
       spec={state.spec}
       graphics={settings.graphics satisfies PlayGraphics}
-      seed={seed}
+      seed={state.seed ?? seed}
       start={playStartOf(location.hash) ?? "random"}
       scene={state.scene}
       scenario={state.scenario}
+      progress={state.progress}
       dayLengthMinutes={dayLengthFor(
         state.scenario,
         settings.game.dayLengthMinutes,

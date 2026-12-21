@@ -1,0 +1,176 @@
+import type { StoragePort } from "../../core";
+import { decodeSave, encodeSave, type RunSave } from "../../game";
+import { userRoot, type DirEntry } from "./user-folder";
+
+/**
+ * What a scenario remembers between plays (round-3 items 15 and 23, issue #98): the best PP of
+ * each variant and when it was reached, the scenario's EP bank (all variants together) and the
+ * latest morning checkpoint. It is kept where the scenario's files are: in the connected
+ * `content/user/<name>/.progress.json` for a scenario on disk, else in browser storage.
+ */
+
+export const PROGRESS_FILE = ".progress.json";
+
+/** The best PP of a variant and the day it was reached (ISO date and time). */
+export interface BestScore {
+  readonly pp: number;
+  readonly at: string;
+}
+
+/** The morning checkpoint: the variant and seed it belongs to and the save as text. */
+export interface StoredCheckpoint {
+  readonly variant: string;
+  readonly seed: number;
+  /** 0-based weekday the checkpoint resumes at 9:00. */
+  readonly day: number;
+  readonly save: string;
+}
+
+/** Everything a scenario remembers between plays. */
+export interface ScenarioProgress {
+  readonly version: 1;
+  /** EP banked across all variants. */
+  readonly ep: number;
+  readonly best: Readonly<Record<string, BestScore>>;
+  readonly checkpoint?: StoredCheckpoint;
+}
+
+/** Nothing earned, nothing saved. */
+export const emptyProgress = (): ScenarioProgress => ({ version: 1, ep: 0, best: {} });
+
+/** Reads progress text; anything unusable gives an empty progress. */
+export function parseProgress(text: string | undefined): ScenarioProgress {
+  if (!text) return emptyProgress();
+  try {
+    const d = JSON.parse(text) as Partial<ScenarioProgress> | null;
+    if (typeof d !== "object" || d === null || d.version !== 1) return emptyProgress();
+    const best: Record<string, BestScore> = {};
+    for (const [k, v] of Object.entries(d.best ?? {})) {
+      if (typeof v.pp === "number" && typeof v.at === "string") best[k] = { pp: v.pp, at: v.at };
+    }
+    const c = d.checkpoint;
+    const ok = typeof c?.save === "string" && typeof c?.variant === "string";
+    return {
+      version: 1,
+      ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
+      best,
+      ...(ok ? { checkpoint: c } : {}),
+    };
+  } catch {
+    return emptyProgress();
+  }
+}
+
+/**
+ * A day ended: banks `epGain` (EP earned beyond what was banked before) and raises the variant's
+ * best PP when `pp` (the run's PP so far) beats it.
+ */
+export function recordDay(
+  p: ScenarioProgress,
+  day: {
+    readonly variant: string;
+    readonly pp: number;
+    readonly epGain: number;
+    readonly at: string;
+  },
+): ScenarioProgress {
+  const old = p.best[day.variant];
+  const best =
+    !old || day.pp > old.pp ? { ...p.best, [day.variant]: { pp: day.pp, at: day.at } } : p.best;
+  return { ...p, ep: p.ep + Math.max(0, day.epGain), best };
+}
+
+/** The scenario's EP and every variant's best PP back to nothing (the checkpoint stays). */
+export function resetScores(p: ScenarioProgress): ScenarioProgress {
+  return { ...p, ep: 0, best: {} };
+}
+
+/** Keeps a morning save as the checkpoint of `variant`. */
+export function withCheckpoint(
+  p: ScenarioProgress,
+  variant: string,
+  seed: number,
+  save: RunSave,
+): ScenarioProgress {
+  return { ...p, checkpoint: { variant, seed, day: save.day, save: encodeSave(save) } };
+}
+
+/** The checkpoint's save, or undefined when there is none or it can't be read. */
+export function checkpointSave(p: ScenarioProgress, variant: string): RunSave | undefined {
+  return p.checkpoint?.variant === variant ? decodeSave(p.checkpoint.save) : undefined;
+}
+
+const key = (id: string): string => `progress:${id}`;
+
+/** Where progress of scenario `id` is kept: the folder on disk, or this browser. */
+async function onDisk(id: string): Promise<{ root: DirEntry; name: string } | undefined> {
+  const root = userRoot();
+  if (!root || !id.startsWith("user/")) return undefined;
+  const name = id.slice("user/".length);
+  try {
+    await root.getDirectoryHandle(name);
+    return { root, name };
+  } catch {
+    return undefined;
+  }
+}
+
+/** Reads the progress of scenario `id` (empty when none was saved or storage fails). */
+export async function loadProgress(storage: StoragePort, id: string): Promise<ScenarioProgress> {
+  try {
+    const disk = await onDisk(id);
+    if (disk) {
+      const dir = await disk.root.getDirectoryHandle(disk.name);
+      try {
+        const file = await (await dir.getFileHandle(PROGRESS_FILE)).getFile();
+        return parseProgress(await file.text());
+      } catch {
+        return emptyProgress();
+      }
+    }
+    return parseProgress(await (await storage.getImage(key(id)))?.text());
+  } catch {
+    return emptyProgress();
+  }
+}
+
+/** Saves progress; returns false when nothing could be written (the play goes on without it). */
+export async function saveProgress(
+  storage: StoragePort,
+  id: string,
+  p: ScenarioProgress,
+): Promise<boolean> {
+  const text = JSON.stringify(p);
+  try {
+    const disk = await onDisk(id);
+    if (disk) {
+      const dir = await disk.root.getDirectoryHandle(disk.name);
+      const out = await (await dir.getFileHandle(PROGRESS_FILE, { create: true })).createWritable();
+      await out.write(text);
+      await out.close();
+      return true;
+    }
+    await storage.putImage(key(id), new Blob([text], { type: "application/json" }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Reads, changes and saves progress in one step; returns the new progress. */
+export async function updateProgress(
+  storage: StoragePort,
+  id: string,
+  change: (p: ScenarioProgress) => ScenarioProgress,
+): Promise<{ readonly progress: ScenarioProgress; readonly saved: boolean }> {
+  const progress = change(await loadProgress(storage, id));
+  return { progress, saved: await saveProgress(storage, id, progress) };
+}
+
+/** Picks a variant at random for "Random variant" (`rnd` is 0 to 1, from the browser's crypto). */
+export function randomVariant(
+  ids: readonly string[],
+  rnd: () => number = () => (crypto.getRandomValues(new Uint32Array(1))[0] ?? 0) / 2 ** 32,
+): string | undefined {
+  return ids[Math.floor(rnd() * ids.length)];
+}

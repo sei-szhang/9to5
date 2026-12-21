@@ -1,5 +1,11 @@
 /** Play mode (doc 08): session wiring and the Play screen. */
-export { LoadingScreen, PlayScreen, type PlayGraphics, type PlayScreenProps } from "./PlayScreen";
+export {
+  LoadingScreen,
+  PlayScreen,
+  type PlayGraphics,
+  type PlayProgress,
+  type PlayScreenProps,
+} from "./PlayScreen";
 export { ComputerScreen, type ChatPort } from "./ComputerScreen";
 export { placeStation, type ComputerStation } from "./computer";
 export {
@@ -32,3 +38,6 @@ export {
   type RouteLeg,
 } from "./floor-map";
 export { pickStart, sessionScene, type SessionScene, type Spot } from "./workweek-scene";
+export { decodeSave, encodeSave } from "./save-codec";
+export type { RunSave } from "./Scorecard";
+export { weekdayName } from "./Scorecard";

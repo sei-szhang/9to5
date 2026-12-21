@@ -1,9 +1,15 @@
 import type { JSX } from "preact";
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
+import type { ModalStore } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import {
+  emptyProgress,
   isEditable,
+  loadProgress,
+  randomVariant,
+  resetScores,
+  saveProgress,
   ScenarioTable,
   ScenarioToolbar,
   useScenarios,
@@ -14,14 +20,22 @@ import {
  * Play lobby: a table of the scenarios under `content/preset/` and `content/user/` and the floor
  * plans saved in this browser. Presets are read-only (FR-APP-02, SCR-014, SCR-036, SCR-042).
  */
-export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.Element {
+export function PlayLobby({
+  storage,
+  modals,
+}: {
+  readonly storage: StoragePort;
+  readonly modals: ModalStore;
+}): JSX.Element {
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
   const rows = useScenarios(storage, version);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
-  const actions = (row: ScenarioSummary): JSX.Element => <RowActions row={row} />;
+  const actions = (row: ScenarioSummary): JSX.Element => (
+    <RowActions row={row} storage={storage} modals={modals} />
+  );
   return (
     <div class="screen play-lobby">
       <p class="screen__lead">
@@ -45,14 +59,115 @@ export function PlayLobby({ storage }: { readonly storage: StoragePort }): JSX.E
   );
 }
 
-/** Play buttons only: deleting and editing belong to the Scenario Editor (human feedback 9). */
-function RowActions({ row }: { readonly row: ScenarioSummary }): JSX.Element {
+/** The date part of an ISO time, as written. */
+const dayOf = (iso: string): string => iso.slice(0, 10);
+
+/**
+ * Play buttons, the variant choice with its best PP, the scenario's EP bank and the scenario
+ * settings (round-3 15 and 23). Deleting and editing belong to the Scenario Editor.
+ */
+function RowActions(props: {
+  readonly row: ScenarioSummary;
+  readonly storage: StoragePort;
+  readonly modals: ModalStore;
+}): JSX.Element {
+  const { row, storage, modals } = props;
+  const variants = row.variants;
+  const [choice, setChoice] = useState<string>(variants[0]?.id ?? "");
+  const [progress, setProgress] = useState(emptyProgress());
+  useEffect(() => {
+    let live = true;
+    if (variants.length > 0)
+      void loadProgress(storage, row.id).then((p) => {
+        if (live) setProgress(p);
+      });
+    return () => {
+      live = false;
+    };
+  }, [row.id, variants.length]);
+  const play = (mode: "timed" | "free") => (e: Event) => {
+    if (variants.length === 0) return;
+    e.preventDefault();
+    const id = choice === RANDOM ? randomVariant(variants.map((v) => v.id)) : choice;
+    location.hash = `${playHref(row.id, mode)}&variant=${encodeURIComponent(id ?? "")}`;
+  };
+  const best = choice === RANDOM ? undefined : progress.best[choice];
+  const openSettings = (): void => {
+    void modals.open({
+      title: `${row.name} settings`,
+      dismissResult: false,
+      render: (close) => (
+        <div class="scn-settings">
+          <p>
+            EP in the bank: <strong>{String(progress.ep)}</strong>. Best PP:{" "}
+            {variants.map((v) => `${v.name} ${String(progress.best[v.id]?.pp ?? "–")}`).join(", ")}.
+          </p>
+          <p>Resetting sets the EP bank and every variant's best PP back to zero.</p>
+          <button
+            type="button"
+            class="ui-button ui-button--primary"
+            onClick={() => {
+              const next = resetScores(progress);
+              void saveProgress(storage, row.id, next);
+              setProgress(next);
+              close(true);
+            }}
+          >
+            Reset EP and PP
+          </button>{" "}
+          <button
+            type="button"
+            class="ui-button"
+            onClick={() => {
+              close(false);
+            }}
+          >
+            Cancel
+          </button>
+        </div>
+      ),
+    });
+  };
   return (
     <span class="scn-actions">
-      <a class="ui-button ui-button--primary" href={playHref(row.id, "timed")}>
+      {variants.length > 0 ? (
+        <span class="scn-variant">
+          <select
+            aria-label={`Variant of ${row.name}`}
+            value={choice}
+            onChange={(e) => {
+              setChoice((e.target as HTMLSelectElement).value);
+            }}
+          >
+            {variants.map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.name}
+              </option>
+            ))}
+            <option value={RANDOM}>Random variant</option>
+          </select>
+          <span class="muted scn-variant__score">
+            {best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"} · EP bank{" "}
+            {String(progress.ep)}
+          </span>
+          <button
+            type="button"
+            class="ui-button"
+            aria-label={`Settings of ${row.name}`}
+            onClick={openSettings}
+          >
+            ⚙
+          </button>
+        </span>
+      ) : null}
+      <a
+        class="ui-button ui-button--primary"
+        href={playHref(row.id, "timed")}
+        onClick={play("timed")}
+      >
         Timed Play
       </a>
-      <a class="ui-button" href={playHref(row.id, "free")}>
+      <a class="ui-button" href={playHref(row.id, "free")} onClick={play("free")}>
         Free Play
       </a>
       {isEditable(row) ? (
@@ -63,3 +178,5 @@ function RowActions({ row }: { readonly row: ScenarioSummary }): JSX.Element {
     </span>
   );
 }
+
+const RANDOM = "$random";

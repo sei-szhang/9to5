@@ -252,6 +252,40 @@ describe("Work Week rejections", () => {
       (d) => (d.version = 2),
       /setup/,
     ],
+    [
+      "a walking coworker a task sends the player to",
+      "cfg/setup.json",
+      (d) =>
+        (d.coworkerPlacements[0].walk = {
+          where: { type: "route", rooms: ["f1-kitchen", "f1-mail"] },
+          when: { type: "scheduled", times: ["10:00"] },
+        }),
+      /Binding "delivery-contact" sends the player to this coworker, so they must not walk/,
+    ],
+    [
+      "a walk to an unknown room",
+      "cfg/setup.json",
+      (d) => (d.coworkerPlacements[3].walk.where.rooms[0] = "f1-nowhere"),
+      /priya-wanders\/walk.*Unknown space "f1-nowhere"/,
+    ],
+    [
+      "a walk time outside the workday",
+      "cfg/setup.json",
+      (d) => (d.coworkerPlacements[5].walk.when.times[0] = "08:00"),
+      /Walk time 08:00 is outside the workday/,
+    ],
+    [
+      "a random wait whose min is above its max",
+      "cfg/setup.json",
+      (d) => (d.coworkerPlacements[3].walk.when.everyMinutes = { min: 40, max: 20 }),
+      /everyMinutes.min is larger than everyMinutes.max/,
+    ],
+    [
+      "a walker who starts inside a wall",
+      "cfg/setup.json",
+      (d) => (d.coworkerPlacements[3].at = [29.05, 11]),
+      /must be free floor|stands outside/,
+    ],
   ];
   it.each(cases)("rejects %s", (_name, file, mutate, expected) => {
     const r = load(file, mutate);

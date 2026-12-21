@@ -37,15 +37,43 @@ export type CoworkerOffer =
       readonly reputation?: ReputationGate;
     };
 
+/**
+ * Where a walking coworker goes (SCR-110): a random room of `rooms` each time, or the next room of
+ * `rooms` in order, round and round. Rooms are space ids on the coworker's own floor.
+ */
+export type WalkWhere =
+  | { readonly type: "random"; readonly rooms: readonly string[] }
+  | { readonly type: "route"; readonly rooms: readonly string[] };
+
+/**
+ * When a walking coworker sets off (SCR-110): after a random wait of `everyMinutes` game minutes,
+ * again and again through the day, or at fixed times of day.
+ */
+export type WalkWhen =
+  | {
+      readonly type: "random";
+      readonly everyMinutes: { readonly min: number; readonly max: number };
+    }
+  | { readonly type: "scheduled"; readonly times: readonly string[] };
+
+/** A coworker who walks around the floor during the day (round-3 item 25, SCR-110). */
+export interface CoworkerWalk {
+  readonly where: WalkWhere;
+  readonly when: WalkWhen;
+}
+
 /** A coworker: a person placed in a space, with an ambient pool and five daily entries. */
 export interface CoworkerPlacement {
   readonly id: string;
   readonly personId: string;
   readonly floorId: string;
   readonly spaceId: string;
+  /** Where they stand when idle, and where a walker starts each day. */
   readonly at: Pt;
   readonly ambientPoolId: string;
   readonly days: readonly { readonly day: Weekday; readonly offer?: CoworkerOffer }[];
+  /** Walks around the floor; omitted = stays at `at` all day (SCR-110). */
+  readonly walk?: CoworkerWalk;
 }
 
 /** Where each file of a loaded scenario came from: paths relative to the scenario folder. */

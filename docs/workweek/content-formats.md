@@ -62,6 +62,24 @@ The synthetic demo uses [furnishing bank v2](schemas/furnishing-bank.v2.schema.j
 
 **Fit.** The percentages select a point. Validate the entire rotated, scaled footprint against the actual room polygon, solid neighbors, and accessible door clearance in the app. A percentage point can lie outside an irregular room. Diagnose the offending placement if it cannot fit. Placement code does not silently move or resize it.
 
+## Walking coworkers (SCR-110)
+
+A coworker placement may add `walk`; without it the coworker stays at `at` all day.
+
+```json
+"walk": {
+  "where": { "type": "route", "rooms": ["f1-kitchen", "f1-conference", "f1-corridor"] },
+  "when": { "type": "scheduled", "times": ["09:05", "10:30", "12:00"] }
+}
+```
+
+- `where.type` `random`: each time they set off they head for a random room of `rooms` (never the room they are leaving, when there is a choice). `route`: the next room of `rooms` in order, starting again after the last (at least two rooms).
+- `when.type` `random`: they set off after a random wait of `everyMinutes.min`..`max` game minutes, again and again until 17:00. `scheduled`: at each `times` entry (09:00 to 16:59).
+- Rooms are space ids on the coworker's own floor; walkers do not take stairs or elevators. Every walker starts the day at `at` (which must be free floor) at 09:00 and must be able to walk from there to each room.
+- A coworker named in `personBindings` must not walk: a task sends the player to find them where the setup puts them.
+- Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
+- A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.
+
 ## Validation beyond JSON Schema
 
 Reject missing or incompatible files, duplicate IDs and weekdays, unresolved references, unknown game modules, invalid reward/reputation ranges, invalid question answer keys, invalid Sudoku solution grids or givens that disagree with the reference solution, empty or too-small task pools, and deadlines that are not strictly later than the offer time or are after 17:00. For a coworker slot use 09:00 as the earliest possible appearance. For meeting candidates enforce valid durations, earliest workday start, and latest end at 16:30. An invitation references a same-day candidate and must arrive before that candidate starts.

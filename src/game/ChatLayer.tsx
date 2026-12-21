@@ -30,6 +30,8 @@ export interface ChatLayerProps {
   readonly onAiMessage: () => void;
   /** A coworker answered the player. */
   readonly onInteraction?: (personId: string) => void;
+  /** The player's line is addressed to this coworker (walkers stop, SCR-110). */
+  readonly onAddress?: (personId: string) => void;
   /** Social capital scoring of chat messages (SCR-090); left out, chat scores nothing. */
   readonly social?: ChatSocial | undefined;
   /** The notification history shown in the Events tab. */
@@ -173,6 +175,9 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
         },
         onInteraction: (id) => {
           latest.current.onInteraction?.(id);
+        },
+        onAddress: (id) => {
+          latest.current.onAddress?.(id);
         },
         now: () => latest.current.events.now(),
         world: () => latest.current.world?.() ?? {},

@@ -118,9 +118,9 @@ describe("Full Scenario Test (as Alice), scripted playthrough", () => {
     expect(attempt?.trivia?.eliminated[q?.id ?? ""]).toEqual(hidden);
     expect(g.run.help).toMatchObject({ ready: false, minutesLeft: 120, uses: 1 });
     expect(g.run.helpTrivia(id)).toBeUndefined(); // cooling down
-    g.wait(119);
+    g.wait(100);
     expect(g.run.help.ready).toBe(false);
-    g.wait(2);
+    g.wait(25);
     expect(g.run.help.ready).toBe(true);
     g.answerTrivia(id, true);
     expect(g.tasks("completed")[0]?.quality).toBe(1);

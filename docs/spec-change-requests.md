@@ -326,6 +326,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3, item 16.
 - Impact on other modules / phases: `render` (`setFirstPerson` on the render handle), `game` (`first-person.ts`, `input.ts`, session, Play screen); `GameSession.playerFacing()` and `viewCone()` for item 17. None on data formats or the simulation.
 
+## SCR-052: Person attributes on the player and coworkers
+- Date / milestone: 2026-12-21, round-3 feedback item 14 (second)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (people-bank format, `.scnr` variant `player.person`)
+- Change: A person has optional looks: height (short, medium, tall), size (small, medium, large), skin color, clothing color ("body color"), hair (yes or no), hair color and face (sad, neutral, happy). They are set in `lib/people-bank.json` (`people[].person`) for coworkers and in the `.scnr` (`variants[].player.person`) for the player. Missing fields take the default figure's. The renderer draws them procedurally: height and size scale the body, colors tint skin, clothes and a hair cap, and the face is a small eyes-and-mouth decal on the head. The people-bank schema stays version 1 (the field is optional). The Full Scenario Test gives Alice and Bob different looks, adds a third coworker (Sam, in the kitchen, no offers) and spreads the three coworkers over every height, size and face value.
+- Reason: Human feedback round 3, item 14 (second).
+- Impact on other modules / phases: `core` (`person`), `render` (`Character`, `SceneDecor.playerLook`, `CoworkerVisual.look`), `workweek` (types, `.scnr` schema, people-bank JSON schema), `game` (scene). The avatar HUD (item 22) can reuse `PersonLook`.
+
 ## SCR-051: Chat reaches the nearest coworker in a frontal cone
 - Date / milestone: 2026-12-21, round-3 feedback item 17
 - Status: implemented-pending-spec

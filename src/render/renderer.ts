@@ -176,7 +176,7 @@ class ThreeRenderer implements RenderHandle {
   private readonly scene = new THREE.Scene();
   private readonly camera: THREE.PerspectiveCamera;
   private readonly sun: THREE.DirectionalLight;
-  private readonly player = new Character("#3a4a5c", PALETTE.accent);
+  private player = new Character({ clothingColor: "#3a4a5c" }, PALETTE.accent);
   private playerBubble: THREE.Sprite | undefined;
   private coneMesh: THREE.Mesh | undefined;
   private coneShape: ChatConeShape | undefined;
@@ -420,6 +420,15 @@ class ThreeRenderer implements RenderHandle {
   setDecor(decor: SceneDecor): void {
     // Finishes apply to floors loaded from now on; GLB furnishings appear once parsed.
     void this.furnish.setDecor(decor);
+    if (decor.playerLook) {
+      // The player's look comes with the variant: swap the figure for one that matches.
+      const old = this.player;
+      this.player = new Character(decor.playerLook, PALETTE.accent);
+      this.player.root.visible = old.root.visible;
+      this.scene.remove(old.root);
+      old.dispose();
+      this.scene.add(this.player.root);
+    }
   }
 
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {

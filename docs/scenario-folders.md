@@ -64,7 +64,7 @@ player. Variant ids are unique, lower-case words with dashes.
 | `player.name`           | The player's name                                                          |
 | `player.title`          | Job title                                                                  |
 | `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
-| `player.person`         | Looks (height, size, colors, hair, face): reserved, `{}` for now          |
+| `player.person`         | Looks (SCR-052): `height` short/medium/tall, `size` small/medium/large, `skinColor`, `clothingColor` (the "body color"), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
 | `config.setup`          | `9to5-setup` version 3: coworker placements and bindings (no file list)    |
 | `config.furnishingLayout` | Furnishing layout                                                       |
 | `config.playerSchedule` | Player schedule setup                                                      |
@@ -97,7 +97,10 @@ The Full Scenario Test's package, shortened:
         "name": "Alice",
         "title": "Analyst",
         "startRoom": { "floorId": "f1-floor", "spaceId": "f1-office-west" },
-        "person": {}
+        "person": {
+          "height": "short", "size": "small", "skinColor": "#f1c9a5", "clothingColor": "#7A4FA3",
+          "hair": true, "hairColor": "#6b3e26", "face": "happy"
+        }
       },
       "config": {
         "setup": "cfg/setup.json",

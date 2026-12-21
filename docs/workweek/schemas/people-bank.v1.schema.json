@@ -63,6 +63,49 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 80
+          },
+          "person": {
+            "type": "object",
+            "description": "How this person looks. Every field is optional; a missing one takes the default figure's.",
+            "properties": {
+              "height": {
+                "enum": [
+                  "short",
+                  "medium",
+                  "tall"
+                ]
+              },
+              "size": {
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ]
+              },
+              "skinColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "clothingColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "hair": {
+                "type": "boolean"
+              },
+              "hairColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "face": {
+                "enum": [
+                  "sad",
+                  "neutral",
+                  "happy"
+                ]
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [

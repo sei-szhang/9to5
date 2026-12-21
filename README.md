@@ -36,9 +36,10 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 Main menu → **Play** lists the scenarios in a table that shows which parts each has (floor plan,
 furnishings, people, tasks…): the presets in `content/preset/` and your own folders in
-`content/user/` (git-ignored), one folder per scenario with a `scenario.json`. **Timed Play** runs
-the 9-to-5 clock. **Refresh**, Save, Create, Import and Delete write `content/user/` through `npm run dev` or
-`npm run serve` (see `content/README.md`). Main menu → **Scenario Editor** lists the same scenarios; **Inspect** opens
+`content/user/` (git-ignored), one folder per scenario with a `<name>.scnr` package that lists its
+files and variants (`docs/scenario-folders.md`). **Timed Play** runs the 9-to-5 clock. In Chrome or
+Edge, **Connect content/user folder** lets Refresh, Save, Create, Import and Delete work on
+`content/user/` directly; elsewhere your scenarios are kept in the browser (see `content/README.md`). Main menu → **Scenario Editor** lists the same scenarios; **Inspect** opens
 the Scenario Viewer, a tab per part of the scenario, and checks its floorplan spec. Controls: WASD or arrow keys
 (camera-relative), click or hold to walk (always running), click stairs, elevators, computers and
 coworkers to use them, mouse wheel to zoom, T for the task list, M for the floor map, L for the

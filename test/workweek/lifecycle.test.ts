@@ -1,17 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadScenario, rewardText, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
+import { loadPackage, rewardText, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
 
-const DIR = "content/preset/work-week-demo/";
+const DIR = "content/preset/full-scenario-test/";
 const MON = 0;
 const TUE = 1;
 
 function baseFiles(): ScenarioFiles {
-  const r = loadScenario(
+  const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "setup.json",
+    "full-scenario-test.scnr",
     {
-      finishes: "building-finishes.json",
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",

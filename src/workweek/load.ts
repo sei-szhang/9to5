@@ -1,11 +1,12 @@
 import { checkDocument } from "./schemas";
-import type { ScenarioFiles, ScenarioProblem, SetupV2 } from "./types";
+import type { LoadManifest } from "./package";
+import type { ScenarioFiles, ScenarioPaths, ScenarioProblem, Setup } from "./types";
 
-/** Reads a bundled or picked file by its basename; undefined when it is missing. */
+/** Reads a file by its path in the scenario folder; undefined when it is missing. */
 export type FileReader = (name: string) => unknown;
 
 /** The setup's file slots, their formats and (for puzzle banks) the game type schema. */
-const SLOTS: readonly (readonly [keyof SetupV2["files"], string])[] = [
+const SLOTS: readonly (readonly [keyof ScenarioPaths, string])[] = [
   ["furnishingBank", "9to5-furnishing-bank"],
   ["furnishingLayout", "9to5-furnishing-layout"],
   ["peopleBank", "9to5-people-bank"],
@@ -46,24 +47,24 @@ function read(
 }
 
 /**
- * Loads a setup v2 and every file it names, plus an optional building finishes file and its
- * decoration bank, checking each against its JSON schema (docs/workweek/content-formats.md).
+ * Loads a variant's setup and every file its manifest names (from the `.scnr` package), plus the
+ * optional building finishes and decoration bank, checking each against its JSON schema
+ * (docs/workweek/content-formats.md). Problems name files by their path in the folder.
  */
-export function loadScenarioFiles(
-  reader: FileReader,
-  setupName: string,
-  finishesName?: string,
-): LoadedFiles {
+export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): LoadedFiles {
   const problems: ScenarioProblem[] = [];
-  const setup = read(reader, setupName, "9to5-setup", problems) as SetupV2 | undefined;
-  if (!setup) return { files: undefined, floorplan: undefined, problems };
+  const { paths } = manifest;
+  const setupDoc = read(reader, paths.setup, "9to5-setup", problems) as
+    Omit<Setup, "files" | "puzzleBanks"> | undefined;
   const docs: Record<string, unknown> = {};
-  for (const [slot, format] of SLOTS)
-    docs[slot] = read(reader, setup.files[slot], format, problems);
-  const puzzleBanks = setup.puzzleBanks.map((p) => {
+  for (const [slot, format] of SLOTS) {
+    const file = paths[slot];
+    if (file !== undefined) docs[slot] = read(reader, file, format, problems);
+  }
+  const puzzleBanks = manifest.puzzleBanks.map((p) => {
     const extra = PUZZLE_SCHEMAS[p.gameType];
     if (!extra) {
-      problems.push({ file: setupName, id: p.gameType, message: "Unknown game module." });
+      problems.push({ file: p.file, id: p.gameType, message: "Unknown game module." });
       return undefined;
     }
     const bank = read(reader, p.file, "9to5-puzzle-bank", problems, extra) as
@@ -73,18 +74,20 @@ export function loadScenarioFiles(
     }
     return bank;
   });
-  const finishes = finishesName
-    ? read(reader, finishesName, "9to5-building-finishes", problems)
-    : undefined;
-  const bankName = (finishes as { decorationBank?: string } | undefined)?.decorationBank;
-  const decorationBank = bankName
-    ? read(reader, bankName, "9to5-decoration-bank", problems)
-    : undefined;
-  const floorplan = reader(setup.files.floorplan);
+  const finishes =
+    paths.finishes !== undefined
+      ? read(reader, paths.finishes, "9to5-building-finishes", problems)
+      : undefined;
+  const decorationBank =
+    paths.decorationBank !== undefined
+      ? read(reader, paths.decorationBank, "9to5-decoration-bank", problems)
+      : undefined;
+  const floorplan = reader(paths.floorplan);
   if (floorplan === undefined) {
-    problems.push({ file: setup.files.floorplan, id: undefined, message: "The file is missing." });
+    problems.push({ file: paths.floorplan, id: undefined, message: "The file is missing." });
   }
-  if (problems.length > 0) return { files: undefined, floorplan, problems };
+  if (!setupDoc || problems.length > 0) return { files: undefined, floorplan, problems };
+  const setup: Setup = { ...setupDoc, files: paths, puzzleBanks: manifest.puzzleBanks };
   return {
     files: {
       ...(docs as Omit<ScenarioFiles, "setup" | "puzzleBanks" | "finishes" | "decorationBank">),

@@ -2,8 +2,8 @@ import type { StoragePort } from "../../core";
 import type { ScenarioFolder } from "./bundled";
 
 /**
- * Scenarios kept in this browser: where Save, Create and Import write when the local server
- * (`npm run dev` / `npm run serve`) is not running. They are listed as `user/<name>` beside the
+ * Scenarios kept in this browser: where Save, Create and Import write when no `content/user/`
+ * folder is connected (SCR-050). They are listed as `user/<name>` beside the
  * folders of `content/user/`. Texts are stored as written, so a file the author broke is kept.
  */
 const KEY = "scenarios:browser";

@@ -12,7 +12,7 @@
         0.8
       ],
       "solid": true,
-      "assetPath": "furnishing-assets/desk-computer.glb",
+      "assetPath": "assets/desk-computer.glb",
       "interactionOffsetM": [
         0,
         1
@@ -27,7 +27,7 @@
         0.54
       ],
       "solid": true,
-      "assetPath": "furnishing-assets/chair.glb"
+      "assetPath": "assets/chair.glb"
     },
     {
       "id": "water-fountain",
@@ -38,7 +38,7 @@
         0.54
       ],
       "solid": true,
-      "assetPath": "furnishing-assets/water-fountain.glb",
+      "assetPath": "assets/water-fountain.glb",
       "interactionOffsetM": [
         0,
         0.9
@@ -63,7 +63,7 @@
         0.76
       ],
       "solid": true,
-      "assetPath": "furnishing-assets/toilet.glb",
+      "assetPath": "assets/toilet.glb",
       "interactionOffsetM": [
         0,
         1
@@ -94,7 +94,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Desk",
-      "assetPath": "furnishing-assets/desk.glb",
+      "assetPath": "assets/desk.glb",
       "sizeM": [
         1.5,
         0.8
@@ -105,7 +105,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Refrigerator",
-      "assetPath": "furnishing-assets/refrigerator.glb",
+      "assetPath": "assets/refrigerator.glb",
       "sizeM": [
         0.67,
         0.74
@@ -120,7 +120,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Conference room table",
-      "assetPath": "furnishing-assets/conference-table.glb",
+      "assetPath": "assets/conference-table.glb",
       "sizeM": [
         2.8,
         1.1

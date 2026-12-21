@@ -161,6 +161,12 @@ export class Simulation {
     return t;
   }
 
+  /** Turns the player's body to `facing` (plan angle), e.g. first-person looking around. */
+  setPlayerFacing(facing: number): void {
+    const t = this.entities.transform.get(this.player);
+    if (t) t.facing = facing;
+  }
+
   /** The room under the player. */
   currentRoom(): RoomInfo | undefined {
     return roomAt(this.currentModel, this.playerTransform().pos);

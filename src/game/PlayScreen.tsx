@@ -859,17 +859,17 @@ function Corner(props: {
       {props.hud ? <Place hud={props.hud} /> : null}
       <div class="play__icons">
         <IconButton
-          label="Reset camera"
-          disabled={!ready}
-          onClick={onReset}
-          path="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"
-        />
-        <IconButton
           label={firstPerson ? "Third-person view" : "First-person view"}
           pressed={firstPerson}
           disabled={!ready}
           onClick={onFirstPerson}
           path="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"
+        />
+        <IconButton
+          label="Reset camera"
+          disabled={!ready}
+          onClick={onReset}
+          path="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"
         />
         <IconButton
           label={locked ? "Unlock camera" : "Lock camera behind the player"}

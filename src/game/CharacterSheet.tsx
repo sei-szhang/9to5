@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useState } from "preact/hooks";
 import { resolveLook, type PersonLookInput } from "../core";
 import { Button } from "../ui";
 import type { WorkWeekRun } from "../workweek";
@@ -31,8 +32,9 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
 }
 
 /**
- * The character sheet (round-3 item 22): identity, person attributes, EP, PP, Reputation, the
- * scorecard stats so far, the AI usage count, help cooldown and the NPC interaction log.
+ * The character sheet (round-3 item 22): tabs Reputation (identity, attributes, EP, PP,
+ * Reputation), Stats (scorecard so far, AI usage) and NPC interactions; the Task Help Request
+ * cooldown sits top right.
  */
 export function CharacterSheet(props: {
   readonly player: PlayerCard;
@@ -41,7 +43,7 @@ export function CharacterSheet(props: {
   readonly onClose: () => void;
 }): JSX.Element {
   const { player, run, stats } = props;
-  const rep = run?.files.rules.reputation;
+  const [tab, setTab] = useState<SheetTab>("identity");
   return (
     <div class="play__scrim">
       <div
@@ -52,47 +54,115 @@ export function CharacterSheet(props: {
       >
         <header class="charsheet__head">
           <Avatar look={player.person} size={72} label={`Avatar of ${player.name}`} />
-          <div>
+          <div class="charsheet__who">
             <h2 data-testid="sheet-name">{player.name}</h2>
             {player.title ? <p class="play__dialog-sub charsheet__title">{player.title}</p> : null}
           </div>
+          <HelpCooldown
+            remainingMin={run?.help.minutesLeft ?? 0}
+            totalMin={Math.max(HELP_BAR_MINUTES, run?.helpCooldownMinutes ?? 0)}
+          />
         </header>
-        <dl class="charsheet__attrs" aria-label="Person attributes">
-          {lookLines(player.person).map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
+        <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
+          {SHEET_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              class="charsheet__tab"
+              aria-selected={tab === t.id}
+              data-tab={t.id}
+              onClick={() => {
+                setTab(t.id);
+              }}
+            >
+              {t.label}
+            </button>
           ))}
-        </dl>
-        {run && rep ? (
-          <section class="charsheet__bars" aria-label="Progress">
-            <p class="charsheet__pts">
-              <span>
-                EP <strong data-testid="sheet-ep">{String(run.ep)}</strong>
-              </span>
-              <span>
-                PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
-              </span>
-            </p>
-            <StatBar label="Reputation" value={run.reputation} min={rep.min} max={rep.max} />
-          </section>
-        ) : null}
-        <StatsTable stats={stats} run={run} />
-        <section aria-label="Help">
-          <h3>Help</h3>
-          {/* Placeholder until the help cooldown ships (round-3 item 33). */}
-          <p class="muted" data-testid="help-status">
-            Ready. Cooldown status shows here once help costs time.
-          </p>
-        </section>
-        <InteractionLog log={stats.interactionLog()} />
+        </div>
+        {tab === "identity" ? <IdentityTab player={player} run={run} /> : null}
+        {tab === "stats" ? <StatsTable stats={stats} run={run} /> : null}
+        {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
         <div class="play__pause-actions">
           <Button variant="primary" onClick={props.onClose} autoFocus>
             Close <kbd>Esc</kbd>
           </Button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** The Reputation tab: person attributes, EP, PP and the Reputation bar. */
+function IdentityTab(props: {
+  readonly player: PlayerCard;
+  readonly run: WorkWeekRun | undefined;
+}): JSX.Element {
+  const { player, run } = props;
+  const rep = run?.files.rules.reputation;
+  return (
+    <>
+      <dl class="charsheet__attrs" aria-label="Person attributes">
+        {lookLines(player.person).map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {run && rep ? (
+        <section class="charsheet__bars" aria-label="Reputation">
+          <p class="charsheet__pts">
+            <span>
+              EP <strong data-testid="sheet-ep">{String(run.ep)}</strong>
+            </span>
+            <span>
+              PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
+            </span>
+          </p>
+          <StatBar label="Reputation" value={run.reputation} min={rep.min} max={rep.max} />
+          {/* Social capital bars go here, under Reputation. */}
+        </section>
+      ) : null}
+    </>
+  );
+}
+
+type SheetTab = "identity" | "stats" | "npc";
+const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
+  { id: "identity", label: "Reputation" },
+  { id: "stats", label: "Stats" },
+  { id: "npc", label: "NPC interactions" },
+];
+
+/** The bar shows this many game minutes of cooldown (2 hours). */
+const HELP_BAR_MINUTES = 120;
+
+/**
+ * Task Help Request cooldown, top right: a bar shaded by the fraction of the cooldown still left
+ * (empty = ready). The bar spans the 2-hour minimum and stretches for longer cooldowns.
+ */
+export function HelpCooldown(props: {
+  readonly remainingMin: number;
+  readonly totalMin: number;
+}): JSX.Element {
+  const f = Math.min(1, Math.max(0, props.remainingMin / props.totalMin));
+  return (
+    <div class="helpcd" data-testid="help-status" data-remaining={String(props.remainingMin)}>
+      <span class="helpcd__label">Task Help Request</span>
+      <div
+        class="helpcd__bar"
+        role="meter"
+        aria-label="Task Help Request cooldown"
+        aria-valuemin={0}
+        aria-valuemax={props.totalMin}
+        aria-valuenow={Math.min(props.remainingMin, props.totalMin)}
+      >
+        <div class="helpcd__shade" style={{ width: `${String(Math.round(f * 100))}%` }} />
+      </div>
+      <span class="helpcd__text">
+        {props.remainingMin <= 0 ? "Ready" : `${String(Math.ceil(props.remainingMin))} min left`}
+      </span>
     </div>
   );
 }

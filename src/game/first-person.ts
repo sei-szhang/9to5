@@ -88,12 +88,16 @@ export function inViewCone(
 
 /**
  * The first-person camera's state: a heading the player steers, plus a look-around offset
- * (right-button drag) that eases back to straight ahead and level while the body moves.
+ * (right-button drag, up and down only) that eases back to level while the body moves.
+ * Dragging sideways turns the heading, and the body with it.
  */
 export class FirstPersonView {
   /** Where the player faces (plan angle). Movement keys move relative to it. */
   heading: number;
-  /** Look-around offset from the heading (right is positive). */
+  /**
+   * Sideways look-around offset from the heading. Always 0 since round-3b: looking around turns
+   * the body (the heading) so the chat cone always faces the view.
+   */
   lookYaw = 0;
   /** Look up (positive) or down from the horizon. */
   lookPitch = 0;
@@ -108,7 +112,7 @@ export class FirstPersonView {
   look(dxPx: number, dyPx: number): void {
     const k = FIRST_PERSON_CONFIG.lookRadPerPx;
     const max = FIRST_PERSON_CONFIG.maxPitchRad;
-    this.lookYaw = wrap(this.lookYaw + dxPx * k);
+    this.heading = wrap(this.heading + dxPx * k);
     this.lookPitch = Math.max(-max, Math.min(max, this.lookPitch - dyPx * k));
   }
 

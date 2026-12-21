@@ -36,34 +36,22 @@ describe("first-person view (SCR-049)", () => {
     expect(new FirstPersonView(0).moveDir(NO_FIRST_PERSON_INPUT)).toEqual([0, 0]);
   });
 
-  it("keeps the look-around while standing still and eases it back while moving", () => {
+  it("turns the body when looking sideways, and eases the pitch back while moving", () => {
     const v = new FirstPersonView(0);
     v.look(100, -50);
-    const [yaw, pitch] = [v.lookYaw, v.lookPitch];
-    expect(yaw).toBeCloseTo(100 * FIRST_PERSON_CONFIG.lookRadPerPx, 9);
-    expect(pitch).toBeCloseTo(50 * FIRST_PERSON_CONFIG.lookRadPerPx, 9);
+    const k = FIRST_PERSON_CONFIG.lookRadPerPx;
+    expect(v.heading).toBeCloseTo(100 * k, 9);
+    expect(v.lookYaw).toBe(0);
+    const pitch = v.lookPitch;
+    expect(pitch).toBeCloseTo(50 * k, 9);
     v.update(1, NO_FIRST_PERSON_INPUT, STILL);
-    expect([v.lookYaw, v.lookPitch]).toEqual([yaw, pitch]);
-    const tc = FIRST_PERSON_CONFIG.easeBackTimeConstant;
-    v.update(tc, NO_FIRST_PERSON_INPUT, { moving: true, facing: 0 });
-    expect(v.lookYaw).toBeCloseTo(yaw * Math.exp(-1), 9);
+    expect(v.lookPitch).toBe(pitch);
+    v.update(FIRST_PERSON_CONFIG.easeBackTimeConstant, NO_FIRST_PERSON_INPUT, {
+      moving: true,
+      facing: 100 * k,
+    });
     expect(v.lookPitch).toBeCloseTo(pitch * Math.exp(-1), 9);
-    // Slowly: still most of the way off after a short step.
-    const w = new FirstPersonView(0);
-    w.look(100, 0);
-    w.update(0.1, { forward: 1, strafe: 0, turn: 0 }, STILL);
-    expect(w.lookYaw).toBeGreaterThan(0.8 * 100 * FIRST_PERSON_CONFIG.lookRadPerPx);
-    for (let i = 0; i < 300; i += 1)
-      w.update(1 / 30, NO_FIRST_PERSON_INPUT, { moving: true, facing: 0 });
-    expect(w.lookYaw).toBe(0);
-  });
-
-  it("does not ease back while the right button is held", () => {
-    const v = new FirstPersonView(0);
-    v.look(100, 0);
-    v.looking = true;
-    v.update(1, { forward: 1, strafe: 0, turn: 0 }, STILL);
-    expect(v.lookYaw).toBeCloseTo(100 * FIRST_PERSON_CONFIG.lookRadPerPx, 9);
+    expect(v.viewYaw()).toBeCloseTo(v.heading, 9);
   });
 
   it("clamps pitch and resets to straight ahead, level", () => {

@@ -1,0 +1,58 @@
+import type { Rng } from "../core";
+import type { Board } from "./sudoku";
+import { SUDOKU_SIZE } from "./sudoku";
+
+/** Cooldown after any help, in in-game minutes, when the gameplay rules do not set one (2 h). */
+export const DEFAULT_HELP_COOLDOWN_MINUTES = 120;
+
+/** Share of the empty cells a Sudoku help fills in ("most of the board"). */
+const SUDOKU_HELP_SHARE = 0.75;
+
+/** Wrong choices to hide: about half, but at least one wrong choice stays visible. */
+export function eliminationCount(wrongLeft: number): number {
+  if (wrongLeft < 2) return 0;
+  return Math.min(wrongLeft - 1, Math.ceil(wrongLeft / 2));
+}
+
+/** Picks which of the still-visible wrong choice ids to hide. */
+export function pickEliminations(wrongIds: readonly string[], rng: Rng): string[] {
+  const pool = [...wrongIds];
+  const out: string[] = [];
+  for (let n = eliminationCount(pool.length); n > 0; n -= 1) {
+    out.push(...pool.splice(rng.int(0, pool.length - 1), 1));
+  }
+  return out;
+}
+
+/**
+ * Hook for the reputation question: a random amount (0.05 to 0.25) by which help raises the
+ * probability of the positive outcome. The risky-answer rework (round 3, item 32) will call it.
+ */
+export function reputationHelpBoost(rng: Rng): number {
+  return 0.05 + rng.int(0, 20) / 100;
+}
+
+/** Raises a probability by `boost`, never above 0.95. */
+export function boostedProbability(p: number, boost: number): number {
+  return Math.min(0.95, Math.max(p, p + boost));
+}
+
+/**
+ * Fills most of a Sudoku: about three quarters of the cells that are empty or wrong get the
+ * solution's value, the rest stay as they were. Correct entries are kept.
+ */
+export function solveMost(board: Board, solution: Board, rng: Rng): Board {
+  const todo: [number, number][] = [];
+  for (let r = 0; r < SUDOKU_SIZE; r += 1)
+    for (let c = 0; c < SUDOKU_SIZE; c += 1)
+      if (board[r]?.[c] !== solution[r]?.[c]) todo.push([r, c]);
+  const keep = todo.length - Math.ceil(todo.length * SUDOKU_HELP_SHARE);
+  const fill = [...todo];
+  for (let i = 0; i < keep; i += 1) fill.splice(rng.int(0, fill.length - 1), 1);
+  const next = board.map((row) => [...row]);
+  for (const [r, c] of fill) {
+    const row = next[r];
+    if (row) row[c] = solution[r]?.[c] ?? 0;
+  }
+  return next;
+}

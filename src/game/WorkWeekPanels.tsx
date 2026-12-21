@@ -149,6 +149,70 @@ export function TaskPanel(props: {
   );
 }
 
+/** Contextual Help button: a confirm dialog states the cost and the effect; one shared cooldown. */
+function HelpButton(props: {
+  readonly run: WorkWeekRun;
+  readonly active: boolean;
+  readonly effect: string;
+  readonly onConfirm: () => void;
+}): JSX.Element {
+  const { run } = props;
+  const [asking, setAsking] = useState(false);
+  const h = run.help;
+  const cool = `${(run.helpCooldownMinutes / 60).toFixed(run.helpCooldownMinutes % 60 === 0 ? 0 : 1)} h`;
+  if (asking && h.ready) {
+    return (
+      <div class="ww-help__confirm" role="alertdialog" aria-label="Confirm help">
+        <p>
+          <strong>Use help?</strong> {props.effect} Cost: help is unavailable for {cool} of game
+          time afterwards.
+        </p>
+        <button
+          type="button"
+          class="computer__button ww-offer__accept"
+          data-testid="help-confirm"
+          onClick={() => {
+            setAsking(false);
+            props.onConfirm();
+          }}
+        >
+          Use help
+        </button>{" "}
+        <button
+          type="button"
+          class="computer__button"
+          onClick={() => {
+            setAsking(false);
+          }}
+        >
+          Cancel
+        </button>
+      </div>
+    );
+  }
+  return (
+    <button
+      type="button"
+      class="computer__button ww-help"
+      data-testid="help-button"
+      disabled={!props.active || !h.ready}
+      title={h.ready ? props.effect : `Help is ready in ${hoursLeft(h.minutesLeft)}`}
+      onClick={() => {
+        setAsking(true);
+      }}
+    >
+      {h.ready ? "Help" : `Help (ready in ${hoursLeft(h.minutesLeft)})`}
+    </button>
+  );
+}
+
+/** "1 h 05 min" for a number of minutes. */
+function hoursLeft(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = Math.ceil(minutes % 60);
+  return h > 0 ? `${String(h)} h ${String(m).padStart(2, "0")} min` : `${String(m)} min`;
+}
+
 function Quiz({
   run,
   attempt,
@@ -160,6 +224,14 @@ function Quiz({
   if (!trivia) return <></>;
   return (
     <div class="ww-quiz">
+      <HelpButton
+        run={run}
+        active={attempt.status === "active"}
+        effect="Hides some of the wrong answers."
+        onConfirm={() => {
+          run.helpTrivia(attempt.id);
+        }}
+      />
       {trivia.questions.map((q) => {
         const given = trivia.answers[q.id];
         return (
@@ -168,6 +240,7 @@ function Quiz({
               <strong>{q.question}</strong>
             </p>
             {q.choices.map((c, i) => {
+              if (trivia.eliminated[q.id]?.includes(c.id)) return null;
               const mark =
                 given === undefined
                   ? ""
@@ -201,20 +274,11 @@ function Quiz({
   );
 }
 
-function Sudoku({
-  run,
-  attempt,
-}: {
-  readonly run: WorkWeekRun;
-  readonly attempt: TaskAttempt;
-}): JSX.Element {
-  const s = attempt.sudoku;
-  const [sel, setSel] = useState<[number, number] | undefined>();
-  const [board, setBoard] = useState(s?.board ?? []);
+/** Digits 1–6 and Backspace call the latest `putRef.current`; the panel swallows keys at the window. */
+function useDigitKeys(): { current: (v: number) => void } {
   const putRef = useRef<(v: number) => void>(() => undefined);
   const paused = useRef(false);
   paused.current = useContext(PausedContext);
-  // The panel swallows keys at the window (capture), so digits are read there, before it.
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (paused.current) return;
@@ -227,6 +291,20 @@ function Sudoku({
       window.removeEventListener("keydown", onKey, { capture: true });
     };
   }, []);
+  return putRef;
+}
+
+function Sudoku({
+  run,
+  attempt,
+}: {
+  readonly run: WorkWeekRun;
+  readonly attempt: TaskAttempt;
+}): JSX.Element {
+  const s = attempt.sudoku;
+  const [sel, setSel] = useState<[number, number] | undefined>();
+  const [board, setBoard] = useState(s?.board ?? []);
+  const putRef = useDigitKeys();
   if (!s) return <></>;
   const active = attempt.status === "active";
   const bad = conflicts(board);
@@ -268,6 +346,14 @@ function Sudoku({
           }),
         )}
       </div>
+      <HelpButton
+        run={run}
+        active={active}
+        effect="Fills in most of the board."
+        onConfirm={() => {
+          if (run.helpSudoku(attempt.id)) setBoard(s.board);
+        }}
+      />
       <SudokuPad
         active={active}
         filled={isFilled(board)}

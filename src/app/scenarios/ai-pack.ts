@@ -144,7 +144,7 @@ function wholePack(files: ReadonlyMap<string, string>): AiPack {
     "You are writing a complete 9to5 scenario: a folder with one <name>.scnr package, a floor spec, banks in lib/ and configs in cfg/.",
     "",
     "The attached zip holds:",
-    "- schema/ and example/: for every JSON format, the JSON Schema and a working example (the .scnr has no JSON Schema: docs/scenario-folders.md describes it).",
+    "- schema/ and example/: for every JSON format, the JSON Schema and a working example (including the .scnr: scenario.v2.schema.json; docs/scenario-folders.md explains it).",
     "- current/: the scenario's files as they are now. Revise them and keep what works; if it is empty, start from the examples.",
     "- docs/: scenario-folders.md (layout and the .scnr) and authoring-guide.md.",
     "",

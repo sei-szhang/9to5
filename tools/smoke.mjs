@@ -202,22 +202,28 @@ try {
   await page.getByRole("button", { name: "First-person view" }).click();
   const fp0 = await e2e();
   if (!fp0.fp) throw new Error("the eye button did not switch to first person");
-  await page.keyboard.down("KeyS");
-  await page.waitForTimeout(400);
-  await page.keyboard.up("KeyS");
-  await page.waitForTimeout(300);
-  const fp1 = await e2e();
+  // Slow CI frames make a fixed hold flaky, so each key is held until it has had its effect.
+  const hold = async (code, done) => {
+    await page.keyboard.down(code);
+    let state = await e2e();
+    for (let i = 0; i < 20 && !done(state); i += 1) {
+      await page.waitForTimeout(200);
+      state = await e2e();
+    }
+    await page.keyboard.up(code);
+    await page.waitForTimeout(300);
+    return e2e();
+  };
+  const fp1 = await hold(
+    "KeyS",
+    (s) => Math.hypot(s.pos[0] - fp0.pos[0], s.pos[1] - fp0.pos[1]) >= 0.3,
+  );
   if (Math.hypot(fp1.pos[0] - fp0.pos[0], fp1.pos[1] - fp0.pos[1]) < 0.3) {
     throw new Error("S did not walk backward in first person");
   }
-  await page.keyboard.down("KeyD");
-  await page.waitForTimeout(500);
-  await page.keyboard.up("KeyD");
-  const fp2 = await e2e();
-  const turned = Math.abs(
-    Math.atan2(Math.sin(fp2.facing - fp1.facing), Math.cos(fp2.facing - fp1.facing)),
-  );
-  if (turned < 0.4) throw new Error("D did not turn in first person");
+  const angle = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+  const fp2 = await hold("KeyD", (s) => angle(s.facing, fp1.facing) >= 0.4);
+  if (angle(fp2.facing, fp1.facing) < 0.4) throw new Error("D did not turn in first person");
   await shot("3g-first-person");
   await page.getByRole("button", { name: "Third-person view" }).click();
   if ((await e2e()).fp) throw new Error("the eye button did not switch back to third person");

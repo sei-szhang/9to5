@@ -40,8 +40,6 @@ export function CharacterSheet(props: {
   readonly player: PlayerCard;
   readonly run: WorkWeekRun | undefined;
   readonly stats: RunStats;
-  /** Game minutes left on the Task Help Request cooldown (0 = ready). Not wired yet. */
-  readonly helpRemainingMin?: number;
   readonly onClose: () => void;
 }): JSX.Element {
   const { player, run, stats } = props;
@@ -61,7 +59,10 @@ export function CharacterSheet(props: {
             <h2 data-testid="sheet-name">{player.name}</h2>
             {player.title ? <p class="play__dialog-sub charsheet__title">{player.title}</p> : null}
           </div>
-          <HelpCooldown remainingMin={props.helpRemainingMin ?? 0} totalMin={HELP_BAR_MINUTES} />
+          <HelpCooldown
+            remainingMin={run?.help.minutesLeft ?? 0}
+            totalMin={Math.max(HELP_BAR_MINUTES, run?.helpCooldownMinutes ?? 0)}
+          />
         </header>
         <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
           {SHEET_TABS.map((t) => (
@@ -130,7 +131,7 @@ const HELP_BAR_MINUTES = 120;
 
 /**
  * Task Help Request cooldown, top right: a bar shaded by the fraction of the cooldown still left
- * (empty = ready). The cooldown itself ships with round-3 item 33.
+ * (empty = ready). The bar spans the 2-hour minimum and stretches for longer cooldowns.
  */
 export function HelpCooldown(props: {
   readonly remainingMin: number;

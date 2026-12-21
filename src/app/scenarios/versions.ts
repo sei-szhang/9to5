@@ -18,7 +18,8 @@ const FLOOR_VERSION = ((): number => {
 
 /** The current schema version of a format, or undefined when the format is unknown. */
 export function currentVersion(format: string): number | undefined {
-  if (format === PACKAGE_FORMAT) return PACKAGE_VERSION;
+  // The .scnr has a JSON Schema like every other file; fall back to the code's version.
+  if (format === PACKAGE_FORMAT) return latestVersion(format) ?? PACKAGE_VERSION;
   if (format === "9to5-floorplan") return FLOOR_VERSION;
   return latestVersion(format);
 }

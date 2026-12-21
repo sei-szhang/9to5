@@ -26,6 +26,24 @@
       "sender": "Office coordinator",
       "subject": "Planning invitation",
       "body": "See the linked calendar appointment for the time and room."
+    },
+    {
+      "id": "midweek-note",
+      "sender": "Office coordinator",
+      "subject": "A medium puzzle",
+      "body": "A medium puzzle is available today."
+    },
+    {
+      "id": "thursday-note",
+      "sender": "Office coordinator",
+      "subject": "Thursday puzzle",
+      "body": "A puzzle is available until the end of the day."
+    },
+    {
+      "id": "friday-note",
+      "sender": "Office coordinator",
+      "subject": "Friday wrap-up",
+      "body": "One more puzzle before the weekend."
     }
   ],
   "meetings": [

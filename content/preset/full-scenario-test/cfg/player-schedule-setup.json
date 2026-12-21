@@ -73,6 +73,21 @@
               }
             }
           ]
+        },
+        {
+          "id": "tue-mid-mail",
+          "emailId": "midweek-note",
+          "at": "13:00",
+          "offers": [
+            {
+              "id": "tue-medium",
+              "taskId": "sudoku-medium",
+              "deadline": {
+                "day": "tue",
+                "at": "17:00"
+              }
+            }
+          ]
         }
       ],
       "meetingsToSelect": 0,
@@ -114,13 +129,45 @@
     },
     {
       "day": "thu",
-      "emails": [],
+      "emails": [
+        {
+          "id": "thu-mail",
+          "emailId": "thursday-note",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "thu-puzzle",
+              "taskId": "sudoku-break",
+              "deadline": {
+                "day": "thu",
+                "at": "16:00"
+              }
+            }
+          ]
+        }
+      ],
       "meetingsToSelect": 0,
       "meetingCandidates": []
     },
     {
       "day": "fri",
-      "emails": [],
+      "emails": [
+        {
+          "id": "fri-mail",
+          "emailId": "friday-note",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "fri-puzzle",
+              "taskId": "sudoku-second",
+              "deadline": {
+                "day": "fri",
+                "at": "15:00"
+              }
+            }
+          ]
+        }
+      ],
       "meetingsToSelect": 0,
       "meetingCandidates": []
     }

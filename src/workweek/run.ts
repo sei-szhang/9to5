@@ -1,5 +1,6 @@
 import { Rng } from "../core";
 import { puzzlePool, triviaPool } from "./check";
+import { DEFAULT_HELP_COOLDOWN_MINUTES, pickEliminations, solveMost } from "./help";
 import { isSolved, startBoard, type Board } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
@@ -45,6 +46,8 @@ export interface InboxMessage {
 export interface TriviaState {
   readonly questions: readonly TriviaQuestion[];
   readonly answers: Record<string, string>;
+  /** Wrong choice ids hidden by help, by question id. */
+  readonly eliminated: Record<string, string[]>;
 }
 
 /** Sudoku progress of an attempt: the selected puzzle and the current entries. */
@@ -208,6 +211,70 @@ export class WorkWeekRun {
   onTalkDone(fn: (t: TalkDone) => void): () => void {
     this.talkListeners.add(fn);
     return () => this.talkListeners.delete(fn);
+  }
+
+  /** Week minute at which help is ready again; 0 when it has not been used. */
+  helpReadyAt = 0;
+  /** Times help was used in this run. */
+  helpUses = 0;
+
+  /** Help cooldown in in-game minutes (gameplay rules `help.cooldownMinutes`, default 2 h). */
+  get helpCooldownMinutes(): number {
+    return this.files.rules.help?.cooldownMinutes ?? DEFAULT_HELP_COOLDOWN_MINUTES;
+  }
+
+  /** The help cooldown state: ready now, or minutes left. */
+  get help(): { readonly ready: boolean; readonly minutesLeft: number; readonly uses: number } {
+    const minutesLeft = Math.max(0, this.helpReadyAt - this.now);
+    return { ready: minutesLeft === 0, minutesLeft, uses: this.helpUses };
+  }
+
+  private spendHelp(): void {
+    this.helpReadyAt = this.now + this.helpCooldownMinutes;
+    this.helpUses += 1;
+  }
+
+  /**
+   * Quiz help: hides about half of the wrong choices of the first unanswered question that has
+   * two or more still visible. Starts the cooldown. Returns the hidden choice ids.
+   */
+  helpTrivia(attemptId: string): string[] | undefined {
+    const a = this.attempts.get(attemptId);
+    if (!this.canProgress(a) || !a.trivia || !this.help.ready) return undefined;
+    const t = a.trivia;
+    const q = t.questions.find(
+      (x) =>
+        t.answers[x.id] === undefined &&
+        x.choices.filter((c) => c.id !== x.correctChoiceId && !t.eliminated[x.id]?.includes(c.id))
+          .length >= 2,
+    );
+    if (!q) return undefined;
+    const wrong = q.choices
+      .filter((c) => c.id !== q.correctChoiceId && !t.eliminated[q.id]?.includes(c.id))
+      .map((c) => c.id);
+    const hide = pickEliminations(wrong, this.rng(`help:${a.id}:${String(this.helpUses)}`));
+    t.eliminated[q.id] = [...(t.eliminated[q.id] ?? []), ...hide];
+    this.spendHelp();
+    this.changed();
+    return hide;
+  }
+
+  /** Sudoku help: fills most of the board with the solution's values. Starts the cooldown. */
+  helpSudoku(attemptId: string): boolean {
+    const a = this.attempts.get(attemptId);
+    if (!this.canProgress(a) || !a.sudoku || !this.help.ready) return false;
+    const solution = this.files.puzzleBanks
+      .flatMap((b) => b.puzzles)
+      .find((p) => p.id === a.sudoku?.puzzleId)?.solution;
+    if (!solution) return false;
+    a.sudoku.board = solveMost(
+      a.sudoku.board,
+      solution,
+      this.rng(`help:${a.id}:${String(this.helpUses)}`),
+    );
+    this.spendHelp();
+    this.changed();
+    return true;
   }
 
   /** Counts one AI message (a reply from the LLM). */
@@ -408,7 +475,7 @@ export class WorkWeekRun {
         ? sample(pool, a.selection.count, rng)
         : pool;
     const byId = new Map(this.files.triviaBank.questions.map((q) => [q.id, q]));
-    return { questions: ids.flatMap((id) => byId.get(id) ?? []), answers: {} };
+    return { questions: ids.flatMap((id) => byId.get(id) ?? []), answers: {}, eliminated: {} };
   }
 
   private pickPuzzle(task: TaskDefinition, rng: Rng): SudokuState | undefined {

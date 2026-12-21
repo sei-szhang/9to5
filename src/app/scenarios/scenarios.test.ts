@@ -29,11 +29,16 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     expect(demo && isEditable(demo)).toBe(false);
   });
 
-  it("bundles exactly two presets: the blueprint schema example and the full scenario test", () => {
+  it("bundles the blueprint schema example, the full scenario test and the focused test presets", () => {
     const ids = bundledSummaries()
       .filter((s) => s.source === "preset")
       .map((s) => s.id);
-    expect(ids.sort()).toEqual(["preset/blueprint-schema", "preset/full-scenario-test"]);
+    expect(ids.sort()).toEqual([
+      "preset/blueprint-schema",
+      "preset/full-scenario-test",
+      "preset/test-minigames",
+      "preset/test-social-reputation",
+    ]);
   });
 
   it("has no single-floor presets any more (human feedback 19)", () => {
@@ -97,7 +102,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per scenario, each with a valid <folder>.scnr", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(2);
+    expect(folders.length).toBe(4);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeScenario({ id: f.id, source: "preset", files: f.files });

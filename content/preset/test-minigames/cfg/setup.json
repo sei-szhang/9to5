@@ -1,0 +1,236 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "test-minigames-setup",
+  "buildingId": "fb-full-scenario-test",
+  "coworkerPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2.0,
+        4.6
+      ],
+      "ambientPoolId": "delivery-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-break",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-random",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-break",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-random",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-break",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mira-at-office",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        4.0,
+        4.9
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-check",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-draw",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-check",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-draw",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-check",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sam-in-kitchen",
+      "personId": "sam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        6.0,
+        4.6
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-second",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-medium",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-second",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-medium",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-second",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [
+    {
+      "key": "meeting-room",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "entranceConnectionId": "f1-door-conference"
+    }
+  ],
+  "personBindings": [
+    {
+      "key": "delivery-contact",
+      "coworkerId": "devon-at-office"
+    },
+    {
+      "key": "quality-contact",
+      "coworkerId": "mira-at-office"
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "notebook-source",
+      "placementId": "break-shelf"
+    }
+  ]
+}

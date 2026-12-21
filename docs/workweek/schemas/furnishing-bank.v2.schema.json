@@ -31,9 +31,6 @@
             "enum": [
               "workstation",
               "seat",
-              "water",
-              "food",
-              "restroom",
               "pickup",
               "decor",
               "furniture"

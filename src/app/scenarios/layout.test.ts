@@ -27,15 +27,6 @@ describe("scenario file layout (SCR-045)", () => {
     expect(layout.setup).toContain("building-finishes.json");
   });
 
-  it("lists scenario.json and a lone building file for a preset building", () => {
-    const folder = bundledFolder("preset/loop-office");
-    if (!folder) throw new Error("missing preset");
-    const layout = layoutFiles(summarizeFolder(folder), folder.files);
-    expect(layout.floorplan).toBe("building.json");
-    expect(layout.setup).toEqual(["scenario.json"]);
-    expect(layout.library).toEqual([]);
-  });
-
   it("names folders safely and avoids clashes", () => {
     expect(folderName("My Office #2!")).toBe("my-office-2");
     expect(folderName("   ")).toBe("scenario");

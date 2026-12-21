@@ -17,10 +17,10 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #80 | End-of-day scorecard (`src/game/Scorecard.tsx`, `run-stats.ts`), EP/PP awards, in-memory saves resumed from the Game tab | SCR-039, D-093 |
 | #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
 | (menu PR) | Start menu (Map M, Tasks T, Chat Enter, Log L, Settings G; Esc opens the Menu since SCR-046), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
-| (table PR) | Task list is a sortable table with quick filters; lifecycle tests for #95 | SCR-047, D-104 |
+| (table PR) | Task list is a sortable table with quick filters; lifecycle tests for #95 | SCR-048, D-105 |
 | (chat PR) | Chat window above the Menu with Chat and Events tabs and in-game time stamps; work talks raise an event; task list with status/type labels, Rewards line and "hh:mm left"; Tasks button at top left removed; version line removed from Settings | SCR-043, D-099 |
 
-How to try it: Play → Work Week Demo → "Timed Play". Every scenario also offers Free Play (no clock). Content now lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `scenario.json` (SCR-041, `docs/scenario-folders.md`).
+How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Timed Play". Every scenario also offers Free Play (no clock). Content now lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `scenario.json` (SCR-041, `docs/scenario-folders.md`).
 
 ## Key decisions
 
@@ -34,7 +34,7 @@ How to try it: Play → Work Week Demo → "Timed Play". Every scenario also off
 
 ## Known gaps (Work Week 1.2 and later)
 
-- 1.2: needs, skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload, Ask for help in quiz and Sudoku. Local chat (Enter) exists: SCR-038, D-091.
+- 1.2: skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload, Ask for help in quiz and Sudoku. Local chat (Enter) exists: SCR-038, D-091.
 - 1.3: Calendar and meetings. Meeting invites are not delivered yet.
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 - Lighting: floors look dark in every building (this was already true before this work).
@@ -44,3 +44,7 @@ How to try it: Play → Work Week Demo → "Timed Play". Every scenario also off
 
 - Unit and scripted playthrough tests run in CI (`test/workweek`, `test/e2e`). `test/helpers/playtest.ts` is a headless playtest API (walk, talk, accept and complete tasks, move the clock and the day, read state); see `docs/playtest-harness.md` for how to add a test for each new interactable, minigame or task.
 - `npm run smoke` is a browser smoke test with screenshots (CI artifact `smoke-screenshots`).
+
+## Removed (SCR-047, 2026-12-21)
+
+The needs system is gone (code, schema fields, banks). Only two presets ship: Floor Spec Schema and Full Scenario Test. The prose in `docs/workweek/` (imported) still describes needs; ignore those parts.

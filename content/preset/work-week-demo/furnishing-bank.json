@@ -32,7 +32,7 @@
     {
       "id": "water-fountain",
       "label": "Water fountain",
-      "kind": "water",
+      "kind": "furniture",
       "sizeM": [
         0.58,
         0.54
@@ -47,7 +47,7 @@
     {
       "id": "kitchen-counter",
       "label": "Kitchen counter",
-      "kind": "food",
+      "kind": "furniture",
       "sizeM": [
         1.5,
         0.65
@@ -57,7 +57,7 @@
     {
       "id": "restroom-fixture",
       "label": "Toilet",
-      "kind": "restroom",
+      "kind": "furniture",
       "sizeM": [
         0.5,
         0.76
@@ -102,7 +102,7 @@
     },
     {
       "id": "refrigerator",
-      "kind": "food",
+      "kind": "furniture",
       "solid": true,
       "label": "Refrigerator",
       "assetPath": "furnishing-assets/refrigerator.glb",

@@ -1,4 +1,4 @@
-import type { Condition, Meter } from "./schema";
+import type { Condition } from "./schema";
 import { parseClock } from "./time";
 
 /** Run state that conditions read (Phase 2 `rules` provides it). */
@@ -7,7 +7,6 @@ export interface ConditionState {
   readonly day: number;
   /** Game minutes since midnight. */
   readonly minuteOfDay: number;
-  readonly meters: Readonly<Record<Meter, number>>;
   readonly ep: number;
   readonly skills: ReadonlySet<string>;
   readonly items: ReadonlyMap<string, number>;
@@ -21,7 +20,7 @@ export function evaluateCondition(c: Condition, s: ConditionState): boolean {
   if ("all" in c) return c.all.every((x) => evaluateCondition(x, s));
   if ("any" in c) return c.any.some((x) => evaluateCondition(x, s));
   if ("not" in c) return !evaluateCondition(c.not, s);
-  return evaluateProgress(c, s) ?? evaluateClockAndMeters(c, s) ?? false;
+  return evaluateProgress(c, s) ?? evaluateClock(c, s) ?? false;
 }
 
 /** Flags, quests, trainings, skills, items and talking points; undefined for other kinds. */
@@ -35,14 +34,12 @@ function evaluateProgress(c: Condition, s: ConditionState): boolean | undefined 
   return undefined;
 }
 
-/** Day, time, meters and EP; undefined for other kinds. */
-function evaluateClockAndMeters(c: Condition, s: ConditionState): boolean | undefined {
+/** Day, time and EP; undefined for other kinds. */
+function evaluateClock(c: Condition, s: ConditionState): boolean | undefined {
   if ("dayAtLeast" in c) return s.day >= c.dayAtLeast;
   if ("dayAtMost" in c) return s.day <= c.dayAtMost;
   if ("timeAfter" in c) return s.minuteOfDay >= (parseClock(c.timeAfter) ?? Infinity);
   if ("timeBefore" in c) return s.minuteOfDay < (parseClock(c.timeBefore) ?? -Infinity);
-  if ("meterBelow" in c) return s.meters[c.meterBelow.meter] < c.meterBelow.value;
-  if ("meterAbove" in c) return s.meters[c.meterAbove.meter] > c.meterAbove.value;
   if ("epAtLeast" in c) return s.ep >= c.epAtLeast;
   return undefined;
 }

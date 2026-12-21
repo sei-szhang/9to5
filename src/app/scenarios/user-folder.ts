@@ -75,14 +75,16 @@ export async function readTree(dir: DirEntry, prefix = "", depth = 0): Promise<F
   return tree;
 }
 
-/** A folder tree as a scenario folder (texts that are not valid JSON are left out). */
+/** A folder tree as a scenario folder (texts that are not valid JSON are kept in `raw`). */
 export function folderOfTree(id: string, tree: FolderTree): ScenarioFolder {
   const files = new Map<string, unknown>();
+  const raw = new Map<string, string>();
   for (const [path, text] of tree.texts) {
     const doc = parseJson(text);
     if (doc !== undefined) files.set(path, doc);
+    else raw.set(path, text);
   }
-  return { id, files, assets: tree.binaries };
+  return { id, files, assets: tree.binaries, raw };
 }
 
 /** Every scenario folder directly inside `root` (`content/user/`), as `user/<name>`. */

@@ -43,16 +43,18 @@ async function persist(storage: StoragePort): Promise<void> {
 export function browserFolders(): ScenarioFolder[] {
   return Object.entries(stored).map(([id, f]) => {
     const files = new Map<string, unknown>();
+    const raw = new Map<string, string>();
     for (const [name, text] of Object.entries(f.files)) {
       try {
         files.set(name, JSON.parse(text));
       } catch {
-        /* invalid JSON: the scenario lists the file as missing */
+        raw.set(name, text); // invalid JSON: the editor loads it as text (SCR-131)
       }
     }
     return {
       id,
       files,
+      raw,
       assets: new Map(Object.entries(f.assets).map(([k, v]) => [k, fromBase64(v)])),
     };
   });

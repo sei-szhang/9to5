@@ -53,6 +53,9 @@ export const personLookSchema = z.strictObject({
   face: z.enum(FACES).optional(),
 });
 
+/** The range of a variant's `helpCooldownHours` (SCR-130). */
+export const HELP_COOLDOWN_HOURS = { min: 1, max: 8, default: 2 } as const;
+
 const player = z.strictObject({
   name: z.string().min(1).max(60),
   title: z.string().max(80).default(""),
@@ -83,6 +86,12 @@ const intro = z.strictObject({
 
 const variant = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes"),
+  /** Task Help Request cooldown in in-game hours, 1 to 8 (difficulty); help is ready again every morning. */
+  helpCooldownHours: z
+    .number()
+    .min(HELP_COOLDOWN_HOURS.min)
+    .max(HELP_COOLDOWN_HOURS.max)
+    .default(HELP_COOLDOWN_HOURS.default),
   player,
   /** The start-of-run popup text. */
   intro: intro.optional(),

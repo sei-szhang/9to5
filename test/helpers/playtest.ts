@@ -110,7 +110,7 @@ export class Playtest {
     const labels = new Map<string, string>();
     for (const f of scenario.plan.floors)
       for (const sp of f.spaces) labels.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
-    this.run = new WorkWeekRun(scenario.files, seed, labels);
+    this.run = new WorkWeekRun(scenario.files, seed, labels, scenario.variant?.helpCooldownHours);
     this.run.onTalkDone((t) => {
       this.notify("reward", talkNotice(t));
     });

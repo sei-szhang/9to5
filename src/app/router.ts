@@ -1,4 +1,5 @@
 import { signal, type ReadonlySignal } from "@preact/signals";
+import { navGuard } from "./leave-guard";
 
 /** Top-level screens. */
 export type Route = "menu" | "play" | "plans" | "settings" | "about" | "diagnostics";
@@ -66,7 +67,15 @@ export function hrefFor(route: Route, param?: string): string {
 export function createRouter(): ReadonlySignal<RouteState> {
   const current = signal<RouteState>(parseLocation(location.hash));
   window.addEventListener("hashchange", () => {
-    current.value = parseLocation(location.hash);
+    const allowed = navGuard.onChange(location.hash, {
+      restore: (hash) => {
+        history.replaceState(null, "", hash || "#/");
+      },
+      go: (hash) => {
+        location.hash = hash;
+      },
+    });
+    if (allowed) current.value = parseLocation(location.hash);
   });
   return current;
 }

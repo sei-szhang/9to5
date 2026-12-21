@@ -1,0 +1,175 @@
+import { PACKAGE_FORMAT } from "../../workweek";
+
+/** Where a file sits in the Scenario Editor (SCR-051). */
+export type FormatGroup = "package" | "floorplan" | "library" | "config";
+
+/** What the editor knows about one JSON format: its short name, group and what it depends on. */
+export interface FormatInfo {
+  readonly format: string;
+  /** Short, human-meaningful tab name; the file name stays in bold inside the tab. */
+  readonly label: string;
+  readonly group: FormatGroup;
+  /** Formats whose current files an AI needs to see to write this one. */
+  readonly depends: readonly string[];
+  /** One line for the AI instructions: what the file holds. */
+  readonly about: string;
+}
+
+const FLOOR = "9to5-floorplan";
+
+/** Every JSON format a scenario uses, in the order an AI should write them. */
+export const FORMATS: readonly FormatInfo[] = [
+  {
+    format: PACKAGE_FORMAT,
+    label: "Package",
+    group: "package",
+    depends: [],
+    about: "the scenario package: name, author, the list of files and the variants",
+  },
+  {
+    format: FLOOR,
+    label: "Floor spec",
+    group: "floorplan",
+    depends: [],
+    about: "the building: floors, walls, spaces, doors, stairs and elevators",
+  },
+  {
+    format: "9to5-furnishing-bank",
+    label: "Furnishings",
+    group: "library",
+    depends: [],
+    about: "the furniture and props that can be placed, with models and sizes",
+  },
+  {
+    format: "9to5-decoration-bank",
+    label: "Decor",
+    group: "library",
+    depends: [],
+    about: "the wall, floor and door finishes and their palettes",
+  },
+  {
+    format: "9to5-people-bank",
+    label: "People",
+    group: "library",
+    depends: ["9to5-dialogue-bank"],
+    about: "the coworkers: names, titles, personalities and looks",
+  },
+  {
+    format: "9to5-dialogue-bank",
+    label: "Dialogue",
+    group: "library",
+    depends: [],
+    about: "what coworkers say, grouped by personality and situation",
+  },
+  {
+    format: "9to5-task-bank",
+    label: "Tasks",
+    group: "library",
+    depends: ["9to5-dialogue-bank", "9to5-trivia-bank", "9to5-puzzle-bank"],
+    about: "the tasks that can be offered: type, difficulty, rewards and timing",
+  },
+  {
+    format: "9to5-schedule-bank",
+    label: "Schedule",
+    group: "library",
+    depends: ["9to5-task-bank"],
+    about: "the timed events of a working day and the tasks they offer",
+  },
+  {
+    format: "9to5-trivia-bank",
+    label: "Trivia",
+    group: "library",
+    depends: [],
+    about: "the multiple-choice questions",
+  },
+  {
+    format: "9to5-puzzle-bank",
+    label: "Puzzles",
+    group: "library",
+    depends: [],
+    about: "the minigame boards (6x6 Sudoku)",
+  },
+  {
+    format: "9to5-setup",
+    label: "Coworkers",
+    group: "config",
+    depends: [FLOOR, "9to5-people-bank", "9to5-dialogue-bank", "9to5-task-bank"],
+    about: "where coworkers stand and which dialogue and tasks they are bound to",
+  },
+  {
+    format: "9to5-furnishing-layout",
+    label: "Layout",
+    group: "config",
+    depends: [FLOOR, "9to5-furnishing-bank"],
+    about: "where each furnishing goes in which room",
+  },
+  {
+    format: "9to5-player-schedule-setup",
+    label: "Day plan",
+    group: "config",
+    depends: [FLOOR, "9to5-schedule-bank", "9to5-task-bank"],
+    about: "which schedule entries the player's day uses and where they happen",
+  },
+  {
+    format: "9to5-gameplay-rules",
+    label: "Rules",
+    group: "config",
+    depends: ["9to5-task-bank", "9to5-schedule-bank"],
+    about: "the numbers behind gameplay: rewards, penalties and timing",
+  },
+  {
+    format: "9to5-building-finishes",
+    label: "Finishes",
+    group: "config",
+    depends: [FLOOR, "9to5-decoration-bank"],
+    about: "which finish each room, wall and floor gets",
+  },
+];
+
+/** The info of a format, or undefined for an unknown one. */
+export function infoOf(format: string): FormatInfo | undefined {
+  return FORMATS.find((f) => f.format === format);
+}
+
+/** The `format` and `version` of a JSON text; both undefined when it does not parse. */
+export function peekFormat(text: string | undefined): {
+  readonly format: string | undefined;
+  readonly version: unknown;
+  readonly parsed: boolean;
+} {
+  if (text === undefined) return { format: undefined, version: undefined, parsed: false };
+  try {
+    const doc = JSON.parse(text) as unknown;
+    if (typeof doc !== "object" || doc === null || Array.isArray(doc)) {
+      return { format: undefined, version: undefined, parsed: true };
+    }
+    const d = doc as Record<string, unknown>;
+    return {
+      format: typeof d.format === "string" ? d.format : undefined,
+      version: d.version,
+      parsed: true,
+    };
+  } catch {
+    return { format: undefined, version: undefined, parsed: false };
+  }
+}
+
+/**
+ * Short tab names for files: the format's label, or the file's base name when the format is
+ * unknown. Two files of one format (two layouts) keep their base names after the label.
+ */
+export function tabLabels(
+  names: readonly string[],
+  formatOfFile: (name: string) => string | undefined,
+): Map<string, string> {
+  const base = (n: string): string => (n.split("/").pop() ?? n).replace(/\.(json|scnr)$/, "");
+  const label = (n: string): string => {
+    const f = formatOfFile(n);
+    return (f ? infoOf(f)?.label : undefined) ?? base(n);
+  };
+  const counts = new Map<string, number>();
+  for (const n of names) counts.set(label(n), (counts.get(label(n)) ?? 0) + 1);
+  return new Map(
+    names.map((n) => [n, (counts.get(label(n)) ?? 0) > 1 ? `${label(n)}: ${base(n)}` : label(n)]),
+  );
+}

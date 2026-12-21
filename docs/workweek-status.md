@@ -31,7 +31,7 @@ How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Time
 - The demo world scale is pinned by the scenario (k = 1.6). Furnishings keep their GLB size.
 - Reputation is tracked from 1.1 (starts at 50, clamped to 0–100). EP and PP are awarded per the "Rewards" rules (SCR-039).
 - A variant's `player.startRoom` fixes the start computer's room; the run seed still picks among start computers in it and draws bank entries (SCR-050).
-- Play builds only the start floor up front (SCR-040). Scenario checks for other floors run on their first visit; the Scenario Editor and tests still check everything.
+- Play builds only the start floor up front (SCR-040). Scenario checks for other floors run on their first visit; the Scenario Inspector and tests still check everything.
 - At 17:00 the run holds on the scorecard; Friday's scorecard ends the run. Saves are morning checkpoints kept in memory for the run on screen only.
 - Real floor plans and their JSON never go to GitHub. Fixtures are synthetic only.
 

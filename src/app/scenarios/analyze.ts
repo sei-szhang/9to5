@@ -248,7 +248,7 @@ export function isEditable(s: ScenarioSummary): boolean {
   return s.source === "saved";
 }
 
-/** Where a file sits in the Scenario Viewer: the floor plan, Setup or the Library of banks. */
+/** Where a file sits in the Scenario Editor: the floor plan, Setup or the Library of banks. */
 export type FileGroup = "floorplan" | "setup" | "library";
 
 /** The file formats that are banks: the repository of things the setup draws on. */

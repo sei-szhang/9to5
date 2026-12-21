@@ -104,6 +104,43 @@ describe("Full Scenario Test (as Alice), scripted playthrough", () => {
     expect(g.state().completedTasks).toEqual(["mon-puzzle", "mon-puzzle-two"]);
   });
 
+  it("help in trivia hides wrong answers, then waits out the 2 h cooldown", () => {
+    const g = new Playtest(demoScenario());
+    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    const attempt = g.accept(g.talkTo("mira-at-office")?.offer?.id ?? "");
+    const id = attempt?.id ?? "";
+    expect(g.run.help).toMatchObject({ ready: true, uses: 0 });
+    expect(g.run.helpCooldownMinutes).toBe(120);
+    const hidden = g.run.helpTrivia(id) ?? [];
+    expect(hidden.length).toBeGreaterThan(0);
+    const q = attempt?.trivia?.questions[0];
+    expect(hidden).not.toContain(q?.correctChoiceId);
+    expect(attempt?.trivia?.eliminated[q?.id ?? ""]).toEqual(hidden);
+    expect(g.run.help).toMatchObject({ ready: false, minutesLeft: 120, uses: 1 });
+    expect(g.run.helpTrivia(id)).toBeUndefined(); // cooling down
+    g.wait(100);
+    expect(g.run.help.ready).toBe(false);
+    g.wait(25);
+    expect(g.run.help.ready).toBe(true);
+    g.answerTrivia(id, true);
+    expect(g.tasks("completed")[0]?.quality).toBe(1);
+  });
+
+  it("help in Sudoku fills most of the board without solving it, then cools down", () => {
+    const g = new Playtest(demoScenario());
+    g.skipTo(MON, 11 * 60 + 30);
+    const a = g.accept("mon-puzzle");
+    const id = a?.id ?? "";
+    const empty = (): number => (a?.sudoku?.board ?? []).flat().filter((v) => v === 0).length;
+    const before = empty();
+    expect(g.run.helpSudoku(id)).toBe(true);
+    expect(empty()).toBeLessThan(before);
+    expect(empty()).toBeLessThanOrEqual(Math.ceil(before * 0.3));
+    expect(g.run.help.ready).toBe(false);
+    expect(g.run.helpSudoku(id)).toBe(false);
+    expect(g.run.submitSudoku(id)).toBe("failed"); // not filled: the player still has to finish
+  });
+
   it("moves through the clock: timed mail, expiry and the next day", () => {
     const g = new Playtest(demoScenario());
     g.wait(60);

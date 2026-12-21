@@ -408,3 +408,59 @@
   display: inline-block;
   min-width: 1.4em;
 }
+
+/* Task table: light rules between rows, no cell borders, sticky header. */
+.ww-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.ww-table th,
+.ww-table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.ww-table thead th {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  border-bottom: 2px solid rgb(255 255 255 / 0.3);
+  white-space: nowrap;
+}
+.ww-table__row {
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+.ww-table__row:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+.ww-table__sort {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ww-table__sort.is-on {
+  text-decoration: underline;
+}
+.ww-table__task {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+.ww-table__num {
+  text-align: right;
+  white-space: nowrap;
+}
+.ww-table .ww-tasks__meta {
+  display: block;
+}
+.ww-tasks__search {
+  flex: 1;
+  min-width: 6em;
+}

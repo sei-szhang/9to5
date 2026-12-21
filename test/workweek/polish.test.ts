@@ -6,6 +6,11 @@ import { chatIntro } from "../../src/game/ComputerScreen";
 import { rewardNotice, roomLabels } from "../../src/game/WorkWeekLayer";
 import {
   arrangeTasks,
+  NO_FILTERS,
+  type SortDir,
+  type TaskAttempt,
+  type TaskFilters,
+  type TaskSort,
   deadlineMinute,
   loadScenario,
   rewardText,
@@ -98,27 +103,50 @@ describe("task list details, filters and sort (SCR-035)", () => {
     expect(rewardText(a)).toMatch(/^EP \d+ · PP \d+/);
   });
 
-  it("filters by status and type and sorts by due, EP and max PP", () => {
+  it("filters by status, type, difficulty and text, and sorts any column both ways", () => {
     const run = runWith();
     const quiz = [...run.offers.values()].filter((o) => run.canAccept(o.id));
     for (const o of quiz) run.accept(o.id);
     const all = [...run.attempts.values()];
-    expect(all.length).toBeGreaterThan(0);
+    expect(all.length).toBeGreaterThan(1);
     const first = all[0];
     if (!first) return;
     run.abandon(first.id);
-    expect(arrangeTasks(all, "abandoned", "all", "due")).toEqual([first]);
-    expect(arrangeTasks(all, "open", "all", "due")).not.toContain(first);
+    const f = (p: Partial<TaskFilters>): TaskFilters => ({ ...NO_FILTERS, ...p });
+    expect(arrangeTasks(all, f({ status: "abandoned" }), "due")).toEqual([first]);
+    expect(arrangeTasks(all, f({ status: "open" }), "due")).not.toContain(first);
     const t = first.offer.task.activity.type;
-    expect(arrangeTasks(all, "all", t, "due").every((a) => a.offer.task.activity.type === t)).toBe(
-      true,
+    expect(
+      arrangeTasks(all, f({ type: t }), "due").every((a) => a.offer.task.activity.type === t),
+    ).toBe(true);
+    const d = first.offer.task.difficulty;
+    expect(
+      arrangeTasks(all, f({ difficulty: d }), "due").every((a) => a.offer.task.difficulty === d),
+    ).toBe(true);
+    expect(arrangeTasks(all, f({ text: first.offer.task.title.toUpperCase() }), "due")).toContain(
+      first,
     );
-    const ep = arrangeTasks(all, "all", "all", "ep").map((a) => a.offer.task.reward.ep);
-    expect(ep).toEqual([...ep].sort((x, y) => y - x));
-    const pp = arrangeTasks(all, "all", "all", "pp").map((a) => a.offer.task.reward.ppMax);
-    expect(pp).toEqual([...pp].sort((x, y) => y - x));
-    const due = arrangeTasks(all, "all", "all", "due").map((a) => deadlineMinute(a.offer.deadline));
-    expect(due).toEqual([...due].sort((x, y) => x - y));
+    expect(arrangeTasks(all, f({ text: "no such task" }), "due")).toEqual([]);
+    const col = (k: TaskSort, dir: SortDir, get: (a: TaskAttempt) => number | string) =>
+      arrangeTasks(all, NO_FILTERS, k, dir).map(get);
+    const asc = (xs: (number | string)[]): (number | string)[] =>
+      [...xs].sort((x, y) =>
+        typeof x === "string" || typeof y === "string" ? String(x).localeCompare(String(y)) : x - y,
+      );
+    const cols: [TaskSort, (a: TaskAttempt) => number | string][] = [
+      ["ep", (a) => a.offer.task.reward.ep],
+      ["pp", (a) => a.offer.task.reward.ppMax],
+      ["due", (a) => deadlineMinute(a.offer.deadline)],
+      ["task", (a) => a.offer.task.title.toLowerCase()],
+    ];
+    for (const [k, get] of cols) {
+      expect(col(k, "asc", get)).toEqual(asc(col(k, "asc", get)));
+      expect(col(k, "desc", get)).toEqual(asc(col(k, "desc", get)).reverse());
+    }
+    // Default direction: richest first for EP and PP, soonest first for due.
+    expect(arrangeTasks(all, NO_FILTERS, "ep").map((a) => a.offer.task.reward.ep)).toEqual(
+      col("ep", "desc", (a) => a.offer.task.reward.ep),
+    );
   });
 });
 

@@ -303,6 +303,13 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3.
 - Impact on other modules / phases: `game` (PlayScreen, StartMenu, WorkWeekLayer, panels), `sim/day-clock`, `render/badge`; none on data formats.
 
+## SCR-048: Task list is a sortable, filterable table
+- Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3 (item 34), issue #95
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (task list)
+- Change: The task list is a table with columns Task, Type, Difficulty, EP, PP, Status and Due, sortable by clicking a header, with quick filters for status, type, difficulty and text. The offer lifecycle is unchanged and now covered by tests.
+- Reason: Human feedback round 3, item 34; #95.
+- Impact on other modules / phases: `game` (WorkWeekUi) and `workweek/tasklist`; `arrangeTasks` takes a filters object and a sort column with direction. None on data formats.
 ## SCR-047: Remove the needs system; bundle only two presets
 - Date / milestone: 2026-12-21, round-3 feedback items 38 and 13.
 - Status: implemented-pending-spec

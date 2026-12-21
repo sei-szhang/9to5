@@ -3,16 +3,19 @@ import { useContext, useEffect, useReducer, useRef, useState } from "preact/hook
 import {
   arrangeTasks,
   DIFFICULTY_COLORS,
-  dayName,
   rewardText,
   minutesLeft,
   STATUS_COLORS,
   TYPE_COLORS,
   formatTimeLeft,
   TYPE_LABELS,
-  WEEKDAYS,
+  DEFAULT_DIR,
+  NO_FILTERS,
+  type DifficultyFilter,
+  type SortDir,
   type StatusFilter,
   type TaskActivity,
+  type TaskFilters,
   type TaskSort,
   type TypeFilter,
   formatClock,
@@ -194,85 +197,160 @@ function objective(a: TaskAttempt, run: WorkWeekRun): string {
 }
 
 const STATUS_OPTIONS: readonly [StatusFilter, string][] = [
-  ["all", "All"],
   ["open", "Open"],
-  ["abandoned", "Abandoned"],
   ["completed", "Completed"],
-];
-const SORT_OPTIONS: readonly [TaskSort, string][] = [
-  ["due", "Due time"],
-  ["ep", "EP"],
-  ["pp", "PP (max)"],
+  ["abandoned", "Abandoned"],
+  ["all", "All"],
 ];
 const TYPE_OPTIONS: readonly [TypeFilter, string][] = [
   ["all", "All types"],
   ...(Object.entries(TYPE_LABELS) as [TaskActivity["type"], string][]),
 ];
+const DIFFICULTY_OPTIONS: readonly [DifficultyFilter, string][] = [
+  ["all", "Any difficulty"],
+  ["easy", "Easy"],
+  ["medium", "Medium"],
+  ["hard", "Hard"],
+];
+const COLUMNS: readonly [TaskSort, string][] = [
+  ["task", "Task"],
+  ["type", "Type"],
+  ["difficulty", "Difficulty"],
+  ["ep", "EP"],
+  ["pp", "PP"],
+  ["status", "Status"],
+  ["due", "Due"],
+];
 
-/** Task list with quick filters (status, type) and sort (due, EP, max PP). */
+/**
+ * Task table: click a column header to sort (again to reverse), quick filters for status, type,
+ * difficulty and text. Open tasks come first, soonest due first, until the player chooses.
+ */
 export function TasksList(props: {
   readonly run: WorkWeekRun;
   readonly onOpen: (attemptId: string) => void;
 }): JSX.Element {
   const { run } = props;
   useRun(run);
-  const [status, setStatus] = useState<StatusFilter>("open");
-  const [type, setType] = useState<TypeFilter>("all");
-  const [sort, setSort] = useState<TaskSort>("due");
+  const [filters, setFilters] = useState<TaskFilters>({ ...NO_FILTERS, status: "open" });
+  const [sort, setSort] = useState<{ key: TaskSort; dir: SortDir }>({ key: "due", dir: "asc" });
   const all = [...run.attempts.values()];
   if (all.length === 0) {
     return <p class="computer__note">No tasks yet. Accept offers in Inbox or from coworkers.</p>;
   }
-  const shown = arrangeTasks(all, status, type, sort);
+  const shown = arrangeTasks(all, filters, sort.key, sort.dir);
+  const set = (patch: Partial<TaskFilters>): void => {
+    setFilters({ ...filters, ...patch });
+  };
+  const choose = (key: TaskSort): void => {
+    setSort(
+      sort.key === key
+        ? { key, dir: sort.dir === "asc" ? "desc" : "asc" }
+        : { key, dir: DEFAULT_DIR[key] },
+    );
+  };
   return (
     <div class="ww-tasklist">
-      <div class="ww-tasks__bar" role="group" aria-label="Task filters">
-        {STATUS_OPTIONS.map(([v, label]) => (
-          <button
-            key={v}
-            type="button"
-            class={`ww-chip${status === v ? " ww-chip--on" : ""}`}
-            aria-pressed={status === v}
-            onClick={() => {
-              setStatus(v);
-            }}
-          >
-            {label}
-          </button>
-        ))}
-        <select
-          aria-label="Task type"
-          value={type}
-          onChange={(e) => {
-            setType(e.currentTarget.value as TypeFilter);
-          }}
-        >
-          {TYPE_OPTIONS.map(([v, label]) => (
-            <option key={v} value={v}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Sort tasks"
-          value={sort}
-          onChange={(e) => {
-            setSort(e.currentTarget.value as TaskSort);
-          }}
-        >
-          {SORT_OPTIONS.map(([v, label]) => (
-            <option key={v} value={v}>
-              Sort: {label}
-            </option>
-          ))}
-        </select>
-      </div>
+      <TaskFilterBar filters={filters} set={set} />
       {shown.length === 0 ? <p class="computer__note">No tasks match these filters.</p> : null}
-      <ul class="ww-tasks">
-        {shown.map((a) => (
-          <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} />
+      {shown.length > 0 ? (
+        <table class="ww-table">
+          <thead>
+            <tr>
+              {COLUMNS.map(([key, label]) => {
+                const on = sort.key === key;
+                return (
+                  <th
+                    key={key}
+                    scope="col"
+                    aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
+                  >
+                    <button
+                      type="button"
+                      class={`ww-table__sort${on ? " is-on" : ""}`}
+                      onClick={() => {
+                        choose(key);
+                      }}
+                    >
+                      {label}
+                      <span aria-hidden="true">{on ? (sort.dir === "asc" ? " ▲" : " ▼") : ""}</span>
+                    </button>
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((a) => (
+              <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} />
+            ))}
+          </tbody>
+        </table>
+      ) : null}
+    </div>
+  );
+}
+
+function TaskFilterBar(props: {
+  readonly filters: TaskFilters;
+  readonly set: (patch: Partial<TaskFilters>) => void;
+}): JSX.Element {
+  const { filters, set } = props;
+  return (
+    <div class="ww-tasks__bar" role="group" aria-label="Task filters">
+      {STATUS_OPTIONS.map(([v, label]) => (
+        <button
+          key={v}
+          type="button"
+          class={`ww-chip${filters.status === v ? " ww-chip--on" : ""}`}
+          aria-pressed={filters.status === v}
+          onClick={() => {
+            set({ status: v });
+          }}
+        >
+          {label}
+        </button>
+      ))}
+      <select
+        aria-label="Task type"
+        value={filters.type}
+        onChange={(e) => {
+          set({ type: e.currentTarget.value as TypeFilter });
+        }}
+      >
+        {TYPE_OPTIONS.map(([v, label]) => (
+          <option key={v} value={v}>
+            {label}
+          </option>
         ))}
-      </ul>
+      </select>
+      <select
+        aria-label="Task difficulty"
+        value={filters.difficulty}
+        onChange={(e) => {
+          set({ difficulty: e.currentTarget.value as DifficultyFilter });
+        }}
+      >
+        {DIFFICULTY_OPTIONS.map(([v, label]) => (
+          <option key={v} value={v}>
+            {label}
+          </option>
+        ))}
+      </select>
+      <input
+        type="search"
+        class="ww-tasks__search"
+        aria-label="Search tasks"
+        placeholder="Search"
+        value={filters.text}
+        onKeyDown={(e) => {
+          // Typing must not trigger game hotkeys (T closes this panel).
+          e.stopPropagation();
+        }}
+        onInput={(e) => {
+          set({ text: e.currentTarget.value });
+        }}
+      />
     </div>
   );
 }
@@ -287,60 +365,54 @@ function TaskRow(props: {
   const desk = a.trivia !== undefined || a.sudoku !== undefined;
   const fallback = a.offer.source === "mail" ? "Inbox" : "A coworker";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
-  const accepted = `${dayName(WEEKDAYS[Math.floor(a.acceptedAt / 1440)] ?? "mon").slice(0, 3)} ${formatClock(a.acceptedAt % 1440)}`;
+  const pp = rewardText(a).split(" · PP ")[1] ?? "";
+  const color = (c: string): { color: string; borderColor: string } => ({
+    color: c,
+    borderColor: c,
+  });
   return (
-    <li class="ww-tasks__item">
-      <div class="ww-tasks__head">
-        <strong>{t.title}</strong>
-        <span
-          class="ww-label"
-          style={{ color: STATUS_COLORS[a.status], borderColor: STATUS_COLORS[a.status] }}
-        >
-          {attemptStatus(a)}
-        </span>
-      </div>
-      <span class="ww-tasks__meta">
-        <span
-          class="ww-tasks__diff"
-          style={{
-            color: DIFFICULTY_COLORS[t.difficulty],
-            borderColor: DIFFICULTY_COLORS[t.difficulty],
-          }}
-        >
-          {t.difficulty}
-        </span>{" "}
-        From {from} · accepted {accepted}
-      </span>
-      <span class="ww-tasks__meta">
-        Due {formatDeadline(a.offer.deadline)}
-        {a.status === "active" ? ` · ${formatTimeLeft(minutesLeft(a, run.now))} left` : ""}
-      </span>
-      {a.status === "active" ? <span class="ww-tasks__meta">{objective(a, run)}</span> : null}
-      <div class="ww-tasks__foot">
-        <span class="ww-tasks__meta">
-          <strong>Rewards:</strong> {rewardText(a)}
-        </span>
-        {a.status === "active" && desk ? (
-          <button
-            type="button"
-            class="computer__button"
-            onClick={() => {
-              props.onOpen(a.id);
-            }}
-          >
-            Open
-          </button>
-        ) : null}
-        <span
-          class="ww-label"
-          style={{
-            color: TYPE_COLORS[t.activity.type],
-            borderColor: TYPE_COLORS[t.activity.type],
-          }}
-        >
+    <tr class="ww-table__row" data-task={a.id} data-status={a.status}>
+      <th scope="row">
+        <div class="ww-table__task">
+          <strong>{t.title}</strong>
+          <span class="ww-tasks__meta">From {from}</span>
+          {a.status === "active" ? <span class="ww-tasks__meta">{objective(a, run)}</span> : null}
+          {a.status === "active" && desk ? (
+            <button
+              type="button"
+              class="computer__button"
+              onClick={() => {
+                props.onOpen(a.id);
+              }}
+            >
+              Open
+            </button>
+          ) : null}
+        </div>
+      </th>
+      <td>
+        <span class="ww-label" style={color(TYPE_COLORS[t.activity.type])}>
           {TYPE_LABELS[t.activity.type]}
         </span>
-      </div>
-    </li>
+      </td>
+      <td>
+        <span class="ww-tasks__diff" style={color(DIFFICULTY_COLORS[t.difficulty])}>
+          {t.difficulty}
+        </span>
+      </td>
+      <td class="ww-table__num">{t.reward.ep}</td>
+      <td class="ww-table__num">{pp}</td>
+      <td>
+        <span class="ww-label" style={color(STATUS_COLORS[a.status])}>
+          {attemptStatus(a)}
+        </span>
+      </td>
+      <td>
+        {formatDeadline(a.offer.deadline)}
+        {a.status === "active" ? (
+          <span class="ww-tasks__meta">{formatTimeLeft(minutesLeft(a, run.now))} left</span>
+        ) : null}
+      </td>
+    </tr>
   );
 }

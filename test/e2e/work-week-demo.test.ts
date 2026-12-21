@@ -1,6 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
+import {
+  arrangeTasks,
+  NO_FILTERS,
+  type SortDir,
+  type TaskFilters,
+  type TaskSort,
+} from "../../src/workweek";
 
 const FLOOR = "f1-floor";
 const MON = 0;
@@ -123,5 +130,25 @@ describe("Work Week Demo, scripted playthrough", () => {
       return [g.state(), g.notifications];
     };
     expect(script()).toEqual(script());
+  });
+});
+
+describe("Task board scenario", () => {
+  it("sorts and filters accepted tasks and keeps the lifecycle states apart", () => {
+    const g = new Playtest(demoScenario());
+    g.accept("mon-talk");
+    g.accept("mon-trivia");
+    const puzzle = g.accept("mon-puzzle");
+    g.run.abandon(puzzle?.id ?? "");
+    g.skipTo(MON, 14 * 60 + 30);
+    const all = [...g.run.attempts.values()];
+    const names = (f: Partial<TaskFilters>, k: TaskSort, d?: SortDir): string[] =>
+      arrangeTasks(all, { ...NO_FILTERS, ...f }, k, d).map((a) => a.id);
+    expect(names({ status: "open" }, "due")).toEqual(["mon-talk"]);
+    expect(names({ status: "abandoned" }, "due")).toHaveLength(2); // abandoned and expired
+    expect(names({ type: "trivia" }, "due")).toEqual(["mon-trivia"]);
+    expect(names({}, "due", "asc")[0]).toBe("mon-trivia"); // due 14:30, the others 17:00
+    expect(names({}, "due", "desc").at(-1)).toBe("mon-trivia");
+    expect(g.run.earnings).toEqual([]);
   });
 });

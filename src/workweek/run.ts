@@ -1,6 +1,12 @@
 import { Rng } from "../core";
 import { puzzlePool, triviaPool } from "./check";
-import { DEFAULT_HELP_COOLDOWN_MINUTES, pickEliminations, solveMost } from "./help";
+import {
+  boostedProbability,
+  DEFAULT_HELP_COOLDOWN_MINUTES,
+  pickEliminations,
+  reputationHelpBoost,
+  solveMost,
+} from "./help";
 import { isSolved, startBoard, type Board } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
@@ -104,6 +110,7 @@ export interface RunSnapshot {
   readonly delivered: Set<string>;
   readonly retired: Set<string>;
   readonly prompts: Map<string, string>;
+  readonly promptBoost: Map<string, number>;
   readonly talked: Set<string>;
   readonly ambientCount: Map<string, number>;
   readonly earnings: Earning[];
@@ -132,6 +139,12 @@ export interface CoworkerView {
   readonly personality: { readonly label: string; readonly color: string };
   readonly badge: BadgeKind;
   readonly prompt: DialoguePrompt | undefined;
+  /** Reward chance in percent for each choice of {@link prompt} after any help (penalty = 100 - it). */
+  readonly promptOdds: Readonly<Record<string, number>>;
+  /** True when help already raised today's odds. */
+  readonly promptHelped: boolean;
+  /** Says more of this coworker's entries open at another Reputation, when there are any. */
+  readonly gateHint: string | undefined;
   readonly conversationEp: number | undefined;
   readonly offer: Offer | undefined;
   /** Active talk tasks whose objective is this coworker. */
@@ -179,6 +192,8 @@ export class WorkWeekRun {
   /** Frozen prompt per `coworker/day`, and conversations finished that day. */
   private readonly prompts = new Map<string, string>();
   private readonly talked = new Set<string>();
+  /** Help boost (probability points, 0.05 to 0.25) on today's prompt, by `coworker/day`. */
+  private readonly promptBoost = new Map<string, number>();
   private readonly ambientCount = new Map<string, number>();
   private readonly listeners = new Set<() => void>();
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
@@ -307,6 +322,7 @@ export class WorkWeekRun {
       delivered: this.delivered,
       retired: this.retired,
       prompts: this.prompts,
+      promptBoost: this.promptBoost,
       talked: this.talked,
       ambientCount: this.ambientCount,
       earnings: this.earnings,
@@ -330,6 +346,7 @@ export class WorkWeekRun {
     refill(this.offers, s.offers);
     refill(this.attempts, s.attempts);
     refill(this.prompts, s.prompts);
+    refill(this.promptBoost, s.promptBoost);
     refill(this.ambientCount, s.ambientCount);
     reset(this.delivered, s.delivered);
     reset(this.retired, s.retired);
@@ -655,10 +672,61 @@ export class WorkWeekRun {
       personality,
       badge,
       prompt: conv?.prompt,
+      promptOdds: conv ? this.oddsOf(c, conv.prompt) : {},
+      promptHelped: conv ? this.promptBoost.has(this.slot(c).key) : false,
+      gateHint: this.gateHint(c),
       conversationEp: conv?.ep,
       offer: offer?.status === "open" && this.canAccept(offer.id) ? offer : undefined,
       talkTasks,
     };
+  }
+
+  /** Reward chance (percent) of each choice today, with the help boost if help was used. */
+  private oddsOf(c: CoworkerPlacement, prompt: DialoguePrompt): Record<string, number> {
+    const boost = this.promptBoost.get(this.slot(c).key) ?? 0;
+    const odds: Record<string, number> = {};
+    for (const ch of prompt.choices) {
+      odds[ch.id] = Math.round(boostedProbability(ch.reward.percent / 100, boost) * 100);
+    }
+    return odds;
+  }
+
+  /**
+   * "More from this person at another Reputation": looks at today's and the coming days'
+   * gated entries that are closed at the present Reputation (SCR-080, #96).
+   */
+  private gateHint(c: CoworkerPlacement): string | undefined {
+    const first = this.today().day % WEEKDAYS.length;
+    for (let i = first; i < WEEKDAYS.length; i += 1) {
+      const entry = c.days[i]?.offer;
+      const g = entry?.reputation;
+      if (!entry || !g || this.gateOpen(g)) continue;
+      const need =
+        g.min !== undefined && this.reputation < g.min
+          ? `a Reputation of ${String(g.min)} or more`
+          : `a Reputation of ${String(g.max)} or less`;
+      const what = entry.type === "task" ? "task offer" : "work talk";
+      return `${i === first ? "Today's" : "A later"} ${what} from here needs ${need}. Yours is ${String(Math.round(this.reputation))}.`;
+    }
+    return undefined;
+  }
+
+  /**
+   * Reputation-question help (SCR-080): raises the chance of every positive outcome of today's
+   * prompt by a random 5 to 25 points. Starts the cooldown. Once per prompt.
+   * Returns the boost, or undefined when nothing happened.
+   */
+  helpPrompt(coworkerId: string): number | undefined {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    if (!c || this.today().minute >= DAY_END || !this.help.ready) return undefined;
+    if (!this.conversation(c)) return undefined;
+    const { key } = this.slot(c);
+    if (this.promptBoost.has(key)) return undefined;
+    const boost = reputationHelpBoost(this.rng(`help:${key}:${String(this.helpUses)}`));
+    this.promptBoost.set(key, boost);
+    this.spendHelp();
+    this.changed();
+    return boost;
   }
 
   private personOf(c: CoworkerPlacement): {
@@ -684,23 +752,28 @@ export class WorkWeekRun {
   }
 
   /**
-   * Answers today's work conversation: applies the Reputation delta (clamped), retires the
+   * Answers today's work conversation: rolls the choice's reward or penalty, applies it
+   * (clamped), retires the
    * prompt for the run, earns the conversation's EP and returns a follow-up line.
    */
   answerPrompt(
     coworkerId: string,
     choiceId: string,
-  ): { line: DialogueLine | undefined; delta: number } | undefined {
+  ): { line: DialogueLine | undefined; delta: number; won: boolean; percent: number } | undefined {
     const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
     if (!c || this.today().minute >= DAY_END) return undefined;
     const conv = this.conversation(c);
     const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
     if (!conv || !choice) return undefined;
     const { key } = this.slot(c);
+    // Roll the reward chance (raised by help) on a stream of the run seed: reward, else penalty.
+    const percent = this.oddsOf(c, conv.prompt)[choice.id] ?? choice.reward.percent;
+    const won = this.rng(`roll:${key}:${choice.id}`).next() * 100 < percent;
+    const delta = won ? choice.reward.reputation : choice.penalty.reputation;
     this.talked.add(key);
     this.retired.add(conv.prompt.id);
     const r = this.files.rules.reputation;
-    this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + choice.reputationDelta));
+    this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
     this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
@@ -708,7 +781,7 @@ export class WorkWeekRun {
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners) fn({ coworkerId: c.id, name: who, ep: conv.ep });
     this.changed();
-    return { line, delta: choice.reputationDelta };
+    return { line, delta, won, percent };
   }
 
   /** Confirms a talk task's objective with its coworker (separate from the daily slot). */

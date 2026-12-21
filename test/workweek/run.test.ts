@@ -48,9 +48,10 @@ describe("Work Week 1.1 run", () => {
     const prompt = run.view("devon-at-office")?.prompt;
     expect(prompt?.personalityId).toBe("delivery-focused");
     const before = run.reputation;
-    const reply = run.answerPrompt("devon-at-office", "move-fast");
+    const reply = run.answerPrompt("devon-at-office", "steady");
     expect(reply?.line?.text).toBeTruthy();
-    expect(run.reputation).toBe(before + 8);
+    expect(reply?.delta).toBe(reply?.won ? 5 : -4);
+    expect(run.reputation).toBe(before + (reply?.delta ?? 0));
     expect(run.badge("devon-at-office")).toBe("ambient");
     expect(run.nextAmbient("devon-at-office")?.text).toBeTruthy();
   });
@@ -137,7 +138,7 @@ describe("Work Week 1.1 run", () => {
     const run = new WorkWeekRun(files(), 7);
     run.advance(MON, 600);
     run.view("devon-at-office");
-    run.answerPrompt("devon-at-office", "move-fast");
+    run.answerPrompt("devon-at-office", "steady");
     expect(run.earnings).toHaveLength(1);
     expect(run.earnings[0]).toMatchObject({ day: MON, pp: 0, source: "talk:devon-at-office/0" });
     expect(run.ep).toBeGreaterThan(0);
@@ -153,7 +154,7 @@ describe("Work Week 1.1 run", () => {
     const reputation = run.reputation;
     run.advance(1, 540);
     run.accept("tue-puzzle");
-    run.answerPrompt("devon-at-office", "move-fast");
+    run.answerPrompt("devon-at-office", "steady");
     expect(run.inbox.length).toBeGreaterThan(saved.inbox.length);
     for (let i = 0; i < 2; i += 1) {
       run.restore(saved);

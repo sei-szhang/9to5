@@ -42,18 +42,26 @@ export interface ScenarioProgress {
 /** Nothing earned, nothing saved. */
 export const emptyProgress = (): ScenarioProgress => ({ version: 1, ep: 0, best: {} });
 
+/** The best scores of a progress file, leaving out entries that are not scores. */
+function parseBest(
+  raw: Readonly<Record<string, Partial<BestScore>>> | undefined,
+): Record<string, BestScore> {
+  const best: Record<string, BestScore> = {};
+  for (const [k, v] of Object.entries(raw ?? {})) {
+    if (typeof v.pp === "number" && typeof v.at === "string") {
+      best[k] = { pp: v.pp, at: v.at, day: typeof v.day === "number" && v.day > 0 ? v.day : 0 };
+    }
+  }
+  return best;
+}
+
 /** Reads progress text; anything unusable gives an empty progress. */
 export function parseProgress(text: string | undefined): ScenarioProgress {
   if (!text) return emptyProgress();
   try {
     const d = JSON.parse(text) as Partial<ScenarioProgress> | null;
     if (d?.version !== 1) return emptyProgress();
-    const best: Record<string, BestScore> = {};
-    for (const [k, v] of Object.entries(d.best ?? {})) {
-      if (typeof v.pp === "number" && typeof v.at === "string") {
-        best[k] = { pp: v.pp, at: v.at, day: typeof v.day === "number" && v.day > 0 ? v.day : 0 };
-      }
-    }
+    const best = parseBest(d.best);
     const c = d.checkpoint;
     const ok = c !== undefined && typeof c.save === "string" && typeof c.variant === "string";
     return {

@@ -439,29 +439,12 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
       title="Data"
       description="What 9to5 keeps in this browser. Scenarios saved to disk are not touched; the Scenario Inspector manages those."
     >
-      <table class="data-table" aria-label="Cached data">
-        <tbody>
-          {entries.map((e) => (
-            <tr key={e.id}>
-              <th scope="row">
-                {DATA_LABELS[e.id].label}
-                <span class="muted"> {DATA_LABELS[e.id].what}</span>
-              </th>
-              <td>{e.summary}</td>
-              <td>
-                <Button
-                  disabled={e.count === 0}
-                  onClick={() => {
-                    setAsking([e.id]);
-                  }}
-                >
-                  Reset
-                </Button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DataTable
+        entries={entries}
+        onReset={(c) => {
+          setAsking([c]);
+        }}
+      />
       <div class="button-row">
         <Button
           variant="danger"
@@ -492,5 +475,38 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
         </div>
       ) : null}
     </Section>
+  );
+}
+
+/** The categories of cached data with a Reset button each. */
+function DataTable(props: {
+  readonly entries: readonly DataEntry[];
+  readonly onReset: (category: DataCategory) => void;
+}): JSX.Element {
+  const { entries } = props;
+  return (
+    <table class="data-table" aria-label="Cached data">
+      <tbody>
+        {entries.map((e) => (
+          <tr key={e.id}>
+            <th scope="row">
+              {DATA_LABELS[e.id].label}
+              <span class="muted"> {DATA_LABELS[e.id].what}</span>
+            </th>
+            <td>{e.summary}</td>
+            <td>
+              <Button
+                disabled={e.count === 0}
+                onClick={() => {
+                  props.onReset(e.id);
+                }}
+              >
+                Reset
+              </Button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

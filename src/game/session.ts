@@ -691,6 +691,7 @@ export class GameSession {
     const moving = this.sim.entities.motion.get(this.sim.player);
     const speed = moving ? Math.hypot(moving.vel[0], moving.vel[1]) : 0;
     this.fp.update(dt, this.fpInput(), { moving: speed > 0.05, facing: t.facing });
+    if (speed <= 0.05) this.sim.setPlayerFacing(this.fp.heading);
     this.renderer.setFirstPerson(this.fpCamera());
   }
 

@@ -97,21 +97,22 @@ describe("First-person mode (SCR-049)", () => {
     expect((e[0] * right[0] + e[1] * right[1]) / Math.hypot(...e)).toBeLessThan(-0.95);
   });
 
-  it("the look-around eases back to straight ahead while walking, and reset levels it", () => {
-    const { g } = inRoom();
+  it("looking around turns the body and the chat cone; pitch eases back and reset levels it", () => {
+    const { g, heading } = inRoom();
     const fp = g.fp;
     if (!fp) throw new Error("no view");
     fp.look(200, -100);
-    expect(fp.lookYaw).toBeGreaterThan(0.5);
+    expect(wrap(fp.heading - heading)).toBeGreaterThan(0.5);
+    expect(fp.lookYaw).toBe(0);
     expect(fp.lookPitch).toBeGreaterThan(0.2);
-    // Standing still keeps the look.
-    g.holdFirstPerson({}, 0.5);
-    expect(fp.lookYaw).toBeGreaterThan(0.5);
-    // Walking eases it back.
-    const yaw = fp.lookYaw;
+    // Standing still: the body follows the view, so the chat cone faces where we look.
+    g.holdFirstPerson({}, 0.2);
+    expect(wrap(g.sim.playerTransform().facing - fp.heading)).toBeCloseTo(0, 6);
+    expect(fp.lookPitch).toBeGreaterThan(0.2);
+    // Walking eases the pitch back.
+    const pitch = fp.lookPitch;
     g.holdFirstPerson({ forward: 1 }, 0.3);
-    expect(fp.lookYaw).toBeLessThan(yaw);
-    expect(fp.lookYaw).toBeGreaterThan(0);
+    expect(fp.lookPitch).toBeLessThan(pitch);
     fp.reset();
     expect([fp.lookYaw, fp.lookPitch]).toEqual([0, 0]);
   });

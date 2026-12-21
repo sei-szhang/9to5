@@ -83,6 +83,25 @@ describe("the .scnr package (SCR-050)", () => {
     expect(readPackage("a.scnr", doc(), withFile(none)).pkg).toBeUndefined();
   });
 
+  it("checks the variant's help cooldown: 1 to 8 hours, default 2 (SCR-130)", () => {
+    const file = read("cfg/variants.json") as { variants: Record<string, unknown>[] };
+    const withHours = (h: unknown) => {
+      const v = structuredClone(file);
+      if (h === undefined) delete v.variants[0]!.helpCooldownHours;
+      else v.variants[0]!.helpCooldownHours = h;
+      return (p: string) => (p === "cfg/variants.json" ? v : read(p));
+    };
+    const hours = (h: unknown) =>
+      readPackage("a.scnr", doc(), withHours(h)).pkg?.variants[0]?.helpCooldownHours;
+    expect(hours(1)).toBe(1);
+    expect(hours(8)).toBe(8);
+    expect(hours(undefined)).toBe(2);
+    expect(hours(0.5)).toBeUndefined();
+    expect(hours(9)).toBeUndefined();
+    expect(hours("2")).toBeUndefined();
+    expect(readPackage("a.scnr", doc(), withHours(0)).problems.length).toBeGreaterThan(0);
+  });
+
   it("is named after its folder", () => {
     expect(packageName("preset/full-scenario-test")).toBe("full-scenario-test.scnr");
   });

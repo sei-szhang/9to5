@@ -224,3 +224,35 @@ describe("Task board scenario", () => {
     expect(g.run.earnings).toEqual([]);
   });
 });
+
+describe("per-variant help cooldown (SCR-130)", () => {
+  /** Accepts Mira's quiz and uses help once; returns the run and the minutes it was locked for. */
+  function useHelp(variant: string): Playtest {
+    const g = new Playtest(demoScenario(variant));
+    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    const attempt = g.accept(g.talkTo("mira-at-office")?.offer?.id ?? "");
+    expect(g.run.helpTrivia(attempt?.id ?? "")?.length).toBeGreaterThan(0);
+    return g;
+  }
+
+  it("Alice waits 2 h and Bob 5 h", () => {
+    const alice = useHelp("alice");
+    const bob = useHelp("bob");
+    expect(alice.run.helpCooldownMinutes).toBe(120);
+    expect(bob.run.helpCooldownMinutes).toBe(300);
+    expect(alice.run.help.minutesLeft).toBe(120);
+    expect(bob.run.help.minutesLeft).toBe(300);
+    alice.wait(130);
+    bob.wait(130);
+    expect(alice.run.help.ready).toBe(true);
+    expect(bob.run.help.ready).toBe(false);
+  });
+
+  it("is ready again at the start of the next day, whatever is left", () => {
+    const bob = useHelp("bob");
+    bob.skipTo(0, 12 * 60);
+    expect(bob.run.help.ready).toBe(false);
+    bob.nextDay();
+    expect(bob.run.help).toMatchObject({ ready: true, minutesLeft: 0 });
+  });
+});

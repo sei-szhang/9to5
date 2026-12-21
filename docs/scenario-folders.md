@@ -65,6 +65,7 @@ player. Variant ids are unique, lower-case words with dashes.
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
 | `id`                    | `alice`                                                                    |
+| `helpCooldownHours`     | Task Help Request cooldown in in-game hours, 1 to 8, default 2 (SCR-130). The difficulty knob: a longer wait means less help. Help is ready again at the start of every day. |
 | `player.name`           | The player's name                                                          |
 | `player.title`          | Job title                                                                  |
 | `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
@@ -84,6 +85,7 @@ and its own player. Variant ids are unique, lower-case words with dashes.
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
 | `id`                    | `alice`                                                                    |
+| `helpCooldownHours`     | Task Help Request cooldown in in-game hours, 1 to 8, default 2 (SCR-130). The difficulty knob: a longer wait means less help. Help is ready again at the start of every day. |
 | `player.name`           | The player's name                                                          |
 | `player.title`          | Job title                                                                  |
 | `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
@@ -124,6 +126,7 @@ The Full Scenario Test's package and its variants file, shortened:
   "variants": [
     {
       "id": "alice",
+      "helpCooldownHours": 2,
       "player": {
         "name": "Alice",
         "title": "Analyst",

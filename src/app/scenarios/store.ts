@@ -19,7 +19,8 @@ export type SavedTo = "folder" | "browser";
 
 /** Pretty JSON text of every file of a folder, by path. */
 export function textsOfFolder(folder: ScenarioFolder): Map<string, string> {
-  return new Map([...folder.files].map(([n, d]) => [n, JSON.stringify(d, null, 2)] as const));
+  const parsed = [...folder.files].map(([n, d]) => [n, JSON.stringify(d, null, 2)] as const);
+  return new Map([...parsed, ...(folder.raw ?? [])]);
 }
 
 const toRecord = <T>(m: ReadonlyMap<string, T>): Record<string, T> => Object.fromEntries(m);

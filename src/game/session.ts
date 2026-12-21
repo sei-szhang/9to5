@@ -542,6 +542,15 @@ export class GameSession {
     if (this.marker && !this.sim.entities.path.has(this.sim.player)) this.marker = undefined;
     const dt = this.frameDt(now);
     this.updateFirstPerson(blocked ? 0 : dt);
+    if (this.chatAim) {
+      const c = this.viewCone();
+      this.renderer.setChatCone({
+        origin: c.origin,
+        facing: c.facing,
+        halfAngle: c.halfAngle,
+        range: c.range,
+      });
+    }
     this.renderer.update({
       entities: snaps.current.map((c) => {
         const p = snaps.previous.find((x) => x.id === c.id) ?? c;
@@ -687,6 +696,14 @@ export class GameSession {
   setSpeech(who: string, text: string | undefined): void {
     this.renderer.setSpeech(who, text);
   }
+
+  /** Shows (or hides) the flashing chat triangle in front of the player (round-3 item 17). */
+  setChatAim(on: boolean): void {
+    this.chatAim = on;
+    if (!on) this.renderer.setChatCone(undefined);
+  }
+
+  private chatAim = false;
 
   /** Floor, room and position of the player, for chat. */
   chatSpot(): ChatSpot {

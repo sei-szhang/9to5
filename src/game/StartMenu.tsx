@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 
 /**
  * One line of the in-game start menu (the Menu button, bottom left). Other windows plug in by
@@ -42,8 +42,13 @@ export function useEntryHotkeys(entries: readonly StartMenuEntry[], blocked: boo
 }
 
 /** The Menu button and its launcher, in the style of a start menu. Esc closes it. */
-export function StartMenu(props: { readonly entries: readonly StartMenuEntry[] }): JSX.Element {
-  const [open, setOpen] = useState(false);
+export function StartMenu(props: {
+  readonly entries: readonly StartMenuEntry[];
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+}): JSX.Element {
+  const open = props.open;
+  const setOpen = props.onOpenChange;
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent): void => {
@@ -85,7 +90,7 @@ export function StartMenu(props: { readonly entries: readonly StartMenuEntry[] }
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => {
-          setOpen((o) => !o);
+          setOpen(!open);
         }}
       >
         Menu

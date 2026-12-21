@@ -19,6 +19,9 @@ export default defineConfig({
         extends: true,
         test: {
           name: "unit",
+          // Scenario and e2e tests load a whole scenario; 5 s flaked on CI (#112).
+          testTimeout: 20_000,
+          hookTimeout: 30_000,
           include: ["src/**/*.test.ts", "test/**/*.test.ts"],
           exclude: ["test/perf/**"],
         },

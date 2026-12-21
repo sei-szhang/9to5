@@ -64,10 +64,7 @@ export function roomLabels(scenario: Scenario): Map<string, string> {
 }
 
 /** Inbox, Tasks and AI Chat on the start computer (WW1.1-02). */
-export function workWeekApps(
-  run: WorkWeekRun | undefined,
-  openTask: (id: string) => void,
-): ComputerApp[] {
+export function workWeekApps(run: WorkWeekRun | undefined): ComputerApp[] {
   if (!run) return [];
   return [
     {
@@ -77,20 +74,13 @@ export function workWeekApps(
       badge: run.unread(),
       render: () => <InboxApp run={run} />,
     },
-    {
-      id: "tasks",
-      label: "Tasks",
-      icon: "✓",
-      badge: run.activeAttempts().length,
-      render: () => <TasksList run={run} onOpen={openTask} />,
-    },
   ];
 }
 
 /**
  * The Work Week layer of the Play screen: moves the run's time with the clock, raises a
  * notification for new mail, keeps the coworker badges current, shows the top-left inbox line and
- * the coworker, task and task-list panels (the task list opens from the start menu or Q) (the clock is paused while one is open).
+ * the coworker, task and task-list panels (the task list opens from the start menu or T) (the clock is paused while one is open).
  */
 export function WorkWeekLayer(props: {
   readonly run: WorkWeekRun;
@@ -143,7 +133,14 @@ export function WorkWeekLayer(props: {
   );
 }
 
-/** Q opens the task list, and closes any open Work Week panel (typing in a field is exempt). */
+/** T opens the task list, and closes any open Work Week panel (typing in a field is exempt). */
+function isTasksKey(e: KeyboardEvent): boolean {
+  if ((e.code !== "KeyT" && e.code !== "Escape") || e.repeat) return false;
+  if (e.ctrlKey || e.metaKey || e.altKey) return false;
+  const t = e.target as HTMLElement | null;
+  return t?.tagName !== "INPUT" && t?.tagName !== "TEXTAREA";
+}
+
 function useTasksHotkey(
   modal: WorkWeekModal | undefined,
   setModal: (m: WorkWeekModal | undefined) => void,
@@ -153,11 +150,16 @@ function useTasksHotkey(
   state.current = { modal, setModal, blocked };
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.code !== "KeyQ" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-      const t = e.target as HTMLElement | null;
-      if (t?.tagName === "INPUT" || t?.tagName === "TEXTAREA") return;
+      if (!isTasksKey(e)) return;
       const s = state.current;
       if (s.blocked) return;
+      if (e.code === "Escape") {
+        // Esc closes the task list; other panels close themselves.
+        if (s.modal?.t !== "tasks") return;
+        e.stopImmediatePropagation();
+        s.setModal(undefined);
+        return;
+      }
       e.preventDefault();
       e.stopImmediatePropagation();
       s.setModal(s.modal ? undefined : { t: "tasks" });

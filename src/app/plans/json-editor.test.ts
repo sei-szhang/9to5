@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { caretInfo, checkJson, findMatch } from "./JsonEditor";
+import { caretInfo, checkJson, findMatch, matchCount } from "./JsonEditor";
 
 describe("JSON editor helpers", () => {
   it("reports caret line, column and line count", () => {
@@ -21,5 +21,12 @@ describe("JSON editor helpers", () => {
     const bad = checkJson('{\n  "a": [1, 2,]\n}');
     expect(bad.ok).toBe(false);
     if (!bad.ok) expect(bad.message).toMatch(/line 2/);
+  });
+});
+
+describe("match counter", () => {
+  it("counts matches and names the one at the caret", () => {
+    expect(matchCount("aXbxcX", "x", 3)).toEqual({ n: 2, total: 3 });
+    expect(matchCount("abc", "z", 0)).toEqual({ n: 0, total: 0 });
   });
 });

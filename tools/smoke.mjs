@@ -76,7 +76,7 @@ try {
   await shot("3b-log");
   await page.keyboard.press("Escape");
   await page.getByRole("dialog", { name: "Log" }).waitFor({ state: "detached", timeout: TIMEOUT });
-  await page.keyboard.press("KeyT");
+  await page.keyboard.press("KeyG");
   const settings = page.getByRole("dialog", { name: "Settings" });
   await settings.waitFor({ timeout: TIMEOUT });
   for (const tab of ["Language model", "Graphics and display", "Game", "Saves", "Controls"]) {
@@ -90,10 +90,31 @@ try {
   await shot("3d-settings-game");
   await page.keyboard.press("Escape");
   await settings.waitFor({ state: "detached", timeout: TIMEOUT });
-  // Esc only closes things (D-101): with nothing open it must not bring up Settings.
+  // With nothing open Esc opens the Menu and a second Esc closes it (D-103); it never opens Settings.
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(300);
+  const menuItem = page.getByRole("menuitem", { name: /^Settings/ });
+  await menuItem.waitFor({ timeout: TIMEOUT });
   if (await settings.isVisible()) throw new Error("Esc opened Settings with nothing open");
+  await page.keyboard.press("Escape");
+  await menuItem.waitFor({ state: "detached", timeout: TIMEOUT });
+  step = "tasks keys: open";
+  // T opens and closes the task list; Esc closes it too.
+  const tasks = page.getByRole("dialog", { name: "Tasks" });
+  await page.keyboard.press("KeyT");
+  await tasks.waitFor({ timeout: TIMEOUT });
+  step = "tasks keys: T closes";
+  await page.keyboard.press("KeyT");
+  await tasks.waitFor({ state: "detached", timeout: TIMEOUT });
+  step = "tasks keys: Esc closes";
+  await page.keyboard.press("KeyT");
+  await tasks.waitFor({ timeout: TIMEOUT });
+  await page.keyboard.press("Escape");
+  await tasks.waitFor({ state: "detached", timeout: TIMEOUT });
+  // G opens Settings.
+  await page.keyboard.press("KeyG");
+  await settings.waitFor({ timeout: TIMEOUT });
+  await page.keyboard.press("Escape");
+  await settings.waitFor({ state: "detached", timeout: TIMEOUT });
 
   step = "chat window";
   await page.keyboard.press("Enter");

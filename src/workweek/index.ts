@@ -14,6 +14,7 @@ export {
   type ScenarioWorld,
 } from "./world";
 export {
+  checkReferences,
   formatScenarioProblem,
   loadPackage,
   loadScenario,

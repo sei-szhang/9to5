@@ -21,38 +21,28 @@ import { FloorSvg } from "./FloorSvg";
 import { floorPoints, placeIndex, viewBoxOf, type ElementPlace } from "./plan-geometry";
 import "./plans.css";
 
-interface Loaded {
-  readonly name: string;
-  readonly text: string;
-  readonly check: PlanCheck;
-}
-
 /**
- * The blueprint of a scenario: its JSON, problem list, map and Test in Play (SCR-028). Edits
- * go back to the viewer through `onChange`; a preset's text cannot be edited.
+ * The blueprint's JSON editor with its controls below it (SCR-100): Validate JSON, the file's Save
+ * and Discard (`extra`) and the verdict. The box is uncontrolled, so even a large file stays fast;
+ * edits go back to the viewer through `onChange`. A preset's text cannot be edited.
  */
-export function BlueprintPanel(props: {
-  readonly services: AppServices;
+export function BlueprintEdit(props: {
   readonly name: string;
   readonly text: string;
   readonly readOnly: boolean;
-  /** Buttons next to Validate JSON (the file's own Save and Discard). */
   readonly extra?: JSX.Element | null | undefined;
   readonly onChange: (text: string) => void;
 }): JSX.Element {
-  const { services, name, text, readOnly } = props;
-  const [loaded, setLoaded] = useState<Loaded>(() => ({
-    name,
-    text,
-    check: validateBlueprintText(text),
-  }));
+  const { name, text, readOnly } = props;
   const area = useRef<HTMLTextAreaElement>(null);
+  const [verdict, setVerdict] = useState("");
   useEffect(() => {
     const el = area.current;
     if (!el) return;
     el.value = text;
     el.readOnly = readOnly;
     const onInput = (): void => {
+      setVerdict("");
       props.onChange(el.value);
     };
     el.addEventListener("input", onInput);
@@ -60,25 +50,54 @@ export function BlueprintPanel(props: {
       el.removeEventListener("input", onInput);
     };
   }, []);
-  const check = (): void => {
-    const current = area.current?.value ?? text;
-    setLoaded({ name, text: current, check: validateBlueprintText(current) });
+  const validate = (): void => {
+    const check = validateBlueprintText(area.current?.value ?? text);
+    setVerdict(formatProblemList(check.problems).split("\n")[0] ?? "");
   };
   return (
-    <div>
-      <section class="fp-editor">
-        <div class="fp-actions">
-          <button type="button" class="ui-button" onClick={check}>
-            Validate JSON
-          </button>
-          {props.extra}
-          {readOnly ? <span class="muted">Presets are read-only.</span> : null}
-        </div>
-        <JsonEditor area={area} label="blueprint JSON" />
-      </section>
-      <Report key={loaded.text} services={services} loaded={loaded} />
-    </div>
+    <section class="fp-editor">
+      <JsonEditor area={area} label={`${name} (blueprint JSON)`} />
+      <div class="fp-actions">
+        <button type="button" class="ui-button" onClick={validate}>
+          Validate JSON
+        </button>
+        {readOnly ? <span class="muted">Presets are read-only.</span> : props.extra}
+        <span class="muted" aria-live="polite">
+          {verdict}
+        </span>
+      </div>
+    </section>
   );
+}
+
+/** The check of a blueprint text, or undefined when it is not valid enough to show a map. */
+export function viewableCheck(text: string): PlanCheck | undefined {
+  const check = validateBlueprintText(text);
+  return check.plan ? check : undefined;
+}
+
+/**
+ * The View tab (SCR-100): the floor map at the top left, the problems to its right with the
+ * problem-list buttons above them, and Test in Play at the bottom. Only for a text that parses.
+ */
+export function BlueprintView(props: {
+  readonly services: AppServices;
+  readonly name: string;
+  readonly text: string;
+}): JSX.Element {
+  const check = useMemo(() => validateBlueprintText(props.text), [props.text]);
+  if (!check.plan) {
+    return <p class="muted">Fix the JSON in Edit to see the map.</p>;
+  }
+  return (
+    <Report services={props.services} loaded={{ name: props.name, text: props.text, check }} />
+  );
+}
+
+interface Loaded {
+  readonly name: string;
+  readonly text: string;
+  readonly check: PlanCheck;
 }
 
 /** Zooms to the selected problem's first element when it is on this floor, else the whole floor. */
@@ -112,9 +131,7 @@ function Report({ services, loaded }: { services: AppServices; loaded: Loaded })
   };
   return (
     <section class="fp-report">
-      <Summary services={services} loaded={loaded} />
-      <div class="fp-body">
-        <ProblemList problems={check.problems} selected={selected} onSelect={select} />
+      <div class="scn-floor__view">
         {plan && floor ? (
           <div class="fp-view">
             <div class="fp-floors" role="tablist">
@@ -142,30 +159,24 @@ function Report({ services, loaded }: { services: AppServices; loaded: Loaded })
             />
           </div>
         ) : null}
+        <div class="scn-floor__problems">
+          <Summary loaded={loaded} />
+          <ProblemList problems={check.problems} selected={selected} onSelect={select} />
+        </div>
       </div>
+      {plan && check.playable ? (
+        <TestPanel services={services} plan={plan} text={loaded.text} />
+      ) : null}
     </section>
   );
 }
 
-function Summary({ services, loaded }: { services: AppServices; loaded: Loaded }): JSX.Element {
+function Summary({ loaded }: { loaded: Loaded }): JSX.Element {
   const { check, name } = loaded;
   const text = formatProblemList(check.problems);
   const [note, setNote] = useState("");
-  const compiled = (): BuildingSpec | undefined =>
-    check.plan
-      ? compileBlueprint(check.plan, { now: new Date().toISOString(), appVersion: __APP_VERSION__ })
-      : undefined;
-  const save = async (): Promise<BuildingSpec | undefined> => {
-    const spec = compiled();
-    if (spec) await saveSpec(services.storage, spec, loaded.text);
-    return spec;
-  };
   return (
     <div class="fp-summary">
-      <p>
-        <strong>{check.plan?.building.name ?? name}</strong> · {text.split("\n")[0]}
-        {check.playable ? "" : " Fix the errors to save and test."}
-      </p>
       <div class="fp-actions">
         <button
           type="button"
@@ -192,49 +203,47 @@ function Summary({ services, loaded }: { services: AppServices; loaded: Loaded }
         >
           Download problem list
         </button>
-        <button
-          type="button"
-          class="ui-button ui-button--primary"
-          disabled={!check.playable}
-          onClick={() => {
-            void save().then((spec) => {
-              if (spec) setNote(`Saved "${spec.name}". Play it from Play, or reopen it here.`);
-            });
-          }}
-        >
-          Save
-        </button>
         <span class="muted" aria-live="polite">
           {note}
         </span>
       </div>
-      {check.plan && check.playable ? <TestPanel plan={check.plan} save={save} /> : null}
+      <p>
+        <strong>{check.plan?.building.name ?? name}</strong> · {text.split("\n")[0]}
+        {check.playable ? "" : " Fix the errors in Edit to test it."}
+      </p>
     </div>
   );
 }
 
 function TestPanel(props: {
+  readonly services: AppServices;
   readonly plan: Blueprint;
-  readonly save: () => Promise<BuildingSpec | undefined>;
+  readonly text: string;
 }): JSX.Element {
+  const { services, plan } = props;
   const [start, setStart] = useState<StartRoom | undefined>();
+  const test = async (): Promise<void> => {
+    const spec: BuildingSpec = compileBlueprint(plan, {
+      now: new Date().toISOString(),
+      appVersion: __APP_VERSION__,
+    });
+    await saveSpec(services.storage, spec, props.text);
+    if (start) location.hash = playHref(spec.id, start);
+  };
   return (
     <div class="fp-test">
       <h3>Test in Play</h3>
-      <StartPicker plan={props.plan} value={start} onChange={setStart} />
+      <StartPicker plan={plan} value={start} onChange={setStart} />
       <button
         type="button"
-        class="ui-button"
+        class="ui-button ui-button--primary"
         disabled={!start}
         onClick={() => {
-          void props.save().then((spec) => {
-            if (spec) location.hash = playHref(spec.id, start);
-          });
+          void test();
         }}
       >
-        {start ? `Test from ${start.roomId}` : "Pick a start room to test"}
+        {start ? `Test in Play from ${start.roomId}` : "Pick a start room to test"}
       </button>
-      <span class="muted"> Testing also saves the spec.</span>
     </div>
   );
 }

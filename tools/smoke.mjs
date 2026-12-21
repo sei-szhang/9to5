@@ -2,7 +2,7 @@
 // Week Demo and the Scenario Inspector, saves a screenshot of each to test-output/smoke/ and fails on
 // any page error or console error. Usage: npm run smoke (after npm run build).
 // Env: CHROME_PATH overrides the browser. The page is opened from file://, like a real download.
-import { mkdirSync, rmSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
@@ -284,6 +284,35 @@ try {
   for (let i = 0; i < 100 && (await save.first().isEnabled()); i += 1)
     await page.waitForTimeout(100);
   if (await save.first().isEnabled()) throw new Error("Save did not finish");
+  step = "scenario editor blueprint view and help";
+  await page.getByRole("tab", { name: "View" }).click();
+  await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
+  await page.getByRole("button", { name: "Copy problem list" }).waitFor({ timeout: TIMEOUT });
+  await shot("5d-blueprint-view");
+  await page.getByRole("tab", { name: "Edit" }).first().click();
+  await page.getByRole("button", { name: "Help", exact: true }).click();
+  await page.getByText("What depends on what").waitFor({ timeout: TIMEOUT });
+  await shot("5e-scenario-map-help");
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+
+  step = "scenario editor assets";
+  const glbDir = join(ROOT, "content/preset/full-scenario-test/lib/assets");
+  const glb = readdirSync(glbDir).find((n) => n.endsWith(".glb"));
+  const bad = join(OUT, "not-a-model.glb");
+  writeFileSync(bad, "this is not a model");
+  await page.getByRole("tab", { name: "Library" }).click();
+  await page.getByRole("tab", { name: "Assets" }).click();
+  const addGlb = page.getByTestId("add-glb");
+  await addGlb.setInputFiles(bad);
+  await page.getByText(/not a valid GLB/).waitFor({ timeout: TIMEOUT });
+  await addGlb.setInputFiles(join(glbDir, glb));
+  await page.getByText(/Save the scenario to keep it/).waitFor({ timeout: TIMEOUT });
+  await page.getByTestId("glb-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  await shot("5f-assets-preview");
+  await save.first().click();
+  for (let i = 0; i < 100 && (await save.first().isEnabled()); i += 1)
+    await page.waitForTimeout(100);
+  if (await save.first().isEnabled()) throw new Error("Save did not keep the added GLB");
   // Nothing unsaved now, so leaving asks nothing.
   await page.getByRole("link", { name: /Scenario Inspector/ }).click();
   await page.getByRole("button", { name: "Create scenario" }).waitFor({ timeout: TIMEOUT });

@@ -10,27 +10,23 @@ const DEMO = "content/preset/work-week-demo/";
 const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}example-floor.9to5.json`, "utf8"));
 
 describe("scenario summaries (SCR-036, SCR-042)", () => {
-  it("shows the Work Week Demo as a complete preset, named by its metadata", () => {
+  it("shows the Full Scenario Test as a complete preset, named by its metadata", () => {
     const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
     expect(demo).toBeDefined();
     expect(demo && isComplete(demo)).toBe(true);
     expect(demo?.source).toBe("preset");
-    expect(demo?.name).toBe("Work Week Demo");
+    expect(demo?.name).toBe("Full Scenario Test");
     expect(demo?.meta.author).toBe("9to5 project");
     expect(demo?.metaProblems).toEqual([]);
     expect(demo?.floors).toBe(1);
     expect(demo && isEditable(demo)).toBe(false);
   });
 
-  it("lists the building presets as read-only lone floor plans", () => {
-    const rows = bundledSummaries().filter((s) => s.files.includes("building.json"));
-    expect(rows.map((r) => r.id)).toEqual(["preset/demo-office", "preset/loop-office"]);
-    for (const p of rows) {
-      expect(p.source).toBe("preset");
-      expect(p.elements.floorplan.present).toBe(true);
-      expect(presentCount(p)).toBe(1);
-      expect(isEditable(p)).toBe(false);
-    }
+  it("bundles exactly two presets: the floor spec schema example and the full scenario test", () => {
+    const ids = bundledSummaries()
+      .filter((s) => s.source === "preset")
+      .map((s) => s.id);
+    expect(ids.sort()).toEqual(["preset/schema-example", "preset/work-week-demo"]);
   });
 
   it("has no single-floor presets any more (human feedback 19)", () => {
@@ -82,7 +78,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per scenario, each with a valid scenario.json", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBeGreaterThanOrEqual(4);
+    expect(folders.length).toBe(2);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeScenario({ id: f.id, source: "preset", files: f.files });
@@ -113,9 +109,7 @@ describe("opening a scenario folder", () => {
     if (opened?.kind === "scenario") expect(opened.scenario.world.starts.length).toBe(2);
   });
 
-  it("opens a preset building folder and a lone floor plan, and reports a missing plan", () => {
-    const loop = bundledFolder("preset/loop-office");
-    expect(loop && openFolder(loop, STAMP).kind).toBe("building");
+  it("opens a lone floor plan, and reports a missing plan", () => {
     const solo = { id: "user/solo", files: new Map([["office.json", plan()]]), assets: new Map() };
     expect(openFolder(solo, STAMP).kind).toBe("building");
     const empty = { id: "user/none", files: new Map([["a.json", {}]]), assets: new Map() };

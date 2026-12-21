@@ -75,7 +75,6 @@ const isTime = (t) => /^(0[9]|1[0-7]):[0-5]\d$/.test(t ?? '') && t <= '17:00';
 const MAX_LINE = 280;
 
 // ---------- conditions / effects ----------
-const METERS = ['thirst', 'hunger', 'bladder', 'happiness'];
 function checkCondition(c, where) {
   if (!c || typeof c !== 'object') return err(where, 'invalid condition');
   const k = Object.keys(c);
@@ -88,7 +87,6 @@ function checkCondition(c, where) {
   if ('talkingPoint' in c) return ref(c.talkingPoint, 'talkingPoint', where);
   if ('training' in c) return ref(c.training, 'training', where);
   if ('timeAfter' in c || 'timeBefore' in c) { if (!isTime(c.timeAfter ?? c.timeBefore)) err(where, 'bad time'); return; }
-  if ('meterBelow' in c || 'meterAbove' in c) { if (!METERS.includes((c.meterBelow ?? c.meterAbove).meter)) err(where, 'bad meter'); return; }
   if (['flag', 'dayAtLeast', 'dayAtMost', 'epAtLeast'].some((x) => x in c)) return;
   err(where, `unknown condition keys ${k.join(',')}`);
 }
@@ -105,7 +103,6 @@ function checkEffects(list, where) {
     else if ('giveItem' in e) ref(e.giveItem, 'item', w);
     else if ('takeItem' in e) ref(e.takeItem, 'item', w);
     else if ('sendEmail' in e) { ref(e.sendEmail, 'email', w); granted.email.add(e.sendEmail); }
-    else if ('meter' in e) { if (!METERS.includes(e.meter)) err(w, 'bad meter'); }
     else if (!['ep', 'pp', 'setFlag', 'clearFlag', 'timeCost'].some((x) => x in e)) err(w, `unknown effect ${JSON.stringify(e)}`);
   });
 }

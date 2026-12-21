@@ -864,7 +864,7 @@ function Hud({ hud }: { readonly hud: HudState | undefined }): JSX.Element | nul
   if (!hud) return null;
   return (
     <>
-      {/* Top left: EP, PP and needs (Work Week 1.2 fills this). */}
+      {/* Top left: EP and PP. */}
       <div class="play__stats" aria-live="polite" />
       {hud.hint ? (
         <div class="play__hint" aria-live="polite">

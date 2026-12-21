@@ -1,11 +1,9 @@
 import { z } from "zod";
-import { meterSchema } from "./common";
 
 /** Effect vocabulary (doc 13 §4). */
 export const effectSchema = z.union([
   z.strictObject({ ep: z.number() }),
   z.strictObject({ pp: z.number() }),
-  z.strictObject({ meter: meterSchema, delta: z.number() }),
   z.strictObject({ setFlag: z.string().min(1) }),
   z.strictObject({ clearFlag: z.string().min(1) }),
   z.strictObject({ startQuest: z.string() }),
@@ -36,12 +34,11 @@ export const rewardSchema = z.strictObject({
 /** A reward. */
 export type Reward = z.infer<typeof rewardSchema>;
 
-const activity = z.enum(["water", "kitchen", "outToEat", "restroom", "training", "sitDown"]);
+const activity = z.enum(["kitchen", "outToEat", "training", "sitDown"]);
 
 /** Skill and buff effects (doc 13 §12). */
 export const skillEffectSchema = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("moveSpeed"), multiplier: z.number().positive() }),
-  z.strictObject({ type: z.literal("needDecay"), meter: meterSchema, multiplier: z.number().nonnegative() }),
   z.strictObject({ type: z.literal("activityDuration"), activity, multiplier: z.number().nonnegative() }),
   z.strictObject({ type: z.literal("delayerTimeCost"), multiplier: z.number().nonnegative() }),
   z.strictObject({ type: z.literal("delayerReward"), multiplier: z.number().nonnegative() }),

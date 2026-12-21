@@ -17,7 +17,6 @@ export function makeSave(slot: SaveGame["slot"] = "auto"): SaveGame {
     day: 1,
     gameMinute: 0,
     player: { floorId: "f1", pos: [0, 0], facing: 0, startDeskIndex: 0 },
-    meters: { thirst: 100, hunger: 100, bladder: 100, happiness: 100 },
     ep: 0,
     pp: 0,
     skills: [],

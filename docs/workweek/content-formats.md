@@ -12,7 +12,7 @@ The [schema files](schemas) define structure. The rules below define cross-file 
 | furnishing-layout.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
-| people-bank.json | Fictional people, personality display metadata and optional looks (`person`: height, size, skin, clothing and hair colors, hair, face; SCR-052) | Personality IDs |
+| people-bank.json | Fictional people, personality display metadata, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face; SCR-052) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -3..3; the n-th "Test social interaction" rolls from the n-th range, and the LLM scorer reads them as leanings; SCR-090) | Personality IDs |
 | dialogue-bank.json | Ambient and follow-up pools, work prompts, signed Reputation choices | Personality IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Four prebuilt 4×4 Sudoku levels (4–6 blanks; the `sudoku-6x6` game type is still accepted) with givens and completed grids | Shared puzzle-bank envelope and sudoku-6x6 module |

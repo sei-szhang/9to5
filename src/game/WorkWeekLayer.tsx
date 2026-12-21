@@ -93,6 +93,8 @@ export function WorkWeekLayer(props: {
   /** Something else (the computer, a floor choice) owns the keyboard: Q does nothing. */
   readonly keysBusy: boolean;
   readonly notify: WorkWeekNotify;
+  /** An LLM is connected (social capital comes from chat then). */
+  readonly llmOn?: boolean;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
   useRun(run);
@@ -113,7 +115,12 @@ export function WorkWeekLayer(props: {
       <PausedContext.Provider value={props.paused}>
         <div class={props.paused ? "ww-inert" : undefined}>
           {modal?.t === "coworker" ? (
-            <CoworkerPanel run={run} coworkerId={modal.id} onClose={close} />
+            <CoworkerPanel
+              run={run}
+              coworkerId={modal.id}
+              onClose={close}
+              llmOn={props.llmOn === true}
+            />
           ) : null}
           {modal?.t === "task" ? (
             <TaskPanel run={run} attemptId={modal.id} onClose={close} />
@@ -229,18 +236,24 @@ function useNotifications(
 }
 
 /** Sends the coworker badges to the 3D view when they change. */
+/** What each coworker's label shows: availability badge and social capital circles. */
+export function coworkerBadges(run: WorkWeekRun): Map<string, CoworkerBadge> {
+  const badges = new Map<string, CoworkerBadge>();
+  for (const c of run.files.setup.coworkerPlacements) {
+    const kind = run.badge(c.id);
+    badges.set(c.id, { kind, label: BADGE_LABEL[kind], social: run.socialCount(c.id) });
+  }
+  return badges;
+}
+
 function useBadges(
   run: WorkWeekRun,
   hud: HudState | undefined,
   setBadges: (badges: ReadonlyMap<string, CoworkerBadge | undefined>) => void,
 ): void {
   const last = useRef("");
-  const badges = new Map<string, CoworkerBadge>();
-  for (const c of run.files.setup.coworkerPlacements) {
-    const kind = run.badge(c.id);
-    badges.set(c.id, { kind, label: BADGE_LABEL[kind] });
-  }
-  const key = [...badges].map(([id, b]) => `${id}:${b.kind}`).join("|");
+  const badges = coworkerBadges(run);
+  const key = [...badges].map(([id, b]) => `${id}:${b.kind}:${String(b.social ?? 0)}`).join("|");
   useEffect(() => {
     // The 3D view exists once the HUD reports; send again whenever a badge changes.
     if (!hud || key === last.current) return;

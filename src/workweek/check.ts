@@ -183,6 +183,16 @@ function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
         message: `Unknown personality "${p.personalityId}".`,
       });
     }
+  for (const p of f.peopleBank.people)
+    for (const [axis, ranges] of Object.entries(p.socialCapital ?? {}))
+      ranges.forEach((r, i) => {
+        if (r.min > r.max)
+          out.push({
+            file: f.setup.files.peopleBank,
+            id: p.id,
+            message: `Social capital range ${String(i + 1)} of ${axis} has min ${String(r.min)} above max ${String(r.max)}.`,
+          });
+      });
   const file = f.setup.files.dialogueBank;
   const pools = f.dialogueBank.linePools;
   duplicates(

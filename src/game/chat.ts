@@ -1,5 +1,16 @@
 import type { LlmMessage, Vec2 } from "../core";
-import { npcMessages, type WorldContext } from "./llm-context";
+import {
+  isRepeat,
+  parseScores,
+  SOCIAL_AXES,
+  SOCIAL_AXIS_INFO,
+  signed,
+  type SocialAward,
+  type SocialAxis,
+  type SocialScores,
+  type WorkWeekRun,
+} from "../workweek";
+import { npcMessages, scoringMessages, type WorldContext } from "./llm-context";
 
 /** Longest text a speech bubble shows; the chat window keeps the full text. */
 export const BUBBLE_MAX_CHARS = 60;
@@ -100,6 +111,41 @@ export function replyMessages(
   );
 }
 
+/**
+ * Social capital through chat (SCR-090): after a coworker answers, a second LLM call scores the
+ * player's message. The run behind it enforces the cap and the anti-halo guard.
+ */
+export interface ChatSocial {
+  /** False once the coworker has awarded three times this run. */
+  readonly canAward: (personId: string) => boolean;
+  /** The player's messages this coworker already scored. */
+  readonly earlier: (personId: string) => readonly string[];
+  /** Typical delta per axis, e.g. { warmth: "+1..+3" }, for the scorer. */
+  readonly leanings: (personId: string) => Readonly<Partial<Record<SocialAxis, string>>>;
+  /** Applies a validated score; undefined when nothing was awarded. */
+  readonly award: (personId: string, scores: SocialScores, text: string) => SocialAward | undefined;
+  /** Reports why a message was not scored (debug log). */
+  readonly note?: (text: string) => void;
+}
+
+/** The run as chat's social capital scorer (cap, earlier texts, leanings, awards). */
+export function runSocial(run: WorkWeekRun): ChatSocial {
+  return {
+    canAward: (id) => run.canAwardSocial(id),
+    earlier: (id) => run.socialTexts(id),
+    leanings: (id) => run.socialLeanings(id),
+    award: (id, scores, text) => run.awardSocial(id, scores, text),
+  };
+}
+
+/** "Skill +2, Vibe -1" for the non-zero axes of an award ("no change" when none). */
+export function socialSummary(s: SocialScores): string {
+  const parts = SOCIAL_AXES.filter((a) => s[a] !== 0).map(
+    (a) => `${SOCIAL_AXIS_INFO[a].label} ${signed(s[a])}`,
+  );
+  return parts.length ? parts.join(", ") : "no change";
+}
+
 /** What the chat controller needs from the game. All of it is replaceable in tests. */
 export interface ChatDeps {
   readonly llm: ChatLlm | undefined;
@@ -117,6 +163,8 @@ export interface ChatDeps {
   readonly now?: () => number | undefined;
   /** The world as prompts see it (time, player identity); read at each send. */
   readonly world?: () => WorldContext;
+  /** Social capital scoring; left out, chat scores nothing. */
+  readonly social?: ChatSocial | undefined;
   readonly setTimer?: (fn: () => void, ms: number) => unknown;
   readonly clearTimer?: (handle: unknown) => void;
 }
@@ -174,6 +222,42 @@ export class ChatController {
     } catch (error) {
       const why = error instanceof Error ? error.message : "unknown error";
       this.add("system", "", `${person.name} did not answer (${why}).`);
+      return;
+    }
+    await this.score(llm, person, text);
+  }
+
+  /**
+   * Scores `text` for social capital as `person` perceives it (SCR-090). Skipped when the
+   * coworker is capped or the message repeats one they already scored (no LLM call then); an
+   * invalid reply awards nothing.
+   */
+  private async score(llm: ChatLlm, person: ChatPerson, text: string): Promise<void> {
+    const social = this.deps.social;
+    if (!social?.canAward(person.id)) return;
+    const earlier = social.earlier(person.id);
+    if (isRepeat(text, earlier)) {
+      social.note?.(`social: "${text}" repeats an earlier message to ${person.name}; not scored`);
+      return;
+    }
+    try {
+      const reply = await llm.send(
+        scoringMessages(
+          this.deps.world?.() ?? {},
+          { name: person.name, title: person.title, personality: person.personality },
+          text,
+          { leanings: social.leanings(person.id), earlier },
+        ),
+      );
+      const scores = parseScores(reply);
+      if (!scores) {
+        social.note?.(`social: invalid score reply for ${person.name}`);
+        return;
+      }
+      const award = social.award(person.id, scores, text);
+      if (award) this.add("system", "", `${person.name} noticed: ${socialSummary(award.scores)}.`);
+    } catch (error) {
+      social.note?.(`social: scoring failed (${error instanceof Error ? error.message : "error"})`);
     }
   }
 

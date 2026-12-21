@@ -770,8 +770,10 @@
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
-.avatarhud__social:empty {
-  display: none;
+.charsheet__empty {
+  margin: 0;
+  font-size: var(--text-sm);
+  opacity: 0.8;
 }
 .statbar {
   display: grid;
@@ -925,4 +927,40 @@
 .computer__stamp {
   opacity: 0.6;
   font-size: 0.85em;
+}
+.statbar__poles {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+.socialbars {
+  display: grid;
+  gap: var(--space-1);
+}
+.socialbars--hud {
+  font-size: 0.85em;
+}
+.socialbars--full {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2) var(--space-4);
+}
+.social-awards {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.social-awards th,
+.social-awards td {
+  padding: 2px var(--space-2);
+  text-align: left;
+}
+.social-awards th.num {
+  border-bottom: 3px solid transparent;
+  text-align: right;
+}
+.social-awards td.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }

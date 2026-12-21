@@ -43,7 +43,6 @@ export function CharacterSheet(props: {
   readonly onClose: () => void;
 }): JSX.Element {
   const { player, run, stats } = props;
-  const rep = run?.files.rules.reputation;
   const [tab, setTab] = useState<SheetTab>("identity");
   return (
     <div class="play__scrim">
@@ -81,32 +80,7 @@ export function CharacterSheet(props: {
             </button>
           ))}
         </div>
-        {tab === "identity" ? (
-          <>
-            <dl class="charsheet__attrs" aria-label="Person attributes">
-              {lookLines(player.person).map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            {run && rep ? (
-              <section class="charsheet__bars" aria-label="Reputation">
-                <p class="charsheet__pts">
-                  <span>
-                    EP <strong data-testid="sheet-ep">{String(run.ep)}</strong>
-                  </span>
-                  <span>
-                    PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
-                  </span>
-                </p>
-                <StatBar label="Reputation" value={run.reputation} min={rep.min} max={rep.max} />
-                {/* Social capital bars go here, under Reputation. */}
-              </section>
-            ) : null}
-          </>
-        ) : null}
+        {tab === "identity" ? <IdentityTab player={player} run={run} /> : null}
         {tab === "stats" ? <StatsTable stats={stats} run={run} /> : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
         <div class="play__pause-actions">
@@ -116,6 +90,41 @@ export function CharacterSheet(props: {
         </div>
       </div>
     </div>
+  );
+}
+
+/** The Reputation tab: person attributes, EP, PP and the Reputation bar. */
+function IdentityTab(props: {
+  readonly player: PlayerCard;
+  readonly run: WorkWeekRun | undefined;
+}): JSX.Element {
+  const { player, run } = props;
+  const rep = run?.files.rules.reputation;
+  return (
+    <>
+      <dl class="charsheet__attrs" aria-label="Person attributes">
+        {lookLines(player.person).map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {run && rep ? (
+        <section class="charsheet__bars" aria-label="Reputation">
+          <p class="charsheet__pts">
+            <span>
+              EP <strong data-testid="sheet-ep">{String(run.ep)}</strong>
+            </span>
+            <span>
+              PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
+            </span>
+          </p>
+          <StatBar label="Reputation" value={run.reputation} min={rep.min} max={rep.max} />
+          {/* Social capital bars go here, under Reputation. */}
+        </section>
+      ) : null}
+    </>
   );
 }
 

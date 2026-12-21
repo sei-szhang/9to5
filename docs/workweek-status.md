@@ -18,7 +18,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
 | (menu PR) | Start menu (Map M, Tasks T, Chat Enter, Log L, Settings G; Esc opens the Menu since SCR-046), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
 | (table PR) | Task list is a sortable table with quick filters; lifecycle tests for #95 | SCR-048, D-105 |
-| (help PR) | Help button with a shared 2 h cooldown in quiz and Sudoku (no LLM help or in-task chat) | SCR-057, D-115 |
+| (help PR) | Help button with a shared 2 h cooldown in quiz and Sudoku (no LLM help or in-task chat) | SCR-058, D-116 |
 | (chat PR) | Chat window above the Menu with Chat and Events tabs and in-game time stamps; work talks raise an event; task list with status/type labels, Rewards line and "hh:mm left"; Tasks button at top left removed; version line removed from Settings | SCR-043, D-099 |
 | (first-person PR) | First-person view: eye button next to the camera buttons; W/S walk, A/D turn, Q/E strafe, right-drag looks around and eases back while walking; touch joystick; `GameSession.playerFacing()` / `viewCone()` for the chat cone | SCR-049, D-107 |
 | (chat cone PR) | Local chat is answered by the nearest coworker in a frontal cone (35°, 4 m, same room); Enter shows a flashing triangle on the floor; "No one in front of you" hint | SCR-051, D-109 |
@@ -27,6 +27,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (editor PR) | Scenario Inspector (list) and Scenario Editor (one scenario): Config tab, `.scnr` box, per-file Save/Discard, leave confirm, Create from AI zips and instructions, version check | SCR-054, D-112 |
 | (progress PR) | Play lists variants and "Random variant"; best PP per variant, scenario EP bank and a reset dialog; the morning save survives a reload (continue prompt) | SCR-053, D-111 |
 | (avatar PR) | Avatar HUD (avatar, EP/PP, Reputation bar, slot for social capital), character sheet on avatar click, NPC interaction log on the sheet, the scorecard and in saves; first-person eye height follows the height attribute | SCR-055, D-113 |
+| (LLM prompts PR) | Lean in-world prompts: day, time and player identity in every LLM call, NPC role and manner for coworkers, game state for AI Chat; "How am I doing?" button and in-game time stamps in AI Chat; every LLM send and receive in the Log at debug level | SCR-057, D-115 |
 
 How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Timed Play". Every scenario also offers Free Play (no clock). Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (floor spec next to it, banks in `lib/`, configs in `cfg/`) and its variants; the Full Scenario Test has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 

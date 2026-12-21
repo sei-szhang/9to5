@@ -382,7 +382,16 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Top left of Play shows the variant's avatar (head and shoulders drawn from its person attributes), EP and PP as numbers and a Reputation bar with a number and a sliding marker; there are no needs bars. A marked empty slot is left for the four social capital bars, which reuse the same bar. Clicking the avatar opens the character sheet (Esc closes it; the clock holds while it is open): name, title, person attributes, EP, PP, Reputation, the stats so far (as in the scorecard, with AI messages), a placeholder for the help cooldown, and the NPC interaction log. The log lists each conversation (a coworker dialog opened, or a coworker answering chat) with name, floor and room, and the game time, newest first, with the total; it is also on the end-of-day scorecard and is saved in the morning checkpoint (`StatsSnapshot.interactions`; older saves read as empty). First-person eye height is 1.6 m times the height attribute's scale (short 0.88, tall 1.12).
 - Reason: Human feedback round 3 items 22 and 30.
 - Impact on other modules / phases: `game` (`AvatarHud`, `Avatar`, `StatBar`, `CharacterSheet`, `InteractionLog`, `run-stats`, `PlayScreen`, `Scorecard`, `chat` gets an `onInteraction` hook), `core/person` (`eyeHeightM`). Save format: `StatsSnapshot` gains an optional `interactions` list. The help cooldown line and the social capital bars are filled in by later items (33, 37).
-## SCR-057: Help button with a shared cooldown replaces LLM help in tasks
+
+## SCR-057: Lean in-world LLM prompts, AI Chat state and time stamps
+- Date / milestone: 2026-12-21, round-3 items 18 and 19 (and the debug log of LLM traffic).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/requirements.md (WW1.1-02, AI Chat), docs/workweek/gameplay-design.md (AI Chat, local chat).
+- Change: Every LLM call starts from one short base line: day and time, the player's name and title (from the variant) and the place. A coworker's reply adds who they are (name, title, manner) and guardrails (stay in the world, never mention AI or the game, one or two short sentences) and sends only the last six conversation lines. The AI Chat assistant gets the same base plus the game state: active tasks with deadlines, EP, PP, Reputation, time left today and the last five events, and is told to use only that state. AI Chat has a "How am I doing?" button and every line shows its in-game day and time. A separate builder for the later social-capital scorer reuses the base line. Each LLM send and receive is written to the game log at debug level. AI usage is still counted in stats. AI Chat still cannot affect game results.
+- Reason: Human feedback round 3 items 18 and 19; round-3 follow-up item 5.
+- Impact on other modules / phases: `game` (`llm-context`, `ai-chat`, `chat`, `ChatLayer`, `ComputerScreen`, `PlayScreen`), `app/play` (log wrapper). No data format changed. The help code paths are untouched.
+
+## SCR-058: Help button with a shared cooldown replaces LLM help in tasks
 - Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3 (item 33), issues #99 and #100
 - Status: implemented-pending-spec
 - Spec sections affected: docs/workweek/gameplay-design.md ("Local LLM", in-task Chat and Ask for help), requirements.md WW1.2-06, minigames.md, acceptance-checks.md (LLM); gameplay-rules.v1 schema.

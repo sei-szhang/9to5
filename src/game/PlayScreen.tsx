@@ -17,7 +17,7 @@ import {
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
-import type { Scenario } from "../workweek";
+import type { Scenario, WorkWeekRun } from "../workweek";
 import {
   useWorkWeekRun,
   WorkWeekLayer,
@@ -41,6 +41,9 @@ import { EventLog } from "./events";
 import { LogWindow, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
 import type { ChatPerson } from "./chat";
+import { AvatarHud } from "./AvatarHud";
+import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
+import { recordInteraction } from "./interactions";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -111,9 +114,9 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const o = useOverlayState();
   const { paused, setPaused, logOpen, setLogOpen, chatOpen, menu, setMenu } = o;
   useApplyGraphics(props.graphics, session);
-  const ww = usePlayWorkWeek(props, session, paused);
+  const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
-  const recap = useRecap(ww, session, o.closeAll, props.progress);
+  const recap = useRecap(ww, session, o.closeAll, props.progress, () => events.now());
   useResumeCheckpoint(hud !== undefined, props.progress, recap);
   useGameSession(props, canvas, minimap, session, {
     setHud,
@@ -122,8 +125,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     setLoading,
     openMap: o.openMap,
     openSpot: (id) => {
-      recap.stats.talkedTo(id);
-      ww.openSpot(id);
+      logInteraction(props, recap, id, ww.openSpot);
     },
     recap,
   });
@@ -134,6 +136,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
       <LoadingFor name={props.spec.name} loading={loading} hud={hud} />
       <Corner hud={hud} minimap={minimap} session={session} />
       <Hud hud={hud} />
+      <PlayerHud hud={hud} scenario={props.scenario} run={ww.run} onOpenSheet={o.setSheetOpen} />
       {paused ? null : (
         <Popups
           spec={props.spec}
@@ -176,6 +179,8 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         setPaused={setPaused}
         logOpen={logOpen}
         setLogOpen={setLogOpen}
+        sheetOpen={o.sheetOpen}
+        setSheetOpen={o.setSheetOpen}
       />
     </div>
   );
@@ -232,6 +237,7 @@ function usePlayInput(
       bigMap,
       dayEnd: recap.dayEnd !== undefined,
       log: logOpen,
+      sheet: o.sheetOpen,
       paused,
       other: ww.computer || ww.modal !== undefined,
     },
@@ -240,6 +246,7 @@ function usePlayInput(
       setPaused,
       setBigMap,
       setLogOpen,
+      setSheetOpen: o.setSheetOpen,
       toggleStart: () => {
         o.setStartOpen((s) => !s);
       },
@@ -262,6 +269,7 @@ function useOverlayState() {
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
   const [startOpen, setStartOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const openMap = (): void => {
     setMenu(undefined);
     setBigMap(true);
@@ -271,8 +279,11 @@ function useOverlayState() {
     setMenu(undefined);
     setBigMap(false);
     setPaused(false);
+    setSheetOpen(false);
   };
   return {
+    sheetOpen,
+    setSheetOpen,
     closeAll,
     paused,
     setPaused,
@@ -300,6 +311,8 @@ function Dialogs(p: {
   readonly setPaused: (on: boolean) => void;
   readonly logOpen: boolean;
   readonly setLogOpen: (open: boolean) => void;
+  readonly sheetOpen: boolean;
+  readonly setSheetOpen: (open: boolean) => void;
 }): JSX.Element {
   return (
     <>
@@ -308,6 +321,16 @@ function Dialogs(p: {
           log={p.props.log}
           onClose={() => {
             p.setLogOpen(false);
+          }}
+        />
+      ) : null}
+      {p.sheetOpen && p.recap.dayEnd === undefined ? (
+        <CharacterSheet
+          player={playerCard(p.props.scenario)}
+          run={p.ww.run}
+          stats={p.recap.stats}
+          onClose={() => {
+            p.setSheetOpen(false);
           }}
         />
       ) : null}
@@ -415,6 +438,8 @@ interface Recap {
   readonly resume: (save: RunSave | undefined) => void;
   /** Counts one AI reply (AI Chat or a coworker's chat answer) on the run and today's column. */
   readonly countAi: () => void;
+  /** The game's week minute now; undefined without a clock. */
+  readonly now: () => number | undefined;
 }
 
 /** Counters, saves and the end-of-day scorecard of the run on screen (human feedback 26). */
@@ -423,6 +448,7 @@ function useRecap(
   session: { current: GameSession | undefined },
   closeAll: () => void,
   progress?: PlayProgress,
+  now: () => number | undefined = () => undefined,
 ): Recap {
   const stats = useMemo(() => new RunStats(), []);
   const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON());
@@ -435,6 +461,7 @@ function useRecap(
     progress,
     dayEnd,
     setDayEnd,
+    now,
     countAi: () => {
       run.current?.countAiMessage();
       stats.aiReplies(1);
@@ -520,6 +547,9 @@ function PlayChat(props: {
         props.session.current?.setSpeech(who, text);
       }}
       onAiMessage={recap.countAi}
+      onInteraction={(id) => {
+        logInteraction(props.props, recap, id);
+      }}
       openSignal={props.openSignal}
       events={props.events}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
@@ -599,6 +629,8 @@ interface OpenOverlays {
   readonly menu: boolean;
   readonly bigMap: boolean;
   readonly log: boolean;
+  /** The character sheet. */
+  readonly sheet: boolean;
   /** The Settings dialog. */
   readonly paused: boolean;
   /** The end-of-day scorecard is up: Esc and Tab do nothing. */
@@ -613,6 +645,7 @@ interface PlayKeySetters {
   readonly setPaused: (update: (p: boolean) => boolean) => void;
   readonly setBigMap: (update: (m: boolean) => boolean) => void;
   readonly setLogOpen: (open: boolean) => void;
+  readonly setSheetOpen: (open: boolean) => void;
   /** Opens the start menu, or closes it. */
   readonly toggleStart: () => void;
 }
@@ -635,6 +668,7 @@ function usePlayKeys(
       if (e.code === "Escape") {
         if (isTyping(e)) return;
         if (current.current.bigMap) set.setBigMap(() => false);
+        else if (current.current.sheet) set.setSheetOpen(false);
         else if (current.current.log) set.setLogOpen(false);
         else if (current.current.paused) set.setPaused(() => false);
         else if (current.current.menu) set.setMenu(undefined);
@@ -941,8 +975,6 @@ function Hud({ hud }: { readonly hud: HudState | undefined }): JSX.Element | nul
   if (!hud) return null;
   return (
     <>
-      {/* Top left: EP and PP. */}
-      <div class="play__stats" aria-live="polite" />
       {hud.hint ? (
         <div class="play__hint" aria-live="polite">
           {hud.hint}
@@ -1311,4 +1343,45 @@ function usePausingComputer(
     session.current?.setPaused(paused || computer);
   }, [paused, computer]);
   return [computer, setComputer];
+}
+
+/** Who the player is in the variant being played. */
+function playerCard(scenario: Scenario | undefined): PlayerCard {
+  const p = scenario?.variant?.player;
+  return p ? { name: p.name, title: p.title, person: p.person } : ANONYMOUS_PLAYER;
+}
+
+/** Logs a conversation with coworker `id` (a dialog opened or a chat answered) for the run. */
+function logInteraction(
+  props: PlayScreenProps,
+  recap: Recap,
+  id: string,
+  open?: (id: string) => void,
+): void {
+  if (open) {
+    recap.stats.talkedTo(id);
+    open(id);
+  }
+  const c = props.scene?.decor.coworkers.find((x) => x.id === id);
+  if (!c) return;
+  recordInteraction(recap.stats, props.scenario, c, recap.now());
+}
+
+/** The avatar block at the top left, once the session is up. */
+function PlayerHud(props: {
+  readonly hud: HudState | undefined;
+  readonly scenario: Scenario | undefined;
+  readonly run: WorkWeekRun | undefined;
+  readonly onOpenSheet: (open: boolean) => void;
+}): JSX.Element | null {
+  if (!props.hud) return null;
+  return (
+    <AvatarHud
+      player={playerCard(props.scenario)}
+      run={props.run}
+      onOpenSheet={() => {
+        props.onOpenSheet(true);
+      }}
+    />
+  );
 }

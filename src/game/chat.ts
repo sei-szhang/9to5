@@ -115,6 +115,8 @@ export interface ChatDeps {
   readonly speak: (who: string, text: string | undefined) => void;
   /** Called for each reply that came from the LLM (the run's AI message counter). */
   readonly onAiMessage: () => void;
+  /** Called when a coworker answered the player (a conversation for the NPC interaction log). */
+  readonly onInteraction?: (personId: string) => void;
   /** The game's week minute now, for time stamps; undefined without a clock. */
   readonly now?: () => number | undefined;
   readonly setTimer?: (fn: () => void, ms: number) => unknown;
@@ -166,6 +168,7 @@ export class ChatController {
       const reply = (await llm.send(replyMessages(person, earlier, text))).trim();
       this.deps.onAiMessage();
       if (reply === "") return;
+      this.deps.onInteraction?.(person.id);
       this.add("npc", person.name, reply);
       this.bubble(person.id, reply);
     } catch (error) {

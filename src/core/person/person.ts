@@ -76,3 +76,11 @@ export function lookParams(look: PersonLook): LookParams {
     face: look.face,
   };
 }
+
+/** Eye height of the unscaled figure (head center, m). */
+export const BASE_EYE_HEIGHT_M = 1.6;
+
+/** Where a person's eyes are: the first-person camera scales with the height attribute. */
+export function eyeHeightM(look: PersonLookInput | undefined): number {
+  return BASE_EYE_HEIGHT_M * lookParams(resolveLook(look)).scaleY;
+}

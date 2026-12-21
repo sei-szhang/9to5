@@ -3,7 +3,8 @@ import { useMemo, useState } from "preact/hooks";
 import { Button } from "../ui";
 import type { RunSnapshot, WorkWeekRun } from "../workweek";
 import type { DiscoveryState } from "./discovery";
-import { RUN_DAYS, RunStats, scorecardRows, type StatsSnapshot } from "./run-stats";
+import { InteractionLog } from "./InteractionLog";
+import { RUN_DAYS, RunStats, scorecardRows, type ScoreRow, type StatsSnapshot } from "./run-stats";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
@@ -108,36 +109,8 @@ export function Scorecard(props: {
             ? "Your week, day by day."
             : "Your day so far. Save to come back to tomorrow morning."}
         </p>
-        <table class="scorecard__table">
-          <thead>
-            <tr>
-              <th scope="col">Metric</th>
-              {DAY_LABELS.map((d, i) => (
-                <th
-                  key={d}
-                  scope="col"
-                  class={i === Math.min(day, RUN_DAYS - 1) ? "scorecard__today" : undefined}
-                >
-                  {d}
-                </th>
-              ))}
-              <th scope="col">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.id} class={r.highlight ? "scorecard__hl" : undefined}>
-                <th scope="row">{r.label}</th>
-                {r.values.map((v, i) => (
-                  <td key={i}>{v === undefined ? "–" : withUnit(v, r.unit)}</td>
-                ))}
-                <td class="scorecard__total">
-                  {r.total === undefined ? "–" : withUnit(r.total, r.unit)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ScoreTable day={day} rows={rows} />
+        <InteractionLog log={props.stats.interactionLog()} />
         <div class="play__pause-actions">
           {last ? (
             <Button variant="primary" onClick={props.onRestart} autoFocus>
@@ -240,5 +213,44 @@ export function SavesList(props: {
         ))}
       </ul>
     </section>
+  );
+}
+
+function ScoreTable(props: {
+  readonly day: number;
+  readonly rows: readonly ScoreRow[];
+}): JSX.Element {
+  const { day, rows } = props;
+  return (
+    <table class="scorecard__table">
+      <thead>
+        <tr>
+          <th scope="col">Metric</th>
+          {DAY_LABELS.map((d, i) => (
+            <th
+              key={d}
+              scope="col"
+              class={i === Math.min(day, RUN_DAYS - 1) ? "scorecard__today" : undefined}
+            >
+              {d}
+            </th>
+          ))}
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.id} class={r.highlight ? "scorecard__hl" : undefined}>
+            <th scope="row">{r.label}</th>
+            {r.values.map((v, i) => (
+              <td key={i}>{v === undefined ? "–" : withUnit(v, r.unit)}</td>
+            ))}
+            <td class="scorecard__total">
+              {r.total === undefined ? "–" : withUnit(r.total, r.unit)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

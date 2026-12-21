@@ -24,6 +24,8 @@ export interface ChatLayerProps {
   readonly onAim?: (on: boolean) => void;
   readonly speak: (who: string, text: string | undefined) => void;
   readonly onAiMessage: () => void;
+  /** A coworker answered the player. */
+  readonly onInteraction?: (personId: string) => void;
   /** The notification history shown in the Events tab. */
   readonly events: EventLog;
   /** Something else (a panel, the computer, a menu, a floor choice) owns the keyboard. */
@@ -162,6 +164,9 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
         },
         onAiMessage: () => {
           latest.current.onAiMessage();
+        },
+        onInteraction: (id) => {
+          latest.current.onInteraction?.(id);
         },
         now: () => latest.current.events.now(),
       }),

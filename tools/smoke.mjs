@@ -179,6 +179,17 @@ try {
   await shot("3f-click-coworker");
   await close.click();
 
+  step = "character sheet";
+  // The avatar at the top left opens the character sheet, which lists the talk with Devon.
+  await page.getByTestId("avatar-button").click();
+  const sheet = page.getByRole("dialog", { name: "Character sheet" });
+  await sheet.waitFor({ timeout: TIMEOUT });
+  await sheet.getByText("1 conversation", { exact: true }).waitFor({ timeout: TIMEOUT });
+  await sheet.getByText("Devon", { exact: false }).first().waitFor({ timeout: TIMEOUT });
+  await shot("3g-character-sheet");
+  await page.keyboard.press("Escape");
+  await sheet.waitFor({ state: "detached", timeout: TIMEOUT });
+
   step = "first person";
   // The eye button switches to first person at head height (SCR-049): S backs away from Devon
   // (the way we came), D turns in place, and the button switches back.

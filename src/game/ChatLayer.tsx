@@ -29,6 +29,8 @@ export interface ChatLayerProps {
   readonly onAiMessage: () => void;
   /** A coworker answered the player. */
   readonly onInteraction?: (personId: string) => void;
+  /** The player's line is addressed to this coworker (walkers stop, SCR-110). */
+  readonly onAddress?: (personId: string) => void;
   /** The notification history shown in the Events tab. */
   readonly events: EventLog;
   /** Something else (a panel, the computer, a menu, a floor choice) owns the keyboard. */
@@ -170,6 +172,9 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
         },
         onInteraction: (id) => {
           latest.current.onInteraction?.(id);
+        },
+        onAddress: (id) => {
+          latest.current.onAddress?.(id);
         },
         now: () => latest.current.events.now(),
         world: () => latest.current.world?.() ?? {},

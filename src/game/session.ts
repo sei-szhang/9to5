@@ -55,6 +55,9 @@ import type { CoworkerBadge, FirstPersonCamera } from "../render";
 import type { RunStats } from "./run-stats";
 
 export { SPOT_USE_M };
+/** A door within this distance of a walking coworker (beyond its half width) is drawn open. */
+const WALKER_DOOR_M = 0.9;
+
 /** How close (m) a click must land to a coworker to pick them. */
 const SPOT_CLICK_M = 0.8;
 
@@ -429,7 +432,22 @@ export class GameSession {
       walkTo: (p: Vec2): void => {
         this.moveTo(p, false);
       },
-      spots: () => this.options.scene?.spots ?? [],
+      spots: () =>
+        (this.options.scene?.spots ?? []).map((x) => ({
+          id: x.id,
+          floorId: x.floorId,
+          roomId: x.roomId,
+          position: x.position,
+          approach: x.approach,
+          label: x.label,
+        })),
+      /** A coworker's live pose: room, position, facing, walking (SCR-110). */
+      coworker: (id: string) => {
+        const p = this.options.scene?.walkers.pose(id);
+        return p && { ...p, paused: this.options.scene?.walkers.isPaused(id) ?? false };
+      },
+      /** Game clock as walkers see it. */
+      clock: () => this.clock(),
       playerPos: () => this.sim.playerTransform().pos,
       /** First-person state and where the player faces (SCR-049). */
       firstPerson: () => this.fp !== undefined,
@@ -509,17 +527,56 @@ export class GameSession {
   private floorLoads = 0;
 
   /**
+   * Moves the walking coworkers on with the game clock (SCR-110). Without a clock (no day length)
+   * nobody sets off.
+   */
+  private stepWalkers(dt: number): void {
+    const walkers = this.options.scene?.walkers;
+    const len = this.options.dayLengthMinutes;
+    if (!walkers || len === undefined || dt <= 0 || this.dayOver) return;
+    const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, len, this.day);
+    const player = this.sim.playerTransform();
+    walkers.update(dt, this.day, t.minuteOfDay + t.second / 60, this.models, {
+      floorId: player.floorId,
+      position: player.pos,
+    });
+  }
+
+  /**
+   * Doors a walker is passing through on the current floor: drawn open, but they reveal nothing
+   * (only the player's own doors explore rooms, SCR-110).
+   */
+  private walkerDoors(): string[] {
+    const walkers = this.options.scene?.walkers;
+    if (!walkers) return [];
+    const model = this.sim.model;
+    const out: string[] = [];
+    const near = [...walkers.poses().values()].filter(
+      (p) => p.walker && p.moving && p.floorId === model.floorId,
+    );
+    if (near.length === 0) return out;
+    for (const d of model.geometry.doors) {
+      const c = d.door.center;
+      const r = d.door.width / 2 + WALKER_DOOR_M;
+      if (near.some((p) => Math.hypot(p.position[0] - c[0], p.position[1] - c[1]) <= r))
+        out.push(d.door.id);
+    }
+    return out;
+  }
+
+  /**
    * Sends open doors and hidden rooms to the renderer when they change (SCR-031). A closed room's
    * contents stay hidden unless the player is in it or one of its doors is open.
    */
   private syncDoors(): void {
     const model = this.sim.model;
     const room = this.sim.currentRoom()?.id;
-    const key = `${model.floorId}#${this.sim.doors.revision}#${room ?? ""}#${this.floorLoads}`;
+    const walking = this.walkerDoors();
+    const key = `${model.floorId}#${this.sim.doors.revision}#${room ?? ""}#${this.floorLoads}#${walking.join(",")}`;
     if (key === this.doorKey) return;
     this.doorKey = key;
     const open = this.sim.doors.openOn(model.floorId);
-    this.renderer.setOpenDoors(open);
+    this.renderer.setOpenDoors(walking.length > 0 ? new Set([...open, ...walking]) : open);
     const shown = shownRooms(model, open, room);
     this.discovery.discover(model.floorId, shown);
     this.renderer.setHiddenRooms(
@@ -541,6 +598,7 @@ export class GameSession {
       const t0 = performance.now();
       const { steps } = this.loop.frame(now);
       if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
+      this.stepWalkers(steps / this.sim.config.tickHz);
     }
     this.syncFloor();
     this.syncDoors();
@@ -663,6 +721,38 @@ export class GameSession {
       halfAngle,
       range,
       contains: (p: Vec2) => inViewCone(t.pos, facing, p, halfAngle, range),
+    };
+  }
+
+  /**
+   * Holds a walking coworker for a few seconds, facing the player (a chat addressed them, or a
+   * talk opened by other means). Does nothing for coworkers who stay put (SCR-110).
+   */
+  pauseCoworker(id: string): void {
+    this.options.scene?.walkers.pause(id, this.sim.playerTransform().pos);
+  }
+
+  /**
+   * A coworker's frontal cone, like {@link viewCone} for the player: where they stand and face now
+   * (walkers turn as they walk). For NPC greetings (round-3 item 35).
+   */
+  coworkerCone(
+    id: string,
+    halfAngle: number = FIRST_PERSON_CONFIG.coneHalfAngleRad,
+    range: number = FIRST_PERSON_CONFIG.coneRangeM,
+  ): ViewCone | undefined {
+    const pose = this.options.scene?.walkers.pose(id);
+    if (!pose) return undefined;
+    const origin = pose.position;
+    const facing = pose.facing;
+    return {
+      floorId: pose.floorId,
+      origin,
+      facing,
+      direction: planVector(facing),
+      halfAngle,
+      range,
+      contains: (p: Vec2) => inViewCone(origin, facing, p, halfAngle, range),
     };
   }
 
@@ -1124,10 +1214,14 @@ export class GameSession {
     return false;
   }
 
-  /** A click on a coworker talks within reach and walks up to them otherwise. */
+  /**
+   * A click on a coworker talks within reach and walks up to them otherwise. A walker stops for a
+   * few seconds either way, turned toward the player (SCR-110).
+   */
   private clickSpot(spot: Spot): boolean {
     this.options.onObjectMenu?.(undefined);
     this.route = undefined;
+    this.options.scene?.walkers.pause(spot.id, this.sim.playerTransform().pos);
     if (this.spotNear(this.sim.playerTransform().pos, SPOT_USE_M) === spot) {
       this.options.onSpot?.(spot.id);
       return true;

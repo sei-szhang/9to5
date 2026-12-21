@@ -557,6 +557,9 @@ function PlayChat(props: {
       onInteraction={(id) => {
         logInteraction(props.props, recap, id);
       }}
+      onAddress={(id) => {
+        props.session.current?.pauseCoworker(id);
+      }}
       openSignal={props.openSignal}
       events={props.events}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
@@ -565,15 +568,22 @@ function PlayChat(props: {
 }
 
 /** The coworkers chat can reach: who they are and where they stand. */
+/** Who can answer a chat; floor, room and position stay live for walkers (SCR-110). */
 function chatPeople(scene: SessionScene | undefined): ChatPerson[] {
   return (scene?.decor.coworkers ?? []).map((c) => ({
     id: c.id,
     name: c.name,
     title: c.title,
     personality: c.personality.label,
-    floorId: c.floorId,
-    roomId: c.roomId,
-    position: c.position,
+    get floorId() {
+      return c.floorId;
+    },
+    get roomId() {
+      return c.roomId;
+    },
+    get position() {
+      return c.position;
+    },
   }));
 }
 

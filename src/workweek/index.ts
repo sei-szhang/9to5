@@ -43,3 +43,12 @@ export {
 } from "./run";
 export * from "./tasklist";
 export * from "./help";
+export {
+  departures,
+  stopPoint,
+  Walkers,
+  WALK_CONFIG,
+  type CoworkerPose,
+  type Departure,
+  type WalkObstacle,
+} from "./walking";

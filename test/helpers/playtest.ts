@@ -27,6 +27,7 @@ import {
 import { FloorModelCache } from "../../src/world";
 import {
   WorkWeekRun,
+  type CoworkerPose,
   type CoworkerView,
   type InboxMessage,
   type Scenario,
@@ -127,6 +128,7 @@ export class Playtest {
     for (let i = 0; i < n; i += 1) {
       this.sim.step(this.queue.drain(this.sim.tick));
       this.sim.notices.length = 0;
+      this.stepWalkers();
       this.syncWorld();
       this.syncClock();
     }
@@ -164,6 +166,26 @@ export class Playtest {
     this.minute = DAY_START_MINUTE;
     this.syncWorld();
     this.deliver();
+  }
+
+  /** Walking coworkers move on with the clock, as the session's `stepWalkers` does (SCR-110). */
+  private stepWalkers(): void {
+    const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, this.dayLengthMinutes, this.day);
+    const p = this.sim.playerTransform();
+    this.scene.walkers.update(
+      1 / this.sim.config.tickHz,
+      this.day,
+      t.minuteOfDay + t.second / 60,
+      this.models,
+      { floorId: p.floorId, position: p.pos },
+    );
+  }
+
+  /** A coworker's live pose (room, position, facing, walking) and whether a talk holds them. */
+  coworker(id: string): CoworkerPose & { readonly paused: boolean } {
+    const pose = this.scene.walkers.pose(id);
+    if (!pose) throw new Error(`No coworker ${id}`);
+    return { ...pose, paused: this.scene.walkers.isPaused(id) };
   }
 
   private currentMinute(): number {
@@ -339,6 +361,8 @@ export class Playtest {
    */
   talkTo(id: string): CoworkerView | undefined {
     if (!this.canTalkTo(id)) return undefined;
+    // A walker stops for a few seconds, turned toward the player (SCR-110).
+    this.scene.walkers.pause(id, this.position());
     const c = this.scene.decor.coworkers.find((x) => x.id === id);
     this.stats.talkedTo(id);
     if (c) recordInteraction(this.stats, this.scenario, c, this.day * 1440 + this.minute);

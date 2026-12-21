@@ -399,7 +399,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3, item 33 and answers.
 - Impact on other modules / phases: `workweek` (run, help, types), `game` (WorkWeekPanels), the demo's gameplay-rules.json. The character sheet will show the cooldown once it exists. #99 is replaced by this; #100 shrinks to the existing count of workstation AI Chat replies.
 
-## SCR-059: Day-end auto-save, End run, quit confirmation, scenario settings and Data tab
+## SCR-060: Day-end auto-save, End run, quit confirmation, scenario settings and Data tab
 - Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3b (items 6, 12, 13, 19)
 - Status: implemented-pending-spec
 - Spec sections affected: docs/workweek/gameplay-design.md (end of day, saves, scores); the scenario progress file (`.progress.json`, app-level, not a spec format).

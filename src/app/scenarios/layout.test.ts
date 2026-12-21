@@ -16,6 +16,7 @@ describe("scenario file layout (SCR-045)", () => {
       "lib/furnishing-bank.json",
       "lib/people-bank.json",
       "lib/schedule-bank.json",
+      "lib/social-question-bank.json",
       "lib/sudoku-puzzles-bank.json",
       "lib/task-bank.json",
       "lib/trivia-bank.json",

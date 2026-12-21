@@ -85,6 +85,10 @@ export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): L
     paths.decorationBank !== undefined
       ? read(reader, paths.decorationBank, "9to5-decoration-bank", problems)
       : undefined;
+  const socialQuestionBank =
+    paths.socialQuestionBank !== undefined
+      ? read(reader, paths.socialQuestionBank, "9to5-social-question-bank", problems)
+      : undefined;
   const blueprint = reader(paths.blueprint);
   if (blueprint === undefined) {
     problems.push({ file: paths.blueprint, id: undefined, message: "The file is missing." });
@@ -93,11 +97,15 @@ export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): L
   const setup: Setup = { ...setupDoc, files: paths, puzzleBanks: manifest.puzzleBanks };
   return {
     files: {
-      ...(docs as Omit<ScenarioFiles, "setup" | "puzzleBanks" | "finishes" | "decorationBank">),
+      ...(docs as Omit<
+        ScenarioFiles,
+        "setup" | "puzzleBanks" | "finishes" | "decorationBank" | "socialQuestionBank"
+      >),
       setup,
       puzzleBanks: puzzleBanks as unknown as ScenarioFiles["puzzleBanks"],
       finishes: finishes as ScenarioFiles["finishes"],
       decorationBank: decorationBank as ScenarioFiles["decorationBank"],
+      socialQuestionBank: socialQuestionBank as ScenarioFiles["socialQuestionBank"],
     },
     blueprint,
     problems,

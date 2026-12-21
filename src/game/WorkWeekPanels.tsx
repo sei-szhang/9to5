@@ -7,7 +7,6 @@ import {
   setCell,
   type CoworkerView,
   rangeText,
-  rangesFor,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
@@ -165,8 +164,8 @@ function WorkTalkPrompt(props: {
 
 /**
  * Social capital with this coworker (SCR-090): the award counter (up to three circles), and
- * without an LLM the "Test social interaction" button, which rolls the next award from the
- * coworker's preset ranges and shows the ranges with each result.
+ * without an LLM the "Test social interaction" button, which asks a question from the social
+ * question bank (SCR-160); the chosen answer rolls the award and the table shows its range.
  */
 function SocialPanel(props: {
   readonly run: WorkWeekRun;
@@ -178,7 +177,8 @@ function SocialPanel(props: {
   const count = run.socialCount(coworkerId);
   const left = SOCIAL_AWARD_CAP - count;
   const rolls = run.socialAwards.filter((a) => a.coworkerId === coworkerId);
-  const next = left > 0 ? rangesFor(run.socialRanges(coworkerId), count) : undefined;
+  const [asking, setAsking] = useState(false);
+  const asked = run.socialQuestion(coworkerId);
   return (
     <section class="ww-social" aria-label="Social capital" data-testid="social-panel">
       <p class="ww-social__head">
@@ -203,23 +203,37 @@ function SocialPanel(props: {
         ) : null
       ) : (
         <>
-          {next ? (
-            <p class="ww-social__hint" data-testid="social-next">
-              Next roll:{" "}
-              {SOCIAL_AXES.map((a) => `${SOCIAL_AXIS_INFO[a].short} ${rangeText(next[a])}`).join(
-                " · ",
-              )}
-            </p>
-          ) : null}
-          <button
-            type="button"
-            class="computer__button"
-            data-testid="social-test"
-            disabled={left <= 0}
-            onClick={() => run.testSocial(coworkerId)}
-          >
-            Test social interaction
-          </button>
+          {asked && asking ? (
+            <div class="ww-social__question" data-testid="social-question">
+              <p>{asked.question.question}</p>
+              {asked.question.answers.map((ans, i) => (
+                <button
+                  key={ans.id}
+                  type="button"
+                  class="computer__button"
+                  data-testid={`social-answer-${String(i)}`}
+                  onClick={() => {
+                    run.testSocial(coworkerId, i);
+                    setAsking(false);
+                  }}
+                >
+                  {`${"ABC"[i] ?? ""}. ${ans.text}`}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <button
+              type="button"
+              class="computer__button"
+              data-testid="social-test"
+              disabled={left <= 0}
+              onClick={() => {
+                setAsking(true);
+              }}
+            >
+              Test social interaction
+            </button>
+          )}
         </>
       )}
       {rolls.length > 0 ? <SocialRolls rolls={rolls} /> : null}

@@ -230,7 +230,7 @@ export class ChatController {
   /**
    * Scores `text` for social capital as `person` perceives it (SCR-090). Skipped when the
    * coworker is capped or the message repeats one they already scored (no LLM call then); an
-   * invalid reply awards nothing.
+   * invalid reply awards nothing. The scoring call counts as an AI message (SCR-160).
    */
   private async score(llm: ChatLlm, person: ChatPerson, text: string): Promise<void> {
     const social = this.deps.social;
@@ -249,6 +249,7 @@ export class ChatController {
           { leanings: social.leanings(person.id), earlier },
         ),
       );
+      this.deps.onAiMessage();
       const scores = parseScores(reply);
       if (!scores) {
         social.note?.(`social: invalid score reply for ${person.name}`);

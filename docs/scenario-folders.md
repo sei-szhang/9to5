@@ -19,6 +19,7 @@ content/user/my-office/
   bp/blueprint.json        the blueprint (the building), in bp/ next to cfg/ and lib/
   lib/                     the library: banks shared by every variant
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
+    social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  sudoku-puzzles-bank.json
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     configs: how a variant uses the library
@@ -56,7 +57,7 @@ from AI zip use it like every other schema.
 Paths are relative to the folder, lower-case, `/` between folders, ending in `.json`, never `..`.
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
-`scheduleBank` (required), `decorationBank` (optional, used by building finishes) and
+`scheduleBank` (required), `decorationBank` (optional, used by building finishes), `socialQuestionBank` (optional, SCR-160: the questions of the offline social test; without it one built-in question is used) and
 `puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`).
 
 **`variants`**: each variant uses the same blueprint and library with its own configs and its own

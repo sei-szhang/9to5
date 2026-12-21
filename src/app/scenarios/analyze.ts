@@ -38,7 +38,11 @@ export const ELEMENTS: readonly {
     formats: ["9to5-building-finishes", "9to5-decoration-bank"],
   },
   { id: "people", label: "People", formats: ["9to5-people-bank"] },
-  { id: "dialogue", label: "Dialogue", formats: ["9to5-dialogue-bank"] },
+  {
+    id: "dialogue",
+    label: "Dialogue",
+    formats: ["9to5-dialogue-bank", "9to5-social-question-bank"],
+  },
   { id: "tasks", label: "Tasks", formats: ["9to5-task-bank"] },
   {
     id: "schedule",
@@ -109,6 +113,7 @@ type LibKey =
   | "decorationBank"
   | "peopleBank"
   | "dialogueBank"
+  | "socialQuestionBank"
   | "triviaBank"
   | "taskBank"
   | "scheduleBank"
@@ -122,7 +127,7 @@ const ELEMENT_FILES: Readonly<
   furnishings: [["furnishingBank"], ["furnishingLayout"]],
   finishes: [["decorationBank"], ["finishes"]],
   people: [["peopleBank"], []],
-  dialogue: [["dialogueBank"], []],
+  dialogue: [["dialogueBank", "socialQuestionBank"], []],
   tasks: [["taskBank"], []],
   schedule: [["scheduleBank"], ["playerSchedule"]],
   rules: [[], ["rules"]],
@@ -268,6 +273,7 @@ const BANK_FORMATS: ReadonlySet<string> = new Set([
   "9to5-decoration-bank",
   "9to5-people-bank",
   "9to5-dialogue-bank",
+  "9to5-social-question-bank",
   "9to5-task-bank",
   "9to5-schedule-bank",
   "9to5-trivia-bank",

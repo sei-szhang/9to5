@@ -45,6 +45,7 @@ An arrow means "refers to ids in". If you rename or delete an id, fix everything
 
 ```
  people-bank ------> dialogue-bank
+ social-question-bank (optional; no references, the offline social test maps people-bank ranges to its answers)
  task-bank --------> dialogue-bank, trivia-bank, sudoku-puzzles-bank
  schedule-bank ----> task-bank
 
@@ -65,6 +66,7 @@ An arrow means "refers to ids in". If you rename or delete an id, fix everything
 - `decoration-bank.json`: wall and floor colors (presets).
 - `people-bank.json`: the coworkers: name, title, personality and looks.
 - `dialogue-bank.json`: what coworkers say, by personality, and the work-talk answers.
+- `social-question-bank.json` (optional): the questions "Test social interaction" asks when no AI is connected, three answers each.
 - `task-bank.json`: the tasks that can be offered: type, difficulty, rewards and timing.
 - `schedule-bank.json`: the timed events of a day (mail, meetings) and the tasks they offer.
 - `trivia-bank.json`, `sudoku-puzzles-bank.json`: the questions and puzzle boards that tasks draw on.

@@ -65,6 +65,14 @@ export const FORMATS: readonly FormatInfo[] = [
       "what coworkers say, grouped by personality and situation; each work-talk prompt has exactly three answers with a Reputation reward and penalty, each with its chance (adding to 100), mixing risky and safe answers",
   },
   {
+    format: "9to5-social-question-bank",
+    label: "Social",
+    group: "library",
+    depends: [],
+    about:
+      'the questions "Test social interaction" asks when no AI is connected, each with exactly three answers; the coworker\'s three social capital ranges are mapped to the answers at random',
+  },
+  {
     format: "9to5-task-bank",
     label: "Tasks",
     group: "library",

@@ -41,7 +41,7 @@ import { ChatLayer } from "./ChatLayer";
 import { EventLog } from "./events";
 import { LogWindow, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
-import type { ChatPerson } from "./chat";
+import { runSocial, type ChatPerson } from "./chat";
 import { AvatarHud } from "./AvatarHud";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { recordInteraction } from "./interactions";
@@ -557,6 +557,7 @@ function PlayChat(props: {
       onInteraction={(id) => {
         logInteraction(props.props, recap, id);
       }}
+      social={ww.run ? runSocial(ww.run) : undefined}
       openSignal={props.openSignal}
       events={props.events}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
@@ -1328,6 +1329,7 @@ function DayAndComputer(props: {
           notify={(kind, text) => {
             props.notify?.(kind, text);
           }}
+          llmOn={props.chat?.available === true}
           setBadges={(b) => {
             props.session.current?.setCoworkerBadges(b);
           }}

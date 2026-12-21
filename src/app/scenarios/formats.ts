@@ -53,7 +53,8 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "People",
     group: "library",
     depends: ["9to5-dialogue-bank"],
-    about: "the coworkers: names, titles, personalities and looks",
+    about:
+      "the coworkers: names, titles, personalities, looks and social capital ranges (per axis competence, warmth, assertiveness and conventionality, three {min, max} ranges of whole numbers -3..3 that fit the personality)",
   },
   {
     format: "9to5-dialogue-bank",

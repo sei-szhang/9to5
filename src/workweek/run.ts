@@ -7,6 +7,21 @@ import {
   reputationHelpBoost,
   solveMost,
 } from "./help";
+import {
+  SOCIAL_AWARD_CAP,
+  SOCIAL_AXES,
+  addScores,
+  dampenHalo,
+  leaningsOf,
+  presetRanges,
+  rangesFor,
+  rollScores,
+  zeroScores,
+  type SocialAward,
+  type SocialAxis,
+  type SocialRanges,
+  type SocialScores,
+} from "./social";
 import { isSolved, startBoard, type Board } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
@@ -115,6 +130,9 @@ export interface RunSnapshot {
   readonly ambientCount: Map<string, number>;
   readonly earnings: Earning[];
   readonly aiMessages: number;
+  /** Social capital totals and awards (SCR-090); absent in older saves. */
+  readonly social?: Record<SocialAxis, number>;
+  readonly socialAwards?: SocialAward[];
 }
 
 /**
@@ -187,6 +205,10 @@ export class WorkWeekRun {
   aiMessages = 0;
   /** Week minute of the last {@link advance}. */
   now = weekMinute(0, "09:00");
+  /** Social capital totals, -100..100 per axis (SCR-090). */
+  social: Record<SocialAxis, number> = zeroScores();
+  /** Every social capital award of the run, oldest first. */
+  readonly socialAwards: SocialAward[] = [];
   private readonly delivered = new Set<string>();
   private readonly retired = new Set<string>();
   /** Frozen prompt per `coworker/day`, and conversations finished that day. */
@@ -327,6 +349,8 @@ export class WorkWeekRun {
       ambientCount: this.ambientCount,
       earnings: this.earnings,
       aiMessages: this.aiMessages,
+      social: this.social,
+      socialAwards: this.socialAwards,
     });
   }
 
@@ -354,6 +378,8 @@ export class WorkWeekRun {
     this.reputation = s.reputation;
     this.now = s.now;
     this.aiMessages = s.aiMessages;
+    this.social = s.social ?? zeroScores();
+    this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
     this.changed();
   }
 
@@ -790,5 +816,96 @@ export class WorkWeekRun {
     if (!this.canProgress(a) || a.offer.task.activity.type !== "talk") return false;
     this.finish(a, 1, "done");
     return true;
+  }
+
+  // --- Social capital (round-3 item 37, SCR-090) ---
+
+  /** Awards coworker `coworkerId` has given this run (0..3: the circles over their head). */
+  socialCount(coworkerId: string): number {
+    return this.socialAwards.filter((a) => a.coworkerId === coworkerId).length;
+  }
+
+  /** True while the coworker can still award social capital this run. */
+  canAwardSocial(coworkerId: string): boolean {
+    return this.socialCount(coworkerId) < SOCIAL_AWARD_CAP;
+  }
+
+  /** The coworker's three preset ranges per axis (defaults where the people bank gives none). */
+  socialRanges(coworkerId: string): SocialRanges {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
+    return presetRanges(person?.socialCapital);
+  }
+
+  /** What the coworker tends to reward per axis, for the LLM scorer ({@link leaningsOf}). */
+  socialLeanings(coworkerId: string): Partial<Record<SocialAxis, string>> {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    return leaningsOf(
+      this.files.peopleBank.people.find((p) => p.id === c?.personId)?.socialCapital,
+    );
+  }
+
+  /** The player's messages that earned this coworker's earlier LLM awards (anti-spam context). */
+  socialTexts(coworkerId: string): string[] {
+    return this.socialAwards
+      .filter((a) => a.coworkerId === coworkerId && a.text !== undefined)
+      .map((a) => a.text ?? "");
+  }
+
+  private recordSocial(award: SocialAward): SocialAward {
+    this.social = addScores(this.social, award.scores);
+    this.socialAwards.push(award);
+    this.changed();
+    return award;
+  }
+
+  /**
+   * "Test social interaction" (no LLM): rolls the next award from the coworker's preset ranges
+   * (award 1 from the first range of each axis, and so on) with a stream seeded by the run seed,
+   * applies it and returns it. Undefined once the coworker has awarded three times.
+   */
+  testSocial(coworkerId: string): SocialAward | undefined {
+    if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
+    const n = this.socialCount(coworkerId);
+    if (n >= SOCIAL_AWARD_CAP) return undefined;
+    const ranges = rangesFor(this.socialRanges(coworkerId), n);
+    const scores = rollScores(ranges, this.rng(`social:${coworkerId}:${String(n)}`));
+    const { day } = this.today();
+    return this.recordSocial({
+      coworkerId,
+      day,
+      minute: this.now,
+      source: "test",
+      scores,
+      ranges,
+    });
+  }
+
+  /**
+   * Applies an LLM score of the player's message `text` (already validated). The anti-halo guard
+   * runs here; an all-zero score is "not enough to judge" and uses no award. Undefined when the
+   * coworker is capped or the score was neutral.
+   */
+  awardSocial(coworkerId: string, scores: SocialScores, text: string): SocialAward | undefined {
+    if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
+    if (!this.canAwardSocial(coworkerId)) return undefined;
+    const s = dampenHalo(scores);
+    if (SOCIAL_AXES.every((a) => s[a] === 0)) return undefined;
+    return this.recordSocial({
+      coworkerId,
+      day: this.today().day,
+      minute: this.now,
+      source: "llm",
+      scores: s,
+      text,
+    });
+  }
+
+  /** The change of each axis on 0-based weekday `day` (the end-of-day scorecard). */
+  socialOnDay(day: number): Record<SocialAxis, number> {
+    const out = zeroScores();
+    for (const a of this.socialAwards)
+      if (a.day === day) for (const k of SOCIAL_AXES) out[k] += a.scores[k];
+    return out;
   }
 }

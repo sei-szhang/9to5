@@ -23,6 +23,7 @@ export {
   type Scenario,
   type ScenarioLoad,
 } from "./scenario";
+export * from "./social";
 export * from "./sudoku";
 export * from "./time";
 export { glbJson, glbVariants } from "./glb";

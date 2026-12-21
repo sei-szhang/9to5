@@ -106,6 +106,25 @@
               }
             },
             "additionalProperties": false
+          },
+          "socialCapital": {
+            "type": "object",
+            "description": "Social capital preset ranges. Without an LLM, 'Test social interaction' rolls each award from them; with an LLM they tell the scorer how this person leans. A missing axis uses -1..1.",
+            "properties": {
+              "competence": {
+                "$ref": "#/$defs/socialRanges"
+              },
+              "warmth": {
+                "$ref": "#/$defs/socialRanges"
+              },
+              "assertiveness": {
+                "$ref": "#/$defs/socialRanges"
+              },
+              "conventionality": {
+                "$ref": "#/$defs/socialRanges"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -125,5 +144,36 @@
     "personalities",
     "people"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "socialRange": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": -3,
+          "maximum": 3
+        },
+        "max": {
+          "type": "integer",
+          "minimum": -3,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "socialRanges": {
+      "type": "array",
+      "description": "Three ranges: the first, second and third award roll from them in turn. Each end is a whole number from -3 to 3, min <= max.",
+      "items": {
+        "$ref": "#/$defs/socialRange"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
 }

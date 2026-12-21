@@ -1,64 +1,97 @@
 import { compileFloorPlan, formatProblem, validateFloorPlan } from "../../plan";
-import { parseBuilding, type BuildingSpec } from "../../core";
-import { formatScenarioProblem, loadScenario, type Scenario } from "../../workweek";
-import { BUILDING_FILE, formatOf } from "./analyze";
+import type { BuildingSpec } from "../../core";
+import {
+  dirOf,
+  formatScenarioProblem,
+  isPackageFile,
+  loadPackage,
+  packageName,
+  readPackage,
+  type Scenario,
+  type ScenarioPackage,
+} from "../../workweek";
 import type { ScenarioFolder } from "./bundled";
 
-/** What a scenario folder opens as: a full Work Week scenario, a lone building, or problems. */
+/** What a scenario folder opens as: a full scenario, a lone floor spec, or problems. */
 export type OpenedFolder =
   | {
       readonly kind: "scenario";
       readonly scenario: Scenario;
+      /** GLBs by path relative to the furnishing bank (as the bank's `assetPath` names them). */
       readonly assets: ReadonlyMap<string, Uint8Array>;
     }
   | { readonly kind: "building"; readonly spec: BuildingSpec }
   | { readonly kind: "failed"; readonly message: string };
 
+/** The `.scnr` file of a folder: `<folder>.scnr`, else the only `.scnr` at its top. */
+export function packageFileOf(folder: ScenarioFolder): string | undefined {
+  const own = packageName(folder.id);
+  if (folder.files.has(own)) return own;
+  return [...folder.files.keys()].find(isPackageFile);
+}
+
+/** The folder's parsed package, when it has a valid one. */
+export function packageOf(folder: ScenarioFolder): ScenarioPackage | undefined {
+  const file = packageFileOf(folder);
+  return file === undefined ? undefined : readPackage(file, folder.files.get(file)).pkg;
+}
+
 /**
- * Loads and validates a scenario folder. With a `setup.json` it loads the whole Work Week scenario
- * (and its finishes file, found by format); without one, a floor plan alone stays playable.
+ * Loads and validates a scenario folder through its `.scnr` package (SCR-050). A package with
+ * variants loads the variant `variantId` (else the first); one without is a floor spec alone,
+ * which stays playable.
  */
 export function openFolder(
   folder: ScenarioFolder,
   stamp: { readonly now: string; readonly appVersion: string },
   /** For Play: build and check only the start floor now (SCR-040). */
   lazyFloors = false,
+  variantId?: string,
 ): OpenedFolder {
   const { files } = folder;
-  if (formatOf(files.get("setup.json")) === "9to5-setup") {
-    const finishes = [...files].find(([, d]) => formatOf(d) === "9to5-building-finishes")?.[0];
-    const load = loadScenario(
+  const file = packageFileOf(folder);
+  if (file === undefined) {
+    return { kind: "failed", message: `This folder has no ${packageName(folder.id)} file.` };
+  }
+  const read = readPackage(file, files.get(file));
+  if (!read.pkg) {
+    return {
+      kind: "failed",
+      message: `${file} has problems: ${read.problems.map(formatScenarioProblem).join(" ")}`,
+    };
+  }
+  const pkg = read.pkg;
+  if (pkg.variants.length > 0 && pkg.library) {
+    const load = loadPackage(
       (name) => {
         const doc = files.get(name);
         return doc === undefined ? undefined : structuredClone(doc);
       },
-      "setup.json",
+      file,
       {
-        ...(finishes !== undefined ? { finishes } : {}),
         asset: (path) => folder.assets.get(path),
         ...stamp,
         lazyFloors,
+        ...(variantId !== undefined ? { variantId } : {}),
       },
     );
-    if (load.scenario) return { kind: "scenario", scenario: load.scenario, assets: folder.assets };
-    return {
-      kind: "failed",
-      message: `This scenario has problems: ${load.problems.map(formatScenarioProblem).join(" ")}`,
-    };
+    if (!load.scenario) {
+      return {
+        kind: "failed",
+        message: `This scenario has problems: ${load.problems.map(formatScenarioProblem).join(" ")}`,
+      };
+    }
+    const bankDir = dirOf(pkg.library.furnishingBank);
+    const assets = new Map(
+      [...folder.assets]
+        .filter(([k]) => k.startsWith(bankDir))
+        .map(([k, v]) => [k.slice(bankDir.length), v] as const),
+    );
+    return { kind: "scenario", scenario: load.scenario, assets };
   }
-  const building = files.get(BUILDING_FILE);
-  if (building !== undefined) {
-    const parsed = parseBuilding(structuredClone(building));
-    return parsed.ok
-      ? { kind: "building", spec: parsed.value }
-      : { kind: "failed", message: `The building file is invalid: ${parsed.error.message}` };
-  }
-  const planDoc = [...files.values()].find((d) => formatOf(d) === "9to5-floorplan");
+  const planDoc = files.get(pkg.floorSpec);
   if (planDoc === undefined) {
-    return {
-      kind: "failed",
-      message: "This folder has no floor plan, so there is nothing to walk.",
-    };
+    return { kind: "failed", message: `The floor spec ${pkg.floorSpec} is missing.` };
   }
   const check = validateFloorPlan(structuredClone(planDoc));
   if (!check.plan || !check.playable) {

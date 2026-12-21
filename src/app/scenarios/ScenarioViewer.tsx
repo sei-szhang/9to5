@@ -10,7 +10,7 @@ import { loadSpecText, saveSpec } from "../plans/spec-store";
 import { hrefFor, playHref } from "../router";
 import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { JsonFile } from "./JsonFile";
-import { META_FILE, newMeta } from "./meta";
+import { metaFileOf, newMeta } from "./meta";
 import { copyScenario, saveFolder, savedNote, textsOfFolder } from "./store";
 import { folderById } from "./useScenarios";
 import { makeZip, type ZipEntry } from "./zip";
@@ -28,7 +28,7 @@ const TOP_LABEL: Readonly<Record<TabId, string>> = {
 
 /**
  * Scenario Viewer and editor: one scenario as a whole, in three tabs (SCR-045). **Setup** holds
- * `scenario.json`, `setup.json` and the files that say how the banks are used; **Floor Spec** the
+ * the `.scnr` package, the variant configs (`cfg/`) and the files that say how the banks are used; **Floor Spec** the
  * floor plan (edit/view, or how to make one from an image); **Library** one sub-tab per bank.
  * Presets are read-only. For the rest the header Save and Discard cover the whole scenario, each
  * tab and sub-tab shows `*` while it has unsaved edits, and each tab has its own Save and Discard.
@@ -167,7 +167,7 @@ function TabBody(props: {
           empty="This scenario has no setup files."
           addMeta={() => {
             d.change(
-              META_FILE,
+              metaFileOf(row.id),
               JSON.stringify(newMeta(row.name, new Date().toISOString().slice(0, 10)), null, 2),
             );
           }}
@@ -219,7 +219,7 @@ function TabScope(props: {
 
 /**
  * The scenario's texts and their saved baseline: edit, discard and save by file name. A file is
- * dirty while its text differs from the baseline; saving writes it (local server, else this
+ * dirty while its text differs from the baseline; saving writes it (the connected `content/user/` folder, else this
  * browser) and makes it the new baseline.
  */
 function useDraft(props: {
@@ -268,8 +268,9 @@ function useDraft(props: {
       setNote(message);
       if (!message.startsWith("Saved")) return;
     } else {
-      const meta = texts.get(META_FILE);
-      if (meta !== undefined) changed.set(META_FILE, withModified(meta));
+      const metaFile = metaFileOf(row.id);
+      const meta = texts.get(metaFile);
+      if (meta !== undefined) changed.set(metaFile, withModified(meta));
       setNote(savedNote(await saveFolder(services.storage, row.id, changed), row.id));
     }
     setTexts((m) => new Map([...m, ...changed]));
@@ -352,7 +353,7 @@ async function saveBrowserPlan(services: AppServices, text: string): Promise<str
   return `Saved "${spec.name}" in this browser.`;
 }
 
-/** Today as `YYYY-MM-DD`, written into `modified` of a scenario.json text when it parses. */
+/** Today as `YYYY-MM-DD`, written into `modified` of a `.scnr` text when it parses. */
 function withModified(text: string): string {
   try {
     const doc = JSON.parse(text) as Record<string, unknown>;
@@ -428,7 +429,7 @@ function zipRoot(row: ScenarioSummary): string {
   return row.id.replace(/^[^/]+\//, "") || "scenario";
 }
 
-/** Every file of the scenario with its edits, plus a `scenario.json` when it had none. */
+/** Every file of the scenario with its edits, plus a `.scnr` when it had none. */
 function zipEntries(
   row: ScenarioSummary,
   texts: Texts,
@@ -437,7 +438,7 @@ function zipEntries(
   const enc = new TextEncoder();
   const root = zipRoot(row);
   const today = new Date().toISOString().slice(0, 10);
-  const names = new Set([...texts.keys(), META_FILE]);
+  const names = new Set([...texts.keys(), metaFileOf(row.id)]);
   const entries: ZipEntry[] = [...names].map((name) => ({
     path: `${root}/${name}`,
     data: enc.encode(texts.get(name) ?? JSON.stringify(newMeta(row.name, today), null, 2)),
@@ -464,6 +465,7 @@ function FileTabs(props: FilesProps): JSX.Element {
   const current = props.files.includes(name) ? name : (props.files[0] ?? "");
   if (props.files.length === 0) return <p class="muted">{props.empty}</p>;
   const text = props.texts.get(current);
+  const metaFile = metaFileOf(props.row.id);
   return (
     <div class="scn-nested">
       <Tabs
@@ -477,12 +479,12 @@ function FileTabs(props: FilesProps): JSX.Element {
           missing: !props.texts.has(n),
         }))}
       />
-      {current === META_FILE ? <MetaSummary row={props.row} /> : null}
-      {text === undefined && current === META_FILE && !props.readOnly ? (
+      {current === metaFile ? <MetaSummary row={props.row} /> : null}
+      {text === undefined && current === metaFile && !props.readOnly ? (
         <p>
-          <span class="muted">This scenario has no {META_FILE} yet. </span>
+          <span class="muted">This scenario has no {metaFile} yet. </span>
           <button type="button" class="ui-button" onClick={props.addMeta}>
-            Add {META_FILE}
+            Add {metaFile}
           </button>
         </p>
       ) : (

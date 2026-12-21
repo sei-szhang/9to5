@@ -1,8 +1,18 @@
-/** The metadata file every scenario folder carries (`scenario.json`, SCR-042). */
-export const META_FILE = "scenario.json";
+import { PACKAGE_FORMAT, PACKAGE_VERSION, packageName } from "../../workweek";
 
-/** The `format` value of the metadata file. */
-export const META_FORMAT = "9to5-scenario";
+/**
+ * The file every scenario folder carries: `<folder>.scnr` (SCR-050; it replaced `scenario.json`).
+ * It holds the metadata read here, the file list and the variants.
+ */
+export function metaFileOf(id: string): string {
+  return packageName(id);
+}
+
+/** The `format` value of the package file. */
+export const META_FORMAT = PACKAGE_FORMAT;
+
+/** Where a new scenario keeps its floor spec, next to the `.scnr`. */
+export const FLOOR_SPEC_FILE = "floor-spec.json";
 
 /**
  * Who made a scenario and where it came from. It holds only what the contents cannot say:
@@ -30,16 +40,16 @@ const TEXT = ["name", "description", "author", "source"] as const;
 const DATES = ["created", "modified"] as const;
 const DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2})?)?$/;
 
-/** Reads `scenario.json`; a missing file gives no fields and no problems. */
+/** Reads the metadata of a `.scnr` file; a missing file gives no fields and no problems. */
 export function readMeta(doc: unknown): MetaResult {
   if (doc === undefined) return { meta: {}, problems: [] };
   if (typeof doc !== "object" || doc === null || Array.isArray(doc)) {
-    return { meta: {}, problems: [`${META_FILE} must be a JSON object.`] };
+    return { meta: {}, problems: ["The .scnr file must be a JSON object."] };
   }
   const d = doc as Record<string, unknown>;
   const problems: string[] = [];
   if (d.format !== META_FORMAT) problems.push(`"format" must be "${META_FORMAT}".`);
-  if (d.version !== 1) problems.push('"version" must be 1.');
+  if (d.version !== PACKAGE_VERSION) problems.push(`"version" must be ${String(PACKAGE_VERSION)}.`);
   const meta: Record<string, string> = {};
   for (const key of [...TEXT, ...DATES]) {
     const v = d[key];
@@ -54,16 +64,17 @@ export function readMeta(doc: unknown): MetaResult {
   return { meta, problems };
 }
 
-/** A new metadata document for a scenario saved from the viewer. */
+/** A new `.scnr` document: metadata and a floor spec, no library or variants yet. */
 export function newMeta(name: string, today: string): Record<string, unknown> {
   return {
     format: META_FORMAT,
-    version: 1,
+    version: PACKAGE_VERSION,
     name,
     description: "",
     author: "",
     source: "",
     created: today,
     modified: today,
+    floorSpec: FLOOR_SPEC_FILE,
   };
 }

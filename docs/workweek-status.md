@@ -20,9 +20,10 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (table PR) | Task list is a sortable table with quick filters; lifecycle tests for #95 | SCR-048, D-105 |
 | (chat PR) | Chat window above the Menu with Chat and Events tabs and in-game time stamps; work talks raise an event; task list with status/type labels, Rewards line and "hh:mm left"; Tasks button at top left removed; version line removed from Settings | SCR-043, D-099 |
 | (first-person PR) | First-person view: eye button next to the camera buttons; W/S walk, A/D turn, Q/E strafe, right-drag looks around and eases back while walking; touch joystick; `GameSession.playerFacing()` / `viewCone()` for the chat cone | SCR-049, D-107 |
-| (chat cone PR) | Local chat is answered by the nearest coworker in a frontal cone (35°, 4 m, same room); Enter shows a flashing triangle on the floor; "No one in front of you" hint | SCR-050, D-108 |
+| (chat cone PR) | Local chat is answered by the nearest coworker in a frontal cone (35°, 4 m, same room); Enter shows a flashing triangle on the floor; "No one in front of you" hint | SCR-051, D-109 |
+| (scnr PR) | Scenario packages: `<folder>.scnr` lists the files (floor spec, `lib/` banks and GLBs, `cfg/` configs) and the variants; Full Scenario Test variants Alice and Bob; setup v3; `content/user/` folder grant with browser storage fallback and a status line; Import takes a `.scnr` (or a .zip); local scenario API removed | SCR-050, D-108 |
 
-How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Timed Play". Every scenario also offers Free Play (no clock). Content now lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `scenario.json` (SCR-041, `docs/scenario-folders.md`).
+How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Timed Play". Every scenario also offers Free Play (no clock). Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (floor spec next to it, banks in `lib/`, configs in `cfg/`) and its variants; the Full Scenario Test has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 
 ## Key decisions
 
@@ -30,6 +31,7 @@ How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Time
 - Solid furnishings and coworkers become `furnishing` obstacles. The loader checks that each footprint fits its room, that furnishings don't overlap, that door clearance is 0.75 m, and that every approach point can be reached from every start.
 - The demo world scale is pinned by the scenario (k = 1.6). Furnishings keep their GLB size.
 - Reputation is tracked from 1.1 (starts at 50, clamped to 0–100). EP and PP are awarded per the "Rewards" rules (SCR-039).
+- A variant's `player.startRoom` fixes the start computer's room; the run seed still picks among start computers in it and draws bank entries (SCR-050).
 - Play builds only the start floor up front (SCR-040). Scenario checks for other floors run on their first visit; the Scenario Editor and tests still check everything.
 - At 17:00 the run holds on the scorecard; Friday's scorecard ends the run. Saves are morning checkpoints kept in memory for the run on screen only.
 - Real floor plans and their JSON never go to GitHub. Fixtures are synthetic only.

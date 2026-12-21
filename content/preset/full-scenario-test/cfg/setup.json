@@ -1,26 +1,8 @@
 {
   "format": "9to5-setup",
-  "version": 2,
+  "version": 3,
   "id": "demo-workweek",
   "buildingId": "fb-workweek-demo",
-  "files": {
-    "floorplan": "example-floor.9to5.json",
-    "furnishingBank": "furnishing-bank.json",
-    "furnishingLayout": "furnishing-layout.json",
-    "peopleBank": "people-bank.json",
-    "dialogueBank": "dialogue-bank.json",
-    "triviaBank": "trivia-bank.json",
-    "taskBank": "task-bank.json",
-    "scheduleBank": "schedule-bank.json",
-    "playerSchedule": "player-schedule-setup.json",
-    "rules": "gameplay-rules.json"
-  },
-  "puzzleBanks": [
-    {
-      "gameType": "sudoku-6x6",
-      "file": "sudoku-puzzles-bank.json"
-    }
-  ],
   "coworkerPlacements": [
     {
       "id": "devon-at-office",

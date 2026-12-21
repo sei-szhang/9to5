@@ -1,6 +1,6 @@
 # Work Week content formats
 
-The [schema files](schemas) define structure. The rules below define cross-file and gameplay semantics. The [example setup](../../content/preset/work-week-demo/setup.json) is the bundle root. Each document has a format discriminator, schema version and stable document ID, except floorplan v1, which keeps its original structure.
+The [schema files](schemas) define structure. The rules below define cross-file and gameplay semantics. The [example setup](../../content/preset/full-scenario-test/full-scenario-test.scnr) is the bundle root. Each document has a format discriminator, schema version and stable document ID, except floorplan v1, which keeps its original structure.
 
 ## Files and ownership
 

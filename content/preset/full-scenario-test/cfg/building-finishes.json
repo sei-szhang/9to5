@@ -3,7 +3,6 @@
   "version": 1,
   "id": "demo-finishes-layout",
   "buildingId": "fb-workweek-demo",
-  "decorationBank": "decoration-bank.json",
   "defaultPresetId": "office-neutral",
   "proceduralWindows": false,
   "roomOverrides": [

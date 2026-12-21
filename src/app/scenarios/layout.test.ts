@@ -5,26 +5,27 @@ import { folderName, freeName } from "./store";
 
 describe("scenario file layout (SCR-045)", () => {
   it("puts the demo's banks in the Library and how they are used in Setup", () => {
-    const folder = bundledFolder("preset/work-week-demo");
+    const folder = bundledFolder("preset/full-scenario-test");
     expect(folder).toBeDefined();
     if (!folder) return;
     const layout = layoutFiles(summarizeFolder(folder), folder.files);
-    expect(layout.floorplan).toBe("example-floor.9to5.json");
+    expect(layout.floorplan).toBe("floor-spec.json");
     expect(layout.library).toEqual([
-      "decoration-bank.json",
-      "dialogue-bank.json",
-      "furnishing-bank.json",
-      "people-bank.json",
-      "schedule-bank.json",
-      "sudoku-puzzles-bank.json",
-      "task-bank.json",
-      "trivia-bank.json",
+      "lib/decoration-bank.json",
+      "lib/dialogue-bank.json",
+      "lib/furnishing-bank.json",
+      "lib/people-bank.json",
+      "lib/schedule-bank.json",
+      "lib/sudoku-puzzles-bank.json",
+      "lib/task-bank.json",
+      "lib/trivia-bank.json",
     ]);
-    expect(layout.setup.slice(0, 2)).toEqual(["scenario.json", "setup.json"]);
-    expect(layout.setup).toContain("furnishing-layout.json");
-    expect(layout.setup).toContain("player-schedule-setup.json");
-    expect(layout.setup).toContain("gameplay-rules.json");
-    expect(layout.setup).toContain("building-finishes.json");
+    expect(layout.setup.slice(0, 2)).toEqual(["full-scenario-test.scnr", "cfg/setup.json"]);
+    expect(layout.setup).toContain("cfg/furnishing-layout.json");
+    expect(layout.setup).toContain("cfg/furnishing-layout-palettes.json");
+    expect(layout.setup).toContain("cfg/player-schedule-setup.json");
+    expect(layout.setup).toContain("cfg/gameplay-rules.json");
+    expect(layout.setup).toContain("cfg/building-finishes.json");
   });
 
   it("names folders safely and avoids clashes", () => {

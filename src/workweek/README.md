@@ -3,8 +3,10 @@
 Work Week content (docs/workweek, SCR-033): loading, validation and, from Work Week 1.1, the run
 rules. Pure and DOM-free. Area: **Simulation**.
 
-- **Public API** (`index.ts`): `loadScenario(reader, setupName, { finishes, asset, now, appVersion })`
-  → `{ scenario?, problems }`; a `Scenario` holds the schema-checked files, the floor plan, the
+- **Public API** (`index.ts`): `loadPackage(reader, "<name>.scnr", { variantId, asset, now,
+appVersion })` reads the `.scnr` package (`package.ts`, SCR-050) and loads one variant;
+  `loadScenario(reader, manifest, options)` loads the files a manifest names. Both give
+  `{ scenario?, problems }`; a `Scenario` holds the schema-checked files, the floor plan, the
   playable `ScenarioWorld` (spec with footprints, furnishings and coworkers in game meters,
   eligible start computers) and resolved `Finishes`. Also the content types (`types.ts`),
   `formatScenarioProblem`, Sudoku rules (`sudoku.ts`) and week-time helpers (`time.ts`).

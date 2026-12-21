@@ -43,6 +43,11 @@ export function playHref(
   return `${hrefFor("play", buildingId)}?mode=${mode}${room}`;
 }
 
+/** The variant in a play hash (`variant=bob`, SCR-050), or undefined for the first one. */
+export function playVariantOf(hash: string): string | undefined {
+  return new URLSearchParams(hash.split("?")[1] ?? "").get("variant") ?? undefined;
+}
+
 /** The start room in a play hash (`start=floor/room`), or undefined. */
 export function playStartOf(hash: string): { floorId: string; roomId: string } | undefined {
   const value = new URLSearchParams(hash.split("?")[1] ?? "").get("start");

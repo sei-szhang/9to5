@@ -33,6 +33,8 @@ import {
   type TaskAttempt,
 } from "../../src/workweek";
 import { EventLog } from "../../src/game/events";
+import { recordInteraction } from "../../src/game/interactions";
+import { RunStats } from "../../src/game/run-stats";
 import { rewardNotice, talkNotice } from "../../src/game/WorkWeekLayer";
 
 /** Ticks one `walk` may take before it gives up (about 3 game minutes at 30 Hz). */
@@ -77,6 +79,8 @@ export class Playtest {
   readonly run: WorkWeekRun;
   readonly scene: SessionScene;
   readonly discovery = new Discovery();
+  /** The scorecard counters and the NPC interaction log, as the Play screen keeps them. */
+  readonly stats = new RunStats();
   readonly notifications: Notification[] = [];
   /** The Events tab's history: every notification, stamped with the game time. */
   readonly events = new EventLog(() => this.day * 1440 + this.minute);
@@ -333,7 +337,11 @@ export class Playtest {
    * the conversation panel would show, or undefined when too far away.
    */
   talkTo(id: string): CoworkerView | undefined {
-    return this.canTalkTo(id) ? this.run.view(id) : undefined;
+    if (!this.canTalkTo(id)) return undefined;
+    const c = this.scene.decor.coworkers.find((x) => x.id === id);
+    this.stats.talkedTo(id);
+    if (c) recordInteraction(this.stats, this.scenario, c, this.day * 1440 + this.minute);
+    return this.run.view(id);
   }
 
   /** True when the player is close enough to the start computer to use it. */

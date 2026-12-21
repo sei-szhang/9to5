@@ -1,6 +1,14 @@
 import { nextLeg, type RouteLeg } from "./floor-map";
 import { type ObjectAction, type ObjectInfo } from "./object-info";
-import { CellFlag, EventBus, Rng, type BuildingSpec, type CoreEvents, type Vec2 } from "../core";
+import {
+  CellFlag,
+  EventBus,
+  Rng,
+  eyeHeightM,
+  type BuildingSpec,
+  type CoreEvents,
+  type Vec2,
+} from "../core";
 import {
   createRenderer,
   drawMinimapBase,
@@ -336,6 +344,7 @@ export class GameSession {
       lowWalls: options.lowWalls,
     });
     if (options.scene) this.renderer.setDecor(options.scene.decor);
+    this.eyeHeightM = eyeHeightM(options.scene?.decor.playerLook);
     this.syncFloor();
     this.bindInput();
     const stats = options.stats;
@@ -657,6 +666,9 @@ export class GameSession {
     };
   }
 
+  /** Eye height of the first-person camera: scales with the player's height attribute. */
+  private eyeHeightM: number = FIRST_PERSON_CONFIG.eyeHeightM;
+
   private fpInput(): FirstPersonInput {
     return firstPersonInput(this.keys, this.joystick);
   }
@@ -667,7 +679,7 @@ export class GameSession {
       ? {
           yaw: fp.viewYaw(),
           pitch: fp.lookPitch,
-          eyeHeightM: FIRST_PERSON_CONFIG.eyeHeightM,
+          eyeHeightM: this.eyeHeightM,
           fovDeg: FIRST_PERSON_CONFIG.fovDeg,
         }
       : undefined;

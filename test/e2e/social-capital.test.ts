@@ -28,7 +28,9 @@ function chatFor(g: Playtest, send: (m: readonly { content: string }[]) => Promi
     spot: () => ({ floorId: g.floorId(), roomId: g.roomId(), pos: g.position() }),
     cone: () => ({ floorId: g.floorId(), origin: g.position(), contains: () => true }),
     speak: () => undefined,
-    onAiMessage: () => undefined,
+    onAiMessage: () => {
+      g.run.countAiMessage();
+    },
     social: runSocial(g.run),
     setTimer: () => 0,
     clearTimer: () => undefined,
@@ -36,7 +38,7 @@ function chatFor(g: Playtest, send: (m: readonly { content: string }[]) => Promi
 }
 
 describe("Social capital (round-3 item 37)", () => {
-  it("Test social interaction three times fills the bars and circles, then stops", () => {
+  it("Test social interaction answers three questions offline, then stops", () => {
     const g = new Playtest(demoScenario());
     expect(g.walkToCoworker(DEVON)).toBe(true);
     expect(g.talkTo(DEVON)).toBeDefined();
@@ -44,12 +46,17 @@ describe("Social capital (round-3 item 37)", () => {
 
     const total = zeroScores();
     for (let i = 1; i <= 3; i += 1) {
-      const a = g.run.testSocial(DEVON);
+      const asked = g.run.socialQuestion(DEVON);
+      expect(asked?.question.answers).toHaveLength(3);
+      const a = g.run.testSocial(DEVON, i % 3);
+      expect(a?.question?.id).toBe(asked?.question.id);
       expect(a).toBeDefined();
       for (const axis of SOCIAL_AXES) total[axis] += a?.scores[axis] ?? 0;
       expect(coworkerBadges(g.run).get(DEVON)?.social).toBe(i);
     }
-    expect(g.run.testSocial(DEVON)).toBeUndefined();
+    expect(g.run.socialQuestion(DEVON)).toBeUndefined();
+    expect(g.run.testSocial(DEVON, 0)).toBeUndefined();
+    expect(g.run.aiMessages).toBe(0);
     expect(coworkerBadges(g.run).get(DEVON)?.social).toBe(3);
     expect(coworkerBadges(g.run).get("mira-at-office")?.social).toBe(0);
     expect(g.run.social).toEqual(total);
@@ -71,7 +78,7 @@ describe("Social capital (round-3 item 37)", () => {
     const g2 = new Playtest(demoScenario());
     if (save?.run) g2.run.restore(save.run);
     expect(g2.run.social).toEqual(total);
-    expect(g2.run.testSocial(DEVON)).toBeUndefined();
+    expect(g2.run.testSocial(DEVON, 0)).toBeUndefined();
   });
 
   it("scores a chat message with a stubbed LLM, skips repeats and stops at three", async () => {
@@ -92,6 +99,8 @@ describe("Social capital (round-3 item 37)", () => {
 
     await chat.say("I finished the deployment checklist ahead of schedule.");
     expect(send).toHaveBeenCalledTimes(2);
+    // Both the reply and the scoring call count towards AI usage (SCR-160).
+    expect(g.run.aiMessages).toBe(2);
     const scorer = prompts[1] ?? "";
     expect(scorer).toContain("Devon");
     expect(scorer).toContain("Leanings:");
@@ -106,6 +115,7 @@ describe("Social capital (round-3 item 37)", () => {
     // The same sentiment again: Devon replies, but no scoring call and no award.
     await chat.say("I finished the deployment checklist ahead of schedule!");
     expect(send).toHaveBeenCalledTimes(3);
+    expect(g.run.aiMessages).toBe(3);
     expect(g.run.socialCount(DEVON)).toBe(1);
 
     await chat.say("Could you review my test plan before lunch?");

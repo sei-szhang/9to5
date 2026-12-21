@@ -205,6 +205,25 @@ function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string
     }
 }
 
+function checkSocialQuestions(f: ScenarioFiles, out: Out): void {
+  const file = f.setup.files.socialQuestionBank;
+  const qs = f.socialQuestionBank?.questions;
+  if (file === undefined || !qs) return;
+  duplicates(
+    file,
+    qs.map((q) => q.id),
+    "social question",
+    out,
+  );
+  for (const q of qs)
+    duplicates(
+      file,
+      q.answers.map((a) => a.id),
+      `answer of ${q.id}, the`,
+      out,
+    );
+}
+
 function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
   const personalities = new Set(f.peopleBank.personalities.map((p) => p.id));
   duplicates(
@@ -637,6 +656,7 @@ export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProble
   const out: Out = [];
   checkSetup(f, plan, out);
   checkPeopleAndDialogue(f, out);
+  checkSocialQuestions(f, out);
   checkTrivia(f, out);
   checkPuzzles(f, out);
   checkTasks(f, out);

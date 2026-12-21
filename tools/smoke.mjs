@@ -203,9 +203,14 @@ try {
   await shot("3f-click-coworker");
 
   step = "test social interaction";
-  // No LLM in the smoke test: the dialog offers "Test social interaction" three times (SCR-090).
+  // No LLM in the smoke test: "Test social interaction" asks a question three times (SCR-160).
   const test = page.getByTestId("social-test");
-  for (let i = 0; i < 3; i += 1) await test.click();
+  for (let i = 0; i < 3; i += 1) {
+    await test.click();
+    await page.getByTestId("social-question").waitFor({ timeout: TIMEOUT });
+    if (i === 0) await shot("3f1-social-question");
+    await page.getByTestId(`social-answer-${String(i)}`).click();
+  }
   await page
     .getByTestId("social-count")
     .getByText("No more this run")

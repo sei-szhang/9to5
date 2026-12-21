@@ -4,7 +4,7 @@
  * only applied to documents that passed those schemas.
  */
 import type { PersonLookInput } from "../core";
-import type { SocialRanges } from "./social";
+import type { SocialQuestionBank, SocialRanges } from "./social";
 
 /** A workday. */
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
@@ -92,6 +92,7 @@ export interface ScenarioPaths {
   readonly rules: string;
   readonly finishes?: string;
   readonly decorationBank?: string;
+  readonly socialQuestionBank?: string;
 }
 
 /**
@@ -421,6 +422,8 @@ export interface ScenarioFiles {
   readonly puzzleBanks: readonly PuzzleBank[];
   readonly finishes: BuildingFinishes | undefined;
   readonly decorationBank: DecorationBank | undefined;
+  /** Questions for "Test social interaction" without an LLM (SCR-160); a built-in one if absent. */
+  readonly socialQuestionBank: SocialQuestionBank | undefined;
 }
 
 /** A problem found while loading a scenario, naming the file and the affected ID. */

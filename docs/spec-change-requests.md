@@ -509,6 +509,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback round 3c: test one area without waiting, and see what changed after pulling a new build.
 - Impact on other modules / phases: `app/scenarios` (`badges.ts`, progress), `app/play` (PlayLobby, PlayRoute records last played). Progress file stays version 1 (new optional field). Later presets (meetings, access, epics, NPC behaviours) are added by their own threads and add a line to `modified` when changed.
 
+## SCR-160: Offline social test asks questions; every LLM call counts as AI usage
+- Date / milestone: 2026-12-21, round-3 brief L.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (`library`), docs/scenario-map.md, docs/workweek/content-formats.md, `scenario.v3.schema.json` (new optional `library.socialQuestionBank`), new `social-question-bank.v1.schema.json`, people-bank ranges (meaning).
+- Change: With no AI connected, "Test social interaction" shows a question from the new optional `9to5-social-question-bank` (`lib/social-question-bank.json`): questions with exactly three answers. The coworker's three preset ranges per axis are mapped to the three answers by a random permutation seeded by the run seed (per coworker and award); the chosen answer rolls its award from that range. Questions come from a seeded shuffle of the pool, so a coworker's three questions differ when the pool has three or more and repeat otherwise; a scenario without the bank uses one built-in question. The 3-awards-per-coworker-per-run cap is unchanged. Previously the n-th test rolled from the n-th range. Every LLM call counts towards "AI messages" (character sheet, scorecard): the social scoring call now counts too, as well as the coworker's chat reply.
+- Reason: Human feedback (round 3): the offline test should feel like a choice with consequences, and AI usage must count all calls.
+- Impact on other modules / phases: `workweek` (social.ts, run.ts, load/package/check, types), `game` (SocialPanel, chat.ts), `app/scenarios` (formats, analyze), Full Scenario Test and Test: Social & reputation presets (new bank), docs. Older scenarios without the bank still load. `WorkWeekRun.testSocial` now takes the answer index; awards may carry `question: { id, answerId }`.
+
 ## SCR-110: Walking coworkers
 - Date / milestone: 2026-12-21, round-3 item 25.
 - Status: implemented-pending-spec

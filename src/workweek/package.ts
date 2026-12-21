@@ -31,6 +31,7 @@ const date = z.string().regex(DATE, "must be a date such as 2026-12-21");
 const library = z.strictObject({
   furnishingBank: path,
   decorationBank: path.optional(),
+  socialQuestionBank: path.optional(),
   peopleBank: path,
   dialogueBank: path,
   triviaBank: path,
@@ -264,6 +265,7 @@ export function manifestOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadManife
     rules: v.config.rules,
     ...(v.config.finishes !== undefined ? { finishes: v.config.finishes } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
+    ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
   };
   return { paths, puzzleBanks: lib.puzzleBanks };
 }

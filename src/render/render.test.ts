@@ -15,6 +15,7 @@ import {
 } from "./camera-math";
 import { animateCuts, cutTargets } from "./cutaway";
 import { fromMinimap, minimapTransform, toMinimap } from "./minimap";
+import { planGeometry } from "./meshes";
 import { cutWallHeight, resolvePick, WALL_STEP_BACK_M } from "./picking";
 
 const DEG = Math.PI / 180;
@@ -209,5 +210,25 @@ describe("picking (issue #20)", () => {
     expect(cutWallHeight(3, 0, 0.3)).toBeCloseTo(3);
     expect(cutWallHeight(3, 1, 0.3)).toBeCloseTo(0.9);
     expect(cutWallHeight(3, 0.5, 0.3)).toBeCloseTo(1.95);
+  });
+});
+
+describe("floor slabs face up (D-104, issue #110)", () => {
+  it("winds every triangle counter-clockwise seen from above, whatever the polygon winding", () => {
+    for (const positions of [
+      [0, 0, 4, 0, 4, 3, 0, 3], // y-down winding
+      [0, 0, 0, 3, 4, 3, 4, 0], // the other way round
+    ]) {
+      const g = planGeometry([{ positions, indices: [0, 1, 2, 0, 2, 3] }] as never, 0);
+      const pos = g.getAttribute("position");
+      const idx = g.getIndex()!;
+      for (let t = 0; t < idx.count; t += 3) {
+        const [a, b, c] = [idx.getX(t), idx.getX(t + 1), idx.getX(t + 2)];
+        const ny =
+          (pos.getZ(b) - pos.getZ(a)) * (pos.getX(c) - pos.getX(a)) -
+          (pos.getX(b) - pos.getX(a)) * (pos.getZ(c) - pos.getZ(a));
+        expect(ny).toBeGreaterThan(0);
+      }
+    }
   });
 });

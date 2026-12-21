@@ -81,7 +81,9 @@ describe("schema example", () => {
         .find((f) => f.id === id)!
         .obstacles.filter((o) => o.kind === "stair-treads");
       expect(treads).toHaveLength(1);
-      const boxes = cache.get(id).geometry.boxes.find((b) => b.kind === "stair")!.instances;
+      // The stairs rise from floor 1 and lead down from floor 2 (D-104).
+      const kind = id === "f1-floor" ? "stair" : "stair-down";
+      const boxes = cache.get(id).geometry.boxes.find((b) => b.kind === kind)!.instances;
       expect(boxes).toHaveLength(8);
       // The treads stay inside the stairwell (x 20 to 24, y 0 to 5 m) and clear of its stop.
       for (const b of boxes) {
@@ -93,7 +95,9 @@ describe("schema example", () => {
       // are thin along y, spread along y, and the lowest step is the one nearest the door.
       const sorted = [...boxes].sort((a, b) => a.position[2] - b.position[2]);
       for (const b of boxes) expect(b.size[2]).toBeLessThan(b.size[0]);
-      expect(sorted[sorted.length - 1]!.size[1]).toBeLessThan(sorted[0]!.size[1]);
+      const [near, far] = [sorted[sorted.length - 1]!, sorted[0]!];
+      if (kind === "stair") expect(near.size[1]).toBeLessThan(far.size[1]);
+      else expect(near.size[1]).toBeGreaterThan(far.size[1]);
     }
   });
 });

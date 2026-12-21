@@ -26,7 +26,9 @@ export type BoxKind =
   | "elevator-panel"
   | "column"
   | "shaft"
-  | "stair";
+  | "stair"
+  /** Treads that descend from the landing (stairs down, D-104). */
+  | "stair-down";
 
 /** Procedural prop kinds (doc 07 §3). */
 export type PropKind =
@@ -218,7 +220,7 @@ export function describeGeometry(
         kind: "restricted-frame",
         instances: doors.filter((d) => d.closed).flatMap((d) => restrictedFrame(d, config)),
       },
-      ...obstacleBoxes(floor, config),
+      ...obstacleBoxes(spec, floor, config),
     ],
     props: props(spec, floor, walls, rooms),
     doors: doors
@@ -494,12 +496,14 @@ function restrictedFrame(d: PlanDoor, config: WorldConfig): BoxInstance[] {
 }
 
 function obstacleBoxes(
+  spec: BuildingSpec,
   floor: FloorSpec,
   config: WorldConfig,
 ): { kind: BoxKind; instances: BoxInstance[] }[] {
   const columns: BoxInstance[] = [];
   const shafts: BoxInstance[] = [];
   const stairs: BoxInstance[] = [];
+  const stairsDown: BoxInstance[] = [];
   for (const o of floor.obstacles) {
     // Furnishing footprints are drawn by the furnishing layer (SCR-033).
     if (o.kind === "furnishing") continue;
@@ -508,8 +512,12 @@ function obstacleBoxes(
     const zs = poly.map((p) => p[1]);
     const min: Vec2 = [Math.min(...xs), Math.min(...zs)];
     const max: Vec2 = [Math.max(...xs), Math.max(...zs)];
-    if (o.kind === "stair-treads") stairs.push(...stairSteps(floor, min, max, config));
-    else {
+    if (o.kind === "stair-treads") {
+      const kind = stairKindAt(spec, floor, [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2]);
+      const parts = stairSteps(floor, min, max, config, kind);
+      stairs.push(...parts.up);
+      stairsDown.push(...parts.down);
+    } else {
       const box: BoxInstance = {
         position: [(min[0] + max[0]) / 2, 0, (min[1] + max[1]) / 2],
         size: [max[0] - min[0], floor.wallHeightM, max[1] - min[1]],
@@ -522,7 +530,39 @@ function obstacleBoxes(
     { kind: "column", instances: columns },
     { kind: "shaft", instances: shafts },
     { kind: "stair", instances: stairs },
+    { kind: "stair-down", instances: stairsDown },
   ];
+}
+
+/** Which way a flight of stairs leads from a floor (D-104). */
+export type StairKind = "up" | "down" | "both";
+
+/**
+ * How a stairwell connects from `level`, given the levels of all its stops: up when it only
+ * reaches higher floors, down when it only reaches lower ones, both when it reaches both.
+ * A stairwell that reaches nothing else counts as up.
+ */
+export function stairKind(level: number, stopLevels: readonly number[]): StairKind {
+  const up = stopLevels.some((l) => l > level);
+  const down = stopLevels.some((l) => l < level);
+  return up && down ? "both" : down ? "down" : "up";
+}
+
+/** The stair kind of the stairs connector whose stop on `floor` is nearest `center` (plan m). */
+function stairKindAt(spec: BuildingSpec, floor: FloorSpec, center: Vec2): StairKind {
+  let best: { kind: StairKind; d: number } | undefined;
+  for (const c of spec.connectors) {
+    if (c.kind !== "stairs") continue;
+    const stop = c.stops.find((s) => s.floorId === floor.id);
+    if (!stop) continue;
+    const d = distance(toPlan(floor, stop.position), center);
+    if (best && best.d <= d) continue;
+    const levels = c.stops.map(
+      (s) => spec.floors.find((f) => f.id === s.floorId)?.level ?? floor.level,
+    );
+    best = { kind: stairKind(floor.level, levels), d };
+  }
+  return best?.kind ?? "up";
 }
 
 /**
@@ -530,7 +570,52 @@ function obstacleBoxes(
  * The run lies along the axis in which the badge sits outside the block; without a badge outside
  * (hallway presets) it follows the long axis.
  */
-function stairSteps(floor: FloorSpec, min: Vec2, max: Vec2, config: WorldConfig): BoxInstance[] {
+function stairSteps(
+  floor: FloorSpec,
+  min: Vec2,
+  max: Vec2,
+  config: WorldConfig,
+  kind: StairKind,
+): { up: BoxInstance[]; down: BoxInstance[] } {
+  const center: Vec2 = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2];
+  const { alongX, away } = stairRun(floor, min, max);
+  const n = config.stairSteps;
+  const length = alongX ? max[0] - min[0] : max[1] - min[1];
+  const fullDepth = alongX ? max[1] - min[1] : max[0] - min[0];
+  const maxHeight = 1.2;
+  // Up: steps climb away from the landing. Down: they fall away from it. Both: two lanes side
+  // by side, the up flight on the low side of the stairwell and the down flight on the other.
+  const lanes: { dir: "up" | "down"; offset: number; depth: number }[] =
+    kind === "both"
+      ? [
+          { dir: "up", offset: -fullDepth / 4, depth: fullDepth / 2 },
+          { dir: "down", offset: fullDepth / 4, depth: fullDepth / 2 },
+        ]
+      : [{ dir: kind, offset: 0, depth: fullDepth }];
+  const out = { up: [] as BoxInstance[], down: [] as BoxInstance[] };
+  for (const lane of lanes) {
+    for (let i = 0; i < n; i += 1) {
+      // `i` counts steps away from the landing; `k` is the step's slot along the run.
+      const t = ((away ? i : n - 1 - i) + 0.5) / n;
+      const h = (lane.dir === "up" ? i + 1 : n - i) / n;
+      const across = (alongX ? center[1] : center[0]) + lane.offset;
+      out[lane.dir].push({
+        position: alongX ? [min[0] + t * length, 0, across] : [across, 0, min[1] + t * length],
+        size: alongX
+          ? [length / n, h * maxHeight, lane.depth]
+          : [lane.depth, h * maxHeight, length / n],
+        rotationY: 0,
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * The axis a stair block runs along and whether the landing is at its low end: the stairs badge
+ * nearest the block lies outside it along the run; without one the long axis is used.
+ */
+function stairRun(floor: FloorSpec, min: Vec2, max: Vec2): { alongX: boolean; away: boolean } {
   const center: Vec2 = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2];
   const badges = floor.pois.filter((p) => p.kind === "stairs-up" || p.kind === "stairs-down");
   const nearest = badges
@@ -543,27 +628,8 @@ function stairSteps(floor: FloorSpec, min: Vec2, max: Vec2, config: WorldConfig)
     if (outX > outY) alongX = true;
     else if (outY > outX) alongX = false;
   }
-  const rising = nearest ? (alongX ? nearest[0] < center[0] : nearest[1] < center[1]) : true;
-  const n = config.stairSteps;
-  const length = alongX ? max[0] - min[0] : max[1] - min[1];
-  const depth = alongX ? max[1] - min[1] : max[0] - min[0];
-  const maxHeight = 1.2;
-  const steps: BoxInstance[] = [];
-  for (let i = 0; i < n; i += 1) {
-    const k = rising ? i : n - 1 - i;
-    const t = (k + 0.5) / n;
-    const pos = alongX
-      ? ([min[0] + t * length, 0, center[1]] as const)
-      : ([center[0], 0, min[1] + t * length] as const);
-    steps.push({
-      position: pos,
-      size: alongX
-        ? [length / n, ((i + 1) / n) * maxHeight, depth]
-        : [depth, ((i + 1) / n) * maxHeight, length / n],
-      rotationY: 0,
-    });
-  }
-  return steps;
+  const away = nearest ? (alongX ? nearest[0] < center[0] : nearest[1] < center[1]) : true;
+  return { alongX, away };
 }
 
 /** Unit normal from the nearest wall piece toward `p` (props stand with their back to it). */

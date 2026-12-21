@@ -11,6 +11,7 @@ import {
   roomAt,
   roomSpawn,
   roomsWhere,
+  stairKind,
   triangulate,
 } from "./index";
 
@@ -235,5 +236,24 @@ describe("roomSpawn (human feedback 3, 5)", () => {
     const picked = roomSpawn(demo, modelFor, new Rng(1), { floorId: "f2", roomId: target.id })!;
     expect(picked.floorId).toBe("f2");
     expect(roomAt(f2, picked.position)?.id).toBe(target.id);
+  });
+});
+
+describe("stairs by direction (D-104)", () => {
+  it("is up, down or both depending on the levels the stairwell reaches", () => {
+    expect(stairKind(1, [1, 2])).toBe("up");
+    expect(stairKind(2, [1, 2])).toBe("down");
+    expect(stairKind(2, [1, 2, 3])).toBe("both");
+    expect(stairKind(1, [1])).toBe("up");
+  });
+
+  it("draws up treads on the bottom floor, down treads on the top and both in between", () => {
+    const loop = loadPreset("preset-loop-office");
+    const loopCache = new FloorModelCache(loop);
+    const count = (floorId: string, kind: string) =>
+      loopCache.get(floorId).geometry.boxes.find((b) => b.kind === kind)?.instances.length ?? 0;
+    expect([count("f1", "stair") > 0, count("f1", "stair-down") > 0]).toEqual([true, false]);
+    expect([count("f2", "stair") > 0, count("f2", "stair-down") > 0]).toEqual([true, true]);
+    expect([count("f3", "stair") > 0, count("f3", "stair-down") > 0]).toEqual([false, true]);
   });
 });

@@ -128,6 +128,57 @@ try {
   await chat.getByRole("button", { name: "Close chat window" }).click();
   await chat.waitFor({ state: "detached", timeout: TIMEOUT });
 
+  step = "click a coworker";
+  // Walk to a spot a few meters from Devon, then click his chest: the click must hit the person
+  // (not the floor behind him), walk up to him and open the talk dialog (issue #111).
+  const devon = await page.evaluate(() =>
+    globalThis.__nineToFiveE2E.spots().find((s) => s.id === "devon-at-office"),
+  );
+  if (!devon) throw new Error("no coworker devon-at-office in the demo");
+  await page.evaluate(
+    (d) => globalThis.__nineToFiveE2E.walkTo([d.position[0] - 3.5, d.position[1]]),
+    devon,
+  );
+  await page.waitForFunction(
+    (d) => {
+      const p = globalThis.__nineToFiveE2E.playerPos();
+      return Math.hypot(p[0] - (d.position[0] - 3.5), p[1] - d.position[1]) < 0.6;
+    },
+    devon,
+    { timeout: TIMEOUT },
+  );
+  const chest = await page.evaluate(() => globalThis.__nineToFiveE2E.spotScreen("devon-at-office"));
+  if (!chest) throw new Error("coworker is not on screen");
+  // The ray hits the person: an object hit that names Devon, not the floor behind him.
+  const hit = await page.evaluate(([x, y]) => globalThis.__nineToFiveE2E.pick(x, y), chest);
+  if (hit.surface !== "object" || hit.objectPoint === undefined) {
+    throw new Error(`click on a coworker hit ${hit.surface}, not the person`);
+  }
+  if (
+    Math.hypot(hit.objectPoint[0] - devon.position[0], hit.objectPoint[1] - devon.position[1]) > 0.1
+  ) {
+    throw new Error("click on a coworker named another object");
+  }
+  // A click from afar walks up to him; a second click, in reach, talks.
+  await page.mouse.click(chest[0], chest[1]);
+  await page.waitForFunction(
+    (d) => {
+      const p = globalThis.__nineToFiveE2E.playerPos();
+      return Math.hypot(p[0] - d.approach[0], p[1] - d.approach[1]) < 0.5;
+    },
+    devon,
+    { timeout: TIMEOUT },
+  );
+  const chest2 = await page.evaluate(() =>
+    globalThis.__nineToFiveE2E.spotScreen("devon-at-office"),
+  );
+  await page.mouse.click(chest2[0], chest2[1]);
+  const close = page.getByRole("button", { name: "Close", exact: true });
+  await close.waitFor({ timeout: TIMEOUT });
+  await page.getByText("Delivery lead").first().waitFor({ timeout: TIMEOUT });
+  await shot("3f-click-coworker");
+  await close.click();
+
   step = "scenario editor";
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Work Week Demo").first().waitFor({ timeout: TIMEOUT });

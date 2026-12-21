@@ -4,7 +4,7 @@
   "id": "demo-finishes-layout",
   "buildingId": "fb-workweek-demo",
   "defaultPresetId": "office-neutral",
-  "proceduralWindows": false,
+  "proceduralWindows": true,
   "roomOverrides": [
     {
       "floorId": "f1-floor",
@@ -13,7 +13,28 @@
     },
     {
       "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "presetId": "kitchen-warm"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "presetId": "lobby-stone"
+    },
+    {
+      "floorId": "f1-floor",
       "spaceId": "f1-restroom",
+      "windows": false
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-it",
+      "presetId": "server-dark"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-conference",
+      "presetId": "conference-blue",
       "windows": false
     }
   ]

@@ -179,6 +179,88 @@
         "ppMin": -1,
         "ppMax": 8
       }
+    },
+    {
+      "id": "planning-medium",
+      "title": "Planning deep dive",
+      "description": "Answer one medium question from the Sprint Planning pool.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "agile",
+          "subcategoryId": "sprint-planning",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "review-hard",
+      "title": "Review versus retrospective",
+      "description": "Answer one hard question from the Sprint Planning pool.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "agile",
+          "subcategoryId": "sprint-planning",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 6,
+        "ppMin": -2,
+        "ppMax": 14
+      }
+    },
+    {
+      "id": "sudoku-medium",
+      "title": "Sudoku, medium",
+      "description": "Play a medium level from the Sudoku bank.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "sudoku-hard",
+      "title": "Sudoku, hard",
+      "description": "Play a hard level from the Sudoku bank.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 7,
+        "ppMin": -3,
+        "ppMax": 16
+      }
     }
   ]
 }

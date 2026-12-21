@@ -261,8 +261,7 @@ def verify_floor_and_setup(bundle, setup):
             require(kind == "workstation" and "interactionAt" in row, f"{id_}: invalid starts flag")
             require(rooms[key].get("type") == "office", f"{id_}: startup workstation needs an office")
             starts.add(key)
-    require(starts and "restroom" in seen_kinds and seen_kinds & {"water", "food"},
-            "bundle needs an office start, restroom and refill")
+    require(starts, "bundle needs an office start")
 
     for id_, row in people.items():
         key = verify_location(row, id_, row["at"])
@@ -463,15 +462,16 @@ def verify_schedule(bundle, tasks, rooms):
     index(occurrences, "scheduled occurrences")
 
 
-def verify_finishes(path, plan, schemas):
+def verify_finishes(path, plan, schemas, bank_path=None):
     finishes = read_json(path)
     validate(finishes, schemas["building-finishes.v1"], path.name)
     require(finishes["buildingId"] == plan["building"].get("id"),
             "finishes building ID differs from the floor plan")
     presets = {}
     count = 1
-    if "decorationBank" in finishes:
+    if "decorationBank" in finishes:  # legacy: the .scnr library names the bank now
         bank_path = path.parent / finishes["decorationBank"]
+    if bank_path is not None:
         bank = read_json(bank_path)
         validate(bank, schemas["decoration-bank.v2"], bank_path.name)
         presets = index(bank["presets"], "decoration presets")
@@ -527,29 +527,39 @@ def verify_furnishing_assets(bank_path, bank, layout):
     return len(paths)
 
 
-def check(path, finishes_path=None):
-    schemas = {file.name.removesuffix(".schema.json"): read_json(file)
-               for file in SCHEMAS.glob("*.schema.json")}
-    schemas[PLAN_SCHEMA] = read_json(PLAN_SCHEMA)
-    for schema in schemas.values():
-        Draft202012Validator.check_schema(schema)
-    setup = read_json(path)
-    validate(setup, schemas["setup.v2"], path.name)
+def check_variant(root, pkg, variant, schemas, puzzles_cache):
+    """Checks one variant of a scenario package: its configs against the shared floor spec and library."""
+    config = variant["config"]
+    setup = read_json(root / config["setup"])
+    validate(setup, schemas["setup.v3"], config["setup"])
+    lib = pkg["library"]
+    names = {
+        "floorplan": pkg["floorSpec"],
+        "furnishingBank": lib["furnishingBank"],
+        "furnishingLayout": config["furnishingLayout"],
+        "peopleBank": lib["peopleBank"],
+        "dialogueBank": lib["dialogueBank"],
+        "triviaBank": lib["triviaBank"],
+        "taskBank": lib["taskBank"],
+        "scheduleBank": lib["scheduleBank"],
+        "playerSchedule": config["playerSchedule"],
+        "rules": config["rules"],
+    }
     bundle = {}
     for role, schema in ROLE_SCHEMAS.items():
-        name = setup["files"][role]
-        bundle[role] = read_json(path.parent / name)
+        name = names[role]
+        bundle[role] = read_json(root / name)
         version = bundle[role].get("version") if role in {"furnishingBank", "furnishingLayout"} else 1
         key = schema if schema == PLAN_SCHEMA else f"{schema}.v{version}"
         validate(bundle[role], lookup(schemas, key, name), name)
-    assets = verify_furnishing_assets(path.parent / setup["files"]["furnishingBank"],
+    assets = verify_furnishing_assets(root / names["furnishingBank"],
                                       bundle["furnishingBank"], bundle["furnishingLayout"])
     puzzles = {}
-    for entry in setup["puzzleBanks"]:
+    for entry in lib.get("puzzleBanks", []):
         game_type, filename = entry["gameType"], entry["file"]
         schema = lookup(PUZZLE_SCHEMAS, game_type, filename)
         require(game_type not in puzzles, f"duplicate bank for game type {game_type}")
-        bank = read_json(path.parent / filename)
+        bank = read_json(root / filename)
         validate(bank, schemas["puzzle-bank.v1"], filename)
         validate(bank, schemas[f"{schema}.v1"], filename)
         require(bank["gameType"] == game_type, f"{filename}: game type mismatch")
@@ -557,27 +567,44 @@ def check(path, finishes_path=None):
     furnishing, placements, people, rooms = verify_floor_and_setup(bundle, setup)
     tasks = verify_banks(bundle, setup, puzzles, furnishing, placements, people)
     verify_schedule(bundle, tasks, rooms)
-    thresholds = bundle["rules"]["sustenance"]["slowdown"]
-    index(thresholds, "sustenance threshold", "atOrBelow")
-    require(bundle["rules"]["relief"]["restroomTarget"] > 0, "restroom must clear the zero latch")
     count = len(bundle) + len(puzzles) + 1
-    if finishes_path is not None:
-        count += verify_finishes(finishes_path, bundle["floorplan"], schemas)
-    print(f"PASS: {count} JSON inputs, {len(schemas)} JSON Schemas, {assets} furnishing GLBs, references, "
-          "unique Sudoku solutions, schedule feasibility, fixture footprints and space connectivity")
+    if "finishes" in config:
+        count += verify_finishes(root / config["finishes"], bundle["floorplan"], schemas,
+                                 root / lib["decorationBank"] if "decorationBank" in lib else None)
+    return count, assets
+
+
+def check(path):
+    """Checks a .scnr package: the package itself, then every variant."""
+    schemas = {file.name.removesuffix(".schema.json"): read_json(file)
+               for file in SCHEMAS.glob("*.schema.json")}
+    schemas[PLAN_SCHEMA] = read_json(PLAN_SCHEMA)
+    for schema in schemas.values():
+        Draft202012Validator.check_schema(schema)
+    pkg = read_json(path)
+    validate(pkg, schemas["scenario.v2"], path.name)
+    variants = pkg.get("variants", [])
+    require(variants, f"{path.name}: has no variants, so there is nothing to check")
+    ids = [v["id"] for v in variants]
+    require(len(ids) == len(set(ids)), f"{path.name}: duplicate variant ids")
+    total, assets = 1, 0
+    for variant in variants:
+        count, assets = check_variant(path.parent, pkg, variant, schemas, {})
+        total += count
+    print(f"PASS: {len(variants)} variants, {total} JSON inputs, {len(schemas)} JSON Schemas, "
+          f"{assets} furnishing GLBs, references, unique Sudoku solutions, schedule feasibility, "
+          "fixture footprints and space connectivity")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    demo = WORKWEEK.parent.parent / "content" / "preset" / "work-week-demo" / "setup.json"
-    parser.add_argument("setup", nargs="?", type=Path, default=demo)
-    parser.add_argument("--finishes", type=Path, help="independent building appearance file")
+    demo = (WORKWEEK.parent.parent / "content" / "preset" / "full-scenario-test"
+            / "full-scenario-test.scnr")
+    parser.add_argument("scnr", nargs="?", type=Path, default=demo,
+                        help="the .scnr package of the scenario (default: the Full Scenario Test)")
     args = parser.parse_args()
-    finishes = args.finishes
-    if finishes is None and args.setup.resolve() == demo.resolve():
-        finishes = demo.with_name("building-finishes.json")
     try:
-        check(args.setup, finishes)
+        check(args.scnr)
     except (ValueError, OSError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1

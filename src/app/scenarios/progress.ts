@@ -43,13 +43,13 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
   if (!text) return emptyProgress();
   try {
     const d = JSON.parse(text) as Partial<ScenarioProgress> | null;
-    if (typeof d !== "object" || d === null || d.version !== 1) return emptyProgress();
+    if (d?.version !== 1) return emptyProgress();
     const best: Record<string, BestScore> = {};
     for (const [k, v] of Object.entries(d.best ?? {})) {
       if (typeof v.pp === "number" && typeof v.at === "string") best[k] = { pp: v.pp, at: v.at };
     }
     const c = d.checkpoint;
-    const ok = typeof c?.save === "string" && typeof c?.variant === "string";
+    const ok = c !== undefined && typeof c.save === "string" && typeof c.variant === "string";
     return {
       version: 1,
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,

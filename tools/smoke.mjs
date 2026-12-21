@@ -177,7 +177,24 @@ try {
   await close.waitFor({ timeout: TIMEOUT });
   await page.getByText("Delivery lead").first().waitFor({ timeout: TIMEOUT });
   await shot("3f-click-coworker");
+
+  step = "test social interaction";
+  // No LLM in the smoke test: the dialog offers "Test social interaction" three times (SCR-090).
+  const test = page.getByTestId("social-test");
+  for (let i = 0; i < 3; i += 1) await test.click();
+  await page
+    .getByTestId("social-count")
+    .getByText("No more this run")
+    .waitFor({ timeout: TIMEOUT });
+  if (!(await test.isDisabled())) throw new Error("Test social interaction still enabled after 3");
+  const rolls = await page.getByTestId("social-rolls").locator("tbody tr").count();
+  if (rolls !== 3) throw new Error(`expected 3 social rolls, saw ${String(rolls)}`);
+  if ((await page.getByTestId("social-hud").getByRole("meter").count()) !== 4) {
+    throw new Error("the HUD does not show four social capital bars");
+  }
+  await shot("3f2-social-capital");
   await close.click();
+  await shot("3f3-social-circles");
 
   step = "character sheet";
   // The avatar at the top left opens the character sheet, which lists the talk with Devon.
@@ -188,6 +205,9 @@ try {
   await sheet.getByText("1 conversation", { exact: true }).waitFor({ timeout: TIMEOUT });
   await sheet.getByText("Devon", { exact: false }).first().waitFor({ timeout: TIMEOUT });
   await shot("3g-character-sheet");
+  await sheet.getByRole("tab", { name: "Reputation" }).click();
+  await sheet.getByTestId("social-awards").waitFor({ timeout: TIMEOUT });
+  await shot("3g2-character-sheet-social");
   await page.keyboard.press("Escape");
   await sheet.waitFor({ state: "detached", timeout: TIMEOUT });
 

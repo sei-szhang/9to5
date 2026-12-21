@@ -6,7 +6,13 @@ import {
   isFilled,
   setCell,
   type CoworkerView,
+  rangeText,
+  rangesFor,
+  SOCIAL_AWARD_CAP,
+  SOCIAL_AXES,
+  SOCIAL_AXIS_INFO,
   type DialogueLine,
+  type SocialAward,
   type TaskAttempt,
   type WorkWeekRun,
 } from "../workweek";
@@ -55,6 +61,8 @@ export function CoworkerPanel(props: {
   readonly run: WorkWeekRun;
   readonly coworkerId: string;
   readonly onClose: () => void;
+  /** An LLM is connected: social capital comes from chat, not the Test button (SCR-090). */
+  readonly llmOn?: boolean;
 }): JSX.Element | null {
   const { run, coworkerId } = props;
   useRun(run);
@@ -97,6 +105,12 @@ export function CoworkerPanel(props: {
         </p>
       ) : null}
       {view.offer ? <OfferCard run={run} offer={view.offer} /> : null}
+      <SocialPanel
+        run={run}
+        coworkerId={coworkerId}
+        name={view.name}
+        llmOn={props.llmOn === true}
+      />
     </Panel>
   );
 }
@@ -146,6 +160,106 @@ function WorkTalkPrompt(props: {
         onConfirm={() => run.helpPrompt(coworkerId)}
       />
     </div>
+  );
+}
+
+/**
+ * Social capital with this coworker (SCR-090): the award counter (up to three circles), and
+ * without an LLM the "Test social interaction" button, which rolls the next award from the
+ * coworker's preset ranges and shows the ranges with each result.
+ */
+function SocialPanel(props: {
+  readonly run: WorkWeekRun;
+  readonly coworkerId: string;
+  readonly name: string;
+  readonly llmOn: boolean;
+}): JSX.Element {
+  const { run, coworkerId } = props;
+  const count = run.socialCount(coworkerId);
+  const left = SOCIAL_AWARD_CAP - count;
+  const rolls = run.socialAwards.filter((a) => a.coworkerId === coworkerId);
+  const next = left > 0 ? rangesFor(run.socialRanges(coworkerId), count) : undefined;
+  return (
+    <section class="ww-social" aria-label="Social capital" data-testid="social-panel">
+      <p class="ww-social__head">
+        <strong>Social capital</strong>{" "}
+        <span
+          class="ww-social__dots"
+          aria-label={`${String(count)} of ${String(SOCIAL_AWARD_CAP)}`}
+        >
+          {Array.from({ length: SOCIAL_AWARD_CAP }, (_, i) => (
+            <span key={i} class={`ww-social__dot${i < count ? " is-on" : ""}`} />
+          ))}
+        </span>{" "}
+        <span data-testid="social-count">
+          {left > 0
+            ? `${String(left)} of ${String(SOCIAL_AWARD_CAP)} left this run`
+            : "No more this run"}
+        </span>
+      </p>
+      {props.llmOn ? (
+        left > 0 ? (
+          <p class="ww-social__hint">Chat with {props.name} (Enter) to earn social capital.</p>
+        ) : null
+      ) : (
+        <>
+          {next ? (
+            <p class="ww-social__hint" data-testid="social-next">
+              Next roll:{" "}
+              {SOCIAL_AXES.map((a) => `${SOCIAL_AXIS_INFO[a].short} ${rangeText(next[a])}`).join(
+                " · ",
+              )}
+            </p>
+          ) : null}
+          <button
+            type="button"
+            class="computer__button"
+            data-testid="social-test"
+            disabled={left <= 0}
+            onClick={() => run.testSocial(coworkerId)}
+          >
+            Test social interaction
+          </button>
+        </>
+      )}
+      {rolls.length > 0 ? <SocialRolls rolls={rolls} /> : null}
+    </section>
+  );
+}
+
+/** Each roll with this coworker: the result per axis and the range it came from. */
+function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Element {
+  return (
+    <table class="social-awards ww-social__rolls" data-testid="social-rolls">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          {SOCIAL_AXES.map((a) => (
+            <th
+              key={a}
+              scope="col"
+              class="num"
+              style={{ borderBottomColor: SOCIAL_AXIS_INFO[a].color }}
+            >
+              {SOCIAL_AXIS_INFO[a].short}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {props.rolls.map((r, i) => (
+          <tr key={i}>
+            <td>{String(i + 1)}</td>
+            {SOCIAL_AXES.map((a) => (
+              <td key={a} class="num">
+                <strong>{signed(r.scores[a])}</strong>
+                {r.ranges ? ` (${rangeText(r.ranges[a])})` : ""}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

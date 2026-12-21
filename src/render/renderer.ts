@@ -93,6 +93,8 @@ export interface RenderHandle {
   zoomBy(steps: number): void;
   /** Plan direction the camera looks along (for the minimap view cone). */
   viewDirection(): Vec2;
+  /** Canvas pixel of a plan point `heightM` above the loaded floor (undefined when behind the camera). */
+  screenOf(plan: Vec2, heightM: number): Vec2 | undefined;
   /** Camera yaw in radians (for camera-relative WASD). */
   yaw(): number;
   /** Turns the camera around the player by a right-button drag of `dxPx` pixels (SCR-019). */
@@ -246,6 +248,7 @@ class ThreeRenderer implements RenderHandle {
       column: PALETTE.column,
       shaft: PALETTE.shaft,
       stair: PALETTE.stair,
+      "stair-down": PALETTE.stairDown,
     };
     for (const batch of g.boxes) {
       const mesh = boxBatch(batch.instances, colors[batch.kind] ?? PALETTE.wall, this.elevation);
@@ -433,6 +436,13 @@ class ThreeRenderer implements RenderHandle {
       CAMERA_CONFIG.minDistance,
       Math.min(CAMERA_CONFIG.maxDistance, this.targetDistance * Math.pow(1.1, steps)),
     );
+  }
+
+  screenOf(plan: Vec2, heightM: number): Vec2 | undefined {
+    this.camera.updateMatrixWorld();
+    const v = new THREE.Vector3(plan[0], this.elevation + heightM, plan[1]).project(this.camera);
+    if (v.z > 1) return undefined;
+    return [((v.x + 1) / 2) * this.size.width, ((1 - v.y) / 2) * this.size.height];
   }
 
   viewDirection(): Vec2 {

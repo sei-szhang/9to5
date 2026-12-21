@@ -36,8 +36,6 @@ How to try it: Play → Full Scenario Test (the former Work Week Demo) → "Time
 - 1.2: skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload, Ask for help in quiz and Sudoku. Local chat (Enter) exists: SCR-038, D-091.
 - 1.3: Calendar and meetings. Meeting invites are not delivered yet.
 - Create Scenario (picking the individual files) is documented as a follow-up only.
-- Lighting: floors look dark in every building (this was already true before this work).
-- Picking hits only the floor plane.
 
 ## Testing
 

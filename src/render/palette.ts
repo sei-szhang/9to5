@@ -27,6 +27,8 @@ export const PALETTE = {
   column: "#E4E2DC",
   shaft: "#A7ABB2",
   stair: "#CFCBC2",
+  /** Treads that lead down: darker, so up and down read apart at a glance (D-105). */
+  stairDown: "#8E8A82",
   background: "#1E2226",
   ground: "#2A2F35",
 } as const;

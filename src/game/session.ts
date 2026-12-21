@@ -357,6 +357,46 @@ export class GameSession {
       this.frame(now);
     };
     this.frameHandle = requestAnimationFrame(frame);
+    this.exposeE2E();
+  }
+
+  /**
+   * Under browser automation only (`navigator.webdriver`): lets the smoke test find a coworker on
+   * screen, so it can click them like a player would.
+   */
+  private exposeE2E(): void {
+    if (!navigator.webdriver) return;
+    const canvas = this.options.canvas;
+    (globalThis as Record<string, unknown>).__nineToFiveE2E = {
+      /** Client pixel of a coworker's chest, or undefined when they are off screen. */
+      spotScreen: (id: string): Vec2 | undefined => {
+        const spot = this.options.scene?.spots.find((s) => s.id === id);
+        const px = spot && this.renderer.screenOf(spot.position, 1.1);
+        if (!px) return undefined;
+        const r = canvas.getBoundingClientRect();
+        return [r.left + px[0], r.top + px[1]];
+      },
+      /** Client pixel of a point on the floor, for walking there by clicking. */
+      floorScreen: (p: Vec2): Vec2 | undefined => {
+        const px = this.renderer.screenOf(p, 0);
+        if (!px) return undefined;
+        const r = canvas.getBoundingClientRect();
+        return [r.left + px[0], r.top + px[1]];
+      },
+      /** What a click at a client pixel hits (surface and the object it names). */
+      pick: (x: number, y: number) => {
+        const r = canvas.getBoundingClientRect();
+        const hit = this.renderer.pick(x - r.left, y - r.top);
+        return { surface: hit.surface, objectPoint: hit.objectPoint };
+      },
+      /** Walks there as a click on the floor would (routing through doors). */
+      walkTo: (p: Vec2): void => {
+        this.moveTo(p, false);
+      },
+      spots: () => this.options.scene?.spots ?? [],
+      playerPos: () => this.sim.playerTransform().pos,
+      floorId: () => this.sim.model.floorId,
+    };
   }
 
   /** Pauses or resumes the simulation (pause menu, doc 08 §2). */
@@ -398,6 +438,7 @@ export class GameSession {
   dispose(): void {
     this.disposed = true;
     cancelAnimationFrame(this.frameHandle);
+    delete (globalThis as Record<string, unknown>).__nineToFiveE2E;
     for (const c of this.cleanups) c();
     this.renderer.dispose();
   }

@@ -18,6 +18,8 @@ export {
   planMesh,
   rotationFacing,
   isStationPoi,
+  stairKind,
+  type StairKind,
   STATION_POI_SUFFIX,
   rotationForDirection,
   type BoxInstance,

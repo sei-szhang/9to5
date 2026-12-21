@@ -6,7 +6,8 @@ import type { ScenarioFolder } from "./bundled";
  * folder is connected (SCR-050). They are listed as `user/<name>` beside the
  * folders of `content/user/`. Texts are stored as written, so a file the author broke is kept.
  */
-const KEY = "scenarios:browser";
+export const BROWSER_FOLDERS_KEY = "scenarios:browser";
+const KEY = BROWSER_FOLDERS_KEY;
 
 /** A stored folder: file name → text, asset path → base64. */
 export interface StoredFolder {

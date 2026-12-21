@@ -84,6 +84,17 @@ export class MemoryStorage implements StoragePort {
     return Promise.resolve(this.images.get(hash));
   }
 
+  /** Lists the keys of every stored blob. */
+  listImageKeys(): Promise<string[]> {
+    return Promise.resolve([...this.images.keys()]);
+  }
+
+  /** Removes a stored blob. */
+  deleteImage(hash: string): Promise<void> {
+    this.images.delete(hash);
+    return Promise.resolve();
+  }
+
   /** Returns a copy of the settings. */
   getSettings(): Promise<Settings> {
     return Promise.resolve(structuredClone(this.settings));

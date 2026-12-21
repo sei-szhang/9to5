@@ -76,20 +76,17 @@ export function applySave(save: RunSave, run: WorkWeekRun | undefined, stats: Ru
 
 /**
  * The end-of-day scorecard (human feedback 26): one row per metric, a column per weekday and a
- * total, EP and PP highlighted. Monday–Thursday offer Save and the next day; Friday ends the run.
+ * total, EP and PP highlighted. The day is saved on its own (round-3b 12): Monday–Thursday offer
+ * the next day, Friday offers a new week, and "End run" goes back to the menu with the EP and PP
+ * banked so far.
  */
 export function Scorecard(props: {
   readonly day: number;
   readonly stats: RunStats;
   readonly run: WorkWeekRun | undefined;
-  /** True once this day's save exists. */
-  readonly saved: boolean;
-  /** Saves the run has (quitting asks first when there are any). */
-  readonly saveCount: number;
-  readonly onSave: () => void;
   readonly onNextDay: () => void;
   readonly onRestart: () => void;
-  readonly onQuit: () => void;
+  readonly onEndRun: () => void;
 }): JSX.Element {
   const { day } = props;
   const last = day >= RUN_DAYS - 1;
@@ -106,8 +103,8 @@ export function Scorecard(props: {
         <h2>{title}</h2>
         <p class="play__dialog-sub">
           {last
-            ? "Your week, day by day."
-            : "Your day so far. Save to come back to tomorrow morning."}
+            ? "Your week, day by day. Your EP and PP are banked."
+            : `Your day so far. Saved: ${weekdayName(day + 1)} morning is your checkpoint, and your EP and PP are banked.`}
         </p>
         <ScoreTable day={day} rows={rows} />
         <InteractionLog log={props.stats.interactionLog()} />
@@ -117,16 +114,13 @@ export function Scorecard(props: {
               Play the week again
             </Button>
           ) : (
-            <>
-              <Button variant="secondary" onClick={props.onSave} disabled={props.saved}>
-                {props.saved ? "Saved ✓" : "Save"}
-              </Button>
-              <Button variant="primary" onClick={props.onNextDay} autoFocus>
-                Start {weekdayName(day + 1)}
-              </Button>
-            </>
+            <Button variant="primary" onClick={props.onNextDay} autoFocus>
+              Start {weekdayName(day + 1)}
+            </Button>
           )}
-          <QuitButton saves={props.saveCount} onQuit={props.onQuit} />
+          <Button variant="secondary" onClick={props.onEndRun}>
+            End run
+          </Button>
         </div>
       </div>
     </div>
@@ -137,18 +131,27 @@ function withUnit(v: number, unit: string | undefined): string {
   return unit ? `${String(v)} ${unit}` : String(v);
 }
 
-/** "Quit to menu", which asks first while the run has saves (they are lost on quitting). */
+/** True when quitting mid-run would drop EP or PP (those are banked at each day end). */
+export function quitNeedsConfirm(
+  run: { readonly ep: number; readonly pp: number } | undefined,
+): boolean {
+  return run !== undefined && (run.ep > 0 || run.pp > 0);
+}
+
+/** "Quit to menu", which asks first while the run has EP or PP (round-3b 12). */
 export function QuitButton(props: {
-  readonly saves: number;
+  readonly ep: number;
+  readonly pp: number;
   readonly onQuit: () => void;
 }): JSX.Element {
   const [asking, setAsking] = useState(false);
-  if (!asking || props.saves === 0) {
+  const risky = quitNeedsConfirm(props);
+  if (!asking || !risky) {
     return (
       <Button
         variant="secondary"
         onClick={() => {
-          if (props.saves > 0) setAsking(true);
+          if (risky) setAsking(true);
           else props.onQuit();
         }}
       >
@@ -157,9 +160,11 @@ export function QuitButton(props: {
     );
   }
   return (
-    <div class="scorecard__confirm" role="alertdialog" aria-label="Quit and lose saves?">
+    <div class="scorecard__confirm" role="alertdialog" aria-label="Quit to the menu?">
       <span>
-        Quitting deletes this run's {props.saves === 1 ? "save" : `${String(props.saves)} saves`}.
+        You have {String(props.ep)} EP and {String(props.pp)} PP in this run. EP and PP are banked
+        when a day ends, so quitting now drops what you earned since. Your last morning checkpoint
+        stays.
       </span>
       <Button variant="danger" onClick={props.onQuit} autoFocus>
         Quit anyway
@@ -185,8 +190,7 @@ export function SavesList(props: {
     <section class="scorecard__saves" aria-label="Saves">
       <h3>Saves</h3>
       <p class="muted">
-        The start of the run is always here. Saves made at the end of a day last until you quit to
-        the menu.
+        The start of the run is always here. Each day end saves the next morning by itself.
       </p>
       <ul>
         <li>

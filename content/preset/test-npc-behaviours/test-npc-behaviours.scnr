@@ -2,7 +2,7 @@
   "format": "9to5-scenario",
   "version": 3,
   "name": "Test: NPC behaviours",
-  "description": "Walking coworkers next to your desk (west office, Alice only): Devon stands still, Priya walks to random rooms every few minutes, Theo walks a route (east office, conference room, west office, corridor) and Lena walks a route at fixed times from 09:02. Click or chat to a walker to stop them. Same building as the Full Scenario Test.",
+  "description": "Walking coworkers next to your desk (west office, Alice only): Devon stands still, Priya walks to random rooms every few minutes, Theo walks a route (east office, conference room, west office, corridor) and Lena walks a route at fixed times from 09:02. Click or chat to a walker to stop them. Devon (standing) and Theo (walking) greet you once a day: Devon when you come close, Theo when you step in front of him. Same building as the Full Scenario Test.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test blueprint).",
   "created": "2026-12-21",

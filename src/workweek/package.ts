@@ -12,7 +12,7 @@ import type { ScenarioPaths, ScenarioProblem } from "./types";
 export const PACKAGE_FORMAT = "9to5-scenario";
 /** The package version this build reads. */
 export const PACKAGE_VERSION = 3;
-/** Format id of the variants file (`cfg/variants.json`, SCR-058). */
+/** Format id of the variants file (`cfg/variants.json`, SCR-060). */
 export const VARIANTS_FORMAT = "9to5-variants";
 /** The variants file version this build reads. */
 export const VARIANTS_VERSION = 1;

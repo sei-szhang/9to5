@@ -6,8 +6,8 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 
 | PR | What | Record |
 | --- | --- | --- |
-| #65 | Work Week docs and revised blueprint handoff imported; the example's IDs were renamed to fit the schema | D-083 |
-| #66 | Revised blueprint v1 contract (validator, secure doors, elevator doors = doors into `elevator` spaces; replaced by the `elevator-door` kind in SCR-037) | SCR-030 |
+| #65 | Work Week docs and revised floorplan handoff imported; the example's IDs were renamed to fit the schema | D-083 |
+| #66 | Revised floorplan v1 contract (validator, secure doors, elevator doors = doors into `elevator` spaces; replaced by the `elevator-door` kind in SCR-037) | SCR-030 |
 | #67 | Usable doors, elevators, no ceilings, room contents hidden until opened, walls in front of the camera turn see-through | SCR-031 |
 | #68 | Floor Plans tabs, delete, JSON editor | D-084 |
 | #69 | Settings in the pause menu, HUD layout, touch, diagnostics | SCR-032 |
@@ -18,7 +18,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #83 | Only the start floor loads before play; other floors load on first visit behind a loading screen; scenario world checks for other floors run then | SCR-040, D-094 |
 | (menu PR) | Start menu (Map M, Tasks T, Chat Enter, Log L, Settings G; Esc opens the Menu since SCR-046), Settings tabs with Restore defaults, work week slider, Log window, Start-of-run save slot from the start, camera reset/lock buttons | SCR-041, D-097 |
 | (table PR) | Task list is a sortable table with quick filters; lifecycle tests for #95 | SCR-048, D-105 |
-| (help PR) | Help button with a shared 2 h cooldown in quiz and Sudoku (no LLM help or in-task chat) | SCR-059, D-117 |
+| (help PR) | Help button with a shared 2 h cooldown in quiz and Sudoku (no LLM help or in-task chat) | SCR-058, D-116 |
 | (chat PR) | Chat window above the Menu with Chat and Events tabs and in-game time stamps; work talks raise an event; task list with status/type labels, Rewards line and "hh:mm left"; Tasks button at top left removed; version line removed from Settings | SCR-043, D-099 |
 | (first-person PR) | First-person view: eye button next to the camera buttons; W/S walk, A/D turn, Q/E strafe, right-drag looks around and eases back while walking; touch joystick; `GameSession.playerFacing()` / `viewCone()` for the chat cone | SCR-049, D-107 |
 | (chat cone PR) | Local chat is answered by the nearest coworker in a frontal cone (35°, 4 m, same room); Enter shows a flashing triangle on the floor; "No one in front of you" hint | SCR-051, D-109 |
@@ -55,4 +55,4 @@ How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Pl
 
 ## Removed (SCR-047, 2026-12-21)
 
-The needs system is gone (code, schema fields, banks). Only two presets ship: Blueprint Schema and Full Scenario Test. The prose in `docs/workweek/` (imported) still describes needs; ignore those parts.
+The needs system is gone (code, schema fields, banks). Only two presets ship: Floor Spec Schema and Full Scenario Test. The prose in `docs/workweek/` (imported) still describes needs; ignore those parts.

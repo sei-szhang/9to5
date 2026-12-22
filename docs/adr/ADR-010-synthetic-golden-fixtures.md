@@ -1,13 +1,13 @@
-# ADR-010: Synthetic golden fixtures; real plans never in the repo
+# ADR-010: Synthetic data only; real plans never in the repository
 
-**Status:** Accepted · **Date:** 2026-12-14
+**Status:** Accepted, revised in spec 2.0 · **Date:** 2026-12-14
 
 ## Context
-Real floor plans are sensitive and may not be shared with external AI services or stored in the repository. The importer still needs realistic, automated tests.
+Real floor plans are sensitive and may not reach the repository or the AI that builds the game.
 
 ## Decision
-Golden tests use invented floor plans that reproduce the confirmed notation (doc 04), with machine-generated truth files. Real-plan failures are described in text by an approved internal AI and reproduced as new synthetic fixtures (doc 12).
+The repository, tests and built-in scenarios use invented buildings and fictional people. A separate authoring assistant turns real plans into blueprints that stay on the user's machine.
 
 ## Consequences
-- Tests are shareable, deterministic and safe to show in a demo.
-- Risk that fixtures drift from reality; mitigated by the validation loop.
+- Tests are shareable and safe to show.
+- Problems with real plans are reported as problem codes and reproduced with synthetic files.

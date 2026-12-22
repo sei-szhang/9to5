@@ -98,7 +98,7 @@ No savings were measured, so these are practices, not results.
 
 | What happened | What changed |
 | --- | --- |
-| Reading floor plans from images took many rounds of tuning and stayed fragile | The image importer was removed. An AI now writes a structured [building file](proposals/structured-floorplan-input.md) that the game validates |
+| Reading floor plans from images took many rounds of tuning and stayed fragile | The image importer was removed. An AI now writes a structured [building file](adr/ADR-017-blueprint-input.md) that the game validates |
 | Long-lived role threads (implementation, design, CI, review, product owner) got expensive | Cut to fewer roles, then module owners, then a small thread per task |
 | Token use climbed fast in the first days | Scope was cut to the essentials, then grown again |
 | Parallel threads took the same decision numbers and hit merge conflicts | The coordinator hands out number blocks and sets the merge order |

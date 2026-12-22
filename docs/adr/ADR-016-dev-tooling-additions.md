@@ -3,7 +3,7 @@
 **Status:** Accepted · **Date:** 2026-12-14
 
 ## Context
-Doc 02 §2 lists the permitted dependencies. Two dev-only packages are needed that it does not list:
+Two dev-only packages were needed beyond the first technology list:
 
 1. Spikes SP-1 to SP-4 must be verified in real Chrome from `file://`, offline. Doing that by hand on every
    build is slow and easy to get wrong.

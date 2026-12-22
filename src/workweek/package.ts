@@ -4,7 +4,7 @@ import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective
 import type { ScenarioPaths, ScenarioProblem } from "./types";
 
 /**
- * The `.scnr` scenario package (SCR-050, docs/scenario-folders.md): a JSON file named after its
+ * The `.scnr` scenario package (SCR-050, docs/04-scenario-format.md): a JSON file named after its
  * folder (`full-scenario-test/full-scenario-test.scnr`) that says who made the scenario, lists
  * every file it is made of, and names its variants file. Like a C# `.csproj`, it is the one file
  * that ties the folder together: the blueprint sits in `bp/`, banks in `lib/`, the Manifest elements (and the

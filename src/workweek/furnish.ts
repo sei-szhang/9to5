@@ -153,7 +153,7 @@ function distanceToQuad(p: Vec2, quad: readonly Vec2[]): number {
 
 /**
  * Resolves the layout and checks each footprint against its room polygon, the other solid
- * footprints and door clearance (docs/workweek/content-formats.md, "Fit"). A placement that does
+ * footprints and door clearance (docs/04-scenario-format.md, "Fit"). A placement that does
  * not fit is reported, never moved.
  */
 export function resolveLayout(

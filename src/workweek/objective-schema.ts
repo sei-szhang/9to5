@@ -2,7 +2,7 @@ import { z } from "zod";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
 
 /**
- * The daily objectives and starting values of a variant (SCR-530, docs/scenario-folders.md), part
+ * The daily objectives and starting values of a variant (SCR-530, docs/04-scenario-format.md), part
  * of the variants file. Every part is optional: a variant without them plays as before.
  */
 

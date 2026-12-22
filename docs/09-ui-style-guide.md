@@ -1,0 +1,115 @@
+# 09 — UI Style Guide
+
+Enough to rebuild an interface that looks like 9to5. Exact values are in `src/ui/theme.css`,
+`src/game/play.css`, `workweek.css`, `compact.css` and `src/app/app.css`. Screenshots are in
+[`ui/`](ui).
+
+## 1. Character
+
+Two looks. **Menus and editors** read like an office directory on plan paper: white, thin rules,
+purple accent, plenty of space. **In play**, dark translucent panels float over a bright low-poly
+office, with white windows for anything you read or answer. Friendly, flat, no gradients, no
+images or web fonts, emoji only as small notice icons.
+
+## 2. Tokens
+
+| Token | Light | Dark |
+|---|---|---|
+| paper (page) | `#fbfbfa` | `#15181c` |
+| surface | `#ffffff` | `#1d2126` |
+| sunken | `#eeeff1` | `#111418` |
+| line / strong | `#d5d8dc` / `#9aa0a8` | `#30363d` / `#59616b` |
+| ink / muted | `#1e2226` / `#5a6169` | `#e6e8eb` / `#a2a9b2` |
+| accent / on-accent / soft | `#6e44a6` / `#ffffff` / `#efe7f8` | `#b896e0` / `#1a1220` / `#2c2338` |
+| ok / warn / danger | `#2a7a4b` / `#8a5a00` / `#b8102b` | `#6cc68f` / `#e3b55b` / `#ff7a8c` |
+| focus | `#1f6feb` | `#58a6ff` |
+
+Themes follow the OS. Each status color has a soft background.
+
+- **Fonts:** headings `Bahnschrift, "DIN Alternate", "Segoe UI", system-ui`; body `system-ui`;
+  code `ui-monospace, "Cascadia Mono", Consolas`.
+- **Type:** 12, 14, 16, 20, 25, 31, 49 px (ratio 1.25); line height 1.5; prose ≤ 72 characters.
+- **Spacing:** 4, 8, 12, 16, 24, 32, 48 px. **Radius:** 4, 6, pill. **Motion:** 120 ms ease-out,
+  off under reduced motion. **Focus:** 3 px outline, 2 px offset.
+- **Overlay:** shadow `0 12px 40px` at 22 % black; scrim 45 %.
+
+## 3. Components
+
+| Component | Look |
+|---|---|
+| Button | 36 px (small 28), 1 px strong-line border, radius 4, 14 px medium; primary filled accent; danger red outline; ghost borderless |
+| Tabs | Text tabs over a 1 px rule; selected bold with a 3 px accent underline |
+| Segmented | Joined options; selected soft accent with a 3 px accent inset bottom |
+| Switch | 40 × 22 px pill, accent when on |
+| Table | 14 px, muted bold headers, row rules, sortable headers |
+| Pill | 12 px bold with a dot (circle ok, diamond warn, square danger) |
+| Dialog | Centered, ≤ 512 px, padding 24, radius 6, sticky title row with a 40 px × at top right |
+| Toast | Bottom right, 4 px colored left edge; mail `#e8f1fc` / `#1f6fd0`, reward `#fff6d6` / `#c28a00`, always dark text |
+
+Pages have a header with "‹ back" and a large title, and a narrow lead paragraph.
+
+![Main menu](ui/main-menu.jpg)
+![Play lobby](ui/play-lobby.jpg)
+![Variant popup](ui/variant-popup.jpg)
+
+The main menu is a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
+(`#23272d`): one row per destination with a round purple icon, name, description and a room-like
+location label. Below it the repository link and QR code.
+
+## 4. Play screen
+
+![Play HUD](ui/play-hud.jpg)
+
+Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px from the edges.
+
+| Place | Element |
+|---|---|
+| Top left | 68 px avatar tile (`#2b3340`), then a 68 px stat box (black 45 %, white): EP, PP, Reputation bar; Skill and Vibe; Power and Rules |
+| Top right | 200 px column: dark place block (`#23272d`; floor large and bold, room in `#cfc3e3`), 28 px icon buttons (first person, reset, lock, hide), 200 px minimap |
+| Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
+| Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent hint pill above it ("Click — Use the computer"); unread mail chip |
+| Bottom right | Toasts |
+
+Stat bars are a thin gray track with a colored marker. Social capital colors: competence `#3B82C4`,
+warmth `#E07A3F`, assertiveness `#B5418A`, conventionality `#4E9A5B`. Chat line colors: you
+`#ffe08a`, coworker `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
+
+![Start menu](ui/start-menu.jpg)
+![Character sheet](ui/character-sheet.jpg)
+![Full map](ui/full-map.jpg)
+
+## 5. Windows in play
+
+Anything read or answered is a **white** window with a colored title bar and 10 px frame (radius
+12), at most 720 × 480 px: computer `#1f4e79` bar (frame `#1b2f45`), coworker brown `#5a3a1e` with a
+serif face, task and minigame green `#1e4a2b`. Meeting, task list and calendar follow the same
+pattern. Desktop apps are 52 px rounded purple icons (`#7e57c2`) with labels. Availability badges:
+chat `#3d4652`, work talk `#2e6b57`, task `#8a5a14`, meeting `#5e35b1`, each with icon and text.
+Offers are pale cards (`#f1f3f6`). Work talk odds sit on a white
+strip in each answer: green `#1f7a3d` gain, red-striped loss, percent inside each part, "▲ +N" and
+"−N ▼" at the ends. In the character sheet, Social capital, "Carrying now" and "Log" are each a
+bordered box. Minigame pieces use `#1d4ed8` for player entries.
+
+**3D palette:** floors base `#D9D6CF`, office `#C9CED6`, conference `#C6D3CB`, kitchen `#E3D7C1`,
+restroom `#DDE3E6`; walls `#F2F1ED` with caps `#3A3F47`; doors `#B8875A`; background `#1E2226`;
+flat Lambert shading, one hemisphere and one sun light.
+
+## 6. Phones and scale
+
+The **UI scale** setting (auto, 80–130 %) sizes HUD and windows, not the 3D view; auto is 90 % when
+the short side is under 360 px and 115 % from 1300 px. At ≤ 640 px wide or ≤ 480 px high: small
+avatar and minimap, camera buttons two by two, unlabeled social bars, Menu and clock in one row,
+chat starts closed, windows fill the screen and scroll inside, controls ≥ 40 px, toasts wait while
+a window is open. Tables of scenarios become cards. Nothing may overflow the window
+(`tools/smoke-mobile.mjs` checks this).
+
+![Phone HUD](ui/phone-hud.jpg)
+
+## 7. Writing
+
+Short, plain, second person where it helps. Button labels are verbs ("Start as Alice", "Go here").
+Errors say what happened and what to do. Words: scenario, variant, run, section (Blueprint,
+Manifest, Library), element, EP, PP, epic.
+
+![Scenario Inspector](ui/scenario-inspector.jpg)
+![Scenario Editor](ui/scenario-editor.jpg)

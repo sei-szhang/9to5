@@ -9,7 +9,7 @@ import {
   variantsSchema,
 } from "./package";
 
-const dir = "../../docs/workweek/schemas/";
+const dir = "../../docs/schemas/";
 const PACKAGE_FILE = new URL(
   `${dir}scenario.v${String(PACKAGE_VERSION)}.schema.json`,
   import.meta.url,

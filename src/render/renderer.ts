@@ -40,6 +40,7 @@ import { PictureMeshes } from "./pictures";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
 import { FurnishingLayer, type SceneDecor } from "./furnishings";
+import { seesFigure } from "./sight";
 import type { CoworkerBadge } from "./badge";
 import { drawSpeech } from "./speech";
 
@@ -116,6 +117,8 @@ export interface RenderHandle {
   setUsables(items: readonly Usable[]): void;
   /** Which usable items carry a quest mark, by item id. */
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
+  /** Ids of the coworkers whose overhead label is shown. */
+  labelledCoworkers(): string[];
   /** How many windows the loaded floor draws (SCR-180). */
   windowCount(): number;
   /** How many pictures the loaded floor draws (SCR-550). */
@@ -190,6 +193,7 @@ class ThreeRenderer implements RenderHandle {
   private readonly sun: THREE.DirectionalLight;
   private player = new Character({ clothingColor: "#3a4a5c" }, PALETTE.accent);
   private playerBubble: THREE.Sprite | undefined;
+  private placedWindows: readonly WindowPlacement[] = [];
   private coneMesh: THREE.Mesh | undefined;
   private coneShape: ChatConeShape | undefined;
   private coneClock = 0;
@@ -306,6 +310,7 @@ class ThreeRenderer implements RenderHandle {
     }
     // Windows are placed first: the walls are built with openings behind them.
     const placed = floorWindows(model, finishes?.windows);
+    this.placedWindows = placed ?? [];
     this.walls = new WallMesh(
       g.walls,
       this.elevation,
@@ -414,11 +419,32 @@ class ThreeRenderer implements RenderHandle {
     this.animateDoors(frame.dt);
     this.updateChatCone(frame.dt);
     this.furnish.update(frame.dt);
+    this.updateSight();
     const highlight = this.connectorLabels?.ringAt(frame.highlight) ?? frame.highlight;
     placeRing(this.highlightRing, highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
     this.renderer.render(this.scene, this.camera);
     this.frameMs = performance.now() - start;
+  }
+
+  /** First person shows a coworker's labels only while the eye can see them (SCR-630). */
+  private updateSight(): void {
+    const walls = this.walls;
+    if (!this.firstPerson || !walls) {
+      this.furnish.setSight(undefined);
+      return;
+    }
+    const scene = {
+      walls,
+      windows: this.placedWindows,
+      boxes: this.floorGroup.children.filter((o) => o.userData.pick === "box"),
+      elevation: this.elevation,
+    };
+    this.furnish.setSight((x, z) => seesFigure(scene, this.camera.position, x, z));
+  }
+
+  labelledCoworkers(): string[] {
+    return this.furnish.labelled();
   }
 
   pick(screenX: number, screenY: number): PickResult {
@@ -816,6 +842,8 @@ class ThreeRenderer implements RenderHandle {
     batch.shape(d, open).forEach((box, k) => {
       batch.mesh.setMatrixAt((batch.offsets[i] ?? 0) + k, boxMatrix(box, this.elevation, m));
     });
+    // Ray tests (picking, sight) use these bounds: a moved leaf needs them measured again.
+    batch.mesh.boundingSphere = null;
     batch.mesh.instanceMatrix.needsUpdate = true;
   }
 

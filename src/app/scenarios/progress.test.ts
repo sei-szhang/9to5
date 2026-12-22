@@ -17,48 +17,56 @@ const AT = "2026-12-21T10:00:00.000Z";
 
 describe("scenario progress", () => {
   it("keeps the best PP of each variant with its date and banks EP across variants", () => {
-    let p = recordDay(emptyProgress(), { variant: "alice", pp: 10, epGain: 5, at: AT });
-    p = recordDay(p, { variant: "alice", pp: 4, epGain: 2, at: "later" });
-    p = recordDay(p, { variant: "bob", pp: 7, epGain: 1, at: "bob-day" });
-    p = recordDay(p, { variant: "alice", pp: 12, epGain: 0, at: "best-day" });
+    let p = recordDay(emptyProgress(), { variant: "alice", pp: 10, dayEp: 5, day: 1, at: AT });
+    p = recordDay(p, { variant: "alice", pp: 4, dayEp: 2, day: 1, at: "later" });
+    p = recordDay(p, { variant: "bob", pp: 7, dayEp: 1, day: 1, at: "bob-day" });
+    p = recordDay(p, { variant: "alice", pp: 12, dayEp: 0, day: 1, at: "best-day" });
     expect(p.best).toEqual({
-      alice: { pp: 12, at: "best-day", day: 0 },
-      bob: { pp: 7, at: "bob-day", day: 0 },
+      alice: { pp: 12, at: "best-day", day: 1 },
+      bob: { pp: 7, at: "bob-day", day: 1 },
     });
-    expect(p.ep).toBe(8);
+    expect(p.ep).toBe(6);
   });
 
   it("remembers the furthest in-game day apart from the best PP", () => {
-    let p = recordDay(emptyProgress(), { variant: "a", pp: 9, epGain: 0, at: "d1", day: 1 });
-    p = recordDay(p, { variant: "a", pp: 2, epGain: 0, at: "d3", day: 3 });
+    let p = recordDay(emptyProgress(), { variant: "a", pp: 9, dayEp: 0, at: "d1", day: 1 });
+    p = recordDay(p, { variant: "a", pp: 2, dayEp: 0, at: "d3", day: 3 });
     expect(p.best.a).toEqual({ pp: 9, at: "d1", day: 3 });
-    p = recordDay(p, { variant: "a", pp: 1, epGain: 0, at: "d2", day: 2 });
+    p = recordDay(p, { variant: "a", pp: 1, dayEp: 0, at: "d2", day: 2 });
     expect(p.best.a?.day).toBe(3);
   });
 
   it("resets EP and PP separately", () => {
-    const p = recordDay(emptyProgress(), { variant: "a", pp: 3, epGain: 9, at: AT, day: 2 });
+    const p = recordDay(emptyProgress(), { variant: "a", pp: 3, dayEp: 9, at: AT, day: 2 });
     expect(resetEp(p)).toMatchObject({ ep: 0, best: { a: { pp: 3 } } });
     expect(resetPp(p)).toMatchObject({ ep: 9, best: {} });
   });
 
-  it("ignores a negative EP gain and resets EP and PP", () => {
-    const p = recordDay(emptyProgress(), { variant: "a", pp: 3, epGain: -4, at: AT });
-    expect(p.ep).toBe(0);
-    expect(resetScores(recordDay(p, { variant: "a", pp: 3, epGain: 9, at: AT }))).toMatchObject({
-      ep: 0,
-      best: {},
-    });
+  it("banks only what a variant's day earns above its best (SCR-311)", () => {
+    const day = { variant: "a", pp: 0, at: AT, day: 1 };
+    let p = recordDay(emptyProgress(), { ...day, dayEp: 3 });
+    p = recordDay(p, { ...day, dayEp: 3 });
+    p = recordDay(p, { ...day, dayEp: 1 });
+    expect(p.ep).toBe(3);
+    p = recordDay(p, { ...day, dayEp: 5 });
+    expect(p.ep).toBe(5);
+    p = recordDay(p, { ...day, day: 2, dayEp: 4 });
+    p = recordDay(p, { ...day, variant: "b", dayEp: 2 });
+    expect(p.ep).toBe(11);
+    expect(parseProgress(JSON.stringify(p)).banked).toEqual({ a: { 1: 5, 2: 4 }, b: { 1: 2 } });
+    expect(recordDay(resetPp(p), { ...day, dayEp: 5 }).ep).toBe(11);
+    expect(recordDay(resetEp(p), { ...day, dayEp: 5 }).ep).toBe(5);
+    expect(resetScores(p)).toEqual(emptyProgress());
   });
 
   it("survives a reload through storage and reads damaged text as empty", async () => {
     const storage = new MemoryStorage();
     await updateProgress(storage, "preset/x", (p) =>
-      recordDay(p, { variant: "alice", pp: 9, epGain: 6, at: AT }),
+      recordDay(p, { variant: "alice", pp: 9, dayEp: 6, day: 1, at: AT }),
     );
     const again = await loadProgress(storage, "preset/x");
     expect(again.ep).toBe(6);
-    expect(again.best.alice).toEqual({ pp: 9, at: AT, day: 0 });
+    expect(again.best.alice).toEqual({ pp: 9, at: AT, day: 1 });
     expect(await loadProgress(storage, "preset/other")).toEqual(emptyProgress());
     expect(parseProgress("{nope")).toEqual(emptyProgress());
     expect(parseProgress('{"version":2}')).toEqual(emptyProgress());

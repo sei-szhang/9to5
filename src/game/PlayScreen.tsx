@@ -1,3 +1,4 @@
+import { countAiReply, finishDay, type DayEndInfo } from "./day-end";
 import { codeOf, isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -33,7 +34,7 @@ import type { ComputerApp } from "./ComputerScreen";
 import { HelpApp } from "./HelpApp";
 import { IntroPopup } from "./IntroPopup";
 import { introOf } from "./intro";
-import { RUN_DAYS, RunStats } from "./run-stats";
+import { RunStats } from "./run-stats";
 import {
   applySave,
   QuitButton,
@@ -100,12 +101,7 @@ export interface PlayProgress {
    * A day ended (its scorecard is up) with the run's EP and PP so far. `save` is the next
    * morning's checkpoint, made on its own (none after the last day).
    */
-  readonly onDayEnd: (info: {
-    readonly day: number;
-    readonly ep: number;
-    readonly pp: number;
-    readonly save: RunSave | undefined;
-  }) => void;
+  readonly onDayEnd: (info: DayEndInfo) => void;
   /** "End run" on the scorecard: the run is over and its checkpoint is dropped. */
   readonly onEndRun: () => void;
 }
@@ -501,13 +497,10 @@ function useRecap(
     setDayEnd,
     now,
     countAi: () => {
-      run.current?.countAiMessage();
-      stats.aiReplies(1);
+      countAiReply(run.current, stats);
     },
     onDayEnd: (day) => {
-      stats.endDay(run.current?.reputation);
-      const save = day < RUN_DAYS - 1 ? saves.save(day) : undefined;
-      if (run.current) progress?.onDayEnd({ day, ep: run.current.ep, pp: run.current.pp, save });
+      finishDay(day, run.current, stats, saves.save, progress?.onDayEnd);
       closeAll();
       setDayEnd(day);
     },

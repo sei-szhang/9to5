@@ -21,6 +21,7 @@ import {
   CommandQueue,
   createSimulation,
   dayTime,
+  DAY_GAME_MINUTES,
   DAY_START_MINUTE,
   type Simulation,
 } from "../../src/sim";
@@ -36,7 +37,10 @@ import {
 } from "../../src/workweek";
 import { EventLog } from "../../src/game/events";
 import { recordInteraction } from "../../src/game/interactions";
-import { RunStats } from "../../src/game/run-stats";
+import { countAiReply, daySave, finishDay } from "../../src/game/day-end";
+import type { PlayProgress } from "../../src/game/PlayScreen";
+import { isLastDay, RunStats, scorecardRows, type ScoreRow } from "../../src/game/run-stats";
+import { applySave, type RunSave } from "../../src/game/Scorecard";
 import { revealNotice, rewardNotice, talkNotice } from "../../src/game/WorkWeekLayer";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
 import {
@@ -66,6 +70,8 @@ export interface PlaytestOptions {
   readonly seed?: number;
   /** Real minutes per workday; only sets how fast `wait` moves the game clock. Default 8. */
   readonly dayLengthMinutes?: number;
+  /** Where day ends are kept, as Play's progress storage (scores and the morning checkpoint). */
+  readonly progress?: PlayProgress;
 }
 
 /** A readable snapshot of the whole game for assertions. */
@@ -101,6 +107,9 @@ export class Playtest {
   private readonly queue = new CommandQueue();
   readonly models: FloorModelCache;
   private readonly dayLengthMinutes: number;
+  private readonly progress: PlayProgress | undefined;
+  /** True from 17:00 until the next day starts: the scorecard is up and the game holds. */
+  dayOver = false;
   private day = 0;
   private dayStartSeconds = 0;
   private minute = DAY_START_MINUTE;
@@ -111,6 +120,7 @@ export class Playtest {
   ) {
     const seed = options.seed ?? 7;
     this.dayLengthMinutes = options.dayLengthMinutes ?? 8;
+    this.progress = options.progress;
     const scene = sessionScene(scenario, seed, new Map());
     if (!scene) throw new Error("The scenario has no start computer.");
     this.scene = scene;
@@ -147,7 +157,7 @@ export class Playtest {
 
   /** Runs `n` fixed simulation steps (30 per second), keeping clock, mail and doors in step. */
   step(n = 1): void {
-    for (let i = 0; i < n; i += 1) {
+    for (let i = 0; i < n && !this.dayOver; i += 1) {
       this.sim.step(this.queue.drain(this.sim.tick));
       this.sim.notices.length = 0;
       this.stepWalkers();
@@ -179,11 +189,45 @@ export class Playtest {
     this.deliver();
   }
 
-  /** Ends the day as the Play screen does: back at the start computer, next day at 09:00. */
+  /**
+   * Plays out the rest of the day: the clock jumps to 16:59 and runs to 17:00, where the game
+   * holds with the scorecard up and the day is saved as the Play screen saves it.
+   */
+  endDay(): void {
+    if (this.minute < DAY_START_MINUTE + DAY_GAME_MINUTES - 1)
+      this.skipTo(this.day, DAY_START_MINUTE + DAY_GAME_MINUTES - 1);
+    if (!this.stepUntil(() => this.dayOver)) throw new Error("The day did not end.");
+  }
+
+  /** The scorecard's rows for the day on screen. */
+  scorecard(): ScoreRow[] {
+    return scorecardRows(this.stats, this.day, this.run);
+  }
+
+  /** Counts one AI reply, as chat does on the Play screen. */
+  aiReply(): void {
+    countAiReply(this.run, this.stats);
+  }
+
+  /** "Start <next day>": back at the start computer, next day at 09:00. */
   nextDay(): void {
+    if (this.dayOver && isLastDay(this.day)) throw new Error("The week is over.");
+    this.beginDay(this.day + 1);
+  }
+
+  /** Continues from a morning save, as "Continue from … morning" does after a page reload. */
+  resume(save: RunSave): void {
+    applySave(save, this.run, this.stats);
+    if (save.discovery) this.discovery.restore(save.discovery);
+    this.beginDay(save.day);
+  }
+
+  private beginDay(day: number): void {
     this.sim.respawn(this.scene.spawn);
     this.queue.drain(Number.MAX_SAFE_INTEGER);
-    this.day += 1;
+    this.dayOver = false;
+    this.day = day;
+    this.stats.day = day;
     this.dayStartSeconds = this.sim.gameSeconds;
     this.minute = DAY_START_MINUTE;
     this.syncWorld();
@@ -227,9 +271,22 @@ export class Playtest {
 
   private syncClock(): void {
     const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, this.dayLengthMinutes, this.day);
-    if (t.minuteOfDay === this.minute) return;
-    this.minute = t.minuteOfDay;
-    this.deliver();
+    if (t.minuteOfDay !== this.minute) {
+      this.minute = t.minuteOfDay;
+      this.deliver();
+    }
+    if (t.ended) this.finish();
+  }
+
+  private finish(): void {
+    this.dayOver = true;
+    finishDay(
+      this.day,
+      this.run,
+      this.stats,
+      (d) => daySave(d, this.run, this.stats, this.discovery.toJSON()),
+      this.progress?.onDayEnd,
+    );
   }
 
   private deliver(): void {
@@ -519,6 +576,18 @@ export class Playtest {
     const m = this.run.meeting(this.joinPrompt ?? "");
     this.joinPrompt = undefined;
     if (m) this.stepOut(m);
+  }
+
+  /** Completes the meeting step on screen: the right answers, or the last (safe) choice. */
+  finishMeetingStep(meetingId: string): void {
+    const v = this.run.meetingView(meetingId);
+    if (!v) throw new Error("Not in the meeting.");
+    if (v.step.kind === "prompt") {
+      this.run.answerMeetingPrompt(meetingId, v.step.prompt.choices.at(-1)?.id ?? "");
+      return;
+    }
+    if (v.step.attempt.trivia) this.answerTrivia(v.step.attempt.id);
+    else this.playSudoku(v.step.attempt.id);
   }
 
   /** Finishes or abandons the meeting: out of the room, and the clock at its end. */

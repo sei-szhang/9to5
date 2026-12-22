@@ -533,11 +533,7 @@ export class GameSession {
 
   /** Restores explored rooms from a save: exactly the save's rooms, nothing explored since. */
   restoreDiscovery(state: DiscoveryState): void {
-    this.discovery.clear();
-    for (const k of state.rooms) {
-      const i = k.indexOf("/");
-      this.discovery.discover(k.slice(0, i), [k.slice(i + 1)]);
-    }
+    this.discovery.restore(state);
   }
 
   /** Map symbols of explored rooms on `floorId`. */

@@ -674,6 +674,10 @@
   vertical-align: middle;
   color: #1c86c4;
 }
+.ww-social__reply {
+  margin: 0 0 0.5rem;
+  font-style: italic;
+}
 .ww-social__rolls {
   margin-top: 0.5rem;
 }

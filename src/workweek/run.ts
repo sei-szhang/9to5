@@ -29,6 +29,7 @@ import {
   rollScores,
   zeroScores,
   askSocialQuestion,
+  hasResults,
   type AskedSocialQuestion,
   type SocialAward,
   type SocialAxis,
@@ -40,8 +41,10 @@ import {
   personalityLook,
   pinnedPromptIds,
   socialPreset,
+  socialQuestionsFor,
   typeRanges,
   workPromptsFor,
+  type Person,
   type PersonalityLook,
 } from "./personality";
 import {
@@ -2336,24 +2339,45 @@ export class WorkWeekRun {
   }
 
   /** The person and personality behind a coworker, for their social capital ranges. */
-  private socialOf(coworkerId: string): {
+  private socialOf(
+    coworkerId: string,
+    byResult = false,
+  ): {
+    person: Person | undefined;
     preset: Partial<SocialRanges>;
     typed: boolean;
   } {
     const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
     const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
     const type = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
-    return { preset: socialPreset(person, type), typed: typeRanges(type) !== undefined };
+    return {
+      person,
+      preset: socialPreset(person, type, byResult),
+      typed: typeRanges(type) !== undefined,
+    };
   }
 
-  /** The coworker's three preset ranges per axis (defaults where the people bank gives none). */
-  socialRanges(coworkerId: string): SocialRanges {
-    return presetRanges(this.socialOf(coworkerId).preset);
+  /**
+   * The coworker's three preset ranges per axis (defaults where the people bank gives none).
+   * `byResult`: for a question whose answers say how they land, good, okay and poor.
+   */
+  socialRanges(coworkerId: string, byResult = false): SocialRanges {
+    return presetRanges(this.socialOf(coworkerId, byResult).preset);
   }
 
   /** What the coworker tends to reward per axis, for the LLM scorer ({@link leaningsOf}). */
   socialLeanings(coworkerId: string): Partial<Record<SocialAxis, string>> {
     return leaningsOf(this.socialOf(coworkerId).preset);
+  }
+
+  /** What the coworker said to the player's latest answer, if the bank gives that answer a reply. */
+  socialReply(coworkerId: string): string | undefined {
+    const last = this.socialAwards.findLast(
+      (a) => a.coworkerId === coworkerId && a.question,
+    )?.question;
+    return this.files.socialQuestionBank?.questions
+      .find((q) => q.id === last?.id)
+      ?.answers.find((a) => a.id === last?.answerId)?.reply;
   }
 
   /** The player's messages that earned this coworker's earlier LLM awards (anti-spam context). */
@@ -2382,7 +2406,10 @@ export class WorkWeekRun {
     const answer = asked.question.answers[answerIndex];
     if (!answer) return undefined;
     const n = this.socialCount(coworkerId);
-    const ranges = rangesFor(this.socialRanges(coworkerId), asked.rangeOf[answerIndex] ?? 0);
+    const ranges = rangesFor(
+      this.socialRanges(coworkerId, hasResults(asked.question)),
+      asked.rangeOf[answerIndex] ?? 0,
+    );
     const scores = rollScores(ranges, this.rng(`social:${coworkerId}:${String(n)}`));
     const { day } = this.today();
     return this.recordSocial({
@@ -2398,15 +2425,19 @@ export class WorkWeekRun {
 
   /**
    * The question "Test social interaction" asks next (SCR-160): drawn from the scenario's social
-   * question bank on the run seed, with the coworker's three preset ranges mapped to its three
-   * answers at random. Undefined for an unknown coworker or once they have awarded three times.
+   * question bank on the run seed: the coworker's own questions, else their type's, else the ones
+   * for anyone (SCR-800). An answer rolls from the range its result names, else from one by chance.
+   * Undefined for an unknown coworker or once they have awarded three times.
    */
   socialQuestion(coworkerId: string): AskedSocialQuestion | undefined {
     if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
     const n = this.socialCount(coworkerId);
     if (n >= SOCIAL_AWARD_CAP) return undefined;
     return askSocialQuestion(
-      this.files.socialQuestionBank?.questions ?? [],
+      socialQuestionsFor(
+        this.files.socialQuestionBank?.questions ?? [],
+        this.socialOf(coworkerId).person,
+      ),
       n,
       this.rng(`socialq:${coworkerId}`),
       this.rng(`socialmap:${coworkerId}:${String(n)}`),

@@ -36,7 +36,7 @@ Before the week starts you pick an avatar and a variant. Any avatar works with a
 | **Amara Osei**, the expert. Medium height, black hair, purple clothes            | Reputation 40, Warmth 0, Competence 5                                   | Competence, after one talk with an Expert |
 | **Kit Nakamura**, the familiar face. Medium height, broad, no hair, teal clothes | Reputation 45, Warmth 5, Competence -20                                 | Reputation, after two good answers        |
 
-**Every avatar can win.** Monday, Tuesday and Friday ask for things no avatar changes, and Wednesday can be passed on PP alone. On Thursday, talking to Hosts and Experts is enough on its own for all four, without an AI model. With the lowest results it takes 6 to 10 talks, out of the 18 that these people offer.
+**Every avatar can win.** Monday, Tuesday and Friday ask for things no avatar changes, and Wednesday can be passed on PP alone. On Thursday, talking to Hosts and Experts is enough on its own for all four, without an AI model. That takes good answers: a player who presses the same button every time earns less than a third of what a reader does.
 
 The game launches with one variant, **The New Hire**.
 
@@ -128,14 +128,16 @@ Each person keeps their own voice, looks and work talks, so two Hosts still soun
 
 ### What each person does for your social capital
 
-The personality type decides it. Each type raises one capital a lot, a second a little, and lowers a third a little. The fourth stays the same. The numbers are the points per talk, and each person can be asked three times per week.
+The personality type and the player's answer decide it. Each person asks three questions of their own per week. One answer suits them, one is okay and one falls flat, and they reply to each. What suits a Host, such as a kind word, can annoy an Expert who wants a number. So it pays to read, and to think about who is asking.
 
-| Type       | Raises most              | Also raises              | Lowers                   | People             |
-| ---------- | ------------------------ | ------------------------ | ------------------------ | ------------------ |
-| **Host**   | Warmth +6 to +9          | Conventionality +2 to +3 | Assertiveness -2 to -1   | Nell, Bea, Rosa    |
-| **Expert** | Competence +6 to +9      | Assertiveness +2 to +3   | Warmth -2 to -1          | Otto, Hana, Felix  |
-| **Driver** | Assertiveness +6 to +9   | Competence +2 to +3      | Conventionality -2 to -1 | Ines, Marcus, Sol  |
-| **Keeper** | Conventionality +6 to +9 | Warmth +2 to +3          | Competence -2 to -1      | Gus, Dot, Winifred |
+The numbers are the points for a good, an okay and a poor answer. The fourth capital hardly moves.
+
+| Type       | Main capital                         | Second capital                             | Third capital                             | People             |
+| ---------- | ------------------------------------ | ------------------------------------------ | ----------------------------------------- | ------------------ |
+| **Host**   | Warmth +7 to +10, +2 to +5, -8 to -4 | Conventionality +2 to +4, 0 to +2, -2 to 0 | Assertiveness -1 to 0, -2 to -1, -3 to -1 | Nell, Bea, Rosa    |
+| **Expert** | Competence, the same                 | Assertiveness, the same                    | Warmth, the same                          | Otto, Hana, Felix  |
+| **Driver** | Assertiveness, the same              | Competence, the same                       | Conventionality, the same                 | Ines, Marcus, Sol  |
+| **Keeper** | Conventionality, the same            | Warmth, the same                           | Competence, the same                      | Gus, Dot, Winifred |
 
 - **Color.** Each type has the color of its capital’s bar on the character sheet.
 - **Finding out.** The People directory lists everyone from the start, with the type shown as “unknown”. It fills in the first time you see the person in the same room.

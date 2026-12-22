@@ -1,4 +1,10 @@
-import { SOCIAL_AXES, SOCIAL_AXIS_INFO, type SocialAxis, type SocialRanges } from "./social";
+import {
+  SOCIAL_AXES,
+  SOCIAL_AXIS_INFO,
+  type SocialAxis,
+  type SocialQuestion,
+  type SocialRanges,
+} from "./social";
 import type { CoworkerPlacement, DialogueBank, DialoguePrompt, PeopleBank } from "./types";
 
 /**
@@ -53,24 +59,51 @@ export const TYPE_RANGES = {
   neutral: { min: 1, max: 3 },
 } as const;
 
-/** A type's ranges: the ones it carries, else the defaults for its capitals. */
-export function typeRanges(p: Personality | undefined): Partial<SocialRanges> | undefined {
+/** The same for questions whose answers name a result: the good, okay and poor range (SCR-800). */
+export const RESULT_RANGES = {
+  single: [
+    { min: 7, max: 10 },
+    { min: 2, max: 4 },
+    { min: -6, max: -3 },
+  ],
+  pair: [
+    { min: 5, max: 7 },
+    { min: 1, max: 3 },
+    { min: -4, max: -2 },
+  ],
+  neutral: [
+    { min: 2, max: 4 },
+    { min: 0, max: 1 },
+    { min: -2, max: -1 },
+  ],
+} as const;
+
+/**
+ * A type's ranges: the ones it carries, else the defaults for its capitals. `byResult` takes the
+ * defaults for a question whose answers name a result.
+ */
+export function typeRanges(
+  p: Personality | undefined,
+  byResult = false,
+): Partial<SocialRanges> | undefined {
   if (p?.socialCapital) return p.socialCapital;
   const capitals = capitalsOf(p);
   if (!capitals) return undefined;
   const kind = capitals.length === 0 ? "neutral" : capitals.length === 1 ? "single" : "pair";
   const range = TYPE_RANGES[kind];
+  const ranges = byResult ? RESULT_RANGES[kind] : [range, range, range];
   const axes = capitals.length === 0 ? SOCIAL_AXES : capitals;
-  return Object.fromEntries(axes.map((a) => [a, [range, range, range]]));
+  return Object.fromEntries(axes.map((a) => [a, ranges]));
 }
 
 /** The person's preset ranges per axis: their own where given, else their personality's. */
 export function socialPreset(
   person: Person | undefined,
   personality: Personality | undefined,
+  byResult = false,
 ): Partial<SocialRanges> {
   const out: Partial<Record<SocialAxis, SocialRanges[SocialAxis]>> = {};
-  const type = typeRanges(personality);
+  const type = typeRanges(personality, byResult);
   for (const a of SOCIAL_AXES) {
     const rs = person?.socialCapital?.[a] ?? type?.[a];
     if (rs) out[a] = rs;
@@ -105,6 +138,16 @@ export function workPromptsFor(
   person: Person | undefined,
 ): DialoguePrompt[] {
   return ownElseType(prompts, person);
+}
+
+/** The social questions this person asks: their own, else their type's, else the ones for anyone. */
+export function socialQuestionsFor(
+  questions: readonly SocialQuestion[],
+  person: Person | undefined,
+): readonly SocialQuestion[] {
+  const named = ownElseType(questions, person);
+  if (named.length > 0) return named;
+  return questions.filter((q) => q.personId === undefined && q.personalityId === undefined);
 }
 
 /** The prompts that a coworker's day names (`promptId`); no other day may draw them (SCR-710). */

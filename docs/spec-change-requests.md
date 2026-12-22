@@ -978,3 +978,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The editor has a tab for every manifest and library format. One the scenario has no file for opens an empty editor; left blank, nothing is written. Saving content puts the file at its usual path and names it in the `.scnr` (banks, variants file) or in every variant that has no config of that kind. A scenario with no library yet keeps saved banks unnamed, and says so, until all required banks and the variants file exist. Saves still refuse broken links.
 - Reason: Human feedback: add a missing element in the editor.
 - Impact on other modules / phases: `app` only. No data format change.
+
+## SCR-440: Notifications and Updates tabs replace Events
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek UI (chat window); changes the tabs of SCR-043.
+- Change: The chat window has the tabs Chat, Notifications (blue text) and Updates (green text). Notifications lists what asks for attention: mail, meeting invitations and a meeting starting. Updates lists what happened: rewards, Reputation changes, finished tasks and epics, newly opened tasks, unlocks and other notices.
+- Reason: Human feedback: the Events tab was too coarse.
+- Impact on other modules / phases: No data format change.
+
+## SCR-441: Identity tab and dialog separators
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek UI (character sheet, coworker dialog).
+- Change: The character sheet's Reputation tab is renamed Identity. Social capital (heading, four bars and the text below) sits in its own box, spaced from the Reputation bar. The coworker dialog has a gray line under the portrait header.
+- Reason: Human feedback.
+- Impact on other modules / phases: UI only.

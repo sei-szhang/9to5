@@ -26,7 +26,7 @@ import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import type { ComputerApp } from "./ComputerScreen";
 import { CalendarPanel, InviteCard, type TeleportFn } from "./Calendar";
-import type { NotifyAction } from "./events";
+import type { EventKind, NotifyAction } from "./events";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
 import "./workweek.css";
@@ -54,7 +54,7 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 };
 
 /** What the Work Week layer tells the player through the shared notification stack. */
-export type WorkWeekNotify = (kind: "mail" | "reward", text: string, action?: NotifyAction) => void;
+export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyAction) => void;
 
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
 export function rewardNotice(a: TaskAttempt): string {

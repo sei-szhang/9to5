@@ -993,6 +993,18 @@
 .charsheet__who {
   flex: 1;
 }
+/* Social capital sits in its own box, set off from the Reputation bar (SCR-441). */
+.charsheet__social {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+.charsheet__social h3 {
+  margin: 0;
+}
 .charsheet__tabs {
   display: flex;
   gap: var(--space-1);

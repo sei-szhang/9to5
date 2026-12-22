@@ -229,7 +229,7 @@ room, hears it. Replies need a language model; a thought bubble shows while one 
 
 Four scales, each from -100 to 100, shown as colored bars: competence, warmth, assertiveness and
 conventionality. With a language model, your chat messages are scored. Without one, use **Test
-social interaction** in a coworker's dialog and pick an answer. Each coworker counts up to three
+social interaction** in a coworker's dialog and pick an answer. One answer or message moves a scale by up to 10 points. Each coworker counts up to three
 times per run; the circles by their badge show how many are used.
 
 ![With a language model chat is scored; without one a test question is used](diagrams/social.svg)

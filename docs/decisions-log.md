@@ -224,3 +224,6 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Marks hide with a room's contents, so a goal in an unexplored room shows once the room is seen.
 ## D-600: How pictures are placed
 - Pictures (SCR-550): wall offsets, widths and heights are meters of the built floor, as windows' are; a floor picture's `at` is plan meters, as furnishings' is. Placement lives in its own Manifest element, not in building finishes, so it has its own editor tab and preview. Reading a picture gives no reward and is not saved beyond the run.
+
+## D-582: The new social award limit
+- 10 was chosen by Claude, not by the human, who asked for noticeable and distinct awards. A test keeps the people bank schema in step with `SOCIAL_DELTA_MAX`.

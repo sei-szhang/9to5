@@ -1082,3 +1082,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The popup at the start of a run shows only the scenario name, the first day's objectives and the first-time help line. The variant's background, level, role and goal are shown in the variant popup before the run.
 - Reason: Human request: the story was shown twice.
 - Impact on other modules / phases: No data change.
+
+## SCR-533: Larger social capital awards
+- Date / milestone: 2026-12-22 / playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: people bank `socialCapital` ranges and the social scorer (SCR-090).
+- Change: One award may move each axis by up to 10 points (was 3), in preset ranges and in LLM scoring. Three awards per coworker per run is unchanged. The coworkers of Test: Social & reputation and Test: Objectives have clearly different ranges on each axis.
+- Reason: Human request that social capital from coworkers be noticeable and distinct.
+- Impact on other modules / phases: Existing files stay valid. The limit is one constant (`SOCIAL_DELTA_MAX`) and the bounds of the people bank schema.

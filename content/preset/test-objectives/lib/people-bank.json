@@ -32,58 +32,58 @@
       "socialCapital": {
         "competence": [
           {
-            "min": 0,
-            "max": 2
+            "min": 6,
+            "max": 10
           },
           {
-            "min": 1,
-            "max": 3
+            "min": 6,
+            "max": 10
           },
           {
-            "min": 1,
-            "max": 3
+            "min": 6,
+            "max": 10
           }
         ],
         "warmth": [
           {
-            "min": -1,
-            "max": 1
+            "min": -3,
+            "max": 0
           },
           {
-            "min": -1,
-            "max": 1
+            "min": -3,
+            "max": 0
           },
           {
-            "min": 0,
-            "max": 2
+            "min": -3,
+            "max": 0
           }
         ],
         "assertiveness": [
           {
-            "min": 1,
-            "max": 3
+            "min": 3,
+            "max": 6
           },
           {
-            "min": 0,
-            "max": 2
+            "min": 3,
+            "max": 6
           },
           {
-            "min": 1,
-            "max": 3
+            "min": 3,
+            "max": 6
           }
         ],
         "conventionality": [
           {
-            "min": -2,
-            "max": 0
+            "min": -9,
+            "max": -6
           },
           {
-            "min": -1,
-            "max": 1
+            "min": -9,
+            "max": -6
           },
           {
-            "min": -1,
-            "max": 1
+            "min": -9,
+            "max": -6
           }
         ]
       }
@@ -105,58 +105,58 @@
       "socialCapital": {
         "competence": [
           {
-            "min": 1,
-            "max": 2
+            "min": 2,
+            "max": 4
           },
           {
-            "min": 0,
-            "max": 2
+            "min": 2,
+            "max": 4
           },
           {
-            "min": 1,
-            "max": 3
+            "min": 2,
+            "max": 4
           }
         ],
         "warmth": [
           {
-            "min": -2,
-            "max": 0
+            "min": -9,
+            "max": -6
           },
           {
-            "min": -1,
-            "max": 1
+            "min": -9,
+            "max": -6
           },
           {
-            "min": 0,
-            "max": 1
+            "min": -9,
+            "max": -6
           }
         ],
         "assertiveness": [
           {
-            "min": -2,
-            "max": 0
+            "min": -6,
+            "max": -3
           },
           {
-            "min": -1,
-            "max": 0
+            "min": -6,
+            "max": -3
           },
           {
-            "min": -1,
-            "max": 1
+            "min": -6,
+            "max": -3
           }
         ],
         "conventionality": [
           {
-            "min": 1,
-            "max": 3
+            "min": 6,
+            "max": 10
           },
           {
-            "min": 1,
-            "max": 2
+            "min": 6,
+            "max": 10
           },
           {
-            "min": 0,
-            "max": 2
+            "min": 6,
+            "max": 10
           }
         ]
       }
@@ -176,28 +176,56 @@
         "face": "sad"
       },
       "socialCapital": {
+        "competence": [
+          {
+            "min": -6,
+            "max": -3
+          },
+          {
+            "min": -6,
+            "max": -3
+          },
+          {
+            "min": -6,
+            "max": -3
+          }
+        ],
         "warmth": [
           {
-            "min": 1,
-            "max": 3
+            "min": 6,
+            "max": 10
           },
           {
-            "min": 1,
-            "max": 2
+            "min": 6,
+            "max": 10
           },
           {
-            "min": 0,
-            "max": 3
+            "min": 6,
+            "max": 10
+          }
+        ],
+        "assertiveness": [
+          {
+            "min": -2,
+            "max": 1
+          },
+          {
+            "min": -2,
+            "max": 1
+          },
+          {
+            "min": -2,
+            "max": 1
           }
         ],
         "conventionality": [
           {
             "min": -1,
-            "max": 1
+            "max": 2
           },
           {
-            "min": 0,
-            "max": 1
+            "min": -1,
+            "max": 2
           },
           {
             "min": -1,

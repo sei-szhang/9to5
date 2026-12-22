@@ -44,7 +44,8 @@ around, it hides too.
 
 Low-poly figures from primitives, about 1.75 m, scaled by `height` (short 0.88, tall 1.12) and
 `size`, tinted skin, clothing and hair, with a small face decal; idle breathing and a distance-driven
-walk cycle. The player has an accent ring; coworkers a personality-color ring and a name and title
+walk cycle. Every figure stands on a flat navigation arrow that points where it faces: the player's
+in the accent color, a coworker's in the personality color. Coworkers also have a name and title
 label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan
 `#4FD8FF`, dark outline), gold social-question circles, the blue AI chat circle, the chat-cone triangle.
 
@@ -91,7 +92,7 @@ start computer, coworkers, teal diamond usable item, purple calendar meeting roo
 with text, red padlock for a locked door the player came near (green once open). Clicking a room,
 door, stair, elevator, person or item opens a popup with what and where it is, who is in an explored
 room, any lock state met, and **Go here** / **Go to <floor>** (walking there across floors, one
-connector at a time; input cancels).
+connector at a time; input cancels). A compact legend under the map names the symbols.
 
 ## 9. Performance
 

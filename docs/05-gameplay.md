@@ -8,7 +8,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   optional strengths and weaknesses that shift the starting Reputation and social capital); the
   variant is how the run plays. A welcome popup shows the scenario name, the first
   day's objectives and "First time? Click the computer in front of you, then open the Help! app for a
-  short manual." The clock waits until it is closed.
+  short manual." It closes with Esc or its button. While it or a later day's objectives popup is up
+  the clock and the player stand still and no key opens anything behind it.
 - The variant's start room holds the start computer (`canStart`); the run seed picks one when there
   are several. Every morning starts there at 09:00.
 - A week is Monday to Friday, 09:00 to 17:00. A day takes the player's **Work week length** setting

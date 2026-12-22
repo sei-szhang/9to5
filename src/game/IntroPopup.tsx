@@ -1,6 +1,5 @@
-import { isKey } from "./keybindings";
+import { useStartPopupKeys } from "./start-popup";
 import type { JSX } from "preact";
-import { useEffect } from "preact/hooks";
 import { Button } from "../ui";
 import type { DayReport } from "../workweek";
 import { ObjectiveList } from "./Objectives";
@@ -18,22 +17,17 @@ export function IntroPopup(props: {
   readonly objectives?: DayReport | undefined;
   readonly onClose: () => void;
 }): JSX.Element {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (isKey(e, "cancel") || isKey(e, "confirm")) {
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        props.onClose();
-      }
-    };
-    window.addEventListener("keydown", onKey, { capture: true });
-    return () => {
-      window.removeEventListener("keydown", onKey, { capture: true });
-    };
-  }, []);
+  const dialog = useStartPopupKeys(props.onClose);
   return (
     <div class="play__scrim intro-scrim">
-      <div class="play__dialog intro" role="dialog" aria-modal="true" aria-label="Welcome">
+      <div
+        ref={dialog}
+        tabIndex={-1}
+        class="play__dialog intro"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Welcome"
+      >
         <h2>{props.title}</h2>
         {props.objectives ? (
           <section class="intro__section">
@@ -46,8 +40,8 @@ export function IntroPopup(props: {
           {FIRST_TIME_HINT}
         </p>
         <div class="play__pause-actions">
-          <Button variant="primary" onClick={props.onClose} autoFocus>
-            Start <kbd>Enter</kbd>
+          <Button variant="primary" onClick={props.onClose}>
+            Start <kbd>Esc</kbd>
           </Button>
         </div>
       </div>

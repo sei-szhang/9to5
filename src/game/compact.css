@@ -38,6 +38,14 @@
 }
 
 @media (max-width: 40rem), (max-height: 30rem) {
+  /* Also the object menu and the loading screen (SCR-861); the menu's place is in screen pixels. */
+  .play :is(.play__menu, .play__loading) {
+    zoom: var(--ui-scale, 1);
+  }
+  .play__menu {
+    --menu-zoom: var(--ui-scale, 1);
+  }
+
   /* Tap targets of at least 40 px on screen. */
   .play :is(button:not(.ww-cal__block, .ww-sudoku__cell), select, input:not([type])),
   .play :is(input[type="text"], input[type="search"], .ui-input, .ui-segmented span) {
@@ -201,9 +209,6 @@
   .play__map-results {
     flex: 0 1 8rem;
   }
-  .play__map-hint {
-    display: none;
-  }
   .play__controls div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -230,7 +235,7 @@
     top: var(--space-2);
     bottom: auto;
     right: var(--space-2);
-    width: calc(100vw - 2 * var(--space-2));
+    width: calc(100vw / var(--ui-scale, 1) - 2 * var(--space-2));
     gap: var(--space-1);
   }
   /* Small notices (SCR-372): the full text of mail and rewards is in the Events tab. */

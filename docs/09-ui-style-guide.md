@@ -106,7 +106,10 @@ flat Lambert shading, one hemisphere and one sun light.
 ## 6. Phones and scale
 
 The **UI scale** setting (auto, 80–130 %) sizes HUD and windows, not the 3D view; auto is 90 % when
-the short side is under 360 px and 115 % from 1300 px. At ≤ 640 px wide or ≤ 480 px high: small
+the short side is under 360 px and 115 % from 1300 px. On a phone (at most 640 px wide or 480 px
+high) every setting is shown at 80 % of that, so 100 % there is 0.8 of the desktop size. It covers
+text, dialogs and notices, on the Play screen and on the menu, Play list, Manual and Settings
+screens. The Scenario Inspector and Editor keep their size. At ≤ 640 px wide or ≤ 480 px high: small
 avatar and minimap, camera buttons two by two, unlabeled social bars, Menu and clock in one row,
 chat starts closed, windows fill the screen and scroll inside, controls ≥ 40 px, toasts wait while
 a window is open. Tables of scenarios become cards. Nothing may overflow the window

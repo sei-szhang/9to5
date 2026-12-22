@@ -110,7 +110,17 @@ try {
   await intro.waitFor({ timeout: TIMEOUT });
   await intro.getByText(/click the computer/i).waitFor({ timeout: TIMEOUT });
   await shot("3-intro");
-  await intro.getByRole("button", { name: /^Start/ }).click();
+  // The popup holds the game (SCR-860): no time passes, no window opens behind it, Enter does
+  // nothing and Esc closes it.
+  const clockAt = () => page.locator(".play__clock").innerText();
+  const frozen = await clockAt();
+  for (const key of ["Enter", "KeyP", "KeyT", "KeyH", "KeyG", "KeyM", "Tab"])
+    await page.keyboard.press(key);
+  await page.waitForTimeout(1500);
+  if ((await clockAt()) !== frozen) throw new Error("the clock ran behind the intro popup");
+  if ((await page.getByRole("dialog").count()) !== 1)
+    throw new Error("a window opened behind the intro popup");
+  await page.keyboard.press("Escape");
   await intro.waitFor({ state: "detached", timeout: TIMEOUT });
   await page.waitForTimeout(1500);
   await shot("3-full-scenario-test");

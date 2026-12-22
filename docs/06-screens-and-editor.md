@@ -21,7 +21,8 @@ performance stats, UI scale, units), **Language model** (endpoint, key masked, m
 **Get models** or typed, timeout, enable, Test connection), **Game** (work week length slider with
 set stops from 1 to 60 minutes, default 6), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset; Reset and Cancel replace
-the pressed button to confirm). The first tab opens. The in-run dialog (G) keeps its top in one
+the pressed button to confirm). The first tab opens. The in-run dialog (G) shows the scenario's name under its title (the full map
+shows the building's, and has a legend of its symbols under it) and keeps its top in one
 place while the tabs change its height.
 
 ## 3. Play lobby
@@ -80,7 +81,8 @@ right of the page header. An empty list says so and points to Test.
   and Discard above the text, like every other file. Validate also reports the geometry check.
 - **Blueprint** adds **View** and **Test**, both off while the JSON does not parse.
   - **View**: a floor dropdown with that floor's counts (rooms, other areas, doors, openings,
-    stairways, elevators), the floor map, and the problem list with Copy and Download.
+    stairways, elevators), the floor map, and the problem list with Copy and Download. A legend
+    under the map names its dots and shapes (door, opening, stairs or elevator, start, column).
     Drag moves the map, the mouse wheel or a pinch zooms it, **Whole floor** or another floor resets
     it. A click on a room makes it flash; a second click on it opens **Test** filtered to that room
     (only with no errors).

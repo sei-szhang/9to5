@@ -23,3 +23,4 @@ export { StatusArea } from "./components/StatusArea";
 export { ModalHost } from "./components/ModalHost";
 export { StatusStore, type Toast, type ToastKind, type TaskHandle } from "./status-store";
 export { ModalStore, type ModalSpec } from "./modal-store";
+export { MapLegend, type MapSymbol } from "./components/MapLegend";

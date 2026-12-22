@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { LaunchWeekBot, launchWeek } from "../helpers/launch-week";
+import { answerSocial, LaunchWeekBot, launchWeek } from "../helpers/launch-week";
+import type { WorkWeekRun } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
 const ALL_DAYS = [true, true, true, true, true];
@@ -57,17 +58,57 @@ describe("Launch Week's objectives", () => {
     expect(g.run.dayReport(0)?.passed).toBe(false);
   });
 
-  it.each(AVATARS)("lets %s pass Thursday by talking to Hosts and Experts only", (avatar) => {
+  it.each(AVATARS)("lets %s pass Thursday by reading what Hosts and Experts ask", (avatar) => {
     for (let seed = 1; seed <= 4; seed += 1) {
       const { run } = new Playtest(launchWeek(avatar), { seed });
       for (const person of ["nell", "bea", "rosa", "otto", "hana", "felix"])
         for (let talk = 0; talk < 3; talk += 1) {
-          run.socialQuestion(`${person}-at-work`);
-          run.testSocial(`${person}-at-work`, talk);
+          answerSocial(run, `${person}-at-work`, "good");
         }
       expect(run.social.warmth).toBeGreaterThanOrEqual(25);
       expect(run.social.competence).toBeGreaterThanOrEqual(10);
     }
+  });
+});
+
+describe("Launch Week's social questions", () => {
+  const files = launchWeek().files;
+  const questions = files.socialQuestionBank?.questions ?? [];
+
+  it("are three per coworker, each with one good, one okay and one poor answer and a reply", () => {
+    for (const { id } of files.peopleBank.people)
+      expect(
+        questions.filter((q) => q.personId === id),
+        id,
+      ).toHaveLength(3);
+    for (const q of questions) {
+      expect(q.answers.map((a) => a.result).sort(), q.id).toEqual(["good", "okay", "poor"]);
+      expect(
+        q.answers.every((a) => a.reply),
+        q.id,
+      ).toBe(true);
+    }
+  });
+
+  it("pay for reading: always pressing the same button earns far less", () => {
+    const main = {
+      host: "warmth",
+      expert: "competence",
+      driver: "assertiveness",
+      keeper: "conventionality",
+    } as const;
+    const total = (choose: (run: WorkWeekRun, id: string) => void): number => {
+      const { run } = new Playtest(launchWeek());
+      const before = { ...run.social };
+      for (const c of files.setup.coworkerPlacements)
+        for (let talk = 0; talk < 3; talk += 1) choose(run, c.id);
+      return Object.values(main).reduce((sum, axis) => sum + run.social[axis] - before[axis], 0);
+    };
+    const reading = total((run, id) => {
+      answerSocial(run, id, "good");
+    });
+    for (const button of [0, 1, 2])
+      expect(total((run, id) => void run.testSocial(id, button))).toBeLessThan(reading / 3);
   });
 });
 

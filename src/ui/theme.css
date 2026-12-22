@@ -51,6 +51,10 @@
   --color-danger: #b8102b;
   --color-danger-soft: #fbe5e8;
   --color-focus: #1f6feb;
+  /* Scenario sections: light blue, light green, light orange. */
+  --color-blueprint: #cfe6fb;
+  --color-manifest: #d5efd2;
+  --color-library: #ffe0bd;
   --shadow-overlay: 0 12px 40px rgb(20 24 28 / 0.22);
   --scrim: rgb(20 24 28 / 0.45);
 }
@@ -74,6 +78,9 @@
     --color-danger: #ff7a8c;
     --color-danger-soft: #3a1a20;
     --color-focus: #58a6ff;
+    --color-blueprint: #1c3b57;
+    --color-manifest: #23432a;
+    --color-library: #55381b;
     --shadow-overlay: 0 12px 40px rgb(0 0 0 / 0.55);
     --scrim: rgb(0 0 0 / 0.6);
   }

@@ -95,7 +95,8 @@ with how and when each opens; the points per day; the ending.
 - **For new players, use only the four single types:** Expert, Host, Driver and Keeper. Add pairs and
   Regular when the player has to plan who to talk to.
 - **Make the difference easy to notice.** A single type gives a large gain in its own capital, a pair
-  gives a medium gain in both, and Regular gives a small gain in all four. Keep losses rare and small.
+  gives a medium gain in both, and Regular gives a small gain in all four. Set `capital`
+  or `capitals` and leave out `socialCapital` to get these gains. Add ranges only for someone special.
 - **Let the player meet every type early,** before an objective asks for social capital.
 - **Write "you" to the player.** Use `{player}` for the name. Never use a fixed name, a pronoun or a
   remark about looks, because the player picks the avatar.

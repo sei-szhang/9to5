@@ -156,7 +156,7 @@ solved. Timed games wait while the Help confirm is open.
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
     0; for a type with ranges, no axis then gains more than its highest or loses more than its
     lowest preset; then half counts (`AI_CHAT_AWARD_FACTOR`, halves rounded away from zero). An
-    all-zero score leaves today's chat open.
+    all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
 
 ## 9. Daily objectives, going home, endings
 

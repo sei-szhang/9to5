@@ -5,25 +5,36 @@ export interface CoworkerBadge {
   readonly label: string;
   /** Social capital awards this coworker gave the player, 0..3: drawn as circles (SCR-090). */
   readonly social?: number;
+  /** Today's AI chat with them has counted: one more circle, in its own color (SCR-672). */
+  readonly chat?: boolean;
   /** The quest mark over the label (SCR-560). */
   readonly mark?: "!" | "?" | undefined;
 }
 
 /** Radius and gap of the social capital circles, in canvas pixels. */
 const DOT_R = 8;
-const DOT_GAP = 6;
+const DOT_GAP = 4;
+/** Space between the badge, the question circles and the AI chat circle. */
+const GROUP_GAP = 5;
+/** Question circles are gold; the AI chat circle is blue and stands apart. */
+const QUESTION_FILL = "#F2C14E";
+const CHAT_FILL = "#4FC3F7";
 
-/** Up to three filled circles starting at `x`, centered on row `y`. */
+/** One filled circle whose left edge is at `x`, centered on row `y`. */
+function drawDot(g: CanvasRenderingContext2D, x: number, y: number, fill: string): void {
+  g.beginPath();
+  g.arc(x + DOT_R, y, DOT_R, 0, Math.PI * 2);
+  g.fillStyle = fill;
+  g.fill();
+  g.lineWidth = 2.5;
+  g.strokeStyle = "rgba(20, 24, 30, 0.85)";
+  g.stroke();
+}
+
+/** Up to three question circles starting at `x`, centered on row `y`. */
 function drawDots(g: CanvasRenderingContext2D, count: number, x: number, y: number): void {
-  for (let i = 0; i < Math.min(3, count); i += 1) {
-    g.beginPath();
-    g.arc(x + DOT_R + i * (2 * DOT_R + DOT_GAP), y, DOT_R, 0, Math.PI * 2);
-    g.fillStyle = "#F2C14E";
-    g.fill();
-    g.lineWidth = 2.5;
-    g.strokeStyle = "rgba(20, 24, 30, 0.85)";
-    g.stroke();
-  }
+  for (let i = 0; i < Math.min(3, count); i += 1)
+    drawDot(g, x + i * (2 * DOT_R + DOT_GAP), y, QUESTION_FILL);
 }
 
 /** Width of `count` circles. */
@@ -120,14 +131,17 @@ export function drawBadge(
     const text = badge.label;
     const dots = badge.social ?? 0;
     const w = Math.min(W, 52 + g.measureText(text).width + 14);
-    const x = (W - w - (dots > 0 ? dotsWidth(dots) + 10 : 0)) / 2;
+    const dotsAt = dots > 0 ? GROUP_GAP + dotsWidth(dots) : 0;
+    const chatAt = badge.chat ? GROUP_GAP + 2 * DOT_R : 0;
+    const x = (W - w - dotsAt - chatAt) / 2;
     g.fillStyle = KIND_FILL[badge.kind];
     roundRect(g, x, 2, w, 38, 10);
     g.fill();
     drawIcon(g, badge.kind, x + 12, 6);
     g.fillStyle = "#ffffff";
     g.fillText(text, x + 50, 22);
-    if (dots > 0) drawDots(g, dots, x + w + 10, 21);
+    if (dots > 0) drawDots(g, dots, x + w + GROUP_GAP, 21);
+    if (badge.chat) drawDot(g, x + w + dotsAt + GROUP_GAP, 21, CHAT_FILL);
   }
   g.font = "500 17px system-ui, sans-serif";
   const line = title ? `${name} · ${title}` : name;

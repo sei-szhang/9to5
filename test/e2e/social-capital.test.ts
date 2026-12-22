@@ -105,6 +105,10 @@ describe("Social capital (round-3 item 37)", () => {
     });
     expect(chat.log.at(-1)?.text).toMatch(/noticed: Competence \+1, Warmth \+1\./);
 
+    // One blue circle over Devon's head for today's chat, no question circles (SCR-672).
+    expect(coworkerBadges(g.run).get(DEVON)).toMatchObject({ chat: true, social: 0 });
+    expect(coworkerBadges(g.run).get("mira-at-office")?.chat).toBe(false);
+
     // Today's chat has counted: Devon still replies, but the scorer is not asked.
     await chat.say("Could you review my test plan before lunch?");
     expect(send).toHaveBeenCalledTimes(3);
@@ -116,6 +120,7 @@ describe("Social capital (round-3 item 37)", () => {
 
     // Next day a repeat is still not scored, a new message is.
     g.run.advance(1, 540);
+    expect(coworkerBadges(g.run).get(DEVON)).toMatchObject({ chat: false, social: 1 });
     await chat.say("I finished the deployment checklist ahead of schedule!");
     expect(send).toHaveBeenCalledTimes(4);
     await chat.say("I disagree with skipping the security review.");

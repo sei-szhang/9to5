@@ -90,7 +90,7 @@ describe("Full Scenario Test (as Alice), scripted playthrough", () => {
     g.answerTrivia(attempt?.id ?? "", true);
     expect(g.tasks("completed")).toHaveLength(1);
     expect(g.tasks("completed")[0]?.quality).toBe(1);
-    expect(g.run.badge("mira-at-office")).toBe("ambient");
+    expect(g.run.badge("mira-at-office")).toBe("meeting");
   });
 
   it("plays the Sudoku task from the inbox, failing once and then solving", () => {

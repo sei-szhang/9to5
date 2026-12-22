@@ -11,7 +11,7 @@ async function filled(): Promise<MemoryStorage> {
   await s.putImage(BROWSER_FOLDERS_KEY, new Blob([JSON.stringify({ "user/a": {}, "user/b": {} })]));
   for (const id of ["user/a", "user/b"]) {
     await updateProgress(s, id, (p) =>
-      recordDay(p, { variant: "v", pp: 5, epGain: 4, at: "t", day: 1 }),
+      recordDay(p, { variant: "v", pp: 5, dayEp: 4, at: "t", day: 1 }),
     );
   }
   return s;

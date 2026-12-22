@@ -190,14 +190,13 @@ function wallMatrix(
 export class WallMesh {
   /** The opaque walls (the pick target): one instance per segment, window openings cut out. */
   readonly mesh: THREE.InstancedMesh;
-  /** Faded walls (fade mode only): one instance per piece, with no openings. */
+  /** Faded walls (fade mode only): the same segments and openings, see-through. */
   readonly ghost: THREE.InstancedMesh;
   /** Cut amount and cut ratio per piece. */
   readonly cut: Float32Array;
   private readonly segments: readonly WallSegment[];
   private readonly segmentCut: Float32Array;
   private readonly cutAttr: THREE.InstancedBufferAttribute;
-  private readonly segmentCutAttr: THREE.InstancedBufferAttribute;
   private readonly fade = { value: 0 };
 
   constructor(
@@ -209,42 +208,35 @@ export class WallMesh {
     windows: readonly WindowPlacement[] = [],
   ) {
     this.segments = wallSegments(pieces, windows);
-    const count = Math.max(1, pieces.length);
-    const segmentCount = Math.max(1, this.segments.length);
-    this.cut = new Float32Array(count * 2);
-    this.segmentCut = new Float32Array(segmentCount * 2);
+    const count = Math.max(1, this.segments.length);
+    this.cut = new Float32Array(Math.max(1, pieces.length) * 2);
+    this.segmentCut = new Float32Array(count * 2);
     pieces.forEach((w, i) => {
       this.cut[i * 2 + 1] = Math.min(1, cutHeightM / w.height);
     });
-    const holes = new Float32Array(segmentCount * 4);
+    const holes = new Float32Array(count * 4);
+    // 1 where an end of the box butts against the next segment of the same wall.
+    const joints = new Float32Array(count * 2);
     this.segments.forEach((s, k) => {
       this.segmentCut[k * 2 + 1] = this.cut[s.piece * 2 + 1] ?? 1;
       if (s.hole) holes.set(s.hole, k * 4);
+      joints[k * 2] = this.segments[k - 1]?.piece === s.piece ? 1 : 0;
+      joints[k * 2 + 1] = this.segments[k + 1]?.piece === s.piece ? 1 : 0;
     });
-    this.cutAttr = new THREE.InstancedBufferAttribute(this.cut, 2);
-    this.segmentCutAttr = new THREE.InstancedBufferAttribute(this.segmentCut, 2);
-    const solid = this.geometry(
-      this.segments.map((s) => s.piece),
-      this.segmentCutAttr,
-      faceColor,
-    );
-    solid.setAttribute("aHole", new THREE.InstancedBufferAttribute(holes, 4));
-    const faded = this.geometry(
-      pieces.map((_, i) => i),
-      this.cutAttr,
-      faceColor,
-    );
-    this.mesh = new THREE.InstancedMesh(solid, this.material(false), segmentCount);
-    this.ghost = new THREE.InstancedMesh(faded, this.material(true), count);
+    this.cutAttr = new THREE.InstancedBufferAttribute(this.segmentCut, 2);
+    const geometry = this.geometry(faceColor);
+    geometry.setAttribute("aHole", new THREE.InstancedBufferAttribute(holes, 4));
+    geometry.setAttribute("aJoint", new THREE.InstancedBufferAttribute(joints, 2));
+    this.mesh = new THREE.InstancedMesh(geometry, this.material(false), count);
+    this.ghost = new THREE.InstancedMesh(geometry, this.material(true), count);
     this.ghost.renderOrder = 2;
     const m = new THREE.Matrix4();
     this.segments.forEach((s, k) => {
       const w = pieces[s.piece];
-      if (w) this.mesh.setMatrixAt(k, wallMatrix(w, s.from, s.to, elevation, m));
-    });
-    // Corner ends extend by half the thickness so pieces meet; door-gap ends do not (SCR-031).
-    pieces.forEach((w, i) => {
-      this.ghost.setMatrixAt(i, wallMatrix(w, ...wallExtent(w), elevation, m));
+      if (!w) return;
+      wallMatrix(w, s.from, s.to, elevation, m);
+      this.mesh.setMatrixAt(k, m);
+      this.ghost.setMatrixAt(k, m);
     });
     if (pieces.length === 0) {
       this.mesh.count = 0;
@@ -256,12 +248,8 @@ export class WallMesh {
     this.mesh.receiveShadow = true;
   }
 
-  /** A unit wall box whose instances belong to `owners` (piece indices). */
-  private geometry(
-    owners: readonly number[],
-    cut: THREE.InstancedBufferAttribute,
-    faceColor: (roomId: string | undefined) => string,
-  ): THREE.BoxGeometry {
+  /** The unit wall box, one instance per segment. */
+  private geometry(faceColor: (roomId: string | undefined) => string): THREE.BoxGeometry {
     const geometry = unitBox();
     const colors: number[] = [];
     const wall = new THREE.Color(PALETTE.wall);
@@ -272,15 +260,15 @@ export class WallMesh {
       colors.push(c.r, c.g, c.b);
     }
     geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-    cut.setUsage(THREE.DynamicDrawUsage);
-    geometry.setAttribute("aCut", cut);
+    this.cutAttr.setUsage(THREE.DynamicDrawUsage);
+    geometry.setAttribute("aCut", this.cutAttr);
     // Each long face takes the finish of the room it looks into (Work Week finishes, SCR-033).
-    const count = Math.max(1, owners.length);
+    const count = Math.max(1, this.segments.length);
     const sideP = new Float32Array(count * 3);
     const sideN = new Float32Array(count * 3);
     const tmp = new THREE.Color();
-    owners.forEach((piece, i) => {
-      const sides = this.pieces[piece]?.sides;
+    this.segments.forEach((s, i) => {
+      const sides = this.pieces[s.piece]?.sides;
       tmp.set(faceColor(sides?.[0])).toArray(sideP, i * 3);
       tmp.set(faceColor(sides?.[1])).toArray(sideN, i * 3);
     });
@@ -306,8 +294,7 @@ export class WallMesh {
       shader.vertexShader = shader.vertexShader
         .replace(
           "#include <common>",
-          "#include <common>\nattribute vec2 aCut;\nattribute vec3 aSideP;\nattribute vec3 aSideN;\nuniform float uFade;\nvarying float vCut;" +
-            (ghost ? "" : "\nattribute vec4 aHole;\nvarying vec4 vHole;\nvarying vec2 vAt;"),
+          "#include <common>\nattribute vec2 aCut;\nattribute vec3 aSideP;\nattribute vec3 aSideN;\nuniform float uFade;\nvarying float vCut;\nattribute vec4 aHole;\nattribute vec2 aJoint;\nvarying vec4 vHole;\nvarying vec2 vAt;\nvarying float vJoint;",
         )
         .replace(
           "#include <color_vertex>",
@@ -315,23 +302,26 @@ export class WallMesh {
         )
         .replace(
           "#include <begin_vertex>",
-          "#include <begin_vertex>\nvCut = aCut.x;\ntransformed.y *= mix(mix(1.0, aCut.y, aCut.x), 1.0, uFade);" +
+          "#include <begin_vertex>\nvCut = aCut.x;\ntransformed.y *= mix(mix(1.0, aCut.y, aCut.x), 1.0, uFade);\nvHole = aHole;\n" +
             // After the cut, so a lowered wall never reaches up into its opening.
-            (ghost ? "" : "\nvHole = aHole;\nvAt = vec2(position.x, transformed.y);"),
+            "vAt = vec2(position.x, transformed.y);\n" +
+            "vJoint = abs(normal.x) > 0.5 ? (position.x < 0.0 ? aJoint.x : aJoint.y) : 0.0;",
         );
-      const drop = ghost
-        ? "if (uFade < 0.5 || vCut < 0.001) discard;"
-        : "if (uFade > 0.5 && vCut >= 0.001) discard;\n" +
-          // Openings show while the window's glass and frame do (see WindowMeshes.setCuts).
-          "if (vCut < 0.02 && vAt.x > vHole.x && vAt.x < vHole.y && vAt.y > vHole.z && vAt.y < vHole.w) discard;";
+      // Openings show while the window's frame does (see WindowMeshes.setCuts). The ends where
+      // two segments meet are not drawn, so a see-through wall shows no seam.
+      const drop =
+        (ghost
+          ? "if (uFade < 0.5 || vCut < 0.001) discard;\n"
+          : "if (uFade > 0.5 && vCut >= 0.001) discard;\n") +
+        "if (vJoint > 0.5) discard;\n" +
+        "if ((uFade > 0.5 || vCut < 0.02) && vAt.x > vHole.x && vAt.x < vHole.y && vAt.y > vHole.z && vAt.y < vHole.w) discard;";
       const alpha = ghost
         ? `diffuseColor.a = mix(1.0, ${WALL_FADE_OPACITY.toFixed(2)}, vCut);`
         : "";
       shader.fragmentShader = shader.fragmentShader
         .replace(
           "#include <common>",
-          "#include <common>\nuniform float uFade;\nvarying float vCut;" +
-            (ghost ? "" : "\nvarying vec4 vHole;\nvarying vec2 vAt;"),
+          "#include <common>\nuniform float uFade;\nvarying float vCut;\nvarying vec4 vHole;\nvarying vec2 vAt;\nvarying float vJoint;",
         )
         .replace(
           "#include <clipping_planes_fragment>",
@@ -360,13 +350,11 @@ export class WallMesh {
       this.segmentCut[k * 2] = values[s.piece] ?? 0;
     });
     this.cutAttr.needsUpdate = true;
-    this.segmentCutAttr.needsUpdate = true;
   }
 
   /** Frees GPU resources. */
   dispose(): void {
     this.mesh.geometry.dispose();
-    this.ghost.geometry.dispose();
     (this.mesh.material as THREE.Material).dispose();
     (this.ghost.material as THREE.Material).dispose();
   }

@@ -1,6 +1,6 @@
 /** What a coworker offers now (docs/workweek/gameplay-design.md, "Coworkers"). */
 export interface CoworkerBadge {
-  readonly kind: "ambient" | "conversation" | "task";
+  readonly kind: "ambient" | "conversation" | "task" | "meeting";
   /** Text beside the icon, e.g. "Task offer". */
   readonly label: string;
   /** Social capital awards this coworker gave the player, 0..3: drawn as circles (SCR-090). */
@@ -70,7 +70,13 @@ function drawIcon(
     g.fill();
   };
   if (kind === "ambient") bubble(x, y + 2, 1.1);
-  else if (kind === "conversation") {
+  else if (kind === "meeting") {
+    // A calendar page.
+    roundRect(g, x + 1, y + 4, 24, 23, 3);
+    g.stroke();
+    g.fillRect(x + 1, y + 4, 24, 7);
+    g.fillRect(x + 6, y + 16, 5, 5);
+  } else if (kind === "conversation") {
     bubble(x, y, 0.85);
     bubble(x + 10, y + 9, 0.85);
   } else {
@@ -87,6 +93,7 @@ const KIND_FILL: Readonly<Record<CoworkerBadge["kind"], string>> = {
   ambient: "#3D4652",
   conversation: "#2E6B57",
   task: "#8A5A14",
+  meeting: "#5E35B1",
 };
 
 /**

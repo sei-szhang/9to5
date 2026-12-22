@@ -147,8 +147,8 @@ export function PlayRoute(props: {
       onQuit={() => {
         location.hash = hrefFor("play");
       }}
-      onNotify={(kind, text) => {
-        services.status.notify(kind, text);
+      onNotify={(kind, text, action) => {
+        services.status.notify(kind, text, action);
       }}
       onNotice={(text) => {
         services.status.notify("info", text);

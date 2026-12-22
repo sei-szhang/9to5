@@ -1,4 +1,5 @@
-import { countAiReply, finishDay, type DayEndInfo } from "./day-end";
+import type { NotifyAction } from "./events";
+import { countAiReply, finishDay, type DayEndInfo, type EpBanking } from "./day-end";
 import { codeOf, isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -93,14 +94,15 @@ export interface PlayScreenProps {
   readonly progress?: PlayProgress | undefined;
   readonly onQuit: () => void;
   /** Mail and reward notifications, with the other notifications (bottom right). */
-  readonly onNotify?: ((kind: "mail" | "reward" | "info", text: string) => void) | undefined;
+  readonly onNotify?:
+    ((kind: "mail" | "reward" | "info", text: string, action?: NotifyAction) => void) | undefined;
   readonly onNotice: (text: string) => void;
 }
 
 /** What the app keeps of a scenario's runs. */
 export interface PlayProgress {
-  /** A day ended (its scorecard is up) with the run's EP and PP so far. */
-  readonly onDayEnd: (info: DayEndInfo) => void;
+  /** A day ended (its scorecard is up): records it and says what reached the EP bank. */
+  readonly onDayEnd: (info: DayEndInfo) => Promise<EpBanking>;
 }
 
 const MINIMAP_PX = 200;
@@ -210,9 +212,9 @@ function useEventfulProps(
   latest.current = raw;
   const props: PlayScreenProps = {
     ...raw,
-    onNotify: (kind, text) => {
-      events.add(kind, text);
-      latest.current.onNotify?.(kind, text);
+    onNotify: (kind, text, action) => {
+      events.add(kind, text, action);
+      latest.current.onNotify?.(kind, text, action);
     },
     onNotice: (text) => {
       events.add("info", text);
@@ -448,6 +450,8 @@ interface Recap {
   readonly stats: RunStats;
   readonly saves: RunSaves;
   readonly dayEnd: number | undefined;
+  /** What the day on the scorecard added to the EP bank, once recorded. */
+  readonly banking: EpBanking | undefined;
   readonly onDayEnd: (day: number) => void;
   readonly setDayEnd: (day: number | undefined) => void;
   /** Resumes a save, or the start of the run with undefined. */
@@ -469,19 +473,22 @@ function useRecap(
   const stats = useMemo(() => new RunStats(), []);
   const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON());
   const [dayEnd, setDayEnd] = useState<number | undefined>(undefined);
+  const [banking, setBanking] = useState<EpBanking | undefined>(undefined);
   const run = useRef(ww.run);
   run.current = ww.run;
   return {
     stats,
     saves,
     dayEnd,
+    banking,
     setDayEnd,
     now,
     countAi: () => {
       countAiReply(run.current, stats);
     },
     onDayEnd: (day) => {
-      finishDay(day, run.current, stats, saves.save, progress?.onDayEnd);
+      setBanking(undefined);
+      void finishDay(day, run.current, stats, saves.save, progress?.onDayEnd)?.then(setBanking);
       closeAll();
       setDayEnd(day);
     },
@@ -513,6 +520,7 @@ function RecapCard(props: {
       day={day}
       stats={recap.stats}
       run={props.run}
+      banking={recap.banking?.day === day ? recap.banking : undefined}
       onNextDay={() => {
         recap.setDayEnd(undefined);
         props.session.current?.nextDay();
@@ -1412,6 +1420,9 @@ function DayAndComputer(props: {
   readonly notify: WorkWeekNotify | undefined;
 }): JSX.Element {
   const { run, setModal } = props.ww;
+  // "Details" on a notification is used later: read the screen as it is then.
+  const latest = useRef(props);
+  latest.current = props;
   const [history, setHistory] = useState<AiLine[]>([]);
   const apps: ComputerApp[] = [...workWeekApps(run), helpApp()];
   return (
@@ -1427,8 +1438,15 @@ function DayAndComputer(props: {
           keysBusy={
             props.computer || props.recap.dayEnd !== undefined || props.hud?.choice !== undefined
           }
-          notify={(kind, text) => {
-            props.notify?.(kind, text);
+          notify={(kind, text, action) => {
+            props.notify?.(kind, text, action);
+          }}
+          onShowMeeting={(meetingId) => {
+            // A meeting or the day's scorecard cannot be left for the calendar.
+            const now = latest.current;
+            if (isMeetingModal(now.ww.modal) || now.recap.dayEnd !== undefined) return;
+            now.ww.setComputer(false);
+            now.ww.setModal({ t: "calendar", meetingId });
           }}
           llmOn={props.chat?.available === true}
           setBadges={(b) => {

@@ -2,7 +2,7 @@ import type { Vec2 } from "../core";
 import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
-export type MarkerKind = "computer" | "person" | "meeting" | "locked" | "unlocked";
+export type MarkerKind = "computer" | "item" | "person" | "meeting" | "locked" | "unlocked";
 
 /** An interactable thing that can show up on the maps once its room has been explored. */
 export interface MapMarker {
@@ -168,6 +168,15 @@ export function drawMarkers(
       ctx.fillRect(q[0] - r, q[1] - r, 2 * r, r * 0.55);
       ctx.fillRect(q[0] - r * 0.5, q[1] - r * 0.05, r * 0.35, r * 0.35);
       ctx.fillRect(q[0] + r * 0.15, q[1] - r * 0.05, r * 0.35, r * 0.35);
+    } else if (m.kind === "item") {
+      // A usable item: a teal diamond with a white center.
+      ctx.fillStyle = "#00897b";
+      drawDiamond(ctx, q, r * 1.3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      drawDiamond(ctx, q, r * 0.45);
+      ctx.fill();
     } else if (m.kind === "locked" || m.kind === "unlocked") {
       drawPadlock(ctx, q, r, m.kind === "locked");
     } else {
@@ -183,6 +192,15 @@ export function drawMarkers(
       ctx.fillRect(q[0] - r * 0.45, q[1] + r * 0.05, r * 0.9, r * 0.4);
     }
   }
+}
+
+function drawDiamond(ctx: CanvasRenderingContext2D, q: Vec2, r: number): void {
+  ctx.beginPath();
+  ctx.moveTo(q[0], q[1] - r);
+  ctx.lineTo(q[0] + r, q[1]);
+  ctx.lineTo(q[0], q[1] + r);
+  ctx.lineTo(q[0] - r, q[1]);
+  ctx.closePath();
 }
 
 /** A padlock: red and shut, or green with its shackle swung open (shape and color both differ). */

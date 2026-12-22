@@ -20,7 +20,7 @@ import { roomTitle } from "./object-info";
 
 /** What a popup is about. */
 export interface MapPoi {
-  readonly kind: "room" | "door" | "link" | "person" | "computer";
+  readonly kind: "room" | "door" | "link" | "person" | "computer" | "item";
   readonly id: string;
   readonly floorId: string;
 }
@@ -120,6 +120,7 @@ export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | unde
   if (marker) {
     if (marker.kind === "person") return at("person", marker.id);
     if (marker.kind === "computer") return at("computer", marker.id);
+    if (marker.kind === "item") return at("item", marker.id);
     if (marker.kind === "meeting") return at("room", marker.roomId);
     return at("door", marker.id.slice("access:".length));
   }
@@ -152,6 +153,7 @@ export function mapInfo(s: MapSources, poi: MapPoi): MapInfo | undefined {
     }
     case "person":
     case "computer":
+    case "item":
       return symbolInfo(s, model, poi);
   }
 }
@@ -227,6 +229,7 @@ function roomInfo(
   const zones = model.connectors.filter((c) => roomAt(model, c.position)?.id === room.id);
   const links = zones.flatMap((z) => floorCommands(s, z));
   const here = inside.flatMap((m) => (m.kind === "person" ? [m.label] : []));
+  const items = inside.flatMap((m) => (m.kind === "item" ? [m.label] : []));
   const locks = inside.flatMap((m) =>
     m.kind === "locked" || m.kind === "unlocked" ? [m.label] : [],
   );
@@ -239,6 +242,7 @@ function roomInfo(
       : here.length > 0
         ? [`Here now: ${here.join(", ")}`]
         : []),
+    ...(items.length > 0 ? [`Usable: ${items.join(", ")}`] : []),
     ...floorLines(s),
     ...locks,
     ...servedLines(s, links),
@@ -296,7 +300,7 @@ function linkInfo(s: MapSources, poi: MapPoi, zone: ConnectorZone): MapInfo {
   };
 }
 
-/** A coworker, where they are now, or the start computer. */
+/** A coworker, where they are now, the start computer or a usable item. */
 function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | undefined {
   const marker = s.markers.find((m) => m.id === poi.id);
   if (!marker) return undefined;
@@ -309,6 +313,7 @@ function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | un
       ...(person?.title ? [person.title] : []),
       `In ${roomTitle(room)}, ${floorName(s, s.floorId)}`,
       ...(person?.moving ? ["Walking"] : []),
+      ...(poi.kind === "person" ? [] : ["To use it, stand at its floor label and click it."]),
       ...floorLines(s),
     ],
     position: marker.position,

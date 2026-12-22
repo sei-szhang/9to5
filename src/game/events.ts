@@ -1,6 +1,12 @@
 /** What an event is about; the Events tab colors by it. */
 export type EventKind = "mail" | "reward" | "info";
 
+/** A button on a notification ("Details"). */
+export interface NotifyAction {
+  readonly label: string;
+  readonly run: () => void;
+}
+
 /** One line of the Events tab: a notification the player was shown. */
 export interface GameEvent {
   readonly id: number;
@@ -8,6 +14,7 @@ export interface GameEvent {
   readonly text: string;
   /** Week minute in game time; undefined without a clock. */
   readonly minute: number | undefined;
+  readonly action?: NotifyAction | undefined;
 }
 
 /**
@@ -28,8 +35,8 @@ export class EventLog {
   private readonly listeners = new Set<() => void>();
 
   /** Appends an event stamped with the game time and tells the listeners. */
-  add(kind: EventKind, text: string): void {
-    this.entries.push({ id: this.nextId++, kind, text, minute: this.clock() });
+  add(kind: EventKind, text: string, action?: NotifyAction): void {
+    this.entries.push({ id: this.nextId++, kind, text, minute: this.clock(), action });
     for (const fn of this.listeners) fn();
   }
 

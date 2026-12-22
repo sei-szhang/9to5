@@ -50,7 +50,9 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   const picking = usePicking(session, floorId);
   const { picked } = picking;
   symbolRef.current =
-    picked?.kind === "person" || picked?.kind === "computer" ? picked.id : undefined;
+    picked?.kind === "person" || picked?.kind === "computer" || picked?.kind === "item"
+      ? picked.id
+      : undefined;
   const room = picked?.kind === "room" && picked.floorId === floorId ? picked.id : undefined;
   const highlight = useMemo(
     () => highlighted(model, hits, [hover, room]),
@@ -190,8 +192,9 @@ function MapHint(): JSX.Element {
   return (
     <p class="play__map-hint">
       Click or tap a room, door, stairs, elevator or symbol for details and to go there. Symbols
-      mark computers and people in rooms you have explored, and every meeting room (purple). A
-      padlock marks a door with a lock you came across: red is locked, green is unlocked.
+      mark computers, people and usable items (teal diamond) in rooms you have explored, and every
+      meeting room (purple calendar). A padlock marks a door with a lock you came across: red is
+      locked, green is unlocked.
     </p>
   );
 }

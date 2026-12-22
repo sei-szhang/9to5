@@ -9,6 +9,9 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 - Avatars are separate from variants, with optional strengths and weaknesses; variants file
   version 2 (SCR-620, #212).
+- Minigame polish: feedback in every game, Submit for Cable Connect and Spot the Typo, drag and
+  drop in Calendar Tetris, a longer Coffee Run, and one coworker per game in Test: Minigames
+  (SCR-690 to SCR-692).
 
 ## 2.0 (2026-12-22)
 

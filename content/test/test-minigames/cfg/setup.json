@@ -5,13 +5,13 @@
   "buildingId": "fb-full-scenario-test",
   "coworkerPlacements": [
     {
-      "id": "devon-at-office",
-      "personId": "devon",
+      "id": "sam-sudoku",
+      "personId": "sam",
       "floorId": "f1-floor",
       "spaceId": "f1-office-west",
       "at": [
-        2.0,
-        4.6
+        1.0,
+        1.0
       ],
       "ambientPoolId": "delivery-ambient",
       "days": [
@@ -19,7 +19,7 @@
           "day": "mon",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-break",
+            "taskId": "game-sudoku",
             "deadline": {
               "day": "mon",
               "at": "17:00"
@@ -30,7 +30,7 @@
           "day": "tue",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-random",
+            "taskId": "game-sudoku",
             "deadline": {
               "day": "tue",
               "at": "17:00"
@@ -41,7 +41,7 @@
           "day": "wed",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-break",
+            "taskId": "game-sudoku",
             "deadline": {
               "day": "wed",
               "at": "17:00"
@@ -52,7 +52,7 @@
           "day": "thu",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-random",
+            "taskId": "game-sudoku",
             "deadline": {
               "day": "thu",
               "at": "17:00"
@@ -63,7 +63,7 @@
           "day": "fri",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-break",
+            "taskId": "game-sudoku",
             "deadline": {
               "day": "fri",
               "at": "17:00"
@@ -73,13 +73,13 @@
       ]
     },
     {
-      "id": "mira-at-office",
-      "personId": "mira",
+      "id": "ivy-inbox-sort",
+      "personId": "ivy",
       "floorId": "f1-floor",
       "spaceId": "f1-office-west",
       "at": [
-        4.0,
-        4.9
+        2.6,
+        2.0
       ],
       "ambientPoolId": "quality-ambient",
       "days": [
@@ -87,7 +87,7 @@
           "day": "mon",
           "offer": {
             "type": "task",
-            "taskId": "planning-check",
+            "taskId": "game-inbox-sort",
             "deadline": {
               "day": "mon",
               "at": "17:00"
@@ -98,7 +98,7 @@
           "day": "tue",
           "offer": {
             "type": "task",
-            "taskId": "planning-draw",
+            "taskId": "game-inbox-sort",
             "deadline": {
               "day": "tue",
               "at": "17:00"
@@ -109,7 +109,7 @@
           "day": "wed",
           "offer": {
             "type": "task",
-            "taskId": "planning-check",
+            "taskId": "game-inbox-sort",
             "deadline": {
               "day": "wed",
               "at": "17:00"
@@ -120,7 +120,7 @@
           "day": "thu",
           "offer": {
             "type": "task",
-            "taskId": "planning-draw",
+            "taskId": "game-inbox-sort",
             "deadline": {
               "day": "thu",
               "at": "17:00"
@@ -131,7 +131,7 @@
           "day": "fri",
           "offer": {
             "type": "task",
-            "taskId": "planning-check",
+            "taskId": "game-inbox-sort",
             "deadline": {
               "day": "fri",
               "at": "17:00"
@@ -141,21 +141,21 @@
       ]
     },
     {
-      "id": "sam-in-kitchen",
-      "personId": "sam",
+      "id": "cal-cable-connect",
+      "personId": "cal",
       "floorId": "f1-floor",
       "spaceId": "f1-office-west",
       "at": [
-        6.0,
-        4.6
+        1.0,
+        3.0
       ],
-      "ambientPoolId": "quality-ambient",
+      "ambientPoolId": "delivery-ambient",
       "days": [
         {
           "day": "mon",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-second",
+            "taskId": "game-cable-connect",
             "deadline": {
               "day": "mon",
               "at": "17:00"
@@ -166,7 +166,7 @@
           "day": "tue",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-medium",
+            "taskId": "game-cable-connect",
             "deadline": {
               "day": "tue",
               "at": "17:00"
@@ -177,7 +177,7 @@
           "day": "wed",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-second",
+            "taskId": "game-cable-connect",
             "deadline": {
               "day": "wed",
               "at": "17:00"
@@ -188,7 +188,7 @@
           "day": "thu",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-medium",
+            "taskId": "game-cable-connect",
             "deadline": {
               "day": "thu",
               "at": "17:00"
@@ -199,7 +199,483 @@
           "day": "fri",
           "offer": {
             "type": "task",
-            "taskId": "sudoku-second",
+            "taskId": "game-cable-connect",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stan-stapler-timing",
+      "personId": "stan",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2.6,
+        4.0
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "game-stapler-timing",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "game-stapler-timing",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "game-stapler-timing",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "game-stapler-timing",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "game-stapler-timing",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "shay-spreadsheet-sum",
+      "personId": "shay",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        1.0,
+        5.0
+      ],
+      "ambientPoolId": "delivery-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spreadsheet-sum",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spreadsheet-sum",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spreadsheet-sum",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spreadsheet-sum",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spreadsheet-sum",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mel-meeting-memory",
+      "personId": "mel",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        7.0,
+        1.0
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "game-meeting-memory",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "game-meeting-memory",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "game-meeting-memory",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "game-meeting-memory",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "game-meeting-memory",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit-copier-jam",
+      "personId": "kit",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        5.4,
+        2.0
+      ],
+      "ambientPoolId": "delivery-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "game-copier-jam",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "game-copier-jam",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "game-copier-jam",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "game-copier-jam",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "game-copier-jam",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cody-coffee-run",
+      "personId": "cody",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        7.0,
+        3.0
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "game-coffee-run",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "game-coffee-run",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "game-coffee-run",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "game-coffee-run",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "game-coffee-run",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tess-spot-the-typo",
+      "personId": "tess",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        5.4,
+        4.0
+      ],
+      "ambientPoolId": "delivery-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spot-the-typo",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spot-the-typo",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spot-the-typo",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spot-the-typo",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "game-spot-the-typo",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cam-calendar-tetris",
+      "personId": "cam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        7.0,
+        5.0
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "game-calendar-tetris",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "game-calendar-tetris",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "game-calendar-tetris",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "game-calendar-tetris",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "game-calendar-tetris",
             "deadline": {
               "day": "fri",
               "at": "17:00"
@@ -220,11 +696,11 @@
   "personBindings": [
     {
       "key": "delivery-contact",
-      "coworkerId": "devon-at-office"
+      "coworkerId": "sam-sudoku"
     },
     {
       "key": "quality-contact",
-      "coworkerId": "mira-at-office"
+      "coworkerId": "ivy-inbox-sort"
     }
   ],
   "objectBindings": [

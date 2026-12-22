@@ -9,7 +9,7 @@ export const STAPLER_PRESSES = 6;
 export const STAPLER_HITS = 3;
 /** Seconds a Stapler Timing game lasts. */
 export const STAPLER_SECONDS = 30;
-/** Wrong words Spot the Typo allows before it ends. */
+/** Wrong words Spot the Typo scores: typos marked after that many count for nothing. */
 export const TYPO_MISSES = 3;
 /** Emails Inbox Sort's help files for the player. */
 export const INBOX_HELPED = 6;
@@ -300,7 +300,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "cable-connect": {
     label: "Cable Connect",
-    instruction: "Join each pair of same-colored ports. Cables cannot cross.",
+    instruction: "Join each pair of same-colored ports without crossing, then press Submit.",
     helpEffect: "Lays two of the three cables.",
     check: (l) => {
       const ends = l.pairs.flat();
@@ -371,7 +371,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "spot-the-typo": {
     label: "Spot the Typo",
-    instruction: "Click the three typos in the memo.",
+    instruction: "Mark the three typos in the memo, then press Submit.",
     helpEffect: "Highlights two of the typos.",
     check: (l) =>
       typoIndices(l).length === l.typos.length && new Set(l.typos).size === l.typos.length
@@ -392,7 +392,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "calendar-tetris": {
     label: "Calendar Tetris",
-    instruction: "Fit every meeting into the day without overlaps.",
+    instruction: "Drag every meeting into the day without overlaps.",
     helpEffect: "Places all but one meeting.",
     check: (l) => (solveCalendar(l) ? undefined : "The meetings cannot all fit."),
     solve: (l) => solveCalendar(l) ?? [],

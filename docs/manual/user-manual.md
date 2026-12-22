@@ -62,18 +62,18 @@ record, story, starting values and each day's objectives. **Start as …** begin
 
 ### Test scenarios that show one feature each
 
-| Test scenario                     | What to try there                                           |
-| --------------------------------- | ----------------------------------------------------------- |
-| Full Scenario Test                | Most features, on three floors, as Alice or Bob.            |
-| Test: Minigames                   | Quizzes and all the minigames, from coworkers by your desk. |
-| Test: Social & reputation         | Work talks and social capital.                              |
-| Test: Meetings                    | Invitations and meetings from 9:10.                         |
-| Test: Access                      | Locked doors and floors, and the ways to open them.         |
-| Test: Epics                       | A chain of three tasks.                                     |
-| Test: NPC behaviours              | Coworkers who walk around, change floors and greet you.     |
-| Test: Objectives                  | Daily objectives, as an easy and a harder character.        |
-| Test: Places, going home, endings | Tasks at a place, leaving early and an ending.              |
-| Blueprint Schema                  | A building only, for walking around.                        |
+| Test scenario                     | What to try there                                       |
+| --------------------------------- | ------------------------------------------------------- |
+| Full Scenario Test                | Most features, on three floors, as Alice or Bob.        |
+| Test: Minigames                   | All ten minigames, one coworker each, in your office.   |
+| Test: Social & reputation         | Work talks and social capital.                          |
+| Test: Meetings                    | Invitations and meetings from 9:10.                     |
+| Test: Access                      | Locked doors and floors, and the ways to open them.     |
+| Test: Epics                       | A chain of three tasks.                                 |
+| Test: NPC behaviours              | Coworkers who walk around, change floors and greet you. |
+| Test: Objectives                  | Daily objectives, as an easy and a harder character.    |
+| Test: Places, going home, endings | Tasks at a place, leaving early and an ending.          |
+| Blueprint Schema                  | A building only, for walking around.                    |
 
 ## The screen
 
@@ -233,18 +233,18 @@ its deadline, drops it. An item you still need to fetch has a **?** above it, an
 Each takes under half a minute and works by touch or mouse. Closing the window keeps your progress.
 A partly right result counts as done and pays part of the PP, but it does not open a lock.
 
-| Game            | What you do                                                          | Help                           |
-| --------------- | -------------------------------------------------------------------- | ------------------------------ |
-| Sudoku          | Fill the grid. It is checked when you submit.                        | Fills most of the board        |
-| Inbox Sort      | Swipe, tap or use ← → to file each email as Urgent or Later in time. | Files the next six emails      |
-| Cable Connect   | Drag or tap to join each pair of ports without crossing.             | Lays two of the three cables   |
-| Stapler Timing  | Press **Staple!** or Space in the green zone. Three hits win.        | Widens the green zone          |
-| Spreadsheet Sum | Pick the two cells that add up to the target.                        | Greys out the wrong cells      |
-| Meeting Memory  | Flip two cards at a time to match pairs of coworkers.                | Shows every card for 2 seconds |
-| Copier Jam      | Tap sheets to slide them into order, 1 to 8.                         | Makes all but the last moves   |
-| Spot the Typo   | Tap the three typos in a memo. Three wrong taps end it.              | Highlights two typos           |
-| Coffee Run      | Change lane with ◀ ▶ or ← → to dodge what is in the hallway.         | Clears all but one obstacle    |
-| Calendar Tetris | Pick a meeting, then tap where it starts, until all fit.             | Places all but one meeting     |
+| Game            | What you do                                                               | Help                           |
+| --------------- | ------------------------------------------------------------------------- | ------------------------------ |
+| Sudoku          | Fill the grid. It is checked when you submit.                             | Fills most of the board        |
+| Inbox Sort      | Swipe, tap or use ← → to file each email as Urgent or Later in time.      | Files the next six emails      |
+| Cable Connect   | Drag or tap to join each pair of ports without crossing, then **Submit**. | Lays two of the three cables   |
+| Stapler Timing  | Press **Staple!** or Space in the green zone. Three hits win.             | Widens the green zone          |
+| Spreadsheet Sum | Pick the two cells that add up to the target.                             | Greys out the wrong cells      |
+| Meeting Memory  | Flip two cards at a time to match pairs of coworkers.                     | Shows every card for 2 seconds |
+| Copier Jam      | Tap sheets to slide them into order, 1 to 8.                              | Makes all but the last moves   |
+| Spot the Typo   | Mark the three typos in a memo, then **Submit**.                          | Highlights two typos           |
+| Coffee Run      | Change lane with ◀ ▶ or ← → to dodge what is in the hallway.              | Clears all but one obstacle    |
+| Calendar Tetris | Drag each meeting onto the day, or pick it and tap where it starts.       | Places all but one meeting     |
 
 Cable Connect, Spreadsheet Sum, Inbox Sort, Stapler Timing, Meeting Memory, Spot the Typo and
 Coffee Run can be partly right. Sudoku, Copier Jam and Calendar Tetris are all or nothing.

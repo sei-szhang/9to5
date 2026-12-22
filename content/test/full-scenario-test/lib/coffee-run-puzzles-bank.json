@@ -7,14 +7,8 @@
     {
       "id": "coffee-hallway",
       "difficulty": "easy",
-      "seconds": 15,
-      "obstacles": [
-        1,
-        0,
-        2,
-        1,
-        0
-      ]
+      "seconds": 20,
+      "obstacles": [1, 0, 1, 2, 1, 0, 2, 1, 0, 1, 2, 0, 1, 2]
     }
   ]
 }

@@ -2,11 +2,11 @@
   "format": "9to5-scenario",
   "version": 3,
   "name": "Test: Minigames",
-  "description": "Every minigame, no walking: Monday's first mail has a Play button for all ten games, and each can be played again all week. Devon, Mira and Sam also stand next to your desk and offer Sudoku and trivia. Same building as the Full Scenario Test.",
+  "description": "Every minigame, no walking out: ten coworkers in your office, one per game, each with a Play button. Every game can be played again all week. Same building as the Full Scenario Test.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test blueprint).",
   "created": "2026-12-21",
-  "modified": "2026-12-22T12:00:00.000Z",
+  "modified": "2026-12-22T17:00:00.000Z",
   "blueprint": "bp/blueprint.json",
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",

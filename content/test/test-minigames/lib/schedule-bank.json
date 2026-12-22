@@ -4,69 +4,11 @@
   "id": "fst-schedule-bank",
   "emails": [
     {
-      "id": "welcome",
-      "sender": "Office coordinator",
-      "subject": "Welcome to the office",
-      "body": "Start with a quick desk activity or walk to Devon in the team office."
-    },
-    {
-      "id": "puzzle-note",
-      "sender": "Office coordinator",
-      "subject": "A short puzzle break",
-      "body": "A new puzzle task is available this morning."
-    },
-    {
-      "id": "follow-up",
-      "sender": "Office coordinator",
-      "subject": "A second puzzle",
-      "body": "Another puzzle is available for the rest of the day."
-    },
-    {
-      "id": "planning-invite",
-      "sender": "Office coordinator",
-      "subject": "Planning invitation",
-      "body": "See the linked calendar appointment for the time and room."
-    },
-    {
-      "id": "midweek-note",
-      "sender": "Office coordinator",
-      "subject": "A medium puzzle",
-      "body": "A medium puzzle is available today."
-    },
-    {
-      "id": "thursday-note",
-      "sender": "Office coordinator",
-      "subject": "Thursday puzzle",
-      "body": "A puzzle is available until the end of the day."
-    },
-    {
-      "id": "friday-note",
-      "sender": "Office coordinator",
-      "subject": "Friday wrap-up",
-      "body": "One more puzzle before the weekend."
-    },
-    {
       "id": "games-note",
       "sender": "Office coordinator",
-      "subject": "All ten minigames",
-      "body": "Press Play on any game. Play again as often as you like until Friday 17:00."
+      "subject": "Ten coworkers, ten games",
+      "body": "Each coworker in your office offers one minigame. Talk to them and press Play, then Play again as often as you like."
     }
   ],
-  "meetings": [
-    {
-      "id": "sprint-planning",
-      "title": "Sprint Planning",
-      "taskIds": [
-        "meeting-purpose",
-        "meeting-delivery"
-      ]
-    },
-    {
-      "id": "planning-check-in",
-      "title": "Planning check-in",
-      "taskIds": [
-        "meeting-delivery"
-      ]
-    }
-  ]
+  "meetings": []
 }

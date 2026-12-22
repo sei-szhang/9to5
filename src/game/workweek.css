@@ -285,8 +285,33 @@
   cursor: default;
   background: #e9ebef;
 }
+.ww-sudoku__cell.is-peer {
+  background: #eef4ff;
+}
+.ww-sudoku__cell.is-given.is-peer {
+  background: #dbe2ef;
+}
+.ww-sudoku__cell.is-same,
+.ww-sudoku__cell.is-given.is-same {
+  background: #ffe9a8;
+}
 .ww-sudoku__cell.is-selected {
   background: #cfe0ff;
+  box-shadow: inset 0 0 0 3px #1d4ed8;
+}
+.ww-sudoku__num {
+  display: inline-block;
+  animation: ww-pop 0.18s ease-out;
+}
+@keyframes ww-pop {
+  from {
+    transform: scale(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ww-sudoku__num {
+    animation: none;
+  }
 }
 .ww-sudoku__cell.box-right {
   border-right: 3px solid #333;

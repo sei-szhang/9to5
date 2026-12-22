@@ -670,6 +670,24 @@ export function useDigitKeys(): { current: (v: number) => void } {
   return putRef;
 }
 
+/** How a cell relates to the selected one: the same number, the same line or box, or neither. */
+function relation(
+  board: Board,
+  box: { readonly rows: number; readonly cols: number },
+  selected: readonly [number, number] | undefined,
+  r: number,
+  c: number,
+): string {
+  if (!selected) return "";
+  const [sr, sc] = selected;
+  const value = board[r]?.[c] ?? 0;
+  if (value !== 0 && board[sr]?.[sc] === value) return "is-same";
+  const inBox =
+    Math.floor(sr / box.rows) === Math.floor(r / box.rows) &&
+    Math.floor(sc / box.cols) === Math.floor(c / box.cols);
+  return sr === r || sc === c || inBox ? "is-peer" : "";
+}
+
 /** The cells of a Sudoku board; locked once the attempt is over. */
 export function SudokuGrid(props: {
   readonly board: Board;
@@ -691,8 +709,10 @@ export function SudokuGrid(props: {
       {board.map((row, r) =>
         row.map((v, c) => {
           const given = (givens[r]?.[c] ?? 0) !== 0;
+          const mark = relation(board, shape, selected, r, c);
           const cls = [
             "ww-sudoku__cell",
+            mark,
             given ? "is-given" : "",
             selected?.[0] === r && selected[1] === c ? "is-selected" : "",
             c % shape.cols === shape.cols - 1 && c < n - 1 ? "box-right" : "",
@@ -710,7 +730,13 @@ export function SudokuGrid(props: {
                 if (!given) props.onSelect([r, c]);
               }}
             >
-              {v === 0 ? "" : v}
+              {v === 0 ? (
+                ""
+              ) : (
+                <span key={v} class="ww-sudoku__num">
+                  {v}
+                </span>
+              )}
             </button>
           );
         }),

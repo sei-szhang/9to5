@@ -1,6 +1,6 @@
 import type { WorkWeekRun } from "../workweek";
 
-/** Days in the run: Monday to Friday (docs/workweek/gameplay-design.md). */
+/** Days in the run: Monday to Friday (docs/05-gameplay.md). */
 export const RUN_DAYS = 5;
 
 /** True for Friday: its day end ends the run. */

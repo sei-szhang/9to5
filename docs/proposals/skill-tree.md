@@ -7,8 +7,8 @@ Status: **proposed, backlog**. Design only; nothing here is implemented.
 EP is banked per scenario and has nothing to buy. Skills give it a use and give a reason to play a
 scenario again: you cannot take everything into one run, and different skills open different routes.
 
-This replaces the daily skill offer and four branches in [doc 09 §12](../09-phase2-gameplay-design.md)
-and the `Skill` shape in [doc 13 §12](../13-content-packs.md) for Work Week scenarios.
+This replaces the daily skill offer and four branches in the earlier Phase 2 gameplay design (spec 1.2)
+and the `Skill` shape of its content packs (spec 1.2) for Work Week scenarios.
 
 ## Rules
 

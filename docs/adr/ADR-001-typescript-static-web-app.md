@@ -10,6 +10,6 @@ Build a client-only web app in TypeScript, compiled to JavaScript. Storage uses 
 
 ## Consequences
 - Nothing to install or run besides the browser.
-- The LLM endpoint must allow browser requests (CORS). Spike SP-3; fallback is offline content packs.
+- The LLM endpoint must allow browser requests (CORS). The game is fully playable without it.
 - The API key lives in local browser storage. This is acceptable for a single-user tool using the user's own key.
 - One language across the codebase simplifies tooling, testing and LOC accounting.

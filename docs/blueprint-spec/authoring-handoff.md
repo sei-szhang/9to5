@@ -8,20 +8,20 @@ This package defines the blueprint contract. Use the schema, synthetic example, 
 | --- | --- |
 | `9to5-blueprint.v2.schema.json` | JSON Schema (v2) for import and authoring. |
 | `schema-example.json` | Minimal synthetic schema example. It uses every kind and type value of the schema at least once: stairs in a stairwell, an elevator car with an elevator door, an exterior door, an opening, a void and aligned cross-floor stops. |
-| `9to5-blueprint-handoff.md` | Replacement instructions and implementation requirements. |
+| `authoring-handoff.md` | Instructions and implementation requirements (this file). |
 
 ## Data boundary and workflow
 
-**The implementation handoff uses only synthetic data.** The attached example uses fictional geometry, names, and space identifiers. Use this example or new synthetic fixtures when developing and testing the schema, importer, validator, access logic, and rendering.
+**Implementation uses only synthetic data.** The attached example uses fictional geometry, names, and space identifiers. Use this example or new synthetic fixtures when developing and testing the schema, importer, validator, access logic, and rendering.
 
-A separate authoring assistant receives the real source plans and generates building JSON for the user. The user imports that JSON into their local copy of 9to5. Claude does not receive the source plans, the generated building JSON, or excerpts, screenshots, identifiers, dimensions, or issue reports that reveal real layout details. The instructions below are for the separate authoring assistant. This section is part of the implementation handoff so the two roles stay clear.
+A separate authoring assistant receives the real source plans and generates building JSON for the user. The user imports that JSON into their local copy of 9to5. The AI that builds the game does not receive the source plans, the generated building JSON, or excerpts, screenshots, identifiers, dimensions, or issue reports that reveal real layout details. The instructions below are for the separate authoring assistant. This section is part of the implementation handoff so the two roles stay clear.
 
 ## AI instructions
 
 The instructions an authoring assistant gets are the ones 9to5 copies from **Create from AI**
 (`src/app/scenarios/ai-prompts.ts`, SCR-380), used with the schema, the example and the source plans.
 
-## Implementation details for Claude
+## Implementation details
 
 ### Schema and semantic validation
 

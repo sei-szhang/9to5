@@ -24,12 +24,12 @@ const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough pe
 | Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToCoworker(id)`; each returns true on arrival |
 | Interacting | `canTalkTo(id)`, `talkTo(id)` (coworker panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
 | Fetch | `walkToPickup(id)`, `pickUp(id)`; hand over with `g.run.turnIn(coworkerId)`; stepping reports rooms entered |
-| Tasks | `accept(offerId)`, `answerTrivia(attemptId, correct?)`, `playSudoku(attemptId, solve?)`, `playGame(attemptId, solve?)` (the other minigames, SCR-500); anything else is on `g.run` (`WorkWeekRun`: `confirmTalk`, `answerPrompt`, `abandon`, `badge`, `offers`, `attempts`) |
-| Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `coworker(id)` (live room, position, facing, walking, paused; SCR-110), `notifications` (mail and reward toasts), `events` (the history behind the Notifications and Updates tabs, stamped with the week minute) |
+| Tasks | `accept(offerId)`, `answerTrivia(attemptId, correct?)`, `playSudoku(attemptId, solve?)`, `playGame(attemptId, solve?)` (the other minigames); anything else is on `g.run` (`WorkWeekRun`: `confirmTalk`, `answerPrompt`, `abandon`, `badge`, `offers`, `attempts`) |
+| Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `coworker(id)` (live room, position, facing, walking, paused), `notifications` (mail and reward toasts), `events` (the history behind the Notifications and Updates tabs, stamped with the week minute) |
 | First person | `setFirstPerson(on)`, `holdFirstPerson({ forward, strafe, turn }, seconds)` (W/S, Q/E, A/D as the Play screen steps them), `stepFirstPerson(input, dt)`, `startWalk(point)` (click-walk without waiting), `g.fp` (heading and look-around); see `test/e2e/first-person.test.ts` |
 | Access | `interact(connectorId)` (use stairs or an elevator), `chooseFloor(floorId)`, `notices` (refusals and other notices), `lockMarkers(floorId)` (padlocks on the maps), `access` on `g.run`; see `test/e2e/access-preset.test.ts` |
-| Map popups | `mapSources(floorId)` for `mapPoiAt` and `mapInfo` (SCR-230); run a popup command with `walkTo(command.floorId, command.target)`; see `test/e2e/map-popups.test.ts`. Usable items have their own symbol (SCR-421) and overhead mark (SCR-460); see `test/e2e/usable-items.test.ts` |
-| Meetings | `calendar(day?)` (known meetings with status, state, room, task count), `teleportToMeeting(id)` (the Calendar's teleport: undefined on success, else the refusal text); on `g.run`: `meetings`, `respondToInvitation`, `statusOf`, `onMeetingStatus`, `meetingTasks`, `setAttendance`; see `test/e2e/meetings-calendar.test.ts`. Joining (SCR-210): `joinPrompt`, `joinMeeting()`, `declineMeeting()`, `finishMeetingStep(id)`, `leaveMeeting(id)`, with `g.run.meetingView` / `answerMeetingPrompt` / `nextMeetingStep`; see `test/e2e/meeting-flow.test.ts` |
+| Map popups | `mapSources(floorId)` for `mapPoiAt` and `mapInfo` ; run a popup command with `walkTo(command.floorId, command.target)`; see `test/e2e/map-popups.test.ts`. Usable items have their own symbol  and overhead mark ; see `test/e2e/usable-items.test.ts` |
+| Meetings | `calendar(day?)` (known meetings with status, state, room, task count), `teleportToMeeting(id)` (the Calendar's teleport: undefined on success, else the refusal text); on `g.run`: `meetings`, `respondToInvitation`, `statusOf`, `onMeetingStatus`, `meetingTasks`, `setAttendance`; see `test/e2e/meetings-calendar.test.ts`. Joining : `joinPrompt`, `joinMeeting()`, `declineMeeting()`, `finishMeetingStep(id)`, `leaveMeeting(id)`, with `g.run.meetingView` / `answerMeetingPrompt` / `nextMeetingStep`; see `test/e2e/meeting-flow.test.ts` |
 | Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (coworker spots, start computer) |
 
 Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Full Scenario Test script
@@ -51,7 +51,7 @@ is `test/e2e/full-scenario-test.test.ts`, and the whole week, Monday to Friday w
   results with `toEqual` on `g.state()` fields rather than on rendered text.
 
 - **New feature the player must learn:** add a page to `HELP_PAGES` in `src/game/help-pages.ts` (and a Mermaid diagram in `src/game/diagrams/`, rendered with `npm run diagrams`, when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
-  Then describe it in the user manual, `docs/manual/user-manual.md` (SCR-490): the short version goes
+  Then describe it in the user manual, `docs/manual/user-manual.md` : the short version goes
   on the Help! page, the detail in the manual. A new Help! page needs its `<!-- help:<id> -->` line there.
 
 ## 2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)

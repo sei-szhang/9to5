@@ -73,7 +73,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "Work talk: each bar shows the chance to gain (▲) or lose (▼) Reputation.",
       "Test social interaction: a type gains most in the colors it shows.",
-      "With an AI model, one chat a day each also counts, for half.",
+      "With an AI model, one chat a day with each also counts.",
     ],
     diagram: "talk",
   },

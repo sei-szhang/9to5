@@ -108,16 +108,16 @@
 .play__clock {
   position: absolute;
   bottom: var(--space-4);
-  left: 50%;
+  /* Centered, but never over the mail line beside the Menu button. */
+  left: max(calc(50% - 240px), 23rem);
   display: flex;
   gap: var(--space-3);
   align-items: center;
-  width: min(480px, calc(100% - 2 * var(--space-4) - 220px));
+  width: min(480px, calc(100% - 23rem - var(--space-4)));
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
   background: rgb(20 24 30 / 0.85);
   color: #fff;
-  transform: translateX(-50%);
   pointer-events: none;
 }
 .play__clock-time {

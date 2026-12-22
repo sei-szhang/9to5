@@ -430,3 +430,9 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - The copyright line says "9to5 authors".
 - The README says the project is meant to stay open source and anyone may fork it. It states an
   intention: MIT does not require forks to stay open.
+
+## D-1000: The clock keeps clear of the mail line
+
+On a window between the phone layout and about 1200 px wide, the clock bar covered the "unread" line
+beside the Menu button. The clock now starts no further left than 23rem and narrows when it must;
+wider windows are unchanged. Found while retaking the manual's screenshots.

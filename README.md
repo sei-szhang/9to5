@@ -23,7 +23,7 @@ The same with npm directly:
 ```sh
 npm ci
 npm run dev          # hot-reload development server
-npm run build        # dist/9to5.html (single file, ~7.4 MB)
+npm run build        # dist/9to5.html (single file)
 npm run ci           # lint, format, typecheck, boundaries, tests + coverage, build, size budget
 ```
 
@@ -32,8 +32,9 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 ## Playing
 
-Main menu → **Play**, pick a scenario and a variant, and click the computer in front of you. Controls:
-WASD or arrows, click to walk and use things, M map, T tasks, Enter chat, G settings, Esc menu.
+Main menu → **Play**, pick a scenario (**Launch Week** is the place to start), an avatar and a variant,
+and click the computer in front of you. Controls: WASD or arrows, click to walk and use things, M map,
+T tasks, C calendar, P people, H character, Enter chat, G settings, Esc menu.
 Scenarios are folders in `content/test/` and `content/premade/` (built in) and `content/user/` (yours, git-ignored); see
 `content/README.md`.
 
@@ -72,16 +73,16 @@ The built-in scenarios use fictional people and synthetic buildings only.
 GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
 lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage,
 build and size budget, the same checks as `npm run ci`. They run as parallel jobs
-(lint and checks; the tests in 3 shards, merged into one coverage report; build and smoke test),
+(lint and checks; the tests in shards, merged into one coverage report; build and smoke test),
 and the final **Lint, test, build** check is green only when all of them are. Each run's summary page shows
 the coverage numbers and the lines-of-code table from `scripts/sloc.sh`, and its **Artifacts** section has `9to5-html-<commit>`: download it, unzip,
 and open `9to5.html` in Chrome. Coverage HTML, `junit.xml` and `sloc.json` are in `test-reports`.
 
-**Live preview (optional).** Pushes to `main` can also publish `9to5.html` to GitHub Pages. GitHub
-Pages for a private repository needs a paid plan (GitHub Pro or higher), and the published site is
-public to anyone with the URL. To turn it on: Settings → Pages → Source: **GitHub Actions**, then
-Settings → Secrets and variables → Actions → Variables → add `PAGES_ENABLED` = `true`. The next push
-to `main` deploys to `https://sei-szhang.github.io/9to5/`.
+Pushes to `main` also run a CodeQL analysis and a build report.
+
+**Live preview.** Pushes to `main` publish `9to5.html` to GitHub Pages at
+<https://sei-szhang.github.io/9to5/> when the repository variable `PAGES_ENABLED` is `true`. A fork
+turns it on under Settings → Pages → Source: **GitHub Actions**, then adds that variable.
 
 ## Documentation
 

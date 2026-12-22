@@ -654,6 +654,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human request: the task menu shows the hierarchy with epic information at the top.
 - Impact on other modules / phases: game (task list).
 
+## SCR-280: Scenario Editor tab names and help diagrams
+- Date / milestone: 2026-12-22 / playtest feedback, items 20 and 21
+- Status: implemented-pending-spec
+- Spec sections affected: Scenario Editor layout (SCR-045, SCR-054, SCR-100, SCR-102); Help! app.
+- Change: Every JSON format has its own tab name. In the Library the furnishing bank and the GLB models are one **Assets** tab with Edit, GLB and Create from AI; the schedule bank's tab is **Events**. Config keeps **Furnishings** and **Schedule**. The editor's Help shows one diagram of which tabs use which, and lists each file once. On each file's Edit sub-tab, **Go to** buttons next to Validate JSON open the files it uses. No file names or formats change.
+- Reason: Human feedback: two tabs shared a name, and the help repeated itself with diagrams that were hard to read.
+- Impact on other modules / phases: none on data.
+
 ## SCR-260: Settings confirmations, model list and graphics presets
 
 - Date / milestone: 2026-12-22, playtest feedback
@@ -679,6 +687,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: the game covered the whole screen on a phone.
 - Impact on other modules / phases: new windows and popups should use the existing dialog or window classes to get this layout.
 
+## SCR-320: Play table counts config and library files; Play, Record and Settings columns
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 01 FR-APP-02 (Play list); SCR-036 (scenario table).
+- Change: In the Play list the per-part check marks are replaced by three columns: **Blueprint** (present or missing), **Config** and **Library**, each shown as "have/possible" with a green check mark when complete. The possible files are one per config format (7, the Variants file included) and one per library format (9). The variant choice with the Play button, the scenario record (best PP, furthest day, EP bank) and the settings button each have their own column. On narrow screens each row is a block with labeled cells. The Scenario Inspector keeps its per-part columns.
+- Reason: Human feedback: fewer columns are easier to read.
+- Impact on other modules / phases: `app` only (`scenarios` summary gains `counts`; `ScenarioTable`, `PlayLobby`). No data format change.
+
 ## SCR-330: Unlocks need a fully right result
 - Date / milestone: 2026-12-22 / round 3, Access follow-up
 - Status: implemented-pending-spec
@@ -702,6 +718,39 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The softlock check reports an error, which stops saving and playing, only when the player is truly stuck: the start floor is closed, or they can never leave the start room, or only with a reward they may miss. A meeting room, pickup, recipient or coworker that stays out of reach is a warning. The Scenario Editor lists warnings after a save and still saves.
 - Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
 - Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
+
+## SCR-310: Runs are not saved
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (clock and daily state, checkpoints), doc 03 §8 (saves), doc 11 §6a (saving and loading)
+- Change: A run lasts only while its scenario is on screen. The day-end checkpoint and the "Continue where you left off?" screen are gone, as is the Checkpoints row in Settings → Data; checkpoints stored earlier are removed. What stays between plays: the scenario's EP bank and each variant's best PP and furthest day, written when a day ends. Leaving mid-run keeps the finished days' results and drops everything after the last day end. Going back to an earlier morning (Saves tab) works within the run only.
+- Reason: Human feedback: a stored run can break when its scenario changes, and could collect EP or PP twice.
+- Impact on other modules / phases: run state no longer needs a text form (the save codec is removed), so new run state needs only `snapshot` and `restore`.
+
+## SCR-360: Next-step hints for chained tasks
+- Date / milestone: 2026-12-22 / round 3c follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: Task list; coworker dialog; notifications (SCR-240 to SCR-242).
+- Change: A task of an epic that is not accepted yet says where to get it (Inbox, a coworker and room, a later day or mail time, a meeting) instead of "Not accepted yet". A coworker involved in a chained task says what must be finished first, or where to accept it. A notification says when finishing a task makes another available.
+- Reason: Human feedback: it was not clear why "Count the stock with Sam" could not be accepted after the parcel; it was waiting in the Inbox.
+- Impact on other modules / phases: workweek (`whereToGet`, `chainHints`, `onTaskOpened`), game.
+
+## SCR-270: Windows are see-through openings
+- Date / milestone: 2026-12-22, human feedback (windows).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md ("Procedural exterior windows"); amends SCR-180.
+- Change: A window is now a real opening in the drawn wall with a frame and a faint pane, not glass painted on a solid wall. Visual only: collision, navigation, picking and shadows treat the wall as solid. The opening shows while the frame does (a faded or lowered wall has neither). In first person there is a sky and ground to the horizon, so there is something to see outside.
+- Reason: Human feedback: windows must be actual windows that show the other side.
+- Impact on other modules / phases: `render` only (`meshes.ts` `wallSegments`, `WallMesh`, `windows.ts`, `renderer.ts`, `palette.ts`). No data format change.
+
+## SCR-271: Floor labels at stair and elevator entry points
+- Date / milestone: 2026-12-22, human feedback (stair and elevator entry).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (connectors and props).
+- Change: Every stair and elevator stop has a permanent round label on the floor ("STAIRS" or "ELEVATOR", dark disc with white ring), turned to read upright from the camera. It sits on the entry badge, or in front of the steps when they would cover it. The blue nearby ring goes around the label, and clicking the label uses the connector.
+- Reason: Human feedback: the entry point showed only once it had been clicked.
+- Impact on other modules / phases: `render` only (`connector-labels.ts`). No data format change.
 
 ## SCR-350: Floor maps are discovered by visiting
 - Date / milestone: 2026-12-22 / round 4

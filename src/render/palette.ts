@@ -28,6 +28,9 @@ export const PALETTE = {
   stairDown: "#8E8A82",
   background: "#1E2226",
   ground: "#2A2F35",
+  /** What first person sees through a window (SCR-270). */
+  sky: "#A9CBE6",
+  outdoorGround: "#7E9A6C",
 } as const;
 
 /** Base colors of the procedural props (doc 07 §3). */

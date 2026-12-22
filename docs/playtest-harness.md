@@ -20,7 +20,7 @@ const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough pe
 | Group | Calls |
 | --- | --- |
 | Time | `step(n)` (30 steps = 1 s), `wait(gameMinutes)`, `skipTo(day, minute)` (0 = Monday, 540 = 09:00), `nextDay()` (back at the start computer, 09:00) |
-| Day end | `endDay()` (runs to 17:00, holds with the scorecard up and saves the day as Play does), `scorecard()` (its rows), `nextDay()` (refused after Friday), `resume(save)` (continue from a morning checkpoint in a fresh `Playtest`), `aiReply()`; pass `progress: runProgress(…)` to keep scores and the checkpoint in a `MemoryStorage`; see `test/e2e/full-week.test.ts` |
+| Day end | `endDay()` (runs to 17:00, holds with the scorecard up and saves the day as Play does), `scorecard()` (its rows), `nextDay()` (refused after Friday), `resume(save)` (go back to a morning snapshot, as the Saves tab does), `aiReply()`; pass `progress: runProgress(…)` to keep scores in a `MemoryStorage`; see `test/e2e/full-week.test.ts` |
 | Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToCoworker(id)`; each returns true on arrival |
 | Interacting | `canTalkTo(id)`, `talkTo(id)` (coworker panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
 | Fetch | `walkToPickup(id)`, `pickUp(id)`; hand over with `g.run.turnIn(coworkerId)`; stepping reports rooms entered |
@@ -50,7 +50,7 @@ is `test/e2e/full-scenario-test.test.ts`, and the whole week, Monday to Friday w
 - Keep each test about one behavior, start every test with a fresh `Playtest`, and compare
   results with `toEqual` on `g.state()` fields rather than on rendered text.
 
-- **New feature the player must learn:** add a page to `HELP_PAGES` in `src/game/help-pages.ts` (and a diagram in `src/game/HelpApp.tsx` when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
+- **New feature the player must learn:** add a page to `HELP_PAGES` in `src/game/help-pages.ts` (and a Mermaid diagram in `src/game/diagrams/`, rendered with `npm run diagrams`, when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
 
 ## 2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)
 

@@ -46,16 +46,16 @@ export function PlayLobby({
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
-  const actions = (row: ScenarioSummary): JSX.Element => (
-    <RowActions row={row} storage={storage} modals={modals} />
+  const cells = (row: ScenarioSummary): JSX.Element => (
+    <RowCells row={row} storage={storage} modals={modals} />
   );
   return (
     <div class="screen play-lobby">
       <p class="screen__lead">
-        Pick a scenario to play. A ✓ marks the parts it has; a – marks what is missing, and a
-        scenario with only a blueprint is still playable. Play runs the 9-to-5 clock and starts a
-        new day at 5 PM. Presets are read-only. Your own scenarios go in{" "}
-        <code>content/user/&lt;name&gt;/</code>, one folder each.
+        Pick a scenario to play. Config and Library count the files it has out of all it could have,
+        with a green ✓ when it has them all; a scenario with only a blueprint is still playable.
+        Play runs the 9-to-5 clock and starts a new day at 5 PM. Presets are read-only. Your own
+        scenarios go in <code>content/user/&lt;name&gt;/</code>, one folder each.
       </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
         <button
@@ -94,7 +94,7 @@ export function PlayLobby({
       />
       <ScenarioTable
         rows={rows}
-        actions={actions}
+        lobby={cells}
         badge={(row) => (
           <BadgeIcon badge={rowBadge(row, played.get(row.id))} loaded={played.has(row.id)} />
         )}
@@ -174,10 +174,11 @@ function FilterButtons(props: {
 const dayOf = (iso: string): string => iso.slice(0, 10);
 
 /**
- * Play buttons, the variant choice with its best PP, the scenario's EP bank and the scenario
- * settings (round-3 15 and 23). Deleting and editing belong to the Scenario Editor.
+ * A row's Play cell (variant choice and Play button), Record cell (best PP, furthest day, EP bank)
+ * and Settings cell (round-3 15 and 23, SCR-320). Deleting and editing belong to the Scenario
+ * Editor.
  */
-function RowActions(props: {
+function RowCells(props: {
   readonly row: ScenarioSummary;
   readonly storage: StoragePort;
   readonly modals: ModalStore;
@@ -223,26 +224,62 @@ function RowActions(props: {
     });
   };
   return (
-    <span class="scn-actions">
-      {variants.length > 0 ? (
-        <VariantPicker
-          row={row}
-          choice={choice}
-          best={best}
-          ep={progress.ep}
-          onChoice={setChoice}
-          onSettings={openSettings}
-        />
-      ) : null}
-      <a class="ui-button ui-button--primary" href={playHref(row.id)} onClick={play}>
-        Play
-      </a>
-      {isEditable(row) ? (
-        <a class="ui-button" href={hrefFor("plans", row.id)} aria-label={`Edit ${row.name}`}>
-          Edit
-        </a>
-      ) : null}
-    </span>
+    <>
+      <td data-label="Play">
+        <span class="scn-play">
+          {variants.length > 0 ? (
+            <VariantPicker row={row} choice={choice} onChoice={setChoice} />
+          ) : null}
+          <a class="ui-button ui-button--primary" href={playHref(row.id)} onClick={play}>
+            Play
+          </a>
+          {isEditable(row) ? (
+            <a class="ui-button" href={hrefFor("plans", row.id)} aria-label={`Edit ${row.name}`}>
+              Edit
+            </a>
+          ) : null}
+        </span>
+      </td>
+      <td class="scn-record" data-label="Record">
+        {variants.length > 0 ? <Record best={best} ep={progress.ep} /> : "–"}
+      </td>
+      <SettingsCell row={row} onOpen={openSettings} />
+    </>
+  );
+}
+
+/** The ⚙ button; a scenario without variants has no settings. */
+function SettingsCell(props: {
+  readonly row: ScenarioSummary;
+  readonly onOpen: () => void;
+}): JSX.Element {
+  return (
+    <td data-label="Settings">
+      {props.row.variants.length > 0 ? (
+        <button
+          type="button"
+          class="ui-button"
+          aria-label={`Settings of ${props.row.name}`}
+          onClick={props.onOpen}
+        >
+          ⚙
+        </button>
+      ) : (
+        "–"
+      )}
+    </td>
+  );
+}
+
+/** The chosen variant's best PP and furthest day, and the scenario's EP bank. */
+function Record(props: { readonly best: BestScore | undefined; readonly ep: number }): JSX.Element {
+  const { best } = props;
+  return (
+    <>
+      <span>{best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"}</span>
+      {best && best.day > 0 ? <span>Furthest day {String(best.day)}</span> : null}
+      <span>EP bank {String(props.ep)}</span>
+    </>
   );
 }
 
@@ -297,47 +334,28 @@ function ScenarioSettings(props: {
   );
 }
 
-/** The variant list with "Random variant", its best PP, the EP bank and the settings button. */
+/** The variant list, with "Random variant". */
 function VariantPicker(props: {
   readonly row: ScenarioSummary;
   readonly choice: string;
-  readonly best: BestScore | undefined;
-  readonly ep: number;
   readonly onChoice: (id: string) => void;
-  readonly onSettings: () => void;
 }): JSX.Element {
-  const { row, best } = props;
+  const { row } = props;
   return (
-    <span class="scn-variant">
-      <select
-        aria-label={`Variant of ${row.name}`}
-        value={props.choice}
-        onChange={(e) => {
-          props.onChoice((e.target as HTMLSelectElement).value);
-        }}
-      >
-        {row.variants.map((v) => (
-          <option key={v.id} value={v.id}>
-            {v.name}
-          </option>
-        ))}
-        <option value={RANDOM}>Random variant</option>
-      </select>
-      <span class="muted scn-variant__score">
-        {best
-          ? `Best ${String(best.pp)} PP (${dayOf(best.at)})${best.day > 0 ? `, furthest day ${String(best.day)}` : ""}`
-          : "No best PP yet"}{" "}
-        · EP bank {String(props.ep)}
-      </span>
-      <button
-        type="button"
-        class="ui-button"
-        aria-label={`Settings of ${row.name}`}
-        onClick={props.onSettings}
-      >
-        ⚙
-      </button>
-    </span>
+    <select
+      aria-label={`Variant of ${row.name}`}
+      value={props.choice}
+      onChange={(e) => {
+        props.onChoice((e.target as HTMLSelectElement).value);
+      }}
+    >
+      {row.variants.map((v) => (
+        <option key={v.id} value={v.id}>
+          {v.name}
+        </option>
+      ))}
+      <option value={RANDOM}>Random variant</option>
+    </select>
   );
 }
 

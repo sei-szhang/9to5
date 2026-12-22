@@ -167,4 +167,18 @@ describe("opening a scenario folder", () => {
     };
     expect(openFolder(noPlan, STAMP)).toMatchObject({ kind: "failed" });
   });
+
+  it("counts config and library files out of all possible ones (SCR-320)", () => {
+    const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
+    expect(demo?.counts).toEqual({
+      config: { have: 7, total: 7, missing: [] },
+      library: { have: 9, total: 9, missing: [] },
+    });
+    const files = new Map(bundledFolder(DEMO_ID)?.files);
+    files.delete("lib/task-bank.json");
+    files.delete("cfg/access.json");
+    const s = summarizeScenario({ id: DEMO_ID, source: "user", files });
+    expect(s.counts.config).toEqual({ have: 6, total: 7, missing: ["Access"] });
+    expect(s.counts.library).toEqual({ have: 8, total: 9, missing: ["Tasks"] });
+  });
 });

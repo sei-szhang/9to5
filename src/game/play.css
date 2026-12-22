@@ -232,7 +232,18 @@
 .play__pause-actions {
   display: flex;
   gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
+}
+/* The quit confirmation: its text on a line of its own above the row of buttons (SCR-311). */
+.play__quit {
+  display: contents;
+}
+.play__quit p {
+  order: -1;
+  flex-basis: 100%;
+  margin: 0;
 }
 .play__debug {
   position: absolute;
@@ -662,12 +673,6 @@
   font-weight: 700;
   color: var(--color-warn);
 }
-.scorecard__confirm {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
 .scorecard__saves {
   display: grid;
   gap: var(--space-2);
@@ -1055,9 +1060,12 @@
   margin: 0;
   font-weight: 600;
 }
-.help__diagram svg {
-  width: 100%;
-  max-height: 72px;
+.help__diagram img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
 }
 .help__points {
   margin: 0;

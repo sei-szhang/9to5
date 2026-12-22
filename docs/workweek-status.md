@@ -49,6 +49,7 @@ Meeting flow (SCR-210, D-270): join while "starting" from inside the room, the m
 Access (SCR-200 to SCR-204, D-260 to D-262): locked doors and closed floors per variant, unlocked by time or by the `unlock` reward of a fully right task or a talk answer that pays off (SCR-330 to SCR-332, D-390) (`src/workweek/access.ts`, check in `access-check.ts`). This replaced secure doors and restricted areas; the blueprint is version 2.
 
 Task chains and epics (SCR-240 to SCR-242, D-300): `requires` and `epicId` on tasks, `epics` in the task bank; `WorkWeekRun.missingRequirements`, `epics`, `onEpicCompleted`; `groupTasks` for the table; timing and softlock checks in `access-check.ts`.
+| (no saved runs PR) | Day-end checkpoints and the continue prompt removed; quit confirmation on its own line | SCR-310, D-370 |
 
 ## Key decisions
 
@@ -58,7 +59,7 @@ Task chains and epics (SCR-240 to SCR-242, D-300): `requires` and `epicId` on ta
 - Reputation is tracked from 1.1 (starts at 50, clamped to 0–100). EP and PP are awarded per the "Rewards" rules (SCR-039).
 - A variant's `player.startRoom` fixes the start computer's room; the run seed still picks among start computers in it and draws bank entries (SCR-050).
 - Play builds only the start floor up front (SCR-040). Scenario checks for other floors run on their first visit; the Scenario Inspector and tests still check everything.
-- At 17:00 the run holds on the scorecard; Friday's scorecard ends the run. Saves are morning checkpoints kept in memory for the run on screen only.
+- At 17:00 the run holds on the scorecard; Friday's scorecard ends the run. Runs are not saved (SCR-310): the Saves tab's mornings are kept in memory for the run on screen only; EP, best PP and furthest day are written at each day end.
 - Real floor plans and their JSON never go to GitHub. Fixtures are synthetic only.
 
 ## Known gaps (Work Week 1.2 and later)

@@ -42,16 +42,104 @@ export function placeIndex(plan: Blueprint): Map<string, ElementPlace> {
   return out;
 }
 
-/** SVG viewBox `x y w h` around points, padded by `pad` meters. */
-export function viewBoxOf(points: readonly P[], pad: number): string {
-  if (points.length === 0) return "0 0 10 10";
+/** A rectangle in plan meters: the part of a floor the map shows. */
+export interface Box {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+/** The box around points, padded by `pad` meters. */
+export function boxOf(points: readonly P[], pad: number): Box {
+  if (points.length === 0) return { x: 0, y: 0, w: 10, h: 10 };
   const xs = points.map((p) => p[0]);
   const ys = points.map((p) => p[1]);
-  const x0 = Math.min(...xs) - pad;
-  const y0 = Math.min(...ys) - pad;
-  const w = Math.max(...xs) + pad - x0;
-  const h = Math.max(...ys) + pad - y0;
-  return `${x0} ${y0} ${w} ${h}`;
+  const x = Math.min(...xs) - pad;
+  const y = Math.min(...ys) - pad;
+  return { x, y, w: Math.max(...xs) + pad - x, h: Math.max(...ys) + pad - y };
+}
+
+/** Where an element with `preserveAspectRatio` "xMidYMid meet" draws `box`, in screen pixels. */
+export interface Screen {
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+/** Screen pixels per meter. */
+export function pixelsPerMeter(box: Box, screen: Screen): number {
+  return Math.min(screen.width / box.w, screen.height / box.h) || 1;
+}
+
+/** The plan point under a screen point. */
+export function planPoint(box: Box, screen: Screen, at: P): P {
+  const s = pixelsPerMeter(box, screen);
+  return [
+    box.x + (at[0] - screen.left - (screen.width - box.w * s) / 2) / s,
+    box.y + (at[1] - screen.top - (screen.height - box.h * s) / 2) / s,
+  ];
+}
+
+/** `box` scaled by `factor` (below 1 zooms in) keeping `about` in place, within the limits. */
+export function zoomBox(box: Box, about: P, factor: number, minW: number, maxW: number): Box {
+  const w = Math.min(maxW, Math.max(minW, box.w * factor));
+  const k = w / box.w;
+  return {
+    x: about[0] - (about[0] - box.x) * k,
+    y: about[1] - (about[1] - box.y) * k,
+    w,
+    h: box.h * k,
+  };
+}
+
+function inside(point: P, polygon: readonly P[]): boolean {
+  let hit = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [ax, ay] = polygon[i] ?? [0, 0];
+    const [bx, by] = polygon[j] ?? [0, 0];
+    if (
+      ay > point[1] !== by > point[1] &&
+      point[0] < ax + ((point[1] - ay) / (by - ay)) * (bx - ax)
+    )
+      hit = !hit;
+  }
+  return hit;
+}
+
+function area(polygon: readonly P[]): number {
+  return Math.abs(
+    polygon.reduce((sum, [x, y], i) => {
+      const [nx, ny] = polygon[(i + 1) % polygon.length] ?? [0, 0];
+      return sum + x * ny - nx * y;
+    }, 0) / 2,
+  );
+}
+
+/** The space under a plan point; the smallest one where spaces overlap. */
+export function spaceAt(floor: PlanFloor, point: P): string | undefined {
+  return floor.spaces
+    .filter((s) => inside(point, s.polygon))
+    .sort((a, b) => area(a.polygon) - area(b.polygon))[0]?.id;
+}
+
+/** One line of counts for a floor, such as "4 rooms · 5 doors". */
+export function floorStats(plan: Blueprint, floor: PlanFloor): string {
+  const rooms = floor.spaces.filter((s) => s.kind === "room").length;
+  const openings = floor.connections.filter((c) => c.kind === "opening").length;
+  const here = plan.connectors.filter((c) => c.stops.some((s) => s.floor === floor.id));
+  const stairs = here.filter((c) => c.kind === "stairs").length;
+  const count = (n: number, one: string, many = `${one}s`): string =>
+    `${String(n)} ${n === 1 ? one : many}`;
+  return [
+    count(rooms, "room"),
+    count(floor.spaces.length - rooms, "other area"),
+    count(floor.connections.length - openings, "door"),
+    count(openings, "opening"),
+    count(stairs, "stairway"),
+    count(here.length - stairs, "elevator"),
+  ].join(" · ");
 }
 
 /** Every point of a floor (walls and spaces), for the whole-floor view. */

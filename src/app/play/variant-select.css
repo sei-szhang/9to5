@@ -150,6 +150,21 @@
 }
 /* On a phone the choices stay small, so the details are on the first screen. */
 @media (max-width: 40rem) {
+  /* Five avatars fit in one row. */
+  .variants__avatars fieldset {
+    gap: var(--space-1);
+  }
+  .variants__avatar {
+    min-width: 0;
+    padding: var(--space-1) 2px;
+    flex: 1 1 3rem;
+    max-width: 5rem;
+    font-size: 0.75rem;
+  }
+  .variants__avatar :is(.avatar, .variants__mystery--small) {
+    width: 36px;
+    height: 36px;
+  }
   .variants__list {
     grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
   }

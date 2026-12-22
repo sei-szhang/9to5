@@ -129,6 +129,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     if (c.greets) checkGreeter(f, c, out);
     if (c.walk) checkWalk(file, plan, c, s.personBindings, out);
     for (const d of c.days) {
+      if (d.meetingOffer) checkMeetingOffer(f, c.id, d.day, d.meetingOffer, out);
       const o = d.offer;
       if (!o) continue;
       gate(file, c.id, o.reputation, out);
@@ -563,18 +564,23 @@ export function requireCycles(tasks: readonly TaskDefinition[]): string[][] {
   return out;
 }
 
-/** True when `count` candidates can be picked without overlaps (half-open intervals). */
-export function meetingsFeasible(cands: readonly MeetingCandidate[], count: number): boolean {
-  const sorted = [...cands].sort((a, b) => minutesOf(a.start) - minutesOf(b.start));
-  const pick = (from: number, end: number, left: number): boolean => {
-    if (left === 0) return true;
-    for (let i = from; i < sorted.length; i += 1) {
-      const c = sorted[i];
-      if (c && minutesOf(c.start) >= end && pick(i + 1, minutesOf(c.end), left - 1)) return true;
-    }
-    return false;
-  };
-  return pick(0, 0, count);
+/** A coworker's meeting offer names a meeting candidate of that same day (SCR-290). */
+function checkMeetingOffer(
+  f: ScenarioFiles,
+  coworker: string,
+  day: Weekday,
+  offer: { meetingCandidateId: string; reputation?: { min?: number; max?: number } },
+  out: Out,
+): void {
+  const file = f.setup.files.setup;
+  gate(file, coworker, offer.reputation, out);
+  const today = f.playerSchedule.days.find((d) => d.day === day);
+  if (!today?.meetingCandidates.some((c) => c.id === offer.meetingCandidateId))
+    out.push({
+      file,
+      id: coworker,
+      message: `No meeting "${offer.meetingCandidateId}" on ${day}.`,
+    });
 }
 
 function checkSchedule(f: ScenarioFiles, out: Out): void {
@@ -601,27 +607,32 @@ function checkSchedule(f: ScenarioFiles, out: Out): void {
       inviteCheck(file, e, d.meetingCandidates, out);
     }
     ids.push(...d.meetingCandidates.map((c) => c.id));
-    appearsCheck(file, d.meetingCandidates, d.emails, out);
+    const offered = f.setup.coworkerPlacements.flatMap((c) =>
+      c.days.flatMap((x) =>
+        x.day === d.day && x.meetingOffer ? [x.meetingOffer.meetingCandidateId] : [],
+      ),
+    );
+    appearsCheck(file, d.meetingCandidates, d.emails, offered, out);
     checkCandidates(f, d.day, d.meetingCandidates, d.meetingsToSelect, out);
   }
   duplicates(file, ids, "occurrence", out);
 }
 
-/** An unannounced meeting's `appearsAt` is in the workday, before its start, and has no invitation. */
+/** `appearsAt` is in the workday, before the start, and only on a meeting nothing offers. */
 function appearsCheck(
   file: string,
   cands: readonly MeetingCandidate[],
   emails: readonly { meetingCandidateId?: string }[],
+  offered: readonly string[],
   out: Out,
 ): void {
   for (const c of cands) {
     if (c.appearsAt === undefined) continue;
-    if (emails.some((e) => e.meetingCandidateId === c.id))
+    if (emails.some((e) => e.meetingCandidateId === c.id) || offered.includes(c.id))
       out.push({
         file,
         id: c.id,
-        message:
-          "A meeting with an invitation cannot also have appearsAt (the invitation announces it).",
+        message: "A meeting that an email or a coworker offers cannot also have appearsAt.",
       });
     const at = minutesOf(c.appearsAt);
     if (!(at >= minutesOf(DAY_START) && at < minutesOf(c.start)))
@@ -673,11 +684,11 @@ function checkCandidates(
       });
     }
   }
-  if (!meetingsFeasible(cands, count)) {
+  if (count > cands.length) {
     out.push({
       file,
       id: day,
-      message: `${String(count)} non-overlapping meetings cannot be picked.`,
+      message: `${String(count)} meetings cannot be picked from ${String(cands.length)}.`,
     });
   }
 }

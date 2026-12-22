@@ -329,6 +329,11 @@ function EventsList(props: { readonly entries: readonly GameEvent[] }): JSX.Elem
           <p key={e.id} class={`chat__line chat__line--event-${e.kind}`}>
             <Stamp minute={e.minute} />
             {e.text}
+            {e.action ? (
+              <button type="button" class="chat__action" onClick={e.action.run}>
+                {e.action.label}
+              </button>
+            ) : null}
           </p>
         ))
       )}

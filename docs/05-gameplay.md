@@ -101,7 +101,8 @@ Each under 30 seconds, playable by touch, mouse and keyboard, opened in the comp
 one-line instruction. Levels are banked JSON (schema `schemas/<game>-puzzles-bank.v1.schema.json`);
 every level must be winnable. Every step shows what happened (a mark, a flash or a short movement; reduced-motion
 settings cut the movement), and a game that ends while its window is open keeps its board up under the result. A partly right result earns PP in proportion and counts as done, not
-solved. Timed games wait while the Help confirm is open.
+solved. Timed games wait while the Help confirm is open, and show the time left in one
+shared timer bar at the bottom of the game, the seconds written inside it.
 
 | `gameType` | Play | Quality | Help |
 |---|---|---|---|

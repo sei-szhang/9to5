@@ -1261,3 +1261,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: `obstacles` takes 5 to 20 entries instead of exactly 5. Existing banks stay valid.
 - Reason: human found the easy level too simple.
 - Impact on other modules / phases: none.
+
+## SCR-693: One timer bar for timed minigames
+
+- Date / milestone: 2026-12-22 / minigame polish.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §7.
+- Change: Inbox Sort, Stapler Timing, Meeting Memory and Coffee Run show the time left in one bar at the bottom of the game, with the seconds inside, instead of a text countdown or a bar of their own.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game` only.

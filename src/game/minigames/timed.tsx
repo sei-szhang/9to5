@@ -15,6 +15,7 @@ import {
 } from "../../workweek";
 import { Rng } from "../../core";
 import { Avatar } from "../Avatar";
+import { TimerBar } from "./TimerBar";
 import { useGameKeys, useSaved, useTicker, type GameProps } from "./shared";
 
 const percent = (share: number): string => `${String(Math.round(share * 1000) / 10)}%`;
@@ -49,7 +50,6 @@ function Belt(props: {
       <div class="mg__email" style={{ left: percent(props.share * 0.4) }}>
         {props.subject}
       </div>
-      <div class="mg__timer" style={{ width: percent(1 - props.share) }} />
     </div>
   );
 }
@@ -81,6 +81,32 @@ function Filed(props: {
         {verdict}
       </p>
     </>
+  );
+}
+
+/** Inbox Sort's two ways to file an email. */
+function FileButtons(props: { readonly onFile: (urgent: boolean) => void }): JSX.Element {
+  return (
+    <div class="mg__row">
+      <button
+        type="button"
+        class="computer__button mg__big"
+        onClick={() => {
+          props.onFile(true);
+        }}
+      >
+        ← Urgent
+      </button>
+      <button
+        type="button"
+        class="computer__button mg__big"
+        onClick={() => {
+          props.onFile(false);
+        }}
+      >
+        Later →
+      </button>
+    </div>
   );
 }
 
@@ -140,26 +166,16 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
           if (running) file(urgent);
         }}
       />
-      <div class="mg__row">
-        <button
-          type="button"
-          class="computer__button mg__big"
-          onClick={() => {
-            if (running) file(true);
-          }}
-        >
-          ← Urgent
-        </button>
-        <button
-          type="button"
-          class="computer__button mg__big"
-          onClick={() => {
-            if (running) file(false);
-          }}
-        >
-          Later →
-        </button>
-      </div>
+      <FileButtons
+        onFile={(urgent) => {
+          if (running) file(urgent);
+        }}
+      />
+      <TimerBar
+        left={level.secondsPerEmail - s.t}
+        total={level.secondsPerEmail}
+        label="for this email"
+      />
     </>
   );
 }
@@ -195,8 +211,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
   return (
     <>
       <p class="mg__count">
-        Hits {hits} of {STAPLER_HITS} · presses left {STAPLER_PRESSES - s.presses.length} ·{" "}
-        {Math.ceil(STAPLER_SECONDS - s.t)} s
+        Hits {hits} of {STAPLER_HITS} · presses left {STAPLER_PRESSES - s.presses.length}
       </p>
       <div class="mg__staple">
         <div class="mg__bar">
@@ -227,6 +242,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
       <button type="button" class="computer__button mg__big" onPointerDown={press}>
         {s.started ? "Staple!" : "Start"}
       </button>
+      <TimerBar left={STAPLER_SECONDS - s.t} total={STAPLER_SECONDS} label="left" />
     </>
   );
 }
@@ -318,9 +334,7 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
   };
   return (
     <>
-      <p class="mg__count">
-        Pairs {s.matched.length} of 4 · {Math.ceil(level.seconds - s.t)} s
-      </p>
+      <p class="mg__count">Pairs {s.matched.length} of 4</p>
       <div class="mg__cards">
         {cards.map((face, i) => {
           const matched = s.matched.includes(face);
@@ -340,6 +354,7 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
           );
         })}
       </div>
+      <TimerBar left={level.seconds - s.t} total={level.seconds} label="left" />
     </>
   );
 }
@@ -415,10 +430,7 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
   const spills = obstacles.filter((o) => s.lanes[o.index] === o.lane).length;
   return (
     <>
-      <p class="mg__count">
-        Spills {spills} · {Math.max(0, Math.ceil(level.seconds - s.t))} s to your desk
-      </p>
-      <progress class="mg__way" value={Math.min(s.t, level.seconds)} max={level.seconds} />
+      <p class="mg__count">Spills {spills}</p>
       <Hall
         obstacles={obstacles}
         t={s.t}
@@ -454,6 +466,7 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
           ▶
         </button>
       </div>
+      <TimerBar left={level.seconds - s.t} total={level.seconds} label="to your desk" />
     </>
   );
 }

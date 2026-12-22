@@ -136,13 +136,6 @@
 .mg__email {
   animation: mg-arrive 0.2s ease-out;
 }
-.mg__timer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 6px;
-  background: #1d4ed8;
-}
 .mg__bar {
   height: 3.5rem;
 }
@@ -189,10 +182,6 @@
   width: 6px;
   margin-left: -3px;
   background: #111;
-}
-.mg__way {
-  width: min(100%, 18rem);
-  accent-color: #6d4c41;
 }
 .mg__hall {
   height: min(20rem, 40dvh);
@@ -431,6 +420,37 @@
 .mg__board .mg__cell span {
   position: relative;
   z-index: 1;
+}
+
+/* The time left, at the bottom of every timed game. */
+.mg__timebar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 32rem);
+  min-height: 1.75rem;
+  margin-top: auto;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #333;
+  border-radius: 999px;
+  background: #e9ebef;
+  color: #111;
+  font-weight: 700;
+}
+.mg__timebar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: #90caf9;
+}
+.mg__timebar.is-low .mg__timebar-fill {
+  background: #ffab91;
+}
+.mg__timebar span {
+  position: relative;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Copier Jam: the sheets are placed by percentage, so that a move slides. */

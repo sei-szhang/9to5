@@ -442,6 +442,12 @@ try {
   await page.getByRole("tab", { name: "Config" }).click();
   await page.getByRole("tab", { name: "Coworkers" }).click();
   await shot("5a-go-to-buttons");
+  await page.getByRole("button", { name: "Validate JSON" }).click();
+  await page.getByText(/Valid: matches setup/).waitFor({ timeout: TIMEOUT });
+  await page.getByRole("tab", { name: "Schema" }).click();
+  await page.getByRole("textbox", { name: /setup.*schema/ }).waitFor({ timeout: TIMEOUT });
+  await shot("5a2-schema-tab");
+  await page.getByRole("tab", { name: "Edit" }).click();
   await page.getByRole("group", { name: "Go to" }).getByRole("button", { name: "People" }).click();
   await page.getByText("lib/people-bank.json").first().waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Assets" }).click();

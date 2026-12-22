@@ -473,6 +473,26 @@ try {
     })
     .catch(() => "page unavailable");
   console.log(`state at failure: ${where}`);
+  const keyTrace = await page
+    .evaluate(async () => {
+      const seen = [];
+      const w = globalThis;
+      const capture = (e) => seen.push(`window-capture:${e.code}`);
+      const bubble = (e) => seen.push(`window-bubble:${e.code}:${String(e.defaultPrevented)}`);
+      w.addEventListener("keydown", capture, { capture: true });
+      w.addEventListener("keydown", bubble);
+      w.document.body.dispatchEvent(
+        new w.KeyboardEvent("keydown", { code: "KeyG", key: "g", bubbles: true }),
+      );
+      await new Promise((r) => setTimeout(r, 300));
+      w.removeEventListener("keydown", capture, { capture: true });
+      w.removeEventListener("keydown", bubble);
+      const menus = w.document.querySelectorAll('[role="menu"]').length;
+      const settings = w.document.querySelectorAll('[aria-label="Settings"]').length;
+      return `${seen.join(",")} menus=${String(menus)} settingsNow=${String(settings)}`;
+    })
+    .catch((err) => `trace failed: ${String(err)}`);
+  console.log(`key trace: ${keyTrace}`);
   errors.push(
     `step "${step}": ${e instanceof Error ? e.message.split("\n").slice(0, 4).join(" | ") : String(e)}`,
   );

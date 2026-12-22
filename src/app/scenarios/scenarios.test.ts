@@ -131,9 +131,10 @@ describe("the content folder layout (SCR-042)", () => {
 });
 
 describe("opening a scenario folder", () => {
-  it("opens the demo with its seven GLBs in lib/assets, as the bank names them", () => {
+  it("opens the demo with its GLBs in lib/assets and its picture file, as the bank names them", () => {
     const folder = bundledFolder(DEMO_ID);
-    expect(folder?.assets.size).toBe(7);
+    expect(folder?.assets.size).toBe(8);
+    expect(folder?.assets.has("lib/images/company-logo.svg")).toBe(true);
     expect(folder?.assets.has("lib/assets/chair.glb")).toBe(true);
     const opened = folder && openFolder(folder, STAMP);
     expect(opened?.kind).toBe("scenario");
@@ -172,14 +173,14 @@ describe("opening a scenario folder", () => {
   it("counts Manifest and Library files out of all possible ones (SCR-320)", () => {
     const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
     expect(demo?.counts).toEqual({
-      manifest: { have: 7, total: 7, missing: [] },
-      library: { have: 9, total: 9, missing: [] },
+      manifest: { have: 8, total: 8, missing: [] },
+      library: { have: 10, total: 10, missing: [] },
     });
     const files = new Map(bundledFolder(DEMO_ID)?.files);
     files.delete("lib/task-bank.json");
     files.delete("cfg/access.json");
     const s = summarizeScenario({ id: DEMO_ID, source: "user", files });
-    expect(s.counts.manifest).toEqual({ have: 6, total: 7, missing: ["Access"] });
-    expect(s.counts.library).toEqual({ have: 8, total: 9, missing: ["Tasks"] });
+    expect(s.counts.manifest).toEqual({ have: 7, total: 8, missing: ["Access"] });
+    expect(s.counts.library).toEqual({ have: 9, total: 10, missing: ["Tasks"] });
   });
 });

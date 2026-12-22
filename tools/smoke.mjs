@@ -109,6 +109,9 @@ try {
   await intro.waitFor({ state: "detached", timeout: TIMEOUT });
   await page.waitForTimeout(1500);
   await shot("3-full-scenario-test");
+  // The wall and floor pictures of the floor on screen are drawn (SCR-550).
+  if ((await page.evaluate(() => globalThis.__nineToFiveE2E.pictureCount())) < 1)
+    throw new Error("no pictures were drawn on the start floor");
   const station = await page.evaluate(() => globalThis.__nineToFiveE2E.stationScreen());
   if (!station) throw new Error("the start computer is not on screen");
   await page.mouse.click(station[0], station[1]);
@@ -469,6 +472,31 @@ try {
   await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
   await shot("5-scenario-viewer");
+
+  step = "scenario viewer pictures";
+  // Every picture of the image bank and of the layout draws (SCR-550).
+  for (const [section, element] of [
+    ["Library", "Images"],
+    ["Manifest", "Pictures"],
+  ]) {
+    await page.getByRole("tab", { name: section }).click();
+    await page.getByRole("tab", { name: element }).click();
+    await page.getByRole("tab", { name: "Preview" }).click();
+    const images = page.locator("img.scn-image");
+    await images.first().waitFor({ timeout: TIMEOUT });
+    await page.waitForFunction(
+      () =>
+        [...globalThis.document.querySelectorAll("img.scn-image")].every(
+          (i) => i.complete && i.naturalWidth > 0,
+        ),
+      undefined,
+      { timeout: TIMEOUT },
+    );
+    await shot(`5g-preview-${element.toLowerCase()}`);
+  }
+  // Back where the next step expects to be.
+  await page.getByRole("tab", { name: "Library" }).click();
+  await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByRole("tab", { name: "Manifest" }).click();
   await page.getByRole("tab", { name: "Coworkers" }).click();
   await shot("5a-go-to-buttons");

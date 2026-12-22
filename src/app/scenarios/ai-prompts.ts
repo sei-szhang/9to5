@@ -44,6 +44,13 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "The five weekdays are in order. Deadlines are by 17:00 and after the offer. Meetings end in time under the gameplay rules.",
   ],
   "9to5-building-finishes": ["A window goes on an exterior wall, clear of doors."],
+  "9to5-image-bank": [
+    'Draw each picture yourself as SVG text in "svg", with a viewBox: flat shapes and short text, no scripts and no links.',
+  ],
+  "9to5-picture-layout": [
+    "A wall picture fits on one side of its room, clear of doors, windows and other pictures.",
+    'Give a picture a "popup" only when there is something worth reading, such as a clue.',
+  ],
   "9to5-access": [
     "A locked door starts closed. Never put the only way to open a lock behind that same lock.",
   ],

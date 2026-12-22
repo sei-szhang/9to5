@@ -54,6 +54,10 @@
           "type": "string",
           "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"
         },
+        "imageBank": {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"
+        },
         "socialQuestionBank": {
           "type": "string",
           "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"

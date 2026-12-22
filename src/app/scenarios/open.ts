@@ -86,7 +86,8 @@ export function openFolder(
     const bankDir = dirOf(pkg.library.furnishingBank);
     const assets = new Map(
       [...folder.assets]
-        .filter(([k]) => k.startsWith(bankDir))
+        // The renderer parses these as models; picture files are read with the scenario.
+        .filter(([k]) => k.startsWith(bankDir) && /\.glb$/i.test(k))
         .map(([k, v]) => [k.slice(bankDir.length), v] as const),
     );
     return { kind: "scenario", scenario: load.scenario, assets };

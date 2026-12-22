@@ -114,7 +114,8 @@ export function AssetsTab(props: {
   readonly readOnly: boolean;
   readonly onAdd: (path: string, bytes: Uint8Array) => void;
 }): JSX.Element {
-  const names = [...props.assets.keys()].sort();
+  // Picture files are shown by the Images element (SCR-550).
+  const names = [...props.assets.keys()].filter((n) => /\.glb$/i.test(n)).sort();
   const [picked, setPicked] = useState<string | undefined>();
   const [note, setNote] = useState("");
   const current = picked !== undefined && props.assets.has(picked) ? picked : names[0];

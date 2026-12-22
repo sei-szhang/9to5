@@ -28,7 +28,7 @@ import {
 } from "../workweek";
 import { socialSummary } from "./chat";
 import type { HudState } from "./session";
-import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
+import { CoworkerPanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import type { ComputerApp } from "./ComputerScreen";
 import { CalendarPanel, InviteCard, type TeleportFn } from "./Calendar";
@@ -44,6 +44,7 @@ export type WorkWeekModal =
   | { readonly t: "task"; readonly id: string }
   | { readonly t: "tasks" }
   | { readonly t: "people" }
+  | { readonly t: "picture"; readonly id: string }
   | { readonly t: "calendar"; readonly meetingId?: string }
   | { readonly t: "meeting-join"; readonly id: string }
   | { readonly t: "meeting"; readonly id: string };
@@ -183,6 +184,8 @@ export function WorkWeekLayer(props: {
   /** Sends the coworker labels, and the quest marks of items and goal rooms, to the 3D view. */
   readonly setBadges: SetBadges;
   readonly modal: WorkWeekModal | undefined;
+  /** The image bank's pictures by id (SCR-550). */
+  readonly images: ReadonlyMap<string, string> | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
   /** The game menu is open on top: panels show but take no input. */
   readonly paused: boolean;
@@ -231,6 +234,9 @@ export function WorkWeekLayer(props: {
           ) : null}
           {modal?.t === "task" ? (
             <TaskPanel run={run} attemptId={modal.id} onClose={close} />
+          ) : null}
+          {modal?.t === "picture" ? (
+            <PicturePanel run={run} pictureId={modal.id} images={props.images} onClose={close} />
           ) : null}
           {modal?.t === "calendar" ? (
             <CalendarPanel

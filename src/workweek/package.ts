@@ -32,6 +32,8 @@ const date = z.string().regex(DATE, "must be a date such as 2026-12-21");
 const library = z.strictObject({
   furnishingBank: path,
   decorationBank: path.optional(),
+  /** Pictures for walls and floors (`9to5-image-bank`, SCR-550). */
+  imageBank: path.optional(),
   socialQuestionBank: path.optional(),
   peopleBank: path,
   dialogueBank: path,
@@ -72,6 +74,8 @@ const config = z.strictObject({
   playerSchedule: path,
   rules: path,
   finishes: path.optional(),
+  /** Where pictures hang and lie (`9to5-picture-layout`, SCR-550). */
+  pictures: path.optional(),
   /** Locked doors and closed floors (`9to5-access`, SCR-201). */
   access: path.optional(),
 });
@@ -283,6 +287,8 @@ export function loadListOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadList |
     rules: v.config.rules,
     ...(v.config.finishes !== undefined ? { finishes: v.config.finishes } : {}),
     ...(v.config.access !== undefined ? { access: v.config.access } : {}),
+    ...(v.config.pictures !== undefined ? { pictures: v.config.pictures } : {}),
+    ...(lib.imageBank !== undefined ? { imageBank: lib.imageBank } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
   };

@@ -34,6 +34,7 @@ import {
   type SceneHit,
 } from "./picking";
 import { WindowMeshes } from "./windows";
+import { PictureMeshes } from "./pictures";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
 import { FurnishingLayer, type SceneDecor } from "./furnishings";
@@ -123,6 +124,8 @@ export interface RenderHandle {
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
   /** How many windows the loaded floor draws (SCR-180). */
   windowCount(): number;
+  /** How many pictures the loaded floor draws (SCR-550). */
+  pictureCount(): number;
   /** What each coworker's badge shows (undefined hides it). */
   setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void;
   /** A chat bubble over the player (`"player"`) or a coworker id; undefined clears it. */
@@ -203,6 +206,7 @@ class ThreeRenderer implements RenderHandle {
   private readonly furnish = new FurnishingLayer();
   private walls: WallMesh | undefined;
   private windows: WindowMeshes | undefined;
+  private pictures: PictureMeshes | undefined;
   private connectorLabels: ConnectorLabels | undefined;
   private useMarks: UseMarks | undefined;
   private usables: readonly Usable[] = [];
@@ -265,6 +269,10 @@ class ThreeRenderer implements RenderHandle {
   }
 
   /** Windows drawn on the floor on screen (SCR-180). */
+  pictureCount(): number {
+    return this.pictures?.count ?? 0;
+  }
+
   windowCount(): number {
     return this.windows?.count ?? 0;
   }
@@ -342,6 +350,7 @@ class ThreeRenderer implements RenderHandle {
       this.windows.setCuts(this.cuts, this.fullWalls());
       group.add(this.windows.group);
     }
+    this.addPictures(group, model);
     this.addFloorLabels(group, model);
     this.addDoors(group, g.doors, model.config);
     this.addRoomOverlays(group, g.slabs);
@@ -352,6 +361,13 @@ class ThreeRenderer implements RenderHandle {
     this.furnish.show(model.floorId, this.elevation);
     this.outdoors.position.y = this.elevation - 0.05;
     this.follow.ready = false;
+  }
+
+  private addPictures(group: THREE.Group, model: FloorModel): void {
+    this.pictures = new PictureMeshes(this.furnish.pictures(model), this.elevation);
+    this.pictures.setCuts(this.cuts, this.fullWalls());
+    this.pictures.setHidden(this.hiddenRooms);
+    group.add(this.pictures.group);
   }
 
   /** The stair and elevator floor labels, the marks over usable items and the ceiling first person sees. */
@@ -400,7 +416,7 @@ class ThreeRenderer implements RenderHandle {
       this.updateCutaway([x, z], frame.dt);
     }
     this.connectorLabels?.face(this.viewDirection());
-    this.useMarks?.place((id) => this.furnish.topOf(id));
+    this.useMarks?.place((id) => this.furnish.topOf(id) ?? this.pictures?.topOf(id));
     this.animateDoors(frame.dt);
     this.updateChatCone(frame.dt);
     this.furnish.update(frame.dt);
@@ -490,6 +506,7 @@ class ThreeRenderer implements RenderHandle {
   private showWalls(): void {
     this.walls?.setMode(this.fullWalls() ? "fade" : "cut");
     this.windows?.setCuts(this.cuts, this.fullWalls());
+    this.pictures?.setCuts(this.cuts, this.fullWalls());
     const lintels = this.floorGroup.getObjectByName("boxes:lintel");
     if (lintels) lintels.visible = this.fullWalls();
   }
@@ -600,6 +617,7 @@ class ThreeRenderer implements RenderHandle {
     this.hiddenRooms = hidden;
     this.furnish.setHidden(hidden);
     this.useMarks?.setHidden(hidden);
+    this.pictures?.setHidden(hidden);
     for (const [id, overlay] of this.roomOverlays) overlay.visible = hidden.has(id);
     const m = new THREE.Matrix4();
     const zero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -776,6 +794,7 @@ class ThreeRenderer implements RenderHandle {
     if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) {
       this.walls.setCuts(this.cuts);
       this.windows?.setCuts(this.cuts, this.fullWalls());
+      this.pictures?.setCuts(this.cuts, this.fullWalls());
     }
   }
 
@@ -913,6 +932,8 @@ class ThreeRenderer implements RenderHandle {
     this.scene.remove(this.floorGroup);
     this.walls = undefined;
     this.windows?.dispose();
+    this.pictures?.dispose();
+    this.pictures = undefined;
     this.windows = undefined;
     this.connectorLabels?.dispose();
     this.connectorLabels = undefined;

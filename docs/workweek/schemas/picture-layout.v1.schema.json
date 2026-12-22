@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9to5 picture-layout version 1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "9to5-picture-layout"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "buildingId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "pictures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "imageId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "floorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "spaceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "on": {
+            "description": "Hung on a wall, or laid flat on the floor.",
+            "enum": [
+              "wall",
+              "floor"
+            ]
+          },
+          "side": {
+            "description": "On a wall: which wall of the room; north is the top of the plan.",
+            "enum": [
+              "north",
+              "south",
+              "east",
+              "west"
+            ]
+          },
+          "offsetM": {
+            "description": "On a wall: meters along that side from the room's west edge (north and south) or north edge (east and west) to the picture's middle. Left out: the middle of the longest clear stretch.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "bottomM": {
+            "description": "On a wall: height of the bottom edge above the floor. Default 1.0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2.5
+          },
+          "at": {
+            "description": "On the floor: the middle, plan meters.",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "atPct": {
+            "description": "On the floor: the middle, percent of the room's bounding box. Default [50, 50].",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "yawDeg": {
+            "description": "On the floor: turned clockwise on the plan.",
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          },
+          "widthM": {
+            "description": "Default 1.0.",
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 8
+          },
+          "heightM": {
+            "description": "Height on a wall, depth on the floor. Default 0.7. The picture keeps its shape inside this box.",
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 8
+          },
+          "popup": {
+            "description": "Makes the picture something to look at: a mark over it until read, and a window with the picture and this text.",
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 600
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "imageId",
+          "floorId",
+          "spaceId",
+          "on"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "buildingId",
+    "pictures"
+  ],
+  "additionalProperties": false
+}

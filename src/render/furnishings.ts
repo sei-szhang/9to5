@@ -1,3 +1,5 @@
+import type { FloorModel } from "../world";
+import type { PictureVisual } from "./pictures";
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { PersonLookInput, Vec2 } from "../core";
@@ -63,6 +65,8 @@ export interface SurfaceFinishes {
 /** Furnishings, coworkers, finishes and GLB files of a Work Week scenario. */
 export interface SceneDecor {
   readonly finishes: SurfaceFinishes | undefined;
+  /** The wall and floor pictures of a floor, once it is built (SCR-550). */
+  readonly pictures?: (model: FloorModel) => readonly PictureVisual[];
   readonly furnishings: readonly FurnishingVisual[];
   readonly coworkers: readonly CoworkerVisual[];
   readonly assets: ReadonlyMap<string, ArrayBuffer>;
@@ -203,6 +207,11 @@ export class FurnishingLayer {
   /** The finishes of the scenario, if any. */
   finishes(): SurfaceFinishes | undefined {
     return this.decor?.finishes;
+  }
+
+  /** The pictures of a floor's walls and floors. */
+  pictures(model: FloorModel): readonly PictureVisual[] {
+    return this.decor?.pictures?.(model) ?? [];
   }
 
   /** Shows the furnishings and coworkers of `floorId`. */

@@ -171,6 +171,17 @@ function usables(
   return [
     { ...computer, mark: "computer" },
     ...(scene?.pickups ?? []),
+    // A picture's mark stands a little off its wall, not half inside it.
+    ...(scene?.readables ?? []).map((r) => ({
+      id: r.id,
+      floorId: r.floorId,
+      roomId: r.roomId,
+      get position(): Vec2 {
+        const [x, y] = r.position;
+        const [ax, ay] = r.approach;
+        return [x + (ax - x) * 0.25, y + (ay - y) * 0.25];
+      },
+    })),
     ...(scene?.goalRooms ?? []),
   ];
 }
@@ -452,6 +463,8 @@ export class GameSession {
     (globalThis as Record<string, unknown>).__nineToFiveE2E = {
       /** How many windows the floor on screen draws (SCR-180). */
       windowCount: (): number => this.renderer.windowCount(),
+      /** How many pictures the floor on screen draws (SCR-550). */
+      pictureCount: (): number => this.renderer.pictureCount(),
       /** Client pixel of a coworker's chest, or undefined when they are off screen. */
       spotScreen: (id: string): Vec2 | undefined => {
         const spot = this.options.scene?.spots.find((s) => s.id === id);
@@ -770,8 +783,11 @@ export class GameSession {
   /** The nearest pickup within `radius` of `p` on the current floor. */
   private pickupNear(p: Vec2, radius: number): Spot | undefined {
     let best: { spot: Spot; d: number } | undefined;
-    for (const spot of this.options.scene?.pickups ?? []) {
+    const { pickups = [], readables = [] } = this.options.scene ?? {};
+    for (const spot of [...pickups, ...readables]) {
       if (spot.floorId !== this.sim.model.floorId) continue;
+      // A picture is looked at from its own room, not through the wall behind it.
+      if (readables.includes(spot) && roomAt(this.sim.model, p)?.id !== spot.roomId) continue;
       const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
       if (d <= radius && (!best || d < best.d)) best = { spot, d };
     }

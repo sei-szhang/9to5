@@ -1,0 +1,218 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "shared-spot-the-typo",
+  "gameType": "spot-the-typo",
+  "puzzles": [
+    {
+      "id": "spot-the-typo-easy-01",
+      "difficulty": "easy",
+      "seconds": 30,
+      "memo": "The metting room on the second floor will be closed for painting. Please book anothr room until Frday.",
+      "typos": ["metting", "anothr", "Frday"]
+    },
+    {
+      "id": "spot-the-typo-easy-02",
+      "difficulty": "easy",
+      "seconds": 29,
+      "memo": "The printer near the stairs is out of papper. A new box has been ordred and should arive on Tuesday.",
+      "typos": ["papper", "ordred", "arive"]
+    },
+    {
+      "id": "spot-the-typo-easy-03",
+      "difficulty": "easy",
+      "seconds": 28,
+      "memo": "Our office will close erly on Friday afternoon. Make sure your computr is shut down and the windos are closed.",
+      "typos": ["erly", "computr", "windos"]
+    },
+    {
+      "id": "spot-the-typo-easy-04",
+      "difficulty": "easy",
+      "seconds": 27,
+      "memo": "We are collecting old laptops for recyling. Bring them to the storage room, and remove any persnal files and stickrs first.",
+      "typos": ["recyling", "persnal", "stickrs"]
+    },
+    {
+      "id": "spot-the-typo-easy-05",
+      "difficulty": "easy",
+      "seconds": 26,
+      "memo": "Please remeber to wash your mug and put it back on the shelf. The kitchen is shared by evryone on this flor.",
+      "typos": ["remeber", "evryone", "flor"]
+    },
+    {
+      "id": "spot-the-typo-easy-06",
+      "difficulty": "easy",
+      "seconds": 25,
+      "memo": "Lunch on Wednesdy is provided by the company. Tell us about any food alergies before the order is sent to the caterr.",
+      "typos": ["Wednesdy", "alergies", "caterr"]
+    },
+    {
+      "id": "spot-the-typo-easy-07",
+      "difficulty": "easy",
+      "seconds": 24,
+      "memo": "The parking area will be resurfased this weekend. Please move your bikes and cars by Satruday morning or they may be towd.",
+      "typos": ["resurfased", "Satruday", "towd"]
+    },
+    {
+      "id": "spot-the-typo-easy-08",
+      "difficulty": "easy",
+      "seconds": 23,
+      "memo": "A new visitor badge systm starts next week. Guests must sign in at the frunt desk and wear the badge at all tims.",
+      "typos": ["systm", "frunt", "tims"]
+    },
+    {
+      "id": "spot-the-typo-easy-09",
+      "difficulty": "easy",
+      "seconds": 22,
+      "memo": "The wellness program offers free strech classes on Mondays. Places are limted, so sign up on the sheet beside the coffe machine before noon.",
+      "typos": ["strech", "limted", "coffe"]
+    },
+    {
+      "id": "spot-the-typo-easy-10",
+      "difficulty": "easy",
+      "seconds": 21,
+      "memo": "Fire drills happen twice a year. When the alarm sounds, leave your things, use the neerest exit and gather acros the street with your manger.",
+      "typos": ["neerest", "acros", "manger"]
+    },
+    {
+      "id": "spot-the-typo-medium-01",
+      "difficulty": "medium",
+      "seconds": 25,
+      "memo": "We are pleased to welcom a new colleague to the acounts team. Please introduce yourself and help them settel in durring the first week.",
+      "typos": ["welcom", "acounts", "settel", "durring"]
+    },
+    {
+      "id": "spot-the-typo-medium-02",
+      "difficulty": "medium",
+      "seconds": 25,
+      "memo": "The quaterly report is almost finished. Send any last corections to the finance team before Thursday so that the figurs can be checked and publised.",
+      "typos": ["quaterly", "corections", "figurs", "publised"]
+    },
+    {
+      "id": "spot-the-typo-medium-03",
+      "difficulty": "medium",
+      "seconds": 24,
+      "memo": "Our client has requsted a revised schedule. The project leed will circulate a new timline tomorrow, and each team should confrim its dates by Friday.",
+      "typos": ["requsted", "leed", "timline", "confrim"]
+    },
+    {
+      "id": "spot-the-typo-medium-04",
+      "difficulty": "medium",
+      "seconds": 24,
+      "memo": "All expence claims for this month must be submited by the last working day. Attach a reciept for every item, or the claim will be retruned.",
+      "typos": ["expence", "submited", "reciept", "retruned"]
+    },
+    {
+      "id": "spot-the-typo-medium-05",
+      "difficulty": "medium",
+      "seconds": 23,
+      "memo": "The air conditoning on the top floor is beeing serviced this week. It may be warmer then usual, so dress comfortably and drink plenty of watter.",
+      "typos": ["conditoning", "beeing", "then", "watter"]
+    },
+    {
+      "id": "spot-the-typo-medium-06",
+      "difficulty": "medium",
+      "seconds": 22,
+      "memo": "The charity bake sale raised more money then we hoped. Thank you to everyone who donated thier time, and congratulatons to the winers of the raffle.",
+      "typos": ["then", "thier", "congratulatons", "winers"]
+    },
+    {
+      "id": "spot-the-typo-medium-07",
+      "difficulty": "medium",
+      "seconds": 22,
+      "memo": "Please do not leave confidental papers on your desk overnight. Lock them in a drawer or use the shreding bin provided on each foor for secure disposel.",
+      "typos": ["confidental", "shreding", "foor", "disposel"]
+    },
+    {
+      "id": "spot-the-typo-medium-08",
+      "difficulty": "medium",
+      "seconds": 21,
+      "memo": "The annual sofware update will be instaled on every computer tonight. Save your work and leave the machine plugged in, but log out befor you go hom.",
+      "typos": ["sofware", "instaled", "befor", "hom"]
+    },
+    {
+      "id": "spot-the-typo-medium-09",
+      "difficulty": "medium",
+      "seconds": 20,
+      "memo": "Deliveries now arrive at the side entrence only. If you are expecting a parcle, give the courier your name and extention, and collect it the same afternon.",
+      "typos": ["entrence", "parcle", "extention", "afternon"]
+    },
+    {
+      "id": "spot-the-typo-medium-10",
+      "difficulty": "medium",
+      "seconds": 20,
+      "memo": "Training on the new phone system is mandatroy for all staff. Choose a sesion that suits you and accept the calender invitation so we can plan the numbres.",
+      "typos": ["mandatroy", "sesion", "calender", "numbres"]
+    },
+    {
+      "id": "spot-the-typo-hard-01",
+      "difficulty": "hard",
+      "seconds": 23,
+      "memo": "Please complement the survey before Friday. You're answers are anonymous, and the principle aim is to learn weather our hybrid arrangement works or need adjusted.",
+      "typos": ["complement", "You're", "principle", "weather", "need"]
+    },
+    {
+      "id": "spot-the-typo-hard-02",
+      "difficulty": "hard",
+      "seconds": 23,
+      "memo": "The new policy will insure that every request is answered within to days. Managers are asked too share it with there teams and except feedback politely.",
+      "typos": ["insure", "to", "too", "there", "except"]
+    },
+    {
+      "id": "spot-the-typo-hard-03",
+      "difficulty": "hard",
+      "seconds": 22,
+      "memo": "The board has lead a through review into our suppliers. It's findings suggest we could of saved money, and it advices renegotiating two contracts this quarter.",
+      "typos": ["lead", "through", "It's", "of", "advices"]
+    },
+    {
+      "id": "spot-the-typo-hard-04",
+      "difficulty": "hard",
+      "seconds": 22,
+      "memo": "Due too maintenance, the lift will be of service on Monday. Anyone whom needs step-free access should tell facilities in advanced, so that alternate arrangements can be maid.",
+      "typos": ["too", "of", "whom", "advanced", "maid"]
+    },
+    {
+      "id": "spot-the-typo-hard-05",
+      "difficulty": "hard",
+      "seconds": 21,
+      "memo": "Every one is reminded to wear there badge. Visitors without one should be lead to reception, were a temporary pass can be issued in a manor of minutes.",
+      "typos": ["Every", "there", "lead", "were", "manor"]
+    },
+    {
+      "id": "spot-the-typo-hard-06",
+      "difficulty": "hard",
+      "seconds": 21,
+      "memo": "Congratulations to the sales team, who's hard work has payed off. There results exceeded every forecast, and we our proud to announce a modest celebration on the forth floor.",
+      "typos": ["who's", "payed", "There", "our", "forth"]
+    },
+    {
+      "id": "spot-the-typo-hard-07",
+      "difficulty": "hard",
+      "seconds": 21,
+      "memo": "We have less meeting rooms than last year, so plan a head. If you loose your booking, speak to reception, who will try there upmost to find you an other.",
+      "typos": ["less", "a", "loose", "upmost", "an"]
+    },
+    {
+      "id": "spot-the-typo-hard-08",
+      "difficulty": "hard",
+      "seconds": 20,
+      "memo": "The auditors will sight our office next week. Ensure all personal records are filled correctly, that nothing sensitive is left laying about, and that passed invoices are stationary no longer.",
+      "typos": ["sight", "personal", "filled", "laying", "passed"]
+    },
+    {
+      "id": "spot-the-typo-hard-09",
+      "difficulty": "hard",
+      "seconds": 19,
+      "memo": "Me and the team would like to clarify the dress code. It hasn't changed, accept that trainers are now aloud on Fridays, provided they are descent and don't effect safety.",
+      "typos": ["Me", "accept", "aloud", "descent", "effect"]
+    },
+    {
+      "id": "spot-the-typo-hard-10",
+      "difficulty": "hard",
+      "seconds": 19,
+      "memo": "Staff should check there desk before leaving. Loose cables may effect the cleaners, and its important that walkways stay clear for who ever works late. Please adviser us of any hazards.",
+      "typos": ["there", "effect", "its", "ever", "adviser"]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import type { ScenarioPaths, ScenarioProblem } from "./types";
  * The `.scnr` scenario package (SCR-050, docs/scenario-folders.md): a JSON file named after its
  * folder (`full-scenario-test/full-scenario-test.scnr`) that says who made the scenario, lists
  * every file it is made of, and names its variants file. Like a C# `.csproj`, it is the one file
- * that ties the folder together: the blueprint sits in `bp/`, banks in `lib/`, configs (and the
+ * that ties the folder together: the blueprint sits in `bp/`, banks in `lib/`, the Manifest elements (and the
  * variants file) in `cfg/`.
  */
 export const PACKAGE_FORMAT = "9to5-scenario";
@@ -133,7 +133,7 @@ export interface ScenarioPackage extends Omit<PackageFile, "variants"> {
   readonly variantsFile: string | undefined;
   readonly variants: readonly ScenarioVariant[];
 }
-/** One variant: a player identity and the configs it plays with. */
+/** One variant: a player identity and the Manifest elements it plays with. */
 export type ScenarioVariant = z.infer<typeof variant>;
 /** The start-of-run popup text of a variant. */
 export type VariantIntro = z.infer<typeof intro>;
@@ -229,7 +229,7 @@ export function pickVariant(pkg: ScenarioPackage, id?: string): ScenarioVariant 
   return pkg.variants.find((v) => v.id === id) ?? pkg.variants[0];
 }
 
-/** Every file a package names (blueprint, library, every variant's configs), without repeats. */
+/** Every file a package names (blueprint, library, every variant's Manifest elements), without repeats. */
 export function packageFiles(pkg: ScenarioPackage): string[] {
   const out = new Set<string>([pkg.blueprint]);
   if (pkg.variantsFile !== undefined) out.add(pkg.variantsFile);
@@ -244,13 +244,13 @@ export function packageFiles(pkg: ScenarioPackage): string[] {
 }
 
 /** The file paths one variant loads with, for {@link loadScenarioFiles}. */
-export interface LoadManifest {
+export interface LoadList {
   readonly paths: ScenarioPaths;
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
 }
 
-/** The manifest of a package's variant (the package must have a library). */
-export function manifestOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadManifest | undefined {
+/** The file list of a package's variant (the package must have a library). */
+export function loadListOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadList | undefined {
   const lib = pkg.library;
   if (!lib) return undefined;
   const paths: ScenarioPaths = {

@@ -18,6 +18,7 @@ export { StatusPill, type PillTone } from "./components/StatusPill";
 export { Table, type TableColumn } from "./components/Table";
 export { ProgressBar } from "./components/ProgressBar";
 export { KeyValue } from "./components/KeyValue";
+export { CloseButton } from "./components/CloseButton";
 export { StatusArea } from "./components/StatusArea";
 export { ModalHost } from "./components/ModalHost";
 export { StatusStore, type Toast, type ToastKind, type TaskHandle } from "./status-store";

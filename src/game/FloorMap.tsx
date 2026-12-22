@@ -8,7 +8,7 @@ import {
   toMinimap,
   type MinimapTransform,
 } from "../render";
-import { Button, Segmented } from "../ui";
+import { Segmented, CloseButton } from "../ui";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
 import { drawMarkers } from "./discovery";
 import { drawMapLabels, drawRoomOutlines, fitPlan, searchRooms, type RoomHit } from "./floor-map";
@@ -59,7 +59,8 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
     [model, hits, hover, room],
   );
   const canvas = useRef<HTMLCanvasElement>(null);
-  const transform = useMapCanvas(canvas, session, model, highlight, symbolRef);
+  const shown = session.floorDiscovered(floorId);
+  const transform = useMapCanvas(canvas, session, model, highlight, symbolRef, shown);
   const go = (target: RoomHit): void => {
     walkTo(session, target);
     props.onClose();
@@ -76,7 +77,8 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
           onFloor={setFloorId}
           onQuery={setQuery}
           onEnter={() => {
-            if (hits[0]) go(hits[0]);
+            const first = hits.find((h) => session.floorDiscovered(h.floorId));
+            if (first) go(first);
           }}
           onClose={props.onClose}
         />
@@ -93,6 +95,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
           {query.trim() ? (
             <SearchResults
               hits={hits}
+              discovered={(id) => session.floorDiscovered(id)}
               onShow={(hit) => {
                 setFloorId(hit.floorId);
                 setHover(hit.room.id);
@@ -101,7 +104,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
             />
           ) : null}
         </div>
-        <AccessNote session={session} floorId={floorId} />
+        <FloorStatusNote session={session} floorId={floorId} />
         <MapHint />
       </div>
     </div>
@@ -121,6 +124,14 @@ function MapFrame(props: {
   const { model, canvas, transform, picking } = props;
   const planAt = (e: MouseEvent): Vec2 | undefined => planPoint(e, canvas, transform.current);
   const { info } = picking;
+  if (!props.session.floorDiscovered(model.floorId)) {
+    return (
+      <div class="play__map-frame play__map-undiscovered">
+        <p>Undiscovered</p>
+        <p>Visit {model.name} to see its map.</p>
+      </div>
+    );
+  }
   return (
     <div class="play__map-frame">
       <canvas
@@ -153,26 +164,26 @@ function MapFrame(props: {
   );
 }
 
-/** The floor buttons, bottom floor first; a floor the player knows is locked says so (SCR-204). */
-function floorTabs(spec: BuildingSpec, session: GameSession): { id: string; name: string }[] {
+const STATUS_TONE = { unlocked: "ok", unknown: "warn", locked: "danger" } as const;
+const STATUS_TEXT = { unlocked: "Unlocked", unknown: "Unknown", locked: "Locked" } as const;
+
+/** The floor buttons, bottom floor first, each with the color of its status (SCR-351). */
+function floorTabs(spec: BuildingSpec, session: GameSession) {
   return [...spec.floors]
     .sort((a, b) => a.level - b.level)
-    .map((f) => ({
-      id: f.id,
-      name: session.floorAccess(f.id)?.locked ? `${f.name} (locked)` : f.name,
-    }));
+    .map((f) => ({ id: f.id, name: f.name, tone: STATUS_TONE[session.floorStatus(f.id)] }));
 }
 
-/** Why the shown floor is locked, or that it is open now, once the player knows. */
-function AccessNote(props: {
+/** The shown floor's status in words, with why it is locked or that it is open now. */
+function FloorStatusNote(props: {
   readonly session: GameSession;
   readonly floorId: string;
-}): JSX.Element | null {
+}): JSX.Element {
+  const status = props.session.floorStatus(props.floorId);
   const access = props.session.floorAccess(props.floorId);
-  if (!access) return null;
   return (
-    <p class="play__map-access" data-locked={access.locked}>
-      {access.text}
+    <p class="play__map-access" data-status={status}>
+      <strong>Floor status: {STATUS_TEXT[status]}.</strong> {access?.text}
     </p>
   );
 }
@@ -306,7 +317,7 @@ function walkTo(session: GameSession, target: RoomHit): void {
 }
 
 function MapHeader(props: {
-  readonly floors: readonly { readonly id: string; readonly name: string }[];
+  readonly floors: ReturnType<typeof floorTabs>;
   readonly floorId: string;
   readonly query: string;
   readonly onFloor: (floorId: string) => void;
@@ -322,7 +333,7 @@ function MapHeader(props: {
           name="map-floor"
           legend="Floor"
           value={props.floorId}
-          options={props.floors.map((f) => ({ value: f.id, label: f.name }))}
+          options={props.floors.map((f) => ({ value: f.id, label: f.name, tone: f.tone }))}
           onChange={props.onFloor}
         />
       ) : null}
@@ -339,15 +350,15 @@ function MapHeader(props: {
           if (e.key === "Enter") props.onEnter();
         }}
       />
-      <Button variant="ghost" onClick={props.onClose}>
-        Close <kbd>Tab</kbd>
-      </Button>
+      <CloseButton onClose={props.onClose} />
     </header>
   );
 }
 
 function SearchResults(props: {
   readonly hits: readonly RoomHit[];
+  /** Rooms of a floor the player has not been on are listed but cannot be picked (SCR-350). */
+  readonly discovered: (floorId: string) => boolean;
   readonly onShow: (hit: RoomHit) => void;
   readonly onGo: (hit: RoomHit) => void;
 }): JSX.Element {
@@ -358,6 +369,7 @@ function SearchResults(props: {
         <li key={`${hit.floorId}/${hit.room.id}`}>
           <button
             type="button"
+            disabled={!props.discovered(hit.floorId)}
             onMouseEnter={() => {
               props.onShow(hit);
             }}
@@ -369,7 +381,10 @@ function SearchResults(props: {
             }}
           >
             <span>{roomTitle(hit.room)}</span>
-            <span class="play__map-floor">{hit.floorName}</span>
+            <span class="play__map-floor">
+              {hit.floorName}
+              {props.discovered(hit.floorId) ? "" : " (undiscovered)"}
+            </span>
           </button>
         </li>
       ))}
@@ -398,6 +413,8 @@ function useMapCanvas(
   model: FloorModel,
   highlight: readonly RoomInfo[],
   symbol: { current: string | undefined },
+  /** False while the floor is undiscovered and no canvas is drawn. */
+  shown: boolean,
 ): { current: MinimapTransform | undefined } {
   const transform = useRef<MinimapTransform | undefined>(undefined);
   const outline = useRef(highlight);
@@ -455,6 +472,6 @@ function useMapCanvas(
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [model]);
+  }, [model, shown]);
   return transform;
 }

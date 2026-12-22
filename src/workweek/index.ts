@@ -56,6 +56,7 @@ export {
   type TeleportCheck,
   type SudokuState,
   type TalkDone,
+  type InventoryEntry,
   type ReputationGate,
   type MeetingDone,
   type TaskAttempt,

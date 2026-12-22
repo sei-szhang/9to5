@@ -55,6 +55,8 @@ export interface MapSources {
   /** The floor shown on the map. */
   readonly floorId: string;
   readonly playerFloorId: string;
+  /** The player has been on the shown floor, so its map is drawn (SCR-350). */
+  readonly discovered: boolean;
   /** The symbols the map shows on this floor (explored rooms, known locks, meeting rooms). */
   readonly markers: readonly MapMarker[];
   readonly explored: (roomId: string) => boolean;
@@ -98,6 +100,7 @@ export function mapSources(game: {
     model: game.model,
     floorId,
     playerFloorId: game.playerFloorId,
+    discovered: floorId === game.playerFloorId || discovery.visitedFloor(floorId),
     markers: mapMarkers(discovery, access, game.markers, game.model(floorId)),
     explored: (roomId) => discovery.has(floorId, roomId),
     floorAccess: (id) => knownFloorAccess(discovery, access, id),
@@ -110,6 +113,7 @@ const DOOR_PICK_MAX_M = 1;
 
 /** The point of interest at plan point `p`: a symbol, stairs or elevator, door, else the room. */
 export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | undefined {
+  if (!s.discovered) return undefined;
   const model = s.model(s.floorId);
   const at = (kind: MapPoi["kind"], id: string): MapPoi => ({ kind, id, floorId: s.floorId });
   const marker = nearest(s.markers, p, () => radiusM);
@@ -132,7 +136,7 @@ export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | unde
 
 /** The popup of a point of interest; undefined once a symbol is no longer on the map. */
 export function mapInfo(s: MapSources, poi: MapPoi): MapInfo | undefined {
-  if (poi.floorId !== s.floorId) return undefined;
+  if (poi.floorId !== s.floorId || !s.discovered) return undefined;
   const model = s.model(s.floorId);
   switch (poi.kind) {
     case "room": {

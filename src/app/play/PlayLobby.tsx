@@ -25,6 +25,7 @@ import {
   saveProgress,
   ScenarioTable,
   ScenarioToolbar,
+  useStorageNews,
   SourceFilterButtons,
   useScenarios,
   type ScenarioSummary,
@@ -51,6 +52,7 @@ export function PlayLobby({
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
+  useStorageNews(setNote, bump);
   const cells = (row: ScenarioSummary): JSX.Element => (
     <RowCells row={row} storage={storage} modals={modals} onPlay={chooseVariant} />
   );

@@ -1,4 +1,6 @@
+import { signal } from "@preact/signals";
 import type { ComponentChildren, JSX } from "preact";
+import { useEffect, useRef } from "preact/hooks";
 import {
   connectUserFolder,
   folderPicker,
@@ -8,10 +10,78 @@ import {
   userFolderState,
 } from "./user-folder";
 
+/** What the storage status in the screen header last did, for the screen under it to show. */
+const storageNews = signal<{ readonly text: string } | undefined>(undefined);
+
+/** Shows what {@link ScenarioStorage} did and re-reads the list, while this screen is open. */
+export function useStorageNews(onNote: (text: string) => void, onChanged: () => void): void {
+  const seen = useRef(storageNews.peek());
+  const latest = useRef({ onNote, onChanged });
+  latest.current = { onNote, onChanged };
+  useEffect(
+    () =>
+      storageNews.subscribe((news) => {
+        if (news === undefined || news === seen.current) return;
+        seen.current = news;
+        latest.current.onNote(news.text);
+        latest.current.onChanged();
+      }),
+    [],
+  );
+}
+
 /**
- * Refresh of the Play lobby and the Scenario Inspector list, with where scenarios are saved: the
- * connected `content/user/` folder or this browser (SCR-050). Refresh re-reads the folder.
+ * Where scenarios are saved, at the top right of the Play lobby and the Scenario Inspector: the
+ * connected `content/user/` folder or this browser, with the button that changes it (SCR-050).
  */
+export function ScenarioStorage(): JSX.Element {
+  const state = userFolderState.value;
+  const done = (text: string): void => {
+    storageNews.value = { text };
+  };
+  return (
+    <p class="scn-storage muted" data-storage={state.kind} aria-live="polite">
+      <span class={`scn-storage__dot scn-storage__dot--${state.kind}`} aria-hidden="true" />
+      {storageLabel(state)}.{" "}
+      {state.kind === "reconnect" ? (
+        <button
+          type="button"
+          class="ui-button ui-button--small"
+          onClick={() => {
+            void reconnectUserFolder().then((ok) => {
+              done(ok ? "Reconnected content/user." : "The browser did not allow the folder.");
+            });
+          }}
+        >
+          Reconnect
+        </button>
+      ) : null}
+      {state.kind === "browser" && state.canConnect ? (
+        <button
+          type="button"
+          class="ui-button ui-button--small"
+          title="Pick the content/user folder of your 9to5 copy (or its content folder)"
+          onClick={() => {
+            void connectUserFolder().then((ok) => {
+              if (ok)
+                done(
+                  "Connected content/user. Save, Create, Import and Delete now change files there.",
+                );
+            });
+          }}
+        >
+          Connect content/user folder
+        </button>
+      ) : null}
+      {state.kind !== "browser" ? <ChangeFolderButton done={done} /> : null}
+      {state.kind === "browser" && !state.canConnect ? (
+        <span>This browser cannot use a folder on disk; Export zip saves files.</span>
+      ) : null}
+    </p>
+  );
+}
+
+/** Refresh (re-reads the folder) and the other actions above the scenario list. */
 export function ScenarioToolbar(props: {
   readonly onNote: (text: string) => void;
   readonly onChanged: () => void;
@@ -23,66 +93,26 @@ export function ScenarioToolbar(props: {
     props.onChanged();
   };
   return (
-    <>
-      <p class="scn-actions">
-        <button
-          type="button"
-          class="ui-button"
-          onClick={() => {
-            void refreshUserFolder().then((ok) => {
-              done(
-                ok
-                  ? "Refreshed from content/user."
-                  : state.kind === "reconnect"
-                    ? "Reconnect the content/user folder to read it again."
-                    : "Refreshed. Your scenarios are kept in this browser.",
-              );
-            });
-          }}
-        >
-          Refresh
-        </button>
-        {props.children}
-      </p>
-      <p class="scn-storage muted" data-storage={state.kind} aria-live="polite">
-        <span class={`scn-storage__dot scn-storage__dot--${state.kind}`} aria-hidden="true" />
-        {storageLabel(state)}.{" "}
-        {state.kind === "reconnect" ? (
-          <button
-            type="button"
-            class="ui-button ui-button--small"
-            onClick={() => {
-              void reconnectUserFolder().then((ok) => {
-                done(ok ? "Reconnected content/user." : "The browser did not allow the folder.");
-              });
-            }}
-          >
-            Reconnect
-          </button>
-        ) : null}
-        {state.kind === "browser" && state.canConnect ? (
-          <button
-            type="button"
-            class="ui-button ui-button--small"
-            title="Pick the content/user folder of your 9to5 copy (or its content folder)"
-            onClick={() => {
-              void connectUserFolder().then((ok) => {
-                if (ok)
-                  done(
-                    "Connected content/user. Save, Create, Import and Delete now change files there.",
-                  );
-              });
-            }}
-          >
-            Connect content/user folder
-          </button>
-        ) : null}
-        {state.kind !== "browser" ? <ChangeFolderButton done={done} /> : null}
-        {state.kind === "browser" && !state.canConnect ? (
-          <span>This browser cannot use a folder on disk; Export zip saves files.</span>
-        ) : null}
-      </p>
-    </>
+    <p class="scn-actions">
+      <button
+        type="button"
+        class="ui-button"
+        onClick={() => {
+          void refreshUserFolder().then((ok) => {
+            done(
+              ok
+                ? "Refreshed from content/user."
+                : state.kind === "reconnect"
+                  ? "Reconnect the content/user folder to read it again."
+                  : "Refreshed. Your scenarios are kept in this browser.",
+            );
+          });
+        }}
+      >
+        Refresh
+      </button>
+      {props.children}
+    </p>
   );
 }
 

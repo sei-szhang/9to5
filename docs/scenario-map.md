@@ -4,8 +4,8 @@ A scenario is one folder. The Scenario Editor shows it as tabs: **Blueprint** is
 **Library** holds content that every variant shares, and **Manifest** says how a variant uses it. These three are the
 scenario's **sections**, and each holds **elements**.
 
-In the diagram, **yellow** boxes are Manifest elements, **blue** boxes are Library elements and the
-**green** box is the Blueprint. An arrow means "uses names from". If you rename or delete something, fix whatever points to it.
+Each section has its own color, on its tab, its **Dependencies** buttons and in the diagram:
+**light blue** is the Blueprint, **light green** the Manifest and **light orange** the Library. An arrow means "uses names from". If you rename or delete something, fix whatever points to it.
 
 ```mermaid
 flowchart TD
@@ -22,16 +22,16 @@ flowchart TD
     endings[Endings]:::manifest
   end
   subgraph library [Library]
-    events[Events]
-    dialogue[Dialogue]
-    tasks[Tasks]
-    assets[Assets]
-    decor[Decor]
-    images[Images]
-    people[People]
-    trivia[Trivia]
-    puzzles[Minigames]
-    social[Social]
+    events[Events]:::library
+    dialogue[Dialogue]:::library
+    tasks[Tasks]:::library
+    assets[Assets]:::library
+    decor[Decor]:::library
+    images[Images]:::library
+    people[People]:::library
+    trivia[Trivia]:::library
+    puzzles[Minigames]:::library
+    social[Social]:::library
   end
   blueprint[Blueprint]:::blueprint
   variants --> avatars
@@ -48,6 +48,7 @@ flowchart TD
   endings --> tasks
   endings --> dialogue
   variants --> blueprint
+  variants --> tasks
   coworkers --> people
   coworkers --> dialogue
   coworkers --> tasks
@@ -69,16 +70,21 @@ flowchart TD
   tasks --> puzzles
   tasks -.-> coworkers
   tasks --> blueprint
-  classDef manifest fill:#fff3d6,stroke:#b7791f
-  classDef blueprint fill:#e3f4e8,stroke:#2e7d32
+  classDef blueprint fill:#cfe6fb,stroke:#1d5f99
+  classDef manifest fill:#d5efd2,stroke:#2e7d32
+  classDef library fill:#ffe0bd,stroke:#a85a00
 ```
 
 The dotted arrow is for talk and fetch tasks, which name people, rooms and objects by keys that
 **Coworkers** sets. **Social** has no arrows: it only supplies the questions for the social test
 used without an AI.
 
+**Coworkers**, **Schedule**, **Endings** and **Variants** name tasks, so their **Dependencies**
+buttons also open the **Trivia** and **Minigames** that those tasks play.
+
 **Variants** (a Manifest element) picks the Manifest elements and a start room. In the editor, the **Dependencies** buttons next
-to **Validate JSON** open whatever the current element uses.
+to **Validate JSON** open whatever the current element uses, in tab order. **↗** marks a button that
+goes to another section.
 
 ## Blueprint and package
 

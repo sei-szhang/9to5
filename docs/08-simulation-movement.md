@@ -32,8 +32,11 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 
 ## 4. Doors and floors
 
-- Doors open when walked into (a path opens them), close once the player is 3 m away and at day end.
-  Locked doors never open.
+- A door opens when someone comes up to it heading through it: the player's walk route crosses its
+  gap (within 1.5 m), or the held direction points at it (within 60° of straight on). Walking past,
+  even brushing it, leaves it shut (SCR-830). Doors close once the player is 3 m away and at day end.
+  Locked doors never open. A coworker's door opens the same way, from 1.2 m ahead of them to 0.9 m
+  behind.
 - Using stairs or an elevator (click within reach): stairs with stops both ways and elevators show a
   floor picker ("Stay here" is its ×). Fade out 0.35 s, load (with a loading screen on a first
   visit), place at the arrival point, fade in. Input is ignored meanwhile. A locked floor refuses.

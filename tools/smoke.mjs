@@ -151,6 +151,24 @@ try {
   await settings.getByRole("tab", { name: "Game" }).click();
   await settings.getByRole("slider").waitFor({ timeout: TIMEOUT });
   await shot("3d-settings-game");
+  step = "settings: order, fixed top, preview";
+  const names = await settings.getByRole("tab").allInnerTexts();
+  const want = "Saves,Controls,Graphics and display,Language model,Game,Log";
+  if (names.join() !== want) throw new Error(`Settings tabs are ${names.join()}`);
+  const tops = new Set();
+  for (const name of names) {
+    await settings.getByRole("tab", { name }).click();
+    tops.add(Math.round((await settings.boundingBox()).y));
+  }
+  if (tops.size !== 1) throw new Error(`Settings top moves: ${[...tops].join()}`);
+  await settings.getByRole("tab", { name: "Graphics and display" }).click();
+  const stats = page.getByLabel("Performance overlay");
+  await settings.getByText("Show performance stats").click();
+  await stats.waitFor({ timeout: TIMEOUT });
+  // Closing without saving goes back.
+  await settings.getByRole("button", { name: "Close", exact: true }).click();
+  await stats.waitFor({ state: "detached", timeout: TIMEOUT });
+  await page.keyboard.press("KeyG");
   await page.keyboard.press("Escape");
   await settings.waitFor({ state: "detached", timeout: TIMEOUT });
   // With nothing open Esc opens the Menu and a second Esc closes it (D-103); it never opens Settings.
@@ -544,7 +562,7 @@ try {
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
   const save = page.getByRole("button", { name: "Save", exact: true });
   const discard = page.getByRole("button", { name: "Discard changes" });
-  const box = page.locator(".fp-editor textarea").first();
+  const box = page.locator(".scn-floor textarea").first();
   const dirtyEdit = async () => {
     await box.click();
     await page.keyboard.press("Control+End");
@@ -567,9 +585,18 @@ try {
   if (await save.first().isEnabled()) throw new Error("Save did not finish");
   await begin("scenario editor blueprint view and help");
   await page.getByRole("tab", { name: "View" }).click();
-  await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
   await page.getByRole("button", { name: "Copy problem list" }).waitFor({ timeout: TIMEOUT });
   await shot("5d-blueprint-view");
+  // A click flashes a room; a second click on it opens Test, filtered to that room.
+  await page.locator(".fp-svg").scrollIntoViewIfNeeded();
+  const room = await page.locator("polygon.fp-space").first().boundingBox();
+  const inRoom = [room.x + room.width / 2, room.y + room.height / 3];
+  await page.mouse.click(...inRoom);
+  await page.locator(".fp-flash").waitFor({ timeout: TIMEOUT });
+  await page.mouse.click(...inRoom);
+  await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
+  if ((await page.getByLabel("Filter start rooms").inputValue()) === "")
+    throw new Error("the clicked room is not filtered in Test");
   await page.getByRole("tab", { name: "Edit" }).first().click();
   await page.getByRole("button", { name: "Help", exact: true }).click();
   await page.getByRole("img", { name: /use names from/ }).waitFor({ timeout: TIMEOUT });

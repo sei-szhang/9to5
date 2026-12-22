@@ -7,7 +7,7 @@ import { Verdict } from "./Verdict";
 /**
  * One scenario JSON file in the viewer: the shared box with search and a status bar, and a
  * **Validate JSON** button (SCR-045). The box is uncontrolled and nothing is parsed while typing,
- * so even the largest file stays fast. Edits go to the viewer through `onChange`; `extra` adds
+ * so even the largest file stays fast. A built-in's text cannot be edited. Edits go to the viewer through `onChange`; `extra` adds
  * buttons next to Validate.
  */
 export function JsonFile(props: {
@@ -23,6 +23,8 @@ export function JsonFile(props: {
   readonly problem?: string | undefined;
   /** The format this file should have, for Validate JSON; else the one the text names. */
   readonly format?: string | undefined;
+  /** Replaces the schema check of Validate JSON (the blueprint also checks its geometry). */
+  readonly check?: ((name: string, text: string) => FileVerdict) | undefined;
   readonly onChange: (text: string) => void;
   readonly extra?: JSX.Element | null;
 }): JSX.Element {
@@ -44,7 +46,8 @@ export function JsonFile(props: {
     };
   }, []);
   const validate = (): void => {
-    setVerdict(validateFile(name, area.current?.value ?? "", props.format));
+    const now = area.current?.value ?? "";
+    setVerdict(props.check ? props.check(name, now) : validateFile(name, now, props.format));
   };
   return (
     <div class="scn-pane">

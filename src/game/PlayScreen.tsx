@@ -1332,7 +1332,10 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],
 ];
 
-/** The Settings dialog: settings tabs, then Saves, Controls and Log (the start menu's Settings line, or key G). */
+/**
+ * The Settings dialog: Saves, Controls, the settings tabs and Log (the start menu's Settings line,
+ * or key G). Its top stays put while the tabs change its height.
+ */
 function SettingsDialog(props: {
   readonly name: string;
   readonly renderSettings: PlayScreenProps["renderSettings"];
@@ -1369,7 +1372,7 @@ function SettingsDialog(props: {
     ...(props.log ? [{ id: "log", label: "Log", content: <LogPanel log={props.log} /> }] : []),
   ];
   return (
-    <div class="play__scrim">
+    <div class="play__scrim play__scrim--top">
       <div
         class="play__dialog play__dialog--pause"
         role="dialog"

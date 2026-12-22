@@ -1,0 +1,125 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "launch-week-spreadsheet-sum",
+  "gameType": "spreadsheet-sum",
+  "puzzles": [
+    {
+      "id": "wobble-count",
+      "difficulty": "easy",
+      "rounds": [
+        {
+          "cells": [
+            14,
+            9,
+            21,
+            33,
+            6,
+            18
+          ],
+          "target": 35
+        },
+        {
+          "cells": [
+            25,
+            12,
+            40,
+            17,
+            8,
+            31
+          ],
+          "target": 29
+        },
+        {
+          "cells": [
+            52,
+            19,
+            27,
+            45,
+            13,
+            36
+          ],
+          "target": 63
+        }
+      ]
+    },
+    {
+      "id": "price-the-penguin",
+      "difficulty": "easy",
+      "rounds": [
+        {
+          "cells": [
+            5,
+            11,
+            20,
+            8,
+            16,
+            3
+          ],
+          "target": 27
+        },
+        {
+          "cells": [
+            24,
+            15,
+            9,
+            32,
+            18,
+            27
+          ],
+          "target": 56
+        },
+        {
+          "cells": [
+            45,
+            12,
+            38,
+            21,
+            60,
+            17
+          ],
+          "target": 50
+        }
+      ]
+    },
+    {
+      "id": "mix-the-apricot",
+      "difficulty": "easy",
+      "rounds": [
+        {
+          "cells": [
+            10,
+            25,
+            7,
+            14,
+            30,
+            19
+          ],
+          "target": 32
+        },
+        {
+          "cells": [
+            22,
+            9,
+            35,
+            16,
+            41,
+            5
+          ],
+          "target": 38
+        },
+        {
+          "cells": [
+            13,
+            28,
+            46,
+            8,
+            33,
+            20
+          ],
+          "target": 46
+        }
+      ]
+    }
+  ]
+}

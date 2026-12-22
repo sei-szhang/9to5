@@ -1,0 +1,80 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "id": "launch-week-access",
+  "buildingId": "fb-topple-and-co",
+  "doors": [
+    {
+      "connectionId": "f1-door-workshop",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "tue",
+        "at": "09:00"
+      }
+    },
+    {
+      "connectionId": "f1-door-stockroom",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "tue",
+        "at": "12:00"
+      }
+    },
+    {
+      "connectionId": "f2-door-print",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "thu",
+        "at": "09:00"
+      }
+    },
+    {
+      "connectionId": "f2-door-playroom",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "thu",
+        "at": "09:00"
+      }
+    },
+    {
+      "connectionId": "f3-door-showroom",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "fri",
+        "at": "09:00"
+      }
+    },
+    {
+      "connectionId": "f3-door-terrace",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "fri",
+        "at": "15:00"
+      }
+    }
+  ],
+  "floors": [
+    {
+      "floorId": "f2-floor",
+      "accessible": false,
+      "unlocksAt": {
+        "day": "wed",
+        "at": "09:00"
+      }
+    },
+    {
+      "floorId": "f3-floor",
+      "accessible": false,
+      "unlocksAt": {
+        "day": "thu",
+        "at": "12:30"
+      }
+    }
+  ]
+}

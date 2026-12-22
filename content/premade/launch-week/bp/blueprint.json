@@ -1,0 +1,2224 @@
+{
+  "format": "9to5-blueprint",
+  "version": 2,
+  "building": {
+    "id": "fb-topple-and-co",
+    "name": "Topple & Co.",
+    "units": "m",
+    "scale": {
+      "method": "known-measurement",
+      "estimated": false,
+      "notes": "A made-up toy company, 26 m by 19 m. Each floor is a loop corridor with outer rooms around it and inner rooms in the middle."
+    },
+    "wallHeightM": 3.0,
+    "floorToFloorM": 3.6
+  },
+  "floors": [
+    {
+      "id": "f1-floor",
+      "name": "Floor 1: welcome and making",
+      "level": 1,
+      "elevationM": 0.0,
+      "wallHeightM": 3.0,
+      "walls": [
+        {
+          "id": "f1-exterior",
+          "kind": "exterior",
+          "thicknessM": 0.25,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              26,
+              19
+            ],
+            [
+              0,
+              19
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f1-north",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              5
+            ],
+            [
+              26,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-south",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              14
+            ],
+            [
+              26,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-west",
+          "kind": "interior",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-east",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              5
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-core",
+          "kind": "interior",
+          "points": [
+            [
+              7,
+              7
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              19,
+              12
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f1-core-stairs",
+          "kind": "interior",
+          "points": [
+            [
+              10,
+              7
+            ],
+            [
+              10,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f1-core-lift",
+          "kind": "interior",
+          "points": [
+            [
+              12.5,
+              7
+            ],
+            [
+              12.5,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f1-n1",
+          "kind": "interior",
+          "points": [
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-n2",
+          "kind": "interior",
+          "points": [
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-s1",
+          "kind": "interior",
+          "points": [
+            [
+              13,
+              14
+            ],
+            [
+              13,
+              19
+            ]
+          ]
+        },
+        {
+          "id": "f1-s2",
+          "kind": "interior",
+          "points": [
+            [
+              18,
+              14
+            ],
+            [
+              18,
+              19
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f1-desk",
+          "kind": "room",
+          "name": "Your office",
+          "type": "office",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-kitchen",
+          "kind": "room",
+          "name": "Kitchen",
+          "type": "kitchen",
+          "polygon": [
+            [
+              7,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              5
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-lobby",
+          "kind": "lobby",
+          "name": "Lobby",
+          "type": "lobby",
+          "polygon": [
+            [
+              16,
+              0
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              26,
+              5
+            ],
+            [
+              16,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f1-loading",
+          "kind": "room",
+          "name": "Loading bay",
+          "type": "mail",
+          "polygon": [
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-restroom",
+          "kind": "room",
+          "name": "Restroom",
+          "type": "restroom",
+          "polygon": [
+            [
+              21,
+              5
+            ],
+            [
+              26,
+              5
+            ],
+            [
+              26,
+              14
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-workshop",
+          "kind": "room",
+          "name": "Workshop",
+          "type": "open-work",
+          "polygon": [
+            [
+              0,
+              14
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              13,
+              19
+            ],
+            [
+              0,
+              19
+            ]
+          ]
+        },
+        {
+          "id": "f1-stockroom",
+          "kind": "room",
+          "name": "Stockroom",
+          "type": "storage",
+          "polygon": [
+            [
+              13,
+              14
+            ],
+            [
+              18,
+              14
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              13,
+              19
+            ]
+          ]
+        },
+        {
+          "id": "f1-mail",
+          "kind": "room",
+          "name": "Mail room",
+          "type": "mail",
+          "polygon": [
+            [
+              18,
+              14
+            ],
+            [
+              26,
+              14
+            ],
+            [
+              26,
+              19
+            ],
+            [
+              18,
+              19
+            ]
+          ]
+        },
+        {
+          "id": "f1-accounts",
+          "kind": "room",
+          "name": "Accounts",
+          "type": "office",
+          "polygon": [
+            [
+              12.5,
+              7
+            ],
+            [
+              19.0,
+              7
+            ],
+            [
+              19.0,
+              12
+            ],
+            [
+              12.5,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f1-stairwell",
+          "kind": "room",
+          "name": "Stairs",
+          "type": "stair",
+          "polygon": [
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              7,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f1-lift",
+          "kind": "room",
+          "name": "Elevator",
+          "type": "elevator",
+          "polygon": [
+            [
+              10,
+              7
+            ],
+            [
+              12.5,
+              7
+            ],
+            [
+              12.5,
+              12
+            ],
+            [
+              10,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f1-corridor-north",
+          "kind": "corridor",
+          "name": "Front corridor",
+          "type": "corridor",
+          "polygon": [
+            [
+              5,
+              5
+            ],
+            [
+              21,
+              5
+            ],
+            [
+              21,
+              9.5
+            ],
+            [
+              19,
+              9.5
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              9.5
+            ],
+            [
+              5,
+              9.5
+            ]
+          ]
+        },
+        {
+          "id": "f1-corridor-south",
+          "kind": "corridor",
+          "name": "Back corridor",
+          "type": "corridor",
+          "polygon": [
+            [
+              5,
+              9.5
+            ],
+            [
+              7,
+              9.5
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              19,
+              12
+            ],
+            [
+              19,
+              9.5
+            ],
+            [
+              21,
+              9.5
+            ],
+            [
+              21,
+              14
+            ],
+            [
+              5,
+              14
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f1-door-desk",
+          "kind": "door",
+          "at": [
+            6.1,
+            5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-desk",
+            "f1-corridor-north"
+          ]
+        },
+        {
+          "id": "f1-door-kitchen",
+          "kind": "door",
+          "at": [
+            11.5,
+            5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-kitchen",
+            "f1-corridor-north"
+          ]
+        },
+        {
+          "id": "f1-door-lobby",
+          "kind": "double-door",
+          "at": [
+            18.5,
+            5
+          ],
+          "width": 1.8,
+          "connects": [
+            "f1-lobby",
+            "f1-corridor-north"
+          ]
+        },
+        {
+          "id": "f1-door-loading",
+          "kind": "door",
+          "at": [
+            5,
+            8.5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-loading",
+            "f1-corridor-north"
+          ]
+        },
+        {
+          "id": "f1-door-restroom",
+          "kind": "door",
+          "at": [
+            21,
+            8.5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-restroom",
+            "f1-corridor-north"
+          ]
+        },
+        {
+          "id": "f1-door-workshop",
+          "kind": "door",
+          "at": [
+            9,
+            14
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-workshop",
+            "f1-corridor-south"
+          ]
+        },
+        {
+          "id": "f1-door-stockroom",
+          "kind": "door",
+          "at": [
+            15.5,
+            14
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-stockroom",
+            "f1-corridor-south"
+          ]
+        },
+        {
+          "id": "f1-door-mail",
+          "kind": "door",
+          "at": [
+            19.5,
+            14
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-mail",
+            "f1-corridor-south"
+          ]
+        },
+        {
+          "id": "f1-door-accounts",
+          "kind": "door",
+          "at": [
+            19.0,
+            8.5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-accounts",
+            "f1-corridor-north"
+          ]
+        },
+        {
+          "id": "f1-door-stairwell",
+          "kind": "door",
+          "at": [
+            8.5,
+            7
+          ],
+          "width": 1.1,
+          "connects": [
+            "f1-stairwell",
+            "f1-corridor-north"
+          ]
+        },
+        {
+          "id": "f1-door-lift",
+          "kind": "elevator-door",
+          "at": [
+            11.25,
+            7
+          ],
+          "width": 1.15,
+          "connects": [
+            "f1-lift",
+            "f1-corridor-north"
+          ]
+        },
+        {
+          "id": "f1-opening-west",
+          "kind": "opening",
+          "at": [
+            6,
+            9.5
+          ],
+          "width": 2,
+          "connects": [
+            "f1-corridor-north",
+            "f1-corridor-south"
+          ]
+        },
+        {
+          "id": "f1-opening-east",
+          "kind": "opening",
+          "at": [
+            20,
+            9.5
+          ],
+          "width": 2,
+          "connects": [
+            "f1-corridor-north",
+            "f1-corridor-south"
+          ]
+        },
+        {
+          "id": "f1-exit",
+          "kind": "double-door",
+          "at": [
+            23.5,
+            0
+          ],
+          "width": 1.8,
+          "connects": [
+            "f1-lobby",
+            "outside"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": [
+        {
+          "id": "f1-poi-stairs-up",
+          "kind": "stairs-up",
+          "at": [
+            8.5,
+            8.7
+          ],
+          "space": "f1-stairwell"
+        },
+        {
+          "id": "f1-poi-elevator",
+          "kind": "elevator",
+          "at": [
+            11.25,
+            10.5
+          ],
+          "space": "f1-lift"
+        },
+        {
+          "id": "f1-poi-restroom",
+          "kind": "restroom",
+          "at": [
+            23.5,
+            9.5
+          ],
+          "space": "f1-restroom"
+        },
+        {
+          "id": "f1-poi-exit",
+          "kind": "exit",
+          "at": [
+            23.5,
+            0.8
+          ],
+          "space": "f1-lobby"
+        },
+        {
+          "id": "f1-poi-food",
+          "kind": "food",
+          "at": [
+            14,
+            1.5
+          ],
+          "space": "f1-kitchen"
+        },
+        {
+          "id": "f1-poi-mail",
+          "kind": "mail",
+          "at": [
+            22,
+            17
+          ],
+          "space": "f1-mail"
+        }
+      ]
+    },
+    {
+      "id": "f2-floor",
+      "name": "Floor 2: ideas and testing",
+      "level": 2,
+      "elevationM": 3.6,
+      "wallHeightM": 3.0,
+      "walls": [
+        {
+          "id": "f2-exterior",
+          "kind": "exterior",
+          "thicknessM": 0.25,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              26,
+              19
+            ],
+            [
+              0,
+              19
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f2-north",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              5
+            ],
+            [
+              26,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-south",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              14
+            ],
+            [
+              26,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f2-west",
+          "kind": "interior",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f2-east",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              5
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f2-core",
+          "kind": "interior",
+          "points": [
+            [
+              7,
+              7
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              19,
+              12
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f2-core-stairs",
+          "kind": "interior",
+          "points": [
+            [
+              10,
+              7
+            ],
+            [
+              10,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f2-core-lift",
+          "kind": "interior",
+          "points": [
+            [
+              12.5,
+              7
+            ],
+            [
+              12.5,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f2-n1",
+          "kind": "interior",
+          "points": [
+            [
+              9,
+              0
+            ],
+            [
+              9,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-n2",
+          "kind": "interior",
+          "points": [
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-s1",
+          "kind": "interior",
+          "points": [
+            [
+              15,
+              14
+            ],
+            [
+              15,
+              19
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f2-studio",
+          "kind": "room",
+          "name": "Studio",
+          "type": "open-work",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-print",
+          "kind": "room",
+          "name": "Print room",
+          "type": "copy",
+          "polygon": [
+            [
+              9,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              5
+            ],
+            [
+              9,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-sales",
+          "kind": "room",
+          "name": "Sales office",
+          "type": "office",
+          "polygon": [
+            [
+              16,
+              0
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              26,
+              5
+            ],
+            [
+              16,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f2-toybox",
+          "kind": "room",
+          "name": "Toy Box",
+          "type": "conference",
+          "polygon": [
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f2-care",
+          "kind": "room",
+          "name": "Customer care",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              5
+            ],
+            [
+              26,
+              5
+            ],
+            [
+              26,
+              14
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f2-playroom",
+          "kind": "room",
+          "name": "Playroom",
+          "type": "open-work",
+          "polygon": [
+            [
+              0,
+              14
+            ],
+            [
+              15,
+              14
+            ],
+            [
+              15,
+              19
+            ],
+            [
+              0,
+              19
+            ]
+          ]
+        },
+        {
+          "id": "f2-nook",
+          "kind": "room",
+          "name": "Reading nook",
+          "type": "break",
+          "polygon": [
+            [
+              15,
+              14
+            ],
+            [
+              26,
+              14
+            ],
+            [
+              26,
+              19
+            ],
+            [
+              15,
+              19
+            ]
+          ]
+        },
+        {
+          "id": "f2-packaging",
+          "kind": "room",
+          "name": "Packaging lab",
+          "type": "it",
+          "polygon": [
+            [
+              12.5,
+              7
+            ],
+            [
+              19.0,
+              7
+            ],
+            [
+              19.0,
+              12
+            ],
+            [
+              12.5,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f2-stairwell",
+          "kind": "room",
+          "name": "Stairs",
+          "type": "stair",
+          "polygon": [
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              7,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f2-lift",
+          "kind": "room",
+          "name": "Elevator",
+          "type": "elevator",
+          "polygon": [
+            [
+              10,
+              7
+            ],
+            [
+              12.5,
+              7
+            ],
+            [
+              12.5,
+              12
+            ],
+            [
+              10,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f2-corridor-north",
+          "kind": "corridor",
+          "name": "Front corridor",
+          "type": "corridor",
+          "polygon": [
+            [
+              5,
+              5
+            ],
+            [
+              21,
+              5
+            ],
+            [
+              21,
+              9.5
+            ],
+            [
+              19,
+              9.5
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              9.5
+            ],
+            [
+              5,
+              9.5
+            ]
+          ]
+        },
+        {
+          "id": "f2-corridor-south",
+          "kind": "corridor",
+          "name": "Back corridor",
+          "type": "corridor",
+          "polygon": [
+            [
+              5,
+              9.5
+            ],
+            [
+              7,
+              9.5
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              19,
+              12
+            ],
+            [
+              19,
+              9.5
+            ],
+            [
+              21,
+              9.5
+            ],
+            [
+              21,
+              14
+            ],
+            [
+              5,
+              14
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f2-door-studio",
+          "kind": "door",
+          "at": [
+            7,
+            5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-studio",
+            "f2-corridor-north"
+          ]
+        },
+        {
+          "id": "f2-door-print",
+          "kind": "door",
+          "at": [
+            12.5,
+            5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-print",
+            "f2-corridor-north"
+          ]
+        },
+        {
+          "id": "f2-door-sales",
+          "kind": "door",
+          "at": [
+            18.5,
+            5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-sales",
+            "f2-corridor-north"
+          ]
+        },
+        {
+          "id": "f2-door-toybox",
+          "kind": "door",
+          "at": [
+            5,
+            8.5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-toybox",
+            "f2-corridor-north"
+          ]
+        },
+        {
+          "id": "f2-door-care",
+          "kind": "door",
+          "at": [
+            21,
+            8.5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-care",
+            "f2-corridor-north"
+          ]
+        },
+        {
+          "id": "f2-door-playroom",
+          "kind": "door",
+          "at": [
+            10,
+            14
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-playroom",
+            "f2-corridor-south"
+          ]
+        },
+        {
+          "id": "f2-door-nook",
+          "kind": "door",
+          "at": [
+            18,
+            14
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-nook",
+            "f2-corridor-south"
+          ]
+        },
+        {
+          "id": "f2-door-packaging",
+          "kind": "door",
+          "at": [
+            15.75,
+            12
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-packaging",
+            "f2-corridor-south"
+          ]
+        },
+        {
+          "id": "f2-door-stairwell",
+          "kind": "door",
+          "at": [
+            8.5,
+            7
+          ],
+          "width": 1.1,
+          "connects": [
+            "f2-stairwell",
+            "f2-corridor-north"
+          ]
+        },
+        {
+          "id": "f2-door-lift",
+          "kind": "elevator-door",
+          "at": [
+            11.25,
+            7
+          ],
+          "width": 1.15,
+          "connects": [
+            "f2-lift",
+            "f2-corridor-north"
+          ]
+        },
+        {
+          "id": "f2-opening-west",
+          "kind": "opening",
+          "at": [
+            6,
+            9.5
+          ],
+          "width": 2,
+          "connects": [
+            "f2-corridor-north",
+            "f2-corridor-south"
+          ]
+        },
+        {
+          "id": "f2-opening-east",
+          "kind": "opening",
+          "at": [
+            20,
+            9.5
+          ],
+          "width": 2,
+          "connects": [
+            "f2-corridor-north",
+            "f2-corridor-south"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": [
+        {
+          "id": "f2-poi-stairs-up",
+          "kind": "stairs-up",
+          "at": [
+            8.5,
+            8.7
+          ],
+          "space": "f2-stairwell"
+        },
+        {
+          "id": "f2-poi-stairs-down",
+          "kind": "stairs-down",
+          "at": [
+            8.5,
+            9.4
+          ],
+          "space": "f2-stairwell"
+        },
+        {
+          "id": "f2-poi-elevator",
+          "kind": "elevator",
+          "at": [
+            11.25,
+            10.5
+          ],
+          "space": "f2-lift"
+        },
+        {
+          "id": "f2-poi-printer",
+          "kind": "printer",
+          "at": [
+            13,
+            1.5
+          ],
+          "space": "f2-print"
+        }
+      ]
+    },
+    {
+      "id": "f3-floor",
+      "name": "Floor 3: the top",
+      "level": 3,
+      "elevationM": 7.2,
+      "wallHeightM": 3.0,
+      "walls": [
+        {
+          "id": "f3-exterior",
+          "kind": "exterior",
+          "thicknessM": 0.25,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              26,
+              19
+            ],
+            [
+              0,
+              19
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f3-north",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              5
+            ],
+            [
+              26,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f3-south",
+          "kind": "interior",
+          "points": [
+            [
+              0,
+              14
+            ],
+            [
+              26,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f3-west",
+          "kind": "interior",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f3-east",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              5
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f3-core",
+          "kind": "interior",
+          "points": [
+            [
+              7,
+              7
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              19,
+              12
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f3-core-stairs",
+          "kind": "interior",
+          "points": [
+            [
+              10,
+              7
+            ],
+            [
+              10,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f3-core-lift",
+          "kind": "interior",
+          "points": [
+            [
+              12.5,
+              7
+            ],
+            [
+              12.5,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f3-n1",
+          "kind": "interior",
+          "points": [
+            [
+              13,
+              0
+            ],
+            [
+              13,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f3-s1",
+          "kind": "interior",
+          "points": [
+            [
+              16,
+              14
+            ],
+            [
+              16,
+              19
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f3-museum",
+          "kind": "room",
+          "name": "Museum",
+          "type": "open-work",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              13,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f3-winifred",
+          "kind": "room",
+          "name": "Winifred’s office",
+          "type": "conference",
+          "polygon": [
+            [
+              13,
+              0
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              26,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "f3-library",
+          "kind": "room",
+          "name": "Toy library",
+          "type": "break",
+          "polygon": [
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f3-sitting",
+          "kind": "room",
+          "name": "Sitting room",
+          "type": "break",
+          "polygon": [
+            [
+              21,
+              5
+            ],
+            [
+              26,
+              5
+            ],
+            [
+              26,
+              14
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f3-showroom",
+          "kind": "room",
+          "name": "Showroom",
+          "type": "conference",
+          "polygon": [
+            [
+              0,
+              14
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              16,
+              19
+            ],
+            [
+              0,
+              19
+            ]
+          ]
+        },
+        {
+          "id": "f3-terrace",
+          "kind": "room",
+          "name": "Terrace",
+          "type": "open-work",
+          "polygon": [
+            [
+              16,
+              14
+            ],
+            [
+              26,
+              14
+            ],
+            [
+              26,
+              19
+            ],
+            [
+              16,
+              19
+            ]
+          ]
+        },
+        {
+          "id": "f3-archive",
+          "kind": "room",
+          "name": "Archive",
+          "type": "storage",
+          "polygon": [
+            [
+              12.5,
+              7
+            ],
+            [
+              19.0,
+              7
+            ],
+            [
+              19.0,
+              12
+            ],
+            [
+              12.5,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f3-stairwell",
+          "kind": "room",
+          "name": "Stairs",
+          "type": "stair",
+          "polygon": [
+            [
+              7,
+              7
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              7,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f3-lift",
+          "kind": "room",
+          "name": "Elevator",
+          "type": "elevator",
+          "polygon": [
+            [
+              10,
+              7
+            ],
+            [
+              12.5,
+              7
+            ],
+            [
+              12.5,
+              12
+            ],
+            [
+              10,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "f3-corridor-north",
+          "kind": "corridor",
+          "name": "Front corridor",
+          "type": "corridor",
+          "polygon": [
+            [
+              5,
+              5
+            ],
+            [
+              21,
+              5
+            ],
+            [
+              21,
+              9.5
+            ],
+            [
+              19,
+              9.5
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              9.5
+            ],
+            [
+              5,
+              9.5
+            ]
+          ]
+        },
+        {
+          "id": "f3-corridor-south",
+          "kind": "corridor",
+          "name": "Back corridor",
+          "type": "corridor",
+          "polygon": [
+            [
+              5,
+              9.5
+            ],
+            [
+              7,
+              9.5
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              19,
+              12
+            ],
+            [
+              19,
+              9.5
+            ],
+            [
+              21,
+              9.5
+            ],
+            [
+              21,
+              14
+            ],
+            [
+              5,
+              14
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f3-door-museum",
+          "kind": "door",
+          "at": [
+            9,
+            5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-museum",
+            "f3-corridor-north"
+          ]
+        },
+        {
+          "id": "f3-door-winifred",
+          "kind": "door",
+          "at": [
+            17,
+            5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-winifred",
+            "f3-corridor-north"
+          ]
+        },
+        {
+          "id": "f3-door-library",
+          "kind": "door",
+          "at": [
+            5,
+            8.5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-library",
+            "f3-corridor-north"
+          ]
+        },
+        {
+          "id": "f3-door-sitting",
+          "kind": "door",
+          "at": [
+            21,
+            8.5
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-sitting",
+            "f3-corridor-north"
+          ]
+        },
+        {
+          "id": "f3-door-showroom",
+          "kind": "double-door",
+          "at": [
+            10,
+            14
+          ],
+          "width": 1.8,
+          "connects": [
+            "f3-showroom",
+            "f3-corridor-south"
+          ]
+        },
+        {
+          "id": "f3-door-terrace",
+          "kind": "double-door",
+          "at": [
+            18.5,
+            14
+          ],
+          "width": 1.8,
+          "connects": [
+            "f3-terrace",
+            "f3-corridor-south"
+          ]
+        },
+        {
+          "id": "f3-door-archive",
+          "kind": "door",
+          "at": [
+            15.75,
+            7
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-archive",
+            "f3-corridor-north"
+          ]
+        },
+        {
+          "id": "f3-door-stairwell",
+          "kind": "door",
+          "at": [
+            8.5,
+            7
+          ],
+          "width": 1.1,
+          "connects": [
+            "f3-stairwell",
+            "f3-corridor-north"
+          ]
+        },
+        {
+          "id": "f3-door-lift",
+          "kind": "elevator-door",
+          "at": [
+            11.25,
+            7
+          ],
+          "width": 1.15,
+          "connects": [
+            "f3-lift",
+            "f3-corridor-north"
+          ]
+        },
+        {
+          "id": "f3-opening-west",
+          "kind": "opening",
+          "at": [
+            6,
+            9.5
+          ],
+          "width": 2,
+          "connects": [
+            "f3-corridor-north",
+            "f3-corridor-south"
+          ]
+        },
+        {
+          "id": "f3-opening-east",
+          "kind": "opening",
+          "at": [
+            20,
+            9.5
+          ],
+          "width": 2,
+          "connects": [
+            "f3-corridor-north",
+            "f3-corridor-south"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": [
+        {
+          "id": "f3-poi-stairs-down",
+          "kind": "stairs-down",
+          "at": [
+            8.5,
+            9.4
+          ],
+          "space": "f3-stairwell"
+        },
+        {
+          "id": "f3-poi-elevator",
+          "kind": "elevator",
+          "at": [
+            11.25,
+            10.5
+          ],
+          "space": "f3-lift"
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "f1-connector-stairs",
+      "kind": "stairs",
+      "name": "Stairs",
+      "stops": [
+        {
+          "floor": "f1-floor",
+          "at": [
+            8.5,
+            8.7
+          ]
+        },
+        {
+          "floor": "f2-floor",
+          "at": [
+            8.5,
+            8.7
+          ]
+        },
+        {
+          "floor": "f3-floor",
+          "at": [
+            8.5,
+            8.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1-connector-elevator",
+      "kind": "elevator",
+      "name": "Elevator",
+      "stops": [
+        {
+          "floor": "f1-floor",
+          "at": [
+            11.25,
+            9
+          ]
+        },
+        {
+          "floor": "f2-floor",
+          "at": [
+            11.25,
+            9
+          ]
+        },
+        {
+          "floor": "f3-floor",
+          "at": [
+            11.25,
+            9
+          ]
+        }
+      ]
+    }
+  ],
+  "starts": [
+    {
+      "floor": "f1-floor",
+      "at": [
+        3.5,
+        3.4
+      ],
+      "name": "Your office"
+    }
+  ],
+  "uncertain": []
+}

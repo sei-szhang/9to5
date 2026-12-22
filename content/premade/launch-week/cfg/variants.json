@@ -1,0 +1,218 @@
+{
+  "format": "9to5-variants",
+  "version": 3,
+  "id": "launch-week-variants",
+  "variants": [
+    {
+      "id": "the-new-hire",
+      "title": "Launch Assistant",
+      "avatar": "juno",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-desk"
+      },
+      "helpCooldownHours": 2,
+      "difficulty": "easy",
+      "start": {
+        "reputation": 40,
+        "social": {
+          "warmth": 10,
+          "competence": -10
+        }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 10
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 25,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "house-rules",
+              "hello-nell",
+              "morning-post",
+              "launch-mail"
+            ]
+          }
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "epic",
+              "epicId": "where-toys-come-from"
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 25,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "keys-for-otto",
+              "test-bench",
+              "sample-quiz"
+            ]
+          }
+        },
+        {
+          "day": "wed",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 15
+            },
+            {
+              "kind": "reputation",
+              "min": 48
+            }
+          ],
+          "pick": 1,
+          "bonus": [
+            {
+              "kind": "task",
+              "taskId": "placemat",
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "whos-who",
+              "sample-upstairs"
+            ]
+          }
+        },
+        {
+          "day": "thu",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 20
+            },
+            {
+              "kind": "reputation",
+              "min": 50
+            },
+            {
+              "kind": "social",
+              "axis": "warmth",
+              "min": 25
+            },
+            {
+              "kind": "social",
+              "axis": "competence",
+              "min": 10
+            },
+            {
+              "kind": "social",
+              "axis": "assertiveness",
+              "min": 20
+            },
+            {
+              "kind": "social",
+              "axis": "conventionality",
+              "min": 20
+            }
+          ],
+          "pick": 2,
+          "bonus": [
+            {
+              "kind": "task",
+              "taskId": "surprise-card",
+              "ep": 4
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "copier-jam",
+              "count-wobbles",
+              "first-wobbert",
+              "decision-quiz"
+            ]
+          }
+        },
+        {
+          "day": "fri",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "launch-day-plan"
+            },
+            {
+              "kind": "task",
+              "taskId": "star-of-the-show"
+            },
+            {
+              "kind": "task",
+              "taskId": "cut-the-ribbon"
+            },
+            {
+              "kind": "task",
+              "taskId": "childrens-questions"
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "reputation",
+              "min": 60,
+              "ep": 5
+            }
+          ],
+          "checkIn": {
+            "at": "12:30"
+          },
+          "goHome": {
+            "tasks": [
+              "childrens-questions"
+            ]
+          }
+        }
+      ],
+      "carryOver": {
+        "percent": 25,
+        "max": 5
+      },
+      "intro": {
+        "background": "Topple & Co. has made toys since 1962. On Friday it launches Wobbert, a wind-up penguin whose box says “Falls down. Gets up.” Everybody is sure he will be a star.",
+        "level": "The New Hire: a gentle first week. Each day opens a new part of the building and shows you something new.",
+        "role": "You are {player}, the new Launch Assistant. It is your first day, and nobody knows yet what you can do.",
+        "goal": "Help Wobbert reach his launch on Friday at 2:00 PM. Each day has an objective. If you miss it, get up and try that day again."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "endings": "cfg/endings.json"
+      }
+    }
+  ]
+}

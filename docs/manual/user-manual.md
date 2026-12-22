@@ -405,17 +405,18 @@ and your own scenarios. **Quit anyway** asks first when you would lose something
 ## Settings
 
 Open **Settings** from the main menu, or press **G** during a run. Changes apply after **Save
-settings**. **Restore defaults** asks first.
+settings**. In a run you see low walls, performance stats, UI scale and the other display settings
+change as you pick them, and closing without saving puts them back. **Restore defaults** asks first.
 
 | Tab                      | What you set                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------ |
-| **Language model**       | Server address, key, model (**Get models** lists them), timeout, **Test connection** |
+| **Saves** (in a run)     | Go back to an earlier morning                                                        |
+| **Controls** (in a run)  | The list of keys and clicks                                                          |
 | **Graphics and display** | Quality, low walls, camera turn speed, performance stats, UI scale, units            |
+| **Language model**       | Server address, key, model (**Get models** lists them), timeout, **Test connection** |
 | **Game**                 | Work week length (applies to the next run)                                           |
-| **Data**                 | What this browser keeps for 9to5, with a reset per kind or for everything            |
-
-In a run, three more tabs appear: **Saves**, **Controls** and **Log** (filter it, copy it or export
-it).
+| **Log** (in a run)       | Filter the game log, copy it or export it                                            |
+| **Data** (main menu)     | What this browser keeps for 9to5, with a reset per kind or for everything            |
 
 ### Connecting a language model
 
@@ -471,7 +472,18 @@ It lists every scenario and whether its parts are there.
   has **Add image** (SVG, PNG or JPEG).
 - The box above the tabs edits the scenario's name, description and author.
 - **Export zip** downloads the scenario. Presets are read-only: use **Copy to my scenarios**.
-- The Blueprint also has a **View** of the building, and Assets has a **GLB** preview of 3D models.
+- Assets has a **GLB** preview of 3D models.
+
+### Looking over and testing the building
+
+The **Blueprint** tab has two more tabs once its JSON can be read.
+
+- **View** draws one floor. Pick it in the **Floor** list, which shows the floor's room and door
+  counts beside it. Problems are listed to the side; click one to zoom to it.
+- Drag to move the map, and scroll or pinch to zoom. **Whole floor** puts it back.
+- Click a room and it flashes. Click it again to go to **Test** with that room picked.
+- **Test** lists every room. Filter it, pick one and press **Test in Play** to start there. It needs a
+  building with no errors. Save first, or you are asked whether to leave your changes.
 
 ![Edit, validate, save, then play](diagrams/editing.svg)
 

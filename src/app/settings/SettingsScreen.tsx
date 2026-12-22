@@ -40,21 +40,30 @@ export interface SettingsScreenProps {
   readonly services: AppServices;
 }
 
+/** The tabs in the order shown, in the main menu and in game; each place has only some of them. */
+const TAB_ORDER = ["saves", "controls", "graphics", "llm", "game", "log", "data"];
+
+/** `tabs` in {@link TAB_ORDER}. */
+export function orderTabs(tabs: readonly TabSpec[]): readonly TabSpec[] {
+  return [...tabs].sort((a, b) => TAB_ORDER.indexOf(a.id) - TAB_ORDER.indexOf(b.id));
+}
+
 /** The Settings screen of the main menu. */
 export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
   return <SettingsForm services={services} className="screen screen--narrow" />;
 }
 
 /**
- * Edits a draft of the settings; nothing is stored until "Save settings" (FR-PLT-01). Used by the
- * Settings screen and the pause menu (human feedback): during a run (`inRun`) settings that only
- * apply when a run starts, such as Day length, are shown but disabled.
+ * Edits a draft of the settings; nothing is stored until "Save settings" (FR-PLT-01), though the
+ * running game previews the draft's display settings. Used by the Settings screen and the in-game
+ * dialog (human feedback): during a run (`inRun`) settings that only apply when a run starts, such
+ * as Day length, are shown but disabled, and the Data tab is left out.
  */
 export function SettingsForm(props: {
   readonly services: AppServices;
   readonly inRun?: boolean;
   readonly className?: string;
-  /** More tabs after the settings tabs (the in-game dialog adds Saves and Controls). They have no Save buttons. */
+  /** More tabs (the in-game dialog adds Saves, Controls and Log). They have no Save buttons. */
   readonly extraTabs?: readonly TabSpec[];
 }): JSX.Element {
   const { services } = props;
@@ -62,10 +71,10 @@ export function SettingsForm(props: {
   const saved = services.settings.settings.value;
   const [draft, setDraft] = useState<Settings>(() => structuredClone(saved));
   const [saving, setSaving] = useState(false);
-  const [tab, setTab] = useState<string>("llm");
   const validation = parseSettings(draft);
   const error = validation.ok ? undefined : validation.error.message;
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
+  usePreview(services, draft, dirty);
   const update = (change: (next: Settings) => void): void => {
     const next = structuredClone(draft);
     change(next);
@@ -83,8 +92,8 @@ export function SettingsForm(props: {
     }
   };
   const extra = props.extraTabs ?? [];
-  const onSettingsTab = !extra.some((t) => t.id === tab) && tab !== "data";
-  const tabs: readonly TabSpec[] = [
+  const data = { id: "data", label: "Data", content: <DataSection services={services} /> };
+  const tabs = orderTabs([
     {
       id: "llm",
       label: "Language model",
@@ -101,9 +110,11 @@ export function SettingsForm(props: {
       label: "Game",
       content: <GameSection draft={draft} update={update} inRun={inRun} />,
     },
-    { id: "data", label: "Data", content: <DataSection services={services} /> },
+    ...(inRun ? [] : [data]),
     ...extra,
-  ];
+  ]);
+  const [tab, setTab] = useState(() => tabs[0]?.id ?? "graphics");
+  const onSettingsTab = tab === "graphics" || tab === "llm" || tab === "game";
   return (
     <form
       class={props.className ?? ""}
@@ -127,6 +138,19 @@ export function SettingsForm(props: {
         }}
       />
     </form>
+  );
+}
+
+/** Previews an unsaved draft in the running game; closing without saving goes back. */
+function usePreview(services: AppServices, draft: Settings, dirty: boolean): void {
+  useEffect(() => {
+    services.settings.preview(dirty ? draft : undefined);
+  }, [draft, dirty]);
+  useEffect(
+    () => () => {
+      services.settings.preview(undefined);
+    },
+    [],
   );
 }
 

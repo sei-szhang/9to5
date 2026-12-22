@@ -2,7 +2,13 @@ import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { AppServices } from "../composition-root";
 import { downloadBytes } from "../download";
-import { BlueprintEdit, BlueprintView, viewableCheck } from "../plans/BlueprintPanel";
+import {
+  BlueprintTest,
+  BlueprintView,
+  blueprintVerdict,
+  viewableCheck,
+  type TestPick,
+} from "../plans/BlueprintPanel";
 import { loadSpecText } from "../plans/spec-store";
 import { hrefFor, playHref } from "../router";
 import { navGuard } from "../leave-guard";
@@ -13,7 +19,7 @@ import { byGame, peekFormat, PUZZLE_BANK, tabLabels, USES } from "./formats";
 import { AvatarEditor } from "./visual/AvatarEditor";
 import { PuzzlePreviewTab, SharedLevelsTab } from "./PuzzlePreviewTab";
 import { checkVersions, type VersionProblem } from "./versions";
-import { FileActions, JsonFile } from "./JsonFile";
+import { JsonFile } from "./JsonFile";
 import { SchemaView } from "./SchemaView";
 import { metaFileOf, newMeta } from "./meta";
 import { copyScenario, textsOfFolder } from "./store";
@@ -38,12 +44,13 @@ const TOP_LABEL: Readonly<Record<TabId, string>> = {
 
 /**
  * Scenario Editor: one scenario as a whole, in four tabs (SCR-045, SCR-054). **Manifest** holds the
- * variant elements (`cfg/`); **Blueprint** the building (edit/view, or Create from AI); **Library**
+ * variant elements (`cfg/`); **Blueprint** the building (edit/view/test, or Create from AI); **Library**
  * one sub-tab per bank; **Create from AI** the spec for a whole scenario. The `.scnr` package shows
  * in a box above the section buttons, so it stays visible on every sub-tab, with only its
  * author-style fields editable. Presets are read-only. For the rest the header Save and Discard
- * cover the whole scenario, each tab and sub-tab shows `*` while it has unsaved edits, each section
- * has "Save <section>" and each JSON file its own Save and Discard. Leaving with unsaved edits asks.
+ * cover the whole scenario, each tab and sub-tab shows `*` while it has unsaved edits, Manifest and
+ * Library have "Save <section>" (the Blueprint is one file) and each JSON file its own Save and
+ * Discard. Leaving with unsaved edits asks.
  */
 export function ScenarioViewer(props: {
   readonly services: AppServices;
@@ -88,7 +95,7 @@ export function ScenarioViewer(props: {
         active={tab}
         onPick={setTab}
       />
-      {readOnly || tab === "ai" ? null : (
+      {readOnly || tab === "ai" || tab === "blueprint" ? null : (
         <TabScope
           label={TOP_LABEL[tab]}
           dirty={d.dirtyIn(scope)}
@@ -1219,62 +1226,50 @@ function FloorEdit(
   props: Parameters<typeof FloorSpecTab>[0] & {
     readonly dirty: boolean;
     readonly isSpec: boolean;
-    readonly actions: JSX.Element | undefined;
   },
 ): JSX.Element {
-  const { file, text, dirty, isSpec, actions } = props;
+  const { file, text, dirty, isSpec } = props;
+  if (file === undefined || text === undefined) {
+    return (
+      <p>
+        <span class="muted">This scenario has no blueprint yet. </span>
+        {props.readOnly ? null : (
+          <button
+            type="button"
+            class="ui-button"
+            onClick={() => {
+              props.onAdd(file ?? "bp/blueprint.json");
+            }}
+          >
+            Add a starting blueprint
+          </button>
+        )}
+      </p>
+    );
+  }
   return (
-    <>
-      {file === undefined || text === undefined ? (
-        <p>
-          <span class="muted">This scenario has no blueprint yet. </span>
-          {props.readOnly ? null : (
-            <button
-              type="button"
-              class="ui-button"
-              onClick={() => {
-                props.onAdd(file ?? "bp/blueprint.json");
-              }}
-            >
-              Add a starting blueprint
-            </button>
-          )}
-        </p>
-      ) : isSpec ? (
-        <BlueprintEdit
-          key={`${file}:${String(props.epoch)}`}
-          name={file}
-          text={text}
-          readOnly={props.readOnly}
-          extra={actions}
-          onChange={(t) => {
-            props.onChange(file, t);
-          }}
-        />
-      ) : (
-        <JsonFile
-          key={`${file}:${String(props.epoch)}`}
-          name={file}
-          text={text}
-          readOnly={props.readOnly}
-          dirty={dirty}
-          saveLabel={file.split("/").pop() ?? file}
-          onSave={() => {
-            props.onSave(file);
-          }}
-          onDiscard={() => {
-            props.onDiscard(file);
-          }}
-          onChange={(t) => {
-            props.onChange(file, t);
-          }}
-        />
-      )}
-    </>
+    <JsonFile
+      key={`${file}:${String(props.epoch)}`}
+      name={file}
+      text={text}
+      readOnly={props.readOnly}
+      dirty={dirty}
+      saveLabel={file.split("/").pop() ?? file}
+      check={isSpec ? blueprintVerdict : undefined}
+      onSave={() => {
+        props.onSave(file);
+      }}
+      onDiscard={() => {
+        props.onDiscard(file);
+      }}
+      onChange={(t) => {
+        props.onChange(file, t);
+      }}
+    />
   );
 }
 
-type FloorSub = "edit" | "schema" | "view" | "ai";
+type FloorSub = "edit" | "schema" | "view" | "test" | "ai";
 
 /** Whether the blueprint text can be shown as a map; re-checked shortly after typing stops. */
 function useViewable(text: string | undefined): boolean {
@@ -1290,7 +1285,7 @@ function useViewable(text: string | undefined): boolean {
   return ok;
 }
 
-/** Blueprint tab: Edit (JSON and its controls), View (map, problems, Test in Play) and Create from AI. */
+/** Blueprint tab: Edit (JSON and its controls), View (map and problems), Test and Create from AI. */
 function FloorSpecTab(props: {
   readonly services: AppServices;
   readonly file: string | undefined;
@@ -1313,20 +1308,9 @@ function FloorSpecTab(props: {
   );
   const viewable = useViewable(isSpec ? text : undefined);
   const dirty = text !== props.baselineText;
-  const actions =
-    file === undefined ? undefined : (
-      <FileActions
-        label={file.split("/").pop() ?? file}
-        dirty={dirty}
-        onSave={() => {
-          props.onSave(file);
-        }}
-        onDiscard={() => {
-          props.onDiscard(file);
-        }}
-      />
-    );
-  const active = sub === "view" && !viewable ? "edit" : sub;
+  const [floorId, setFloorId] = useState<string | undefined>();
+  const [pick, setPick] = useState<TestPick>({ filter: "", start: undefined });
+  const active = (sub === "view" || sub === "test") && !viewable ? "edit" : sub;
   return (
     <div class="scn-floor">
       <Tabs
@@ -1337,25 +1321,35 @@ function FloorSpecTab(props: {
           { id: "edit" as const, label: "Edit", dirty },
           { id: "schema" as const, label: "Schema", dirty: false },
           ...(isSpec
-            ? [
-                {
-                  id: "view" as const,
-                  label: "View",
-                  dirty: false,
-                  disabled: !viewable,
-                  hint: viewable ? undefined : "Fix the JSON in Edit to see the map",
-                },
-              ]
+            ? (["view", "test"] as const).map((id) => ({
+                id,
+                label: id === "view" ? "View" : "Test",
+                dirty: false,
+                disabled: !viewable,
+                hint: viewable ? undefined : "Fix the JSON in Edit to see the map",
+              }))
             : []),
           { id: "ai" as const, label: "Create from AI", dirty: false },
         ]}
       />
       <div hidden={active !== "edit"}>
-        <FloorEdit {...props} dirty={dirty} isSpec={isSpec} actions={actions} />
+        <FloorEdit {...props} dirty={dirty} isSpec={isSpec} />
       </div>
       {active === "schema" ? <SchemaView format="9to5-blueprint" text={text} /> : null}
       {active === "view" && file !== undefined && text !== undefined ? (
-        <BlueprintView services={props.services} name={file} text={text} />
+        <BlueprintView
+          name={file}
+          text={text}
+          floorId={floorId}
+          onFloor={setFloorId}
+          onTestRoom={(start) => {
+            setPick({ filter: start.roomId, start });
+            setSub("test");
+          }}
+        />
+      ) : null}
+      {active === "test" && text !== undefined ? (
+        <BlueprintTest services={props.services} text={text} pick={pick} onPick={setPick} />
       ) : null}
       {active === "ai" ? (
         <AiPane

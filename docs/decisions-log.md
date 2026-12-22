@@ -183,3 +183,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - There is no ride time: they leave one floor and appear at the other floor's arrival point.
 - On a floor that is not loaded they are not simulated; they count as being in the room they head for.
 - A walker who has waited 3 s for someone now walks on until past them. Before, they moved one step and waited again.
+
+## D-570: How the build report is made (SCR-520)
+
+- The report jobs are skipped on pull requests, and the required check does not wait for them, so merging and the Pages preview are not slowed or blocked by findings.
+- Static analysis is CodeQL (free for public repositories). ESLint SARIF was left out: lint already fails on any warning, so it would always be empty.
+- The SBOM comes from `npm sbom` on the lockfile, and the HTML summary from `tools/build-report.mjs`, so no new dependency.
+- On a failed test run outside pull requests the shards are still merged, so the report names the failures.
+- The build report job fails when one of its three parts is missing.

@@ -1018,3 +1018,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The main menu has a Manual line (route `#/manual/<chapter>`, also linked from About). It shows `docs/manual/user-manual.md` one chapter at a time, with contents, search and previous/next. The Help! pages, the controls list and the Scenario Editor's scenario map are included from their sources. The chapters follow the game as it is now, not doc 11's outline, which describes the removed image importer.
 - Reason: Human asked for a complete manual with diagrams.
 - Impact on other modules / phases: A feature that changes what the player sees updates the manual. A test fails when a Help! page or manual diagram is left out.
+
+## SCR-520: Build report for main
+- Date / milestone: 2026-12-22 / backlog (issue #129)
+- Status: implemented-pending-spec
+- Spec sections affected: doc 10 (CI pipeline); extends SCR-017.
+- Change: Every build of main (push or manual run) also produces one artifact, `build-report-<commit>`, with the unit test results, a CycloneDX SBOM and CodeQL static analysis results, plus a summary of all three on the run page. Pull request builds are unchanged.
+- Reason: Human request.
+- Impact on other modules / phases: CI only. CodeQL alerts appear under the repository's Security tab.

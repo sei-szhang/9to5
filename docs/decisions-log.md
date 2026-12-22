@@ -209,3 +209,12 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-580: Where the objective settings live
 - All of it is in the variants file, per variant, because the human asked for objectives per variant. `bonus`, `limits` and `checkIn` are per day; `carryOver` is per variant.
 - A variant's `start` overrides the gameplay rules' starting Reputation; social capital otherwise starts at 0.
+
+## D-610: Quest mark details (SCR-560)
+
+- A work talk counts as something new, so it shows "!".
+- New mail does not change the computer's "@"; the inbox line already says when mail is unread.
+- A coworker's mark sits above their label and hides while their speech bubble is up.
+- Marks hide with a room's contents, so a goal in an unexplored room shows once the room is seen.
+## D-600
+- Pictures (SCR-550): wall offsets, widths and heights are meters of the built floor, as windows' are; a floor picture's `at` is plan meters, as furnishings' is. Placement lives in its own Manifest element, not in building finishes, so it has its own editor tab and preview. Reading a picture gives no reward and is not saved beyond the run.

@@ -136,7 +136,7 @@ function useVariantPopup(
     }
     if (opening.current) return;
     opening.current = true;
-    const cards = variantCards(pkg, folder.files.get(pkg.blueprint));
+    const cards = variantCards(pkg, (name) => folder.files.get(name));
     void loadProgress(storage, row.id).then(async (progress) => {
       if (!live.current) return;
       await modals.open({

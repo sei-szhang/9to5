@@ -1,0 +1,49 @@
+import type { WorkWeekRun } from "./run";
+
+/**
+ * The quest mark over a coworker, item or room (SCR-560): "!" something new to get there, "?" an
+ * objective or goal of the player's is done there. No mark: nothing to do there now.
+ */
+export type QuestMark = "!" | "?";
+
+/** The id under which a room that is a goal (a delivery, a meeting) is marked. */
+export function roomMarkId(floorId: string, spaceId: string): string {
+  return `room:${floorId}/${spaceId}`;
+}
+
+/**
+ * A coworker's mark: "?" while an active task ends with them (a talk, a delivery), else "!"
+ * while they offer a task, a meeting or a work talk.
+ */
+export function coworkerMark(run: WorkWeekRun, coworkerId: string): QuestMark | undefined {
+  const v = run.view(coworkerId);
+  if (!v) return undefined;
+  if (v.talkTasks.length > 0 || v.turnInTasks.length > 0) return "?";
+  return v.badge === "ambient" ? undefined : "!";
+}
+
+/**
+ * The marks over items and rooms, by id: a pickup whose item is still to be fetched, a room a
+ * carried item goes to, the room of a meeting that can be joined now, and a "!" on each picture
+ * with a popup that has not been read (SCR-550).
+ */
+export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
+  const marks = new Map<string, QuestMark>();
+  const { objectBindings, roomBindings } = run.files.setup;
+  const markRooms = (key: string): void => {
+    for (const r of roomBindings)
+      if (r.key === key) marks.set(roomMarkId(r.floorId, r.spaceId), "?");
+  };
+  for (const a of run.activeAttempts()) {
+    const act = a.offer.task.activity;
+    if (act.type !== "fetch") continue;
+    if (a.carrying) markRooms(act.recipientKey);
+    else for (const b of objectBindings) if (b.key === act.pickupKey) marks.set(b.placementId, "?");
+  }
+  for (const m of run.calendar()) {
+    if (run.canJoin(m.meeting.id)) marks.set(roomMarkId(m.meeting.floorId, m.meeting.spaceId), "?");
+  }
+  for (const p of run.files.pictures?.pictures ?? [])
+    if (p.popup && !run.pictureSeen(p.id)) marks.set(p.id, "!");
+  return marks;
+}

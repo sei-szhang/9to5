@@ -42,5 +42,5 @@ export {
   type SurfaceFinishes,
 } from "./furnishings";
 export type { CoworkerBadge } from "./badge";
-export type { Usable } from "./use-marks";
+export type { OverheadMark, Usable } from "./use-marks";
 export type { PictureVisual } from "./pictures";

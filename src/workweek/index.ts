@@ -87,3 +87,4 @@ export {
   type ObjectiveDay,
   type StartValues,
 } from "./objective-schema";
+export * from "./marks";

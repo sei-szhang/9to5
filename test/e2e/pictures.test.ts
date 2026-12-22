@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { mapInfo, mapPoiAt } from "../../src/game/map-info";
+import { itemMarks } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
@@ -21,6 +22,7 @@ describe("pictures", () => {
     const g = start();
     const poster = g.scene.readables.find((r) => r.id === "poster-office")!;
     expect(g.run.pictureSeen(poster.id)).toBe(false);
+    expect(itemMarks(g.run).get(poster.id)).toBe("!");
     expect(g.walkTo(poster.floorId, poster.approach)).toBe(true);
     g.step(1);
 
@@ -29,6 +31,7 @@ describe("pictures", () => {
       imageId: "quiet-poster",
     });
     expect(g.run.pictureSeen(poster.id)).toBe(true);
+    expect(itemMarks(g.run).has(poster.id)).toBe(false);
     const sources = g.mapSources(poster.floorId);
     const poi = mapPoiAt(sources, poster.position, 0.3)!;
     expect(poi.id).toBe(poster.id);

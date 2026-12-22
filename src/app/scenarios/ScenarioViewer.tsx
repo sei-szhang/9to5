@@ -381,6 +381,7 @@ function TabBody(props: {
     epoch: d.epoch,
     readOnly,
     labels: d.labels,
+    formatOf: d.formatOfName,
     problems: d.versionProblems,
     links: (name: string) => linksOf(d, name),
     onGo: props.onGo,
@@ -440,8 +441,7 @@ interface Picked {
 
 /** The scenario's files that `name` uses, in the order of {@link USES}, for its "Go to" buttons. */
 function linksOf(d: Draft, name: string): readonly { name: string; label: string }[] {
-  const formatOfFile = (n: string): string | undefined =>
-    peekFormat(d.baseline.get(n) ?? d.texts.get(n)).format;
+  const formatOfFile = d.formatOfName;
   const all = [...d.groups.blueprint, ...d.groups.config, ...d.groups.library];
   return (USES[formatOfFile(name) ?? ""] ?? []).flatMap((format) =>
     all
@@ -514,11 +514,14 @@ function useGroups(
   /** The files a section's Save covers: its own and the `.scnr` shown above it. */
   const scopeOf = (id: keyof typeof groups): readonly string[] =>
     row.source === "saved" ? groups[id] : [...groups[id], metaFile];
+  /** From the saved text, so a typo in "format" is reported; a blank tab has its slot's. */
+  const formatOfName = (n: string): string | undefined =>
+    peekFormat(baseline.get(n) ?? texts.get(n)).format ?? layout.blanks.get(n);
   const labels = useMemo(
     () =>
       tabLabels(
         [...new Set([...groups.config, ...groups.library, ...groups.blueprint])],
-        (n) => peekFormat(baseline.get(n) ?? texts.get(n)).format,
+        formatOfName,
       ),
     [baseline, groups.config.join("|"), groups.library.join("|")],
   );
@@ -531,7 +534,16 @@ function useGroups(
       ...(row.source === "saved" ? [] : [metaFile]),
     ]),
   ];
-  return { groups, floorFile, metaFile, scopeOf, labels, versionProblems, allNames };
+  return {
+    groups,
+    floorFile,
+    metaFile,
+    scopeOf,
+    labels,
+    formatOfName,
+    versionProblems,
+    allNames,
+  };
 }
 
 /**
@@ -559,7 +571,7 @@ function useDraft(props: {
     setTexts(m);
   });
   const g = useGroups(row, folder, baseline, texts);
-  const { groups, floorFile, metaFile, scopeOf, labels, versionProblems, allNames } = g;
+  const { groups, floorFile, metaFile, scopeOf, versionProblems, allNames } = g;
   const state: DraftState = {
     services,
     row,
@@ -578,7 +590,7 @@ function useDraft(props: {
   const tabDirty = (id: keyof typeof groups): boolean =>
     dirtyIn([...groups[id], ...(id === "library" ? gl.unsaved : [])]).length > 0;
   const change = (name: string, text: string): void => {
-    setTexts((m) => new Map(m).set(name, text));
+    setTexts((m) => edited(m, baseline, name, text));
   };
   const { discard, save, refresh } = useDraftActions({
     state,
@@ -600,7 +612,8 @@ function useDraft(props: {
       ...scopeOf(id),
       ...(id === "library" ? gl.unsaved : []),
     ],
-    labels,
+    labels: g.labels,
+    formatOfName: g.formatOfName,
     versionProblems,
     floorFile,
     allNames: [...allNames, ...gl.unsaved],
@@ -718,6 +731,13 @@ function useSavedPlan(
       if (text !== undefined) onLoaded(new Map([["blueprint.json", text]]));
     });
   }, [row.id]);
+}
+
+/** `texts` with one file edited. A new file left blank is no file: it stays out (SCR-471). */
+function edited(texts: Texts, baseline: Texts, name: string, text: string): Texts {
+  const next = new Map(texts).set(name, text);
+  if (text.trim() === "" && !baseline.has(name)) next.delete(name);
+  return next;
 }
 
 /** `texts` with the named files put back to their baseline (removed when they had none). */
@@ -846,6 +866,7 @@ interface FilesProps {
   readonly baseline: Texts;
   readonly epoch: number;
   readonly readOnly: boolean;
+  readonly formatOf: (name: string) => string | undefined;
   readonly labels: ReadonlyMap<string, string>;
   readonly problems: readonly VersionProblem[];
   readonly links: (name: string) => readonly { name: string; label: string }[];
@@ -928,11 +949,7 @@ function FileTabs(
   },
 ): JSX.Element {
   const { assets } = props;
-  const bank = assets
-    ? props.files.find(
-        (n) => peekFormat(props.baseline.get(n) ?? props.texts.get(n)).format === FURNISHING_BANK,
-      )
-    : undefined;
+  const bank = assets ? props.files.find((n) => props.formatOf(n) === FURNISHING_BANK) : undefined;
   const assetsId = assets ? (bank ?? ASSETS_TAB) : undefined;
   const plain = props.files.filter((n) => n !== bank);
   const ids = [...(assetsId === undefined ? [] : [assetsId]), ...plain];
@@ -978,8 +995,7 @@ function FileBody(
   const sub = hasFile ? picked : "glb";
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
-  // From the saved text, so a typo in "format" is reported rather than changing the schema.
-  const format = peekFormat(props.baseline.get(current) ?? text).format;
+  const format = props.formatOf(current);
   const items: { id: FileSub; label: string; dirty: boolean }[] = [
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
     ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
@@ -1021,7 +1037,7 @@ function FileBody(
         <SchemaView format={format ?? ""} text={text} />
       ) : (
         <AiPane
-          scope={{ kind: "file", name: current }}
+          scope={{ kind: "file", name: current, ...(format ? { format } : {}) }}
           files={props.texts}
           what={`${props.labels.get(current) ?? current} file`}
         />

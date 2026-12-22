@@ -161,3 +161,4 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 ## D-480: Maps no longer draw blueprint points of interest
 - The purple dots on the maps were the blueprint's `pois` (information, seating, water, bicycle and so on). They are not 3D objects (SCR-031) and cannot be used, so the maps now draw only the player's computer among them.
+| D-530 | 2026-12-22 | How a file from an empty tab joins a scenario (SCR-471). | It is named on save, not on typing, so opening or clearing a tab changes nothing. Usual paths are those of the Full Scenario Test; a new puzzle bank is named for `sudoku-4x4`. Unsaved edits in the variants file are saved along with a config that has to be named in it. | A blank tab cannot break a scenario, and a saved file is not left orphaned. |

@@ -67,7 +67,7 @@ Expiry and abandonment pay nothing.
 - **Placed tasks** (`placeKey`): accepted as usual but played only after using that object, which
   shows "?" while the task is active.
 - **Repeatable minigames** (`repeatable`): the Inbox offer says **Play** and opens the game at once.
-  A finished attempt offers **Play again** (on the offer and in its window) until the deadline and
+  A finished (not abandoned) attempt offers **Play again** (on the offer and in its window) until the deadline and
   before 17:00, with a newly drawn puzzle and shuffle. Each play pays and counts again; while a
   replay is open the task counts as not finished.
 - **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
@@ -112,7 +112,7 @@ difficulty when there are any, else from the built-in ones; a task may also name
 first), and may set `seconds`, a shorter time limit (it never lengthens; Inbox Sort divides it over
 its emails). A game without a clock of its own that has a time limit hides its board until **Start**;
 when the time runs out, what is on the board is submitted. A level without `seconds` (a scenario's
-own) is untimed. Every level must be winnable (schema
+own) gets 30. Every level must be winnable (schema
 `schemas/<game>-puzzles-bank.v1.schema.json`).
 
 | `gameType` | Play | Quality | Help |
@@ -128,8 +128,20 @@ own) is untimed. Every level must be winnable (schema
 | `spot-the-typo` | Mark the 2–5 typos in a memo, then **Submit**; a tap on a marked word unmarks it | typos found | highlights all but one |
 | `calendar-tetris` | Drag every meeting block into the day grid (or pick it and tap where it starts); a placed one can be dragged or tapped back | all placed or not | places all but one |
 
-On a phone held sideways the text and buttons sit in a column beside the board, so that nothing
-needs scrolling.
+**Score.** PP scales with a score: the quality above, times a speed factor, times a care factor.
+Speed: 1 while at most half the time limit is used, then falling evenly to 0.5 at its end (not for
+Inbox Sort, Stapler Timing and Coffee Run, whose pace is fixed). Care: Stapler Timing loses 10 %
+for each press that misses. Quality alone decides solved, partly done or failed, and what a result
+unlocks. The result shows the score.
+
+**Window.** Where the screen has room (at least 960 × 544 CSS px), the game window leaves the
+corners free: the player, the minimap, the clock and the side controls stay visible behind a light
+dimming. A window wider than tall, on a desktop or a phone held sideways, puts the text and buttons
+in a column beside the board. The time bar stays at the bottom when a window has to scroll.
+
+**Leaving.** Closing the window keeps the game: its clock stops where it is, with the same board,
+and the coworker's dialog and the offer say **Resume**. **Abandon** ends it for good; abandoning a
+replay keeps what was earned before and offers no further replay.
 
 ## 8. Coworkers
 

@@ -58,6 +58,8 @@ import { isSolved, startBoard, type Board } from "./sudoku";
 import {
   capSeconds,
   findLevel,
+  GAME_SECONDS,
+  gameScore,
   isMinigameType,
   rulesOf,
   type Answers,
@@ -251,6 +253,12 @@ export interface TaskAttempt {
   completedAt?: number;
   /** For a completed attempt: base quality 0…1. */
   quality?: number;
+  /** For a completed minigame: the quality times what speed or misses took off; scales PP. */
+  score?: number;
+  /** The finished play a replay started from: abandoning the replay goes back to it. */
+  previous?: TaskAttempt;
+  /** No more replays: a replay was abandoned. */
+  closed?: boolean;
   /** "solved", "failed" (submitted unsuccessful) or "done". */
   outcome?: "solved" | "failed" | "done";
   readonly trivia?: TriviaState;
@@ -918,13 +926,21 @@ export class WorkWeekRun {
   }
 
   /** Ends a minigame with what the player did: solved, partly done or failed. */
-  submitGame(attemptId: string, answer: unknown): "solved" | "failed" | "done" | undefined {
+  submitGame(
+    attemptId: string,
+    answer: unknown,
+    /** Share of the time limit used; 0 for the games whose pace is fixed. */
+    used = 0,
+  ): "solved" | "failed" | "done" | undefined {
     const a = this.attempts.get(attemptId);
     if (!this.canProgress(a) || !a.game) return undefined;
     const g = a.game;
-    const score = rulesOf(g.gameType).score(g.level, answer as Answers[MinigameType], g.helped);
-    const outcome = score === 1 ? "solved" : score === 0 ? "failed" : "done";
-    this.finish(a, score, outcome);
+    const rules = rulesOf(g.gameType);
+    const typed = answer as Answers[MinigameType];
+    const quality = rules.score(g.level, typed, g.helped);
+    const outcome = quality === 1 ? "solved" : quality === 0 ? "failed" : "done";
+    const care = rules.care?.(g.level, typed, g.helped) ?? 1;
+    this.finish(a, quality, outcome, gameScore(quality * care, used));
     return outcome;
   }
 
@@ -1592,7 +1608,8 @@ export class WorkWeekRun {
     const act = a?.offer.task.activity;
     return (
       !!a &&
-      a.status !== "active" &&
+      a.status === "completed" &&
+      !a.closed &&
       act?.type === "minigame" &&
       act.repeatable === true &&
       this.today().minute < DAY_END &&
@@ -1605,6 +1622,9 @@ export class WorkWeekRun {
     const last = this.attempts.get(attemptId);
     if (!last || !this.canReplay(attemptId)) return undefined;
     const plays = (last.plays ?? 0) + 1;
+    // One play back is enough to return to.
+    const previous = { ...last };
+    delete previous.previous;
     const seedId = `${attemptId}:${String(plays)}`;
     const attempt: TaskAttempt = {
       id: attemptId,
@@ -1612,6 +1632,7 @@ export class WorkWeekRun {
       status: "active",
       acceptedAt: this.now,
       plays,
+      previous,
       ...this.pickPuzzle(last.offer.task, seedId, this.rng(`select:${seedId}`)),
     };
     this.attempts.set(attemptId, attempt);
@@ -1655,7 +1676,8 @@ export class WorkWeekRun {
     }
     const { givens, seconds } = level as SudokuPuzzle;
     const sudoku = { gameType: a.gameType, puzzleId: level.id, givens, board: startBoard(givens) };
-    return { sudoku: seconds === undefined ? sudoku : { ...sudoku, seconds, elapsed: 0 } };
+    // No game waits forever: a level without a limit of its own gets one (SCR-810).
+    return { sudoku: { ...sudoku, seconds: seconds ?? GAME_SECONDS, elapsed: 0 } };
   }
 
   /** The room number (or name) a coworker sits in, if the plan labels it. */
@@ -1709,6 +1731,13 @@ export class WorkWeekRun {
   placeToGo(a: TaskAttempt): string | undefined {
     if (a.status !== "active" || a.id.startsWith("meeting:")) return undefined;
     return this.placeText(a.offer.task);
+  }
+
+  /** Whether an active game was started and left (SCR-880): it offers Resume. */
+  underway(attemptId: string): boolean {
+    const a = this.attempts.get(attemptId);
+    if (a?.status !== "active") return false;
+    return a.game?.progress !== undefined || (a.sudoku?.elapsed ?? 0) > 0;
   }
 
   /** Active quiz and minigame tasks this coworker gave, for "Start now" in their dialog. */
@@ -1815,9 +1844,15 @@ export class WorkWeekRun {
     return a?.status === "active" && deadlineMinute(a.offer.deadline) > this.now;
   }
 
-  private finish(a: TaskAttempt, quality: number, outcome: TaskAttempt["outcome"]): void {
+  private finish(
+    a: TaskAttempt,
+    quality: number,
+    outcome: TaskAttempt["outcome"],
+    score?: number,
+  ): void {
     a.status = "completed";
     a.quality = quality;
+    if (score !== undefined) a.score = score;
     a.completedAt = this.now;
     if (outcome) a.outcome = outcome;
     // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
@@ -1825,7 +1860,7 @@ export class WorkWeekRun {
     this.earnings.push({
       day: this.today().day,
       ep: reward.ep,
-      pp: basePp(reward, quality),
+      pp: basePp(reward, score ?? quality),
       source: a.id,
     });
     // Doors and floors only open for a fully right result (SCR-330).
@@ -1873,7 +1908,10 @@ export class WorkWeekRun {
     const a = this.attempts.get(attemptId);
     if (!this.canProgress(a) || !a.sudoku) return undefined;
     const solved = isSolved(a.sudoku.board);
-    this.finish(a, solved ? 1 : 0, solved ? "solved" : "failed");
+    const { seconds, elapsed = 0 } = a.sudoku;
+    const quality = solved ? 1 : 0;
+    const used = seconds ? elapsed / seconds : 0;
+    this.finish(a, quality, solved ? "solved" : "failed", gameScore(quality, used));
     return solved ? "solved" : "failed";
   }
 
@@ -1881,8 +1919,10 @@ export class WorkWeekRun {
   abandon(attemptId: string): void {
     const a = this.attempts.get(attemptId);
     if (a?.status !== "active") return;
-    a.status = "abandoned";
     this.drop(a);
+    // A replay given up leaves the task as it was finished before, with no further try.
+    if (a.previous) this.attempts.set(attemptId, { ...a.previous, closed: true });
+    else a.status = "abandoned";
     this.changed();
   }
 

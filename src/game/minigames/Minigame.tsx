@@ -6,19 +6,23 @@ import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
 import { Board } from "./Board";
 
-/** How a try went, in a banner. */
-export function GameResult({ quality }: { readonly quality: number }): JSX.Element {
+/** How a try went and what it scored, in a banner. */
+export function GameResult({
+  quality,
+  score = quality,
+}: {
+  readonly quality: number;
+  /** The share of the PP earned (SCR-810). */
+  readonly score?: number | undefined;
+}): JSX.Element {
   return (
     <p
       class={`mg__result ${quality === 1 ? "is-win" : quality === 0 ? "is-lose" : "is-part"}`}
       data-testid="minigame-result"
       role="status"
     >
-      {quality === 1
-        ? "Solved!"
-        : quality === 0
-          ? "Not solved."
-          : `Partly done: ${String(Math.round(quality * 100))}%.`}
+      {quality === 1 ? "Solved!" : quality === 0 ? "Not solved." : "Partly done."}
+      {quality === 0 ? "" : ` Score ${String(Math.round(score * 100))}%.`}
     </p>
   );
 }
@@ -44,7 +48,7 @@ export function Minigame({
   if (active) played.current = true;
   const q = attempt.quality;
   if (!active && !(played.current && attempt.status === "completed"))
-    return q === undefined ? null : <GameResult quality={q} />;
+    return q === undefined ? null : <GameResult quality={q} score={attempt.score} />;
   return (
     <div class={`mg${active ? "" : " is-over"}`} data-game={g.gameType}>
       {active ? (
@@ -61,7 +65,7 @@ export function Minigame({
           />
         </div>
       ) : q === undefined ? null : (
-        <GameResult quality={q} />
+        <GameResult quality={q} score={attempt.score} />
       )}
       <Board
         key={attempt.id}
@@ -76,8 +80,8 @@ export function Minigame({
         save={(p) => {
           run.setGameProgress(attempt.id, p);
         }}
-        done={(answer) => {
-          run.submitGame(attempt.id, answer);
+        done={(answer, used) => {
+          run.submitGame(attempt.id, answer, used);
         }}
       />
     </div>

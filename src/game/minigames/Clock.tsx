@@ -21,7 +21,8 @@ export function Clock(props: {
   readonly stopped: boolean;
   /** True once the game has ended: the board shows even if it was never started. */
   readonly over: boolean;
-  readonly children: (timeUp: boolean) => ComponentChildren;
+  /** `used` is the share of the time gone. */
+  readonly children: (timeUp: boolean, used: number) => ComponentChildren;
 }): JSX.Element {
   const [clock, setClock] = useState<ClockState>(props.initial ?? { started: false, t: 0 });
   const latest = useRef(clock);
@@ -53,7 +54,7 @@ export function Clock(props: {
     );
   return (
     <>
-      {props.children(timeUp)}
+      {props.children(timeUp, clock.t / props.seconds)}
       <TimerBar left={props.seconds - clock.t} total={props.seconds} label="left" />
     </>
   );

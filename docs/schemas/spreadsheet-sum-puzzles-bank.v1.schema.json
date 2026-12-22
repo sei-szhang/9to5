@@ -69,7 +69,7 @@
             "maximum": 3
           },
           "seconds": {
-            "description": "Time limit. Left out, the level is untimed.",
+            "description": "Time limit, 30 when left out.",
             "type": "integer",
             "minimum": 5,
             "maximum": 30

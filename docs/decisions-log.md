@@ -333,3 +333,14 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
   Start first, so that no time to think is free.
 - Test: Minigames lost its own banks; the Full Scenario Test keeps its own levels and adds one of
   each new mechanic.
+
+## D-860: Scoring details (SCR-810)
+
+- The existing PP formula stays: `ppMin + score × (ppMax − ppMin)`.
+- Sudoku, Copier Jam and Calendar Tetris stay all or nothing, so their score is speed alone.
+- A replay abandoned leaves the task finished as before, so that objectives and chains keep it.
+
+## D-930: Closing a game stops its clock (SCR-880)
+
+- The time does not run while the window is closed, and nothing is refilled. The board is hidden
+  while closed. If closed time should count, the clock would have to follow the game's day clock.

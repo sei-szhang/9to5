@@ -46,7 +46,6 @@ import { applySave, type RunSave } from "../../src/game/Scorecard";
 import {
   epicNotice,
   openedNotice,
-  revealNotice,
   rewardNotice,
   talkNotice,
   meetingAnswerNotice,
@@ -185,11 +184,8 @@ export class Playtest {
     });
     this.run.onMeetingStatus(({ meeting: m, status }) => {
       const e = this.run.calendar(m.day).find((x) => x.meeting.id === m.id);
-      if (status !== "starting" || !e || e.state.rsvp === "declined") return;
+      if (status !== "starting" || !e) return;
       this.notify("mail", startingNotice(m.title, e.room ?? m.spaceId));
-    });
-    this.run.onMeetingRevealed((m) => {
-      this.notify("mail", revealNotice(m));
     });
     this.syncWorld();
     this.deliver();
@@ -322,7 +318,7 @@ export class Playtest {
 
   private finish(): void {
     this.dayOver = true;
-    finishDay(
+    void finishDay(
       this.day,
       this.run,
       this.stats,

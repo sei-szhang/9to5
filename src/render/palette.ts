@@ -12,6 +12,8 @@ export const PALETTE = {
   footprint: "#BEBAB1",
   wall: "#F2F1ED",
   wallCap: "#3A3F47",
+  /** Rooms in first person. */
+  ceiling: "#DDDAD2",
   accent: "#2F80ED",
   decal: "#2A9D8F",
   door: "#B8875A",

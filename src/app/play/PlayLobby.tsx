@@ -389,7 +389,7 @@ function ResetTab(props: {
       {asking ? (
         <p role="alertdialog" aria-label={`Reset ${asking.toUpperCase()}?`}>
           {asking === "ep"
-            ? "Reset the EP bank to zero? Best PP stays."
+            ? "Reset the EP bank to zero? Every day can then earn its EP again. Best PP stays."
             : "Reset every variant's best PP and furthest day? The EP bank stays."}{" "}
           <button
             type="button"

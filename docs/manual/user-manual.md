@@ -456,6 +456,8 @@ It lists every scenario and whether its parts are there.
 - **Copy** makes your own copy of any scenario, under a new name, and shows the **User** list.
 - **Config Size** counts the lines of its JSON files. **File Size** is the size of all its files.
 - **Delete** removes one of your own; it asks twice.
+- When you connect a folder while scenarios are kept in the browser, the game offers to move them
+  into it. **Move to folder** moves one at a time.
 - The top right corner says where your scenarios are saved. **Connect content/user folder** there
   (Chrome and Edge) keeps them in that folder on disk. Without it they are kept in the browser.
 - **Refresh** reads the files again.

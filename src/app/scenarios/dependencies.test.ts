@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { dependenciesOf, FORMATS, PUZZLE_BANK } from "./formats";
+import { dependenciesOf, FORMATS, PUZZLE_BANK, USES } from "./formats";
 
 /** The element that owns the ids each id field of a Manifest schema holds. */
 const OWNER: Readonly<Record<string, string>> = {
@@ -50,6 +50,15 @@ describe("the Dependencies buttons of the editor", () => {
     expect(schema).toBeDefined();
     const named = [...propertiesIn(schema)].flatMap((key) => OWNER[key] ?? []);
     expect(dependenciesOf(format)).toEqual(expect.arrayContaining(named));
+  });
+
+  it("reads each list from the schema, and names only known formats", () => {
+    const known = new Set(FORMATS.map((f) => f.format));
+    for (const [format, uses = []] of Object.entries(USES)) {
+      expect((schemaOf(format) as { "x-uses"?: unknown })["x-uses"], format).toEqual(uses);
+      for (const used of uses) expect(known, `${format} uses ${used}`).toContain(used);
+    }
+    expect(Object.keys(USES).length).toBeGreaterThan(0);
   });
 
   it("opens trivia and minigames from every Manifest element that names tasks", () => {

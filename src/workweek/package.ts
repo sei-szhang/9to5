@@ -174,6 +174,24 @@ export const variantsSchema = z.strictObject({
   variants: z.array(variant).min(1),
 });
 
+/** The elements the variants file names, written into its schema (SCR-841). */
+export const variantsMeta = {
+  "x-uses": [
+    "9to5-blueprint",
+    // Daily objectives name tasks and epics.
+    "9to5-task-bank",
+    "9to5-avatars",
+    "9to5-setup",
+    "9to5-furnishing-layout",
+    "9to5-player-schedule-setup",
+    "9to5-gameplay-rules",
+    "9to5-building-finishes",
+    "9to5-picture-layout",
+    "9to5-access",
+    "9to5-endings",
+  ],
+};
+
 /** A version 2 file held the avatars beside the variants (SCR-620). */
 const variantsV2Schema = z.strictObject({
   ...variantsSchema.shape,

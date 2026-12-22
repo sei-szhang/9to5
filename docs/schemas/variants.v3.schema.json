@@ -557,5 +557,18 @@
     "version",
     "variants"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-uses": [
+    "9to5-blueprint",
+    "9to5-task-bank",
+    "9to5-avatars",
+    "9to5-setup",
+    "9to5-furnishing-layout",
+    "9to5-player-schedule-setup",
+    "9to5-gameplay-rules",
+    "9to5-building-finishes",
+    "9to5-picture-layout",
+    "9to5-access",
+    "9to5-endings"
+  ]
 }

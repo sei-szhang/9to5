@@ -1,6 +1,9 @@
 import { signal } from "@preact/signals";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef } from "preact/hooks";
+import type { StoragePort } from "../../core";
+import type { ModalStore } from "../../ui";
+import { browserScenarios, moveAllToFolder } from "./move";
 import {
   connectUserFolder,
   folderPicker,
@@ -11,13 +14,22 @@ import {
 } from "./user-folder";
 
 /** What the storage status in the screen header last did, for the screen under it to show. */
-const storageNews = signal<{ readonly text: string } | undefined>(undefined);
+const storageNews = signal<{ readonly text: string; readonly connected: boolean } | undefined>(
+  undefined,
+);
 
-/** Shows what {@link ScenarioStorage} did and re-reads the list, while this screen is open. */
-export function useStorageNews(onNote: (text: string) => void, onChanged: () => void): void {
+/**
+ * Shows what {@link ScenarioStorage} did and re-reads the list, while this screen is open. When a
+ * folder was just connected and scenarios are still kept in the browser, asks whether to move them.
+ */
+export function useStorageNews(
+  onNote: (text: string) => void,
+  onChanged: () => void,
+  move: { readonly storage: StoragePort; readonly modals: ModalStore },
+): void {
   const seen = useRef(storageNews.peek());
-  const latest = useRef({ onNote, onChanged });
-  latest.current = { onNote, onChanged };
+  const latest = useRef({ onNote, onChanged, move });
+  latest.current = { onNote, onChanged, move };
   useEffect(
     () =>
       storageNews.subscribe((news) => {
@@ -25,9 +37,58 @@ export function useStorageNews(onNote: (text: string) => void, onChanged: () => 
         seen.current = news;
         latest.current.onNote(news.text);
         latest.current.onChanged();
+        if (news.connected) void offerMove(latest.current);
       }),
     [],
   );
+}
+
+/** The question asked after connecting a folder while scenarios are kept in the browser. */
+async function offerMove(at: {
+  readonly onNote: (text: string) => void;
+  readonly onChanged: () => void;
+  readonly move: { readonly storage: StoragePort; readonly modals: ModalStore };
+}): Promise<void> {
+  const { storage, modals } = at.move;
+  const count = (await browserScenarios(storage)).length;
+  if (count === 0) return;
+  const yes = await modals.open<boolean>({
+    title: "Move your scenarios to the folder?",
+    dismissResult: false,
+    render: (close) => (
+      <div class="scn-leave">
+        <p>
+          {count === 1 ? "1 scenario is" : `${String(count)} scenarios are`} kept in this browser.
+          Move {count === 1 ? "it" : "them"} into content/user, as files on your disk? A browser
+          copy is removed only after its files are written and checked, and no existing folder is
+          overwritten.
+        </p>
+        <span class="scn-actions">
+          <button
+            type="button"
+            class="ui-button ui-button--primary"
+            onClick={() => {
+              close(true);
+            }}
+          >
+            Move to the folder
+          </button>
+          <button
+            type="button"
+            class="ui-button"
+            onClick={() => {
+              close(false);
+            }}
+          >
+            Keep in the browser
+          </button>
+        </span>
+      </div>
+    ),
+  });
+  if (!yes) return;
+  at.onNote(await moveAllToFolder(storage));
+  at.onChanged();
 }
 
 /**
@@ -36,8 +97,8 @@ export function useStorageNews(onNote: (text: string) => void, onChanged: () => 
  */
 export function ScenarioStorage(): JSX.Element {
   const state = userFolderState.value;
-  const done = (text: string): void => {
-    storageNews.value = { text };
+  const done = (text: string, connected = false): void => {
+    storageNews.value = { text, connected };
   };
   return (
     <p class="scn-storage muted" data-storage={state.kind} aria-live="polite">
@@ -49,7 +110,7 @@ export function ScenarioStorage(): JSX.Element {
           class="ui-button ui-button--small"
           onClick={() => {
             void reconnectUserFolder().then((ok) => {
-              done(ok ? "Reconnected content/user." : "The browser did not allow the folder.");
+              done(ok ? "Reconnected content/user." : "The browser did not allow the folder.", ok);
             });
           }}
         >
@@ -63,10 +124,7 @@ export function ScenarioStorage(): JSX.Element {
           title="Pick the content/user folder of your 9to5 copy (or its content folder)"
           onClick={() => {
             void connectUserFolder().then((ok) => {
-              if (ok)
-                done(
-                  "Connected content/user. Save, Create, Copy and Delete now change files there.",
-                );
+              if (ok) done("Connected content/user. New scenarios are saved as files there.", true);
             });
           }}
         >
@@ -118,7 +176,7 @@ export function ScenarioToolbar(props: {
 
 /** Picks another `content/user/` folder when the remembered one is the wrong one. */
 function ChangeFolderButton(props: {
-  readonly done: (message: string) => void;
+  readonly done: (message: string, connected: boolean) => void;
 }): JSX.Element | null {
   if (folderPicker() === undefined) return null;
   return (
@@ -128,7 +186,7 @@ function ChangeFolderButton(props: {
       title="Pick another content/user folder if this is the wrong one"
       onClick={() => {
         void connectUserFolder().then((ok) => {
-          if (ok) props.done("Now using the new content/user folder.");
+          if (ok) props.done("Now using the new content/user folder.", true);
         });
       }}
     >

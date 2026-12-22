@@ -57,13 +57,12 @@ export async function saveFolder(
   const base = folderById(id);
   const kept: StoredFolder | undefined = storedFolder(id);
   const root = userRoot();
-  if (root) {
-    // A scenario kept in this browser moves to disk whole on its first save after connecting.
+  // A scenario kept in this browser stays there until it is moved (SCR-842).
+  if (root && (isOnDisk(id) || kept === undefined)) {
     const whole = !isOnDisk(id) && base !== undefined;
     const texts = whole ? new Map([...textsOfFolder(base), ...changed]) : changed;
     const bins = new Map([...(whole ? base.assets : []), ...(assets ?? [])]);
     await writeScenarioFiles(root, name, texts, bins);
-    if (kept) await deleteBrowserFolder(storage, id);
     await refreshUserFolder();
     return "folder";
   }
@@ -143,9 +142,9 @@ export async function copyScenario(
 }
 
 /**
- * Deletes a scenario completely: the user folder with every file in it (on disk when it is in the
- * connected folder, and any copy in this browser). Returns what
- * happened, in words.
+ * Deletes one of your scenarios where the list shows it: the folder in the connected
+ * `content/user/` with every file in it, else the copy in this browser. Returns what happened, in
+ * words.
  */
 export async function deleteScenario(
   storage: StoragePort,
@@ -153,7 +152,6 @@ export async function deleteScenario(
 ): Promise<string | undefined> {
   if (row.source !== "user") return undefined;
   const root = userRoot();
-  const inBrowser = await deleteBrowserFolder(storage, row.id);
   if (root && isOnDisk(row.id)) {
     try {
       await removeScenarioDir(root, row.id.replace(/^user\//, ""));
@@ -164,5 +162,7 @@ export async function deleteScenario(
     await refreshUserFolder();
     return `Deleted ${row.name} and all its files from content/user.`;
   }
-  return inBrowser ? `Deleted ${row.name} from this browser.` : undefined;
+  return (await deleteBrowserFolder(storage, row.id))
+    ? `Deleted ${row.name} from this browser.`
+    : undefined;
 }

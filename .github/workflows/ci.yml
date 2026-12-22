@@ -1,6 +1,7 @@
 # GitHub Actions CI: the same checks as `npm run ci` (tools/ci-local.mjs) and .gitlab-ci.yml.
 # Every pull request and every push to main gets a downloadable 9to5.html artifact.
-# Pushes to main also publish that file to GitHub Pages once Pages is turned on (see README, CI).
+# Pushes to main also publish that file to GitHub Pages once Pages is turned on (see README, CI),
+# and produce a build report (unit tests, SBOM, static analysis). Pull requests skip those jobs.
 name: CI
 
 on:
@@ -80,7 +81,10 @@ jobs:
   report:
     name: Test report and coverage
     needs: test
-    if: always() && needs.test.result == 'success'
+    # Outside pull requests a failed run is merged too, so the build report can name the failures.
+    if: >-
+      always() && (needs.test.result == 'success' ||
+      (github.event_name != 'pull_request' && needs.test.result == 'failure'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -203,6 +207,69 @@ jobs:
           test "${{ needs.test.result }}" = success
           test "${{ needs.report.result }}" = success
           test "${{ needs.build-smoke.result }}" = success
+
+  # Static analysis (free for public repositories). Alerts also show under the Security tab.
+  # Not part of "Lint, test, build": findings never block a merge or the Pages preview.
+  codeql:
+    name: CodeQL analysis
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          output: codeql-results
+      - uses: actions/upload-artifact@v5
+        with:
+          name: codeql-sarif
+          path: codeql-results/
+          retention-days: 1
+
+  # One artifact with the unit test results, an SBOM and the static analysis results (issue #129).
+  build-report:
+    name: Build report
+    needs: [report, codeql]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      # A missing input is reported by the last-but-one step, so the rest still gets published.
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          name: test-reports
+          path: build-report/tests
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          name: codeql-sarif
+          path: build-report/static-analysis
+      - name: SBOM (CycloneDX) from the lockfile
+        run: |
+          mkdir -p build-report
+          npm sbom --sbom-format cyclonedx --package-lock-only > build-report/sbom.cdx.json
+      - name: Roll up the report
+        run: node tools/build-report.mjs build-report
+      - name: Upload build report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: build-report-${{ github.sha }}
+          path: build-report/
+          retention-days: 90
 
   # Live preview of main. Needs Settings > Pages > Source "GitHub Actions" and the repository
   # variable PAGES_ENABLED=true (Settings > Secrets and variables > Actions > Variables).

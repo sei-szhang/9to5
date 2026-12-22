@@ -6,6 +6,8 @@ import { Tabs } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { pickJustPlay } from "./just-play";
 import {
+  DEFAULT_FILTER,
+  EMPTY_TEXT,
   emptyProgress,
   filterRows,
   resetEp,
@@ -39,7 +41,7 @@ export function PlayLobby({
 }): JSX.Element {
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
-  const [filter, setFilter] = useState<SourceFilter>("all");
+  const [filter, setFilter] = useState<SourceFilter>(DEFAULT_FILTER);
   const all = useScenarios(storage, version);
   const rows = filterRows(all, filter);
   const played = useLastPlayed(storage, all);
@@ -54,8 +56,9 @@ export function PlayLobby({
       <p class="screen__lead">
         Pick a scenario to play. Manifest and Library count the elements it has out of all it could
         have, with a green ✓ when it has them all; a scenario with only a blueprint is still
-        playable. Play runs the 9-to-5 clock and starts a new day at 5 PM. Presets are read-only.
-        Your own scenarios go in <code>content/user/&lt;name&gt;/</code>, one folder each.
+        playable. Play runs the 9-to-5 clock and starts a new day at 5 PM. Built-in scenarios are
+        read-only. Your own scenarios go in <code>content/user/&lt;name&gt;/</code>, one folder
+        each.
       </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
         <button
@@ -64,11 +67,7 @@ export function PlayLobby({
           onClick={() => {
             const pick = pickJustPlay(rows);
             if (!pick) {
-              setNote(
-                filter === "all"
-                  ? "No scenario with a variant to play yet."
-                  : `No ${filter} scenario with a variant to play.`,
-              );
+              setNote("Just Play picks from the list below, and none of it can be played.");
               return;
             }
             location.hash = playHref(pick.row.id, undefined, pick.variant);
@@ -92,13 +91,17 @@ export function PlayLobby({
           setNote("");
         }}
       />
-      <ScenarioTable
-        rows={rows}
-        lobby={cells}
-        badge={(row) => (
-          <BadgeIcon badge={rowBadge(row, played.get(row.id))} loaded={played.has(row.id)} />
-        )}
-      />
+      {rows.length === 0 && all.length > 0 ? (
+        <p class="muted">{EMPTY_TEXT[filter]}</p>
+      ) : (
+        <ScenarioTable
+          rows={rows}
+          lobby={cells}
+          badge={(row) => (
+            <BadgeIcon badge={rowBadge(row, played.get(row.id))} loaded={played.has(row.id)} />
+          )}
+        />
+      )}
     </div>
   );
 }

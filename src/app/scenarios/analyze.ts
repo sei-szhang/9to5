@@ -87,6 +87,8 @@ export interface ScenarioSummary {
   readonly name: string;
   readonly description: string;
   readonly source: ScenarioSource;
+  /** The `.scnr` says `"collection": "premade"` (SCR-510); a built-in scenario without it is a test. */
+  readonly premade: boolean;
   readonly floors: number | undefined;
   /** The `.scnr` has variants (setups); without them only the blueprint can be played. */
   readonly hasSetup: boolean;
@@ -298,6 +300,7 @@ export function summarizeScenario(args: {
       return `${name} is not valid JSON${v.ok ? "" : `: ${v.message}`}`;
     }),
   ];
+  const pkgDoc = files.get(packageFileIn(args.id, files));
   const elements = {} as Record<ElementId, ElementState>;
   for (const el of ELEMENTS) elements[el.id] = elementState(el, pkg, files);
   const { floors, title } = planInfo(elements.blueprint, files);
@@ -306,6 +309,7 @@ export function summarizeScenario(args: {
     name: args.name ?? meta.name ?? prettyName(args.id),
     description: args.description ?? meta.description ?? title ?? "",
     source: args.source,
+    premade: isObject(pkgDoc) && pkgDoc.collection === "premade",
     floors,
     hasSetup: (pkg?.variants.length ?? 0) > 0,
     variants: pkg?.variants.map((v) => ({ id: v.id, name: v.player.name })) ?? [],

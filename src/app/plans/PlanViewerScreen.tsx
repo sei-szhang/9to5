@@ -5,7 +5,7 @@ import { hrefFor } from "../router";
 import type { ScenarioSummary } from "../scenarios/analyze";
 import { canPickScnr, importFromFile, pickAndImport, type ImportResult } from "../scenarios/import";
 import { createScenario, deleteScenario } from "../scenarios/store";
-import { filterRows, type SourceFilter } from "../scenarios/badges";
+import { DEFAULT_FILTER, EMPTY_TEXT, filterRows, type SourceFilter } from "../scenarios/badges";
 import { SourceFilterButtons } from "../scenarios/SourceFilterButtons";
 import { ScenarioTable } from "../scenarios/ScenarioTable";
 import { ScenarioToolbar } from "../scenarios/ScenarioToolbar";
@@ -24,7 +24,7 @@ export function PlanViewerScreen(props: {
   const { services, buildingId } = props;
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
-  const [filter, setFilter] = useState<SourceFilter>("all");
+  const [filter, setFilter] = useState<SourceFilter>(DEFAULT_FILTER);
   const rows = useScenarios(services.storage, version);
   const shown = filterRows(rows, filter);
   const bump = (): void => {
@@ -52,8 +52,9 @@ export function PlanViewerScreen(props: {
         lists everything in it. It has three sections of elements: the Blueprint (the building), the
         Library in <code>lib/</code> (furnishings, people, dialogue, tasks, schedules, quizzes) and
         the Manifest in <code>cfg/</code>, which says how each variant uses the Library. Create one
-        from scratch, or import a <code>.scnr</code> (a preset's works too) to copy it into your own
-        scenarios, in <code>content/user/&lt;name&gt;/</code>. Inspect opens one to view or edit.
+        from scratch, or import a <code>.scnr</code> (a built-in one's works too) to copy it into
+        your own scenarios, in <code>content/user/&lt;name&gt;/</code>. Inspect opens one to view or
+        edit.
       </p>
       <NewScenario services={services} onNote={setNote} onChanged={bump} />
       {note ? (
@@ -62,15 +63,16 @@ export function PlanViewerScreen(props: {
         </p>
       ) : null}
       <SourceFilterButtons filter={filter} onChange={setFilter} />
-      <ScenarioTable
-        rows={shown}
-        actions={(r) => (
-          <RowActions row={r} services={services} onNote={setNote} onChanged={bump} />
-        )}
-      />
       {shown.length === 0 && rows.length > 0 ? (
-        <p class="muted">No {filter} scenarios yet.</p>
-      ) : null}
+        <p class="muted">{EMPTY_TEXT[filter]}</p>
+      ) : (
+        <ScenarioTable
+          rows={shown}
+          actions={(r) => (
+            <RowActions row={r} services={services} onNote={setNote} onChanged={bump} />
+          )}
+        />
+      )}
     </div>
   );
 }

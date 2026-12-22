@@ -183,5 +183,20 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - There is no ride time: they leave one floor and appear at the other floor's arrival point.
 - On a floor that is not loaded they are not simulated; they count as being in the room they head for.
 - A walker who has waited 3 s for someone now walks on until past them. Before, they moved one step and waited again.
+
+## D-560: How the scenario lists work (SCR-510)
+
+- The mark is in the `.scnr`, not in a folder name, so no folder moved and no link or saved progress changed.
+- Test is the default for a built-in scenario, so a new one never reaches new players by accident.
+- The Source column says Test or Premade for built-in scenarios, and screen text says "built-in" where it said "preset".
+- The chosen filter is not remembered between visits.
+
+## D-570: How the build report is made (SCR-520)
+
+- The report jobs are skipped on pull requests, and the required check does not wait for them, so merging and the Pages preview are not slowed or blocked by findings.
+- Static analysis is CodeQL (free for public repositories). ESLint SARIF was left out: lint already fails on any warning, so it would always be empty.
+- The SBOM comes from `npm sbom` on the lockfile, and the HTML summary from `tools/build-report.mjs`, so no new dependency.
+- On a failed test run outside pull requests the shards are still merged, so the report names the failures.
+- The build report job fails when one of its three parts is missing.
 | D-551 | 2026-12-22 | How do minigames work on a phone, and can a game be restarted by closing it? | Every control is a tap target (Cable Connect and Inbox Sort also take a drag or swipe); keyboard keys are optional. Progress is kept in the attempt, so closing and reopening continues the same round and timed games wait while closed, with the menu open or while Help asks to confirm. | Human: every minigame should play well on mobile. |
 | D-552 | 2026-12-22 | What does a bank level hold, and where do Meeting Memory faces come from? | A level holds only the game's data (no answers: cables, slide moves and calendar places are solved in code). Meeting Memory draws four people from the people bank, with symbols when there are fewer. A Spreadsheet Sum round has exactly one right pair, so Help can grey out the rest. | Less to author, and nothing to contradict. |

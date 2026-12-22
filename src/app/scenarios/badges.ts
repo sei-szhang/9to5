@@ -4,13 +4,20 @@ import type { ScenarioSummary } from "./analyze";
  * Round-3c (SCR-150): the Play lobby's quick filters and the New / Updated marks.
  */
 
-/** The quick filters: every scenario, the presets built in, or your own (including browser-saved). */
-export type SourceFilter = "all" | "preset" | "user";
+/**
+ * The quick filters (SCR-510): every scenario, the built-in test scenarios, the built-in premade
+ * ones made to be played, or your own (including browser-saved).
+ */
+export type SourceFilter = "all" | "test" | "premade" | "user";
+
+/** New players see only the scenarios made for them. */
+export const DEFAULT_FILTER: SourceFilter = "premade";
 
 /** The filter buttons, in order. */
 export const SOURCE_FILTERS: readonly { readonly id: SourceFilter; readonly label: string }[] = [
   { id: "all", label: "All" },
-  { id: "preset", label: "Preset" },
+  { id: "test", label: "Test" },
+  { id: "premade", label: "Premade" },
   { id: "user", label: "User" },
 ];
 
@@ -20,8 +27,21 @@ export function filterRows(
   filter: SourceFilter,
 ): readonly ScenarioSummary[] {
   if (filter === "all") return rows;
-  return rows.filter((r) => (filter === "preset") === (r.source === "preset"));
+  return rows.filter((r) => {
+    if (r.source !== "preset") return filter === "user";
+    return filter === (r.premade ? "premade" : "test");
+  });
 }
+
+/** What a list says when its filter lets nothing through. */
+export const EMPTY_TEXT: Readonly<Record<SourceFilter, string>> = {
+  all: "No scenarios yet.",
+  test: "No test scenarios.",
+  premade:
+    "No premade scenarios yet: the first one is on the way. Meanwhile, Test shows small " +
+    "scenarios that try out the game's features, and All shows everything.",
+  user: "You have no scenarios of your own yet. Create or import one in the Scenario Inspector.",
+};
 
 /** A scenario never played is "new"; one updated after it was last played is "updated". */
 export type ScenarioBadge = "new" | "updated";

@@ -1050,3 +1050,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A variant may say its difficulty, its starting Reputation and social capital, and what each day asks for: goals (PP, a task, an epic, Reputation, social capital), how many of them must be met, bonus goals that pay EP, day-long limits, a midday check-in, and how extra PP carries over to the next day. A day that is not passed ends the run.
 - Reason: Human request, to gate progress, add difficulty and give variants different identities.
 - Impact on other modules / phases: All fields are optional, so existing scenarios load and play unchanged. The variant picker reads them. Delivered in steps: the format and starting values first, then the rules and screens.
+
+## SCR-531: A day's objectives gate the next day
+- Date / milestone: 2026-12-22 / playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/gameplay-design.md (day end, rewards); extends SCR-039 and SCR-530.
+- Change: A day with objectives shows them in a popup at its start (the first day's are part of the intro popup) and at the top of the task list. At 17:00 the results show each goal, limit and bonus with its current value and target. A day not passed ends the run: the next day cannot be started, and the player tries the day again from its morning or ends the run. Bonus goals pay their EP on a passed day. The midday check-in sends a notice when the day is not on track.
+- Reason: Human request.
+- Impact on other modules / phases: Days and variants without objectives play as before. Saves within the run stay. A new test scenario, Test: Objectives.

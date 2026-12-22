@@ -1,5 +1,6 @@
 import type { JSX } from "preact";
 import scenarioMap from "../../../docs/scenario-map.md?raw";
+import diagram from "./diagrams/scenario-map.svg";
 
 /** Bold and `code` spans of one line. */
 function inline(text: string): (string | JSX.Element)[] {
@@ -22,14 +23,17 @@ const cells = (line: string): string[] =>
 /** One block read from the lines: the element and the index of the next line. */
 type Block = readonly [JSX.Element, number];
 
-function codeBlock(lines: readonly string[], at: number, key: number): Block {
-  const body: string[] = [];
+/** The page's one mermaid block, shown as the SVG rendered from it (`npm run diagrams`). */
+function diagramBlock(lines: readonly string[], at: number, key: number): Block {
   let i = at + 1;
-  while (i < lines.length && !(lines[i] ?? "").startsWith("```")) body.push(lines[i++] ?? "");
+  while (i < lines.length && !(lines[i] ?? "").startsWith("```")) i += 1;
   return [
-    <pre key={key} class="scn-map__diagram">
-      {body.join("\n")}
-    </pre>,
+    <img
+      key={key}
+      class="scn-map__diagram"
+      src={diagram}
+      alt="Which Config and Library tabs use names from which Library tabs"
+    />,
     i + 1,
   ];
 }
@@ -101,7 +105,7 @@ function headingBlock(line: string, at: number, key: number): Block {
 /** The block that starts at line `at`, or undefined for a blank line. */
 function blockAt(lines: readonly string[], at: number, key: number): Block | undefined {
   const line = lines[at] ?? "";
-  if (line.startsWith("```")) return codeBlock(lines, at, key);
+  if (line.startsWith("```mermaid")) return diagramBlock(lines, at, key);
   if (/^#{1,3} /.test(line)) return headingBlock(line, at, key);
   if (line.startsWith("|")) return tableBlock(lines, at, key);
   if (line.startsWith("- ")) return listBlock(lines, at, key);
@@ -110,7 +114,7 @@ function blockAt(lines: readonly string[], at: number, key: number): Block | und
 
 /**
  * A small Markdown reader for the scenario map: headings, paragraphs, bullet lists, tables and
- * code blocks (the block diagrams). It reads only what that page uses.
+ * the mermaid diagram. It reads only what that page uses.
  */
 export function Markdown({ text }: { readonly text: string }): JSX.Element {
   const lines = text.split("\n");
@@ -128,5 +132,6 @@ export function Markdown({ text }: { readonly text: string }): JSX.Element {
 
 /** The scenario map page (docs/scenario-map.md), for the Help button of the Scenario Editor. */
 export function MapHelp(): JSX.Element {
-  return <Markdown text={scenarioMap} />;
+  // The popup has the page's title already, so the first heading is left out.
+  return <Markdown text={scenarioMap.replace(/^# .*\n/, "")} />;
 }

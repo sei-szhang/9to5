@@ -1,4 +1,4 @@
-/** The diagram each Help! page shows (drawn as inline SVG in `HelpApp.tsx`). */
+/** The diagram each Help! page shows (`diagrams/<name>.mmd`). */
 export type HelpDiagram = "flow" | "controls" | "tasks" | "points" | "calendar" | "access";
 
 /** One page of the Help! manual. */
@@ -14,7 +14,7 @@ export interface HelpPage {
 
 /**
  * The pages of the Help! app, in order. Add a page here for every new feature (and a diagram key
- * with its SVG in `HelpApp.tsx` when a picture helps): docs/playtest-harness.md says so.
+ * with its Mermaid source in `diagrams/` when a picture helps): docs/playtest-harness.md says so.
  */
 export const HELP_PAGES: readonly HelpPage[] = [
   {
@@ -52,7 +52,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Stuck? Task Help Request lets you ask for a hint; it then needs a cooldown before you can ask again.",
       "Closing a task window does not abandon it. Reopen it from the task list.",
       "For errands, the character sheet (H) has an Inventory tab: what you carry, and when and where you picked up and delivered each item.",
-      "Some tasks form an epic: finish one to open the next. The task list shows the epic with your progress, and finishing all of it can pay a reward.",
+      "Some tasks form an epic: finish one to open the next. The task list shows the epic with your progress, and finishing all of it can pay a reward. A step that is not open yet says what to do, and so do the people it involves.",
     ],
     diagram: "tasks",
   },

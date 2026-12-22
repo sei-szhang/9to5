@@ -37,6 +37,10 @@ describe("Test: Epics preset", () => {
     expect(g.walkToCoworker("devon-at-office")).toBe(true);
     const offer = g.talkTo("devon-at-office")?.offer;
     g.accept(offer?.id ?? "");
+    // Coworkers in the chain say what comes first.
+    expect(g.run.chainHints("mira-at-office")).toEqual([
+      '"Collect your welcome parcel" comes after "Sign in". Finish that first.',
+    ]);
     g.answerTrivia(offer?.id ?? "");
     expect(g.run.canAccept("mon-stock")).toBe(false);
 
@@ -47,8 +51,16 @@ describe("Test: Epics preset", () => {
     expect(g.run.turnIn("mira-at-office")).toHaveLength(1);
     expect(said()).toContain("Task reward: you unlocked Supply storage 108.");
 
-    g.accept("mon-stock");
+    // The next step is in the Inbox: the notice, the task list and Sam all say so.
+    const inbox = "Accept it in your Inbox, at your computer";
+    expect(said()).toContain(`Now available: Count the stock with Sam. ${inbox}.`);
+    expect(g.run.epics()[0]?.tasks[2]).toMatchObject({ state: "open", next: inbox });
     expect(g.walkToCoworker("sam-in-storage")).toBe(true);
+    expect(g.run.chainHints("sam-in-storage")).toEqual([
+      `About "Count the stock with Sam": ${inbox}.`,
+    ]);
+    g.accept("mon-stock");
+    expect(g.run.chainHints("sam-in-storage")).toEqual([]);
     expect(g.talkTo("sam-in-storage")?.talkTasks.map((a) => a.id)).toEqual(["mon-stock"]);
     expect(g.run.confirmTalk("mon-stock")).toBe(true);
     expect(said()).toContain("Epic complete: First day setup. Epic reward: 5 EP, 10 PP.");

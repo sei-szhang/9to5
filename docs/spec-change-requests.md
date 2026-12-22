@@ -654,6 +654,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human request: the task menu shows the hierarchy with epic information at the top.
 - Impact on other modules / phases: game (task list).
 
+## SCR-280: Scenario Editor tab names and help diagrams
+- Date / milestone: 2026-12-22 / playtest feedback, items 20 and 21
+- Status: implemented-pending-spec
+- Spec sections affected: Scenario Editor layout (SCR-045, SCR-054, SCR-100, SCR-102); Help! app.
+- Change: Every JSON format has its own tab name. In the Library the furnishing bank and the GLB models are one **Assets** tab with Edit, GLB and Create from AI; the schedule bank's tab is **Events**. Config keeps **Furnishings** and **Schedule**. The editor's Help shows one diagram of which tabs use which, and lists each file once. On each file's Edit sub-tab, **Go to** buttons next to Validate JSON open the files it uses. No file names or formats change.
+- Reason: Human feedback: two tabs shared a name, and the help repeated itself with diagrams that were hard to read.
+- Impact on other modules / phases: none on data.
+
 ## SCR-260: Settings confirmations, model list and graphics presets
 
 - Date / milestone: 2026-12-22, playtest feedback
@@ -719,6 +727,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A run lasts only while its scenario is on screen. The day-end checkpoint and the "Continue where you left off?" screen are gone, as is the Checkpoints row in Settings → Data; checkpoints stored earlier are removed. What stays between plays: the scenario's EP bank and each variant's best PP and furthest day, written when a day ends. Leaving mid-run keeps the finished days' results and drops everything after the last day end. Going back to an earlier morning (Saves tab) works within the run only.
 - Reason: Human feedback: a stored run can break when its scenario changes, and could collect EP or PP twice.
 - Impact on other modules / phases: run state no longer needs a text form (the save codec is removed), so new run state needs only `snapshot` and `restore`.
+
+## SCR-360: Next-step hints for chained tasks
+- Date / milestone: 2026-12-22 / round 3c follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: Task list; coworker dialog; notifications (SCR-240 to SCR-242).
+- Change: A task of an epic that is not accepted yet says where to get it (Inbox, a coworker and room, a later day or mail time, a meeting) instead of "Not accepted yet". A coworker involved in a chained task says what must be finished first, or where to accept it. A notification says when finishing a task makes another available.
+- Reason: Human feedback: it was not clear why "Count the stock with Sam" could not be accepted after the parcel; it was waiting in the Inbox.
+- Impact on other modules / phases: workweek (`whereToGet`, `chainHints`, `onTaskOpened`), game.
 
 ## SCR-340: Inventory tab with a pick-up and delivery log
 

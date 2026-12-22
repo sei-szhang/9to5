@@ -36,7 +36,7 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-furnishing-bank",
-    label: "Furnishings",
+    label: "Assets",
     group: "library",
     depends: [],
     about: "the furniture and props that can be placed, with models and sizes",
@@ -82,7 +82,7 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-schedule-bank",
-    label: "Schedule",
+    label: "Events",
     group: "library",
     depends: ["9to5-task-bank", "9to5-dialogue-bank"],
     about:
@@ -164,6 +164,36 @@ export const FORMATS: readonly FormatInfo[] = [
       "the ways to play the scenario: who the player is, the intro popup text (background, level, role, goal), where the day starts and which configs it uses",
   },
 ];
+
+/**
+ * The formats whose ids or keys each format names, for the editor's "Go to" buttons and the help
+ * diagram. Narrower than {@link FormatInfo.depends}, which is what an AI needs to read.
+ */
+export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
+  "9to5-dialogue-bank": [FLOOR, "9to5-people-bank"],
+  "9to5-task-bank": [FLOOR, "9to5-trivia-bank", "9to5-puzzle-bank", "9to5-setup"],
+  "9to5-schedule-bank": ["9to5-task-bank", "9to5-dialogue-bank"],
+  "9to5-setup": [
+    FLOOR,
+    "9to5-people-bank",
+    "9to5-dialogue-bank",
+    "9to5-task-bank",
+    "9to5-furnishing-layout",
+  ],
+  "9to5-furnishing-layout": [FLOOR, "9to5-furnishing-bank"],
+  "9to5-player-schedule-setup": ["9to5-schedule-bank", "9to5-task-bank", "9to5-setup"],
+  "9to5-building-finishes": [FLOOR, "9to5-decoration-bank"],
+  "9to5-access": [FLOOR],
+  [VARIANTS_FORMAT]: [
+    FLOOR,
+    "9to5-setup",
+    "9to5-furnishing-layout",
+    "9to5-player-schedule-setup",
+    "9to5-gameplay-rules",
+    "9to5-building-finishes",
+    "9to5-access",
+  ],
+};
 
 /** The info of a format, or undefined for an unknown one. */
 export function infoOf(format: string): FormatInfo | undefined {

@@ -1,4 +1,5 @@
 import floorExampleText from "../../../docs/blueprint-spec/schema-example.json?raw";
+import bestPractices from "../../../docs/scenario-designs/best-practices.md?raw";
 import { fileInstructions, scenarioInstructions } from "./ai-prompts";
 import { PACKAGE_FORMAT } from "../../workweek";
 import { bundledFolder } from "./bundled";
@@ -111,13 +112,17 @@ export function writingOrder(): string[] {
   return [...order, PACKAGE_FORMAT];
 }
 
-/** Everything an AI needs to write a whole scenario: all schemas, examples and current files. */
+/**
+ * Everything an AI needs to write a whole scenario: all schemas, examples and current files, and the
+ * best practices for designing one.
+ */
 function wholePack(files: ReadonlyMap<string, string>): AiPack {
   const entries = new Map<string, ZipEntry>();
   for (const f of FORMATS) addFormat(entries, f.format);
   for (const [name, text] of files) entries.set(`current/${name}`, entry(`current/${name}`, text));
   const instructions = scenarioInstructions(writingOrder());
   entries.set("INSTRUCTIONS.md", entry("INSTRUCTIONS.md", instructions));
+  entries.set("BEST-PRACTICES.md", entry("BEST-PRACTICES.md", bestPractices));
   return {
     zipName: "9to5-create-from-ai-scenario.zip",
     entries: [...entries.values()],

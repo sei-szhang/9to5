@@ -6,7 +6,7 @@ import {
   checkAccess,
   checkReferences,
   loadScenarioFiles,
-  manifestOf,
+  loadListOf,
   readPackage,
   WorkWeekRun,
   type AccessConfig,
@@ -20,7 +20,7 @@ const DIR = "content/preset/test-access/";
 const PACKAGE = "test-access.scnr";
 const readFile = (n: string): unknown => JSON.parse(readFileSync(DIR + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;
-const FILES = loadScenarioFiles(readFile, manifestOf(pkg, pkg.variants[0]!)!).files!;
+const FILES = loadScenarioFiles(readFile, loadListOf(pkg, pkg.variants[0]!)!).files!;
 const PLAN = validateBlueprint(readFile("bp/blueprint.json")).plan!;
 const START = { floorId: "f1-floor", spaceId: "f1-office-west" };
 const EAST = "f1-door-office-east";
@@ -170,7 +170,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
   });
 });
 
-describe("access config checks (SCR-201)", () => {
+describe("Access element checks (SCR-201)", () => {
   it("accepts the preset, and a variant without an access file", () => {
     expect(check(FILES)).toEqual([]);
     expect(check({ ...FILES, access: undefined })).toEqual([]);

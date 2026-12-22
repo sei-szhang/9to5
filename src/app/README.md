@@ -18,7 +18,7 @@ Shell, routing, screens and the composition root. Area: **Shell**.
   `user-folder.ts` reads and writes the connected `content/user/` folder (File System Access, grant
   kept in IndexedDB) and holds the storage status; `store.ts` saves, creates, imports and deletes
   (connected folder, else `browser.ts` browser storage); `import.ts` imports a `.scnr` (or a .zip);
-  `open.ts` loads a folder through its `.scnr` as a scenario variant or a lone blueprint; `ScenarioTable`, `ScenarioToolbar` and `ScenarioViewer` (Setup / Blueprint / Library tabs with Save and
+  `open.ts` loads a folder through its `.scnr` as a scenario variant or a lone blueprint; `ScenarioTable`, `ScenarioToolbar` and `ScenarioViewer` (Blueprint / Manifest / Library tabs with Save and
   Discard, `JsonFile`, `zip.ts` for Export zip) are the shared UI.
 - **Play lobby**: `play/PlayLobby.tsx` is the table, with a Play button for every
   scenario. `play/building-catalog.ts` only lists buildings saved in the browser.

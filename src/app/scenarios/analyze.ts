@@ -71,7 +71,7 @@ export interface ElementState {
 }
 
 /** The two file groups the Play lobby counts, as the Scenario Editor's tabs name them. */
-export type CountGroup = "config" | "library";
+export type CountGroup = "manifest" | "library";
 
 /** How many of a group's possible files a scenario has, and the names of those it lacks. */
 export interface GroupCount {
@@ -132,7 +132,7 @@ type LibKey =
   | "puzzleBanks";
 type CfgKey = "setup" | "furnishingLayout" | "playerSchedule" | "rules" | "finishes" | "access";
 
-/** Which library and config entries of a `.scnr` make up each element. */
+/** Which Library and Manifest entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
   Record<Exclude<ElementId, "blueprint">, readonly [readonly LibKey[], readonly CfgKey[]]>
 > = {
@@ -146,7 +146,7 @@ const ELEMENT_FILES: Readonly<
   quizzes: [["triviaBank", "puzzleBanks"], []],
 };
 
-/** The files a package names for an element (every variant's configs together). */
+/** The files a package names for an element (every variant's Manifest elements together). */
 function namedFiles(pkg: ScenarioPackage, id: ElementId): readonly string[] {
   if (id === "blueprint") return [pkg.blueprint];
   const [libKeys, cfgKeys] = ELEMENT_FILES[id];
@@ -310,7 +310,7 @@ export function summarizeScenario(args: {
     variants: pkg?.variants.map((v) => ({ id: v.id, name: v.player.name })) ?? [],
     elements,
     counts: {
-      config: countGroup("config", pkg, files),
+      manifest: countGroup("manifest", pkg, files),
       library: countGroup("library", pkg, files),
     },
     files: [...new Set([...files.keys(), ...raw.keys()])].sort(),
@@ -359,7 +359,7 @@ export interface FileLayout {
   readonly library: readonly string[];
 }
 
-/** The group of each file a package names: blueprint, library banks, variant configs. */
+/** The group of each file a package names: blueprint, library banks, Manifest elements. */
 function rolesOf(pkg: ScenarioPackage): Map<string, FileGroup> {
   const roles = new Map<string, FileGroup>([[pkg.blueprint, "blueprint"]]);
   if (pkg.variantsFile !== undefined) roles.set(pkg.variantsFile, "setup");

@@ -30,11 +30,13 @@ describe("the scenario map page (SCR-100)", () => {
     }
   });
 
-  it("draws the same links between Config and Library tabs as the Go to buttons", () => {
+  it("draws the same links between Manifest and Library tabs as the Go to buttons", () => {
     const diagram = /```mermaid\n([\s\S]*?)```/.exec(doc)?.[1] ?? "";
     const nodes = new Map<string, string>();
-    for (const [, id, label, config] of diagram.matchAll(/^ {2}(\w+)\[(\w+)\](:::config)?$/gm)) {
-      const group = config ? "config" : "library";
+    for (const [, id, label, manifest] of diagram.matchAll(
+      /^ {2}(\w+)\[(\w+)\](:::manifest)?$/gm,
+    )) {
+      const group = manifest ? "manifest" : "library";
       const format = FORMATS.find((f) => f.group === group && f.label === label)?.format;
       if (id !== undefined && format !== undefined) nodes.set(id, format);
     }

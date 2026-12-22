@@ -166,6 +166,14 @@ try {
   await shot("calendar-week");
   await page.keyboard.press("Escape");
   await calendar.waitFor({ state: "detached", timeout: TIMEOUT });
+  step = "people: P opens, search, Esc closes";
+  const people = page.getByRole("dialog", { name: "People" });
+  await page.keyboard.press("KeyP");
+  await people.waitFor({ timeout: TIMEOUT });
+  await people.getByLabel("Search people").fill("priya");
+  await shot("people");
+  await page.keyboard.press("Escape");
+  await people.waitFor({ state: "detached", timeout: TIMEOUT });
   step = "G opens Settings";
   // G opens Settings.
   await page.keyboard.press("KeyG");

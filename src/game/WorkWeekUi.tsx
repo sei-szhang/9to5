@@ -1,5 +1,6 @@
-import { createContext, type JSX } from "preact";
-import { useContext, useEffect, useReducer, useRef, useState } from "preact/hooks";
+import type { JSX } from "preact";
+import { useEffect, useState } from "preact/hooks";
+import { MeetingCard } from "./Calendar";
 import {
   arrangeTasks,
   DIFFICULTY_COLORS,
@@ -26,42 +27,8 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 
-/** Re-renders the caller whenever the run changes. */
-export function useRun(run: WorkWeekRun | undefined): void {
-  const [, bump] = useReducer((n: number) => n + 1, 0);
-  useEffect(
-    () =>
-      run?.subscribe(() => {
-        bump(undefined);
-      }),
-    [run],
-  );
-}
-
-/** True while the game menu is open on top of a panel: the panel shows but takes no input. */
-export const PausedContext = createContext(false);
-
-/**
- * Captures keys while a panel is open (typing never moves the player); Esc closes it. While the
- * game menu is on top of the panel it lets every key through to the menu.
- */
-export function useModalKeys(onClose: () => void): void {
-  const close = useRef(onClose);
-  close.current = onClose;
-  const paused = useRef(false);
-  paused.current = useContext(PausedContext);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (paused.current) return;
-      e.stopImmediatePropagation();
-      if (e.code === "Escape") close.current();
-    };
-    window.addEventListener("keydown", onKey, { capture: true });
-    return () => {
-      window.removeEventListener("keydown", onKey, { capture: true });
-    };
-  }, []);
-}
+import { useRun } from "./ww-hooks";
+export { PausedContext, useModalKeys, useRun } from "./ww-hooks";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
@@ -156,6 +123,9 @@ export function InboxApp({ run }: { readonly run: WorkWeekRun }): JSX.Element {
               const o = run.offers.get(id);
               return o ? <OfferCard key={id} run={run} offer={o} /> : null;
             })}
+            {msg.meetingId !== undefined ? (
+              <InviteCard run={run} meetingId={msg.meetingId} />
+            ) : null}
           </>
         ) : (
           <p class="computer__note">Select a message.</p>
@@ -163,6 +133,15 @@ export function InboxApp({ run }: { readonly run: WorkWeekRun }): JSX.Element {
       </div>
     </div>
   );
+}
+
+/** The meeting an invitation points to, with Accept and Decline (round 3 item 27, #103). */
+function InviteCard(props: {
+  readonly run: WorkWeekRun;
+  readonly meetingId: string;
+}): JSX.Element | null {
+  const entry = props.run.calendar().find((e) => e.meeting.id === props.meetingId);
+  return entry ? <MeetingCard run={props.run} entry={entry} /> : null;
 }
 
 /** "Active", "Solved", "Submitted, not solved", "Abandoned", "Expired" or "Done". */

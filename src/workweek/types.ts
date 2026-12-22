@@ -388,6 +388,11 @@ export interface MeetingCandidate {
   readonly start: string;
   readonly end: string;
   readonly roomKey: string;
+  /**
+   * For a meeting with no invitation: "HH:MM" on its day when it appears on the calendar
+   * unannounced (before its start). Absent: on the calendar from the start of the run.
+   */
+  readonly appearsAt?: string;
 }
 
 /** `9to5-player-schedule-setup`: the week of mail and meeting pools. */

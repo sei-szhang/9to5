@@ -2,7 +2,7 @@ import type { Vec2 } from "../core";
 import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
-export type MarkerKind = "computer" | "person";
+export type MarkerKind = "computer" | "person" | "meeting";
 
 /** An interactable thing that can show up on the maps once its room has been explored. */
 export interface MapMarker {
@@ -14,6 +14,8 @@ export interface MapMarker {
   readonly kind: MarkerKind;
   /** "Your computer", or the person's name. */
   readonly label: string;
+  /** Shown before its room is explored (meeting rooms, SCR-140). */
+  readonly always?: boolean;
 }
 
 /** Serializable form of {@link Discovery}, small enough to put into a save. */
@@ -65,7 +67,9 @@ export class Discovery {
 
   /** The markers on `floorId` whose room has been explored. */
   visible(markers: readonly MapMarker[], floorId: string): MapMarker[] {
-    return markers.filter((m) => m.floorId === floorId && this.has(floorId, m.roomId));
+    return markers.filter(
+      (m) => m.floorId === floorId && (m.always === true || this.has(floorId, m.roomId)),
+    );
   }
 
   toJSON(): DiscoveryState {
@@ -107,6 +111,15 @@ export function drawMarkers(
       ctx.strokeRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
       ctx.fillStyle = "#4fc3f7";
       ctx.fillRect(q[0] - r * 0.6, q[1] - r * 0.6, r * 1.2, r * 0.8);
+    } else if (m.kind === "meeting") {
+      // A calendar page: purple sheet with a white header strip.
+      ctx.fillStyle = "#7e57c2";
+      ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
+      ctx.strokeRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(q[0] - r, q[1] - r, 2 * r, r * 0.55);
+      ctx.fillRect(q[0] - r * 0.5, q[1] - r * 0.05, r * 0.35, r * 0.35);
+      ctx.fillRect(q[0] + r * 0.15, q[1] - r * 0.05, r * 0.35, r * 0.35);
     } else {
       ctx.fillStyle = "#d9534f";
       ctx.beginPath();

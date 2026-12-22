@@ -26,6 +26,7 @@ import {
   type WorkWeekModal,
   type WorkWeekNotify,
 } from "./WorkWeekLayer";
+import { teleportToMeeting } from "./meeting-teleport";
 import type { ComputerApp } from "./ComputerScreen";
 import { HelpApp } from "./HelpApp";
 import { IntroPopup } from "./IntroPopup";
@@ -396,6 +397,15 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "tasks" });
+      },
+    },
+    {
+      id: "calendar",
+      label: "Calendar",
+      key: "C",
+      enabled: ww.run !== undefined,
+      run: () => {
+        ww.setModal({ t: "calendar" });
       },
     },
     {
@@ -1261,11 +1271,12 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ],
   ["M, Tab, or click the minimap", "Open or close the floor map"],
   ["T", "Open or close the task list (Esc also closes it)"],
+  ["C", "Open or close the calendar (Esc also closes it)"],
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
   ["L", "Open or close the log"],
   [
     "Menu button (bottom left)",
-    "Map (M), Tasks (T), Chat (Enter), Log (L) and Settings (G); Esc opens it",
+    "Map (M), Tasks (T), Calendar (C), Chat (Enter), Log (L) and Settings (G); Esc opens it",
   ],
   ["G", "Open Settings"],
   ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],
@@ -1427,6 +1438,15 @@ function DayAndComputer(props: {
           llmOn={props.chat?.available === true}
           setBadges={(b) => {
             props.session.current?.setCoworkerBadges(b);
+          }}
+          onTeleport={(id) => {
+            const msg = teleportToMeeting(run, props.session.current, id);
+            if (msg === undefined) {
+              setModal(undefined);
+              const m = run.meeting(id);
+              if (m) props.notify?.("mail", `Teleported to the door of ${m.title}.`);
+            }
+            return msg;
           }}
         />
       ) : null}

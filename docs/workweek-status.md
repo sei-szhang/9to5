@@ -38,6 +38,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (walking PR) | Walking coworkers: `walk` in coworker placements (random rooms or a route; random waits or scheduled times); slower than the player, give way, stop when clicked or chatted to; Full Scenario Test has Priya, Theo and Lena walking; headless `g.coworker(id)` | SCR-110, D-170 |
 | (fetch PR) | Fetch tasks finish: use the bound pickup, carry the item (HUD), turn it in to the coworker or room; dropped on abandon or expiry; "Test: NPC behaviours" has a parcel shelf by the start desk; lobby "Updated" compares full timestamps | SCR-190, SCR-191, D-250 |
 | (greetings PR) | Greeting coworkers: `greets` on a placement, greeting line pools in the dialogue bank; a walker greets when the player enters their cone, a standing one on approach, once a day, no LLM; bubble plus chat line | SCR-170, D-230 |
+| (meetings PR) | Meetings resolved with the run seed (no overlaps, end by 16:30); invitations in the Inbox (Accept/Decline) or meetings that just appear on the calendar (`appearsAt`, unannounced); Calendar (C) with Day/Week views and a current-time line; one teleport to the room's door while a meeting is starting; meeting rooms on the maps; Help! page | SCR-140, D-200 |
 
 How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Play". Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 
@@ -56,6 +57,8 @@ How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Pl
 
 - 1.2: skills, global Reputation, saves that survive a reload. Local chat (Enter) exists: SCR-038, D-091.
 - 1.3: Calendar and meetings. Meeting invites are not delivered yet.
+- 1.2: skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload. Local chat (Enter) exists: SCR-038, D-091.
+- 1.3: joining a meeting, its activity and rewards (#104, #105). The Calendar, invitations and the teleport are done (SCR-140); `WorkWeekRun` has the API for the flow (`onMeetingStatus`, `meetingTasks`, `setAttendance`, `entranceSpot`).
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 
 ## Testing

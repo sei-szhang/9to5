@@ -316,6 +316,12 @@
       "floorId": "f1-floor",
       "spaceId": "f1-conference",
       "entranceConnectionId": "f1-door-conference"
+    },
+    {
+      "key": "upstairs-conference",
+      "floorId": "f2-floor",
+      "spaceId": "f2-conference",
+      "entranceConnectionId": "f2-door-conference"
     }
   ],
   "personBindings": [

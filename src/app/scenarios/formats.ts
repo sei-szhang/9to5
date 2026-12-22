@@ -84,7 +84,8 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Schedule",
     group: "library",
     depends: ["9to5-task-bank"],
-    about: "the timed events of a working day and the tasks they offer",
+    about:
+      "the emails of the week and the meeting templates (title and the ordered meeting tasks they run)",
   },
   {
     format: "9to5-trivia-bank",
@@ -120,7 +121,8 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Schedule",
     group: "config",
     depends: [FLOOR, "9to5-schedule-bank", "9to5-task-bank"],
-    about: "which schedule entries the player's day uses and where they happen",
+    about:
+      "which emails arrive when and the meeting candidates of each day: meetingsToSelect of them are drawn with the run seed (no overlaps, all ending by 16:30, in a room key from the Coworkers config); a meeting is announced either by an email with meetingCandidateId (an invitation) or, without one, is on the calendar from the start or appears unannounced at appearsAt",
   },
   {
     format: "9to5-gameplay-rules",

@@ -61,6 +61,21 @@
       "taskIds": [
         "meeting-delivery"
       ]
+    },
+    {
+      "id": "team-stand-up",
+      "title": "Team stand-up",
+      "taskIds": [
+        "meeting-delivery"
+      ]
+    },
+    {
+      "id": "weekly-review",
+      "title": "Weekly review",
+      "taskIds": [
+        "meeting-purpose",
+        "planning-medium"
+      ]
     }
   ]
 }

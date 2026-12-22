@@ -1223,8 +1223,17 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Status: implemented.
 - Spec sections affected: 05-gameplay.md §8 (social capital).
 - Change: "Test social interaction" stays when an LLM is connected (3 per coworker per run). The scored chat is counted apart: one per coworker per day, at half its points, and within the type's ranges when the type has them. Before, a connected LLM replaced the questions and shared the limit of 3.
-- Reason: human asked for both. The share of one half is Claude's suggestion, not yet confirmed (D-720).
+- Reason: human asked for both. The share of one half was confirmed by the human (D-720).
 - Impact on other modules / phases: none on data formats. The circles over a head count the offline questions only.
+
+## SCR-672: A circle for today's AI chat
+
+- Date / milestone: 2026-12-22 / Launch Week mechanics.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §8; 07-world-rendering-camera.md (overhead labels).
+- Change: a coworker whose chat has counted today shows one blue circle over their head, apart from the gold question circles; it is gone the next day. Their dialog shows the same circle, empty until the chat counts.
+- Reason: human asked for it, and confirmed that the chat counts for half.
+- Impact on other modules / phases: none on data formats.
 
 ## SCR-690: Minigames show what happened; Submit in Cable Connect and Spot the Typo
 

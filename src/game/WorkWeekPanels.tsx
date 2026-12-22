@@ -453,6 +453,10 @@ function SocialPanel(props: {
       </p>
       {props.llmOn ? (
         <p class="ww-social__hint" data-testid="social-chat-hint">
+          <span
+            class={`ww-social__dot ww-social__dot--chat${run.chatScoredToday(coworkerId) ? " is-on" : ""}`}
+            data-testid="social-chat-dot"
+          />{" "}
           {run.chatScoredToday(coworkerId)
             ? `Today's chat with ${props.name} has counted.`
             : `Chat with ${props.name} (Enter): one chat a day can also count.`}

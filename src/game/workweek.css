@@ -643,6 +643,11 @@
   background: currentColor;
   opacity: 1;
 }
+.ww-social__dot--chat {
+  display: inline-block;
+  vertical-align: middle;
+  color: #1c86c4;
+}
 .ww-social__rolls {
   margin-top: 0.5rem;
 }

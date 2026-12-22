@@ -559,7 +559,13 @@ export function coworkerBadges(run: WorkWeekRun): Map<string, CoworkerBadge> {
   for (const c of run.files.setup.coworkerPlacements) {
     const kind = run.badge(c.id);
     const mark = coworkerMark(run, c.id);
-    badges.set(c.id, { kind, label: BADGE_LABEL[kind], social: run.socialCount(c.id), mark });
+    badges.set(c.id, {
+      kind,
+      label: BADGE_LABEL[kind],
+      social: run.socialCount(c.id),
+      chat: run.chatScoredToday(c.id),
+      mark,
+    });
   }
   return badges;
 }
@@ -569,7 +575,9 @@ function useBadges(run: WorkWeekRun, hud: HudState | undefined, setBadges: SetBa
   const badges = coworkerBadges(run);
   const marks = itemMarks(run);
   const key = [
-    ...[...badges].map(([id, b]) => `${id}:${b.kind}:${String(b.social ?? 0)}:${b.mark ?? ""}`),
+    ...[...badges].map(
+      ([id, b]) => `${id}:${b.kind}:${String(b.social ?? 0)}:${String(b.chat)}:${b.mark ?? ""}`,
+    ),
     ...[...marks].map(([id, m]) => `${id}:${m}`),
   ].join("|");
   useEffect(() => {

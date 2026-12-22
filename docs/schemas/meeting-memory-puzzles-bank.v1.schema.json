@@ -36,6 +36,88 @@
             "type": "integer",
             "minimum": 15,
             "maximum": 30
+          },
+          "people": {
+            "description": "The four faces to match. Left out, they are drawn from the scenario's coworkers.",
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "personId": {
+                      "description": "Someone in the people bank; the card shows their first name.",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    }
+                  },
+                  "required": [
+                    "personId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "description": "A person made up for this level; the card shows the name as written.",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16
+                    },
+                    "person": {
+                      "type": "object",
+                      "description": "How this person looks. Every field is optional; a missing one takes the default figure's.",
+                      "properties": {
+                        "height": {
+                          "enum": [
+                            "short",
+                            "medium",
+                            "tall"
+                          ]
+                        },
+                        "size": {
+                          "enum": [
+                            "small",
+                            "medium",
+                            "large"
+                          ]
+                        },
+                        "skinColor": {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        },
+                        "clothingColor": {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        },
+                        "hair": {
+                          "type": "boolean"
+                        },
+                        "hairColor": {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        },
+                        "face": {
+                          "enum": [
+                            "sad",
+                            "neutral",
+                            "happy"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 4,
+            "maxItems": 4
           }
         },
         "required": [

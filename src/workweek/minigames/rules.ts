@@ -1,4 +1,4 @@
-import type { Rng } from "../../core";
+import type { PersonLookInput, Rng } from "../../core";
 import type { Answers, Cell, Levels, MinigameType, Placement } from "./types";
 
 /** Side of the Cable Connect grid. */
@@ -9,7 +9,7 @@ export const STAPLER_PRESSES = 6;
 export const STAPLER_HITS = 3;
 /** Seconds a Stapler Timing game lasts. */
 export const STAPLER_SECONDS = 30;
-/** Wrong words Spot the Typo allows before it ends. */
+/** Wrong words Spot the Typo scores: typos marked after that many count for nothing. */
 export const TYPO_MISSES = 3;
 /** Emails Inbox Sort's help files for the player. */
 export const INBOX_HELPED = 6;
@@ -26,6 +26,54 @@ export function shuffledOrder(n: number, rng: Rng): number[] {
     [out[i], out[j]] = [out[j] ?? 0, out[i] ?? 0];
   }
   return out;
+}
+
+// --- Meeting Memory --------------------------------------------------------------------
+
+/** A face as Meeting Memory shows it: the name under it and how the person looks. */
+export interface MemoryCard {
+  readonly label: string;
+  readonly look: PersonLookInput | undefined;
+}
+
+type Coworkers = readonly {
+  readonly id: string;
+  readonly name: string;
+  readonly person?: PersonLookInput | undefined;
+}[];
+
+/** The four faces of a level: the ones it names (SCR-711), else four of the coworkers drawn. */
+export function memoryFaces(
+  level: Levels["meeting-memory"],
+  coworkers: Coworkers,
+  rng: Rng,
+): (MemoryCard | undefined)[] {
+  const card = (p: Coworkers[number] | undefined): MemoryCard | undefined =>
+    p && { label: p.name.split(" ")[0] ?? p.name, look: p.person };
+  return (
+    level.people?.map((face) =>
+      "name" in face
+        ? { label: face.name, look: face.person }
+        : card(coworkers.find((p) => p.id === face.personId)),
+    ) ??
+    shuffledOrder(coworkers.length, rng)
+      .slice(0, 4)
+      .map((i) => card(coworkers[i]))
+  );
+}
+
+/** What is wrong with the faces a level names, if anything. */
+export function memoryFacesProblem(
+  level: Levels["meeting-memory"],
+  coworkers: Coworkers,
+): string | undefined {
+  const faces = level.people ?? [];
+  const lost = faces.find((f) => "personId" in f && !coworkers.some((p) => p.id === f.personId));
+  if (lost && "personId" in lost) return `Unknown person "${lost.personId}".`;
+  const names = faces.map((f) =>
+    "name" in f ? f.name : coworkers.find((p) => p.id === f.personId)?.name.split(" ")[0],
+  );
+  return new Set(names).size === names.length ? undefined : "Two faces have the same name.";
 }
 
 // --- Cable Connect ---------------------------------------------------------------------
@@ -300,7 +348,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "cable-connect": {
     label: "Cable Connect",
-    instruction: "Join each pair of same-colored ports. Cables cannot cross.",
+    instruction: "Join each pair of same-colored ports without crossing, then press Submit.",
     helpEffect: "Lays two of the three cables.",
     check: (l) => {
       const ends = l.pairs.flat();
@@ -371,7 +419,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "spot-the-typo": {
     label: "Spot the Typo",
-    instruction: "Click the three typos in the memo.",
+    instruction: "Mark the three typos in the memo, then press Submit.",
     helpEffect: "Highlights two of the typos.",
     check: (l) =>
       typoIndices(l).length === l.typos.length && new Set(l.typos).size === l.typos.length
@@ -392,7 +440,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "calendar-tetris": {
     label: "Calendar Tetris",
-    instruction: "Fit every meeting into the day without overlaps.",
+    instruction: "Drag every meeting into the day without overlaps.",
     helpEffect: "Places all but one meeting.",
     check: (l) => (solveCalendar(l) ? undefined : "The meetings cannot all fit."),
     solve: (l) => solveCalendar(l) ?? [],

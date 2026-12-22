@@ -2,7 +2,13 @@ import { greetingPoolsFor } from "./personality";
 import { checkEndings } from "./endings";
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
-import { isMinigameType, rulesOf, type Levels, type MinigameType } from "./minigames";
+import {
+  isMinigameType,
+  memoryFacesProblem,
+  rulesOf,
+  type Levels,
+  type MinigameType,
+} from "./minigames";
 import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
@@ -410,6 +416,19 @@ function checkTrivia(f: ScenarioFiles, out: Out): void {
   }
 }
 
+/** What is wrong with one minigame level, by itself and against the people bank. */
+function levelProblems(
+  game: MinigameType,
+  level: Levels[MinigameType],
+  f: ScenarioFiles,
+): string[] {
+  const faces =
+    game === "meeting-memory"
+      ? memoryFacesProblem(level as Levels["meeting-memory"], f.peopleBank.people)
+      : undefined;
+  return [rulesOf(game).check(level), faces].filter((m) => m !== undefined);
+}
+
 function checkPuzzles(f: ScenarioFiles, out: Out): void {
   for (const bank of f.puzzleBanks) {
     const file = f.setup.puzzleBanks.find((p) => p.gameType === bank.gameType)?.file ?? bank.id;
@@ -422,8 +441,8 @@ function checkPuzzles(f: ScenarioFiles, out: Out): void {
     const size = sizeOfGameType(bank.gameType);
     for (const level of bank.puzzles) {
       if (isMinigameType(bank.gameType)) {
-        const why = rulesOf(bank.gameType).check(level as Levels[MinigameType]);
-        if (why !== undefined) out.push({ file, id: level.id, message: why });
+        for (const message of levelProblems(bank.gameType, level as Levels[MinigameType], f))
+          out.push({ file, id: level.id, message });
         continue;
       }
       const p = level as SudokuPuzzle;

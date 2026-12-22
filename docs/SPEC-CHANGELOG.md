@@ -21,8 +21,13 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
   #220).
 - The Help! pages and the manual show in-game screenshots where they showed the screen, taken by
   `npm run screenshots`.
+- Minigame polish: feedback in every game, Submit for Cable Connect and Spot the Typo, drag and
+  drop in Calendar Tetris, a longer Coffee Run, and one coworker per game in Test: Minigames
+  (SCR-690 to SCR-693, #222).
 - A work talk can name its prompt for a day (SCR-710). Designs of premade scenarios live in
   [scenario-designs/](scenario-designs/README.md), Launch Week first.
+- A Meeting Memory level can say whose faces to match: coworkers or people made up for the level
+  (SCR-711).
 
 ## 2.0 (2026-12-22)
 

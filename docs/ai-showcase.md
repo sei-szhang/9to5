@@ -78,8 +78,8 @@ The first full scenario is being designed before any of it is built:
 
 1. The AI wrote a design spec as a shared, living document: story, days, goals and open questions.
 2. As new game mechanics were merged, the AI brought the design up to date with them.
-3. The human reviews it with comments on the text itself, and the AI is asked to answer in the same
-   comment threads, including where it disagrees or sees a trade-off.
+3. The human reviewed it with comments on the text itself. The AI answered every comment in its
+   thread, updated the design and said where it would push back.
 
 The review is still going on, and the scenario is not built until the design is approved. A comment
 that changes a design costs far less than a rework of finished content.

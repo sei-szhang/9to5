@@ -190,3 +190,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Test is the default for a built-in scenario, so a new one never reaches new players by accident.
 - The Source column says Test or Premade for built-in scenarios, and screen text says "built-in" where it said "preset".
 - The chosen filter is not remembered between visits.
+
+## D-570: How the build report is made (SCR-520)
+
+- The report jobs are skipped on pull requests, and the required check does not wait for them, so merging and the Pages preview are not slowed or blocked by findings.
+- Static analysis is CodeQL (free for public repositories). ESLint SARIF was left out: lint already fails on any warning, so it would always be empty.
+- The SBOM comes from `npm sbom` on the lockfile, and the HTML summary from `tools/build-report.mjs`, so no new dependency.
+- On a failed test run outside pull requests the shards are still merged, so the report names the failures.
+- The build report job fails when one of its three parts is missing.

@@ -8,7 +8,8 @@
       "label": "Test tone, as a scenario's own music",
       "kind": "music",
       "file": "audio/music.wav",
-      "mood": "A calm, light office tune."
+      "mood": "A calm, light office tune.",
+      "credit": "Claude"
     },
     {
       "id": "blip",

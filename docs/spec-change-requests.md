@@ -1698,6 +1698,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked for it.
 - Impact on other modules / phases: `app` only.
 
+## SCR-930: Launch Week's own music, and who made a sound
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (audio bank).
+- Change: "Wind-up Waltz" by Gemini plays on every floor of Launch Week, in place of a built-in track and the listed versions per floor. A clip of an audio bank takes an optional `credit`, shown on the Audio element's Preview tab as for the built-in tracks.
+- Reason: human supplied the music.
+- Impact on other modules / phases: audio bank schema gains an optional field.
+
 ## SCR-940: MIT license and acceptable-use rules
 
 - Date / milestone: 2026-12-22 / demo preparation.

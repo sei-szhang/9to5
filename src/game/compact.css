@@ -143,6 +143,7 @@
     box-sizing: border-box;
     width: calc(100vw / var(--ui-scale, 1) - 1rem);
     min-width: 0;
+    --dialog-pad: var(--space-4);
     padding: var(--space-4);
   }
   .computer__screen,
@@ -215,6 +216,20 @@
     bottom: auto;
     right: var(--space-2);
     width: calc(100vw - 2 * var(--space-2));
+    gap: var(--space-1);
+  }
+  /* Small notices (SCR-372): the full text of mail and rewards is in the Events tab. */
+  .app:has(.play) .ui-toast {
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+  }
+  .app:has(.play) :is(.ui-toast--mail, .ui-toast--reward) .ui-toast__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 }
 /* An open window has its Close button where the toasts are; mail and rewards wait (they are also
@@ -223,5 +238,10 @@
   .app:has(.play :is(.computer, .play__scrim, .play__map-scrim, [aria-modal="true"]))
     :is(.ui-toast--mail, .ui-toast--reward) {
     display: none;
+  }
+  /* Other notices move to the bottom then, clear of the window's close button. */
+  .app:has(.play :is(.computer, .play__scrim, .play__map-scrim, [aria-modal="true"])) .ui-toasts {
+    top: auto;
+    bottom: var(--space-2);
   }
 }

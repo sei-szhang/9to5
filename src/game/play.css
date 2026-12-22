@@ -168,7 +168,8 @@
 }
 .play__scrim {
   position: absolute;
-  z-index: 3;
+  /* Above the HUD, so the Menu button never covers a popup. */
+  z-index: 8;
   inset: 0;
   display: grid;
   place-items: center;
@@ -183,7 +184,8 @@
   gap: var(--space-4);
   justify-items: center;
   min-width: 18rem;
-  padding: var(--space-5) var(--space-6);
+  --dialog-pad: var(--space-5);
+  padding: var(--dialog-pad) var(--space-6);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-ink);
@@ -297,6 +299,7 @@
 }
 .play__map {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   gap: var(--space-3);
   box-sizing: border-box;
@@ -310,6 +313,8 @@
   box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
 }
 .play__map-head {
+  position: relative;
+  padding-right: 3rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -327,8 +332,11 @@
   border-radius: var(--radius-md);
   font: inherit;
 }
-.play__map-head > :last-child {
-  margin-left: auto;
+/* The close button keeps the top right corner when the header wraps (SCR-370). */
+.play__map-head > .ui-close {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 .play__map-body {
   position: relative;
@@ -463,6 +471,8 @@
 }
 .computer__bar-actions {
   display: flex;
+  align-items: center;
+  margin-left: auto;
   gap: var(--space-2);
 }
 .computer__button {
@@ -531,7 +541,7 @@
   flex-direction: column;
   min-height: 0;
   background: #f7f8fa;
-  color: var(--color-ink);
+  color: #1e2226;
 }
 .computer__messages {
   flex: 1;
@@ -539,7 +549,7 @@
   padding: var(--space-3);
 }
 .computer__messages .computer__note {
-  color: var(--color-ink-muted);
+  color: #5a6169;
 }
 .computer__msg {
   max-width: 80%;
@@ -555,6 +565,7 @@
 }
 .computer__msg--assistant {
   background: #e6e8ec;
+  color: #1e2226;
 }
 .computer__error {
   color: #b3261e;
@@ -733,8 +744,13 @@
   align-items: center;
   gap: var(--space-3);
 }
+.logwin {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
 .logwin__lines {
-  height: 50vh;
+  height: 40vh;
   overflow: auto;
   padding: var(--space-2);
   border: 1px solid var(--color-line-strong);

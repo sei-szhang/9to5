@@ -120,14 +120,13 @@ try {
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("menuitem", { name: /^Settings/ }).waitFor({ timeout: TIMEOUT });
   await shot("3a-start-menu");
-  await page.getByRole("menuitem", { name: /^Log/ }).click();
-  await page.getByRole("dialog", { name: "Log" }).waitFor({ timeout: TIMEOUT });
-  await shot("3b-log");
   await page.keyboard.press("Escape");
-  await page.getByRole("dialog", { name: "Log" }).waitFor({ state: "detached", timeout: TIMEOUT });
   await page.keyboard.press("KeyG");
   const settings = page.getByRole("dialog", { name: "Settings" });
   await settings.waitFor({ timeout: TIMEOUT });
+  await settings.getByRole("tab", { name: "Log" }).click();
+  await settings.getByLabel("Log lines").waitFor({ timeout: TIMEOUT });
+  await shot("3b-log");
   for (const tab of ["Language model", "Graphics and display", "Game", "Saves", "Controls"]) {
     await settings.getByRole("tab", { name: tab }).waitFor({ timeout: TIMEOUT });
   }

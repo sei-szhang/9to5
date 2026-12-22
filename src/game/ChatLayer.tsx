@@ -16,6 +16,7 @@ import type { WorldContext } from "./llm-context";
 import type { EventLog, GameEvent } from "./events";
 import "./workweek.css";
 
+import { isCompactScreen } from "./ui-scale";
 /** What the chat needs from the Play screen. */
 export interface ChatLayerProps {
   readonly llm: ChatLlm | undefined;
@@ -67,7 +68,8 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
       if (sink) sink.current = undefined;
     };
   }, [chat]);
-  const [open, setOpen] = useState(true);
+  // On a phone the window would cover the view, so it starts closed there (SCR-251).
+  const [open, setOpen] = useState(() => !isCompactScreen());
   const [tab, setTab] = useState<Tab>("chat");
   const [focusTick, setFocusTick] = useState(0);
   const [, bump] = useState(0);

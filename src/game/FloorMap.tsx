@@ -24,6 +24,13 @@ export interface FloorMapProps {
   readonly onClose: () => void;
 }
 
+/** A mouse event's position in the element's own pixels; the UI scale zooms what is on screen. */
+function localPoint(el: HTMLElement, e: MouseEvent): [number, number] {
+  const rect = el.getBoundingClientRect();
+  const k = el.clientWidth / Math.max(rect.width, 1);
+  return [(e.clientX - rect.left) * k, (e.clientY - rect.top) * k];
+}
+
 /**
  * Large full-floor map (issue #23, SCR-022): every room labelled, stairs and elevators, the
  * player and the view cone, a floor switcher and room search. A click or tap on a point of
@@ -200,8 +207,8 @@ function planPoint(
   canvas: { current: HTMLCanvasElement | null },
   t: MinimapTransform | undefined,
 ): Vec2 | undefined {
-  const rect = canvas.current?.getBoundingClientRect();
-  return t && rect ? fromMinimap(t, [e.clientX - rect.left, e.clientY - rect.top]) : undefined;
+  const at = canvas.current && localPoint(canvas.current, e);
+  return t && at ? fromMinimap(t, at) : undefined;
 }
 
 /** The popup of the picked point; a command walks there and closes the map. */
@@ -275,10 +282,13 @@ function useTestHook(
     if (!navigator.webdriver) return undefined;
     const g = globalThis as Record<string, unknown>;
     g.__nineToFiveMap = (p: Vec2): Vec2 | undefined => {
-      const rect = canvas.current?.getBoundingClientRect();
-      if (!rect || !transform.current) return undefined;
+      const el = canvas.current;
+      if (!el || !transform.current) return undefined;
+      const rect = el.getBoundingClientRect();
+      // The UI scale zooms what is on screen, as in localPoint.
+      const k = rect.width / Math.max(el.clientWidth, 1);
       const px = toMinimap(transform.current, p);
-      return [rect.left + px[0], rect.top + px[1]];
+      return [rect.left + px[0] * k, rect.top + px[1] * k];
     };
     return () => {
       delete g.__nineToFiveMap;

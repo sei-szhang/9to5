@@ -45,6 +45,7 @@ import {
   type RunSaves,
 } from "./Scorecard";
 import { ChatLayer } from "./ChatLayer";
+import { useUiScale, type UiScale } from "./ui-scale";
 import { EventLog } from "./events";
 import { LogWindow, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
@@ -52,6 +53,7 @@ import { runSocial, type ChatPerson } from "./chat";
 import { AvatarHud } from "./AvatarHud";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { recordInteraction } from "./interactions";
+import "./compact.css";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -59,6 +61,8 @@ export interface PlayGraphics {
   readonly lowWalls: boolean;
   readonly cameraRotationSpeed: number;
   readonly perfStats: boolean;
+  /** Size of the HUD and windows (SCR-250). */
+  readonly uiScale: UiScale;
 }
 
 /** Props for {@link PlayScreen}. */
@@ -119,6 +123,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const o = useOverlayState(props.scenario !== undefined && props.progress?.resume === undefined);
   const { paused, setPaused, logOpen, setLogOpen, chatOpen, menu, setMenu } = o;
   useApplyGraphics(props.graphics, session);
+  const uiScale = useUiScale(props.graphics.uiScale);
   const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen || o.introOpen);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const recap = useRecap(ww, session, o.closeAll, props.progress, () => events.now());
@@ -137,7 +142,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud);
   return (
-    <div class="play">
+    <div class="play" style={{ "--ui-scale": uiScale }}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
       <LoadingFor name={props.spec.name} loading={loading} hud={hud} />
       <Corner hud={hud} minimap={minimap} session={session} />

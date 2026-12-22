@@ -1,0 +1,126 @@
+// Phone part of the smoke test (SCR-251): the Play HUD and its windows on an iPhone 13 and a
+// Pixel 7 profile. Fails when a panel reaches past the screen or two HUD blocks cover each other.
+import { join } from "node:path";
+import { devices } from "playwright-core";
+
+const PANELS = [
+  ".avatarhud",
+  ".play__corner",
+  ".play__clock",
+  ".play__start",
+  ".play__start-list",
+  ".ww-hud",
+  ".chatwin",
+  ".play__dialog",
+  ".play__map",
+  ".computer__screen",
+  ".play__map-popup",
+];
+/** HUD blocks that must not overlap each other. */
+const HUD = [".avatarhud", ".play__corner", ".play__clock", ".play__start", ".ww-hud", ".chatwin"];
+
+async function checkLayout(page, what, errors) {
+  const problems = await page.evaluate(
+    ({ panels, hud }) => {
+      const doc = globalThis.document;
+      const { innerWidth: w, innerHeight: h } = globalThis;
+      const rect = (s) => doc.querySelector(s)?.getBoundingClientRect();
+      const out = [];
+      for (const s of panels) {
+        const r = rect(s);
+        if (r && (r.left < -1 || r.top < -1 || r.right > w + 1 || r.bottom > h + 1)) {
+          const box = [r.left, r.top, r.right, r.bottom].map(Math.round).join(",");
+          out.push(`${s} [${box}] exceeds ${String(w)}x${String(h)}`);
+        }
+      }
+      // An open window covers the HUD on purpose.
+      if (!doc.querySelector(".computer, .play__scrim, .play__map-scrim, .play__dialog")) {
+        hud.forEach((a, i) => {
+          for (const b of hud.slice(i + 1)) {
+            const p = rect(a);
+            const q = rect(b);
+            if (p && q && p.left < q.right - 1 && q.left < p.right - 1)
+              if (p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(`${a} overlaps ${b}`);
+          }
+        });
+      }
+      return out;
+    },
+    { panels: PANELS, hud: HUD },
+  );
+  for (const p of problems) errors.push(`${what}: ${p}`);
+}
+
+/** Runs the phone steps in `browser`, saving screenshots to `out` and adding problems to `errors`. */
+export async function smokeMobile(browser, url, out, errors, timeout) {
+  for (const name of ["iPhone 13", "Pixel 7"]) {
+    const context = await browser.newContext({ ...devices[name] });
+    const page = await context.newPage();
+    page.on("pageerror", (e) => errors.push(`${name} pageerror: ${e.message}`));
+    const slug = name.toLowerCase().replace(" ", "-");
+    let step = "lobby";
+    const check = async (what) => {
+      step = what;
+      await checkLayout(page, `${name} ${what}`, errors);
+      await page.screenshot({ path: join(out, `m-${slug}-${what}.png`) });
+      console.log(`ok  ${name} ${what}`);
+    };
+    const open = async (key, label, what = label.toLowerCase()) => {
+      await page.keyboard.press(key);
+      const dialog = page.getByRole("dialog", { name: label });
+      await dialog.waitFor({ timeout });
+      await check(what);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "detached", timeout });
+    };
+    try {
+      await page.goto(`${url}#/play`);
+      await page.locator('a[href="#/play/preset%2Ffull-scenario-test"]').click({ timeout });
+      const intro = page.getByRole("dialog", { name: "Welcome" });
+      await intro.waitFor({ timeout });
+      await check("intro");
+      await intro.getByRole("button", { name: /^Start/ }).click();
+      await intro.waitFor({ state: "detached", timeout });
+      await check("hud");
+      await open("KeyT", "Tasks");
+      await open("KeyC", "Calendar");
+      await page.getByRole("button", { name: "Menu", exact: true }).click();
+      await page.getByRole("menuitem", { name: /^Chat/ }).click();
+      await page.getByRole("region", { name: "Chat window" }).waitFor({ timeout });
+      await check("chat");
+      await page.getByRole("button", { name: "Close chat window" }).click();
+      // The largest UI scale must still fit.
+      await page.keyboard.press("KeyG");
+      const settings = page.getByRole("dialog", { name: "Settings" });
+      await settings.getByRole("tab", { name: "Graphics and display" }).click();
+      await settings.getByText("130%").click();
+      await settings.getByRole("button", { name: "Save settings" }).click();
+      await check("settings-130");
+      await page.keyboard.press("Escape");
+      await settings.waitFor({ state: "detached", timeout });
+      await check("hud-130");
+      await open("KeyT", "Tasks", "tasks-130");
+      // A tap on the map's stairs opens their popup, which must fit too (SCR-230).
+      await page.locator(".play__minimap").tap();
+      const map = page.getByRole("dialog", { name: "Building map" });
+      await map.waitFor({ timeout });
+      const stairs = await (
+        await page.waitForFunction(
+          () => {
+            const link = globalThis.__nineToFiveE2E.links().find((l) => l.kind === "stairs");
+            return link && globalThis.__nineToFiveMap?.(link.position);
+          },
+          null,
+          { timeout },
+        )
+      ).jsonValue();
+      await page.touchscreen.tap(stairs[0], stairs[1]);
+      await map.getByRole("button", { name: "Go to Floor 2" }).waitFor({ timeout });
+      await check("map-popup-130");
+    } catch (e) {
+      await page.screenshot({ path: join(out, `failed-${slug}.png`) }).catch(() => undefined);
+      errors.push(`${name} after "${step}": ${String(e).split("\n").slice(0, 3).join(" | ")}`);
+    }
+    await context.close();
+  }
+}

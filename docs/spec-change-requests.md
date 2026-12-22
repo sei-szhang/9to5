@@ -662,3 +662,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: (1) "Restore defaults" asks for confirmation. (2) "Get models" asks the endpoint for its model list and the Model setting is a dropdown of it; a name can still be typed, and a failed or empty list switches to a text box. `LlmPort` gains `listModels`. (3) Low quality draws the 3D view at 75% resolution, so it differs from Medium on every screen; each preset has a one-line description; antialiasing is always on. (4) The work week length slider stops at set values (1 to 60 minutes per day) with the 6-minute default in the middle. (5) A data reset is confirmed where it was asked: Reset and Cancel replace the button that was pressed.
 - Reason: human playtest feedback.
 - Impact on other modules / phases: fakes of `LlmPort` need `listModels`. No stored format changes; a saved day length between two stops is kept until the slider is moved.
+
+## SCR-250: UI scale setting
+- Date / milestone: 2026-12-22 / round 3, mobile UI
+- Status: implemented-pending-spec
+- Spec sections affected: doc 03 §5 (Settings), doc 07 §8 (graphics and display).
+- Change: `Settings.ui` gains `scale`: "auto" (default), "80", "90", "100", "115" or "130". It sizes the Play screen's HUD and windows, not the 3D view. "auto" is 100%, 90% when the short side of the window is under 360 CSS px, and 115% from 1300 px. Settings saved without the field read as "auto".
+- Reason: Human feedback: UI elements are too big on phones.
+- Impact on other modules / phases: core settings schema, Settings screen, Play screen.
+
+## SCR-251: Phone layout of the Play screen
+- Date / milestone: 2026-12-22 / round 3, mobile UI
+- Status: implemented-pending-spec
+- Spec sections affected: Play HUD and dialogs (doc 08 §8).
+- Change: In a window at most 640 px wide or 480 px high the HUD takes a compact form (small avatar and minimap, camera buttons two by two, social capital as four unlabeled bars, Menu and clock in one row), the chat window starts closed, dialogs and windows use the screen and scroll inside, controls are at least 40 px, and mail and reward toasts wait while a window is open. Dialogs never exceed the window on any screen size. The scenario table shows one card per scenario on upright phones.
+- Reason: Human feedback: the game covered the whole screen on a phone.
+- Impact on other modules / phases: new windows and popups should use the existing dialog or window classes to get this layout.

@@ -467,6 +467,8 @@ export type TaskActivity =
       readonly gameType: string;
       readonly selection: PuzzleSelection;
       readonly placeKey?: string;
+      /** A finished attempt can be played again, and pays again (SCR-650). */
+      readonly repeatable?: boolean;
     };
 
 /** A reusable task from the task bank. */

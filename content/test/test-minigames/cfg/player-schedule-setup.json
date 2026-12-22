@@ -38,25 +38,18 @@
           ]
         },
         {
-          "id": "mon-puzzle-mail",
-          "emailId": "puzzle-note",
-          "at": "11:30",
-          "offers": [
-            {
-              "id": "mon-puzzle-two",
-              "taskId": "sudoku-second",
-              "deadline": {
-                "day": "mon",
-                "at": "16:00"
-              }
-            }
-          ]
-        },
-        {
           "id": "games-mail",
           "emailId": "games-note",
           "at": "09:00",
           "offers": [
+            {
+              "id": "offer-sudoku",
+              "taskId": "game-sudoku",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
             {
               "id": "offer-inbox-sort",
               "taskId": "game-inbox-sort",

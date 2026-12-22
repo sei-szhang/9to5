@@ -226,6 +226,8 @@ export interface TaskAttempt {
   readonly id: string;
   readonly offer: Offer;
   status: "active" | "completed" | "abandoned" | "expired";
+  /** How many times a repeatable task was started over (SCR-650). */
+  readonly plays?: number;
   /** Week minute at which the offer was accepted. */
   readonly acceptedAt: number;
   /** Week minute at which it was completed (solved, failed or done). */
@@ -1558,6 +1560,42 @@ export class WorkWeekRun {
       ...puzzle,
     };
     this.attempts.set(offerId, attempt);
+    this.changed();
+    return attempt;
+  }
+
+  /**
+   * Whether a finished minigame can be played again: its task says `repeatable`, and it is still
+   * before 17:00 and its deadline (SCR-650).
+   */
+  canReplay(attemptId: string): boolean {
+    const a = this.attempts.get(attemptId);
+    const act = a?.offer.task.activity;
+    return (
+      !!a &&
+      a.status !== "active" &&
+      act?.type === "minigame" &&
+      act.repeatable === true &&
+      this.today().minute < DAY_END &&
+      deadlineMinute(a.offer.deadline) > this.now
+    );
+  }
+
+  /** Starts a finished repeatable minigame over, with a newly picked puzzle and shuffle. */
+  replay(attemptId: string): TaskAttempt | undefined {
+    const last = this.attempts.get(attemptId);
+    if (!last || !this.canReplay(attemptId)) return undefined;
+    const plays = (last.plays ?? 0) + 1;
+    const seedId = `${attemptId}:${String(plays)}`;
+    const attempt: TaskAttempt = {
+      id: attemptId,
+      offer: last.offer,
+      status: "active",
+      acceptedAt: this.now,
+      plays,
+      ...this.pickPuzzle(last.offer.task, seedId, this.rng(`select:${seedId}`)),
+    };
+    this.attempts.set(attemptId, attempt);
     this.changed();
     return attempt;
   }

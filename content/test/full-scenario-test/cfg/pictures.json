@@ -58,6 +58,17 @@
       "heightM": 1.0
     },
     {
+      "id": "chart-team",
+      "imageId": "sales-chart",
+      "floorId": "f1-floor",
+      "spaceId": "f1-team-room",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 3,
+      "widthM": 1.4,
+      "heightM": 1.0
+    },
+    {
       "id": "rug-lobby",
       "imageId": "round-rug",
       "floorId": "f1-floor",

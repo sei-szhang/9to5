@@ -5,7 +5,7 @@
   "variants": [
     {
       "id": "alice",
-      "helpCooldownHours": 2,
+      "helpCooldownHours": 1,
       "player": {
         "name": "Alice",
         "title": "Analyst",

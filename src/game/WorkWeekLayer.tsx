@@ -163,6 +163,8 @@ export function workWeekApps(
   run: WorkWeekRun | undefined,
   /** The player chose to end the day early (SCR-571); the clock then moves to 17:00. */
   onGoHome: () => void,
+  /** A repeatable minigame picked in the Inbox: close the computer and open it (SCR-650). */
+  onPlay: (attemptId: string) => void,
 ): ComputerApp[] {
   if (!run) return [];
   const home = run.goHome();
@@ -172,7 +174,7 @@ export function workWeekApps(
       label: "Inbox",
       icon: "✉",
       badge: run.unread(),
-      render: () => <InboxApp run={run} />,
+      render: () => <InboxApp run={run} onPlay={onPlay} />,
     },
     ...(home
       ? [

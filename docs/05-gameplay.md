@@ -64,6 +64,10 @@ Expiry and abandonment pay nothing.
 - **Carrying** is logged in the character sheet's Inventory (pick-up, delivery, drop).
 - **Placed tasks** (`placeKey`): accepted as usual but played only after using that object, which
   shows "?" while the task is active.
+- **Repeatable minigames** (`repeatable`): the Inbox offer says **Play** and opens the game at once.
+  A finished attempt offers **Play again** (on the offer and in its window) until the deadline and
+  before 17:00, with a newly drawn puzzle and shuffle. Each play pays and counts again; while a
+  replay is open the task counts as not finished.
 - **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
   result). An epic groups tasks; it pays its reward once when all are finished. The list shows an
   epic heading with progress once one of its tasks was accepted, the others as "Locked" or "Open",

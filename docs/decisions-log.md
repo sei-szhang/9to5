@@ -256,6 +256,14 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Older schema versions stay in `docs/schemas/` because the app still loads them.
 - Launch Week (not built) and the skill tree (backlog proposal) are not part of the spec.
 
+## D-710: The Full Scenario Test samples a PNG picture
+
+- The Full Scenario Test hangs `lib/images/sales-chart.png` in team office 103, so a raster picture (not only SVG) is sampled in play. JPEG uses the same code path and has no sample.
+
+## D-711: Known gap, a furnishing's `modelKey` is not drawn
+
+- The furnishing bank accepts `modelKey` and the checker only rejects it next to `assetPath`. The 3D view does not read it: a furnishing without a GLB is drawn from its `kind` and `color`. The shipped `plant` banks set `"modelKey": "plant"` and look the same without it, so no code changes for now.
+
 ## D-720: Details of personality types and the daily AI chat (SCR-670, SCR-671)
 
 - A scored AI chat counts for half (`AI_CHAT_AWARD_FACTOR` in `workweek/social.ts`). The human has been asked; change that one value.

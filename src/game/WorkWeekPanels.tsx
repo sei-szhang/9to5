@@ -507,10 +507,17 @@ export function TaskPanel(props: {
       ) : (
         <>
           {a.trivia ? <Quiz run={run} attempt={a} /> : null}
-          {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
-          {a.game ? <Minigame run={run} attempt={a} /> : null}
+          {a.sudoku ? <Sudoku key={a.plays ?? 0} run={run} attempt={a} /> : null}
+          {a.game ? <Minigame key={a.plays ?? 0} run={run} attempt={a} /> : null}
         </>
       )}
+      {run.canReplay(a.id) ? (
+        <p>
+          <button type="button" class="computer__button" onClick={() => run.replay(a.id)}>
+            Play again
+          </button>
+        </p>
+      ) : null}
       <UnlockLine run={run} attempt={a} />
     </Panel>
   );
@@ -579,7 +586,7 @@ export function Quiz({
 }
 
 /** Digits 1–6 and Backspace call the latest `putRef.current`; the panel swallows keys at the window. */
-function useDigitKeys(): { current: (v: number) => void } {
+export function useDigitKeys(): { current: (v: number) => void } {
   const putRef = useRef<(v: number) => void>(() => undefined);
   const paused = useRef(false);
   paused.current = useContext(PausedContext);
@@ -600,7 +607,7 @@ function useDigitKeys(): { current: (v: number) => void } {
 }
 
 /** The cells of a Sudoku board; locked once the attempt is over. */
-function SudokuGrid(props: {
+export function SudokuGrid(props: {
   readonly board: Board;
   readonly givens: Board;
   readonly selected: readonly [number, number] | undefined;
@@ -703,7 +710,8 @@ export function Sudoku({
   );
 }
 
-function SudokuPad(props: {
+/** The digits, Erase and Submit of a Sudoku. */
+export function SudokuPad(props: {
   readonly size: number;
   readonly active: boolean;
   readonly filled: boolean;

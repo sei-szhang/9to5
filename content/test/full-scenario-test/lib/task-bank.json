@@ -333,6 +333,7 @@
       "difficulty": "easy",
       "activity": {
         "type": "minigame",
+        "repeatable": true,
         "gameType": "stapler-timing",
         "selection": {
           "mode": "fixed",

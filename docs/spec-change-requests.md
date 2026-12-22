@@ -1041,7 +1041,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Spec sections affected: doc 01 FR-APP-02 (lobby); replaces the variant list in each lobby row (SCR-050).
 - Change: Play and Just Play open a popup before a scenario with variants starts. The choices (each variant and "Random variant") are on the left; the chosen variant's avatar, name, title, start room, record, intro texts and difficulty are on the right (stacked on phones). Just Play picks the scenario and opens its popup on "Random variant". The row's Record column shows the best PP and furthest day of any variant; each variant's own record is in the popup. Links with `?variant=` start directly.
 - Reason: Human asked that players know what they are getting into before they choose.
-- Impact on other modules / phases: `app/play` only; `game` now exports `Avatar`. No data format change.
+- Impact on other modules / phases: `app/play` only; `game` now exports `Avatar`. No data format change. The popup also shows the variant's difficulty rating, starting values and daily objectives (SCR-530).
 
 ## SCR-530: Daily objectives and starting values per variant
 - Date / milestone: 2026-12-22 / playtest feedback

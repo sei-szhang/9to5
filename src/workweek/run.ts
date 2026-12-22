@@ -33,7 +33,7 @@ import {
   type MeetingStatus,
 } from "./meetings";
 import { isSolved, startBoard, type Board } from "./sudoku";
-import { dayName, deadlineMinute, minutesOf, weekMinute } from "./time";
+import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
   type CoworkerPlacement,
@@ -53,6 +53,7 @@ function clockText(minute: number): string {
   return `${two(Math.floor(minute / 60))}:${two(minute % 60)}`;
 }
 
+const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /** 17:00: no offer can be accepted or activity started at or after it. */
 const DAY_END = minutesOf("17:00");
 
@@ -216,6 +217,8 @@ export interface EpicTask {
   readonly state: "locked" | "open" | "active" | "done";
   /** Titles of the required tasks still to finish. */
   readonly waitingFor: readonly string[];
+  /** Where to get it: "Accept it in your Inbox" ({@link WorkWeekRun.whereToGet}). */
+  readonly next: string;
 }
 
 /** An epic with the progress of the run. */
@@ -379,6 +382,7 @@ export class WorkWeekRun {
   private readonly listeners = new Set<() => void>();
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
   private readonly talkListeners = new Set<(t: TalkDone) => void>();
+  private readonly openedListeners = new Set<(t: TaskDefinition) => void>();
   private readonly epicListeners = new Set<(e: EpicDefinition) => void>();
   private readonly unlockListeners = new Set<(u: Unlocked) => void>();
   /** Locked doors and floors of the run (SCR-201). */
@@ -439,6 +443,24 @@ export class WorkWeekRun {
     return () => this.unlockListeners.delete(fn);
   }
 
+  /** Calls `fn` when finishing a task meets the last requirement of another. */
+  onTaskOpened(fn: (t: TaskDefinition) => void): () => void {
+    this.openedListeners.add(fn);
+    return () => this.openedListeners.delete(fn);
+  }
+
+  private announceOpened(done: TaskDefinition): void {
+    for (const t of this.files.taskBank.tasks) {
+      if (!t.requires?.includes(done.id) || this.missingRequirements(t).length > 0) continue;
+      if ([...this.attempts.values()].some((a) => a.offer.task.id === t.id)) continue;
+      // Only the first time: a repeat of `done` opens nothing new.
+      const times = [...this.attempts.values()].filter(
+        (a) => a.status === "completed" && a.offer.task.id === done.id,
+      ).length;
+      if (times === 1) for (const fn of this.openedListeners) fn(t);
+    }
+  }
+
   /** Calls `fn` when the last task of an epic is finished; returns the unsubscribe. */
   onEpicCompleted(fn: (e: EpicDefinition) => void): () => void {
     this.epicListeners.add(fn);
@@ -462,6 +484,97 @@ export class WorkWeekRun {
     return task.requires.filter((id) => !done.has(id)).map((id) => this.tasks.get(id)?.title ?? id);
   }
 
+  private personName(coworkerId: string): string {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    return this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name ?? coworkerId;
+  }
+
+  /** The delivered Inbox offer of a task that can still be taken. */
+  private inInbox(taskId: string): boolean {
+    return [...this.offers.values()].some(
+      (o) =>
+        o.source === "mail" &&
+        o.task.id === taskId &&
+        o.status === "open" &&
+        deadlineMinute(o.deadline) > this.now,
+    );
+  }
+
+  /** The offers of a task still to come: who or what makes them, and from which week minute. */
+  private laterOffers(taskId: string): { at: number; text: string }[] {
+    const today = this.today().day;
+    const out: { at: number; text: string }[] = [];
+    for (const c of this.files.setup.coworkerPlacements)
+      for (const d of c.days) {
+        const day = WEEKDAYS.indexOf(d.day);
+        if (d.offer?.type !== "task" || d.offer.taskId !== taskId || day < today) continue;
+        const made = this.offers.get(`${c.id}/${String(day)}`);
+        if (made && made.status !== "open") continue;
+        if (deadlineMinute(d.offer.deadline) <= this.now) continue;
+        if (day === today && !this.gateOpen(d.offer.reputation)) continue;
+        const room = this.roomOf(c.id);
+        const where = room ? ` in room ${room}` : "";
+        const name = this.personName(c.id);
+        const text =
+          day === today
+            ? `Ask ${name}${where} for it`
+            : `${name} offers it on ${DAY_NAMES[day] ?? d.day}`;
+        out.push({ at: weekMinute(day, "09:00"), text });
+      }
+    this.files.playerSchedule.days.forEach((d, day) => {
+      for (const e of d.emails) {
+        if (this.delivered.has(e.id) || !e.offers?.some((o) => o.taskId === taskId)) continue;
+        const at = weekMinute(day, e.at);
+        const when = `${DAY_NAMES[day] ?? d.day} ${formatClock(minutesOf(e.at))}`;
+        out.push({ at, text: `It arrives by mail on ${when}` });
+      }
+    });
+    return out.sort((a, b) => a.at - b.at);
+  }
+
+  /** What the player does next to get a task they have not accepted (SCR-360). */
+  whereToGet(task: TaskDefinition): string {
+    if (this.inInbox(task.id)) return "Accept it in your Inbox, at your computer";
+    const meetings = this.meetings.filter((m) => m.taskIds.includes(task.id));
+    const booked = meetings.find((m) => this.onCalendar(m.id) && this.statusOf(m.id) !== "done");
+    if (booked) return `It is part of the meeting "${booked.title}"`;
+    const invite = meetings.find((m) => this.invited(m) && this.canAcceptMeeting(m.id));
+    if (invite) return `Accept the invitation to "${invite.title}" in your Inbox`;
+    return this.laterOffers(task.id)[0]?.text ?? "It is not offered again this week";
+  }
+
+  /**
+   * What a coworker says about chained tasks that involve them and cannot be taken from them yet:
+   * what has to be finished first, or where to accept the task (SCR-360).
+   */
+  chainHints(coworkerId: string): string[] {
+    const keys = new Set(this.personKeyOf(coworkerId));
+    const own = this.files.setup.coworkerPlacements.find((c) => c.id === coworkerId);
+    const today = own?.days[this.today().day % WEEKDAYS.length]?.offer;
+    const offersToday = today?.type === "task" ? today.taskId : undefined;
+    const attempts = [...this.attempts.values()];
+    const started = new Set(attempts.map((a) => a.offer.task.epicId));
+    return this.files.taskBank.tasks.flatMap((t) => {
+      if (!t.requires && t.epicId === undefined) return [];
+      if (attempts.some((a) => a.offer.task.id === t.id)) return [];
+      const a = t.activity;
+      const about =
+        (a.type === "talk" && keys.has(a.personKey)) ||
+        (a.type === "fetch" && keys.has(a.recipientKey));
+      const mine = offersToday === t.id;
+      // Only what the player has heard of: nothing about tasks still hidden from them.
+      const known = this.inInbox(t.id) || (t.epicId !== undefined && started.has(t.epicId));
+      if (!mine && !(about && known)) return [];
+      const waiting = this.missingRequirements(t);
+      if (waiting.length > 0) {
+        const first = waiting.map((w) => `"${w}"`).join(" and ");
+        return [`"${t.title}" comes after ${first}. Finish that first.`];
+      }
+      // Their own offer is on the panel already.
+      return mine ? [] : [`About "${t.title}": ${this.whereToGet(t)}.`];
+    });
+  }
+
   /** The epics the player has started (accepted one of their tasks), in bank order. */
   epics(): EpicView[] {
     const done = this.finishedTaskIds();
@@ -482,7 +595,7 @@ export class WorkWeekRun {
                 : waitingFor.length > 0
                   ? "locked"
                   : "open";
-            return { task, state, waitingFor };
+            return { task, state, waitingFor, next: this.whereToGet(task) };
           },
         );
         const missed = attempts.filter(
@@ -1263,6 +1376,7 @@ export class WorkWeekRun {
     this.changed();
     for (const fn of this.completedListeners) fn(a);
     this.announce(unlocked);
+    this.announceOpened(a.offer.task);
     if (!epic) return;
     for (const fn of this.epicListeners) fn(epic.epic);
     this.announce(epic.unlocked);

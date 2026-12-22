@@ -361,14 +361,14 @@ function EpicHeader(props: { readonly run: WorkWeekRun; readonly view: EpicView 
 
 /** A task of a started epic that the player has not accepted yet. */
 function UpcomingRow(props: { readonly item: EpicTask }): JSX.Element {
-  const { task: t, state, waitingFor } = props.item;
+  const { task: t, state, waitingFor, next } = props.item;
   return (
     <tr class="ww-table__row ww-epic__next" data-epic-task={t.id} data-status={state}>
       <th scope="row">
         <div class="ww-table__task">
           <strong>{t.title}</strong>
           <span class="ww-tasks__meta">
-            {state === "locked" ? `Requires ${waitingFor.join(", ")}` : "Not accepted yet"}
+            {state === "locked" ? `Requires ${waitingFor.join(", ")}` : `${next}.`}
           </span>
         </div>
       </th>

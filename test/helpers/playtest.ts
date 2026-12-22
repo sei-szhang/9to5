@@ -43,7 +43,13 @@ import { countAiReply, daySave, finishDay } from "../../src/game/day-end";
 import type { PlayProgress } from "../../src/game/PlayScreen";
 import { isLastDay, RunStats, scorecardRows, type ScoreRow } from "../../src/game/run-stats";
 import { applySave, type RunSave } from "../../src/game/Scorecard";
-import { epicNotice, rewardNotice, talkNotice, unlockNotice } from "../../src/game/WorkWeekLayer";
+import {
+  epicNotice,
+  openedNotice,
+  rewardNotice,
+  talkNotice,
+  unlockNotice,
+} from "../../src/game/WorkWeekLayer";
 import { mapSources, type MapSources } from "../../src/game/map-info";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
 import {
@@ -153,6 +159,9 @@ export class Playtest {
     });
     this.run.onTalkDone((t) => {
       this.notify("reward", talkNotice(t));
+    });
+    this.run.onTaskOpened((t) => {
+      this.notify("reward", openedNotice(t, this.run.whereToGet(t)));
     });
     this.run.onEpicCompleted((e) => {
       this.notify("reward", epicNotice(e));

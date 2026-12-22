@@ -14,6 +14,7 @@ import {
   type TaskAttempt,
   type Unlocked,
   type EpicDefinition,
+  type TaskDefinition,
 } from "../workweek";
 import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
@@ -68,6 +69,11 @@ export function unlockNotice(u: Unlocked): string {
   const what = u.names.join(" and ");
   if (u.by === "time") return `Now unlocked: ${what}.`;
   return `${u.by === "task" ? "Task" : "Talk"} reward: you unlocked ${what}.`;
+}
+
+/** The text of the notification when a chained task becomes available (SCR-360). */
+export function openedNotice(t: TaskDefinition, where: string): string {
+  return `Now available: ${t.title}. ${where}.`;
 }
 
 /** The text of the notification when the last task of an epic is finished (SCR-242). */
@@ -378,6 +384,9 @@ function useNotifications(
     const offs = [
       run.onCompleted((a) => {
         send.current("reward", rewardNotice(a));
+      }),
+      run.onTaskOpened((t) => {
+        send.current("reward", openedNotice(t, run.whereToGet(t)));
       }),
       run.onEpicCompleted((e) => {
         send.current("reward", epicNotice(e));

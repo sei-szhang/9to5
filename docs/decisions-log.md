@@ -198,3 +198,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - The SBOM comes from `npm sbom` on the lockfile, and the HTML summary from `tools/build-report.mjs`, so no new dependency.
 - On a failed test run outside pull requests the shards are still merged, so the report names the failures.
 - The build report job fails when one of its three parts is missing.
+
+## D-590: Variant popup details (SCR-540)
+
+- A scenario with only a blueprint has nothing to choose, so Play starts it at once.
+- A link to a scenario without `?variant=` still plays the first variant.
+- "Random variant" shows no character details, so the pick stays a surprise.
+- Difficulty is the variant's "This level" text and its Help request cooldown.

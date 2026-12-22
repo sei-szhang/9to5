@@ -1,24 +1,26 @@
 import type { JSX } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { ModalStore } from "../../ui";
 import { Tabs } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { pickJustPlay } from "./just-play";
+import { variantCards } from "./variant-cards";
+import { RANDOM, VariantSelect } from "./VariantSelect";
 import {
   DEFAULT_FILTER,
   EMPTY_TEXT,
   emptyProgress,
   filterRows,
+  folderById,
+  packageOf,
   resetEp,
   resetPp,
   isEditable,
   loadProgress,
-  randomVariant,
   rowBadge,
   type SourceFilter,
   type ScenarioBadge,
-  type BestScore,
   type ScenarioProgress,
   saveProgress,
   ScenarioTable,
@@ -45,11 +47,12 @@ export function PlayLobby({
   const all = useScenarios(storage, version);
   const rows = filterRows(all, filter);
   const played = useLastPlayed(storage, all);
+  const chooseVariant = useVariantPopup(storage, modals);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
   const cells = (row: ScenarioSummary): JSX.Element => (
-    <RowCells row={row} storage={storage} modals={modals} />
+    <RowCells row={row} storage={storage} modals={modals} onPlay={chooseVariant} />
   );
   return (
     <div class="screen play-lobby">
@@ -70,7 +73,7 @@ export function PlayLobby({
               setNote("Just Play picks from the list below, and none of it can be played.");
               return;
             }
-            location.hash = playHref(pick.row.id, undefined, pick.variant);
+            chooseVariant(pick.row, RANDOM);
           }}
         >
           Just Play
@@ -104,6 +107,62 @@ export function PlayLobby({
       )}
     </div>
   );
+}
+
+/**
+ * Opens the variant popup of a scenario (SCR-540); starting from it goes to Play. Leaving the
+ * lobby closes it.
+ */
+function useVariantPopup(
+  storage: StoragePort,
+  modals: ModalStore,
+): (row: ScenarioSummary, initial?: string) => void {
+  const close = useRef<() => void>(undefined);
+  const opening = useRef(false);
+  const live = useRef(true);
+  useEffect(() => {
+    live.current = true;
+    return () => {
+      live.current = false;
+      close.current?.();
+    };
+  }, []);
+  return (row, initial) => {
+    const folder = folderById(row.id);
+    const pkg = folder ? packageOf(folder) : undefined;
+    if (!folder || !pkg || pkg.variants.length === 0) {
+      location.hash = playHref(row.id);
+      return;
+    }
+    if (opening.current) return;
+    opening.current = true;
+    const cards = variantCards(pkg, folder.files.get(pkg.blueprint));
+    void loadProgress(storage, row.id).then(async (progress) => {
+      if (!live.current) return;
+      await modals.open({
+        title: row.name,
+        dismissResult: false,
+        render: (done) => {
+          close.current = () => {
+            done(false);
+          };
+          return (
+            <VariantSelect
+              cards={cards}
+              progress={progress}
+              initial={initial ?? cards[0]?.id ?? RANDOM}
+              onStart={(id) => {
+                done(true);
+                location.hash = playHref(row.id, undefined, id);
+              }}
+            />
+          );
+        },
+      });
+      close.current = undefined;
+      opening.current = false;
+    });
+  };
 }
 
 /**
@@ -153,18 +212,18 @@ function BadgeIcon(props: {
 const dayOf = (iso: string): string => iso.slice(0, 10);
 
 /**
- * A row's Play cell (variant choice and Play button), Record cell (best PP, furthest day, EP bank)
- * and Settings cell (round-3 15 and 23, SCR-320). Deleting and editing belong to the Scenario
- * Editor.
+ * A row's Play cell (Play button; a scenario with variants asks which first), Record cell (best
+ * PP, furthest day, EP bank) and Settings cell (round-3 15 and 23, SCR-320). Deleting and editing
+ * belong to the Scenario Editor.
  */
 function RowCells(props: {
   readonly row: ScenarioSummary;
   readonly storage: StoragePort;
   readonly modals: ModalStore;
+  readonly onPlay: (row: ScenarioSummary) => void;
 }): JSX.Element {
   const { row, storage, modals } = props;
   const variants = row.variants;
-  const [choice, setChoice] = useState<string>(variants[0]?.id ?? "");
   const [progress, setProgress] = useState(emptyProgress());
   useEffect(() => {
     let live = true;
@@ -179,10 +238,8 @@ function RowCells(props: {
   const play = (e: Event): void => {
     if (variants.length === 0) return;
     e.preventDefault();
-    const id = choice === RANDOM ? randomVariant(variants.map((v) => v.id)) : choice;
-    location.hash = playHref(row.id, undefined, id ?? "");
+    props.onPlay(row);
   };
-  const best = choice === RANDOM ? undefined : progress.best[choice];
   const openSettings = (): void => {
     void modals.open({
       title: `${row.name} settings`,
@@ -203,9 +260,6 @@ function RowCells(props: {
     <>
       <td data-label="Play">
         <span class="scn-play">
-          {variants.length > 0 ? (
-            <VariantPicker row={row} choice={choice} onChoice={setChoice} />
-          ) : null}
           <a class="ui-button ui-button--primary" href={playHref(row.id)} onClick={play}>
             Play
           </a>
@@ -217,7 +271,7 @@ function RowCells(props: {
         </span>
       </td>
       <td class="scn-record" data-label="Record">
-        {variants.length > 0 ? <Record best={best} ep={progress.ep} /> : "–"}
+        {variants.length > 0 ? <Record variants={variants} progress={progress} /> : "–"}
       </td>
       <SettingsCell row={row} onOpen={openSettings} />
     </>
@@ -247,19 +301,22 @@ function SettingsCell(props: {
   );
 }
 
-/** The chosen variant's best PP and furthest day, and the scenario's EP bank. */
-function Record(props: { readonly best: BestScore | undefined; readonly ep: number }): JSX.Element {
-  const { best } = props;
+/** The best PP and furthest day of any variant, and the scenario's EP bank. */
+function Record(props: {
+  readonly variants: ScenarioSummary["variants"];
+  readonly progress: ScenarioProgress;
+}): JSX.Element {
+  const scores = props.variants.flatMap((v) => props.progress.best[v.id] ?? []);
+  const best = [...scores].sort((a, b) => b.pp - a.pp)[0];
+  const day = Math.max(0, ...scores.map((s) => s.day));
   return (
     <>
       <span>{best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"}</span>
-      {best && best.day > 0 ? <span>Furthest day {String(best.day)}</span> : null}
-      <span>EP bank {String(props.ep)}</span>
+      {day > 0 ? <span>Furthest day {String(day)}</span> : null}
+      <span>EP bank {String(props.progress.ep)}</span>
     </>
   );
 }
-
-const RANDOM = "$random";
 
 /**
  * The scenario settings dialog (round-3b 13): Skills (empty for now, EP will buy in-game skills
@@ -301,31 +358,6 @@ function ScenarioSettings(props: {
         ]}
       />
     </div>
-  );
-}
-
-/** The variant list, with "Random variant". */
-function VariantPicker(props: {
-  readonly row: ScenarioSummary;
-  readonly choice: string;
-  readonly onChoice: (id: string) => void;
-}): JSX.Element {
-  const { row } = props;
-  return (
-    <select
-      aria-label={`Variant of ${row.name}`}
-      value={props.choice}
-      onChange={(e) => {
-        props.onChoice((e.target as HTMLSelectElement).value);
-      }}
-    >
-      {row.variants.map((v) => (
-        <option key={v.id} value={v.id}>
-          {v.name}
-        </option>
-      ))}
-      <option value={RANDOM}>Random variant</option>
-    </select>
   );
 }
 

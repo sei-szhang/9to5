@@ -1379,3 +1379,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   Library's Minigames tab gains **Built in**, which plays any level by game, difficulty and id.
 - Reason: human asked; AI effort should go into the story.
 - Impact on other modules / phases: none.
+
+## SCR-890: A work area behind a door hides like any other room
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md §3.
+- Change: a room of type `lobby` or `open-work` always shows its contents only when part of its
+  outline is open: an `opening`, or a stretch without a wall. With walls and doors all around, it
+  hides its contents until a door opens or the player is inside. Corridors always show, as before.
+- Reason: human saw into Launch Week's workshop through its closed door.
+- Impact on other modules / phases: `world` geometry (`enclosed` of a slab). No data-format change.

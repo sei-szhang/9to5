@@ -35,8 +35,10 @@ may pin `k`; furnishing sizes stay native and only their positions scale.
 | Obstacles | Columns and shafts full height; fixtures and counters as boxes |
 | Furnishings | GLBs from the scenario (with palette variant) or built-in shapes; POIs are map markers only |
 
-No ceilings in third person. A closed room (not corridor, lobby or open area) hides its contents
-and darkens its floor unless the player is inside or one of its doors is open.
+No ceilings in third person. A closed room hides its contents and darkens its
+floor unless the player is inside or one of its doors is open. Corridors always show, and so does a
+lobby or open work area with an open side (an `opening`, or no wall); with walls and doors all
+around, it hides too.
 
 ## 4. Characters and marks
 

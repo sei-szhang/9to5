@@ -89,25 +89,26 @@ Each floor has its own colors: warm wood and red on 1, paint-box blue and yellow
 
 ## Pictures and props
 
-Pictures make the building feel like a toy company, and three of them let a curious player guess the secret early. Clue pictures have a “!” overhead until they are read.
+Pictures make the building feel like a toy company, and some of them let a curious player guess the secret early. Clue pictures have a “!” overhead until they are read.
 
-| Where        | Picture                                                           | Clue                                                            |
-| ------------ | ----------------------------------------------------------------- | --------------------------------------------------------------- |
-| Lobby        | Company logo on the floor, and a framed photo of Winifred in 1962 | The first Wobbert’s boots look oddly lumpy                      |
-| Kitchen      | “Days since last cake: 0”                                         |                                                                 |
-| Workshop     | Poster of Wobbert’s parts                                         | The list has springs, wings and a key, but nothing in the boots |
-| Studio       | A wall of beak sketches                                           |                                                                 |
-| Sales office | A chart that only goes up                                         |                                                                 |
-| Toy Box      | Whiteboard with the launch plan                                   |                                                                 |
-| Playroom     | Hopscotch on the floor                                            |                                                                 |
-| Museum       | The original 1962 drawing                                         | An arrow points to a button in each boot                        |
-| Showroom     | Stage backdrop and red carpet                                     |                                                                 |
+| Where        | Picture                                                                                     | Clue                                                            |
+| ------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Lobby        | Company logo on the floor, and a framed photo of Winifred in 1962                           | The first Wobbert’s boots look oddly lumpy                      |
+| Kitchen      | “Days since last cake: 0”                                                                   |                                                                 |
+| Workshop     | Poster of Wobbert’s parts                                                                   | The list has springs, wings and a key, but nothing in the boots |
+| Studio       | A wall of beak sketches                                                                     |                                                                 |
+| Sales office | A chart that only goes up                                                                   |                                                                 |
+| Toy Box      | Whiteboard with the launch plan                                                             |                                                                 |
+| Playroom     | Hopscotch on the floor                                                                      |                                                                 |
+| Museum       | The original 1962 drawing                                                                   | An arrow points to a button in each boot                        |
+| Showroom     | Stage backdrop and red carpet                                                               |                                                                 |
+| Hallways     | Posters of old toys, house rules, staff photos and small jokes, repeated in different spots |                                                                 |
 
 **3D props:** Wobbert, a workbench, toy shelves, a copier, a glass case, a stage, a drawing table, a sofa, bunting and a play mat. Every prop is a simple GLB file, and all pictures are drawn as SVG for this scenario.
 
 ## The people
 
-Nine people carry the story. Three more are there to chat with: they give no tasks, but each can raise your social capital. Only Gus and Sol walk around, so new players can always find the others.
+Most people carry the story. A few are only there to chat with: they give no tasks, but each can raise your social capital. Almost everyone stays in one place, so new players can always find them.
 
 | Who                                         | Type   | Where                             | What they are like                                            |
 | ------------------------------------------- | ------ | --------------------------------- | ------------------------------------------------------------- |
@@ -128,7 +129,7 @@ Each person keeps their own voice, looks and work talks, so two Hosts still soun
 
 ### What each person does for your social capital
 
-The personality type and the player's answer decide it. Each person asks three questions of their own per week. One answer suits them, one is okay and one falls flat, and they reply to each. What suits a Host, such as a kind word, can annoy an Expert who wants a number. So it pays to read, and to think about who is asking.
+The personality type and the player's answer decide it. Each person asks a few questions of their own per week. One answer suits them, one is okay and one falls flat, and they reply to each. What suits a Host, such as a kind word, can annoy an Expert who wants a number. So it pays to read, and to think about who is asking.
 
 The numbers are the points for a good, an okay and a poor answer. The fourth capital hardly moves.
 
@@ -143,7 +144,7 @@ The numbers are the points for a good, an okay and a poor answer. The fourth cap
 - **Finding out.** The People directory lists everyone from the start, with the type shown as “unknown”. It fills in the first time you see the person in the same room.
 - **Where they are.** All four types can be met on floor 1 on Monday and Tuesday, so nobody has to wait for a locked floor.
 
-**With an AI model,** the three offline questions stay. In addition, one AI chat per person per day is scored, within that type’s ranges. It gives half the points and is shown with one dot.
+**With an AI model,** the offline questions stay. In addition, one AI chat per person per day is scored, within that type’s ranges. It gives half the points and is shown with one dot.
 
 ## Day by day
 
@@ -232,14 +233,18 @@ _Floor 3, then the whole building._
 2. **Main: The star of the show** (fetch). Carry Wobbert from the workshop to the showroom, past every floor you have opened.
 3. **Main: Launch!** (meeting, 2:00 PM, showroom). Cut the ribbon (Stapler Timing), then take questions from the children (a quiz on the week’s story).
 4. **Extra: a launch moment** for each path you finished.
-5. **Extra: goodbyes.** Seven coworkers (Nell, Bea, Gus, Dot, Hana, Winifred and Rosa) have a last talk for you, and the terrace opens for the party at 3:00 PM.
+5. **Extra: goodbyes.** Several coworkers have a last talk for you, and the terrace opens for the party at 3:00 PM.
 6. **Extra: The Topple Times** (quiz). The hardest one, about the whole week.
 
 **New to the player:** nothing. Friday uses what they already know.
 
+## Minigame levels
+
+Most minigame tasks only name a game and a difficulty, and the game draws one of its built-in levels. The scenario has levels of its own only where the text or the faces are part of the story: the mail about toys, the memos with typos, the faces upstairs and at the buyers’ table, and the plan for launch day.
+
 ## Quizzes
 
-There are nine quizzes: the five in the main story and Otto’s bench, and four newsletters. Together they reward a player who pays attention.
+There are quizzes in the main story, one at Otto’s bench and a newsletter most mornings. Together they reward a player who pays attention.
 
 - **Always in the toy company’s world.** Every question is about its toys, people, tools or week. There is no general trivia.
 - **Memory counts more each day.** Monday’s answers are in the mail in front of you. By Friday the questions reach back to Monday: what you carried, for whom, and who said what.
@@ -285,14 +290,9 @@ Every lock has a time when it opens by itself, so a failed puzzle never closes o
 
 No task can lose PP, so new players are never punished for trying.
 
-| Part                                        | EP      | Most PP |
-| ------------------------------------------- | ------- | ------- |
-| Main story: 18 tasks and 4 daily bonuses    | 82      | 192     |
-| Extras: 5 tasks and 4 newsletter quizzes    | 29      | 76      |
-| Each path, with its bonus and launch moment | 23      | 53      |
-| Ten work talks                              | 20      | 0       |
-| Five bonus objectives                       | 18      | 0       |
-| **Everything**                              | **218** | **427** |
+- **Main tasks** pay a little under half of all PP in the week, so the story alone is enough to do well.
+- **Extras and paths** share the rest. Each path is worth about the same.
+- **Work talks and bonus objectives** pay EP only.
 
 Task Help Request is ready every 2 hours.
 
@@ -308,7 +308,7 @@ Three features were added to the game for this design. You can try them in the s
 | **Go home early**          | Once you have met the day’s objective and finished its main tasks, your computer offers to end the day and lists what you would miss. |
 | **Endings**                | Friday’s scorecard shows a short text picked by your decision, your paths and your Reputation.                                        |
 
-Daily objectives, starting values, overhead marks, pictures and all ten minigames are in the game too. So are the separate avatar pick and the start screen that shows only the final starting values.
+Daily objectives, starting values, overhead marks, pictures and the minigames are in the game too. So are the separate avatar pick and the start screen that shows only the final starting values.
 
 Added during the design review:
 
@@ -337,7 +337,7 @@ There is no bad ending. If you missed the decision meeting, Winifred decides for
 
 By Friday a player has met every main part of the game:
 
-- **Tasks:** talk, fetch, quiz and all ten minigames, task chains, deadlines, daily and bonus objectives, and Task Help Request.
+- **Tasks:** talk, fetch, quiz and many of the minigames, task chains, deadlines, daily and bonus objectives, and Task Help Request.
 - **People:** greetings, a coworker who walks between floors, work talks, Reputation, social capital, chat and the People directory.
 - **Building:** stairs, elevator, pictures to read, locked doors and floors, and every way to open them.
 - **Calendar:** invitations by mail and from coworkers, a clash of two meetings, and meetings with quizzes, minigames and opinion questions.

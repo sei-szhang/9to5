@@ -1,3 +1,4 @@
+import type { VariantRules } from "./objectives";
 import { Rng, type PersonLookInput } from "../core";
 import { AccessState, type Unlocked } from "./access";
 import { puzzlePool, triviaPool } from "./check";
@@ -469,12 +470,15 @@ export class WorkWeekRun {
     helpCooldownHours?: number,
     /** Names of the blueprint's doors and floors by id ({@link accessNames}). */
     names?: ReadonlyMap<string, string>,
+    /** The variant's starting values and daily objectives (SCR-530). */
+    readonly variantRules: VariantRules = {},
   ) {
     this.helpCooldownMinutes =
       helpCooldownHours === undefined
         ? DEFAULT_HELP_COOLDOWN_MINUTES
         : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
-    this.reputation = files.rules.reputation.start;
+    this.reputation = variantRules.start?.reputation ?? files.rules.reputation.start;
+    this.social = { ...this.social, ...variantRules.start?.social } as Record<SocialAxis, number>;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
     this.access = new AccessState(files.access, files.taskBank, names, files.dialogueBank.prompts);
     this.access.advance(this.now);

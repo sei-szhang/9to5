@@ -106,6 +106,10 @@ Manifest elements and its own player. Variant ids are unique, lower-case words w
 | `player.title`          | Job title                                                                  |
 | `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
 | `intro`                 | Optional text of the popup shown when a run starts (SCR-120): `background` (the story), `level` (what this level is), `role` (who you are; defaults to the player name and title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `player.startRoom`, close to where the player stands, because the popup tells new players to click it. |
+| `difficulty`            | Optional author's rating: `easy`, `medium` or `hard` (SCR-530). |
+| `start`                 | Optional starting values (SCR-530): `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
+| `objectives`            | Optional daily objectives (SCR-530), see "Daily objectives" below. |
+| `carryOver`             | Optional `{ percent, max }` (SCR-530): that share of a day's PP above its PP goal, at most `max`, comes off the next day's PP goal. |
 | `player.person`         | Looks (SCR-052): `height` short/medium/tall, `size` small/medium/large, `skinColor`, `clothingColor` (the "body color"), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
 | `config.setup`          | `9to5-setup` version 3: coworker placements and bindings (no file list)    |
 | `config.furnishingLayout` | The Furnishings layout: where each furnishing goes. One layout takes any mix of `paletteId` values, so a scenario needs one, shared by its variants |
@@ -165,6 +169,20 @@ The Full Scenario Test's package and its variants file, shortened:
   ]
 }
 ```
+
+### Daily objectives
+
+`objectives` lists at most one entry per weekday; a day left out asks for nothing. A day that is
+not passed ends the run.
+
+| Field     | Meaning |
+| --------- | ------- |
+| `day`     | `mon` to `fri`. |
+| `goals`   | What the day asks for. `kind` is `pp` (`min`: PP earned that day), `task` (`taskId` finished by the end of the day), `epic` (`epicId`), `reputation` (`min` at the end of the day) or `social` (`axis`, `min`). |
+| `pick`    | Choose your path: how many of `goals` must be met. All of them when left out. |
+| `bonus`   | Optional goals (same kinds) that pay `ep` when met. Missing one never fails the day. |
+| `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` uses; 0 forbids Help). |
+| `checkIn` | `{ "at": "HH:MM" }`: a notice at that time if the day is not on track. |
 
 Bob, the second variant, starts in `f1-office-east` and looks different. A file the package names
 that is missing, a wrong path, a duplicate variant id or a start room with no start computer are

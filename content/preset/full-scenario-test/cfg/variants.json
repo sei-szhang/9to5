@@ -23,6 +23,61 @@
           "face": "happy"
         }
       },
+      "difficulty": "easy",
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 1
+            },
+            {
+              "kind": "task",
+              "taskId": "meet-devon"
+            }
+          ],
+          "pick": 1,
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 10,
+              "ep": 2
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          }
+        },
+        {
+          "day": "thu",
+          "goals": [
+            {
+              "kind": "reputation",
+              "min": 20
+            }
+          ]
+        },
+        {
+          "day": "fri",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 1
+            },
+            {
+              "kind": "social",
+              "axis": "warmth",
+              "min": -10
+            }
+          ],
+          "pick": 1
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 4
+      },
       "intro": {
         "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
         "level": "Level 1: the west office. A friendly, compact workplace with a handful of coworkers, simple tasks and plenty of time between deadlines.",
@@ -58,6 +113,74 @@
           "face": "sad"
         }
       },
+      "difficulty": "hard",
+      "start": {
+        "reputation": 35,
+        "social": {
+          "competence": 10,
+          "warmth": -15,
+          "assertiveness": 20,
+          "conventionality": -5
+        }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "reputation",
+              "min": 35
+            },
+            {
+              "kind": "social",
+              "axis": "competence",
+              "min": 10
+            },
+            {
+              "kind": "social",
+              "axis": "assertiveness",
+              "min": 15
+            }
+          ],
+          "pick": 2,
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 20
+            },
+            {
+              "kind": "help",
+              "max": 1
+            }
+          ]
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "day": "wed",
+          "goals": [
+            {
+              "kind": "social",
+              "axis": "conventionality",
+              "min": -10
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "epic",
+              "epicId": "puzzle-streak",
+              "ep": 5
+            }
+          ]
+        }
+      ],
       "intro": {
         "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
         "level": "Level 2: the east office. The same building from the other side, with a different desk, different neighbors and a livelier inbox.",

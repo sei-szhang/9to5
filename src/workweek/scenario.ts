@@ -5,6 +5,7 @@ import { checkScenario, indexPlan } from "./check";
 import { resolveLayout } from "./furnish";
 import { glbJson, glbVariants } from "./glb";
 import { loadScenarioFiles, type FileReader } from "./load";
+import { checkObjectives, type VariantRules } from "./objectives";
 import {
   dirOf,
   loadListOf,
@@ -34,13 +35,16 @@ export interface Scenario {
   readonly world: ScenarioWorld;
   readonly finishes: Finishes;
   /** The variant played (SCR-050): its id and the player's identity. */
-  readonly variant?: {
-    readonly id: string;
-    readonly player: PlayerIdentity;
-    /** Help cooldown in in-game hours (1 to 8). */
-    readonly helpCooldownHours?: number;
-    readonly intro?: VariantIntro | undefined;
-  };
+  readonly variant?: PlayedVariant;
+}
+
+/** The parts of a variant a run uses. */
+export interface PlayedVariant extends VariantRules {
+  readonly id: string;
+  readonly player: PlayerIdentity;
+  /** Help cooldown in in-game hours (1 to 8). */
+  readonly helpCooldownHours?: number;
+  readonly intro?: VariantIntro | undefined;
 }
 
 /** Result of {@link loadScenario}. */
@@ -92,13 +96,7 @@ export interface LoadOptions {
   /** Check the world only on the start computers' floors; other floors on their first visit. */
   readonly lazyFloors?: boolean;
   /** The variant played; its start room limits the start computers. */
-  readonly variant?: {
-    readonly id: string;
-    readonly player: PlayerIdentity;
-    /** Help cooldown in in-game hours (1 to 8). */
-    readonly helpCooldownHours?: number;
-    readonly intro?: VariantIntro | undefined;
-  };
+  readonly variant?: PlayedVariant;
 }
 
 /**
@@ -122,6 +120,7 @@ export function loadScenario(
   const plan = check?.plan;
   if (!files || !plan || problems.length > 0) return { scenario: undefined, problems };
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
+  problems.push(...checkPlayed(files, options.variant));
   // The softlock check follows ids across files, so it needs them all to be right.
   if (problems.length === 0)
     problems.push(...checkAccess(files, plan, options.variant?.player.startRoom).filter(isError));
@@ -194,6 +193,10 @@ export function checkReferences(
     add(
       [
         ...links,
+        ...checkObjectives(loaded.files, v.id, v).map((p) => ({
+          ...p,
+          file: pkg.variantsFile ?? packageFile,
+        })),
         ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.player.startRoom) : []),
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
       ],
@@ -219,6 +222,11 @@ export function checkReferences(
     }
   }
   return out;
+}
+
+/** The starting values and objectives of the variant played, when there is one. */
+function checkPlayed(files: ScenarioFiles, v: PlayedVariant | undefined): ScenarioProblem[] {
+  return v ? checkObjectives(files, v.id, v) : [];
 }
 
 /** A variant's start room must hold a start computer (SCR-050). */
@@ -272,6 +280,9 @@ export function loadPackage(
       player: v.player,
       helpCooldownHours: v.helpCooldownHours,
       intro: v.intro,
+      start: v.start,
+      objectives: v.objectives,
+      carryOver: v.carryOver,
     },
   });
 }

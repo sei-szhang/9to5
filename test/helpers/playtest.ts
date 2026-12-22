@@ -151,6 +151,7 @@ export class Playtest {
       labels,
       scenario.variant?.helpCooldownHours,
       accessNames(scenario.plan),
+      scenario.variant,
     );
     this.sim = createSimulation(scenario.world.spec, this.models, {
       seed,

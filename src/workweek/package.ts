@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { FACES, HEIGHTS, SIZES } from "../core";
+import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
 import type { ScenarioPaths, ScenarioProblem } from "./types";
 
 /**
@@ -96,6 +97,14 @@ const variant = z.strictObject({
     .max(HELP_COOLDOWN_HOURS.max)
     .default(HELP_COOLDOWN_HOURS.default),
   player,
+  /** How hard the author rates this variant (SCR-530). */
+  difficulty: z.enum(DIFFICULTIES).optional(),
+  /** Values the run starts with, in place of the scenario's defaults (SCR-530). */
+  start: startValues.optional(),
+  /** What each day asks for; a day left out asks for nothing (SCR-530). */
+  objectives: objectiveDays.optional(),
+  /** A strong day lowers the next day's PP goal (SCR-530). */
+  carryOver: carryOver.optional(),
   /** The start-of-run popup text. */
   intro: intro.optional(),
   config,

@@ -132,6 +132,7 @@ export function useWorkWeekRun(
             roomLabels(scenario),
             scenario.variant?.helpCooldownHours,
             accessNames(scenario.plan),
+            scenario.variant,
           )
         : undefined,
     [scenario],

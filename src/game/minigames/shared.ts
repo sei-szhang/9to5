@@ -1,0 +1,72 @@
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import type { Levels, MinigameType, WorkWeekRun } from "../../workweek";
+import { PausedContext } from "../ww-hooks";
+
+/** What every minigame view gets. */
+export interface GameProps<T extends MinigameType> {
+  readonly level: Levels[T];
+  readonly seed: number;
+  readonly helped: boolean;
+  /** True while the player is deciding about Help: timed games wait. */
+  readonly waiting: boolean;
+  /** Progress saved earlier in this attempt, if any. */
+  readonly saved: unknown;
+  readonly save: (progress: unknown) => void;
+  /** Ends the game with what the player did. */
+  readonly done: (answer: unknown) => void;
+  readonly run: WorkWeekRun;
+}
+
+/** State that survives closing the panel. */
+export function useSaved<S>(
+  props: { readonly saved: unknown; readonly save: (progress: unknown) => void },
+  initial: () => S,
+): [S, (next: S) => void] {
+  const [state, setState] = useState<S>(() => (props.saved as S | undefined) ?? initial());
+  return [
+    state,
+    (next: S) => {
+      props.save(next);
+      setState(() => next);
+    },
+  ];
+}
+
+/** Calls `tick` with the seconds since the last frame while `running` and no menu is on top. */
+export function useTicker(running: boolean, tick: (seconds: number) => void): void {
+  const latest = useRef(tick);
+  latest.current = tick;
+  const paused = useContext(PausedContext);
+  useEffect(() => {
+    if (!running || paused) return;
+    let last: number | undefined;
+    let frame = requestAnimationFrame(function step(now) {
+      if (last !== undefined) latest.current(Math.min(0.1, (now - last) / 1000));
+      last = now;
+      frame = requestAnimationFrame(step);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [running, paused]);
+}
+
+/** Calls `onKey` for the listed keys (`KeyboardEvent.key`); the panel swallows all others. */
+export function useGameKeys(keys: readonly string[], onKey: (key: string) => void): void {
+  const latest = useRef(onKey);
+  latest.current = onKey;
+  const paused = useRef(false);
+  paused.current = useContext(PausedContext);
+  // A layout effect listens before the panel's key trap (a plain effect), which swallows every key.
+  useLayoutEffect(() => {
+    const listen = (e: KeyboardEvent): void => {
+      if (paused.current || !keys.includes(e.key)) return;
+      e.preventDefault();
+      if (!e.repeat) latest.current(e.key);
+    };
+    window.addEventListener("keydown", listen, { capture: true });
+    return () => {
+      window.removeEventListener("keydown", listen, { capture: true });
+    };
+  }, []);
+}

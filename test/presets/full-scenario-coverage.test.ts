@@ -223,6 +223,8 @@ describe("Full Scenario Test coverage (round 3, 14a)", () => {
     const used = new Set(scenarioDocs().map((d) => `${schemaOf(d).name}.v${String(d.version)}`));
     // sudoku-puzzles-bank is the old name of puzzle-bank, kept for old files.
     newest.delete("sudoku-puzzles-bank");
+    // A game's own schema is checked with its puzzle bank, not named by any file.
+    for (const name of newest.keys()) if (name.endsWith("-puzzles-bank")) newest.delete(name);
     for (const [name, version] of newest) {
       expect(used.has(`${name}.v${String(version)}`), `${name} version ${String(version)}`).toBe(
         true,

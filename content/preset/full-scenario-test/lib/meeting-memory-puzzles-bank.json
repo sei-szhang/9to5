@@ -1,0 +1,13 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "fst-meeting-memory",
+  "gameType": "meeting-memory",
+  "puzzles": [
+    {
+      "id": "memory-team",
+      "difficulty": "easy",
+      "seconds": 30
+    }
+  ]
+}

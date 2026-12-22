@@ -33,7 +33,9 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
   ],
   "9to5-schedule-bank": ["Meetings run only trivia or minigame tasks."],
   "9to5-trivia-bank": ["Each question has one clearly right answer."],
-  "9to5-puzzle-bank": ["Each solution is a valid Sudoku grid that agrees with its givens."],
+  "9to5-puzzle-bank": [
+    "One bank per gameType. Every level must be winnable; a Sudoku solution agrees with its givens.",
+  ],
   "9to5-setup": [
     "Coworkers stand inside their space; a walk can go to other floors linked by stairs or an elevator. A coworker a task sends the player to does not walk.",
   ],

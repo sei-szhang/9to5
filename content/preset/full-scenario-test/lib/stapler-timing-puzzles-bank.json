@@ -1,0 +1,14 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "fst-stapler-timing",
+  "gameType": "stapler-timing",
+  "puzzles": [
+    {
+      "id": "stapler-steady",
+      "difficulty": "easy",
+      "zoneWidth": 0.24,
+      "sweepSeconds": 1.4
+    }
+  ]
+}

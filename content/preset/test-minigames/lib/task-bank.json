@@ -261,6 +261,195 @@
         "ppMin": -3,
         "ppMax": 16
       }
+    },
+    {
+      "id": "game-inbox-sort",
+      "title": "Triage the inbox",
+      "description": "File eight emails before they slip past.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "inbox-morning"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-cable-connect",
+      "title": "Untangle the cables",
+      "description": "Plug three cables in without crossing them.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "cables-rack"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-stapler-timing",
+      "title": "Staple the handouts",
+      "description": "Staple on the beat three times.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "stapler-steady"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-spreadsheet-sum",
+      "title": "Balance the budget sheet",
+      "description": "Find the two cells that add up.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "sum-budget"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-meeting-memory",
+      "title": "Remember the faces",
+      "description": "Match the pairs of coworkers.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "memory-team"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-copier-jam",
+      "title": "Clear the copier jam",
+      "description": "Slide the sheets back into order.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "copier-tray"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-coffee-run",
+      "title": "Coffee run",
+      "description": "Carry a full cup down the hallway.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "coffee-hallway"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-spot-the-typo",
+      "title": "Proofread the memo",
+      "description": "Find the three typos.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "typo-memo"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-calendar-tetris",
+      "title": "Book the day",
+      "description": "Fit four meetings into the calendar.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "calendar-monday"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
     }
   ]
 }

@@ -410,6 +410,8 @@ export class GameSession {
     if (!navigator.webdriver) return;
     const canvas = this.options.canvas;
     (globalThis as Record<string, unknown>).__nineToFiveE2E = {
+      /** How many windows the floor on screen draws (SCR-180). */
+      windowCount: (): number => this.renderer.windowCount(),
       /** Client pixel of a coworker's chest, or undefined when they are off screen. */
       spotScreen: (id: string): Vec2 | undefined => {
         const spot = this.options.scene?.spots.find((s) => s.id === id);

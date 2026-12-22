@@ -1,4 +1,5 @@
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
+import type { WindowConfig } from "../world";
 import { checkScenario, indexPlan } from "./check";
 import { resolveLayout } from "./furnish";
 import { glbJson, glbVariants } from "./glb";
@@ -21,6 +22,8 @@ export interface Finishes {
   readonly defaultWall: string | undefined;
   /** By `floorId/spaceId`. */
   readonly rooms: ReadonlyMap<string, { readonly floor?: string; readonly wall?: string }>;
+  /** Procedural and manual windows (SCR-180). */
+  readonly windows: WindowConfig;
 }
 
 /** A loaded, validated Work Week scenario. */
@@ -46,6 +49,17 @@ export interface ScenarioLoad {
   readonly problems: readonly ScenarioProblem[];
 }
 
+/** Procedural switch, per-room opt-outs and manual windows of the finishes (SCR-180). */
+function windowConfig(files: ScenarioFiles): WindowConfig {
+  const fin = files.finishes;
+  const optOut = new Set(
+    (fin?.roomOverrides ?? [])
+      .filter((o) => o.windows === false)
+      .map((o) => `${o.floorId}/${o.spaceId}`),
+  );
+  return { procedural: fin?.proceduralWindows === true, optOut, manual: fin?.windows ?? [] };
+}
+
 /** Room colors: the room preset's field, then the default preset's, then the renderer's. */
 export function resolveFinishes(files: ScenarioFiles): Finishes {
   const presets = new Map((files.decorationBank?.presets ?? []).map((p) => [p.id, p]));
@@ -60,7 +74,12 @@ export function resolveFinishes(files: ScenarioFiles): Finishes {
       ...(p.wallColor !== undefined ? { wall: p.wallColor } : {}),
     });
   }
-  return { defaultFloor: def?.floorColor, defaultWall: def?.wallColor, rooms };
+  return {
+    defaultFloor: def?.floorColor,
+    defaultWall: def?.wallColor,
+    rooms,
+    windows: windowConfig(files),
+  };
 }
 
 /** Options of {@link loadScenario}. */

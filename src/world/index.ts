@@ -33,6 +33,16 @@ export {
   type Vec3,
   type WallPiece,
 } from "./geometry";
+export {
+  placeWindows,
+  WINDOW_DEFAULTS,
+  type ManualWindow,
+  type WindowConfig,
+  type WindowPlacement,
+  type WindowProblem,
+  type WindowRoom,
+  type WindowSide,
+} from "./windows";
 export { Navigator, pathLength, type NavPath } from "./navigator";
 export { CollisionGeometry } from "./collision-geometry";
 export { nearestPoi, pathDistance, poisWhere, roomAt, roomsWhere } from "./queries";

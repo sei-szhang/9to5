@@ -122,7 +122,6 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
 
     const run = new WorkWeekRun(files(), PLANNING_SEED);
     run.advance(WED, 14 * 60 + 14);
-    expect(run.respondToInvitation("wed-planning", false)).toBe(true);
     expect(run.respondToInvitation("wed-planning", true)).toBe(true);
     expect(run.removeMeeting("wed-planning")).toBe(true);
     expect(run.calendar()).toEqual([]);

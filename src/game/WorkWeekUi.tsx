@@ -26,6 +26,7 @@ import {
   formatClock,
   formatDeadline,
   minutesOf,
+  type InboxMessage,
   type Offer,
   type TaskAttempt,
   type WorkWeekRun,
@@ -149,7 +150,22 @@ function OfferAction(props: Parameters<typeof OfferCard>[0]): JSX.Element {
   );
 }
 
-/** The computer's Inbox app: messages newest first, each with its task offers. */
+/** Whether a mail still has a button to press: an offer to take or play, or an invitation. */
+export function mailNeedsAction(run: WorkWeekRun, m: InboxMessage): boolean {
+  const offer = m.offerIds.some((id) => {
+    const a = run.attempts.get(id);
+    const act = a?.offer.task.activity;
+    const playing = a?.status === "active" && act?.type === "minigame" && act.repeatable === true;
+    return playing || run.canAccept(id);
+  });
+  return offer || (m.meetingId !== undefined && run.canAcceptMeeting(m.meetingId));
+}
+
+/**
+ * The computer's Inbox app: messages newest first, each with its task offers. Nothing is open at
+ * first, so the newest mail stays unread until picked. Earlier days are grayed, and a "!" marks
+ * mail that still has something to do (SCR-780).
+ */
 export function InboxApp({
   run,
   onPlay,
@@ -158,7 +174,8 @@ export function InboxApp({
   readonly onPlay?: (attemptId: string) => void;
 }): JSX.Element {
   useRun(run);
-  const [open, setOpen] = useState<string | undefined>(run.inbox[0]?.id);
+  const [open, setOpen] = useState<string | undefined>(undefined);
+  const today = Math.floor(run.now / 1440);
   const msg = run.inbox.find((m) => m.id === open);
   useEffect(() => {
     if (msg) run.markRead(msg.id);
@@ -171,12 +188,17 @@ export function InboxApp({
           <li key={m.id}>
             <button
               type="button"
-              class={`ww-inbox__item${m.id === open ? " is-open" : ""}${m.read ? "" : " is-unread"}`}
+              class={`ww-inbox__item${m.id === open ? " is-open" : ""}${m.read ? "" : " is-unread"}${m.day < today ? " is-old" : ""}`}
               onClick={() => {
                 setOpen(m.id);
               }}
             >
               <span class="ww-inbox__subject">{m.subject}</span>
+              {mailNeedsAction(run, m) ? (
+                <span class="ww-inbox__mark" role="img" aria-label="Needs action">
+                  !
+                </span>
+              ) : null}
               <span class="ww-inbox__meta">
                 {m.sender} · {DAYS[m.day % 5]} {formatClock(minutesOf(m.at))}
               </span>

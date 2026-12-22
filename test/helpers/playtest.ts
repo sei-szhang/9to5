@@ -48,6 +48,9 @@ import {
   openedNotice,
   rewardNotice,
   talkNotice,
+  meetingAnswerNotice,
+  socialAwardNotice,
+  meetingDoneNotice,
   unlockNotice,
 } from "../../src/game/WorkWeekLayer";
 import { mapSources, type MapSources } from "../../src/game/map-info";
@@ -156,6 +159,16 @@ export class Playtest {
     });
     this.run.onUnlocked((u) => {
       this.notify("reward", unlockNotice(u));
+    });
+    this.run.onMeetingAnswer((change) => {
+      if (change !== 0) this.notify("reward", meetingAnswerNotice(change));
+    });
+    this.run.onMeetingDone((d) => {
+      this.notify("reward", meetingDoneNotice(d));
+    });
+    this.run.onSocialAward((a) => {
+      const text = socialAwardNotice(this.run, a);
+      if (text) this.notify("reward", text);
     });
     this.run.onTalkDone((t) => {
       this.notify("reward", talkNotice(t));

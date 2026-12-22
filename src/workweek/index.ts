@@ -56,6 +56,8 @@ export {
   type TeleportCheck,
   type SudokuState,
   type TalkDone,
+  type ReputationGate,
+  type MeetingDone,
   type TaskAttempt,
   type TriviaState,
 } from "./run";

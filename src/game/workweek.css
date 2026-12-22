@@ -43,6 +43,7 @@
 .computer__app-icon--plain {
   background: #1d6fa5;
   font-size: 1.5rem;
+  color: #fff;
 }
 .computer__app-badge {
   position: absolute;
@@ -54,6 +55,7 @@
   background: #d32f2f;
   font-size: var(--text-sm);
   font-weight: 700;
+  color: #fff;
 }
 .ww-inbox {
   display: grid;
@@ -75,24 +77,24 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: #fff;
+  color: inherit;
   text-align: left;
   cursor: pointer;
 }
 .ww-inbox__item.is-open {
-  background: rgb(255 255 255 / 0.18);
+  background: rgb(0 0 0 / 0.09);
 }
 .ww-inbox__item.is-unread .ww-inbox__subject {
   font-weight: 800;
 }
 .ww-inbox__item.is-unread .ww-inbox__subject::before {
   content: "● ";
-  color: #ffd54f;
+  color: #b26a00;
 }
 .ww-inbox__meta,
 .ww-tasks__meta {
   display: block;
-  color: rgb(255 255 255 / 0.75);
+  color: #4b5563;
   font-size: var(--text-sm);
 }
 .ww-inbox__body h3 {
@@ -104,7 +106,7 @@
   margin: var(--space-3) 0;
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  background: rgb(0 0 0 / 0.25);
+  background: #f1f3f6;
 }
 .ww-offer__head {
   display: flex;
@@ -113,7 +115,7 @@
 }
 .ww-offer__difficulty {
   text-transform: capitalize;
-  color: rgb(255 255 255 / 0.8);
+  color: #4b5563;
 }
 .ww-offer__desc {
   margin: 0;
@@ -130,13 +132,14 @@
 .ww-offer__facts dd {
   margin: 0;
 }
-.ww-offer__accept {
+.computer__button.ww-offer__accept {
   justify-self: start;
   background: #2e7d32;
+  color: #fff;
 }
 .ww-offer__status {
   font-weight: 700;
-  color: #ffd54f;
+  color: #8a5300;
 }
 .ww-tasks {
   display: grid;
@@ -150,7 +153,7 @@
   gap: 2px;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
-  background: rgb(0 0 0 / 0.25);
+  background: #f1f3f6;
 }
 .ww-person {
   display: flex;
@@ -161,7 +164,7 @@
 .ww-person__swatch {
   width: 16px;
   height: 16px;
-  border: 2px solid #fff;
+  border: 2px solid #333;
   border-radius: 4px;
 }
 .ww-badge {
@@ -173,12 +176,15 @@
 }
 .ww-badge--ambient {
   background: #3d4652;
+  color: #fff;
 }
 .ww-badge--conversation {
   background: #2e6b57;
+  color: #fff;
 }
 .ww-badge--task {
   background: #8a5a14;
+  color: #fff;
 }
 .ww-badge--meeting {
   background: #5e35b1;
@@ -189,7 +195,7 @@
 .ww-delta {
   font-style: normal;
   font-weight: 700;
-  color: #ffd54f;
+  color: #8a5300;
 }
 .ww-unlock {
   font-style: normal;
@@ -204,16 +210,30 @@
 .ww-choice {
   text-align: left;
 }
-.ww-choice.is-right {
+.computer__button.ww-choice.is-right {
   background: #2e7d32;
+  color: #fff;
 }
-.ww-choice.is-wrong {
+.computer__button.ww-choice.is-wrong {
   background: #b71c1c;
+  color: #fff;
 }
 /* The Sudoku panel fills the window; the board takes the full height, the pad the rest. */
 .ww-panel--full {
   width: calc(100% - 2 * var(--space-4));
   height: calc(100% - 2 * var(--space-4));
+}
+.ww-sudoku-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 0;
+}
+.ww-sudoku-wrap > .ww-sudoku,
+.ww-sudoku-wrap > .ww-help__confirm {
+  align-self: stretch;
 }
 .ww-panel--full .ww-panel__body {
   display: flex;
@@ -236,36 +256,34 @@
   height: 100%;
   max-width: 100%;
   aspect-ratio: 1;
-  border: 3px solid #fff;
+  border: 3px solid #333;
 }
 .ww-sudoku__cell {
   width: auto;
   height: auto;
   min-width: 0;
   min-height: 0;
-  border: 1px solid rgb(255 255 255 / 0.35);
-  background: rgb(0 0 0 / 0.25);
-  color: #ffe082;
+  border: 1px solid #b9bfc9;
+  background: #fff;
+  color: #1d4ed8;
   font: inherit;
   font-size: clamp(1.25rem, 6vmin, 3.5rem);
   cursor: pointer;
 }
 .ww-sudoku__cell.is-given {
-  color: #fff;
+  color: #111;
   font-weight: 800;
   cursor: default;
+  background: #e9ebef;
 }
 .ww-sudoku__cell.is-selected {
-  background: rgb(255 255 255 / 0.3);
-}
-.ww-sudoku__cell.is-conflict {
-  color: #ff8a80;
+  background: #cfe0ff;
 }
 .ww-sudoku__cell.box-right {
-  border-right: 3px solid #fff;
+  border-right: 3px solid #333;
 }
 .ww-sudoku__cell.box-bottom {
-  border-bottom: 3px solid #fff;
+  border-bottom: 3px solid #333;
 }
 .ww-sudoku__pad {
   display: grid;
@@ -297,7 +315,7 @@
   cursor: pointer;
 }
 .ww-chip--on {
-  background: rgb(255 255 255 / 0.2);
+  background: rgb(0 0 0 / 0.1);
   font-weight: 700;
 }
 .ww-tasks__diff {
@@ -442,13 +460,13 @@
 .ww-table thead th {
   position: sticky;
   top: 0;
-  background: inherit;
-  border-bottom: 2px solid rgb(255 255 255 / 0.3);
+  background: #fff;
+  border-bottom: 2px solid rgb(0 0 0 / 0.3);
   white-space: nowrap;
 }
 .ww-epic__head th {
-  border-top: 2px solid rgb(255 255 255 / 0.3);
-  background: rgb(255 255 255 / 0.08);
+  border-top: 2px solid rgb(0 0 0 / 0.3);
+  background: #f1f3f6;
 }
 .ww-epic__progress {
   font-variant-numeric: tabular-nums;
@@ -465,10 +483,10 @@
   opacity: 0.8;
 }
 .ww-table__row {
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  border-bottom: 1px solid rgb(0 0 0 / 0.15);
 }
 .ww-table__row:hover {
-  background: rgb(255 255 255 / 0.06);
+  background: rgb(0 0 0 / 0.04);
 }
 .ww-table__sort {
   padding: 0;
@@ -508,7 +526,7 @@
   padding: 6px 8px;
   border: 1px solid #888;
   border-radius: 6px;
-  background: rgb(255 255 255 / 8%);
+  background: #f1f3f6;
 }
 
 .ww-odds {
@@ -565,14 +583,14 @@
 }
 .ww-cal__day {
   padding: 2px var(--space-2);
-  border: 1px solid rgb(255 255 255 / 0.25);
+  border: 1px solid #b9bfc9;
   border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
   cursor: pointer;
 }
 .ww-cal__day.is-on {
-  background: rgb(255 255 255 / 0.18);
+  background: #d6dae1;
 }
 .ww-cal__day.is-today,
 .ww-cal__label.is-today {
@@ -594,7 +612,7 @@
   position: relative;
   height: 1rem;
   font-size: var(--text-sm);
-  color: rgb(255 255 255 / 0.75);
+  color: #4b5563;
 }
 .ww-cal__scale span {
   position: absolute;
@@ -604,13 +622,13 @@
   position: relative;
   height: calc(2.25rem * var(--ww-cal-lanes, 1));
   border-radius: var(--radius-md);
-  background: rgb(0 0 0 / 0.25);
+  background: #e9ebef;
 }
 .ww-cal__hour {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-left: 1px solid rgb(255 255 255 / 0.12);
+  border-left: 1px solid rgb(0 0 0 / 0.15);
 }
 .ww-cal__block {
   position: absolute;
@@ -618,7 +636,7 @@
   bottom: 3px;
   overflow: hidden;
   padding: 0 4px;
-  border: 1px solid rgb(255 255 255 / 0.35);
+  border: 1px solid rgb(0 0 0 / 0.25);
   border-radius: 4px;
   background: #7e57c2;
   color: #fff;
@@ -639,7 +657,7 @@
   opacity: 0.45;
 }
 .ww-cal__block.is-selected {
-  outline: 2px solid #ffd54f;
+  outline: 2px solid #1b1f27;
 }
 .ww-cal__now {
   position: absolute;
@@ -655,17 +673,17 @@
   font-weight: 700;
 }
 .ww-cal__status.is-starting {
-  color: #ffd54f;
+  color: #8a5300;
 }
 .ww-cal__status.is-done {
-  color: rgb(255 255 255 / 0.6);
+  color: #6b7280;
 }
 .ww-cal__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.ww-cal__teleport {
+.computer__button.ww-cal__teleport {
   background: #f9a825;
   color: #1b2433;
 }
@@ -677,6 +695,74 @@
   font-size: var(--text-md, 1rem);
 }
 .ww-cal .computer__button.is-on {
-  background: rgb(255 255 255 / 0.3);
+  background: #d6dae1;
   font-weight: 700;
+}
+
+/* Coworker dialog: portrait header (SCR-303) and Reputation requirement bar (SCR-302). */
+.ww-person__who {
+  display: grid;
+}
+.ww-person__name {
+  font-size: var(--text-md, 1rem);
+}
+.ww-person__kind {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+.ww-repgate {
+  margin: var(--space-3) 0;
+  font-size: var(--text-sm);
+}
+.ww-repgate__title {
+  margin: 0 0 4px;
+}
+.ww-repgate__met {
+  color: #1f7a3d;
+  font-weight: 700;
+}
+.ww-repgate__unmet {
+  color: #b3261e;
+  font-weight: 700;
+}
+.ww-repgate__marks {
+  position: relative;
+  height: 1.4em;
+}
+.ww-repgate__label {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.ww-repgate__track {
+  position: relative;
+  height: 14px;
+  border: 1px solid #6b7280;
+  border-radius: 4px;
+  background: #e9ebef;
+}
+.ww-repgate__zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #4caf50;
+}
+.ww-repgate__tick {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 4px;
+  border-radius: 2px;
+  background: #1b1f27;
+}
+.ww-repgate__tick--you {
+  background: #1565c0;
+}
+/* The chosen Day or Week button sits on the colored title bar. */
+.ww-cal .computer__bar .computer__button.is-on {
+  background: #fff;
+  color: #1b1f27;
 }

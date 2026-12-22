@@ -4,7 +4,7 @@ import { useMemo, useState } from "preact/hooks";
 import { Button } from "../ui";
 import type { WorkWeekRun } from "../workweek";
 import type { DiscoveryState } from "./discovery";
-import { daySave, type RunSave } from "./day-end";
+import { bankingText, daySave, type EpBanking, type RunSave } from "./day-end";
 export type { RunSave } from "./day-end";
 import { InteractionLog } from "./InteractionLog";
 import { isLastDay, RUN_DAYS, RunStats, scorecardRows, type ScoreRow } from "./run-stats";
@@ -69,6 +69,8 @@ export function Scorecard(props: {
   readonly day: number;
   readonly stats: RunStats;
   readonly run: WorkWeekRun | undefined;
+  /** What this day added to the EP bank (SCR-311). */
+  readonly banking?: EpBanking | undefined;
   readonly onNextDay: () => void;
   readonly onRestart: () => void;
   readonly onEndRun: () => void;
@@ -88,9 +90,14 @@ export function Scorecard(props: {
         <h2>{title}</h2>
         <p class="play__dialog-sub">
           {last
-            ? "Your week, day by day. Your EP and PP are banked."
-            : "Your day so far. Your EP and PP are banked. Ending the run or leaving drops the run."}
+            ? "Your week, day by day. Your results are recorded."
+            : "Your day so far. It is recorded; ending the run or leaving drops the rest of the run."}
         </p>
+        {props.banking ? (
+          <p class="scorecard__banked" role="status">
+            {bankingText(props.banking, weekdayName(day))}
+          </p>
+        ) : null}
         <ScoreTable day={day} rows={rows} />
         {props.run ? (
           <section class="scorecard__social" aria-label="Social capital">

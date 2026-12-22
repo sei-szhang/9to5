@@ -40,3 +40,4 @@ export {
 export { pickStart, sessionScene, type SessionScene, type Spot } from "./workweek-scene";
 export type { RunSave } from "./Scorecard";
 export { quitNeedsConfirm, weekdayName } from "./Scorecard";
+export type { EpBanking } from "./day-end";

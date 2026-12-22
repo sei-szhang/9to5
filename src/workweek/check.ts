@@ -793,6 +793,42 @@ function checkFinishes(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   for (const w of windows) space(plan, file, w.id, w.floorId, w.spaceId, out);
 }
 
+function checkPictures(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+  const layout = f.pictures;
+  const images = f.imageBank?.images ?? [];
+  duplicates(
+    f.setup.files.imageBank ?? "",
+    images.map((i) => i.id),
+    "image",
+    out,
+  );
+  const file = f.setup.files.pictures;
+  if (!layout || file === undefined) return;
+  if (layout.buildingId !== plan.buildingId) {
+    out.push({
+      file,
+      id: layout.buildingId,
+      message: "The pictures' building id differs from the plan's.",
+    });
+  }
+  const known = new Set(images.map((i) => i.id));
+  duplicates(
+    file,
+    layout.pictures.map((p) => p.id),
+    "picture",
+    out,
+  );
+  for (const p of layout.pictures) {
+    space(plan, file, p.id, p.floorId, p.spaceId, out);
+    if (!known.has(p.imageId))
+      out.push({ file, id: p.id, message: `Unknown image "${p.imageId}".` });
+    if (p.on === "wall" && !p.side)
+      out.push({ file, id: p.id, message: 'A picture on a wall needs a "side".' });
+    if (p.at && p.atPct)
+      out.push({ file, id: p.id, message: 'Give only one of "at" and "atPct".' });
+  }
+}
+
 /**
  * Cross-file checks beyond JSON Schema (docs/workweek/content-formats.md, "Validation beyond
  * JSON Schema"): references, answer keys, Sudoku grids, pool sizes, deadlines and meeting pools.
@@ -809,5 +845,6 @@ export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProble
   checkSchedule(f, out);
   checkLayout(f, plan, out);
   checkFinishes(f, plan, out);
+  checkPictures(f, plan, out);
   return out;
 }

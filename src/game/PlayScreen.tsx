@@ -855,7 +855,7 @@ function spotHandlers(
     openSpot: (id) => {
       logInteraction(props, recap, id, ww.openSpot);
     },
-    ...fetchHandlers(ww.run, props.onNotice),
+    ...fetchHandlers(ww, props.onNotice),
   };
 }
 
@@ -864,11 +864,17 @@ function spotHandlers(
  * is nothing for them); entering a room turns in items addressed to it.
  */
 function fetchHandlers(
-  run: WorkWeekRun | undefined,
+  ww: PlayWorkWeek,
   notify: (text: string) => void,
 ): Pick<SessionSetters, "pickup" | "enterRoom"> {
+  const { run } = ww;
   return {
     pickup: (id) => {
+      // A picture with a popup is looked at, not picked up (SCR-550).
+      if (run?.viewPicture(id)) {
+        ww.setModal({ t: "picture", id });
+        return;
+      }
       const got = run?.pickUp(id) ?? [];
       const what = got.map((a) => run?.itemLabel(a) ?? "item").join(", ");
       notify(got.length > 0 ? `You picked up: ${what}.` : "There is nothing here for your tasks.");
@@ -1424,6 +1430,8 @@ interface PlayWorkWeek {
   readonly setModal: (m: WorkWeekModal | undefined) => void;
   readonly computer: boolean;
   readonly setComputer: (open: boolean) => void;
+  /** The image bank's pictures by id, for a picture's popup (SCR-550). */
+  readonly images: ReadonlyMap<string, string> | undefined;
   /** Opens a coworker's panel. */
   readonly openSpot: (id: string) => void;
 }
@@ -1440,7 +1448,13 @@ function usePlayWorkWeek(
   const openSpot = (id: string): void => {
     setModal({ t: "coworker", id });
   };
-  return { run, modal, setModal, computer, setComputer, openSpot };
+  const images = props.scenario?.images;
+  return { run, modal, setModal, computer, setComputer, images, openSpot };
+}
+
+/** What the Work Week layer needs of the open panel. */
+function layerModal(ww: PlayWorkWeek): Pick<PlayWorkWeek, "modal" | "setModal" | "images"> {
+  return { modal: ww.modal, setModal: ww.setModal, images: ww.images };
 }
 
 /** The scenario's people and floor names, for the People directory. */
@@ -1478,8 +1492,7 @@ function DayAndComputer(props: {
           run={run}
           directory={props.directory}
           hud={props.hud}
-          modal={props.ww.modal}
-          setModal={setModal}
+          {...layerModal(props.ww)}
           paused={props.paused}
           keysBusy={
             props.computer || props.recap.dayEnd !== undefined || props.hud?.choice !== undefined

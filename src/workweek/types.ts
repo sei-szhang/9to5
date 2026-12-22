@@ -1,3 +1,4 @@
+import type { PictureSpec } from "../world";
 /**
  * Work Week content as the game reads it (docs/workweek/content-formats.md). The JSON schemas in
  * docs/workweek/schemas are the authority; these types cover the fields the game uses and are
@@ -108,6 +109,8 @@ export interface ScenarioPaths {
   readonly finishes?: string;
   readonly access?: string;
   readonly decorationBank?: string;
+  readonly imageBank?: string;
+  readonly pictures?: string;
   readonly socialQuestionBank?: string;
 }
 
@@ -181,6 +184,37 @@ export interface FurnishingLayout {
   readonly id: string;
   readonly buildingId: string;
   readonly placements: readonly FurnishingPlacement[];
+}
+
+/** One picture of the image bank: SVG text or a picture file (SCR-550). */
+export interface ImageDef {
+  readonly id: string;
+  readonly label: string;
+  readonly svg?: string;
+  readonly file?: string;
+}
+
+/** `9to5-image-bank`: the pictures walls and floors can show. */
+export interface ImageBank {
+  readonly format: "9to5-image-bank";
+  readonly version: 1;
+  readonly id: string;
+  readonly images: readonly ImageDef[];
+}
+
+/** One picture on a wall or floor; `popup` makes it something to look at. */
+export interface PictureEntry extends PictureSpec {
+  readonly imageId: string;
+  readonly popup?: { readonly title?: string; readonly text: string };
+}
+
+/** `9to5-picture-layout`: where pictures hang and lie. */
+export interface PictureLayout {
+  readonly format: "9to5-picture-layout";
+  readonly version: 1;
+  readonly id: string;
+  readonly buildingId: string;
+  readonly pictures: readonly PictureEntry[];
 }
 
 /** `9to5-decoration-bank` v2: floor and wall color presets. */
@@ -509,6 +543,8 @@ export interface ScenarioFiles {
   /** Locked doors and closed floors (SCR-201); absent: everything is open to the player. */
   readonly access?: AccessConfig | undefined;
   readonly decorationBank: DecorationBank | undefined;
+  readonly imageBank: ImageBank | undefined;
+  readonly pictures: PictureLayout | undefined;
   /** Questions for "Test social interaction" without an LLM (SCR-160); a built-in one if absent. */
   readonly socialQuestionBank: SocialQuestionBank | undefined;
 }

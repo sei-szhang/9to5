@@ -15,6 +15,7 @@ const config = (key: string, file: string): Slot => ({ path: `cfg/${file}.json`,
 export const SLOTS: Readonly<Record<string, Slot>> = {
   "9to5-furnishing-bank": bank("furnishingBank", "furnishing-bank"),
   "9to5-decoration-bank": bank("decorationBank", "decoration-bank"),
+  "9to5-image-bank": bank("imageBank", "image-bank"),
   "9to5-people-bank": bank("peopleBank", "people-bank"),
   "9to5-dialogue-bank": bank("dialogueBank", "dialogue-bank"),
   "9to5-social-question-bank": bank("socialQuestionBank", "social-question-bank"),
@@ -28,6 +29,7 @@ export const SLOTS: Readonly<Record<string, Slot>> = {
   "9to5-player-schedule-setup": config("playerSchedule", "player-schedule-setup"),
   "9to5-gameplay-rules": config("rules", "gameplay-rules"),
   "9to5-building-finishes": config("finishes", "building-finishes"),
+  "9to5-picture-layout": config("pictures", "pictures"),
   "9to5-access": config("access", "access"),
 };
 

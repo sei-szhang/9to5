@@ -1067,6 +1067,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human request.
 - Impact on other modules / phases: `render` (marks), `workweek/marks.ts` (rules), `game` (wiring). No data format change.
 
+## SCR-550: Pictures on walls and floors
+- Date / milestone: 2026-12-22 / game design feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md (new formats), docs/scenario-folders.md (`.scnr` library and variant `config`), doc 07 (rendering).
+- Change: Two optional formats. `9to5-image-bank` (Library, `library.imageBank`): pictures as SVG text (`svg`) or as `.svg`, `.png`, `.jpg` files next to the bank (`file`, at most 2 MB). `9to5-picture-layout` (Manifest, variant `config.pictures`): each picture hangs on a side of a room (`on: "wall"`, `side`, `offsetM`, `bottomM`) or lies on its floor (`at` or `atPct`, `yawDeg`), with `widthM` and `heightM`; the picture keeps its shape inside that box. A wall picture must fit on one stretch of wall, clear of doors, windows and other pictures. A `popup` (title, text) makes it something to walk up to and read, with a "!" overhead until read, a map symbol and a window showing the picture and the text. SVG with scripts, event handlers or outside links is refused, and pictures are only ever drawn as images. The Scenario Editor has an Images element and a Pictures element, each with a Preview; Create from AI covers both.
+- Reason: Human asked for ways to theme a building beyond room colors.
+- Impact on other modules / phases: Optional keys of the version 3 package and variants; older scenarios load unchanged. Scenario zips, imports and user folders now carry picture files.
+
 ## SCR-500: Nine more minigames
 - Date / milestone: 2026-12-22
 - Status: implemented-pending-spec

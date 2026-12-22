@@ -17,7 +17,9 @@ import {
   toGameSpec,
   type FloorModel,
   type SpawnPoint,
+  placePictures,
   placeWindows,
+  type WindowConfig,
 } from "../world";
 import { rotateLocal, type Furnishing } from "./furnish";
 import type { CoworkerPlacement, ScenarioFiles, ScenarioProblem } from "./types";
@@ -222,6 +224,7 @@ function checkWorld(
     ),
     ...files.setup.roomBindings.map((r) => r.floorId),
     ...(files.finishes?.windows ?? []).map((w) => w.floorId),
+    ...(files.pictures?.pictures ?? []).map((p) => p.floorId),
   ]);
   const startFloors = new Set(placed.filter(isStartCandidate).map((f) => f.floorId));
   const floors = spec.floors.map((f) => f.id).filter((id) => busy.has(id));
@@ -268,6 +271,15 @@ function checkFloor(
   const nav = (): Navigator => (navigator ??= new Navigator(models.get(floorId)));
   const layoutFile = files.setup.files.furnishingLayout;
   problems.push(...windowProblems(models.get(floorId), files));
+  const picturesFile = files.setup.files.pictures;
+  if (picturesFile !== undefined)
+    problems.push(
+      ...floorPictures(spec, files, models.get(floorId)).problems.map((p) => ({
+        file: picturesFile,
+        id: p.id,
+        message: p.message,
+      })),
+    );
   const furnishings = placed.filter((f) => f.floorId === floorId);
   for (const f of furnishings) {
     if (!f.approach || !REACHED_KINDS.has(f.def.kind)) continue;
@@ -324,6 +336,41 @@ function windowProblems(model: FloorModel, files: ScenarioFiles): ScenarioProble
     model.wallHeightM,
   );
   return problems.map((p) => ({ file: "building-finishes.json", id: p.id, message: p.message }));
+}
+
+/** Procedural switch, per-room opt-outs and manual windows of the finishes (SCR-180). */
+export function windowConfig(files: ScenarioFiles): WindowConfig {
+  const fin = files.finishes;
+  const optOut = new Set(
+    (fin?.roomOverrides ?? [])
+      .filter((o) => o.windows === false)
+      .map((o) => `${o.floorId}/${o.spaceId}`),
+  );
+  return { procedural: fin?.proceduralWindows === true, optOut, manual: fin?.windows ?? [] };
+}
+
+/**
+ * Where the pictures of one floor hang and lie (SCR-550). Like windows, wall offsets and sizes are
+ * meters of the built floor; a floor picture's `at` is plan meters, as furnishings' is.
+ */
+export function floorPictures(
+  spec: BuildingSpec,
+  files: ScenarioFiles,
+  model: FloorModel,
+): ReturnType<typeof placePictures> {
+  const mine = (files.pictures?.pictures ?? []).filter((p) => p.floorId === model.floorId);
+  const floor = toGameSpec(spec).floors.find((f) => f.id === model.floorId);
+  if (mine.length === 0 || !floor) return { placements: [], problems: [] };
+  const { walls } = model.geometry;
+  const windows = placeWindows(
+    model.floorId,
+    walls,
+    model.rooms,
+    windowConfig(files),
+    model.wallHeightM,
+  ).placements;
+  const entries = mine.map((p) => (p.at ? { ...p, at: toGame(floor, p.at) } : p));
+  return placePictures(walls, model.rooms, windows, entries, model.wallHeightM);
 }
 
 /** The rooms of `roomIds` that none of `starts` can walk to. */

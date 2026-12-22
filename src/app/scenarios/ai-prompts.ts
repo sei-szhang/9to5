@@ -34,7 +34,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-schedule-bank": ["Meetings run only trivia or minigame tasks."],
   "9to5-trivia-bank": ["Each question has one clearly right answer."],
   "9to5-puzzle-bank": [
-    "One bank holds one game, named by gameType, and every level can be won: a Sudoku solution is a valid grid that agrees with its givens, cables can be laid without crossing, meetings all fit, each typo is in its memo once.",
+    "One bank per gameType. Every level must be winnable; a Sudoku solution agrees with its givens.",
   ],
   "9to5-setup": [
     "Coworkers stand inside their space; a walk can go to other floors linked by stairs or an elevator. A coworker a task sends the player to does not walk.",
@@ -46,6 +46,13 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "The five weekdays are in order. Deadlines are by 17:00 and after the offer. Meetings end in time under the gameplay rules.",
   ],
   "9to5-building-finishes": ["A window goes on an exterior wall, clear of doors."],
+  "9to5-image-bank": [
+    'Draw each picture yourself as SVG text in "svg", with a viewBox: flat shapes and short text, no scripts and no links.',
+  ],
+  "9to5-picture-layout": [
+    "A wall picture fits on one side of its room, clear of doors, windows and other pictures.",
+    'Give a picture a "popup" only when there is something worth reading, such as a clue.',
+  ],
   "9to5-access": [
     "A locked door starts closed. Never put the only way to open a lock behind that same lock.",
   ],

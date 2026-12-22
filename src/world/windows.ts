@@ -83,7 +83,7 @@ function sideOf(n: Vec2): WindowSide | undefined {
  * Every stretch of wall along a room edge. Pieces only split at doors, so one long exterior wall
  * can run along several rooms: each room takes the part of it beside its own edge.
  */
-function spans(walls: readonly WallPiece[], rooms: readonly WindowRoom[]): Span[] {
+export function wallSpans(walls: readonly WallPiece[], rooms: readonly WindowRoom[]): Span[] {
   const out: Span[] = [];
   for (const room of rooms) {
     const poly = room.polygon;
@@ -236,7 +236,7 @@ export function placeWindows(
   const cx: Context = {
     floorId,
     walls,
-    spans: spans(walls, rooms),
+    spans: wallSpans(walls, rooms),
     rooms: new Map(rooms.map((r) => [r.id, r])),
     wallHeightM,
   };

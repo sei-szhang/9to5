@@ -77,6 +77,26 @@ function Panel(props: {
   );
 }
 
+/** A picture on a wall or floor, up close with its words (SCR-550). */
+export function PicturePanel(props: {
+  readonly run: WorkWeekRun;
+  readonly pictureId: string;
+  readonly images: ReadonlyMap<string, string> | undefined;
+  readonly onClose: () => void;
+}): JSX.Element | null {
+  const view = props.run.picture(props.pictureId);
+  if (!view) return null;
+  const url = props.images?.get(view.imageId);
+  return (
+    <Panel title={view.title} onClose={props.onClose} theme="task">
+      <div class="ww-picture" data-testid="picture-panel">
+        {url === undefined ? null : <img class="ww-picture__image" src={url} alt={view.title} />}
+        <p class="ww-picture__text">{view.text}</p>
+      </div>
+    </Panel>
+  );
+}
+
 /** The coworker's portrait with name and title, as on the character sheet (SCR-303). */
 function PersonHeader({ view }: { readonly view: CoworkerView }): JSX.Element {
   return (

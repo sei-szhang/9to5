@@ -1,6 +1,12 @@
 import { Rng, type Vec2 } from "../core";
-import type { CoworkerVisual, FurnishingVisual, SceneDecor, Usable } from "../render";
-import type { FloorModelCache, SpawnPoint } from "../world";
+import type {
+  CoworkerVisual,
+  FurnishingVisual,
+  PictureVisual,
+  SceneDecor,
+  Usable,
+} from "../render";
+import type { FloorModel, FloorModelCache, SpawnPoint } from "../world";
 import {
   formatScenarioProblem,
   startSpawn,
@@ -9,6 +15,7 @@ import {
   type PlacedFurnishing,
   type Scenario,
   roomCenter,
+  floorPictures,
   roomMarkId,
 } from "../workweek";
 import type { ComputerStation } from "./computer";
@@ -37,6 +44,8 @@ export interface SessionScene {
   readonly spots: readonly Spot[];
   /** Pickups a fetch task names (a shelf, a parcel): walk up and use to take the item (SCR-190). */
   readonly pickups: readonly Spot[];
+  /** Pictures with a popup: walk up and use to read one (SCR-550). */
+  readonly readables: readonly Spot[];
   /** Rooms a task or meeting can end in: each carries a "?" while it is the player's goal. */
   readonly goalRooms: readonly Usable[];
   /** Every coworker's live pose and the walkers' movement (SCR-110). */
@@ -145,6 +154,75 @@ function startMarker(start: PlacedFurnishing): MapMarker {
   };
 }
 
+/**
+ * One spot per picture with a popup (SCR-550). Its place is worked out when first asked for, from
+ * its floor's model, so floors are still built only when they are visited.
+ */
+function readableSpots(scenario: Scenario): Spot[] {
+  const { files, world } = scenario;
+  const shown = (files.pictures?.pictures ?? []).filter(
+    (p) => p.popup !== undefined && scenario.images.has(p.imageId),
+  );
+  return shown.map((p) => {
+    let at: ReturnType<typeof floorPictures>["placements"][number] | undefined;
+    const placed = () =>
+      (at ??= floorPictures(world.spec, files, world.models.get(p.floorId)).placements.find(
+        (x) => x.id === p.id,
+      ));
+    return {
+      id: p.id,
+      floorId: p.floorId,
+      roomId: p.spaceId,
+      get position() {
+        return placed()?.center ?? [0, 0];
+      },
+      get approach() {
+        return placed()?.stand ?? [0, 0];
+      },
+      label: `Look at ${p.popup?.title ?? imageLabel(files, p.imageId)}`,
+    };
+  });
+}
+
+const imageLabel = (files: Scenario["files"], id: string): string =>
+  files.imageBank?.images.find((i) => i.id === id)?.label ?? "the picture";
+
+/** A map symbol on every picture with a popup. */
+function pictureMarkers(scenario: Scenario, spots: readonly Spot[]): MapMarker[] {
+  return spots.map((spot) => {
+    const entry = scenario.files.pictures?.pictures.find((p) => p.id === spot.id);
+    return {
+      id: spot.id,
+      floorId: spot.floorId,
+      roomId: spot.roomId,
+      get position() {
+        return spot.position;
+      },
+      kind: "item",
+      label: entry?.popup?.title ?? imageLabel(scenario.files, entry?.imageId ?? ""),
+    };
+  });
+}
+
+/** The pictures of a floor as the renderer draws them (SCR-550). */
+function floorVisuals(scenario: Scenario, model: FloorModel): PictureVisual[] {
+  const { files, world } = scenario;
+  return floorPictures(world.spec, files, model).placements.flatMap((placement) => {
+    const entry = files.pictures?.pictures.find((p) => p.id === placement.id);
+    const url = entry && scenario.images.get(entry.imageId);
+    return url === undefined ? [] : [{ ...placement, url, readable: Boolean(entry?.popup) }];
+  });
+}
+
+/** The map symbols of places: items, pictures with a popup and meeting rooms. */
+function placeMarkers(scenario: Scenario, readables: readonly Spot[]): MapMarker[] {
+  return [
+    ...itemMarkers(scenario),
+    ...pictureMarkers(scenario, readables),
+    ...meetingRoomMarkers(scenario),
+  ];
+}
+
 /** A map symbol on every item a fetch task can use, shown once its room is explored. */
 export function itemMarkers(scenario: Scenario): MapMarker[] {
   return boundFurnishings(scenario).map((f) => ({
@@ -232,10 +310,12 @@ export function sessionScene(
       label: `Talk to ${name}`,
     });
   }
-  markers.push(...itemMarkers(scenario), ...meetingRoomMarkers(scenario));
+  const readables = readableSpots(scenario);
+  markers.push(...placeMarkers(scenario, readables));
   return {
     decor: {
       finishes: scenario.finishes,
+      pictures: (model) => floorVisuals(scenario, model),
       furnishings,
       coworkers,
       assets,
@@ -245,6 +325,7 @@ export function sessionScene(
     station: { floorId: start.floorId, position: start.position },
     spots,
     pickups: pickupSpots(scenario),
+    readables,
     goalRooms: goalRooms(scenario),
     walkers,
     greeters: greeterIds(scenario),

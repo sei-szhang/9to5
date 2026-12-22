@@ -1656,6 +1656,34 @@ export class WorkWeekRun {
     this.changed();
   }
 
+  // --- Pictures (SCR-550) ---
+
+  /** Ids of the pictures the player has looked at in this run. */
+  private readonly seenPictures = new Set<string>();
+
+  /** True once picture `id` has been looked at. */
+  pictureSeen(id: string): boolean {
+    return this.seenPictures.has(id);
+  }
+
+  /** What a picture's popup shows, or undefined when it has none. */
+  picture(id: string): { title: string; text: string; imageId: string } | undefined {
+    const p = this.files.pictures?.pictures.find((x) => x.id === id);
+    if (!p?.popup) return undefined;
+    const label = this.files.imageBank?.images.find((i) => i.id === p.imageId)?.label ?? "Picture";
+    return { title: p.popup.title ?? label, text: p.popup.text, imageId: p.imageId };
+  }
+
+  /** The player looks at picture `id`; returns what it shows, or undefined for no such popup. */
+  viewPicture(id: string): ReturnType<WorkWeekRun["picture"]> {
+    const view = this.picture(id);
+    if (view && !this.seenPictures.has(id)) {
+      this.seenPictures.add(id);
+      this.changed();
+    }
+    return view;
+  }
+
   // --- Fetch tasks (SCR-190) ---
 
   /** Placement ids of the pickups some task of the scenario names (objects bound to a fetch). */

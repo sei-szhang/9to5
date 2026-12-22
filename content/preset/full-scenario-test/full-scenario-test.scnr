@@ -11,6 +11,7 @@
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",
     "decorationBank": "lib/decoration-bank.json",
+    "imageBank": "lib/image-bank.json",
     "peopleBank": "lib/people-bank.json",
     "dialogueBank": "lib/dialogue-bank.json",
     "socialQuestionBank": "lib/social-question-bank.json",

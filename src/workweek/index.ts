@@ -10,6 +10,7 @@ export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from ".
 export {
   buildScenarioWorld,
   startSpawn,
+  floorPictures,
   entranceSpot,
   roomCenter,
   COWORKER_REACH_M,
@@ -36,6 +37,7 @@ export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";
 export { glbJson, glbVariants } from "./glb";
+export * from "./images";
 export {
   basePp,
   hashString,

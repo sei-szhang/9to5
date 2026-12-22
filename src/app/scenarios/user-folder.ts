@@ -47,9 +47,9 @@ const SKIP = /^[.~]|^node_modules$|^Thumbs\.db$/i;
 const MAX_DEPTH = 4;
 /** File types a scenario folder holds. */
 const TEXT_FILE = /\.(json|scnr)$/i;
-const BINARY_FILE = /\.glb$/i;
+const BINARY_FILE = /\.(glb|svg|png|jpe?g)$/i;
 
-/** The texts (JSON, `.scnr`) and binaries (GLB) of a folder tree, by path inside it. */
+/** The texts (JSON, `.scnr`) and binaries (GLB, pictures) of a folder tree, by path inside it. */
 export interface FolderTree {
   readonly texts: Map<string, string>;
   readonly binaries: Map<string, Uint8Array>;

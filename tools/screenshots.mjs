@@ -240,6 +240,8 @@ try {
   const plays = pc.getByRole("button", { name: "Play", exact: true });
   await plays.nth(2).click();
   await page.locator(".mg").first().waitFor();
+  // The "New mail" notice would cover the game: wait for it to go.
+  await page.getByText(/^New mail:/).waitFor({ state: "hidden" });
   await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
   await esc(page);
   await esc(page);

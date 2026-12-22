@@ -1,160 +1,41 @@
 import type { JSX } from "preact";
-import { useEffect, useRef } from "preact/hooks";
-import {
-  blockFits,
-  CABLE_SIZE,
-  drawCable,
-  type Levels,
-  memoWords,
-  slide,
-  solveCables,
-  solveCalendar,
-  solveSlide,
-  sumPairs,
-  tilesSolved,
-  TYPO_MISSES,
-  typoIndices,
-  type Cell,
-  type Placement,
-} from "../../workweek";
+import { useEffect, useState } from "preact/hooks";
+import { memoWords, slide, solveSlide, sumPairs, tilesSolved, typoIndices } from "../../workweek";
 import { useSaved, type GameProps } from "./shared";
 
-const at = (c: Cell, d: Cell): boolean => c[0] === d[0] && c[1] === d[1];
-
-const CABLE_COLORS = ["#c62828", "#1565c0", "#2e7d32"];
-const PORT_NAMES = ["A", "B", "C"];
-
-/** Join the pairs of ports with cables that do not cross: drag, or tap cell by cell. */
-export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
-  const { pairs } = props.level;
-  const [s, set] = useSaved(props, () => ({
-    paths: pairs.map((): readonly Cell[] => []),
-    pair: -1,
-    helped: false,
-  }));
-  const latest = useRef(s);
-  latest.current = s;
-  const update = (
-    paths: readonly (readonly Cell[])[],
-    pair: number,
-    helped = latest.current.helped,
-  ): void => {
-    latest.current = { paths: [...paths], pair, helped };
-    set(latest.current);
-    const whole = paths.every((p, i) => {
-      const [a, b] = pairs[i] ?? [];
-      const first = p[0];
-      const last = p[p.length - 1];
-      return (
-        !!a &&
-        !!b &&
-        !!first &&
-        !!last &&
-        ((at(first, a) && at(last, b)) || (at(first, b) && at(last, a)))
-      );
-    });
-    if (whole) props.done(paths);
-  };
-  useEffect(() => {
-    if (!props.helped || s.helped) return;
-    const solution = solveCables(pairs) ?? [];
-    const laid = solution.slice(0, 2);
-    const paths = s.paths.map(
-      (p, i) => laid[i] ?? (p.some((c) => laid.flat().some((d) => at(c, d))) ? [] : p),
-    );
-    update(paths, 2, true);
-  }, [props.helped]);
-
-  const touch = (c: Cell, start: boolean): void => {
-    const next = drawCable(pairs, latest.current, c, start);
-    update(next.paths, next.pair);
-  };
-  return (
-    <CableBoard
-      pairs={pairs}
-      paths={s.paths}
-      touch={touch}
-      tip={() => {
-        const path = latest.current.paths[latest.current.pair] ?? [];
-        return path[path.length - 1];
-      }}
-    />
-  );
-}
-
-/** The grid of Cable Connect: turns drags and taps into the cells reached. */
-function CableBoard(props: {
-  readonly pairs: Levels["cable-connect"]["pairs"];
-  readonly paths: readonly (readonly Cell[])[];
-  readonly touch: (cell: Cell, start: boolean) => void;
-  /** The end of the cable being drawn. */
-  readonly tip: () => Cell | undefined;
-}): JSX.Element {
-  const { pairs, paths, touch } = props;
-  const dragging = useRef(false);
-  const portOf = (c: Cell): number => pairs.findIndex((p) => p.some((e) => at(e, c)));
-  const cellAt = (e: PointerEvent): Cell | undefined => {
-    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-cell]");
-    const [r, c] = (el?.dataset.cell ?? "").split(",").map(Number);
-    return r === undefined || c === undefined ? undefined : [r, c];
-  };
-  return (
-    <div
-      class="mg__grid mg__cables"
-      style={{ "--mg-columns": CABLE_SIZE, "--mg-rows": CABLE_SIZE }}
-      onPointerDown={(e) => {
-        const c = cellAt(e);
-        if (!c) return;
-        dragging.current = true;
-        e.currentTarget.setPointerCapture(e.pointerId);
-        touch(c, true);
-      }}
-      onPointerMove={(e) => {
-        const c = dragging.current ? cellAt(e) : undefined;
-        const last = props.tip();
-        if (c && (!last || !at(last, c))) touch(c, false);
-      }}
-      onPointerUp={() => {
-        dragging.current = false;
-      }}
-      onPointerCancel={() => {
-        dragging.current = false;
-      }}
-    >
-      {Array.from({ length: CABLE_SIZE * CABLE_SIZE }, (_, i) => {
-        const c: Cell = [Math.floor(i / CABLE_SIZE), i % CABLE_SIZE];
-        const port = portOf(c);
-        const cable = paths.findIndex((p) => p.some((d) => at(d, c)));
-        const color = CABLE_COLORS[port >= 0 ? port : cable];
-        return (
-          <button
-            key={i}
-            type="button"
-            class={`mg__cell${port >= 0 ? " is-port" : ""}${cable >= 0 ? " is-cable" : ""}`}
-            style={color ? { "--mg-color": color } : {}}
-            data-cell={`${String(c[0])},${String(c[1])}`}
-            aria-label={`Row ${String(c[0] + 1)}, column ${String(c[1] + 1)}${port >= 0 ? `, port ${PORT_NAMES[port] ?? ""}` : ""}`}
-            // Keyboard activation has no pointer position.
-            onClick={(e) => {
-              if (e.detail === 0) touch(c, true);
-            }}
-          >
-            {port >= 0 ? PORT_NAMES[port] : ""}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
+/** Milliseconds a finished round of Spreadsheet Sum stays up before the next. */
+const ROUND_FLASH_MS = 900;
 
 /** Three rounds: pick the two cells that add up to the target. */
 export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element {
   const { rounds } = props.level;
   const [s, set] = useSaved(props, () => ({ picks: [] as number[][], sel: [] as number[] }));
-  const round = rounds[s.picks.length];
+  const [flash, setFlash] = useState(false);
+  useEffect(() => {
+    if (!flash) return;
+    const timer = setTimeout(() => {
+      setFlash(false);
+    }, ROUND_FLASH_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [flash]);
+  // A round just answered (and the last one, once the game ends) stays up, marked.
+  const answered = flash || s.picks.length >= rounds.length;
+  const index = answered ? s.picks.length - 1 : s.picks.length;
+  const round = rounds[index];
   if (!round) return <></>;
-  const right = new Set(sumPairs(round).flat());
+  const right = sumPairs(round).flat();
+  const chosen = answered ? (s.picks[index] ?? []) : s.sel;
+  const total = chosen.reduce((sum, i) => sum + (round.cells[i] ?? 0), 0);
+  const good = chosen.every((i) => right.includes(i));
+  const mark = (i: number): string => {
+    if (!answered) return chosen.includes(i) ? " is-picked" : "";
+    if (chosen.includes(i)) return good ? " is-right" : " is-wrong";
+    return !good && right.includes(i) ? " is-answer" : "";
+  };
   const pick = (i: number): void => {
+    if (answered || props.over) return;
     const sel = s.sel.includes(i) ? s.sel.filter((j) => j !== i) : [...s.sel, i];
     if (sel.length < 2) {
       set({ ...s, sel });
@@ -163,23 +44,30 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
     const picks = [...s.picks, sel];
     set({ picks, sel: [] });
     if (picks.length === rounds.length) props.done(picks);
+    else setFlash(true);
   };
+  const values = chosen.map((i) => String(round.cells[i] ?? 0));
   return (
     <>
       <p class="mg__count">
-        Round {s.picks.length + 1} of {rounds.length}
+        Round {index + 1} of {rounds.length}
       </p>
       <p class="mg__target">
         Target: <strong>{round.target}</strong>
       </p>
+      <p class={`mg__sum${answered ? (good ? " is-good" : " is-bad") : ""}`} aria-live="polite">
+        {answered
+          ? `${values.join(" + ")} = ${String(total)} ${good ? "✓" : "✗"}`
+          : `${values[0] ?? "?"} + ? = ${String(round.target)}`}
+      </p>
       <div class="mg__sheet">
         {round.cells.map((v, i) => (
           <button
-            key={`${String(s.picks.length)}-${String(i)}`}
+            key={`${String(index)}-${String(i)}`}
             type="button"
-            class={`computer__button mg__big${s.sel.includes(i) ? " is-picked" : ""}`}
-            aria-pressed={s.sel.includes(i)}
-            disabled={props.helped && !right.has(i)}
+            class={`computer__button mg__big${mark(i)}`}
+            aria-pressed={chosen.includes(i)}
+            disabled={props.helped && !right.includes(i)}
             onClick={() => {
               pick(i);
             }}
@@ -196,6 +84,8 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
 export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
   const { level } = props;
   const [s, set] = useSaved(props, () => ({ moves: [] as number[], helped: false }));
+  // The sheet last tapped that could not move, and how many such taps there were.
+  const [stuck, setStuck] = useState({ sheet: 0, times: 0 });
   const tiles = s.moves.reduce((t, m) => slide(t, m), [...level.tiles]);
   const finish = (moves: number[], helped: boolean): void => {
     set({ moves, helped });
@@ -206,201 +96,120 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
     const rest = solveSlide(tiles) ?? [];
     finish([...s.moves, ...rest.slice(0, -2)], true);
   }, [props.helped]);
+  const movable = (i: number): boolean => slide(tiles, i).join() !== tiles.join();
+  const place = (i: number): { left: string; top: string } => ({
+    left: `${String((i % 3) * (100 / 3))}%`,
+    top: `${String(Math.floor(i / 3) * (100 / 3))}%`,
+  });
   return (
     <>
-      <div class="mg__grid" style={{ "--mg-columns": 3, "--mg-rows": 3 }}>
-        {tiles.map((v, i) => (
-          <button
-            key={i}
-            type="button"
-            class={`mg__cell mg__tile${v === 0 ? " is-gap" : ""}`}
-            aria-label={v === 0 ? "Gap" : `Sheet ${String(v)}`}
-            onClick={() => {
-              if (slide(tiles, i).join() !== tiles.join()) finish([...s.moves, i], s.helped);
-            }}
-          >
-            {v === 0 ? "" : v}
-          </button>
-        ))}
+      <p class="mg__count">
+        Moves {s.moves.length} · in place {tiles.filter((v, i) => v === i + 1).length} of 8
+      </p>
+      <div class="mg__jam">
+        <div class="mg__slot mg__gap" aria-label="Gap" style={place(tiles.indexOf(0))} />
+        {/* One element per sheet, in a fixed order, so that a move slides. */}
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((v) => {
+          const i = tiles.indexOf(v);
+          const can = movable(i) && !props.over;
+          const nope = stuck.sheet === v ? ` is-nope${String(stuck.times % 2)}` : "";
+          return (
+            <button
+              key={v}
+              type="button"
+              class={`mg__slot mg__sheet-tile${can ? " is-movable" : ""}${i === v - 1 ? " is-home" : ""}${nope}`}
+              style={place(i)}
+              aria-label={`Sheet ${String(v)}`}
+              onClick={() => {
+                if (props.over) return;
+                if (!can) {
+                  setStuck({ sheet: v, times: stuck.times + 1 });
+                  return;
+                }
+                setStuck({ sheet: 0, times: stuck.times });
+                finish([...s.moves, i], s.helped);
+              }}
+            >
+              <span>{v}</span>
+            </button>
+          );
+        })}
       </div>
-      <button
-        type="button"
-        class="computer__button"
-        onClick={() => {
-          props.done(s.moves);
-        }}
-      >
-        Give up
-      </button>
+      {props.over ? null : (
+        <button
+          type="button"
+          class="computer__button"
+          onClick={() => {
+            props.done(s.moves);
+          }}
+        >
+          Give up
+        </button>
+      )}
     </>
   );
 }
 
-/** Click the three typos in a memo; three wrong clicks end it. */
+/** Mark the three typos in a memo, then submit. */
 export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
   const { level } = props;
-  const [s, set] = useSaved(props, () => ({ clicks: [] as number[] }));
+  const [s, set] = useSaved(props, () => ({ marks: [] as number[], sent: false }));
   const typos = typoIndices(level);
-  const found = s.clicks.filter((i) => typos.includes(i));
-  const misses = s.clicks.length - found.length;
   const hinted = props.helped ? typos.slice(0, 2) : [];
-  const click = (i: number): void => {
-    if (s.clicks.includes(i)) return;
-    const clicks = [...s.clicks, i];
-    set({ clicks });
-    const good = clicks.filter((j) => typos.includes(j)).length;
-    if (good === typos.length || clicks.length - good >= TYPO_MISSES) props.done(clicks);
+  const shown = s.sent || props.over;
+  const toggle = (i: number): void => {
+    if (shown) return;
+    const marks = s.marks.includes(i)
+      ? s.marks.filter((j) => j !== i)
+      : s.marks.length < typos.length
+        ? [...s.marks, i]
+        : s.marks;
+    set({ ...s, marks });
+  };
+  const state = (i: number): string => {
+    const marked = s.marks.includes(i);
+    if (shown) {
+      if (marked) return typos.includes(i) ? " is-right" : " is-wrong";
+      return typos.includes(i) ? " is-missed" : "";
+    }
+    if (marked) return " is-marked";
+    return hinted.includes(i) ? " is-hint" : "";
   };
   return (
     <>
       <p class="mg__count">
-        Found {found.length} of {typos.length} · wrong clicks left {TYPO_MISSES - misses}
+        {shown
+          ? `Found ${String(s.marks.filter((i) => typos.includes(i)).length)} of ${String(typos.length)}`
+          : `Marked ${String(s.marks.length)} of ${String(typos.length)}${s.marks.length === typos.length ? " · tap one again to unmark it" : ""}`}
       </p>
       <p class="mg__memo">
-        {memoWords(level.memo).map((w, i) => {
-          const mark = s.clicks.includes(i)
-            ? typos.includes(i)
-              ? " is-right"
-              : " is-wrong"
-            : hinted.includes(i)
-              ? " is-hint"
-              : "";
-          return (
-            <button
-              key={i}
-              type="button"
-              class={`mg__word${mark}`}
-              onClick={() => {
-                click(i);
-              }}
-            >
-              {w}
-            </button>
-          );
-        })}
-      </p>
-    </>
-  );
-}
-
-const BLOCK_COLORS = ["#c62828", "#1565c0", "#2e7d32", "#6a1b9a"];
-
-/** The meetings still to place, each drawn in its shape. */
-function BlockTray(props: {
-  readonly level: Levels["calendar-tetris"];
-  readonly placed: readonly Placement[];
-  readonly pick: number;
-  readonly onPick: (block: number) => void;
-  readonly onGiveUp: () => void;
-}): JSX.Element {
-  return (
-    <div class="mg__blocks">
-      {props.level.blocks.map((b, i) => {
-        const wide = Math.max(...b.cells.map(([, c]) => c)) + 1;
-        const tall = Math.max(...b.cells.map(([r]) => r)) + 1;
-        return (
+        {memoWords(level.memo).map((w, i) => (
           <button
             key={i}
             type="button"
-            class={`computer__button mg__block${props.pick === i ? " is-picked" : ""}`}
-            aria-pressed={props.pick === i}
-            disabled={props.placed.some((p) => p.block === i)}
+            class={`mg__word${state(i)}`}
+            aria-pressed={s.marks.includes(i)}
             onClick={() => {
-              props.onPick(i);
+              toggle(i);
             }}
           >
-            <span class="mg__shape" style={{ "--mg-columns": wide, "--mg-rows": tall }}>
-              {b.cells.map(([r, c]) => (
-                <i
-                  key={`${String(r)},${String(c)}`}
-                  style={{ gridRow: r + 1, gridColumn: c + 1, background: BLOCK_COLORS[i] }}
-                />
-              ))}
-            </span>
-            {i + 1}. {b.label}
+            {w}
           </button>
-        );
-      })}
-      <button type="button" class="computer__button" onClick={props.onGiveUp}>
-        Give up
-      </button>
-    </div>
-  );
-}
-
-/** Fit every meeting block into the day grid: pick a meeting, then tap where it starts. */
-export function CalendarTetris(props: GameProps<"calendar-tetris">): JSX.Element {
-  const { level } = props;
-  const [s, set] = useSaved(props, () => ({
-    placed: [] as Placement[],
-    pick: 0,
-    helped: false,
-  }));
-  const place = (placed: Placement[], helped: boolean): void => {
-    const open = level.blocks.findIndex((_, i) => !placed.some((p) => p.block === i));
-    set({ placed, pick: open, helped });
-    if (open === -1) props.done(placed);
-  };
-  useEffect(() => {
-    if (!props.helped || s.helped) return;
-    place((solveCalendar(level) ?? []).slice(0, -1), true);
-  }, [props.helped]);
-  const coveredBy = (row: number, column: number): number | undefined =>
-    s.placed.find((p) =>
-      level.blocks[p.block]?.cells.some(([r, c]) => p.row + r === row && p.column + c === column),
-    )?.block;
-  const tap = (row: number, column: number): void => {
-    const there = coveredBy(row, column);
-    if (there !== undefined) {
-      set({ ...s, placed: s.placed.filter((p) => p.block !== there), pick: there });
-      return;
-    }
-    // The tapped cell takes the block's first cell (top row, leftmost).
-    const [first] = [...(level.blocks[s.pick]?.cells ?? [])].sort(
-      (a, b) => a[0] - b[0] || a[1] - b[1],
-    );
-    if (!first) return;
-    const next = { block: s.pick, row: row - first[0], column: column - first[1] };
-    if (blockFits(level, s.placed, next)) place([...s.placed, next], s.helped);
-  };
-  return (
-    <div class="mg__calendar">
-      <div class="mg__grid" style={{ "--mg-columns": level.columns, "--mg-rows": level.rows }}>
-        {Array.from({ length: level.rows * level.columns }, (_, i) => {
-          const row = Math.floor(i / level.columns);
-          const column = i % level.columns;
-          const busy = level.busy.some((c) => at(c, [row, column]));
-          const block = coveredBy(row, column);
-          const color = block === undefined ? undefined : BLOCK_COLORS[block];
-          return (
-            <button
-              key={i}
-              type="button"
-              class={`mg__cell${busy ? " is-busy" : ""}${color ? " is-block" : ""}`}
-              style={color ? { "--mg-color": color } : {}}
-              disabled={busy}
-              data-cell={`${String(row)},${String(column)}`}
-              aria-label={`Row ${String(row + 1)}, column ${String(column + 1)}`}
-              onClick={() => {
-                tap(row, column);
-              }}
-            >
-              {block === undefined ? (busy ? "✕" : "") : block + 1}
-            </button>
-          );
-        })}
-      </div>
-      <BlockTray
-        level={level}
-        placed={s.placed}
-        pick={s.pick}
-        onPick={(pick) => {
-          set({ ...s, pick });
-        }}
-        onGiveUp={() => {
-          props.done(s.placed);
-        }}
-      />
-    </div>
+        ))}
+      </p>
+      {shown ? null : (
+        <button
+          type="button"
+          class="computer__button mg__big mg__submit"
+          disabled={s.marks.length === 0}
+          onClick={() => {
+            set({ ...s, sent: true });
+            props.done(s.marks);
+          }}
+        >
+          Submit
+        </button>
+      )}
+    </>
   );
 }

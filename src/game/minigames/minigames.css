@@ -24,6 +24,74 @@
 .mg__result {
   font-size: 1.4rem;
 }
+.mg__result {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  font-weight: 700;
+  text-align: center;
+  animation: mg-pop 0.35s ease-out;
+}
+.mg__result.is-win {
+  background: #2e7d32;
+  color: #fff;
+}
+.mg__result.is-part {
+  background: #ffe9a8;
+  color: #111;
+}
+.mg__result.is-lose {
+  background: #b71c1c;
+  color: #fff;
+}
+.mg__toast {
+  min-height: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+  animation: mg-pop 0.25s ease-out;
+}
+.mg__toast.is-good,
+.mg__sum.is-good {
+  color: #2e7d32;
+}
+.mg__toast.is-bad,
+.mg__sum.is-bad {
+  color: #c62828;
+}
+.mg__sum {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.mg .computer__button.mg__submit {
+  background: #1d4ed8;
+  color: #fff;
+}
+.mg .computer__button.mg__submit:disabled {
+  opacity: 0.45;
+}
+.mg .computer__button.mg__submit.is-ready {
+  animation: mg-pulse 1s ease-in-out infinite;
+}
+.mg__dots {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mg__dots li {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c5cad3;
+}
+.mg__dots li.is-right {
+  background: #2e7d32;
+}
+.mg__dots li.is-wrong {
+  background: #c62828;
+}
 .mg .computer__button.mg__big {
   min-width: 8rem;
   min-height: 3.5rem;
@@ -65,12 +133,8 @@
   background: #fff;
   color: #111;
 }
-.mg__timer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 6px;
-  background: #1d4ed8;
+.mg__email {
+  animation: mg-arrive 0.2s ease-out;
 }
 .mg__bar {
   height: 3.5rem;
@@ -80,6 +144,36 @@
   top: 0;
   bottom: 0;
   background: #66bb6a;
+}
+.mg__staple {
+  width: min(100%, 32rem);
+}
+.mg__staple .mg__bar {
+  width: 100%;
+  box-sizing: border-box;
+}
+.mg__hits {
+  position: relative;
+  height: 1.6rem;
+  margin: 0 2px;
+}
+.mg__hit {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  opacity: 0.45;
+  line-height: 1;
+}
+.mg__hit.is-right {
+  color: #2e7d32;
+}
+.mg__hit.is-wrong {
+  color: #c62828;
+}
+.mg__hit.is-last {
+  opacity: 1;
+  font-size: 1.5rem;
+  animation: mg-rise 0.25s ease-out;
 }
 .mg__marker {
   position: absolute;
@@ -92,6 +186,20 @@
 .mg__hall {
   height: min(20rem, 40dvh);
   width: min(100%, 18rem);
+  background-image:
+    linear-gradient(#cfd4dc 8px, transparent 8px),
+    linear-gradient(
+      90deg,
+      transparent calc(33.33% - 1px),
+      #b9bfc9 33.33%,
+      transparent calc(33.33% + 1px),
+      transparent calc(66.66% - 1px),
+      #b9bfc9 66.66%,
+      transparent calc(66.66% + 1px)
+    );
+  background-size:
+    100% 48px,
+    100% 100%;
 }
 .mg__obstacle,
 .mg__cup {
@@ -102,6 +210,19 @@
 }
 .mg__cup {
   bottom: 0.25rem;
+  transition: left 0.1s ease-out;
+}
+.mg__splash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: mg-spill 0.6s ease-out forwards;
+}
+.mg__splash span {
+  position: absolute;
+  bottom: 2rem;
+  transform: translateX(-50%);
+  font-size: 2.5rem;
 }
 .mg__hall .mg__big {
   position: absolute;
@@ -139,6 +260,30 @@
 }
 .mg__card.is-up {
   background: #fff;
+  color: #111;
+  animation: mg-flip 0.22s ease-out;
+}
+.mg__card.is-matched {
+  border-color: #2e7d32;
+  background: #e3f4e4;
+  box-shadow: 0 0 0 3px #66bb6a;
+}
+.mg__card.is-nope {
+  border-color: #c62828;
+  background: #fdecea;
+}
+.mg__card {
+  overflow: hidden;
+  padding: 2px;
+}
+.mg__name {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .mg__card svg {
   max-width: 100%;
@@ -179,9 +324,6 @@
   background: var(--mg-color);
   color: #fff;
 }
-.mg__cell.is-gap {
-  background: #c5cad3;
-}
 .mg__cell.is-busy {
   background: #9aa1ad;
   cursor: default;
@@ -204,16 +346,176 @@
   font: inherit;
   cursor: pointer;
 }
+.mg__word {
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
 .mg__word.is-hint {
   background: #fff3b0;
+}
+.mg__word.is-marked {
+  border-color: #1d4ed8;
+  background: #cfe0ff;
+  box-shadow: 0 0 0 2px #1d4ed8;
+  transform: translateY(-2px);
 }
 .mg__word.is-right {
   background: #2e7d32;
   color: #fff;
+  animation: mg-pop 0.35s ease-out;
 }
 .mg__word.is-wrong {
   background: #b71c1c;
   color: #fff;
+  animation: mg-shake 0.35s;
+}
+.mg__word.is-missed {
+  border: 2px dashed #b26a00;
+  background: #ffe9a8;
+}
+
+.mg__sheet .computer__button.is-right {
+  background: #2e7d32;
+  color: #fff;
+  animation: mg-pop 0.35s ease-out;
+}
+.mg__sheet .computer__button.is-wrong {
+  background: #b71c1c;
+  color: #fff;
+  animation: mg-shake 0.35s;
+}
+.mg__sheet .computer__button.is-answer {
+  outline: 4px dashed #2e7d32;
+}
+
+.mg__board {
+  position: relative;
+  width: min(100%, 22rem, 46dvh);
+  flex-shrink: 0;
+}
+.mg__board .mg__grid {
+  width: 100%;
+}
+.mg__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mg__wires polyline {
+  fill: none;
+  stroke-width: 0.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.mg__wires polyline.is-joined {
+  stroke-width: 0.3;
+  opacity: 1;
+}
+
+/* Port letters stay readable over the cables. */
+.mg__board .mg__cell span {
+  position: relative;
+  z-index: 1;
+}
+
+/* The time left, at the bottom of every timed game. */
+.mg__timebar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 32rem);
+  min-height: 1.75rem;
+  margin-top: auto;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #333;
+  border-radius: 999px;
+  background: #e9ebef;
+  color: #111;
+  font-weight: 700;
+}
+.mg__timebar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: #90caf9;
+}
+.mg__timebar.is-low .mg__timebar-fill {
+  background: #ffab91;
+}
+.mg__timebar span {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Copier Jam: the sheets are placed by percentage, so that a move slides. */
+.mg__jam {
+  position: relative;
+  width: min(100%, 20rem, 46dvh);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  background: #37474f;
+  border-radius: 8px;
+  user-select: none;
+}
+.mg__slot {
+  position: absolute;
+  width: 33.333%;
+  height: 33.333%;
+  box-sizing: border-box;
+}
+.mg__gap {
+  border: 3px dashed #90a4ae;
+  border-radius: 8px;
+  transition:
+    left 0.18s ease-in-out,
+    top 0.18s ease-in-out;
+}
+.mg__sheet-tile {
+  padding: 3px;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: default;
+  touch-action: manipulation;
+  transition:
+    left 0.18s ease-in-out,
+    top 0.18s ease-in-out;
+}
+.mg__sheet-tile span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.mg__sheet-tile.is-home span {
+  background: #c8e6c9;
+}
+.mg__sheet-tile.is-movable {
+  cursor: pointer;
+}
+.mg__sheet-tile.is-movable span {
+  box-shadow: inset 0 0 0 3px #1d4ed8;
+}
+.mg__sheet-tile:active span {
+  transform: scale(0.94);
+}
+/* Two names for one shake, so that a second tap restarts it. */
+.mg__sheet-tile.is-nope0 span {
+  animation: mg-shake 0.3s;
+}
+.mg__sheet-tile.is-nope1 span {
+  animation: mg-shake-again 0.3s;
 }
 
 .mg__calendar {
@@ -236,12 +538,114 @@
   align-items: center;
   gap: var(--space-2);
   min-height: 2.75rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.computer__button.mg__block.is-dragged {
+  opacity: 0.35;
+}
+.mg__calendar {
+  position: relative;
+}
+.mg__day {
+  touch-action: none;
+}
+.mg__day .mg__cell.is-block {
+  cursor: grab;
+}
+.mg__cell.is-fit {
+  background: #a5d6a7;
+  box-shadow: inset 0 0 0 3px #2e7d32;
+}
+.mg__cell.is-clash {
+  background: #ef9a9a;
+  box-shadow: inset 0 0 0 3px #c62828;
+}
+.mg__drag {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  opacity: 0.92;
+  pointer-events: none;
+  transform: translate(-50%, -140%);
+  white-space: nowrap;
 }
 .mg__shape {
   display: grid;
   grid-template-columns: repeat(var(--mg-columns), 10px);
   grid-template-rows: repeat(var(--mg-rows), 10px);
   gap: 1px;
+}
+
+@keyframes mg-pop {
+  from {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+}
+/* A glow, not a size change: the button holds still under the finger. */
+@keyframes mg-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgb(29 78 216 / 35%);
+  }
+}
+@keyframes mg-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+@keyframes mg-shake-again {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+@keyframes mg-flip {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+@keyframes mg-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+@keyframes mg-rise {
+  from {
+    transform: translate(-50%, 0.6rem);
+  }
+}
+@keyframes mg-spill {
+  from {
+    background: rgb(121 85 72 / 45%);
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg *,
+  .mg-preview * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* The Scenario Editor's Preview tab (SCR-651): a light card like the game window, in any theme. */
@@ -261,6 +665,11 @@
 }
 .mg-preview .ww-sudoku {
   height: 20rem;
+}
+.mg-preview .ww-sudoku__grid {
+  flex-shrink: 0;
+  width: min(100%, 18rem);
+  height: auto;
 }
 .mg-preview .ww-sudoku__cell {
   font-size: 1.75rem;

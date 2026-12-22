@@ -1235,6 +1235,42 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked for it, and confirmed that the chat counts for half.
 - Impact on other modules / phases: none on data formats.
 
+## SCR-690: Minigames show what happened; Submit in Cable Connect and Spot the Typo
+
+- Date / milestone: 2026-12-22 / minigame polish.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §7.
+- Change: Cable Connect and Spot the Typo end on **Submit**, no longer by themselves. Spot the Typo marks up to three words, which can be unmarked, instead of judging each click. Calendar Tetris meetings can be dragged by mouse or touch. A finished game keeps its board up under the result. Each game has visible feedback for its moves. Scoring and level formats are unchanged. Restart in the editor's Preview mounts a fresh board (it did nothing before).
+- Reason: human's playtest of the editor previews.
+- Impact on other modules / phases: `game` only, plus two instruction strings in `workweek`.
+
+## SCR-691: Test: Minigames has one coworker per game
+
+- Date / milestone: 2026-12-22 / minigame polish.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (test scenarios).
+- Change: ten coworkers stand in the start room, each offering one game as a repeatable task. Monday's mail still offers all ten. The quizzes, meetings and errands are gone from this scenario.
+- Reason: human asked to test every game without walking out of the room.
+- Impact on other modules / phases: none; the Full Scenario Test still covers the rest.
+
+## SCR-692: Coffee Run allows 5 to 20 obstacles
+
+- Date / milestone: 2026-12-22 / minigame polish.
+- Status: implemented.
+- Spec sections affected: schemas/coffee-run-puzzles-bank.v1.schema.json; 05-gameplay.md §7.
+- Change: `obstacles` takes 5 to 20 entries instead of exactly 5. Existing banks stay valid.
+- Reason: human found the easy level too simple.
+- Impact on other modules / phases: none.
+
+## SCR-693: One timer bar for timed minigames
+
+- Date / milestone: 2026-12-22 / minigame polish.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §7.
+- Change: Inbox Sort, Stapler Timing, Meeting Memory and Coffee Run show the time left in one bar at the bottom of the game, with the seconds inside, instead of a text countdown or a bar of their own.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game` only.
+
 ## SCR-700: Avatars in their own file
 
 - Date / milestone: 2026-12-22 / Scenario Editor.

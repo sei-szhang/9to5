@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { Rng } from "../../src/core";
 import {
   addScores,
+  askSocialQuestion,
+  DEFAULT_SOCIAL_QUESTION,
   checkDocument,
   dampenHalo,
   DEFAULT_SOCIAL_RANGE,
@@ -106,29 +108,48 @@ describe("Social capital model (SCR-090)", () => {
 });
 
 describe("Social capital in a run", () => {
-  it("rolls three seeded awards from the coworker's ranges in turn, then stops", () => {
+  it("asks seeded questions; each answer rolls from the range it is mapped to, then stops", () => {
     const run = new WorkWeekRun(files(), 7);
     const ranges = run.socialRanges(DEVON);
-    const awards = [run.testSocial(DEVON), run.testSocial(DEVON), run.testSocial(DEVON)];
-    awards.forEach((a, i) => {
+    const awards = [0, 1, 2].map((i) => {
+      const asked = run.socialQuestion(DEVON);
+      expect(asked?.rangeOf.slice().sort()).toEqual([0, 1, 2]);
+      const a = run.testSocial(DEVON, i);
       expect(a?.source).toBe("test");
-      expect(a?.ranges).toEqual(rangesFor(ranges, i));
+      expect(a?.question).toEqual({
+        id: asked?.question.id,
+        answerId: asked?.question.answers[i]?.id,
+      });
+      expect(a?.ranges).toEqual(rangesFor(ranges, asked?.rangeOf[i] ?? -1));
       for (const axis of SOCIAL_AXES) {
-        const r = rangesFor(ranges, i)[axis];
+        const r = rangesFor(ranges, asked?.rangeOf[i] ?? 0)[axis];
         expect(a?.scores[axis]).toBeGreaterThanOrEqual(r.min);
         expect(a?.scores[axis]).toBeLessThanOrEqual(r.max);
       }
+      return a;
     });
     expect(run.socialCount(DEVON)).toBe(SOCIAL_AWARD_CAP);
-    expect(run.testSocial(DEVON)).toBeUndefined();
+    expect(run.socialQuestion(DEVON)).toBeUndefined();
+    expect(run.testSocial(DEVON, 0)).toBeUndefined();
     expect(run.canAwardSocial(DEVON)).toBe(false);
     for (const axis of SOCIAL_AXES) {
       expect(run.social[axis]).toBe(awards.reduce((s, a) => s + (a?.scores[axis] ?? 0), 0));
     }
-    // Same seed, same rolls; other coworkers are untouched.
+    // Same seed, same question and rolls; an invalid answer does nothing.
     const again = new WorkWeekRun(files(), 7);
-    expect(again.testSocial(DEVON)?.scores).toEqual(awards[0]?.scores);
+    expect(again.testSocial(DEVON, 5)).toBeUndefined();
+    expect(again.socialCount(DEVON)).toBe(0);
+    expect(again.testSocial(DEVON, 0)?.scores).toEqual(awards[0]?.scores);
     expect(run.socialCount("mira-at-office")).toBe(0);
+  });
+
+  it("maps the three ranges to the answers differently for other seeds", () => {
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 30; seed += 1) {
+      const asked = new WorkWeekRun(files(), seed).socialQuestion(DEVON);
+      seen.add(String(asked?.rangeOf));
+    }
+    expect(seen.size).toBeGreaterThan(3);
   });
 
   it("caps LLM awards per coworker per run, across days, and ignores neutral scores", () => {
@@ -149,10 +170,10 @@ describe("Social capital in a run", () => {
 
   it("keeps social capital in the day checkpoint", () => {
     const run = new WorkWeekRun(files(), 7);
-    run.testSocial(DEVON);
+    run.testSocial(DEVON, 0);
     const snap = run.snapshot();
     const before = { ...run.social };
-    run.testSocial(DEVON);
+    run.testSocial(DEVON, 1);
     run.restore(snap);
     expect(run.social).toEqual(before);
     expect(run.socialCount(DEVON)).toBe(1);
@@ -170,6 +191,54 @@ describe("Social capital in a run", () => {
       "conventionality",
       "warmth",
     ]);
+  });
+});
+
+describe("Social question pool (SCR-160)", () => {
+  const q = (id: string) => ({
+    id,
+    question: id,
+    answers: [
+      { id: "a", text: "a" },
+      { id: "b", text: "b" },
+      { id: "c", text: "c" },
+    ],
+  });
+
+  it("gives three different questions from a pool of three or more", () => {
+    const pool = ["q1", "q2", "q3", "q4"].map(q);
+    for (let seed = 1; seed < 20; seed += 1) {
+      const ids = [0, 1, 2].map(
+        (n) => askSocialQuestion(pool, n, new Rng(seed), new Rng(seed + n)).question.id,
+      );
+      expect(new Set(ids).size).toBe(3);
+    }
+  });
+
+  it("repeats questions when the pool is smaller than three, and never runs dry", () => {
+    const pool = [q("q1"), q("q2")];
+    const ids = [0, 1, 2].map(
+      (n) => askSocialQuestion(pool, n, new Rng(3), new Rng(n)).question.id,
+    );
+    expect(ids[2]).toBe(ids[0]);
+    expect(askSocialQuestion([q("only")], 2, new Rng(1), new Rng(1)).question.id).toBe("only");
+    expect(askSocialQuestion([], 0, new Rng(1), new Rng(1)).question).toBe(DEFAULT_SOCIAL_QUESTION);
+  });
+
+  it("maps answers to a permutation of the three ranges, seeded", () => {
+    const a = askSocialQuestion([q("q1")], 0, new Rng(1), new Rng(9));
+    expect(a.rangeOf.slice().sort()).toEqual([0, 1, 2]);
+    expect(askSocialQuestion([q("q1")], 0, new Rng(1), new Rng(9)).rangeOf).toEqual(a.rangeOf);
+  });
+
+  it("checks the bank schema: exactly three answers", () => {
+    const bank = JSON.parse(
+      readFileSync("content/preset/full-scenario-test/lib/social-question-bank.json", "utf8"),
+    ) as { questions: { answers: unknown[] }[] };
+    expect(checkDocument("sq.json", bank, "9to5-social-question-bank")).toEqual([]);
+    const bad = structuredClone(bank);
+    bad.questions[0]?.answers.pop();
+    expect(checkDocument("sq.json", bad, "9to5-social-question-bank").length).toBeGreaterThan(0);
   });
 });
 

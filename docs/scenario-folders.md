@@ -19,6 +19,7 @@ content/user/my-office/
   bp/blueprint.json        the blueprint (the building), in bp/ next to cfg/ and lib/
   lib/                     the library: banks shared by every variant
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
+    social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  sudoku-puzzles-bank.json
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     configs: how a variant uses the library
@@ -56,7 +57,7 @@ from AI zip use it like every other schema.
 Paths are relative to the folder, lower-case, `/` between folders, ending in `.json`, never `..`.
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
-`scheduleBank` (required), `decorationBank` (optional, used by building finishes) and
+`scheduleBank` (required), `decorationBank` (optional, used by building finishes), `socialQuestionBank` (optional, SCR-160: the questions of the offline social test; without it one built-in question is used) and
 `puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`).
 
 **`variants`**: each variant uses the same blueprint and library with its own configs and its own
@@ -185,7 +186,7 @@ corridor, lobby 22 m. Floors 2 and 3 are reached by the stairs or lift at x 25 t
 **Finishes**: the default preset has white walls (`#FFFFFF`) and gray floors (`#8C8C8C`). Five
 rooms use slightly different presets (conference blue, warm kitchen, stone lobby, a darker floor in
 the IT room); the restroom and the second-floor conference room have their windows off.
-`proceduralWindows` is on (the renderer ignores it until the windows work lands).
+`proceduralWindows` is on (SCR-180): each room with an exterior wall gets one window per exterior side, except the two opted-out rooms. Four manual `windows` cover every `side` and each optional field: the west office's north wall (offset 3 m, 2.4 m wide, 1.2 m high, sill 0.8 m), the conference room's south wall and west wall (offset 2 m) and the copy room's east wall. A manual window replaces the procedural one on that side. Windows are glass and frame only: no collision, no effect on navigation, hidden with their wall when the wall fades or lowers, shown in first person. The Scenario Inspector reports a manual window on an interior wall, over a door or past the end of its wall.
 
 **Content**: every difficulty (easy, medium, hard) has a trivia question, a Sudoku and a task; a
 task offer or schedule email deadline falls on each weekday; a conversation offer carries a
@@ -240,4 +241,4 @@ Check a package outside the game with `python docs/workweek/tools/check_example.
 
 ## Focused test presets (SCR-150)
 
-Besides the Full Scenario Test, `content/preset/test-minigames/` ("Test: Minigames") and `content/preset/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. `content/preset/test-meetings/` ("Test: Meetings") keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05 (SCR-140). A thread that changes a preset sets `modified` in its `.scnr` to today, so the lobby shows "Updated" until it is played again.
+Besides the Full Scenario Test, `content/preset/test-minigames/` ("Test: Minigames") and `content/preset/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. `content/preset/test-npc-behaviours/` ("Test: NPC behaviours", SCR-111) does the same for walking coworkers: Devon stays put, Priya walks to random rooms, Theo walks a route and Lena walks a route at fixed times, all starting in or beside the west office. `content/preset/test-meetings/` ("Test: Meetings", SCR-140) keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05. A thread that changes a preset sets `modified` in its `.scnr` to today, so the lobby shows "Updated" until it is played again.

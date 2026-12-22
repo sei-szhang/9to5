@@ -159,6 +159,8 @@ export interface ChatDeps {
   readonly onAiMessage: () => void;
   /** Called when a coworker answered the player (a conversation for the NPC interaction log). */
   readonly onInteraction?: (personId: string) => void;
+  /** The player's line is addressed to this coworker (a walker stops to listen, SCR-110). */
+  readonly onAddress?: (personId: string) => void;
   /** The game's week minute now, for time stamps; undefined without a clock. */
   readonly now?: () => number | undefined;
   /** The world as prompts see it (time, player identity); read at each send. */
@@ -210,6 +212,7 @@ export class ChatController {
       this.add("system", "", NO_ONE_IN_FRONT);
       return;
     }
+    this.deps.onAddress?.(person.id);
     try {
       const reply = (
         await llm.send(replyMessages(person, earlier, text, this.deps.world?.()))
@@ -227,10 +230,17 @@ export class ChatController {
     await this.score(llm, person, text);
   }
 
+  /** A coworker greets the player (SCR-170): a bubble over their head and a line in the chat. */
+  greet(personId: string, text: string): void {
+    const person = this.deps.people.find((p) => p.id === personId);
+    this.add("npc", person?.name ?? personId, text);
+    this.bubble(personId, text);
+  }
+
   /**
    * Scores `text` for social capital as `person` perceives it (SCR-090). Skipped when the
    * coworker is capped or the message repeats one they already scored (no LLM call then); an
-   * invalid reply awards nothing.
+   * invalid reply awards nothing. The scoring call counts as an AI message (SCR-160).
    */
   private async score(llm: ChatLlm, person: ChatPerson, text: string): Promise<void> {
     const social = this.deps.social;
@@ -249,6 +259,7 @@ export class ChatController {
           { leanings: social.leanings(person.id), earlier },
         ),
       );
+      this.deps.onAiMessage();
       const scores = parseScores(reply);
       if (!scores) {
         social.note?.(`social: invalid score reply for ${person.name}`);

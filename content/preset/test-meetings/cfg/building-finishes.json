@@ -5,6 +5,37 @@
   "buildingId": "fb-full-scenario-test",
   "defaultPresetId": "office-neutral",
   "proceduralWindows": true,
+  "windows": [
+    {
+      "id": "win-west-office-north",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "side": "north",
+      "offsetM": 3,
+      "widthM": 2.4,
+      "heightM": 1.2,
+      "sillM": 0.8
+    },
+    {
+      "id": "win-conference-south",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "side": "south"
+    },
+    {
+      "id": "win-conference-west",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "side": "west",
+      "offsetM": 2
+    },
+    {
+      "id": "win-copy-east",
+      "floorId": "f1-floor",
+      "spaceId": "f1-copy",
+      "side": "east"
+    }
+  ],
   "roomOverrides": [
     {
       "floorId": "f1-floor",

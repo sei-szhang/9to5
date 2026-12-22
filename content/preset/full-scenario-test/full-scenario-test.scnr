@@ -13,6 +13,7 @@
     "decorationBank": "lib/decoration-bank.json",
     "peopleBank": "lib/people-bank.json",
     "dialogueBank": "lib/dialogue-bank.json",
+    "socialQuestionBank": "lib/social-question-bank.json",
     "triviaBank": "lib/trivia-bank.json",
     "taskBank": "lib/task-bank.json",
     "scheduleBank": "lib/schedule-bank.json",

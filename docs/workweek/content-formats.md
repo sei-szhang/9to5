@@ -12,7 +12,8 @@ The [schema files](schemas) define structure. The rules below define cross-file 
 | furnishing-layout.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
-| people-bank.json | Fictional people, personality display metadata, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face; SCR-052) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -3..3; the n-th "Test social interaction" rolls from the n-th range, and the LLM scorer reads them as leanings; SCR-090) | Personality IDs |
+| social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); a coworker's three preset ranges are mapped to the three answers at random; fewer than three questions repeat (SCR-160) | None |
+| people-bank.json | Fictional people, personality display metadata, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face; SCR-052) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -3..3; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, mapped to the answers at random on the run seed (SCR-160); the LLM scorer reads them as leanings; SCR-090) | Personality IDs |
 | dialogue-bank.json | Ambient and follow-up pools, work prompts, signed Reputation choices | Personality IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Four prebuilt 4×4 Sudoku levels (4–6 blanks; the `sudoku-6x6` game type is still accepted) with givens and completed grids | Shared puzzle-bank envelope and sudoku-6x6 module |
@@ -35,7 +36,7 @@ Supply the optional finishes file separately to Play. The bundled demo loads the
 
 For each surface color use the room preset’s field, then the building default preset’s field, then the existing renderer default. For a wall shared by rooms, each face uses the space it faces. One-sided or unassigned faces fall back to the building or renderer default. Furniture and physical decor remain explicit placements in the furnishing layout.
 
-`proceduralWindows` defaults to false. A room override may set `windows: false` to opt out when enabled. Window placement and visuals are defined in [the renderer follow-up](../07-world-rendering-camera.md#procedural-exterior-windows-work-week-14). The 1.1 sample renders authored floor and wall colors and keeps procedural windows off.
+`proceduralWindows` defaults to false. A room override may set `windows: false` to opt out when enabled. A top-level `windows` array places windows by hand (SCR-180): each has an `id`, `floorId`, `spaceId`, a compass `side` of the room (`north` is the top of the plan) and optional `offsetM` (game meters from the room's west edge for north and south sides, north edge for east and west sides; default centered on the longest wall stretch), `widthM` (1.2), `heightM` (0.9) and `sillM` (1.0). Manual windows must be on an exterior wall, wholly inside a stretch between doors and corners, and a side with one gets no procedural window. Window placement and visuals are defined in [the renderer follow-up](../07-world-rendering-camera.md#procedural-exterior-windows-work-week-14). The 1.1 sample renders authored floor and wall colors and keeps procedural windows off.
 
 ## References and coordinates
 
@@ -61,6 +62,32 @@ The synthetic demo uses [furnishing bank v2](schemas/furnishing-bank.v2.schema.j
 **Interaction.** `interactionOffsetM` in the bank is a local `[width-axis, depth-axis]` offset from the pivot. Scale and rotate it with the asset so its approach follows the object. An explicit layout `interactionAt` overrides the bank default and is an absolute plan-meter point. Keep native meter sizes and offsets in the renderer's prop unit scale. The fixture checker evaluates plan-space fit at scale 1 before any world enlargement. The app verifies the resolved approaches and colliders in its actual navigation space.
 
 **Fit.** The percentages select a point. Validate the entire rotated, scaled footprint against the actual room polygon, solid neighbors, and accessible door clearance in the app. A percentage point can lie outside an irregular room. Diagnose the offending placement if it cannot fit. Placement code does not silently move or resize it.
+
+## Walking coworkers (SCR-110)
+
+A coworker placement may add `walk`; without it the coworker stays at `at` all day.
+
+```json
+"walk": {
+  "where": { "type": "route", "rooms": ["f1-kitchen", "f1-conference", "f1-corridor"] },
+  "when": { "type": "scheduled", "times": ["09:05", "10:30", "12:00"] }
+}
+```
+
+- `where.type` `random`: each time they set off they head for a random room of `rooms` (never the room they are leaving, when there is a choice). `route`: the next room of `rooms` in order, starting again after the last (at least two rooms).
+- `when.type` `random`: they set off after a random wait of `everyMinutes.min`..`max` game minutes, again and again until 17:00. `scheduled`: at each `times` entry (09:00 to 16:59).
+- Rooms are space ids on the coworker's own floor; walkers do not take stairs or elevators. Every walker starts the day at `at` (which must be free floor) at 09:00 and must be able to walk from there to each room.
+- A coworker named in `personBindings` must not walk: a task sends the player to find them where the setup puts them.
+- Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
+- A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.
+
+## Greeting coworkers (SCR-170)
+
+A coworker placement may add `"greets": true`. Once per game day that coworker says hello to the player, with no LLM: a bubble over their head and a line in the chat.
+
+- A coworker who is walking greets when the player enters their frontal cone (35° either side, 4 m, same room). One who stands still (or is between walks) greets when the player is within 2.5 m in the same room.
+- The line is drawn from a dialogue bank line pool with `"use": "greeting"` whose `personalityId` is the coworker's personality (all such pools are merged). Each greeter's personality needs at least one greeting pool with lines.
+- A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
 
 ## Validation beyond JSON Schema
 

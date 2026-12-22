@@ -212,9 +212,14 @@ try {
   await shot("3f-click-coworker");
 
   step = "test social interaction";
-  // No LLM in the smoke test: the dialog offers "Test social interaction" three times (SCR-090).
+  // No LLM in the smoke test: "Test social interaction" asks a question three times (SCR-160).
   const test = page.getByTestId("social-test");
-  for (let i = 0; i < 3; i += 1) await test.click();
+  for (let i = 0; i < 3; i += 1) {
+    await test.click();
+    await page.getByTestId("social-question").waitFor({ timeout: TIMEOUT });
+    if (i === 0) await shot("3f1-social-question");
+    await page.getByTestId(`social-answer-${String(i)}`).click();
+  }
   await page
     .getByTestId("social-count")
     .getByText("No more this run")
@@ -280,6 +285,88 @@ try {
   await shot("3g-first-person");
   await page.getByRole("button", { name: "Third-person view" }).click();
   if ((await e2e()).fp) throw new Error("the eye button did not switch back to third person");
+
+  step = "windows";
+  // The west office has windows on its north wall (SCR-180): the floor draws some, and the
+  // view from the south shows them.
+  const windows = await page.evaluate(() => globalThis.__nineToFiveE2E.windowCount());
+  if (windows < 5)
+    throw new Error(`the floor draws ${String(windows)} windows, expected 5 or more`);
+  // Walk to the middle of the west office, south of its manual north window, for the picture.
+  const spot = [3, 6];
+  await page.evaluate((p) => globalThis.__nineToFiveE2E.walkTo(p), spot);
+  for (let i = 0; i < 120; i += 1) {
+    const s = await e2e();
+    if (Math.hypot(s.pos[0] - spot[0], s.pos[1] - spot[1]) < 0.6) break;
+    await page.waitForTimeout(500);
+  }
+  await page.waitForTimeout(1200);
+  await shot("3i-windows");
+  // Walls in front of the camera fade and take their windows with them; first person shows the
+  // north wall's windows at eye height.
+  await page.getByRole("button", { name: "First-person view" }).click();
+  const north = -Math.PI / 2;
+  let facing = (await e2e()).facing;
+  for (let i = 0; i < 12 && angle(facing, north) > 0.25; i += 1) {
+    facing = (await hold("KeyD", (s) => angle(s.facing, north) <= 0.25)).facing;
+  }
+  await page.waitForTimeout(600);
+  await shot("3i2-windows-first-person");
+  await page.getByRole("button", { name: "Third-person view" }).click();
+
+  step = "walking coworker";
+  // Lena walks her route at fixed times, the first at 09:05 (SCR-110): once she is on her way,
+  // a click on her stops her and she turns toward the player.
+  await page.waitForFunction(
+    () => globalThis.__nineToFiveE2E.coworker("lena-meetings").moving,
+    null,
+    {
+      timeout: 120_000,
+    },
+  );
+  const lena0 = await page.evaluate(() => globalThis.__nineToFiveE2E.coworker("lena-meetings"));
+  // Stand still a few meters ahead of her (the camera follows the player, so clicks need a
+  // steady view), then click her as she walks.
+  const ahead = [
+    lena0.position[0] + Math.cos(lena0.facing) * 3,
+    lena0.position[1] + Math.sin(lena0.facing) * 3,
+  ];
+  await page.evaluate((p) => globalThis.__nineToFiveE2E.walkTo(p), ahead);
+  await page.waitForTimeout(3000);
+  // Click her once her chest is on the 3D view (not under a panel) and the ray names her.
+  let clicked = false;
+  for (let i = 0; i < 40 && !clicked; i += 1) {
+    await page.waitForTimeout(250);
+    clicked = await page.evaluate(() => {
+      const h = globalThis.__nineToFiveE2E;
+      const at = h.spotScreen("lena-meetings");
+      if (!at || globalThis.document.elementFromPoint(at[0], at[1])?.tagName !== "CANVAS")
+        return false;
+      const hit = h.pick(at[0], at[1]);
+      const p = h.coworker("lena-meetings").position;
+      if (
+        !hit.objectPoint ||
+        Math.hypot(hit.objectPoint[0] - p[0], hit.objectPoint[1] - p[1]) > 0.3
+      )
+        return false;
+      globalThis.__lenaClick = at;
+      return true;
+    });
+    if (clicked) {
+      // Software rendering draws few frames a second and she keeps walking: retry a miss.
+      const at = await page.evaluate(() => globalThis.__lenaClick);
+      await page.mouse.click(at[0], at[1]);
+      await page.waitForTimeout(100);
+      clicked = await page.evaluate(
+        () => globalThis.__nineToFiveE2E.coworker("lena-meetings").paused,
+      );
+    }
+  }
+  if (!clicked) throw new Error("the walking coworker could not be clicked");
+  const held = await page.evaluate(() => globalThis.__nineToFiveE2E.coworker("lena-meetings"));
+  if (!held.paused) throw new Error("a click did not stop the walking coworker");
+  await shot("3h-walking-coworker");
+  await page.keyboard.press("Escape");
 
   step = "scenario editor";
   await page.goto(`${PAGE_URL}#/plans`);

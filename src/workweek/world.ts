@@ -12,14 +12,17 @@ import {
 import { PX_PER_M, type Blueprint } from "../plan";
 import {
   FloorModelCache,
+  type FloorModel,
   Navigator,
   resolveWorldScale,
   toGameSpec,
   type FloorModel,
   type SpawnPoint,
+  placeWindows,
 } from "../world";
 import { rotateLocal, type Furnishing } from "./furnish";
 import type { CoworkerPlacement, ScenarioFiles, ScenarioProblem } from "./types";
+import { WALK_CONFIG } from "./walk-config";
 
 /** Compiled plans put plan (0, 0) this many meters inside the image (src/plan MARGIN_M). */
 const MARGIN_M = 2;
@@ -151,7 +154,9 @@ export function buildScenarioWorld(
     const floor = gameFloor.get(c.floorId);
     if (!floor) return [];
     const position = toGame(floor, [c.at[0], c.at[1]]);
-    add(c.floorId, obstacle(`coworker.${c.id}`, floor, square(position, COWORKER_HALF_M)));
+    // A walker leaves their spot, so only coworkers who stay put block the floor (SCR-110).
+    if (!c.walk)
+      add(c.floorId, obstacle(`coworker.${c.id}`, floor, square(position, COWORKER_HALF_M)));
     return [{ placement: c, position, facing: facingIntoRoom(plan, c), approach: undefined }];
   });
   const spec: BuildingSpec = {
@@ -211,6 +216,7 @@ function checkWorld(
     ...placed.map((f) => f.floorId),
     ...coworkers0.map((c) => c.placement.floorId),
     ...files.setup.roomBindings.map((r) => r.floorId),
+    ...(files.finishes?.windows ?? []).map((w) => w.floorId),
   ]);
   const startFloors = new Set(placed.filter(isStartCandidate).map((f) => f.floorId));
   const floors = spec.floors.map((f) => f.id).filter((id) => busy.has(id));
@@ -256,6 +262,7 @@ function checkFloor(
   let navigator: Navigator | undefined;
   const nav = (): Navigator => (navigator ??= new Navigator(models.get(floorId)));
   const layoutFile = files.setup.files.furnishingLayout;
+  problems.push(...windowProblems(models.get(floorId), files));
   const furnishings = placed.filter((f) => f.floorId === floorId);
   for (const f of furnishings) {
     if (!f.approach || !REACHED_KINDS.has(f.def.kind)) continue;
@@ -278,6 +285,7 @@ function checkFloor(
         });
       return { ...c, approach };
     });
+  for (const c of coworkers) problems.push(...walkProblems(models.get(floorId), files, c));
   const starts = furnishings.filter(
     (f) => isStartCandidate(f) && f.approach !== undefined && nav().canStand(f.approach),
   );
@@ -297,6 +305,42 @@ function checkFloor(
     }
   }
   return { problems, coworkers: new Map(coworkers.map((c) => [c.placement.id, c])), starts };
+}
+
+/** Manual windows of the floor that cannot be placed: interior wall, door overlap, no such wall. */
+function windowProblems(model: FloorModel, files: ScenarioFiles): ScenarioProblem[] {
+  const fin = files.finishes;
+  if (!fin?.windows?.some((w) => w.floorId === model.floorId)) return [];
+  const { problems } = placeWindows(
+    model.floorId,
+    model.geometry.walls,
+    model.rooms,
+    { procedural: false, optOut: new Set(), manual: fin.windows },
+    model.wallHeightM,
+  );
+  return problems.map((p) => ({ file: "building-finishes.json", id: p.id, message: p.message }));
+}
+
+/** A walker can stand at home and walk from there to each of their rooms (SCR-110). */
+function walkProblems(
+  model: FloorModel,
+  files: ScenarioFiles,
+  c: PlacedCoworker,
+): ScenarioProblem[] {
+  const walk = c.placement.walk;
+  if (!walk) return [];
+  const file = files.setup.files.setup;
+  const id = `${c.placement.id}/walk`;
+  const nav = new Navigator(model, WALK_CONFIG.radius);
+  if (!nav.canStand(c.position))
+    return [{ file, id, message: "A walking coworker's spot ('at') must be free floor." }];
+  const out: ScenarioProblem[] = [];
+  for (const roomId of new Set(walk.where.rooms)) {
+    const to = model.rooms.find((r) => r.id === roomId)?.interiorPoint;
+    if (to && !nav.find(c.position, to).ok)
+      out.push({ file, id, message: `Can't walk from their spot to "${roomId}".` });
+  }
+  return out;
 }
 
 /** Where to stand to talk: about 0.9 m in front of the coworker, else the nearest free spot. */

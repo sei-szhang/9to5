@@ -4,7 +4,8 @@
  * only applied to documents that passed those schemas.
  */
 import type { PersonLookInput } from "../core";
-import type { SocialRanges } from "./social";
+import type { ManualWindow } from "../world";
+import type { SocialQuestionBank, SocialRanges } from "./social";
 
 /** A workday. */
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
@@ -37,15 +38,45 @@ export type CoworkerOffer =
       readonly reputation?: ReputationGate;
     };
 
+/**
+ * Where a walking coworker goes (SCR-110): a random room of `rooms` each time, or the next room of
+ * `rooms` in order, round and round. Rooms are space ids on the coworker's own floor.
+ */
+export type WalkWhere =
+  | { readonly type: "random"; readonly rooms: readonly string[] }
+  | { readonly type: "route"; readonly rooms: readonly string[] };
+
+/**
+ * When a walking coworker sets off (SCR-110): after a random wait of `everyMinutes` game minutes,
+ * again and again through the day, or at fixed times of day.
+ */
+export type WalkWhen =
+  | {
+      readonly type: "random";
+      readonly everyMinutes: { readonly min: number; readonly max: number };
+    }
+  | { readonly type: "scheduled"; readonly times: readonly string[] };
+
+/** A coworker who walks around the floor during the day (round-3 item 25, SCR-110). */
+export interface CoworkerWalk {
+  readonly where: WalkWhere;
+  readonly when: WalkWhen;
+}
+
 /** A coworker: a person placed in a space, with an ambient pool and five daily entries. */
 export interface CoworkerPlacement {
   readonly id: string;
   readonly personId: string;
   readonly floorId: string;
   readonly spaceId: string;
+  /** Where they stand when idle, and where a walker starts each day. */
   readonly at: Pt;
   readonly ambientPoolId: string;
   readonly days: readonly { readonly day: Weekday; readonly offer?: CoworkerOffer }[];
+  /** Walks around the floor; omitted = stays at `at` all day (SCR-110). */
+  readonly walk?: CoworkerWalk;
+  /** Greets the player once a day (SCR-170); needs a greeting pool for their personality. */
+  readonly greets?: boolean;
 }
 
 /** Where each file of a loaded scenario came from: paths relative to the scenario folder. */
@@ -64,6 +95,7 @@ export interface ScenarioPaths {
   readonly rules: string;
   readonly finishes?: string;
   readonly decorationBank?: string;
+  readonly socialQuestionBank?: string;
 }
 
 /**
@@ -160,6 +192,8 @@ export interface BuildingFinishes {
   readonly decorationBank?: string;
   readonly defaultPresetId?: string;
   readonly proceduralWindows?: boolean;
+  /** Windows set by hand on a room's exterior wall (SCR-180). */
+  readonly windows?: readonly ManualWindow[];
   readonly roomOverrides?: readonly {
     readonly floorId: string;
     readonly spaceId: string;
@@ -191,7 +225,7 @@ export interface PeopleBank {
   }[];
 }
 
-/** One line of an ambient or follow-up pool. */
+/** One line of an ambient, follow-up or greeting pool. */
 export interface DialogueLine {
   readonly id: string;
   readonly text: string;
@@ -225,7 +259,7 @@ export interface DialogueBank {
   readonly linePools: readonly {
     readonly id: string;
     readonly personalityId: string;
-    readonly use: "ambient" | "follow-up";
+    readonly use: "ambient" | "follow-up" | "greeting";
     readonly lines: readonly DialogueLine[];
   }[];
   readonly prompts: readonly DialoguePrompt[];
@@ -398,6 +432,8 @@ export interface ScenarioFiles {
   readonly puzzleBanks: readonly PuzzleBank[];
   readonly finishes: BuildingFinishes | undefined;
   readonly decorationBank: DecorationBank | undefined;
+  /** Questions for "Test social interaction" without an LLM (SCR-160); a built-in one if absent. */
+  readonly socialQuestionBank: SocialQuestionBank | undefined;
 }
 
 /** A problem found while loading a scenario, naming the file and the affected ID. */

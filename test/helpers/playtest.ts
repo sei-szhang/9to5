@@ -26,7 +26,9 @@ import {
 } from "../../src/sim";
 import { FloorModelCache } from "../../src/world";
 import {
+  GreetingWatcher,
   WorkWeekRun,
+  type CoworkerPose,
   type CoworkerView,
   type InboxMessage,
   type Scenario,
@@ -86,6 +88,9 @@ export class Playtest {
   readonly notifications: Notification[] = [];
   /** The Events tab's history: every notification, stamped with the game time. */
   readonly events = new EventLog(() => this.day * 1440 + this.minute);
+  /** Every greeting so far, in order: who, on which day, and the line shown (SCR-170). */
+  readonly greetings: { readonly id: string; readonly day: number; readonly text: string }[] = [];
+  private readonly greetWatcher: GreetingWatcher;
   private readonly queue = new CommandQueue();
   readonly models: FloorModelCache;
   private readonly dayLengthMinutes: number;
@@ -102,6 +107,7 @@ export class Playtest {
     const scene = sessionScene(scenario, seed, new Map());
     if (!scene) throw new Error("The scenario has no start computer.");
     this.scene = scene;
+    this.greetWatcher = new GreetingWatcher(scene.greeters);
     this.models = new FloorModelCache(scenario.world.spec);
     this.sim = createSimulation(scenario.world.spec, this.models, {
       seed,
@@ -132,6 +138,7 @@ export class Playtest {
     for (let i = 0; i < n; i += 1) {
       this.sim.step(this.queue.drain(this.sim.tick));
       this.sim.notices.length = 0;
+      this.stepWalkers();
       this.syncWorld();
       this.syncClock();
     }
@@ -169,6 +176,35 @@ export class Playtest {
     this.minute = DAY_START_MINUTE;
     this.syncWorld();
     this.deliver();
+  }
+
+  /** Walking coworkers move on with the clock, as the session's `stepWalkers` does (SCR-110). */
+  private stepWalkers(): void {
+    const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, this.dayLengthMinutes, this.day);
+    const p = this.sim.playerTransform();
+    this.scene.walkers.update(
+      1 / this.sim.config.tickHz,
+      this.day,
+      t.minuteOfDay + t.second / 60,
+      this.models,
+      { floorId: p.floorId, position: p.pos },
+    );
+    const player = { floorId: p.floorId, roomId: this.sim.currentRoom()?.id, position: p.pos };
+    for (const id of this.greetWatcher.update(
+      this.day,
+      player,
+      this.scene.walkers.poses().values(),
+    )) {
+      const text = this.run.greetingLine(id)?.text;
+      if (text) this.greetings.push({ id, day: this.day, text });
+    }
+  }
+
+  /** A coworker's live pose (room, position, facing, walking) and whether a talk holds them. */
+  coworker(id: string): CoworkerPose & { readonly paused: boolean } {
+    const pose = this.scene.walkers.pose(id);
+    if (!pose) throw new Error(`No coworker ${id}`);
+    return { ...pose, paused: this.scene.walkers.isPaused(id) };
   }
 
   private currentMinute(): number {
@@ -344,6 +380,8 @@ export class Playtest {
    */
   talkTo(id: string): CoworkerView | undefined {
     if (!this.canTalkTo(id)) return undefined;
+    // A walker stops for a few seconds, turned toward the player (SCR-110).
+    this.scene.walkers.pause(id, this.position());
     const c = this.scene.decor.coworkers.find((x) => x.id === id);
     this.stats.talkedTo(id);
     if (c) recordInteraction(this.stats, this.scenario, c, this.day * 1440 + this.minute);

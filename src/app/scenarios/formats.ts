@@ -65,6 +65,14 @@ export const FORMATS: readonly FormatInfo[] = [
       "what coworkers say, grouped by personality and situation; each work-talk prompt has exactly three answers with a Reputation reward and penalty, each with its chance (adding to 100), mixing risky and safe answers",
   },
   {
+    format: "9to5-social-question-bank",
+    label: "Social",
+    group: "library",
+    depends: [],
+    about:
+      'the questions "Test social interaction" asks when no AI is connected, each with exactly three answers; the coworker\'s three social capital ranges are mapped to the answers at random',
+  },
+  {
     format: "9to5-task-bank",
     label: "Tasks",
     group: "library",
@@ -98,7 +106,8 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Coworkers",
     group: "config",
     depends: [FLOOR, "9to5-people-bank", "9to5-dialogue-bank", "9to5-task-bank"],
-    about: "where coworkers stand and which dialogue and tasks they are bound to",
+    about:
+      "where coworkers stand or walk (random rooms or a route, at random or scheduled times) and which dialogue and tasks they are bound to",
   },
   {
     format: "9to5-furnishing-layout",
@@ -127,7 +136,7 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Finishes",
     group: "config",
     depends: [FLOOR, "9to5-decoration-bank"],
-    about: "which finish each room, wall and floor gets",
+    about: "which finish each room, wall and floor gets, and its windows (procedural and manual)",
   },
   {
     format: VARIANTS_FORMAT,

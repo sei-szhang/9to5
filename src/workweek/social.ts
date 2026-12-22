@@ -4,8 +4,9 @@ import type { Rng } from "../core";
  * Social capital (round-3 item 37, SCR-090): four axes the player builds up in a run by talking
  * to coworkers. Each runs from -100 to +100 and starts at 0. An award moves every axis by -3..+3;
  * a coworker awards at most {@link SOCIAL_AWARD_CAP} times per run. With an LLM the award comes
- * from a scoring prompt on the player's last chat message; without one, from the coworker's three
- * preset ranges per axis ("Test social interaction" in the coworker panel). Pure: no DOM.
+ * from a scoring prompt on the player's last chat message; without one, the
+ * coworker asks a question from the social question bank and the chosen answer rolls from one of
+ * the coworker's three preset ranges per axis ("Test social interaction", SCR-160). Pure: no DOM.
  */
 
 export const SOCIAL_AXES = ["competence", "warmth", "assertiveness", "conventionality"] as const;
@@ -236,6 +237,8 @@ export interface SocialAward {
   readonly scores: SocialScores;
   /** For a test roll, the ranges it rolled from. */
   readonly ranges?: Readonly<Record<SocialAxis, SocialRange>>;
+  /** For a test roll, the question asked and the answer chosen (SCR-160). */
+  readonly question?: { readonly id: string; readonly answerId: string };
   /** For an LLM award, the player's message it scored. */
   readonly text?: string;
 }
@@ -257,4 +260,68 @@ export function leaningsOf(
     });
   }
   return out;
+}
+
+/** One answer of a social question. */
+export interface SocialAnswer {
+  readonly id: string;
+  readonly text: string;
+}
+
+/** A question of the social question bank: exactly three answers. */
+export interface SocialQuestion {
+  readonly id: string;
+  readonly question: string;
+  readonly answers: readonly SocialAnswer[];
+}
+
+/** `9to5-social-question-bank` (SCR-160). */
+export interface SocialQuestionBank {
+  readonly format: "9to5-social-question-bank";
+  readonly questions: readonly SocialQuestion[];
+}
+
+/** Used when a scenario has no social question bank. */
+export const DEFAULT_SOCIAL_QUESTION: SocialQuestion = {
+  id: "default",
+  question: "How do you answer?",
+  answers: [
+    { id: "a", text: "Politely, with a short answer." },
+    { id: "b", text: "Say what you really think." },
+    { id: "c", text: "Change the subject." },
+  ],
+};
+
+/** A question as asked: its three answers in order, each tied to one of the preset ranges. */
+export interface AskedSocialQuestion {
+  readonly question: SocialQuestion;
+  /** `rangeOf[i]` = which of the three preset ranges (0-based) answer `i` rolls from. */
+  readonly rangeOf: readonly number[];
+}
+
+/** Fisher-Yates with `rng`: a new array. */
+function shuffled<T>(items: readonly T[], rng: Rng): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = rng.int(0, i);
+    [out[i], out[j]] = [out[j] as T, out[i] as T];
+  }
+  return out;
+}
+
+/**
+ * The question for award number `index` (0-based) of one coworker, and which preset range each of
+ * its answers rolls from (a random mapping on the run seed). `order` and `mapping` are streams of
+ * that coworker and run. Questions come from `pool` in a seeded shuffle, so a coworker's three
+ * questions differ while the pool has three or more; a smaller pool repeats (index wraps).
+ */
+export function askSocialQuestion(
+  pool: readonly SocialQuestion[],
+  index: number,
+  order: Rng,
+  mapping: Rng,
+): AskedSocialQuestion {
+  const sequence = shuffled(pool.length > 0 ? pool : [DEFAULT_SOCIAL_QUESTION], order);
+  const question = sequence[Math.max(0, index) % sequence.length] ?? DEFAULT_SOCIAL_QUESTION;
+  return { question, rangeOf: shuffled([0, 1, 2], mapping) };
 }

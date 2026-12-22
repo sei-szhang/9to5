@@ -205,6 +205,50 @@
           }
         ]
       }
+    },
+    {
+      "id": "priya",
+      "name": "Priya Nair",
+      "title": "Office manager",
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#c68642",
+        "clothingColor": "#B5523B",
+        "hair": true,
+        "hairColor": "#1b1b1b",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "theo",
+      "name": "Theo Brandt",
+      "title": "Mail clerk",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#3B6EA5",
+        "hair": false,
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "lena",
+      "name": "Lena Fischer",
+      "title": "Program manager",
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#7A4E9C",
+        "hair": true,
+        "hairColor": "#a0522d",
+        "face": "happy"
+      }
     }
   ]
 }

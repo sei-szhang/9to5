@@ -17,6 +17,8 @@ import {
   rangesFor,
   rollScores,
   zeroScores,
+  askSocialQuestion,
+  type AskedSocialQuestion,
   type SocialAward,
   type SocialAxis,
   type SocialRanges,
@@ -997,6 +999,22 @@ export class WorkWeekRun {
     return c ? this.ambientLine(c) : undefined;
   }
 
+  /**
+   * The coworker's greeting for today, drawn by personality on a stream of the run seed and the
+   * day (no LLM, SCR-170); undefined when they do not greet or have no greeting pool.
+   */
+  greetingLine(coworkerId: string): DialogueLine | undefined {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    if (!c?.greets) return undefined;
+    const { person } = this.personOf(c);
+    const pools = this.files.dialogueBank.linePools.filter(
+      (p) => p.use === "greeting" && p.personalityId === person?.personalityId,
+    );
+    const lines = pools.flatMap((p) => p.lines);
+    const { day } = this.today();
+    return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
+  }
+
   private ambientLine(c: CoworkerPlacement): DialogueLine | undefined {
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === c.ambientPoolId);
     const n = this.ambientCount.get(c.id) ?? 0;
@@ -1087,15 +1105,17 @@ export class WorkWeekRun {
   }
 
   /**
-   * "Test social interaction" (no LLM): rolls the next award from the coworker's preset ranges
-   * (award 1 from the first range of each axis, and so on) with a stream seeded by the run seed,
-   * applies it and returns it. Undefined once the coworker has awarded three times.
+   * "Test social interaction" (no LLM): answer `answerIndex` (0..2) of {@link socialQuestion}
+   * rolls the award from the preset range that answer is mapped to, with a stream seeded by the
+   * run seed; applies it and returns it. Undefined once the coworker has awarded three times.
    */
-  testSocial(coworkerId: string): SocialAward | undefined {
-    if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
+  testSocial(coworkerId: string, answerIndex: number): SocialAward | undefined {
+    const asked = this.socialQuestion(coworkerId);
+    if (!asked) return undefined;
+    const answer = asked.question.answers[answerIndex];
+    if (!answer) return undefined;
     const n = this.socialCount(coworkerId);
-    if (n >= SOCIAL_AWARD_CAP) return undefined;
-    const ranges = rangesFor(this.socialRanges(coworkerId), n);
+    const ranges = rangesFor(this.socialRanges(coworkerId), asked.rangeOf[answerIndex] ?? 0);
     const scores = rollScores(ranges, this.rng(`social:${coworkerId}:${String(n)}`));
     const { day } = this.today();
     return this.recordSocial({
@@ -1105,7 +1125,25 @@ export class WorkWeekRun {
       source: "test",
       scores,
       ranges,
+      question: { id: asked.question.id, answerId: answer.id },
     });
+  }
+
+  /**
+   * The question "Test social interaction" asks next (SCR-160): drawn from the scenario's social
+   * question bank on the run seed, with the coworker's three preset ranges mapped to its three
+   * answers at random. Undefined for an unknown coworker or once they have awarded three times.
+   */
+  socialQuestion(coworkerId: string): AskedSocialQuestion | undefined {
+    if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
+    const n = this.socialCount(coworkerId);
+    if (n >= SOCIAL_AWARD_CAP) return undefined;
+    return askSocialQuestion(
+      this.files.socialQuestionBank?.questions ?? [],
+      n,
+      this.rng(`socialq:${coworkerId}`),
+      this.rng(`socialmap:${coworkerId}:${String(n)}`),
+    );
   }
 
   /**

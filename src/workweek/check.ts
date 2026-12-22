@@ -4,11 +4,13 @@ import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
+  type CoworkerPlacement,
   type DayTime,
   type MeetingCandidate,
   type ReputationGate,
   type ScenarioFiles,
   type ScenarioProblem,
+  type Setup,
   type TaskDefinition,
   type Weekday,
 } from "./types";
@@ -124,6 +126,8 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
       out.push({ file, id: c.id, message: "The coworker stands outside their space." });
     }
     weekdays(file, c.id, c.days, out);
+    if (c.greets) checkGreeter(f, c, out);
+    if (c.walk) checkWalk(file, plan, c, s.personBindings, out);
     for (const d of c.days) {
       const o = d.offer;
       if (!o) continue;
@@ -135,6 +139,58 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     }
   }
   checkBindings(f, plan, placements, out);
+}
+
+/** A greeting coworker (SCR-170) needs a greeting pool for their personality. */
+function checkGreeter(f: ScenarioFiles, c: CoworkerPlacement, out: Out): void {
+  const person = f.peopleBank.people.find((p) => p.id === c.personId);
+  if (!person) return;
+  const has = f.dialogueBank.linePools.some(
+    (p) => p.use === "greeting" && p.personalityId === person.personalityId && p.lines.length > 0,
+  );
+  if (!has) {
+    out.push({
+      file: f.setup.files.setup,
+      id: `${c.id}/greets`,
+      message: `No greeting pool for personality "${person.personalityId}".`,
+    });
+  }
+}
+
+/**
+ * A walking coworker (SCR-110): rooms on their own floor, sensible times, and no task that sends
+ * the player to them (a bound person must be found where the setup puts them).
+ */
+function checkWalk(
+  file: string,
+  plan: PlanIndex,
+  c: CoworkerPlacement,
+  bindings: Setup["personBindings"],
+  out: Out,
+): void {
+  const walk = c.walk;
+  if (!walk) return;
+  const id = `${c.id}/walk`;
+  for (const room of walk.where.rooms) space(plan, file, id, c.floorId, room, out);
+  if (walk.where.type === "random" && walk.where.rooms.every((r) => r === c.spaceId))
+    out.push({ file, id, message: "A random walk needs a room other than the coworker's own." });
+  const when = walk.when;
+  if (when.type === "random" && when.everyMinutes.min > when.everyMinutes.max)
+    out.push({ file, id, message: "everyMinutes.min is larger than everyMinutes.max." });
+  if (when.type === "scheduled") {
+    for (const t of when.times) {
+      const m = minutesOf(t);
+      if (!(m >= minutesOf(DAY_START) && m < minutesOf(DAY_END)))
+        out.push({ file, id, message: `Walk time ${t} is outside the workday (09:00–16:59).` });
+    }
+  }
+  for (const b of bindings)
+    if (b.coworkerId === c.id)
+      out.push({
+        file,
+        id,
+        message: `Binding "${b.key}" sends the player to this coworker, so they must not walk.`,
+      });
 }
 
 function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string>, out: Out): void {
@@ -164,6 +220,25 @@ function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string
     if (!placements.has(o.placementId)) {
       out.push({ file, id: o.key, message: `Unknown placement "${o.placementId}".` });
     }
+}
+
+function checkSocialQuestions(f: ScenarioFiles, out: Out): void {
+  const file = f.setup.files.socialQuestionBank;
+  const qs = f.socialQuestionBank?.questions;
+  if (file === undefined || !qs) return;
+  duplicates(
+    file,
+    qs.map((q) => q.id),
+    "social question",
+    out,
+  );
+  for (const q of qs)
+    duplicates(
+      file,
+      q.answers.map((a) => a.id),
+      `answer of ${q.id}, the`,
+      out,
+    );
 }
 
 function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
@@ -614,6 +689,14 @@ function checkFinishes(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     space(plan, file, o.spaceId, o.floorId, o.spaceId, out);
     preset(o.presetId, o.spaceId);
   }
+  const windows = fin.windows ?? [];
+  duplicates(
+    file,
+    windows.map((w) => w.id),
+    "window",
+    out,
+  );
+  for (const w of windows) space(plan, file, w.id, w.floorId, w.spaceId, out);
 }
 
 /**
@@ -625,6 +708,7 @@ export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProble
   const out: Out = [];
   checkSetup(f, plan, out);
   checkPeopleAndDialogue(f, out);
+  checkSocialQuestions(f, out);
   checkTrivia(f, out);
   checkPuzzles(f, out);
   checkTasks(f, out);

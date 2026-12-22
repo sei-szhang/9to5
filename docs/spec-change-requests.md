@@ -508,6 +508,47 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The Play lobby has quick filters All, Preset and User (User also covers plans saved in the browser); Just Play draws only from the rows the filter shows. A scenario's progress file gains `lastPlayed` (ISO time, set when a run starts; kept by resets). A scenario row shows "New" when it was never played and "Updated" when its `.scnr` `modified` date (set by threads when they change a preset, by the editor on save) is later than the day it was last played. Focused test presets reuse the Full Scenario Test blueprint (a byte-identical copy in `bp/`): "Test: Minigames" (Sudoku and trivia offered every day by three coworkers beside the start desk) and "Test: Social & reputation" (conversations, some gated by Reputation, for the social capital bars).
 - Reason: Human feedback round 3c: test one area without waiting, and see what changed after pulling a new build.
 - Impact on other modules / phases: `app/scenarios` (`badges.ts`, progress), `app/play` (PlayLobby, PlayRoute records last played). Progress file stays version 1 (new optional field). Later presets (meetings, access, epics, NPC behaviours) are added by their own threads and add a line to `modified` when changed.
+
+## SCR-160: Offline social test asks questions; every LLM call counts as AI usage
+- Date / milestone: 2026-12-21, round-3 brief L.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (`library`), docs/scenario-map.md, docs/workweek/content-formats.md, `scenario.v3.schema.json` (new optional `library.socialQuestionBank`), new `social-question-bank.v1.schema.json`, people-bank ranges (meaning).
+- Change: With no AI connected, "Test social interaction" shows a question from the new optional `9to5-social-question-bank` (`lib/social-question-bank.json`): questions with exactly three answers. The coworker's three preset ranges per axis are mapped to the three answers by a random permutation seeded by the run seed (per coworker and award); the chosen answer rolls its award from that range. Questions come from a seeded shuffle of the pool, so a coworker's three questions differ when the pool has three or more and repeat otherwise; a scenario without the bank uses one built-in question. The 3-awards-per-coworker-per-run cap is unchanged. Previously the n-th test rolled from the n-th range. Every LLM call counts towards "AI messages" (character sheet, scorecard): the social scoring call now counts too, as well as the coworker's chat reply.
+- Reason: Human feedback (round 3): the offline test should feel like a choice with consequences, and AI usage must count all calls.
+- Impact on other modules / phases: `workweek` (social.ts, run.ts, load/package/check, types), `game` (SocialPanel, chat.ts), `app/scenarios` (formats, analyze), Full Scenario Test and Test: Social & reputation presets (new bank), docs. Older scenarios without the bank still load. `WorkWeekRun.testSocial` now takes the answer index; awards may carry `question: { id, answerId }`.
+
+## SCR-110: Walking coworkers
+- Date / milestone: 2026-12-21, round-3 item 25.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md (new "Walking coworkers" section), `setup.v3.schema.json` (coworker placement `walk`), docs/workweek/gameplay-design.md ("Coworkers").
+- Change: A coworker placement may add `walk` = `where` (`random` rooms, or a `route` of rooms in order) and `when` (`random` waits of `everyMinutes.min..max` game minutes, or `scheduled` times of day). Walkers start each day at their `at` spot, set off at each departure and walk at 1.3 m/s to a free point in the room on a navigation path of their own floor (no stairs or elevators). Departures and stop points are a pure function of the run seed, coworker and day. A clock jump past a departure puts them where it led. They give way to the player (and to walkers with an earlier id) for up to 3 s. A click or a chat line addressed to them stops them for 5 s, turned toward the player; talking works as before, wherever they are. Walkers are not obstacles in the floor grid (coworkers who stay put still are). Loader checks: rooms exist on their floor, scheduled times within 09:00–16:59, `min` ≤ `max`, `at` is free floor, every room is reachable from `at`, and no `personBindings` entry names a walker. The Full Scenario Test gains Priya (random rooms, random times), Theo (route, random times) and Lena (route, scheduled times); Devon, Mira and Sam stay put.
+- Reason: Human feedback round 3 item 25.
+- Impact on other modules / phases: `workweek` (`walking.ts`, `walk-config.ts`, types, checks, world obstacles), `game` (scene poses are live: spots, map symbols, chat people and the renderer read them; session steps walkers, opens doors they pass for drawing only, `pauseCoworker`, `coworkerCone` for greetings), `render` (walk animation and moving badges), headless playtest (`coworker(id)`). Schema: setup v3 gains an optional field (no version bump; older files stay valid).
+
+## SCR-111: "Test: NPC behaviours" preset
+- Date / milestone: 2026-12-21, round-3 item 25 follow-up (focused presets, SCR-150).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (presets).
+- Change: A new bundled preset `content/preset/test-npc-behaviours/` reuses the Full Scenario Test blueprint and library with its own `cfg/setup.json` and the Alice variant only. Devon stands still in the west office; Priya walks to random rooms every 5–10 minutes, Theo walks a route (east office, conference room, west office, corridor) every 5–10 minutes, and Lena walks a route at fixed times from 09:02. All start in or beside the west office, next to Alice's desk.
+- Reason: Testing walking coworkers in the Full Scenario Test meant walking across the floor and waiting; this preset shows every kind within the first minutes.
+- Impact on other modules / phases: content only; preset count tests and `test/e2e/play-presets.test.ts` include it.
+
+
+## SCR-180: Windows (procedural and manual)
+- Date / milestone: 2026-12-21, round-3 item 26 and issue #109.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md ("Procedural exterior windows"), docs/workweek/content-formats.md ("Building finishes"), `building-finishes.v1.schema.json` (new optional `windows`), docs/scenario-folders.md.
+- Change: `proceduralWindows` now renders. Per room (not corridor, stair or elevator) and per compass side that has an exterior wall, one 1.2 m x 0.9 m window with a 1.0 m sill is centered on the longest clear stretch of that wall beside the room (stretches stop at doors and corners) when it is at least 1.6 m long. A room override `windows: false` skips the room. New optional `windows` array in the finishes places a window by hand: `id`, `floorId`, `spaceId`, `side` (north, south, east, west), optional `offsetM`, `widthM`, `heightM`, `sillM`; a side with a manual window gets no procedural one. Loader checks (Scenario Inspector problem list): unknown room, duplicate id, no wall on that side, window above the wall, a window on an interior wall, a window over a door or past the end of its wall. Windows are drawn as glass plus a frame, with no collision and no navigation effect, hidden with the host wall in the cutaway and visible in first person. Not shown on the map.
+- Reason: Human feedback round 3 item 26.
+- Impact on other modules / phases: `world` (`windows.ts`, pure placement), `render` (`windows.ts`), `workweek` (finishes resolve, checks), Full Scenario Test finishes. Schema stays version 1 (new optional field).
+
+## SCR-170: NPC greetings
+- Date / milestone: 2026-12-21, round-3 item 35.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md (new "Greeting coworkers" section), `setup.v3.schema.json` (coworker placement `greets`), `dialogue-bank.v1.schema.json` (line pool `use` gains `greeting`), docs/workweek/gameplay-design.md ("Coworkers").
+- Change: A coworker placement may set `greets: true`. Once per game day each greeter says hello to the player: a coworker who is walking greets when the player is inside their frontal cone (35° half angle, 4 m, same room), one who stands still (including a walker between walks) greets when the player is within 2.5 m in the same room. The line is drawn from a dialogue-bank line pool with `use: "greeting"` and the coworker's personality, on a stream of the run seed, coworker and day, with no LLM. It shows as a speech bubble over their head and a line in the chat. A greeting does not count as a conversation (no EP, no NPC interaction entry, no social capital). Loader check: a greeter's personality must have a greeting pool with lines.
+- Reason: Human feedback round 3 item 35.
+- Impact on other modules / phases: `workweek` (`greeting.ts`, `WorkWeekRun.greetingLine`, types, checks), `game` (session checks greetings each frame after the walkers move and calls `onGreet`; `ChatController.greet`), headless playtest (`greetings`). Schema: optional field and one more enum value (no version bump). The Full Scenario Test and "Test: NPC behaviours" have Devon (stands still) and Theo (walks) greeting, with greeting pools for both personalities.
 ## SCR-140: Meetings resolved with the run seed, invitations, unannounced meetings and the Calendar
 - Date / milestone: 2026-12-21, round 3 item 27, issues #102 and #103 (Increment 3).
 - Status: implemented-pending-spec

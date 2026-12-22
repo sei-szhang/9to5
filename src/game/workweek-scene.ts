@@ -4,6 +4,8 @@ import type { FloorModelCache, SpawnPoint } from "../world";
 import {
   formatScenarioProblem,
   startSpawn,
+  Walkers,
+  type CoworkerPose,
   type PlacedFurnishing,
   type Scenario,
   roomCenter,
@@ -14,10 +16,11 @@ import type { MapMarker } from "./discovery";
 /** How close (m) the player must stand to a coworker to talk. */
 export const SPOT_USE_M = 1.8;
 
-/** Something the player can walk up to and use (a coworker), in game meters. */
+/** Something the player can walk up to and use (a coworker), in game meters; live for walkers. */
 export interface Spot {
   readonly id: string;
   readonly floorId: string;
+  readonly roomId: string;
   readonly position: Vec2;
   /** Where to walk to use it. */
   readonly approach: Vec2;
@@ -31,8 +34,12 @@ export interface SessionScene {
   readonly spawn: SpawnPoint;
   readonly station: ComputerStation;
   readonly spots: readonly Spot[];
+  /** Every coworker's live pose and the walkers' movement (SCR-110). */
+  readonly walkers: Walkers;
   /** The start computer's placement id. */
   readonly startId: string;
+  /** Coworkers flagged `greets` (SCR-170). */
+  readonly greeters: ReadonlySet<string>;
   /** Floor models the scenario's checks built; the session reuses them (SCR-040). */
   readonly models?: FloorModelCache;
   /** Checks of a floor not checked at load, run on its first visit; returns problem lines. */
@@ -74,9 +81,13 @@ function furnishingVisual(f: PlacedFurnishing): FurnishingVisual {
 type PeopleBankPerson = Scenario["files"]["peopleBank"]["people"][number];
 type Personality = Scenario["files"]["peopleBank"]["personalities"][number];
 
-/** The renderer's view of one placed coworker: name, title, personality and looks. */
+/**
+ * The renderer's view of one placed coworker: name, title, personality and looks. Where they are
+ * reads the live pose, so walkers move without rebuilding the scene (SCR-110).
+ */
 function coworkerVisual(
   c: Scenario["world"]["coworkers"][number],
+  pose: CoworkerPose,
   people: ReadonlyMap<string, PeopleBankPerson>,
   personalities: ReadonlyMap<string, Personality>,
 ): CoworkerVisual {
@@ -84,15 +95,36 @@ function coworkerVisual(
   const personality = personalities.get(person?.personalityId ?? "");
   return {
     id: c.placement.id,
-    floorId: c.placement.floorId,
-    roomId: c.placement.spaceId,
-    position: c.position,
-    facing: c.facing,
+    get floorId() {
+      return pose.floorId;
+    },
+    get roomId() {
+      return pose.roomId;
+    },
+    get position() {
+      return pose.position;
+    },
+    get facing() {
+      return pose.facing;
+    },
+    get moving() {
+      return pose.moving;
+    },
+    get phase() {
+      return pose.phase;
+    },
     name: person?.name ?? c.placement.id,
     title: person?.title ?? "",
     personality: { label: personality?.label ?? "", color: personality?.color ?? "#888888" },
     look: person?.person,
   };
+}
+
+/** Coworkers flagged `greets` (SCR-170). */
+function greeterIds(scenario: Scenario): ReadonlySet<string> {
+  return new Set(
+    scenario.world.coworkers.filter((c) => c.placement.greets).map((c) => c.placement.id),
+  );
 }
 
 /**
@@ -106,6 +138,7 @@ export function sessionScene(
 ): SessionScene | undefined {
   const start = pickStart(scenario, seed);
   if (!start) return undefined;
+  const walkers = new Walkers(scenario.world.coworkers, seed);
   const people = new Map(scenario.files.peopleBank.people.map((p) => [p.id, p]));
   const personalities = new Map(scenario.files.peopleBank.personalities.map((p) => [p.id, p]));
   const furnishings = scenario.world.furnishings.map(furnishingVisual);
@@ -122,22 +155,40 @@ export function sessionScene(
     },
   ];
   for (const c of scenario.world.coworkers) {
-    const visual = coworkerVisual(c, people, personalities);
+    const pose = walkers.pose(c.placement.id);
+    if (!pose) continue;
+    const visual = coworkerVisual(c, pose, people, personalities);
     const name = visual.name;
     coworkers.push(visual);
     markers.push({
       id: c.placement.id,
-      floorId: c.placement.floorId,
-      roomId: c.placement.spaceId,
-      position: c.position,
+      get floorId() {
+        return pose.floorId;
+      },
+      get roomId() {
+        return pose.roomId;
+      },
+      get position() {
+        return pose.position;
+      },
       kind: "person",
       label: name,
     });
     spots.push({
       id: c.placement.id,
-      floorId: c.placement.floorId,
-      position: c.position,
-      approach: c.approach ?? c.position,
+      get floorId() {
+        return pose.floorId;
+      },
+      get roomId() {
+        return pose.roomId;
+      },
+      get position() {
+        return pose.position;
+      },
+      // A walker is talked to where they are now; others from their approach point.
+      get approach() {
+        return pose.walker ? pose.position : (c.approach ?? c.position);
+      },
       label: `Talk to ${name}`,
     });
   }
@@ -153,6 +204,8 @@ export function sessionScene(
     spawn: startSpawn(start),
     station: { floorId: start.floorId, position: start.position },
     spots,
+    walkers,
+    greeters: greeterIds(scenario),
     startId: start.id,
     markers,
     models: scenario.world.models,

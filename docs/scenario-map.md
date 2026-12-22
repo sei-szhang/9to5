@@ -72,7 +72,7 @@ other tabs.
 | Dialogue | `lib/dialogue-bank.json` | What coworkers say, and work-talk answers |
 | Social | `lib/social-question-bank.json` (optional) | Questions for "Test social interaction" without AI |
 | Events | `lib/schedule-bank.json` | Email texts and meeting templates |
-| Tasks | `lib/task-bank.json` | Tasks: type, difficulty, rewards, timing and unlocks |
+| Tasks | `lib/task-bank.json` | Tasks and epics: type, difficulty, rewards, timing, unlocks and which tasks come first |
 | Trivia | `lib/trivia-bank.json` | Multiple-choice questions |
 | Puzzles | `lib/sudoku-puzzles-bank.json` | Sudoku boards |
 

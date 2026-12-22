@@ -645,3 +645,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Once the player has accepted a task of an epic, the list shows a heading row with the epic's name, description, progress and reward, its tasks nested under it, and the tasks not yet accepted as "Locked" or "Open". Sorting and filters apply within and across epics.
 - Reason: Human request: the task menu shows the hierarchy with epic information at the top.
 - Impact on other modules / phases: game (task list).
+
+## SCR-280: Scenario Editor tab names and help diagrams
+- Date / milestone: 2026-12-22 / playtest feedback, items 20 and 21
+- Status: implemented-pending-spec
+- Spec sections affected: Scenario Editor layout (SCR-045, SCR-054, SCR-100, SCR-102); Help! app.
+- Change: Every JSON format has its own tab name. In the Library the furnishing bank and the GLB models are one **Assets** tab with Edit, GLB and Create from AI; the schedule bank's tab is **Events**. Config keeps **Furnishings** and **Schedule**. The editor's Help shows one diagram of which tabs use which, and lists each file once. No file names or formats change.
+- Reason: Human feedback: two tabs shared a name, and the help repeated itself with diagrams that were hard to read.
+- Impact on other modules / phases: none on data.

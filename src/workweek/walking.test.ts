@@ -3,6 +3,7 @@ import type { CoworkerWalk } from "./types";
 import { departures, WALK_CONFIG } from "./walking";
 
 const ROOMS = ["a", "b", "c"];
+const at = (spaceId: string) => ({ floorId: "f1", spaceId });
 
 describe("walker departures (SCR-110)", () => {
   it("leaves at the scheduled times in order, within the workday", () => {
@@ -10,10 +11,10 @@ describe("walker departures (SCR-110)", () => {
       where: { type: "route", rooms: ROOMS },
       when: { type: "scheduled", times: ["14:00", "09:30", "11:15"] },
     };
-    expect(departures(walk, "home", 7, "w", 0)).toEqual([
-      { minute: 570, roomId: "a" },
-      { minute: 675, roomId: "b" },
-      { minute: 840, roomId: "c" },
+    expect(departures(walk, at("home"), 7, "w", 0)).toEqual([
+      { minute: 570, floorId: "f1", roomId: "a" },
+      { minute: 675, floorId: "f1", roomId: "b" },
+      { minute: 840, floorId: "f1", roomId: "c" },
     ]);
   });
 
@@ -22,7 +23,7 @@ describe("walker departures (SCR-110)", () => {
       where: { type: "route", rooms: ["a", "b"] },
       when: { type: "random", everyMinutes: { min: 30, max: 30 } },
     };
-    const d = departures(walk, "home", 7, "w", 2);
+    const d = departures(walk, at("home"), 7, "w", 2);
     expect(d.map((x) => x.minute).slice(0, 3)).toEqual([570, 600, 630]);
     expect(d.map((x) => x.roomId).slice(0, 4)).toEqual(["a", "b", "a", "b"]);
     expect(d.at(-1)?.minute).toBeLessThan(WALK_CONFIG.dayEnd);
@@ -33,7 +34,7 @@ describe("walker departures (SCR-110)", () => {
       where: { type: "random", rooms: ROOMS },
       when: { type: "random", everyMinutes: { min: 10, max: 25 } },
     };
-    const d = departures(walk, "a", 11, "w", 1);
+    const d = departures(walk, at("a"), 11, "w", 1);
     let prevMinute = WALK_CONFIG.dayStart;
     let prevRoom = "a";
     for (const x of d) {
@@ -51,7 +52,16 @@ describe("walker departures (SCR-110)", () => {
       where: { type: "random", rooms: ROOMS },
       when: { type: "random", everyMinutes: { min: 10, max: 60 } },
     };
-    expect(departures(walk, "a", 3, "w", 0)).toEqual(departures(walk, "a", 3, "w", 0));
-    expect(departures(walk, "a", 3, "w", 0)).not.toEqual(departures(walk, "a", 3, "w", 1));
+    expect(departures(walk, at("a"), 3, "w", 0)).toEqual(departures(walk, at("a"), 3, "w", 0));
+    expect(departures(walk, at("a"), 3, "w", 0)).not.toEqual(departures(walk, at("a"), 3, "w", 1));
+  });
+
+  it("keeps the floor of a room on another floor, and treats the same id there as another room", () => {
+    const walk: CoworkerWalk = {
+      where: { type: "random", rooms: ["a", { floorId: "f2", spaceId: "a" }] },
+      when: { type: "random", everyMinutes: { min: 30, max: 30 } },
+    };
+    const d = departures(walk, at("a"), 7, "w", 0);
+    expect(d.slice(0, 4).map((x) => x.floorId)).toEqual(["f2", "f1", "f2", "f1"]);
   });
 });

@@ -42,6 +42,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (map popups PR) | A click or tap on the full map opens an info popup for a room, door, stairs, elevator, coworker or computer, with "Go here" and "Go to <floor>" commands; no more map tooltips | SCR-230, D-290 |
 | (inventory PR) | Character sheet Inventory tab with a pick-up, delivery and drop log; Character sheet in the Menu (H); HUD stats in three columns as tall as the avatar | SCR-340, SCR-341, SCR-342, D-400 |
 | (floor status PR) | A floor's map appears once the player has been there ("Undiscovered" before, with a notification on the first visit); each floor is marked unlocked, unknown or locked on the map | SCR-350 to SCR-352, D-410 |
+| (floor walking PR) | Walking coworkers change floors by the stairs or elevator on their way (`walk-route.ts`); "Test: NPC behaviours" has Omar (stairs) and Nia (elevator) | SCR-450, D-510 |
 
 How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Play". Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 

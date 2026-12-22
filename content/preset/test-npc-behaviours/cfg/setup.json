@@ -323,6 +323,108 @@
           ]
         }
       }
+    },
+    {
+      "id": "omar-takes-stairs",
+      "personId": "omar",
+      "floorId": "f1-floor",
+      "spaceId": "f1-corridor",
+      "at": [
+        9.0,
+        7.0
+      ],
+      "ambientPoolId": "quality-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "route",
+          "rooms": [
+            {
+              "floorId": "f2-floor",
+              "spaceId": "f2-hoteling"
+            },
+            "f1-office-west"
+          ]
+        },
+        "when": {
+          "type": "scheduled",
+          "times": [
+            "09:03",
+            "10:20",
+            "11:40",
+            "13:00",
+            "14:20",
+            "15:40"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nia-takes-elevator",
+      "personId": "nia",
+      "floorId": "f1-floor",
+      "spaceId": "f1-corridor",
+      "at": [
+        31.0,
+        7.0
+      ],
+      "ambientPoolId": "delivery-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "route",
+          "rooms": [
+            {
+              "floorId": "f2-floor",
+              "spaceId": "f2-it"
+            },
+            "f1-lobby"
+          ]
+        },
+        "when": {
+          "type": "scheduled",
+          "times": [
+            "09:04",
+            "10:25",
+            "11:45",
+            "13:05",
+            "14:25",
+            "15:45"
+          ]
+        }
+      }
     }
   ],
   "roomBindings": [

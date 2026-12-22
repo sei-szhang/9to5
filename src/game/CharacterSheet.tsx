@@ -41,8 +41,9 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
 }
 
 /**
- * The character sheet (round-3 item 22): tabs Reputation (identity, attributes, EP, PP,
- * Reputation), Stats (scorecard so far, AI usage), Inventory (SCR-340) and NPC interactions; the Task Help Request
+ * The character sheet (round-3 item 22): tabs Identity (attributes, EP, PP, Reputation, social
+ * capital), Stats (scorecard so far, AI usage), Inventory (SCR-340) and NPC interactions; the Task
+ * Help Request
  * cooldown sits top right.
  */
 export function CharacterSheet(props: {
@@ -101,7 +102,7 @@ export function CharacterSheet(props: {
   );
 }
 
-/** The Reputation tab: person attributes, EP, PP, the Reputation bar and social capital. */
+/** The Identity tab: person attributes, EP, PP, the Reputation bar and social capital. */
 function IdentityTab(props: {
   readonly player: PlayerCard;
   readonly run: WorkWeekRun | undefined;
@@ -129,9 +130,11 @@ function IdentityTab(props: {
             </span>
           </p>
           <StatBar label="Reputation" value={run.reputation} min={rep.min} max={rep.max} />
-          <h3>Social capital</h3>
-          <SocialBars values={run.social} variant="full" />
-          <SocialAwards run={run} />
+          <div class="charsheet__social" data-testid="sheet-social">
+            <h3>Social capital</h3>
+            <SocialBars values={run.social} variant="full" />
+            <SocialAwards run={run} />
+          </div>
         </section>
       ) : null}
     </>
@@ -190,7 +193,7 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
 
 type SheetTab = "identity" | "stats" | "inventory" | "npc";
 const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
-  { id: "identity", label: "Reputation" },
+  { id: "identity", label: "Identity" },
   { id: "stats", label: "Stats" },
   { id: "inventory", label: "Inventory" },
   { id: "npc", label: "NPC interactions" },

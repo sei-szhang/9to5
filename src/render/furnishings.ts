@@ -42,6 +42,8 @@ export interface CoworkerVisual {
   readonly personality: { readonly label: string; readonly color: string };
   /** Looks (height, size, colors, hair, face); the default figure when unset. */
   readonly look?: PersonLookInput | undefined;
+  /** Walks around, and may arrive from another floor (SCR-450). */
+  readonly walker?: boolean;
   /** Walking right now (walkers, SCR-110); position, facing and room are then read every frame. */
   readonly moving?: boolean;
   /** Walk cycle phase (radians). */
@@ -173,6 +175,8 @@ export class FurnishingLayer {
   private floorId = "";
   private elevation = 0;
   private items: { object: THREE.Object3D; roomId: string; own: boolean }[] = [];
+  /** Height of each placed furnishing on the shown floor (m above the floor). */
+  private tops = new Map<string, number>();
   private people = new Map<string, PersonView>();
   /** Text of each coworker's speech bubble (chat), kept across floor changes. */
   private speech = new Map<string, string>();
@@ -216,9 +220,11 @@ export class FurnishingLayer {
         o.userData.anchor = f.position;
       });
       this.items.push({ object, roomId: f.roomId, own: !template });
+      this.tops.set(f.id, new THREE.Box3().setFromObject(object).max.y - elevation);
       this.group.add(object);
     }
-    for (const c of decor.coworkers) if (c.floorId === floorId) this.addPerson(c);
+    // Walkers are all made, hidden while elsewhere, so they can arrive from another floor.
+    for (const c of decor.coworkers) if (c.walker || c.floorId === floorId) this.addPerson(c);
     this.setHidden(this.hidden);
   }
 
@@ -308,6 +314,11 @@ export class FurnishingLayer {
     p.badge.scale.set(canvas.width / 110, canvas.height / 110, 1);
   }
 
+  /** How tall furnishing `id` of the shown floor is, once its model is there. */
+  topOf(id: string): number | undefined {
+    return this.tops.get(id);
+  }
+
   /** Hides furnishings and coworkers in closed rooms (SCR-031). */
   setHidden(hidden: ReadonlySet<string>): void {
     this.hidden = hidden;
@@ -375,6 +386,7 @@ export class FurnishingLayer {
       p.badge.material.dispose();
     }
     this.items = [];
+    this.tops.clear();
     this.people.clear();
   }
 

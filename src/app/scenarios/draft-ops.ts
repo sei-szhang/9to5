@@ -7,6 +7,7 @@ import { loadBrowserFolders } from "./browser";
 import type { ScenarioFolder } from "./bundled";
 import { applyRefresh, missingOnDisk, refreshConflicts, type Refreshed } from "./refresh";
 import { referenceCheck } from "./references";
+import { linkNewFiles } from "./slots";
 import { saveFolder, savedNote, textsOfFolder } from "./store";
 import { refreshUserFolder } from "./user-folder";
 import { folderById } from "./useScenarios";
@@ -79,6 +80,23 @@ function withModified(text: string): string {
 }
 
 /**
+ * Names the files new in this save in the scenario, so they become part of it (SCR-471), and
+ * stamps the `.scnr`. Returns the files that cannot be named yet.
+ */
+function nameNewFiles(s: DraftState, changed: Map<string, string>): readonly string[] {
+  const disk = new Map([...s.baseline, ...changed]);
+  for (const n of [s.metaFile, "cfg/variants.json"]) {
+    const text = s.texts.get(n);
+    if (text !== undefined) disk.set(n, text);
+  }
+  const linked = linkNewFiles(disk, [...changed.keys()], s.metaFile);
+  for (const [n, text] of linked.changed) changed.set(n, text);
+  const meta = changed.get(s.metaFile);
+  if (meta !== undefined) changed.set(s.metaFile, withModified(meta));
+  return linked.unnamed;
+}
+
+/**
  * Saves the dirty files among `dirty` (SCR-103). Every file must be valid JSON, and the scenario as
  * it will be on disk must have no broken link: a missing file, an id no bank holds, a room the
  * blueprint lacks or a GLB that is not there. Otherwise nothing is written.
@@ -101,7 +119,8 @@ export async function saveDraft(
       : { saved: false, note, problems: [] };
   }
   const meta = s.texts.get(s.metaFile);
-  if (meta !== undefined) changed.set(s.metaFile, withModified(meta));
+  if (meta !== undefined) changed.set(s.metaFile, meta);
+  const unnamed = nameNewFiles(s, changed);
   const bins = new Map(assetNames.map((n) => [n, s.added.get(n) ?? new Uint8Array()] as const));
   const keptAssets = [...s.added].filter(([k]) => s.savedAdded.has(k));
   const { problems, warnings } = referenceCheck(
@@ -119,7 +138,18 @@ export async function saveDraft(
     };
   }
   const where = await saveFolder(s.services.storage, s.row.id, changed, bins);
-  return { saved: true, note: savedNote(where, s.row.id), changed, assetNames, warnings };
+  const waiting =
+    unnamed.length === 0
+      ? ""
+      : ` Not part of the scenario yet: ${unnamed.join(", ")}. It needs every required ` +
+        "Library element and the Variants element.";
+  return {
+    saved: true,
+    note: `${savedNote(where, s.row.id)}${waiting}`,
+    changed,
+    assetNames,
+    warnings,
+  };
 }
 
 /** The choice a person makes when a refresh finds the same files changed in two places. */

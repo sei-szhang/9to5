@@ -60,7 +60,7 @@ play it: a character with their own desk, looks, story and difficulty.
 | Test: Meetings            | Invitations and meetings from 9:10.                        |
 | Test: Access              | Locked doors and floors, and the ways to open them.        |
 | Test: Epics               | A chain of three tasks.                                    |
-| Test: NPC behaviours      | Coworkers who walk around and greet you.                   |
+| Test: NPC behaviours      | Coworkers who walk around, change floors and greet you.    |
 | Blueprint Schema          | A building only, for walking around.                       |
 
 ## The screen
@@ -71,9 +71,12 @@ play it: a character with their own desk, looks, story and difficulty.
 - **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars.
 - **Minimap** (top right): click it for the full map. Under it are the **camera buttons**: reset the
   camera, first person, lock the camera behind you, and hide the minimap.
-- **Menu** (bottom left): Map, Tasks, Calendar, Character sheet, Chat and Settings.
+- **Menu** (bottom left): Map, Tasks, Calendar, People, Character sheet, Chat and
+  Settings.
 - **Clock** (bottom): the day, the time and how much of the workday has passed.
-- **Chat window**: what was said, and an Events list of mail and rewards.
+- **Chat window**: three tabs. **Chat** is what was said, **Notifications** (blue) is what asks for
+  you, such as mail and meetings, and **Updates** (green) is what happened, such as rewards and
+  unlocks.
 - Notices pop up for new mail, rewards, unlocked doors and meetings that start. Every popup and
   window closes with the **×** at its top right, or **Esc**.
 
@@ -82,9 +85,10 @@ change the size of buttons and windows with **UI scale** in Settings.
 
 ### Character sheet
 
-It shows your stats, when **Task Help Request** is ready again, your Reputation and social capital
-awards, the coworkers you have dealt with, and your **Inventory**: what you carry now and a log of
-pick-ups, deliveries and drops.
+It has four tabs. **Identity** shows your Reputation and, in its own box, your social capital.
+**Stats** has your numbers and when **Task Help Request** is ready again. **Inventory** lists what
+you carry now and a log of pick-ups, deliveries and drops. **NPC interactions** is who you have
+dealt with.
 
 ## Moving and looking
 
@@ -160,7 +164,7 @@ you can play the week again.
 | Puzzle | Solve a small Sudoku. It is not checked until you submit.                              | Solved or not           |
 
 What you carry is listed in your character sheet's **Inventory**. Abandoning the task, or missing
-its deadline, drops it. Items you can use are marked in the office and on the maps.
+its deadline, drops it. Items you can use have a yellow exclamation mark above them, and a map symbol.
 
 ### Task list
 
@@ -198,10 +202,17 @@ your best Monday.
 ## Coworkers
 
 Click a coworker to open their dialog. Depending on the day it holds a **work talk**, a **task
-offer**, a **meeting invite** or a delivery to hand over. Some coworkers walk around; they stop when
+offer**, a **meeting invite** or a delivery to hand over. Some coworkers walk around, and may take the stairs or elevator to other floors. They stop when
 you click them or chat to them. Some greet you once a day.
 
 ![Click a coworker for work talk, offers and invites, or press Enter to chat](diagrams/coworker.svg)
+
+### Finding people
+
+Press **P** for the **People** directory, a list of every coworker that you can search: name, title,
+their own room, where they are now, and what there is to do with them.
+
+![Press P, search for a name, see where they are](diagrams/people.svg)
 
 ### Work talks and Reputation
 
@@ -296,7 +307,8 @@ in this browser.
 
 It lists every scenario and whether its parts are there.
 
-- **All**, **Preset** and **User** filter the list.
+- **All**, **Preset** and **User** filter the list. **Blueprint**, **Manifest** and **Library** show
+  how many parts each scenario has.
 - **Inspect** opens a scenario in the Scenario Editor.
 - **Create scenario** makes a new one with a small building.
 - **Import scenario** copies one in: pick its `.scnr` file (or a .zip in browsers that cannot
@@ -318,6 +330,8 @@ It lists every scenario and whether its parts are there.
 - **Schema** shows what the file must look like. **Validate JSON** lists each problem with its line
   and what was expected.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
+- Every element has a tab, even one the scenario has no file for. It opens empty; if you save
+  content there, the file is created and added to the scenario.
 - The box above the tabs edits the scenario's name, description and author.
 - **Export zip** downloads the scenario. Presets are read-only: use **Copy to my scenarios**.
 - The Blueprint also has a **View** of the building, and Assets has a **GLB** preview of 3D models.

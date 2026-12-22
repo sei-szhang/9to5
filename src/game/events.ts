@@ -1,4 +1,4 @@
-/** What an event is about; the Events tab colors by it. */
+/** What an event is about; it decides which chat window tab lists it. */
 export type EventKind = "mail" | "reward" | "info";
 
 /** A button on a notification ("Details"). */
@@ -7,7 +7,19 @@ export interface NotifyAction {
   readonly run: () => void;
 }
 
-/** One line of the Events tab: a notification the player was shown. */
+/**
+ * The chat window tabs that list events (SCR-440): Notifications asks for the player's attention
+ * (mail, meeting invitations, a meeting starting); Updates reports what happened (rewards,
+ * Reputation, finished tasks, unlocks and other notices).
+ */
+export type EventTab = "notifications" | "updates";
+
+/** The tab that lists events of this kind. */
+export function eventTab(kind: EventKind): EventTab {
+  return kind === "mail" ? "notifications" : "updates";
+}
+
+/** One line of those tabs: a notification the player was shown. */
 export interface GameEvent {
   readonly id: number;
   readonly kind: EventKind;
@@ -19,7 +31,7 @@ export interface GameEvent {
 
 /**
  * The history of notifications ("events"): new mail, task rewards (finished work talks too). Free of
- * the DOM; the chat window's Events tab reads it.
+ * the DOM; the chat window's Notifications and Updates tabs read it.
  */
 export class EventLog {
   readonly entries: GameEvent[] = [];

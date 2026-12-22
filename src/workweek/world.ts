@@ -21,6 +21,7 @@ import {
 } from "../world";
 import { rotateLocal, type Furnishing } from "./furnish";
 import type { CoworkerPlacement, ScenarioFiles, ScenarioProblem } from "./types";
+import { leadsTo, walkRooms } from "./walk-route";
 import { WALK_CONFIG } from "./walk-config";
 
 /** Compiled plans put plan (0, 0) this many meters inside the image (src/plan MARGIN_M). */
@@ -214,6 +215,11 @@ function checkWorld(
   const busy = new Set<string>([
     ...placed.map((f) => f.floorId),
     ...coworkers0.map((c) => c.placement.floorId),
+    ...coworkers0.flatMap((c) =>
+      c.placement.walk
+        ? walkRooms(c.placement.walk, c.placement.floorId).map((r) => r.floorId)
+        : [],
+    ),
     ...files.setup.roomBindings.map((r) => r.floorId),
     ...(files.finishes?.windows ?? []).map((w) => w.floorId),
   ]);
@@ -284,7 +290,7 @@ function checkFloor(
         });
       return { ...c, approach };
     });
-  for (const c of coworkers) problems.push(...walkProblems(models.get(floorId), files, c));
+  problems.push(...walkProblems(spec, models.get(floorId), files, coworkers0));
   const starts = furnishings.filter(
     (f) => isStartCandidate(f) && f.approach !== undefined && nav().canStand(f.approach),
   );
@@ -320,24 +326,77 @@ function windowProblems(model: FloorModel, files: ScenarioFiles): ScenarioProble
   return problems.map((p) => ({ file: "building-finishes.json", id: p.id, message: p.message }));
 }
 
-/** A walker can stand at home and walk from there to each of their rooms (SCR-110). */
+/** The rooms of `roomIds` that none of `starts` can walk to. */
+function unreachable(
+  model: FloorModel,
+  nav: Navigator,
+  starts: readonly Vec2[],
+  roomIds: readonly string[],
+): string[] {
+  return roomIds.filter((roomId) => {
+    const to = model.rooms.find((r) => r.id === roomId)?.interiorPoint;
+    return to !== undefined && !starts.some((from) => nav.find(from, to).ok);
+  });
+}
+
+/** True when a walk from `from` reaches stairs or an elevator that leads to `toFloorId`. */
+function canLeaveFor(
+  spec: BuildingSpec,
+  model: FloorModel,
+  nav: Navigator,
+  from: Vec2,
+  toFloorId: string,
+): boolean {
+  return model.connectors.some(
+    (z) => leadsTo(spec, z.connectorId, model.floorId, toFloorId) && nav.find(from, z.arrival).ok,
+  );
+}
+
+/**
+ * The walks that touch one floor (SCR-110, SCR-450). A walker who lives here can stand at home and
+ * walk to their rooms here and to the stairs or elevator toward their other floors; a walker from
+ * another floor can walk from the stairs or elevator to their rooms here.
+ */
 function walkProblems(
+  spec: BuildingSpec,
   model: FloorModel,
   files: ScenarioFiles,
-  c: PlacedCoworker,
+  coworkers: readonly PlacedCoworker[],
 ): ScenarioProblem[] {
-  const walk = c.placement.walk;
-  if (!walk) return [];
   const file = files.setup.files.setup;
-  const id = `${c.placement.id}/walk`;
+  const floorId = model.floorId;
   const nav = new Navigator(model, WALK_CONFIG.radius);
-  if (!nav.canStand(c.position))
-    return [{ file, id, message: "A walking coworker's spot ('at') must be free floor." }];
   const out: ScenarioProblem[] = [];
-  for (const roomId of new Set(walk.where.rooms)) {
-    const to = model.rooms.find((r) => r.id === roomId)?.interiorPoint;
-    if (to && !nav.find(c.position, to).ok)
-      out.push({ file, id, message: `Can't walk from their spot to "${roomId}".` });
+  for (const c of coworkers) {
+    const walk = c.placement.walk;
+    if (!walk) continue;
+    const id = `${c.placement.id}/walk`;
+    const home = c.placement.floorId;
+    const rooms = walkRooms(walk, home);
+    const here = [...new Set(rooms.filter((r) => r.floorId === floorId).map((r) => r.spaceId))];
+    const away = [...new Set(rooms.map((r) => r.floorId).filter((f) => f !== home))];
+    const lives = home === floorId;
+    if (lives && !nav.canStand(c.position)) {
+      out.push({ file, id, message: "A walking coworker's spot ('at') must be free floor." });
+      continue;
+    }
+    if (!lives && here.length === 0) continue;
+    // Where their walks on this floor start: home, or where the stairs and elevators let off.
+    const starts = lives
+      ? [c.position]
+      : model.connectors
+          .filter((z) => leadsTo(spec, z.connectorId, floorId, home))
+          .map((z) => z.arrival);
+    for (const roomId of unreachable(model, nav, starts, here)) {
+      const from = lives ? "their spot" : "the stairs or elevator";
+      out.push({ file, id, message: `Can't walk from ${from} to "${roomId}".` });
+    }
+    if (!lives) continue;
+    for (const other of away) {
+      if (canLeaveFor(spec, model, nav, c.position, other)) continue;
+      const message = `No stairs or elevator leads from their spot to floor "${other}".`;
+      out.push({ file, id, message });
+    }
   }
   return out;
 }

@@ -1,12 +1,6 @@
 import type { JSX } from "preact";
 import "./scenarios.css";
-import {
-  ELEMENTS,
-  type CountGroup,
-  type ElementId,
-  type ScenarioSource,
-  type ScenarioSummary,
-} from "./analyze";
+import type { CountGroup, ScenarioSource, ScenarioSummary } from "./analyze";
 
 /** Labels of the scenario sources. */
 export const SOURCE_LABEL: Readonly<Record<ScenarioSource, string>> = {
@@ -21,9 +15,9 @@ const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = 
 ];
 
 /**
- * Table of scenarios (human feedback 13, 14). The Scenario Inspector shows a present/missing cell
- * per element and one actions cell. With `lobby` (the Play lobby, SCR-320) the elements are
- * summed up as Blueprint, Manifest and Library, and the row ends in Play, Record and Settings cells.
+ * Table of scenarios (human feedback 13, 14): Blueprint, Manifest and Library (SCR-320, SCR-470).
+ * The Scenario Inspector ends a row in one actions cell; with `lobby` (the Play lobby) it ends in
+ * Play, Record and Settings cells.
  */
 export function ScenarioTable(props: {
   readonly rows: readonly ScenarioSummary[];
@@ -36,7 +30,6 @@ export function ScenarioTable(props: {
   readonly caption?: string;
 }): JSX.Element {
   const { lobby } = props;
-  const columns = lobby ? ELEMENTS.filter((e) => e.id === "blueprint") : ELEMENTS;
   return (
     <div class="scn-table-wrap">
       <table class={lobby ? "scn-table scn-table--lobby" : "scn-table"}>
@@ -46,18 +39,16 @@ export function ScenarioTable(props: {
             <th scope="col">Scenario</th>
             <th scope="col">Source</th>
             <th scope="col">Floors</th>
-            {columns.map((e) => (
-              <th key={e.id} scope="col" class="scn-table__el">
-                {e.label}
+            <th scope="col" class="scn-table__el">
+              Blueprint
+            </th>
+            {COUNTED.map((c) => (
+              <th key={c.id} scope="col" class="scn-table__el">
+                {c.label}
               </th>
             ))}
             {lobby ? (
               <>
-                {COUNTED.map((c) => (
-                  <th key={c.id} scope="col" class="scn-table__el">
-                    {c.label}
-                  </th>
-                ))}
                 <th scope="col">Play</th>
                 <th scope="col">Record</th>
                 <th scope="col">Settings</th>
@@ -79,19 +70,11 @@ export function ScenarioTable(props: {
               </th>
               <td data-label="Source">{SOURCE_LABEL[row.source]}</td>
               <td data-label="Floors">{row.floors ?? "–"}</td>
-              {columns.map((e) => (
-                <PresentCell key={e.id} row={row} id={e.id} label={e.label} />
+              <BlueprintCell row={row} />
+              {COUNTED.map((c) => (
+                <CountCell key={c.id} row={row} group={c.id} label={c.label} />
               ))}
-              {lobby ? (
-                <>
-                  {COUNTED.map((c) => (
-                    <CountCell key={c.id} row={row} group={c.id} label={c.label} />
-                  ))}
-                  {lobby(row)}
-                </>
-              ) : (
-                <td class="scn-table__actions">{props.actions?.(row)}</td>
-              )}
+              {lobby ? lobby(row) : <td class="scn-table__actions">{props.actions?.(row)}</td>}
             </tr>
           ))}
         </tbody>
@@ -100,17 +83,13 @@ export function ScenarioTable(props: {
   );
 }
 
-function PresentCell(props: {
-  readonly row: ScenarioSummary;
-  readonly id: ElementId;
-  readonly label: string;
-}): JSX.Element {
-  const present = props.row.elements[props.id].present;
+function BlueprintCell(props: { readonly row: ScenarioSummary }): JSX.Element {
+  const present = props.row.elements.blueprint.present;
   return (
     <td
       class={`scn-table__el scn-table__el--${present ? "yes" : "no"}`}
-      data-label={props.label}
-      title={`${props.label}: ${present ? "present" : "missing"}`}
+      data-label="Blueprint"
+      title={`Blueprint: ${present ? "present" : "missing"}`}
     >
       <span aria-hidden="true">{present ? "✓" : "–"}</span>
       <span class="visually-hidden">{present ? "present" : "missing"}</span>

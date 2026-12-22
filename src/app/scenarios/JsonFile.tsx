@@ -56,27 +56,23 @@ export function JsonFile(props: {
         {text === undefined ? <span class="scn-detail__missing"> (missing)</span> : null}
         {readOnly ? <span class="muted"> · read-only</span> : null}
       </div>
-      {text === undefined ? null : (
-        <>
-          <div class="fp-actions">
-            <button type="button" class="ui-button" onClick={validate}>
-              Validate JSON
-            </button>
-            {props.onSave && props.onDiscard && !readOnly ? (
-              <FileActions
-                label={props.saveLabel ?? name}
-                dirty={props.dirty === true}
-                onSave={props.onSave}
-                onDiscard={props.onDiscard}
-              />
-            ) : null}
-            {props.extra}
-          </div>
-          {props.problem && !verdict ? <p class="scn-detail__missing">{props.problem}</p> : null}
-          <Verdict verdict={verdict} />
-          <JsonEditor area={area} label={name} />
-        </>
-      )}
+      <div class="fp-actions">
+        <button type="button" class="ui-button" onClick={validate}>
+          Validate JSON
+        </button>
+        {props.onSave && props.onDiscard && !readOnly ? (
+          <FileActions
+            label={props.saveLabel ?? name}
+            dirty={props.dirty === true}
+            onSave={props.onSave}
+            onDiscard={props.onDiscard}
+          />
+        ) : null}
+        {props.extra}
+      </div>
+      {props.problem && !verdict ? <p class="scn-detail__missing">{props.problem}</p> : null}
+      <Verdict verdict={verdict} />
+      <JsonEditor area={area} label={name} />
     </div>
   );
 }

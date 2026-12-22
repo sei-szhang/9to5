@@ -13,7 +13,7 @@ import {
 } from "./chat";
 import { formatStamp } from "../workweek";
 import type { WorldContext } from "./llm-context";
-import type { EventLog, GameEvent } from "./events";
+import { eventTab, type EventLog, type EventTab, type GameEvent } from "./events";
 import "./workweek.css";
 
 import { isCompactScreen } from "./ui-scale";
@@ -36,7 +36,7 @@ export interface ChatLayerProps {
   readonly onAddress?: (personId: string) => void;
   /** Social capital scoring of chat messages (SCR-090); left out, chat scores nothing. */
   readonly social?: ChatSocial | undefined;
-  /** The notification history shown in the Events tab. */
+  /** The notification history shown in the Notifications and Updates tabs. */
   readonly events: EventLog;
   /** Something else (a panel, the computer, a menu, a floor choice) owns the keyboard. */
   readonly busy: boolean;
@@ -46,10 +46,21 @@ export interface ChatLayerProps {
   readonly greetSink?: { current: ((personId: string, text: string) => void) | undefined };
 }
 
-type Tab = "chat" | "events";
+type Tab = "chat" | EventTab;
+
+const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
+  { id: "chat", label: "Chat" },
+  { id: "notifications", label: "Notifications" },
+  { id: "updates", label: "Updates" },
+];
+
+const EMPTY_TEXT: Readonly<Record<EventTab, string>> = {
+  notifications: "No notifications yet. Mail and meetings are listed here.",
+  updates: "No updates yet. Rewards and finished tasks are listed here.",
+};
 
 /**
- * The chat window, in the manner of an MMO: tabs Chat and Events above a scrolling history, and
+ * The chat window, in the manner of an MMO: tabs Chat, Notifications and Updates above a scrolling history, and
  * the input at the bottom. Enter (or the start menu's Chat line) opens it and focuses the input;
  * what you type shows in a bubble over your head, and the nearest coworker in the frontal cone answers
  * through the LLM (WW1.1 playtest 18; WW1.1 round 2, 4, 10-12).
@@ -127,7 +138,7 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
           />
         </>
       ) : (
-        <EventsList entries={props.events.entries} />
+        <EventsList tab={tab} entries={props.events.entries} />
       )}
     </section>
   );
@@ -142,18 +153,18 @@ function ChatBar(props: {
   return (
     <div class="chatwin__bar">
       <div role="tablist" class="chatwin__tabs">
-        {(["chat", "events"] as const).map((t) => (
+        {TABS.map(({ id: t, label }) => (
           <button
             key={t}
             type="button"
             role="tab"
-            class={`chatwin__tab${props.tab === t ? " is-on" : ""}`}
+            class={`chatwin__tab chatwin__tab--${t}${props.tab === t ? " is-on" : ""}`}
             aria-selected={props.tab === t}
             onClick={() => {
               props.onTab(t);
             }}
           >
-            {t === "chat" ? "Chat" : "Events"}
+            {label}
           </button>
         ))}
       </div>
@@ -319,14 +330,22 @@ function ChatLog(props: { readonly entries: readonly ChatEntry[] }): JSX.Element
   );
 }
 
-function EventsList(props: { readonly entries: readonly GameEvent[] }): JSX.Element {
+function EventsList(props: {
+  readonly tab: EventTab;
+  readonly entries: readonly GameEvent[];
+}): JSX.Element {
+  const entries = props.entries.filter((e) => eventTab(e.kind) === props.tab);
   return (
-    <Scroller count={props.entries.length} label="Events">
-      {props.entries.length === 0 ? (
-        <p class="chatwin__empty">No events yet. Mail and rewards are listed here.</p>
+    <Scroller
+      key={props.tab}
+      count={entries.length}
+      label={props.tab === "notifications" ? "Notifications" : "Updates"}
+    >
+      {entries.length === 0 ? (
+        <p class="chatwin__empty">{EMPTY_TEXT[props.tab]}</p>
       ) : (
-        props.entries.map((e) => (
-          <p key={e.id} class={`chat__line chat__line--event-${e.kind}`}>
+        entries.map((e) => (
+          <p key={e.id} class={`chat__line chat__line--${props.tab}`}>
             <Stamp minute={e.minute} />
             {e.text}
             {e.action ? (

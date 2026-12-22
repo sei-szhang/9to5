@@ -843,6 +843,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: interactable items should have a floor indicator and show up on the map.
 - Impact on other modules / phases: No data format change.
 
+## SCR-430: People directory (P)
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: Play screen menu and controls; adds to the start menu of SCR-041.
+- Change: A People entry in the game menu, hotkey P, opens a searchable list of every coworker in the scenario: name, title, their own room, where they are now (floor and room, "walking" while moving) and what there is to do with them (hand in, task talk, task offer, meeting invitation, work talk, chat).
+- Reason: Human feedback: a quick searchable directory of all people.
+- Impact on other modules / phases: No data format change.
+
 ## SCR-311: The EP bank counts each day once
 
 - Date / milestone: 2026-12-22, playtest feedback
@@ -954,6 +962,54 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The Help! pages are rewritten to about half the text, so each fits its window without scrolling on desktop and phone. The Help window is taller than the computer's desktop, its page is white in either theme, and its diagrams are colored; upright phones leave the diagrams out. The Scenario Inspector has the Play menu's All / Preset / User filters (its own choice: it does not change what Just Play picks from). The welcome popup's short sections are no longer centered, which looked like an indent.
 - Reason: Human feedback.
 - Impact on other modules / phases: game, app. No data format change.
+
+## SCR-460: Exclamation mark over usable items
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (markers); replaces the "USE" floor label of SCR-421.
+- Change: Every usable item (the player's computer and the items object bindings name) has a yellow exclamation mark above it instead of a floor label. It stays under the ceiling, is hidden by walls in front of it and with the contents of an unopened room, and a click on it counts as a click on the item. The map symbol of SCR-421 and the stair and elevator floor labels are unchanged.
+- Reason: Human feedback: items should have an exclamation mark overhead instead of a floor marker.
+- Impact on other modules / phases: Rendering only.
+
+## SCR-470: The Scenario Inspector table matches the Play table
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-036 and SCR-320 (scenario table).
+- Change: The Inspector's per-part check marks are replaced by **Blueprint**, **Manifest** and **Library** columns, as in the Play list. The counted group formerly headed Config is headed Manifest in both.
+- Reason: Human feedback.
+- Impact on other modules / phases: `app` only.
+
+## SCR-471: Missing manifest and library elements have empty editor tabs
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (Scenario Editor).
+- Change: The editor has a tab for every manifest and library format. One the scenario has no file for opens an empty editor; left blank, nothing is written. Saving content puts the file at its usual path and names it in the `.scnr` (banks, variants file) or in every variant that has no config of that kind. A scenario with no library yet keeps saved banks unnamed, and says so, until all required banks and the variants file exist. Saves still refuse broken links.
+- Reason: Human feedback: add a missing element in the editor.
+- Impact on other modules / phases: `app` only. No data format change.
+
+## SCR-440: Notifications and Updates tabs replace Events
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek UI (chat window); changes the tabs of SCR-043.
+- Change: The chat window has the tabs Chat, Notifications (blue text) and Updates (green text). Notifications lists what asks for attention: mail, meeting invitations and a meeting starting. Updates lists what happened: rewards, Reputation changes, finished tasks and epics, newly opened tasks, unlocks and other notices.
+- Reason: Human feedback: the Events tab was too coarse.
+- Impact on other modules / phases: No data format change.
+
+## SCR-441: Identity tab and dialog separators
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek UI (character sheet, coworker dialog).
+- Change: The character sheet's Reputation tab is renamed Identity. Social capital (heading, four bars and the text below) sits in its own box, spaced from the Reputation bar. The coworker dialog has a gray line under the portrait header.
+- Reason: Human feedback.
+- Impact on other modules / phases: UI only.
+
+## SCR-450: Walking coworkers change floors
+- Date / milestone: 2026-12-22 / Work Week (round 4 feedback)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md ("Walking coworkers"), `setup.v3.schema.json` (`walk.where.rooms`); extends SCR-110.
+- Change: A room of a walk may be `{ floorId, spaceId }` on any floor. The walker takes the stairs or elevator on their way, as the player does; locked floors and doors do not hold them. A plain space id still means the coworker's own floor. Validation requires stairs or an elevator between the floors and a walkable way to them and from them. "Test: NPC behaviours" adds Omar (stairs) and Nia (elevator).
+- Reason: Feedback: NPC pathing should go between floors.
+- Impact on other modules / phases: `workweek` (`walking.ts`, new `walk-route.ts`, checks, access check), `render` (every walker is built so one can arrive on the floor on screen). A coworker's current floor is their live pose (`Walkers.pose`), not their placement.
 
 ## SCR-490: User manual in the main menu
 - Date / milestone: 2026-12-22 / playtest feedback

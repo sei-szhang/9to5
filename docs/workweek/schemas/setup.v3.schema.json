@@ -200,7 +200,7 @@
             "type": "boolean"
           },
           "walk": {
-            "description": "Makes the coworker walk around their floor during the day (SCR-110). Omit it for a coworker who stays at 'at'. A coworker named in personBindings (a task sends the player to them) must not walk.",
+            "description": "Makes the coworker walk around the building during the day (SCR-110, SCR-450). Omit it for a coworker who stays at 'at'. A coworker named in personBindings (a task sends the player to them) must not walk.",
             "type": "object",
             "properties": {
               "where": {
@@ -216,13 +216,28 @@
                       "rooms": {
                         "type": "array",
                         "items": {
-                          "type": "string",
-                          "minLength": 1,
-                          "maxLength": 200
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "description": "A space on the coworker's own floor.",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            {
+                              "type": "object",
+                              "description": "A space on any floor; the coworker takes the stairs or elevator on their way (SCR-450).",
+                              "properties": {
+                                "floorId": { "type": "string", "minLength": 1, "maxLength": 200 },
+                                "spaceId": { "type": "string", "minLength": 1, "maxLength": 200 }
+                              },
+                              "required": ["floorId", "spaceId"],
+                              "additionalProperties": false
+                            }
+                          ]
                         },
                         "minItems": 1,
                         "uniqueItems": true,
-                        "description": "Space ids on the coworker's own floor."
+                        "description": "Space ids on the coworker's own floor, or floor and space ids for other floors."
                       }
                     },
                     "required": [
@@ -241,13 +256,28 @@
                       "rooms": {
                         "type": "array",
                         "items": {
-                          "type": "string",
-                          "minLength": 1,
-                          "maxLength": 200
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "description": "A space on the coworker's own floor.",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            {
+                              "type": "object",
+                              "description": "A space on any floor; the coworker takes the stairs or elevator on their way (SCR-450).",
+                              "properties": {
+                                "floorId": { "type": "string", "minLength": 1, "maxLength": 200 },
+                                "spaceId": { "type": "string", "minLength": 1, "maxLength": 200 }
+                              },
+                              "required": ["floorId", "spaceId"],
+                              "additionalProperties": false
+                            }
+                          ]
                         },
                         "minItems": 2,
                         "uniqueItems": true,
-                        "description": "Space ids on the coworker's own floor."
+                        "description": "Space ids on the coworker's own floor, or floor and space ids for other floors."
                       }
                     },
                     "required": [

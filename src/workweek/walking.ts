@@ -1,8 +1,9 @@
 import { polygonContains, Rng, seedFromString, type Vec2 } from "../core";
-import { Navigator, roomAt, type FloorModel, type FloorModelCache } from "../world";
+import { Navigator, roomAt, toGameSpec, type FloorModel, type FloorModelCache } from "../world";
 import { minutesOf } from "./time";
 import { WALK_CONFIG } from "./walk-config";
 import type { CoworkerWalk } from "./types";
+import { nextHop, roomMiddle, walkRooms, type Hop, type SpaceRef } from "./walk-route";
 import type { PlacedCoworker } from "./world";
 
 export { WALK_CONFIG } from "./walk-config";
@@ -10,7 +11,8 @@ export { WALK_CONFIG } from "./walk-config";
 /**
  * Walking coworkers (round-3 item 25, SCR-110). Each walker's day is a list of departures that is a
  * pure function of the run seed, the coworker and the day: when they set off and which room they
- * head for. Movement itself is stepped in real time along a navigation path on their floor.
+ * head for. Movement itself is stepped in real time along a navigation path on their floor; a room
+ * on another floor is reached by walking to stairs or an elevator and riding it (SCR-450).
  */
 
 /** Where a coworker is and what they are doing right now (live; the session draws from it). */
@@ -33,6 +35,8 @@ export interface CoworkerPose {
 export interface Departure {
   /** Minute of the day (540 = 09:00). */
   readonly minute: number;
+  /** The floor they head for. */
+  readonly floorId: string;
   /** The space they head for. */
   readonly roomId: string;
 }
@@ -46,7 +50,7 @@ const rngFor = (seed: number, ...parts: (string | number)[]): Rng =>
  */
 export function departures(
   walk: CoworkerWalk,
-  homeRoom: string,
+  home: SpaceRef,
   seed: number,
   coworkerId: string,
   day: number,
@@ -68,23 +72,31 @@ export function departures(
       t += rng.int(lo, hi);
     }
   }
-  const rooms = walk.where.rooms;
+  const rooms = walkRooms(walk, home.floorId);
   const out: Departure[] = [];
-  let here = homeRoom;
+  let here = home;
   times.forEach((minute, i) => {
-    let roomId: string;
+    let room: SpaceRef;
     if (walk.where.type === "route") {
-      roomId = rooms[i % rooms.length] ?? homeRoom;
+      room = rooms[i % rooms.length] ?? home;
     } else {
-      const choices = rooms.filter((r) => r !== here);
+      const choices = rooms.filter((r) => !sameSpace(r, here));
       const pool = choices.length > 0 ? choices : rooms;
-      roomId = pool[rngFor(seed, coworkerId, day, i, "room").int(0, pool.length - 1)] ?? homeRoom;
+      room = pool[rngFor(seed, coworkerId, day, i, "room").int(0, pool.length - 1)] ?? home;
     }
-    out.push({ minute, roomId });
-    here = roomId;
+    out.push({ minute, floorId: room.floorId, roomId: room.spaceId });
+    here = room;
   });
   return out;
 }
+
+const sameSpace = (a: SpaceRef, b: SpaceRef): boolean =>
+  a.floorId === b.floorId && a.spaceId === b.spaceId;
+
+const homeOf = (c: PlacedCoworker): SpaceRef => ({
+  floorId: c.placement.floorId,
+  spaceId: c.placement.spaceId,
+});
 
 /**
  * A standable point inside a room, away from walls and furniture, drawn with `rng`; the room's
@@ -114,6 +126,8 @@ interface WalkerState {
   /** Index of the departure under way or done (−1 = still at home). */
   leg: number;
   path: Vec2[];
+  /** The ride at the end of `path`, when the room they head for is on another floor. */
+  hop: Hop | undefined;
   /** Position still to be worked out once their floor is loaded. */
   unplaced: boolean;
   pausedUntil: number;
@@ -159,6 +173,7 @@ export class Walkers {
         plan: [],
         leg: -1,
         path: [],
+        hop: undefined,
         unplaced: false,
         pausedUntil: 0,
         waited: 0,
@@ -179,7 +194,7 @@ export class Walkers {
   plan(id: string, day: number): readonly Departure[] {
     const s = this.states.get(id);
     if (!s?.walk) return [];
-    return departures(s.walk, s.coworker.placement.spaceId, this.seed, id, day);
+    return departures(s.walk, homeOf(s.coworker), this.seed, id, day);
   }
 
   /** Stops a walker for {@link WALK_CONFIG.pauseSeconds}, turned toward `toward` if given. */
@@ -216,41 +231,100 @@ export class Walkers {
     for (const s of this.states.values()) {
       if (!s.walk) continue;
       if (s.day !== day) this.startDay(s, day);
-      const loaded = models.has(s.pose.floorId);
-      const model = loaded ? models.get(s.pose.floorId) : undefined;
-      this.depart(s, minute, model);
-      if (!model) continue;
+      this.depart(s, minute, models);
+      if (!models.has(s.pose.floorId)) continue;
+      const model = models.get(s.pose.floorId);
       if (s.unplaced) this.place(s, model);
-      this.move(s, model, dt, player);
+      this.move(s, model, dt, models, player);
     }
   }
 
   /**
    * Starts the latest departure that is due: walking from here, or (after a clock jump, or with
-   * their floor not loaded) straight there once the floor is available.
+   * their floor not loaded) straight there once the floor is available. Someone setting off from
+   * a floor that is not loaded to one that is steps out of the stairs or elevator there.
    */
-  private depart(s: WalkerState, minute: number, model: FloorModel | undefined): void {
+  private depart(s: WalkerState, minute: number, models: FloorModelCache): void {
     let due = s.leg;
     while (due + 1 < s.plan.length && (s.plan[due + 1]?.minute ?? Infinity) <= minute) due += 1;
-    if (due === s.leg) return;
-    const late = minute - (s.plan[due]?.minute ?? minute);
+    const leg = s.plan[due];
+    if (due === s.leg || !leg) return;
+    const late = minute - leg.minute;
     const skipped = due > s.leg + 1;
     s.leg = due;
-    if (!model || skipped || late > WALK_CONFIG.snapAfterMinutes) {
-      s.path = [];
-      s.unplaced = true;
+    s.path = [];
+    s.hop = undefined;
+    if (skipped || late > WALK_CONFIG.snapAfterMinutes) {
+      this.land(s, models);
+    } else if (models.has(s.pose.floorId)) {
+      this.setOff(s, models.get(s.pose.floorId), models);
     } else {
-      this.setOff(s, model);
+      const hop =
+        leg.floorId !== s.pose.floorId && models.has(leg.floorId)
+          ? this.hopFrom(s.pose.floorId, leg, models, () => 0)
+          : undefined;
+      if (hop?.floorId === leg.floorId) this.stepOut(s, hop, models);
+      else this.land(s, models);
     }
+  }
+
+  /** Puts them on the floor of their latest departure, to be placed once it is loaded. */
+  private land(s: WalkerState, models: FloorModelCache): void {
+    const to = this.goal(s);
+    if (to.floorId !== s.pose.floorId) {
+      // Somewhere sensible to show them until their floor is loaded.
+      s.pose.position = roomMiddle(toGameSpec(models.building), to) ?? s.pose.position;
+      s.pose.floorId = to.floorId;
+    }
+    s.pose.roomId = to.spaceId;
+    s.pose.moving = false;
+    s.path = [];
+    s.hop = undefined;
+    s.unplaced = true;
+  }
+
+  /** The room of the departure under way (their own before the first). */
+  private goal(s: WalkerState): SpaceRef {
+    const leg = s.plan[s.leg];
+    return leg ? { floorId: leg.floorId, spaceId: leg.roomId } : homeOf(s.coworker);
+  }
+
+  private hopFrom(
+    floorId: string,
+    leg: Departure,
+    models: FloorModelCache,
+    walkTo: (connectorId: string) => number | undefined,
+  ): Hop | undefined {
+    const to = { floorId: leg.floorId, spaceId: leg.roomId };
+    return nextHop(toGameSpec(models.building), floorId, to, walkTo);
+  }
+
+  /** Arrives by `hop` on a loaded floor and walks on from there. */
+  private stepOut(s: WalkerState, hop: Hop, models: FloorModelCache): void {
+    const model = models.get(hop.floorId);
+    const zone = model.connectors.find((z) => z.connectorId === hop.connectorId);
+    if (!zone) {
+      this.land(s, models);
+      return;
+    }
+    Object.assign(s.pose, {
+      floorId: hop.floorId,
+      position: zone.arrival,
+      facing: zone.arrivalFacing,
+      roomId: roomAt(model, zone.arrival)?.id ?? s.pose.roomId,
+    });
+    s.unplaced = false;
+    this.setOff(s, model, models);
   }
 
   /** Back at their desk at 09:00. */
   private startDay(s: WalkerState, day: number): void {
     const c = s.coworker;
     s.day = day;
-    s.plan = s.walk ? departures(s.walk, c.placement.spaceId, this.seed, c.placement.id, day) : [];
+    s.plan = s.walk ? departures(s.walk, homeOf(c), this.seed, c.placement.id, day) : [];
     s.leg = -1;
     s.path = [];
+    s.hop = undefined;
     s.unplaced = false;
     s.pausedUntil = 0;
     s.waited = 0;
@@ -280,12 +354,29 @@ export class Walkers {
     return nav;
   }
 
-  private setOff(s: WalkerState, model: FloorModel): void {
-    const to = this.target(s, model);
-    if (!to) return;
-    const found = this.nav(model).find(s.pose.position, to);
-    s.path = found.ok ? [...found.value.waypoints] : [];
+  /** Plans the walk from here: to the room, or to the stairs or elevator toward its floor. */
+  private setOff(s: WalkerState, model: FloorModel, models: FloorModelCache): void {
+    s.path = [];
+    s.hop = undefined;
     s.waited = 0;
+    const leg = s.plan[s.leg];
+    if (!leg || leg.floorId === model.floorId) {
+      const to = this.target(s, model);
+      const found = to && this.nav(model).find(s.pose.position, to);
+      if (found?.ok) s.path = [...found.value.waypoints];
+      return;
+    }
+    const paths = new Map<string, readonly Vec2[]>();
+    const hop = this.hopFrom(model.floorId, leg, models, (connectorId) => {
+      const zone = model.connectors.find((z) => z.connectorId === connectorId);
+      const found = zone && this.nav(model).find(s.pose.position, zone.arrival);
+      if (!found?.ok) return undefined;
+      paths.set(connectorId, found.value.waypoints);
+      return found.value.lengthM;
+    });
+    if (!hop) return;
+    s.path = [...(paths.get(hop.connectorId) ?? [])];
+    s.hop = hop;
   }
 
   /** Puts a walker where their latest departure took them (clock jump or floor just loaded). */
@@ -316,15 +407,36 @@ export class Walkers {
     return false;
   }
 
-  private move(s: WalkerState, model: FloorModel, dt: number, player?: WalkObstacle): void {
+  /** At the end of a path that leads to stairs or an elevator: to the other floor. */
+  private ride(s: WalkerState, models: FloorModelCache): void {
+    const hop = s.hop;
+    if (!hop) return;
+    s.hop = undefined;
+    if (models.has(hop.floorId)) this.stepOut(s, hop, models);
+    else this.land(s, models);
+  }
+
+  private move(
+    s: WalkerState,
+    model: FloorModel,
+    dt: number,
+    models: FloorModelCache,
+    player?: WalkObstacle,
+  ): void {
     const pose = s.pose;
-    if (this.time < s.pausedUntil || s.path.length === 0) {
+    if (this.time < s.pausedUntil) {
       pose.moving = false;
+      return;
+    }
+    if (s.path.length === 0) {
+      pose.moving = false;
+      this.ride(s, models);
       return;
     }
     const next = s.path[0];
     if (!next) return;
-    if (this.blocked(s, next, player) && s.waited < WALK_CONFIG.yieldGiveUpS) {
+    const blocked = this.blocked(s, next, player);
+    if (blocked && s.waited < WALK_CONFIG.yieldGiveUpS) {
       s.waited += dt;
       pose.moving = false;
       return;
@@ -351,9 +463,10 @@ export class Walkers {
       }
     }
     pose.position = pos;
-    pose.moving = s.path.length > 0;
+    pose.moving = s.path.length > 0 || s.hop !== undefined;
     pose.phase = (pose.phase + (walked / WALK_CONFIG.strideM) * 2 * Math.PI) % (2 * Math.PI * 1000);
-    if (walked > 0) s.waited = 0;
+    // Once they stop waiting they keep going until past whoever was in the way.
+    if (!blocked) s.waited = 0;
     const room = roomAt(model, pos)?.id;
     if (room !== undefined) pose.roomId = room;
   }

@@ -81,6 +81,8 @@ export function ColorField(props: {
 /** A whole number around 0, on a slider with a number box. */
 export function OffsetField(props: {
   readonly label: string;
+  /** The slider's color (a CSS color), as the value's bar has in the game. */
+  readonly color?: string;
   readonly value: number;
   readonly max: number;
   readonly disabled: boolean;
@@ -93,7 +95,14 @@ export function OffsetField(props: {
     props.onChange(Math.min(max, Math.max(-max, Math.round(n))));
   };
   return (
-    <div class="vis-field vis-field--slider">
+    <div
+      class="vis-field vis-field--slider"
+      style={{
+        "--vis-color": props.color ?? "var(--color-accent)",
+        "--vis-from": `${String(50 + (Math.min(0, props.value) / max) * 50)}%`,
+        "--vis-to": `${String(50 + (Math.max(0, props.value) / max) * 50)}%`,
+      }}
+    >
       <span class="vis-field__label">{props.label}</span>
       <input
         type="range"

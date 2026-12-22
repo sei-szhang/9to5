@@ -13,7 +13,7 @@ const TEXT_FILES = import.meta.glob<string>("../../../content/{test,premade}/*/*
 
 /** GLB and picture files of every preset, as data URLs. */
 const GLB_FILES = import.meta.glob<string>(
-  "../../../content/{test,premade}/*/**/*.{glb,svg,png,jpg,jpeg}",
+  "../../../content/{test,premade}/*/**/*.{glb,svg,png,jpg,jpeg,mp3,ogg,wav,m4a}",
   {
     eager: true,
     import: "default",

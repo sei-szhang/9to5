@@ -16,7 +16,15 @@ import {
   type SpawnPoint,
 } from "../world";
 import { moveCircle } from "./collision";
-import { DOOR_CONFIG, doorBlocker, DoorStates, type DoorBlocker, type SimAccess } from "./doors";
+import {
+  DOOR_CONFIG,
+  doorBlocker,
+  DoorStates,
+  pushesOn,
+  routeCrosses,
+  type DoorBlocker,
+  type SimAccess,
+} from "./doors";
 import type { Command } from "./commands";
 import { SIM_CONFIG, type SimConfig } from "./config";
 import { EntityStore, type EntityId } from "./ecs";
@@ -330,8 +338,8 @@ export class Simulation {
   }
 
   /**
-   * Doors are automatic (SCR-034): a closed ordinary door opens when the player bumps into it, and
-   * an open one closes once the player is {@link DOOR_CONFIG.closeDistanceM} away. Elevator doors
+   * Doors are automatic (SCR-034): a closed ordinary door opens when the player comes up to it
+   * heading through it (SCR-830), not when they only pass by, and an open one closes once the player is {@link DOOR_CONFIG.closeDistanceM} away. Elevator doors
    * are static (SCR-037) and not part of this. A locked door does not open: the player is told why,
    * once per visit (SCR-201).
    */
@@ -345,7 +353,8 @@ export class Simulation {
       const away = Math.hypot(p[0] - c[0], p[1] - c[1]) > DOOR_CONFIG.closeDistanceM;
       if (!open) {
         const reach = this.config.playerRadius + b.half + DOOR_CONFIG.bumpM;
-        if (distanceToSegment(p, b.a, b.b) <= reach) this.bumpDoor(floorId, d);
+        if (distanceToSegment(p, b.a, b.b) <= reach && this.headsThrough(d))
+          this.bumpDoor(floorId, d);
         else if (away) this.refused.delete(d.door.id);
       } else if (!away) {
         this.doors.release(floorId, d.door.id);
@@ -353,6 +362,16 @@ export class Simulation {
         this.doors.closeDoor(floorId, d.door.id);
       }
     }
+  }
+
+  /** Whether the player is walking or steering through this door (SCR-830). */
+  private headsThrough(d: FloorModel["geometry"]["doors"][number]): boolean {
+    const p = this.playerTransform().pos;
+    const dir = this.entities.intent.get(this.player)?.moveDir ?? [0, 0];
+    if (dir[0] !== 0 || dir[1] !== 0) return pushesOn(d, p, dir);
+    const path = this.entities.path.get(this.player);
+    if (!path) return false;
+    return routeCrosses(d, p, path.waypoints.slice(path.index), DOOR_CONFIG.lookAheadM);
   }
 
   private bumpDoor(floorId: string, d: FloorModel["geometry"]["doors"][number]): void {
@@ -367,6 +386,7 @@ export class Simulation {
     if (this.refused.has(d.door.id)) return;
     this.refused.add(d.door.id);
     this.notices.push(locked);
+    this.options.events?.emit("AccessRefused", { id: d.door.id });
   }
 
   /** Switches the player to the target floor at the connector's arrival point. */

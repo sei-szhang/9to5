@@ -69,6 +69,13 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "the pictures walls and floors can show",
   },
   {
+    format: "9to5-audio-bank",
+    label: "Audio",
+    group: "library",
+    depends: [],
+    about: "music, sound effects and voices",
+  },
+  {
     format: "9to5-people-bank",
     label: "People",
     group: "library",
@@ -166,6 +173,13 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "which pictures hang on walls and lie on floors",
   },
   {
+    format: "9to5-sound-layout",
+    label: "Sounds",
+    group: "manifest",
+    depends: [FLOOR, "9to5-audio-bank", "9to5-people-bank"],
+    about: "music per floor, sounds per event",
+  },
+  {
     format: "9to5-access",
     label: "Access",
     group: "manifest",
@@ -199,6 +213,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-gameplay-rules",
       "9to5-building-finishes",
       "9to5-picture-layout",
+      "9to5-sound-layout",
       "9to5-access",
       "9to5-endings",
     ],

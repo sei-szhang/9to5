@@ -74,7 +74,7 @@
             },
             {
               "kind": "social",
-              "axis": "warmth",
+              "axis": "vibe",
               "min": 6
             }
           ],
@@ -95,7 +95,7 @@
           "bonus": [
             {
               "kind": "social",
-              "axis": "warmth",
+              "axis": "vibe",
               "min": 15,
               "ep": 5
             }
@@ -118,7 +118,8 @@
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "access": "cfg/access.json"
+        "access": "cfg/access.json",
+        "sounds": "cfg/sounds.json"
       }
     },
     {
@@ -134,10 +135,10 @@
       "start": {
         "reputation": 75,
         "social": {
-          "competence": 40,
-          "warmth": -20,
-          "assertiveness": 35,
-          "conventionality": 15
+          "skill": 40,
+          "vibe": -20,
+          "power": 35,
+          "rules": 15
         }
       },
       "objectives": [
@@ -150,7 +151,7 @@
             },
             {
               "kind": "social",
-              "axis": "competence",
+              "axis": "skill",
               "min": 40
             },
             {
@@ -189,7 +190,7 @@
             },
             {
               "kind": "social",
-              "axis": "assertiveness",
+              "axis": "power",
               "min": 40
             }
           ],
@@ -220,7 +221,8 @@
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "access": "cfg/access.json"
+        "access": "cfg/access.json",
+        "sounds": "cfg/sounds.json"
       }
     }
   ]

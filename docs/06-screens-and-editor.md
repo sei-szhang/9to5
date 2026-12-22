@@ -31,6 +31,8 @@ Requirements FR-PLY-01–05. The start popup has a small avatar picker across th
 top, a divider, then the variants at the left and
 the selected variant at the right (stacked on phones), showing what the two start with together (totals only, never the
 avatar's adjustments).
+Starting Reputation and all four social capitals are drawn as the bars of the character sheet.
+Daily objectives have one tab per day, the first day open.
 Each picker has a Random choice; Just Play opens with both on Random. The button reads **Start as
 <avatar>**. The record column shows the best
 PP and furthest weekday (Mon to Fri) of any variant; **EP** has its own column, a bold number.
@@ -81,8 +83,9 @@ same plan. **Test in Play** adds nothing to the lists.
   Softlock warnings are listed but do not block.
 - **Avatars** (Manifest) has a complete visual editor, **Visualize**, which is the tab it opens in:
   the avatars as buttons with **Add avatar**, **Duplicate** and **Delete**; the picked one turning in 3D
-  as the game draws it (drag to turn) with its HUD portrait; every field (name, id, height, size, skin,
-  clothing, hair, hair color, face, and the Reputation and social adjustments, -30 to 30); and the
+  as the game draws it (drag to turn) with its HUD portrait; every field (first and last name, id, height, size, skin,
+  top and bottom with their colors, hair, hair color, face, and the Reputation and social adjustments,
+  -30 to 30, on sliders drawn in the game's bar colors). The figure and every portrait stand on white; and the
   starting values each variant gives it. Changes are written into the file's text at once, so **Edit**
   shows them, and **Save** writes them. Renaming or deleting an avatar updates the variants that default
   to it. On a narrow screen the figure stays at the top while the fields scroll. An older scenario shows
@@ -98,7 +101,10 @@ same plan. **Test in Play** adds nothing to the lists.
     (only with no errors).
   - **Test**: the filterable list of rooms and **Test in Play** from the picked one.
 - **Assets** adds **GLB**: list, rotating preview, size and palettes, **Add GLB** (valid GLBs only,
-  lower-case name). **Images** and **Pictures** have a Preview and **Add image**.
+  lower-case name). **Images** and **Pictures** have a Preview and **Add image**. **Audio** has a Preview (every clip, Play,
+**Choose file**, **Add audio files** by name, **Make the sound list**); its Create from AI gives a
+prompt per file, not a schema. Sound settings are an **Audio** tab in Settings,
+after Graphics and display. Its Preview also plays the built-in sounds. The menu screens play the four built-in tracks, with a small player bottom right of the main menu (previous, play or pause, next, repeat, shuffle, mute; title and maker).
 - **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**
   (no cost) and **Restart**. It plays the edited text, saved or not, and lists the problems instead
   when the text breaks the schema. Nothing is scored or stored.

@@ -16,6 +16,9 @@ const OWNER: Readonly<Record<string, string>> = {
   startRoom: "9to5-blueprint",
   gameType: PUZZLE_BANK,
   puzzleIds: PUZZLE_BANK,
+  clipId: "9to5-audio-bank",
+  clipIds: "9to5-audio-bank",
+  voices: "9to5-audio-bank",
 };
 
 /** Every property name of a JSON schema. */

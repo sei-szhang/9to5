@@ -34,10 +34,10 @@
           },
           "capital": {
             "enum": [
-              "competence",
-              "warmth",
-              "assertiveness",
-              "conventionality"
+              "skill",
+              "vibe",
+              "power",
+              "rules"
             ],
             "description": "The one social capital this type stands for; short for capitals with one entry. Its bar color is the type's color."
           },
@@ -45,16 +45,16 @@
             "type": "object",
             "description": "Preset ranges for everyone of this type. A person's own ranges win, axis by axis. Without it, a type with capital or capitals takes default ranges.",
             "properties": {
-              "competence": {
+              "skill": {
                 "$ref": "#/$defs/socialRanges"
               },
-              "warmth": {
+              "vibe": {
                 "$ref": "#/$defs/socialRanges"
               },
-              "assertiveness": {
+              "power": {
                 "$ref": "#/$defs/socialRanges"
               },
-              "conventionality": {
+              "rules": {
                 "$ref": "#/$defs/socialRanges"
               }
             },
@@ -64,10 +64,10 @@
             "type": "array",
             "items": {
               "enum": [
-                "competence",
-                "warmth",
-                "assertiveness",
-                "conventionality"
+                "skill",
+                "vibe",
+                "power",
+                "rules"
               ]
             },
             "maxItems": 2,
@@ -145,7 +145,10 @@
                   "neutral",
                   "happy"
                 ]
-              }
+              },
+              "top": {"enum": ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "dress"]},
+              "bottom": {"enum": ["pants", "shorts", "skirt", "long-skirt"]},
+              "bottomColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
             },
             "additionalProperties": false
           },
@@ -153,16 +156,16 @@
             "type": "object",
             "description": "Social capital preset ranges. Without an LLM, 'Test social interaction' rolls each award from them; with an LLM they tell the scorer how this person leans. A missing axis uses -1..1.",
             "properties": {
-              "competence": {
+              "skill": {
                 "$ref": "#/$defs/socialRanges"
               },
-              "warmth": {
+              "vibe": {
                 "$ref": "#/$defs/socialRanges"
               },
-              "assertiveness": {
+              "power": {
                 "$ref": "#/$defs/socialRanges"
               },
-              "conventionality": {
+              "rules": {
                 "$ref": "#/$defs/socialRanges"
               }
             },

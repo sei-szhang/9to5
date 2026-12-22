@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  basePp,
   blockFits,
   drawCable,
   findLevel,
   gameLabel,
+  gameScore,
   loadPackage,
   MINIGAME_TYPES,
   rulesOf,
@@ -101,6 +103,57 @@ describe("minigames (SCR-500)", () => {
     const answer = level ? rulesOf("spreadsheet-sum").solve(level) : [];
     expect(g.run.submitGame(a?.id ?? "", (answer as number[][]).slice(0, 2))).toBe("done");
     expect(a?.quality).toBeCloseTo(2 / 3);
+  });
+
+  it("offers no more tries once a game is abandoned (SCR-810)", () => {
+    const g = onFriday();
+    const first = g.accept("offer-copier-jam");
+    g.run.abandon(first?.id ?? "");
+    expect(g.run.canReplay(first?.id ?? "")).toBe(false);
+    // Abandoning a replay keeps what the first play earned, and ends the replays.
+    const a = g.accept("offer-stapler-timing");
+    g.playGame(a?.id ?? "");
+    const pp = g.run.pp;
+    g.run.replay(a?.id ?? "");
+    g.run.abandon(a?.id ?? "");
+    expect(g.run.attempts.get(a?.id ?? "")?.status).toBe("completed");
+    expect(g.run.canReplay(a?.id ?? "")).toBe(false);
+    expect(g.run.pp).toBe(pp);
+  });
+
+  it("takes PP off a slow solve, but still counts it as solved (SCR-810)", () => {
+    const g = onFriday();
+    const a = g.accept("offer-spreadsheet-sum");
+    const level = a?.game?.level;
+    const answer = level ? rulesOf("spreadsheet-sum").solve(level) : [];
+    const before = g.run.pp;
+    expect(g.run.submitGame(a?.id ?? "", answer, 1)).toBe("solved");
+    expect(a?.quality).toBe(1);
+    expect(a?.score).toBe(0.5);
+    const { ppMin, ppMax } = a?.offer.task.reward ?? { ppMin: 0, ppMax: 0 };
+    expect(g.run.pp - before).toBe(basePp({ ppMin, ppMax }, 0.5));
+  });
+
+  it("scores speed in full for half of the time, then less", () => {
+    expect([0, 0.5, 0.75, 1].map((used) => gameScore(1, used))).toEqual([1, 1, 0.75, 0.5]);
+    expect(gameScore(0, 0)).toBe(0);
+  });
+
+  it("takes score off for every stapler miss", () => {
+    const rules = rulesOf("stapler-timing");
+    const level = { id: "x", difficulty: "easy", zoneWidth: 0.2, sweepSeconds: 2 } as const;
+    const hits = rules.solve(level) as number[];
+    expect(rules.care?.(level, hits, false)).toBe(1);
+    expect(rules.care?.(level, [0, ...hits], false)).toBeCloseTo(0.9);
+  });
+
+  it("is underway once a game was started and left", () => {
+    const g = onFriday();
+    const a = g.accept("offer-copier-jam");
+    expect(g.run.underway(a?.id ?? "")).toBe(false);
+    g.run.setGameProgress(a?.id ?? "", { clock: { started: true, t: 4 } });
+    expect(g.run.underway(a?.id ?? "")).toBe(true);
+    expect(a?.game?.progress).toEqual({ clock: { started: true, t: 4 } });
   });
 
   it("draws cables step by step and never through another one", () => {

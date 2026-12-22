@@ -33,35 +33,19 @@
         },
         {
           "kind": "social",
-          "axis": "competence",
+          "axis": "skill",
           "min": -100,
           "max": 100
         }
       ]
     },
     {
-      "id": "lean-warmth",
-      "title": "Leaning warmth",
+      "id": "lean-vibe",
+      "title": "Leaning vibe",
       "when": [
         {
           "kind": "social",
-          "axis": "warmth",
-          "min": -100,
-          "max": 100
-        },
-        {
-          "kind": "pp",
-          "min": 1000
-        }
-      ]
-    },
-    {
-      "id": "lean-assertiveness",
-      "title": "Leaning assertiveness",
-      "when": [
-        {
-          "kind": "social",
-          "axis": "assertiveness",
+          "axis": "vibe",
           "min": -100,
           "max": 100
         },
@@ -72,12 +56,28 @@
       ]
     },
     {
-      "id": "lean-conventionality",
-      "title": "Leaning conventionality",
+      "id": "lean-power",
+      "title": "Leaning power",
       "when": [
         {
           "kind": "social",
-          "axis": "conventionality",
+          "axis": "power",
+          "min": -100,
+          "max": 100
+        },
+        {
+          "kind": "pp",
+          "min": 1000
+        }
+      ]
+    },
+    {
+      "id": "lean-rules",
+      "title": "Leaning rules",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "rules",
           "min": -100,
           "max": 100
         },
@@ -148,48 +148,48 @@
       ]
     },
     {
-      "id": "line-social-competence",
-      "text": "A coworker noticed your competence.",
+      "id": "line-social-skill",
+      "text": "A coworker noticed your skill.",
       "when": [
         {
           "kind": "social",
-          "axis": "competence",
+          "axis": "skill",
           "min": -100,
           "max": 100
         }
       ]
     },
     {
-      "id": "line-social-warmth",
-      "text": "A coworker noticed your warmth.",
+      "id": "line-social-vibe",
+      "text": "A coworker noticed your vibe.",
       "when": [
         {
           "kind": "social",
-          "axis": "warmth",
+          "axis": "vibe",
           "min": -100,
           "max": 100
         }
       ]
     },
     {
-      "id": "line-social-assertiveness",
-      "text": "A coworker noticed your assertiveness.",
+      "id": "line-social-power",
+      "text": "A coworker noticed your power.",
       "when": [
         {
           "kind": "social",
-          "axis": "assertiveness",
+          "axis": "power",
           "min": -100,
           "max": 100
         }
       ]
     },
     {
-      "id": "line-social-conventionality",
-      "text": "A coworker noticed your conventionality.",
+      "id": "line-social-rules",
+      "text": "A coworker noticed your rules.",
       "when": [
         {
           "kind": "social",
-          "axis": "conventionality",
+          "axis": "rules",
           "min": -100,
           "max": 100
         }

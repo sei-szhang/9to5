@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9to5 sound-layout version 1",
+  "type": "object",
+  "x-uses": ["9to5-blueprint", "9to5-audio-bank", "9to5-people-bank"],
+  "properties": {
+    "format": {
+      "const": "9to5-sound-layout"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "buildingId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "mood": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "The feel of the scenario's music, for the prompts."
+    },
+    "music": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "description": "Music for a floor that names none."
+        },
+        "floors": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "floorId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clipId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              }
+            },
+            "required": [
+              "floorId",
+              "clipId"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "effects": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "cue": {
+            "enum": [
+              "door",
+              "door-locked",
+              "stairs",
+              "elevator",
+              "mail",
+              "task-done",
+              "points",
+              "minigame-win",
+              "minigame-miss",
+              "meeting-start"
+            ]
+          },
+          "clipIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "description": "Variations: one is picked each time."
+          }
+        },
+        "required": [
+          "cue",
+          "clipIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "greetings": {
+      "type": "object",
+      "properties": {
+        "voices": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "description": "Voices that coworkers share."
+        },
+        "people": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "properties": {
+              "personId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clipId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              }
+            },
+            "required": [
+              "personId",
+              "clipId"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "voices"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "buildingId"
+  ],
+  "additionalProperties": false,
+  "description": "A clipId is a clip of the audio bank or a built-in one. Built-in music: game-clock-in, game-first-light, game-desk-bell-routine, game-before-the-first-cup. Effects (game-<cue>, and game-door-2) and greetings (game-hello-low, -mid, -high) play on their own where the layout names none."
+}

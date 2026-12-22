@@ -5,7 +5,9 @@ import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { Rng } from "../../core";
 import {
+  GAME_SECONDS,
   gameLabel,
+  gameScore,
   isFilled,
   isMinigameType,
   isSolved,
@@ -35,13 +37,17 @@ export function PuzzlePreview(props: {
 }): JSX.Element {
   const [round, setRound] = useState(0);
   const [helped, setHelped] = useState(false);
-  const [quality, setQuality] = useState<number | undefined>();
+  const [result, setResult] = useState<{ quality: number; score: number }>();
+  const quality = result?.quality;
   const restart = (): void => {
     setRound((n) => n + 1);
     setHelped(false);
-    setQuality(undefined);
+    setResult(undefined);
   };
-  const shared = { helped, done: setQuality, over: quality !== undefined };
+  const done = (q: number, score: number): void => {
+    setResult({ quality: q, score });
+  };
+  const shared = { helped, done, over: quality !== undefined };
   const game = isMinigameType(props.gameType) ? props.gameType : undefined;
   return (
     <div class="mg-preview" data-game={props.gameType}>
@@ -62,7 +68,7 @@ export function PuzzlePreview(props: {
           Restart
         </button>
       </div>
-      {quality !== undefined ? <GameResult quality={quality} /> : null}
+      {result ? <GameResult quality={result.quality} score={result.score} /> : null}
       {/* The key is given by name: Restart has to mount a fresh board. */}
       {game ? (
         <Game
@@ -83,7 +89,7 @@ export function PuzzlePreview(props: {
 interface Try {
   readonly helped: boolean;
   readonly over: boolean;
-  readonly done: (quality: number) => void;
+  readonly done: (quality: number, score: number) => void;
 }
 
 /** A minigame; its board stays up once it ends, as in a run. */
@@ -109,8 +115,10 @@ function Game(
         over={props.over}
         saved={undefined}
         save={() => undefined}
-        done={(answer) => {
-          props.done(rules.score(level, answer as never, props.helped));
+        done={(answer, used = 0) => {
+          const quality = rules.score(level, answer as never, props.helped);
+          const care = rules.care?.(level, answer as never, props.helped) ?? 1;
+          props.done(quality, gameScore(quality * care, used));
         }}
       />
     </div>
@@ -130,7 +138,11 @@ function SudokuTry(props: Try & { readonly level: SudokuPuzzle }): JSX.Element {
     if (sel && !props.over) setBoard(setCell(givens, board, sel[0], sel[1], v));
   };
   useDigitKeys().current = put;
-  const view = (
+  const submit = (used: number): void => {
+    const quality = isSolved(board) ? 1 : 0;
+    props.done(quality, gameScore(quality, used));
+  };
+  const view = (used: number): JSX.Element => (
     <div class="ww-sudoku">
       <SudokuGrid
         board={board}
@@ -145,31 +157,29 @@ function SudokuTry(props: Try & { readonly level: SudokuPuzzle }): JSX.Element {
         filled={isFilled(board)}
         onPut={put}
         onSubmit={() => {
-          props.done(isSolved(board) ? 1 : 0);
+          submit(used);
         }}
       />
     </div>
   );
-  const { seconds } = props.level;
-  if (seconds === undefined) return view;
   return (
     <Clock
-      seconds={seconds}
+      seconds={props.level.seconds ?? GAME_SECONDS}
       initial={undefined}
       save={() => undefined}
       stopped={false}
       over={props.over}
     >
-      {(timeUp) => (
+      {(timeUp, used) => (
         <>
           {timeUp && !props.over ? (
             <TimeUp
               onUp={() => {
-                props.done(isSolved(board) ? 1 : 0);
+                submit(1);
               }}
             />
           ) : null}
-          {view}
+          {view(used)}
         </>
       )}
     </Clock>

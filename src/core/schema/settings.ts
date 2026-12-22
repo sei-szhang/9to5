@@ -57,6 +57,23 @@ export const settingsSchema = z.object({
       seed: z.number().int().nonnegative().optional(),
     })
     .prefault({}),
+  /** Sound while playing (SCR-820): a mute switch and a volume, 0 to 1, per kind. */
+  audio: z
+    .object({
+      muted: z.boolean().default(false),
+      music: z.number().min(0).max(1).default(0.5),
+      effects: z.number().min(0).max(1).default(0.8),
+      voices: z.number().min(0).max(1).default(0.8),
+      /** The music player of the main menu (SCR-821). */
+      menu: z
+        .object({
+          muted: z.boolean().default(false),
+          repeat: z.boolean().default(false),
+          shuffle: z.boolean().default(false),
+        })
+        .prefault({}),
+    })
+    .prefault({}),
   ui: z
     .object({
       units: z.enum(UNIT_SYSTEMS).default("imperial"),

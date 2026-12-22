@@ -40,6 +40,7 @@ content/user/my-office/
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
     social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  image-bank.json
+    audio-bank.json  audio/*.mp3|ogg|wav|m4a
     <game>-puzzles-bank.json   own minigame levels, only where the built-in ones will not do
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     the Manifest: how a variant uses the Library
@@ -47,6 +48,7 @@ content/user/my-office/
     avatars.json             the avatars (who the player can be)
     setup.json  furnishings.json  player-schedule-setup.json
     gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json
+    sounds.json
 ```
 
 The `.scnr` file is named after its folder (`my-office/my-office.scnr`) and works like a C#
@@ -84,14 +86,17 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 
 **The variants file** (`cfg/variants.json`, format `9to5-variants`, version 3; JSON Schema
 `docs/schemas/variants.v3.schema.json`) holds `{ "format", "version", "id" (optional), "variants": [...] }`.
-**The avatars file** (`cfg/avatars.json`, format `9to5-avatars`, version 1; JSON Schema
-`docs/schemas/avatars.v1.schema.json`) holds `{ "format", "version", "id" (optional), "avatars": [...] }`.
+**The avatars file** (`cfg/avatars.json`, format `9to5-avatars`, version 2; JSON Schema
+`docs/schemas/avatars.v2.schema.json`) holds `{ "format", "version", "id" (optional), "avatars": [...] }`.
 Both schemas are generated from `src/workweek/package.ts`, and the Scenario Editor shows each as a tab
 under Manifest. **Avatars** are who the player is; **variants** are how a run plays (each uses the same
 Blueprint and Library with its own Manifest elements). Any avatar can be played in any variant. Avatar
 ids and variant ids are each unique, lower-case words with dashes. Best scores and banked EP are kept
 per variant, whichever avatar is played. Wherever a text of the scenario (intro, dialogue, task, mail,
-ending) says `{player}`, the chosen avatar's name is shown.
+ending) says `{player}`, the chosen avatar's full name is shown; `{first}` and `{last}` show one part.
+
+A version 1 avatars file (one `name` per avatar, `avatars.v1.schema.json`) still loads: the first word
+is the first name and the rest the last name. The visual editor writes version 2 on its first change.
 
 Older variants files still load. Version 2 held `avatars` beside `variants`; version 1 variants each
 hold a `player` (name, title, start room, looks), and each player becomes an avatar that stays its
@@ -103,8 +108,9 @@ its variants file is refused. Older versions of the setup (1, 2), decoration ban
 | Avatar field | Meaning |
 | ------------ | ------- |
 | `id`         | `alice` |
-| `name`       | The player's name |
-| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `clothingColor` (the "body color"), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
+| `firstName`  | Up to 30 characters; what coworkers call the player |
+| `lastName`   | Optional, up to 30 characters |
+| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `top` t-shirt/long-shirt/suit/hoodie/sleeveless/dress, `clothingColor` (the color of the top), `bottom` pants/shorts/skirt/long-skirt and `bottomColor` (both unused under a dress), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
 | `adjust`     | Optional strengths and weaknesses: `reputation` and `social` (any of the four axes), each -30 to 30, added to the variant's starting values and kept within the scales. Without it the avatar is neutral. The editor warns when an avatar meets a Monday goal before the day begins, or starts below a Monday Reputation floor. |
 
 Variant fields:
@@ -157,17 +163,19 @@ The Full Scenario Test's package and its variants file, shortened:
 ```json
 {
   "format": "9to5-avatars",
-  "version": 1,
+  "version": 2,
   "avatars": [
     {
       "id": "alice",
-      "name": "Alice",
+      "firstName": "Alice",
+      "lastName": "Park",
       "person": {
         "height": "short", "size": "small", "skinColor": "#f1c9a5", "clothingColor": "#7A4FA3",
+        "top": "suit", "bottom": "skirt", "bottomColor": "#2b2f36",
         "hair": true, "hairColor": "#6b3e26", "face": "happy"
       }
     },
-    { "id": "joy", "name": "Joy", "adjust": { "reputation": 4, "social": { "warmth": 5 } } }
+    { "id": "joy", "firstName": "Joy", "adjust": { "reputation": 4, "social": { "vibe": 5 } } }
   ]
 }
 ```
@@ -250,7 +258,7 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
 | social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the coworker says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
-| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices | Personality or person IDs, and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
@@ -260,12 +268,35 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
 | pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}` | Image ids, blueprint rooms |
+| audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt | None |
+| sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts |
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
 meters.
+
+## Music and sound
+
+`cfg/sounds.json` (`9to5-sound-layout`) says what plays; `lib/audio-bank.json`
+(`9to5-audio-bank`) holds the clips. Both are optional. A file that is there must be the kind
+its name says, else it is a problem. A clip whose file is not there is passed over, so a
+scenario can list its sounds before they are made.
+
+**Built-in clips** ship with the game, and a layout names them like its own: the music
+`game-clock-in` and `game-first-light` (ChatGPT), `game-desk-bell-routine` and
+`game-before-the-first-cup` (Gemini); the effects `game-<cue>` (plus `game-door-2`); and the
+greetings `game-hello-low`, `-mid` and `-high`. A bank clip with the same id wins. An event or
+coworker with no file of the scenario's own gets the built-in sound, so only music needs files
+or a layout.
+
+- `music.floors[]` names a music clip per floor; `music.default` plays where none is named.
+- `effects[]` gives clips per `cue` (several are variations): `door`, `door-locked`, `stairs`,
+  `elevator`, `mail`, `task-done`, `points`, `minigame-win`, `minigame-miss`, `meeting-start`.
+- `greetings.voices[]` are voice clips coworkers share; `greetings.people[]` fixes one for a
+  person. A greeting plays when the player opens a coworker.
+- `mood` (layout) and each clip's `mood` go into the prompts an audio AI gets.
 
 ## Building finishes
 
@@ -346,7 +377,11 @@ Without results the three ranges are mapped to the answers at random on the run 
 
 A personality has an `id`, a `label` and what it stands for:
 
-- `capital`: one social capital (`competence`, `warmth`, `assertiveness`, `conventionality`); or
+The four social capitals are `skill`, `vibe`, `power` and `rules`. Files that use the earlier names
+(`competence`, `warmth`, `assertiveness`, `conventionality`) still load: they are renamed as they are
+read.
+
+- `capital`: one social capital (`skill`, `vibe`, `power`, `rules`); or
 - `capitals`: a list instead, two for a pair (in any order) or none for a neutral type; or
 - `color` only: a type that stands for no capital and changes nothing by itself.
 
@@ -356,16 +391,16 @@ The test scenarios use these types (a convention, not a rule of the format):
 
 | Type       | Capitals                        |
 | ---------- | ------------------------------- |
-| Expert     | competence                      |
-| Host       | warmth                          |
-| Driver     | assertiveness                   |
-| Keeper     | conventionality                 |
-| Mentor     | competence, warmth              |
-| Strategist | competence, assertiveness       |
-| Auditor    | competence, conventionality     |
-| Champion   | warmth, assertiveness           |
-| Diplomat   | warmth, conventionality         |
-| Captain    | assertiveness, conventionality  |
+| Expert     | skill                      |
+| Host       | vibe                          |
+| Driver     | power                   |
+| Keeper     | rules                 |
+| Mentor     | skill, vibe              |
+| Strategist | skill, power       |
+| Auditor    | skill, rules     |
+| Champion   | vibe, power           |
+| Diplomat   | vibe, rules         |
+| Captain    | power, rules  |
 | Regular    | none                            |
 
 Greetings, work talks and the AI chat manner follow the personality unless the person has their own:
@@ -380,6 +415,7 @@ A coworker placement may add `"greets": true`. Once per game day that coworker s
 
 - A coworker who is walking greets when the player enters their frontal cone (35° either side, 4 m, same room). One who stands still (or is between walks) greets when the player is within 2.5 m in the same room.
 - The line is drawn from the dialogue bank line pools with `"use": "greeting"` for the person, or else for their personality (all such pools are merged). Each greeter needs at least one of them with lines.
+- Every greeting says the player's first name. A line that does not hold it (write `{first}` to place it) starts with it, as "Juno! Good shoes today."
 - A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
 
 ## Validation beyond JSON Schema

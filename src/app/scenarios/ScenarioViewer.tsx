@@ -25,6 +25,7 @@ import { textsOfFolder } from "./store";
 import { refreshDraft, saveDraft, type DraftState } from "./draft-ops";
 import { AssetsTab } from "./AssetsTab";
 import { ImageBankPreview, PictureLayoutPreview } from "./ImagesTab";
+import { AudioBankPreview, SoundAiPane } from "./SoundTabs";
 import { MapHelp } from "./MapHelp";
 import { folderById } from "./useScenarios";
 import { makeZip, type ZipEntry } from "./zip";
@@ -958,6 +959,7 @@ const ASSETS_TAB = "assets:";
 const FURNISHING_BANK = "9to5-furnishing-bank";
 const IMAGE_BANK = "9to5-image-bank";
 const PICTURE_LAYOUT = "9to5-picture-layout";
+const AUDIO_BANK = "9to5-audio-bank";
 
 /** The Library sub-tab that holds every puzzle bank, one tab per game below it (SCR-652). */
 const GAMES_TAB = "minigames:";
@@ -1067,11 +1069,24 @@ function PicturePreview(props: FilesProps & { readonly current: string }): JSX.E
   );
 }
 
-/** The Preview sub-tab: a puzzle to play, or the pictures (SCR-651, SCR-550). */
+/** What the audio bank's Preview and Create from AI work on (SCR-820). */
+function soundProps(props: FilesProps & { readonly current: string }) {
+  return {
+    bankPath: props.current,
+    files: props.texts,
+    assets: props.images.files,
+    readOnly: props.readOnly,
+    onAdd: props.images.onAdd,
+    onChange: props.onChange,
+  };
+}
+
+/** The Preview sub-tab: a puzzle to play, the sounds or the pictures (SCR-651, SCR-550, SCR-820). */
 function Preview(
   props: FilesProps & { readonly current: string; readonly text: string | undefined },
 ): JSX.Element {
   const { current, text } = props;
+  if (props.formatOf(current) === AUDIO_BANK) return <AudioBankPreview {...soundProps(props)} />;
   return props.formatOf(current) === PUZZLE_BANK ? (
     <PuzzlePreviewTab key={current} name={current} text={text} texts={props.texts} />
   ) : (
@@ -1125,7 +1140,10 @@ function subTabs(
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
     ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
     ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
-    ...(format === IMAGE_BANK || format === PICTURE_LAYOUT || (format === PUZZLE_BANK && hasFile)
+    ...(format === IMAGE_BANK ||
+    format === PICTURE_LAYOUT ||
+    format === AUDIO_BANK ||
+    (format === PUZZLE_BANK && hasFile)
       ? [{ id: "preview" as const, label: "Preview", dirty: false }]
       : []),
     // Minigame levels are built in, so no AI is asked to write them (SCR-760).
@@ -1174,13 +1192,24 @@ function FileBody(
       ) : sub === "schema" ? (
         <SchemaView format={format ?? ""} text={text} />
       ) : (
-        <AiPane
-          scope={{ kind: "file", name: current, ...(format ? { format } : {}) }}
-          files={props.texts}
-          what={`${props.labels.get(current) ?? current} element`}
-        />
+        <ElementAi {...props} current={current} format={format} />
       )}
     </>
+  );
+}
+
+/** An element's Create from AI: a schema to follow, or for sounds (media) a prompt per file. */
+function ElementAi(
+  props: FilesProps & { readonly current: string; readonly format: string | undefined },
+): JSX.Element {
+  const { current, format } = props;
+  if (format === AUDIO_BANK) return <SoundAiPane {...soundProps(props)} />;
+  return (
+    <AiPane
+      scope={{ kind: "file", name: current, ...(format ? { format } : {}) }}
+      files={props.texts}
+      what={`${props.labels.get(current) ?? current} element`}
+    />
   );
 }
 

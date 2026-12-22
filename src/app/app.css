@@ -338,3 +338,62 @@ a.ui-button {
     width: calc(100vw / var(--ui-scale, 1) - 2 * var(--space-5));
   }
 }
+
+/* The main menu's music player, small, bottom right (SCR-821). */
+.mini-player {
+  position: fixed;
+  right: var(--space-4, 1rem);
+  bottom: var(--space-4, 1rem);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--radius-md);
+  background: var(--color-surface, Canvas);
+  font-size: 0.8rem;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 15%);
+}
+.mini-player__track {
+  margin: 0;
+  max-width: 14rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mini-player__track span {
+  color: var(--color-ink-muted);
+}
+.mini-player__keys {
+  display: flex;
+  gap: 0.125rem;
+}
+.mini-player__key {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.mini-player__key:hover {
+  background: rgb(127 127 127 / 18%);
+}
+.mini-player__key[aria-pressed="true"] {
+  background: var(--color-ink, CanvasText);
+  color: var(--color-surface, Canvas);
+}
+.mini-player__key svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+/* On a narrow screen the player sits under the page instead of over the GitHub link. */
+@media (max-width: 40rem) {
+  .mini-player {
+    position: static;
+    justify-self: end;
+  }
+}

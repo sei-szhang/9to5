@@ -202,7 +202,7 @@ function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
 }
 
 /**
- * A meeting offered in the Inbox, the task list or by a coworker: its details with Accept and
+ * A meeting offered in the Inbox or by a coworker: its details with Accept and
  * Decline, or why it can no longer be accepted (SCR-290). Accepted ones move to the calendar.
  */
 export function InviteCard(props: {
@@ -226,25 +226,23 @@ export function InviteCard(props: {
           >
             Accept
           </button>
-          {entry.state.rsvp === "declined" ? (
-            <span class="ww-offer__status">Declined</span>
-          ) : (
-            <button
-              type="button"
-              class="computer__button"
-              onClick={() => {
-                onRespond(false);
-              }}
-            >
-              Decline
-            </button>
-          )}
+          <button
+            type="button"
+            class="computer__button"
+            onClick={() => {
+              onRespond(false);
+            }}
+          >
+            Decline
+          </button>
         </div>
       ) : (
         <p class="ww-offer__status">
           {entry.state.rsvp === "accepted"
             ? "On your calendar."
-            : "This meeting can no longer be accepted."}
+            : entry.state.rsvp === "declined"
+              ? "Declined."
+              : "This meeting can no longer be accepted."}
         </p>
       )}
     </div>

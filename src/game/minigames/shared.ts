@@ -16,8 +16,8 @@ export interface GameProps<T extends MinigameType> {
   readonly save: (progress: unknown) => void;
   /** True when the level's time ran out: the game ends with what is there (SCR-760). */
   readonly timeUp: boolean;
-  /** Ends the game with what the player did. */
-  readonly done: (answer: unknown) => void;
+  /** Ends the game with what the player did, and the share of the time limit used. */
+  readonly done: (answer: unknown, used?: number) => void;
   /** The scenario's coworkers, for the faces of Meeting Memory. */
   readonly people: PeopleBank["people"];
 }

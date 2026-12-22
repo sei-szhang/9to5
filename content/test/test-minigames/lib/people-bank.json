@@ -6,69 +6,69 @@
     {
       "id": "expert",
       "label": "Expert",
-      "capital": "competence"
+      "capital": "skill"
     },
     {
       "id": "host",
       "label": "Host",
-      "capital": "warmth"
+      "capital": "vibe"
     },
     {
       "id": "driver",
       "label": "Driver",
-      "capital": "assertiveness"
+      "capital": "power"
     },
     {
       "id": "keeper",
       "label": "Keeper",
-      "capital": "conventionality"
+      "capital": "rules"
     },
     {
       "id": "mentor",
       "label": "Mentor",
       "capitals": [
-        "competence",
-        "warmth"
+        "skill",
+        "vibe"
       ]
     },
     {
       "id": "strategist",
       "label": "Strategist",
       "capitals": [
-        "competence",
-        "assertiveness"
+        "skill",
+        "power"
       ]
     },
     {
       "id": "auditor",
       "label": "Auditor",
       "capitals": [
-        "competence",
-        "conventionality"
+        "skill",
+        "rules"
       ]
     },
     {
       "id": "champion",
       "label": "Champion",
       "capitals": [
-        "warmth",
-        "assertiveness"
+        "vibe",
+        "power"
       ]
     },
     {
       "id": "diplomat",
       "label": "Diplomat",
       "capitals": [
-        "warmth",
-        "conventionality"
+        "vibe",
+        "rules"
       ]
     },
     {
       "id": "captain",
       "label": "Captain",
       "capitals": [
-        "assertiveness",
-        "conventionality"
+        "power",
+        "rules"
       ]
     }
   ],
@@ -79,6 +79,9 @@
       "title": "Sudoku",
       "personalityId": "expert",
       "person": {
+        "top": "hoodie",
+        "bottom": "long-skirt",
+        "bottomColor": "#1f4d3a",
         "height": "tall",
         "size": "medium",
         "skinColor": "#c68642",
@@ -94,6 +97,9 @@
       "title": "Inbox Sort",
       "personalityId": "host",
       "person": {
+        "top": "sleeveless",
+        "bottom": "skirt",
+        "bottomColor": "#2b2f36",
         "height": "short",
         "size": "medium",
         "skinColor": "#f1c9a5",
@@ -109,6 +115,7 @@
       "title": "Cable Connect",
       "personalityId": "driver",
       "person": {
+        "top": "dress",
         "height": "medium",
         "size": "small",
         "skinColor": "#8d5524",
@@ -124,6 +131,9 @@
       "title": "Stapler Timing",
       "personalityId": "keeper",
       "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#7a6a55",
         "height": "tall",
         "size": "small",
         "skinColor": "#e0ac69",
@@ -139,6 +149,9 @@
       "title": "Spreadsheet Sum",
       "personalityId": "mentor",
       "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#8a8f98",
         "height": "short",
         "size": "large",
         "skinColor": "#c68642",
@@ -154,6 +167,9 @@
       "title": "Meeting Memory",
       "personalityId": "strategist",
       "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#5a2f2f",
         "height": "medium",
         "size": "large",
         "skinColor": "#f1c9a5",
@@ -169,6 +185,9 @@
       "title": "Copier Jam",
       "personalityId": "auditor",
       "person": {
+        "top": "hoodie",
+        "bottom": "long-skirt",
+        "bottomColor": "#1f4d3a",
         "height": "tall",
         "size": "medium",
         "skinColor": "#8d5524",
@@ -184,6 +203,9 @@
       "title": "Coffee Run",
       "personalityId": "champion",
       "person": {
+        "top": "sleeveless",
+        "bottom": "skirt",
+        "bottomColor": "#2b2f36",
         "height": "short",
         "size": "medium",
         "skinColor": "#e0ac69",
@@ -199,6 +221,7 @@
       "title": "Spot the Typo",
       "personalityId": "diplomat",
       "person": {
+        "top": "dress",
         "height": "medium",
         "size": "small",
         "skinColor": "#c68642",
@@ -214,6 +237,9 @@
       "title": "Calendar Tetris",
       "personalityId": "captain",
       "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#7a6a55",
         "height": "tall",
         "size": "small",
         "skinColor": "#f1c9a5",

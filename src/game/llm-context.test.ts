@@ -107,25 +107,31 @@ describe("scoringMessages", () => {
     expect(m[1]).toEqual({ role: "user", content: "Great work" });
   });
 
-  it("adds leanings, earlier scored messages, the guardrails and the JSON shape, and stays small", () => {
+  it("adds the ranges, earlier scored messages, the guardrails and the JSON shape, and stays small", () => {
     const m = scoringMessages(
       world,
       { name: "Dev", title: "Lead", personality: "Delivery focused" },
       "Shipped it early!",
       {
-        leanings: { competence: "0..+3", conventionality: "-2..+1" },
+        span: {
+          skill: { min: 0, max: 3 },
+          vibe: { min: -8, max: 10 },
+          power: { min: -1, max: 1 },
+          rules: { min: -2, max: 1 },
+        },
         earlier: ["one", "two", "three", "x".repeat(200)],
       },
     );
     const sys = m[0]?.content ?? "";
     expect(sys).toContain("manner: Delivery focused");
-    expect(sys).toContain("Leanings: competence 0..+3, conventionality -2..+1.");
+    expect(sys).toContain("vibe (cold -8 to 10 friendly)");
+    expect(sys).not.toContain("+");
     expect(sys).not.toContain('"one"');
     expect(sys).toContain('"two"');
     expect(sys).toContain("…");
     expect(sys).toMatch(/repeats the sentiment/);
     expect(sys).toMatch(/no halo effect/);
-    expect(sys).toContain('{"competence":n,"warmth":n,"assertiveness":n,"conventionality":n}');
+    expect(sys).toContain('{"skill":n,"vibe":n,"power":n,"rules":n}');
     expect(m[1]).toEqual({ role: "user", content: "Shipped it early!" });
     expect(JSON.stringify(m).length).toBeLessThan(1600);
   });

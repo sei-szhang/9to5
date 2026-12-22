@@ -33,10 +33,10 @@ describe("the visual avatar editor's edits (SCR-700)", () => {
 
   it("sets looks and leaves neutral adjustments out", () => {
     expect(withLook(first, "face", "happy").person).toEqual({ face: "happy" });
-    const strong = withAdjust(withAdjust(first, "reputation", 5), "warmth", -3);
-    expect(strong.adjust).toEqual({ reputation: 5, social: { warmth: -3 } });
-    expect(withAdjust(strong, "warmth", 0).adjust).toEqual({ reputation: 5 });
-    expect(withAdjust(withAdjust(strong, "warmth", 0), "reputation", 0)).toEqual(first);
+    const strong = withAdjust(withAdjust(first, "reputation", 5), "vibe", -3);
+    expect(strong.adjust).toEqual({ reputation: 5, social: { vibe: -3 } });
+    expect(withAdjust(strong, "vibe", 0).adjust).toEqual({ reputation: 5 });
+    expect(withAdjust(withAdjust(strong, "vibe", 0), "reputation", 0)).toEqual(first);
     const named = withAvatar(doc, 0, { ...first, name: "Kim" });
     expect(named.avatars[0]?.name).toBe("Kim");
   });
@@ -62,5 +62,19 @@ describe("the visual avatar editor's edits (SCR-700)", () => {
   it("gives nothing for a text it cannot show", () => {
     expect(parseAvatarsDoc("{")).toBeUndefined();
     expect(parseAvatarsDoc('{"avatars":[1]}')).toBeUndefined();
+  });
+});
+
+describe("version 1 avatars files (SCR-851)", () => {
+  it("are shown as version 2, with the name split", () => {
+    const old = {
+      format: "9to5-avatars",
+      version: 1,
+      avatars: [{ id: "a", name: "Ana de la Cruz", person: {} }],
+    };
+    expect(parseAvatarsDoc(toText(old))).toMatchObject({
+      version: 2,
+      avatars: [{ id: "a", firstName: "Ana", lastName: "de la Cruz" }],
+    });
   });
 });

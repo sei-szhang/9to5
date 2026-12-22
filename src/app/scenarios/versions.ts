@@ -35,6 +35,10 @@ export function currentVersion(format: string): number | undefined {
   return latestVersion(format);
 }
 
+/** Old versions that load as they are, so they are no problem (SCR-851). */
+const stillLoads = (format: string, version: number): boolean =>
+  format === "9to5-avatars" && version === 1;
+
 /**
  * Checks each file's own `format` and `version` against the current schemas, so a scenario made
  * for an older (or newer) 9to5 shows a clear message instead of failing later (SCR-054). Files
@@ -68,7 +72,7 @@ export function checkVersions(texts: ReadonlyMap<string, string>): VersionProble
         file,
         message: `${file} has no numeric "version"; the current ${format} is version ${String(current)}. ${FIX}`,
       });
-    } else if (version < current) {
+    } else if (version < current && !stillLoads(format, version)) {
       out.push({
         file,
         message: `${file} is ${format} version ${String(version)}, but the current schema is version ${String(current)}. ${UPGRADE_HINTS[format] ?? ""}${FIX}`,

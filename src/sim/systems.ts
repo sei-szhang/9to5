@@ -66,6 +66,7 @@ function chooseFloor(sim: Simulation, connectorId: string, floorId: string): voi
   }
   sim.choice = undefined;
   sim.notices.push(locked);
+  sim.options.events?.emit("AccessRefused", { id: floorId });
 }
 
 function startPath(sim: Simulation, target: Vec2, interact: string | undefined): void {

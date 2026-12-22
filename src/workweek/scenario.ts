@@ -1,4 +1,5 @@
 import { checkImages, imageUrl, type FolderAsset } from "./images";
+import { checkAudio, clipBytes } from "./audio";
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import type { WindowConfig } from "../world";
 import { checkAccess } from "./access-check";
@@ -24,6 +25,7 @@ import {
   type ScenarioVariant,
   type VariantIntro,
 } from "./package";
+import { greetByName } from "./greeting";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
 import { buildScenarioWorld, windowConfig, type ScenarioWorld } from "./world";
 
@@ -45,6 +47,8 @@ export interface Scenario {
   readonly finishes: Finishes;
   /** The image bank's pictures as data URLs, by image id (SCR-550). */
   readonly images: ReadonlyMap<string, string>;
+  /** The audio clips whose files are there, by clip id (SCR-820). */
+  readonly audio: ReadonlyMap<string, Uint8Array>;
   /** The variant played (SCR-050): its id and the player's identity. */
   readonly variant?: PlayedVariant;
 }
@@ -141,10 +145,11 @@ export function loadScenario(
   const plan = check?.plan;
   if (!loaded.files || !plan || problems.length > 0) return { scenario: undefined, problems };
   const played = options.variant;
-  const files = played ? withPlayerName(loaded.files, played.player.name) : loaded.files;
+  const files = played ? withPlayerName(loaded.files, played.player) : loaded.files;
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.variant));
   problems.push(...checkImages(files, folderAssetOf(options)));
+  problems.push(...checkAudio(files, folderAssetOf(options)));
   // The softlock check follows ids across files, so it needs them all to be right.
   if (problems.length === 0)
     problems.push(...checkAccess(files, plan, options.variant?.player.startRoom).filter(isError));
@@ -157,11 +162,12 @@ export function loadScenario(
   if (problems.length > 0) return { scenario: undefined, problems };
   return {
     scenario: {
-      files,
+      files: greeting(files, played),
       plan,
       world,
       finishes: resolveFinishes(files),
       images: imageUrls(files, folderAssetOf(options)),
+      audio: clipBytes(files, folderAssetOf(options)),
       ...playedWith(files, played),
     },
     problems,
@@ -230,6 +236,7 @@ export function checkReferences(
         ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.startRoom) : []),
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
         ...checkImages(loaded.files, asset),
+        ...checkAudio(loaded.files, asset),
         ...checkAvatarStarts(pkg, v, loaded.files).map((p) => ({
           ...p,
           file: pkg.variantsFile ?? packageFile,
@@ -242,13 +249,19 @@ export function checkReferences(
   return out;
 }
 
+/** The files with the player's first name in every greeting. */
+function greeting(files: ScenarioFiles, played: PlayedVariant | undefined): ScenarioFiles {
+  if (!played) return files;
+  return { ...files, dialogueBank: greetByName(files.dialogueBank, played.player.firstName) };
+}
+
 /** The `variant` of a loaded scenario: the avatar's name in its texts, its adjustments in `start`. */
 function playedWith(files: ScenarioFiles, played: PlayedVariant | undefined) {
   if (!played) return {};
   return {
     variant: {
       ...played,
-      intro: withPlayerName(played.intro, played.player.name),
+      intro: withPlayerName(played.intro, played.player),
       start: startWith(played.start, played.adjust, files.rules.reputation),
     },
   };

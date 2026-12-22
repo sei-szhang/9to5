@@ -5,11 +5,14 @@
 import {
   AVATARS_FORMAT,
   AVATARS_VERSION,
+  NAME_PART_MAX,
+  upgradeAvatars,
   type ScenarioAvatar,
   type SocialAxis,
+  upgradeAxisNames,
 } from "../../../workweek";
 
-/** An avatar as written in the file: every field may still be missing or half-typed. */
+/** An avatar as written in the file (version 2): every field may still be missing or half-typed. */
 export type AvatarEntry = Partial<ScenarioAvatar> & Record<string, unknown>;
 /** An avatars document. */
 export type AvatarsDoc = Record<string, unknown> & { readonly avatars: readonly AvatarEntry[] };
@@ -21,7 +24,7 @@ const isObject = (v: unknown): v is Json =>
 /** The JSON object in `text`, or undefined. */
 export function parseObject(text: string | undefined): Json | undefined {
   try {
-    const doc = JSON.parse(text ?? "") as unknown;
+    const doc = upgradeAxisNames(JSON.parse(text ?? "") as unknown);
     return isObject(doc) ? doc : undefined;
   } catch {
     return undefined;
@@ -32,7 +35,8 @@ export function parseObject(text: string | undefined): Json | undefined {
 export function parseAvatarsDoc(text: string | undefined): AvatarsDoc | undefined {
   const doc = parseObject(text);
   if (!doc || !Array.isArray(doc.avatars) || !doc.avatars.every(isObject)) return undefined;
-  return doc as AvatarsDoc;
+  // A version 1 file is shown, and written by the first edit, as version 2.
+  return (upgradeAvatars(doc) ?? doc) as AvatarsDoc;
 }
 
 /** A document as file text. */
@@ -45,7 +49,7 @@ export function newAvatarsDoc(): AvatarsDoc {
   return {
     format: AVATARS_FORMAT,
     version: AVATARS_VERSION,
-    avatars: [{ id: "new-avatar", name: "New avatar", person: {} }],
+    avatars: [{ id: "new-avatar", firstName: "New", lastName: "Avatar", person: {} }],
   };
 }
 
@@ -65,8 +69,10 @@ export function freeId(doc: AvatarsDoc, base: string): string {
 /** A copy of `from` (or a plain figure) added at the end. */
 export function addAvatar(doc: AvatarsDoc, from?: AvatarEntry): AvatarsDoc {
   const base = from ? `${from.id ?? "avatar"}-copy` : "new-avatar";
-  const name = from ? `${from.name ?? "Avatar"} copy`.slice(0, 60) : "New avatar";
-  const next = { ...(from ?? { person: {} }), id: freeId(doc, base), name };
+  const names = from
+    ? { lastName: `${from.lastName ?? ""} copy`.trim().slice(0, NAME_PART_MAX) }
+    : { firstName: "New", lastName: "Avatar" };
+  const next = { ...(from ?? { person: {} }), ...names, id: freeId(doc, base) };
   return { ...doc, avatars: [...doc.avatars, next] };
 }
 
@@ -130,4 +136,15 @@ export function withAdjust(
   else delete adjust.social;
   const { adjust: _old, ...rest } = a;
   return Object.keys(adjust).length > 0 ? { ...rest, adjust } : rest;
+}
+
+/** What the editor calls an avatar: first and last name, else its id. */
+export function avatarTitle(a: AvatarEntry): string {
+  return [a.firstName, a.lastName].filter(Boolean).join(" ") || (a.id ?? "Avatar");
+}
+
+/** The last name set; an empty one is left out. */
+export function withLastName(a: AvatarEntry, value: string): AvatarEntry {
+  const { lastName: _old, ...rest } = a;
+  return value ? { ...rest, lastName: value } : rest;
 }

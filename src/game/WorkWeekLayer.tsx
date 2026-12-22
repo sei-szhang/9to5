@@ -32,7 +32,7 @@ import { CoworkerPanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import { GoHomeApp } from "./GoHome";
 import type { ComputerApp } from "./ComputerScreen";
-import { CalendarPanel, InviteCard, type TeleportFn } from "./Calendar";
+import { CalendarPanel, type TeleportFn } from "./Calendar";
 import type { EventKind, NotifyAction } from "./events";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
@@ -68,7 +68,7 @@ export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyActi
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
 export function rewardNotice(a: TaskAttempt): string {
   const { title, reward } = a.offer.task;
-  const pp = basePp(reward, a.quality ?? 0);
+  const pp = basePp(reward, a.score ?? a.quality ?? 0);
   const earned = `${String(reward.ep)} EP, ${String(pp)} PP`;
   if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
   return `Task complete: ${title}. Rewards: ${earned}.`;
@@ -448,30 +448,10 @@ function TaskListPanel(props: {
           <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
-          <PendingInvitations run={props.run} />
           <TasksList run={props.run} onOpen={props.onOpen} />
         </div>
       </div>
     </div>
-  );
-}
-
-/** Meeting invitations still waiting for an answer (round 3 item 27: a "meeting invitation" task). */
-function PendingInvitations(props: { readonly run: WorkWeekRun }): JSX.Element | null {
-  const pending = props.run.invitations().filter((e) => e.state.rsvp === "none");
-  if (pending.length === 0) return null;
-  return (
-    <section aria-label="Meeting invitations">
-      <h3 class="ww-cal__heading">Meeting invitations</h3>
-      {pending.map((e) => (
-        <InviteCard
-          key={e.meeting.id}
-          run={props.run}
-          entry={e}
-          onRespond={(accept) => props.run.respondToInvitation(e.meeting.id, accept)}
-        />
-      ))}
-    </section>
   );
 }
 
@@ -501,7 +481,11 @@ function useNotifications(
     send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
   }, [day, minute]);
   useEffect(() => {
+    // Forgotten whenever it stops being true, so a reloaded day says it again.
+    if (!canLeave) told.current = undefined;
     if (!canLeave || day === undefined || told.current === day) return;
+    // A reload moves the run before the clock: say nothing while they are on different days.
+    if (Math.floor(run.now / 1440) !== day) return;
     told.current = day;
     send.current("info", "You're done for today. You can go home early from your computer.");
   }, [canLeave, day]);

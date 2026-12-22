@@ -30,7 +30,7 @@
       "adjust": {
         "reputation": -5,
         "social": {
-          "warmth": 10
+          "vibe": 10
         }
       }
     },
@@ -48,8 +48,8 @@
       },
       "adjust": {
         "social": {
-          "competence": 15,
-          "warmth": -10
+          "skill": 15,
+          "vibe": -10
         }
       }
     },
@@ -68,8 +68,8 @@
       "adjust": {
         "reputation": 5,
         "social": {
-          "warmth": -5,
-          "competence": -10
+          "vibe": -5,
+          "skill": -10
         }
       }
     }

@@ -1,0 +1,23 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "test-day-features-sounds",
+  "buildingId": "fb-full-scenario-test",
+  "music": {
+    "default": "game-desk-bell-routine",
+    "floors": [
+      {
+        "floorId": "f1-floor",
+        "clipId": "game-desk-bell-routine"
+      },
+      {
+        "floorId": "f2-floor",
+        "clipId": "game-before-the-first-cup"
+      },
+      {
+        "floorId": "f3-floor",
+        "clipId": "game-clock-in"
+      }
+    ]
+  }
+}

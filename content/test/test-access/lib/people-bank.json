@@ -6,35 +6,35 @@
     {
       "id": "driver",
       "label": "Driver",
-      "capital": "assertiveness"
+      "capital": "power"
     },
     {
       "id": "keeper",
       "label": "Keeper",
-      "capital": "conventionality"
+      "capital": "rules"
     },
     {
       "id": "auditor",
       "label": "Auditor",
       "capitals": [
-        "competence",
-        "conventionality"
+        "skill",
+        "rules"
       ]
     },
     {
       "id": "champion",
       "label": "Champion",
       "capitals": [
-        "warmth",
-        "assertiveness"
+        "vibe",
+        "power"
       ]
     },
     {
       "id": "diplomat",
       "label": "Diplomat",
       "capitals": [
-        "warmth",
-        "conventionality"
+        "vibe",
+        "rules"
       ]
     }
   ],
@@ -45,6 +45,9 @@
       "title": "Delivery lead",
       "personalityId": "driver",
       "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#8a8f98",
         "height": "tall",
         "size": "large",
         "skinColor": "#c68642",
@@ -60,6 +63,9 @@
       "title": "Quality engineer",
       "personalityId": "auditor",
       "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#5a2f2f",
         "height": "short",
         "size": "small",
         "skinColor": "#f1c9a5",
@@ -75,6 +81,9 @@
       "title": "Facilities coordinator",
       "personalityId": "auditor",
       "person": {
+        "top": "hoodie",
+        "bottom": "long-skirt",
+        "bottomColor": "#1f4d3a",
         "height": "medium",
         "size": "medium",
         "skinColor": "#8d5524",
@@ -90,6 +99,9 @@
       "title": "Office manager",
       "personalityId": "diplomat",
       "person": {
+        "top": "sleeveless",
+        "bottom": "skirt",
+        "bottomColor": "#2b2f36",
         "height": "short",
         "size": "small",
         "skinColor": "#c68642",
@@ -105,6 +117,7 @@
       "title": "Mail clerk",
       "personalityId": "keeper",
       "person": {
+        "top": "dress",
         "height": "tall",
         "size": "medium",
         "skinColor": "#f1c27d",
@@ -119,6 +132,9 @@
       "title": "Program manager",
       "personalityId": "champion",
       "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#7a6a55",
         "height": "medium",
         "size": "large",
         "skinColor": "#e0ac69",

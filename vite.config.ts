@@ -45,6 +45,8 @@ const CSP = [
   "worker-src blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
+  // The built-in tracks are data URLs, and the editor previews a sound from a blob (SCR-821).
+  "media-src data: blob:",
   "connect-src 'self' data: blob: http: https:",
   "font-src 'none'",
   "object-src 'none'",

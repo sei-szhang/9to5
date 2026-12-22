@@ -322,3 +322,7 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-770: Minigames as a dependency of Manifest elements
 
 - No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.
+
+## D-820: Faster floor building (SCR-770)
+
+- The clearance map bounds each distance search by the neighbouring cell's result, and wall distances are computed without temporary points. Output is bit-identical on the presets and a six-floor test building; a floor builds about 2.5 times faster.

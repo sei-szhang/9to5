@@ -35,8 +35,8 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 - Doors open when walked into (a path opens them), close once the player is 3 m away and at day end.
   Locked doors never open.
 - Using stairs or an elevator (click within reach): stairs with stops both ways and elevators show a
-  floor picker ("Stay here" is its ×). Fade out 0.35 s, load (with a loading screen on a first
-  visit), place at the arrival point, fade in. Input is ignored meanwhile. A locked floor refuses.
+  floor picker ("Stay here" is its ×). Fade out 0.35 s, place at the arrival point, fade in (the
+  floor is already built). Input is ignored meanwhile. A locked floor refuses.
 
 ## 5. Controls
 

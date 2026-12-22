@@ -1353,3 +1353,21 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Blueprint, Manifest and Library have their own color (light blue, light green, light orange) on tabs, Dependencies buttons, table headings and the scenario map. Dependencies buttons follow tab order and mark another section with `↗`. Manifest elements that name tasks also list Trivia and Minigames; Variants also lists Tasks. The saved-folder status moved to the right of the header of Play and the Scenario Inspector.
 - Reason: human asked for it in testing.
 - Impact on other modules / phases: none on data formats. A test fails when a Manifest schema gains an id field whose element is not listed.
+
+## SCR-770: Every floor loads at the start
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md FR-BLD-05; 03-data-model.md §3; 08-simulation-movement.md §4. Supersedes the first-visit loading of SCR-040.
+- Change: Play builds every floor behind the start loading screen and keeps them all. There is no loading screen between floors. A scenario's deferred checks still run on a floor's first visit.
+- Reason: human reported that on a tall building the map froze on an elevator click, was slow to type a search into, and was slow to show a floor for the first time. Only three floors were cached, so each of these rebuilt floors.
+- Impact on other modules / phases: `FloorModelCache` keeps every floor by default; `HudState.loadingFloor` is gone; `DebugInfo.floorLoadMs` is the start preparation time. The start loading screen is longer on big buildings.
+
+## SCR-771: Floor dropdown on the full map
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (full map).
+- Change: with more than four floors the map's floor buttons are a dropdown, with "(unknown)" or "(locked)" after a floor's name.
+- Reason: human asked for it, as in the Scenario Editor.
+- Impact on other modules / phases: none.

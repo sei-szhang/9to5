@@ -66,7 +66,7 @@ representing real people (all characters are fictional).
 | FR-BLD-02 | A validator returns a problem list (severity, code, floor, element ids, message, fix hint) that can be copied back to the authoring AI. Errors block play; warnings do not. |
 | FR-BLD-03 | A deterministic compiler turns a valid blueprint into a `BuildingSpec` (doc 03). |
 | FR-BLD-04 | The game enlarges the building by one world scale so corridors and doors are roomy (doc 07 §2). |
-| FR-BLD-05 | A floor is built when first visited, behind a loading screen. |
+| FR-BLD-05 | Play builds and keeps every floor behind the loading screen, so no map, search, popup or floor change waits for one. |
 
 ### 4.4 Movement and view (MOV)
 

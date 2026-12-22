@@ -51,6 +51,8 @@ is `test/e2e/full-scenario-test.test.ts`, and the whole week, Monday to Friday w
   results with `toEqual` on `g.state()` fields rather than on rendered text.
 
 - **New feature the player must learn:** add a page to `HELP_PAGES` in `src/game/help-pages.ts` (and a Mermaid diagram in `src/game/diagrams/`, rendered with `npm run diagrams`, when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
+  Then describe it in the user manual, `docs/manual/user-manual.md` (SCR-490): the short version goes
+  on the Help! page, the detail in the manual. A new Help! page needs its `<!-- help:<id> -->` line there.
 
 ## 2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)
 

@@ -1,0 +1,8 @@
+stateDiagram-v2
+  direction TB
+  [*] --> Offered
+  Offered --> Active: accept
+  Offered --> Expired: deadline passes
+  Active --> Completed: submit
+  Active --> Abandoned: abandon
+  Active --> Expired: deadline passes

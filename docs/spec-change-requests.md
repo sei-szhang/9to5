@@ -1010,3 +1010,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A room of a walk may be `{ floorId, spaceId }` on any floor. The walker takes the stairs or elevator on their way, as the player does; locked floors and doors do not hold them. A plain space id still means the coworker's own floor. Validation requires stairs or an elevator between the floors and a walkable way to them and from them. "Test: NPC behaviours" adds Omar (stairs) and Nia (elevator).
 - Reason: Feedback: NPC pathing should go between floors.
 - Impact on other modules / phases: `workweek` (`walking.ts`, new `walk-route.ts`, checks, access check), `render` (every walker is built so one can arrive on the floor on screen). A coworker's current floor is their live pose (`Walkers.pose`), not their placement.
+
+## SCR-490: User manual in the main menu
+- Date / milestone: 2026-12-22 / playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 11 (user manual), doc 01 FR-APP-01 (main menu)
+- Change: The main menu has a Manual line (route `#/manual/<chapter>`, also linked from About). It shows `docs/manual/user-manual.md` one chapter at a time, with contents, search and previous/next. The Help! pages, the controls list and the Scenario Editor's scenario map are included from their sources. The chapters follow the game as it is now, not doc 11's outline, which describes the removed image importer.
+- Reason: Human asked for a complete manual with diagrams.
+- Impact on other modules / phases: A feature that changes what the player sees updates the manual. A test fails when a Help! page or manual diagram is left out.

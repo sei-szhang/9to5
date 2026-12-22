@@ -10,7 +10,9 @@ import tasksSvg from "./diagrams/tasks.svg";
 import { HELP_PAGES, pageAfter, type HelpDiagram, type HelpPage } from "./help-pages";
 
 /** One diagram per {@link HelpDiagram}, rendered from `diagrams/*.mmd` (`npm run diagrams`). */
-const DIAGRAMS: Readonly<Record<HelpDiagram, { readonly src: string; readonly alt: string }>> = {
+export const HELP_DIAGRAMS: Readonly<
+  Record<HelpDiagram, { readonly src: string; readonly alt: string }>
+> = {
   flow: { src: flowSvg, alt: "9 AM start, tasks, 5 PM recap, next day" },
   controls: { src: controlsSvg, alt: "Move, walk or use, turn the camera and zoom" },
   tasks: { src: tasksSvg, alt: "Offer, accept, do it, reward" },
@@ -25,7 +27,7 @@ export function HelpApp(props: { readonly pages?: readonly HelpPage[] }): JSX.El
   const [i, setI] = useState(0);
   const page = pages[i];
   if (!page) return <p>No help pages.</p>;
-  const diagram = DIAGRAMS[page.diagram];
+  const diagram = HELP_DIAGRAMS[page.diagram];
   return (
     <div class="help" data-testid="help-app">
       <h3 data-testid="help-title">{page.title}</h3>

@@ -1,6 +1,7 @@
 /** Play mode (doc 08): session wiring and the Play screen. */
 export {
   LoadingScreen,
+  CONTROLS,
   PlayScreen,
   type PlayGraphics,
   type PlayProgress,
@@ -41,3 +42,5 @@ export { pickStart, sessionScene, type SessionScene, type Spot } from "./workwee
 export type { RunSave } from "./Scorecard";
 export { quitNeedsConfirm, weekdayName } from "./Scorecard";
 export type { EpBanking } from "./day-end";
+export { HELP_DIAGRAMS } from "./HelpApp";
+export { HELP_PAGES } from "./help-pages";

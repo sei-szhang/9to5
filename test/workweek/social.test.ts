@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { Rng } from "../../src/core";
 import {
   addScores,
-  AI_CHAT_AWARD_FACTOR,
+  awardTotals,
+  type SocialAward,
   askSocialQuestion,
   DEFAULT_SOCIAL_QUESTION,
   checkDocument,
@@ -11,7 +12,7 @@ import {
   DEFAULT_SOCIAL_RANGE,
   SOCIAL_DELTA_MAX,
   isRepeat,
-  leaningsOf,
+  spanOf,
   parseScores,
   presetRanges,
   rangesFor,
@@ -30,28 +31,20 @@ const files = () => demoScenario().files;
 
 describe("Social capital model (SCR-090)", () => {
   it("parses strict score JSON and rejects anything else", () => {
-    const ok = '{"competence":2,"warmth":-1,"assertiveness":0,"conventionality":3}';
+    const ok = '{"skill":2,"vibe":-1,"power":0,"rules":3}';
     expect(parseScores(ok)).toEqual({
-      competence: 2,
-      warmth: -1,
-      assertiveness: 0,
-      conventionality: 3,
+      skill: 2,
+      vibe: -1,
+      power: 0,
+      rules: 3,
     });
     expect(parseScores("```json\n" + ok + "\n```")).toEqual(parseScores(ok));
-    expect(parseScores('{"competence":11,"warmth":0,"assertiveness":0,"conventionality":0}')).toBe(
-      undefined,
-    );
-    expect(parseScores('{"competence":1.5,"warmth":0,"assertiveness":0,"conventionality":0}')).toBe(
-      undefined,
-    );
-    expect(parseScores('{"competence":1,"warmth":0,"assertiveness":0}')).toBe(undefined);
-    expect(
-      parseScores('{"competence":1,"warmth":0,"assertiveness":0,"conventionality":0,"x":1}'),
-    ).toBe(undefined);
-    expect(parseScores('{"competence":"1","warmth":0,"assertiveness":0,"conventionality":0}')).toBe(
-      undefined,
-    );
-    expect(parseScores("I think +2 competence")).toBe(undefined);
+    expect(parseScores('{"skill":11,"vibe":0,"power":0,"rules":0}')).toBe(undefined);
+    expect(parseScores('{"skill":1.5,"vibe":0,"power":0,"rules":0}')).toBe(undefined);
+    expect(parseScores('{"skill":1,"vibe":0,"power":0}')).toBe(undefined);
+    expect(parseScores('{"skill":1,"vibe":0,"power":0,"rules":0,"x":1}')).toBe(undefined);
+    expect(parseScores('{"skill":"1","vibe":0,"power":0,"rules":0}')).toBe(undefined);
+    expect(parseScores("I think +2 skill")).toBe(undefined);
     expect(parseScores("{not json}")).toBe(undefined);
   });
 
@@ -64,49 +57,50 @@ describe("Social capital model (SCR-090)", () => {
   });
 
   it("cuts the smallest axis when an LLM score is positive everywhere (anti-halo)", () => {
-    expect(dampenHalo({ competence: 2, warmth: 3, assertiveness: 1, conventionality: 2 })).toEqual({
-      competence: 2,
-      warmth: 3,
-      assertiveness: 0,
-      conventionality: 2,
+    expect(dampenHalo({ skill: 2, vibe: 3, power: 1, rules: 2 })).toEqual({
+      skill: 2,
+      vibe: 3,
+      power: 0,
+      rules: 2,
     });
-    const mixed = { competence: 2, warmth: 3, assertiveness: -1, conventionality: 2 };
+    const mixed = { skill: 2, vibe: 3, power: -1, rules: 2 };
     expect(dampenHalo(mixed)).toBe(mixed);
   });
 
   it("clamps totals to -100..100", () => {
-    const high = { ...zeroScores(), competence: 99, warmth: -99 };
-    expect(addScores(high, { ...zeroScores(), competence: 3, warmth: -3 })).toMatchObject({
-      competence: 100,
-      warmth: -100,
+    const high = { ...zeroScores(), skill: 99, vibe: -99 };
+    expect(addScores(high, { ...zeroScores(), skill: 3, vibe: -3 })).toMatchObject({
+      skill: 100,
+      vibe: -100,
     });
   });
 
   it("fills missing preset ranges with the default and rolls inside each range", () => {
-    const r = presetRanges({ warmth: [{ min: 1, max: 3 }] });
-    expect(r.competence).toEqual([
-      DEFAULT_SOCIAL_RANGE,
-      DEFAULT_SOCIAL_RANGE,
-      DEFAULT_SOCIAL_RANGE,
-    ]);
-    expect(r.warmth[0]).toEqual({ min: 1, max: 3 });
-    expect(r.warmth[1]).toEqual(DEFAULT_SOCIAL_RANGE);
+    const r = presetRanges({ vibe: [{ min: 1, max: 3 }] });
+    expect(r.skill).toEqual([DEFAULT_SOCIAL_RANGE, DEFAULT_SOCIAL_RANGE, DEFAULT_SOCIAL_RANGE]);
+    expect(r.vibe[0]).toEqual({ min: 1, max: 3 });
+    expect(r.vibe[1]).toEqual(DEFAULT_SOCIAL_RANGE);
     const rng = new Rng(1);
     for (let i = 0; i < 50; i += 1) {
       const s = rollScores(rangesFor(r, 0), rng);
-      expect(s.warmth).toBeGreaterThanOrEqual(1);
-      expect(s.warmth).toBeLessThanOrEqual(3);
-      expect(Math.abs(s.competence)).toBeLessThanOrEqual(1);
+      expect(s.vibe).toBeGreaterThanOrEqual(1);
+      expect(s.vibe).toBeLessThanOrEqual(3);
+      expect(Math.abs(s.skill)).toBeLessThanOrEqual(1);
     }
-    expect(
-      leaningsOf({
-        warmth: [
-          { min: 1, max: 3 },
-          { min: 0, max: 1 },
+    const span = spanOf([
+      presetRanges({
+        vibe: [
+          { min: 7, max: 10 },
+          { min: 2, max: 4 },
+          { min: -6, max: -3 },
         ],
       }),
-    ).toEqual({
-      warmth: "0..+3",
+    ]);
+    expect(span.vibe).toEqual({ min: -6, max: 10 });
+    expect(span.skill).toEqual({ min: -1, max: 1 });
+    expect(spanOf([presetRanges({ power: [{ min: 6, max: 9 }] })]).power).toEqual({
+      min: -1,
+      max: 9,
     });
   });
 });
@@ -157,22 +151,34 @@ describe("Social capital in a run", () => {
     expect(seen.size).toBeGreaterThan(3);
   });
 
-  it("scores one AI chat per coworker per day at part of its points, ignoring neutral ones", () => {
+  it("scores one AI chat per coworker per day within their span, ignoring neutral ones", () => {
     const run = new WorkWeekRun(files(), 7);
-    const s = { competence: 3, warmth: 0, assertiveness: 4, conventionality: -2 };
-    const half = { competence: 1, warmth: 0, assertiveness: 2, conventionality: -1 };
-    expect(AI_CHAT_AWARD_FACTOR).toBe(0.5);
+    const span = run.socialSpan(DEVON);
+    const wild = { skill: 10, vibe: 0, power: 10, rules: -10 };
+    const held = { skill: span.skill.max, vibe: 0, power: span.power.max, rules: span.rules.min };
     expect(run.awardSocial(DEVON, zeroScores(), "hm")).toBeUndefined();
     expect(run.chatScoredToday(DEVON)).toBe(false);
-    // Devon is a Driver: each axis is held within the type's ranges (-1..1 where it has none).
-    expect(run.awardSocial(DEVON, s, "a")?.scores).toEqual(half);
-    expect(run.awardSocial(DEVON, s, "b")).toBeUndefined();
+    // Devon is a Driver: power has the wide range.
+    expect(span.power.max).toBeGreaterThan(5);
+    const first = run.awardSocial(DEVON, wild, "a");
+    expect(first?.scores).toEqual(held);
+    expect(first?.ranges).toEqual(span);
+    expect(run.awardSocial(DEVON, wild, "b")).toBeUndefined();
     expect(run.socialCount(DEVON)).toBe(0);
     for (const day of [1, 2, 3, 4]) {
       run.advance(day, 540);
-      expect(run.awardSocial(DEVON, s, `d${String(day)}`)?.day).toBe(day);
+      expect(run.awardSocial(DEVON, wild, `d${String(day)}`)?.day).toBe(day);
     }
     expect(run.socialTexts(DEVON)).toHaveLength(5);
+  });
+
+  it("reads a score written with plus signs", () => {
+    expect(parseScores('{"skill":+1,"vibe": +7,"power":-2,"rules":0}')).toEqual({
+      skill: 1,
+      vibe: 7,
+      power: -2,
+      rules: 0,
+    });
   });
 
   it("keeps social capital in the day checkpoint", () => {
@@ -189,12 +195,6 @@ describe("Social capital in a run", () => {
     run.restore(old);
     expect(run.social).toEqual(zeroScores());
     expect(run.socialCount(DEVON)).toBe(0);
-  });
-
-  it("gives the scorer the people bank's leanings", () => {
-    const run = new WorkWeekRun(files(), 7);
-    expect(run.socialLeanings(DEVON)).toMatchObject({ assertiveness: "+6..+9" });
-    expect(run.socialLeanings("sam-in-kitchen")).toEqual({ warmth: "+6..+9" });
   });
 });
 
@@ -262,9 +262,9 @@ describe("Social question pool (SCR-160)", () => {
     expect(run.socialReply(mira)).toBe(poor?.reply);
     expect(run.socialReply(DEVON)).toBeUndefined();
     expect(a?.ranges).toEqual(rangesFor(run.socialRanges(mira, true), 2));
-    expect(a?.scores.competence).toBeLessThan(0);
-    const pair = typeRanges({ id: "p", label: "P", capitals: ["warmth", "competence"] }, true);
-    expect(pair?.warmth?.map((r) => Math.sign(r.max))).toEqual([1, 1, -1]);
+    expect(a?.scores.skill).toBeLessThan(0);
+    const pair = typeRanges({ id: "p", label: "P", capitals: ["vibe", "skill"] }, true);
+    expect(pair?.vibe?.map((r) => Math.sign(r.max))).toEqual([1, 1, -1]);
   });
 
   it("maps answers to a permutation of the three ranges, seeded", () => {
@@ -294,11 +294,11 @@ describe("People bank social capital schema", () => {
     const bad = structuredClone(bank);
     const at = bank.people.findIndex((p) => p.socialCapital);
     const sc = bad.people[at]?.socialCapital;
-    if (!sc?.competence) throw new Error("fixture has no competence ranges");
-    sc.competence[0] = { min: -11, max: 1 };
+    if (!sc?.skill) throw new Error("fixture has no skill ranges");
+    sc.skill[0] = { min: -11, max: 1 };
     expect(checkDocument("people.json", bad, "9to5-people-bank").length).toBeGreaterThan(0);
     const two = structuredClone(bank);
-    two.people[at]?.socialCapital?.competence?.pop();
+    two.people[at]?.socialCapital?.skill?.pop();
     expect(checkDocument("people.json", two, "9to5-people-bank").length).toBeGreaterThan(0);
   });
 });
@@ -314,5 +314,28 @@ describe("the award limit (SCR-533)", () => {
         maximum: SOCIAL_DELTA_MAX,
       });
     }
+  });
+});
+
+const award = (coworkerId: string, vibe: number): SocialAward => ({
+  coworkerId,
+  day: 0,
+  minute: 0,
+  source: "test",
+  scores: { skill: 1, vibe, power: 0, rules: 0 },
+});
+
+describe("social capital totals (SCR-791)", () => {
+  it("adds up each coworker's awards, the latest talked to first", () => {
+    expect(awardTotals([award("nell", 2), award("omar", 3), award("nell", -5)])).toEqual([
+      {
+        coworkerId: "nell",
+        scores: { skill: 2, vibe: -3, power: 0, rules: 0 },
+      },
+      {
+        coworkerId: "omar",
+        scores: { skill: 1, vibe: 3, power: 0, rules: 0 },
+      },
+    ]);
   });
 });

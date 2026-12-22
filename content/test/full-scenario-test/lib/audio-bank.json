@@ -1,0 +1,26 @@
+{
+  "format": "9to5-audio-bank",
+  "version": 1,
+  "id": "fst-audio-bank",
+  "clips": [
+    {
+      "id": "office-hum",
+      "label": "Test tone, as a scenario's own music",
+      "kind": "music",
+      "file": "audio/music.wav",
+      "mood": "A calm, light office tune."
+    },
+    {
+      "id": "blip",
+      "label": "Test blip",
+      "kind": "effect",
+      "file": "audio/effect.wav"
+    },
+    {
+      "id": "hello-low",
+      "label": "Test hello",
+      "kind": "voice",
+      "file": "audio/voice.wav"
+    }
+  ]
+}

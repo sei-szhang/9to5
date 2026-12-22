@@ -44,24 +44,28 @@ export interface ChatLayerProps {
   readonly openSignal?: number;
   /** Filled with a function that shows a coworker's greeting (bubble and chat line, SCR-170). */
   readonly greetSink?: { current: ((personId: string, text: string) => void) | undefined };
+  /** Filled with this screen's chat log, so a reloaded day can put it back (SCR-781). */
+  readonly logSink?: { current: ChatController | undefined };
 }
 
-type Tab = "chat" | EventTab;
+type Tab = "chat" | "events" | EventTab;
 
 const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
   { id: "chat", label: "Chat" },
+  { id: "events", label: "Events" },
   { id: "notifications", label: "Notifications" },
   { id: "updates", label: "Updates" },
 ];
 
-const EMPTY_TEXT: Readonly<Record<EventTab, string>> = {
+const EMPTY_TEXT: Readonly<Record<Exclude<Tab, "chat">, string>> = {
+  events: "Nothing has happened yet. Notifications and updates are listed here.",
   notifications: "No notifications yet. Mail and meetings are listed here.",
   updates: "No updates yet. Rewards and finished tasks are listed here.",
 };
 
 /**
- * The chat window, in the manner of an MMO: tabs Chat, Notifications and Updates above a scrolling history, and
- * the input at the bottom. Enter (or the start menu's Chat line) opens it and focuses the input;
+ * The chat window, in the manner of an MMO: tabs Chat, Events (notifications and updates together),
+ * Notifications and Updates above a scrolling history, and the input at the bottom. Enter (or the start menu's Chat line) opens it and focuses the input;
  * what you type shows in a bubble over your head, and the nearest coworker in the frontal cone answers
  * through the LLM (WW1.1 playtest 18; WW1.1 round 2, 4, 10-12).
  */
@@ -69,6 +73,7 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
   const latest = useRef(props);
   latest.current = props;
   const chat = useChatController(latest);
+  if (props.logSink) props.logSink.current = chat;
   useEffect(() => {
     const sink = latest.current.greetSink;
     if (sink)
@@ -331,21 +336,23 @@ function ChatLog(props: { readonly entries: readonly ChatEntry[] }): JSX.Element
 }
 
 function EventsList(props: {
-  readonly tab: EventTab;
+  readonly tab: Exclude<Tab, "chat">;
   readonly entries: readonly GameEvent[];
 }): JSX.Element {
-  const entries = props.entries.filter((e) => eventTab(e.kind) === props.tab);
+  const entries = props.entries.filter(
+    (e) => props.tab === "events" || eventTab(e.kind) === props.tab,
+  );
   return (
     <Scroller
       key={props.tab}
       count={entries.length}
-      label={props.tab === "notifications" ? "Notifications" : "Updates"}
+      label={TABS.find((t) => t.id === props.tab)?.label ?? ""}
     >
       {entries.length === 0 ? (
         <p class="chatwin__empty">{EMPTY_TEXT[props.tab]}</p>
       ) : (
         entries.map((e) => (
-          <p key={e.id} class={`chat__line chat__line--${props.tab}`}>
+          <p key={e.id} class={`chat__line chat__line--${eventTab(e.kind)}`}>
             <Stamp minute={e.minute} />
             {e.text}
             {e.action ? (

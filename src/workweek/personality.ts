@@ -24,6 +24,8 @@ export interface PersonalityLook {
   readonly color: string;
   /** A pair type's second color. */
   readonly color2?: string;
+  /** What the type stands for (empty: neutral); absent for a type from before capitals. */
+  readonly capitals?: readonly SocialAxis[];
 }
 
 /** Grey of a neutral type, and of a type that says nothing about its color. */
@@ -44,7 +46,12 @@ export function personalityLook(p: Personality | undefined): PersonalityLook {
   const capitals = capitalsOf(p);
   if (!capitals) return { label, color: p?.color ?? NEUTRAL_COLOR };
   const [first, second] = capitals.map((a) => SOCIAL_AXIS_INFO[a].color);
-  return { label, color: first ?? NEUTRAL_COLOR, ...(second ? { color2: second } : {}) };
+  return {
+    label,
+    color: first ?? NEUTRAL_COLOR,
+    ...(second ? { color2: second } : {}),
+    capitals,
+  };
 }
 
 /** A CSS background for a type's swatch: split in two for a pair. */

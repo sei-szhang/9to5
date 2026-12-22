@@ -37,9 +37,9 @@ describe("avatars are separate from variants (SCR-620)", () => {
     const run = (avatar: string) => new Playtest(play("preset/test-objectives", "nia", avatar)).run;
     expect(run("nia").reputation).toBe(25);
     expect(run("joy").reputation).toBe(29);
-    expect(run("joy").social.warmth).toBe(5);
+    expect(run("joy").social.vibe).toBe(5);
     expect(run("rex").reputation).toBe(17);
-    expect(run("rex").social.warmth).toBe(-20);
+    expect(run("rex").social.vibe).toBe(-20);
   });
 
   it("never lets an avatar decide a built-in Monday before it begins", () => {
@@ -114,11 +114,15 @@ describe("avatars are separate from variants (SCR-620)", () => {
   });
 
   it("still loads a version 2 file, which holds the avatars, and can split it", () => {
-    const { avatars } = read("cfg/avatars.json") as { avatars: unknown };
-    const old = { ...(read("cfg/variants.json") as object), version: 2, avatars };
+    const { avatars } = read("cfg/avatars.json") as { avatars: Record<string, unknown>[] };
+    const named = avatars.map(({ firstName, lastName, ...a }) => ({
+      ...a,
+      name: [firstName, lastName].filter(Boolean).join(" "),
+    }));
+    const old = { ...(read("cfg/variants.json") as object), version: 2, avatars: named };
     loads(older(old));
     expect(splitAvatars(old)).toMatchObject({
-      avatars: { format: "9to5-avatars", version: 1, avatars },
+      avatars: { format: "9to5-avatars", version: 2, avatars },
       variants: read("cfg/variants.json"),
     });
   });

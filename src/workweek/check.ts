@@ -1,3 +1,4 @@
+import { BUILTIN_CLIPS } from "./audio";
 import { greetingPoolsFor } from "./personality";
 import { checkEndings } from "./endings";
 import { polygonContains } from "../core";
@@ -16,6 +17,8 @@ import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
+  type AudioClip,
+  type SoundLayout,
   type CoworkerPlacement,
   type DayTime,
   type MeetingCandidate,
@@ -925,6 +928,75 @@ function checkPictures(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   }
 }
 
+type ClipCheck = (id: string, kind: AudioClip["kind"]) => void;
+
+function checkMusic(layout: SoundLayout, plan: PlanIndex, file: string, clip: ClipCheck, out: Out) {
+  const floors = layout.music?.floors ?? [];
+  duplicates(
+    file,
+    floors.map((x) => x.floorId),
+    "floor",
+    out,
+  );
+  for (const x of floors) {
+    if (!plan.floors.has(x.floorId))
+      out.push({ file, id: x.floorId, message: `Unknown floor "${x.floorId}".` });
+    clip(x.clipId, "music");
+  }
+  if (layout.music?.default !== undefined) clip(layout.music.default, "music");
+}
+
+function checkVoices(
+  f: ScenarioFiles,
+  layout: SoundLayout,
+  file: string,
+  clip: ClipCheck,
+  out: Out,
+) {
+  for (const id of layout.greetings?.voices ?? []) clip(id, "voice");
+  const people = new Set(f.peopleBank.people.map((p) => p.id));
+  for (const p of layout.greetings?.people ?? []) {
+    if (!people.has(p.personId))
+      out.push({ file, id: p.personId, message: `Unknown person "${p.personId}".` });
+    clip(p.clipId, "voice");
+  }
+}
+
+function checkSounds(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+  const clips = f.audioBank?.clips ?? [];
+  duplicates(
+    f.setup.files.audioBank ?? "",
+    clips.map((c) => c.id),
+    "clip",
+    out,
+  );
+  const layout = f.sounds;
+  const file = f.setup.files.sounds;
+  if (!layout || file === undefined) return;
+  if (layout.buildingId !== plan.buildingId) {
+    const message = "The sounds' building id differs from the plan's.";
+    out.push({ file, id: layout.buildingId, message });
+  }
+  // A bank clip with a built-in id takes its place.
+  const kinds = new Map([...BUILTIN_CLIPS, ...clips].map((c) => [c.id, c.kind]));
+  const clip: ClipCheck = (id, kind) => {
+    const found = kinds.get(id);
+    if (found === undefined) out.push({ file, id, message: `Unknown clip "${id}".` });
+    else if (found !== kind)
+      out.push({ file, id, message: `"${id}" is a ${found} clip; a ${kind} clip goes here.` });
+  };
+  checkMusic(layout, plan, file, clip, out);
+  const effects = layout.effects ?? [];
+  duplicates(
+    file,
+    effects.map((e) => e.cue),
+    "cue",
+    out,
+  );
+  for (const e of effects) for (const id of e.clipIds) clip(id, "effect");
+  checkVoices(f, layout, file, clip, out);
+}
+
 /**
  * Cross-file checks beyond JSON Schema (docs/04-scenario-format.md, "Validation beyond
  * JSON Schema"): references, answer keys, Sudoku grids, pool sizes, deadlines and meeting pools.
@@ -942,6 +1014,7 @@ export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProble
   checkLayout(f, plan, out);
   checkFinishes(f, plan, out);
   checkPictures(f, plan, out);
+  checkSounds(f, plan, out);
   out.push(...checkEndings(f));
   return out;
 }

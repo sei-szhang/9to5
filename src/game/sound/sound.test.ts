@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import { bundledFolder } from "../../app/scenarios/bundled";
+import { openFolder } from "../../app/scenarios/open";
+import { soundPrompts, withSoundList } from "../../app/scenarios/sound-list";
+import { audioFileProblem, SOUND_CUES, type SoundLayout } from "../../workweek";
+import { scenarioSounds, soundPlan } from "./plan";
+import { CUE_GAP_MS, SoundPlayer } from "./player";
+
+const clips = new Map(["a", "b", "v1", "v2"].map((id) => [id, new Uint8Array(1)]));
+const layout: SoundLayout = {
+  format: "9to5-sound-layout",
+  version: 1,
+  id: "s",
+  buildingId: "fb",
+  music: {
+    default: "a",
+    floors: [
+      { floorId: "f2", clipId: "b" },
+      { floorId: "f3", clipId: "gone" },
+    ],
+  },
+  effects: [{ cue: "door", clipIds: ["gone", "a"] }],
+  greetings: { voices: ["v1", "v2", "gone"], people: [{ personId: "ann", clipId: "v2" }] },
+};
+
+describe("the sound plan (SCR-820)", () => {
+  const plan = soundPlan(layout, clips);
+
+  it("gives each floor its music, else the default, and falls back to built-in effects", () => {
+    expect(plan.musicOf("f2")).toBe("b");
+    expect(plan.musicOf("f1")).toBe("a");
+    expect(plan.musicOf("f3")).toBe("a");
+    expect(plan.effects("door")).toEqual(["a"]);
+    expect(plan.effects("mail")).toEqual(["game-mail"]);
+    const bare = soundPlan(undefined, new Map());
+    expect(bare.musicOf("f1")).toBeUndefined();
+    expect(bare.effects("door")).toEqual(["game-door", "game-door-2"]);
+    expect(bare.voiceOf("bo")).toMatch(/^game-hello-/);
+  });
+
+  it("gives a coworker the same voice every time, or the one they are given", () => {
+    expect(plan.voiceOf("ann")).toBe("v2");
+    expect(["v1", "v2"]).toContain(plan.voiceOf("bo"));
+    expect(plan.voiceOf("bo")).toBe(plan.voiceOf("bo"));
+  });
+
+  it("does not repeat a cue at once, and needs no audio device to keep track", () => {
+    let now = 0;
+    const player = new SoundPlayer(
+      plan,
+      { muted: false, music: 1, effects: 1, voices: 1 },
+      { context: () => undefined, now: () => now, random: () => 0 },
+    );
+    player.setFloor("f2");
+    player.cue("door");
+    player.cue("door");
+    now = CUE_GAP_MS;
+    player.cue("door");
+    player.cue("mail");
+    player.unlock();
+    expect(player.played).toEqual(["music:b", "door", "door", "mail"]);
+  });
+});
+
+describe("the Full Scenario Test's sounds", () => {
+  it("loads every cue, floor and voice", () => {
+    const folder = bundledFolder("preset/full-scenario-test");
+    const opened = folder && openFolder(folder, { now: "2026-12-22T00:00:00Z", appVersion: "t" });
+    if (opened?.kind !== "scenario") throw new Error("not opened");
+    const plan = scenarioSounds(opened.scenario);
+    for (const cue of SOUND_CUES) expect(plan?.effects(cue).length, cue).toBeGreaterThan(0);
+    expect(plan?.musicOf("f2-floor")).toBe("game-first-light");
+    expect(plan?.musicOf("f1-floor")).toBe("game-clock-in");
+    const bytes = plan?.clips.get("game-door");
+    expect(bytes && audioFileProblem("x.mp3", bytes)).toBeUndefined();
+    expect(bytes && audioFileProblem("x.wav", bytes)).toContain("not the kind");
+  });
+});
+
+describe("the sound list for an audio AI", () => {
+  const texts = new Map(
+    [...(bundledFolder("preset/full-scenario-test")?.files ?? [])]
+      .filter(([path]) => !path.includes("audio") && !path.includes("sounds"))
+      .map(([path, doc]) => [path, JSON.stringify(doc)]),
+  );
+
+  it("adds a clip for every floor, cue and voice, and keeps what is there", () => {
+    const made = withSoundList(texts);
+    const all = new Map([...texts, ...made]);
+    expect([...withSoundList(all)].map(([, t]) => t)).toEqual([...made.values()]);
+    const bank = JSON.parse(made.get("lib/audio-bank.json") ?? "") as { clips: { id: string }[] };
+    expect(bank.clips.map((c) => c.id)).toEqual(
+      expect.arrayContaining(["door", "door-2", "elevator", "hello-mid"]),
+    );
+    const prompts = soundPrompts(all);
+    for (const c of bank.clips) expect(prompts).toContain(`${c.id}.mp3`);
+    expect(prompts).toContain("This track plays on:");
+  });
+});

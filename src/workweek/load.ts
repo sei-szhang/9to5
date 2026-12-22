@@ -1,3 +1,4 @@
+import { upgradeAxisNames } from "./axis-names";
 import { checkDocument } from "./schemas";
 import { moduleSchemaName } from "./minigames";
 import type { LoadList } from "./package";
@@ -28,6 +29,8 @@ const OPTIONAL_SLOTS: typeof SLOTS = [
   ["socialQuestionBank", "9to5-social-question-bank"],
   ["imageBank", "9to5-image-bank"],
   ["pictures", "9to5-picture-layout"],
+  ["audioBank", "9to5-audio-bank"],
+  ["sounds", "9to5-sound-layout"],
 ];
 
 /** Result of {@link loadScenarioFiles}: the files when every schema check passed. */
@@ -45,7 +48,7 @@ function read(
   problems: ScenarioProblem[],
   extra?: string,
 ): unknown {
-  const doc = reader(name);
+  const doc = upgradeAxisNames(reader(name));
   if (doc === undefined) {
     problems.push({ file: name, id: undefined, message: "The file is missing." });
     return undefined;

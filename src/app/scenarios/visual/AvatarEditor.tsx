@@ -1,9 +1,10 @@
 import type { JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
-import { FACES, HEIGHTS, resolveLook, SIZES } from "../../../core";
+import { BOTTOMS, FACES, HEIGHTS, resolveLook, SIZES, TOPS, type PersonLook } from "../../../core";
 import { Avatar } from "../../../game";
 import {
   ADJUST_MAX,
+  NAME_PART_MAX,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   splitAvatars,
@@ -16,6 +17,7 @@ import { validateFile } from "../validate-file";
 import { Verdict } from "../Verdict";
 import {
   addAvatar,
+  avatarTitle,
   idProblem,
   newAvatarsDoc,
   parseAvatarsDoc,
@@ -25,6 +27,7 @@ import {
   toText,
   withAdjust,
   withAvatar,
+  withLastName,
   withLook,
   type AvatarEntry,
   type AvatarsDoc,
@@ -34,6 +37,7 @@ import { ChoiceField, ColorField, OffsetField } from "./fields";
 
 const SKIN = ["#f9dcc4", "#f1c9a5", "#e0b896", "#c68642", "#8d5524", "#5a3825"];
 const CLOTHING = ["#5b6470", "#2f6fb2", "#2e8b57", "#c2403a", "#7a4fa3", "#d89a2b"];
+const BOTTOM_COLORS = ["#2b2f36", "#33527a", "#7a6a55", "#8a8f98", "#5a2f2f", "#1f4d3a"];
 const HAIR = ["#000000", "#3b2a20", "#6b3e26", "#a5682a", "#d9b380", "#9a9a9a"];
 
 /** What the visual editor needs of the scenario's draft. */
@@ -146,7 +150,7 @@ function StartTable(
             <th>Reputation</th>
             {SOCIAL_AXES.map((a) => (
               <th key={a} title={SOCIAL_AXIS_INFO[a].label}>
-                {SOCIAL_AXIS_INFO[a].short}
+                {SOCIAL_AXIS_INFO[a].label}
               </th>
             ))}
           </tr>
@@ -198,6 +202,55 @@ function IdField(props: {
   );
 }
 
+/** What an avatar wears (SCR-850). */
+function ClothesFields(props: {
+  readonly look: PersonLook;
+  readonly disabled: boolean;
+  readonly set: (key: string, value: unknown) => void;
+}): JSX.Element {
+  const { look, disabled, set } = props;
+  return (
+    <>
+      <ChoiceField
+        label="Top"
+        options={TOPS}
+        value={look.top}
+        disabled={disabled}
+        onChange={(v) => {
+          set("top", v);
+        }}
+      />
+      <ColorField
+        label="Top color"
+        value={look.clothingColor}
+        swatches={CLOTHING}
+        disabled={disabled}
+        onChange={(v) => {
+          set("clothingColor", v);
+        }}
+      />
+      <ChoiceField
+        label="Bottom"
+        options={BOTTOMS}
+        value={look.bottom}
+        disabled={disabled || look.top === "dress"}
+        onChange={(v) => {
+          set("bottom", v);
+        }}
+      />
+      <ColorField
+        label="Bottom color"
+        value={look.bottomColor}
+        swatches={BOTTOM_COLORS}
+        disabled={disabled || look.top === "dress"}
+        onChange={(v) => {
+          set("bottomColor", v);
+        }}
+      />
+    </>
+  );
+}
+
 /** The looks of one avatar. */
 function LooksFields(props: {
   readonly avatar: AvatarEntry;
@@ -239,15 +292,7 @@ function LooksFields(props: {
           set("skinColor", v);
         }}
       />
-      <ColorField
-        label="Clothing"
-        value={look.clothingColor}
-        swatches={CLOTHING}
-        disabled={disabled}
-        onChange={(v) => {
-          set("clothingColor", v);
-        }}
-      />
+      <ClothesFields look={look} disabled={disabled} set={set} />
       <ChoiceField
         label="Hair"
         options={["yes", "no"]}
@@ -292,6 +337,7 @@ function AdjustFields(props: {
       <p class="muted">Added to a variant's starting values. 0 is neutral.</p>
       <OffsetField
         label="Reputation"
+        color="var(--color-accent)"
         max={ADJUST_MAX}
         value={avatar.adjust?.reputation ?? 0}
         disabled={disabled}
@@ -303,6 +349,7 @@ function AdjustFields(props: {
         <OffsetField
           key={a}
           label={SOCIAL_AXIS_INFO[a].label}
+          color={SOCIAL_AXIS_INFO[a].color}
           max={ADJUST_MAX}
           value={avatar.adjust?.social?.[a] ?? 0}
           disabled={disabled}
@@ -327,14 +374,26 @@ function AvatarForm(props: {
   return (
     <div class="vis-form">
       <label class="vis-field">
-        <span class="vis-field__label">Name</span>
+        <span class="vis-field__label">First name</span>
         <input
           type="text"
-          maxLength={60}
-          value={avatar.name ?? ""}
+          maxLength={NAME_PART_MAX}
+          value={avatar.firstName ?? ""}
           disabled={disabled}
           onInput={(e) => {
-            props.onChange({ ...avatar, name: e.currentTarget.value });
+            props.onChange({ ...avatar, firstName: e.currentTarget.value });
+          }}
+        />
+      </label>
+      <label class="vis-field">
+        <span class="vis-field__label">Last name</span>
+        <input
+          type="text"
+          maxLength={NAME_PART_MAX}
+          value={avatar.lastName ?? ""}
+          disabled={disabled}
+          onInput={(e) => {
+            props.onChange(withLastName(avatar, e.currentTarget.value));
           }}
         />
       </label>
@@ -375,7 +434,7 @@ function AvatarList(props: {
             }}
           >
             <Avatar look={a.person} size={28} label="" />
-            {a.name !== "" && a.name !== undefined ? a.name : a.id}
+            {avatarTitle(a)}
           </button>
         ))}
       </div>
@@ -470,7 +529,7 @@ export function AvatarEditor(props: AvatarEditorProps): JSX.Element {
       />
       <div class="vis-editor">
         <div class="vis-view">
-          <AvatarPreview look={avatar.person} label={`${avatar.name ?? "Avatar"}, turning`} />
+          <AvatarPreview look={avatar.person} label={`${avatarTitle(avatar)}, turning`} />
           <div class="vis-view__portrait">
             <Avatar look={avatar.person} size={56} label="Portrait" />
             <span class="muted">Portrait in the game. Drag the figure to turn it.</span>

@@ -26,6 +26,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - Runs are **not saved**. Leaving the scenario discards the run; the day-end writes of the EP bank,
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
   Monday 09:00). Quit asks first when something would be lost.
+  Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
+  how they were then.
 - Explored rooms, open doors and the like reset as follows: doors close each morning; explored maps
   and unlocked locks last for the run.
 
@@ -48,6 +50,10 @@ Click the computer (within 1.8 m). Apps: **Inbox** (mail, task offers, meeting i
 **Go home** when allowed (§9). AI Chat needs an LLM; it gets only the day and time, the player,
 the place, active tasks and deadlines, EP, PP, Reputation, time left and the last five events, has a
 "How am I doing?" button, stamps each line with in-game time and cannot change the game.
+
+The Inbox opens with no mail selected, so the newest stays unread until picked. Read or unread is
+shown as before; mail from earlier days is grayed in the list, and mail that still has a button to
+press (an offer to take or play, an unanswered invitation) has a **"!"** beside it.
 
 ## 4. Tasks
 
@@ -77,7 +83,8 @@ Expiry and abandonment pay nothing.
   with a hint where to get the next step. A notice says when finishing a task opens another.
 - **Task list:** a sortable table (Task, Type, Difficulty, EP, PP, Status, Due) with quick filters
   for status (default Open), type, difficulty and text. Minigames show as "Minigame · <name>".
-  Pending meeting invitations are listed above it.
+  It only lists accepted tasks, under today's objectives. Tasks and meetings start in the Inbox
+  or with a coworker, never here.
 
 ## 5. Help
 
@@ -151,7 +158,7 @@ replay keeps what was earned before and offers no further replay.
 - **Personality type:** the person's personality, shown with its label and color. A type stands for
   one social capital, a pair or none (neutral): it shows those bars' colors (grey for none) and its
   ranges apply to everyone of the type who gives none of their own (doc 04). They decide how much an
-  offline question or an AI chat can gain. The People directory lists everyone and shows "Type: unknown" until
+  offline question or an AI chat can gain. The People directory lists everyone and shows "Not met yet" until
   the player has been in the same room as that person (kept for the run, and in day save points).
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
@@ -175,8 +182,8 @@ replay keeps what was earned before and offers no further replay.
   enters a walking coworker's cone, or comes within 2.5 m of a standing one.
 - **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
   Walkers give way to the player for up to 3 s and use stairs and elevators.
-- **Social capital:** four axes with their own colors: competence (clueless–capable), warmth
-  (cold–friendly), assertiveness (deferential–dominant), conventionality (rebel–corporate). One
+- **Social capital:** four axes with their own colors: skill (clueless–capable), vibe
+  (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per coworker per run, shown as
     gold circles. It asks a three-answer question; the chosen answer rolls
@@ -185,16 +192,19 @@ replay keeps what was earned before and offers no further replay.
   - **AI chat**, with an LLM: one scored chat per coworker per day. A second call scores the
     player's last message as that coworker would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
-    0; for a type that stands for capitals or has ranges, no axis then gains more than its highest or
-    loses more than its lowest preset (-1..1 where it has none); then half counts (`AI_CHAT_AWARD_FACTOR`, halves rounded away from zero). An
-    all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
+    0; each axis is then held within the lowest to the highest range of that coworker's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
+  - The coworker's dialog lists the results with a row per social capital and a column per
+    interaction, a scored chat headed "Chat" with its day. The character sheet has one row per coworker, all their awards added up, the most
+    recently talked to first.
+  - The People directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
+    people whose type stands for that capital; neutral types and people not met yet are left out.
 
 ## 9. Daily objectives, going home, endings
 
 - A variant may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
-  surplus. Objectives show in a popup at the start of a day and atop the task list, with a line
+  surplus. Objectives show in a popup headed by the weekday at the start of a day and atop the task list, with a line
   between them and the tasks; the scorecard
   shows each with value and target. A day not passed ends the run: retry it from its morning or end.
 - **Go home:** when the objectives are met (and `goHome.tasks` finished) the computer's app lists
@@ -211,8 +221,9 @@ destination room, joinable meeting room, placed task), none when nothing. "?" wi
 computer always shows **"@"**.
 
 Every reward, Reputation change, social capital award, unlock, finished meeting and new floor map
-is a notification. The chat window has tabs **Chat**, **Notifications** (needs attention: mail,
-invitations, meetings starting) and **Updates** (what happened), each line stamped with game time.
+is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates
+together, each keeping its color), **Notifications** (needs attention: mail, invitations, meetings
+starting) and **Updates** (what happened), each line stamped with game time.
 
 ## 11. Meetings
 
@@ -220,7 +231,8 @@ invitations, meetings starting) and **Updates** (what happened), each line stamp
   allowed); all end by 16:30.
 - A meeting reaches the player by Inbox invitation, by a coworker's `meetingOffer`, or unannounced
   at `appearsAt` with a game-written invitation. It is on the Calendar only once **accepted**
-  (until it stops being starting); the invitation then disappears.
+  (until it stops being starting); the invitation then disappears. **Declining** is final: the
+  invitation stays in the Inbox as "Declined." with no buttons.
 - Status: Not started, **Starting** (first 15 minutes), Started, Done. A "starting" notice has a
   **Details** button to the Calendar.
 - Calendar (C): Day view (a 9-to-5 strip per day with a now line) and Week view. An entry shows

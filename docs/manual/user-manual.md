@@ -106,9 +106,9 @@ from the Menu. You can change the size of buttons and windows with **UI scale** 
 ![The character sheet's Identity tab](screenshots/character-sheet.webp)
 
 It has four tabs. **Identity** shows your Reputation and, in its own box, your social capital.
-**Stats** has your numbers and when **Task Help Request** is ready again. **Inventory** lists what
-you carry now and a log of pick-ups, deliveries and drops, each in its own box. **NPC
-interactions** is who you have dealt with.
+**Inventory** lists what you carry now and a log of pick-ups, deliveries and drops, each in its own
+box. **NPC interactions** is who you have dealt with. **Stats** has your numbers. When **Task Help
+Request** is ready again shows at the top.
 
 ### Marks overhead
 
@@ -318,19 +318,19 @@ you click them or chat to them. Some greet you once a day.
 Each coworker has a type, shown in their dialog with its color or colors. The colors are those of
 your social capital bars, and they tell you where talking to that person can move you most.
 
-| Type       | Scales                         | How much they can move you |
-| ---------- | ------------------------------ | -------------------------- |
-| Expert     | Competence                     | A lot                      |
-| Host       | Warmth                         | A lot                      |
-| Driver     | Assertiveness                  | A lot                      |
-| Keeper     | Conventionality                | A lot                      |
-| Mentor     | Competence, warmth             | Medium, on both            |
-| Strategist | Competence, assertiveness      | Medium, on both            |
-| Auditor    | Competence, conventionality    | Medium, on both            |
-| Champion   | Warmth, assertiveness          | Medium, on both            |
-| Diplomat   | Warmth, conventionality        | Medium, on both            |
-| Captain    | Assertiveness, conventionality | Medium, on both            |
-| Regular    | None (grey)                    | A little, on all four      |
+| Type       | Scales       | How much they can move you |
+| ---------- | ------------ | -------------------------- |
+| Expert     | Skill        | A lot                      |
+| Host       | Vibe         | A lot                      |
+| Driver     | Power        | A lot                      |
+| Keeper     | Rules        | A lot                      |
+| Mentor     | Skill, vibe  | Medium, on both            |
+| Strategist | Skill, power | Medium, on both            |
+| Auditor    | Skill, rules | Medium, on both            |
+| Champion   | Vibe, power  | Medium, on both            |
+| Diplomat   | Vibe, rules  | Medium, on both            |
+| Captain    | Power, rules | Medium, on both            |
+| Regular    | None (grey)  | A little, on all four      |
 
 This goes for test questions and for AI chat. A scenario may give one person their own strengths, or
 use types of its own.
@@ -339,7 +339,8 @@ use types of its own.
 
 Press **P** for the **People** directory, a list of every coworker that you can search: name, title,
 their type, their own room, where they are now, and what there is to do with them. A type reads
-**unknown** until you have been in the same room as that person.
+**Not met yet** until you have been in the same room as that person. The **Skill**, **Vibe**,
+**Power** and **Rules** buttons show only the people you have met whose type has that capital.
 
 ![The People directory: each coworker's type, room, place and what you can do](screenshots/people.webp)
 
@@ -356,16 +357,16 @@ room, hears it. Replies need a language model; a thought bubble shows while one 
 
 ### Social capital
 
-Four scales, each from -100 to 100, shown as colored bars: competence, warmth, assertiveness and
-conventionality. One answer or message moves a scale by up to 10 points. There are two ways, counted
+Four scales, each from -100 to 100, shown as colored bars: skill, vibe, power and
+rules. One answer or message moves a scale by up to 10 points. There are two ways, counted
 separately:
 
 - **Test social interaction** in a coworker's dialog: pick one of three answers. In many scenarios it
   matters which: think about who is asking and what they care about. A poor answer can cost points. Each coworker asks
   up to three per run; the gold circles by their badge show how many are used. It needs no language
   model.
-- **Chat** (with a language model): one chat a day with each coworker can be scored, and it counts
-  for half. Once today's chat has counted, a **blue circle** shows over their head until the next
+- **Chat** (with a language model): one chat a day with each coworker can be scored, within the range that
+  coworker's questions can give. Once today's chat has counted, a **blue circle** shows over their head until the next
   day. Repeating yourself scores nothing.
 
 ![Answer a test question, or with a language model chat once a day](diagrams/social.svg)

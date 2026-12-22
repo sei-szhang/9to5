@@ -1,4 +1,4 @@
-import type { PersonalityLook, WorkWeekRun } from "../workweek";
+import type { PersonalityLook, SocialAxis, WorkWeekRun } from "../workweek";
 
 /**
  * The People directory (P): everyone placed in the scenario, where they sit, where they are now and
@@ -72,6 +72,19 @@ export function directory(
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * The entries whose type stands for `axis` (SCR-872); people not met yet and neutral types never
+ * match. Without an axis, everyone.
+ */
+export function filterByCapital(
+  entries: readonly DirectoryEntry[],
+  axis: SocialAxis | undefined,
+): readonly DirectoryEntry[] {
+  return axis === undefined
+    ? entries
+    : entries.filter((e) => e.type?.capitals?.includes(axis) === true);
 }
 
 /** The entries whose text holds every word of `query`, ignoring case. */

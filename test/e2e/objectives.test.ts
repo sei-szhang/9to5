@@ -39,10 +39,10 @@ describe("Test: Objectives (SCR-531)", () => {
     const v = new Playtest(vic).run;
     expect(v.reputation).toBe(75);
     expect(v.social).toEqual({
-      competence: 40,
-      warmth: -20,
-      assertiveness: 35,
-      conventionality: 15,
+      skill: 40,
+      vibe: -20,
+      power: 35,
+      rules: 15,
     });
   });
 

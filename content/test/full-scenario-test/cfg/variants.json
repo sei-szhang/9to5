@@ -56,7 +56,7 @@
             },
             {
               "kind": "social",
-              "axis": "warmth",
+              "axis": "vibe",
               "min": -10
             }
           ],
@@ -81,6 +81,7 @@
         "finishes": "cfg/building-finishes.json",
         "access": "cfg/access.json",
         "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json",
         "endings": "cfg/endings.json"
       }
     },
@@ -97,10 +98,10 @@
       "start": {
         "reputation": 35,
         "social": {
-          "competence": 10,
-          "warmth": -15,
-          "assertiveness": 20,
-          "conventionality": -5
+          "skill": 10,
+          "vibe": -15,
+          "power": 20,
+          "rules": -5
         }
       },
       "objectives": [
@@ -113,12 +114,12 @@
             },
             {
               "kind": "social",
-              "axis": "competence",
+              "axis": "skill",
               "min": 10
             },
             {
               "kind": "social",
-              "axis": "assertiveness",
+              "axis": "power",
               "min": 15
             }
           ],
@@ -153,7 +154,7 @@
           "goals": [
             {
               "kind": "social",
-              "axis": "conventionality",
+              "axis": "rules",
               "min": -10
             }
           ],
@@ -180,6 +181,7 @@
         "finishes": "cfg/building-finishes.json",
         "access": "cfg/access.json",
         "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json",
         "endings": "cfg/endings.json"
       }
     }

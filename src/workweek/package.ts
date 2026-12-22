@@ -1,5 +1,6 @@
+import { upgradeAxisNames } from "./axis-names";
 import { z } from "zod";
-import { FACES, HEIGHTS, SIZES } from "../core";
+import { BOTTOMS, FACES, HEIGHTS, SIZES, TOPS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
 import type { StartValues } from "./objective-schema";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
@@ -22,7 +23,7 @@ export const VARIANTS_VERSION = 3;
 /** Format id of the avatars file (`cfg/avatars.json`, SCR-700). */
 export const AVATARS_FORMAT = "9to5-avatars";
 /** The avatars file version this build reads. */
-export const AVATARS_VERSION = 1;
+export const AVATARS_VERSION = 2;
 /** File extension of a scenario package. */
 export const PACKAGE_EXT = ".scnr";
 
@@ -40,6 +41,8 @@ const library = z.strictObject({
   decorationBank: path.optional(),
   /** Pictures for walls and floors (`9to5-image-bank`, SCR-550). */
   imageBank: path.optional(),
+  /** Music and sound clips (`9to5-audio-bank`, SCR-820). */
+  audioBank: path.optional(),
   socialQuestionBank: path.optional(),
   peopleBank: path,
   dialogueBank: path,
@@ -61,6 +64,11 @@ export const personLookSchema = z.strictObject({
   hair: z.boolean().optional(),
   hairColor: color.optional(),
   face: z.enum(FACES).optional(),
+  /** Clothes on the upper body, colored `clothingColor` (SCR-850); a long shirt when left out. */
+  top: z.enum(TOPS).optional(),
+  /** Clothes on the lower body; pants when left out. A dress covers them. */
+  bottom: z.enum(BOTTOMS).optional(),
+  bottomColor: color.optional(),
 });
 
 /** The range of a variant's `helpCooldownHours` (SCR-130). */
@@ -77,18 +85,19 @@ const adjustments = z.strictObject({
   reputation: adjust.optional(),
   social: z
     .strictObject({
-      competence: adjust.optional(),
-      warmth: adjust.optional(),
-      assertiveness: adjust.optional(),
-      conventionality: adjust.optional(),
+      skill: adjust.optional(),
+      vibe: adjust.optional(),
+      power: adjust.optional(),
+      rules: adjust.optional(),
     })
     .optional(),
 });
 
-/** Who the player is (SCR-620): a name, looks and optional strengths, separate from variants. */
-const avatar = z.strictObject({
-  id: z.string().regex(ID, "must be lower-case words with dashes"),
-  name: z.string().min(1).max(60),
+/** The longest first or last name. */
+export const NAME_PART_MAX = 30;
+
+/** Everything about an avatar but its name. */
+const avatarBody = {
   /** Looks: height, size, skin, clothing, hair, hair color and face (SCR-052). */
   person: personLookSchema.default({}),
   adjust: adjustments
@@ -96,7 +105,42 @@ const avatar = z.strictObject({
       "Strengths and weaknesses, added to a variant's starting values. Keep them small: never enough to meet a Monday goal before the day begins or to start below a Reputation floor.",
     )
     .optional(),
+};
+
+/** Who the player is (SCR-620): a name, looks and optional strengths, separate from variants. */
+const avatar = z.strictObject({
+  id: z.string().regex(ID, "must be lower-case words with dashes"),
+  /** What coworkers call the player; `{first}` in texts. */
+  firstName: z.string().min(1).max(NAME_PART_MAX),
+  /** `{last}` in texts. */
+  lastName: z.string().max(NAME_PART_MAX).optional(),
+  ...avatarBody,
 });
+
+/** An avatar as files before version 2 wrote it: one `name` (SCR-851). */
+const avatarV1 = z.strictObject({
+  id: z.string().regex(ID, "must be lower-case words with dashes"),
+  name: z.string().min(1).max(60),
+  ...avatarBody,
+});
+
+/** A full name as first and last: the last name is what follows the first space. */
+export function splitName(name: string): { firstName: string; lastName?: string } {
+  const [firstName = "", ...rest] = name.trim().split(/\s+/);
+  const lastName = rest.join(" ");
+  return { firstName, ...(lastName ? { lastName } : {}) };
+}
+
+/** An old avatar in today's shape. */
+function fromNamed(old: z.infer<typeof avatarV1>): z.infer<typeof avatar> {
+  const { name, ...rest } = old;
+  return { ...rest, ...splitName(name) };
+}
+
+/** A parsed avatar with its full name. */
+function withName(a: z.infer<typeof avatar>): ScenarioAvatar {
+  return { ...a, name: a.lastName ? `${a.firstName} ${a.lastName}` : a.firstName };
+}
 
 const config = z.strictObject({
   setup: path,
@@ -106,6 +150,8 @@ const config = z.strictObject({
   finishes: path.optional(),
   /** Where pictures hang and lie (`9to5-picture-layout`, SCR-550). */
   pictures: path.optional(),
+  /** Which clip plays where (`9to5-sound-layout`, SCR-820). */
+  sounds: path.optional(),
   /** Locked doors and closed floors (`9to5-access`, SCR-201). */
   access: path.optional(),
   /** The texts a finished week ends with (`9to5-endings`, SCR-572). */
@@ -150,21 +196,34 @@ const variant = z.strictObject({
   config,
 });
 
-/** Who the player can be, as a list (in the avatars file, and inside version 2 variants files). */
-const avatarList = z
-  .array(avatar)
-  .min(1)
-  .describe(
-    "Who the player can be. Any avatar plays any variant, so write {player}, never a name, in the scenario's texts.",
-  );
+const AVATARS_TEXT =
+  "Who the player can be. Any avatar plays any variant, so write {player} (full name), {first} or {last}, never a name, in the scenario's texts.";
 
-/** The zod schema of an avatars file (`cfg/avatars.json`), version 1 (SCR-700). */
+/** The list inside version 2 variants files and version 1 avatars files. */
+const avatarListV1 = z.array(avatarV1).min(1).describe(AVATARS_TEXT);
+const avatarList = z.array(avatar).min(1).describe(AVATARS_TEXT);
+
+/** The zod schema of an avatars file (`cfg/avatars.json`), version 2 (SCR-851). */
 export const avatarsSchema = z.strictObject({
   format: z.literal(AVATARS_FORMAT),
   version: z.literal(AVATARS_VERSION),
   id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
   avatars: avatarList,
 });
+
+/** Version 1 of the avatars file (SCR-700): one `name` per avatar. It still loads. */
+const avatarsV1Schema = z.strictObject({
+  ...avatarsSchema.shape,
+  version: z.literal(1),
+  avatars: avatarListV1,
+});
+
+/** A version 1 avatars document as version 2; undefined when it is not one. */
+export function upgradeAvatars(doc: unknown): z.infer<typeof avatarsSchema> | undefined {
+  const old = avatarsV1Schema.safeParse(doc);
+  if (!old.success) return undefined;
+  return { ...old.data, version: AVATARS_VERSION, avatars: old.data.avatars.map(fromNamed) };
+}
 
 /** The zod schema of a variants file (`cfg/variants.json`), version 3. */
 export const variantsSchema = z.strictObject({
@@ -178,7 +237,7 @@ export const variantsSchema = z.strictObject({
 const variantsV2Schema = z.strictObject({
   ...variantsSchema.shape,
   version: z.literal(2),
-  avatars: avatarList,
+  avatars: avatarListV1,
 });
 
 /** A version 1 variant held its player (name, title, start room, looks) itself. */
@@ -201,7 +260,7 @@ const variantsV1Schema = z.strictObject({
  * with the same name and looks become one), which stays that variant's default.
  */
 function fromV1(old: z.infer<typeof variantsV1Schema>): z.infer<typeof variantsV2Schema> {
-  const avatars = new Map<string, ScenarioAvatar>();
+  const avatars = new Map<string, z.infer<typeof avatarV1>>();
   const variants = old.variants.map(({ player, ...v }) => {
     const { name, title, person, startRoom: room } = player;
     const key = JSON.stringify([name, person]);
@@ -228,8 +287,14 @@ export function splitAvatars(
   }
   const { avatars, ...rest } = old;
   if (!Array.isArray(avatars)) return undefined;
+  const named = z.array(avatarV1).safeParse(avatars);
+  if (!named.success) return undefined;
   return {
-    avatars: { format: AVATARS_FORMAT, version: AVATARS_VERSION, avatars },
+    avatars: {
+      format: AVATARS_FORMAT,
+      version: AVATARS_VERSION,
+      avatars: named.data.map(fromNamed),
+    },
     variants: { ...rest, version: VARIANTS_VERSION },
   };
 }
@@ -264,7 +329,10 @@ export interface ScenarioPackage extends Omit<PackageFile, "variants" | "avatars
   readonly variants: readonly ScenarioVariant[];
 }
 /** One avatar: who the player is. */
-export type ScenarioAvatar = z.infer<typeof avatar>;
+export type ScenarioAvatar = z.infer<typeof avatar> & {
+  /** First and last name together. */
+  readonly name: string;
+};
 /** An avatar's strengths and weaknesses. */
 export type AvatarAdjust = z.infer<typeof adjustments>;
 /** One variant: what a run is like and the Manifest elements it plays with. */
@@ -274,6 +342,8 @@ export type VariantIntro = z.infer<typeof intro>;
 /** Who the player is in a run: the avatar with the variant's job title and start room. */
 export interface PlayerIdentity {
   readonly name: string;
+  readonly firstName: string;
+  readonly lastName?: string | undefined;
   readonly title: string;
   readonly startRoom?: z.infer<typeof startRoom> | undefined;
   readonly person: ScenarioAvatar["person"];
@@ -340,7 +410,8 @@ export function readVariants(file: string, doc: unknown): VariantsRead {
   if (!parsed.success)
     return { avatars: undefined, variants: [], problems: issuesOf(file, parsed.error.issues) };
   const { variants } = parsed.data;
-  const avatars = "avatars" in parsed.data ? parsed.data.avatars : undefined;
+  const avatars =
+    "avatars" in parsed.data ? parsed.data.avatars.map((a) => withName(fromNamed(a))) : undefined;
   return { avatars, variants, problems: duplicates(file, "variant", variants) };
 }
 
@@ -349,9 +420,11 @@ export function readAvatars(
   file: string,
   doc: unknown,
 ): { readonly avatars: readonly ScenarioAvatar[]; readonly problems: ScenarioProblem[] } {
+  const old = upgradeAvatars(doc);
+  if (old) return { avatars: old.avatars.map(withName), problems: [] };
   const parsed = avatarsSchema.safeParse(doc);
   if (!parsed.success) return { avatars: [], problems: issuesOf(file, parsed.error.issues) };
-  return { avatars: parsed.data.avatars, problems: [] };
+  return { avatars: parsed.data.avatars.map(withName), problems: [] };
 }
 
 /** The variants and avatars a package names, from whichever files hold them. */
@@ -419,7 +492,7 @@ export function readPackage(file: string, doc: unknown, read: PathReader): Packa
   const cast =
     variantsFile === undefined
       ? { avatars: [], variants: [], problems: [] }
-      : readCast(file, variantsFile, avatarsFile, read);
+      : readCast(file, variantsFile, avatarsFile, (p) => upgradeAxisNames(read(p)));
   const problems: ScenarioProblem[] = [...cast.problems];
   if (variantsFile !== undefined && !rest.library) {
     problems.push({ file, id: undefined, message: "Variants need a library of banks." });
@@ -454,7 +527,14 @@ export function variantLabel(v: ScenarioVariant): string {
 
 /** The player of a run: the avatar in the variant's job and room. */
 export function playerOf(v: ScenarioVariant, a: ScenarioAvatar): PlayerIdentity {
-  return { name: a.name, title: v.title, startRoom: v.startRoom, person: a.person };
+  return {
+    name: a.name,
+    firstName: a.firstName,
+    lastName: a.lastName,
+    title: v.title,
+    startRoom: v.startRoom,
+    person: a.person,
+  };
 }
 
 /**
@@ -483,10 +563,20 @@ export function startWith(
   };
 }
 
-/** Puts the avatar's name where a scenario's texts say `{player}`. */
-export function withPlayerName<T>(value: T, name: string): T {
-  if (typeof value === "string") return value.replaceAll("{player}", () => name) as T;
-  if (Array.isArray(value)) return value.map((x: unknown) => withPlayerName(x, name)) as T;
+/** The names a scenario's texts can ask for. */
+export interface PlayerNames {
+  readonly name: string;
+  readonly firstName: string;
+  readonly lastName?: string | undefined;
+}
+
+/** Puts the avatar's names where texts say `{player}`, `{first}` or `{last}`. */
+export function withPlayerName<T>(value: T, who: PlayerNames): T {
+  if (typeof value === "string")
+    return value.replace(/\{(player|first|last)\}/g, (_, key: string) =>
+      key === "player" ? who.name : key === "first" ? who.firstName : (who.lastName ?? ""),
+    ) as T;
+  if (Array.isArray(value)) return value.map((x: unknown) => withPlayerName(x, who)) as T;
   if (
     value === null ||
     typeof value !== "object" ||
@@ -494,7 +584,7 @@ export function withPlayerName<T>(value: T, name: string): T {
   )
     return value;
   return Object.fromEntries(
-    Object.entries(value).map(([k, x]) => [k, withPlayerName(x, name)]),
+    Object.entries(value).map(([k, x]) => [k, withPlayerName(x, who)]),
   ) as T;
 }
 
@@ -539,6 +629,8 @@ export function loadListOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadList |
     ...(v.config.access !== undefined ? { access: v.config.access } : {}),
     ...(v.config.pictures !== undefined ? { pictures: v.config.pictures } : {}),
     ...(lib.imageBank !== undefined ? { imageBank: lib.imageBank } : {}),
+    ...(v.config.sounds !== undefined ? { sounds: v.config.sounds } : {}),
+    ...(lib.audioBank !== undefined ? { audioBank: lib.audioBank } : {}),
     ...(v.config.endings !== undefined ? { endings: v.config.endings } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),

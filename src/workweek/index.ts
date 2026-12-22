@@ -33,12 +33,14 @@ export {
 } from "./scenario";
 export * from "./greeting";
 export * from "./social";
+export { upgradeAxisNames } from "./axis-names";
 export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";
 export { endingOf, type Ending } from "./endings";
 export { glbJson, glbVariants } from "./glb";
 export * from "./images";
+export * from "./audio";
 export {
   basePp,
   hashString,

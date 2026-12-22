@@ -90,7 +90,10 @@ try {
   // The avatar radios are visually hidden, so their labels are clicked.
   await picker.getByRole("radio", { name: /Coordinator/ }).check();
   await picker.locator("label", { hasText: "Joy" }).click();
-  await picker.getByText("Reputation 39").waitFor({ timeout: TIMEOUT });
+  // The starting values are bars (SCR-790).
+  await picker
+    .locator('[role="meter"][aria-label="Reputation"][aria-valuenow="39"]')
+    .waitFor({ timeout: TIMEOUT });
   await picker.getByRole("radio", { name: /Analyst/ }).check();
   await picker.locator("label", { hasText: "Alice" }).click();
   await shot("2b-variant-popup");
@@ -163,7 +166,7 @@ try {
   await shot("3d-settings-game");
   step = "settings: order, fixed top, preview";
   const names = await settings.getByRole("tab").allInnerTexts();
-  const want = "Saves,Controls,Graphics and display,Language model,Game,Log";
+  const want = "Saves,Controls,Graphics and display,Audio,Language model,Game,Log";
   if (names.join() !== want) throw new Error(`Settings tabs are ${names.join()}`);
   const tops = new Set();
   for (const name of names) {
@@ -301,7 +304,8 @@ try {
     .getByText("No more questions this run")
     .waitFor({ timeout: TIMEOUT });
   if (!(await test.isDisabled())) throw new Error("Test social interaction still enabled after 3");
-  const rolls = await page.getByTestId("social-rolls").locator("tbody tr").count();
+  // One column per interaction, after the capital's name.
+  const rolls = (await page.getByTestId("social-rolls").locator("thead th").count()) - 1;
   if (rolls !== 3) throw new Error(`expected 3 social rolls, saw ${String(rolls)}`);
   if ((await page.getByTestId("social-hud").getByRole("meter").count()) !== 4) {
     throw new Error("the HUD does not show four social capital bars");

@@ -3,7 +3,7 @@ import { useState } from "preact/hooks";
 import { resolveLook, type PersonLookInput } from "../core";
 import { CloseButton } from "../ui";
 import {
-  formatStamp,
+  awardTotals,
   signed,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
@@ -24,8 +24,12 @@ export interface PlayerCard {
   readonly person: PersonLookInput | undefined;
 }
 
-/** The player when the scenario names nobody. */
-export const ANONYMOUS_PLAYER: PlayerCard = { name: "You", title: "", person: undefined };
+/** The player when the scenario names nobody, as in a Blueprint test (SCR-871). */
+export const ANONYMOUS_PLAYER: PlayerCard = {
+  name: "You",
+  title: "Scenario Tester",
+  person: undefined,
+};
 
 /** Attribute lines of a look: "Height: tall" and so on. */
 export function lookLines(person: PersonLookInput | undefined): [string, string][] {
@@ -34,7 +38,8 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
     ["Height", l.height],
     ["Size", l.size],
     ["Skin", l.skinColor],
-    ["Clothing", l.clothingColor],
+    ["Top", `${l.top} (${l.clothingColor})`],
+    ["Bottom", l.top === "dress" ? "covered by the dress" : `${l.bottom} (${l.bottomColor})`],
     ["Hair", l.hair ? `yes (${l.hairColor})` : "no"],
     ["Face", l.face],
   ];
@@ -42,9 +47,8 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
 
 /**
  * The character sheet (round-3 item 22): tabs Identity (attributes, EP, PP, Reputation, social
- * capital), Stats (scorecard so far, AI usage), Inventory (SCR-340) and NPC interactions; the Task
- * Help Request
- * cooldown sits top right.
+ * capital), Inventory (SCR-340), NPC interactions and Stats (scorecard so far, AI usage); the
+ * Task Help Request cooldown sits top right.
  */
 export function CharacterSheet(props: {
   readonly player: PlayerCard;
@@ -141,11 +145,14 @@ function IdentityTab(props: {
   );
 }
 
-/** Every social capital award of the run, newest first: who, when, how, and the deltas. */
+/**
+ * Social capital gained from each coworker (SCR-791): one row each, every award of the run added
+ * up, the most recently talked to first.
+ */
 export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element {
   const { run } = props;
-  const awards = [...run.socialAwards].reverse();
-  if (awards.length === 0) {
+  const rows = awardTotals(run.socialAwards);
+  if (rows.length === 0) {
     return (
       <p class="charsheet__empty" data-testid="social-awards-empty">
         No social capital yet. Use Test social interaction in a coworker's dialog, up to{" "}
@@ -158,7 +165,6 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
       <thead>
         <tr>
           <th scope="col">Who</th>
-          <th scope="col">When</th>
           {SOCIAL_AXES.map((a) => (
             <th
               key={a}
@@ -166,19 +172,15 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
               class="num"
               style={{ borderBottomColor: SOCIAL_AXIS_INFO[a].color }}
             >
-              {SOCIAL_AXIS_INFO[a].short}
+              {SOCIAL_AXIS_INFO[a].label}
             </th>
           ))}
         </tr>
       </thead>
       <tbody>
-        {awards.map((w, i) => (
-          <tr key={`${w.coworkerId}-${String(i)}`}>
-            <td>
-              {run.view(w.coworkerId)?.name ?? w.coworkerId}
-              {w.source === "test" ? " (test)" : ""}
-            </td>
-            <td>{formatStamp(w.minute)}</td>
+        {rows.map((w) => (
+          <tr key={w.coworkerId}>
+            <td>{run.view(w.coworkerId)?.name ?? w.coworkerId}</td>
             {SOCIAL_AXES.map((a) => (
               <td key={a} class="num">
                 {signed(w.scores[a])}
@@ -194,9 +196,9 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
 type SheetTab = "identity" | "stats" | "inventory" | "npc";
 const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
   { id: "identity", label: "Identity" },
-  { id: "stats", label: "Stats" },
   { id: "inventory", label: "Inventory" },
   { id: "npc", label: "NPC interactions" },
+  { id: "stats", label: "Stats" },
 ];
 
 /** Bar length, in game minutes, when there is no run (the 2-hour default). */

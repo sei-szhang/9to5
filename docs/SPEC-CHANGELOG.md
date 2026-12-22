@@ -17,7 +17,6 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
   longer disappears (`5e8d748`; SCR-640 to 642, D-690, #217).
 - Personality types, per-person greetings, work talks and chat manner, and one scored AI chat per
   coworker per day beside the offline question (`03e0b11`; SCR-670, SCR-671, D-720, #219).
-
 - A blue circle shows that today's AI chat with a coworker has counted (`ca28c6e`; SCR-672,
   #220).
 - The Help! pages and the manual show in-game screenshots where they showed the screen, taken by
@@ -25,6 +24,10 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - Minigame polish: feedback in every game, Submit for Cable Connect and Spot the Typo, drag and
   drop in Calendar Tetris, a longer Coffee Run, and one coworker per game in Test: Minigames
   (SCR-690 to SCR-693, #222).
+- A work talk can name its prompt for a day (SCR-710). Designs of premade scenarios live in
+  [scenario-designs/](scenario-designs/README.md), Launch Week first.
+- A Meeting Memory level can say whose faces to match: coworkers or people made up for the level
+  (SCR-711).
 
 ## 2.0 (2026-12-22)
 

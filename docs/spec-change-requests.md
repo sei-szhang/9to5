@@ -1289,6 +1289,24 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked for it, as the first JSON file that can be edited completely without reading it.
 - Impact on other modules / phases: `render` now exports the character figure; the shared form controls are for the next visual editors.
 
+## SCR-710: A work talk can name its prompt
+
+- Date / milestone: 2026-12-22 / Launch Week.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Personality types"); 05-gameplay.md §8 (work talk).
+- Change: a conversation offer in the setup takes an optional `promptId`. That day asks exactly this prompt, and no other day draws it. The checker reports an unknown prompt, one of another person, a meeting question, and a prompt named twice. Without the field a prompt is drawn as before.
+- Reason: a designed week has talks that only make sense on their day, such as a goodbye on Friday or the question that opens the stockroom on Tuesday.
+- Impact on other modules / phases: `workweek` (run, checks, softlock check); setup schema v3 gains an optional field. Sample: Priya on Monday in the Full Scenario Test.
+
+## SCR-711: Meeting Memory with chosen faces
+
+- Date / milestone: 2026-12-22 / Launch Week.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (files table); 05-gameplay.md §7.
+- Change: a Meeting Memory level takes an optional `people` list of four faces: a coworker (`personId`) or a person made up for the level (`name`, optional looks). The checker reports an unknown person and two faces with the same name. Without the list four coworkers are drawn as before.
+- Reason: a scenario can use the game to introduce the people of a new floor, or visitors who are not coworkers.
+- Impact on other modules / phases: `workweek` (rules, checks), the minigame view; the puzzle bank schema gains an optional field. Sample: `memory-visitors` in the Full Scenario Test.
+
 ## SCR-730: Settings previews, order and the Data tab
 
 - Date / milestone: 2026-12-22 / feedback wave.

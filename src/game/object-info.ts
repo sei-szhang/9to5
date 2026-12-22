@@ -146,7 +146,6 @@ function doorMenuInfos(model: FloorModel): Candidate[] {
     const lines = [
       rooms.length > 1 ? `Between ${rooms.join(" and ")}` : `In ${rooms[0] ?? "Outside"}`,
     ];
-    if (door.kind !== "opening") lines.push(door.closed ? "Closed: restricted area" : "Open");
     return {
       radius: Math.max(door.widthM / 2, 0.4),
       info: {

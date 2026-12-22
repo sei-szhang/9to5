@@ -1,6 +1,6 @@
 {
   "format": "9to5-blueprint",
-  "version": 1,
+  "version": 2,
   "building": {
     "id": "fb-schema-example",
     "name": "Schema example",
@@ -422,8 +422,7 @@
           ],
           "label": "105",
           "type": "storage",
-          "restricted": true,
-          "note": "Restricted: the door into it is a secure door."
+          "note": "A scenario's Access file can lock this door; the blueprint has no locks."
         },
         {
           "id": "f1-mail",
@@ -865,7 +864,7 @@
             6.6
           ],
           "space": "f1-corridor",
-          "note": "A badge reader beside the restricted storage door."
+          "note": "A badge reader beside the storage door."
         },
         {
           "id": "f1-poi-warning",

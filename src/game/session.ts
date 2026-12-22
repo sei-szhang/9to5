@@ -51,7 +51,8 @@ import {
   type FirstPersonInput,
 } from "./first-person";
 import type { MapMarker } from "./discovery";
-import { GreetingWatcher } from "../workweek";
+import { GreetingWatcher, type AccessState } from "../workweek";
+import { accessMarkers, encounterAccess, knownFloorAccess } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, markerAt, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge, FirstPersonCamera } from "../render";
@@ -231,6 +232,8 @@ export interface SessionOptions {
   readonly onComputer?: () => void;
   /** Work Week furnishings, coworkers, start computer and spawn (SCR-033). */
   readonly scene?: SessionScene | undefined;
+  /** Locked doors and floors of the run (SCR-201). */
+  readonly access?: AccessState | undefined;
   /** A coworker who greets says hello to the player (once a day each, SCR-170). */
   readonly onGreet?: (coworkerId: string) => void;
   /** The player uses a spot (talks to a coworker) within reach. */
@@ -352,6 +355,7 @@ export class GameSession {
       seed: options.seed,
       spawn,
       events: this.events,
+      access: options.access,
     });
     this.loop = new FixedStepLoop(this.sim, this.queue);
     this.renderer = createRenderer(options.canvas, {
@@ -531,18 +535,29 @@ export class GameSession {
   /** Rooms explored so far; lives as long as the run, so it carries over between days. */
   readonly discovery = new Discovery();
 
-  /** Restores explored rooms from a save: exactly the save's rooms, nothing explored since. */
+  /** Restores explored rooms from a save: exactly the save's rooms and known
+   * locks, nothing explored since. */
   restoreDiscovery(state: DiscoveryState): void {
     this.discovery.clear();
     for (const k of state.rooms) {
       const i = k.indexOf("/");
       this.discovery.discover(k.slice(0, i), [k.slice(i + 1)]);
     }
+    this.discovery.encounter(state.access ?? []);
   }
 
-  /** Map symbols of explored rooms on `floorId`. */
+  /** Map symbols of explored rooms on `floorId`, and of the locks the player knows there. */
   discoveredMarkers(floorId: string): readonly MapMarker[] {
-    return this.discovery.visible(this.options.scene?.markers ?? [], floorId);
+    const markers = this.discovery.visible(this.options.scene?.markers ?? [], floorId);
+    const access = this.options.access;
+    return access
+      ? [...accessMarkers(this.discovery, access, this.models.get(floorId)), ...markers]
+      : markers;
+  }
+
+  /** Whether a floor is locked, once the player knows (SCR-204); undefined for other floors. */
+  floorAccess(floorId: string): ReturnType<typeof knownFloorAccess> {
+    return knownFloorAccess(this.discovery, this.options.access, floorId);
   }
 
   private doorKey = "";
@@ -615,7 +630,11 @@ export class GameSession {
     const open = this.sim.doors.openOn(model.floorId);
     this.renderer.setOpenDoors(walking.length > 0 ? new Set([...open, ...walking]) : open);
     const shown = shownRooms(model, open, room);
-    this.discovery.discover(model.floorId, shown);
+    // A door left open far away shows its room, but only coming near it explores it (SCR-204).
+    this.discovery.discover(
+      model.floorId,
+      shownRooms(model, this.sim.doors.metOn(model.floorId), room),
+    );
     this.renderer.setHiddenRooms(
       new Set(
         model.geometry.slabs.filter((s) => s.enclosed && !shown.has(s.roomId)).map((s) => s.roomId),
@@ -641,6 +660,7 @@ export class GameSession {
     }
     this.syncFloor();
     this.syncDoors();
+    if (this.options.access) encounterAccess(this.discovery, this.options.access, this.sim);
     this.countWalk();
     for (const n of this.sim.notices.splice(0)) this.options.onNotice(n);
     const snaps = this.sim.snapshots();
@@ -1213,11 +1233,23 @@ export class GameSession {
       this.moveTo(target, interact);
       return true;
     }
+    const locked = this.options.access?.message(floorId);
+    if (locked !== undefined) {
+      this.discovery.encounter([floorId]);
+      this.options.onNotice(locked);
+      return false;
+    }
     return this.startLeg(floorId, target);
   }
 
   private startLeg(floorId: string, target: Vec2): boolean {
-    const leg = nextLeg(this.spec, this.sim.model, this.sim.playerTransform().pos, floorId);
+    const leg = nextLeg(
+      this.spec,
+      this.sim.model,
+      this.sim.playerTransform().pos,
+      floorId,
+      (id) => this.options.access?.message(id) === undefined,
+    );
     if (!leg) {
       this.route = undefined;
       const name = this.spec.floors.find((f) => f.id === floorId)?.name ?? floorId;

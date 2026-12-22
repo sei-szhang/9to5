@@ -1,0 +1,254 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "id": "fst-coworkers",
+  "personalities": [
+    {
+      "id": "delivery-focused",
+      "label": "Delivery focused",
+      "color": "#C46A39"
+    },
+    {
+      "id": "risk-aware",
+      "label": "Risk aware",
+      "color": "#4C78B8"
+    }
+  ],
+  "people": [
+    {
+      "id": "devon",
+      "name": "Devon Hale",
+      "title": "Delivery lead",
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12",
+        "face": "happy"
+      },
+      "socialCapital": {
+        "competence": [
+          {
+            "min": 0,
+            "max": 2
+          },
+          {
+            "min": 1,
+            "max": 3
+          },
+          {
+            "min": 1,
+            "max": 3
+          }
+        ],
+        "warmth": [
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": 0,
+            "max": 2
+          }
+        ],
+        "assertiveness": [
+          {
+            "min": 1,
+            "max": 3
+          },
+          {
+            "min": 0,
+            "max": 2
+          },
+          {
+            "min": 1,
+            "max": 3
+          }
+        ],
+        "conventionality": [
+          {
+            "min": -2,
+            "max": 0
+          },
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": -1,
+            "max": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "mira",
+      "name": "Mira Chen",
+      "title": "Quality engineer",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "neutral"
+      },
+      "socialCapital": {
+        "competence": [
+          {
+            "min": 1,
+            "max": 2
+          },
+          {
+            "min": 0,
+            "max": 2
+          },
+          {
+            "min": 1,
+            "max": 3
+          }
+        ],
+        "warmth": [
+          {
+            "min": -2,
+            "max": 0
+          },
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": 0,
+            "max": 1
+          }
+        ],
+        "assertiveness": [
+          {
+            "min": -2,
+            "max": 0
+          },
+          {
+            "min": -1,
+            "max": 0
+          },
+          {
+            "min": -1,
+            "max": 1
+          }
+        ],
+        "conventionality": [
+          {
+            "min": 1,
+            "max": 3
+          },
+          {
+            "min": 1,
+            "max": 2
+          },
+          {
+            "min": 0,
+            "max": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "sam",
+      "name": "Sam Ortiz",
+      "title": "Facilities coordinator",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#5B8C5A",
+        "hair": true,
+        "hairColor": "#d9b45a",
+        "face": "sad"
+      },
+      "socialCapital": {
+        "warmth": [
+          {
+            "min": 1,
+            "max": 3
+          },
+          {
+            "min": 1,
+            "max": 2
+          },
+          {
+            "min": 0,
+            "max": 3
+          }
+        ],
+        "conventionality": [
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": 0,
+            "max": 1
+          },
+          {
+            "min": -1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "priya",
+      "name": "Priya Nair",
+      "title": "Office manager",
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#c68642",
+        "clothingColor": "#B5523B",
+        "hair": true,
+        "hairColor": "#1b1b1b",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "theo",
+      "name": "Theo Brandt",
+      "title": "Mail clerk",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#3B6EA5",
+        "hair": false,
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "lena",
+      "name": "Lena Fischer",
+      "title": "Program manager",
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#7A4E9C",
+        "hair": true,
+        "hairColor": "#a0522d",
+        "face": "happy"
+      }
+    }
+  ]
+}

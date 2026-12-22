@@ -66,7 +66,6 @@ export function makeFloor(id: string, level: number, elevationM: number): FloorS
         label: `${level}01`,
         type: "office",
         bookable: false,
-        restricted: false,
         labelSource: "ocr",
       },
       {
@@ -78,7 +77,6 @@ export function makeFloor(id: string, level: number, elevationM: number): FloorS
         name: "CONF",
         type: "conference",
         bookable: true,
-        restricted: false,
         labelSource: "user",
       },
     ],
@@ -120,7 +118,6 @@ export function makeFloor(id: string, level: number, elevationM: number): FloorS
         roomId: `${id}-room-0002`,
       },
     ],
-    restrictedAreas: [],
     texts: [
       {
         id: `${id}-text-0001`,
@@ -140,7 +137,7 @@ export function makeFloor(id: string, level: number, elevationM: number): FloorS
 /** A valid two-floor building with a stair, an elevator and markers. */
 export function makeBuilding(): BuildingSpec {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     id: "6f1d2c3b-0000-4000-8000-000000000001",
     name: "Test Building",
     createdAt: "2026-12-14T15:00:00.000Z",

@@ -54,6 +54,7 @@ An arrow means "refers to ids in". If you rename or delete an id, fix everything
  player-schedule ---> blueprint (rooms), schedule-bank, task-bank
  gameplay-rules ----> task-bank, schedule-bank
  building-finishes -> blueprint (rooms), decoration-bank
+ access            -> blueprint (doors, floors); task-bank rewards `unlock` them
  variants ----------> blueprint (start room), and one setup / furnishings /
                       player-schedule / rules / finishes file each
 ```
@@ -79,6 +80,7 @@ An arrow means "refers to ids in". If you rename or delete an id, fix everything
 - `furnishings.json`: where each furnishing goes; any mix of palettes.
 - `player-schedule-setup.json`: which schedule entries your day uses and where they happen.
 - `gameplay-rules.json`: the numbers behind rewards, penalties and timing.
+- `access.json` (optional): which doors start open or locked, which floors are closed, and when they unlock.
 - `building-finishes.json`: which finish each room gets.
 
 ## When you save

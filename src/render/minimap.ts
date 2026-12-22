@@ -60,7 +60,7 @@ export function drawMinimapBase(
       else ctx.lineTo(q[0], q[1]);
     });
     ctx.closePath();
-    ctx.fillStyle = room.restricted ? "#5d6168" : (ROOM_FILL[room.type] ?? "#bdb9b0");
+    ctx.fillStyle = ROOM_FILL[room.type] ?? "#bdb9b0";
     ctx.fill();
   }
   ctx.strokeStyle = "#f2f1ed";

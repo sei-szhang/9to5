@@ -49,7 +49,7 @@ export const ELEMENTS: readonly {
     label: "Schedule",
     formats: ["9to5-schedule-bank", "9to5-player-schedule-setup"],
   },
-  { id: "rules", label: "Rules", formats: ["9to5-gameplay-rules"] },
+  { id: "rules", label: "Rules", formats: ["9to5-gameplay-rules", "9to5-access"] },
   { id: "quizzes", label: "Quizzes & puzzles", formats: ["9to5-trivia-bank", "9to5-puzzle-bank"] },
 ];
 
@@ -118,7 +118,7 @@ type LibKey =
   | "taskBank"
   | "scheduleBank"
   | "puzzleBanks";
-type CfgKey = "furnishingLayout" | "playerSchedule" | "rules" | "finishes";
+type CfgKey = "furnishingLayout" | "playerSchedule" | "rules" | "finishes" | "access";
 
 /** Which library and config entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
@@ -130,7 +130,7 @@ const ELEMENT_FILES: Readonly<
   dialogue: [["dialogueBank", "socialQuestionBank"], []],
   tasks: [["taskBank"], []],
   schedule: [["scheduleBank"], ["playerSchedule"]],
-  rules: [[], ["rules"]],
+  rules: [[], ["rules", "access"]],
   quizzes: [["triviaBank", "puzzleBanks"], []],
 };
 

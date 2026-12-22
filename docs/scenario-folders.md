@@ -25,7 +25,7 @@ content/user/my-office/
   cfg/                     configs: how a variant uses the library
     variants.json            the variants (who plays, where, with which configs)
     setup.json  furnishings.json  player-schedule-setup.json
-    gameplay-rules.json  building-finishes.json
+    gameplay-rules.json  building-finishes.json  access.json
 ```
 
 The `.scnr` file is named after its folder (`my-office/my-office.scnr`) and works like a C#
@@ -143,7 +143,8 @@ The Full Scenario Test's package and its variants file, shortened:
         "furnishingLayout": "cfg/furnishings.json",
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
-        "finishes": "cfg/building-finishes.json"
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json"
       }
     }
   ]
@@ -176,7 +177,7 @@ rooms are on it.
 | West office 101 (Alice), East office 102 (Bob), Team office 103                                          | Hoteling 201, Large conference 202 (double door), Break room 203                    |
 | Stairwell 107 (stairs up), Elevator (elevator door), **Lobby** (kind lobby, double door to outside)      | Stairwell (stairs down), Elevator, IT room 204                                      |
 | Small conference 104, Break room 105, Restroom 106                                                       | Open work area 205 (kind `open`, 8 m `opening`), Unlabeled room 206 (`unknown`)    |
-| Supply storage 108 (restricted), Mail 109, Copy 110                                                     | Utility 207 and a void over the mail and copy rooms                                  |
+| Supply storage 108             , Mail 109, Copy 110                                                     | Utility 207 and a void over the mail and copy rooms                                  |
 
 It also holds a column, a fixed counter, a planter (`other`) and a shaft (obstacles), every POI kind,
 the stairs and elevator connectors, notes, wall and floor heights, and the wall kinds. Routes from
@@ -241,4 +242,4 @@ Check a package outside the game with `python docs/workweek/tools/check_example.
 
 ## Focused test presets (SCR-150)
 
-Besides the Full Scenario Test, `content/preset/test-minigames/` ("Test: Minigames") and `content/preset/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. `content/preset/test-npc-behaviours/` ("Test: NPC behaviours", SCR-111) does the same for walking coworkers: Devon stays put, Priya walks to random rooms, Theo walks a route and Lena walks a route at fixed times, all starting in or beside the west office. `content/preset/test-meetings/` ("Test: Meetings", SCR-140) keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05. Be in the room while one is starting to join it: the morning sync has opening lines, two quizzes and a reputation question, the huddle a Sudoku and a quiz (SCR-210). A thread that changes a preset sets `modified` in its `.scnr` to the current time (a full ISO timestamp, SCR-191), so the lobby shows "Updated" until it is played again.
+Besides the Full Scenario Test, `content/preset/test-minigames/` ("Test: Minigames") and `content/preset/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. `content/preset/test-npc-behaviours/` ("Test: NPC behaviours", SCR-111) does the same for walking coworkers: Devon stays put, Priya walks to random rooms, Theo walks a route and Lena walks a route at fixed times, all starting in or beside the west office. `content/preset/test-meetings/` ("Test: Meetings", SCR-140) keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05. Be in the room while one is starting to join it: the morning sync has opening lines, two quizzes and a reputation question, the huddle a Sudoku and a quiz (SCR-210). `content/preset/test-access/` ("Test: Access", SCR-201) has a door that unlocks at 09:20, a storage door and floor 2 that open as task rewards, a room whose door starts open, and floor 3 closed until Tuesday. A thread that changes a preset sets `modified` in its `.scnr` to the current time (a full ISO timestamp, SCR-191), so the lobby shows "Updated" until it is played again.

@@ -4,7 +4,7 @@ import { finite, idSchema, POI_KINDS, ROOM_TYPES } from "../core";
 /** `format` value of a structured blueprint (SCR-028). */
 export const BLUEPRINT_FORMAT = "9to5-blueprint";
 /** Current `version` of the floor-plan format. */
-export const BLUEPRINT_VERSION = 1;
+export const BLUEPRINT_VERSION = 2;
 
 const positive = finite.refine((v) => v > 0, { error: "must be > 0" });
 /** `[x, y]` in meters, building frame: origin at a building corner, x right, y down. */
@@ -31,7 +31,6 @@ const space = z.strictObject({
   label: z.string().max(40).optional(),
   name: z.string().min(1).max(120).regex(/\S/),
   type: z.enum(ROOM_TYPES).optional(),
-  restricted: z.boolean().default(false),
   note,
 });
 
@@ -100,7 +99,7 @@ const start = z.strictObject({
   name: z.string().max(80).optional(),
 });
 
-/** Schema of a `9to5-blueprint` v1 file. Strict: unknown fields are problems, not ignored. */
+/** Schema of a `9to5-blueprint` v2 file. Strict: unknown fields are problems, not ignored. */
 export const blueprintSchema = z.strictObject({
   format: z.literal(BLUEPRINT_FORMAT),
   version: z.literal(BLUEPRINT_VERSION),

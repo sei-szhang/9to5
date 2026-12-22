@@ -11,7 +11,7 @@ import {
 } from "./primitives";
 
 /** Current `BuildingSpec` schema version (doc 03 §3). */
-export const BUILDING_SCHEMA_VERSION = 2;
+export const BUILDING_SCHEMA_VERSION = 3;
 
 /** Room types (doc 03 §3). */
 export const ROOM_TYPES = [
@@ -96,8 +96,6 @@ export const doorSchema = z.strictObject({
   leafLengthPx: positive.optional(),
   hostWallIds: z.array(idSchema),
   leadsOutside: z.boolean(),
-  /** Secure (badge) door: a connected space is restricted (blueprint, SCR-030). */
-  secure: z.boolean().optional(),
   /** Elevator car door: the connector id of the car it opens into (SCR-030). */
   elevatorId: idSchema.optional(),
 });
@@ -110,7 +108,6 @@ export const roomSchema = z.strictObject({
   name: z.string().max(120).optional(),
   type: z.enum(ROOM_TYPES),
   bookable: z.boolean(),
-  restricted: z.boolean(),
   labelSource: z.enum(["ocr", "user"]).optional(),
 });
 
@@ -141,9 +138,6 @@ export const bookableAreaSchema = z.strictObject({
   captionTruncated: z.boolean(),
   roomId: idSchema.optional(),
 });
-
-/** Restricted area outline (`RestrictedAreaSpec`). */
-export const restrictedAreaSchema = z.strictObject({ ...elementMeta, polygon: polygonSchema });
 
 /** OCR result kept for re-labeling (`TextItem`). */
 export const textItemSchema = z.strictObject({
@@ -190,7 +184,6 @@ export const floorSchema = z.strictObject({
   pois: z.array(poiSchema),
   obstacles: z.array(obstacleSchema),
   bookableAreas: z.array(bookableAreaSchema),
-  restrictedAreas: z.array(restrictedAreaSchema),
   texts: z.array(textItemSchema),
 });
 
@@ -264,8 +257,6 @@ export type PoiSpec = z.infer<typeof poiSchema>;
 export type ObstacleSpec = z.infer<typeof obstacleSchema>;
 /** Bookable area. */
 export type BookableAreaSpec = z.infer<typeof bookableAreaSchema>;
-/** Restricted area. */
-export type RestrictedAreaSpec = z.infer<typeof restrictedAreaSchema>;
 /** OCR text item. */
 export type TextItem = z.infer<typeof textItemSchema>;
 /** Vertical connector. */

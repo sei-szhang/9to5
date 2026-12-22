@@ -6,7 +6,6 @@ export interface RoomCandidate {
   readonly id: string;
   readonly type: RoomType;
   readonly bookable: boolean;
-  readonly restricted: boolean;
   readonly areaM2: number;
   /** `markers.extra` keys that point at this room. */
   readonly markers: readonly string[];
@@ -14,9 +13,9 @@ export interface RoomCandidate {
   readonly distanceM: number;
 }
 
-/** True when the room satisfies every constraint of the selector (doc 13 §7). Restricted rooms never match. */
+/** True when the room satisfies every constraint of the selector (doc 13 §7). */
 export function matchesRoomSelector(selector: RoomSelector, room: RoomCandidate): boolean {
-  if (room.restricted || !Number.isFinite(room.distanceM)) return false;
+  if (!Number.isFinite(room.distanceM)) return false;
   if (selector.roomType && !selector.roomType.includes(room.type)) return false;
   if (selector.bookable !== undefined && selector.bookable !== room.bookable) return false;
   if (selector.minAreaM2 !== undefined && room.areaM2 < selector.minAreaM2) return false;

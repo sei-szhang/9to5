@@ -1,17 +1,11 @@
 import { distanceToSegment, polygonContains, type Vec2 } from "../core";
 import type { PlanProblem } from "./problems";
-import {
-  OUTSIDE,
-  type Blueprint,
-  type PlanConnection,
-  type PlanFloor,
-  type PlanSpace,
-} from "./schema";
+import { OUTSIDE, type Blueprint, type PlanFloor, type PlanSpace } from "./schema";
 
 /**
- * Cross-object checks of the revised blueprint v1 contract (docs/blueprint-spec/authoring-handoff.md):
- * ID prefixes, display names, room numbers in names, overlaps, stacked elevator stops, exits and
- * gameplay access through secure doors. JSON Schema cannot express these.
+ * Cross-object checks of the blueprint v2 contract (docs/blueprint-spec/authoring-handoff.md):
+ * ID prefixes, display names, room numbers in names, overlaps, stacked elevator stops and
+ * exits. JSON Schema cannot express these.
  */
 type Out = PlanProblem[];
 type P = readonly [number, number];
@@ -34,13 +28,6 @@ const problem = (
 
 /** `fb` or `f<n>`: the part of an ID before the first dash. */
 export const idPrefix = (id: string): string => id.slice(0, id.indexOf("-"));
-
-/** True when a connection is secure: either connected space on its floor is restricted. */
-export function isSecureConnection(floor: PlanFloor, c: PlanConnection): boolean {
-  return c.connects.some(
-    (id) => id !== OUTSIDE && floor.spaces.some((s) => s.id === id && s.restricted),
-  );
-}
 
 function checkPrefixes(plan: Blueprint, out: Out): void {
   const owners = new Map<string, string>();
@@ -305,69 +292,6 @@ function checkExits(floor: PlanFloor, out: Out): void {
   }
 }
 
-const spaceAtStop = (plan: Blueprint, s: { floor: string; at: P }) =>
-  plan.floors.find((x) => x.id === s.floor)?.spaces.find((x) => polygonContains(x.polygon, s.at));
-
-/** Breadth-first search over an undirected edge list. */
-function reach(
-  edges: ReadonlyMap<string, readonly string[]>,
-  from: readonly string[],
-): Set<string> {
-  const queue = [...from];
-  const seen = new Set(queue);
-  for (let k = queue.shift(); k !== undefined; k = queue.shift())
-    for (const n of edges.get(k) ?? [])
-      if (!seen.has(n)) {
-        seen.add(n);
-        queue.push(n);
-      }
-  return seen;
-}
-
-/** Spaces that are not restricted but can only be reached through a secure door. */
-function checkGameplayAccess(plan: Blueprint, out: Out): void {
-  const key = (f: string, s: string): string => `${f}/${s}`;
-  const edges = new Map<string, string[]>();
-  const connected = new Set<string>();
-  const link = (a: string, b: string): void => {
-    edges.set(a, [...(edges.get(a) ?? []), b]);
-    edges.set(b, [...(edges.get(b) ?? []), a]);
-  };
-  for (const f of plan.floors)
-    for (const c of f.connections) {
-      for (const id of c.connects) connected.add(key(f.id, id));
-      if (!isSecureConnection(f, c)) link(key(f.id, c.connects[0]), key(f.id, c.connects[1]));
-    }
-  for (const c of plan.connectors) {
-    const nodes = c.stops.flatMap((s) => {
-      const sp = spaceAtStop(plan, s);
-      return sp && !sp.restricted ? [key(s.floor, sp.id)] : [];
-    });
-    for (const n of nodes.slice(1)) link(nodes[0] ?? n, n);
-  }
-  const seen = reach(
-    edges,
-    plan.starts.flatMap((s) => {
-      const sp = spaceAtStop(plan, s);
-      return sp ? [key(s.floor, sp.id)] : [];
-    }),
-  );
-  if (seen.size === 0) return;
-  for (const f of plan.floors)
-    for (const s of f.spaces)
-      if (!s.restricted && connected.has(key(f.id, s.id)) && !seen.has(key(f.id, s.id)))
-        out.push(
-          problem(
-            "warning",
-            "space-needs-badge",
-            f.id,
-            [s.id],
-            `${s.id} is not restricted, but a player without a badge cannot reach it.`,
-            "Check whether it should be restricted or needs another, ordinary door.",
-          ),
-        );
-}
-
 /** Runs the revised-contract checks on a schema-valid plan. */
 export function checkContract(plan: Blueprint, out: Out): void {
   checkPrefixes(plan, out);
@@ -378,5 +302,4 @@ export function checkContract(plan: Blueprint, out: Out): void {
   }
   checkElevatorStacks(plan, out);
   checkElevatorDoors(plan, out);
-  checkGameplayAccess(plan, out);
 }

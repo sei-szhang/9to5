@@ -1,5 +1,6 @@
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import type { WindowConfig } from "../world";
+import { checkAccess } from "./access-check";
 import { checkScenario, indexPlan } from "./check";
 import { resolveLayout } from "./furnish";
 import { glbJson, glbVariants } from "./glb";
@@ -121,6 +122,9 @@ export function loadScenario(
   const plan = check?.plan;
   if (!files || !plan || problems.length > 0) return { scenario: undefined, problems };
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
+  // The softlock check follows ids across files, so it needs them all to be right.
+  if (problems.length === 0)
+    problems.push(...checkAccess(files, plan, options.variant?.player.startRoom));
   if (problems.length > 0) return { scenario: undefined, problems };
   const layout = resolveLayout(files, plan);
   problems.push(...layout.problems);
@@ -186,9 +190,11 @@ export function checkReferences(
       continue;
     }
     const bankDir = dirOf(manifest.paths.furnishingBank);
+    const links = checkScenario(loaded.files, indexPlan(check.plan));
     add(
       [
-        ...checkScenario(loaded.files, indexPlan(check.plan)),
+        ...links,
+        ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.player.startRoom) : []),
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
       ],
       v.id,

@@ -7,6 +7,8 @@ export interface FloorOption {
   readonly level: number;
   /** "up" or "down" for stairs; undefined for elevators. */
   readonly direction: "up" | "down" | undefined;
+  /** Why the floor cannot be entered now (SCR-201); undefined when it can. */
+  readonly locked?: string | undefined;
 }
 
 /** What using a connector from a floor leads to (doc 08 §6). */

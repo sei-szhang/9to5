@@ -5,7 +5,7 @@
  */
 const TEMPLATE = `{
   "format": "9to5-blueprint",
-  "version": 1,
+  "version": 2,
   "building": {
     "id": "fb-new-scenario",
     "name": "__NAME__",

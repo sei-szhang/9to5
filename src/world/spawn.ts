@@ -217,9 +217,7 @@ export function roomSpawn(
   const candidates = building.floors.flatMap((f) =>
     f.rooms
       .filter((r) =>
-        pick
-          ? f.id === pick.floorId && r.id === pick.roomId
-          : !r.restricted && !NOT_A_START_ROOM.has(r.type),
+        pick ? f.id === pick.floorId && r.id === pick.roomId : !NOT_A_START_ROOM.has(r.type),
       )
       .map((r) => ({ floorId: f.id, roomId: r.id })),
   );

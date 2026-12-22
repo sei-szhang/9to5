@@ -1,0 +1,242 @@
+{
+  "format": "9to5-furnishing-layout",
+  "version": 2,
+  "id": "fst-layout",
+  "buildingId": "fb-full-scenario-test",
+  "placements": [
+    {
+      "id": "west-desk",
+      "furnishingId": "desk-computer",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "yawDeg": 0,
+      "canStart": true,
+      "atPct": [
+        50.0,
+        33.333333
+      ],
+      "paletteId": "warm"
+    },
+    {
+      "id": "east-desk",
+      "furnishingId": "desk-computer",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-east",
+      "yawDeg": 90,
+      "canStart": true,
+      "atPct": [
+        50.0,
+        33.333333
+      ],
+      "paletteId": "cool"
+    },
+    {
+      "id": "team-chair",
+      "furnishingId": "guest-chair",
+      "floorId": "f1-floor",
+      "spaceId": "f1-team-room",
+      "yawDeg": 180,
+      "atPct": [
+        75.0,
+        33.333333
+      ],
+      "paletteId": "cool"
+    },
+    {
+      "id": "break-water",
+      "furnishingId": "water-fountain",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "yawDeg": 180,
+      "atPct": [
+        25.0,
+        80.0
+      ],
+      "paletteId": "cool"
+    },
+    {
+      "id": "break-counter",
+      "furnishingId": "kitchen-counter",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "yawDeg": 0,
+      "interactionAt": [
+        14,
+        11.8
+      ],
+      "atPct": [
+        75.0,
+        80.0
+      ]
+    },
+    {
+      "id": "restroom-service",
+      "furnishingId": "restroom-fixture",
+      "floorId": "f1-floor",
+      "spaceId": "f1-restroom",
+      "yawDeg": 180,
+      "atPct": [
+        50.0,
+        75.0
+      ],
+      "paletteId": "warm"
+    },
+    {
+      "id": "break-shelf",
+      "furnishingId": "supply-shelf",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "yawDeg": 0,
+      "interactionAt": [
+        10,
+        10.4
+      ],
+      "atPct": [
+        12.5,
+        40.0
+      ]
+    },
+    {
+      "id": "conference-plant",
+      "furnishingId": "plant",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "yawDeg": 0,
+      "atPct": [
+        12.5,
+        66.666667
+      ]
+    },
+    {
+      "id": "team-desk",
+      "furnishingId": "desk",
+      "floorId": "f1-floor",
+      "spaceId": "f1-team-room",
+      "yawDeg": 0,
+      "atPct": [
+        37.5,
+        31.666667
+      ],
+      "paletteId": "warm"
+    },
+    {
+      "id": "break-fridge",
+      "furnishingId": "refrigerator",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "yawDeg": 90,
+      "atPct": [
+        87.5,
+        40.0
+      ],
+      "paletteId": "cool"
+    },
+    {
+      "id": "conference-table-center",
+      "furnishingId": "conference-table",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "yawDeg": 0,
+      "scale": 0.9,
+      "atPct": [
+        50.0,
+        51.666667
+      ],
+      "paletteId": "warm"
+    },
+    {
+      "id": "conference-chair-north",
+      "furnishingId": "guest-chair",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "yawDeg": 0,
+      "atPct": [
+        50.0,
+        32.333333
+      ],
+      "paletteId": "warm"
+    },
+    {
+      "id": "conference-chair-south",
+      "furnishingId": "guest-chair",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "yawDeg": 180,
+      "atPct": [
+        50.0,
+        71.0
+      ],
+      "paletteId": "cool"
+    },
+    {
+      "id": "lobby-plant",
+      "furnishingId": "plant",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "yawDeg": 0,
+      "at": [
+        34.4,
+        5.0
+      ]
+    },
+    {
+      "id": "hoteling-desk",
+      "furnishingId": "desk-computer",
+      "floorId": "f2-floor",
+      "spaceId": "f2-hoteling",
+      "yawDeg": 0,
+      "atPct": [
+        50.0,
+        40.0
+      ]
+    },
+    {
+      "id": "conference-table-upstairs",
+      "furnishingId": "conference-table",
+      "floorId": "f2-floor",
+      "spaceId": "f2-conference",
+      "yawDeg": 0,
+      "atPct": [
+        50.0,
+        50.0
+      ]
+    },
+    {
+      "id": "upstairs-fridge",
+      "furnishingId": "refrigerator",
+      "floorId": "f2-floor",
+      "spaceId": "f2-break",
+      "yawDeg": 90,
+      "atPct": [
+        87.5,
+        40.0
+      ]
+    },
+    {
+      "id": "it-chair",
+      "furnishingId": "guest-chair",
+      "floorId": "f2-floor",
+      "spaceId": "f2-it",
+      "yawDeg": 180,
+      "atPct": [
+        50.0,
+        50.0
+      ]
+    },
+    {
+      "id": "west-parcel",
+      "furnishingId": "supply-shelf",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "yawDeg": 0,
+      "atPct": [
+        10.0,
+        20.0
+      ],
+      "interactionAt": [
+        1.9,
+        1.2
+      ]
+    }
+  ]
+}

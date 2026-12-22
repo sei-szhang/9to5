@@ -43,6 +43,7 @@ describe("Start-of-run popup and Help! app (round 3b item 7)", () => {
       "tasks",
       "points",
       "calendar",
+      "access",
     ]);
     expect(new Set(HELP_PAGES.map((p) => p.id)).size).toBe(n);
     for (const p of HELP_PAGES) expect(p.points.length).toBeGreaterThan(0);

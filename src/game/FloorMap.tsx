@@ -56,7 +56,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
     <div class="play__map-scrim">
       <div class="play__map" role="dialog" aria-modal="true" aria-label="Building map">
         <MapHeader
-          floors={[...spec.floors].sort((a, b) => a.level - b.level)}
+          floors={floorTabs(spec, session)}
           floorId={floorId}
           query={query}
           onFloor={setFloorId}
@@ -103,9 +103,34 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
             />
           ) : null}
         </div>
+        <AccessNote session={session} floorId={floorId} />
         <MapHint />
       </div>
     </div>
+  );
+}
+
+/** The floor buttons, bottom floor first; a floor the player knows is locked says so (SCR-204). */
+function floorTabs(spec: BuildingSpec, session: GameSession): { id: string; name: string }[] {
+  return [...spec.floors]
+    .sort((a, b) => a.level - b.level)
+    .map((f) => ({
+      id: f.id,
+      name: session.floorAccess(f.id)?.locked ? `${f.name} (locked)` : f.name,
+    }));
+}
+
+/** Why the shown floor is locked, or that it is open now, once the player knows. */
+function AccessNote(props: {
+  readonly session: GameSession;
+  readonly floorId: string;
+}): JSX.Element | null {
+  const access = props.session.floorAccess(props.floorId);
+  if (!access) return null;
+  return (
+    <p class="play__map-access" data-locked={access.locked}>
+      {access.text}
+    </p>
   );
 }
 
@@ -113,8 +138,9 @@ function MapHint(): JSX.Element {
   return (
     <p class="play__map-hint">
       Click a room to walk there. Symbols mark computers and people in rooms you have explored, and
-      every meeting room (purple); hover one to see what it is. Rooms on other floors are reached by
-      stairs or elevator.
+      every meeting room (purple). A padlock marks a door with a lock you came across: red is
+      locked, green is unlocked. Hover a symbol to see what it is. Rooms on other floors are reached
+      by stairs or elevator.
     </p>
   );
 }

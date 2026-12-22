@@ -1,6 +1,6 @@
 {
   "format": "9to5-blueprint",
-  "version": 1,
+  "version": 2,
   "building": {
     "id": "fb-full-scenario-test",
     "name": "Full Scenario Test office",
@@ -223,7 +223,6 @@
           "name": "West office 101",
           "label": "101",
           "type": "office",
-          "restricted": false,
           "polygon": [
             [
               0,
@@ -249,7 +248,6 @@
           "name": "East office 102",
           "label": "102",
           "type": "office",
-          "restricted": false,
           "polygon": [
             [
               8,
@@ -275,7 +273,6 @@
           "name": "Team office 103",
           "label": "103",
           "type": "office",
-          "restricted": false,
           "polygon": [
             [
               16,
@@ -301,7 +298,6 @@
           "name": "Small conference room 104",
           "label": "104",
           "type": "conference",
-          "restricted": false,
           "polygon": [
             [
               0,
@@ -327,7 +323,6 @@
           "name": "Break room 105",
           "label": "105",
           "type": "kitchen",
-          "restricted": false,
           "polygon": [
             [
               8,
@@ -353,7 +348,6 @@
           "name": "Restroom 106",
           "label": "106",
           "type": "restroom",
-          "restricted": false,
           "polygon": [
             [
               16,
@@ -402,7 +396,6 @@
           "name": "Stairwell 107",
           "label": "107",
           "type": "stair",
-          "restricted": false,
           "polygon": [
             [
               24,
@@ -428,7 +421,6 @@
           "kind": "room",
           "name": "Elevator",
           "type": "elevator",
-          "restricted": false,
           "polygon": [
             [
               27,
@@ -454,7 +446,6 @@
           "kind": "lobby",
           "name": "Lobby",
           "type": "lobby",
-          "restricted": false,
           "polygon": [
             [
               29,
@@ -480,7 +471,6 @@
           "name": "Supply storage 108",
           "label": "108",
           "type": "storage",
-          "restricted": true,
           "polygon": [
             [
               24,
@@ -499,7 +489,7 @@
               14
             ]
           ],
-          "note": "Restricted: the door into it is a secure door."
+          "note": "A scenario's Access file can lock this door; the blueprint has no locks."
         },
         {
           "id": "f1-mail",
@@ -507,7 +497,6 @@
           "name": "Mail room 109",
           "label": "109",
           "type": "mail",
-          "restricted": false,
           "polygon": [
             [
               29,
@@ -533,7 +522,6 @@
           "name": "Copy room 110",
           "label": "110",
           "type": "copy",
-          "restricted": false,
           "polygon": [
             [
               33,
@@ -940,7 +928,7 @@
             7.6
           ],
           "space": "f1-corridor",
-          "note": "A badge reader beside the restricted storage door."
+          "note": "A badge reader beside the storage door."
         },
         {
           "id": "f1-poi-warning",
@@ -1169,7 +1157,6 @@
           "name": "Hoteling room 201",
           "label": "201",
           "type": "hoteling",
-          "restricted": false,
           "polygon": [
             [
               0,
@@ -1195,7 +1182,6 @@
           "name": "Large conference room 202",
           "label": "202",
           "type": "conference",
-          "restricted": false,
           "polygon": [
             [
               8,
@@ -1221,7 +1207,6 @@
           "name": "Break room 203",
           "label": "203",
           "type": "break",
-          "restricted": false,
           "polygon": [
             [
               16,
@@ -1246,7 +1231,6 @@
           "kind": "room",
           "name": "Stairwell",
           "type": "stair",
-          "restricted": false,
           "polygon": [
             [
               24,
@@ -1271,7 +1255,6 @@
           "kind": "room",
           "name": "Elevator",
           "type": "elevator",
-          "restricted": false,
           "polygon": [
             [
               27,
@@ -1297,7 +1280,6 @@
           "name": "IT room 204",
           "label": "204",
           "type": "it",
-          "restricted": false,
           "polygon": [
             [
               29,
@@ -1322,7 +1304,6 @@
           "kind": "corridor",
           "name": "Main corridor",
           "type": "corridor",
-          "restricted": false,
           "polygon": [
             [
               0,
@@ -1348,7 +1329,6 @@
           "name": "Open work area 205",
           "label": "205",
           "type": "open-work",
-          "restricted": false,
           "polygon": [
             [
               0,
@@ -1375,7 +1355,6 @@
           "name": "Unlabeled room 206",
           "label": "206",
           "type": "unknown",
-          "restricted": false,
           "polygon": [
             [
               16,
@@ -1402,7 +1381,6 @@
           "name": "Utility room 207",
           "label": "207",
           "type": "utility",
-          "restricted": false,
           "polygon": [
             [
               24,
@@ -1796,7 +1774,6 @@
           "name": "Lounge 301",
           "label": "301",
           "type": "break",
-          "restricted": false,
           "polygon": [
             [
               0,
@@ -1822,7 +1799,6 @@
           "name": "Library 302",
           "label": "302",
           "type": "storage",
-          "restricted": false,
           "polygon": [
             [
               12,
@@ -1847,7 +1823,6 @@
           "kind": "room",
           "name": "Stairwell",
           "type": "stair",
-          "restricted": false,
           "polygon": [
             [
               24,
@@ -1872,7 +1847,6 @@
           "kind": "room",
           "name": "Elevator",
           "type": "elevator",
-          "restricted": false,
           "polygon": [
             [
               27,
@@ -1898,7 +1872,6 @@
           "name": "Corner office 303",
           "label": "303",
           "type": "office",
-          "restricted": false,
           "polygon": [
             [
               29,
@@ -1923,7 +1896,6 @@
           "kind": "corridor",
           "name": "Top corridor",
           "type": "corridor",
-          "restricted": false,
           "polygon": [
             [
               0,

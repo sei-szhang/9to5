@@ -4,10 +4,10 @@ import type { FloorModel } from "../world";
 import { blockerOverlap, type DoorBlocker } from "./doors";
 
 /** Cell flags the circle's center may never be in. */
-const CENTER_BLOCKED = CellFlag.OUTSIDE | CellFlag.RESTRICTED | CellFlag.OBSTACLE;
+const CENTER_BLOCKED = CellFlag.OUTSIDE | CellFlag.OBSTACLE;
 
 /**
- * How deep (meters) a circle reaches into walls, obstacles or restricted areas (exact geometry,
+ * How deep (meters) a circle reaches into walls or obstacles (exact geometry,
  * SCR-016). A center outside the building counts as fully blocked. 0 means free.
  */
 export function circleOverlap(

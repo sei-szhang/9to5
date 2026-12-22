@@ -48,11 +48,7 @@ function applyCommand(sim: Simulation, c: Command): void {
       return;
     }
     case "ChooseFloor":
-      if (
-        sim.choice?.connectorId === c.connectorId &&
-        sim.choice.options.some((o) => o.floorId === c.floorId)
-      )
-        sim.startTransition(c.floorId, c.connectorId);
+      chooseFloor(sim, c.connectorId, c.floorId);
       return;
     case "CancelChoice":
       sim.choice = undefined;
@@ -60,8 +56,24 @@ function applyCommand(sim: Simulation, c: Command): void {
   }
 }
 
+function chooseFloor(sim: Simulation, connectorId: string, floorId: string): void {
+  if (sim.choice?.connectorId !== connectorId) return;
+  if (!sim.choice.options.some((o) => o.floorId === floorId)) return;
+  const locked = sim.options.access?.message(floorId);
+  if (locked === undefined) {
+    sim.startTransition(floorId, connectorId);
+    return;
+  }
+  sim.choice = undefined;
+  sim.notices.push(locked);
+}
+
 function startPath(sim: Simulation, target: Vec2, interact: string | undefined): void {
-  const found = sim.nav.find(sim.playerTransform().pos, target);
+  const from = sim.playerTransform().pos;
+  const free = sim.nav.find(from, target);
+  // With no way around, walk up to the locked door that is in the way and be told about it.
+  const toLock = !free.ok && sim.nav !== sim.openNav;
+  const found = toLock ? sim.openNav.find(from, target) : free;
   if (!found.ok) {
     sim.notices.push(
       found.error.message === "Can't go there." ? "Can't go there." : "Can't find a way there.",
@@ -75,7 +87,8 @@ function startPath(sim: Simulation, target: Vec2, interact: string | undefined):
     waypoints: waypoints.length > 0 ? [...waypoints] : [found.value.target],
     index: 0,
     target: found.value.target,
-    interact,
+    interact: toLock ? undefined : interact,
+    toLock,
     stuck: 0,
     best: Infinity,
     repaths: 0,

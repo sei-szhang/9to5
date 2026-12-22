@@ -71,6 +71,8 @@ const config = z.strictObject({
   playerSchedule: path,
   rules: path,
   finishes: path.optional(),
+  /** Locked doors and closed floors (`9to5-access`, SCR-201). */
+  access: path.optional(),
 });
 
 /** The text of the popup shown when a run starts (round 3b item 7). Every field is optional. */
@@ -264,6 +266,7 @@ export function manifestOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadManife
     playerSchedule: v.config.playerSchedule,
     rules: v.config.rules,
     ...(v.config.finishes !== undefined ? { finishes: v.config.finishes } : {}),
+    ...(v.config.access !== undefined ? { access: v.config.access } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
   };

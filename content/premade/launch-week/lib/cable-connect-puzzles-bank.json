@@ -1,0 +1,44 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "launch-week-cable-connect",
+  "gameType": "cable-connect",
+  "puzzles": [
+    {
+      "id": "test-bench",
+      "difficulty": "easy",
+      "pairs": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      ]
+    }
+  ]
+}

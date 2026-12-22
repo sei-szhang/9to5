@@ -1,0 +1,1066 @@
+{
+  "format": "9to5-trivia-bank",
+  "version": 1,
+  "id": "launch-week-quizzes",
+  "categories": [
+    {
+      "id": "topple",
+      "label": "Topple & Co.",
+      "subcategories": [
+        {
+          "id": "house",
+          "label": "House rules"
+        },
+        {
+          "id": "bench",
+          "label": "Otto’s bench"
+        },
+        {
+          "id": "story",
+          "label": "The story of Wobbert"
+        },
+        {
+          "id": "times-tue",
+          "label": "The Topple Times, Tuesday"
+        },
+        {
+          "id": "times-wed",
+          "label": "The Topple Times, Wednesday"
+        },
+        {
+          "id": "times-thu",
+          "label": "The Topple Times, Thursday"
+        },
+        {
+          "id": "times-fri",
+          "label": "The Topple Times, Friday"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "rules-fallen-toy",
+      "categoryId": "topple",
+      "subcategoryId": "house",
+      "difficulty": "easy",
+      "question": "What do the house rules ask you to do when a toy falls over?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Report it to Marcus"
+        },
+        {
+          "id": "b",
+          "text": "Pick it up and say “Oopsy-topple”"
+        },
+        {
+          "id": "c",
+          "text": "Leave it for Gus to collect"
+        },
+        {
+          "id": "d",
+          "text": "Put it in the glass case"
+        },
+        {
+          "id": "e",
+          "text": "Ring the lobby bell twice"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "It is rule one in Nell’s welcome mail."
+    },
+    {
+      "id": "rules-launch",
+      "categoryId": "topple",
+      "subcategoryId": "house",
+      "difficulty": "easy",
+      "question": "When is Wobbert’s launch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Friday at 9:00 AM"
+        },
+        {
+          "id": "b",
+          "text": "Thursday at 3:00 PM"
+        },
+        {
+          "id": "c",
+          "text": "Wednesday at noon"
+        },
+        {
+          "id": "d",
+          "text": "Next Monday"
+        },
+        {
+          "id": "e",
+          "text": "Friday at 2:00 PM"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "The welcome mail says Friday, 2:00 PM."
+    },
+    {
+      "id": "tool-key",
+      "categoryId": "topple",
+      "subcategoryId": "bench",
+      "difficulty": "easy",
+      "question": "What turns Wobbert’s spring?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A crank on his belly"
+        },
+        {
+          "id": "b",
+          "text": "A battery"
+        },
+        {
+          "id": "c",
+          "text": "A wind-up key"
+        },
+        {
+          "id": "d",
+          "text": "His beak"
+        },
+        {
+          "id": "e",
+          "text": "A pull string"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "The parts poster in the workshop lists one wind-up key."
+    },
+    {
+      "id": "tool-boots",
+      "categoryId": "topple",
+      "subcategoryId": "bench",
+      "difficulty": "easy",
+      "question": "According to the parts poster, what are Wobbert’s boots stuffed with?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wool"
+        },
+        {
+          "id": "b",
+          "text": "Sand"
+        },
+        {
+          "id": "c",
+          "text": "Feathers"
+        },
+        {
+          "id": "d",
+          "text": "Newspaper"
+        },
+        {
+          "id": "e",
+          "text": "Beans"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Two boots, stuffed with wool. Nothing else is on the list."
+    },
+    {
+      "id": "check-box",
+      "categoryId": "topple",
+      "subcategoryId": "story",
+      "difficulty": "easy",
+      "question": "What does it say on Wobbert’s box?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wind me up and run."
+        },
+        {
+          "id": "b",
+          "text": "The penguin that never falls."
+        },
+        {
+          "id": "c",
+          "text": "Toddles since 1962."
+        },
+        {
+          "id": "d",
+          "text": "Falls down. Gets up."
+        },
+        {
+          "id": "e",
+          "text": "Batteries not included."
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "“Falls down. Gets up.” So far he does the first half."
+    },
+    {
+      "id": "check-result",
+      "categoryId": "topple",
+      "subcategoryId": "story",
+      "difficulty": "easy",
+      "question": "What did the sample do in the check?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "He walked off the table"
+        },
+        {
+          "id": "b",
+          "text": "He fell over and stayed down"
+        },
+        {
+          "id": "c",
+          "text": "He got up by himself"
+        },
+        {
+          "id": "d",
+          "text": "He would not wind up"
+        },
+        {
+          "id": "e",
+          "text": "He turned in circles"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Nine seconds on his feet, and then he stayed down."
+    },
+    {
+      "id": "decide-count",
+      "categoryId": "topple",
+      "subcategoryId": "story",
+      "difficulty": "medium",
+      "question": "What did Hana’s wobble count show?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wobbert is too tall"
+        },
+        {
+          "id": "b",
+          "text": "The spring is too strong"
+        },
+        {
+          "id": "c",
+          "text": "His wings are uneven"
+        },
+        {
+          "id": "d",
+          "text": "The table is not level"
+        },
+        {
+          "id": "e",
+          "text": "Wobbert is too light at the bottom"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "All his weight sits in the middle, so nothing pulls him back up."
+    },
+    {
+      "id": "decide-boots",
+      "categoryId": "topple",
+      "subcategoryId": "story",
+      "difficulty": "medium",
+      "question": "What is sewn into the boots of the first Wobbert?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A steel spring in each"
+        },
+        {
+          "id": "b",
+          "text": "A bag of sand"
+        },
+        {
+          "id": "c",
+          "text": "A brass button in each"
+        },
+        {
+          "id": "d",
+          "text": "A name tag"
+        },
+        {
+          "id": "e",
+          "text": "Nothing at all"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "A brass button in each boot, just as the 1962 leaflet says."
+    },
+    {
+      "id": "kids-up",
+      "categoryId": "topple",
+      "subcategoryId": "story",
+      "difficulty": "medium",
+      "question": "“Why does Wobbert get up again?”",
+      "choices": [
+        {
+          "id": "a",
+          "text": "He has heavy buttons in his boots"
+        },
+        {
+          "id": "b",
+          "text": "He has a tiny motor"
+        },
+        {
+          "id": "c",
+          "text": "His wings push him up"
+        },
+        {
+          "id": "d",
+          "text": "A magnet lifts him"
+        },
+        {
+          "id": "e",
+          "text": "He is very brave, and that is all"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Heavy feet and a light head: a toy like that always comes back up."
+    },
+    {
+      "id": "kids-who",
+      "categoryId": "topple",
+      "subcategoryId": "story",
+      "difficulty": "medium",
+      "question": "“Who made the very first Wobbert?”",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Otto Lindqvist"
+        },
+        {
+          "id": "b",
+          "text": "Ines Duarte"
+        },
+        {
+          "id": "c",
+          "text": "A penguin"
+        },
+        {
+          "id": "d",
+          "text": "Winifred Topple"
+        },
+        {
+          "id": "e",
+          "text": "Marcus Bell"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Winifred made him in 1962 and drew the plan herself."
+    },
+    {
+      "id": "kids-first-year",
+      "categoryId": "topple",
+      "subcategoryId": "story",
+      "difficulty": "medium",
+      "question": "“How old is the first Wobbert?”",
+      "choices": [
+        {
+          "id": "a",
+          "text": "He was made in 1998"
+        },
+        {
+          "id": "b",
+          "text": "He was made in 1962"
+        },
+        {
+          "id": "c",
+          "text": "He was made in 1974"
+        },
+        {
+          "id": "d",
+          "text": "He was made last year"
+        },
+        {
+          "id": "e",
+          "text": "He was made on Tuesday"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "The leaflet, the photo in the lobby and the logo all say 1962."
+    },
+    {
+      "id": "tue-who",
+      "categoryId": "topple",
+      "subcategoryId": "times-tue",
+      "difficulty": "easy",
+      "question": "Who was yesterday’s parcel for?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Otto, in the workshop"
+        },
+        {
+          "id": "b",
+          "text": "Gus, in the mail room"
+        },
+        {
+          "id": "c",
+          "text": "Marcus, in sales"
+        },
+        {
+          "id": "d",
+          "text": "Felix, in accounts"
+        },
+        {
+          "id": "e",
+          "text": "Bea, in the kitchen"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "You carried it from the mail room to Bea."
+    },
+    {
+      "id": "tue-what",
+      "categoryId": "topple",
+      "subcategoryId": "times-tue",
+      "difficulty": "easy",
+      "question": "What was in yesterday’s parcel?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wind-up keys"
+        },
+        {
+          "id": "b",
+          "text": "Paint"
+        },
+        {
+          "id": "c",
+          "text": "Penguin cake tins"
+        },
+        {
+          "id": "d",
+          "text": "Party hats"
+        },
+        {
+          "id": "e",
+          "text": "Brass buttons"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "Bea is baking for Friday."
+    },
+    {
+      "id": "tue-asked",
+      "categoryId": "topple",
+      "subcategoryId": "times-tue",
+      "difficulty": "easy",
+      "question": "Who asked you to take the parcel along?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nell"
+        },
+        {
+          "id": "b",
+          "text": "Otto"
+        },
+        {
+          "id": "c",
+          "text": "Sol"
+        },
+        {
+          "id": "d",
+          "text": "Rosa"
+        },
+        {
+          "id": "e",
+          "text": "Winifred"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Nell sent you, right after you said hello."
+    },
+    {
+      "id": "tue-where",
+      "categoryId": "topple",
+      "subcategoryId": "times-tue",
+      "difficulty": "easy",
+      "question": "Where did you pick up the morning post?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In the loading bay"
+        },
+        {
+          "id": "b",
+          "text": "In the lobby"
+        },
+        {
+          "id": "c",
+          "text": "In the stockroom"
+        },
+        {
+          "id": "d",
+          "text": "In the mail room"
+        },
+        {
+          "id": "e",
+          "text": "In accounts"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "The mail room is at the back of floor 1."
+    },
+    {
+      "id": "tue-rule",
+      "categoryId": "topple",
+      "subcategoryId": "times-tue",
+      "difficulty": "easy",
+      "question": "What do we say when a toy falls over?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "“Timber”"
+        },
+        {
+          "id": "b",
+          "text": "“Oopsy-topple”"
+        },
+        {
+          "id": "c",
+          "text": "“Who did that”"
+        },
+        {
+          "id": "d",
+          "text": "“Down you go”"
+        },
+        {
+          "id": "e",
+          "text": "“Not again”"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "House rule number one."
+    },
+    {
+      "id": "wed-otto",
+      "categoryId": "topple",
+      "subcategoryId": "times-wed",
+      "difficulty": "easy",
+      "question": "What did Otto need from the stockroom?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wool"
+        },
+        {
+          "id": "b",
+          "text": "Red paint"
+        },
+        {
+          "id": "c",
+          "text": "A longer cable"
+        },
+        {
+          "id": "d",
+          "text": "Cake tins"
+        },
+        {
+          "id": "e",
+          "text": "Wind-up keys"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "Without keys, nothing winds up."
+    },
+    {
+      "id": "wed-bench",
+      "categoryId": "topple",
+      "subcategoryId": "times-wed",
+      "difficulty": "easy",
+      "question": "What did you rewire yesterday?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The elevator"
+        },
+        {
+          "id": "b",
+          "text": "The lobby bell"
+        },
+        {
+          "id": "c",
+          "text": "The test bench"
+        },
+        {
+          "id": "d",
+          "text": "The kettle"
+        },
+        {
+          "id": "e",
+          "text": "The copier"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "Otto’s test bench, with three cables."
+    },
+    {
+      "id": "wed-seconds",
+      "categoryId": "topple",
+      "subcategoryId": "times-wed",
+      "difficulty": "easy",
+      "question": "How long did Wobbert stay on his feet at the sample check?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nine seconds"
+        },
+        {
+          "id": "b",
+          "text": "One second"
+        },
+        {
+          "id": "c",
+          "text": "A minute"
+        },
+        {
+          "id": "d",
+          "text": "The whole meeting"
+        },
+        {
+          "id": "e",
+          "text": "He never stood"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Otto counted: nine seconds."
+    },
+    {
+      "id": "wed-where",
+      "categoryId": "topple",
+      "subcategoryId": "times-wed",
+      "difficulty": "easy",
+      "question": "Where was the sample check?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In the workshop"
+        },
+        {
+          "id": "b",
+          "text": "In the lobby"
+        },
+        {
+          "id": "c",
+          "text": "In the Toy Box"
+        },
+        {
+          "id": "d",
+          "text": "In the kitchen"
+        },
+        {
+          "id": "e",
+          "text": "In the mail room"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Bea cleared the table for it."
+    },
+    {
+      "id": "wed-clap",
+      "categoryId": "topple",
+      "subcategoryId": "times-wed",
+      "difficulty": "easy",
+      "question": "Who clapped when Wobbert fell over?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Otto"
+        },
+        {
+          "id": "b",
+          "text": "Marcus"
+        },
+        {
+          "id": "c",
+          "text": "Bea"
+        },
+        {
+          "id": "d",
+          "text": "Gus"
+        },
+        {
+          "id": "e",
+          "text": "Hana"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Marcus thought it was part of the show."
+    },
+    {
+      "id": "thu-leaflet",
+      "categoryId": "topple",
+      "subcategoryId": "times-thu",
+      "difficulty": "medium",
+      "question": "What did the old leaflet say was in Wobbert’s boots?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A spring"
+        },
+        {
+          "id": "b",
+          "text": "A secret letter"
+        },
+        {
+          "id": "c",
+          "text": "A stone"
+        },
+        {
+          "id": "d",
+          "text": "Two socks"
+        },
+        {
+          "id": "e",
+          "text": "A button"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "“With a button in his boots.”"
+    },
+    {
+      "id": "thu-towel",
+      "categoryId": "topple",
+      "subcategoryId": "times-thu",
+      "difficulty": "medium",
+      "question": "What was the sample wrapped in when you carried it upstairs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Newspaper"
+        },
+        {
+          "id": "b",
+          "text": "A scarf"
+        },
+        {
+          "id": "c",
+          "text": "A tea towel"
+        },
+        {
+          "id": "d",
+          "text": "Bubble wrap"
+        },
+        {
+          "id": "e",
+          "text": "Nothing, he waved at people"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "One of Bea’s tea towels."
+    },
+    {
+      "id": "thu-to",
+      "categoryId": "topple",
+      "subcategoryId": "times-thu",
+      "difficulty": "medium",
+      "question": "Who was waiting for the sample upstairs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ines"
+        },
+        {
+          "id": "b",
+          "text": "Marcus"
+        },
+        {
+          "id": "c",
+          "text": "Hana"
+        },
+        {
+          "id": "d",
+          "text": "Dot"
+        },
+        {
+          "id": "e",
+          "text": "Rosa"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "You brought it to Ines in the studio."
+    },
+    {
+      "id": "thu-room",
+      "categoryId": "topple",
+      "subcategoryId": "times-thu",
+      "difficulty": "medium",
+      "question": "In which room was the wobble huddle?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The studio"
+        },
+        {
+          "id": "b",
+          "text": "The playroom"
+        },
+        {
+          "id": "c",
+          "text": "The kitchen"
+        },
+        {
+          "id": "d",
+          "text": "The Toy Box"
+        },
+        {
+          "id": "e",
+          "text": "The reading nook"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "The meeting room on floor 2 is called the Toy Box."
+    },
+    {
+      "id": "thu-tins",
+      "categoryId": "topple",
+      "subcategoryId": "times-thu",
+      "difficulty": "medium",
+      "question": "What did Bea get in the post on Monday?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A new kettle"
+        },
+        {
+          "id": "b",
+          "text": "Penguin cake tins"
+        },
+        {
+          "id": "c",
+          "text": "Brass buttons"
+        },
+        {
+          "id": "d",
+          "text": "A birthday card"
+        },
+        {
+          "id": "e",
+          "text": "Wind-up keys"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Six tins, all shaped like penguins."
+    },
+    {
+      "id": "thu-year",
+      "categoryId": "topple",
+      "subcategoryId": "times-thu",
+      "difficulty": "medium",
+      "question": "How old is the leaflet you proofread?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is from 1974"
+        },
+        {
+          "id": "b",
+          "text": "It is from 1998"
+        },
+        {
+          "id": "c",
+          "text": "It is from last year"
+        },
+        {
+          "id": "d",
+          "text": "It is from Monday"
+        },
+        {
+          "id": "e",
+          "text": "It is from 1962"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "It came with the very first Wobbert."
+    },
+    {
+      "id": "fri-forms",
+      "categoryId": "topple",
+      "subcategoryId": "times-fri",
+      "difficulty": "hard",
+      "question": "What was stuck in the copier on Thursday?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dot’s photos"
+        },
+        {
+          "id": "b",
+          "text": "The surprise card"
+        },
+        {
+          "id": "c",
+          "text": "Hana’s test forms"
+        },
+        {
+          "id": "d",
+          "text": "Marcus’s posters"
+        },
+        {
+          "id": "e",
+          "text": "The old leaflet"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "Hana needed them to count the wobbles."
+    },
+    {
+      "id": "fri-case",
+      "categoryId": "topple",
+      "subcategoryId": "times-fri",
+      "difficulty": "hard",
+      "question": "Where did the first Wobbert live until yesterday?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In a glass case in the museum"
+        },
+        {
+          "id": "b",
+          "text": "On Nell’s counter"
+        },
+        {
+          "id": "c",
+          "text": "In Winifred’s desk"
+        },
+        {
+          "id": "d",
+          "text": "In the toy library"
+        },
+        {
+          "id": "e",
+          "text": "In the archive"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Upstairs in the museum, all along."
+    },
+    {
+      "id": "fri-day",
+      "categoryId": "topple",
+      "subcategoryId": "times-fri",
+      "difficulty": "hard",
+      "question": "On which day did Wobbert first fall over in front of everyone?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Monday"
+        },
+        {
+          "id": "b",
+          "text": "Wednesday"
+        },
+        {
+          "id": "c",
+          "text": "Thursday"
+        },
+        {
+          "id": "d",
+          "text": "Tuesday"
+        },
+        {
+          "id": "e",
+          "text": "He never did"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "The sample check was on Tuesday afternoon."
+    },
+    {
+      "id": "fri-order",
+      "categoryId": "topple",
+      "subcategoryId": "times-fri",
+      "difficulty": "hard",
+      "question": "Which of these did you carry first?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The keys for Otto"
+        },
+        {
+          "id": "b",
+          "text": "The parcel for Bea"
+        },
+        {
+          "id": "c",
+          "text": "The sample for Ines"
+        },
+        {
+          "id": "d",
+          "text": "The first Wobbert"
+        },
+        {
+          "id": "e",
+          "text": "They all came at once"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Monday parcel, Tuesday keys, Wednesday sample, Thursday the first Wobbert."
+    },
+    {
+      "id": "fri-light",
+      "categoryId": "topple",
+      "subcategoryId": "times-fri",
+      "difficulty": "hard",
+      "question": "Which part of Wobbert is too light, according to Hana?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The head"
+        },
+        {
+          "id": "b",
+          "text": "The wings"
+        },
+        {
+          "id": "c",
+          "text": "The beak"
+        },
+        {
+          "id": "d",
+          "text": "The key"
+        },
+        {
+          "id": "e",
+          "text": "The bottom"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "Too light at the bottom. Hence the button."
+    },
+    {
+      "id": "fri-meeting",
+      "categoryId": "topple",
+      "subcategoryId": "times-fri",
+      "difficulty": "hard",
+      "question": "Which meeting took place in Winifred’s office?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The sample check"
+        },
+        {
+          "id": "b",
+          "text": "The wobble huddle"
+        },
+        {
+          "id": "c",
+          "text": "The decision"
+        },
+        {
+          "id": "d",
+          "text": "The paint review"
+        },
+        {
+          "id": "e",
+          "text": "The sales rehearsal"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "On Thursday at 3:00 PM."
+    }
+  ]
+}

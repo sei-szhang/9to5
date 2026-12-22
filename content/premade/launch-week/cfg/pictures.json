@@ -1,0 +1,418 @@
+{
+  "format": "9to5-picture-layout",
+  "version": 1,
+  "id": "launch-week-pictures",
+  "buildingId": "fb-topple-and-co",
+  "pictures": [
+    {
+      "id": "lobby-logo",
+      "imageId": "logo",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "floor",
+      "at": [
+        21,
+        3.4
+      ],
+      "yawDeg": 0,
+      "widthM": 2.6,
+      "heightM": 2.6
+    },
+    {
+      "id": "lobby-photo",
+      "imageId": "winifred-1962",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.9,
+      "bottomM": 1.0,
+      "widthM": 1.7,
+      "heightM": 1.3,
+      "popup": {
+        "title": "Winifred Topple, 1962",
+        "text": "“Our founder with the very first Wobbert.” His boots look oddly lumpy, as if something were hidden inside."
+      }
+    },
+    {
+      "id": "kitchen-cake",
+      "imageId": "cake-days",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 1.8,
+      "bottomM": 1.0,
+      "widthM": 1.6,
+      "heightM": 1.0
+    },
+    {
+      "id": "workshop-parts",
+      "imageId": "parts-poster",
+      "floorId": "f1-floor",
+      "spaceId": "f1-workshop",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 6.4,
+      "bottomM": 0.8,
+      "widthM": 1.2,
+      "heightM": 1.5,
+      "popup": {
+        "title": "Wobbert: all parts",
+        "text": "One spring, two wings, one wind-up key and two boots stuffed with wool. Nothing else in the boots, according to this list."
+      }
+    },
+    {
+      "id": "studio-beaks",
+      "imageId": "beaks",
+      "floorId": "f2-floor",
+      "spaceId": "f2-studio",
+      "on": "wall",
+      "side": "south",
+      "offsetM": 4.9,
+      "bottomM": 1.0,
+      "widthM": 2.0,
+      "heightM": 1.15
+    },
+    {
+      "id": "sales-up",
+      "imageId": "sales-chart",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 2.4,
+      "bottomM": 1.0,
+      "widthM": 1.8,
+      "heightM": 1.2
+    },
+    {
+      "id": "toybox-plan",
+      "imageId": "launch-plan",
+      "floorId": "f2-floor",
+      "spaceId": "f2-toybox",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 4.3,
+      "bottomM": 0.9,
+      "widthM": 2.6,
+      "heightM": 1.5
+    },
+    {
+      "id": "care-letters",
+      "imageId": "letters",
+      "floorId": "f2-floor",
+      "spaceId": "f2-care",
+      "on": "wall",
+      "side": "south",
+      "offsetM": 2.4,
+      "bottomM": 1.0,
+      "widthM": 1.8,
+      "heightM": 1.1
+    },
+    {
+      "id": "playroom-test",
+      "imageId": "safety",
+      "floorId": "f2-floor",
+      "spaceId": "f2-playroom",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 4.0,
+      "bottomM": 1.0,
+      "widthM": 1.8,
+      "heightM": 1.2
+    },
+    {
+      "id": "playroom-hopscotch",
+      "imageId": "hopscotch",
+      "floorId": "f2-floor",
+      "spaceId": "f2-playroom",
+      "on": "floor",
+      "at": [
+        10.2,
+        16.8
+      ],
+      "yawDeg": 0,
+      "widthM": 1.1,
+      "heightM": 2.8
+    },
+    {
+      "id": "museum-drawing",
+      "imageId": "drawing-1962",
+      "floorId": "f3-floor",
+      "spaceId": "f3-museum",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 2.5,
+      "bottomM": 0.8,
+      "widthM": 1.2,
+      "heightM": 1.4,
+      "popup": {
+        "title": "The original drawing, 1962",
+        "text": "A pencil drawing of the first Wobbert. A red arrow points at his feet: “brass button, one per boot”."
+      }
+    },
+    {
+      "id": "showroom-backdrop",
+      "imageId": "backdrop",
+      "floorId": "f3-floor",
+      "spaceId": "f3-showroom",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 2.5,
+      "bottomM": 0.9,
+      "widthM": 3.2,
+      "heightM": 1.6
+    },
+    {
+      "id": "showroom-carpet",
+      "imageId": "carpet",
+      "floorId": "f3-floor",
+      "spaceId": "f3-showroom",
+      "on": "floor",
+      "at": [
+        10,
+        16.4
+      ],
+      "yawDeg": 0,
+      "widthM": 1.6,
+      "heightM": 4
+    },
+    {
+      "id": "terrace-banner",
+      "imageId": "thanks",
+      "floorId": "f3-floor",
+      "spaceId": "f3-terrace",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 4.0,
+      "bottomM": 1.0,
+      "widthM": 1.7,
+      "heightM": 0.8
+    },
+    {
+      "id": "desk-rug",
+      "imageId": "rug-round",
+      "floorId": "f1-floor",
+      "spaceId": "f1-desk",
+      "on": "floor",
+      "at": [
+        3.5,
+        3.2
+      ],
+      "yawDeg": 0,
+      "widthM": 2.6,
+      "heightM": 2.6
+    },
+    {
+      "id": "kitchen-checks",
+      "imageId": "checks",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "floor",
+      "at": [
+        10,
+        2.4
+      ],
+      "yawDeg": 0,
+      "widthM": 4.6,
+      "heightM": 2.8
+    },
+    {
+      "id": "accounts-rug",
+      "imageId": "rug-stripes",
+      "floorId": "f1-floor",
+      "spaceId": "f1-accounts",
+      "on": "floor",
+      "at": [
+        15.7,
+        9.8
+      ],
+      "yawDeg": 0,
+      "widthM": 3.2,
+      "heightM": 2
+    },
+    {
+      "id": "studio-rug",
+      "imageId": "rug-round",
+      "floorId": "f2-floor",
+      "spaceId": "f2-studio",
+      "on": "floor",
+      "at": [
+        4.4,
+        2.4
+      ],
+      "yawDeg": 0,
+      "widthM": 4,
+      "heightM": 4
+    },
+    {
+      "id": "sales-rug",
+      "imageId": "rug-stripes",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "on": "floor",
+      "at": [
+        22.6,
+        2.6
+      ],
+      "yawDeg": 0,
+      "widthM": 5,
+      "heightM": 3.2
+    },
+    {
+      "id": "care-rug",
+      "imageId": "rug-round",
+      "floorId": "f2-floor",
+      "spaceId": "f2-care",
+      "on": "floor",
+      "at": [
+        23.2,
+        9.6
+      ],
+      "yawDeg": 0,
+      "widthM": 3,
+      "heightM": 3
+    },
+    {
+      "id": "nook-rug",
+      "imageId": "rug-round",
+      "floorId": "f2-floor",
+      "spaceId": "f2-nook",
+      "on": "floor",
+      "at": [
+        21.4,
+        16.2
+      ],
+      "yawDeg": 0,
+      "widthM": 3.8,
+      "heightM": 3.8
+    },
+    {
+      "id": "museum-rug",
+      "imageId": "rug-green",
+      "floorId": "f3-floor",
+      "spaceId": "f3-museum",
+      "on": "floor",
+      "at": [
+        4,
+        2.3
+      ],
+      "yawDeg": 0,
+      "widthM": 4.4,
+      "heightM": 2.8
+    },
+    {
+      "id": "winifred-rug",
+      "imageId": "rug-green",
+      "floorId": "f3-floor",
+      "spaceId": "f3-winifred",
+      "on": "floor",
+      "at": [
+        21,
+        2.5
+      ],
+      "yawDeg": 0,
+      "widthM": 5.6,
+      "heightM": 3.6
+    },
+    {
+      "id": "sitting-rug",
+      "imageId": "rug-green",
+      "floorId": "f3-floor",
+      "spaceId": "f3-sitting",
+      "on": "floor",
+      "at": [
+        23.4,
+        9.6
+      ],
+      "yawDeg": 90,
+      "widthM": 3.4,
+      "heightM": 2.4
+    },
+    {
+      "id": "prints-1",
+      "imageId": "prints",
+      "floorId": "f1-floor",
+      "spaceId": "f1-corridor-north",
+      "on": "floor",
+      "at": [
+        17.2,
+        6
+      ],
+      "yawDeg": 0,
+      "widthM": 4.6,
+      "heightM": 0.9
+    },
+    {
+      "id": "prints-back-1",
+      "imageId": "prints",
+      "floorId": "f1-floor",
+      "spaceId": "f1-corridor-south",
+      "on": "floor",
+      "at": [
+        10,
+        13
+      ],
+      "yawDeg": 180,
+      "widthM": 4.6,
+      "heightM": 0.9
+    },
+    {
+      "id": "prints-2",
+      "imageId": "prints",
+      "floorId": "f2-floor",
+      "spaceId": "f2-corridor-north",
+      "on": "floor",
+      "at": [
+        17.2,
+        6
+      ],
+      "yawDeg": 0,
+      "widthM": 4.6,
+      "heightM": 0.9
+    },
+    {
+      "id": "prints-back-2",
+      "imageId": "prints",
+      "floorId": "f2-floor",
+      "spaceId": "f2-corridor-south",
+      "on": "floor",
+      "at": [
+        10,
+        13
+      ],
+      "yawDeg": 180,
+      "widthM": 4.6,
+      "heightM": 0.9
+    },
+    {
+      "id": "prints-3",
+      "imageId": "prints",
+      "floorId": "f3-floor",
+      "spaceId": "f3-corridor-north",
+      "on": "floor",
+      "at": [
+        17.2,
+        6
+      ],
+      "yawDeg": 0,
+      "widthM": 4.6,
+      "heightM": 0.9
+    },
+    {
+      "id": "prints-back-3",
+      "imageId": "prints",
+      "floorId": "f3-floor",
+      "spaceId": "f3-corridor-south",
+      "on": "floor",
+      "at": [
+        10,
+        13
+      ],
+      "yawDeg": 180,
+      "widthM": 4.6,
+      "heightM": 0.9
+    }
+  ]
+}

@@ -295,6 +295,15 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Deleting an avatar removes it as the default of any variant; the last avatar cannot be deleted.
 - The editor writes the file with two-space indentation, so hand formatting such as one-line objects is not kept.
 
+## D-760: Choices while building Launch Week
+
+- An inbox mail keeps the line breaks its author wrote; before, a letter ran together into one
+  paragraph.
+- The answers of a work talk are not always listed from bold to safe: Launch Week turns the order
+  from talk to talk, so the last answer is not always the safe one.
+- The playtest harness can use furniture that has no approach point of its own when the player is
+  within reach, as a click in the game does.
+
 ## D-780: Settings preview details
 
 - Closing the dialog without saving goes back to the saved settings. All display settings preview (quality and camera turn speed too), not only the three the human named.

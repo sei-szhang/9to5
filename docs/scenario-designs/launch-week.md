@@ -1,6 +1,6 @@
 # Launch Week: scenario design
 
-- **Status:** approved by the human on 2026-12-22, being built as `content/premade/launch-week/`.
+- **Status:** approved by the human on 2026-12-22 and built as `content/premade/launch-week/`.
 - **Author shown in the game:** Claude.
 - **For:** new players. Difficulty Easy.
 
@@ -109,20 +109,20 @@ Pictures make the building feel like a toy company, and three of them let a curi
 
 Nine people carry the story. Three more are there to chat with: they give no tasks, but each can raise your social capital. Only Gus and Sol walk around, so new players can always find the others.
 
-| Who                                             | Type   | Where                             | What they are like                                            |
-| ----------------------------------------------- | ------ | --------------------------------- | ------------------------------------------------------------- |
-| **Nell Abernathy**, receptionist                | Host   | Lobby, floor 1                    | Has welcomed everyone since 1998 and remembers their shoes    |
-| **Bea Castellanos**, kitchen and office manager | Host   | Kitchen, floor 1                  | Solves most problems with cake                                |
-| **Otto Lindqvist**, workshop lead               | Expert | Workshop, floor 1                 | Speaks softly to machines and less softly to deadlines        |
-| **Gus Okafor**, post and keys                   | Keeper | Walks between floors              | Same route, same minute, every day, and greets you on the way |
-| **Ines Duarte**, toy designer                   | Driver | Studio, floor 2                   | Has strong views on beaks                                     |
-| **Marcus Bell**, head of sales                  | Driver | Sales office, floor 2             | Has already promised it will be amazing                       |
-| **Dot Kowalski**, photographer and printer      | Keeper | Print room, floor 2               | Files every photo by date, even the blurry ones               |
-| **Hana Mori**, safety and testing               | Expert | Playroom, floor 2                 | Drops things for a living and takes notes                     |
-| **Winifred Topple**, founder                    | Keeper | Her office, floor 3               | 84, amused, and slow to give away the answer                  |
-| **Felix Ambrose**, bookkeeper (chat only)       | Expert | Accounts, floor 1                 | Can tell you what a spring cost in 1974                       |
-| **Sol Whitaker**, deliveries (chat only)        | Driver | Loading bay and corridor, floor 1 | Is always two minutes ahead of the van                        |
-| **Rosa Adeyemi**, customer care (chat only)     | Host   | Customer care, floor 2            | Answers every child’s letter by hand                          |
+| Who                                         | Type   | Where                             | What they are like                                            |
+| ------------------------------------------- | ------ | --------------------------------- | ------------------------------------------------------------- |
+| **Nell Abernathy**, receptionist            | Host   | Lobby, floor 1                    | Has welcomed everyone since 1998 and remembers their shoes    |
+| **Bea Castellanos**, office manager         | Host   | Kitchen, floor 1                  | Solves most problems with cake                                |
+| **Otto Lindqvist**, workshop lead           | Expert | Workshop, floor 1                 | Speaks softly to machines and less softly to deadlines        |
+| **Gus Okafor**, post and keys               | Keeper | Walks between floors              | Same route, same minute, every day, and greets you on the way |
+| **Ines Duarte**, toy designer               | Driver | Studio, floor 2                   | Has strong views on beaks                                     |
+| **Marcus Bell**, head of sales              | Driver | Sales office, floor 2             | Has already promised it will be amazing                       |
+| **Dot Kowalski**, photographer              | Keeper | Print room, floor 2               | Files every photo by date, even the blurry ones               |
+| **Hana Mori**, safety and testing           | Expert | Playroom, floor 2                 | Drops things for a living and takes notes                     |
+| **Winifred Topple**, founder                | Keeper | Her office, floor 3               | 84, amused, and slow to give away the answer                  |
+| **Felix Ambrose**, bookkeeper (chat only)   | Expert | Accounts, floor 1                 | Can tell you what a spring cost in 1974                       |
+| **Sol Whitaker**, deliveries (chat only)    | Driver | Loading bay and corridor, floor 1 | Is always two minutes ahead of the van                        |
+| **Rosa Adeyemi**, customer care (chat only) | Host   | Customer care, floor 2            | Answers every child’s letter by hand                          |
 
 Each person keeps their own voice, looks and work talks, so two Hosts still sound different.
 
@@ -190,7 +190,7 @@ _Floor 2, studio side._
 2. **Main: Carry the sample upstairs** (fetch). From the workshop to Ines in the studio.
 3. **Main: Wobble huddle** (meeting, noon, Toy Box). Ines invites you. You proofread a leaflet from 1962 (Spot the Typo), and one line stands out: “with a button in his boots”. It ends with an opinion question.
 4. **Extra: Placemat puzzle** (Mini Sudoku). From Bea.
-5. **Extra: Paint review or sales rehearsal.** Both meetings are at 3:00 PM, so you can only attend one.
+5. **Extra: Paint review (Spreadsheet Sum) or sales rehearsal (Stapler Timing).** Both meetings are at 3:00 PM, so you can only attend one.
 6. **Extra: The Topple Times** (quiz). About Tuesday, such as what Otto needed from the stockroom.
 
 **New to the player:** stairs and elevator, invitations from coworkers, the People directory, social capital, choosing between meetings.
@@ -230,7 +230,7 @@ _Floor 3, then the whole building._
 2. **Main: The star of the show** (fetch). Carry Wobbert from the workshop to the showroom, past every floor you have opened.
 3. **Main: Launch!** (meeting, 2:00 PM, showroom). Cut the ribbon (Stapler Timing), then take questions from the children (a quiz on the week’s story).
 4. **Extra: a launch moment** for each path you finished.
-5. **Extra: goodbyes.** Seven coworkers have a last talk for you, and the terrace opens for the party at 3:00 PM.
+5. **Extra: goodbyes.** Seven coworkers (Nell, Bea, Gus, Dot, Hana, Winifred and Rosa) have a last talk for you, and the terrace opens for the party at 3:00 PM.
 6. **Extra: The Topple Times** (quiz). The hardest one, about the whole week.
 
 **New to the player:** nothing. Friday uses what they already know.
@@ -277,7 +277,7 @@ Every lock has a time when it opens by itself, so a failed puzzle never closes o
 - Mail comes at 9:00 AM, plus once on Monday and once on Tuesday, so players rarely walk back to their desk just to read it.
 - Path steps can be finished the next day.
 
-**Time check.** Walking times were estimated with a small model at the default speed. The main tasks fit every day, even for a player who walks twice as far as needed. On Thursday, the tightest day, a player at normal pace can do everything by 4:51 PM. The slower player has time for the main tasks and Marcus’s and Ines’s path steps, and Otto’s step moves to Friday. A player who fails every unlock still reaches every main meeting. The playtest of the built scenario replaces this estimate.
+**Time check.** An automated player walks the whole week in `test/e2e/launch-week.test.ts`. With only the main tasks, every day is done by 3:30 PM. With every task, path and extra, the longest day (Thursday) ends at about 4:10 PM. When every task that opens a door goes wrong, all main meetings are still reached. The game clock stops during tasks and talks, so a slower player loses time only by walking.
 
 ## Points
 
@@ -294,7 +294,7 @@ No task can lose PP, so new players are never punished for trying.
 
 Task Help Request is ready every 2 hours.
 
-**Reputation check.** Up to five talks and opinion questions come before the end of Thursday. With Juno, a player who answers all five carefully reaches the goal of 50 about 99% of the time. Middle answers get there about 84% of the time, and bold ones about half the time. Milo starts lower and Kit higher. Thursday also passes without Reputation.
+**Reputation check.** Six answers come before the end of Thursday: work talks with Gus, Nell and Bea, and an opinion in each of the three main meetings. With Juno, a player who picks the safest answer in all six ends Thursday at 50 or more about 99% of the time. Middle answers get there about 75% of the time, and bold ones about a third of the time. Milo starts lower and Kit higher. Thursday also passes without Reputation.
 
 ## Features it relies on
 

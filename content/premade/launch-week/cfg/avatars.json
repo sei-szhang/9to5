@@ -1,0 +1,77 @@
+{
+  "format": "9to5-avatars",
+  "version": 1,
+  "avatars": [
+    {
+      "id": "juno",
+      "name": "Juno Reyes",
+      "person": {
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#d9a071",
+        "clothingColor": "#F2B632",
+        "hair": true,
+        "hairColor": "#2b1b12",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "milo",
+      "name": "Milo Hart",
+      "person": {
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#f5d6c0",
+        "clothingColor": "#3E8E5A",
+        "hair": true,
+        "hairColor": "#C4502B",
+        "face": "happy"
+      },
+      "adjust": {
+        "reputation": -5,
+        "social": {
+          "warmth": 10
+        }
+      }
+    },
+    {
+      "id": "amara",
+      "name": "Amara Osei",
+      "person": {
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#5d3a22",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#120c08",
+        "face": "happy"
+      },
+      "adjust": {
+        "social": {
+          "competence": 15,
+          "warmth": -10
+        }
+      }
+    },
+    {
+      "id": "kit",
+      "name": "Kit Nakamura",
+      "person": {
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#eec39a",
+        "clothingColor": "#2A9D9A",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "happy"
+      },
+      "adjust": {
+        "reputation": 5,
+        "social": {
+          "warmth": -5,
+          "competence": -10
+        }
+      }
+    }
+  ]
+}

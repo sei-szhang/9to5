@@ -954,3 +954,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The Help! pages are rewritten to about half the text, so each fits its window without scrolling on desktop and phone. The Help window is taller than the computer's desktop, its page is white in either theme, and its diagrams are colored; upright phones leave the diagrams out. The Scenario Inspector has the Play menu's All / Preset / User filters (its own choice: it does not change what Just Play picks from). The welcome popup's short sections are no longer centered, which looked like an indent.
 - Reason: Human feedback.
 - Impact on other modules / phases: game, app. No data format change.
+
+## SCR-490: User manual in the main menu
+- Date / milestone: 2026-12-22 / playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 11 (user manual), doc 01 FR-APP-01 (main menu)
+- Change: The main menu has a Manual line (route `#/manual/<chapter>`, also linked from About). It shows `docs/manual/user-manual.md` one chapter at a time, with contents, search and previous/next. The Help! pages, the controls list and the Scenario Editor's scenario map are included from their sources. The chapters follow the game as it is now, not doc 11's outline, which describes the removed image importer.
+- Reason: Human asked for a complete manual with diagrams.
+- Impact on other modules / phases: A feature that changes what the player sees updates the manual. A test fails when a Help! page or manual diagram is left out.

@@ -1,10 +1,19 @@
 /** Which Mermaid sources become which SVG files (shared by tools/diagrams.mjs and its test). */
 import { createHash } from "node:crypto";
+import { readdirSync } from "node:fs";
 
 const help = ["flow", "controls", "tasks", "points", "calendar", "access"];
 
+const manual = readdirSync(new URL("../docs/manual/diagrams/", import.meta.url))
+  .filter((f) => f.endsWith(".mmd"))
+  .sort();
+
 export const DIAGRAMS = [
   ...help.map((n) => ({ src: `src/game/diagrams/${n}.mmd`, out: `src/game/diagrams/${n}.svg` })),
+  ...manual.map((f) => ({
+    src: `docs/manual/diagrams/${f}`,
+    out: `docs/manual/diagrams/${f.replace(/mmd$/, "svg")}`,
+  })),
   // The mermaid block of the scenario map page, which GitHub renders from the Markdown itself.
   { src: "docs/scenario-map.md", out: "src/app/scenarios/diagrams/scenario-map.svg" },
 ];

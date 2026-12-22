@@ -50,6 +50,7 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
           Turns office floor plan screenshots into a building you can walk through. Everything runs
           in this browser; floor plans never leave this computer.
         </p>
+        <ManualLink />
         <KeyValue
           items={[
             ["Version", BUILD.version],
@@ -152,4 +153,13 @@ function describeProtocol(protocol: CapabilityReport["protocol"]): string {
 /** The build hash, or a note when the file was built without git (D-080). */
 function buildCell(): JSX.Element | string {
   return BUILD.hash === "dev" ? "Development build (no git)" : <code>{BUILD.hash}</code>;
+}
+
+/** The About screen's way into the manual (doc 11). */
+function ManualLink(): JSX.Element {
+  return (
+    <p>
+      <a href={hrefFor("manual")}>Read the user manual</a>
+    </p>
+  );
 }

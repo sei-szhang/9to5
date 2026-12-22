@@ -1,0 +1,5 @@
+flowchart TD
+  g[9to5.html] --> p[Preset scenarios<br/>read-only]
+  g --> q{content/user<br/>connected?}
+  q -->|yes| f[Your folder on disk]
+  q -->|no| b[Browser storage]

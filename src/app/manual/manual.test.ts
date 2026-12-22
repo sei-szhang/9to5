@@ -1,0 +1,34 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { HELP_PAGES } from "../../game/help-pages";
+import { CHAPTERS } from "./chapters";
+
+const source = readFileSync("docs/manual/user-manual.md", "utf8");
+
+describe("the user manual", () => {
+  it("has chapters with unique addresses", () => {
+    expect(CHAPTERS.length).toBeGreaterThan(10);
+    expect(new Set(CHAPTERS.map((c) => c.id)).size).toBe(CHAPTERS.length);
+  });
+
+  it("includes every Help! page, the controls and the scenario map", () => {
+    const names = [...source.matchAll(/^<!-- (\S+) -->/gm)].map((m) => m[1]).sort();
+    const want = [...HELP_PAGES.map((p) => `help:${p.id}`), "controls", "scenario-map"].sort();
+    expect(names).toEqual(want);
+  });
+
+  it("shows every diagram, and names none that is missing", () => {
+    const used = [...source.matchAll(/^!\[[^\]]+\]\(diagrams\/([\w-]+)\.svg\)$/gm)].map(
+      (m) => m[1] ?? "",
+    );
+    for (const name of used)
+      expect(existsSync(`docs/manual/diagrams/${name}.svg`), name).toBe(true);
+    const drawn = readdirSync("docs/manual/diagrams").filter((f) => f.endsWith(".mmd"));
+    expect([...used].sort()).toEqual(drawn.map((f) => f.replace(".mmd", "")).sort());
+  });
+
+  it("finds shared text by search", () => {
+    const found = CHAPTERS.filter((c) => c.search.includes("joystick"));
+    expect(found.map((c) => c.id)).toContain("moving-and-looking");
+  });
+});

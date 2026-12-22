@@ -2,7 +2,7 @@ import { signal, type ReadonlySignal } from "@preact/signals";
 import { navGuard } from "./leave-guard";
 
 /** Top-level screens. */
-export type Route = "menu" | "play" | "plans" | "settings" | "about" | "diagnostics";
+export type Route = "menu" | "play" | "plans" | "manual" | "settings" | "about" | "diagnostics";
 
 /** A parsed location: the screen and an optional parameter such as `#/play/<buildingId>`. */
 export interface RouteState {
@@ -10,7 +10,15 @@ export interface RouteState {
   readonly param: string | undefined;
 }
 
-const ROUTES: readonly Route[] = ["menu", "play", "plans", "settings", "about", "diagnostics"];
+const ROUTES: readonly Route[] = [
+  "menu",
+  "play",
+  "plans",
+  "manual",
+  "settings",
+  "about",
+  "diagnostics",
+];
 
 /** Parses a location hash such as `#/settings`; unknown hashes go to the menu. */
 export function parseRoute(hash: string): Route {

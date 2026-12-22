@@ -1,0 +1,6 @@
+flowchart TD
+  q{Language model<br/>connected?}
+  q -->|yes| c[Your chat line is scored]
+  q -->|no| t[Test social interaction:<br/>pick 1 of 3 answers]
+  c --> s[Social capital changes]
+  t --> s

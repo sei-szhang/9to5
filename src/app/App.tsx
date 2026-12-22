@@ -5,6 +5,7 @@ import { AboutScreen } from "./about/AboutScreen";
 import type { AppServices } from "./composition-root";
 import { DiagnosticsScreen } from "./diagnostics/DiagnosticsScreen";
 import type { SpikeRunner } from "./diagnostics/spike-runner";
+import { ManualScreen } from "./manual/ManualScreen";
 import { MainMenu } from "./menu/MainMenu";
 import { hrefFor, type Route } from "./router";
 import { PlayLobby } from "./play/PlayLobby";
@@ -17,6 +18,7 @@ const TITLES: Record<Route, string> = {
   menu: "Directory",
   play: "Play",
   plans: "Scenario Inspector",
+  manual: "Manual",
   settings: "Settings",
   about: "About",
   diagnostics: "Diagnostics",
@@ -82,6 +84,8 @@ function renderScreen(
       );
     case "plans":
       return <PlanViewerScreen key={param ?? ""} services={services} buildingId={param} />;
+    case "manual":
+      return <ManualScreen chapter={param} />;
     case "settings":
       return <SettingsScreen services={services} />;
     case "about":

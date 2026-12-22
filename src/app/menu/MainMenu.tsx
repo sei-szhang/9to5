@@ -23,6 +23,15 @@ const GLYPHS = {
       stroke-linejoin="round"
     />
   ),
+  manual: (
+    <path
+      d="M12 8c-1.6-1.3-3.6-1.6-6-1.2v10c2.4-.4 4.4-.1 6 1.2 1.6-1.3 3.6-1.6 6-1.2v-10c-2.4-.4-4.4-.1-6 1.2zM12 8v10"
+      stroke-width="1.6"
+      fill="none"
+      stroke="currentColor"
+      stroke-linejoin="round"
+    />
+  ),
   settings: (
     <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
       <path d="M6 8h12M6 12h12M6 16h12" />
@@ -53,6 +62,13 @@ const DESTINATIONS: readonly Destination[] = [
     description: "Inspect a scenario and check its blueprint.",
     location: "Plan room",
     glyph: GLYPHS.plans,
+  },
+  {
+    route: "manual",
+    name: "Manual",
+    description: "How to play, and how to build scenarios.",
+    location: "HR office",
+    glyph: GLYPHS.manual,
   },
   {
     route: "settings",

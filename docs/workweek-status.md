@@ -53,6 +53,7 @@ Access (SCR-200 to SCR-204, D-260 to D-262): locked doors and closed floors per 
 
 Task chains and epics (SCR-240 to SCR-242, D-300): `requires` and `epicId` on tasks, `epics` in the task bank; `WorkWeekRun.missingRequirements`, `epics`, `onEpicCompleted`; `groupTasks` for the table; timing and softlock checks in `access-check.ts`.
 | (no saved runs PR) | Day-end checkpoints and the continue prompt removed; quit confirmation on its own line | SCR-310, D-370 |
+| (manual PR) | Manual in the main menu (`src/app/manual`, text in `docs/manual/`), reusing the Help! pages, the controls list and the scenario map; update it when a feature changes what the player sees | SCR-490 |
 
 ## Key decisions
 

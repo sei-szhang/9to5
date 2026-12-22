@@ -72,6 +72,11 @@ function Detail(props: {
         <div>
           <h3>{card.name}</h3>
           {card.title ? <p>{card.title}</p> : null}
+          {card.difficulty ? (
+            <p>
+              Difficulty: <strong>{card.difficulty}</strong>
+            </p>
+          ) : null}
           {card.startsIn ? <p class="muted">Starts in {card.startsIn}</p> : null}
           <p class="muted">
             {best
@@ -81,14 +86,58 @@ function Detail(props: {
         </div>
       </header>
       <Block heading="Who you are" text={card.role} />
-      <Block heading="Background" text={card.background} />
+      <Start values={card.start} />
+      <Objectives days={card.days} carryOver={card.carryOver} />
       <Block heading="Your goal" text={card.goal} />
-      <h4>Difficulty</h4>
+      <Block heading="Background" text={card.background} />
+      <h4>This level</h4>
       {card.level ? <p>{card.level}</p> : null}
       <p>
         Help requests are ready again after {String(card.helpHours)} game{" "}
         {card.helpHours === 1 ? "hour" : "hours"}.
       </p>
+    </>
+  );
+}
+
+function Start(props: { readonly values: VariantCard["start"] }) {
+  return props.values.length > 0 ? (
+    <>
+      <h4>You start with</h4>
+      <p>{props.values.join(" · ")}</p>
+    </>
+  ) : null;
+}
+
+/** Each day's goals, limits and bonus goals; nothing for a variant without objectives. */
+function Objectives(props: {
+  readonly days: VariantCard["days"];
+  readonly carryOver: string | undefined;
+}): JSX.Element | null {
+  if (props.days.length === 0) return null;
+  return (
+    <>
+      <h4>Daily objectives</h4>
+      <p class="muted">Meet a day's objectives to reach the next day.</p>
+      <dl class="variants__days">
+        {props.days.map((d) => (
+          <div key={d.day}>
+            <dt>
+              {d.day}
+              {d.pick ? <span class="muted"> · {d.pick}</span> : null}
+            </dt>
+            {[...d.goals, ...d.limits].map((line) => (
+              <dd key={line}>{line}</dd>
+            ))}
+            {d.bonus.map((line) => (
+              <dd key={line} class="muted">
+                Bonus: {line}
+              </dd>
+            ))}
+          </div>
+        ))}
+      </dl>
+      {props.carryOver ? <p class="muted">{props.carryOver}</p> : null}
     </>
   );
 }

@@ -38,6 +38,7 @@ import {
 import {
   greetingPoolsFor,
   personalityLook,
+  pinnedPromptIds,
   socialPreset,
   workPromptsFor,
   type PersonalityLook,
@@ -501,6 +502,8 @@ export class WorkWeekRun {
   private readonly meetingStates = new Map<string, MeetingState>();
   /** Questions authored for meetings: work talks do not use them. */
   private readonly meetingPromptIds: ReadonlySet<string>;
+  /** Work prompts that a day of the setup names; other days do not draw them (SCR-710). */
+  private readonly pinnedPrompts: ReadonlySet<string>;
   private readonly lastStatus = new Map<string, MeetingStatus>();
   private readonly lowReputation = new Map<number, number>();
   private readonly helpByDay = new Map<number, number>();
@@ -533,6 +536,7 @@ export class WorkWeekRun {
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
+    this.pinnedPrompts = pinnedPromptIds(files.setup.coworkerPlacements);
     this.syncMeetings(false);
   }
 
@@ -2049,8 +2053,12 @@ export class WorkWeekRun {
     const entry = c.days[day % WEEKDAYS.length]?.offer;
     if (entry?.type !== "conversation" || this.talked.has(key) || !this.gateOpen(entry.reputation))
       return undefined;
-    const frozen = this.prompts.get(key);
     const all = this.files.dialogueBank.prompts;
+    if (entry.promptId !== undefined) {
+      const named = all.find((p) => p.id === entry.promptId && !this.retired.has(p.id));
+      return named && { prompt: named, ep: entry.ep };
+    }
+    const frozen = this.prompts.get(key);
     if (frozen !== undefined && !this.retired.has(frozen)) {
       const p = all.find((x) => x.id === frozen);
       if (p) return { prompt: p, ep: entry.ep };
@@ -2060,7 +2068,7 @@ export class WorkWeekRun {
       all.filter((p) => !this.meetingPromptIds.has(p.id)),
       this.personOf(c).person,
     );
-    const open = mine.filter((p) => !this.retired.has(p.id));
+    const open = mine.filter((p) => !this.retired.has(p.id) && !this.pinnedPrompts.has(p.id));
     const pick = sample(open, 1, this.rng(`prompt:${key}:${frozen ?? ""}`))[0];
     if (!pick) return undefined;
     this.prompts.set(key, pick.id);

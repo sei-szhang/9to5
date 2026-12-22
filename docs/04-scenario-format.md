@@ -250,7 +250,7 @@ lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&a
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
 | pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}` | Image ids, blueprint rooms |
-| `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7) | Puzzle-bank envelope plus the game's schema |
+| `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A Meeting Memory level may name its four faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts |
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
@@ -321,6 +321,7 @@ A personality has an `id` and a `label`, and a `color` or a `capital` (or both).
 
 Greetings, work talks and the AI chat manner follow the personality unless the person has their own:
 
+- A conversation offer in the setup may name its `promptId`, for a talk that belongs to one day (a goodbye on Friday, a question that opens a door). It must be one this coworker could ask, may be named only once, and is never drawn for another day. Without it a prompt is drawn from the rest.
 - `manner` on a person (people bank, up to 240 characters) replaces the personality label in chat prompts.
 - A greeting pool or work prompt in the dialogue bank names exactly one of `personalityId` and `personId`. A person who has greeting pools of their own uses only those; the same goes for work prompts. Meeting questions do not count.
 

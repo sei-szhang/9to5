@@ -8,6 +8,52 @@
       "id": "memory-team",
       "difficulty": "easy",
       "seconds": 30
+    },
+    {
+      "id": "memory-visitors",
+      "difficulty": "medium",
+      "seconds": 28,
+      "people": [
+        {
+          "personId": "devon"
+        },
+        {
+          "name": "Ms. Reed",
+          "person": {
+            "height": "short",
+            "size": "small",
+            "skinColor": "#f1c9a5",
+            "clothingColor": "#2E7D6B",
+            "hair": true,
+            "hairColor": "#8C4A2F",
+            "face": "happy"
+          }
+        },
+        {
+          "name": "Mr. Holt",
+          "person": {
+            "height": "medium",
+            "size": "large",
+            "skinColor": "#8d5524",
+            "clothingColor": "#C2403A",
+            "hair": false,
+            "hairColor": "#000000",
+            "face": "neutral"
+          }
+        },
+        {
+          "name": "Dr. Vale",
+          "person": {
+            "height": "tall",
+            "size": "medium",
+            "skinColor": "#c68642",
+            "clothingColor": "#4C78B8",
+            "hair": true,
+            "hairColor": "#1c1c1c",
+            "face": "sad"
+          }
+        }
+      ]
     }
   ]
 }

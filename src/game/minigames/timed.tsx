@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import {
   coffeeObstacles,
   type Levels,
-  type PeopleBank,
   INBOX_HELPED,
+  memoryFaces,
+  type MemoryCard,
   shuffledOrder,
   STAPLER_HITS,
   STAPLER_PRESSES,
@@ -252,7 +253,7 @@ const SPARE_FACES = ["☕", "📎", "🖨️", "🌵"];
 /** One card of Meeting Memory: a coworker's face and name once it is up. */
 function Card(props: {
   readonly face: number;
-  readonly person: PeopleBank["people"][number] | undefined;
+  readonly person: MemoryCard | undefined;
   readonly up: boolean;
   readonly state: string;
   readonly onFlip: () => void;
@@ -263,15 +264,15 @@ function Card(props: {
       type="button"
       class={`mg__card${props.state}`}
       data-face={face}
-      aria-label={up ? (person?.name ?? `Card ${String(face + 1)}`) : "Face-down card"}
+      aria-label={up ? (person?.label ?? `Card ${String(face + 1)}`) : "Face-down card"}
       onClick={props.onFlip}
     >
       {!up ? (
         "?"
       ) : person ? (
         <>
-          <Avatar look={person.person} size={56} />
-          <span class="mg__name">{person.name.split(" ")[0]}</span>
+          <Avatar look={person.look} size={56} />
+          <span class="mg__name">{person.label}</span>
         </>
       ) : (
         SPARE_FACES[face]
@@ -291,9 +292,7 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
   }));
   const [peek, setPeek] = useState(0);
   const rng = new Rng(props.seed);
-  const faces = shuffledOrder(people.length, rng)
-    .slice(0, 4)
-    .map((i) => people[i]);
+  const faces = memoryFaces(level, people, rng);
   const cards = shuffledOrder(8, rng).map((i) => i % 4);
   const card = (i: number): number => cards[i] ?? 0;
   const started = s.t > 0 || s.open.length > 0;

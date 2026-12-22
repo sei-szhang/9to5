@@ -1378,7 +1378,35 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   have no Create from AI, and the prompt says a task only names a game and a difficulty. The
   Library's Minigames tab gains **Built in**, which plays any level by game, difficulty and id.
 - Reason: human asked; AI effort should go into the story.
+
+## SCR-770: Every floor loads at the start
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md FR-BLD-05; 03-data-model.md §3; 08-simulation-movement.md §4. Supersedes the first-visit loading of SCR-040.
+- Change: Play builds every floor behind the start loading screen and keeps them all. There is no loading screen between floors. A scenario's deferred checks still run on a floor's first visit.
+- Reason: human reported that on a tall building the map froze on an elevator click, was slow to type a search into, and was slow to show a floor for the first time. Only three floors were cached, so each of these rebuilt floors.
+- Impact on other modules / phases: `FloorModelCache` keeps every floor by default; `HudState.loadingFloor` is gone; `DebugInfo.floorLoadMs` is the start preparation time. The start loading screen is longer on big buildings.
+
+## SCR-771: Floor dropdown on the full map
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (full map).
+- Change: with more than four floors the map's floor buttons are a dropdown, with "(unknown)" or "(locked)" after a floor's name.
+- Reason: human asked for it, as in the Scenario Editor.
 - Impact on other modules / phases: none.
+
+## SCR-890: A work area behind a door hides like any other room
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md §3.
+- Change: a room of type `lobby` or `open-work` always shows its contents only when part of its
+  outline is open: an `opening`, or a stretch without a wall. With walls and doors all around, it
+  hides its contents until a door opens or the player is inside. Corridors always show, as before.
+- Reason: human saw into Launch Week's workshop through its closed door.
+- Impact on other modules / phases: `world` geometry (`enclosed` of a slab). No data-format change.
 
 ## SCR-780: Inbox list, and nothing to start from the task list
 

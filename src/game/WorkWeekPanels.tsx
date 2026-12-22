@@ -22,6 +22,7 @@ import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
 import { Minigame } from "./minigames/Minigame";
 import { HelpButton } from "./HelpButton";
+import { weekdayName } from "./Scorecard";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
 import { CloseButton } from "../ui";
 
@@ -519,15 +520,20 @@ function SocialReply(props: { readonly text: string | undefined }): JSX.Element 
  * with the result and the range it came from.
  */
 function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Element {
+  // Tests are numbered; a scored chat says so, with its day (SCR-874).
+  let tests = 0;
+  const heads = props.rolls.map((r) =>
+    r.source === "llm" ? `Chat ${weekdayName(r.day).slice(0, 3)}` : `#${String((tests += 1))}`,
+  );
   return (
     <div class="ww-social__scroll">
       <table class="social-awards ww-social__rolls" data-testid="social-rolls">
         <thead>
           <tr>
             <th scope="col">Capital</th>
-            {props.rolls.map((_, i) => (
+            {heads.map((head, i) => (
               <th key={i} scope="col" class="num">
-                #{String(i + 1)}
+                {head}
               </th>
             ))}
           </tr>

@@ -5,7 +5,6 @@ import {
   addScores,
   awardTotals,
   type SocialAward,
-  AI_CHAT_AWARD_FACTOR,
   askSocialQuestion,
   DEFAULT_SOCIAL_QUESTION,
   checkDocument,
@@ -13,7 +12,7 @@ import {
   DEFAULT_SOCIAL_RANGE,
   SOCIAL_DELTA_MAX,
   isRepeat,
-  leaningsOf,
+  spanOf,
   parseScores,
   presetRanges,
   rangesFor,
@@ -88,15 +87,20 @@ describe("Social capital model (SCR-090)", () => {
       expect(s.vibe).toBeLessThanOrEqual(3);
       expect(Math.abs(s.skill)).toBeLessThanOrEqual(1);
     }
-    expect(
-      leaningsOf({
+    const span = spanOf([
+      presetRanges({
         vibe: [
-          { min: 1, max: 3 },
-          { min: 0, max: 1 },
+          { min: 7, max: 10 },
+          { min: 2, max: 4 },
+          { min: -6, max: -3 },
         ],
       }),
-    ).toEqual({
-      vibe: "0..+3",
+    ]);
+    expect(span.vibe).toEqual({ min: -6, max: 10 });
+    expect(span.skill).toEqual({ min: -1, max: 1 });
+    expect(spanOf([presetRanges({ power: [{ min: 6, max: 9 }] })]).power).toEqual({
+      min: -1,
+      max: 9,
     });
   });
 });
@@ -147,22 +151,34 @@ describe("Social capital in a run", () => {
     expect(seen.size).toBeGreaterThan(3);
   });
 
-  it("scores one AI chat per coworker per day at part of its points, ignoring neutral ones", () => {
+  it("scores one AI chat per coworker per day within their span, ignoring neutral ones", () => {
     const run = new WorkWeekRun(files(), 7);
-    const s = { skill: 3, vibe: 0, power: 4, rules: -2 };
-    const half = { skill: 1, vibe: 0, power: 2, rules: -1 };
-    expect(AI_CHAT_AWARD_FACTOR).toBe(0.5);
+    const span = run.socialSpan(DEVON);
+    const wild = { skill: 10, vibe: 0, power: 10, rules: -10 };
+    const held = { skill: span.skill.max, vibe: 0, power: span.power.max, rules: span.rules.min };
     expect(run.awardSocial(DEVON, zeroScores(), "hm")).toBeUndefined();
     expect(run.chatScoredToday(DEVON)).toBe(false);
-    // Devon is a Driver: each axis is held within the type's ranges (-1..1 where it has none).
-    expect(run.awardSocial(DEVON, s, "a")?.scores).toEqual(half);
-    expect(run.awardSocial(DEVON, s, "b")).toBeUndefined();
+    // Devon is a Driver: power has the wide range.
+    expect(span.power.max).toBeGreaterThan(5);
+    const first = run.awardSocial(DEVON, wild, "a");
+    expect(first?.scores).toEqual(held);
+    expect(first?.ranges).toEqual(span);
+    expect(run.awardSocial(DEVON, wild, "b")).toBeUndefined();
     expect(run.socialCount(DEVON)).toBe(0);
     for (const day of [1, 2, 3, 4]) {
       run.advance(day, 540);
-      expect(run.awardSocial(DEVON, s, `d${String(day)}`)?.day).toBe(day);
+      expect(run.awardSocial(DEVON, wild, `d${String(day)}`)?.day).toBe(day);
     }
     expect(run.socialTexts(DEVON)).toHaveLength(5);
+  });
+
+  it("reads a score written with plus signs", () => {
+    expect(parseScores('{"skill":+1,"vibe": +7,"power":-2,"rules":0}')).toEqual({
+      skill: 1,
+      vibe: 7,
+      power: -2,
+      rules: 0,
+    });
   });
 
   it("keeps social capital in the day checkpoint", () => {
@@ -179,12 +195,6 @@ describe("Social capital in a run", () => {
     run.restore(old);
     expect(run.social).toEqual(zeroScores());
     expect(run.socialCount(DEVON)).toBe(0);
-  });
-
-  it("gives the scorer the people bank's leanings", () => {
-    const run = new WorkWeekRun(files(), 7);
-    expect(run.socialLeanings(DEVON)).toMatchObject({ power: "+6..+9" });
-    expect(run.socialLeanings("sam-in-kitchen")).toEqual({ vibe: "+6..+9" });
   });
 });
 

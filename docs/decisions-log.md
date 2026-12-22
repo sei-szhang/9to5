@@ -343,3 +343,9 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - They are renamed on read, not accepted by the schemas, so the rest of the code knows one spelling.
 - Renamed: object keys, and the values of `capital`, `capitals` and `axis`. Free text and ids are left alone.
+
+## D-921: The range of an AI chat (SCR-873)
+
+- It covers the kinds of question the coworker can be asked (with and without results), so a chat can reach anything a question can.
+- 0 is always inside it: an axis the message shows nothing about scores nothing, even where every range is positive.
+- An axis the coworker has no ranges for keeps the default -1..1.

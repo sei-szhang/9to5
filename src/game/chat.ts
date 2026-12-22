@@ -7,6 +7,7 @@ import {
   signed,
   type SocialAward,
   type SocialAxis,
+  type SocialRange,
   type SocialScores,
   type WorkWeekRun,
 } from "../workweek";
@@ -120,20 +121,20 @@ export interface ChatSocial {
   readonly canAward: (personId: string) => boolean;
   /** The player's messages this coworker already scored. */
   readonly earlier: (personId: string) => readonly string[];
-  /** Typical delta per axis, e.g. { vibe: "+1..+3" }, for the scorer. */
-  readonly leanings: (personId: string) => Readonly<Partial<Record<SocialAxis, string>>>;
+  /** What a chat with them can give per axis, for the scorer. */
+  readonly span: (personId: string) => Readonly<Record<SocialAxis, SocialRange>>;
   /** Applies a validated score; undefined when nothing was awarded. */
   readonly award: (personId: string, scores: SocialScores, text: string) => SocialAward | undefined;
   /** Reports why a message was not scored (debug log). */
   readonly note?: (text: string) => void;
 }
 
-/** The run as chat's social capital scorer (cap, earlier texts, leanings, awards). */
+/** The run as chat's social capital scorer (cap, earlier texts, ranges, awards). */
 export function runSocial(run: WorkWeekRun): ChatSocial {
   return {
     canAward: (id) => run.canAwardSocial(id),
     earlier: (id) => run.socialTexts(id),
-    leanings: (id) => run.socialLeanings(id),
+    span: (id) => run.socialSpan(id),
     award: (id, scores, text) => run.awardSocial(id, scores, text),
   };
 }
@@ -282,6 +283,7 @@ export class ChatController {
     const earlier = social.earlier(person.id);
     if (isRepeat(text, earlier)) {
       social.note?.(`social: "${text}" repeats an earlier message to ${person.name}; not scored`);
+      this.add("system", "", `${person.name} has heard that before, so it did not count.`);
       return;
     }
     try {
@@ -290,17 +292,19 @@ export class ChatController {
           this.deps.world?.() ?? {},
           { name: person.name, title: person.title, personality: person.personality },
           text,
-          { leanings: social.leanings(person.id), earlier },
+          { span: social.span(person.id), earlier },
         ),
       );
       this.deps.onAiMessage();
       const scores = parseScores(reply);
       if (!scores) {
         social.note?.(`social: invalid score reply for ${person.name}`);
+        this.add("system", "", `${person.name}'s reaction could not be read; nothing counted.`);
         return;
       }
       const award = social.award(person.id, scores, text);
-      if (award) this.add("system", "", `${person.name} noticed: ${socialSummary(award.scores)}.`);
+      const seen = award ? `noticed: ${socialSummary(award.scores)}` : "saw nothing to judge";
+      this.add("system", "", `${person.name} ${seen}.`);
     } catch (error) {
       social.note?.(`social: scoring failed (${error instanceof Error ? error.message : "error"})`);
     }

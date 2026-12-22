@@ -348,7 +348,7 @@ export interface PeopleBank {
     readonly manner?: string | undefined;
     /**
      * Social capital preset ranges (SCR-090): three ranges per axis for the rolls of "Test social
-     * interaction" without an LLM, and the coworker's leanings in the LLM scoring prompt.
+     * interaction" without an LLM, and the range of an AI chat.
      */
     readonly socialCapital?: Partial<SocialRanges> | undefined;
   }[];

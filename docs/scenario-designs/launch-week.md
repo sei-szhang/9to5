@@ -140,10 +140,10 @@ The numbers are the points for a good, an okay and a poor answer. The fourth cap
 | **Keeper** | Rules, the same                    | Vibe, the same                   | Skill, the same                   | Gus, Dot, Winifred |
 
 - **Color.** Each type has the color of its capital’s bar on the character sheet.
-- **Finding out.** The People directory lists everyone from the start, with the type shown as “unknown”. It fills in the first time you see the person in the same room.
+- **Finding out.** The People directory lists everyone from the start, with the type shown as “Not met yet”. It fills in the first time you see the person in the same room.
 - **Where they are.** All four types can be met on floor 1 on Monday and Tuesday, so nobody has to wait for a locked floor.
 
-**With an AI model,** the three offline questions stay. In addition, one AI chat per person per day is scored, within that type’s ranges. It gives half the points and is shown with one dot.
+**With an AI model,** the three offline questions stay. In addition, one AI chat per person per day is scored, within the range that person’s questions can give, and is shown with one dot.
 
 ## Day by day
 
@@ -313,7 +313,7 @@ Daily objectives, starting values, overhead marks, pictures and all ten minigame
 Added during the design review:
 
 - **Personality types:** each type raises one capital and has its color, and the directory reveals it on first sight. Each person can have their own greetings, work talks and manner of speaking.
-- **AI chat:** the offline questions stay available when a model is connected, plus one scored chat per person per day. The chat gives half points.
+- **AI chat:** the offline questions stay available when a model is connected, plus one scored chat per person per day. The chat scores within the range of the person’s questions.
 
 ## A second variant, later
 

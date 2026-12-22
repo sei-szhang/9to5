@@ -1414,3 +1414,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: skill, vibe, power and rules replace competence, warmth, assertiveness and conventionality in the UI, the file formats, the schemas and the AI prompts. Files with the earlier names load unchanged in meaning; the visual avatar editor and the Create from AI packages write the new names.
 - Reason: human asked for the simpler words.
 - Impact on other modules / phases: data format change with no version bump; `upgradeAxisNames` renames on read. A schema checker outside the game rejects the earlier names.
+
+## SCR-871: Tester title and character sheet tab order
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §1; 06-screens-and-editor.md.
+- Change: a run with no variant (a Blueprint test) shows "Scenario Tester" under "You". Stats is the last tab of the character sheet.
+- Reason: human asked.
+- Impact on other modules / phases: none.
+
+## SCR-872: People filters by social capital
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §8.
+- Change: All, Skill, Vibe, Power and Rules filters in People; "Type: unknown" reads "Not met yet". Neutral types and people not met yet match no capital filter.
+- Reason: human asked; the type names mean little to most players.
+- Impact on other modules / phases: `PersonalityLook` carries its capitals.
+
+## SCR-873: AI chat scores across the coworker's own range
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §8.
+- Change: an AI chat's score on each axis runs from the lowest to the highest that coworker's questions can give, replacing the half-points rule. 0 is always allowed. A reply with "+7" is read; a chat that counts nothing says why. The coworker's dialog marks the chat column.
+- Reason: human asked for a wide range, and reported that chats with one coworker paid nothing without saying so.
+- Impact on other modules / phases: `workweek` (`socialSpan`, `spanOf`), `game` (scorer prompt, dialog). No data format change.

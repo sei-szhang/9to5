@@ -106,9 +106,9 @@ from the Menu. You can change the size of buttons and windows with **UI scale** 
 ![The character sheet's Identity tab](screenshots/character-sheet.webp)
 
 It has four tabs. **Identity** shows your Reputation and, in its own box, your social capital.
-**Stats** has your numbers and when **Task Help Request** is ready again. **Inventory** lists what
-you carry now and a log of pick-ups, deliveries and drops, each in its own box. **NPC
-interactions** is who you have dealt with.
+**Inventory** lists what you carry now and a log of pick-ups, deliveries and drops, each in its own
+box. **NPC interactions** is who you have dealt with. **Stats** has your numbers. When **Task Help
+Request** is ready again shows at the top.
 
 ### Marks overhead
 
@@ -337,7 +337,8 @@ use types of its own.
 
 Press **P** for the **People** directory, a list of every coworker that you can search: name, title,
 their type, their own room, where they are now, and what there is to do with them. A type reads
-**unknown** until you have been in the same room as that person.
+**Not met yet** until you have been in the same room as that person. The **Skill**, **Vibe**,
+**Power** and **Rules** buttons show only the people you have met whose type has that capital.
 
 ![The People directory: each coworker's type, room, place and what you can do](screenshots/people.webp)
 
@@ -362,8 +363,8 @@ separately:
   matters which: think about who is asking and what they care about. A poor answer can cost points. Each coworker asks
   up to three per run; the gold circles by their badge show how many are used. It needs no language
   model.
-- **Chat** (with a language model): one chat a day with each coworker can be scored, and it counts
-  for half. Once today's chat has counted, a **blue circle** shows over their head until the next
+- **Chat** (with a language model): one chat a day with each coworker can be scored, within the range that
+  coworker's questions can give. Once today's chat has counted, a **blue circle** shows over their head until the next
   day. Repeating yourself scores nothing.
 
 ![Answer a test question, or with a language model chat once a day](diagrams/social.svg)

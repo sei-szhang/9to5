@@ -73,7 +73,7 @@ describe("Social capital (round-3 item 37)", () => {
     expect(g2.run.testSocial(DEVON, 0)).toBeUndefined();
   });
 
-  it("scores a chat message with a stubbed LLM, once a day at half points and skips repeats", async () => {
+  it("scores a chat message with a stubbed LLM, once a day in the coworker's range and skips repeats", async () => {
     const g = new Playtest(demoScenario());
     expect(g.walkToCoworker(DEVON)).toBe(true);
     const prompts: string[] = [];
@@ -93,15 +93,16 @@ describe("Social capital (round-3 item 37)", () => {
     expect(g.run.aiMessages).toBe(2);
     const scorer = prompts[1] ?? "";
     expect(scorer).toContain("Devon");
-    expect(scorer).toContain("Leanings:");
-    // Devon's ranges bound the score (no power loss), then half counts (SCR-671).
+    expect(scorer).toContain("power (deferential ");
+    // Devon's span holds the score (SCR-873).
+    const span = g.run.socialSpan(DEVON);
     expect(g.run.social).toEqual({
-      skill: 1,
-      vibe: 1,
-      power: 0,
+      skill: Math.min(2, span.skill.max),
+      vibe: Math.min(1, span.vibe.max),
+      power: Math.max(-1, span.power.min),
       rules: 0,
     });
-    expect(chat.log.at(-1)?.text).toMatch(/noticed: Skill \+1, Vibe \+1\./);
+    expect(chat.log.at(-1)?.text).toMatch(/noticed: Skill \+/);
 
     // One blue circle over Devon's head for today's chat, no question circles (SCR-672).
     expect(coworkerBadges(g.run).get(DEVON)).toMatchObject({ chat: true, social: 0 });

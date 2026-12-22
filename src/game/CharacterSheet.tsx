@@ -24,8 +24,12 @@ export interface PlayerCard {
   readonly person: PersonLookInput | undefined;
 }
 
-/** The player when the scenario names nobody. */
-export const ANONYMOUS_PLAYER: PlayerCard = { name: "You", title: "", person: undefined };
+/** The player when the scenario names nobody, as in a Blueprint test (SCR-871). */
+export const ANONYMOUS_PLAYER: PlayerCard = {
+  name: "You",
+  title: "Scenario Tester",
+  person: undefined,
+};
 
 /** Attribute lines of a look: "Height: tall" and so on. */
 export function lookLines(person: PersonLookInput | undefined): [string, string][] {
@@ -42,9 +46,8 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
 
 /**
  * The character sheet (round-3 item 22): tabs Identity (attributes, EP, PP, Reputation, social
- * capital), Stats (scorecard so far, AI usage), Inventory (SCR-340) and NPC interactions; the Task
- * Help Request
- * cooldown sits top right.
+ * capital), Inventory (SCR-340), NPC interactions and Stats (scorecard so far, AI usage); the
+ * Task Help Request cooldown sits top right.
  */
 export function CharacterSheet(props: {
   readonly player: PlayerCard;
@@ -192,9 +195,9 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
 type SheetTab = "identity" | "stats" | "inventory" | "npc";
 const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
   { id: "identity", label: "Identity" },
-  { id: "stats", label: "Stats" },
   { id: "inventory", label: "Inventory" },
   { id: "npc", label: "NPC interactions" },
+  { id: "stats", label: "Stats" },
 ];
 
 /** Bar length, in game minutes, when there is no run (the 2-hour default). */

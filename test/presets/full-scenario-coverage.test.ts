@@ -4,11 +4,11 @@ import { describe, expect, it } from "vitest";
 /**
  * Coverage ratchet for the Full Scenario Test (round 3, 14a): every property and every enum or
  * const value its schemas offer must appear somewhere in the scenario's files. A new schema
- * feature therefore fails this test until the Full Scenario Test samples it (docs/scenario-folders.md).
+ * feature therefore fails this test until the Full Scenario Test samples it (docs/04-scenario-format.md).
  */
 const ROOT = new URL("../../", import.meta.url);
 const read = (path: string): string => readFileSync(new URL(path, ROOT), "utf8");
-const FOLDER = "content/preset/full-scenario-test/";
+const FOLDER = "content/test/full-scenario-test/";
 
 type Json = Record<string, unknown>;
 const isObject = (v: unknown): v is Json =>
@@ -22,9 +22,6 @@ const DEFAULT_FIGURE =
 
 const FLOOR_DAYS =
   "Two floors besides the start floor cannot show five days; the doors sample every unlock day.";
-
-const LIST_MARK =
-  "Says which list a built-in scenario is in (SCR-510); test scenarios leave it out.";
 
 /** Schema keys that need no sample, each with the reason. */
 const EXEMPT: Readonly<Record<string, string>> = {
@@ -44,9 +41,6 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "access/floors[]/unlocksAt/day = thu": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = fri": FLOOR_DAYS,
   "variants/variants[]/difficulty = medium": "Two variants cannot show all three ratings.",
-  "scenario/collection": LIST_MARK,
-  "scenario/collection = premade": LIST_MARK,
-  "scenario/collection = test": LIST_MARK,
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .scnr (the loader ignores it).",
 };
@@ -62,10 +56,10 @@ function schemaOf(doc: Json): { name: string; schema: Json } {
   if (format === "scenario") {
     return {
       name: "scenario",
-      schema: JSON.parse(read("docs/workweek/schemas/scenario.v3.schema.json")) as Json,
+      schema: JSON.parse(read("docs/schemas/scenario.v3.schema.json")) as Json,
     };
   }
-  const file = `docs/workweek/schemas/${format}.v${String(doc.version)}.schema.json`;
+  const file = `docs/schemas/${format}.v${String(doc.version)}.schema.json`;
   return { name: format, schema: JSON.parse(read(file)) as Json };
 }
 
@@ -216,7 +210,7 @@ describe("Full Scenario Test coverage (round 3, 14a)", () => {
 
   it("covers every format that has a bundled schema, at its newest version", () => {
     const newest = new Map<string, number>();
-    for (const f of readdirSync(new URL("docs/workweek/schemas/", ROOT))) {
+    for (const f of readdirSync(new URL("docs/schemas/", ROOT))) {
       const m = /^([a-z-]+)\.v(\d+)\.schema\.json$/.exec(f);
       if (m?.[1] && m[2]) newest.set(m[1], Math.max(newest.get(m[1]) ?? 0, Number(m[2])));
     }

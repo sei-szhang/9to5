@@ -34,7 +34,7 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 Main menu → **Play**, pick a scenario and a variant, and click the computer in front of you. Controls:
 WASD or arrows, click to walk and use things, M map, T tasks, Enter chat, G settings, Esc menu.
-Scenarios are folders in `content/preset/` (built in) and `content/user/` (yours, git-ignored); see
+Scenarios are folders in `content/test/` and `content/premade/` (built in) and `content/user/` (yours, git-ignored); see
 `content/README.md`.
 
 ## Scripts

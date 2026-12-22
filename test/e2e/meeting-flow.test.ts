@@ -6,7 +6,7 @@ import { Playtest } from "../helpers/playtest";
 // Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
 
 const MON = 0;
-const DIR = "content/preset/test-meetings/";
+const DIR = "content/test/test-meetings/";
 
 function meetingsPreset(): Scenario {
   const load = loadPackage(

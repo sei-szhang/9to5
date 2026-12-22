@@ -7,12 +7,12 @@ things are and what to watch out for. Keep them up to date in the same PR as the
 
 ## Areas
 
-| Area                | Modules                                                                                                                    | Spec |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---- |
-| Blueprints          | [`plan`](../../src/plan/README.md), `app/plans`                                                                            | blueprint-spec, doc 03 |
-| World and rendering | [`world`](../../src/world/README.md), [`render`](../../src/render/README.md), [`game`](../../src/game/README.md)          | docs 07, 09 |
-| Simulation and week | [`sim`](../../src/sim/README.md), [`workweek`](../../src/workweek/README.md)                                              | docs 04, 05, 08 |
-| Shell               | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | docs 01, 02, 06 |
+| Area                | Modules                                                                                                                                                        | Spec                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Blueprints          | [`plan`](../../src/plan/README.md), `app/plans`                                                                                                                | blueprint-spec, doc 03 |
+| World and rendering | [`world`](../../src/world/README.md), [`render`](../../src/render/README.md), [`game`](../../src/game/README.md)                                               | docs 07, 09            |
+| Simulation and week | [`sim`](../../src/sim/README.md), [`workweek`](../../src/workweek/README.md)                                                                                   | docs 04, 05, 08        |
+| Shell               | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | docs 01, 02, 06        |
 
 ## Dependency rules
 
@@ -22,14 +22,14 @@ through their `index.ts`; `core`, `plan`, `world`, `sim`, `workweek` are DOM-fre
 
 ## Everyday commands
 
-| Command                                                  | What                                                                                                |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `npm ci`                                                 | Install (Node ≥ 22; Windows Git Bash: `scripts/build.sh`)                                           |
+| Command                                                  | What                                                                                       |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `npm ci`                                                 | Install (Node ≥ 22; Windows Git Bash: `scripts/build.sh`)                                  |
 | `npm run ci`                                             | Everything CI runs: lint, format, typecheck, boundaries, unit, content, build, size budget |
-| `npx vitest run --project unit src/<module> test/<area>` | One module's tests                                                                                  |
-| `npm run test:perf`                                      | Timing budgets                                                                                      |
-| `npm run presets`                                        | Regenerate the preset buildings (CI checks they are current)                                        |
-| `npm run build`                                          | `dist/9to5.html`, a single offline file                                                             |
+| `npx vitest run --project unit src/<module> test/<area>` | One module's tests                                                                         |
+| `npm run test:perf`                                      | Timing budgets                                                                             |
+| `npm run presets`                                        | Regenerate the preset buildings (CI checks they are current)                               |
+| `npm run build`                                          | `dist/9to5.html`, a single offline file                                                    |
 
 ## Process reminders
 

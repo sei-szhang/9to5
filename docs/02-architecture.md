@@ -89,7 +89,7 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 ## 6. Delivery
 
 `npm run build` makes `dist/9to5.html` with all code, CSS, GLB assets and built-in scenarios
-(`content/preset/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
+(`content/test/`, `content/premade/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
 hot-reload server (it ignores `content/user/`). Workers are classic scripts from blob URLs.
 
 ## 7. Cross-cutting

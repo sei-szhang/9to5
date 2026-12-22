@@ -13,7 +13,7 @@ import { folderById } from "./useScenarios";
 const brokenLinks = (...args: Parameters<typeof referenceCheck>): readonly string[] =>
   referenceCheck(...args).problems;
 
-const SRC = "content/preset/full-scenario-test";
+const SRC = "content/test/full-scenario-test";
 const ID = "user/mine";
 
 /** Every file of the preset as [path in folder, bytes]. */

@@ -30,8 +30,8 @@ This package is meant to be enough to build the whole application again.
 |---|---|
 | [blueprint-spec/](blueprint-spec/README.md) | Building file: JSON Schema, example, authoring contract |
 | [schemas/](schemas) | JSON Schemas of every scenario file |
-| [tools/check_example.py](tools/check_example.py) | Independent checker for a scenario package |
 | [scenario-map.md](scenario-map.md) | Which file uses which (shown in the Scenario Editor) |
+| [ai-showcase.md](ai-showcase.md) | How AI was used to build 9to5, for the demo |
 | [manual/](manual/user-manual.md) | User manual (shown in the app) |
 | [adr/](adr) | Architecture decision records |
 | [modules/](modules/README.md) | Where the code of each module is |

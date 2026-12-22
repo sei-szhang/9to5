@@ -234,7 +234,7 @@ describe("Social question pool (SCR-160)", () => {
 
   it("checks the bank schema: exactly three answers", () => {
     const bank = JSON.parse(
-      readFileSync("content/preset/full-scenario-test/lib/social-question-bank.json", "utf8"),
+      readFileSync("content/test/full-scenario-test/lib/social-question-bank.json", "utf8"),
     ) as { questions: { answers: unknown[] }[] };
     expect(checkDocument("sq.json", bank, "9to5-social-question-bank")).toEqual([]);
     const bad = structuredClone(bank);
@@ -245,7 +245,7 @@ describe("Social question pool (SCR-160)", () => {
 
 describe("People bank social capital schema", () => {
   const bank = JSON.parse(
-    readFileSync("content/preset/full-scenario-test/lib/people-bank.json", "utf8"),
+    readFileSync("content/test/full-scenario-test/lib/people-bank.json", "utf8"),
   ) as { people: { socialCapital?: Record<string, { min: number; max: number }[]> }[] };
 
   it("accepts the Full Scenario Test and rejects bad ranges", () => {
@@ -263,9 +263,9 @@ describe("People bank social capital schema", () => {
 
 describe("the award limit (SCR-533)", () => {
   it("is the same in the people bank schema as in the code", () => {
-    const schema = JSON.parse(
-      readFileSync("docs/workweek/schemas/people-bank.v1.schema.json", "utf8"),
-    ) as { $defs: { socialRange: { properties: Record<string, object> } } };
+    const schema = JSON.parse(readFileSync("docs/schemas/people-bank.v1.schema.json", "utf8")) as {
+      $defs: { socialRange: { properties: Record<string, object> } };
+    };
     for (const end of ["min", "max"]) {
       expect(schema.$defs.socialRange.properties[end]).toMatchObject({
         minimum: -SOCIAL_DELTA_MAX,

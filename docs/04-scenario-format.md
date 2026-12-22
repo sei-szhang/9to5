@@ -24,11 +24,12 @@ The `.scnr` package sits above the sections and lists their files. The folder na
 
 ```
 content/
-  preset/<name>/   scenarios that ship with the game (read-only in the app)
+  test/<name>/     shipped scenarios that try and test features (read-only in the app)
+  premade/<name>/  shipped scenarios made to be played (read-only in the app)
   user/<name>/     your own scenarios (git-ignored)
 ```
 
-`content/` holds only those two folders, and each holds nothing but scenario folders. A scenario
+`content/` holds only those three folders, one for each list filter (Test, Premade, User), and each holds nothing but scenario folders (and a README). Shipped scenarios have the id `preset/<name>` in either folder, so links and progress survive a move between them. A scenario
 folder looks like this:
 
 ```
@@ -66,7 +67,6 @@ it; a test fails when they differ).
 | `description` | no       | One or two sentences                                                       |
 | `author`      | no       | Person, team or tool that made it                                          |
 | `source`      | no       | Where the content came from (hand-written, AI and prompt, generator, ...)  |
-| `collection`  | no       | `"premade"` or `"test"` (built-in scenarios only; default test)            |
 | `created`     | no       | `YYYY-MM-DD`                                                               |
 | `modified`    | no       | ISO timestamp (set by the Editor on save)                           |
 | `blueprint`   | yes      | Path of the blueprint (`bp/blueprint.json`)                                 |
@@ -89,7 +89,9 @@ Variant fields are in the table below.
 `docs/schemas/variants.v1.schema.json`, also generated from `src/workweek/package.ts`) holds
 `{ "format", "version", "id" (optional), "variants": [...] }`. The Scenario Editor shows it as the
 Variants tab under Manifest. Each variant uses the same Blueprint and Library with its own
-Manifest elements and its own player. Variant ids are unique, lower-case words with dashes.
+Manifest elements and its own player. Older versions of the setup (1, 2), decoration bank (1),
+furnishing bank (1) and furnishing layout (1) still load; their schemas are in [schemas/](schemas/).
+Variant ids are unique, lower-case words with dashes.
 
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
@@ -315,7 +317,7 @@ invalid GLB).
 
 ## The Full Scenario Test and its coverage
 
-`content/preset/full-scenario-test/` is the baseline for testing every schema and element. When a feature changes or adds a schema field or enum value, put a sample of it in this
+`content/test/full-scenario-test/` is the baseline for testing every schema and element. When a feature changes or adds a schema field or enum value, put a sample of it in this
 scenario in the same change. `test/presets/full-scenario-coverage.test.ts` walks each schema
 against the scenario's files and fails for any property, enum value or `const` the schemas offer
 and the scenario does not use. It lists each exception with its reason (a building has one scale
@@ -346,12 +348,11 @@ the IT room); the restroom and the second-floor conference room have their windo
 task offer or schedule email deadline falls on each weekday; a conversation offer carries a
 reputation range; a furnishing placement uses an absolute `at`; definitions use `color` and `modelKey`.
 
-Check a package outside the game with `python docs/tools/check_example.py [path/to.scnr]`
-(needs Python 3.9+ and `jsonschema`; it checks every variant and defaults to this scenario).
+Check a package with the Scenario Inspector, which lists every problem.
 
 ## Test scenarios
 
-Besides the Full Scenario Test, `content/preset/test-minigames/` ("Test: Minigames") and `content/preset/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. `content/preset/test-npc-behaviours/` ("Test: NPC behaviours") does the same for walking coworkers: Devon stays put, Priya walks to random rooms, Theo walks a route and Lena walks a route at fixed times, all starting in or beside the west office. `content/preset/test-meetings/` ("Test: Meetings") keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05. Be in the room while one is starting to join it: the morning sync has opening lines, two quizzes and a reputation question, the huddle a Sudoku and a quiz. `content/preset/test-access/` ("Test: Access") has a door that unlocks at 09:20, a storage door and floor 2 that open as task rewards, a copy room that an answer in Sam's work talk opens, a room whose door starts open, and floor 3 closed until Tuesday. `content/preset/test-epics/` ("Test: Epics") has a three-task epic by the start desk: a sign-in quiz, a parcel errand that unlocks the supply storage and a stock count inside it; finishing all opens floor 2. `content/preset/test-objectives/` ("Test: Objectives") has the Full Scenario Test content and two variants with daily objectives: Nia starts at Reputation 25 and builds up, Vic starts at 75 with high social capital and limits to keep. `content/preset/test-day-features/` ("Test: Places, going home, endings") has one short task a day, each at a place, going home early every day and an ending picked by Devon's Monday question. A change to a built-in scenario sets `modified` in its `.scnr` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
+Besides the Full Scenario Test, `content/test/test-minigames/` ("Test: Minigames") and `content/test/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. `content/test/test-npc-behaviours/` ("Test: NPC behaviours") does the same for walking coworkers: Devon stays put, Priya walks to random rooms, Theo walks a route and Lena walks a route at fixed times, all starting in or beside the west office. `content/test/test-meetings/` ("Test: Meetings") keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05. Be in the room while one is starting to join it: the morning sync has opening lines, two quizzes and a reputation question, the huddle a Sudoku and a quiz. `content/test/test-access/` ("Test: Access") has a door that unlocks at 09:20, a storage door and floor 2 that open as task rewards, a copy room that an answer in Sam's work talk opens, a room whose door starts open, and floor 3 closed until Tuesday. `content/test/test-epics/` ("Test: Epics") has a three-task epic by the start desk: a sign-in quiz, a parcel errand that unlocks the supply storage and a stock count inside it; finishing all opens floor 2. `content/test/test-objectives/` ("Test: Objectives") has the Full Scenario Test content and two variants with daily objectives: Nia starts at Reputation 25 and builds up, Vic starts at 75 with high social capital and limits to keep. `content/test/test-day-features/` ("Test: Places, going home, endings") has one short task a day, each at a place, going home early every day and an ending picked by Devon's Monday question. A change to a built-in scenario sets `modified` in its `.scnr` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
 
 ## How to write a scenario
 

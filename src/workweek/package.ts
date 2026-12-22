@@ -4,7 +4,7 @@ import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective
 import type { ScenarioPaths, ScenarioProblem } from "./types";
 
 /**
- * The `.scnr` scenario package (SCR-050, docs/scenario-folders.md): a JSON file named after its
+ * The `.scnr` scenario package (SCR-050, docs/04-scenario-format.md): a JSON file named after its
  * folder (`full-scenario-test/full-scenario-test.scnr`) that says who made the scenario, lists
  * every file it is made of, and names its variants file. Like a C# `.csproj`, it is the one file
  * that ties the folder together: the blueprint sits in `bp/`, banks in `lib/`, the Manifest elements (and the
@@ -134,13 +134,6 @@ export const packageSchema = z.strictObject({
   source: text.optional(),
   created: date.optional(),
   modified: date.optional(),
-  /** Which list a built-in scenario is in (SCR-510); without it, the test list. */
-  collection: z
-    .enum(["premade", "test"])
-    .describe(
-      "Which list a built-in scenario is in: premade is made to be played; without it, test.",
-    )
-    .optional(),
   blueprint: path,
   library: library.optional(),
   /** Path of the variants file (`cfg/variants.json`); needed with a library. */

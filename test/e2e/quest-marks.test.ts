@@ -4,7 +4,7 @@ import { coworkerBadges } from "../../src/game/WorkWeekLayer";
 import { itemMarks, loadPackage, roomMarkId, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
-const DIR = "content/preset/test-npc-behaviours/";
+const DIR = "content/test/test-npc-behaviours/";
 const PICKUP = "west-parcel";
 const DEVON = "devon-at-office";
 const MIRA = "mira-at-office";

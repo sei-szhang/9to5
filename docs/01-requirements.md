@@ -32,7 +32,7 @@ representing real people (all characters are fictional).
 | Delivery | One file, `9to5.html` (≤ 25 MB), opened from `file://`. |
 | Network | None required. An optional OpenAI-compatible LLM endpoint set by the player. |
 | Data | Real floor plans and files derived from them stay on the user's machine. Only synthetic data goes into the repository or to AI tools used to build the game. |
-| Language | TypeScript compiled to JavaScript. No Python in the app (a Python fixture checker is a developer tool only). |
+| Language | TypeScript compiled to JavaScript. No Python. |
 | Size | ≥ 5,000 lines of TypeScript, excluding comments and blank lines, reported by CI. |
 
 ## 4. Functional requirements
@@ -53,7 +53,7 @@ representing real people (all characters are fictional).
 | ID | Requirement |
 |---|---|
 | FR-PLY-01 | A table of scenarios: name and description, source, floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, record (best PP, furthest day, EP bank), settings (reset scores). On narrow screens each row is a card. |
-| FR-PLY-02 | Filters **All**, **Test**, **Premade** (default), **User**. A built-in scenario is Premade only if its `.scnr` says `"collection": "premade"`, otherwise Test. The player's own scenarios are User. |
+| FR-PLY-02 | Filters **All**, **Test**, **Premade** (default), **User**. The folder decides: `content/test/`, `content/premade/` or the player's own `content/user/`. |
 | FR-PLY-03 | **New** marks a scenario never played; **Updated** marks one whose `modified` is later than the last play. |
 | FR-PLY-04 | **Play** opens a variant popup (each variant and "Random variant"; avatar, name, title, start room, record, intro, difficulty, starting values, objectives). **Just Play** picks a random scenario with variants from the filtered list and opens its popup on "Random variant". A `?variant=` link starts directly. A blueprint-only scenario starts directly and is walkable. |
 | FR-PLY-05 | **Connect content/user folder** (File System Access) or browser storage, with a status line saying which is used. **Refresh** and **Change folder**. |
@@ -103,6 +103,7 @@ representing real people (all characters are fictional).
 | FR-SCN-03 | Scenario Inspector: list, create, import, delete. Scenario Editor: edit, validate, schema view, save, discard, export zip, copy a preset. |
 | FR-SCN-04 | **Create from AI** on every element and on the whole scenario: a downloadable spec zip and copyable instructions. |
 | FR-SCN-05 | Saving refuses a scenario with any broken reference. |
+| FR-SCN-07 | Built-in scenarios have the id `preset/<name>` in either `content/test/` or `content/premade/`; a name is used in only one of them. |
 | FR-SCN-06 | The bundled **Full Scenario Test** samples every property and enum value of every schema; a test enforces it. |
 
 ### 4.7 LLM (LLM)

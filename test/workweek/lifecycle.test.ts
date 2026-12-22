@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPackage, rewardText, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
 
-const DIR = "content/preset/full-scenario-test/";
+const DIR = "content/test/full-scenario-test/";
 const MON = 0;
 const TUE = 1;
 

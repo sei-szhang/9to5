@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadListOf, packageFiles, packageName, pickVariant, readPackage } from "./package";
 
-const DIR = "content/preset/full-scenario-test/";
+const DIR = "content/test/full-scenario-test/";
 const doc = (): Record<string, unknown> =>
   JSON.parse(readFileSync(`${DIR}full-scenario-test.scnr`, "utf8")) as Record<string, unknown>;
 /** Reads a file of the preset folder, as a scenario reader does. */

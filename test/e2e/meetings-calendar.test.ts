@@ -70,7 +70,7 @@ describe("Test: Meetings preset", () => {
   it("has two overlapping meetings, one from mail and one from Devon, and shows the result", async () => {
     const { readFileSync } = await import("node:fs");
     const { loadPackage } = await import("../../src/workweek");
-    const dir = "content/preset/test-meetings/";
+    const dir = "content/test/test-meetings/";
     const load = loadPackage(
       (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
       "test-meetings.scnr",

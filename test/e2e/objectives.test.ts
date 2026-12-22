@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
-const DIR = "content/preset/test-objectives/";
+const DIR = "content/test/test-objectives/";
 const [MON, TUE] = [0, 1];
 
 function load(variantId: string): Scenario {
@@ -113,10 +113,10 @@ describe("Test: Objectives (SCR-531)", () => {
 
   it("leaves a scenario without objectives as it was", () => {
     const load = loadPackage(
-      (n) => JSON.parse(readFileSync(`content/preset/test-epics/${n}`, "utf8")) as unknown,
+      (n) => JSON.parse(readFileSync(`content/test/test-epics/${n}`, "utf8")) as unknown,
       "test-epics.scnr",
       {
-        asset: (p) => new Uint8Array(readFileSync(`content/preset/test-epics/${p}`)),
+        asset: (p) => new Uint8Array(readFileSync(`content/test/test-epics/${p}`)),
         now: "2000-01-01T00:00:00.000Z",
         appVersion: "test",
       },

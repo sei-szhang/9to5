@@ -3,7 +3,7 @@ import { parseBuilding, type BuildingSpec } from "../../src/core";
 import { presetPath } from "../../tools/make-presets.mjs";
 
 /**
- * Loads a bundled preset building (SCR-014) from `content/preset/` (the two single-floor test buildings are in `fixtures/buildings/`). Behavior tests use plan coordinates,
+ * Loads a bundled preset building (SCR-014) from `content/test/` (the two single-floor test buildings are in `fixtures/buildings/`). Behavior tests use plan coordinates,
  * so the world scale is pinned to 1 unless `worldScale` is passed (`"derived"` keeps SCR-021's).
  */
 export function loadPreset(id: string, worldScale: number | "derived" = 1): BuildingSpec {

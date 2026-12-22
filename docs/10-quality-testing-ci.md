@@ -20,8 +20,6 @@ logging, `Math.random` and `Date.now` only in `core/rng` and `platform`. Module 
 | Performance | `npm run test:perf` | A* and world build budgets |
 
 Coverage: at least 85 % of lines in domain modules, 70 % overall. Unit tests time out at 60 s.
-`python docs/tools/check_example.py [file.scnr]` (Python 3.9+, `jsonschema`) checks a package
-independently of the app.
 
 Every new interactable, task type or minigame gets a scripted-play test. Every new schema field or
 enum value gets a sample in the Full Scenario Test in the same change.

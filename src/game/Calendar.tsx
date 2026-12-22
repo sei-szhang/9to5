@@ -9,6 +9,7 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { useRun } from "./ww-hooks";
+import { CloseButton } from "../ui";
 
 /** The calendar's time span: 09:00 to 17:00. */
 const DAY_FROM = 9 * 60;
@@ -351,9 +352,7 @@ function CalendarBar(props: {
       <span class="computer__bar-actions">
         {viewButton("day", "Day")}
         {viewButton("week", "Week")}
-        <button type="button" class="computer__button" onClick={props.onClose}>
-          Close
-        </button>
+        <CloseButton onClose={props.onClose} />
       </span>
     </div>
   );

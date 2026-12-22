@@ -62,7 +62,7 @@ function addFormat(entries: Map<string, ZipEntry>, format: string): void {
   }
 }
 
-/** Instructions and files for one file of the scenario (a library bank, a config or the blueprint). */
+/** Instructions and files for one file of the scenario (a Library or Manifest element, or the blueprint). */
 function filePack(
   name: string,
   hint: string | undefined,

@@ -35,15 +35,15 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 ## Playing
 
 Main menu → **Play** lists the scenarios in a table that shows whether each has a blueprint and
-how many of the possible manifest and library files (the Scenario Inspector has the same columns): the presets in `content/preset/` and your own folders in
+how many of the possible Manifest and Library elements it has (the Scenario Inspector has the same columns): the presets in `content/preset/` and your own folders in
 `content/user/` (git-ignored), one folder per scenario with a `<name>.scnr` package that lists its
 files and variants (`docs/scenario-folders.md`). **Play** runs the 9-to-5 clock. In Chrome or
 Edge, **Connect content/user folder** lets Refresh, Save, Create, Import and Delete work on
 `content/user/` directly; elsewhere your scenarios are kept in the browser (see `content/README.md`). Main menu → **Scenario Inspector** lists the same scenarios; **Inspect** opens
 the Scenario Editor, a tab per part of the scenario, and checks its blueprint. Controls: WASD or arrow keys
 (camera-relative), click or hold to walk (always running), click stairs, elevators, computers and
-coworkers to use them, mouse wheel to zoom, T for the task list, M for the floor map, L for the
-log, G for Settings, Esc for the Menu, F3 for the performance overlay. The eye button by the
+coworkers to use them, mouse wheel to zoom, T for the task list, M for the floor map, G for
+Settings (its Log tab has the game log), Esc for the Menu, F3 for the performance overlay. The eye button by the
 minimap switches to first person (W/S walk, A/D turn, Q/E strafe, right-drag looks around; a
 joystick on touch screens). The Menu button
 (bottom left) opens all of these.

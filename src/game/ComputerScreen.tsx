@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { LlmMessage } from "../core";
 import { askAssistant, type AiContext, type AiLine } from "./ai-chat";
 import { HOW_AM_I_DOING, stampOf } from "./llm-context";
+import { CloseButton } from "../ui";
 
 export type { AiContext, AiLine };
 
@@ -78,9 +79,7 @@ export function ComputerScreen(props: {
                 Back
               </button>
             ) : null}
-            <button type="button" class="computer__button" onClick={props.onClose}>
-              Close
-            </button>
+            <CloseButton onClose={props.onClose} />
           </span>
         </div>
         {app === "chat" && props.chat ? (

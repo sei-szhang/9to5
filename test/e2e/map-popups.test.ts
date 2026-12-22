@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import type { Vec2 } from "../../src/core";
+import { floorStatus } from "../../src/game/access-map";
 import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "../../src/game/map-info";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
@@ -108,5 +109,30 @@ describe("map info popups", () => {
     expect(command.disabled).toBe(false);
     expect(g.walkTo(command.floorId, command.target)).toBe(true);
     expect(g.floorId()).toBe(F2);
+  });
+
+  it("shows a floor's map and status only as the player learns of it", () => {
+    const g = new Playtest(accessScenario(), { dayLengthMinutes: 60 });
+    const status = () => [F1, F2, "f3-floor"].map((f) => floorStatus(g.discovery, g.run.access, f));
+    g.walkToRoom(F1, "f1-corridor");
+    expect(status()).toEqual(["unlocked", "unknown", "unknown"]);
+    // Nothing on a floor not been to can be tapped.
+    const room = g.models.get(F2).rooms.find((r) => r.interiorPoint)!;
+    expect(tap(g, F2, room.interiorPoint!)).toBeUndefined();
+
+    const stairs = g.models.get(F1).connectors.find((c) => c.kind === "stairs")!;
+    g.walkTo(F1, stairs.position);
+    g.interact(stairs.connectorId);
+    expect(status()).toEqual(["unlocked", "locked", "unknown"]);
+
+    g.accept("mon-trivia");
+    g.answerTrivia("mon-trivia");
+    expect(status()[1]).toBe("unlocked");
+    expect(tap(g, F2, room.interiorPoint!)).toBeUndefined();
+    const found = () => g.notifications.filter((n) => n.text.startsWith("New floor map"));
+    expect(found()).toEqual([]);
+    g.walkToRoom(F2, room.id);
+    expect(found().map((n) => n.text)).toEqual(["New floor map discovered: Floor 2."]);
+    expect(tap(g, F2, room.interiorPoint!)).toBeDefined();
   });
 });

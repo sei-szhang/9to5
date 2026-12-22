@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Vec2 } from "../core";
-import { Button } from "../ui";
+import { Button, CloseButton } from "../ui";
 import { isKey } from "./keybindings";
 import type { MapCommand, MapInfo } from "./map-info";
 
@@ -62,7 +62,10 @@ export function MapPopup(props: {
       aria-label={info.title}
       style={{ left: `${String(at[0])}px`, top: `${String(at[1])}px` }}
     >
-      <h3 class="play__menu-title">{info.title}</h3>
+      <div class="dialog-head">
+        <h3 class="play__menu-title">{info.title}</h3>
+        <CloseButton onClose={props.onClose} />
+      </div>
       <ul class="play__menu-lines">
         {info.lines.map((line) => (
           <li key={line}>{line}</li>
@@ -81,9 +84,6 @@ export function MapPopup(props: {
             {c.label}
           </Button>
         ))}
-        <Button variant="ghost" onClick={props.onClose}>
-          Close
-        </Button>
       </div>
     </div>
   );

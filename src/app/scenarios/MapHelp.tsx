@@ -28,12 +28,13 @@ function diagramBlock(lines: readonly string[], at: number, key: number): Block 
   let i = at + 1;
   while (i < lines.length && !(lines[i] ?? "").startsWith("```")) i += 1;
   return [
-    <img
-      key={key}
-      class="scn-map__diagram"
-      src={diagram}
-      alt="Which Config and Library tabs use names from which Library tabs"
-    />,
+    <div key={key} class="scn-map__scroll">
+      <img
+        class="scn-map__diagram"
+        src={diagram}
+        alt="Which Blueprint, Manifest and Library tabs use names from which others"
+      />
+    </div>,
     i + 1,
   ];
 }
@@ -117,7 +118,8 @@ function blockAt(lines: readonly string[], at: number, key: number): Block | und
  * the mermaid diagram. It reads only what that page uses.
  */
 export function Markdown({ text }: { readonly text: string }): JSX.Element {
-  const lines = text.split("\n");
+  // A checkout on Windows has CRLF line ends.
+  const lines = text.split(/\r?\n/);
   const out: JSX.Element[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -133,5 +135,5 @@ export function Markdown({ text }: { readonly text: string }): JSX.Element {
 /** The scenario map page (docs/scenario-map.md), for the Help button of the Scenario Editor. */
 export function MapHelp(): JSX.Element {
   // The popup has the page's title already, so the first heading is left out.
-  return <Markdown text={scenarioMap.replace(/^# .*\n/, "")} />;
+  return <Markdown text={scenarioMap.replace(/^# .*\r?\n/, "")} />;
 }

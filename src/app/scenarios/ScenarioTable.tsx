@@ -10,7 +10,7 @@ export const SOURCE_LABEL: Readonly<Record<ScenarioSource, string>> = {
 };
 
 const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = [
-  { id: "config", label: "Manifest" },
+  { id: "manifest", label: "Manifest" },
   { id: "library", label: "Library" },
 ];
 

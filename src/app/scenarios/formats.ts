@@ -1,7 +1,7 @@
 import { PACKAGE_FORMAT, VARIANTS_FORMAT } from "../../workweek";
 
-/** Where a file sits in the Scenario Editor (SCR-054). */
-export type FormatGroup = "package" | "blueprint" | "library" | "config";
+/** The section of the scenario an element sits in (SCR-054, SCR-400); `package` is the `.scnr`. */
+export type FormatGroup = "package" | "blueprint" | "library" | "manifest";
 
 /** What the editor knows about one JSON format: its short name, group and what it depends on. */
 export interface FormatInfo {
@@ -99,7 +99,7 @@ export const FORMATS: readonly FormatInfo[] = [
   {
     format: "9to5-setup",
     label: "Coworkers",
-    group: "config",
+    group: "manifest",
     depends: [
       FLOOR,
       "9to5-people-bank",
@@ -112,42 +112,42 @@ export const FORMATS: readonly FormatInfo[] = [
   {
     format: "9to5-furnishing-layout",
     label: "Furnishings",
-    group: "config",
+    group: "manifest",
     depends: [FLOOR, "9to5-furnishing-bank"],
     about: "where each furnishing goes",
   },
   {
     format: "9to5-player-schedule-setup",
     label: "Schedule",
-    group: "config",
+    group: "manifest",
     depends: [FLOOR, "9to5-schedule-bank", "9to5-task-bank", "9to5-setup"],
     about: "which emails and meetings happen on which day",
   },
   {
     format: "9to5-gameplay-rules",
     label: "Rules",
-    group: "config",
+    group: "manifest",
     depends: ["9to5-task-bank", "9to5-schedule-bank"],
     about: "the numbers behind rewards, penalties and timing",
   },
   {
     format: "9to5-building-finishes",
     label: "Finishes",
-    group: "config",
+    group: "manifest",
     depends: [FLOOR, "9to5-decoration-bank"],
     about: "which finishes and windows rooms get",
   },
   {
     format: "9to5-access",
     label: "Access",
-    group: "config",
+    group: "manifest",
     depends: [FLOOR, "9to5-task-bank", "9to5-setup", "9to5-player-schedule-setup"],
     about: "which doors and floors start locked and when they open",
   },
   {
     format: VARIANTS_FORMAT,
     label: "Variants",
-    group: "config",
+    group: "manifest",
     depends: [
       FLOOR,
       "9to5-setup",

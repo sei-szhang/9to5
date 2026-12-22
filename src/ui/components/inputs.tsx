@@ -196,6 +196,8 @@ export function Switch(props: SwitchProps): JSX.Element {
 export interface SegmentOption<T extends string> {
   readonly value: T;
   readonly label: string;
+  /** A colored dot before the label; say what it means in text near the control. */
+  readonly tone?: "ok" | "warn" | "danger" | undefined;
 }
 
 /** Props for {@link Segmented}. */
@@ -212,7 +214,7 @@ export function Segmented<T extends string>(props: SegmentedProps<T>): JSX.Eleme
   return (
     <div class="ui-segmented" role="radiogroup" aria-label={props.legend}>
       {props.options.map((option) => (
-        <label key={option.value}>
+        <label key={option.value} data-tone={option.tone}>
           <input
             type="radio"
             name={props.name}

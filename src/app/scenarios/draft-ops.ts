@@ -142,7 +142,7 @@ export async function saveDraft(
     unnamed.length === 0
       ? ""
       : ` Not part of the scenario yet: ${unnamed.join(", ")}. It needs every required ` +
-        "Library file and the Variants file.";
+        "Library element and the Variants element.";
   return {
     saved: true,
     note: `${savedNote(where, s.row.id)}${waiting}`,

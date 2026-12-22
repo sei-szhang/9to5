@@ -962,3 +962,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Every usable item (the player's computer and the items object bindings name) has a yellow exclamation mark above it instead of a floor label. It stays under the ceiling, is hidden by walls in front of it and with the contents of an unopened room, and a click on it counts as a click on the item. The map symbol of SCR-421 and the stair and elevator floor labels are unchanged.
 - Reason: Human feedback: items should have an exclamation mark overhead instead of a floor marker.
 - Impact on other modules / phases: Rendering only.
+
+## SCR-470: The Scenario Inspector table matches the Play table
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-036 and SCR-320 (scenario table).
+- Change: The Inspector's per-part check marks are replaced by **Blueprint**, **Manifest** and **Library** columns, as in the Play list. The counted group formerly headed Config is headed Manifest in both.
+- Reason: Human feedback.
+- Impact on other modules / phases: `app` only.
+
+## SCR-471: Missing manifest and library elements have empty editor tabs
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (Scenario Editor).
+- Change: The editor has a tab for every manifest and library format. One the scenario has no file for opens an empty editor; left blank, nothing is written. Saving content puts the file at its usual path and names it in the `.scnr` (banks, variants file) or in every variant that has no config of that kind. A scenario with no library yet keeps saved banks unnamed, and says so, until all required banks and the variants file exist. Saves still refuse broken links.
+- Reason: Human feedback: add a missing element in the editor.
+- Impact on other modules / phases: `app` only. No data format change.

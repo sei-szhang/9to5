@@ -9,7 +9,7 @@ import { navGuard } from "../leave-guard";
 import { isPackageFile } from "../../workweek";
 import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { AiPane } from "./AiPane";
-import { peekFormat, tabLabels } from "./formats";
+import { peekFormat, tabLabels, USES } from "./formats";
 import { checkVersions, type VersionProblem } from "./versions";
 import { FileActions, JsonFile } from "./JsonFile";
 import { metaFileOf, newMeta } from "./meta";
@@ -50,6 +50,8 @@ export function ScenarioViewer(props: {
   const readOnly = row.source === "preset";
   const d = useDraft(props);
   const [tab, setTab] = useState<TabId>("blueprint");
+  /** The sub-tab picked in Config and in Library, kept here so "Go to" can set it. */
+  const [picked, setPicked] = useState<Picked>({});
   const dirtyAll = d.dirtyIn(d.allNames);
   useLeaveGuard(services, row.name, dirtyAll.length > 0);
   const scope = tab === "ai" ? [] : d.scopeOf(tab);
@@ -92,7 +94,26 @@ export function ScenarioViewer(props: {
           }}
         />
       )}
-      <TabBody tab={tab} d={d} row={row} services={services} readOnly={readOnly} />
+      <TabBody
+        tab={tab}
+        d={d}
+        row={row}
+        services={services}
+        readOnly={readOnly}
+        picked={picked}
+        onPick={(group, name) => {
+          setPicked((p) => ({ ...p, [group]: name }));
+        }}
+        onGo={(name) => {
+          if (name === d.floorFile) {
+            setTab("blueprint");
+            return;
+          }
+          const group = d.groups.config.includes(name) ? "config" : "library";
+          setPicked((p) => ({ ...p, [group]: name }));
+          setTab(group);
+        }}
+      />
     </section>
   );
 }
@@ -347,6 +368,9 @@ function TabBody(props: {
   readonly row: ScenarioSummary;
   readonly services: AppServices;
   readonly readOnly: boolean;
+  readonly picked: Picked;
+  readonly onPick: (group: keyof Picked, name: string) => void;
+  readonly onGo: (name: string) => void;
 }): JSX.Element {
   const { tab, d, row, services, readOnly } = props;
   const shared = {
@@ -357,6 +381,8 @@ function TabBody(props: {
     readOnly,
     labels: d.labels,
     problems: d.versionProblems,
+    links: (name: string) => linksOf(d, name),
+    onGo: props.onGo,
     onChange: d.change,
     onSave: (name: string) => {
       void d.save([name]);
@@ -368,7 +394,7 @@ function TabBody(props: {
   return (
     <>
       {tab === "config" ? (
-        <FileTabs {...shared} files={d.groups.config} empty="This scenario has no configs." />
+        <FileTabs {...shared} {...pickOf(props, "config")} empty="This scenario has no configs." />
       ) : null}
       {tab === "blueprint" ? (
         <FloorSpecTab
@@ -390,7 +416,7 @@ function TabBody(props: {
       {tab === "library" ? (
         <FileTabs
           {...shared}
-          files={d.groups.library}
+          {...pickOf(props, "library")}
           empty="This scenario has no banks."
           assets={{
             files: d.assets,
@@ -404,6 +430,45 @@ function TabBody(props: {
       ) : null}
     </>
   );
+}
+
+interface Picked {
+  readonly config?: string;
+  readonly library?: string;
+}
+
+/** The scenario's files that `name` uses, in the order of {@link USES}, for its "Go to" buttons. */
+function linksOf(d: Draft, name: string): readonly { name: string; label: string }[] {
+  const formatOfFile = (n: string): string | undefined =>
+    peekFormat(d.baseline.get(n) ?? d.texts.get(n)).format;
+  const all = [...d.groups.blueprint, ...d.groups.config, ...d.groups.library];
+  return (USES[formatOfFile(name) ?? ""] ?? []).flatMap((format) =>
+    all
+      .filter((n) => formatOfFile(n) === format)
+      .map((n) => ({
+        name: n,
+        label: n === d.floorFile ? "Blueprint" : (d.labels.get(n) ?? n),
+      })),
+  );
+}
+
+/** The files and picked sub-tab of Config or Library; the key keeps their state apart. */
+function pickOf(
+  props: {
+    readonly d: Draft;
+    readonly picked: Picked;
+    readonly onPick: (group: keyof Picked, name: string) => void;
+  },
+  group: keyof Picked,
+) {
+  return {
+    key: group,
+    files: props.d.groups[group],
+    picked: props.picked[group],
+    onPick: (name: string): void => {
+      props.onPick(group, name);
+    },
+  };
 }
 
 function TabScope(props: {
@@ -764,7 +829,7 @@ function zipEntries(
   return entries;
 }
 
-/** The Library's Assets tab: GLB models, with the ones added and not saved yet (SCR-102). */
+/** The GLB view of the Library's Assets tab: models, with the ones added and not saved yet (SCR-102). */
 interface AssetsProps {
   readonly files: ReadonlyMap<string, Uint8Array>;
   readonly unsaved: ReadonlySet<string>;
@@ -782,12 +847,14 @@ interface FilesProps {
   readonly readOnly: boolean;
   readonly labels: ReadonlyMap<string, string>;
   readonly problems: readonly VersionProblem[];
+  readonly links: (name: string) => readonly { name: string; label: string }[];
+  readonly onGo: (name: string) => void;
   readonly onChange: (name: string, text: string) => void;
   readonly onSave: (name: string) => void;
   readonly onDiscard: (name: string) => void;
 }
 
-type FileSub = "edit" | "ai";
+type FileSub = "edit" | "glb" | "ai";
 
 /** Refresh, Export zip and Help of the scenario header (SCR-100, SCR-101). */
 function HeaderTools(props: {
@@ -847,62 +914,85 @@ function HeaderTools(props: {
 }
 
 const ASSETS_TAB = "assets:";
+const FURNISHING_BANK = "9to5-furnishing-bank";
 
-/** A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. */
-function FileTabs(props: FilesProps): JSX.Element {
-  const [name, setName] = useState(props.files[0] ?? ASSETS_TAB);
+/**
+ * A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. In the
+ * Library the furnishing bank and the GLB models share one **Assets** sub-tab, with a GLB view.
+ */
+function FileTabs(
+  props: FilesProps & {
+    readonly picked: string | undefined;
+    readonly onPick: (name: string) => void;
+  },
+): JSX.Element {
   const { assets } = props;
-  const assetsOn = name === ASSETS_TAB || props.files.length === 0 ? assets : undefined;
-  const current = props.files.includes(name) ? name : (props.files[0] ?? "");
-  if (props.files.length === 0 && !assets) return <p class="muted">{props.empty}</p>;
+  const bank = assets
+    ? props.files.find(
+        (n) => peekFormat(props.baseline.get(n) ?? props.texts.get(n)).format === FURNISHING_BANK,
+      )
+    : undefined;
+  const assetsId = assets ? (bank ?? ASSETS_TAB) : undefined;
+  const plain = props.files.filter((n) => n !== bank);
+  const ids = [...(assetsId === undefined ? [] : [assetsId]), ...plain];
+  const current = ids.find((n) => n === props.picked) ?? ids[0];
+  if (current === undefined) return <p class="muted">{props.empty}</p>;
+  const fileTab = (n: string, label: string) => ({
+    id: n,
+    label,
+    dirty: props.texts.get(n) !== props.baseline.get(n),
+    missing: !props.texts.has(n),
+  });
   return (
     <div class="scn-nested">
       <Tabs
         nested
-        active={assetsOn ? ASSETS_TAB : current}
-        onPick={setName}
-        items={[
-          ...props.files.map((n) => ({
-            id: n,
-            label: props.labels.get(n) ?? n,
-            dirty: props.texts.get(n) !== props.baseline.get(n),
-            missing: !props.texts.has(n),
-          })),
-          ...(assets ? [{ id: ASSETS_TAB, label: "Assets", dirty: assets.unsaved.size > 0 }] : []),
-        ]}
+        active={current}
+        onPick={props.onPick}
+        items={ids.map((n) => {
+          if (n !== assetsId) return fileTab(n, props.labels.get(n) ?? n);
+          const unsaved = (assets?.unsaved.size ?? 0) > 0;
+          if (n === ASSETS_TAB) return { id: n, label: "Assets", dirty: unsaved };
+          const tab = fileTab(n, "Assets");
+          return { ...tab, dirty: tab.dirty || unsaved };
+        })}
       />
-      {assetsOn ? (
-        <AssetsTab
-          assets={assetsOn.files}
-          unsaved={assetsOn.unsaved}
-          readOnly={props.readOnly}
-          onAdd={assetsOn.onAdd}
-        />
-      ) : (
-        <FileBody {...props} current={current} />
-      )}
+      <FileBody
+        key={current === assetsId ? "assets" : "file"}
+        {...props}
+        current={current}
+        glb={current === assetsId ? assets : undefined}
+      />
     </div>
   );
 }
 
-/** One file of the Library or Config: Edit and Create from AI. */
-function FileBody(props: FilesProps & { readonly current: string }): JSX.Element {
-  const { current } = props;
-  const [sub, setSub] = useState<FileSub>("edit");
+/** One file of the Library or Config: Edit and Create from AI, and GLB for the Assets sub-tab. */
+function FileBody(
+  props: FilesProps & { readonly current: string; readonly glb: AssetsProps | undefined },
+): JSX.Element {
+  const { current, glb } = props;
+  const hasFile = current !== ASSETS_TAB;
+  const [picked, setSub] = useState<FileSub>("edit");
+  const sub = hasFile ? picked : "glb";
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
+  const items: { id: FileSub; label: string; dirty: boolean }[] = [
+    ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
+    ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
+    ...(hasFile ? [{ id: "ai" as const, label: "Create from AI", dirty: false }] : []),
+  ];
   return (
     <>
-      <Tabs
-        nested
-        active={sub}
-        onPick={setSub}
-        items={[
-          { id: "edit" as const, label: "Edit", dirty },
-          { id: "ai" as const, label: "Create from AI", dirty: false },
-        ]}
-      />
-      {sub === "edit" ? (
+      <Tabs nested active={sub} onPick={setSub} items={items} />
+      {sub === "glb" && glb ? (
+        <AssetsTab
+          assets={glb.files}
+          unsaved={glb.unsaved}
+          readOnly={props.readOnly}
+          onAdd={glb.onAdd}
+        />
+      ) : sub === "edit" ? (
         <JsonFile
           key={`${current}:${String(props.epoch)}`}
           name={current}
@@ -920,6 +1010,7 @@ function FileBody(props: FilesProps & { readonly current: string }): JSX.Element
           onChange={(t) => {
             props.onChange(current, t);
           }}
+          extra={<GoTo links={props.links(current)} onGo={props.onGo} />}
         />
       ) : (
         <AiPane
@@ -929,6 +1020,32 @@ function FileBody(props: FilesProps & { readonly current: string }): JSX.Element
         />
       )}
     </>
+  );
+}
+
+/** Buttons that open the Edit tab of each file the current one uses. */
+function GoTo(props: {
+  readonly links: readonly { name: string; label: string }[];
+  readonly onGo: (name: string) => void;
+}): JSX.Element | null {
+  if (props.links.length === 0) return null;
+  return (
+    <span class="scn-actions" role="group" aria-label="Go to">
+      <span class="muted">Go to:</span>
+      {props.links.map((l) => (
+        <button
+          key={l.name}
+          type="button"
+          class="ui-button ui-button--small"
+          title={`Open ${l.name}`}
+          onClick={() => {
+            props.onGo(l.name);
+          }}
+        >
+          {l.label}
+        </button>
+      ))}
+    </span>
   );
 }
 

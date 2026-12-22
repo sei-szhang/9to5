@@ -50,7 +50,7 @@ is `test/e2e/full-scenario-test.test.ts`, and the whole week, Monday to Friday w
 - Keep each test about one behavior, start every test with a fresh `Playtest`, and compare
   results with `toEqual` on `g.state()` fields rather than on rendered text.
 
-- **New feature the player must learn:** add a page to `HELP_PAGES` in `src/game/help-pages.ts` (and a diagram in `src/game/HelpApp.tsx` when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
+- **New feature the player must learn:** add a page to `HELP_PAGES` in `src/game/help-pages.ts` (and a Mermaid diagram in `src/game/diagrams/`, rendered with `npm run diagrams`, when a picture helps). `test/e2e/intro-help.test.ts` lists the expected page ids; update it.
 
 ## 2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)
 

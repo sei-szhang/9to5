@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph keys [ ]
+    direction TB
+    w[WASD or arrows] --> wa[Move]
+    c[Click or tap] --> ca[Walk or use]
+  end
+  subgraph mouse [ ]
+    direction TB
+    r[Right-drag] --> ra[Turn camera]
+    s[Mouse wheel] --> sa[Zoom]
+  end
+  keys ~~~ mouse

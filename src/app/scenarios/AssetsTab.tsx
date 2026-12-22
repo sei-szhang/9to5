@@ -103,7 +103,7 @@ function AssetInfo(props: { readonly path: string; readonly bytes: Uint8Array })
 }
 
 /**
- * Library → Assets (SCR-102): every GLB of the scenario in a list; click one to see it turn on the
+ * Library → Assets → GLB (SCR-102): every GLB of the scenario in a list; click one to see it turn on the
  * right. **Add GLB** opens a file dialog; a file is added only when it is a valid GLB, and is saved
  * with the scenario (listed with `*` until then).
  */

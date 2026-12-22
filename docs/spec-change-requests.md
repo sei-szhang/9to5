@@ -852,6 +852,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: repeating a day must not farm EP.
 - Impact on other modules / phases: stored progress gains an optional `banked` map (variant → day → EP).
 
+## SCR-272: Windows show from both sides of their wall
+- Date / milestone: 2026-12-22, human feedback (windows).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md ("Procedural exterior windows"); amends SCR-270.
+- Change: A see-through wall (in front of the camera) keeps its window openings, with a nearly solid frame and light glass, so a window is seen from the back as well as the front. Lowered walls (Low walls) still have none.
+- Reason: Human feedback: a window must show on the other side of its wall.
+- Impact on other modules / phases: `render` only (`meshes.ts` `WallMesh`, `windows.ts`, `renderer.ts`). No data format change.
+
 ## SCR-340: Inventory tab with a pick-up and delivery log
 
 - Date / milestone: 2026-12-22, Work Week playtest feedback

@@ -94,6 +94,13 @@ function HourScale(): JSX.Element {
 
 const RSVP_TEXT = { none: "Not answered", accepted: "Accepted", declined: "Declined" } as const;
 
+const ATTENDANCE_TEXT = {
+  none: "Missed",
+  joined: "In the meeting",
+  attended: "Attended",
+  abandoned: "Left early",
+} as const;
+
 /** Name, status, day and time, room, meeting tasks, rewards and the invitation answer. */
 function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
   const { entry } = props;
@@ -119,6 +126,12 @@ function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
         </dd>
         <dt>Rewards</dt>
         <dd>{rewardText(entry)}</dd>
+        {entry.state.attendance !== "none" || entry.status === "done" ? (
+          <>
+            <dt>Attendance</dt>
+            <dd>{ATTENDANCE_TEXT[entry.state.attendance]}</dd>
+          </>
+        ) : null}
         {m.invitationId !== undefined ? (
           <>
             <dt>Invite</dt>

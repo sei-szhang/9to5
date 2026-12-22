@@ -42,6 +42,8 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 
 How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Play". Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 
+Meeting flow (SCR-210, D-270): join while "starting" from inside the room, the meeting dialog (opening lines, tasks, reputation questions), clock jump to the meeting's end. API on `WorkWeekRun`: `canJoin`, `joinMeeting`, `meetingView`, `answerMeetingPrompt`, `nextMeetingStep`, `leaveMeeting`.
+
 ## Key decisions
 
 - `workweek` is DOM-free and may import only `core`, `plan` and `world` (dependency-cruiser).
@@ -58,7 +60,6 @@ How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Pl
 - 1.2: skills, global Reputation, saves that survive a reload. Local chat (Enter) exists: SCR-038, D-091.
 - 1.3: Calendar and meetings. Meeting invites are not delivered yet.
 - 1.2: skills, global Reputation, fetch tasks (they can be accepted but never finish), saves that survive a reload. Local chat (Enter) exists: SCR-038, D-091.
-- 1.3: joining a meeting, its activity and rewards (#104, #105). The Calendar, invitations and the teleport are done (SCR-140); `WorkWeekRun` has the API for the flow (`onMeetingStatus`, `meetingTasks`, `setAttendance`, `entranceSpot`).
 - Create Scenario (picking the individual files) is documented as a follow-up only.
 
 ## Testing

@@ -68,7 +68,7 @@ An arrow means "refers to ids in". If you rename or delete an id, fix everything
 - `dialogue-bank.json`: what coworkers say, by personality, and the work-talk answers.
 - `social-question-bank.json` (optional): the questions "Test social interaction" asks when no AI is connected, three answers each.
 - `task-bank.json`: the tasks that can be offered: type, difficulty, rewards and timing.
-- `schedule-bank.json`: the timed events of a day (mail, meetings) and the tasks they offer.
+- `schedule-bank.json`: the timed events of a day (mail, meetings) and the tasks they offer. A meeting template lists its trivia or minigame `taskIds`, optional opening `dialogue` and optional `promptIds` (reputation questions from `dialogue-bank.json`).
 - `trivia-bank.json`, `sudoku-puzzles-bank.json`: the questions and puzzle boards that tasks draw on.
 - `assets/*.glb`: the 3D models. Add them in the Library's **Assets** tab.
 

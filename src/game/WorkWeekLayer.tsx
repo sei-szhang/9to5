@@ -7,6 +7,8 @@ import {
   minutesOf,
   WorkWeekRun,
   type Meeting,
+  MeetingRoomWatcher,
+  startingNotice,
   type BadgeKind,
   type Scenario,
   type TalkDone,
@@ -17,6 +19,8 @@ import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import type { ComputerApp } from "./ComputerScreen";
 import { CalendarPanel, MeetingCard, type TeleportFn } from "./Calendar";
+import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
+import type { ChatSpot } from "./chat";
 import "./workweek.css";
 
 /** An open Work Week panel. */
@@ -24,7 +28,14 @@ export type WorkWeekModal =
   | { readonly t: "coworker"; readonly id: string }
   | { readonly t: "task"; readonly id: string }
   | { readonly t: "tasks" }
-  | { readonly t: "calendar" };
+  | { readonly t: "calendar" }
+  | { readonly t: "meeting-join"; readonly id: string }
+  | { readonly t: "meeting"; readonly id: string };
+
+/** True while a meeting dialog is up: the play keys leave it alone. */
+export function isMeetingModal(m: WorkWeekModal | undefined): boolean {
+  return m?.t === "meeting-join" || m?.t === "meeting";
+}
 
 const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
   ambient: "Chat",
@@ -110,12 +121,19 @@ export function WorkWeekLayer(props: {
   readonly llmOn?: boolean;
   /** Moves the player to a meeting room's door (the calendar teleport, SCR-140). */
   readonly onTeleport?: TeleportFn;
+  /** Where the player stands (joining a meeting is offered inside its room, SCR-210). */
+  readonly spot: () => ChatSpot | undefined;
+  /** "Not now" on the join dialog: put the player outside the meeting room's door. */
+  readonly onDeclineMeeting: (id: string) => void;
+  /** The meeting was finished or abandoned: move out and on to the meeting's end. */
+  readonly onLeaveMeeting: (id: string) => void;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
   useRun(run);
   useNotifications(run, hud, props.notify);
   useBadges(run, hud, props.setBadges);
   useTasksHotkey(modal, setModal, props.paused || props.keysBusy);
+  useJoinPrompt(run, hud, props.spot, modal, setModal, props.paused || props.keysBusy);
   const close = (): void => {
     setModal(undefined);
   };
@@ -143,6 +161,13 @@ export function WorkWeekLayer(props: {
           {modal?.t === "calendar" ? (
             <CalendarPanel run={run} onClose={close} onTeleport={props.onTeleport} />
           ) : null}
+          <MeetingDialogs
+            run={run}
+            modal={modal}
+            setModal={setModal}
+            onDecline={props.onDeclineMeeting}
+            onLeave={props.onLeaveMeeting}
+          />
           {modal?.t === "tasks" ? (
             <TaskListPanel
               run={run}
@@ -155,6 +180,40 @@ export function WorkWeekLayer(props: {
         </div>
       </PausedContext.Provider>
     </>
+  );
+}
+
+/** The join dialog and the meeting itself (SCR-210). */
+function MeetingDialogs(props: {
+  readonly run: WorkWeekRun;
+  readonly modal: WorkWeekModal | undefined;
+  readonly setModal: (m: WorkWeekModal | undefined) => void;
+  readonly onDecline: (id: string) => void;
+  readonly onLeave: (id: string) => void;
+}): JSX.Element | null {
+  const { run, modal, setModal } = props;
+  if (modal?.t === "meeting-join")
+    return (
+      <JoinMeetingDialog
+        run={run}
+        meetingId={modal.id}
+        onJoin={() => {
+          setModal(run.joinMeeting(modal.id) ? { t: "meeting", id: modal.id } : undefined);
+        }}
+        onDecline={() => {
+          props.onDecline(modal.id);
+        }}
+      />
+    );
+  if (modal?.t !== "meeting") return null;
+  return (
+    <MeetingDialog
+      run={run}
+      meetingId={modal.id}
+      onLeave={() => {
+        props.onLeave(modal.id);
+      }}
+    />
   );
 }
 
@@ -180,7 +239,8 @@ function useTasksHotkey(
     const onKey = (e: KeyboardEvent): void => {
       if (!isTasksKey(e)) return;
       const s = state.current;
-      if (s.blocked) return;
+      // A meeting dialog cannot be closed or replaced by the task list or the calendar.
+      if (s.blocked || isMeetingModal(s.modal)) return;
       if (e.code === "Escape") {
         // Esc closes the task list and the calendar; other panels close themselves.
         if (s.modal?.t !== "tasks" && s.modal?.t !== "calendar") return;
@@ -198,6 +258,27 @@ function useTasksHotkey(
       window.removeEventListener("keydown", onKey, { capture: true });
     };
   }, []);
+}
+
+/**
+ * Offers to join a starting meeting once each time the player is in its room (status turns
+ * "starting" while there, or the player walks in during it). Waits while another panel is open.
+ */
+function useJoinPrompt(
+  run: WorkWeekRun,
+  hud: HudState | undefined,
+  spot: () => ChatSpot | undefined,
+  modal: WorkWeekModal | undefined,
+  setModal: (m: WorkWeekModal | undefined) => void,
+  busy: boolean,
+): void {
+  const watcher = useRef(new MeetingRoomWatcher());
+  useEffect(() => {
+    const at = spot();
+    if (busy || modal !== undefined || !at) return;
+    const id = watcher.current.update(run.calendar(), at.floorId, at.roomId);
+    if (id !== undefined) setModal({ t: "meeting-join", id });
+  }, [hud, modal, busy]);
 }
 
 function TaskListPanel(props: {
@@ -276,6 +357,11 @@ function useNotifications(
       }),
       run.onTalkDone((t) => {
         send.current("reward", talkNotice(t));
+      }),
+      run.onMeetingStatus(({ meeting: m, status }) => {
+        const e = run.calendar(m.day).find((x) => x.meeting.id === m.id);
+        if (status !== "starting" || !e || e.state.rsvp === "declined") return;
+        send.current("mail", startingNotice(m.title, e.room ?? m.spaceId));
       }),
       run.onMeetingRevealed((m) => {
         send.current("mail", revealNotice(m));

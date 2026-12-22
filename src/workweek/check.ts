@@ -487,9 +487,22 @@ function checkTasks(f: ScenarioFiles, out: Out): void {
     "meeting",
     out,
   );
-  for (const m of f.scheduleBank.meetings)
-    for (const id of m.taskIds)
+  const byId = new Map(f.taskBank.tasks.map((t) => [t.id, t]));
+  const prompts = new Set(f.dialogueBank.prompts.map((p) => p.id));
+  for (const m of f.scheduleBank.meetings) {
+    for (const id of m.taskIds) {
+      const type = byId.get(id)?.activity.type;
       if (!tasks.has(id)) out.push({ file, id: m.id, message: `Unknown task "${id}".` });
+      else if (type !== "trivia" && type !== "minigame")
+        out.push({
+          file,
+          id: m.id,
+          message: `Task "${id}" cannot run in a meeting: use a trivia or minigame task.`,
+        });
+    }
+    for (const id of m.promptIds ?? [])
+      if (!prompts.has(id)) out.push({ file, id: m.id, message: `Unknown prompt "${id}".` });
+  }
 }
 
 /** True when `count` candidates can be picked without overlaps (half-open intervals). */

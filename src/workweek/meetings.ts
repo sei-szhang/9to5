@@ -35,6 +35,10 @@ export interface Meeting {
   readonly entranceConnectionId: string;
   /** The template's ordered meeting tasks. */
   readonly taskIds: readonly string[];
+  /** Reputation questions asked after the tasks (dialogue bank prompt ids). */
+  readonly promptIds: readonly string[];
+  /** The authored opening dialogue. */
+  readonly lines: readonly { readonly speaker: string; readonly text: string }[];
   /** Total rewards of the task chain: EP, and the PP range. */
   readonly reward: { readonly ep: number; readonly ppMin: number; readonly ppMax: number };
   /** "invitation": an Inbox invitation announces it; "calendar": it just shows up on the calendar. */
@@ -152,6 +156,8 @@ export function resolveMeetings(files: ScenarioFiles, rngFor: (event: string) =>
         spaceId: room.spaceId,
         entranceConnectionId: room.entranceConnectionId,
         taskIds: t.taskIds,
+        promptIds: t.promptIds ?? [],
+        lines: t.dialogue ?? [],
         reward: chainReward(t.taskIds, tasks),
         notice: invite ? "invitation" : "calendar",
         invitationId: invite?.id,
@@ -187,3 +193,43 @@ export const STATUS_TEXT: Readonly<Record<MeetingStatus, string>> = {
   started: "Started",
   done: "Done",
 };
+
+/**
+ * Decides when to offer joining (SCR-210): once each time the player is in the room of a meeting
+ * that is starting and not yet joined. Leaving the room arms it again, so walking back in through
+ * the door asks again.
+ */
+export class MeetingRoomWatcher {
+  private readonly asked = new Set<string>();
+
+  update(
+    entries: readonly {
+      readonly meeting: Pick<Meeting, "id" | "floorId" | "spaceId">;
+      readonly status: MeetingStatus;
+      readonly state: { readonly attendance: string };
+    }[],
+    floorId: string,
+    roomId: string | undefined,
+  ): string | undefined {
+    let ask: string | undefined;
+    for (const e of entries) {
+      const m = e.meeting;
+      if (m.floorId !== floorId || m.spaceId !== roomId) this.asked.delete(m.id);
+      else if (
+        ask === undefined &&
+        e.status === "starting" &&
+        e.state.attendance === "none" &&
+        !this.asked.has(m.id)
+      ) {
+        this.asked.add(m.id);
+        ask = m.id;
+      }
+    }
+    return ask;
+  }
+}
+
+/** The notification when a known meeting opens for joining. */
+export function startingNotice(title: string, room: string): string {
+  return `${title} is starting in room ${room}. Go there, or press C to teleport to its door.`;
+}

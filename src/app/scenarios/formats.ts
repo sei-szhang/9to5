@@ -83,9 +83,9 @@ export const FORMATS: readonly FormatInfo[] = [
     format: "9to5-schedule-bank",
     label: "Schedule",
     group: "library",
-    depends: ["9to5-task-bank"],
+    depends: ["9to5-task-bank", "9to5-dialogue-bank"],
     about:
-      "the emails of the week and the meeting templates (title and the ordered meeting tasks they run)",
+      "the emails of the week and the meeting templates: title, the ordered meeting tasks they run (trivia or minigame tasks only), optional opening dialogue lines, and optional promptIds, reputation questions from the Dialogue library asked after the tasks",
   },
   {
     format: "9to5-trivia-bank",

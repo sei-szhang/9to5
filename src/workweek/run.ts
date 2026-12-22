@@ -53,7 +53,7 @@ export interface Offer {
   readonly id: string;
   readonly task: TaskDefinition;
   readonly deadline: DayTime;
-  readonly source: "mail" | "coworker";
+  readonly source: "mail" | "coworker" | "meeting";
   readonly coworkerId?: string;
   /** Who it came from: the email's sender or the coworker's name. */
   readonly origin?: string;
@@ -82,6 +82,45 @@ export interface MeetingState {
   teleported: boolean;
   /** Attendance, set by the meeting flow: joined (in the room), abandoned or attended. */
   attendance: "none" | "joined" | "abandoned" | "attended";
+  /** Progress through the meeting's chain, once joined (SCR-210). */
+  flow?: MeetingFlow;
+}
+
+/** Where the player is in a joined meeting. */
+export interface MeetingFlow {
+  /** Index into the chain: the tasks, then the reputation questions. */
+  step: number;
+  /** Help raised the chances of the current question by this much. */
+  boost?: number;
+  /** The outcome of each answered question, by prompt id. */
+  readonly answers: Record<string, PromptResult>;
+}
+
+/** What answering a reputation question did. */
+export interface PromptResult {
+  readonly choiceId: string;
+  readonly delta: number;
+  readonly won: boolean;
+  readonly percent: number;
+}
+
+/** What the meeting dialog shows. */
+export interface MeetingView {
+  readonly meeting: Meeting;
+  /** Meeting tasks and questions in the chain, and the 0-based one shown. */
+  readonly total: number;
+  readonly index: number;
+  readonly step:
+    | { readonly kind: "task"; readonly attempt: TaskAttempt }
+    | {
+        readonly kind: "prompt";
+        readonly prompt: DialoguePrompt;
+        readonly odds: Readonly<Record<string, number>>;
+        readonly helped: boolean;
+        readonly result: PromptResult | undefined;
+      };
+  /** The current step is finished; the chain can move on (or be submitted, if it is the last). */
+  readonly stepDone: boolean;
 }
 
 /** A known meeting as the calendar shows it. */
@@ -278,6 +317,8 @@ export class WorkWeekRun {
   /** The week's meetings, resolved at run start from the Schedule config (SCR-140). */
   readonly meetings: readonly Meeting[];
   private readonly meetingStates = new Map<string, MeetingState>();
+  /** Questions authored for meetings: work talks do not use them. */
+  private readonly meetingPromptIds: ReadonlySet<string>;
   /** Meetings already on the calendar (announced once). */
   private readonly revealed = new Set<string>();
   private readonly lastStatus = new Map<string, MeetingStatus>();
@@ -299,6 +340,7 @@ export class WorkWeekRun {
     this.reputation = files.rules.reputation.start;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
+    this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
     this.syncMeetings(false);
   }
 
@@ -577,7 +619,7 @@ export class WorkWeekRun {
           attendance: "none",
         },
         room: this.roomLabels.get(`${m.floorId}/${m.spaceId}`),
-        taskCount: m.taskIds.length,
+        taskCount: m.taskIds.length + m.promptIds.length,
       }));
   }
 
@@ -637,6 +679,149 @@ export class WorkWeekRun {
     this.meetingState(id).teleported = true;
     this.changed();
     return check;
+  }
+
+  // ---- Attending a meeting (round 3 items 28 and 29, #104, #105; SCR-210) -----------------
+
+  /** Whether the meeting can be joined now: known, still starting and not attended before. */
+  canJoin(id: string): boolean {
+    const m = this.meeting(id);
+    return (
+      !!m &&
+      this.knows(m) &&
+      meetingStatus(m, this.now, this.joinMinutes) === "starting" &&
+      (this.meetingStates.get(id)?.attendance ?? "none") === "none"
+    );
+  }
+
+  /** Joins a meeting that is starting; the caller checks that the player is in its room. */
+  joinMeeting(id: string): boolean {
+    const m = this.meeting(id);
+    if (!m || !this.canJoin(id)) return false;
+    const st = this.meetingState(id);
+    st.attendance = "joined";
+    st.flow = { step: 0, answers: {} };
+    this.startStep(m, 0);
+    this.changed();
+    return true;
+  }
+
+  private stepAttemptId(meetingId: string, taskId: string): string {
+    return `meeting:${meetingId}/${taskId}`;
+  }
+
+  /** Starts the attempt of task step `index` (a question step needs none). */
+  private startStep(m: Meeting, index: number): void {
+    const task = this.tasks.get(m.taskIds[index] ?? "");
+    if (!task) return;
+    const id = this.stepAttemptId(m.id, task.id);
+    const offer: Offer = {
+      id,
+      task,
+      deadline: { day: WEEKDAYS[m.day] ?? "mon", at: m.end },
+      source: "meeting",
+      origin: m.title,
+      status: "accepted",
+    };
+    const rng = this.rng(`select:${id}`);
+    const sudoku = task.activity.type === "minigame" ? this.pickPuzzle(task, rng) : undefined;
+    this.attempts.set(id, {
+      id,
+      offer,
+      status: "active",
+      acceptedAt: this.now,
+      ...(task.activity.type === "trivia" ? { trivia: this.pickTrivia(task, rng) } : {}),
+      ...(sudoku ? { sudoku } : {}),
+    });
+  }
+
+  /** The joined meeting's current step; undefined unless the player is in the meeting. */
+  meetingView(id: string): MeetingView | undefined {
+    const m = this.meeting(id);
+    const st = this.meetingStates.get(id);
+    const flow = st?.flow;
+    if (!m || st?.attendance !== "joined" || !flow) return undefined;
+    const total = m.taskIds.length + m.promptIds.length;
+    const base = { meeting: m, total, index: flow.step };
+    const taskId = m.taskIds[flow.step];
+    if (taskId !== undefined) {
+      const attempt = this.attempts.get(this.stepAttemptId(id, taskId));
+      return attempt
+        ? { ...base, step: { kind: "task", attempt }, stepDone: attempt.status !== "active" }
+        : undefined;
+    }
+    const prompt = this.meetingPrompt(m, flow.step);
+    if (!prompt) return undefined;
+    const result = flow.answers[prompt.id];
+    const odds: Record<string, number> = {};
+    for (const c of prompt.choices)
+      odds[c.id] = Math.round(boostedProbability(c.reward.percent / 100, flow.boost ?? 0) * 100);
+    return {
+      ...base,
+      step: { kind: "prompt", prompt, odds, helped: flow.boost !== undefined, result },
+      stepDone: result !== undefined,
+    };
+  }
+
+  private meetingPrompt(m: Meeting, step: number): DialoguePrompt | undefined {
+    const id = m.promptIds[step - m.taskIds.length];
+    return this.files.dialogueBank.prompts.find((p) => p.id === id);
+  }
+
+  /** Answers the current reputation question, rolled on the run seed like a work talk. */
+  answerMeetingPrompt(id: string, choiceId: string): PromptResult | undefined {
+    const v = this.meetingView(id);
+    const flow = this.meetingStates.get(id)?.flow;
+    if (v?.step.kind !== "prompt" || v.stepDone || !flow) return undefined;
+    const choice = v.step.prompt.choices.find((c) => c.id === choiceId);
+    if (!choice) return undefined;
+    const percent = v.step.odds[choiceId] ?? choice.reward.percent;
+    const roll = this.rng(`roll:meeting:${id}/${v.step.prompt.id}/${choiceId}`).next();
+    const won = roll * 100 < percent;
+    const delta = won ? choice.reward.reputation : choice.penalty.reputation;
+    const r = this.files.rules.reputation;
+    this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
+    const result = { choiceId, delta, won, percent };
+    flow.answers[v.step.prompt.id] = result;
+    this.changed();
+    return result;
+  }
+
+  /** Task Help on the current reputation question (as {@link helpPrompt}). */
+  helpMeetingPrompt(id: string): boolean {
+    const v = this.meetingView(id);
+    const flow = this.meetingStates.get(id)?.flow;
+    if (v?.step.kind !== "prompt" || v.stepDone || v.step.helped || !flow || !this.help.ready)
+      return false;
+    flow.boost = reputationHelpBoost(this.rng(`help:meeting:${id}:${String(this.helpUses)}`));
+    this.spendHelp();
+    this.changed();
+    return true;
+  }
+
+  /** Moves to the next step once the current one is finished. */
+  nextMeetingStep(id: string): boolean {
+    const v = this.meetingView(id);
+    const flow = this.meetingStates.get(id)?.flow;
+    if (!v?.stepDone || !flow || v.index + 1 >= v.total) return false;
+    flow.step += 1;
+    delete flow.boost;
+    this.startStep(v.meeting, flow.step);
+    this.changed();
+    return true;
+  }
+
+  /**
+   * Ends the player's attendance: "attended" after the last step is finished, else "abandoned".
+   * Rewards of finished tasks are kept either way; an unfinished one pays nothing. The caller
+   * then moves the player out and the clock to the meeting's end. Returns the meeting.
+   */
+  leaveMeeting(id: string): Meeting | undefined {
+    const v = this.meetingView(id);
+    if (!v) return undefined;
+    if (v.step.kind === "task") this.abandon(v.step.attempt.id);
+    this.setAttendance(id, v.stepDone && v.index + 1 === v.total ? "attended" : "abandoned");
+    return v.meeting;
   }
 
   /** Records attendance (the meeting flow: joined, abandoned, attended). */
@@ -989,7 +1174,12 @@ export class WorkWeekRun {
       const p = all.find((x) => x.id === frozen);
       if (p) return { prompt: p, ep: entry.ep };
     }
-    const open = all.filter((p) => p.personalityId === personality && !this.retired.has(p.id));
+    const open = all.filter(
+      (p) =>
+        p.personalityId === personality &&
+        !this.retired.has(p.id) &&
+        !this.meetingPromptIds.has(p.id),
+    );
     const pick = sample(open, 1, this.rng(`prompt:${key}:${frozen ?? ""}`))[0];
     if (!pick) return undefined;
     this.prompts.set(key, pick.id);

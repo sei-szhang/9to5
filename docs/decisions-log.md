@@ -263,3 +263,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - The editor warns (does not block) when an avatar decides a Monday goal or Reputation floor before the day begins. Built-in scenarios have no such warning.
 - The single-variant tests offer Alice and Bob, both neutral; Full Scenario Test adds Joy as its sample of strengths. Daily objectives test adds Joy (stronger) and Rex (weaker) beside the neutral Nia and Vic.
 - The start popup shows only the final starting values of the chosen combination, never an avatar's adjustments (human asked). With a random avatar they are shown only when all avatars give the same.
+
+## D-710: The Full Scenario Test samples a PNG picture
+
+- The Full Scenario Test hangs `lib/images/sales-chart.png` in team office 103, so a raster picture (not only SVG) is sampled in play. JPEG uses the same code path and has no sample.
+
+## D-711: Known gap, a furnishing's `modelKey` is not drawn
+
+- The furnishing bank accepts `modelKey` and the checker only rejects it next to `assetPath`. The 3D view does not read it: a furnishing without a GLB is drawn from its `kind` and `color`. The shipped `plant` banks set `"modelKey": "plant"` and look the same without it, so no code changes for now.

@@ -513,7 +513,10 @@ try {
   await page.getByRole("textbox", { name: /setup.*schema/ }).waitFor({ timeout: TIMEOUT });
   await shot("5a2-schema-tab");
   await page.getByRole("tab", { name: "Edit" }).click();
-  await page.getByRole("group", { name: "Go to" }).getByRole("button", { name: "People" }).click();
+  await page
+    .getByRole("group", { name: "Dependencies" })
+    .getByRole("button", { name: "People" })
+    .click();
   await page.getByText("lib/people-bank.json").first().waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Assets" }).click();
 

@@ -33,7 +33,7 @@
   "variants": [
     {
       "id": "alice",
-      "helpCooldownHours": 2,
+      "helpCooldownHours": 1,
       "title": "Analyst",
       "startRoom": {
         "floorId": "f1-floor",

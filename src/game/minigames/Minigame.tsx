@@ -8,7 +8,8 @@ import { CableConnect, CalendarTetris, CopierJam, SpreadsheetSum, SpotTheTypo } 
 import type { GameProps } from "./shared";
 import { CoffeeRun, InboxSort, MeetingMemory, StaplerTiming } from "./timed";
 
-const VIEWS: { readonly [T in MinigameType]: FunctionComponent<GameProps<T>> } = {
+/** The screen of each minigame. */
+export const VIEWS: { readonly [T in MinigameType]: FunctionComponent<GameProps<T>> } = {
   "inbox-sort": InboxSort,
   "cable-connect": CableConnect,
   "stapler-timing": StaplerTiming,
@@ -63,7 +64,7 @@ export function Minigame({
       </div>
       <View
         key={attempt.id}
-        run={run}
+        people={run.files.peopleBank.people}
         level={g.level}
         seed={g.seed}
         helped={g.helped}

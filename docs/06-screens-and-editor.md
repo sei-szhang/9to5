@@ -50,9 +50,10 @@ the folder connect line. An empty list says so and points to Test.
   format has a sub-tab, also when the scenario has no file for it (saving content then creates the
   file and names it). Sub-tab names: Variants, Coworkers, Furnishings, Schedule, Rules, Finishes,
   Access, Pictures, Endings; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
-  and "Puzzles: <bank>".
-- Each file: **Edit** (JSON text with search, line and column, **Validate JSON**, **Go to** buttons
-  for the files it names, Save, Discard), **Schema**, **Create from AI**. Nothing is parsed while
+  Minigames.
+- **Minigames** holds every puzzle bank, with a sub-tab per game named after it, Sudoku first.
+- Each file: **Edit** (JSON text with search, line and column, **Validate JSON**, **Dependencies:**
+  buttons for the files it names (one **Minigames** button for all puzzle banks), Save, Discard), **Schema**, **Create from AI**. Nothing is parsed while
   typing. A file with a syntax error opens as text. Unsaved tabs and title show `*`.
 - **Validate JSON** checks syntax, format, version and schema and lists each problem with path,
   line and expectation; older versions get a note on what to change.
@@ -61,6 +62,9 @@ the folder connect line. An empty list says so and points to Test.
 - **Blueprint** adds **View**: floor map, problem list with Copy and Download, **Test in Play**.
 - **Assets** adds **GLB**: list, rotating preview, size and palettes, **Add GLB** (valid GLBs only,
   lower-case name). **Images** and **Pictures** have a Preview and **Add image**.
+- **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**
+  (no cost) and **Restart**. It plays the edited text, saved or not, and lists the problems instead
+  when the text breaks the schema. Nothing is scored or stored.
 
 ## 6. Create from AI
 

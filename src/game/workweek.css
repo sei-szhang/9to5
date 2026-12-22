@@ -191,6 +191,10 @@
   font-weight: 700;
   color: #ffd54f;
 }
+.ww-unlock {
+  font-style: normal;
+  font-weight: 700;
+}
 .ww-prompt,
 .ww-quiz__q {
   display: grid;

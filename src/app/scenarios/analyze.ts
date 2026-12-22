@@ -1,5 +1,6 @@
 import { isPackageFile, packageName, readPackage, type ScenarioPackage } from "../../workweek";
 import { checkJson } from "../plans/JsonEditor";
+import { FORMATS } from "./formats";
 import { metaFileOf, readMeta, type ScenarioMeta } from "./meta";
 
 /** The parts a scenario can have (human feedback 13/14, SCR-036). */
@@ -69,6 +70,16 @@ export interface ElementState {
   readonly files: readonly ElementFile[];
 }
 
+/** The two file groups the Play lobby counts, as the Scenario Editor's tabs name them. */
+export type CountGroup = "config" | "library";
+
+/** How many of a group's possible files a scenario has, and the names of those it lacks. */
+export interface GroupCount {
+  readonly have: number;
+  readonly total: number;
+  readonly missing: readonly string[];
+}
+
 /** A scenario row: what it is, what it has, and what is missing. */
 export interface ScenarioSummary {
   readonly id: string;
@@ -81,6 +92,7 @@ export interface ScenarioSummary {
   /** The variants of the `.scnr` (id and player name), in file order. */
   readonly variants: readonly { readonly id: string; readonly name: string }[];
   readonly elements: Readonly<Record<ElementId, ElementState>>;
+  readonly counts: Readonly<Record<CountGroup, GroupCount>>;
   /** Every JSON file of the scenario, by name. */
   readonly files: readonly string[];
   /** The metadata fields of the `.scnr` (empty when the file is missing). */
@@ -118,7 +130,7 @@ type LibKey =
   | "taskBank"
   | "scheduleBank"
   | "puzzleBanks";
-type CfgKey = "furnishingLayout" | "playerSchedule" | "rules" | "finishes" | "access";
+type CfgKey = "setup" | "furnishingLayout" | "playerSchedule" | "rules" | "finishes" | "access";
 
 /** Which library and config entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
@@ -151,6 +163,60 @@ function namedFiles(pkg: ScenarioPackage, id: ElementId): readonly string[] {
     }
   }
   return [...new Set(out)];
+}
+
+/** The package entry that names each format's file (the variants file has its own field). */
+const LIB_KEY: Readonly<Record<string, LibKey>> = {
+  "9to5-furnishing-bank": "furnishingBank",
+  "9to5-decoration-bank": "decorationBank",
+  "9to5-people-bank": "peopleBank",
+  "9to5-dialogue-bank": "dialogueBank",
+  "9to5-social-question-bank": "socialQuestionBank",
+  "9to5-task-bank": "taskBank",
+  "9to5-schedule-bank": "scheduleBank",
+  "9to5-trivia-bank": "triviaBank",
+  "9to5-puzzle-bank": "puzzleBanks",
+};
+const CFG_KEY: Readonly<Record<string, CfgKey>> = {
+  "9to5-setup": "setup",
+  "9to5-furnishing-layout": "furnishingLayout",
+  "9to5-player-schedule-setup": "playerSchedule",
+  "9to5-gameplay-rules": "rules",
+  "9to5-building-finishes": "finishes",
+  "9to5-access": "access",
+};
+
+/** The files the package names for one format. */
+function filesOfFormat(pkg: ScenarioPackage, format: string): readonly string[] {
+  const lib = LIB_KEY[format];
+  if (lib !== undefined) {
+    const v = pkg.library?.[lib];
+    if (typeof v === "string") return [v];
+    return Array.isArray(v) ? v.map((p) => p.file) : [];
+  }
+  const cfg = CFG_KEY[format];
+  if (cfg === undefined) return pkg.variantsFile === undefined ? [] : [pkg.variantsFile];
+  return pkg.variants.flatMap((v) => v.config[cfg] ?? []);
+}
+
+/**
+ * Counts a group's files: one possible file per format of the group. With a package the file must
+ * be named and there; without one, any file of the format counts.
+ */
+function countGroup(
+  group: CountGroup,
+  pkg: ScenarioPackage | undefined,
+  files: ReadonlyMap<string, unknown>,
+): GroupCount {
+  const formats = FORMATS.filter((f) => f.group === group);
+  const found = new Set([...files.values()].map(formatOf));
+  const has = (format: string): boolean => {
+    if (!pkg) return found.has(format);
+    const named = filesOfFormat(pkg, format);
+    return named.length > 0 && named.every((n) => files.has(n));
+  };
+  const missing = formats.filter((f) => !has(f.format)).map((f) => f.label);
+  return { have: formats.length - missing.length, total: formats.length, missing };
 }
 
 /** The `.scnr` file name of a folder's files: `<folder>.scnr`, else the only one at the top. */
@@ -243,6 +309,10 @@ export function summarizeScenario(args: {
     hasSetup: (pkg?.variants.length ?? 0) > 0,
     variants: pkg?.variants.map((v) => ({ id: v.id, name: v.player.name })) ?? [],
     elements,
+    counts: {
+      config: countGroup("config", pkg, files),
+      library: countGroup("library", pkg, files),
+    },
     files: [...new Set([...files.keys(), ...raw.keys()])].sort(),
     meta,
     metaProblems: problems,

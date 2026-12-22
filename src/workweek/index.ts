@@ -21,6 +21,7 @@ export {
 export {
   checkReferences,
   formatScenarioProblem,
+  isError,
   loadPackage,
   loadScenario,
   type LoadOptions,

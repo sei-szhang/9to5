@@ -63,10 +63,11 @@ export function talkNotice(t: TalkDone): string {
   return `Work talk done with ${t.name}. Rewards: ${String(t.ep)} EP.`;
 }
 
-/** The text of the notification when doors or floors unlock, by time or as a task reward. */
+/** The text of the notification when doors or floors unlock, by time or as a reward. */
 export function unlockNotice(u: Unlocked): string {
   const what = u.names.join(" and ");
-  return u.by === "task" ? `Task reward: you unlocked ${what}.` : `Now unlocked: ${what}.`;
+  if (u.by === "time") return `Now unlocked: ${what}.`;
+  return `${u.by === "task" ? "Task" : "Talk"} reward: you unlocked ${what}.`;
 }
 
 /** The text of the notification when the last task of an epic is finished (SCR-242). */

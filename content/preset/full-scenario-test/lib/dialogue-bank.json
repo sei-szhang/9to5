@@ -169,7 +169,10 @@
           "text": "Offer a limited preview with an owner on call.",
           "reward": {
             "reputation": 5,
-            "percent": 65
+            "percent": 65,
+            "unlock": [
+              "f3-door-library"
+            ]
           },
           "penalty": {
             "reputation": -4,

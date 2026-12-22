@@ -20,7 +20,7 @@ const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough pe
 | Group | Calls |
 | --- | --- |
 | Time | `step(n)` (30 steps = 1 s), `wait(gameMinutes)`, `skipTo(day, minute)` (0 = Monday, 540 = 09:00), `nextDay()` (back at the start computer, 09:00) |
-| Day end | `endDay()` (runs to 17:00, holds with the scorecard up and saves the day as Play does), `scorecard()` (its rows), `nextDay()` (refused after Friday), `resume(save)` (continue from a morning checkpoint in a fresh `Playtest`), `aiReply()`; pass `progress: runProgress(…)` to keep scores and the checkpoint in a `MemoryStorage`; see `test/e2e/full-week.test.ts` |
+| Day end | `endDay()` (runs to 17:00, holds with the scorecard up and saves the day as Play does), `scorecard()` (its rows), `nextDay()` (refused after Friday), `resume(save)` (go back to a morning snapshot, as the Saves tab does), `aiReply()`; pass `progress: runProgress(…)` to keep scores in a `MemoryStorage`; see `test/e2e/full-week.test.ts` |
 | Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToCoworker(id)`; each returns true on arrival |
 | Interacting | `canTalkTo(id)`, `talkTo(id)` (coworker panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
 | Fetch | `walkToPickup(id)`, `pickUp(id)`; hand over with `g.run.turnIn(coworkerId)`; stepping reports rooms entered |
@@ -28,6 +28,7 @@ const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough pe
 | Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `coworker(id)` (live room, position, facing, walking, paused; SCR-110), `notifications` (mail and reward toasts), `events` (the Events tab's history, stamped with the week minute) |
 | First person | `setFirstPerson(on)`, `holdFirstPerson({ forward, strafe, turn }, seconds)` (W/S, Q/E, A/D as the Play screen steps them), `stepFirstPerson(input, dt)`, `startWalk(point)` (click-walk without waiting), `g.fp` (heading and look-around); see `test/e2e/first-person.test.ts` |
 | Access | `interact(connectorId)` (use stairs or an elevator), `chooseFloor(floorId)`, `notices` (refusals and other notices), `lockMarkers(floorId)` (padlocks on the maps), `access` on `g.run`; see `test/e2e/access-preset.test.ts` |
+| Map popups | `mapSources(floorId)` for `mapPoiAt` and `mapInfo` (SCR-230); run a popup command with `walkTo(command.floorId, command.target)`; see `test/e2e/map-popups.test.ts` |
 | Meetings | `calendar(day?)` (known meetings with status, state, room, task count), `teleportToMeeting(id)` (the Calendar's teleport: undefined on success, else the refusal text); on `g.run`: `meetings`, `respondToInvitation`, `statusOf`, `onMeetingStatus`, `meetingTasks`, `setAttendance`; see `test/e2e/meetings-calendar.test.ts`. Joining (SCR-210): `joinPrompt`, `joinMeeting()`, `declineMeeting()`, `finishMeetingStep(id)`, `leaveMeeting(id)`, with `g.run.meetingView` / `answerMeetingPrompt` / `nextMeetingStep`; see `test/e2e/meeting-flow.test.ts` |
 | Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (coworker spots, start computer) |
 

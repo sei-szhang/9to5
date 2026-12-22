@@ -35,7 +35,7 @@
     {
       "id": "planning-check",
       "title": "Badge quiz",
-      "description": "Answer one question about Sprint Planning. Reception then opens floor 2 for your badge.",
+      "description": "Answer one question about Sprint Planning. Get it right and reception opens floor 2 for your badge.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",

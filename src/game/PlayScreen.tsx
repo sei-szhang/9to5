@@ -90,7 +90,7 @@ export interface PlayScreenProps {
   readonly log?: LogPort | undefined;
   /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */
   readonly menuEntries?: readonly StartMenuEntry[] | undefined;
-  /** Scores and the morning checkpoint kept between plays (round-3 15, 23, #98). */
+  /** Records scores between plays (round-3 15, 23, #98). */
   readonly progress?: PlayProgress | undefined;
   readonly onQuit: () => void;
   /** Mail and reward notifications, with the other notifications (bottom right). */
@@ -99,17 +99,10 @@ export interface PlayScreenProps {
   readonly onNotice: (text: string) => void;
 }
 
-/** What the app keeps between plays of a scenario. */
+/** What the app keeps of a scenario's runs. */
 export interface PlayProgress {
-  /** A morning checkpoint to continue from when the screen opens. */
-  readonly resume?: RunSave | undefined;
-  /**
-   * A day ended (its scorecard is up) with the run's EP and PP so far. `save` is the next
-   * morning's checkpoint, made on its own (none after the last day).
-   */
+  /** A day ended (its scorecard is up) with the run's EP and PP so far. */
   readonly onDayEnd: (info: DayEndInfo) => void;
-  /** "End run" on the scorecard: the run is over and its checkpoint is dropped. */
-  readonly onEndRun: () => void;
 }
 
 const MINIMAP_PX = 200;
@@ -122,7 +115,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { canvas, minimap, session } = useViewRefs();
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const { props, events } = useEventfulProps(rawProps, hud);
-  const o = useOverlayState(props.scenario !== undefined && props.progress?.resume === undefined);
+  const o = useOverlayState(props.scenario !== undefined);
   const { paused, setPaused, logOpen, setLogOpen, chatOpen, menu, setMenu } = o;
   useApplyGraphics(props.graphics, session);
   const uiScale = useUiScale(props.graphics.uiScale);
@@ -130,7 +123,6 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const recap = useRecap(ww, session, o.closeAll, props.progress, () => events.now());
   const greet = useGreeting(ww.run);
-  useResumeCheckpoint(hud !== undefined, props.progress, recap);
   useGameSession(props, canvas, minimap, session, {
     setHud,
     setMenu,
@@ -289,7 +281,7 @@ function useOverlayState(intro: boolean) {
   const [bigMap, setBigMap] = useState(false);
   const [startOpen, setStartOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
-  /** The start-of-run popup (item 7): open at the start of a fresh run, not when resuming a save. */
+  /** The start-of-run popup (item 7): open at the start of a run. */
   const [introOpen, setIntroOpen] = useState(intro);
   const openMap = (): void => {
     setMenu(undefined);
@@ -453,26 +445,10 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   return entries;
 }
 
-/** Applies the morning checkpoint the player chose to continue from, once the session is up. */
-function useResumeCheckpoint(
-  ready: boolean,
-  progress: PlayProgress | undefined,
-  recap: Recap,
-): void {
-  const resumed = useRef(false);
-  useEffect(() => {
-    const save = progress?.resume;
-    if (!ready || !save || resumed.current) return;
-    resumed.current = true;
-    recap.resume(save);
-  }, [ready]);
-}
-
 /** End-of-day state: the counters, the saves, the day whose scorecard is up (SCR-039). */
 interface Recap {
   readonly stats: RunStats;
   readonly saves: RunSaves;
-  readonly progress: PlayProgress | undefined;
   readonly dayEnd: number | undefined;
   readonly onDayEnd: (day: number) => void;
   readonly setDayEnd: (day: number | undefined) => void;
@@ -500,7 +476,6 @@ function useRecap(
   return {
     stats,
     saves,
-    progress,
     dayEnd,
     setDayEnd,
     now,
@@ -547,10 +522,7 @@ function RecapCard(props: {
       onRestart={() => {
         recap.resume(undefined);
       }}
-      onEndRun={() => {
-        recap.progress?.onEndRun();
-        props.onQuit();
-      }}
+      onEndRun={props.onQuit}
     />
   );
 }

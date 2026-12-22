@@ -118,6 +118,16 @@ export interface PromptResult {
   readonly percent: number;
 }
 
+/** What answering a work talk did. */
+export interface TalkReply {
+  readonly line: DialogueLine | undefined;
+  readonly delta: number;
+  readonly won: boolean;
+  readonly percent: number;
+  /** What it did to the locks the answer names (SCR-331). */
+  readonly access?: string;
+}
+
 /** What the meeting dialog shows. */
 export interface MeetingView {
   readonly meeting: Meeting;
@@ -213,6 +223,8 @@ export interface EpicView {
   readonly epic: EpicDefinition;
   /** In chain order: a task comes after the tasks it requires. */
   readonly tasks: readonly EpicTask[];
+  /** Doors and floors a finished task of the epic failed to unlock and that are still locked. */
+  readonly stillLocked: readonly string[];
   readonly done: number;
 }
 
@@ -396,7 +408,7 @@ export class WorkWeekRun {
         : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
     this.reputation = files.rules.reputation.start;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
-    this.access = new AccessState(files.access, files.taskBank, names);
+    this.access = new AccessState(files.access, files.taskBank, names, files.dialogueBank.prompts);
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
@@ -421,7 +433,7 @@ export class WorkWeekRun {
     return () => this.talkListeners.delete(fn);
   }
 
-  /** Calls `fn` when doors or floors unlock (by time or a task reward); returns the unsubscribe. */
+  /** Calls `fn` when doors or floors unlock (by time or as a reward); returns the unsubscribe. */
   onUnlocked(fn: (u: Unlocked) => void): () => void {
     this.unlockListeners.add(fn);
     return () => this.unlockListeners.delete(fn);
@@ -473,7 +485,14 @@ export class WorkWeekRun {
             return { task, state, waitingFor };
           },
         );
-        return { epic, tasks, done: tasks.filter((t) => t.state === "done").length };
+        const missed = attempts.filter(
+          (a) => a.offer.task.epicId === epic.id && a.status === "completed" && a.quality !== 1,
+        );
+        const ids = missed.flatMap((a) => a.offer.task.reward.unlock ?? []);
+        const stillLocked = [...new Set(ids)]
+          .filter((id) => this.access.isLocked(id))
+          .map((id) => this.access.nameOf(id));
+        return { epic, tasks, stillLocked, done: tasks.filter((t) => t.state === "done").length };
       });
   }
 
@@ -1035,7 +1054,9 @@ export class WorkWeekRun {
     this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
     const result = { choiceId, delta, won, percent };
     flow.answers[v.step.prompt.id] = result;
+    const unlocked = won ? this.access.unlock(choice.reward.unlock ?? [], "talk") : undefined;
     this.changed();
+    this.announce(unlocked);
     return result;
   }
 
@@ -1236,7 +1257,8 @@ export class WorkWeekRun {
       pp: basePp(reward, quality),
       source: a.id,
     });
-    const unlocked = this.access.unlock(reward.unlock ?? []);
+    // Doors and floors only open for a fully right result (SCR-330).
+    const unlocked = quality === 1 ? this.access.unlock(reward.unlock ?? []) : undefined;
     const epic = this.completeEpic(a);
     this.changed();
     for (const fn of this.completedListeners) fn(a);
@@ -1583,10 +1605,7 @@ export class WorkWeekRun {
    * (clamped), retires the
    * prompt for the run, earns the conversation's EP and returns a follow-up line.
    */
-  answerPrompt(
-    coworkerId: string,
-    choiceId: string,
-  ): { line: DialogueLine | undefined; delta: number; won: boolean; percent: number } | undefined {
+  answerPrompt(coworkerId: string, choiceId: string): TalkReply | undefined {
     const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
     if (!c || this.today().minute >= DAY_END) return undefined;
     const conv = this.conversation(c);
@@ -1607,8 +1626,12 @@ export class WorkWeekRun {
     const line = pool ? sample(pool.lines, 1, this.rng(`follow:${key}`))[0] : undefined;
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners) fn({ coworkerId: c.id, name: who, ep: conv.ep });
+    const ids = choice.reward.unlock ?? [];
+    const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
     this.changed();
-    return { line, delta, won, percent };
+    this.announce(unlocked);
+    const access = this.access.resultText(ids, won);
+    return { line, delta, won, percent, ...(access ? { access } : {}) };
   }
 
   /** Confirms a talk task's objective with its coworker (separate from the daily slot). */

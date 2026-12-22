@@ -25,6 +25,21 @@ const BADGE_TEXT = {
   meeting: "Meeting invite",
 } as const;
 
+/** What a finished task did to the locks its reward names (SCR-331). */
+export function UnlockLine(props: {
+  readonly run: WorkWeekRun;
+  readonly attempt: TaskAttempt;
+}): JSX.Element | null {
+  const { run, attempt: a } = props;
+  if (a.status !== "completed") return null;
+  const text = run.access.resultText(a.offer.task.reward.unlock, a.quality === 1);
+  return text === undefined ? null : (
+    <p class="ww-unlock" data-testid="unlock-result">
+      {text}
+    </p>
+  );
+}
+
 /** A modal panel in the computer's style. */
 function Panel(props: {
   readonly title: string;
@@ -85,29 +100,7 @@ export function CoworkerPanel(props: {
         <span class={`ww-badge ww-badge--${view.badge}`}>{BADGE_TEXT[view.badge]}</span>
       </div>
       {ambient ? <p class="ww-line">“{ambient.text}”</p> : null}
-      {view.talkTasks.map((a) => (
-        <div key={a.id} class="ww-offer">
-          <strong>{a.offer.task.title}</strong>
-          <p class="ww-offer__desc">{a.offer.task.description}</p>
-          <button type="button" class="computer__button" onClick={() => run.confirmTalk(a.id)}>
-            Confirm the handoff
-          </button>
-        </div>
-      ))}
-      {view.turnInTasks.map((a) => (
-        <div key={a.id} class="ww-offer">
-          <strong>{a.offer.task.title}</strong>
-          <p class="ww-offer__desc">You are carrying: {run.itemLabel(a) ?? "the item"}.</p>
-          <button
-            type="button"
-            class="computer__button"
-            data-testid="turn-in"
-            onClick={() => run.turnIn(coworkerId)}
-          >
-            Hand over the {run.itemLabel(a) ?? "item"}
-          </button>
-        </div>
-      ))}
+      <PersonTasks run={run} view={view} />
       {view.prompt && !reply ? <WorkTalkPrompt run={run} view={view} onAnswer={setReply} /> : null}
       {reply ? (
         <p class="ww-line">
@@ -116,6 +109,11 @@ export function CoworkerPanel(props: {
             {reply.won ? "Paid off" : "Backfired"}: Reputation {signed(reply.delta)} (
             {reply.percent}% chance)
           </span>
+        </p>
+      ) : null}
+      {reply?.access ? (
+        <p class="ww-unlock" data-testid="unlock-result">
+          {reply.access}
         </p>
       ) : null}
       {view.gateHint ? (
@@ -138,6 +136,53 @@ export function CoworkerPanel(props: {
         llmOn={props.llmOn === true}
       />
     </Panel>
+  );
+}
+
+/** Active tasks this coworker can finish (a talk, a delivery), and what finishing them unlocked. */
+function PersonTasks(props: {
+  readonly run: WorkWeekRun;
+  readonly view: CoworkerView;
+}): JSX.Element {
+  const { run, view } = props;
+  const [finished, setFinished] = useState<readonly TaskAttempt[]>([]);
+  return (
+    <>
+      {view.talkTasks.map((a) => (
+        <div key={a.id} class="ww-offer">
+          <strong>{a.offer.task.title}</strong>
+          <p class="ww-offer__desc">{a.offer.task.description}</p>
+          <button
+            type="button"
+            class="computer__button"
+            onClick={() => {
+              if (run.confirmTalk(a.id)) setFinished([a]);
+            }}
+          >
+            Confirm the handoff
+          </button>
+        </div>
+      ))}
+      {view.turnInTasks.map((a) => (
+        <div key={a.id} class="ww-offer">
+          <strong>{a.offer.task.title}</strong>
+          <p class="ww-offer__desc">You are carrying: {run.itemLabel(a) ?? "the item"}.</p>
+          <button
+            type="button"
+            class="computer__button"
+            data-testid="turn-in"
+            onClick={() => {
+              setFinished(run.turnIn(view.placement.id));
+            }}
+          >
+            Hand over the {run.itemLabel(a) ?? "item"}
+          </button>
+        </div>
+      ))}
+      {finished.map((a) => (
+        <UnlockLine key={a.id} run={run} attempt={a} />
+      ))}
+    </>
   );
 }
 
@@ -337,6 +382,7 @@ export function TaskPanel(props: {
       <p class="ww-tasks__meta">{attemptStatus(a)}</p>
       {a.trivia ? <Quiz run={run} attempt={a} /> : null}
       {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
+      <UnlockLine run={run} attempt={a} />
     </Panel>
   );
 }

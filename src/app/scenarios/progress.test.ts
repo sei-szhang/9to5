@@ -5,8 +5,6 @@ import {
   loadProgress,
   parseProgress,
   randomVariant,
-  applyDayEnd,
-  clearCheckpoint,
   recordDay,
   resetEp,
   resetPp,
@@ -38,15 +36,10 @@ describe("scenario progress", () => {
     expect(p.best.a?.day).toBe(3);
   });
 
-  it("resets EP and PP separately and drops the checkpoint", () => {
-    const p = {
-      ...recordDay(emptyProgress(), { variant: "a", pp: 3, epGain: 9, at: AT, day: 2 }),
-      checkpoint: { variant: "a", seed: 1, day: 1, save: "x" },
-    };
+  it("resets EP and PP separately", () => {
+    const p = recordDay(emptyProgress(), { variant: "a", pp: 3, epGain: 9, at: AT, day: 2 });
     expect(resetEp(p)).toMatchObject({ ep: 0, best: { a: { pp: 3 } } });
     expect(resetPp(p)).toMatchObject({ ep: 9, best: {} });
-    expect(clearCheckpoint(p).checkpoint).toBeUndefined();
-    expect(clearCheckpoint(p).ep).toBe(9);
   });
 
   it("ignores a negative EP gain and resets EP and PP", () => {
@@ -76,19 +69,5 @@ describe("scenario progress", () => {
   it("picks a random variant from the list", () => {
     expect(randomVariant(["a", "b", "c"], () => 0.99)).toBe("c");
     expect(randomVariant([], () => 0.5)).toBeUndefined();
-  });
-});
-
-describe("day end (round-3b 12)", () => {
-  const save = { day: 1, run: undefined, stats: {}, discovery: undefined } as never;
-  it("records the score and the next morning together, and drops the checkpoint after Friday", () => {
-    const base = { variant: "a", seed: 3, pp: 6, epGain: 2, at: AT };
-    let p = applyDayEnd(emptyProgress(), { ...base, day: 0, save });
-    expect(p.best.a).toEqual({ pp: 6, at: AT, day: 1 });
-    expect(p.checkpoint).toMatchObject({ variant: "a", seed: 3, day: 1 });
-    p = applyDayEnd(p, { ...base, day: 4, pp: 9, save: undefined });
-    expect(p.best.a).toEqual({ pp: 9, at: AT, day: 5 });
-    expect(p.checkpoint).toBeUndefined();
-    expect(p.ep).toBe(4);
   });
 });

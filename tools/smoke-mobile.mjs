@@ -14,6 +14,7 @@ const PANELS = [
   ".play__dialog",
   ".play__map",
   ".computer__screen",
+  ".play__map-popup",
 ];
 /** HUD blocks that must not overlap each other. */
 const HUD = [".avatarhud", ".play__corner", ".play__clock", ".play__start", ".ww-hud", ".chatwin"];
@@ -99,6 +100,23 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await settings.waitFor({ state: "detached", timeout });
       await check("hud-130");
       await open("KeyT", "Tasks", "tasks-130");
+      // A tap on the map's stairs opens their popup, which must fit too (SCR-230).
+      await page.locator(".play__minimap").tap();
+      const map = page.getByRole("dialog", { name: "Building map" });
+      await map.waitFor({ timeout });
+      const stairs = await (
+        await page.waitForFunction(
+          () => {
+            const link = globalThis.__nineToFiveE2E.links().find((l) => l.kind === "stairs");
+            return link && globalThis.__nineToFiveMap?.(link.position);
+          },
+          null,
+          { timeout },
+        )
+      ).jsonValue();
+      await page.touchscreen.tap(stairs[0], stairs[1]);
+      await map.getByRole("button", { name: "Go to Floor 2" }).waitFor({ timeout });
+      await check("map-popup-130");
     } catch (e) {
       await page.screenshot({ path: join(out, `failed-${slug}.png`) }).catch(() => undefined);
       errors.push(`${name} after "${step}": ${String(e).split("\n").slice(0, 3).join(" | ")}`);

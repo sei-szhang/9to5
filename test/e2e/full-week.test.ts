@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { runProgress, savedCheckpoint } from "../../src/app/play/run-progress";
+import { runProgress } from "../../src/app/play/run-progress";
 import { loadProgress, saveProgress, emptyProgress } from "../../src/app/scenarios/progress";
 import { Scorecard } from "../../src/game/Scorecard";
 import type { ScoreRow } from "../../src/game/run-stats";
@@ -72,7 +72,7 @@ function finishDay(g: Playtest, day: number): ScoreRow[] {
 }
 
 describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
-  it("plays the week: recaps, auto-saves, a reload, and Friday ends the run", async () => {
+  it("plays the week: recaps, banked scores, and Friday ends the run", async () => {
     const storage = new MemoryStorage();
     await saveProgress(storage, ID, { ...emptyProgress(), ep: 10 });
     const warnings: string[] = [];
@@ -80,13 +80,8 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
       warnings.push(text);
     };
     const scenario = demoScenario("alice");
-    let progress = runProgress(storage, warn, {
-      id: ID,
-      variant: "alice",
-      seed: SEED,
-      resume: undefined,
-    });
-    let g = new Playtest(scenario, { seed: SEED, progress });
+    const progress = runProgress(storage, warn, { id: ID, variant: "alice" });
+    const g = new Playtest(scenario, { seed: SEED, progress });
 
     /** Checks what the day end stored. */
     const expectSaved = async (day: number): Promise<void> => {
@@ -94,7 +89,6 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
       const stored = await loadProgress(storage, ID);
       expect(stored.ep).toBe(10 + g.run.ep);
       expect(stored.best.alice?.day).toBe(day + 1);
-      expect(stored.checkpoint).toMatchObject({ variant: "alice", seed: SEED, day: day + 1 });
     };
 
     // Monday: a talk task, a work talk that backfires, a social test and a quiz.
@@ -133,31 +127,7 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
     expect(row(tuesday, "ai").values[TUE]).toBe(1);
     await expectSaved(TUE);
 
-    // The page is reloaded: only storage is left. "Continue from Wednesday morning".
-    const before = g;
-    const saved = await savedCheckpoint(storage, ID, "alice");
-    expect(saved?.seed).toBe(SEED);
-    expect(saved?.save.day).toBe(WED);
-    if (!saved) return;
-    progress = runProgress(storage, warn, {
-      id: ID,
-      variant: "alice",
-      seed: saved.seed,
-      resume: saved.save,
-    });
-    g = new Playtest(scenario, { seed: saved.seed, progress });
-    g.resume(saved.save);
-    expect(g.state()).toMatchObject({ day: WED, minute: 540, roomId: START_ROOM });
-    expect(g.run.ep).toBe(before.run.ep);
-    expect(g.run.pp).toBe(before.run.pp);
-    expect(g.run.reputation).toBe(before.run.reputation);
-    expect(g.run.social).toEqual(before.run.social);
-    expect(g.run.aiMessages).toBe(1);
-    expect(g.tasks("completed").map((a) => a.id)).toEqual(
-      before.tasks("completed").map((a) => a.id),
-    );
-    expect(g.discovered(FLOOR, "f1-kitchen")).toBe(true);
-    expect(g.scorecard().find((r) => r.id === "ai")?.values[TUE]).toBe(1);
+    startDay(g, WED);
 
     // Wednesday: a task from Devon.
     expect(g.walkToCoworker("devon-at-office")).toBe(true);
@@ -200,13 +170,12 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
       g.nextDay();
     }).toThrow("The week is over.");
 
-    // High score and EP bank are up to date, and no checkpoint is left to continue from.
+    // High score and EP bank are up to date.
     await progress.settled();
     const stored = await loadProgress(storage, ID);
     expect(stored.ep).toBe(10 + g.run.ep);
     expect(stored.best.alice?.day).toBe(5);
     expect(stored.best.alice?.pp).toBeGreaterThanOrEqual(g.run.pp);
-    expect(stored.checkpoint).toBeUndefined();
     expect(warnings).toEqual([]);
   });
 });

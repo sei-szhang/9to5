@@ -19,4 +19,17 @@ describe("SettingsController (FR-PLT-01)", () => {
     logger.warn("llm", "request with sk-super-secret failed");
     expect(logger.exportText()).not.toContain("sk-super-secret");
   });
+
+  it("shows a previewed draft without storing it", async () => {
+    const storage = new MemoryStorage();
+    const controller = new SettingsController(storage, new Logger({ now: () => 0 }, 20));
+    const draft = defaultSettings();
+    draft.graphics.lowWalls = true;
+    controller.preview(draft);
+    expect(controller.shown.value.graphics.lowWalls).toBe(true);
+    expect(controller.settings.value.graphics.lowWalls).toBe(false);
+    expect((await storage.getSettings()).graphics.lowWalls).toBe(false);
+    controller.preview(undefined);
+    expect(controller.shown.value).toEqual(defaultSettings());
+  });
 });

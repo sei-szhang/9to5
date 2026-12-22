@@ -151,6 +151,24 @@ try {
   await settings.getByRole("tab", { name: "Game" }).click();
   await settings.getByRole("slider").waitFor({ timeout: TIMEOUT });
   await shot("3d-settings-game");
+  step = "settings: order, fixed top, preview";
+  const names = await settings.getByRole("tab").allInnerTexts();
+  const want = "Saves,Controls,Graphics and display,Language model,Game,Log";
+  if (names.join() !== want) throw new Error(`Settings tabs are ${names.join()}`);
+  const tops = new Set();
+  for (const name of names) {
+    await settings.getByRole("tab", { name }).click();
+    tops.add(Math.round((await settings.boundingBox()).y));
+  }
+  if (tops.size !== 1) throw new Error(`Settings top moves: ${[...tops].join()}`);
+  await settings.getByRole("tab", { name: "Graphics and display" }).click();
+  const stats = page.getByLabel("Performance overlay");
+  await settings.getByText("Show performance stats").click();
+  await stats.waitFor({ timeout: TIMEOUT });
+  // Closing without saving goes back.
+  await settings.getByRole("button", { name: "Close", exact: true }).click();
+  await stats.waitFor({ state: "detached", timeout: TIMEOUT });
+  await page.keyboard.press("KeyG");
   await page.keyboard.press("Escape");
   await settings.waitFor({ state: "detached", timeout: TIMEOUT });
   // With nothing open Esc opens the Menu and a second Esc closes it (D-103); it never opens Settings.

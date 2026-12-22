@@ -7,6 +7,8 @@ import {
   type WorldConfig,
   type FloorModel,
   type PropKind,
+  type WindowConfig,
+  type WindowPlacement,
 } from "../world";
 import {
   CAMERA_CONFIG,
@@ -19,6 +21,7 @@ import {
   yawAfterDrag,
 } from "./camera-math";
 import { Character, type CharacterPose } from "./character";
+import { ConnectorLabels } from "./connector-labels";
 import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
 import { boxBatch, boxMatrix, planGeometry, unitBox, WallMesh } from "./meshes";
 import { PALETTE } from "./palette";
@@ -146,6 +149,8 @@ export interface RenderHandle {
 }
 
 /** Box kinds that belong to a door: a click on them selects that door (issue #20). */
+/** Far enough to reach the horizon from inside any building. */
+const OUTDOOR_RADIUS_M = 500;
 const DOOR_PARTS = new Set(["lintel", "door-leaf", "elevator-frame", "elevator-panel"]);
 /** Seconds a door takes to swing or slide fully open or shut. */
 const DOOR_ANIMATE_S = 0.35;
@@ -193,6 +198,8 @@ class ThreeRenderer implements RenderHandle {
   private readonly furnish = new FurnishingLayer();
   private walls: WallMesh | undefined;
   private windows: WindowMeshes | undefined;
+  private connectorLabels: ConnectorLabels | undefined;
+  private readonly outdoors = outdoorGround();
   private doorBatches: DoorBatch[] = [];
   /** Current open amount (0..1) and target per usable door id. */
   private doorOpen = new Map<string, { now: number; target: number }>();
@@ -244,7 +251,7 @@ class ThreeRenderer implements RenderHandle {
     );
     this.highlightRing = ring(0.9, 1.1, PALETTE.accent);
     this.marker = ring(0.18, 0.28, PALETTE.accent);
-    this.scene.add(this.highlightRing, this.marker);
+    this.scene.add(this.highlightRing, this.marker, this.outdoors);
     this.setQuality(options.quality);
   }
 
@@ -277,11 +284,14 @@ class ThreeRenderer implements RenderHandle {
       );
       group.add(decal);
     }
+    // Windows are placed first: the walls are built with openings behind them.
+    const placed = floorWindows(model, finishes?.windows);
     this.walls = new WallMesh(
       g.walls,
       this.elevation,
       CUTAWAY_CONFIG.cutHeightM,
       (roomId) => roomFinish(roomId)?.wall ?? finishes?.defaultWall ?? PALETTE.wall,
+      placed,
     );
     this.walls.mesh.userData.pick = "wall";
     this.walls.setMode(this.lowWalls ? "cut" : "fade");
@@ -309,19 +319,17 @@ class ThreeRenderer implements RenderHandle {
         group.add(mesh);
       }
     }
-    const windowConfig = finishes?.windows;
-    if (windowConfig) {
-      const placed = placeWindows(
-        model.floorId,
-        g.walls,
-        model.rooms,
-        windowConfig,
-        model.wallHeightM,
-      );
-      this.windows = new WindowMeshes(placed.placements, this.elevation);
+    if (placed) {
+      this.windows = new WindowMeshes(placed, this.elevation);
       this.windows.setCuts(this.cuts);
       group.add(this.windows.group);
     }
+    this.connectorLabels = new ConnectorLabels(
+      model.connectors,
+      this.elevation,
+      g.boxes.filter((b) => b.kind.startsWith("stair")).flatMap((b) => b.instances),
+    );
+    group.add(this.connectorLabels.group);
     this.addDoors(group, g.doors, model.config);
     this.addRoomOverlays(group, g.slabs);
     this.addProps(group, g.props);
@@ -329,6 +337,7 @@ class ThreeRenderer implements RenderHandle {
     this.floorGroup = group;
     this.scene.add(group);
     this.furnish.show(model.floorId, this.elevation);
+    this.outdoors.position.y = this.elevation - 0.05;
     this.follow.ready = false;
   }
 
@@ -355,10 +364,12 @@ class ThreeRenderer implements RenderHandle {
       else this.updateCamera(x, z, facing, followed.pose.state !== "idle", frame.dt);
       this.updateCutaway([x, z], frame.dt);
     }
+    this.connectorLabels?.face(this.viewDirection());
     this.animateDoors(frame.dt);
     this.updateChatCone(frame.dt);
     this.furnish.update(frame.dt);
-    placeRing(this.highlightRing, frame.highlight, this.elevation + 0.015);
+    const highlight = this.connectorLabels?.ringAt(frame.highlight) ?? frame.highlight;
+    placeRing(this.highlightRing, highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
     this.renderer.render(this.scene, this.camera);
     this.frameMs = performance.now() - start;
@@ -393,7 +404,8 @@ class ThreeRenderer implements RenderHandle {
     for (const h of ray.intersectObjects(targets, false)) {
       const at: Vec2 = [h.point.x, h.point.z];
       if (h.object.userData.pick === "wall") {
-        if (this.wallCovers(h.instanceId, h.point.y - this.elevation)) {
+        const piece = h.instanceId === undefined ? undefined : this.walls?.pieceOf(h.instanceId);
+        if (this.wallCovers(piece, h.point.y - this.elevation)) {
           hits.push({ kind: "wall", distance: h.distance, at });
         }
         continue;
@@ -581,6 +593,9 @@ class ThreeRenderer implements RenderHandle {
     this.firstPerson = view;
     if (Boolean(was) === Boolean(view)) return;
     this.player.root.visible = !view;
+    // At eye height a window looks out: give it a sky and ground to the horizon (SCR-270).
+    this.renderer.setClearColor(view ? PALETTE.sky : PALETTE.background);
+    this.outdoors.visible = Boolean(view);
     if (this.playerBubble) this.playerBubble.visible = !view;
     this.camera.fov = view ? view.fovDeg : CAMERA_CONFIG.fovDeg;
     this.camera.near = view ? FIRST_PERSON_NEAR_M : THIRD_PERSON_NEAR_M;
@@ -850,6 +865,8 @@ class ThreeRenderer implements RenderHandle {
     this.walls = undefined;
     this.windows?.dispose();
     this.windows = undefined;
+    this.connectorLabels?.dispose();
+    this.connectorLabels = undefined;
     this.doorBatches = [];
     this.propRooms = [];
     this.roomOverlays = new Map();
@@ -865,6 +882,27 @@ class ThreeRenderer implements RenderHandle {
     });
     this.floorGroup = new THREE.Group();
   }
+}
+
+/** The land around the building, shown in first person only: what the windows look out on. */
+function outdoorGround(): THREE.Mesh {
+  const mesh = new THREE.Mesh(
+    new THREE.CircleGeometry(OUTDOOR_RADIUS_M, 48),
+    new THREE.MeshBasicMaterial({ color: PALETTE.outdoorGround }),
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.visible = false;
+  return mesh;
+}
+
+/** The windows of one floor, or none when its finishes ask for none. */
+function floorWindows(
+  model: FloorModel,
+  config: WindowConfig | undefined,
+): WindowPlacement[] | undefined {
+  if (!config) return undefined;
+  const { walls } = model.geometry;
+  return placeWindows(model.floorId, walls, model.rooms, config, model.wallHeightM).placements;
 }
 
 function ring(inner: number, outer: number, color: string): THREE.Mesh {

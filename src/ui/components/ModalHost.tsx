@@ -23,9 +23,12 @@ function ModalFrame({ modal }: { readonly modal: OpenModal }): JSX.Element {
   const titleId = `ui-modal-title-${modal.id}`;
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    // The close button comes first in the DOM; start on the content's first control when there is one.
+    // The close button comes first in the DOM; start on the content's first control when there is
+    // one. preventScroll: a long dialog opens at its top, not at its buttons.
     const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
-    (items.find((el) => !el.classList.contains("ui-close")) ?? items[0])?.focus();
+    (items.find((el) => !el.classList.contains("ui-close")) ?? items[0])?.focus({
+      preventScroll: true,
+    });
     return () => previous?.focus();
   }, []);
   const onKeyDown = (event: KeyboardEvent): void => {

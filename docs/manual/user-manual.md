@@ -71,12 +71,12 @@ avatar you play.
 
 | Test scenario                     | What to try there                                       |
 | --------------------------------- | ------------------------------------------------------- |
-| Full Scenario Test                | Most features, on three floors, in two variants.        |
-| Test: Minigames                   | All ten minigames: a coworker each, or all by mail.     |
+| Full Scenario Test                | Most features, on several floors, with variants.        |
+| Test: Minigames                   | Every minigame: a coworker each, or all by mail.        |
 | Test: Social & reputation         | Work talks, social capital and personality types.       |
 | Test: Meetings                    | Invitations and meetings from 9:10.                     |
 | Test: Access                      | Locked doors and floors, and the ways to open them.     |
-| Test: Epics                       | A chain of three tasks.                                 |
+| Test: Epics                       | A chain of tasks.                                       |
 | Test: NPC behaviours              | Coworkers who walk around, change floors and greet you. |
 | Test: Objectives                  | Daily objectives, and stronger and weaker avatars.      |
 | Test: Places, going home, endings | Tasks at a place, leaving early and an ending.          |
@@ -245,7 +245,9 @@ its deadline, drops it. An item you still need to fetch has a **?** above it, an
 
 ![A minigame in its window: Cable Connect](screenshots/minigame.webp)
 
-Each takes under half a minute and works by touch or mouse. Closing the window keeps your progress.
+Each takes under half a minute and works by touch or mouse. Each comes in easy, medium and hard,
+with 10 levels of each. Press **Start** when you are ready: when the time runs out, what you have is
+handed in. Closing the window keeps your progress and stops the clock.
 A partly right result counts as done and pays part of the PP, but it does not open a lock.
 
 Some minigame offers can be replayed. They say **Play** and open at once, and when you finish,
@@ -256,12 +258,12 @@ the time left in a bar at its bottom.
 | --------------- | ------------------------------------------------------------------------- | ------------------------------ |
 | Sudoku          | Fill the grid. It is checked when you submit.                             | Fills most of the board        |
 | Inbox Sort      | Swipe, tap or use ← → to file each email as Urgent or Later in time.      | Files the next six emails      |
-| Cable Connect   | Drag or tap to join each pair of ports without crossing, then **Submit**. | Lays two of the three cables   |
-| Stapler Timing  | Press **Staple!** or Space in the green zone. Three hits win.             | Widens the green zone          |
-| Spreadsheet Sum | Pick the two cells that add up to the target.                             | Greys out the wrong cells      |
-| Meeting Memory  | Flip two cards at a time to match pairs of coworkers.                     | Shows every card for 2 seconds |
+| Cable Connect   | Drag or tap to join each pair of ports without crossing, then **Submit**. | Lays all the cables but one    |
+| Stapler Timing  | Press **Staple!** or Space in the green zone. Get the hits it asks for.   | Widens the green zone          |
+| Spreadsheet Sum | Pick the cells that add up to the target.                                 | Greys out the wrong cells      |
+| Meeting Memory  | Flip two cards at a time to match pairs of faces.                         | Shows every card for 2 seconds |
 | Copier Jam      | Tap sheets to slide them into order, 1 to 8.                              | Makes all but the last moves   |
-| Spot the Typo   | Mark the three typos in a memo, then **Submit**.                          | Highlights two typos           |
+| Spot the Typo   | Mark the typos in a memo, then **Submit**.                                | Highlights all typos but one   |
 | Coffee Run      | Change lane with ◀ ▶ or ← → to dodge what is in the hallway.              | Clears all but one obstacle    |
 | Calendar Tetris | Drag each meeting onto the day, or pick it and tap where it starts.       | Places all but one meeting     |
 
@@ -485,8 +487,9 @@ It lists every scenario and whether its parts are there.
 - **Schema** shows what the file must look like. **Validate JSON** lists each problem with its line
   and what was expected.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
-- The Library's **Minigames** tab has a tab per game. Its **Preview** plays a puzzle as in the
-  game, with **Help** and **Restart**, and nothing is scored.
+- The Library's **Minigames** tab has **Built in**, which plays any level of the game's own set by
+  game and difficulty, and a tab for each game the scenario has levels of its own for. **Preview**
+  there plays them with **Help** and **Restart**; nothing is scored.
 - Every element has a tab, even one the scenario has no file for. It opens empty; if you save
   content there, the file is created and added to the scenario.
 - The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**; Images also

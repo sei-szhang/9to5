@@ -1,13 +1,13 @@
 import type { PersonLookInput, Rng } from "../../core";
 import type { Answers, Cell, Levels, MinigameType, Placement } from "./types";
 
-/** Side of the Cable Connect grid. */
+/** Side of the Cable Connect grid, unless a level sets its own. */
 export const CABLE_SIZE = 5;
-/** Presses a Stapler Timing game allows. */
+/** Presses a Stapler Timing game allows, unless a level sets its own. */
 export const STAPLER_PRESSES = 6;
-/** Hits that win Stapler Timing. */
+/** Hits that win Stapler Timing, unless a level sets its own. */
 export const STAPLER_HITS = 3;
-/** Seconds a Stapler Timing game lasts. */
+/** Seconds a Stapler Timing game lasts, unless a level or task sets fewer. */
 export const STAPLER_SECONDS = 30;
 /** Wrong words Spot the Typo scores: typos marked after that many count for nothing. */
 export const TYPO_MISSES = 3;
@@ -42,7 +42,11 @@ type Coworkers = readonly {
   readonly person?: PersonLookInput | undefined;
 }[];
 
-/** The four faces of a level: the ones it names (SCR-711), else four of the coworkers drawn. */
+/** How many pairs a level has. */
+export const memoryPairs = (level: Levels["meeting-memory"]): number =>
+  level.people?.length ?? level.pairs ?? 4;
+
+/** The faces of a level: the ones it names (SCR-711), else coworkers drawn by chance. */
 export function memoryFaces(
   level: Levels["meeting-memory"],
   coworkers: Coworkers,
@@ -57,7 +61,7 @@ export function memoryFaces(
         : card(coworkers.find((p) => p.id === face.personId)),
     ) ??
     shuffledOrder(coworkers.length, rng)
-      .slice(0, 4)
+      .slice(0, memoryPairs(level))
       .map((i) => card(coworkers[i]))
   );
 }
@@ -70,6 +74,8 @@ export function memoryFacesProblem(
   const faces = level.people ?? [];
   const lost = faces.find((f) => "personId" in f && !coworkers.some((p) => p.id === f.personId));
   if (lost && "personId" in lost) return `Unknown person "${lost.personId}".`;
+  if (level.pairs !== undefined && level.people && level.pairs !== level.people.length)
+    return "Name as many faces as there are pairs.";
   const names = faces.map((f) =>
     "name" in f ? f.name : coworkers.find((p) => p.id === f.personId)?.name.split(" ")[0],
   );
@@ -78,26 +84,60 @@ export function memoryFacesProblem(
 
 // --- Cable Connect ---------------------------------------------------------------------
 
+/** The side of a level's grid. */
+export const cableSize = (level: Levels["cable-connect"]): number => level.size ?? CABLE_SIZE;
+
 /** Whether `path` is a cable between the two ends: on the grid, step by step, no cell twice. */
-export function isCable(path: readonly Cell[], ends: readonly [Cell, Cell]): boolean {
+export function isCable(
+  path: readonly Cell[],
+  ends: readonly [Cell, Cell],
+  level?: Levels["cable-connect"],
+): boolean {
   const first = path[0];
   const last = path[path.length - 1];
   if (!first || !last || path.length < 2) return false;
   const [a, b] = ends;
   if (!(same(first, a) && same(last, b)) && !(same(first, b) && same(last, a))) return false;
   if (new Set(path.map(key)).size !== path.length) return false;
+  const size = level ? cableSize(level) : CABLE_SIZE;
   return path.every((c, i) => {
-    const on = c.every((v) => v >= 0 && v < CABLE_SIZE);
+    const on = c.every((v) => v >= 0 && v < size) && !level?.walls?.some((w) => same(w, c));
     const prev = path[i - 1];
     return on && (!prev || adjacent(prev, c));
   });
 }
 
+const STEPS = [
+  [0, 1],
+  [1, 0],
+  [0, -1],
+  [-1, 0],
+] as const;
+
 /** Cables for every pair that cross nowhere, or undefined when the level has none. */
-export function solveCables(pairs: Levels["cable-connect"]["pairs"]): Cell[][] | undefined {
-  const used = new Set(pairs.flat().map(key));
+export function solveCables(level: Levels["cable-connect"]): Cell[][] | undefined {
+  const { pairs } = level;
+  const size = cableSize(level);
+  const used = new Set([...pairs.flat(), ...(level.walls ?? [])].map(key));
   const paths: Cell[][] = [];
-  let budget = 400_000; // bounds a hopeless level; a 5×5 grid needs far less
+  let budget = 400_000; // bounds a hopeless level
+  const neighbours = (at: Cell): Cell[] =>
+    STEPS.map(([dr, dc]): Cell => [at[0] + dr, at[1] + dc]).filter((c) =>
+      c.every((v) => v >= 0 && v < size),
+    );
+  /** Whether free cells still lead from one end to the other: cuts off dead branches early. */
+  const reaches = (from: Cell, to: Cell): boolean => {
+    const seen = new Set([key(from)]);
+    const queue: Cell[] = [from];
+    for (let at = queue.pop(); at; at = queue.pop())
+      for (const next of neighbours(at)) {
+        if (same(next, to)) return true;
+        if (used.has(key(next)) || seen.has(key(next))) continue;
+        seen.add(key(next));
+        queue.push(next);
+      }
+    return false;
+  };
   const lay = (i: number): boolean => {
     const pair = pairs[i];
     if (!pair) return true;
@@ -105,14 +145,8 @@ export function solveCables(pairs: Levels["cable-connect"]["pairs"]): Cell[][] |
     const path: Cell[] = [from];
     const step = (at: Cell): boolean => {
       if ((budget -= 1) < 0) return false;
-      for (const [dr, dc] of [
-        [0, 1],
-        [1, 0],
-        [0, -1],
-        [-1, 0],
-      ] as const) {
-        const next: Cell = [at[0] + dr, at[1] + dc];
-        if (next.some((v) => v < 0 || v >= CABLE_SIZE)) continue;
+      if (!reaches(at, to) || !pairs.slice(i + 1).every(([a, b]) => reaches(a, b))) return false;
+      for (const next of neighbours(at)) {
         if (same(next, to)) {
           paths[i] = [...path, next];
           if (lay(i + 1)) return true;
@@ -134,12 +168,13 @@ export function solveCables(pairs: Levels["cable-connect"]["pairs"]): Cell[][] |
 
 /** Cables that are complete and share no cell with another pair's cable or ends. */
 export function goodCables(
-  pairs: Levels["cable-connect"]["pairs"],
+  level: Levels["cable-connect"],
   paths: Answers["cable-connect"],
 ): number {
+  const { pairs } = level;
   return pairs.filter((pair, i) => {
     const path = paths[i] ?? [];
-    if (!isCable(path, pair)) return false;
+    if (!isCable(path, pair, level)) return false;
     const others = new Set([
       ...pairs.flatMap((p, j) => (j === i ? [] : p.map(key))),
       ...paths.flatMap((p, j) => (j === i ? [] : p.map(key))),
@@ -166,6 +201,7 @@ export function drawCable(
   { paths, pair }: CableDraft,
   c: Cell,
   start: boolean,
+  walls: readonly Cell[] = [],
 ): CableDraft {
   const port = portOf(pairs, c);
   const path = paths[pair] ?? [];
@@ -177,7 +213,8 @@ export function drawCable(
   const inPath = path.findIndex((d) => same(d, c));
   if (inPath >= 0) return replace(pair, path.slice(0, inPath + 1));
   const complete = path.length > 1 && !!last && portOf(pairs, last) === pair;
-  const taken = paths.some((p, j) => j !== pair && p.some((d) => same(d, c)));
+  const taken =
+    paths.some((p, j) => j !== pair && p.some((d) => same(d, c))) || walls.some((w) => same(w, c));
   if (last && adjacent(last, c) && !complete && !taken && (port === -1 || port === pair))
     return replace(pair, [...path, c]);
   return start && port >= 0 ? replace(port, [c]) : { paths, pair };
@@ -240,41 +277,132 @@ export function typoIndices(level: Levels["spot-the-typo"]): number[] {
 
 // --- Spreadsheet Sum -----------------------------------------------------------------------
 
-/** Every pair of cell indices that adds up to the target. */
-export function sumPairs(round: Levels["spreadsheet-sum"]["rounds"][number]): number[][] {
-  return round.cells.flatMap((a, i) =>
-    round.cells.flatMap((b, j) => (j > i && a + b === round.target ? [[i, j]] : [])),
-  );
+/** Every choice of `pick` cell indices that adds up to the target. */
+export function sumChoices(
+  round: Levels["spreadsheet-sum"]["rounds"][number],
+  pick = 2,
+): number[][] {
+  const out: number[][] = [];
+  const add = (from: number, chosen: number[], sum: number): void => {
+    if (chosen.length === pick) {
+      if (sum === round.target) out.push(chosen);
+      return;
+    }
+    for (let i = from; i < round.cells.length; i += 1)
+      add(i + 1, [...chosen, i], sum + (round.cells[i] ?? 0));
+  };
+  add(0, [], 0);
+  return out;
 }
 
 // --- Stapler Timing ------------------------------------------------------------------------
 
-/** The width of the green zone (share of the bar), wider after help; it sits in the middle. */
-export function staplerZone(level: Levels["stapler-timing"], helped: boolean): number {
-  return helped ? Math.min(0.8, level.zoneWidth * 2.5) : level.zoneWidth;
+/** The hits, presses and seconds of a level. */
+export function staplerTargets(level: Levels["stapler-timing"]): {
+  readonly hits: number;
+  readonly presses: number;
+  readonly seconds: number;
+} {
+  return {
+    hits: level.hits ?? STAPLER_HITS,
+    presses: level.presses ?? STAPLER_PRESSES,
+    seconds: level.seconds ?? STAPLER_SECONDS,
+  };
 }
 
-/** Whether a press at marker position `at` staples. */
-export function staplerHit(level: Levels["stapler-timing"], helped: boolean, at: number): boolean {
-  return Math.abs(at - 0.5) <= staplerZone(level, helped) / 2;
+/** The width of the green zone after `hits` hits (share of the bar), much wider after help. */
+export function staplerZone(level: Levels["stapler-timing"], helped: boolean, hits = 0): number {
+  const width = level.zoneWidth * (level.shrink ?? 1) ** hits;
+  return helped ? Math.min(0.8, width * 2.5) : width;
 }
 
-/** The marker's position after `t` seconds: it sweeps there and back. */
+/** The middle of the green zone after `t` seconds. */
+export function staplerCenter(level: Levels["stapler-timing"], t: number): number {
+  const turn = (2 * Math.PI * t) / (level.swingSeconds ?? 4);
+  return 0.5 + (level.zoneSwing ?? 0) * Math.sin(turn);
+}
+
+/** The marker's position after `t` seconds: it sweeps there and back, unevenly with `surge`. */
 export function staplerMarker(level: Levels["stapler-timing"], t: number): number {
-  const phase = (t / level.sweepSeconds) % 2;
+  // Two beats per sweep there and back; the factor keeps the marker from ever running backwards.
+  const beat = level.sweepSeconds * 2 * 0.37;
+  const uneven = t + ((level.surge ?? 0) * beat * Math.sin((2 * Math.PI * t) / beat)) / 7;
+  const phase = (uneven / level.sweepSeconds) % 2;
   return phase <= 1 ? phase : 2 - phase;
+}
+
+/** Each press judged in order, since a shrinking zone depends on the hits before it. */
+export function staplerPresses(
+  level: Levels["stapler-timing"],
+  helped: boolean,
+  times: readonly number[],
+): { readonly at: number; readonly hit: boolean }[] {
+  let hits = 0;
+  return times.slice(0, staplerTargets(level).presses).map((t) => {
+    const at = staplerMarker(level, t);
+    const half = staplerZone(level, helped, hits) / 2;
+    const hit = Math.abs(at - staplerCenter(level, t)) <= half;
+    if (hit) hits += 1;
+    return { at, hit };
+  });
+}
+
+/** Press times that hit every time: what a perfect player would do. */
+export function solveStapler(level: Levels["stapler-timing"]): number[] {
+  const { hits, seconds } = staplerTargets(level);
+  const times: number[] = [];
+  for (let t = 0.3; t < seconds && times.length < hits; t += 0.02) {
+    const at = staplerMarker(level, t);
+    // Well inside the zone, not on its edge.
+    if (Math.abs(at - staplerCenter(level, t)) > staplerZone(level, false, times.length) / 4)
+      continue;
+    times.push(t);
+    t += 0.4;
+  }
+  return times;
 }
 
 // --- Coffee Run ----------------------------------------------------------------------------
 
-/** The obstacles in the hallway, by lane and arrival second; help leaves only the last one. */
-export function coffeeObstacles(
-  level: Levels["coffee-run"],
-  helped: boolean,
-): { readonly index: number; readonly lane: number; readonly at: number }[] {
+/** An obstacle: the lanes it blocks and the second it reaches the cup. */
+export interface Obstacle {
+  readonly index: number;
+  readonly lanes: readonly number[];
+  readonly at: number;
+}
+
+/** The obstacles in the hallway by arrival second; help leaves only the last one. */
+export function coffeeObstacles(level: Levels["coffee-run"], helped: boolean): Obstacle[] {
   const gap = level.seconds / level.obstacles.length;
-  const all = level.obstacles.map((lane, index) => ({ index, lane, at: gap * (index + 1) }));
+  const all = level.obstacles.map((o, index) => ({
+    index,
+    lanes: typeof o === "number" ? [o] : o,
+    at: gap * (index + 1),
+  }));
   return helped ? all.slice(-1) : all;
+}
+
+/** Seconds a player needs to move one lane over. */
+export const LANE_SECONDS = 0.25;
+
+/** A lane to be in as each obstacle arrives, moving no faster than a player can; else undefined. */
+export function solveCoffee(level: Levels["coffee-run"]): number[] | undefined {
+  const obstacles = coffeeObstacles(level, false);
+  const reach = Math.floor(level.seconds / obstacles.length / LANE_SECONDS);
+  const dead = new Set<string>();
+  const walk = (i: number, lane: number): number[] | undefined => {
+    const o = obstacles[i];
+    if (!o) return [];
+    if (dead.has(`${String(i)},${String(lane)}`)) return undefined;
+    for (const next of [lane, lane - 1, lane + 1, lane - 2, lane + 2]) {
+      if (next < 0 || next > 2 || Math.abs(next - lane) > reach || o.lanes.includes(next)) continue;
+      const rest = walk(i + 1, next);
+      if (rest) return [next, ...rest];
+    }
+    dead.add(`${String(i)},${String(lane)}`);
+    return undefined;
+  };
+  return walk(0, 1);
 }
 
 // --- Calendar Tetris -----------------------------------------------------------------------
@@ -349,49 +477,58 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   "cable-connect": {
     label: "Cable Connect",
     instruction: "Join each pair of same-colored ports without crossing, then press Submit.",
-    helpEffect: "Lays two of the three cables.",
+    helpEffect: "Lays all the cables but one.",
     check: (l) => {
       const ends = l.pairs.flat();
       if (new Set(ends.map(key)).size !== ends.length) return "Two ports share a cell.";
-      return solveCables(l.pairs) ? undefined : "The cables cannot be laid without crossing.";
+      const cells = [...ends, ...(l.walls ?? [])];
+      if (cells.some((c) => c.some((v) => v >= cableSize(l))))
+        return "A port or wall is off the grid.";
+      if (l.walls?.some((w) => ends.some((e) => same(e, w)))) return "A wall covers a port.";
+      return solveCables(l) ? undefined : "The cables cannot be laid without crossing.";
     },
-    solve: (l) => solveCables(l.pairs) ?? [],
-    score: (l, a) => goodCables(l.pairs, a) / l.pairs.length,
+    solve: (l) => solveCables(l) ?? [],
+    score: (l, a) => goodCables(l, a) / l.pairs.length,
   },
   "stapler-timing": {
     label: "Stapler Timing",
-    instruction: "Staple while the marker is in the green zone. Three hits win.",
+    instruction: "Staple while the marker is in the green zone.",
     helpEffect: "Makes the green zone much wider.",
-    check: () => undefined,
-    solve: () => [0.5, 0.5, 0.5],
-    score: (l, a, helped) =>
-      Math.min(
-        STAPLER_HITS,
-        a.slice(0, STAPLER_PRESSES).filter((at) => staplerHit(l, helped, at)).length,
-      ) / STAPLER_HITS,
+    check: (l) => {
+      const { hits, presses } = staplerTargets(l);
+      if (hits > presses) return "More hits are needed than there are presses.";
+      if (l.zoneWidth / 2 + (l.zoneSwing ?? 0) > 0.5) return "The zone leaves the bar.";
+      return solveStapler(l).length === hits ? undefined : "There is not enough time to hit.";
+    },
+    solve: (l) => solveStapler(l),
+    score: (l, a, helped) => {
+      const { hits } = staplerTargets(l);
+      const good = staplerPresses(l, helped, a).filter((p) => p.hit).length;
+      return Math.min(hits, good) / hits;
+    },
   },
   "spreadsheet-sum": {
     label: "Spreadsheet Sum",
-    instruction: "Pick the two cells that add up to the target.",
+    instruction: "Pick the cells that add up to the target.",
     helpEffect: "Greys out the wrong cells.",
     check: (l) =>
-      l.rounds.every((r) => sumPairs(r).length === 1)
+      l.rounds.every((r) => sumChoices(r, l.pick).length === 1)
         ? undefined
-        : "Each round needs exactly one pair of cells that adds up to its target.",
-    solve: (l) => l.rounds.map((r) => sumPairs(r)[0] ?? []),
+        : "Each round needs exactly one choice of cells that adds up to its target.",
+    solve: (l) => l.rounds.map((r) => sumChoices(r, l.pick)[0] ?? []),
     score: (l, a) =>
       l.rounds.filter((r, i) => {
-        const [x, y] = a[i] ?? [];
-        return sumPairs(r).some(([p, q]) => (p === x && q === y) || (p === y && q === x));
+        const chosen = [...(a[i] ?? [])].sort((x, y) => x - y).join();
+        return sumChoices(r, l.pick).some((c) => c.join() === chosen);
       }).length / l.rounds.length,
   },
   "meeting-memory": {
     label: "Meeting Memory",
-    instruction: "Flip two cards at a time and match the four pairs of coworkers.",
+    instruction: "Flip two cards at a time and match the pairs of people.",
     helpEffect: "Shows every card for 2 seconds.",
     check: () => undefined,
-    solve: () => 4,
-    score: (_, a) => Math.max(0, Math.min(4, a)) / 4,
+    solve: (l) => memoryPairs(l),
+    score: (l, a) => Math.max(0, Math.min(memoryPairs(l), a)) / memoryPairs(l),
   },
   "copier-jam": {
     label: "Copier Jam",
@@ -410,17 +547,23 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
     label: "Coffee Run",
     instruction: "Carry the coffee down the hallway and dodge what is in the way.",
     helpEffect: "Clears all but one obstacle.",
-    check: () => undefined,
-    solve: (l) => l.obstacles.map((lane) => (lane + 1) % 3),
+    check: (l) => {
+      const wide = l.obstacles.some((o) => typeof o !== "number" && new Set(o).size !== 2);
+      if (wide) return "A wide obstacle blocks two different lanes.";
+      return solveCoffee(l) ? undefined : "The obstacles come too fast to be dodged.";
+    },
+    solve: (l) => solveCoffee(l) ?? [],
     score: (l, a, helped) => {
-      const hit = coffeeObstacles(l, helped).filter((o) => (a[o.index] ?? o.lane) === o.lane);
+      const hit = coffeeObstacles(l, helped).filter((o) =>
+        o.lanes.includes(a[o.index] ?? o.lanes[0] ?? 0),
+      );
       return 1 - hit.length / l.obstacles.length;
     },
   },
   "spot-the-typo": {
     label: "Spot the Typo",
-    instruction: "Mark the three typos in the memo, then press Submit.",
-    helpEffect: "Highlights two of the typos.",
+    instruction: "Mark the typos in the memo, then press Submit.",
+    helpEffect: "Highlights all the typos but one.",
     check: (l) =>
       typoIndices(l).length === l.typos.length && new Set(l.typos).size === l.typos.length
         ? undefined

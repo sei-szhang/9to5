@@ -139,7 +139,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   return (
     <div class="play" style={{ "--ui-scale": uiScale }}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
-      <LoadingFor name={props.spec.name} loading={loading} hud={hud} />
+      {loading ? <LoadingScreen name={props.spec.name} loading={loading} /> : null}
       <Corner hud={hud} minimap={minimap} session={session} />
       <Hud hud={hud} />
       <PlayerHud hud={hud} scenario={props.scenario} run={ww.run} onOpenSheet={o.setSheetOpen} />
@@ -962,20 +962,6 @@ function useGameSession(
       cleanup?.();
     };
   }, [props.spec]);
-}
-
-/** The loading screen: the building at start, then each floor on its first visit (SCR-040). */
-function LoadingFor(props: {
-  readonly name: string;
-  readonly loading: Loading | undefined;
-  readonly hud: HudState | undefined;
-}): JSX.Element | null {
-  if (props.loading) return <LoadingScreen name={props.name} loading={props.loading} />;
-  const floor = props.hud?.loadingFloor;
-  if (floor === undefined) return null;
-  return (
-    <LoadingScreen name={props.name} loading={{ fraction: 0.6, label: `Loading ${floor}…` }} />
-  );
 }
 
 /** Floor and room name sit on top of the minimap as one corner block (D-057). */

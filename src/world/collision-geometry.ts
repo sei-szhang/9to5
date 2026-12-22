@@ -40,10 +40,12 @@ export class CollisionGeometry {
     let best = maxM;
     // Walks the buckets in place: this runs nine times per navigation cell when a floor is built.
     const query = ++this.queries;
-    const x0 = Math.floor((p[0] - maxM) / this.bucketM);
-    const x1 = Math.floor((p[0] + maxM) / this.bucketM);
-    const z0 = Math.floor((p[1] - maxM) / this.bucketM);
-    const z1 = Math.floor((p[1] + maxM) / this.bucketM);
+    // A bound at or below zero still has to find the shapes the point is inside of.
+    const span = Math.max(maxM, 0);
+    const x0 = Math.floor((p[0] - span) / this.bucketM);
+    const x1 = Math.floor((p[0] + span) / this.bucketM);
+    const z0 = Math.floor((p[1] - span) / this.bucketM);
+    const z1 = Math.floor((p[1] + span) / this.bucketM);
     for (let z = z0; z <= z1; z += 1) {
       for (let x = x0; x <= x1; x += 1) {
         const list = this.buckets.get(bucketKey(x, z));
@@ -56,10 +58,7 @@ export class CollisionGeometry {
           const box = this.boxes[i];
           // A shape is never closer than its box, so most need no exact distance.
           if (!shape || !box || !boxCloserThan(box, p, best)) continue;
-          const d =
-            "half" in shape
-              ? distanceToSegment(p, shape.a, shape.b) - shape.half
-              : solidDistance(shape.polygon, p);
+          const d = "half" in shape ? capsuleDistance(shape, p) : solidDistance(shape.polygon, p);
           if (d < best) best = d;
         }
       }
@@ -107,6 +106,21 @@ function boxCloserThan(box: Box, p: Vec2, d: number): boolean {
   const dz = Math.max(box.minZ - p[1], p[1] - box.maxZ, 0);
   if (dx === 0 && dz === 0) return true;
   return d > 0 && dx * dx + dz * dz < d * d;
+}
+
+/**
+ * As `distanceToSegment(p, a, b) - half`, without building the closest point: walls are nearly
+ * every shape of a floor, and building floors spends most of its time here.
+ */
+function capsuleDistance({ a, b, half }: Capsule, p: Vec2): number {
+  const abx = b[0] - a[0];
+  const abz = b[1] - a[1];
+  const len2 = abx * abx + abz * abz;
+  const along = len2 === 0 ? 0 : ((p[0] - a[0]) * abx + (p[1] - a[1]) * abz) / len2;
+  const t = Math.min(Math.max(along, 0), 1);
+  const dx = p[0] - (a[0] + abx * t);
+  const dz = p[1] - (a[1] + abz * t);
+  return Math.sqrt(dx * dx + dz * dz) - half;
 }
 
 function bucketKey(x: number, z: number): number {

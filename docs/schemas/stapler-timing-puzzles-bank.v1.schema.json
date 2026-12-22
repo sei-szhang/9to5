@@ -41,6 +41,48 @@
             "type": "number",
             "minimum": 0.6,
             "maximum": 3
+          },
+          "hits": {
+            "description": "Hits that win, 3 when left out.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "presses": {
+            "description": "Presses allowed, 6 when left out.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "zoneSwing": {
+            "description": "How far the zone travels to each side of the middle.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.35
+          },
+          "swingSeconds": {
+            "description": "Seconds for one swing of the zone, 4 when left out.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "shrink": {
+            "description": "The zone's width is multiplied by this after every hit.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1
+          },
+          "surge": {
+            "description": "How much the marker speeds up and slows down.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.6
+          },
+          "seconds": {
+            "description": "Time limit, 30 when left out.",
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 30
           }
         },
         "required": [

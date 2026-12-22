@@ -1,19 +1,12 @@
 import type { JSX } from "preact";
 import { useEffect, useRef } from "preact/hooks";
-import {
-  CABLE_SIZE,
-  drawCable,
-  isCable,
-  type Cell,
-  type Levels,
-  solveCables,
-} from "../../workweek";
-import { useSaved, type GameProps } from "./shared";
+import { cableSize, drawCable, isCable, type Cell, type Levels, solveCables } from "../../workweek";
+import { useSaved, useTimeUp, type GameProps } from "./shared";
 
 const at = (c: Cell, d: Cell): boolean => c[0] === d[0] && c[1] === d[1];
 
-const CABLE_COLORS = ["#c62828", "#1565c0", "#2e7d32"];
-const PORT_NAMES = ["A", "B", "C"];
+const CABLE_COLORS = ["#c62828", "#1565c0", "#2e7d32", "#6a1b9a", "#e65100", "#00838f"];
+const PORT_NAMES = ["A", "B", "C", "D", "E", "F"];
 
 /** Join the pairs of ports with cables that do not cross: drag, or tap cell by cell. */
 export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
@@ -36,20 +29,26 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
   };
   useEffect(() => {
     if (!props.helped || s.helped) return;
-    const solution = solveCables(pairs) ?? [];
-    const laid = solution.slice(0, 2);
+    const solution = solveCables(props.level) ?? [];
+    const laid = solution.slice(0, -1);
     const paths = s.paths.map(
       (p, i) => laid[i] ?? (p.some((c) => laid.flat().some((d) => at(c, d))) ? [] : p),
     );
-    update(paths, 2, true);
+    update(paths, pairs.length - 1, true);
   }, [props.helped]);
 
   const touch = (c: Cell, start: boolean): void => {
     if (props.over || latest.current.sent) return;
-    const next = drawCable(pairs, latest.current, c, start);
+    const next = drawCable(pairs, latest.current, c, start, props.level.walls);
     update(next.paths, next.pair);
   };
-  const joined = pairs.map((pair, i) => isCable(s.paths[i] ?? [], pair));
+  const joined = pairs.map((pair, i) => isCable(s.paths[i] ?? [], pair, props.level));
+  const submit = (): void => {
+    latest.current = { ...latest.current, sent: true };
+    set(latest.current);
+    props.done(latest.current.paths);
+  };
+  useTimeUp(props.timeUp, props.over || s.sent, submit);
   const count = joined.filter(Boolean).length;
   return (
     <>
@@ -59,6 +58,8 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
       </p>
       <CableBoard
         pairs={pairs}
+        size={cableSize(props.level)}
+        walls={props.level.walls ?? []}
         paths={s.paths}
         joined={joined}
         touch={touch}
@@ -72,11 +73,7 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
           type="button"
           class={`computer__button mg__big mg__submit${count === pairs.length ? " is-ready" : ""}`}
           disabled={count === 0}
-          onClick={() => {
-            latest.current = { ...latest.current, sent: true };
-            set(latest.current);
-            props.done(latest.current.paths);
-          }}
+          onClick={submit}
         >
           Submit
         </button>
@@ -87,13 +84,14 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
 
 /** The cables as lines over the grid; a joined pair's is thicker. */
 function CableWires(props: {
+  readonly size: number;
   readonly paths: readonly (readonly Cell[])[];
   readonly joined: readonly boolean[];
 }): JSX.Element {
   return (
     <svg
       class="mg__wires"
-      viewBox={`0 0 ${String(CABLE_SIZE)} ${String(CABLE_SIZE)}`}
+      viewBox={`0 0 ${String(props.size)} ${String(props.size)}`}
       preserveAspectRatio="none"
       aria-hidden="true"
     >
@@ -112,6 +110,8 @@ function CableWires(props: {
 /** The grid of Cable Connect: turns drags and taps into the cells reached. */
 function CableBoard(props: {
   readonly pairs: Levels["cable-connect"]["pairs"];
+  readonly size: number;
+  readonly walls: readonly Cell[];
   readonly paths: readonly (readonly Cell[])[];
   /** For each pair, whether its cable reaches both ports. */
   readonly joined: readonly boolean[];
@@ -131,7 +131,7 @@ function CableBoard(props: {
     <div class="mg__board">
       <div
         class="mg__grid mg__cables"
-        style={{ "--mg-columns": CABLE_SIZE, "--mg-rows": CABLE_SIZE }}
+        style={{ "--mg-columns": props.size, "--mg-rows": props.size }}
         onPointerDown={(e) => {
           const c = cellAt(e);
           if (!c) return;
@@ -151,8 +151,9 @@ function CableBoard(props: {
           dragging.current = false;
         }}
       >
-        {Array.from({ length: CABLE_SIZE * CABLE_SIZE }, (_, i) => {
-          const c: Cell = [Math.floor(i / CABLE_SIZE), i % CABLE_SIZE];
+        {Array.from({ length: props.size * props.size }, (_, i) => {
+          const c: Cell = [Math.floor(i / props.size), i % props.size];
+          const wall = props.walls.some((w) => at(w, c));
           const port = portOf(c);
           const cable = paths.findIndex((p) => p.some((d) => at(d, c)));
           const color = CABLE_COLORS[port >= 0 ? port : cable];
@@ -160,10 +161,11 @@ function CableBoard(props: {
             <button
               key={i}
               type="button"
-              class={`mg__cell${port >= 0 ? " is-port" : ""}${cable >= 0 ? " is-cable" : ""}`}
+              class={`mg__cell${port >= 0 ? " is-port" : ""}${cable >= 0 ? " is-cable" : ""}${wall ? " is-busy" : ""}`}
+              disabled={wall}
               style={color ? { "--mg-color": color } : {}}
               data-cell={`${String(c[0])},${String(c[1])}`}
-              aria-label={`Row ${String(c[0] + 1)}, column ${String(c[1] + 1)}${port >= 0 ? `, port ${PORT_NAMES[port] ?? ""}` : ""}`}
+              aria-label={`Row ${String(c[0] + 1)}, column ${String(c[1] + 1)}${port >= 0 ? `, port ${PORT_NAMES[port] ?? ""}` : ""}${wall ? ", blocked" : ""}`}
               // Keyboard activation has no pointer position.
               onClick={(e) => {
                 if (e.detail === 0) touch(c, true);
@@ -171,12 +173,14 @@ function CableBoard(props: {
             >
               {port >= 0 ? (
                 <span>{`${PORT_NAMES[port] ?? ""}${props.joined[port] ? " ✓" : ""}`}</span>
+              ) : wall ? (
+                "✕"
               ) : null}
             </button>
           );
         })}
       </div>
-      <CableWires paths={paths} joined={props.joined} />
+      <CableWires size={props.size} paths={paths} joined={props.joined} />
     </div>
   );
 }

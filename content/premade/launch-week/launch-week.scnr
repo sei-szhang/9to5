@@ -6,7 +6,7 @@
   "author": "Claude",
   "source": "Designed and written by Claude for 9to5; the design is docs/scenario-designs/launch-week.md.",
   "created": "2026-12-22",
-  "modified": "2026-12-22T18:03:56.000Z",
+  "modified": "2026-12-22T19:47:00.000Z",
   "blueprint": "bp/blueprint.json",
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",
@@ -20,36 +20,12 @@
     "scheduleBank": "lib/schedule-bank.json",
     "puzzleBanks": [
       {
-        "gameType": "sudoku-4x4",
-        "file": "lib/sudoku-puzzles-bank.json"
-      },
-      {
         "gameType": "inbox-sort",
         "file": "lib/inbox-sort-puzzles-bank.json"
       },
       {
-        "gameType": "cable-connect",
-        "file": "lib/cable-connect-puzzles-bank.json"
-      },
-      {
-        "gameType": "stapler-timing",
-        "file": "lib/stapler-timing-puzzles-bank.json"
-      },
-      {
-        "gameType": "spreadsheet-sum",
-        "file": "lib/spreadsheet-sum-puzzles-bank.json"
-      },
-      {
         "gameType": "meeting-memory",
         "file": "lib/meeting-memory-puzzles-bank.json"
-      },
-      {
-        "gameType": "copier-jam",
-        "file": "lib/copier-jam-puzzles-bank.json"
-      },
-      {
-        "gameType": "coffee-run",
-        "file": "lib/coffee-run-puzzles-bank.json"
       },
       {
         "gameType": "spot-the-typo",

@@ -26,7 +26,11 @@ import {
   type Box,
   type ElementPlace,
 } from "./plan-geometry";
+import { MapLegend, type MapSymbol } from "../../ui";
 import "./plans.css";
+
+/** What the legend under the floor drawing explains (FloorSvg's shapes). */
+const PLAN_SYMBOLS: readonly MapSymbol[] = ["door", "opening", "stop", "start", "block"];
 
 /** The schema check of a blueprint and, once it passes, the first line of the geometry check. */
 export function blueprintVerdict(name: string, text: string): FileVerdict {
@@ -127,6 +131,7 @@ function Report(props: ViewProps & { check: PlanCheck; plan: Blueprint }): JSX.E
             flash={room}
             onClick={click}
           />
+          <MapLegend symbols={PLAN_SYMBOLS} />
           <div class="fp-actions">
             <button
               type="button"

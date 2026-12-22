@@ -56,6 +56,14 @@ describe("OpenAiLlmClient (FR-PLT-02)", () => {
     expect(init?.credentials).toBe("omit");
   });
 
+  it("lists models, and throws rather than sending a completion when there is no list", async () => {
+    const listed = clientWith([json({ data: [{ id: "b" }, { id: "a" }] })]);
+    expect(await listed.client.listModels()).toEqual(["a", "b"]);
+    const none = clientWith([new Response("", { status: 404 })]);
+    await expect(none.client.listModels()).rejects.toBeInstanceOf(LlmError);
+    expect(none.fetchFn).toHaveBeenCalledTimes(1);
+  });
+
   it("reports a configured model that the endpoint does not list", async () => {
     const { client } = clientWith([json({ data: [{ id: "other" }] })]);
     const health = await client.testConnection();

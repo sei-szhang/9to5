@@ -1,10 +1,8 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { pickJustPlay } from "../../src/app/play/just-play";
 import { bundledFolders, filterRows, summarizeFolder } from "../../src/app/scenarios";
 import { loadPackage } from "../../src/workweek";
-
-vi.setConfig({ testTimeout: 60_000 });
 
 const FOCUSED = [
   "test-minigames",

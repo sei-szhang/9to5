@@ -1,10 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { mapInfo, mapPoiAt } from "../../src/game/map-info";
 import { itemMarks } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
-
-vi.setConfig({ testTimeout: 60_000 });
 
 /** Wall and floor pictures (SCR-550): the popup ones are walked up to, read and mapped. */
 describe("pictures", () => {

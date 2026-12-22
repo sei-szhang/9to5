@@ -1,11 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { HELP_PAGES, pageAfter } from "../../src/game/help-pages";
 import { FIRST_TIME_HINT } from "../../src/game/intro";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
-
-// Loading both variants with the reachability check is slow under coverage.
-vi.setConfig({ testTimeout: 60_000 });
 
 describe("Start-of-run popup and Help! app (round 3b item 7)", () => {
   it("tells a new player to use the computer", () => {

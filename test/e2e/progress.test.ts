@@ -14,8 +14,6 @@ import { MemoryStorage } from "../../src/platform/storage-memory";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
-vi.setConfig({ testTimeout: 30_000 });
-
 const ID = "preset/full-scenario-test";
 
 /** Plays Monday as `variant` up to the first finished quiz; returns the playtest. */

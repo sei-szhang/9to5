@@ -1,10 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { mapInfo, mapPoiAt } from "../../src/game/map-info";
 import { useMarkHeight, USE_MARK_HEIGHT_M } from "../../src/render/use-marks";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
-
-vi.setConfig({ testTimeout: 60_000 });
 
 /** Items a fetch task searches: their map symbol, popup and overhead mark. */
 describe("usable items", () => {

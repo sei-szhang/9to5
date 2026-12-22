@@ -1,9 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { FACES, HEIGHTS, SIZES, resolveLook } from "../../src/core";
 import { sessionScene } from "../../src/game";
 import { demoScenario } from "../helpers/demo-scenario";
-
-vi.setConfig({ testTimeout: 30_000 });
 
 describe("Person attributes in the Full Scenario Test", () => {
   it("gives Alice and Bob different looks", () => {

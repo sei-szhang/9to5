@@ -1,11 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { Vec2 } from "../../src/core";
 import { FIRST_PERSON_CONFIG, planVector } from "../../src/game/first-person";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
 // Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
-vi.setConfig({ testTimeout: 30_000 });
 
 const FLOOR = "f1-floor";
 const ROOM = "f1-kitchen";

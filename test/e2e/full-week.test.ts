@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { runProgress } from "../../src/app/play/run-progress";
 import { loadProgress, saveProgress, emptyProgress } from "../../src/app/scenarios/progress";
 import { Scorecard } from "../../src/game/Scorecard";
@@ -6,8 +6,6 @@ import type { ScoreRow } from "../../src/game/run-stats";
 import { MemoryStorage } from "../../src/platform/storage-memory";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
-
-vi.setConfig({ testTimeout: 60_000 });
 
 const ID = "preset/full-scenario-test";
 /** A run seed on which Alice's bold answer to Devon on Monday backfires (see Monday). */

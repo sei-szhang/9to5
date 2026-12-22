@@ -1,10 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { WALK_CONFIG } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
 // Building the demo world is slow on a busy CI runner (issue #112): allow 60 s a test.
-vi.setConfig({ testTimeout: 60_000 });
 
 /**
  * Walking coworkers in the Full Scenario Test (round-3 item 25, SCR-110): Devon stays put, Priya

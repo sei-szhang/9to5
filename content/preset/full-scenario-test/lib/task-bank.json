@@ -2,6 +2,20 @@
   "format": "9to5-task-bank",
   "version": 1,
   "id": "fst-tasks",
+  "epics": [
+    {
+      "id": "puzzle-streak",
+      "name": "Puzzle streak",
+      "description": "Two Sudoku in a row: the follow-up opens after the first one.",
+      "reward": {
+        "ep": 2,
+        "pp": 4,
+        "unlock": [
+          "f3-door-library"
+        ]
+      }
+    }
+  ],
   "tasks": [
     {
       "id": "meet-devon",
@@ -78,7 +92,8 @@
         "ep": 3,
         "ppMin": 0,
         "ppMax": 8
-      }
+      },
+      "epicId": "puzzle-streak"
     },
     {
       "id": "sudoku-random",
@@ -119,7 +134,11 @@
         "ep": 3,
         "ppMin": 0,
         "ppMax": 8
-      }
+      },
+      "epicId": "puzzle-streak",
+      "requires": [
+        "sudoku-break"
+      ]
     },
     {
       "id": "deliver-notebook",

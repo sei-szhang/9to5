@@ -16,6 +16,7 @@ import {
   type TalkDone,
   type TaskAttempt,
   type Unlocked,
+  type EpicDefinition,
 } from "../workweek";
 import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
@@ -67,6 +68,14 @@ export function talkNotice(t: TalkDone): string {
 export function unlockNotice(u: Unlocked): string {
   const what = u.names.join(" and ");
   return u.by === "task" ? `Task reward: you unlocked ${what}.` : `Now unlocked: ${what}.`;
+}
+
+/** The text of the notification when the last task of an epic is finished (SCR-242). */
+export function epicNotice(e: EpicDefinition): string {
+  const reward = e.reward
+    ? ` Epic reward: ${String(e.reward.ep)} EP, ${String(e.reward.pp)} PP.`
+    : "";
+  return `Epic complete: ${e.name}.${reward}`;
 }
 
 /** The run of a Work Week scenario, made once per screen. */
@@ -366,6 +375,9 @@ function useNotifications(
     const offs = [
       run.onCompleted((a) => {
         send.current("reward", rewardNotice(a));
+      }),
+      run.onEpicCompleted((e) => {
+        send.current("reward", epicNotice(e));
       }),
       run.onTalkDone((t) => {
         send.current("reward", talkNotice(t));

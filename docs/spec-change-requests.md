@@ -629,3 +629,27 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A click or tap on a point of interest of the full map (room, door, stairs or elevator, coworker, computer, meeting room) opens an info popup and no longer walks at once. The popup shows what it is, where it is, who is in an explored room, and the lock state the player has met. Its commands walk there: "Go here", or "Go to <floor>" (stairs and elevators offer one per floor they serve; disabled for a floor known to be locked). A coworker's popup follows them as they walk. A click outside every point of interest closes the popup and no longer walks there. The maps have no hover tooltips. A click on the minimap still opens the full map, and a click on a room in the search results still walks there.
 - Reason: Human feedback: the map is getting crowded, and touch screens have no hover.
 - Impact on other modules / phases: game (`map-info.ts`, `MapPopup.tsx`, `FloorMap.tsx`, `session.ts`).
+
+## SCR-240: Task chains
+- Date / milestone: 2026-12-22 / round 3c, task chains and epics
+- Status: implemented-pending-spec
+- Spec sections affected: Task bank format; offers.
+- Change: A task may list `requires`, ids of tasks that must be finished (any submitted result) before it can be accepted. Until then a coworker does not offer it, and a mail offer shows "Requires <title>". The list may not contain a cycle, and meeting tasks cannot have one.
+- Reason: Human request: tasks lead to other tasks.
+- Impact on other modules / phases: workweek (run rules, checks), game (offer card).
+
+## SCR-241: Epics
+- Date / milestone: 2026-12-22 / round 3c, task chains and epics
+- Status: implemented-pending-spec
+- Spec sections affected: Task bank format; rewards; scenario validation.
+- Change: The task bank may define `epics` (id, name, description, optional reward of EP, PP and unlocked doors or floors). A task joins one with `epicId`. The epic reward is paid once, when every task of the epic has been finished. The scenario check also reports a chained task that is offered only before its requirements can be done, and the softlock check (SCR-203) follows chains and epic rewards.
+- Reason: Human request: chained tasks are part of an epic.
+- Impact on other modules / phases: `src/workweek/access-check.ts`; saves are unchanged (progress is derived from attempts, the reward from earnings).
+
+## SCR-242: Epics in the task list
+- Date / milestone: 2026-12-22 / round 3c, task chains and epics
+- Status: implemented-pending-spec
+- Spec sections affected: Task list.
+- Change: Once the player has accepted a task of an epic, the list shows a heading row with the epic's name, description, progress and reward, its tasks nested under it, and the tasks not yet accepted as "Locked" or "Open". Sorting and filters apply within and across epics.
+- Reason: Human request: the task menu shows the hierarchy with epic information at the top.
+- Impact on other modules / phases: game (task list).

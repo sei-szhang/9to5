@@ -169,6 +169,11 @@ export function CoworkerPanel(props: {
       <PersonHeader view={view} />
       {ambient ? <p class="ww-line">“{ambient.text}”</p> : null}
       <PersonTasks run={run} view={view} />
+      {run.chainHints(coworkerId).map((hint) => (
+        <p key={hint} class="ww-gatehint" data-testid="chain-hint">
+          {hint}
+        </p>
+      ))}
       {view.prompt && !reply ? (
         <WorkTalkPrompt
           run={run}

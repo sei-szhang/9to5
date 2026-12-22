@@ -64,6 +64,12 @@
                 "maximum": 6
               }
             }
+          },
+          "seconds": {
+            "description": "Time limit. Left out, the level is untimed.",
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 30
           }
         },
         "required": [

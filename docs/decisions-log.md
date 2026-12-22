@@ -323,6 +323,17 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.
 
+## D-810: How the shared levels are made and graded (SCR-760)
+
+- `tools/make-minigame-levels.mjs` (`npm run levels`) writes them, deterministically; the email and
+  memo texts are written by hand beside it. A test checks that each is winnable, not a repeat, and
+  asks more per second than the one before.
+- The logic games' time limits are cut where needed so that this holds.
+- Spreadsheet Sum, Copier Jam, Cable Connect, Spot the Typo, Calendar Tetris and Sudoku show
+  Start first, so that no time to think is free.
+- Test: Minigames lost its own banks; the Full Scenario Test keeps its own levels and adds one of
+  each new mechanic.
+
 ## D-840: Day tabs and the objectives heading (SCR-790, SCR-792)
 
 - Tabs are labelled with three letters so a week fits one row on a phone; the panel names the day in full.

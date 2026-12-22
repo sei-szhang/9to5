@@ -56,7 +56,6 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Cell-based clearance rounds every gap down to whole 0.15 m cells, which closed real gaps (0.71 m beside the floor 2 stairs) to a 0.56 m player and made walking along walls feel jagged.
 - Impact on other modules / phases: `world` (new `collision-geometry.ts`, `clearance`/`reach` arrays in `FloorModel`), `sim` (collision). Phase 2 NPCs use the same navigator and collision. Building a floor model stays within budget (about 0.2 s per preset floor in Node, against the 1.5 s floor-change budget of NFR-PERF-03).
 
-
 ## SCR-017: CI runs on GitHub Actions, with a hosted preview of main
 - Date / milestone: 2026-12-15 / CI setup (issue #7)
 - Status: folded into spec v1.2 (was implemented-pending-spec)
@@ -276,8 +275,6 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback items 4, 5, 10, 11, 12, 14 and 21.
 - Impact on other modules / phases: `game`: `ChatLayer.tsx` (window, tabs), `events.ts` (`EventLog`), `PlayScreen` wraps `onNotify`/`onNotice` so every notification is also an event; `PlayScreenProps.version` removed. `workweek`: `WorkWeekRun.onTalkDone`, `formatStamp`, `formatTimeLeft`, `minutesLeft` (replaces `timeLeftFraction`), `STATUS_COLORS`, `TYPE_COLORS`. The test harness (`Playtest`) records events (`g.events`).
 
-
-
 ## SCR-044: Stairs in floorplan specs draw treads and a badge; the schema example
 - Date / milestone: 2026-12-19, human request (schema example with a stairwell)
 - Status: implemented-pending-spec
@@ -293,7 +290,6 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The Scenario Viewer has three tabs. **Setup** (formerly Info) has a sub-tab per file that says how the banks are used: `scenario.json`, `setup.json`, the furnishing layout, the player schedule setup, the gameplay rules and the building finishes. **Floor Spec** has the sub-tabs Edit / View and "Create a Floor Plan from Image" (the guide, no longer at the page bottom). **Library** has a sub-tab per bank file (furnishing, decoration, people, dialogue, task, schedule, trivia, puzzle banks). Every JSON file uses the same editor: search, line/column status and a **Validate JSON** button; nothing is parsed while typing. The floor spec's Validate also builds the problem list and map. Non-preset scenarios have Save and Discard changes for the whole scenario in the header and for each tab; tabs, sub-tabs and the title show `*` while unsaved. Save refuses text that is not valid JSON. Save writes through the local server into `content/user/<name>/` (and sets `modified` in `scenario.json`), else keeps the folder in this browser; Export zip remains. The scenario list has **Create scenario** (from scratch: `scenario.json` and a small valid floor plan) and **Import scenario folder** (copies the JSON files and `furnishing-assets/` of a chosen folder into `content/user/`); a viewer of a preset has **Copy to my scenarios**. Delete removes the whole user folder (the server verifies it is gone and reports what it could not remove). Play no longer has Delete. **Open scenarios folder** is removed. The local API (`tools/scenario-api.mjs`) gains `PUT /api/scenarios/<name>` (JSON files and GLB assets only), loses `/api/open-folder`, and also runs on `npm run dev`, so Refresh, Save and Delete work with hot reload; `content/user/` is excluded from Vite's file watcher.
 - Reason: Human feedback: the folder button did not work, Delete left files behind, scenarios could not be created or imported, the floor spec editor locked up on a syntax error (a typo swapped it for a read-only box), and the tabs mixed banks with how they are used.
 - Impact on other modules / phases: `app/scenarios` (`ScenarioViewer`, `JsonFile`, `store.ts`, `browser.ts`, `template.ts`, `live.ts`, `useScenarios.ts`; `remove.ts` replaced by `store.ts`), `app/plans` (`PlanViewerScreen`, `JsonEditor`, `FloorSpecPanel`), `app/play/PlayLobby`, `tools/scenario-api.mjs`, `vite.config.ts`. Scenario files kept in this browser (no server) are stored under the storage key `scenarios:browser`.
-
 
 ## SCR-046: Hotkeys T and G, Esc toggles the Menu, seconds on the clock, answer letters, name and title label
 - Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3 (items 9, 10, 12, 20, 21, 31, 36)
@@ -349,7 +345,6 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: `scenario.json` is replaced by `<folder>.scnr` (format `9to5-scenario`, version 2): the metadata plus every file of the scenario, like a C# `.csproj`. `floorSpec` names the floor spec next to it; `library` names the banks (`lib/`, GLBs in `lib/assets/`, decoration bank and puzzle banks included); `variants` lists ways to play, each with a player identity (`name`, `title`, `startRoom` {floorId, spaceId}, `person` reserved for looks) and its configs in `cfg/` (`setup`, `furnishingLayout`, `playerSchedule`, `rules`, optional `finishes`). The file list leaves `setup.json`: setup is version 3 (`setup.v3.schema.json`, v2 minus `files` and `puzzleBanks`), and building finishes no longer name their decoration bank. A variant's start room limits the start computers (the run seed still picks among them and draws bank entries); a start room with no `canStart` computer is a load error. Play uses the first variant or `?variant=<id>`. A package without variants is a floor spec only. Presets renamed: `content/preset/full-scenario-test/` (variants Alice, west office, and Bob, east office with the alternate palettes; `setup-furnishing-palettes.json` removed) and `content/preset/floor-spec-schema/`; floor specs are `floor-spec.json`. Only presets are built into `9to5.html`. Your scenarios live in a `content/user/` folder the player connects (File System Access, Chrome/Edge; handle kept in IndexedDB; Reconnect after a reload when the browser asks), else in browser storage; a status line under Refresh says which. Import takes a `.scnr` file (file filter): one already in the connected folder is opened; otherwise the folder picker opens at the file's location and the folder is copied in (the `.scnr` renamed to match its new folder). Browsers without File System Access import a `.zip` of a scenario folder. The local scenario API (`tools/scenario-api.mjs`, the dev-server plugin, `npm run serve`'s API) is removed.
 - Reason: Human feedback round 3: Refresh failed without a local server, the folder import opened a file dialog on Windows, the file list belongs in one central file, banks and configs need their own folders, and scenarios need variants.
 - Impact on other modules / phases: `workweek` (`package.ts`, `load.ts` takes a manifest, `loadPackage`, `Scenario.variant`, `Setup` v3 type), `game/workweek-scene` (`pickStart`), `app/scenarios` (`bundled`, `open`, `analyze`, `meta`, `store`, `import`, `user-folder`, `ScenarioToolbar`; `live.ts` removed), `app/play/PlayRoute`, `app/router` (`playVariantOf`), `vite.config.ts`, `tools/serve.mjs`. The imported `docs/workweek/tools/check_example.py` still expects a setup v2 with `files` and is out of date (it was not run in CI). Editor UI renames, per-file Save/Discard and the Play variant picker are follow-ups (S4, S7).
-
 
 ## SCR-054: Scenario Inspector and Editor tabs, Create from AI, version check
 - Date / milestone: 2026-12-21, round-3 feedback items 2 (the .scnr box), 4, 5, 6, 7, 8.
@@ -533,7 +528,6 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Testing walking coworkers in the Full Scenario Test meant walking across the floor and waiting; this preset shows every kind within the first minutes.
 - Impact on other modules / phases: content only; preset count tests and `test/e2e/play-presets.test.ts` include it.
 
-
 ## SCR-180: Windows (procedural and manual)
 - Date / milestone: 2026-12-21, round-3 item 26 and issue #109.
 - Status: implemented-pending-spec
@@ -549,7 +543,6 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A coworker placement may set `greets: true`. Once per game day each greeter says hello to the player: a coworker who is walking greets when the player is inside their frontal cone (35° half angle, 4 m, same room), one who stands still (including a walker between walks) greets when the player is within 2.5 m in the same room. The line is drawn from a dialogue-bank line pool with `use: "greeting"` and the coworker's personality, on a stream of the run seed, coworker and day, with no LLM. It shows as a speech bubble over their head and a line in the chat. A greeting does not count as a conversation (no EP, no NPC interaction entry, no social capital). Loader check: a greeter's personality must have a greeting pool with lines.
 - Reason: Human feedback round 3 item 35.
 - Impact on other modules / phases: `workweek` (`greeting.ts`, `WorkWeekRun.greetingLine`, types, checks), `game` (session checks greetings each frame after the walkers move and calls `onGreet`; `ChatController.greet`), headless playtest (`greetings`). Schema: optional field and one more enum value (no version bump). The Full Scenario Test and "Test: NPC behaviours" have Devon (stands still) and Theo (walks) greeting, with greeting pools for both personalities.
-
 
 ## SCR-190: Fetch tasks (pick up, carry, turn in)
 - Date / milestone: 2026-12-21, issue #94.
@@ -719,6 +712,54 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
 - Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
 
+## SCR-300: Thinking bubble while a coworker replies
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: local chat (SCR-038, SCR-051).
+- Change: From the moment a chat line is sent until the reply arrives or fails, the coworker shows a thought bubble. Further lines addressed to that coworker are discarded, and the chat window says the message was not sent.
+- Reason: Human feedback.
+- Impact on other modules / phases: game chat; a thought bubble style in render.
+
+## SCR-301: White dialog bodies with a colored title bar
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: Play dialogs (playtest feedback 5: distinct windows).
+- Change: The computer, coworker, task, meeting, task list and calendar windows have a white body. Their kind is told apart by the color of the title bar and frame.
+- Reason: Human feedback: color coding was hard to see on colored bodies.
+- Impact on other modules / phases: styles only.
+
+## SCR-302: Reputation requirement bar
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: coworker dialog (SCR-080).
+- Change: A coworker entry with a Reputation requirement shows a bar with the accepted side colored and labeled YOU and REQ marks. The requirement names its day ("Tuesday's task offer"), not "a later" one. The "Test: NPC behaviours" preset gives Priya a work talk on Tuesday too.
+- Reason: Human feedback. A requirement for a later day read as today's, and on Tuesday that preset had no way to lower Reputation.
+- Impact on other modules / phases: workweek coworker view; preset content.
+
+## SCR-303: Portrait header in the coworker dialog
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: coworker dialog.
+- Change: The dialog starts with the coworker's avatar, name and title, drawn as on the character sheet.
+- Reason: Human feedback.
+- Impact on other modules / phases: none.
+
+## SCR-304: Every reward and finished activity is a notification
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: notifications and the Events tab.
+- Change: The work talk dialog states its EP. Notifications (and so events) also report Reputation changes from talks and meeting questions, social capital awards, and a finished or abandoned meeting with its total rewards.
+- Reason: Human feedback.
+- Impact on other modules / phases: workweek run listeners; game notices.
+
+## SCR-305: Sudoku without live checking
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: Sudoku minigame (WW1.1-04).
+- Change: Entries are not marked as conflicting while playing. Help sits above the board, as in the quiz. After submitting, the board and number pad are locked.
+- Reason: Human feedback.
+- Impact on other modules / phases: none.
+
 ## SCR-310: Runs are not saved
 
 - Date / milestone: 2026-12-22, playtest feedback
@@ -743,3 +784,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Every JSON file has a **Schema** sub-tab next to Edit, showing the schema it must match. **Validate JSON** checks syntax, format, version and that schema, and lists each problem with its path, line and what is expected. An older version also gets a note on what to change. Links between files are still checked on Save.
 - Reason: Human feedback: validation should explain why a file does not conform.
 - Impact on other modules / phases: the schema shown, checked and exported for AI comes from one place (`src/app/scenarios/schema-docs.ts`). No data formats change.
+
+## SCR-270: Windows are see-through openings
+- Date / milestone: 2026-12-22, human feedback (windows).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md ("Procedural exterior windows"); amends SCR-180.
+- Change: A window is now a real opening in the drawn wall with a frame and a faint pane, not glass painted on a solid wall. Visual only: collision, navigation, picking and shadows treat the wall as solid. The opening shows while the frame does (a faded or lowered wall has neither). In first person there is a sky and ground to the horizon, so there is something to see outside.
+- Reason: Human feedback: windows must be actual windows that show the other side.
+- Impact on other modules / phases: `render` only (`meshes.ts` `wallSegments`, `WallMesh`, `windows.ts`, `renderer.ts`, `palette.ts`). No data format change.
+
+## SCR-271: Floor labels at stair and elevator entry points
+- Date / milestone: 2026-12-22, human feedback (stair and elevator entry).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (connectors and props).
+- Change: Every stair and elevator stop has a permanent round label on the floor ("STAIRS" or "ELEVATOR", dark disc with white ring), turned to read upright from the camera. It sits on the entry badge, or in front of the steps when they would cover it. The blue nearby ring goes around the label, and clicking the label uses the connector.
+- Reason: Human feedback: the entry point showed only once it had been clicked.
+- Impact on other modules / phases: `render` only (`connector-labels.ts`). No data format change.

@@ -1,4 +1,4 @@
-import { Rng } from "../core";
+import { Rng, type PersonLookInput } from "../core";
 import { AccessState, type Unlocked } from "./access";
 import { puzzlePool, triviaPool } from "./check";
 import {
@@ -217,11 +217,33 @@ export interface EpicView {
   readonly done: number;
 }
 
+/** A meeting the player finished or left, with what it paid in total (SCR-304). */
+export interface MeetingDone {
+  readonly meeting: Meeting;
+  readonly attended: boolean;
+  readonly ep: number;
+  readonly pp: number;
+  readonly reputation: number;
+}
+
 /** A finished work conversation: who it was with and the EP it earned. */
 export interface TalkDone {
   readonly coworkerId: string;
   readonly name: string;
   readonly ep: number;
+  /** How far the answer moved Reputation, after clamping. */
+  readonly reputation: number;
+}
+
+/** A Reputation requirement as the coworker dialog shows it (SCR-302). */
+export interface ReputationGate {
+  readonly min: number | undefined;
+  readonly max: number | undefined;
+  /** "Today" or the weekday name the entry belongs to. */
+  readonly day: string;
+  readonly what: "task offer" | "work talk";
+  /** True when the present Reputation satisfies it. */
+  readonly met: boolean;
 }
 
 /** EP and PP earned once, by a completed task or a finished work conversation. */
@@ -290,6 +312,10 @@ export interface CoworkerView {
   readonly promptHelped: boolean;
   /** Says more of this coworker's entries open at another Reputation, when there are any. */
   readonly gateHint: string | undefined;
+  /** Today's Reputation requirement, else the next one still closed (SCR-302). */
+  readonly gate: ReputationGate | undefined;
+  /** The coworker's looks, for the portrait. */
+  readonly look: PersonLookInput | undefined;
   readonly conversationEp: number | undefined;
   readonly offer: Offer | undefined;
   /** Active talk tasks whose objective is this coworker. */
@@ -367,6 +393,9 @@ export class WorkWeekRun {
   private readonly listeners = new Set<() => void>();
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
   private readonly talkListeners = new Set<(t: TalkDone) => void>();
+  private readonly meetingAnswerListeners = new Set<(change: number) => void>();
+  private readonly meetingDoneListeners = new Set<(d: MeetingDone) => void>();
+  private readonly socialListeners = new Set<(a: SocialAward) => void>();
   private readonly openedListeners = new Set<(t: TaskDefinition) => void>();
   private readonly epicListeners = new Set<(e: EpicDefinition) => void>();
   private readonly unlockListeners = new Set<(u: Unlocked) => void>();
@@ -423,6 +452,24 @@ export class WorkWeekRun {
   onTalkDone(fn: (t: TalkDone) => void): () => void {
     this.talkListeners.add(fn);
     return () => this.talkListeners.delete(fn);
+  }
+
+  /** Calls `fn` with the Reputation change of each answered meeting question. */
+  onMeetingAnswer(fn: (change: number) => void): () => void {
+    this.meetingAnswerListeners.add(fn);
+    return () => this.meetingAnswerListeners.delete(fn);
+  }
+
+  /** Calls `fn` when the player finishes or leaves a meeting; returns the unsubscribe. */
+  onMeetingDone(fn: (d: MeetingDone) => void): () => void {
+    this.meetingDoneListeners.add(fn);
+    return () => this.meetingDoneListeners.delete(fn);
+  }
+
+  /** Calls `fn` for every social capital award; returns the unsubscribe. */
+  onSocialAward(fn: (a: SocialAward) => void): () => void {
+    this.socialListeners.add(fn);
+    return () => this.socialListeners.delete(fn);
   }
 
   /** Calls `fn` when doors or floors unlock (by time or as a reward); returns the unsubscribe. */
@@ -1041,12 +1088,14 @@ export class WorkWeekRun {
     const won = roll * 100 < percent;
     const delta = won ? choice.reward.reputation : choice.penalty.reputation;
     const r = this.files.rules.reputation;
+    const before = this.reputation;
     this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
     const result = { choiceId, delta, won, percent };
     flow.answers[v.step.prompt.id] = result;
     const unlocked = won ? this.access.unlock(choice.reward.unlock ?? [], "talk") : undefined;
     this.changed();
     this.announce(unlocked);
+    for (const fn of this.meetingAnswerListeners) fn(this.reputation - before);
     return result;
   }
 
@@ -1083,8 +1132,24 @@ export class WorkWeekRun {
     const v = this.meetingView(id);
     if (!v) return undefined;
     if (v.step.kind === "task") this.abandon(v.step.attempt.id);
-    this.setAttendance(id, v.stepDone && v.index + 1 === v.total ? "attended" : "abandoned");
+    const attended = v.stepDone && v.index + 1 === v.total;
+    this.setAttendance(id, attended ? "attended" : "abandoned");
+    const done = this.meetingTotals(v.meeting, attended);
+    for (const fn of this.meetingDoneListeners) fn(done);
     return v.meeting;
+  }
+
+  /** The sum of what the meeting's tasks paid and its questions moved. */
+  private meetingTotals(meeting: Meeting, attended: boolean): MeetingDone {
+    const paid = this.earnings.filter((e) => e.source.startsWith(`meeting:${meeting.id}/`));
+    const answers = Object.values(this.meetingStates.get(meeting.id)?.flow?.answers ?? {});
+    return {
+      meeting,
+      attended,
+      ep: paid.reduce((s, e) => s + e.ep, 0),
+      pp: paid.reduce((s, e) => s + e.pp, 0),
+      reputation: answers.reduce((s, a) => s + a.delta, 0),
+    };
   }
 
   /** Records attendance (the meeting flow: joined, abandoned, attended). */
@@ -1491,24 +1556,34 @@ export class WorkWeekRun {
       const act = a.offer.task.activity;
       return act.type === "talk" && keys.has(act.personKey);
     });
+    const offerOpen = offer?.status === "open" && this.canAccept(offer.id);
+    const { gate, closed } = this.shownGate(c, offerOpen || conv !== undefined);
     return {
       placement: c,
-      name: person?.name ?? c.id,
-      title: person?.title ?? "",
+      ...this.identity(c, person),
       personality,
       badge,
       prompt: conv?.prompt,
       promptOdds: conv ? this.oddsOf(c, conv.prompt) : {},
       promptHelped: conv ? this.promptBoost.has(this.slot(c).key) : false,
-      gateHint: this.gateHint(c),
+      gateHint: this.gateHint(closed),
+      gate,
       conversationEp: conv?.ep,
-      offer: offer?.status === "open" && this.canAccept(offer.id) ? offer : undefined,
+      offer: offerOpen ? offer : undefined,
       talkTasks,
       turnInTasks: this.carried().filter((a) => {
         const act = a.offer.task.activity;
         return act.type === "fetch" && keys.has(act.recipientKey);
       }),
     };
+  }
+
+  /** Who the coworker dialog is about: the portrait header's facts. */
+  private identity(
+    c: CoworkerPlacement,
+    person: ScenarioFiles["peopleBank"]["people"][number] | undefined,
+  ): { name: string; title: string; look: PersonLookInput | undefined } {
+    return { name: person?.name ?? c.id, title: person?.title ?? "", look: person?.person };
   }
 
   /** Reward chance (percent) of each choice today, with the help boost if help was used. */
@@ -1521,24 +1596,51 @@ export class WorkWeekRun {
     return odds;
   }
 
-  /**
-   * "More from this person at another Reputation": looks at today's and the coming days'
-   * gated entries that are closed at the present Reputation (SCR-080, #96).
-   */
-  private gateHint(c: CoworkerPlacement): string | undefined {
+  /** Today's and the coming days' Reputation requirements with this coworker, in day order. */
+  private gates(c: CoworkerPlacement): ReputationGate[] {
     const first = this.today().day % WEEKDAYS.length;
-    for (let i = first; i < WEEKDAYS.length; i += 1) {
-      const entry = c.days[i]?.offer;
+    const names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    return c.days.slice(first).flatMap((d, i) => {
+      const entry = d.offer;
       const g = entry?.reputation;
-      if (!entry || !g || this.gateOpen(g)) continue;
-      const need =
-        g.min !== undefined && this.reputation < g.min
-          ? `a Reputation of ${String(g.min)} or more`
-          : `a Reputation of ${String(g.max)} or less`;
-      const what = entry.type === "task" ? "task offer" : "work talk";
-      return `${i === first ? "Today's" : "A later"} ${what} from here needs ${need}. Yours is ${String(Math.round(this.reputation))}.`;
-    }
-    return undefined;
+      if (!entry || !g) return [];
+      return [
+        {
+          min: g.min,
+          max: g.max,
+          day: i === 0 ? "Today" : (names[first + i] ?? d.day),
+          what: entry.type === "task" ? ("task offer" as const) : ("work talk" as const),
+          met: this.gateOpen(g),
+        },
+      ];
+    });
+  }
+
+  /**
+   * The requirement the dialog draws: today's, while it is closed or what it gates is on the
+   * table, else the next closed one (which the hint names).
+   */
+  private shownGate(
+    c: CoworkerPlacement,
+    onTable: boolean,
+  ): { gate: ReputationGate | undefined; closed: ReputationGate | undefined } {
+    const gates = this.gates(c);
+    const today = gates.find((g) => g.day === "Today");
+    const closed = gates.find((g) => !g.met);
+    return { gate: today && (!today.met || onTable) ? today : closed, closed };
+  }
+
+  /**
+   * "More from this person at another Reputation": names the day of the next closed entry, so a
+   * requirement for a later day is not mistaken for today's (SCR-080, SCR-302).
+   */
+  private gateHint(g: ReputationGate | undefined): string | undefined {
+    if (!g) return undefined;
+    const need =
+      g.min !== undefined && this.reputation < g.min
+        ? `a Reputation of ${String(g.min)} or more`
+        : `a Reputation of ${String(g.max)} or less`;
+    return `${g.day}'s ${g.what} from here needs ${need}. Yours is ${String(Math.round(this.reputation))}.`;
   }
 
   /**
@@ -1616,13 +1718,15 @@ export class WorkWeekRun {
     this.talked.add(key);
     this.retired.add(conv.prompt.id);
     const r = this.files.rules.reputation;
+    const before = this.reputation;
     this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
     this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
     const line = pool ? sample(pool.lines, 1, this.rng(`follow:${key}`))[0] : undefined;
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
-    for (const fn of this.talkListeners) fn({ coworkerId: c.id, name: who, ep: conv.ep });
+    for (const fn of this.talkListeners)
+      fn({ coworkerId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
     const ids = choice.reward.unlock ?? [];
     const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
     this.changed();
@@ -1677,6 +1781,7 @@ export class WorkWeekRun {
     this.social = addScores(this.social, award.scores);
     this.socialAwards.push(award);
     this.changed();
+    for (const fn of this.socialListeners) fn(award);
     return award;
   }
 

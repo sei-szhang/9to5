@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Vec2 } from "../core";
-import { buildFloorModel, type WallPiece } from "../world";
+import { buildFloorModel, type ConnectorZone, type WallPiece } from "../world";
 import { loadPreset } from "../../test/helpers/presets";
 import {
   CAMERA_CONFIG,
@@ -13,9 +13,10 @@ import {
   lockedYaw,
   yawAfterDrag,
 } from "./camera-math";
+import { CONNECTOR_LABEL_RADIUS_M, labelSpot } from "./connector-labels";
 import { animateCuts, cutTargets } from "./cutaway";
 import { fromMinimap, minimapTransform, toMinimap } from "./minimap";
-import { planGeometry } from "./meshes";
+import { planGeometry, wallSegments } from "./meshes";
 import { cutWallHeight, resolvePick, WALL_STEP_BACK_M } from "./picking";
 
 const DEG = Math.PI / 180;
@@ -230,5 +231,77 @@ describe("floor slabs face up (D-106, issue #110)", () => {
         expect(ny).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe("window openings in walls (SCR-270)", () => {
+  const wall: WallPiece = {
+    a: [0, 0],
+    b: [10, 0],
+    sides: [undefined, undefined],
+    thickness: 0.2,
+    height: 2.7,
+    exterior: true,
+    extendA: true,
+    extendB: false,
+  };
+  const win = (x: number, pieceIndex = 0) => ({
+    id: `w${String(x)}`,
+    roomId: "r",
+    source: "procedural" as const,
+    center: [x, 0] as Vec2,
+    width: 1.2,
+    height: 0.9,
+    sill: 1,
+    thickness: 0.2,
+    rotationY: 0,
+    pieceIndex,
+  });
+
+  it("keeps a wall without windows as one segment, corner extension included", () => {
+    expect(wallSegments([wall], [])).toEqual([{ piece: 0, from: -0.1, to: 10 }]);
+  });
+
+  it("splits a wall between its windows, one opening per segment", () => {
+    const segments = wallSegments([wall], [win(7), win(2)]);
+    expect(segments.map((s) => [s.from, s.to])).toEqual([
+      [-0.1, 4.5],
+      [4.5, 10],
+    ]);
+    const hole = segments[0]!.hole!;
+    // Back from box units to meters: the opening is the window, a hair smaller.
+    expect((hole[0] + 0.5) * 4.6 - 0.1).toBeCloseTo(1.4, 2);
+    expect((hole[1] + 0.5) * 4.6 - 0.1).toBeCloseTo(2.6, 2);
+    expect(hole[2] * 2.7).toBeCloseTo(1, 2);
+    expect(hole[3] * 2.7).toBeCloseTo(1.9, 2);
+  });
+
+  it("merges overlapping windows into one opening", () => {
+    expect(wallSegments([wall], [win(2), win(2.5)])).toHaveLength(1);
+  });
+});
+
+describe("stair and elevator labels (SCR-271)", () => {
+  const zone: ConnectorZone = {
+    connectorId: "s",
+    kind: "stairs",
+    name: "Stairs",
+    position: [0, 0],
+    radius: 1.2,
+    arrival: [0, 1],
+    arrivalFacing: Math.PI / 2,
+  };
+
+  it("sits on the badge when the floor there is clear", () => {
+    expect(labelSpot(zone, [])).toEqual([0, 0]);
+  });
+
+  it("moves toward the arrival point, clear of the stair steps", () => {
+    // A step reaching 0.4 m past the badge.
+    const step = { position: [0, 0, -0.1], size: [2, 0.15, 1], rotationY: 0 } as const;
+    const [x, z] = labelSpot(zone, [step]);
+    expect(x).toBe(0);
+    expect(z - CONNECTOR_LABEL_RADIUS_M).toBeGreaterThanOrEqual(0.38);
+    expect(z - CONNECTOR_LABEL_RADIUS_M).toBeLessThan(0.46);
   });
 });

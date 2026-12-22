@@ -1,8 +1,7 @@
 import type { JSX } from "preact";
-import { useEffect } from "preact/hooks";
 import { Button } from "../ui";
 import { needText, type DayReport, type GoalStatus } from "../workweek";
-import { isKey } from "./keybindings";
+import { useStartPopupKeys } from "./start-popup";
 
 /** How a day's objectives are shown: what is asked, or also where the player stands. */
 type View = "asked" | "progress" | "result";
@@ -70,29 +69,24 @@ export function ObjectivesPopup(props: {
   readonly report: DayReport;
   readonly onClose: () => void;
 }): JSX.Element {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (isKey(e, "cancel") || isKey(e, "confirm")) {
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        props.onClose();
-      }
-    };
-    window.addEventListener("keydown", onKey, { capture: true });
-    return () => {
-      window.removeEventListener("keydown", onKey, { capture: true });
-    };
-  }, []);
+  const dialog = useStartPopupKeys(props.onClose);
   const title = `${props.day}: today's objectives`;
   return (
     <div class="play__scrim intro-scrim">
-      <div class="play__dialog intro" role="dialog" aria-modal="true" aria-label={title}>
+      <div
+        ref={dialog}
+        tabIndex={-1}
+        class="play__dialog intro"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+      >
         <h2>{title}</h2>
         <ObjectiveList report={props.report} view="asked" />
         <p class="intro__hint">Miss them and the run ends at 17:00. Press T to check on them.</p>
         <div class="play__pause-actions">
-          <Button variant="primary" onClick={props.onClose} autoFocus>
-            Start the day <kbd>Enter</kbd>
+          <Button variant="primary" onClick={props.onClose}>
+            Start the day <kbd>Esc</kbd>
           </Button>
         </div>
       </div>

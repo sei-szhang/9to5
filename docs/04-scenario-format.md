@@ -344,7 +344,7 @@ A personality has an `id`, a `label` and what it stands for:
 
 With `capital` or `capitals` the type is shown in those bars' colors (a pair in both, a neutral one in grey) and `color` is not used. It may carry `socialCapital` ranges, in the same shape as a person's; they apply to every person of the type, and a person's own ranges replace them axis by axis. Without `socialCapital` the type takes default ranges, the same for all three awards: +6..+9 on a single capital, +4..+6 on both of a pair, +1..+3 on all four for a neutral type. An axis with no range uses -1..1.
 
-The test scenarios use eleven types (a convention, not a rule of the format):
+The test scenarios use these types (a convention, not a rule of the format):
 
 | Type       | Capitals                        |
 | ---------- | ------------------------------- |

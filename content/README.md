@@ -22,7 +22,7 @@ Bundled into `9to5.html` at build time (`test/` and `premade/`):
 | `blueprint-schema/`    | "Blueprint Schema": the blueprint schema example (blueprint only; uses every kind and type the schema allows; copy of `docs/blueprint-spec/schema-example.json`) |
 
 The Play and Scenario Inspector lists filter by All, Test, Premade and User, and start on Premade.
-The folder decides which one a scenario is under; Premade has Launch Week so far.
+The folder decides which one a scenario is under.
 
 A **scenario** is one folder. It holds:
 

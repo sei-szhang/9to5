@@ -4,13 +4,13 @@
   "id": "fst-dialogue",
   "linePools": [
     {
-      "id": "delivery-ambient",
-      "personalityId": "delivery-focused",
+      "id": "office-ambient",
+      "personalityId": "driver",
       "use": "ambient",
       "lines": [
         {
           "id": "line-1",
-          "text": "Morning. I’m clearing the handoff queue."
+          "text": "Morning. I’m clearing my queue."
         },
         {
           "id": "line-2",
@@ -19,8 +19,8 @@
       ]
     },
     {
-      "id": "delivery-follow-up",
-      "personalityId": "delivery-focused",
+      "id": "driver-follow-up",
+      "personalityId": "driver",
       "use": "follow-up",
       "lines": [
         {
@@ -34,13 +34,13 @@
       ]
     },
     {
-      "id": "quality-ambient",
-      "personalityId": "risk-aware",
+      "id": "review-ambient",
+      "personalityId": "auditor",
       "use": "ambient",
       "lines": [
         {
           "id": "line-1",
-          "text": "I’m reviewing the handoff notes."
+          "text": "I’m going over the notes."
         },
         {
           "id": "line-2",
@@ -49,8 +49,8 @@
       ]
     },
     {
-      "id": "quality-follow-up",
-      "personalityId": "risk-aware",
+      "id": "auditor-follow-up",
+      "personalityId": "auditor",
       "use": "follow-up",
       "lines": [
         {
@@ -67,7 +67,7 @@
   "prompts": [
     {
       "id": "release-choice",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "question": "We can share a small change today or wait for a coordinated update. What would you propose?",
       "choices": [
         {
@@ -107,11 +107,11 @@
           }
         }
       ],
-      "followUpPoolId": "delivery-follow-up"
+      "followUpPoolId": "driver-follow-up"
     },
     {
       "id": "handoff-choice",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "question": "A partner wants early access before the full review. How would you handle the handoff?",
       "choices": [
         {
@@ -151,11 +151,11 @@
           }
         }
       ],
-      "followUpPoolId": "delivery-follow-up"
+      "followUpPoolId": "driver-follow-up"
     },
     {
       "id": "sample-choice",
-      "personalityId": "risk-aware",
+      "personalityId": "auditor",
       "question": "Two small samples point in different directions. How would you move forward?",
       "choices": [
         {
@@ -195,11 +195,11 @@
           }
         }
       ],
-      "followUpPoolId": "quality-follow-up"
+      "followUpPoolId": "auditor-follow-up"
     },
     {
       "id": "review-choice",
-      "personalityId": "risk-aware",
+      "personalityId": "auditor",
       "question": "The written checklist covers the common cases. A rare case remains unreviewed. What would you suggest?",
       "choices": [
         {
@@ -239,11 +239,11 @@
           }
         }
       ],
-      "followUpPoolId": "quality-follow-up"
+      "followUpPoolId": "auditor-follow-up"
     },
     {
       "id": "kitchen-rota",
-      "personalityId": "host",
+      "personalityId": "regular",
       "question": "The kitchen rota is empty again. What do we do?",
       "choices": [
         {
@@ -283,11 +283,11 @@
           }
         }
       ],
-      "followUpPoolId": "quality-follow-up"
+      "followUpPoolId": "auditor-follow-up"
     },
     {
       "id": "birthday-cake",
-      "personalityId": "host",
+      "personalityId": "regular",
       "question": "It is a colleague's birthday. Cake at three?",
       "choices": [
         {
@@ -327,7 +327,7 @@
           }
         }
       ],
-      "followUpPoolId": "quality-follow-up"
+      "followUpPoolId": "auditor-follow-up"
     }
   ]
 }

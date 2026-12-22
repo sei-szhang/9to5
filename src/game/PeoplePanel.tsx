@@ -1,10 +1,26 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { WorkWeekRun } from "../workweek";
+import { swatchBackground, type PersonalityLook, type WorkWeekRun } from "../workweek";
 import { isKey } from "./keybindings";
 import { directory, searchDirectory, type DirectoryPerson } from "./people";
 import { isCompactScreen } from "./ui-scale";
 import { releaseFocus, useRun } from "./ww-hooks";
+
+/** A person's personality type, unknown until the player has seen them (SCR-670). */
+function PersonType({ type }: { readonly type: PersonalityLook | undefined }): JSX.Element {
+  return (
+    <div class="ww-people__sub ww-person__kind" data-testid="people-type">
+      {type ? (
+        <>
+          <span class="ww-person__swatch" style={{ background: swatchBackground(type) }} />
+          {type.label}
+        </>
+      ) : (
+        "Type: unknown"
+      )}
+    </div>
+  );
+}
 
 /** The People directory (P): a searchable list of everyone in the scenario. */
 export function PeoplePanel(props: {
@@ -57,16 +73,7 @@ export function PeoplePanel(props: {
                 <div>
                   <strong>{p.name}</strong>
                   <div class="ww-people__sub">{p.title}</div>
-                  <div class="ww-people__sub ww-person__kind" data-testid="people-type">
-                    {p.type ? (
-                      <>
-                        <span class="ww-person__swatch" style={{ background: p.type.color }} />
-                        {p.type.label}
-                      </>
-                    ) : (
-                      "Type: unknown"
-                    )}
-                  </div>
+                  <PersonType type={p.type} />
                 </div>
                 <div>
                   <div>Room: {p.room ?? "none"}</div>

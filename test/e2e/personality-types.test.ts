@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { directory } from "../../src/game/people";
-import { loadPackage, SOCIAL_AXIS_INFO, type Scenario } from "../../src/workweek";
+import {
+  loadPackage,
+  NEUTRAL_COLOR,
+  personalityLook,
+  SOCIAL_AXIS_INFO,
+  type Scenario,
+} from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
 /** Personality types (SCR-670) in the test scenarios. */
@@ -30,28 +36,68 @@ describe("Personality types", () => {
     expect(entry(g, "sam-in-kitchen")?.type).toBeUndefined();
     expect(g.walkToCoworker("sam-in-kitchen")).toBe(true);
     expect(entry(g, "sam-in-kitchen")?.type).toEqual({
-      label: "Host",
-      color: SOCIAL_AXIS_INFO.warmth.color,
+      label: "Regular",
+      color: NEUTRAL_COLOR,
     });
     // It stays known, and a day's save point keeps it.
     const save = g.run.snapshot();
     const again = new Playtest(preset("test-social-reputation"));
     again.run.restore(save);
-    expect(again.run.knownPersonality("sam-in-kitchen")?.label).toBe("Host");
+    expect(again.run.knownPersonality("sam-in-kitchen")?.label).toBe("Regular");
   });
 
-  it("give their ranges to everyone of the type who has none of their own", () => {
+  it("shows a pair type in both colors, in the order of the bars", () => {
     const g = new Playtest(preset("test-social-reputation"));
-    expect(g.run.socialLeanings("sam-in-kitchen")).toEqual({
-      warmth: "+6..+9",
-      conventionality: "+2..+3",
-      assertiveness: "-2..-1",
+    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    expect(entry(g, "mira-at-office")?.type).toEqual({
+      label: "Auditor",
+      color: SOCIAL_AXIS_INFO.competence.color,
+      color2: SOCIAL_AXIS_INFO.conventionality.color,
     });
-    const award = g.run.testSocial("sam-in-kitchen", 0);
-    expect(award?.scores.warmth).toBeGreaterThanOrEqual(6);
-    expect(award?.scores.competence).toBeGreaterThanOrEqual(-1);
-    // Devon's own ranges win over the type's.
-    expect(g.run.socialLeanings("devon-at-office").assertiveness).not.toBe("+6..+9");
+  });
+
+  it("gain most in their capitals: big for one, medium for two, small in all for neutral", () => {
+    const g = new Playtest(preset("test-social-reputation"));
+    expect(g.run.socialLeanings("devon-at-office")).toEqual({ assertiveness: "+6..+9" });
+    expect(g.run.socialLeanings("mira-at-office")).toEqual({
+      competence: "+4..+6",
+      conventionality: "+4..+6",
+    });
+    expect(g.run.socialLeanings("sam-in-kitchen")).toEqual({
+      competence: "+1..+3",
+      warmth: "+1..+3",
+      assertiveness: "+1..+3",
+      conventionality: "+1..+3",
+    });
+    const offline = g.run.testSocial("mira-at-office", 0)?.scores;
+    expect(offline?.competence).toBeGreaterThanOrEqual(4);
+    expect(Math.abs(offline?.warmth ?? 9)).toBeLessThanOrEqual(1);
+    // The same keen AI score counts for more in a type's capitals than elsewhere.
+    const keen = { competence: 10, warmth: 10, assertiveness: -10, conventionality: 10 };
+    expect(g.run.awardSocial("devon-at-office", keen, "a")?.scores).toEqual({
+      competence: 1,
+      warmth: 1,
+      assertiveness: 0,
+      conventionality: 1,
+    });
+    expect(g.run.awardSocial("mira-at-office", keen, "b")?.scores).toEqual({
+      competence: 3,
+      warmth: 1,
+      assertiveness: -1,
+      conventionality: 3,
+    });
+  });
+
+  it("are all in the Full Scenario Test, where a person's own ranges still win", () => {
+    const { peopleBank } = preset("full-scenario-test").files;
+    expect(peopleBank.personalities).toHaveLength(11);
+    expect(new Set(peopleBank.people.map((p) => p.personalityId)).size).toBe(11);
+    expect(peopleBank.people.find((p) => p.id === "lena")?.socialCapital).toBeDefined();
+  });
+
+  it("still load from before capitals, with their own color", () => {
+    const look = personalityLook({ id: "old", label: "Old type", color: "#C46A39" });
+    expect(look).toEqual({ label: "Old type", color: "#C46A39" });
   });
 
   it("let one person have their own greeting and work talk", () => {

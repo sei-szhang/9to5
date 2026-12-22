@@ -98,6 +98,8 @@ describe("lazy floor loading (SCR-040)", () => {
     expect(world?.deferred).toEqual(["f2-floor"]);
     expect(world?.checkFloor(start)).toEqual([]);
     expect(world?.checkFloor("f2-floor")).toEqual([]);
-    expect(world?.coworkers.every((c) => c.approach !== undefined)).toBe(true);
+    // Coworkers on a floor built later keep their own position as the spot to walk to.
+    const here = world?.coworkers.filter((c) => c.placement.floorId === start) ?? [];
+    expect(here.every((c) => c.approach !== undefined)).toBe(true);
   }, 30000);
 });

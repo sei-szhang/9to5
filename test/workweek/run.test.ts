@@ -52,7 +52,7 @@ describe("Work Week 1.1 run", () => {
     expect(run.attempts.get("mon-talk")?.status).toBe("completed");
     expect(run.badge("devon-at-office")).toBe("conversation");
     const prompt = run.view("devon-at-office")?.prompt;
-    expect(prompt?.personalityId).toBe("delivery-focused");
+    expect(prompt?.personalityId).toBe("driver");
     const before = run.reputation;
     const reply = run.answerPrompt("devon-at-office", "steady");
     expect(reply?.line?.text).toBeTruthy();

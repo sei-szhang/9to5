@@ -13,7 +13,7 @@
         18.5,
         3.0
       ],
-      "ambientPoolId": "delivery-ambient",
+      "ambientPoolId": "office-ambient",
       "days": [
         {
           "day": "mon",
@@ -73,7 +73,7 @@
         21.5,
         3.5
       ],
-      "ambientPoolId": "quality-ambient",
+      "ambientPoolId": "review-ambient",
       "days": [
         {
           "day": "mon",
@@ -143,7 +143,7 @@
         12.0,
         11.0
       ],
-      "ambientPoolId": "quality-ambient",
+      "ambientPoolId": "review-ambient",
       "days": [
         {
           "day": "mon"
@@ -179,7 +179,7 @@
         31.0,
         11.0
       ],
-      "ambientPoolId": "delivery-ambient",
+      "ambientPoolId": "office-ambient",
       "days": [
         {
           "day": "mon",
@@ -231,7 +231,7 @@
         27.5,
         7.0
       ],
-      "ambientPoolId": "quality-ambient",
+      "ambientPoolId": "review-ambient",
       "days": [
         {
           "day": "mon"
@@ -278,7 +278,7 @@
         20.0,
         7.0
       ],
-      "ambientPoolId": "delivery-ambient",
+      "ambientPoolId": "office-ambient",
       "days": [
         {
           "day": "mon"
@@ -316,6 +316,146 @@
           ]
         }
       }
+    },
+    {
+      "id": "ada-upstairs",
+      "personId": "ada",
+      "floorId": "f2-floor",
+      "spaceId": "f2-hoteling",
+      "at": [
+        6.8,
+        5
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "bruno-upstairs",
+      "personId": "bruno",
+      "floorId": "f2-floor",
+      "spaceId": "f2-break",
+      "at": [
+        20,
+        3
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "colette-upstairs",
+      "personId": "colette",
+      "floorId": "f2-floor",
+      "spaceId": "f2-open-work",
+      "at": [
+        8,
+        11
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "dario-upstairs",
+      "personId": "dario",
+      "floorId": "f2-floor",
+      "spaceId": "f2-it",
+      "at": [
+        32.5,
+        3
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "elin-upstairs",
+      "personId": "elin",
+      "floorId": "f2-floor",
+      "spaceId": "f2-open-work",
+      "at": [
+        4,
+        11
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
     }
   ],
   "roomBindings": [

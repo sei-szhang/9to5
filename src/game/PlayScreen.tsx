@@ -52,7 +52,7 @@ import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
 import { runSocial, type ChatPerson } from "./chat";
 import { AvatarHud } from "./AvatarHud";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
-import { recordInteraction } from "./interactions";
+import { placeName, recordInteraction } from "./interactions";
 import "./compact.css";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
@@ -268,7 +268,14 @@ function usePlayInput(
     ww,
     log: props.log,
     extra: props.menuEntries,
-    set: { setMenu, setBigMap, setChatOpen, setLogOpen, setPaused },
+    set: {
+      setMenu,
+      setBigMap,
+      setChatOpen,
+      setLogOpen,
+      setPaused,
+      setSheetOpen: o.setSheetOpen,
+    },
     blocked:
       paused ||
       recap.dayEnd !== undefined ||
@@ -350,6 +357,7 @@ function Dialogs(p: {
           player={playerCard(p.props.scenario)}
           run={p.ww.run}
           stats={p.recap.stats}
+          placeOf={(floorId, roomId) => placeName(p.props.scenario, floorId, roomId)}
           onClose={() => {
             p.overlays.setSheetOpen(false);
           }}
@@ -383,10 +391,11 @@ interface StartEntryDeps {
     readonly setChatOpen: (update: (n: number) => number) => void;
     readonly setLogOpen: (update: (o: boolean) => boolean) => void;
     readonly setPaused: (on: boolean) => void;
+    readonly setSheetOpen: (update: (o: boolean) => boolean) => void;
   };
 }
 
-/** The start menu's lines (Map, Tasks, Chat, Log, Settings, then the extras) and their hotkeys. */
+/** The start menu's lines (Map, Tasks, Calendar, Character sheet, Chat, Log, Settings, extras) and their hotkeys. */
 function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   const { ww, set } = d;
   const entries: readonly StartMenuEntry[] = [
@@ -416,6 +425,16 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "calendar" });
+      },
+    },
+    {
+      id: "sheet",
+      label: "Character sheet",
+      key: "H",
+      code: codeOf("sheet"),
+      run: () => {
+        ww.setModal(undefined);
+        set.setSheetOpen((s) => !s);
       },
     },
     {
@@ -1290,11 +1309,12 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["M, Tab, or click the minimap", "Open or close the floor map"],
   ["T", "Open or close the task list (Esc also closes it)"],
   ["C", "Open or close the calendar (Esc also closes it)"],
+  ["H, or click your avatar", "Open the character sheet (H or Esc closes it)"],
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
   ["L", "Open or close the log"],
   [
     "Menu button (bottom left)",
-    "Map (M), Tasks (T), Calendar (C), Chat (Enter), Log (L) and Settings (G); Esc opens it",
+    "Map (M), Tasks (T), Calendar (C), Character sheet (H), Chat (Enter), Log (L) and Settings (G); Esc opens it",
   ],
   ["G", "Open Settings"],
   ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],

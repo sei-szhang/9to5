@@ -195,6 +195,22 @@ export interface TaskAttempt {
   carrying?: boolean;
 }
 
+/** One line of the inventory log: what happened to a fetched item, when and where (SCR-340). */
+export interface InventoryEntry {
+  readonly action: "picked-up" | "delivered" | "dropped";
+  /** Week minute. */
+  readonly minute: number;
+  /** The task's item label ("Welcome parcel"). */
+  readonly item: string;
+  /** Title of the task the item belongs to. */
+  readonly task: string;
+  /** Where the player was: the last room they entered, if any. */
+  readonly floorId?: string;
+  readonly spaceId?: string;
+  /** For a delivery to a person: their name. */
+  readonly to?: string;
+}
+
 /** One task of an epic as the task list shows it (SCR-242). */
 export interface EpicTask {
   readonly task: TaskDefinition;
@@ -236,6 +252,7 @@ export interface Earning {
  * Opaque to callers: pass it back to {@link WorkWeekRun.restore} of the same scenario.
  */
 export interface RunSnapshot {
+  readonly inventory?: InventoryEntry[];
   readonly inbox: InboxMessage[];
   readonly offers: Map<string, Offer>;
   readonly attempts: Map<string, TaskAttempt>;
@@ -344,6 +361,10 @@ export class WorkWeekRun {
   readonly attempts = new Map<string, TaskAttempt>();
   /** EP and PP earned so far, in order (SCR-039). */
   readonly earnings: Earning[] = [];
+  /** Pick-ups, deliveries and drops of fetched items, oldest first (SCR-340). */
+  readonly inventory: InventoryEntry[] = [];
+  /** The room the player entered last, for the inventory log. */
+  private playerRoom: { floorId: string; spaceId: string } | undefined;
   reputation: number;
   /** LLM replies received in chat (local chat and AI Chat); the end-of-day scorecard reads it. */
   aiMessages = 0;
@@ -601,6 +622,7 @@ export class WorkWeekRun {
       talked: this.talked,
       ambientCount: this.ambientCount,
       earnings: this.earnings,
+      inventory: this.inventory,
       aiMessages: this.aiMessages,
       social: this.social,
       socialAwards: this.socialAwards,
@@ -623,6 +645,8 @@ export class WorkWeekRun {
     };
     this.inbox.splice(0, this.inbox.length, ...s.inbox);
     this.earnings.splice(0, this.earnings.length, ...s.earnings);
+    this.inventory.splice(0, this.inventory.length, ...(s.inventory ?? []));
+    this.playerRoom = undefined;
     refill(this.offers, s.offers);
     refill(this.attempts, s.attempts);
     refill(this.prompts, s.prompts);
@@ -1031,7 +1055,7 @@ export class WorkWeekRun {
     for (const a of this.attempts.values()) {
       if (a.status === "active" && deadlineMinute(a.offer.deadline) <= this.now) {
         a.status = "expired";
-        delete a.carrying;
+        this.drop(a);
         changed = true;
       }
     }
@@ -1196,7 +1220,7 @@ export class WorkWeekRun {
     const a = this.attempts.get(attemptId);
     if (a?.status !== "active") return;
     a.status = "abandoned";
-    delete a.carrying;
+    this.drop(a);
     this.changed();
   }
 
@@ -1231,7 +1255,10 @@ export class WorkWeekRun {
    */
   pickUp(placementId: string): TaskAttempt[] {
     const got = this.waitingFor(placementId).filter((a) => this.canProgress(a));
-    for (const a of got) a.carrying = true;
+    for (const a of got) {
+      a.carrying = true;
+      this.logItem("picked-up", a);
+    }
     if (got.length > 0) this.changed();
     return got;
   }
@@ -1254,10 +1281,9 @@ export class WorkWeekRun {
       const act = a.offer.task.activity;
       return act.type === "fetch" && keys.has(act.recipientKey) && this.canProgress(a);
     });
-    for (const a of done) {
-      delete a.carrying;
-      this.finish(a, 1, "done");
-    }
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const name = this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name;
+    for (const a of done) this.deliverItem(a, name ?? coworkerId);
     return done;
   }
 
@@ -1266,6 +1292,7 @@ export class WorkWeekRun {
    * the recipient) are turned in. Returns the finished attempts.
    */
   enterRoom(floorId: string, spaceId: string): TaskAttempt[] {
+    this.playerRoom = { floorId, spaceId };
     const rooms = new Set(
       this.files.setup.roomBindings
         .filter((b) => b.floorId === floorId && b.spaceId === spaceId)
@@ -1276,11 +1303,32 @@ export class WorkWeekRun {
       const act = a.offer.task.activity;
       return act.type === "fetch" && rooms.has(act.recipientKey) && this.canProgress(a);
     });
-    for (const a of done) {
-      delete a.carrying;
-      this.finish(a, 1, "done");
-    }
+    for (const a of done) this.deliverItem(a);
     return done;
+  }
+
+  private logItem(action: InventoryEntry["action"], a: TaskAttempt, to?: string): void {
+    this.inventory.push({
+      action,
+      minute: this.now,
+      item: this.itemLabel(a) ?? "item",
+      task: a.offer.task.title,
+      ...this.playerRoom,
+      ...(to === undefined ? {} : { to }),
+    });
+  }
+
+  /** The task holding an item ends unfinished: the item is gone. */
+  private drop(a: TaskAttempt): void {
+    if (!a.carrying) return;
+    delete a.carrying;
+    this.logItem("dropped", a);
+  }
+
+  private deliverItem(a: TaskAttempt, to?: string): void {
+    delete a.carrying;
+    this.logItem("delivered", a, to);
+    this.finish(a, 1, "done");
   }
 
   private personKeyOf(coworkerId: string): string[] {

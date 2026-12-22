@@ -63,6 +63,7 @@ export {
   type TeleportCheck,
   type SudokuState,
   type TalkDone,
+  type InventoryEntry,
   type TaskAttempt,
   type TriviaState,
 } from "./run";

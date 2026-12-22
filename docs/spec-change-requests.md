@@ -702,3 +702,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The softlock check reports an error, which stops saving and playing, only when the player is truly stuck: the start floor is closed, or they can never leave the start room, or only with a reward they may miss. A meeting room, pickup, recipient or coworker that stays out of reach is a warning. The Scenario Editor lists warnings after a save and still saves.
 - Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
 - Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
+
+## SCR-340: Inventory tab with a pick-up and delivery log
+
+- Date / milestone: 2026-12-22, Work Week playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-055 (character sheet), SCR-190 (fetch tasks).
+- Change: The character sheet has an Inventory tab: what is carried now, and a log of every pick-up, delivery and drop (abandoned or expired task) with the game time, the item, the task, the room and, for a delivery to a person, their name. The "Carrying" line under the HUD stats is gone. The log lasts for the run.
+- Reason: Human feedback: fetch tasks need a record of what was picked up and delivered, when and where.
+- Impact on other modules / phases: `WorkWeekRun.inventory`; `RunSnapshot` gains an optional `inventory`.
+
+## SCR-341: Player block in one row of three columns
+
+- Date / milestone: 2026-12-22, Work Week playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-055, SCR-090 (HUD), SCR-251 (phone layout).
+- Change: The top-left stats are one box with three columns: EP, PP and Reputation; Skill and Vibe; Power and Rules. The avatar frame has the same height as that box. Phones use the same layout with narrower bars that keep their names and drop their numbers.
+- Reason: Human feedback.
+- Impact on other modules / phases: HUD only.
+
+## SCR-342: Character sheet in the Menu, key H
+
+- Date / milestone: 2026-12-22, Work Week playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-041 (Menu and hotkeys), SCR-055.
+- Change: The Menu has a Character sheet entry with the hotkey H. H opens and closes the sheet; the avatar still opens it.
+- Reason: Human feedback.
+- Impact on other modules / phases: Controls list and Help! pages name H.

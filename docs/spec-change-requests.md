@@ -954,3 +954,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The Help! pages are rewritten to about half the text, so each fits its window without scrolling on desktop and phone. The Help window is taller than the computer's desktop, its page is white in either theme, and its diagrams are colored; upright phones leave the diagrams out. The Scenario Inspector has the Play menu's All / Preset / User filters (its own choice: it does not change what Just Play picks from). The welcome popup's short sections are no longer centered, which looked like an indent.
 - Reason: Human feedback.
 - Impact on other modules / phases: game, app. No data format change.
+
+## SCR-460: Exclamation mark over usable items
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (markers); replaces the "USE" floor label of SCR-421.
+- Change: Every usable item (the player's computer and the items object bindings name) has a yellow exclamation mark above it instead of a floor label. It stays under the ceiling, is hidden by walls in front of it and with the contents of an unopened room, and a click on it counts as a click on the item. The map symbol of SCR-421 and the stair and elevator floor labels are unchanged.
+- Reason: Human feedback: items should have an exclamation mark overhead instead of a floor marker.
+- Impact on other modules / phases: Rendering only.

@@ -155,35 +155,18 @@ function finishPrepare(
   return { spawn, placed, models };
 }
 
-/** The items that get a "USE" floor label: the computer and what fetch tasks search. */
+/** The items marked overhead as usable: the computer and what fetch tasks search. */
 function usables(
   station: ComputerStation,
-  spawn: SpawnPoint,
   models: FloorModelCache,
   scene: SessionScene | undefined,
 ): Usable[] {
-  const item = (
-    id: string,
-    at: { floorId: string; position: Vec2 },
-    approach: Vec2,
-    roomId: string,
-  ): Usable => {
-    const f = scene?.decor.furnishings.find((x) => x.id === id);
-    const [w, d] = f?.size ?? [0.8, 0.8];
-    const cos = Math.abs(Math.cos(f?.rotationY ?? 0));
-    const sin = Math.abs(Math.sin(f?.rotationY ?? 0));
-    const footprint = [w * cos + d * sin, w * sin + d * cos] as const;
-    return { id, floorId: at.floorId, roomId, position: at.position, approach, footprint };
-  };
-  // The session starts beside its computer. A scenario already knows the room it stands in.
+  // A scenario already knows the room its computer stands in.
   const room =
     scene?.markers.find((m) => m.id === scene.startId)?.roomId ??
     roomAt(models.get(station.floorId), station.position)?.id ??
     "";
-  return [
-    item(scene?.startId ?? "station", station, spawn.position, room),
-    ...(scene?.pickups ?? []).map((p) => item(p.id, p, p.approach, p.roomId)),
-  ];
+  return [{ ...station, id: scene?.startId ?? "station", roomId: room }, ...(scene?.pickups ?? [])];
 }
 
 /** The model cache a session starts from: the scenario's, else a new one. */
@@ -398,7 +381,7 @@ export class GameSession {
       lowWalls: options.lowWalls,
     });
     if (options.scene) this.renderer.setDecor(options.scene.decor);
-    this.renderer.setUsables(usables(this.station, spawn, this.models, options.scene));
+    this.renderer.setUsables(usables(this.station, this.models, options.scene));
     this.eyeHeightM = eyeHeightM(options.scene?.decor.playerLook);
     // The start floor's map is known from the beginning.
     this.discovery.visitFloor(spawn.floorId);

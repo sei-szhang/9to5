@@ -36,7 +36,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Keys: Esc Menu, M map, T tasks, C calendar, H character sheet, Enter chat, G settings.",
       "Eye button: first person (A/D turn). Chat reaches whoever you face.",
       "On the map, click a room, door or person for details or to go there.",
-      "Usable items have a USE label on the floor and a map symbol.",
+      "Usable items have an exclamation mark overhead and a map symbol.",
     ],
     diagram: "controls",
   },

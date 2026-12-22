@@ -8,7 +8,17 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 ## Since 2.0
 
 - Avatars are separate from variants, with optional strengths and weaknesses; variants file
-  version 2 (SCR-620, #212).
+  version 2 (`dc5efd8`; SCR-620, D-670, #212).
+- Minigame offers can be repeatable (`repeatable` in the task bank); the Scenario Editor has one
+  Minigames tab with a puzzle Preview (`939359d`; SCR-650 to 652, #216).
+- A coworker's dialog starts an accepted task, work talk odds are a bar, and the chat triangle no
+  longer disappears (`5e8d748`; SCR-640 to 642, D-690, #217).
+- Personality types, per-person greetings, work talks and chat manner, and one scored AI chat per
+  coworker per day beside the offline question (`03e0b11`; SCR-670, SCR-671, D-720, #219).
+- A blue circle shows that today's AI chat with a coworker has counted (`ca28c6e`; SCR-672,
+  #220).
+- The Help! pages and the manual show in-game screenshots where they showed the screen, taken by
+  `npm run screenshots`.
 - A work talk can name its prompt for a day (SCR-710). Designs of premade scenarios live in
   [scenario-designs/](scenario-designs/README.md), Launch Week first.
 

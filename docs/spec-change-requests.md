@@ -1463,3 +1463,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: the newest schema of each format that names other elements has an `x-uses` list; the editor's Dependencies buttons and Help map read it. Scenario files are unchanged.
 - Reason: human asked for the dependencies to live with the JSON; agreed to keep them in the schemas.
 - Impact on other modules / phases: schemas gain an annotation keyword that validators ignore.
+
+## SCR-842: Moving scenarios from the browser to the folder
+- Date / milestone: 2026-12-22, feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §4; 03-data-model.md (where records are kept).
+- Change: after connecting, reconnecting or changing the content/user folder while scenarios are kept in the browser, the game asks whether to move them; each such row in the Inspector also has **Move to folder**. A move writes into a new folder (never an existing one), reads every file back, then removes the browser copy and takes the records along. Saving no longer moves a browser scenario to disk by itself. Delete removes only the listed copy.
+- Reason: human asked for it.
+- Impact on other modules / phases: none on file formats.

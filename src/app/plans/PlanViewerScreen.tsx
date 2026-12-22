@@ -5,6 +5,8 @@ import { hrefFor } from "../router";
 import type { ScenarioSummary } from "../scenarios/analyze";
 import { copyScenario, createScenario, deleteScenario, savedNote } from "../scenarios/store";
 import { EMPTY_TEXT, filterRows, scenarioFilter } from "../scenarios/badges";
+import { moveToFolder } from "../scenarios/move";
+import { userFolderState } from "../scenarios/user-folder";
 import { SourceFilterButtons } from "../scenarios/SourceFilterButtons";
 import { ScenarioTable } from "../scenarios/ScenarioTable";
 import { ScenarioToolbar, useStorageNews } from "../scenarios/ScenarioToolbar";
@@ -29,7 +31,7 @@ export function PlanViewerScreen(props: {
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
-  useStorageNews(setNote, bump);
+  useStorageNews(setNote, bump, services);
   const row = rows.find((r) => r.id === buildingId);
   if (buildingId !== undefined) {
     return (
@@ -122,7 +124,7 @@ function NewScenario(props: {
   );
 }
 
-/** Inspect, Copy, and Delete (asks twice) for your own scenarios. */
+/** Inspect, Copy, and for your own scenarios Move to folder and Delete (asks twice). */
 function RowActions(props: {
   readonly row: ScenarioSummary;
   readonly services: AppServices;
@@ -161,6 +163,7 @@ function RowActions(props: {
       >
         Copy
       </button>
+      <MoveButton {...props} />
       {row.source === "user" ? (
         <button
           type="button"
@@ -182,6 +185,44 @@ function RowActions(props: {
         </button>
       ) : null}
     </span>
+  );
+}
+
+/** Move to folder, for a scenario still in the browser once content/user is connected. */
+function MoveButton(props: {
+  readonly row: ScenarioSummary;
+  readonly services: AppServices;
+  readonly onNote: (text: string) => void;
+  readonly onChanged: () => void;
+}): JSX.Element | null {
+  const { row } = props;
+  const [moving, setMoving] = useState(false);
+  if (row.location !== "browser" || userFolderState.value.kind !== "folder") return null;
+  const move = (): void => {
+    setMoving(true);
+    void moveToFolder(props.services.storage, row.id)
+      .then((out) => {
+        props.onNote(
+          out.moved
+            ? `Moved ${row.name} to content/${out.id}.`
+            : `${row.name} stayed in the browser: ${out.message}`,
+        );
+        props.onChanged();
+      })
+      .finally(() => {
+        setMoving(false);
+      });
+  };
+  return (
+    <button
+      type="button"
+      class="ui-button"
+      aria-label={`Move ${row.name} to the folder`}
+      disabled={moving}
+      onClick={move}
+    >
+      Move to folder
+    </button>
   );
 }
 

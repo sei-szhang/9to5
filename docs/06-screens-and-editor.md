@@ -50,7 +50,10 @@ blueprint) and **Refresh**. There is no import: a folder put into `content/user/
 screens show where scenarios are saved, with the connect, reconnect or change folder button, at the
 right of the page header. An empty list says so and points to Test.
 
-A user scenario behaves the same whether it is a local file or in the browser cache. Floor plans that
+A user scenario behaves the same whether it is a local file or in the browser cache. It stays where
+it is until moved: after a folder is connected, reconnected or changed, the game asks whether to move
+the browser ones, and each of them also has **Move to folder**. A move writes a new folder (never an
+existing one), reads it back, then removes the browser copy, taking the records along. Floor plans that
 older versions listed on their own become user scenarios once, unless a scenario already holds the
 same plan. **Test in Play** adds nothing to the lists.
 

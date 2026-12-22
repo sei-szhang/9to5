@@ -22,6 +22,13 @@ export interface FloorMapProps {
   readonly onClose: () => void;
 }
 
+/** A mouse event's position in the element's own pixels; the UI scale zooms what is on screen. */
+function localPoint(el: HTMLElement, e: MouseEvent): [number, number] {
+  const rect = el.getBoundingClientRect();
+  const k = el.clientWidth / Math.max(rect.width, 1);
+  return [(e.clientX - rect.left) * k, (e.clientY - rect.top) * k];
+}
+
 /**
  * Large full-floor map (issue #23, SCR-022): every room labelled, stairs and elevators, the
  * player and the view cone, a floor switcher and room search. A click on a room walks there,
@@ -47,9 +54,8 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   };
 
   const planAt = (e: MouseEvent): Vec2 | undefined => {
-    const rect = canvas.current?.getBoundingClientRect();
-    if (!transform.current || !rect) return undefined;
-    return fromMinimap(transform.current, [e.clientX - rect.left, e.clientY - rect.top]);
+    const at = canvas.current && localPoint(canvas.current, e);
+    return transform.current && at ? fromMinimap(transform.current, at) : undefined;
   };
 
   return (

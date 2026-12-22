@@ -1335,3 +1335,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a personality may name a pair of social capitals or none (`capitals`, beside the single `capital`). A pair shows both colors, a neutral type grey. A type without ranges takes defaults (single +6..+9, pair +4..+6 on both, neutral +1..+3 on all four). A scored AI chat with such a type is now held to -1..1 on the axes the type has no range for, so it gains most in its own capitals. The bundled test scenarios use eleven types; Delivery focused, Risk aware and New starter are gone, with their dialogue reassigned. Scenarios with older types load and play as before.
 - Reason: human asked for it and approved the names, gains and colors.
 - Impact on other modules / phases: `workweek`, `game` and `render` (two-color swatches). Additive format change.
+
+## SCR-780: Inbox list, and nothing to start from the task list
+
+- Date / milestone: 2026-12-22 / feedback on tasks and inbox.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §3, §4, §11.
+- Change: the Inbox opens with no mail selected; mail from earlier days is grayed; mail with a button still to press has a "!". The task list no longer lists meeting invitations. Declining a meeting (from mail or a coworker) is final.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game`, `workweek` (`canAcceptMeeting`).
+
+## SCR-781: Reloading a day restores the chat window and AI Chat
+
+- Date / milestone: 2026-12-22 / same feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §1.
+- Change: a day save also keeps the Chat, event and AI Chat lines; loading it puts them back, so a replayed day does not list the same mail or rewards twice.
+- Reason: human asked for it (duplicate "New mail" lines after a reload).
+- Impact on other modules / phases: `game` only; saves live in memory, so no stored format changes.
+
+## SCR-782: Events tab in the chat window
+
+- Date / milestone: 2026-12-22 / same feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §10.
+- Change: a tab Events between Chat and Notifications lists notifications and updates together in time order, each in its own color.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game` only.

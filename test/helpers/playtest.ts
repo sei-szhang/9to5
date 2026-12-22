@@ -265,6 +265,7 @@ export class Playtest {
   /** Goes back to a morning of this run, as the Saves tab does. */
   resume(save: RunSave): void {
     applySave(save, this.run, this.stats);
+    this.events.restore(save.logs.events);
     if (save.discovery) this.discovery.restore(save.discovery);
     this.beginDay(save.day);
   }
@@ -332,7 +333,14 @@ export class Playtest {
       this.day,
       this.run,
       this.stats,
-      (d) => this.saves.push(daySave(d, this.run, this.stats, this.discovery.toJSON())),
+      (d) =>
+        this.saves.push(
+          daySave(d, this.run, this.stats, this.discovery.toJSON(), {
+            events: [...this.events.entries],
+            chat: [],
+            ai: [],
+          }),
+        ),
       this.progress?.onDayEnd,
     );
   }

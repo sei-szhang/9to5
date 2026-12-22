@@ -270,6 +270,9 @@
 .ww-sudoku-wrap > .ww-help__confirm {
   align-self: stretch;
 }
+.ww-sudoku-wrap > .mg__timebar {
+  align-self: center;
+}
 .ww-panel--full .ww-panel__body {
   display: flex;
   flex-direction: column;

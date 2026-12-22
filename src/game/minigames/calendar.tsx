@@ -1,9 +1,18 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { blockFits, solveCalendar, type Cell, type Levels, type Placement } from "../../workweek";
-import { useSaved, type GameProps } from "./shared";
+import { useSaved, useTimeUp, type GameProps } from "./shared";
 
-const BLOCK_COLORS = ["#c62828", "#1565c0", "#2e7d32", "#6a1b9a"];
+const BLOCK_COLORS = [
+  "#c62828",
+  "#1565c0",
+  "#2e7d32",
+  "#6a1b9a",
+  "#e65100",
+  "#00838f",
+  "#5d4037",
+  "#37474f",
+];
 /** Pixels a pointer travels before a press becomes a drag. */
 const DRAG_START = 6;
 /** Half the width of the label that follows a dragged meeting. */
@@ -246,6 +255,9 @@ export function CalendarTetris(props: GameProps<"calendar-tetris">): JSX.Element
     if (!props.helped || s.helped) return;
     place((solveCalendar(level) ?? []).slice(0, -1), true);
   }, [props.helped]);
+  useTimeUp(props.timeUp, over, () => {
+    props.done(s.placed);
+  });
   const without = (block: number): Placement[] => s.placed.filter((p) => p.block !== block);
   const at = (block: number, [row, column]: Cell): Placement => ({ block, row, column });
   const { drag, start, swallowClick, handlers } = useBlockDrag((d) => {

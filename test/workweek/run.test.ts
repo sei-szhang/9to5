@@ -8,7 +8,7 @@ import {
   type SudokuPuzzle,
 } from "../../src/workweek";
 
-const DIR = "content/preset/full-scenario-test/";
+const DIR = "content/test/full-scenario-test/";
 let cached: ScenarioFiles | undefined;
 /** Loads the example once (the full load and reachability check is slow on CI); runs only read it. */
 function files(): ScenarioFiles {

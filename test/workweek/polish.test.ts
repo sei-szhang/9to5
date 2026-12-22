@@ -21,7 +21,7 @@ import {
   type Scenario,
 } from "../../src/workweek";
 
-const DIR = "content/preset/full-scenario-test/";
+const DIR = "content/test/full-scenario-test/";
 function scenario(): Scenario {
   const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,

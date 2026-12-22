@@ -26,7 +26,8 @@ anywhere unless you connect a language model in Settings.
 ## Quick start
 
 1. Open `9to5.html` and choose **Play**.
-2. Pick **Full Scenario Test**, choose a character and press **Play**.
+2. The list opens on **Premade**, which has no scenario yet, so press **Test**. Press **Play** on
+   **Full Scenario Test**, choose a character in the popup and press **Start as …**.
 3. Read the **Welcome** popup: it shows the first day's objectives, if any. The clock waits until you
    press **Start**.
 4. Click the computer in front of you. Open **Help!** for a short tour, then **Inbox** for your
@@ -40,48 +41,60 @@ anywhere unless you connect a language model in Settings.
 A **scenario** is a building with its coworkers, tasks and schedule. A **variant** is one way to
 play it: a character with their own desk, looks, story and difficulty.
 
-- The **All**, **Preset** and **User** buttons filter the list. Presets come with the game; user
-  scenarios are your own.
+- The **All**, **Test**, **Premade** and **User** buttons filter the list, which starts on
+  **Premade**. Premade scenarios are stories for players, test scenarios try out one feature, and
+  user scenarios are your own.
 - **Blueprint**, **Manifest** and **Library** show how many parts the scenario has.
-- Pick a character in the list, or **Random variant**, then press **Play**.
-- **Record** shows that variant's best PP and furthest day, and the scenario's EP bank.
+- **Record** shows the best PP and furthest day of any variant, and the scenario's EP bank.
 - **New** marks a scenario you never played. **Updated** marks one that changed since you did.
 - **⚙** opens the scenario's settings: **Skills** (nothing to buy yet) and **Reset**, which clears
   the EP bank or the best PP, after asking.
 - **Edit** appears on your own scenarios and opens the Scenario Editor.
+- **Just Play** picks a scenario from the list for you and opens its popup on **Random variant**.
 
-### Presets that show one feature each
+### The variant popup
 
-| Preset                    | What to try there                                          |
-| ------------------------- | ---------------------------------------------------------- |
-| Full Scenario Test        | Everything, on three floors, as Alice or Bob.              |
-| Test: Minigames           | Quizzes and Sudoku from three coworkers next to your desk. |
-| Test: Social & reputation | Work talks and social capital.                             |
-| Test: Meetings            | Invitations and meetings from 9:10.                        |
-| Test: Access              | Locked doors and floors, and the ways to open them.        |
-| Test: Epics               | A chain of three tasks.                                    |
-| Test: NPC behaviours      | Coworkers who walk around, change floors and greet you.    |
-| Blueprint Schema          | A building only, for walking around.                       |
+**Play** opens a popup before the run starts. Choose a variant, or **Random variant**, on the left
+(at the top on a phone). The other side shows that character's avatar, difficulty, start room,
+record, story, starting values and each day's objectives. **Start as …** begins the run.
+
+![Press Play, choose a variant in the popup, read who you are, then Start](diagrams/variant.svg)
+
+### Test scenarios that show one feature each
+
+| Test scenario                     | What to try there                                           |
+| --------------------------------- | ----------------------------------------------------------- |
+| Full Scenario Test                | Most features, on three floors, as Alice or Bob.            |
+| Test: Minigames                   | Quizzes and all the minigames, from coworkers by your desk. |
+| Test: Social & reputation         | Work talks and social capital.                              |
+| Test: Meetings                    | Invitations and meetings from 9:10.                         |
+| Test: Access                      | Locked doors and floors, and the ways to open them.         |
+| Test: Epics                       | A chain of three tasks.                                     |
+| Test: NPC behaviours              | Coworkers who walk around, change floors and greet you.     |
+| Test: Objectives                  | Daily objectives, as an easy and a harder character.        |
+| Test: Places, going home, endings | Tasks at a place, leaving early and an ending.              |
+| Blueprint Schema                  | A building only, for walking around.                        |
 
 ## The screen
 
-![Avatar and scores top left, minimap and camera buttons top right, Menu and clock bottom](diagrams/screen.svg)
+![Desktop: scores top left; floor, camera buttons and minimap top right; chat above Menu; clock bottom; notices bottom right](diagrams/screen.svg)
 
 - **Avatar** (top left): click it, or press **H**, for your character sheet.
 - **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars.
-- **Minimap** (top right): click it for the full map. Under it are the **camera buttons**: reset the
-  camera, first person, lock the camera behind you, and hide the minimap.
+- **Minimap** (top right, under the floor and room name): click it for the full map. Above it are
+  the **camera buttons**: first person, reset the camera, lock the camera behind you, and hide the
+  minimap.
 - **Menu** (bottom left): Map, Tasks, Calendar, People, Character sheet, Chat and
   Settings.
 - **Clock** (bottom): the day, the time and how much of the workday has passed.
-- **Chat window**: three tabs. **Chat** is what was said, **Notifications** (blue) is what asks for
+- **Chat window** (above the Menu): three tabs. **Chat** is what was said, **Notifications** (blue) is what asks for
   you, such as mail and meetings, and **Updates** (green) is what happened, such as rewards and
   unlocks.
-- Notices pop up for new mail, rewards, unlocked doors and meetings that start. Every popup and
+- Notices pop up at the bottom right (at the top on a phone) for new mail, rewards, unlocked doors and meetings that start. Every popup and
   window closes with the **×** at its top right, or **Esc**.
 
-On a phone or a small window the screen is more compact and the chat window starts closed. You can
-change the size of buttons and windows with **UI scale** in Settings.
+On a phone or a small window the screen is more compact and the chat window starts closed; open it
+from the Menu. You can change the size of buttons and windows with **UI scale** in Settings.
 
 ### Character sheet
 
@@ -89,6 +102,18 @@ It has four tabs. **Identity** shows your Reputation and, in its own box, your s
 **Stats** has your numbers and when **Task Help Request** is ready again. **Inventory** lists what
 you carry now and a log of pick-ups, deliveries and drops. **NPC interactions** is who you have
 dealt with.
+
+### Marks overhead
+
+![An exclamation mark is something new, a question mark finishes a task, the at sign is your computer](diagrams/marks.svg)
+
+| Mark | Over                             | Meaning                                                      |
+| ---- | -------------------------------- | ------------------------------------------------------------ |
+| !    | A coworker or a picture          | Something new: a task, meeting or work talk, or unread words |
+| ?    | A coworker, item, object or room | A task or meeting of yours moves on there                    |
+| @    | Your computer                    | Always shown                                                 |
+
+No mark means there is nothing to do there now.
 
 ## Moving and looking
 
@@ -107,6 +132,11 @@ Click stairs or an elevator to change floor; an elevator asks which floor. A flo
 time you visit it. Doors open as you use them, and what is inside a room stays hidden until you
 have opened it. Walls between you and the camera turn see-through.
 
+### Pictures
+
+Some scenarios hang pictures on walls or lay them on floors. One with a **!** has something to say:
+click it from inside its room to see it up close and read it. Reading it gives no reward.
+
 ## Maps
 
 Press **M** or click the minimap. Click or tap a room, door, stairs, elevator, coworker or computer
@@ -120,13 +150,13 @@ search still lists its rooms. Each floor button has a dot, with words under the 
 unlocked, yellow for unknown, red for locked. A lock you have not met yet is only found out when you
 walk to the stairs or elevator.
 
-| On the map      | Meaning                                          |
-| --------------- | ------------------------------------------------ |
-| Orange mark     | Your computer                                    |
-| Teal diamond    | An item you can use, once you have seen its room |
-| Purple calendar | A meeting room                                   |
-| Red padlock     | A locked door you have come across               |
-| Green padlock   | That door after it unlocked                      |
+| On the map      | Meaning                                                     |
+| --------------- | ----------------------------------------------------------- |
+| Orange mark     | Your computer                                               |
+| Teal diamond    | An item or picture you can use, once you have seen its room |
+| Purple calendar | A meeting room                                              |
+| Red padlock     | A locked door you have come across                          |
+| Green padlock   | That door after it unlocked                                 |
 
 ## A day and a week
 
@@ -137,6 +167,35 @@ length** setting (6 minutes a day unless you change it). The clock stops while y
 meeting and at the end-of-day scorecard.
 
 ![Morning at your desk, tasks and meetings, 5 PM scorecard, next day, Friday ends the week](diagrams/week.svg)
+
+### Daily objectives
+
+Some variants set objectives for some days: PP, a task or epic, Reputation or social capital. A
+popup shows them when the day starts, and the task list (**T**) shows where you stand.
+
+- A day may ask for all its goals, or let you choose, such as 2 of 3.
+- **Limits** hold all day, such as a lowest Reputation or how often you may use Help.
+- **Bonus** goals are optional and pay extra EP on a passed day.
+- Some days send a check-in notice at a set time when you are not on track.
+- PP above a day's goal may carry over and lower the next day's goal.
+
+A day you do not pass ends the run at 5 PM: **Try … again** replays it from its morning, or
+**End run**.
+
+![A day with objectives: meet them to reach the next day, or try the day again](diagrams/objectives.svg)
+
+### Going home early
+
+On some days a **Go home** app appears on your computer. It lists what you still have to do. When
+that is done, it shows what you would miss, and **Go home now** ends the day. Mail, deadlines and
+timed unlocks still happen up to 5 PM.
+
+### The ending
+
+Some variants end a passed Friday with a short text about your week. It depends on what you did,
+such as answers you chose, tasks you finished and your scores.
+
+### The scorecard
 
 The **scorecard** shows the day beside the earlier ones: EP, PP, tasks and more, your social
 capital and whom you talked to. From it you start the next day or choose **End run**. After Friday
@@ -156,15 +215,39 @@ you can play the week again.
 
 ### Kinds of task
 
-| Kind   | What you do                                                                            | How PP is judged        |
-| ------ | -------------------------------------------------------------------------------------- | ----------------------- |
-| Talk   | Go to a coworker and have the talk.                                                    | Done or not             |
-| Fetch  | Use the named item to pick something up, then give it to the person or enter the room. | Done or not             |
-| Trivia | Answer multiple-choice questions.                                                      | The share you got right |
-| Puzzle | Solve a small Sudoku. It is not checked until you submit.                              | Solved or not           |
+| Kind     | What you do                                                                            | How PP is judged          |
+| -------- | -------------------------------------------------------------------------------------- | ------------------------- |
+| Talk     | Go to a coworker and have the talk.                                                    | Done or not               |
+| Fetch    | Use the named item to pick something up, then give it to the person or enter the room. | Done or not               |
+| Trivia   | Answer multiple-choice questions.                                                      | The share you got right   |
+| Minigame | A short game, shown as **Minigame · name** (below).                                    | Solved, or the share done |
+
+Some quizzes and minigames are played at one place. The offer says **Where**, a **?** marks the
+object, and the task opens when you use it.
 
 What you carry is listed in your character sheet's **Inventory**. Abandoning the task, or missing
-its deadline, drops it. Items you can use have a yellow exclamation mark above them, and a map symbol.
+its deadline, drops it. An item you still need to fetch has a **?** above it, and usable items have a map symbol.
+
+### Minigames
+
+Each takes under half a minute and works by touch or mouse. Closing the window keeps your progress.
+A partly right result counts as done and pays part of the PP, but it does not open a lock.
+
+| Game            | What you do                                                          | Help                           |
+| --------------- | -------------------------------------------------------------------- | ------------------------------ |
+| Sudoku          | Fill the grid. It is checked when you submit.                        | Fills most of the board        |
+| Inbox Sort      | Swipe, tap or use ← → to file each email as Urgent or Later in time. | Files the next six emails      |
+| Cable Connect   | Drag or tap to join each pair of ports without crossing.             | Lays two of the three cables   |
+| Stapler Timing  | Press **Staple!** or Space in the green zone. Three hits win.        | Widens the green zone          |
+| Spreadsheet Sum | Pick the two cells that add up to the target.                        | Greys out the wrong cells      |
+| Meeting Memory  | Flip two cards at a time to match pairs of coworkers.                | Shows every card for 2 seconds |
+| Copier Jam      | Tap sheets to slide them into order, 1 to 8.                         | Makes all but the last moves   |
+| Spot the Typo   | Tap the three typos in a memo. Three wrong taps end it.              | Highlights two typos           |
+| Coffee Run      | Change lane with ◀ ▶ or ← → to dodge what is in the hallway.         | Clears all but one obstacle    |
+| Calendar Tetris | Pick a meeting, then tap where it starts, until all fit.             | Places all but one meeting     |
+
+Cable Connect, Spreadsheet Sum, Inbox Sort, Stapler Timing, Meeting Memory, Spot the Typo and
+Coffee Run can be partly right. Sudoku, Copier Jam and Calendar Tetris are all or nothing.
 
 ### Task list
 
@@ -173,7 +256,7 @@ text. It shows rewards, deadlines and what a task unlocks. Reopen or abandon a t
 
 ### Help
 
-**Task Help Request** hides some wrong quiz answers, fills in most of a Sudoku, or improves your
+**Task Help Request** hides some wrong quiz answers, helps with a minigame, or improves your
 odds in a work talk. It then needs a cooldown, which depends on the variant (1 to 8 game hours) and
 is over again each morning. Your character sheet shows when it is ready.
 
@@ -255,7 +338,7 @@ times per run; the circles by their badge show how many are used.
 
 <!-- help:access -->
 
-A task opens its lock only with a fully right result: every quiz answer, or a solved puzzle. A
+A task opens its lock only with a fully right result: every quiz answer, or a solved minigame. A
 worse result still pays EP, but the lock stays unless something else opens it. Walking coworkers
 are not stopped by locks. Some answers in a work talk or meeting also open a door when they pay
 off; the dialog says what opened or stayed locked. What you unlock stays unlocked for the rest of
@@ -271,6 +354,7 @@ Walk to your computer and click it.
 | **Tasks**   | Your accepted tasks                                                                       |
 | **AI Chat** | An assistant that knows the game state, with **How am I doing?** (needs a language model) |
 | **Help!**   | A short tour of the game                                                                  |
+| **Go home** | End the day early, on days that allow it                                                  |
 
 ## Saving and leaving
 
@@ -307,7 +391,7 @@ in this browser.
 
 It lists every scenario and whether its parts are there.
 
-- **All**, **Preset** and **User** filter the list. **Blueprint**, **Manifest** and **Library** show
+- **All**, **Test**, **Premade** and **User** filter the list, which starts on **Premade**. **Blueprint**, **Manifest** and **Library** show
   how many parts each scenario has.
 - **Inspect** opens a scenario in the Scenario Editor.
 - **Create scenario** makes a new one with a small building.
@@ -332,6 +416,8 @@ It lists every scenario and whether its parts are there.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
 - Every element has a tab, even one the scenario has no file for. It opens empty; if you save
   content there, the file is created and added to the scenario.
+- The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**; Images also
+  has **Add image** (SVG, PNG or JPEG).
 - The box above the tabs edits the scenario's name, description and author.
 - **Export zip** downloads the scenario. Presets are read-only: use **Copy to my scenarios**.
 - The Blueprint also has a **View** of the building, and Assets has a **GLB** preview of 3D models.
@@ -381,6 +467,7 @@ To add one by hand, put the folder in `content/user/` and press **Refresh**.
 | Scenario | A building with its people, tasks and schedule |
 | Variant  | One character's way to play a scenario         |
 | Run      | One play-through of a week                     |
+| Premade  | A scenario made for players, not for testing   |
 | Section  | Blueprint, Manifest or Library                 |
 | Element  | One part of a section, such as Tasks or Rules  |
 | EP, PP   | Experience and performance points              |

@@ -6,7 +6,7 @@ import { openFolder } from "./open";
 
 const STAMP = { now: "2026-12-19T00:00:00.000Z", appVersion: "test" };
 const DEMO_ID = "preset/full-scenario-test";
-const DEMO = "content/preset/full-scenario-test/";
+const DEMO = "content/test/full-scenario-test/";
 const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}bp/blueprint.json`, "utf8"));
 /** A `.scnr` with a blueprint only. */
 const soloPackage = (name: string, blueprint = "office.json"): unknown => ({
@@ -101,9 +101,9 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
 });
 
 describe("the content folder layout (SCR-042)", () => {
-  it("has only preset/ and user/ under content/", () => {
+  it("has only premade/, test/ and user/ under content/, one per list filter", () => {
     const dirs = readdirSync("content", { withFileTypes: true }).filter((e) => e.isDirectory());
-    expect(dirs.map((d) => d.name).sort()).toEqual(["preset", "user"]);
+    expect(dirs.map((d) => d.name).sort()).toEqual(["premade", "test", "user"]);
   });
 
   it("holds one folder per scenario, each with a valid <folder>.scnr", () => {
@@ -116,13 +116,18 @@ describe("the content folder layout (SCR-042)", () => {
       expect(f.files.has(scnr), `${f.id} has ${scnr}`).toBe(true);
       expect(s.metaProblems, f.id).toEqual([]);
     }
-    for (const entry of readdirSync("content/preset", { withFileTypes: true })) {
-      expect(entry.isDirectory(), entry.name).toBe(true);
-    }
+    // Test and premade share the `preset/<name>` id, so a name may be used in only one of them.
+    const names = ["test", "premade"].flatMap((list) =>
+      readdirSync(`content/${list}`, { withFileTypes: true })
+        .filter((e) => e.isDirectory())
+        .map((e) => e.name),
+    );
+    expect(new Set(names).size).toBe(names.length);
+    expect(names.length).toBe(folders.length);
   });
 
   it("keeps the content copy of the schema example identical to the docs copy", () => {
-    expect(readFileSync("content/preset/blueprint-schema/bp/blueprint.json", "utf8")).toBe(
+    expect(readFileSync("content/test/blueprint-schema/bp/blueprint.json", "utf8")).toBe(
       readFileSync("docs/blueprint-spec/schema-example.json", "utf8"),
     );
     const row = bundledSummaries().find((s) => s.id === "preset/blueprint-schema");

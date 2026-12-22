@@ -201,13 +201,6 @@ export const packageSchema = z.strictObject({
   source: text.optional(),
   created: date.optional(),
   modified: date.optional(),
-  /** Which list a built-in scenario is in (SCR-510); without it, the test list. */
-  collection: z
-    .enum(["premade", "test"])
-    .describe(
-      "Which list a built-in scenario is in: premade is made to be played; without it, test.",
-    )
-    .optional(),
   blueprint: path,
   library: library.optional(),
   /** Path of the variants file (`cfg/variants.json`); needed with a library. */

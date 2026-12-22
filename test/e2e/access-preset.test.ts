@@ -5,7 +5,7 @@ import { Discovery } from "../../src/game/discovery";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
-const DIR = "content/preset/test-access/";
+const DIR = "content/test/test-access/";
 const F1 = "f1-floor";
 const EAST = "f1-door-office-east";
 const STORAGE = "f1-door-storage";

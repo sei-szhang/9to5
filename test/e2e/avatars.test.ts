@@ -76,7 +76,7 @@ describe("avatars are separate from variants (SCR-620)", () => {
   });
 
   it("still loads a version 1 file, whose variants hold the player", () => {
-    const dir = "content/preset/full-scenario-test/";
+    const dir = "content/test/full-scenario-test/";
     const read = (n: string) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown;
     const now = readPackage("a.scnr", read("full-scenario-test.scnr"), read).pkg!;
     const old = {

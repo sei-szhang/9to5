@@ -14,7 +14,7 @@ const FOCUSED = [
   "test-objectives",
   "test-day-features",
 ];
-const dir = (id: string): string => `content/preset/${id}/`;
+const dir = (id: string): string => `content/test/${id}/`;
 
 describe("focused test presets (round-3c)", () => {
   it.each(FOCUSED)("%s loads cleanly and reuses the Full Scenario Test blueprint", (id) => {
@@ -44,7 +44,7 @@ describe("focused test presets (round-3c)", () => {
     }
   });
 
-  it("every built-in scenario is under Test, so Premade and User are empty for now", () => {
+  it("lists content/test/ under Test; Premade and User are empty for now", () => {
     const rows = bundledFolders().map(summarizeFolder);
     expect(filterRows(rows, "user")).toHaveLength(0);
     expect(filterRows(rows, "premade")).toHaveLength(0);

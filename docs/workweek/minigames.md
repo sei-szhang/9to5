@@ -1,12 +1,16 @@
 # Minigames — MVP and roadmap
 
+## Current games (SCR-500)
+
+Sudoku and nine more are implemented: `inbox-sort`, `cable-connect`, `stapler-timing`, `spreadsheet-sum`, `meeting-memory`, `copier-jam`, `coffee-run`, `spot-the-typo` and `calendar-tetris`. All play by touch. A partly right result earns PP in proportion where the game allows one, and counts as done, not solved. Rules and solvers are in `src/workweek/minigames/`. The sections below are the earlier plan: its hold on other games and its list of candidates are superseded.
+
 ## Minigame scope (round 3)
 
 Every minigame should be solvable in under 30 seconds, and the set should mix genres (puzzle, action and so on). Sudoku stays, as a 4×4 grid with 2×2 boxes and 4–6 blanks (game type `sudoku-4x4`). The 6×6 grid (`sudoku-6x6`, 2×3 boxes) is still supported by the code, schema and checker but no longer used by the demo. All other proposed minigames are on hold until the human picks from `plans/minigame-proposals.md`. Help fills all but one blank of a Sudoku.
 
 ## Work Week subphase 1.1 — Sudoku (originally 6×6)
 
-Use the prebuilt levels in [sudoku-puzzles-bank.json](../../content/preset/full-scenario-test/lib/sudoku-puzzles-bank.json). Both were generated offline for this fixture and have one solution. The [shared bank schema](schemas/puzzle-bank.v1.schema.json) checks the envelope and the [Sudoku schema](schemas/sudoku-puzzles-bank.v1.schema.json) checks grid shape and values. The offline checker verifies each completed grid, consistency of givens, and uniqueness.
+Use the prebuilt levels in [sudoku-puzzles-bank.json](../../content/test/full-scenario-test/lib/sudoku-puzzles-bank.json). Both were generated offline for this fixture and have one solution. The [shared bank schema](schemas/puzzle-bank.v1.schema.json) checks the envelope and the [Sudoku schema](schemas/sudoku-puzzles-bank.v1.schema.json) checks grid shape and values. The offline checker verifies each completed grid, consistency of givens, and uniqueness.
 
 Implement a 4×4 grid with 2×2 boxes (6×6 with 2-row by 3-column boxes also works). Each row, column and box must contain every number from 1 to the grid size exactly once. A zero in the givens array marks an editable cell. Givens are immutable. Let the player edit or erase entries, and enable Submit once the board is filled. A valid submitted grid solves the puzzle, an invalid submitted grid is a failed attempt, and explicitly abandoning before submission gives no reward. Keep the office clock paused in the puzzle UI. In Work Week 1.2 the task system applies EP and PP. The puzzle panel adds Chat and Ask for help through the configured local LLM. The Work Week 1.1 module uses the same supplied fixtures.
 

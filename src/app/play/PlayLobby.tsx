@@ -31,8 +31,8 @@ import {
 } from "../scenarios";
 
 /**
- * Play lobby: a table of the scenarios under `content/preset/` and `content/user/` and the floor
- * plans saved in this browser. Presets are read-only (FR-APP-02, SCR-014, SCR-036, SCR-042).
+ * Play lobby: a table of the scenarios under `content/` (test, premade and user) and the
+ * floor plans saved in this browser. Shipped ones are read-only (FR-APP-02, SCR-014, SCR-036, SCR-042).
  */
 export function PlayLobby({
   storage,

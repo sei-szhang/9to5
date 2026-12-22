@@ -21,11 +21,14 @@ existing scenarios load unchanged.
 
 ```
 content/
-  preset/<name>/   scenarios that ship with the game (read-only in the app)
+  test/<name>/     shipped scenarios that try and test features (read-only in the app)
+  premade/<name>/  shipped scenarios made to be played (read-only in the app)
   user/<name>/     your own scenarios (git-ignored)
 ```
 
-`content/` holds only those two folders, and each holds nothing but scenario folders. A scenario
+`content/` holds only those three folders, one for each list filter (Test, Premade, User), and each holds nothing but scenario folders (and a README). Shipped
+scenarios have the id `preset/<name>` in either folder, so links and progress survive a move between
+them, and a name is used in only one of the two. A scenario
 folder looks like this:
 
 ```
@@ -36,11 +39,13 @@ content/user/my-office/
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
     social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  sudoku-puzzles-bank.json
+    <game>-puzzles-bank.json   one for each minigame the tasks use
+    image-bank.json  images/*  pictures for walls and floors (optional)
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     the Manifest: how a variant uses the Library
     variants.json            the variants (who plays, where, with which elements)
     setup.json  furnishings.json  player-schedule-setup.json
-    gameplay-rules.json  building-finishes.json  access.json
+    gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json
 ```
 
 The `.scnr` file is named after its folder (`my-office/my-office.scnr`) and works like a C#
@@ -73,7 +78,10 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
 `scheduleBank` (required), `decorationBank` (optional, used by building finishes), `socialQuestionBank` (optional, SCR-160: the questions of the offline social test; without it one built-in question is used) and
-`puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`).
+`imageBank` (optional, SCR-550: pictures for walls and floors) and
+`puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`, one per game: `sudoku-4x4`,
+`sudoku-6x6`, `inbox-sort`, `cable-connect`, `stapler-timing`, `spreadsheet-sum`, `meeting-memory`,
+`copier-jam`, `coffee-run`, `spot-the-typo` or `calendar-tetris`).
 
 **`variants`**: each variant uses the same Blueprint and Library with its own Manifest elements and
 its own player. Variant ids are unique, lower-case words with dashes.
@@ -124,6 +132,9 @@ scores and banked EP are kept per variant, whichever avatar is played. Wherever 
 | `config.playerSchedule` | The Schedule: which schedule entries the player's day uses                 |
 | `config.rules`          | Gameplay rules (no day length: that is a game setting)                     |
 | `config.finishes`       | Building finishes (optional)                                               |
+| `config.access`           | Locked doors and closed floors (optional, SCR-201)                         |
+| `config.pictures`         | Which pictures hang on walls and lie on floors (optional, SCR-550)         |
+| `config.endings`          | The texts a finished week ends with (optional, SCR-572)                    |
 
 The Full Scenario Test's package and its variants file, shortened:
 
@@ -218,7 +229,7 @@ are flagged by the editor's version check; convert them by hand or with Create f
 
 ## The Full Scenario Test and its coverage
 
-`content/preset/full-scenario-test/` is the baseline for testing every schema and element (round 3,
+`content/test/full-scenario-test/` is the baseline for testing every schema and element (round 3,
 14a). When a feature changes or adds a schema field or enum value, put a sample of it in this
 scenario in the same change. `test/presets/full-scenario-coverage.test.ts` walks each schema
 against the scenario's files and fails for any property, enum value or `const` the schemas offer
@@ -299,4 +310,4 @@ Check a package outside the game with `python docs/workweek/tools/check_example.
 
 ## Focused test presets (SCR-150)
 
-Besides the Full Scenario Test, `content/preset/test-minigames/` ("Test: Minigames") and `content/preset/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. `content/preset/test-npc-behaviours/` ("Test: NPC behaviours", SCR-111) does the same for walking coworkers: Devon stays put, Priya walks to random rooms, Theo walks a route and Lena walks a route at fixed times, all starting in or beside the west office. `content/preset/test-meetings/` ("Test: Meetings", SCR-140) keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05. Be in the room while one is starting to join it: the morning sync has opening lines, two quizzes and a reputation question, the huddle a Sudoku and a quiz (SCR-210). `content/preset/test-access/` ("Test: Access", SCR-201) has a door that unlocks at 09:20, a storage door and floor 2 that open as task rewards, a copy room that an answer in Sam's work talk opens, a room whose door starts open, and floor 3 closed until Tuesday. `content/preset/test-epics/` ("Test: Epics", SCR-240) has a three-task epic by the start desk: a sign-in quiz, a parcel errand that unlocks the supply storage and a stock count inside it; finishing all opens floor 2. `content/preset/test-objectives/` ("Test: Objectives", SCR-531) has the Full Scenario Test content and two variants with daily objectives: Nia starts at Reputation 25 and builds up, Vic starts at 75 with high social capital and limits to keep. `content/preset/test-day-features/` ("Test: Places, going home, endings", SCR-570 to 572) has one short task a day, each at a place, going home early every day and an ending picked by Devon's Monday question. A thread that changes a preset sets `modified` in its `.scnr` to the current time (a full ISO timestamp, SCR-191), so the lobby shows "Updated" until it is played again.
+Besides the Full Scenario Test, `content/test/test-minigames/` ("Test: Minigames") and `content/test/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`: three coworkers stand next to Alice's start desk. `content/test/test-npc-behaviours/` ("Test: NPC behaviours", SCR-111) does the same for walking coworkers: Devon stays put, Priya walks to random rooms, Theo walks a route and Lena walks a route at fixed times, all starting in or beside the west office. `content/test/test-meetings/` ("Test: Meetings", SCR-140) keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05. Be in the room while one is starting to join it: the morning sync has opening lines, two quizzes and a reputation question, the huddle a Sudoku and a quiz (SCR-210). `content/test/test-access/` ("Test: Access", SCR-201) has a door that unlocks at 09:20, a storage door and floor 2 that open as task rewards, a copy room that an answer in Sam's work talk opens, a room whose door starts open, and floor 3 closed until Tuesday. `content/test/test-epics/` ("Test: Epics", SCR-240) has a three-task epic by the start desk: a sign-in quiz, a parcel errand that unlocks the supply storage and a stock count inside it; finishing all opens floor 2. `content/test/test-objectives/` ("Test: Objectives", SCR-531) has the Full Scenario Test content and two variants with daily objectives: Nia starts at Reputation 25 and builds up, Vic starts at 75 with high social capital and limits to keep. `content/test/test-day-features/` ("Test: Places, going home, endings", SCR-570 to 572) has one short task a day, each at a place, going home early every day and an ending picked by Devon's Monday question. A thread that changes a preset sets `modified` in its `.scnr` to the current time (a full ISO timestamp, SCR-191), so the lobby shows "Updated" until it is played again.

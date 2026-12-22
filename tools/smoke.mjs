@@ -84,12 +84,15 @@ try {
 
   await begin("full scenario test");
   const row = page.locator("tr", { hasText: "Full Scenario Test" }).first();
-  // Play asks which variant first (SCR-540).
+  // Play asks which avatar and variant first (SCR-540, SCR-620).
   await row.getByRole("link", { name: "Play" }).click();
   const picker = page.getByRole("dialog", { name: "Full Scenario Test" });
-  await picker.getByRole("radio", { name: /Bob/ }).check();
-  await picker.getByText("Coordinator").first().waitFor({ timeout: TIMEOUT });
-  await picker.getByRole("radio", { name: /Alice/ }).check();
+  // The avatar radios are visually hidden, so their labels are clicked.
+  await picker.getByRole("radio", { name: /Coordinator/ }).check();
+  await picker.locator("label", { hasText: "Joy" }).click();
+  await picker.getByText("Joy: Reputation +4").waitFor({ timeout: TIMEOUT });
+  await picker.getByRole("radio", { name: /Analyst/ }).check();
+  await picker.locator("label", { hasText: "Alice" }).click();
   await shot("2b-variant-popup");
   await picker.getByRole("button", { name: "Start as Alice" }).click();
   await page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
@@ -562,7 +565,7 @@ try {
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
   await begin("scenario editor assets");
-  const glbDir = join(ROOT, "content/preset/full-scenario-test/lib/assets");
+  const glbDir = join(ROOT, "content/test/full-scenario-test/lib/assets");
   const glb = readdirSync(glbDir).find((n) => n.endsWith(".glb"));
   const bad = join(OUT, "not-a-model.glb");
   writeFileSync(bad, "this is not a model");

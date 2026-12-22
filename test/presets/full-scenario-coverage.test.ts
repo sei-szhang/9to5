@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
  */
 const ROOT = new URL("../../", import.meta.url);
 const read = (path: string): string => readFileSync(new URL(path, ROOT), "utf8");
-const FOLDER = "content/preset/full-scenario-test/";
+const FOLDER = "content/test/full-scenario-test/";
 
 type Json = Record<string, unknown>;
 const isObject = (v: unknown): v is Json =>
@@ -22,9 +22,6 @@ const DEFAULT_FIGURE =
 
 const FLOOR_DAYS =
   "Two floors besides the start floor cannot show five days; the doors sample every unlock day.";
-
-const LIST_MARK =
-  "Says which list a built-in scenario is in (SCR-510); test scenarios leave it out.";
 
 /** Schema keys that need no sample, each with the reason. */
 const EXEMPT: Readonly<Record<string, string>> = {
@@ -44,9 +41,6 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "access/floors[]/unlocksAt/day = thu": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = fri": FLOOR_DAYS,
   "variants/variants[]/difficulty = medium": "Two variants cannot show all three ratings.",
-  "scenario/collection": LIST_MARK,
-  "scenario/collection = premade": LIST_MARK,
-  "scenario/collection = test": LIST_MARK,
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .scnr (the loader ignores it).",
 };

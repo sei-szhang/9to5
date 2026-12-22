@@ -379,3 +379,9 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - Beyond the tops and bottoms the human named, hoodie, sleeveless, dress and long skirt were added. A dress covers the bottom.
 - A missing first name in a greeting is added in front ("Juno! ..."), which reads well before any line.
+
+## D-901: Details of thought bubbles (SCR-854)
+
+- A mark counts in both directions, so each line is written about the level, not the direction.
+- Several marks at once give one thought, the furthest from the middle.
+- In first person the cloud is behind the camera, so the thought shows in the chat log only.

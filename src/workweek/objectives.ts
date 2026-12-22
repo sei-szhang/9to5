@@ -7,6 +7,7 @@ import type {
   ObjectiveDay,
   StartValues,
 } from "./objective-schema";
+import type { Thoughts } from "./thoughts";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
 
 /** What a variant says about starting values and daily objectives (SCR-530). */
@@ -14,6 +15,8 @@ export interface VariantRules {
   readonly start?: StartValues | undefined;
   readonly objectives?: readonly ObjectiveDay[] | undefined;
   readonly carryOver?: CarryOver | undefined;
+  /** What the player thinks, when the avatars file says (SCR-854). */
+  readonly thoughts?: Thoughts | undefined;
 }
 
 /** Task titles and epic names by id, for objective texts. */

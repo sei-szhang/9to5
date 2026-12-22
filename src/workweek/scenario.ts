@@ -26,6 +26,7 @@ import {
   type VariantIntro,
 } from "./package";
 import { greetByName } from "./greeting";
+import { mergeThoughts, type Thoughts } from "./thoughts";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
 import { buildScenarioWorld, windowConfig, type ScenarioWorld } from "./world";
 
@@ -249,6 +250,16 @@ export function checkReferences(
   return out;
 }
 
+/** `{title}` in a thought is the job of the variant played. */
+function withTitle(thoughts: Thoughts | undefined, title: string): Thoughts | undefined {
+  if (!thoughts) return undefined;
+  return JSON.parse(
+    JSON.stringify(thoughts).replaceAll("{title}", () =>
+      JSON.stringify(title || "new hire").slice(1, -1),
+    ),
+  ) as Thoughts;
+}
+
 /** The files with the player's first name in every greeting. */
 function greeting(files: ScenarioFiles, played: PlayedVariant | undefined): ScenarioFiles {
   if (!played) return files;
@@ -262,6 +273,7 @@ function playedWith(files: ScenarioFiles, played: PlayedVariant | undefined) {
     variant: {
       ...played,
       intro: withPlayerName(played.intro, played.player),
+      thoughts: withPlayerName(withTitle(played.thoughts, played.player.title), played.player),
       start: startWith(played.start, played.adjust, files.rules.reputation),
     },
   };
@@ -380,6 +392,7 @@ export function loadPackage(
       start: v.start,
       objectives: v.objectives,
       carryOver: v.carryOver,
+      thoughts: mergeThoughts(read.pkg.thoughts, who.thoughts),
     },
   });
 }

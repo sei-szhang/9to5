@@ -169,7 +169,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         recap={recap}
         blocked={chatBlocked(o, hud)}
         openSignal={chatOpen}
-        greetSink={greet.sink}
+        {...greet.sinks}
         events={events}
       />
       <DayAndComputer
@@ -618,6 +618,7 @@ function PlayChat(props: {
   /** Counts up each time the start menu's Chat line is chosen. */
   readonly openSignal: number;
   readonly greetSink: { current: ((id: string, text: string) => void) | undefined };
+  readonly thoughtSink: { current: ((text: string) => void) | undefined };
   /** The notification history for the Notifications and Updates tabs (also the source of time stamps). */
   readonly events: EventLog;
 }): JSX.Element {
@@ -648,6 +649,7 @@ function PlayChat(props: {
       openSignal={props.openSignal}
       greetSink={props.greetSink}
       logSink={recap.logs.chat}
+      thoughtSink={props.thoughtSink}
       events={props.events}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
     />
@@ -871,14 +873,26 @@ function useViewRefs(): {
 
 /** Coworker greetings (SCR-170): the line comes from the run, the chat shows it. */
 function useGreeting(run: WorkWeekRun | undefined): {
-  readonly sink: { current: ((id: string, text: string) => void) | undefined };
+  /** What the chat fills: greetings and the run's thoughts (SCR-854) are drawn there. */
+  readonly sinks: {
+    readonly greetSink: { current: ((id: string, text: string) => void) | undefined };
+    readonly thoughtSink: { current: ((text: string) => void) | undefined };
+  };
   readonly say: (id: string) => void;
 } {
   const sink = useRef<((id: string, text: string) => void) | undefined>(undefined);
   const latest = useRef(run);
   latest.current = run;
+  const thoughts = useRef<((text: string) => void) | undefined>(undefined);
+  useEffect(
+    () =>
+      run?.onThought((text) => {
+        thoughts.current?.(text);
+      }),
+    [run],
+  );
   return {
-    sink,
+    sinks: { greetSink: sink, thoughtSink: thoughts },
     say: (id) => {
       const line = latest.current?.greetingLine(id);
       if (line) sink.current?.(id, line.text);

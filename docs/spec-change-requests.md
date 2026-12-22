@@ -1610,3 +1610,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: portraits and the editor's 3D figure have a white background; the Reputation and social sliders of Visualize are drawn like the game's bars, in their colors.
 - Reason: human asked; dark skin was hard to see.
 - Impact on other modules / phases: none on data formats.
+
+## SCR-854: Thought bubbles
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Thoughts").
+- Change: the avatars file takes optional `thoughts`, for everyone and per avatar. The player thinks one when Reputation or a social capital reaches or passes a mark, and after closing a minigame midway.
+- Reason: human asked.
+- Impact on other modules / phases: data format of `cfg/avatars.json`; `workweek` (marks, run), `game` (chat), `render` (cloud). The Full Scenario Test and Test: social and reputation hold thoughts.

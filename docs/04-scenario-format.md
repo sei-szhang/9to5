@@ -98,6 +98,17 @@ ending) says `{player}`, the chosen avatar's full name is shown; `{first}` and `
 A version 1 avatars file (one `name` per avatar, `avatars.v1.schema.json`) still loads: the first word
 is the first name and the rest the last name. The visual editor writes version 2 on its first change.
 
+**Thoughts.** A version 2 avatars file may hold `thoughts` for everyone, and each avatar its own. A
+thought is a cloud over the player's head and a line in the chat. `reputation` has lines at 0, 25, 40,
+60, 75 and 100; `skill`, `vibe`, `power` and `rules` at -100, -75, -50, -25, -10, 10, 25, 50, 75 and
+100; `break` is said after closing a minigame midway. Each is a list of up to 10 lines of up to 120
+characters, one of which is picked. An avatar's own lines take the place of everyone's for that mark.
+`{first}`, `{last}`, `{player}` and `{title}` (the variant's job) are filled in. A value sets off a
+thought when it reaches or passes a mark in either direction; when several do at once, the most extreme
+one is said, and one that comes while a dialog is open waits for it to close. A mark without lines is
+silent; without `break` lines the player thinks "Whew, I need a break." The visual editor keeps
+thoughts but does not edit them.
+
 Older variants files still load. Version 2 held `avatars` beside `variants`; version 1 variants each
 hold a `player` (name, title, start room, looks), and each player becomes an avatar that stays its
 variant's default. Such a scenario has no `avatars` field in its `.scnr`, and its **Avatars** tab offers

@@ -1,4 +1,4 @@
-import { THOUGHT_BUBBLE, type LlmMessage, type Vec2 } from "../core";
+import { THOUGHT_BUBBLE, THOUGHT_PREFIX, type LlmMessage, type Vec2 } from "../core";
 import {
   isRepeat,
   parseScores,
@@ -257,6 +257,12 @@ export class ChatController {
     if (!this.thinking.has(personId)) this.bubble(personId, text);
   }
 
+  /** The player has a thought: a cloud over their head and a line in the chat (SCR-854). */
+  muse(text: string): void {
+    this.add("system", "", `You think: "${text}"`);
+    this.bubble(PLAYER_ID, text, THOUGHT_PREFIX);
+  }
+
   private think(who: string): void {
     this.thinking.add(who);
     this.clearBubbleTimer(who);
@@ -321,10 +327,10 @@ export class ChatController {
     for (const fn of this.listeners) fn();
   }
 
-  private bubble(who: string, text: string): void {
+  private bubble(who: string, text: string, prefix = ""): void {
     const set = this.deps.setTimer ?? ((fn, ms) => setTimeout(fn, ms));
     this.clearBubbleTimer(who);
-    this.deps.speak(who, truncateBubble(text));
+    this.deps.speak(who, prefix + truncateBubble(text));
     this.timers.set(
       who,
       set(() => {

@@ -15,7 +15,7 @@ describe("Settings schema (doc 03 §5)", () => {
         perfStats: false,
       },
       game: { dayLengthMinutes: 6 },
-      ui: { units: "imperial" },
+      ui: { units: "imperial", scale: "auto" },
     });
   });
 

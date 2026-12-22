@@ -1,6 +1,12 @@
 import { useEffect, useState } from "preact/hooks";
 import type { JSX } from "preact";
-import { defaultSettings, parseSettings, type LlmHealth, type Settings } from "../../core";
+import {
+  defaultSettings,
+  parseSettings,
+  UI_SCALES,
+  type LlmHealth,
+  type Settings,
+} from "../../core";
 import {
   Button,
   Field,
@@ -310,6 +316,7 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
           update((s) => (s.graphics.perfStats = v));
         }}
       />
+      <UiScaleField draft={draft} update={update} />
       <div class="ui-field">
         <span class="ui-field__label">Units</span>
         <Segmented
@@ -371,6 +378,23 @@ function confirmRestore(services: AppServices, tabLabel: string): Promise<boolea
       </>
     ),
   });
+}
+
+function UiScaleField({ draft, update }: SectionProps): JSX.Element {
+  return (
+    <div class="ui-field">
+      <span class="ui-field__label">UI scale</span>
+      <Segmented
+        name="ui-scale"
+        legend="UI scale"
+        value={draft.ui.scale}
+        options={UI_SCALES.map((v) => ({ value: v, label: v === "auto" ? "Auto" : `${v}%` }))}
+        onChange={(v) => {
+          update((s) => (s.ui.scale = v));
+        }}
+      />
+    </div>
+  );
 }
 
 /** Restores the defaults of the settings the tab shows; the change stays a draft until saved. */

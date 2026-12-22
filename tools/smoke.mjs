@@ -395,7 +395,9 @@ try {
   await begin("map popup");
   // A click on the stairs on the full-floor map opens its popup, and "Go to Floor 2" there takes
   // the player upstairs (SCR-230).
-  await page.keyboard.press("KeyM");
+  // Opened from the minimap, as on a touch screen: a key pressed right after the Esc above can
+  // still be swallowed by the closing panel on a slow runner.
+  await page.locator(".play__minimap").click();
   const map = page.getByRole("dialog", { name: "Building map" });
   await map.waitFor({ timeout: TIMEOUT });
   // The map draws itself after it appears, so wait for it to place the stairs.

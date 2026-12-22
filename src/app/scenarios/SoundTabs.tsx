@@ -273,7 +273,8 @@ export function AudioBankPreview(props: Props): JSX.Element {
               <span>
                 <strong>{c.label}</strong>{" "}
                 <span class="muted">
-                  {c.file}{" "}
+                  {c.file}
+                  {c.credit ? `, by ${c.credit}` : ""}{" "}
                   {bytes ? `(${String(Math.ceil(bytes.byteLength / 1024))} KB)` : "(no file yet)"}
                 </span>
               </span>

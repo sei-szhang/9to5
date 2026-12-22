@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { answerSocial, LaunchWeekBot, launchWeek } from "../helpers/launch-week";
 import { REPUTATION_MARKS, SOCIAL_MARKS, type WorkWeekRun } from "../../src/workweek";
-import { scenarioSounds, soundPlan } from "../../src/game/sound/plan";
+import { scenarioSounds } from "../../src/game/sound/plan";
 import { Playtest } from "../helpers/playtest";
 
 const ALL_DAYS = [true, true, true, true, true];
@@ -136,32 +136,14 @@ describe("Launch Week's locks", () => {
   });
 });
 
-describe("Launch Week's music (SCR-920)", () => {
-  const { files } = launchWeek();
-  const floors = files.sounds?.music?.floors ?? [];
-
-  it("plays on every floor, also before its own files are made", () => {
-    const plan = scenarioSounds(launchWeek());
-    expect(floors).toHaveLength(3);
-    for (const f of floors) expect(plan?.musicOf(f.floorId)).toBeDefined();
-  });
-
-  it("uses a file as soon as it is there: the theme everywhere, a floor's version on its floor", () => {
-    const theme = files.sounds?.music?.default ?? "";
-    const file = files.audioBank?.clips.find((c) => c.id === theme)?.file;
-    expect(file).toBe("audio/launch-week.mp3");
-    const bytes = new Uint8Array([1]);
-    const [first, second] = floors;
-    const plan = soundPlan(
-      files.sounds,
-      new Map([
-        [theme, bytes],
-        [first?.clipId ?? "", bytes],
-      ]),
-    );
-    expect(plan.clips.get(theme)).toBe(bytes);
-    expect(plan.musicOf(first?.floorId ?? "")).toBe(first?.clipId);
-    expect(plan.musicOf(second?.floorId ?? "")).toBe(theme);
+describe("Launch Week's music (SCR-930)", () => {
+  it("plays its own theme on every floor", () => {
+    const scenario = launchWeek();
+    const plan = scenarioSounds(scenario);
+    for (const floor of ["f1-floor", "f2-floor", "f3-floor"])
+      expect(plan?.musicOf(floor)).toBe("wind-up-waltz");
+    expect(plan?.clips.get("wind-up-waltz")).toBeDefined();
+    expect(scenario.files.audioBank?.clips[0]?.credit).toBe("Gemini");
   });
 });
 

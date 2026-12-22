@@ -44,6 +44,7 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - Scenarios kept in the browser can be moved to the connected folder (SCR-842).
 - Launch Week has floor music, outfits, themed thoughts and ending lines for social capital
   (SCR-920).
+- Launch Week plays "Wind-up Waltz" on every floor; a sound can say who made it (SCR-930).
 
 ## 2.0 (2026-12-22)
 

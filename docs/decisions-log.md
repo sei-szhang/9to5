@@ -416,3 +416,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - The low and high greetings are now the middle "hey" two semitones down and up, in place of two much lower and higher hums (human found them too extreme).
 - The Full Scenario Test's own sound files are tenth-of-a-second test tones; their labels say so.
+
+## D-980: Preparing Wind-up Waltz (SCR-930)
+
+- Same treatment as the menu tracks: 96 kbps stereo, about -18 LUFS. The quiet tail at the end is cut
+  so that the loop has no long gap. It is not in the menu's playlist.

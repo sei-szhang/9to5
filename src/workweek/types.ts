@@ -660,6 +660,8 @@ export interface AudioClip {
   readonly file: string;
   /** How it should sound; added to the prompt an audio AI gets. */
   readonly mood?: string;
+  /** Who made it, a person or an AI. */
+  readonly credit?: string;
 }
 
 /** `9to5-audio-bank`: the sounds a scenario can play. */

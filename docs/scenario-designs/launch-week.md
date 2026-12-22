@@ -244,16 +244,7 @@ Most minigame tasks only name a game and a difficulty, and the game draws one of
 
 ## Music and thoughts
 
-**Music.** One playful theme plays on every floor: a small toy marching along, whose melody stumbles, rests for a beat and hops back up. The files go in `lib/audio/`:
-
-| File                      | Plays                                       |
-| ------------------------- | ------------------------------------------- |
-| `launch-week.mp3`         | On every floor without a version of its own |
-| `launch-week-floor-1.mp3` | Floor 1: busy and homely                    |
-| `launch-week-floor-2.mp3` | Floor 2: bright and inventive               |
-| `launch-week-floor-3.mp3` | Floor 3: fond and full of wonder            |
-
-A file works as soon as it is there. Until `launch-week.mp3` exists, the built-in track “Desk Bell Routine” plays, because the theme’s clip has the same id. Sound effects and greetings are the built-in ones, and each coworker keeps one voice.
+**Music.** “Wind-up Waltz”, made by Gemini from a description of the story, plays on every floor (`lib/audio/wind-up-waltz.mp3`). Sound effects and greetings are the built-in ones, and each coworker keeps one voice.
 
 **Thoughts.** What the player thinks when Reputation or a social capital reaches a mark stays with toys, springs, cake and falling over. Each avatar also has a few lines of their own, such as Amara pausing “the experiment”.
 

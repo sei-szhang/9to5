@@ -4,32 +4,12 @@
   "id": "launch-week-audio",
   "clips": [
     {
-      "id": "game-desk-bell-routine",
-      "label": "Launch Week",
+      "id": "wind-up-waltz",
+      "label": "Wind-up Waltz",
       "kind": "music",
-      "file": "audio/launch-week.mp3",
+      "file": "audio/wind-up-waltz.mp3",
+      "credit": "Gemini",
       "mood": "The playful theme of a small toy company: toy piano, clarinet and pizzicato strings, a melody that stumbles, rests for a beat and hops back up."
-    },
-    {
-      "id": "floor-1",
-      "label": "Launch Week, floor 1",
-      "kind": "music",
-      "file": "audio/launch-week-floor-1.mp3",
-      "mood": "The theme, busy and homely: marimba and pizzicato strings, a soft wind-up tick."
-    },
-    {
-      "id": "floor-2",
-      "label": "Launch Week, floor 2",
-      "kind": "music",
-      "file": "audio/launch-week-floor-2.mp3",
-      "mood": "The theme, bright and inventive: clarinet and vibraphone over a bouncy bass."
-    },
-    {
-      "id": "floor-3",
-      "label": "Launch Week, floor 3",
-      "kind": "music",
-      "file": "audio/launch-week-floor-3.mp3",
-      "mood": "The theme, fond and full of wonder: music box and felt piano over quiet strings."
     }
   ]
 }

@@ -621,3 +621,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A locked door gets a padlock on the maps once the player has come near it, and loses it when it opens. The full map marks a floor "(locked)" once the player has met that lock. What was encountered is saved with the explored rooms.
 - Reason: Human feedback: access status is shown on the map as you encounter it.
 - Impact on other modules / phases: game (`access-map.ts`, discovery state gains an optional field).
+
+## SCR-230: Map info popups instead of tooltips
+- Date / milestone: 2026-12-22 / round 3c
+- Status: implemented-pending-spec
+- Spec sections affected: Full map and minimap (SCR-022: click a room to walk there).
+- Change: A click or tap on a point of interest of the full map (room, door, stairs or elevator, coworker, computer, meeting room) opens an info popup and no longer walks at once. The popup shows what it is, where it is, who is in an explored room, and the lock state the player has met. Its commands walk there: "Go here", or "Go to <floor>" (stairs and elevators offer one per floor they serve; disabled for a floor known to be locked). A coworker's popup follows them as they walk. A click outside every point of interest closes the popup and no longer walks there. The maps have no hover tooltips. A click on the minimap still opens the full map, and a click on a room in the search results still walks there.
+- Reason: Human feedback: the map is getting crowded, and touch screens have no hover.
+- Impact on other modules / phases: game (`map-info.ts`, `MapPopup.tsx`, `FloorMap.tsx`, `session.ts`).

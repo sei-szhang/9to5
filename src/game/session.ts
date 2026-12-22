@@ -13,7 +13,6 @@ import {
   createRenderer,
   drawMinimapBase,
   drawMinimapPlayer,
-  fromMinimap,
   toMinimap,
   minimapTransform,
   type MinimapTransform,
@@ -51,10 +50,11 @@ import {
   type FirstPersonInput,
 } from "./first-person";
 import type { MapMarker } from "./discovery";
+import { mapMarkers, mapSources, type MapCommand, type MapSources } from "./map-info";
 import { GreetingWatcher, type AccessState } from "../workweek";
-import { accessMarkers, encounterAccess, knownFloorAccess } from "./access-map";
+import { encounterAccess, knownFloorAccess } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
-import { Discovery, drawMarkers, markerAt, shownRooms, type DiscoveryState } from "./discovery";
+import { Discovery, drawMarkers, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge, FirstPersonCamera } from "../render";
 import type { RunStats } from "./run-stats";
 import { entranceSpot, type RoomEntrance } from "../workweek";
@@ -475,6 +475,8 @@ export class GameSession {
       /** Game clock as walkers see it. */
       clock: () => this.clock(),
       playerPos: () => this.sim.playerTransform().pos,
+      /** Stairs and elevators of the floor on screen, for clicking them on the map (SCR-230). */
+      links: () => this.sim.model.connectors.map((c) => ({ kind: c.kind, position: c.position })),
       /** First-person state and where the player faces (SCR-049). */
       firstPerson: () => this.fp !== undefined,
       facing: () => this.playerFacing(),
@@ -543,11 +545,39 @@ export class GameSession {
 
   /** Map symbols of explored rooms on `floorId`, and of the locks the player knows there. */
   discoveredMarkers(floorId: string): readonly MapMarker[] {
-    const markers = this.discovery.visible(this.options.scene?.markers ?? [], floorId);
-    const access = this.options.access;
-    return access
-      ? [...accessMarkers(this.discovery, access, this.models.get(floorId)), ...markers]
-      : markers;
+    const markers = this.options.scene?.markers ?? [];
+    return mapMarkers(this.discovery, this.options.access, markers, this.models.get(floorId));
+  }
+
+  /** What the map's info popups read about `floorId` (SCR-230). */
+  mapSources(floorId: string): MapSources {
+    const scene = this.options.scene;
+    return mapSources({
+      spec: this.spec,
+      model: (id) => this.models.get(id),
+      floorId,
+      playerFloorId: this.sim.model.floorId,
+      discovery: this.discovery,
+      access: this.options.access,
+      markers: scene?.markers ?? [],
+      person: (id) => scene?.decor.coworkers.find((c) => c.id === id),
+    });
+  }
+
+  /** Runs a map popup's command: walks there, by the named stairs or elevator if it is here. */
+  runMapCommand(c: MapCommand): void {
+    const here = this.sim.model.floorId;
+    const zone = this.sim.model.connectors.find((z) => z.connectorId === c.via);
+    if (zone && c.floorId !== here && this.options.access?.message(c.floorId) === undefined) {
+      const leg = { connectorId: zone.connectorId, position: zone.position, floorId: c.floorId };
+      this.followLeg(c.floorId, c.target, leg);
+      return;
+    }
+    const target =
+      c.floorId !== here || this.sim.nav.canStand(c.target)
+        ? c.target
+        : (this.sim.nav.nearestStandable(c.target, SPOT_USE_M) ?? c.target);
+    this.goTo(c.floorId, target);
   }
 
   /** Whether a floor is locked, once the player knows (SCR-204); undefined for other floors. */
@@ -1166,14 +1196,6 @@ export class GameSession {
     drawMinimapPlayer(ctx, this.minimapT, t.pos, t.facing, this.renderer.viewDirection());
   }
 
-  /** Label of the discovered symbol under a minimap pixel, for hover text. */
-  minimapHover(px: Vec2): string | undefined {
-    if (!this.minimapT) return undefined;
-    const p = fromMinimap(this.minimapT, px);
-    return markerAt(this.discoveredMarkers(this.sim.model.floorId), p, 8 / this.minimapT.scale)
-      ?.label;
-  }
-
   private countFps(now: number): void {
     this.fpsFrames += 1;
     if (now - this.fpsSince >= 1000) {
@@ -1251,6 +1273,11 @@ export class GameSession {
       this.options.onNotice(`No stairs or elevator on this floor lead toward ${name}.`);
       return false;
     }
+    this.followLeg(floorId, target, leg);
+    return true;
+  }
+
+  private followLeg(floorId: string, target: Vec2, leg: RouteLeg): void {
     const from = this.sim.model.floorId;
     this.route = { floorId, target, leg, legFrom: from, tick: this.sim.tick, chosen: false };
     this.queue.push({
@@ -1260,7 +1287,6 @@ export class GameSession {
       interact: leg.connectorId,
     });
     this.marker = undefined;
-    return true;
   }
 
   /** Answers the route's floor choice, and starts the next leg after each arrival. */
@@ -1565,12 +1591,6 @@ export class GameSession {
       if (!this.fp) this.renderer.zoomBy(Math.sign(e.deltaY));
     });
     // A click on the minimap opens the full-floor map; it no longer walks there.
-    on(this.options.minimap, "pointermove", (e) => {
-      const r = this.options.minimap.getBoundingClientRect();
-      const k = this.options.minimap.width / Math.max(r.width, 1);
-      const label = this.minimapHover([(e.clientX - r.left) * k, (e.clientY - r.top) * k]);
-      this.options.minimap.title = label ?? "";
-    });
     on(this.options.minimap, "pointerdown", () => {
       this.options.onOpenMap?.();
     });

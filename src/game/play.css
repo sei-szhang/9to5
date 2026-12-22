@@ -338,6 +338,33 @@
   border-radius: var(--radius-md);
   background: #14171b;
   cursor: pointer;
+  touch-action: manipulation;
+}
+/* Info popup of a point of interest (SCR-230); placed beside the point by MapPopup. */
+.play__map-popup {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: min(260px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+}
+@media (max-width: 640px) {
+  .play__map-popup {
+    inset: auto 0 0 !important;
+    width: 100%;
+    max-height: 50%;
+  }
+  .play__map-popup[data-dock="top"] {
+    inset: 0 0 auto !important;
+  }
 }
 .play__map-results {
   flex: 0 0 16rem;

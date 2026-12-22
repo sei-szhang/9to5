@@ -411,3 +411,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Engine tests that need a rich scenario (lock softlocks, task chains) load their own copy from
   `test/fixtures/scenarios/`, which is not built into the game.
 - Every timed unlock is on Monday morning, so nothing waits for a later day.
+
+## D-960: Greeting voices closer together
+
+- The low and high greetings are now the middle "hey" two semitones down and up, in place of two much lower and higher hums (human found them too extreme).
+- The Full Scenario Test's own sound files are tenth-of-a-second test tones; their labels say so.

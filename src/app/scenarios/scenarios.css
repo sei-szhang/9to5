@@ -562,7 +562,7 @@
   background: var(--vis-color);
 }
 
-/* Library → Audio → Preview: one row per clip, buttons at the end (SCR-820). */
+/* Library → Audio → Preview: one row per clip, Play first (SCR-820, SCR-910). */
 .scn-sounds {
   display: grid;
   gap: var(--space-2);
@@ -574,6 +574,8 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
-  justify-content: space-between;
   overflow-wrap: anywhere;
+}
+.scn-sounds li > .ui-button:first-child {
+  min-width: 4.5rem;
 }

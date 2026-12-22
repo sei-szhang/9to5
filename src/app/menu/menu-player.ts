@@ -16,6 +16,8 @@ export interface PlayerState {
   readonly index: number;
   /** False once the person pressed Pause. */
   readonly on: boolean;
+  /** True while something else is being listened to: the music waits and its keys are off. */
+  readonly held: boolean;
 }
 
 /** The part of an audio element the player uses, so tests can pass their own. */
@@ -38,11 +40,11 @@ export interface MenuSound {
 }
 
 /**
- * The main menu's music: the built-in tracks one after another, or one repeated, or in random
- * order. It plays on the menu screens; a browser lets it start at the first click, tap or key.
+ * The menus' music: the built-in tracks one after another, or one repeated, or in random
+ * order. It plays on every screen but a run; a browser lets it start at the first click, tap or key.
  */
 export class MenuPlayer {
-  private readonly current = signal<PlayerState>({ index: 0, on: true });
+  private readonly current = signal<PlayerState>({ index: 0, on: true, held: false });
   private element: AudioElement | undefined;
   private active = false;
   private sound: MenuSound = { volume: 0.5, muted: false, repeat: false, shuffle: false };
@@ -56,7 +58,27 @@ export class MenuPlayer {
     return this.current;
   }
 
-  /** Whether the music should be heard now: on a menu screen or not, and how. */
+  /**
+   * Silences the music until the returned release is called, for the sound preview (SCR-910).
+   * Pause and the place in the track are kept.
+   */
+  hold(): () => void {
+    this.holds += 1;
+    this.held();
+    return () => {
+      this.holds -= 1;
+      this.held();
+    };
+  }
+
+  private holds = 0;
+
+  private held(): void {
+    this.current.value = { ...this.current.peek(), held: this.holds > 0 };
+    this.sync();
+  }
+
+  /** Whether the music should be heard now: in a run or not, and how. */
   set(active: boolean, sound: MenuSound): void {
     this.active = active;
     this.sound = sound;
@@ -75,16 +97,17 @@ export class MenuPlayer {
     const { index } = this.current.value;
     const other = 1 + Math.floor(this.random() * (n - 1));
     const move = this.sound.shuffle && step === 1 && n > 1 ? other : step;
-    this.current.value = { index: (index + move + n) % n, on: true };
+    this.current.value = { ...this.current.value, index: (index + move + n) % n, on: true };
     this.element = undefined;
     this.sync();
   }
 
   /** Starts or stops the element to match what is wanted. */
   sync(): void {
-    const play = this.active && this.current.value.on;
+    const { on, held, index } = this.current.peek();
+    const play = this.active && on && !held;
     if (!play && !this.element) return;
-    const track = TRACKS[this.current.value.index];
+    const track = TRACKS[index];
     if (!this.element && track) {
       this.stopOld();
       const element = this.create();
@@ -113,7 +136,7 @@ export class MenuPlayer {
   }
 }
 
-/** The one player of the app: the menu shows its controls. */
+/** The one player of the app: the menus show its controls. */
 export const menuPlayer = new MenuPlayer(
   () => (typeof Audio === "undefined" ? undefined : new Audio()),
   () => (performance.now() % 997) / 997,
@@ -130,12 +153,9 @@ export function menuSound(settings: Settings): MenuSound {
   };
 }
 
-/**
- * Plays the menu music on the menu screens. Not in a run, and not in the Scenario Editor, which
- * previews sounds.
- */
+/** Plays the menu music everywhere but in a run. */
 export function useMenuMusic(services: AppServices, route: Route, param: string | undefined): void {
-  const active = route !== "plans" && !(route === "play" && param !== undefined);
+  const active = !(route === "play" && param !== undefined);
   const sound = menuSound(services.settings.shown.value);
   useEffect(() => {
     menuPlayer.set(active, sound);

@@ -10,6 +10,7 @@ import type { SpikeRunner } from "./diagnostics/spike-runner";
 import { ManualScreen } from "./manual/ManualScreen";
 import { MainMenu } from "./menu/MainMenu";
 import { useMenuMusic } from "./menu/menu-player";
+import { MiniPlayer } from "./menu/MiniPlayer";
 import { hrefFor, type Route } from "./router";
 import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
@@ -71,6 +72,7 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
       <main class="app-main" id="main">
         {screen}
       </main>
+      <MiniPlayer services={services} hidden={fullscreen} />
       <StatusArea store={services.status} context={buildLabel()} />
       <ModalHost store={services.modals} />
     </div>
@@ -85,7 +87,7 @@ function renderScreen(
 ): JSX.Element {
   switch (route) {
     case "menu":
-      return <MainMenu services={services} />;
+      return <MainMenu />;
     case "play":
       return param === undefined ? (
         <PlayLobby storage={services.storage} modals={services.modals} />

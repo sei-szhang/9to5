@@ -1688,3 +1688,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Impact on other modules / phases: the ids `preset/test-access`, `preset/test-day-features`,
   `preset/test-npc-behaviours` and `preset/test-social-reputation` are gone, so their links and
   records no longer match anything.
+
+## SCR-910: The music player on every menu screen
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md; replaces the "main menu only" player of SCR-821 and D-870.
+- Change: the music player shows on every screen except a run, the Scenario Editor included, and the music now plays there too. On Library → Audio → Preview the music waits and the player's buttons are disabled; leaving the tab resumes from the same place if it was playing. Each preview row starts with its Play button.
+- Reason: human asked for it.
+- Impact on other modules / phases: `app` only.

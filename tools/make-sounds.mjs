@@ -127,10 +127,6 @@ function tune(seconds, notes) {
 }
 
 /** Vowel shapes: the two lowest resonances of a mouth, in hertz. */
-const HUM = [
-  [280, 1000],
-  [280, 1050],
-];
 const HEY = [
   [560, 1800],
   [330, 2250],
@@ -155,8 +151,7 @@ function voice(length, pitch, bend, shape, breath = 0) {
   return out;
 }
 
-/** "Hm!" rises then settles; "hey" opens with breath and lifts. */
-const hmm = (pitch) => voice(0.38, pitch, (k) => 1 + 0.28 * Math.sin(Math.PI * k * 0.8), HUM);
+/** "Hey": opens with breath and lifts. The three voices differ only a little in pitch. */
 const hey = (pitch) => voice(0.36, pitch, (k) => 1.05 + 0.2 * k, HEY, 1.2);
 
 const C5 = 523.25;
@@ -216,9 +211,9 @@ const SOUNDS = {
     ]),
     0.45,
   ],
-  "hello-low": [hmm(112), 0.4],
+  "hello-low": [hey(148), 0.4],
   "hello-mid": [hey(165), 0.4],
-  "hello-high": [hmm(232), 0.35],
+  "hello-high": [hey(184), 0.4],
 };
 
 /** 16-bit PCM scaled to `peak`, with the last 10 ms faded out. */

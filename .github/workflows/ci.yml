@@ -17,21 +17,18 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build-test:
-    name: Lint, test, build
+  # Fast static checks. Runs in parallel with the tests and the build.
+  checks:
+    name: Lint and checks
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-
       - uses: actions/setup-node@v5
         with:
           node-version: 26 # matches the owner's laptop and the node:26 GitLab image (D-031)
           cache: npm
-
-      - name: Install
-        run: npm ci --no-audit --no-fund
-
+      - run: npm ci --no-audit --no-fund
       - name: Lint
         run: npm run lint
       - name: Format
@@ -44,12 +41,65 @@ jobs:
         run: npm run paths
       - name: Presets up to date
         run: node tools/make-presets.mjs --check
+      - name: Content packs
+        shell: bash
+        run: for f in test/fixtures/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
 
+  # The unit, golden and e2e tests, split into 3 shards that run at the same time. Each shard writes
+  # a blob report (with its coverage); the report job merges them and enforces the thresholds.
+  test:
+    name: Tests (shard ${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - name: Unit and golden tests with coverage
+        env:
+          SHARDED: "1"
+        run: npx vitest run --project unit --coverage --reporter=blob --reporter=default --shard=${{ matrix.shard }}/3
+      - name: Upload blob report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: vitest-blob-${{ matrix.shard }}
+          path: .vitest/blob/
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: ignore
+
+  # Merges the shards: coverage summary and thresholds, junit.xml, lines of code.
+  report:
+    name: Test report and coverage
+    needs: test
+    if: always() && needs.test.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: vitest-blob-*
+          path: .vitest/blob
+          merge-multiple: true
+      - name: Merge shards and check coverage thresholds
         shell: bash
         run: |
           set -o pipefail
-          npm run test:coverage 2>&1 | tee test-output.log
+          npx vitest --merge-reports --coverage --reporter=default --reporter=junit 2>&1 | tee test-output.log
       - name: Coverage summary
         if: always()
         shell: bash
@@ -60,7 +110,6 @@ jobs:
             sed -n '/Coverage summary/,/^=\+$/p' test-output.log | sed 's/\x1b\[[0-9;]*m//g'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-
       - name: Lines of code
         if: always()
         shell: bash
@@ -74,40 +123,6 @@ jobs:
             cat test-output/sloc.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Content packs
-        shell: bash
-        run: for f in test/fixtures/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
-
-      - name: Build 9to5.html
-        run: npm run build
-      - name: Size budget
-        shell: bash
-        run: |
-          npm run size-budget
-          (cd dist && sha256sum 9to5.html > 9to5.html.sha256)
-          echo "Built \`9to5.html\`: $(du -h dist/9to5.html | cut -f1), commit ${GITHUB_SHA::10}" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Browser smoke test
-        run: npm run smoke
-      - name: Upload smoke screenshots
-        if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: smoke-screenshots
-          path: test-output/smoke/
-          retention-days: 14
-          if-no-files-found: ignore
-
-      - name: Upload 9to5.html
-        uses: actions/upload-artifact@v5
-        with:
-          name: 9to5-html-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            dist/9to5.html
-            dist/9to5.html.sha256
-          retention-days: 30
-
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v5
@@ -120,6 +135,44 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  # Build, size budget and the browser smoke test.
+  build-smoke:
+    name: Build and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build 9to5.html
+        run: npm run build
+      - name: Size budget
+        shell: bash
+        run: |
+          npm run size-budget
+          (cd dist && sha256sum 9to5.html > 9to5.html.sha256)
+          echo "Built \`9to5.html\`: $(du -h dist/9to5.html | cut -f1), commit ${GITHUB_SHA::10}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Browser smoke test
+        run: npm run smoke
+      - name: Upload smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: smoke-screenshots
+          path: test-output/smoke/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Upload 9to5.html
+        uses: actions/upload-artifact@v5
+        with:
+          name: 9to5-html-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            dist/9to5.html
+            dist/9to5.html.sha256
+          retention-days: 30
       - name: Prepare Pages site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
         shell: bash
@@ -132,6 +185,24 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
+  # One check that is green only when every job above is. Keeps the old check name for the PR merge
+  # step; a skipped or cancelled job counts as a failure.
+  build-test:
+    name: Lint, test, build
+    needs: [checks, test, report, build-smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: All jobs passed
+        shell: bash
+        run: |
+          echo '${{ toJSON(needs) }}'
+          test "${{ needs.checks.result }}" = success
+          test "${{ needs.test.result }}" = success
+          test "${{ needs.report.result }}" = success
+          test "${{ needs.build-smoke.result }}" = success
 
   # Live preview of main. Needs Settings > Pages > Source "GitHub Actions" and the repository
   # variable PAGES_ENABLED=true (Settings > Secrets and variables > Actions > Variables).

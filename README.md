@@ -70,7 +70,9 @@ Preset buildings live in `content/preset/{demo,loop}-office/` and are generated 
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
 lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage,
-content packs, build and size budget, the same checks as `npm run ci`. Each run's summary page shows
+content packs, build and size budget, the same checks as `npm run ci`. They run as parallel jobs
+(lint and checks; the tests in 3 shards, merged into one coverage report; build and smoke test),
+and the final **Lint, test, build** check is green only when all of them are. Each run's summary page shows
 the coverage numbers and the lines-of-code table from `scripts/sloc.sh`, and its **Artifacts** section has `9to5-html-<commit>`: download it, unzip,
 and open `9to5.html` in Chrome. Coverage HTML, `junit.xml` and `sloc.json` are in `test-reports`.
 

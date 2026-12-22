@@ -59,15 +59,18 @@ export default defineConfig({
         "src/render/character.ts",
         "src/game/session.ts",
       ],
-      thresholds: {
-        lines: 70,
-        "src/core/**": DOMAIN_THRESHOLD,
-        "src/plan/**": DOMAIN_THRESHOLD,
-        "src/world/**": DOMAIN_THRESHOLD,
-        "src/sim/**": DOMAIN_THRESHOLD,
-        "src/content/**": DOMAIN_THRESHOLD,
-        "src/rules/**": DOMAIN_THRESHOLD,
-      },
+      // Sharded CI runs (SHARDED=1) each see only part of the tests; the merge job enforces these.
+      thresholds: process.env.SHARDED
+        ? {}
+        : {
+            lines: 70,
+            "src/core/**": DOMAIN_THRESHOLD,
+            "src/plan/**": DOMAIN_THRESHOLD,
+            "src/world/**": DOMAIN_THRESHOLD,
+            "src/sim/**": DOMAIN_THRESHOLD,
+            "src/content/**": DOMAIN_THRESHOLD,
+            "src/rules/**": DOMAIN_THRESHOLD,
+          },
     },
   },
 });

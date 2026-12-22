@@ -39,23 +39,47 @@ page.on("console", (m) => {
 });
 
 let step = "start";
+// Called at the top of every step. A dialog still open from the step before is a bug in that step
+// (or in the UI: a leftover overlay swallows the next key press, see #112), so it is reported with
+// its name and closed with Esc, then the step starts clean instead of timing out 30 s later.
+const begin = async (name) => {
+  // Steps named "family: part" are one sequence; dialogs stay open between its parts.
+  const family = (n) => n.split(":")[0];
+  if (family(name) === family(step) && name.includes(":")) {
+    step = name;
+    return;
+  }
+  const open = await page
+    .locator('[role="dialog"]:visible')
+    .evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? e.id ?? "(unnamed)"));
+  const leftover = open.filter((n) => !CARRIED.has(`${step} > ${n}`));
+  step = name;
+  if (leftover.length === 0) return;
+  errors.push(`leftover dialog before step "${name}": ${leftover.join(", ")}`);
+  for (let i = 0; i < 3 && (await page.locator('[role="dialog"]:visible').count()) > 0; i += 1) {
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(150);
+  }
+};
+// "previous step > dialog name" pairs that are meant to carry over into the next step.
+const CARRIED = new Set(["full scenario test > Welcome", "click a coworker > Devon Hale"]);
 const shot = async (name) => {
   await page.screenshot({ path: join(OUT, `${name}.png`) });
   console.log(`ok  ${name}`);
 };
 
 try {
-  step = "menu";
+  await begin("menu");
   await page.goto(PAGE_URL);
   await page.getByRole("heading", { level: 1 }).waitFor({ timeout: TIMEOUT });
   await shot("1-menu");
 
-  step = "play lobby";
+  await begin("play lobby");
   await page.locator('a[href="#/play"]').first().click();
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
   await shot("2-play-lobby");
 
-  step = "full scenario test";
+  await begin("full scenario test");
   const row = page.locator("tr", { hasText: "Full Scenario Test" }).first();
   await row.getByRole("link", { name: "Play" }).click();
   await page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
@@ -64,7 +88,7 @@ try {
     .getByText(/\b\d{1,2}:\d{2} (AM|PM)\b/)
     .first()
     .waitFor({ timeout: TIMEOUT });
-  step = "intro popup and help app";
+  await begin("intro popup and help app");
   // A fresh run opens with the intro (item 7); the clock waits until it is closed.
   const intro = page.getByRole("dialog", { name: "Welcome" });
   await intro.waitFor({ timeout: TIMEOUT });
@@ -91,7 +115,7 @@ try {
   await page.keyboard.press("Escape");
   await computer.waitFor({ state: "detached", timeout: TIMEOUT });
 
-  step = "start menu";
+  await begin("start menu");
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("menuitem", { name: /^Settings/ }).waitFor({ timeout: TIMEOUT });
   await shot("3a-start-menu");
@@ -121,15 +145,15 @@ try {
   if (await settings.isVisible()) throw new Error("Esc opened Settings with nothing open");
   await page.keyboard.press("Escape");
   await menuItem.waitFor({ state: "detached", timeout: TIMEOUT });
-  step = "tasks keys: open";
+  await begin("tasks keys: open");
   // T opens and closes the task list; Esc closes it too.
   const tasks = page.getByRole("dialog", { name: "Tasks" });
   await page.keyboard.press("KeyT");
   await tasks.waitFor({ timeout: TIMEOUT });
-  step = "tasks keys: T closes";
+  await begin("tasks keys: T closes");
   await page.keyboard.press("KeyT");
   await tasks.waitFor({ state: "detached", timeout: TIMEOUT });
-  step = "tasks keys: Esc closes";
+  await begin("tasks keys: Esc closes");
   await page.keyboard.press("KeyT");
   await tasks.waitFor({ timeout: TIMEOUT });
   await page.keyboard.press("Escape");
@@ -149,7 +173,7 @@ try {
   await page.keyboard.press("Escape");
   await settings.waitFor({ state: "detached", timeout: TIMEOUT });
 
-  step = "chat window";
+  await begin("chat window");
   await page.keyboard.press("Enter");
   const chat = page.getByRole("region", { name: "Chat window" });
   await chat.waitFor({ timeout: TIMEOUT });
@@ -161,7 +185,7 @@ try {
   await chat.getByRole("button", { name: "Close chat window" }).click();
   await chat.waitFor({ state: "detached", timeout: TIMEOUT });
 
-  step = "click a coworker";
+  await begin("click a coworker");
   // Walk to a spot a few meters from Devon, then click his chest: the click must hit the person
   // (not the floor behind him), walk up to him and open the talk dialog (issue #111).
   const devon = await page.evaluate(() =>
@@ -211,7 +235,7 @@ try {
   await page.getByText("Delivery lead").first().waitFor({ timeout: TIMEOUT });
   await shot("3f-click-coworker");
 
-  step = "test social interaction";
+  await begin("test social interaction");
   // No LLM in the smoke test: "Test social interaction" asks a question three times (SCR-160).
   const test = page.getByTestId("social-test");
   for (let i = 0; i < 3; i += 1) {
@@ -234,7 +258,7 @@ try {
   await close.click();
   await shot("3f3-social-circles");
 
-  step = "character sheet";
+  await begin("character sheet");
   // The avatar at the top left opens the character sheet, which lists the talk with Devon.
   await page.getByTestId("avatar-button").click();
   const sheet = page.getByRole("dialog", { name: "Character sheet" });
@@ -249,7 +273,7 @@ try {
   await page.keyboard.press("Escape");
   await sheet.waitFor({ state: "detached", timeout: TIMEOUT });
 
-  step = "first person";
+  await begin("first person");
   // The eye button switches to first person at head height (SCR-049): S backs away from Devon
   // (the way we came), D turns in place, and the button switches back.
   const e2e = () =>
@@ -286,7 +310,7 @@ try {
   await page.getByRole("button", { name: "Third-person view" }).click();
   if ((await e2e()).fp) throw new Error("the eye button did not switch back to third person");
 
-  step = "windows";
+  await begin("windows");
   // The west office has windows on its north wall (SCR-180): the floor draws some, and the
   // view from the south shows them.
   const windows = await page.evaluate(() => globalThis.__nineToFiveE2E.windowCount());
@@ -314,7 +338,7 @@ try {
   await shot("3i2-windows-first-person");
   await page.getByRole("button", { name: "Third-person view" }).click();
 
-  step = "walking coworker";
+  await begin("walking coworker");
   // Lena walks her route at fixed times, the first at 09:05 (SCR-110): once she is on her way,
   // a click on her stops her and she turns toward the player.
   await page.waitForFunction(
@@ -368,12 +392,12 @@ try {
   await shot("3h-walking-coworker");
   await page.keyboard.press("Escape");
 
-  step = "scenario editor";
+  await begin("scenario editor");
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
   await shot("4-scenario-editor");
 
-  step = "scenario viewer";
+  await begin("scenario viewer");
   await page
     .locator("tr", { hasText: "Full Scenario Test" })
     .first()
@@ -385,7 +409,7 @@ try {
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
   await shot("5-scenario-viewer");
 
-  step = "scenario editor create from ai";
+  await begin("scenario editor create from ai");
   await page.getByRole("tab", { name: "Create from AI" }).first().click();
   const [download] = await Promise.all([
     page.waitForEvent("download", { timeout: TIMEOUT }),
@@ -395,7 +419,7 @@ try {
   await page.getByRole("button", { name: "Copy AI instructions" }).waitFor();
   await shot("5b-create-from-ai");
 
-  step = "scenario editor unsaved changes";
+  await begin("scenario editor unsaved changes");
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByRole("button", { name: "Create scenario" }).click();
   await page.getByLabel("Scenario name").fill("Smoke Edit");
@@ -424,7 +448,7 @@ try {
   for (let i = 0; i < 100 && (await save.first().isEnabled()); i += 1)
     await page.waitForTimeout(100);
   if (await save.first().isEnabled()) throw new Error("Save did not finish");
-  step = "scenario editor blueprint view and help";
+  await begin("scenario editor blueprint view and help");
   await page.getByRole("tab", { name: "View" }).click();
   await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
   await page.getByRole("button", { name: "Copy problem list" }).waitFor({ timeout: TIMEOUT });
@@ -435,7 +459,7 @@ try {
   await shot("5e-scenario-map-help");
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
-  step = "scenario editor assets";
+  await begin("scenario editor assets");
   const glbDir = join(ROOT, "content/preset/full-scenario-test/lib/assets");
   const glb = readdirSync(glbDir).find((n) => n.endsWith(".glb"));
   const bad = join(OUT, "not-a-model.glb");

@@ -3,7 +3,7 @@ import bestPractices from "../../../docs/scenario-designs/best-practices.md?raw"
 import { fileInstructions, scenarioInstructions } from "./ai-prompts";
 import { PACKAGE_FORMAT } from "../../workweek";
 import { bundledFolder } from "./bundled";
-import { FORMATS, infoOf, peekFormat, USES } from "./formats";
+import { FORMATS, infoOf, peekFormat, PUZZLE_BANK, USES } from "./formats";
 import { schemaDoc } from "./schema-docs";
 import type { ZipEntry } from "./zip";
 
@@ -57,6 +57,9 @@ function filesByFormat(files: ReadonlyMap<string, string>): Map<string, string[]
   return out;
 }
 
+/** Formats no AI is asked to write: the minigame levels are built into the game (SCR-760). */
+const NOT_WRITTEN: readonly string[] = [PUZZLE_BANK];
+
 function addFormat(entries: Map<string, ZipEntry>, format: string): void {
   for (const found of [schemaOf(format), exampleOf(format)]) {
     if (found) entries.set(found[0], entry(found[0], found[1]));
@@ -84,7 +87,7 @@ function filePack(
       ? [...files.keys()]
       : [...new Set([...info.depends, ...(USES[info.format] ?? [])])].flatMap((dep) => {
           const found = byFormat.get(dep) ?? [];
-          if (found.length > 0) addFormat(entries, dep);
+          if (found.length > 0 && !NOT_WRITTEN.includes(dep)) addFormat(entries, dep);
           return found;
         });
   for (const file of needed) {
@@ -104,7 +107,7 @@ function filePack(
 export function writingOrder(): string[] {
   const order: string[] = [];
   const add = (format: string): void => {
-    if (order.includes(format)) return;
+    if (order.includes(format) || NOT_WRITTEN.includes(format)) return;
     for (const dep of infoOf(format)?.depends ?? []) add(dep);
     order.push(format);
   };
@@ -118,7 +121,7 @@ export function writingOrder(): string[] {
  */
 function wholePack(files: ReadonlyMap<string, string>): AiPack {
   const entries = new Map<string, ZipEntry>();
-  for (const f of FORMATS) addFormat(entries, f.format);
+  for (const f of FORMATS) if (!NOT_WRITTEN.includes(f.format)) addFormat(entries, f.format);
   for (const [name, text] of files) entries.set(`current/${name}`, entry(`current/${name}`, text));
   const instructions = scenarioInstructions(writingOrder());
   entries.set("INSTRUCTIONS.md", entry("INSTRUCTIONS.md", instructions));

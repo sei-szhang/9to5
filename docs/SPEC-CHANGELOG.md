@@ -26,12 +26,17 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - Minigame polish: feedback in every game, Submit for Cable Connect and Spot the Typo, drag and
   drop in Calendar Tetris, a longer Coffee Run, and one coworker per game in Test: Minigames
   (SCR-690 to SCR-693, #222).
+- Every minigame has 10 easy, 10 medium and 10 hard levels built in, with time limits and new
+  mechanics to make them harder; a task only names a game and a difficulty, and AI no longer writes
+  levels (SCR-760, SCR-761, D-810).
 - A work talk can name its prompt for a day (SCR-710). Designs of premade scenarios live in
   [scenario-designs/](scenario-designs/README.md), Launch Week first.
 - A Meeting Memory level can say whose faces to match: coworkers or people made up for the level
   (SCR-711).
 - Launch Week, the first premade scenario; inbox mails keep their line breaks (D-760).
 - Social questions can belong to a person or type, and their answers say how they land (SCR-800).
+- A lobby or open work area behind doors hides its contents like any other room (SCR-890). Launch
+  Week has pictures in its hallways and uses the built-in minigame levels.
 
 ## 2.0 (2026-12-22)
 

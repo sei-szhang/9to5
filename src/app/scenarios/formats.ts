@@ -94,7 +94,7 @@ export const FORMATS: readonly FormatInfo[] = [
     format: "9to5-task-bank",
     label: "Tasks",
     group: "library",
-    depends: ["9to5-dialogue-bank", "9to5-trivia-bank", "9to5-puzzle-bank"],
+    depends: ["9to5-dialogue-bank", "9to5-trivia-bank"],
     about: "the tasks the player can be offered, with rewards and timing",
   },
   {

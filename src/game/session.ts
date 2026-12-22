@@ -79,8 +79,6 @@ export interface HudState {
   readonly choice: FloorChoice | undefined;
   readonly fade: number;
   readonly debug: DebugInfo | undefined;
-  /** A floor being built on its first visit (SCR-040): its name, for the loading screen. */
-  readonly loadingFloor?: string | undefined;
   /** The 9to5 clock (issue #29). */
   readonly clock:
     | {
@@ -105,7 +103,7 @@ export interface DebugInfo {
   readonly triangles: number;
   readonly tickMs: number;
   readonly cellFlags: string;
-  /** How long the last floor took to load, ms (start floor or a floor's first visit). */
+  /** How long preparing the floors took before the first frame, ms. */
   readonly floorLoadMs: number | undefined;
 }
 
@@ -114,7 +112,7 @@ export interface PreparedSession {
   readonly spawn: SpawnPoint;
   readonly placed: ReturnType<typeof placeStation>;
   readonly models: FloorModelCache;
-  /** Milliseconds spent preparing (start point and start floor). */
+  /** Milliseconds spent preparing (start point and floor models). */
   readonly loadMs?: number;
 }
 
@@ -136,7 +134,7 @@ function startSession(
 }
 
 /**
- * Builds only the start floor, once (SCR-040): a Work Week scenario brings the models its checks
+ * Builds the start floor, once: a Work Week scenario brings the models its checks
  * built; otherwise a computer station is put beside the start point (issue #40, session-only and
  * never saved) and the start floor's model just gains the station, without a second build.
  */
@@ -153,6 +151,9 @@ function finishPrepare(
   const placed = placeStation(spec, spawn, base.get(spawn.floorId));
   const models = new FloorModelCache(placed.spec);
   models.put(withBuildingPois(base.get(spawn.floorId), placed.spec));
+  // Other floors the start point search built are the same with the station added elsewhere.
+  for (const { id } of placed.spec.floors)
+    if (id !== spawn.floorId && base.has(id)) models.put(base.get(id));
   return { spawn, placed, models };
 }
 
@@ -207,7 +208,8 @@ const nextFrame = (): Promise<void> =>
 
 /**
  * Prepares a session in steps, yielding between them so a loading screen can paint its progress
- * (human feedback 10). Pass the result to the {@link GameSession} constructor.
+ * (human feedback 10). Every floor is built here (SCR-770), so the maps, their popups and the
+ * stairs and elevators never wait for one. Pass the result to the {@link GameSession} constructor.
  */
 export async function prepareSession(
   spec: BuildingSpec,
@@ -222,7 +224,13 @@ export async function prepareSession(
   onProgress(0.5, "Building the floor…");
   await nextFrame();
   const prepared = finishPrepare(spec, spawn, base, options.scene);
-  onProgress(0.8, "Building the 3D scene…");
+  const floors = spec.floors.filter((f) => !prepared.models.has(f.id));
+  for (const [i, f] of floors.entries()) {
+    onProgress(0.6 + (0.3 * i) / floors.length, `Loading ${f.name}…`);
+    await nextFrame();
+    prepared.models.get(f.id);
+  }
+  onProgress(0.9, "Building the 3D scene…");
   await nextFrame();
   return { ...prepared, loadMs: performance.now() - t0 };
 }
@@ -582,7 +590,6 @@ export class GameSession {
 
   /** Stops the loop and frees GPU resources. */
   dispose(): void {
-    this.disposed = true;
     cancelAnimationFrame(this.frameHandle);
     delete (globalThis as Record<string, unknown>).__nineToFiveE2E;
     for (const c of this.cleanups) c();
@@ -1043,47 +1050,13 @@ export class GameSession {
 
   private isBlocked(night: boolean): boolean {
     const waiting = this.sim.choice !== undefined && !this.choiceAnswered;
-    return this.paused || document.hidden || waiting || night || this.holdForFloor();
+    return this.paused || document.hidden || waiting || night;
   }
 
-  /** The floor being loaded for a stairs or elevator trip, if any (SCR-040). */
-  private loadingFloor: { readonly floorId: string; readonly name: string } | undefined;
   /** Floors whose deferred scenario checks have run (or that never needed them). */
   private readonly checkedFloors = new Set<string>();
-  /** Milliseconds the last floor load took (perf overlay). */
-  floorLoadMs: number | undefined;
-  private disposed = false;
-
-  /**
-   * Floors load on their first visit (SCR-040): when a trip heads to a floor that is not built
-   * yet, the simulation holds, the loading screen paints, then the floor is built and the trip
-   * goes on. Returns true while that happens.
-   */
-  private holdForFloor(): boolean {
-    if (this.loadingFloor) return true;
-    const tr = this.sim.transition;
-    if (tr.phase !== "fading-out" || this.models.has(tr.to)) return false;
-    const name = this.spec.floors.find((f) => f.id === tr.to)?.name ?? tr.to;
-    this.loadingFloor = { floorId: tr.to, name };
-    this.options.onHud(this.hud(undefined));
-    // Two frames: one for the loading screen to render, one for it to paint.
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (this.disposed) return;
-        this.loadFloorNow(tr.to);
-        this.loadingFloor = undefined;
-        this.loop.resume();
-      });
-    });
-    return true;
-  }
-
-  /** Builds a floor's model, timing it. */
-  private loadFloorNow(floorId: string): void {
-    const t0 = performance.now();
-    this.models.get(floorId);
-    this.floorLoadMs = performance.now() - t0;
-  }
+  /** Milliseconds preparing the floors took (perf overlay). */
+  private readonly floorLoadMs: number | undefined;
 
   /** Runs the deferred scenario checks of a floor on its first visit (SCR-040). */
   private checkFloorOnce(floorId: string): void {
@@ -1254,7 +1227,6 @@ export class GameSession {
       hint: this.hint(near),
       choice: this.sim.choice,
       fade: Math.max(this.sim.fade(), this.nightFade),
-      loadingFloor: this.loadingFloor?.name,
       clock: this.clock(),
       debug: this.debug
         ? {
@@ -1724,7 +1696,7 @@ export class GameSession {
 
 function isTyping(e: KeyboardEvent): boolean {
   const t = e.target as HTMLElement | null;
-  return t?.tagName === "INPUT" || t?.tagName === "TEXTAREA";
+  return t?.tagName === "INPUT" || t?.tagName === "TEXTAREA" || t?.tagName === "SELECT";
 }
 
 /** Names of the set cell flags (F3 overlay). */

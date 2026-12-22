@@ -323,6 +323,21 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.
 
+## D-810: How the shared levels are made and graded (SCR-760)
+
+- `tools/make-minigame-levels.mjs` (`npm run levels`) writes them, deterministically; the email and
+  memo texts are written by hand beside it. A test checks that each is winnable, not a repeat, and
+  asks more per second than the one before.
+- The logic games' time limits are cut where needed so that this holds.
+- Spreadsheet Sum, Copier Jam, Cable Connect, Spot the Typo, Calendar Tetris and Sudoku show
+  Start first, so that no time to think is free.
+- Test: Minigames lost its own banks; the Full Scenario Test keeps its own levels and adds one of
+  each new mechanic.
+
+## D-820: Faster floor building (SCR-770)
+
+- The clearance map bounds each distance search by the neighbouring cell's result, and wall distances are computed without temporary points. Output is bit-identical on the presets and a six-floor test building; a floor builds about 2.5 times faster.
+
 ## D-870: How sounds play
 
 - Web Audio, started by the first click, tap or key. Music loops and crossfades over 1.5 s; a cue does not repeat within 0.4 s, a greeting within 2.5 s; a hidden tab is silent.

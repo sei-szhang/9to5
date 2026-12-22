@@ -30,12 +30,11 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-dialogue-bank": ['In each answer the reward and penalty "percent" add up to 100.'],
   "9to5-task-bank": [
     'A pool has at least as many items as the task draws. "requires" makes no circle and is never used on a meeting task; a required task is offered before the one that waits for it.',
+    // The levels are built into the game (SCR-760), so an AI spends nothing on them.
+    'Write no minigame levels: a minigame task only names a "gameType" and a "difficulty".',
   ],
   "9to5-schedule-bank": ["Meetings run only trivia or minigame tasks."],
   "9to5-trivia-bank": ["Each question has one clearly right answer."],
-  "9to5-puzzle-bank": [
-    "One bank per gameType. Every level must be winnable; a Sudoku solution agrees with its givens.",
-  ],
   "9to5-setup": [
     "Coworkers stand inside their space; a walk can go to other floors linked by stairs or an elevator. A coworker a task sends the player to does not walk.",
   ],

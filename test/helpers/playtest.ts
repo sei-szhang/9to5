@@ -6,7 +6,7 @@
  * rules and notifications as the Play screen. It never touches the DOM or WebGL. Everything is
  * deterministic for a seed. See docs/playtest-harness.md for how to add a scenario test.
  */
-import { rulesOf, type SudokuPuzzle } from "../../src/workweek";
+import { findLevel, rulesOf, type SudokuPuzzle } from "../../src/workweek";
 import { EventBus, type CoreEvents, type Vec2 } from "../../src/core";
 import { STATION_USE_M } from "../../src/game/computer";
 import { accessMarkers, encounterAccess } from "../../src/game/access-map";
@@ -640,11 +640,11 @@ export class Playtest {
 
   /** Fills in and submits the task's Sudoku (the right solution, or a broken board). */
   playSudoku(attemptId: string, solve = true): "solved" | "failed" | undefined {
-    const puzzleId = this.run.attempts.get(attemptId)?.sudoku?.puzzleId;
-    const bank = this.scenario.files.puzzleBanks.find((b) =>
-      b.puzzles.some((p) => p.id === puzzleId),
-    );
-    const level = bank?.puzzles.find((p) => p.id === puzzleId) as SudokuPuzzle | undefined;
+    const sudoku = this.run.attempts.get(attemptId)?.sudoku;
+    const level =
+      sudoku &&
+      (findLevel(this.scenario.files, sudoku.gameType, sudoku.puzzleId) as
+        SudokuPuzzle | undefined);
     const solution = level?.solution;
     if (!solution) return undefined;
     this.run.setBoard(

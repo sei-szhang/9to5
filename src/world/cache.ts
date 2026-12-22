@@ -2,13 +2,16 @@ import type { BuildingSpec } from "../core";
 import { WORLD_CONFIG, type WorldConfig } from "./config";
 import { buildFloorModel, type FloorModel } from "./floor-model";
 
-/** Session cache of floor models, least recently used first out (doc 08 §6: 3 floors). */
+/**
+ * Session cache of floor models. It holds every floor of the building by default, because the
+ * full-floor map reads any of them at any time; a smaller capacity drops the least recently used.
+ */
 export class FloorModelCache {
   private readonly models = new Map<string, FloorModel>();
 
   constructor(
     private readonly spec: BuildingSpec,
-    private readonly capacity = 3,
+    private readonly capacity = spec.floors.length,
     private readonly config: WorldConfig = WORLD_CONFIG,
   ) {}
 

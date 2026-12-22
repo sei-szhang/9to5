@@ -1,0 +1,488 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "shared-inbox-sort",
+  "gameType": "inbox-sort",
+  "puzzles": [
+    {
+      "id": "inbox-sort-easy-01",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.4,
+      "emails": [
+        { "subject": "Server down: nobody can log in", "urgent": true },
+        { "subject": "Cake recipes from the kitchen", "urgent": false },
+        { "subject": "Fire alarm test starts in 5 minutes", "urgent": true },
+        { "subject": "New plant in the lobby", "urgent": false },
+        { "subject": "Monthly newsletter", "urgent": false },
+        { "subject": "Client on hold on line 2", "urgent": true },
+        { "subject": "Photos from the picnic", "urgent": false },
+        { "subject": "Payroll closes in 10 minutes", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-02",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.35,
+      "emails": [
+        { "subject": "Book club picks a new title", "urgent": false },
+        { "subject": "Water leaking onto the servers", "urgent": true },
+        { "subject": "Parking lot repainting in spring", "urgent": false },
+        { "subject": "Your 9:00 call has started", "urgent": true },
+        { "subject": "Front door will not lock", "urgent": true },
+        { "subject": "Lost: one blue mug", "urgent": false },
+        { "subject": "Yoga classes now on Tuesdays", "urgent": false },
+        { "subject": "Contract must be signed today", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-03",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.29,
+      "emails": [
+        { "subject": "Elevator stuck with someone inside", "urgent": true },
+        { "subject": "Ideas for the holiday party", "urgent": false },
+        { "subject": "Website shows an error to buyers", "urgent": true },
+        { "subject": "Desk plants: a care guide", "urgent": false },
+        { "subject": "Survey about snack choices", "urgent": false },
+        { "subject": "Visitor waiting at reception now", "urgent": true },
+        { "subject": "Charity run sign-ups open", "urgent": false },
+        { "subject": "Printer on fire", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-04",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.24,
+      "emails": [
+        { "subject": "Knitting circle meets Friday", "urgent": false },
+        { "subject": "Your password expires in 1 hour", "urgent": true },
+        { "subject": "Boss needs the figures in 15 minutes", "urgent": true },
+        { "subject": "New font in the letter template", "urgent": false },
+        { "subject": "Gas smell reported in the kitchen", "urgent": true },
+        { "subject": "Vacation photos welcome", "urgent": false },
+        { "subject": "Recycling tips of the month", "urgent": false },
+        { "subject": "Delivery truck is blocking the exit", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-05",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.18,
+      "emails": [
+        { "subject": "Phones are down across the office", "urgent": true },
+        { "subject": "Who likes board games?", "urgent": false },
+        { "subject": "Suggest a name for the meeting room", "urgent": false },
+        { "subject": "Payment to supplier due today", "urgent": true },
+        { "subject": "Old chairs free to a good home", "urgent": false },
+        { "subject": "Laptop with client files is missing", "urgent": true },
+        { "subject": "Trivia night next month", "urgent": false },
+        { "subject": "Data backup failed last night", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-06",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.13,
+      "emails": [
+        { "subject": "Birthday cake at 3, if you like", "urgent": false },
+        { "subject": "Power cut planned in 20 minutes", "urgent": true },
+        { "subject": "Customer says order never arrived", "urgent": true },
+        { "subject": "Reading list for the summer", "urgent": false },
+        { "subject": "Lunch menu for next week", "urgent": false },
+        { "subject": "Security alarm in the storeroom", "urgent": true },
+        { "subject": "A new coffee blend to try", "urgent": false },
+        { "subject": "Press deadline is noon today", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-07",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.07,
+      "emails": [
+        { "subject": "Ceiling tile fell near a desk", "urgent": true },
+        { "subject": "Step counter challenge results", "urgent": false },
+        { "subject": "Wrong invoice sent to 40 clients", "urgent": true },
+        { "subject": "Window cleaning next month", "urgent": false },
+        { "subject": "Cafeteria now sells soup", "urgent": false },
+        { "subject": "Interview candidate is in the lobby", "urgent": true },
+        { "subject": "Carpool map updated", "urgent": false },
+        { "subject": "System outage: orders not saving", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-08",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.01,
+      "emails": [
+        { "subject": "Poll: which tea should we stock?", "urgent": false },
+        { "subject": "Train strike: confirm cover today", "urgent": true },
+        { "subject": "Old files moved to the archive room", "urgent": false },
+        { "subject": "Kitchen sink is flooding", "urgent": true },
+        { "subject": "Guest wifi has a new poster", "urgent": false },
+        { "subject": "Bank flagged a suspicious transfer", "urgent": true },
+        { "subject": "A thank-you from the interns", "urgent": false },
+        { "subject": "Room double-booked in 5 minutes", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-09",
+      "difficulty": "easy",
+      "secondsPerEmail": 2.96,
+      "emails": [
+        { "subject": "Client demo moved up to 11:00 today", "urgent": true },
+        { "subject": "Desk photos for the wall", "urgent": false },
+        { "subject": "Email system sending duplicates", "urgent": true },
+        { "subject": "Bike rack to be painted", "urgent": false },
+        { "subject": "Winter coat drive, any time", "urgent": false },
+        { "subject": "Auditor arrives in half an hour", "urgent": true },
+        { "subject": "Office playlist suggestions", "urgent": false },
+        { "subject": "Badge readers stopped working", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-easy-10",
+      "difficulty": "easy",
+      "secondsPerEmail": 2.91,
+      "emails": [
+        { "subject": "Company history quiz", "urgent": false },
+        { "subject": "Sprinkler went off in the hall", "urgent": true },
+        { "subject": "Order of 500 units placed twice", "urgent": true },
+        { "subject": "Seat cushions on offer", "urgent": false },
+        { "subject": "Tax form due by 5 pm today", "urgent": true },
+        { "subject": "Gardening tips from facilities", "urgent": false },
+        { "subject": "Speaker for today has not arrived", "urgent": true },
+        { "subject": "Puzzle of the week", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-01",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.85,
+      "emails": [
+        { "subject": "Slides needed for the 10:00 meeting", "urgent": true },
+        { "subject": "Slides for next quarter's review", "urgent": false },
+        { "subject": "Sign the lease before noon", "urgent": true },
+        { "subject": "Comments on the plan by next Friday", "urgent": false },
+        { "subject": "Reply to the client this morning", "urgent": true },
+        { "subject": "Training dates for the autumn", "urgent": false },
+        { "subject": "Fix the price list before it prints", "urgent": true },
+        { "subject": "Draft agenda for the June offsite", "urgent": false },
+        { "subject": "New expense form from next month", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-02",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.8,
+      "emails": [
+        { "subject": "Timesheets due at month end", "urgent": false },
+        { "subject": "Timesheets lock in 30 minutes", "urgent": true },
+        { "subject": "Please review when you have time", "urgent": false },
+        { "subject": "Visitor badge needed by 9:30", "urgent": true },
+        { "subject": "Supplier wants a yes by lunch", "urgent": true },
+        { "subject": "Renewal is in eleven months", "urgent": false },
+        { "subject": "Board papers go out at 2 pm today", "urgent": true },
+        { "subject": "Ideas for next year's budget", "urgent": false },
+        { "subject": "Old logo files, for reference", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-03",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.74,
+      "emails": [
+        { "subject": "Cover needed for the 1:00 shift", "urgent": true },
+        { "subject": "Holiday rota for December", "urgent": false },
+        { "subject": "Quote expires at midnight tonight", "urgent": true },
+        { "subject": "Minutes of last week's meeting", "urgent": false },
+        { "subject": "Approve the order before the van leaves", "urgent": true },
+        { "subject": "Office move planned for 2030", "urgent": false },
+        { "subject": "Speaker notes for this afternoon", "urgent": true },
+        { "subject": "A look back at last year", "urgent": false },
+        { "subject": "Optional webinar on filing", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-04",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.69,
+      "emails": [
+        { "subject": "Invoice overdue: supply stops today", "urgent": true },
+        { "subject": "Invoice received, due in 60 days", "urgent": false },
+        { "subject": "Feedback on the handbook, any time", "urgent": false },
+        { "subject": "Candidate offer lapses at 5 pm", "urgent": true },
+        { "subject": "Parking survey closes next month", "urgent": false },
+        { "subject": "Room 2 projector needed in an hour", "urgent": true },
+        { "subject": "New starter arrives in three weeks", "urgent": false },
+        { "subject": "Press asks for a comment by 4 pm", "urgent": true },
+        { "subject": "Archive clean-up this summer", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-05",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.63,
+      "emails": [
+        { "subject": "Performance reviews open next quarter", "urgent": false },
+        { "subject": "Your review meeting is in 10 minutes", "urgent": true },
+        { "subject": "Shipment held at customs: form today", "urgent": true },
+        { "subject": "Customs rules change next year", "urgent": false },
+        { "subject": "Cancel the catering before 11:00", "urgent": true },
+        { "subject": "Catering ideas for the spring fair", "urgent": false },
+        { "subject": "Printer supplier sends a brochure", "urgent": false },
+        { "subject": "Refund promised to a client today", "urgent": true },
+        { "subject": "Team outing: pick a month", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-06",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.58,
+      "emails": [
+        { "subject": "Domain name expires tonight", "urgent": true },
+        { "subject": "Domain list for the yearly check", "urgent": false },
+        { "subject": "Recall notice: stop shipping now", "urgent": true },
+        { "subject": "Shipping report for last month", "urgent": false },
+        { "subject": "Software tips newsletter", "urgent": false },
+        { "subject": "Licence check is at 3 pm today", "urgent": true },
+        { "subject": "Translator needs the text by noon", "urgent": true },
+        { "subject": "Reading for the next retreat", "urgent": false },
+        { "subject": "Desk move in the new year", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-07",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.52,
+      "emails": [
+        { "subject": "Payroll has your bank details wrong", "urgent": true },
+        { "subject": "Payslip layout is changing in May", "urgent": false },
+        { "subject": "Grant form closes at 6 pm today", "urgent": true },
+        { "subject": "Grant news digest", "urgent": false },
+        { "subject": "Client's flight lands, car not booked", "urgent": true },
+        { "subject": "Travel policy, updated for next year", "urgent": false },
+        { "subject": "Suggestion box summary", "urgent": false },
+        { "subject": "Sample must be posted by 3 pm", "urgent": true },
+        { "subject": "Call for volunteers next summer", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-08",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.47,
+      "emails": [
+        { "subject": "Window left open in a storm", "urgent": true },
+        { "subject": "Forecast: a warm month ahead", "urgent": false },
+        { "subject": "Two staff locked out before a deadline", "urgent": true },
+        { "subject": "Locker keys audit in the autumn", "urgent": false },
+        { "subject": "Draft goes to print at 1 pm", "urgent": true },
+        { "subject": "Print budget for next year", "urgent": false },
+        { "subject": "Fire marshal needed for today's drill", "urgent": true },
+        { "subject": "Fire safety course in March", "urgent": false },
+        { "subject": "Recap of the sales conference", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-09",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.41,
+      "emails": [
+        { "subject": "Vendor cancels today's install", "urgent": true },
+        { "subject": "Vendor lunch in a fortnight", "urgent": false },
+        { "subject": "Numbers wrong in the live report", "urgent": true },
+        { "subject": "Report style guide, version two", "urgent": false },
+        { "subject": "Pick up the client at 10:15", "urgent": true },
+        { "subject": "Client holiday cards, a reminder", "urgent": false },
+        { "subject": "Signature missing on today's payment", "urgent": true },
+        { "subject": "Long-term plan: first thoughts", "urgent": false },
+        { "subject": "Chair fitting sessions", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-medium-10",
+      "difficulty": "medium",
+      "secondsPerEmail": 2.36,
+      "emails": [
+        { "subject": "Meeting link broken, call at 9:00", "urgent": true },
+        { "subject": "Call for papers, closes in spring", "urgent": false },
+        { "subject": "Legal needs an answer before 5 pm", "urgent": true },
+        { "subject": "Legal team's reading club", "urgent": false },
+        { "subject": "Stock count wrong, orders waiting", "urgent": true },
+        { "subject": "Stock photos you may enjoy", "urgent": false },
+        { "subject": "Night alarm code changes today", "urgent": true },
+        { "subject": "Change of canteen hours in June", "urgent": false },
+        { "subject": "A note about kitchen mugs", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-01",
+      "difficulty": "hard",
+      "secondsPerEmail": 2.3,
+      "emails": [
+        { "subject": "URGENT: last slice of pizza", "urgent": false },
+        { "subject": "quick question before the 9:05 launch", "urgent": true },
+        { "subject": "FYI: no action needed today", "urgent": false },
+        { "subject": "minor thing: the client is leaving", "urgent": true },
+        { "subject": "IMPORTANT: new pens have arrived", "urgent": false },
+        { "subject": "when you get a sec, the site is down", "urgent": true },
+        { "subject": "Final notice: sock puppet show", "urgent": false },
+        { "subject": "coffee? also payroll bounced", "urgent": true },
+        { "subject": "ASAP (whenever suits you)", "urgent": false },
+        { "subject": "Act now: free tote bags", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-02",
+      "difficulty": "hard",
+      "secondsPerEmail": 2.25,
+      "emails": [
+        { "subject": "Re: Re: Re: they need it by 10", "urgent": true },
+        { "subject": "Deadline! (for the baby photo game)", "urgent": false },
+        { "subject": "small typo: we quoted 1 not 1000", "urgent": true },
+        { "subject": "ALARM clocks: a gift idea", "urgent": false },
+        { "subject": "FYI the server room is at 45 degrees", "urgent": true },
+        { "subject": "Emergency contact form, due in May", "urgent": false },
+        { "subject": "Last chance to love our new mugs", "urgent": false },
+        { "subject": "no rush but the bank closes at 3", "urgent": true },
+        { "subject": "Critical acclaim for our newsletter", "urgent": false },
+        { "subject": "lunch order, and the judge wants the file", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-03",
+      "difficulty": "hard",
+      "secondsPerEmail": 2.19,
+      "emails": [
+        { "subject": "tiny favour: unlock the auditor in", "urgent": true },
+        { "subject": "Code red: theme for the party", "urgent": false },
+        { "subject": "Breaking: the ficus has a new leaf", "urgent": false },
+        { "subject": "sorry to bother, data was deleted", "urgent": true },
+        { "subject": "idle thought, is payment meant to be 10x?", "urgent": true },
+        { "subject": "Hot deal ends tonight: blenders", "urgent": false },
+        { "subject": "Urgently seeking: quiz teammates", "urgent": false },
+        { "subject": "as discussed, sign within the hour", "urgent": true },
+        { "subject": "Alert: your horoscope is ready", "urgent": false },
+        { "subject": "heads up, van leaves in 4 minutes", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-04",
+      "difficulty": "hard",
+      "secondsPerEmail": 2.13,
+      "emails": [
+        { "subject": "Please respond immediately: cat or dog?", "urgent": false },
+        { "subject": "whenever: client threatens to cancel today", "urgent": true },
+        { "subject": "no worries, just a smell of smoke", "urgent": true },
+        { "subject": "Your action is required: rate the soup", "urgent": false },
+        { "subject": "Time sensitive: cookie bake-off signup", "urgent": false },
+        { "subject": "thoughts? going live in ten minutes", "urgent": true },
+        { "subject": "Warning: puns ahead in this digest", "urgent": false },
+        { "subject": "happy Friday! the backups are gone", "urgent": true },
+        { "subject": "Priority seating for the film club", "urgent": false },
+        { "subject": "psst, your badge was used at 3 am", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-05",
+      "difficulty": "hard",
+      "secondsPerEmail": 2.08,
+      "emails": [
+        { "subject": "Deadline extended to next month", "urgent": false },
+        { "subject": "Extension refused: file it today", "urgent": true },
+        { "subject": "Meeting moved up to now", "urgent": true },
+        { "subject": "Meeting moved to next quarter", "urgent": false },
+        { "subject": "URGENT from a 'prince': send fees", "urgent": false },
+        { "subject": "Re: that suspicious link, I clicked it", "urgent": true },
+        { "subject": "Down to the wire: fantasy league", "urgent": false },
+        { "subject": "all fine! except nobody gets paid", "urgent": true },
+        { "subject": "Red alert: the red mugs are back", "urgent": false },
+        { "subject": "Do not ignore: ignore this test", "urgent": false }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-06",
+      "difficulty": "hard",
+      "secondsPerEmail": 2.03,
+      "emails": [
+        { "subject": "He is in reception. With lawyers.", "urgent": true },
+        { "subject": "Lawyers-themed costume ideas", "urgent": false },
+        { "subject": "Small update: demo is today, not Friday", "urgent": true },
+        { "subject": "Big update: new hold music", "urgent": false },
+        { "subject": "Can you believe the lift is stuck (me)", "urgent": true },
+        { "subject": "Stuck for gift ideas?", "urgent": false },
+        { "subject": "FW: FW: overdue, power cut off at noon", "urgent": true },
+        { "subject": "Overdue: your joke of the day", "urgent": false },
+        { "subject": "Server of the month: meet our waiter", "urgent": false },
+        { "subject": "the 'test' email went to all customers", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-07",
+      "difficulty": "hard",
+      "secondsPerEmail": 1.97,
+      "emails": [
+        { "subject": "Immediate vacancy on the party committee", "urgent": false },
+        { "subject": "gentle nudge: tender closes at 12:00", "urgent": true },
+        { "subject": "not to panic but the roof leaks", "urgent": true },
+        { "subject": "Panic! At the karaoke (flyer)", "urgent": false },
+        { "subject": "Final reminder: hat day photos", "urgent": false },
+        { "subject": "final reminder: visa expires tomorrow", "urgent": true },
+        { "subject": "Security tip of the month", "urgent": false },
+        { "subject": "security: a stranger holds our laptop", "urgent": true },
+        { "subject": "Crisis in the book plot: discussion", "urgent": false },
+        { "subject": "pls see before you leave today: recall", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-08",
+      "difficulty": "hard",
+      "secondsPerEmail": 1.91,
+      "emails": [
+        { "subject": "Slow leak, fast fix needed: today", "urgent": true },
+        { "subject": "Fast fashion talk, optional", "urgent": false },
+        { "subject": "FYI your mic is live on the webcast", "urgent": true },
+        { "subject": "Live, laugh, lunch: new posters", "urgent": false },
+        { "subject": "meant to say, the deadline was yesterday", "urgent": true },
+        { "subject": "Yesterday's doughnuts, up for grabs", "urgent": false },
+        { "subject": "Submit your nap pod dreams", "urgent": false },
+        { "subject": "submit button broken, orders lost", "urgent": true },
+        { "subject": "Running late to reply to old poll", "urgent": false },
+        { "subject": "running late: you present in 2 minutes", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-09",
+      "difficulty": "hard",
+      "secondsPerEmail": 1.86,
+      "emails": [
+        { "subject": "Thanks! Also, cancel the payment now", "urgent": true },
+        { "subject": "Cancel culture: a podcast pick", "urgent": false },
+        { "subject": "love the deck, slide 2 leaks salaries", "urgent": true },
+        { "subject": "Salary of a knight: trivia", "urgent": false },
+        { "subject": "weekend plans? ours: site cert ends 6 pm", "urgent": true },
+        { "subject": "Certificates of fun for all", "urgent": false },
+        { "subject": "Act fast: beanbag raffle", "urgent": false },
+        { "subject": "could be nothing, the safe is open", "urgent": true },
+        { "subject": "Open invitation: any-time walks", "urgent": false },
+        { "subject": "one more thing, the chair is collapsing", "urgent": true }
+      ]
+    },
+    {
+      "id": "inbox-sort-hard-10",
+      "difficulty": "hard",
+      "secondsPerEmail": 1.81,
+      "emails": [
+        { "subject": "BREAKING NEWS: desk plants thirsty", "urgent": false },
+        { "subject": "nbd, the whole floor lost internet", "urgent": true },
+        { "subject": "Internet memes of the week", "urgent": false },
+        { "subject": "FYI only: your flight is in 90 minutes", "urgent": true },
+        { "subject": "Flight of fancy: dream holidays", "urgent": false },
+        { "subject": "circling back, they sue at noon", "urgent": true },
+        { "subject": "Circle time for the wellness hour", "urgent": false },
+        { "subject": "oops, sent the offer to a rival", "urgent": true },
+        { "subject": "Rival teams wanted for tug of war", "urgent": false },
+        { "subject": "Must read!!! our cheese ranking", "urgent": false }
+      ]
+    }
+  ]
+}

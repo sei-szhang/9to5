@@ -35,7 +35,7 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 ## Playing
 
 Main menu → **Play** lists the scenarios in a table that shows whether each has a blueprint and
-how many of the possible Manifest and Library elements it has (the Scenario Inspector has the same columns): the presets in `content/preset/` and your own folders in
+how many of the possible Manifest and Library elements it has (the Scenario Inspector has the same columns): the shipped ones in `content/test/` and `content/premade/` and your own folders in
 `content/user/` (git-ignored), one folder per scenario with a `<name>.scnr` package that lists its
 files and variants (`docs/scenario-folders.md`). **Play** runs the 9-to-5 clock. In Chrome or
 Edge, **Connect content/user folder** lets Refresh, Save, Create, Import and Delete work on
@@ -48,7 +48,7 @@ minimap switches to first person (W/S walk, A/D turn, Q/E strafe, right-drag loo
 joystick on touch screens). The Menu button
 (bottom left) opens all of these.
 
-Preset buildings live in `content/preset/{demo,loop}-office/` and are generated from `fixtures/truth/` with `npm run presets`
+Preset test buildings live in `fixtures/buildings/` and are generated from `fixtures/truth/` with `npm run presets`
 (`node tools/make-presets.mjs --check` verifies they are up to date). See SCR-014.
 
 ## Scripts

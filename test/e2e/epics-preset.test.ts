@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
-const DIR = "content/preset/test-epics/";
+const DIR = "content/test/test-epics/";
 const F1 = "f1-floor";
 const STORAGE = "f1-door-storage";
 

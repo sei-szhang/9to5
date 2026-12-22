@@ -1,16 +1,21 @@
 # content/
 
-Everything the game can load. `content/` has exactly two folders, and each holds one folder per
-scenario:
+Everything the game can load. `content/` has one folder for each list filter in the app (Test, Premade, User), and each holds one
+folder per scenario:
 
-| Folder      | What it is                                                                                            |
-| ----------- | ----------------------------------------------------------------------------------------------------- |
-| `preset/`   | Scenarios that ship with the game. Read-only in the app. Synthetic data only.                         |
-| `user/`     | Your own scenarios, one folder each (`content/user/my-office/`). Git ignores this folder.             |
+| Folder     | What it is                                                                                |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| `test/`    | Scenarios that ship with the game to try and test features. Read-only in the app.         |
+| `premade/` | Scenarios that ship with the game and are made to be played. Read-only in the app.        |
+| `user/`    | Your own scenarios, one folder each (`content/user/my-office/`). Git ignores this folder. |
 
-Bundled into `9to5.html` at build time (only the presets):
+Shipped scenarios (`test/` and `premade/`) use synthetic data only. Both have the id
+`preset/<name>`, so a scenario can move between the two without breaking its link or progress, and a
+name may be used in only one of them.
 
-| Preset folder           | What it is                                                                        |
+Bundled into `9to5.html` at build time (`test/` and `premade/`):
+
+| Test folder             | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |
 | `full-scenario-test/`   | "Full Scenario Test": the synthetic scenario with Blueprint, Library, Manifest, GLBs and two variants (Alice, Bob) |
 | `blueprint-schema/`    | "Blueprint Schema": the blueprint schema example (blueprint only; uses every kind and type the schema allows; copy of `docs/blueprint-spec/schema-example.json`) |

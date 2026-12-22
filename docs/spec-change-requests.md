@@ -1125,3 +1125,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: an optional Manifest element (`config.endings`) holds `headlines` (first match wins, the last is the default) and `lines` (every match). Conditions: `choice`, `task`, `epic`, `reputation`, `pp`, `social`. It shows on the last day's scorecard when that day is passed. The run remembers the answer picked for each reputation question, whatever the roll; trying a day again forgets that day's answers.
 - Reason: human asked for it.
 - Impact on other modules / phases: variants and `.scnr` accept one more optional path; Scenario Editor and Create from AI cover it.
+
+## SCR-600: content/ folders match the list filters
+- Date / milestone: 2026-12-22 / design spec update
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (layout, `.scnr` fields); replaces the `collection` field of SCR-510.
+- Change: `content/preset/` is split into `content/test/` and `content/premade/`, next to `content/user/`. The folder a shipped scenario is in decides its filter, and the `.scnr` field `collection` is removed (a file that has it is now reported as having an unknown field; no shipped scenario had it). A premade scenario is a folder under `content/premade/`.
+- Reason: Human asked that the files under content/ match the app's filters.
+- Impact on other modules / phases: Scenario ids stay `preset/<name>` in both folders, so links and stored progress are unchanged (D-650).

@@ -6,7 +6,7 @@ Every minigame should be solvable in under 30 seconds, and the set should mix ge
 
 ## Work Week subphase 1.1 — Sudoku (originally 6×6)
 
-Use the prebuilt levels in [sudoku-puzzles-bank.json](../../content/preset/full-scenario-test/lib/sudoku-puzzles-bank.json). Both were generated offline for this fixture and have one solution. The [shared bank schema](schemas/puzzle-bank.v1.schema.json) checks the envelope and the [Sudoku schema](schemas/sudoku-puzzles-bank.v1.schema.json) checks grid shape and values. The offline checker verifies each completed grid, consistency of givens, and uniqueness.
+Use the prebuilt levels in [sudoku-puzzles-bank.json](../../content/test/full-scenario-test/lib/sudoku-puzzles-bank.json). Both were generated offline for this fixture and have one solution. The [shared bank schema](schemas/puzzle-bank.v1.schema.json) checks the envelope and the [Sudoku schema](schemas/sudoku-puzzles-bank.v1.schema.json) checks grid shape and values. The offline checker verifies each completed grid, consistency of givens, and uniqueness.
 
 Implement a 4×4 grid with 2×2 boxes (6×6 with 2-row by 3-column boxes also works). Each row, column and box must contain every number from 1 to the grid size exactly once. A zero in the givens array marks an editable cell. Givens are immutable. Let the player edit or erase entries, and enable Submit once the board is filled. A valid submitted grid solves the puzzle, an invalid submitted grid is a failed attempt, and explicitly abandoning before submission gives no reward. Keep the office clock paused in the puzzle UI. In Work Week 1.2 the task system applies EP and PP. The puzzle panel adds Chat and Ask for help through the configured local LLM. The Work Week 1.1 module uses the same supplied fixtures.
 

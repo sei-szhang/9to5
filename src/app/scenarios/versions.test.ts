@@ -63,7 +63,8 @@ describe("presets", () => {
         else if (/\.(json|scnr)$/.test(n)) files.set(p, readFileSync(p, "utf8"));
       }
     };
-    walk("content/preset");
+    walk("content/test");
+    walk("content/premade");
     expect(files.size).toBeGreaterThan(10);
     expect(checkVersions(files)).toEqual([]);
   });

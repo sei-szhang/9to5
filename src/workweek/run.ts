@@ -40,6 +40,7 @@ import {
   type DayTime,
   type DialogueLine,
   type DialoguePrompt,
+  type EpicDefinition,
   type ScenarioFiles,
   type ScheduledEmail,
   type TaskDefinition,
@@ -184,6 +185,23 @@ export interface TaskAttempt {
   carrying?: boolean;
 }
 
+/** One task of an epic as the task list shows it (SCR-242). */
+export interface EpicTask {
+  readonly task: TaskDefinition;
+  /** Locked: a required task is not finished yet. Open: nothing stands in the way. */
+  readonly state: "locked" | "open" | "active" | "done";
+  /** Titles of the required tasks still to finish. */
+  readonly waitingFor: readonly string[];
+}
+
+/** An epic with the progress of the run. */
+export interface EpicView {
+  readonly epic: EpicDefinition;
+  /** In chain order: a task comes after the tasks it requires. */
+  readonly tasks: readonly EpicTask[];
+  readonly done: number;
+}
+
 /** A finished work conversation: who it was with and the EP it earned. */
 export interface TalkDone {
   readonly coworkerId: string;
@@ -265,6 +283,24 @@ export interface CoworkerView {
   readonly turnInTasks: readonly TaskAttempt[];
 }
 
+/** The tasks of one epic, each after the tasks of the epic it requires; else in bank order. */
+function chainOrder(tasks: readonly TaskDefinition[]): TaskDefinition[] {
+  const byId = new Map(tasks.map((t) => [t.id, t]));
+  const out = new Set<TaskDefinition>();
+  const seen = new Set<string>();
+  const visit = (t: TaskDefinition): void => {
+    if (seen.has(t.id)) return;
+    seen.add(t.id);
+    for (const id of t.requires ?? []) {
+      const before = byId.get(id);
+      if (before) visit(before);
+    }
+    out.add(t);
+  };
+  for (const t of tasks) visit(t);
+  return [...out];
+}
+
 /** Stable 32-bit hash of a string (FNV-1a), for per-event random streams. */
 export function hashString(s: string): number {
   let h = 0x811c9dc5;
@@ -316,6 +352,7 @@ export class WorkWeekRun {
   private readonly listeners = new Set<() => void>();
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
   private readonly talkListeners = new Set<(t: TalkDone) => void>();
+  private readonly epicListeners = new Set<(e: EpicDefinition) => void>();
   private readonly unlockListeners = new Set<(u: Unlocked) => void>();
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: AccessState;
@@ -347,7 +384,7 @@ export class WorkWeekRun {
         : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
     this.reputation = files.rules.reputation.start;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
-    this.access = new AccessState(files.access, files.taskBank.tasks, names);
+    this.access = new AccessState(files.access, files.taskBank, names);
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
@@ -376,6 +413,71 @@ export class WorkWeekRun {
   onUnlocked(fn: (u: Unlocked) => void): () => void {
     this.unlockListeners.add(fn);
     return () => this.unlockListeners.delete(fn);
+  }
+
+  /** Calls `fn` when the last task of an epic is finished; returns the unsubscribe. */
+  onEpicCompleted(fn: (e: EpicDefinition) => void): () => void {
+    this.epicListeners.add(fn);
+    return () => this.epicListeners.delete(fn);
+  }
+
+  // ---- Task chains and epics (SCR-240 to SCR-242) -----------------------------------------
+
+  private finishedTaskIds(): Set<string> {
+    return new Set(
+      [...this.attempts.values()]
+        .filter((a) => a.status === "completed")
+        .map((a) => a.offer.task.id),
+    );
+  }
+
+  /** Titles of the tasks `task` requires that are not finished yet; empty when it can be taken. */
+  missingRequirements(task: TaskDefinition): string[] {
+    if (!task.requires) return [];
+    const done = this.finishedTaskIds();
+    return task.requires.filter((id) => !done.has(id)).map((id) => this.tasks.get(id)?.title ?? id);
+  }
+
+  /** The epics the player has started (accepted one of their tasks), in bank order. */
+  epics(): EpicView[] {
+    const done = this.finishedTaskIds();
+    const attempts = [...this.attempts.values()];
+    return (this.files.taskBank.epics ?? [])
+      .filter((e) => attempts.some((a) => a.offer.task.epicId === e.id))
+      .map((epic) => {
+        const tasks = chainOrder(this.files.taskBank.tasks.filter((t) => t.epicId === epic.id)).map(
+          (task): EpicTask => {
+            const waitingFor = this.missingRequirements(task);
+            const active = attempts.some(
+              (a) => a.status === "active" && a.offer.task.id === task.id,
+            );
+            const state = done.has(task.id)
+              ? "done"
+              : active
+                ? "active"
+                : waitingFor.length > 0
+                  ? "locked"
+                  : "open";
+            return { task, state, waitingFor };
+          },
+        );
+        return { epic, tasks, done: tasks.filter((t) => t.state === "done").length };
+      });
+  }
+
+  /** Pays the epic's reward when `a` finished its last task; returns the epic, once. */
+  private completeEpic(a: TaskAttempt): { epic: EpicDefinition; unlocked?: Unlocked } | undefined {
+    const epic = this.files.taskBank.epics?.find((e) => e.id === a.offer.task.epicId);
+    if (!epic) return undefined;
+    const source = `epic:${epic.id}`;
+    if (this.earnings.some((e) => e.source === source)) return undefined;
+    const done = this.finishedTaskIds();
+    if (this.files.taskBank.tasks.some((t) => t.epicId === epic.id && !done.has(t.id)))
+      return undefined;
+    const { ep = 0, pp = 0, unlock = [] } = epic.reward ?? {};
+    this.earnings.push({ day: this.today().day, ep, pp, source });
+    const unlocked = this.access.unlock(unlock);
+    return unlocked ? { epic, unlocked } : { epic };
   }
 
   private announce(u: Unlocked | undefined): boolean {
@@ -933,7 +1035,12 @@ export class WorkWeekRun {
   canAccept(offerId: string): boolean {
     const o = this.offers.get(offerId);
     const { minute } = this.today();
-    return o?.status === "open" && minute < DAY_END && deadlineMinute(o.deadline) > this.now;
+    return (
+      o?.status === "open" &&
+      minute < DAY_END &&
+      deadlineMinute(o.deadline) > this.now &&
+      this.missingRequirements(o.task).length === 0
+    );
   }
 
   /** Accepts an offer: starts an attempt and resolves its questions or puzzle once. */
@@ -1022,9 +1129,13 @@ export class WorkWeekRun {
       source: a.id,
     });
     const unlocked = this.access.unlock(reward.unlock ?? []);
+    const epic = this.completeEpic(a);
     this.changed();
     for (const fn of this.completedListeners) fn(a);
     this.announce(unlocked);
+    if (!epic) return;
+    for (const fn of this.epicListeners) fn(epic.epic);
+    this.announce(epic.unlocked);
   }
 
   /** Answers one trivia question; completes the task after the last answer. */
@@ -1178,6 +1289,8 @@ export class WorkWeekRun {
     const task = this.tasks.get(entry.taskId);
     if (!task || !this.gateOpen(entry.reputation) || deadlineMinute(entry.deadline) <= this.now)
       return undefined;
+    // A chained task is not offered before the tasks it requires are finished (SCR-240).
+    if (this.missingRequirements(task).length > 0) return undefined;
     const offer: Offer = {
       id: key,
       task,

@@ -535,6 +535,11 @@ kbd,
 .ui-toast--error {
   border-left-color: var(--color-danger);
 }
+/* Tinted toasts keep a light background in dark mode too, so their text is always dark (SCR-372). */
+.ui-toast--mail,
+.ui-toast--reward {
+  color: #1e2226;
+}
 .ui-toast--mail {
   border-left-color: #1f6fd0;
   background: #e8f1fc;
@@ -549,6 +554,54 @@ kbd,
 }
 .ui-toast__text {
   flex: 1;
+}
+.ui-toast .ui-close {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  font-size: 1.25rem;
+}
+
+/* ---------- Close button and popup header (SCR-370) ---------- */
+.ui-close {
+  flex: none;
+  align-self: flex-start;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ui-close:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+/* Title row of a popup: it stays in view while the popup scrolls, the close button at its right. */
+.dialog-head {
+  position: sticky;
+  z-index: 1;
+  top: calc(-1 * var(--dialog-pad, 0px));
+  display: flex;
+  justify-self: stretch;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin-top: calc(-1 * var(--dialog-pad, 0px));
+  padding-top: var(--dialog-pad, 0px);
+  background: var(--color-surface);
+  text-align: left;
+}
+.dialog-head h2,
+.dialog-head h3 {
+  margin: 0;
+}
+.dialog-head__sub {
+  margin: 0;
+  color: var(--color-ink-muted);
 }
 
 /* ---------- Modal host (FR-EXT-06) ---------- */
@@ -567,7 +620,8 @@ kbd,
   width: min(32rem, 100%);
   max-height: calc(100vh - 2 * var(--space-5));
   overflow: auto;
-  padding: var(--space-5);
+  --dialog-pad: var(--space-5);
+  padding: var(--dialog-pad);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-overlay);

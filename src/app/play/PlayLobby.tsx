@@ -208,16 +208,13 @@ function RowCells(props: {
     void modals.open({
       title: `${row.name} settings`,
       dismissResult: false,
-      render: (close) => (
+      render: () => (
         <ScenarioSettings
           variants={variants}
           progress={progress}
           onChange={(next) => {
             void saveProgress(storage, row.id, next);
             setProgress(next);
-          }}
-          onClose={() => {
-            close(true);
           }}
         />
       ),
@@ -293,7 +290,6 @@ function ScenarioSettings(props: {
   readonly variants: ScenarioSummary["variants"];
   readonly progress: ScenarioProgress;
   readonly onChange: (next: ScenarioProgress) => void;
-  readonly onClose: () => void;
 }): JSX.Element {
   const [progress, setProgress] = useState(props.progress);
   const [tab, setTab] = useState("skills");
@@ -325,11 +321,6 @@ function ScenarioSettings(props: {
           },
         ]}
       />
-      <p>
-        <button type="button" class="ui-button" onClick={props.onClose}>
-          Close
-        </button>
-      </p>
     </div>
   );
 }

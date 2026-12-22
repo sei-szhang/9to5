@@ -34,11 +34,8 @@ export function logText(port: LogPort, level: LogLevel): string {
     .join("\n");
 }
 
-/** The in-game log (key L): 9to5's log events with real time and level; copy or export for troubleshooting. */
-export function LogWindow(props: {
-  readonly log: LogPort;
-  readonly onClose: () => void;
-}): JSX.Element {
+/** The game log, a tab of the Settings dialog (SCR-371): 9to5's log events with real time and level; copy or export for troubleshooting. */
+export function LogPanel(props: { readonly log: LogPort }): JSX.Element {
   const { log } = props;
   const [, bump] = useState(0);
   const [level, setLevel] = useState<LogLevel>("debug");
@@ -54,7 +51,8 @@ export function LogWindow(props: {
   const min = LEVELS.indexOf(level);
   const shown = log.snapshot().filter((e) => LEVELS.indexOf(e.level) >= min);
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "end" });
+    const lines = end.current?.parentElement;
+    if (lines) lines.scrollTop = lines.scrollHeight;
   }, [shown.length]);
   const copy = (): void => {
     void navigator.clipboard.writeText(logText(log, level)).then(
@@ -77,38 +75,30 @@ export function LogWindow(props: {
     setNote("Exported.");
   };
   return (
-    <div class="play__scrim">
-      <div class="play__dialog play__dialog--pause logwin" role="dialog" aria-label="Log">
-        <h2>Log</h2>
-        <div class="logwin__bar">
-          <label>
-            Level{" "}
-            <select
-              value={level}
-              onChange={(e) => {
-                setLevel(e.currentTarget.value as LogLevel);
-              }}
-            >
-              {LEVELS.map((l) => (
-                <option key={l} value={l}>
-                  {l} and above
-                </option>
-              ))}
-            </select>
-          </label>
-          <Button onClick={copy}>Copy</Button>
-          <Button onClick={exportFile}>Export</Button>
-          <span class="muted" role="status">
-            {note}
-          </span>
-        </div>
-        <LogLines entries={shown} end={end} />
-        <div class="play__pause-actions">
-          <Button variant="primary" onClick={props.onClose} autoFocus>
-            Close <kbd>Esc</kbd>
-          </Button>
-        </div>
+    <div class="logwin">
+      <div class="logwin__bar">
+        <label>
+          Level{" "}
+          <select
+            value={level}
+            onChange={(e) => {
+              setLevel(e.currentTarget.value as LogLevel);
+            }}
+          >
+            {LEVELS.map((l) => (
+              <option key={l} value={l}>
+                {l} and above
+              </option>
+            ))}
+          </select>
+        </label>
+        <Button onClick={copy}>Copy</Button>
+        <Button onClick={exportFile}>Export</Button>
+        <span class="muted" role="status">
+          {note}
+        </span>
       </div>
+      <LogLines entries={shown} end={end} />
     </div>
   );
 }

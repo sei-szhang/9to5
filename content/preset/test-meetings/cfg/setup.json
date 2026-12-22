@@ -16,14 +16,14 @@
       "ambientPoolId": "delivery-ambient",
       "days": [
         {
-          "day": "mon",
+          "day": "mon", "meetingOffer": { "meetingCandidateId": "mon-huddle" },
           "offer": {
             "type": "conversation",
             "ep": 2
           }
         },
         {
-          "day": "tue",
+          "day": "tue", "meetingOffer": { "meetingCandidateId": "tue-huddle" },
           "offer": {
             "type": "task",
             "taskId": "planning-draw",
@@ -37,7 +37,7 @@
           }
         },
         {
-          "day": "wed",
+          "day": "wed", "meetingOffer": { "meetingCandidateId": "wed-huddle" },
           "offer": {
             "type": "task",
             "taskId": "planning-medium",
@@ -48,7 +48,7 @@
           }
         },
         {
-          "day": "thu",
+          "day": "thu", "meetingOffer": { "meetingCandidateId": "thu-huddle" },
           "offer": {
             "type": "conversation",
             "ep": 2,
@@ -59,7 +59,7 @@
           }
         },
         {
-          "day": "fri"
+          "day": "fri", "meetingOffer": { "meetingCandidateId": "fri-huddle" }
         }
       ],
       "greets": true

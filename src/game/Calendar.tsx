@@ -2,12 +2,14 @@ import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import {
   formatClock,
+  formatStamp,
   minutesOf,
   STATUS_TEXT,
   type CalendarEntry,
   type WorkWeekRun,
 } from "../workweek";
 import { useRun } from "./ww-hooks";
+import { CloseButton } from "../ui";
 
 /** The calendar's time span: 09:00 to 17:00. */
 const DAY_FROM = 9 * 60;
@@ -38,30 +40,77 @@ function pct(minute: number): number {
   return ((Math.min(Math.max(minute, DAY_FROM), DAY_TO) - DAY_FROM) / SPAN) * 100;
 }
 
+/** The row each meeting is drawn in, so that overlapping meetings stay readable (SCR-291). */
+function lanes(entries: readonly CalendarEntry[]): number[] {
+  const ends: number[] = [];
+  return entries.map((e) => {
+    const free = ends.findIndex((end) => end <= e.meeting.startAt);
+    const lane = free < 0 ? ends.length : free;
+    ends[lane] = e.meeting.endAt;
+    return lane;
+  });
+}
+
+/** What the player picked: a meeting and a time of day on it. */
+interface Pick {
+  readonly id: string;
+  readonly minute: number;
+}
+
+/** The meetings under the picked time, the clicked one first. */
+export function meetingsAt(entries: readonly CalendarEntry[], pick: Pick): CalendarEntry[] {
+  const own = entries.find((e) => e.meeting.id === pick.id);
+  if (!own) return [];
+  const rest = entries.filter(
+    (e) =>
+      e !== own &&
+      e.meeting.day === own.meeting.day &&
+      minutesOf(e.meeting.start) <= pick.minute &&
+      pick.minute < minutesOf(e.meeting.end),
+  );
+  return [own, ...rest];
+}
+
+/** The time of day under the pointer on a meeting block; its start when used by keyboard. */
+function clickedMinute(e: MouseEvent, start: number, end: number): number {
+  const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
+  if (e.detail === 0 || box.width <= 0) return start;
+  const at = start + ((e.clientX - box.left) / box.width) * (end - start);
+  return Math.min(Math.max(at, start), end - 1);
+}
+
 /** One day as a horizontal 9-to-5 strip: meeting blocks and, today, a line at the current time. */
 function DayStrip(props: {
   readonly entries: readonly CalendarEntry[];
   readonly nowMinute: number | undefined;
-  readonly selected: string | undefined;
-  readonly onSelect: (id: string) => void;
+  readonly selected: ReadonlySet<string>;
+  readonly onSelect: (pick: Pick) => void;
 }): JSX.Element {
+  const rows = lanes(props.entries);
+  const count = Math.max(1, ...rows.map((r) => r + 1));
   return (
-    <div class="ww-cal__strip">
+    <div class="ww-cal__strip" style={{ "--ww-cal-lanes": count }}>
       {HOURS.map((h) => (
         <span key={h} class="ww-cal__hour" style={{ left: `${String(pct(h * 60))}%` }} />
       ))}
-      {props.entries.map((e) => {
+      {props.entries.map((e, i) => {
         const s = minutesOf(e.meeting.start);
         const end = minutesOf(e.meeting.end);
         return (
           <button
             key={e.meeting.id}
             type="button"
-            class={`ww-cal__block is-${e.status}${props.selected === e.meeting.id ? " is-selected" : ""}`}
-            style={{ left: `${String(pct(s))}%`, width: `${String(pct(end) - pct(s))}%` }}
+            class={`ww-cal__block is-${e.status}${props.selected.has(e.meeting.id) ? " is-selected" : ""}`}
+            style={{
+              left: `${String(pct(s))}%`,
+              width: `${String(pct(end) - pct(s))}%`,
+              top: `calc(${String(((rows[i] ?? 0) / count) * 100)}% + 2px)`,
+              height: `calc(${String(100 / count)}% - 4px)`,
+              bottom: "auto",
+            }}
             title={`${e.meeting.title}, ${formatClock(s)}–${formatClock(end)}`}
-            onClick={() => {
-              props.onSelect(e.meeting.id);
+            onClick={(event) => {
+              props.onSelect({ id: e.meeting.id, minute: clickedMinute(event, s, end) });
             }}
           >
             {e.meeting.title}
@@ -92,8 +141,6 @@ function HourScale(): JSX.Element {
   );
 }
 
-const RSVP_TEXT = { none: "Not answered", accepted: "Accepted", declined: "Declined" } as const;
-
 const ATTENDANCE_TEXT = {
   none: "Missed",
   joined: "In the meeting",
@@ -101,7 +148,7 @@ const ATTENDANCE_TEXT = {
   abandoned: "Left early",
 } as const;
 
-/** Name, status, day and time, room, meeting tasks, rewards and the invitation answer. */
+/** Name, status, day and time, room, tasks, rewards and, once on the calendar, how it went. */
 function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
   const { entry } = props;
   const m = entry.meeting;
@@ -126,16 +173,27 @@ function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
         </dd>
         <dt>Rewards</dt>
         <dd>{rewardText(entry)}</dd>
-        {entry.state.attendance !== "none" || entry.status === "done" ? (
+        {entry.state.rsvp === "accepted" ? (
+          <>
+            <dt>Accepted</dt>
+            <dd>
+              {formatStamp(entry.state.acceptedAt ?? 0)}, from {entry.state.acceptedFrom}
+            </dd>
+          </>
+        ) : null}
+        {entry.state.rsvp === "accepted" &&
+        (entry.state.attendance !== "none" || entry.status === "done") ? (
           <>
             <dt>Attendance</dt>
             <dd>{ATTENDANCE_TEXT[entry.state.attendance]}</dd>
           </>
         ) : null}
-        {m.invitationId !== undefined ? (
+        {entry.result ? (
           <>
-            <dt>Invite</dt>
-            <dd>{RSVP_TEXT[entry.state.rsvp]}</dd>
+            <dt>Result</dt>
+            <dd data-testid="meeting-result">
+              {entry.result.ep} EP, {entry.result.pp} PP
+            </dd>
           </>
         ) : null}
       </dl>
@@ -143,49 +201,93 @@ function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
   );
 }
 
-/** Accept and Decline while an invitation can still be answered. */
-function InviteButtons(props: {
+/**
+ * A meeting offered in the Inbox, the task list or by a coworker: its details with Accept and
+ * Decline, or why it can no longer be accepted (SCR-290). Accepted ones move to the calendar.
+ */
+export function InviteCard(props: {
   readonly run: WorkWeekRun;
   readonly entry: CalendarEntry;
-}): JSX.Element | null {
-  const { run, entry } = props;
-  const m = entry.meeting;
-  const open =
-    m.invitationId !== undefined &&
-    entry.state.attendance === "none" &&
-    (entry.status === "not-started" || entry.status === "starting");
-  if (!open) return null;
+  readonly onRespond: (accept: boolean) => void;
+}): JSX.Element {
+  const { run, entry, onRespond } = props;
+  const open = run.canAcceptMeeting(entry.meeting.id);
+  return (
+    <div class="ww-offer ww-cal__card" data-meeting={entry.meeting.id}>
+      <MeetingFacts entry={entry} />
+      {open ? (
+        <div class="ww-cal__actions">
+          <button
+            type="button"
+            class="computer__button ww-offer__accept"
+            onClick={() => {
+              onRespond(true);
+            }}
+          >
+            Accept
+          </button>
+          {entry.state.rsvp === "declined" ? (
+            <span class="ww-offer__status">Declined</span>
+          ) : (
+            <button
+              type="button"
+              class="computer__button"
+              onClick={() => {
+                onRespond(false);
+              }}
+            >
+              Decline
+            </button>
+          )}
+        </div>
+      ) : (
+        <p class="ww-offer__status">
+          {entry.state.rsvp === "accepted"
+            ? "On your calendar."
+            : "This meeting can no longer be accepted."}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Delete, asking once more in the same place. */
+function DeleteButton(props: { readonly onDelete: () => void }): JSX.Element {
+  const [asking, setAsking] = useState(false);
+  if (!asking)
+    return (
+      <button
+        type="button"
+        class="computer__button ww-cal__delete"
+        onClick={() => {
+          setAsking(true);
+        }}
+      >
+        Delete
+      </button>
+    );
   return (
     <>
-      {entry.state.rsvp !== "accepted" ? (
-        <button
-          type="button"
-          class="computer__button ww-offer__accept"
-          onClick={() => {
-            run.respondToInvitation(m.id, true);
-          }}
-        >
-          Accept
-        </button>
-      ) : null}
-      {entry.state.rsvp !== "declined" ? (
-        <button
-          type="button"
-          class="computer__button"
-          onClick={() => {
-            run.respondToInvitation(m.id, false);
-          }}
-        >
-          Decline
-        </button>
-      ) : null}
+      <span>Delete this meeting for good?</span>
+      <button type="button" class="computer__button" onClick={props.onDelete}>
+        Delete meeting
+      </button>
+      <button
+        type="button"
+        class="computer__button"
+        onClick={() => {
+          setAsking(false);
+        }}
+      >
+        Keep
+      </button>
     </>
   );
 }
 
 /**
- * A meeting's details (see {@link MeetingFacts}), Accept/Decline for an invitation and, while it is
- * starting, the one-time teleport to the room's door.
+ * A calendar meeting's details (see {@link MeetingFacts}), Delete and, while it is starting, the
+ * one-time teleport to the room's door.
  */
 export function MeetingCard(props: {
   readonly run: WorkWeekRun;
@@ -200,7 +302,6 @@ export function MeetingCard(props: {
     <div class="ww-offer ww-cal__card" data-meeting={m.id}>
       <MeetingFacts entry={entry} />
       <div class="ww-cal__actions">
-        <InviteButtons run={run} entry={entry} />
         {onTeleport && entry.status === "starting" ? (
           <button
             type="button"
@@ -216,6 +317,11 @@ export function MeetingCard(props: {
             {entry.state.teleported ? "Teleport used" : "Teleport to the door"}
           </button>
         ) : null}
+        <DeleteButton
+          onDelete={() => {
+            run.removeMeeting(m.id);
+          }}
+        />
       </div>
       {error ? <p class="ww-offer__status">{error}</p> : null}
     </div>
@@ -246,9 +352,7 @@ function CalendarBar(props: {
       <span class="computer__bar-actions">
         {viewButton("day", "Day")}
         {viewButton("week", "Week")}
-        <button type="button" class="computer__button" onClick={props.onClose}>
-          Close
-        </button>
+        <CloseButton onClose={props.onClose} />
       </span>
     </div>
   );
@@ -280,15 +384,32 @@ function DayTabs(props: {
   );
 }
 
+/** The picked time (at first the focused or next meeting) and the meetings under it. */
+function useSelection(
+  shown: readonly CalendarEntry[],
+  focused: CalendarEntry["meeting"] | undefined,
+): [CalendarEntry[], (p: Pick) => void] {
+  const [picked, setPicked] = useState<Pick | undefined>(
+    focused ? { id: focused.id, minute: minutesOf(focused.start) } : undefined,
+  );
+  const first = shown.find((e) => e.status !== "done") ?? shown[0];
+  const chosen = picked && shown.some((e) => e.meeting.id === picked.id) ? picked : undefined;
+  const pick =
+    chosen ?? (first && { id: first.meeting.id, minute: minutesOf(first.meeting.start) });
+  return [pick ? meetingsAt(shown, pick) : [], setPicked];
+}
+
 /**
  * The Calendar (round 3 item 27, #103): a Day view (one 9-to-5 strip with a line at the current
- * time) and a Week view (Monday to Friday) of the meetings known so far, and the selected
- * meeting's details. Opens with C or from the Menu, anywhere.
+ * time) and a Week view (Monday to Friday) of the accepted meetings, and the details of every
+ * meeting under the picked time. Opens with C, from the Menu or from a notification's Details.
  */
 export function CalendarPanel(props: {
   readonly run: WorkWeekRun;
   readonly onClose: () => void;
   readonly onTeleport?: TeleportFn | undefined;
+  /** The meeting to show and select first. */
+  readonly focus?: string | undefined;
 }): JSX.Element {
   const { run } = props;
   useRun(run);
@@ -297,15 +418,13 @@ export function CalendarPanel(props: {
   // the first key press right after closing was lost on CI's Chrome (G did not open Settings).
   const today = Math.min(4, Math.floor(run.now / 1440));
   const nowMinute = run.now % 1440;
-  const [view, setView] = useState<"day" | "week">("day");
-  const [day, setDay] = useState(today);
   const all = run.calendar();
+  const focused = all.find((e) => e.meeting.id === props.focus)?.meeting;
+  const [view, setView] = useState<"day" | "week">("day");
+  const [day, setDay] = useState(focused?.day ?? today);
   const shown = view === "day" ? all.filter((e) => e.meeting.day === day) : all;
-  const [picked, setPicked] = useState<string | undefined>(undefined);
-  const selected =
-    shown.find((e) => e.meeting.id === picked) ??
-    shown.find((e) => e.status !== "done") ??
-    shown[0];
+  const [selected, setPicked] = useSelection(shown, focused);
+  const selectedIds = new Set(selected.map((e) => e.meeting.id));
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label="Calendar">
       <div class="computer__screen computer__screen--task ww-panel ww-cal">
@@ -323,7 +442,7 @@ export function CalendarPanel(props: {
                 <DayStrip
                   entries={all.filter((e) => e.meeting.day === d)}
                   nowMinute={d === today ? nowMinute : undefined}
-                  selected={selected?.meeting.id}
+                  selected={selectedIds}
                   onSelect={setPicked}
                 />
               </div>
@@ -332,13 +451,13 @@ export function CalendarPanel(props: {
           {shown.length === 0 ? (
             <p class="computer__note">
               {view === "day"
-                ? "No meetings on your calendar for this day yet."
-                : "No meetings on your calendar yet. Invitations and new meetings can still arrive."}
+                ? "No meetings on your calendar for this day."
+                : "No meetings on your calendar yet. Accept invitations in your Inbox or from coworkers."}
             </p>
           ) : null}
-          {selected ? (
-            <MeetingCard run={run} entry={selected} onTeleport={props.onTeleport} />
-          ) : null}
+          {selected.map((e) => (
+            <MeetingCard key={e.meeting.id} run={run} entry={e} onTeleport={props.onTeleport} />
+          ))}
         </div>
       </div>
     </div>

@@ -1,10 +1,9 @@
-import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v2.schema.json?raw";
 import floorExampleText from "../../../docs/blueprint-spec/schema-example.json?raw";
 import { fileInstructions, scenarioInstructions } from "./ai-prompts";
-import { bundledSchemas, PACKAGE_FORMAT } from "../../workweek";
+import { PACKAGE_FORMAT } from "../../workweek";
 import { bundledFolder } from "./bundled";
 import { FORMATS, infoOf, peekFormat, USES } from "./formats";
-import { currentVersion } from "./versions";
+import { schemaDoc } from "./schema-docs";
 import type { ZipEntry } from "./zip";
 
 /** What a Create from AI tab hands over: the zip's files, the copyable instructions, a zip name. */
@@ -30,14 +29,8 @@ const PRESET = "preset/full-scenario-test";
 
 /** The schema file of a format at its current version: `[zip path, text]`, or undefined. */
 function schemaOf(format: string): [string, string] | undefined {
-  if (format === "9to5-blueprint") return ["schema/9to5-blueprint.v2.schema.json", floorSchemaText];
-  const version = currentVersion(format);
-  const found = bundledSchemas().find((s) => s.format === format && s.version === version);
-  if (!found) return undefined;
-  return [
-    `schema/${format.replace(/^9to5-/, "")}.v${String(found.version)}.schema.json`,
-    JSON.stringify(found.doc, null, 2),
-  ];
+  const doc = schemaDoc(format);
+  return doc ? [`schema/${doc.name}`, doc.text] : undefined;
 }
 
 /** A worked example of a format: the blueprint example, or the same file in the Full Scenario Test. */
@@ -69,7 +62,7 @@ function addFormat(entries: Map<string, ZipEntry>, format: string): void {
   }
 }
 
-/** Instructions and files for one file of the scenario (a library bank, a config or the blueprint). */
+/** Instructions and files for one file of the scenario (a Library or Manifest element, or the blueprint). */
 function filePack(
   name: string,
   hint: string | undefined,

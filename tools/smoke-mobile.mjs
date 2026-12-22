@@ -48,7 +48,25 @@ async function checkLayout(page, what, errors) {
     },
     { panels: PANELS, hud: HUD },
   );
+  problems.push(...(await page.evaluate(closeButtonProblems)));
   for (const p of problems) errors.push(`${what}: ${p}`);
+}
+
+/** Every popup's close button sits in the top right corner of its popup (SCR-370). */
+function closeButtonProblems() {
+  const out = [];
+  for (const button of globalThis.document.querySelectorAll(".ui-close, .chatwin__close")) {
+    const box = button.closest("[role=dialog], .computer__screen, .chatwin");
+    if (!box) continue;
+    const b = button.getBoundingClientRect();
+    const d = box.getBoundingClientRect();
+    if (d.right - b.right > 48 || b.top - d.top > 48) {
+      out.push(
+        `close button of ${box.getAttribute("aria-label") ?? box.className} is not top right`,
+      );
+    }
+  }
+  return out;
 }
 
 /** Runs the phone steps in `browser`, saving screenshots to `out` and adding problems to `errors`. */
@@ -84,6 +102,7 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await check("hud");
       await open("KeyT", "Tasks");
       await open("KeyC", "Calendar");
+      await open("KeyH", "Character sheet", "sheet");
       await page.getByRole("button", { name: "Menu", exact: true }).click();
       await page.getByRole("menuitem", { name: /^Chat/ }).click();
       await page.getByRole("region", { name: "Chat window" }).waitFor({ timeout });

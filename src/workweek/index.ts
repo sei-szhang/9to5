@@ -5,14 +5,7 @@ export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
 export * from "./package";
 export * from "./access";
 export { checkAccess, type RoomRef } from "./access-check";
-export {
-  checkScenario,
-  indexPlan,
-  meetingsFeasible,
-  puzzlePool,
-  requireCycles,
-  triviaPool,
-} from "./check";
+export { checkScenario, indexPlan, puzzlePool, requireCycles, triviaPool } from "./check";
 export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from "./furnish";
 export {
   buildScenarioWorld,
@@ -63,6 +56,7 @@ export {
   type TeleportCheck,
   type SudokuState,
   type TalkDone,
+  type InventoryEntry,
   type ReputationGate,
   type MeetingDone,
   type TaskAttempt,

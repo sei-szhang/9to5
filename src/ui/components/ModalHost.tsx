@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "preact/hooks";
 import type { JSX } from "preact";
 import type { ModalStore, OpenModal } from "../modal-store";
+import { CloseButton } from "./CloseButton";
 
 const FOCUSABLE =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -22,7 +23,9 @@ function ModalFrame({ modal }: { readonly modal: OpenModal }): JSX.Element {
   const titleId = `ui-modal-title-${modal.id}`;
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    // The close button comes first in the DOM; start on the content's first control when there is one.
+    const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
+    (items.find((el) => !el.classList.contains("ui-close")) ?? items[0])?.focus();
     return () => previous?.focus();
   }, []);
   const onKeyDown = (event: KeyboardEvent): void => {
@@ -48,7 +51,14 @@ function ModalFrame({ modal }: { readonly modal: OpenModal }): JSX.Element {
         aria-labelledby={titleId}
         onKeyDown={onKeyDown}
       >
-        <h2 id={titleId}>{modal.spec.title}</h2>
+        <div class="dialog-head">
+          <h2 id={titleId}>{modal.spec.title}</h2>
+          <CloseButton
+            onClose={() => {
+              modal.close(modal.spec.dismissResult);
+            }}
+          />
+        </div>
         {modal.spec.render(modal.close)}
       </div>
     </div>

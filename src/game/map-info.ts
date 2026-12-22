@@ -20,7 +20,7 @@ import { roomTitle } from "./object-info";
 
 /** What a popup is about. */
 export interface MapPoi {
-  readonly kind: "room" | "door" | "link" | "person" | "computer";
+  readonly kind: "room" | "door" | "link" | "person" | "computer" | "item";
   readonly id: string;
   readonly floorId: string;
 }
@@ -55,6 +55,8 @@ export interface MapSources {
   /** The floor shown on the map. */
   readonly floorId: string;
   readonly playerFloorId: string;
+  /** The player has been on the shown floor, so its map is drawn (SCR-350). */
+  readonly discovered: boolean;
   /** The symbols the map shows on this floor (explored rooms, known locks, meeting rooms). */
   readonly markers: readonly MapMarker[];
   readonly explored: (roomId: string) => boolean;
@@ -98,6 +100,7 @@ export function mapSources(game: {
     model: game.model,
     floorId,
     playerFloorId: game.playerFloorId,
+    discovered: floorId === game.playerFloorId || discovery.visitedFloor(floorId),
     markers: mapMarkers(discovery, access, game.markers, game.model(floorId)),
     explored: (roomId) => discovery.has(floorId, roomId),
     floorAccess: (id) => knownFloorAccess(discovery, access, id),
@@ -110,12 +113,14 @@ const DOOR_PICK_MAX_M = 1;
 
 /** The point of interest at plan point `p`: a symbol, stairs or elevator, door, else the room. */
 export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | undefined {
+  if (!s.discovered) return undefined;
   const model = s.model(s.floorId);
   const at = (kind: MapPoi["kind"], id: string): MapPoi => ({ kind, id, floorId: s.floorId });
   const marker = nearest(s.markers, p, () => radiusM);
   if (marker) {
     if (marker.kind === "person") return at("person", marker.id);
     if (marker.kind === "computer") return at("computer", marker.id);
+    if (marker.kind === "item") return at("item", marker.id);
     if (marker.kind === "meeting") return at("room", marker.roomId);
     return at("door", marker.id.slice("access:".length));
   }
@@ -131,7 +136,7 @@ export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | unde
 
 /** The popup of a point of interest; undefined once a symbol is no longer on the map. */
 export function mapInfo(s: MapSources, poi: MapPoi): MapInfo | undefined {
-  if (poi.floorId !== s.floorId) return undefined;
+  if (poi.floorId !== s.floorId || !s.discovered) return undefined;
   const model = s.model(s.floorId);
   switch (poi.kind) {
     case "room": {
@@ -148,6 +153,7 @@ export function mapInfo(s: MapSources, poi: MapPoi): MapInfo | undefined {
     }
     case "person":
     case "computer":
+    case "item":
       return symbolInfo(s, model, poi);
   }
 }
@@ -223,6 +229,7 @@ function roomInfo(
   const zones = model.connectors.filter((c) => roomAt(model, c.position)?.id === room.id);
   const links = zones.flatMap((z) => floorCommands(s, z));
   const here = inside.flatMap((m) => (m.kind === "person" ? [m.label] : []));
+  const items = inside.flatMap((m) => (m.kind === "item" ? [m.label] : []));
   const locks = inside.flatMap((m) =>
     m.kind === "locked" || m.kind === "unlocked" ? [m.label] : [],
   );
@@ -235,6 +242,7 @@ function roomInfo(
       : here.length > 0
         ? [`Here now: ${here.join(", ")}`]
         : []),
+    ...(items.length > 0 ? [`Usable: ${items.join(", ")}`] : []),
     ...floorLines(s),
     ...locks,
     ...servedLines(s, links),
@@ -292,7 +300,7 @@ function linkInfo(s: MapSources, poi: MapPoi, zone: ConnectorZone): MapInfo {
   };
 }
 
-/** A coworker, where they are now, or the start computer. */
+/** A coworker, where they are now, the start computer or a usable item. */
 function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | undefined {
   const marker = s.markers.find((m) => m.id === poi.id);
   if (!marker) return undefined;
@@ -305,6 +313,7 @@ function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | un
       ...(person?.title ? [person.title] : []),
       `In ${roomTitle(room)}, ${floorName(s, s.floorId)}`,
       ...(person?.moving ? ["Walking"] : []),
+      ...(poi.kind === "person" ? [] : ["To use it, stand at its floor label and click it."]),
       ...floorLines(s),
     ],
     position: marker.position,

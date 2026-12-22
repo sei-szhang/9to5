@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import type { StatusStore, ToastKind } from "../status-store";
 import { Button } from "./Button";
+import { CloseButton } from "./CloseButton";
 import { ProgressBar } from "./ProgressBar";
 
 /** Props for {@link StatusArea}. */
@@ -38,16 +39,23 @@ export function StatusArea({ store, context }: StatusAreaProps): JSX.Element {
               </span>
             ) : null}
             <span class="ui-toast__text">{toast.text}</span>
-            <Button
-              variant="ghost"
-              small
-              aria-label="Dismiss message"
-              onClick={() => {
+            {toast.action ? (
+              <Button
+                small
+                onClick={() => {
+                  toast.action?.run();
+                  store.dismiss(toast.id);
+                }}
+              >
+                {toast.action.label}
+              </Button>
+            ) : null}
+            <CloseButton
+              label="Dismiss message"
+              onClose={() => {
                 store.dismiss(toast.id);
               }}
-            >
-              Dismiss
-            </Button>
+            />
           </div>
         ))}
       </div>

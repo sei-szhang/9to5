@@ -42,3 +42,4 @@ export {
   type SurfaceFinishes,
 } from "./furnishings";
 export type { CoworkerBadge } from "./badge";
+export type { Usable } from "./connector-labels";

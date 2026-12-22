@@ -1,3 +1,4 @@
+import { InviteCard } from "./Calendar";
 import type { ComponentChildren, JSX } from "preact";
 import { useContext, useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
@@ -18,8 +19,14 @@ import {
 } from "../workweek";
 import { Avatar } from "./Avatar";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
+import { CloseButton } from "../ui";
 
-const BADGE_TEXT = { ambient: "Chat", conversation: "Work talk", task: "Task offer" } as const;
+const BADGE_TEXT = {
+  ambient: "Chat",
+  conversation: "Work talk",
+  task: "Task offer",
+  meeting: "Meeting invite",
+} as const;
 
 /** What a finished task did to the locks its reward names (SCR-331). */
 export function UnlockLine(props: {
@@ -57,9 +64,7 @@ function Panel(props: {
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.actions}
-            <button type="button" class="computer__button" onClick={props.onClose}>
-              Close
-            </button>
+            <CloseButton onClose={props.onClose} />
           </span>
         </div>
         <div class="ww-panel__body">{props.children}</div>
@@ -208,6 +213,13 @@ export function CoworkerPanel(props: {
         </p>
       ) : null}
       {view.offer ? <OfferCard run={run} offer={view.offer} /> : null}
+      {view.meetingOffer ? (
+        <InviteCard
+          run={run}
+          entry={view.meetingOffer}
+          onRespond={(accept) => run.respondToMeetingOffer(coworkerId, accept)}
+        />
+      ) : null}
       <SocialPanel
         run={run}
         coworkerId={coworkerId}

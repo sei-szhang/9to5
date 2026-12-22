@@ -33,9 +33,10 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Controls",
     lead: "Click or tap to walk and to use things.",
     points: [
-      "Keys: Esc Menu, M map, T tasks, C calendar, Enter chat, L log, G settings.",
+      "Keys: Esc Menu, M map, T tasks, C calendar, H character sheet, Enter chat, G settings.",
       "Eye button: first person (A/D turn). Chat reaches whoever you face.",
       "On the map, click a room, door or person for details or to go there.",
+      "Usable items have a USE label on the floor and a map symbol.",
     ],
     diagram: "controls",
   },
@@ -46,6 +47,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "Press T for your tasks. Closing a task window does not abandon it.",
       "Stuck? Task Help Request gives a hint, then cools down.",
+      "Errand items show in your Inventory (H).",
       "Epics are task chains: finish one step to open the next.",
     ],
     diagram: "tasks",
@@ -66,7 +68,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Calendar and meetings",
     lead: "Press C for your Calendar.",
     points: [
-      "Meetings come as Inbox invitations or just appear on the calendar.",
+      "Accept an invite (Inbox or coworker) to add a meeting. Meetings can overlap.",
       "Join by being in the room in the first 15 minutes. You can teleport to its door once.",
       "You cannot close a meeting, only abandon it. You keep rewards for finished tasks.",
       "Meeting rooms have a purple calendar symbol on the maps.",

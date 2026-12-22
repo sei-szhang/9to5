@@ -33,7 +33,7 @@ import {
   type MeetingStatus,
 } from "./meetings";
 import { isSolved, startBoard, type Board } from "./sudoku";
-import { deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
+import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
   type CoworkerPlacement,
@@ -46,6 +46,12 @@ import {
   type TaskDefinition,
   type TriviaQuestion,
 } from "./types";
+
+/** "09:05" for 545. */
+function clockText(minute: number): string {
+  const two = (n: number): string => String(n).padStart(2, "0");
+  return `${two(Math.floor(minute / 60))}:${two(minute % 60)}`;
+}
 
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /** 17:00: no offer can be accepted or activity started at or after it. */
@@ -73,14 +79,20 @@ export interface InboxMessage {
   readonly body: string;
   readonly offerIds: readonly string[];
   /** For a meeting invitation: the meeting occurrence it invites to. */
-  readonly meetingId?: string;
+  meetingId?: string;
   read: boolean;
 }
 
 /** What the player did about a meeting (round 3 items 27–29). */
 export interface MeetingState {
-  /** Answer to the invitation: none yet, accepted or declined. */
-  rsvp: "none" | "accepted" | "declined";
+  /**
+   * Answer to the invitation: none yet, accepted, declined, or deleted from the calendar. Only
+   * accepted meetings are on the calendar (SCR-290).
+   */
+  rsvp: "none" | "accepted" | "declined" | "removed";
+  /** Week minute the meeting was accepted, and who it was accepted from. */
+  acceptedAt?: number;
+  acceptedFrom?: string;
   /** The calendar teleport to the entrance was used (once per meeting). */
   teleported: boolean;
   /** Attendance, set by the meeting flow: joined (in the room), abandoned or attended. */
@@ -136,7 +148,7 @@ export interface MeetingView {
   readonly stepDone: boolean;
 }
 
-/** A known meeting as the calendar shows it. */
+/** A meeting as the calendar and the invitations show it. */
 export interface CalendarEntry {
   readonly meeting: Meeting;
   readonly status: MeetingStatus;
@@ -144,6 +156,8 @@ export interface CalendarEntry {
   /** Room number or name, when the plan has one. */
   readonly room: string | undefined;
   readonly taskCount: number;
+  /** EP and PP the meeting's tasks paid, once the player attended or left it. */
+  readonly result: { readonly ep: number; readonly pp: number } | undefined;
 }
 
 /** A meeting status change seen by {@link WorkWeekRun.advance}. */
@@ -194,6 +208,22 @@ export interface TaskAttempt {
   readonly sudoku?: SudokuState;
   /** Fetch tasks: true while the player carries the item this attempt owns (SCR-190). */
   carrying?: boolean;
+}
+
+/** One line of the inventory log: what happened to a fetched item, when and where (SCR-340). */
+export interface InventoryEntry {
+  readonly action: "picked-up" | "delivered" | "dropped";
+  /** Week minute. */
+  readonly minute: number;
+  /** The task's item label ("Welcome parcel"). */
+  readonly item: string;
+  /** Title of the task the item belongs to. */
+  readonly task: string;
+  /** Where the player was: the last room they entered, if any. */
+  readonly floorId?: string;
+  readonly spaceId?: string;
+  /** For a delivery to a person: their name. */
+  readonly to?: string;
 }
 
 /** One task of an epic as the task list shows it (SCR-242). */
@@ -261,6 +291,7 @@ export interface Earning {
  * Opaque to callers: pass it back to {@link WorkWeekRun.restore} of the same scenario.
  */
 export interface RunSnapshot {
+  readonly inventory?: InventoryEntry[];
   readonly inbox: InboxMessage[];
   readonly offers: Map<string, Offer>;
   readonly attempts: Map<string, TaskAttempt>;
@@ -279,7 +310,6 @@ export interface RunSnapshot {
   readonly socialAwards?: SocialAward[];
   /** Meeting answers, teleports and attendance, and the meetings already announced (SCR-140). */
   readonly meetingStates?: Map<string, MeetingState>;
-  readonly revealed?: Set<string>;
   /** Doors and floors unlocked so far (SCR-202); absent in older saves. */
   readonly unlocked?: Set<string>;
 }
@@ -296,7 +326,7 @@ export function basePp(
 }
 
 /** The availability badge of a coworker. */
-export type BadgeKind = "ambient" | "conversation" | "task";
+export type BadgeKind = "ambient" | "conversation" | "task" | "meeting";
 
 /** What the coworker panel shows. */
 export interface CoworkerView {
@@ -318,6 +348,8 @@ export interface CoworkerView {
   readonly look: PersonLookInput | undefined;
   readonly conversationEp: number | undefined;
   readonly offer: Offer | undefined;
+  /** The meeting they offer today that can still be accepted (SCR-290). */
+  readonly meetingOffer: CalendarEntry | undefined;
   /** Active talk tasks whose objective is this coworker. */
   readonly talkTasks: readonly TaskAttempt[];
   /** Active fetch tasks whose item is carried and whose recipient is this coworker (SCR-190). */
@@ -373,6 +405,10 @@ export class WorkWeekRun {
   readonly attempts = new Map<string, TaskAttempt>();
   /** EP and PP earned so far, in order (SCR-039). */
   readonly earnings: Earning[] = [];
+  /** Pick-ups, deliveries and drops of fetched items, oldest first (SCR-340). */
+  readonly inventory: InventoryEntry[] = [];
+  /** The room the player entered last, for the inventory log. */
+  private playerRoom: { floorId: string; spaceId: string } | undefined;
   reputation: number;
   /** LLM replies received in chat (local chat and AI Chat); the end-of-day scorecard reads it. */
   aiMessages = 0;
@@ -402,15 +438,12 @@ export class WorkWeekRun {
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: AccessState;
   private readonly tasks: ReadonlyMap<string, TaskDefinition>;
-  /** The week's meetings, resolved at run start from the Schedule config (SCR-140). */
+  /** The week's meetings, resolved at run start from the Schedule element (SCR-140). */
   readonly meetings: readonly Meeting[];
   private readonly meetingStates = new Map<string, MeetingState>();
   /** Questions authored for meetings: work talks do not use them. */
   private readonly meetingPromptIds: ReadonlySet<string>;
-  /** Meetings already on the calendar (announced once). */
-  private readonly revealed = new Set<string>();
   private readonly lastStatus = new Map<string, MeetingStatus>();
-  private readonly revealListeners = new Set<(m: Meeting) => void>();
   private readonly statusListeners = new Set<(c: MeetingStatusChange) => void>();
 
   constructor(
@@ -570,10 +603,11 @@ export class WorkWeekRun {
   /** What the player does next to get a task they have not accepted (SCR-360). */
   whereToGet(task: TaskDefinition): string {
     if (this.inInbox(task.id)) return "Accept it in your Inbox, at your computer";
-    const meeting = this.meetings.find(
-      (m) => m.taskIds.includes(task.id) && this.knows(m) && this.statusOf(m.id) !== "done",
-    );
-    if (meeting) return `It is part of the meeting "${meeting.title}"`;
+    const meetings = this.meetings.filter((m) => m.taskIds.includes(task.id));
+    const booked = meetings.find((m) => this.onCalendar(m.id) && this.statusOf(m.id) !== "done");
+    if (booked) return `It is part of the meeting "${booked.title}"`;
+    const invite = meetings.find((m) => this.invited(m) && this.canAcceptMeeting(m.id));
+    if (invite) return `Accept the invitation to "${invite.title}" in your Inbox`;
     return this.laterOffers(task.id)[0]?.text ?? "It is not offered again this week";
   }
 
@@ -760,11 +794,11 @@ export class WorkWeekRun {
       talked: this.talked,
       ambientCount: this.ambientCount,
       earnings: this.earnings,
+      inventory: this.inventory,
       aiMessages: this.aiMessages,
       social: this.social,
       socialAwards: this.socialAwards,
       meetingStates: this.meetingStates,
-      revealed: this.revealed,
       unlocked: new Set(this.access.unlocked),
     });
   }
@@ -782,6 +816,8 @@ export class WorkWeekRun {
     };
     this.inbox.splice(0, this.inbox.length, ...s.inbox);
     this.earnings.splice(0, this.earnings.length, ...s.earnings);
+    this.inventory.splice(0, this.inventory.length, ...(s.inventory ?? []));
+    this.playerRoom = undefined;
     refill(this.offers, s.offers);
     refill(this.attempts, s.attempts);
     refill(this.prompts, s.prompts);
@@ -796,7 +832,6 @@ export class WorkWeekRun {
     this.social = s.social ?? zeroScores();
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
-    reset(this.revealed, s.revealed ?? new Set<string>());
     this.access.restore(s.unlocked ?? []);
     this.access.advance(this.now);
     this.lastStatus.clear();
@@ -840,12 +875,42 @@ export class WorkWeekRun {
         this.delivered.add(e.id);
         // An invitation to a meeting the seed did not pick is never sent (content-formats "Runtime").
         if (e.meetingCandidateId !== undefined && !this.meeting(e.meetingCandidateId)) continue;
+        // Already answered through a coworker: the invitation has nothing left to offer.
+        const rsvp = this.meetingStates.get(e.meetingCandidateId ?? "")?.rsvp;
+        const answered = rsvp === "accepted" || rsvp === "removed";
+        if (answered && (e.offers ?? []).length === 0) continue;
         const msg = this.message(e, i);
+        if (answered) delete msg.meetingId;
         this.inbox.unshift(msg);
         fresh.push(msg);
       }
     });
+    this.deliverAutomatic(day * 1440 + minute, fresh);
     return fresh;
+  }
+
+  /** Invitations to meetings that no email or coworker offers (SCR-290). */
+  private deliverAutomatic(now: number, fresh: InboxMessage[]): void {
+    for (const m of this.meetings) {
+      const id = m.invitationId;
+      if (!m.automatic || id === undefined || this.delivered.has(id) || m.invitationAt > now)
+        continue;
+      this.delivered.add(id);
+      const day = dayName(WEEKDAYS[m.day] ?? "mon");
+      const msg: InboxMessage = {
+        id,
+        day: m.day,
+        at: clockText(m.invitationAt % 1440),
+        sender: "Calendar",
+        subject: `Meeting invitation: ${m.title}`,
+        body: `You are invited to ${m.title} on ${day}, ${m.start} to ${m.end}, in room ${this.roomLabel(m.floorId, m.spaceId) ?? m.spaceId}. Accept to put it on your calendar.`,
+        offerIds: [],
+        meetingId: m.id,
+        read: false,
+      };
+      this.inbox.unshift(msg);
+      fresh.push(msg);
+    }
   }
 
   /** Builds a delivered message and opens its offers. */
@@ -890,12 +955,6 @@ export class WorkWeekRun {
     return this.meetings.find((m) => m.id === id);
   }
 
-  /** True once the player knows of the meeting: its invitation arrived, or it is on the calendar. */
-  knows(m: Meeting): boolean {
-    if (m.invitationId !== undefined) return this.delivered.has(m.invitationId);
-    return this.now >= m.appearsAt;
-  }
-
   /** The status of a meeting now. */
   statusOf(id: string): MeetingStatus | undefined {
     const m = this.meeting(id);
@@ -912,21 +971,65 @@ export class WorkWeekRun {
     return st;
   }
 
-  /** The known meetings, in time order; only day `day` (0-based) when given. */
+  /** True while the meeting is on the calendar: accepted and not deleted (SCR-290). */
+  onCalendar(id: string): boolean {
+    return this.meetingStates.get(id)?.rsvp === "accepted";
+  }
+
+  /** A meeting with its status, state and result, whether or not it is on the calendar. */
+  meetingEntry(id: string): CalendarEntry | undefined {
+    const m = this.meeting(id);
+    if (!m) return undefined;
+    const state: Readonly<MeetingState> = this.meetingStates.get(m.id) ?? {
+      rsvp: "none",
+      teleported: false,
+      attendance: "none",
+    };
+    const paid = this.earnings.filter((x) => x.source.startsWith(`meeting:${m.id}/`));
+    const over = state.attendance === "attended" || state.attendance === "abandoned";
+    return {
+      meeting: m,
+      status: meetingStatus(m, this.now, this.joinMinutes),
+      state,
+      room: this.roomLabels.get(`${m.floorId}/${m.spaceId}`),
+      taskCount: m.taskIds.length + m.promptIds.length,
+      result: over
+        ? { ep: paid.reduce((s, x) => s + x.ep, 0), pp: paid.reduce((s, x) => s + x.pp, 0) }
+        : undefined,
+    };
+  }
+
+  private entries(list: readonly Meeting[]): CalendarEntry[] {
+    return list.flatMap((m) => this.meetingEntry(m.id) ?? []);
+  }
+
+  /** The calendar: accepted meetings in time order; only day `day` (0-based) when given. */
   calendar(day?: number): CalendarEntry[] {
-    return this.meetings
-      .filter((m) => this.knows(m) && (day === undefined || m.day === day))
-      .map((m) => ({
-        meeting: m,
-        status: meetingStatus(m, this.now, this.joinMinutes),
-        state: this.meetingStates.get(m.id) ?? {
-          rsvp: "none",
-          teleported: false,
-          attendance: "none",
-        },
-        room: this.roomLabels.get(`${m.floorId}/${m.spaceId}`),
-        taskCount: m.taskIds.length + m.promptIds.length,
-      }));
+    return this.entries(
+      this.meetings.filter((m) => this.onCalendar(m.id) && (day === undefined || m.day === day)),
+    );
+  }
+
+  /** Meetings whose Inbox invitation has arrived and can still be accepted. */
+  invitations(): CalendarEntry[] {
+    return this.entries(
+      this.meetings.filter((m) => this.invited(m) && this.canAcceptMeeting(m.id)),
+    );
+  }
+
+  private invited(m: Meeting): boolean {
+    return m.invitationId !== undefined && this.delivered.has(m.invitationId);
+  }
+
+  /** Whether an offered meeting can still be accepted: not answered yes, and not past starting. */
+  canAcceptMeeting(id: string): boolean {
+    const m = this.meeting(id);
+    if (!m) return false;
+    const st = this.meetingStates.get(id);
+    if (st && (st.rsvp === "accepted" || st.rsvp === "removed" || st.attendance !== "none"))
+      return false;
+    const status = meetingStatus(m, this.now, this.joinMinutes);
+    return status === "not-started" || status === "starting";
   }
 
   /** The meeting's ordered tasks, from its template (the meeting flow runs them in order). */
@@ -939,27 +1042,71 @@ export class WorkWeekRun {
     });
   }
 
-  /** Answers a meeting invitation; false when there is nothing to answer any more. */
+  /**
+   * Answers a meeting invitation from the Inbox; false when there is nothing to answer. Accepting
+   * puts it on the calendar and takes the invitation out of the Inbox.
+   */
   respondToInvitation(id: string, accept: boolean): boolean {
     const m = this.meeting(id);
-    if (m?.invitationId === undefined || !this.knows(m)) return false;
-    const status = meetingStatus(m, this.now, this.joinMinutes);
-    if (status === "done" || status === "started") return false;
+    if (!m || !this.invited(m)) return false;
+    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? "Calendar";
+    return this.respond(id, accept, from);
+  }
+
+  /** The same for the meeting a coworker offers today (SCR-290). */
+  respondToMeetingOffer(coworkerId: string, accept: boolean): boolean {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const m = c ? this.coworkerMeeting(c) : undefined;
+    if (!c || !m) return false;
+    return this.respond(m.id, accept, this.personOf(c).person?.name ?? c.id);
+  }
+
+  private respond(id: string, accept: boolean, from: string): boolean {
+    if (!this.canAcceptMeeting(id)) return false;
     const st = this.meetingState(id);
-    if (st.attendance !== "none") return false;
     st.rsvp = accept ? "accepted" : "declined";
+    if (accept) {
+      st.acceptedAt = this.now;
+      st.acceptedFrom = from;
+      this.clearInvitations(id);
+    }
     this.changed();
     return true;
+  }
+
+  private clearInvitations(id: string): void {
+    for (let i = this.inbox.length - 1; i >= 0; i -= 1) {
+      const msg = this.inbox[i];
+      if (msg?.meetingId !== id) continue;
+      if (msg.offerIds.length === 0) this.inbox.splice(i, 1);
+      else delete msg.meetingId;
+    }
+  }
+
+  /** Deletes a meeting from the calendar for good; not while the player is in it. */
+  removeMeeting(id: string): boolean {
+    const st = this.meetingStates.get(id);
+    if (st?.rsvp !== "accepted" || st.attendance === "joined") return false;
+    st.rsvp = "removed";
+    this.changed();
+    return true;
+  }
+
+  /** The meeting a coworker offers today, while it can still be accepted. */
+  private coworkerMeeting(c: CoworkerPlacement): Meeting | undefined {
+    const { day } = this.today();
+    const entry = c.days[day % WEEKDAYS.length]?.meetingOffer;
+    if (!entry || !this.gateOpen(entry.reputation)) return undefined;
+    const m = this.meeting(entry.meetingCandidateId);
+    return m?.day === day && this.canAcceptMeeting(m.id) ? m : undefined;
   }
 
   /** Whether the calendar teleport to the meeting's entrance can be used now. */
   canTeleport(id: string): TeleportCheck {
     const m = this.meeting(id);
-    if (!m || !this.knows(m))
+    if (!m || !this.onCalendar(id))
       return { ok: false, reason: "unknown", message: "That meeting is not on your calendar." };
     const st = this.meetingStates.get(id);
-    if (st?.rsvp === "declined")
-      return { ok: false, reason: "declined", message: "You declined this meeting." };
     if (st?.teleported)
       return {
         ok: false,
@@ -991,12 +1138,12 @@ export class WorkWeekRun {
 
   // ---- Attending a meeting (round 3 items 28 and 29, #104, #105; SCR-210) -----------------
 
-  /** Whether the meeting can be joined now: known, still starting and not attended before. */
+  /** Whether the meeting can be joined now: on the calendar, still starting and not attended before. */
   canJoin(id: string): boolean {
     const m = this.meeting(id);
     return (
       !!m &&
-      this.knows(m) &&
+      this.onCalendar(id) &&
       meetingStatus(m, this.now, this.joinMinutes) === "starting" &&
       (this.meetingStates.get(id)?.attendance ?? "none") === "none"
     );
@@ -1159,33 +1306,19 @@ export class WorkWeekRun {
     this.changed();
   }
 
-  /** Calls `fn` when a meeting appears on the calendar unannounced; returns the unsubscribe. */
-  onMeetingRevealed(fn: (m: Meeting) => void): () => void {
-    this.revealListeners.add(fn);
-    return () => this.revealListeners.delete(fn);
-  }
-
-  /** Calls `fn` when a known meeting's status changes (e.g. to "starting"); returns the unsubscribe. */
+  /** Calls `fn` when a meeting's status changes (e.g. to "starting"); returns the unsubscribe. */
   onMeetingStatus(fn: (c: MeetingStatusChange) => void): () => void {
     this.statusListeners.add(fn);
     return () => this.statusListeners.delete(fn);
   }
 
   /**
-   * Announces meetings that became known and reports status changes. With `emit` false (run start,
-   * restore) it only records the current state. Returns true when anything changed.
+   * Reports meeting status changes. With `emit` false (run start, restore) it only records the
+   * current state. Returns true when anything changed.
    */
   private syncMeetings(emit: boolean): boolean {
     let changed = false;
     for (const m of this.meetings) {
-      if (!this.knows(m)) continue;
-      if (!this.revealed.has(m.id)) {
-        this.revealed.add(m.id);
-        changed = true;
-        // Meetings known from the start and invitations (mail already says so) stay quiet.
-        if (emit && m.notice === "calendar" && m.appearsAt > 0)
-          for (const fn of this.revealListeners) fn(m);
-      }
       const status = meetingStatus(m, this.now, this.joinMinutes);
       const previous = this.lastStatus.get(m.id);
       if (status === previous) continue;
@@ -1208,7 +1341,7 @@ export class WorkWeekRun {
     for (const a of this.attempts.values()) {
       if (a.status === "active" && deadlineMinute(a.offer.deadline) <= this.now) {
         a.status = "expired";
-        delete a.carrying;
+        this.drop(a);
         changed = true;
       }
     }
@@ -1374,7 +1507,7 @@ export class WorkWeekRun {
     const a = this.attempts.get(attemptId);
     if (a?.status !== "active") return;
     a.status = "abandoned";
-    delete a.carrying;
+    this.drop(a);
     this.changed();
   }
 
@@ -1409,7 +1542,10 @@ export class WorkWeekRun {
    */
   pickUp(placementId: string): TaskAttempt[] {
     const got = this.waitingFor(placementId).filter((a) => this.canProgress(a));
-    for (const a of got) a.carrying = true;
+    for (const a of got) {
+      a.carrying = true;
+      this.logItem("picked-up", a);
+    }
     if (got.length > 0) this.changed();
     return got;
   }
@@ -1432,10 +1568,9 @@ export class WorkWeekRun {
       const act = a.offer.task.activity;
       return act.type === "fetch" && keys.has(act.recipientKey) && this.canProgress(a);
     });
-    for (const a of done) {
-      delete a.carrying;
-      this.finish(a, 1, "done");
-    }
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const name = this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name;
+    for (const a of done) this.deliverItem(a, name ?? coworkerId);
     return done;
   }
 
@@ -1444,6 +1579,7 @@ export class WorkWeekRun {
    * the recipient) are turned in. Returns the finished attempts.
    */
   enterRoom(floorId: string, spaceId: string): TaskAttempt[] {
+    this.playerRoom = { floorId, spaceId };
     const rooms = new Set(
       this.files.setup.roomBindings
         .filter((b) => b.floorId === floorId && b.spaceId === spaceId)
@@ -1454,11 +1590,32 @@ export class WorkWeekRun {
       const act = a.offer.task.activity;
       return act.type === "fetch" && rooms.has(act.recipientKey) && this.canProgress(a);
     });
-    for (const a of done) {
-      delete a.carrying;
-      this.finish(a, 1, "done");
-    }
+    for (const a of done) this.deliverItem(a);
     return done;
+  }
+
+  private logItem(action: InventoryEntry["action"], a: TaskAttempt, to?: string): void {
+    this.inventory.push({
+      action,
+      minute: this.now,
+      item: this.itemLabel(a) ?? "item",
+      task: a.offer.task.title,
+      ...this.playerRoom,
+      ...(to === undefined ? {} : { to }),
+    });
+  }
+
+  /** The task holding an item ends unfinished: the item is gone. */
+  private drop(a: TaskAttempt): void {
+    if (!a.carrying) return;
+    delete a.carrying;
+    this.logItem("dropped", a);
+  }
+
+  private deliverItem(a: TaskAttempt, to?: string): void {
+    delete a.carrying;
+    this.logItem("delivered", a, to);
+    this.finish(a, 1, "done");
   }
 
   private personKeyOf(coworkerId: string): string[] {
@@ -1539,8 +1696,14 @@ export class WorkWeekRun {
     if (!c) return "ambient";
     const offer = this.coworkerOffer(c);
     if (offer?.status === "open" && this.canAccept(offer.id)) return "task";
+    if (this.coworkerMeeting(c)) return "meeting";
     if (this.today().minute < DAY_END && this.conversation(c)) return "conversation";
     return "ambient";
+  }
+
+  /** The work talk the panel offers beside a meeting invitation or on its own. */
+  private openConversation(c: CoworkerPlacement, badge: BadgeKind) {
+    return this.today().minute < DAY_END && badge !== "task" ? this.conversation(c) : undefined;
   }
 
   /** Everything the coworker panel shows (the ambient line comes from {@link nextAmbient}). */
@@ -1549,7 +1712,8 @@ export class WorkWeekRun {
     if (!c) return undefined;
     const { person, personality } = this.personOf(c);
     const badge = this.badge(coworkerId);
-    const conv = badge === "conversation" ? this.conversation(c) : undefined;
+    const conv = this.openConversation(c, badge);
+    const meeting = this.coworkerMeeting(c);
     const offer = this.coworkerOffer(c);
     const keys = new Set(this.personKeyOf(coworkerId));
     const talkTasks = this.activeAttempts().filter((a) => {
@@ -1570,6 +1734,7 @@ export class WorkWeekRun {
       gate,
       conversationEp: conv?.ep,
       offer: offerOpen ? offer : undefined,
+      meetingOffer: meeting ? this.meetingEntry(meeting.id) : undefined,
       talkTasks,
       turnInTasks: this.carried().filter((a) => {
         const act = a.offer.task.activity;

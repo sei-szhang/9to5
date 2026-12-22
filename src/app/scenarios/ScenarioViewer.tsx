@@ -12,6 +12,7 @@ import { AiPane } from "./AiPane";
 import { peekFormat, tabLabels, USES } from "./formats";
 import { checkVersions, type VersionProblem } from "./versions";
 import { FileActions, JsonFile } from "./JsonFile";
+import { SchemaView } from "./SchemaView";
 import { metaFileOf, newMeta } from "./meta";
 import { copyScenario, textsOfFolder } from "./store";
 import { refreshDraft, saveDraft, type DraftState } from "./draft-ops";
@@ -22,19 +23,19 @@ import { makeZip, type ZipEntry } from "./zip";
 import type { ScenarioFolder } from "./bundled";
 import { newBlueprintText } from "./template";
 
-type TabId = "config" | "blueprint" | "library" | "ai";
+type TabId = "manifest" | "blueprint" | "library" | "ai";
 type Texts = ReadonlyMap<string, string>;
 
 const TOP_LABEL: Readonly<Record<TabId, string>> = {
-  config: "Config",
+  manifest: "Manifest",
   blueprint: "Blueprint",
   library: "Library",
   ai: "Create from AI",
 };
 
 /**
- * Scenario Editor: one scenario as a whole, in four tabs (SCR-045, SCR-054). **Config** holds the
- * variant configs (`cfg/`); **Blueprint** the building (edit/view, or Create from AI); **Library**
+ * Scenario Editor: one scenario as a whole, in four tabs (SCR-045, SCR-054). **Manifest** holds the
+ * variant elements (`cfg/`); **Blueprint** the building (edit/view, or Create from AI); **Library**
  * one sub-tab per bank; **Create from AI** the spec for a whole scenario. The `.scnr` package shows
  * in a box above the section buttons, so it stays visible on every sub-tab, with only its
  * author-style fields editable. Presets are read-only. For the rest the header Save and Discard
@@ -50,7 +51,7 @@ export function ScenarioViewer(props: {
   const readOnly = row.source === "preset";
   const d = useDraft(props);
   const [tab, setTab] = useState<TabId>("blueprint");
-  /** The sub-tab picked in Config and in Library, kept here so "Go to" can set it. */
+  /** The sub-tab picked in Manifest and in Library, kept here so "Go to" can set it. */
   const [picked, setPicked] = useState<Picked>({});
   const dirtyAll = d.dirtyIn(d.allNames);
   useLeaveGuard(services, row.name, dirtyAll.length > 0);
@@ -73,7 +74,7 @@ export function ScenarioViewer(props: {
       <BrokenLinks problems={d.refProblems} />
       <ScnrBox row={row} d={d} readOnly={readOnly} />
       <Tabs
-        items={(["blueprint", "config", "library", "ai"] as const).map((id) => ({
+        items={(["blueprint", "manifest", "library", "ai"] as const).map((id) => ({
           id,
           label: TOP_LABEL[id],
           dirty: id !== "ai" && d.tabDirty(id),
@@ -109,7 +110,7 @@ export function ScenarioViewer(props: {
             setTab("blueprint");
             return;
           }
-          const group = d.groups.config.includes(name) ? "config" : "library";
+          const group = d.groups.manifest.includes(name) ? "manifest" : "library";
           setPicked((p) => ({ ...p, [group]: name }));
           setTab(group);
         }}
@@ -393,8 +394,12 @@ function TabBody(props: {
   };
   return (
     <>
-      {tab === "config" ? (
-        <FileTabs {...shared} {...pickOf(props, "config")} empty="This scenario has no configs." />
+      {tab === "manifest" ? (
+        <FileTabs
+          {...shared}
+          {...pickOf(props, "manifest")}
+          empty="This scenario has no Manifest elements."
+        />
       ) : null}
       {tab === "blueprint" ? (
         <FloorSpecTab
@@ -417,7 +422,7 @@ function TabBody(props: {
         <FileTabs
           {...shared}
           {...pickOf(props, "library")}
-          empty="This scenario has no banks."
+          empty="This scenario has no Library elements."
           assets={{
             files: d.assets,
             unsaved: new Set(d.unsavedAssets),
@@ -433,7 +438,7 @@ function TabBody(props: {
 }
 
 interface Picked {
-  readonly config?: string;
+  readonly manifest?: string;
   readonly library?: string;
 }
 
@@ -441,7 +446,7 @@ interface Picked {
 function linksOf(d: Draft, name: string): readonly { name: string; label: string }[] {
   const formatOfFile = (n: string): string | undefined =>
     peekFormat(d.baseline.get(n) ?? d.texts.get(n)).format;
-  const all = [...d.groups.blueprint, ...d.groups.config, ...d.groups.library];
+  const all = [...d.groups.blueprint, ...d.groups.manifest, ...d.groups.library];
   return (USES[formatOfFile(name) ?? ""] ?? []).flatMap((format) =>
     all
       .filter((n) => formatOfFile(n) === format)
@@ -452,7 +457,7 @@ function linksOf(d: Draft, name: string): readonly { name: string; label: string
   );
 }
 
-/** The files and picked sub-tab of Config or Library; the key keeps their state apart. */
+/** The files and picked sub-tab of Manifest or Library; the key keeps their state apart. */
 function pickOf(
   props: {
     readonly d: Draft;
@@ -505,7 +510,7 @@ function useGroups(
   const floorFile = row.source === "saved" ? "blueprint.json" : layout.blueprint;
   const groups = {
     // The .scnr is not a sub-tab: it shows in the box above the section buttons.
-    config: row.source === "saved" ? [] : layout.setup.filter((n) => !isPackageFile(n)),
+    manifest: row.source === "saved" ? [] : layout.setup.filter((n) => !isPackageFile(n)),
     blueprint: floorFile ? [floorFile] : [],
     library: layout.library,
   } as const;
@@ -516,15 +521,15 @@ function useGroups(
   const labels = useMemo(
     () =>
       tabLabels(
-        [...new Set([...groups.config, ...groups.library, ...groups.blueprint])],
+        [...new Set([...groups.manifest, ...groups.library, ...groups.blueprint])],
         (n) => peekFormat(baseline.get(n) ?? texts.get(n)).format,
       ),
-    [baseline, groups.config.join("|"), groups.library.join("|")],
+    [baseline, groups.manifest.join("|"), groups.library.join("|")],
   );
   const versionProblems = useMemo(() => checkVersions(texts), [texts]);
   const allNames = [
     ...new Set([
-      ...groups.config,
+      ...groups.manifest,
       ...groups.blueprint,
       ...groups.library,
       ...(row.source === "saved" ? [] : [metaFile]),
@@ -854,7 +859,7 @@ interface FilesProps {
   readonly onDiscard: (name: string) => void;
 }
 
-type FileSub = "edit" | "glb" | "ai";
+type FileSub = "edit" | "schema" | "glb" | "ai";
 
 /** Refresh, Export zip and Help of the scenario header (SCR-100, SCR-101). */
 function HeaderTools(props: {
@@ -883,27 +888,12 @@ function HeaderTools(props: {
       <button
         type="button"
         class="ui-button"
-        title="How the files of a scenario fit together"
+        title="How the sections and elements of a scenario fit together"
         onClick={() => {
           void services.modals.open<boolean>({
             title: "How a scenario fits together",
             dismissResult: false,
-            render: (close) => (
-              <>
-                <MapHelp />
-                <p class="scn-actions">
-                  <button
-                    type="button"
-                    class="ui-button ui-button--primary"
-                    onClick={() => {
-                      close(true);
-                    }}
-                  >
-                    Close
-                  </button>
-                </p>
-              </>
-            ),
+            render: () => <MapHelp />,
           });
         }}
       >
@@ -967,7 +957,7 @@ function FileTabs(
   );
 }
 
-/** One file of the Library or Config: Edit and Create from AI, and GLB for the Assets sub-tab. */
+/** One element of the Library or Manifest: Edit and Create from AI, and GLB for the Assets sub-tab. */
 function FileBody(
   props: FilesProps & { readonly current: string; readonly glb: AssetsProps | undefined },
 ): JSX.Element {
@@ -977,8 +967,11 @@ function FileBody(
   const sub = hasFile ? picked : "glb";
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
+  // From the saved text, so a typo in "format" is reported rather than changing the schema.
+  const format = peekFormat(props.baseline.get(current) ?? text).format;
   const items: { id: FileSub; label: string; dirty: boolean }[] = [
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
+    ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
     ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
     ...(hasFile ? [{ id: "ai" as const, label: "Create from AI", dirty: false }] : []),
   ];
@@ -1001,6 +994,7 @@ function FileBody(
           dirty={dirty}
           saveLabel={current.split("/").pop() ?? current}
           problem={props.problems.find((p) => p.file === current)?.message}
+          format={format}
           onSave={() => {
             props.onSave(current);
           }}
@@ -1012,11 +1006,13 @@ function FileBody(
           }}
           extra={<GoTo links={props.links(current)} onGo={props.onGo} />}
         />
+      ) : sub === "schema" ? (
+        <SchemaView format={format ?? ""} text={text} />
       ) : (
         <AiPane
           scope={{ kind: "file", name: current }}
           files={props.texts}
-          what={`${props.labels.get(current) ?? current} file`}
+          what={`${props.labels.get(current) ?? current} element`}
         />
       )}
     </>
@@ -1108,7 +1104,7 @@ function FloorEdit(
   );
 }
 
-type FloorSub = "edit" | "view" | "ai";
+type FloorSub = "edit" | "schema" | "view" | "ai";
 
 /** Whether the blueprint text can be shown as a map; re-checked shortly after typing stops. */
 function useViewable(text: string | undefined): boolean {
@@ -1169,6 +1165,7 @@ function FloorSpecTab(props: {
         onPick={setSub}
         items={[
           { id: "edit" as const, label: "Edit", dirty },
+          { id: "schema" as const, label: "Schema", dirty: false },
           ...(isSpec
             ? [
                 {
@@ -1186,6 +1183,7 @@ function FloorSpecTab(props: {
       <div hidden={active !== "edit"}>
         <FloorEdit {...props} dirty={dirty} isSpec={isSpec} actions={actions} />
       </div>
+      {active === "schema" ? <SchemaView format="9to5-blueprint" text={text} /> : null}
       {active === "view" && file !== undefined && text !== undefined ? (
         <BlueprintView services={props.services} name={file} text={text} />
       ) : null}

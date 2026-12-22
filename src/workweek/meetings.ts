@@ -4,19 +4,16 @@ import { WEEKDAYS, type MeetingCandidate, type ScenarioFiles, type TaskDefinitio
 
 /**
  * Meetings (round 3 item 27, issues #102 and #103; docs/workweek/gameplay-design.md "Meetings").
- * The week's meetings are resolved once at run start from the Schedule config's per-day candidates
+ * The week's meetings are resolved once at run start from the Schedule element's per-day candidates
  * and counts, with the run seed. Pure: no DOM, no clock of its own.
  */
 
 /** Where a meeting is in its day: before, the 15-minute joining window, under way, over. */
 export type MeetingStatus = "not-started" | "starting" | "started" | "done";
 
-/** How the player learns of a meeting. */
-export type MeetingNotice = "invitation" | "calendar";
-
 /** A resolved meeting occurrence of the week. */
 export interface Meeting {
-  /** The occurrence id (the candidate's id in the Schedule config). */
+  /** The occurrence id (the candidate's id in the Schedule element). */
   readonly id: string;
   /** 0-based weekday. */
   readonly day: number;
@@ -41,15 +38,15 @@ export interface Meeting {
   readonly lines: readonly { readonly speaker: string; readonly text: string }[];
   /** Total rewards of the task chain: EP, and the PP range. */
   readonly reward: { readonly ep: number; readonly ppMin: number; readonly ppMax: number };
-  /** "invitation": an Inbox invitation announces it; "calendar": it just shows up on the calendar. */
-  readonly notice: MeetingNotice;
-  /** The email occurrence id of its invitation, for `notice: "invitation"`. */
-  readonly invitationId: string | undefined;
   /**
-   * Week minute it appears on the calendar for `notice: "calendar"`: the candidate's `appearsAt`
-   * on its day, or 0 (known from the start of the run).
+   * The Inbox invitation's occurrence id: the email's, `auto:<meeting id>` for a meeting nothing
+   * offers (SCR-290), or undefined when only a coworker offers it.
    */
-  readonly appearsAt: number;
+  readonly invitationId: string | undefined;
+  /** Week minute the invitation arrives (0 when there is none). */
+  readonly invitationAt: number;
+  /** The invitation is one the game writes, because no email or coworker offers the meeting. */
+  readonly automatic: boolean;
 }
 
 /** Default length of the "starting" window (gameplay rules `meeting.joinCutoffMinutes`). */
@@ -66,40 +63,20 @@ function shuffled<T>(items: readonly T[], rng: Rng): T[] {
 }
 
 /**
- * Picks `count` non-overlapping candidates (half-open intervals; back-to-back is fine): sorted by
- * id, seed-shuffled, then the first feasible combination in that order, backtracking when a greedy
- * choice would block the count (docs/workweek/content-formats.md, "Runtime"). Empty when no
- * combination exists (the scenario check rejects such a pool).
+ * Picks `count` candidates: sorted by id, then seed-shuffled. Meetings may overlap (SCR-291).
+ * Returned in start order.
  */
 export function selectCandidates(
   candidates: readonly MeetingCandidate[],
   count: number,
   rng: Rng,
 ): MeetingCandidate[] {
+  if (count <= 0 || count > candidates.length) return [];
   const order = shuffled(
     [...candidates].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
     rng,
   );
-  const span = (c: MeetingCandidate): [number, number] => [minutesOf(c.start), minutesOf(c.end)];
-  const overlaps = (a: MeetingCandidate, b: MeetingCandidate): boolean => {
-    const [s1, e1] = span(a);
-    const [s2, e2] = span(b);
-    return s1 < e2 && s2 < e1;
-  };
-  const chosen: MeetingCandidate[] = [];
-  const pick = (from: number): boolean => {
-    if (chosen.length === count) return true;
-    for (let i = from; i < order.length; i += 1) {
-      const c = order[i];
-      if (!c || chosen.some((x) => overlaps(x, c))) continue;
-      chosen.push(c);
-      if (pick(i + 1)) return true;
-      chosen.pop();
-    }
-    return false;
-  };
-  if (count <= 0 || !pick(0)) return [];
-  return chosen.sort((a, b) => minutesOf(a.start) - minutesOf(b.start));
+  return order.slice(0, count).sort((a, b) => minutesOf(a.start) - minutesOf(b.start));
 }
 
 /** Total EP and PP range of a task chain (unknown task ids count as nothing). */
@@ -118,6 +95,26 @@ export function chainReward(
     ppMax += r.ppMax;
   }
   return { ep, ppMin, ppMax };
+}
+
+/** How meeting `c` of day `d` is offered: by email, by a coworker or by the game (SCR-290). */
+function invitation(
+  files: ScenarioFiles,
+  d: ScenarioFiles["playerSchedule"]["days"][number],
+  c: MeetingCandidate,
+  day: number,
+): Pick<Meeting, "invitationId" | "invitationAt" | "automatic"> {
+  const email = d.emails.find((e) => e.meetingCandidateId === c.id);
+  const offered = files.setup.coworkerPlacements.some((p) =>
+    p.days.some((x) => x.day === d.day && x.meetingOffer?.meetingCandidateId === c.id),
+  );
+  const automatic = !email && !offered;
+  const at = email?.at ?? (automatic ? (c.appearsAt ?? "09:00") : undefined);
+  return {
+    invitationId: email?.id ?? (automatic ? `auto:${c.id}` : undefined),
+    invitationAt: at === undefined ? 0 : weekMinute(day, at),
+    automatic,
+  };
 }
 
 /**
@@ -141,7 +138,6 @@ export function resolveMeetings(files: ScenarioFiles, rngFor: (event: string) =>
       const t = templates.get(c.meetingId);
       const room = rooms.get(c.roomKey);
       if (!t || !room) continue;
-      const invite = d.emails.find((e) => e.meetingCandidateId === c.id);
       out.push({
         id: c.id,
         day,
@@ -159,13 +155,7 @@ export function resolveMeetings(files: ScenarioFiles, rngFor: (event: string) =>
         promptIds: t.promptIds ?? [],
         lines: t.dialogue ?? [],
         reward: chainReward(t.taskIds, tasks),
-        notice: invite ? "invitation" : "calendar",
-        invitationId: invite?.id,
-        appearsAt: invite
-          ? weekMinute(day, invite.at)
-          : c.appearsAt !== undefined
-            ? weekMinute(day, c.appearsAt)
-            : 0,
+        ...invitation(files, d, c, day),
       });
     }
   }
@@ -197,10 +187,11 @@ export const STATUS_TEXT: Readonly<Record<MeetingStatus, string>> = {
 /**
  * Decides when to offer joining (SCR-210): once each time the player is in the room of a meeting
  * that is starting and not yet joined. Leaving the room arms it again, so walking back in through
- * the door asks again.
+ * the door asks again; with overlapping meetings in one room it offers the one asked about least.
  */
 export class MeetingRoomWatcher {
   private readonly asked = new Set<string>();
+  private readonly times = new Map<string, number>();
 
   update(
     entries: readonly {
@@ -216,14 +207,16 @@ export class MeetingRoomWatcher {
       const m = e.meeting;
       if (m.floorId !== floorId || m.spaceId !== roomId) this.asked.delete(m.id);
       else if (
-        ask === undefined &&
         e.status === "starting" &&
         e.state.attendance === "none" &&
-        !this.asked.has(m.id)
-      ) {
-        this.asked.add(m.id);
+        !this.asked.has(m.id) &&
+        (ask === undefined || (this.times.get(m.id) ?? 0) < (this.times.get(ask) ?? 0))
+      )
         ask = m.id;
-      }
+    }
+    if (ask !== undefined) {
+      this.asked.add(ask);
+      this.times.set(ask, (this.times.get(ask) ?? 0) + 1);
     }
     return ask;
   }

@@ -16,6 +16,8 @@ import { downloadText } from "../download";
 import { playHref } from "../router";
 import { saveSpec } from "./spec-store";
 import { JsonEditor } from "./JsonEditor";
+import { validateFile, type FileVerdict } from "../scenarios/validate-file";
+import { Verdict } from "../scenarios/Verdict";
 import { StartPicker, type StartRoom } from "./StartPicker";
 import { FloorSvg } from "./FloorSvg";
 import { floorPoints, placeIndex, viewBoxOf, type ElementPlace } from "./plan-geometry";
@@ -35,14 +37,14 @@ export function BlueprintEdit(props: {
 }): JSX.Element {
   const { name, text, readOnly } = props;
   const area = useRef<HTMLTextAreaElement>(null);
-  const [verdict, setVerdict] = useState("");
+  const [verdict, setVerdict] = useState<FileVerdict | undefined>();
   useEffect(() => {
     const el = area.current;
     if (!el) return;
     el.value = text;
     el.readOnly = readOnly;
     const onInput = (): void => {
-      setVerdict("");
+      setVerdict(undefined);
       props.onChange(el.value);
     };
     el.addEventListener("input", onInput);
@@ -51,8 +53,7 @@ export function BlueprintEdit(props: {
     };
   }, []);
   const validate = (): void => {
-    const check = validateBlueprintText(area.current?.value ?? text);
-    setVerdict(formatProblemList(check.problems).split("\n")[0] ?? "");
+    setVerdict(blueprintVerdict(name, area.current?.value ?? text));
   };
   return (
     <section class="fp-editor">
@@ -62,12 +63,20 @@ export function BlueprintEdit(props: {
           Validate JSON
         </button>
         {readOnly ? <span class="muted">Presets are read-only.</span> : props.extra}
-        <span class="muted" aria-live="polite">
-          {verdict}
-        </span>
       </div>
+      <Verdict verdict={verdict} />
     </section>
   );
+}
+
+/** The schema check of a blueprint and, once it passes, the first line of the geometry check. */
+function blueprintVerdict(name: string, text: string): FileVerdict {
+  const schema = validateFile(name, text, "9to5-blueprint");
+  if (!schema.ok) return schema;
+  const { problems } = validateBlueprintText(text);
+  const first = formatProblemList(problems).split("\n")[0] ?? "";
+  const ok = !problems.some((p) => p.severity === "error");
+  return { ok, summary: `${schema.summary} ${first}`, problems: [] };
 }
 
 /** The check of a blueprint text, or undefined when it is not valid enough to show a map. */

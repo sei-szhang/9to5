@@ -18,6 +18,7 @@ import {
   type MinimapTransform,
   type QualityPreset,
   type RenderHandle,
+  type Usable,
 } from "../render";
 import {
   CommandQueue,
@@ -35,6 +36,7 @@ import {
   chooseSpawn,
   roomSpawn,
   FloorModelCache,
+  roomAt,
   type ConnectorZone,
   type FloorModel,
   type SpawnPoint,
@@ -52,7 +54,7 @@ import {
 import type { MapMarker } from "./discovery";
 import { mapMarkers, mapSources, type MapCommand, type MapSources } from "./map-info";
 import { GreetingWatcher, type AccessState } from "../workweek";
-import { encounterAccess, knownFloorAccess } from "./access-map";
+import { encounterAccess, floorStatus, knownFloorAccess, type FloorStatus } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge, FirstPersonCamera } from "../render";
@@ -153,6 +155,37 @@ function finishPrepare(
   return { spawn, placed, models };
 }
 
+/** The items that get a "USE" floor label: the computer and what fetch tasks search. */
+function usables(
+  station: ComputerStation,
+  spawn: SpawnPoint,
+  models: FloorModelCache,
+  scene: SessionScene | undefined,
+): Usable[] {
+  const item = (
+    id: string,
+    at: { floorId: string; position: Vec2 },
+    approach: Vec2,
+    roomId: string,
+  ): Usable => {
+    const f = scene?.decor.furnishings.find((x) => x.id === id);
+    const [w, d] = f?.size ?? [0.8, 0.8];
+    const cos = Math.abs(Math.cos(f?.rotationY ?? 0));
+    const sin = Math.abs(Math.sin(f?.rotationY ?? 0));
+    const footprint = [w * cos + d * sin, w * sin + d * cos] as const;
+    return { id, floorId: at.floorId, roomId, position: at.position, approach, footprint };
+  };
+  // The session starts beside its computer. A scenario already knows the room it stands in.
+  const room =
+    scene?.markers.find((m) => m.id === scene.startId)?.roomId ??
+    roomAt(models.get(station.floorId), station.position)?.id ??
+    "";
+  return [
+    item(scene?.startId ?? "station", station, spawn.position, room),
+    ...(scene?.pickups ?? []).map((p) => item(p.id, p, p.approach, p.roomId)),
+  ];
+}
+
 /** The model cache a session starts from: the scenario's, else a new one. */
 function baseModels(spec: BuildingSpec, scene: SessionScene | undefined): FloorModelCache {
   return scene?.models ?? new FloorModelCache(spec);
@@ -234,6 +267,8 @@ export interface SessionOptions {
   readonly scene?: SessionScene | undefined;
   /** Locked doors and floors of the run (SCR-201). */
   readonly access?: AccessState | undefined;
+  /** The player is on a floor for the first time, so its map is now shown (SCR-350). */
+  readonly onFloorDiscovered?: (floorName: string) => void;
   /** A coworker who greets says hello to the player (once a day each, SCR-170). */
   readonly onGreet?: (coworkerId: string) => void;
   /** The player uses a spot (talks to a coworker) within reach. */
@@ -363,7 +398,10 @@ export class GameSession {
       lowWalls: options.lowWalls,
     });
     if (options.scene) this.renderer.setDecor(options.scene.decor);
+    this.renderer.setUsables(usables(this.station, spawn, this.models, options.scene));
     this.eyeHeightM = eyeHeightM(options.scene?.decor.playerLook);
+    // The start floor's map is known from the beginning.
+    this.discovery.visitFloor(spawn.floorId);
     this.syncFloor();
     this.bindInput();
     const stats = options.stats;
@@ -541,6 +579,7 @@ export class GameSession {
    * locks, nothing explored since. */
   restoreDiscovery(state: DiscoveryState): void {
     this.discovery.restore(state);
+    this.discovery.visitFloor(this.sim.model.floorId);
   }
 
   /** Map symbols of explored rooms on `floorId`, and of the locks the player knows there. */
@@ -568,7 +607,7 @@ export class GameSession {
   runMapCommand(c: MapCommand): void {
     const here = this.sim.model.floorId;
     const zone = this.sim.model.connectors.find((z) => z.connectorId === c.via);
-    if (zone && c.floorId !== here && this.options.access?.message(c.floorId) === undefined) {
+    if (zone && c.floorId !== here && !this.floorAccess(c.floorId)?.locked) {
       const leg = { connectorId: zone.connectorId, position: zone.position, floorId: c.floorId };
       this.followLeg(c.floorId, c.target, leg);
       return;
@@ -583,6 +622,16 @@ export class GameSession {
   /** Whether a floor is locked, once the player knows (SCR-204); undefined for other floors. */
   floorAccess(floorId: string): ReturnType<typeof knownFloorAccess> {
     return knownFloorAccess(this.discovery, this.options.access, floorId);
+  }
+
+  /** Unlocked, unknown or locked, as far as the player knows (SCR-351). */
+  floorStatus(floorId: string): FloorStatus {
+    return floorStatus(this.discovery, this.options.access, floorId);
+  }
+
+  /** True once the player has been on the floor: its map can be shown (SCR-350). */
+  floorDiscovered(floorId: string): boolean {
+    return floorId === this.sim.model.floorId || this.discovery.visitedFloor(floorId);
   }
 
   private doorKey = "";
@@ -1170,6 +1219,10 @@ export class GameSession {
     const model = this.sim.model;
     if (model.floorId === this.loadedFloor) return;
     this.loadedFloor = model.floorId;
+    if (this.discovery.visitFloor(model.floorId)) {
+      const name = this.spec.floors.find((f) => f.id === model.floorId)?.name ?? model.floorId;
+      this.options.onFloorDiscovered?.(name);
+    }
     this.checkFloorOnce(model.floorId);
     this.renderer.loadFloor(model);
     this.floorLoads += 1;
@@ -1250,10 +1303,10 @@ export class GameSession {
       this.moveTo(target, interact);
       return true;
     }
-    const locked = this.options.access?.message(floorId);
-    if (locked !== undefined) {
-      this.discovery.encounter([floorId]);
-      this.options.onNotice(locked);
+    // Only a lock the player has met refuses from afar; another is found at the stairs (SCR-352).
+    const locked = this.floorAccess(floorId);
+    if (locked?.locked) {
+      this.options.onNotice(locked.text);
       return false;
     }
     return this.startLeg(floorId, target);
@@ -1265,7 +1318,7 @@ export class GameSession {
       this.sim.model,
       this.sim.playerTransform().pos,
       floorId,
-      (id) => this.options.access?.message(id) === undefined,
+      (id) => !this.floorAccess(id)?.locked,
     );
     if (!leg) {
       this.route = undefined;
@@ -1297,6 +1350,13 @@ export class GameSession {
     if (choice) {
       if (r.chosen) return;
       r.chosen = true;
+      // The route's floor turns out to be locked: leave the floor picker open, which says so.
+      const refusal = choice.options.find((o) => o.floorId === r.leg.floorId)?.locked;
+      if (refusal !== undefined) {
+        this.route = undefined;
+        this.options.onNotice(refusal);
+        return;
+      }
       if (choice.connectorId === r.leg.connectorId) this.chooseFloor(r.leg.floorId);
       else this.route = undefined;
       return;
@@ -1591,7 +1651,8 @@ export class GameSession {
       if (!this.fp) this.renderer.zoomBy(Math.sign(e.deltaY));
     });
     // A click on the minimap opens the full-floor map; it no longer walks there.
-    on(this.options.minimap, "pointerdown", () => {
+    // On click, not pointerdown: a tap's click would otherwise land on the map just opened.
+    on(this.options.minimap, "click", () => {
       this.options.onOpenMap?.();
     });
     const origFrame = this.loop.frame.bind(this.loop);

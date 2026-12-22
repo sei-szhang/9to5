@@ -76,7 +76,7 @@
       "ambientPoolId": "quality-ambient",
       "days": [
         {
-          "day": "mon",
+          "day": "mon", "meetingOffer": { "meetingCandidateId": "mon-stand-up", "reputation": { "min": 0, "max": 100 } },
           "offer": {
             "type": "task",
             "taskId": "planning-check",

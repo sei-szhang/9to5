@@ -162,3 +162,4 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 ## D-480: Maps no longer draw blueprint points of interest
 - The purple dots on the maps were the blueprint's `pois` (information, seating, water, bicycle and so on). They are not 3D objects (SCR-031) and cannot be used, so the maps now draw only the player's computer among them.
+| D-371 | 2026-12-22 | How SCR-311 counts days. | (1) Days are Monday to Friday of a variant, so two variants bank separately. (2) Progress stored before this change has no per-day record, so each day can add its EP once more. |

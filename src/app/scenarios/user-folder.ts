@@ -143,7 +143,7 @@ export async function userDirOf(picked: DirEntry): Promise<DirEntry> {
   };
   if (picked.name === "user") return picked;
   const content = picked.name === "content" ? picked : await child(picked, "content");
-  if (content && (await child(content, "preset"))) {
+  if (content && ((await child(content, "test")) || (await child(content, "premade")))) {
     return (await child(content, "user")) ?? content.getDirectoryHandle("user", { create: true });
   }
   return picked;

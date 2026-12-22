@@ -16,7 +16,7 @@ import {
   type Unlocked,
 } from "../../src/workweek";
 
-const DIR = "content/preset/test-access/";
+const DIR = "content/test/test-access/";
 const PACKAGE = "test-access.scnr";
 const readFile = (n: string): unknown => JSON.parse(readFileSync(DIR + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;

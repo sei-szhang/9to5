@@ -17,7 +17,7 @@ export type ElementId =
   | "quizzes";
 
 /**
- * Where a scenario comes from: `preset` (shipped in `content/preset/`, read-only), `user`
+ * Where a scenario comes from: `preset` (shipped in `content/test/` or `content/premade/`, read-only), `user`
  * (`content/user/`) or `saved` (a blueprint saved in this browser).
  */
 export type ScenarioSource = "preset" | "user" | "saved";
@@ -92,7 +92,7 @@ export interface ScenarioSummary {
   readonly name: string;
   readonly description: string;
   readonly source: ScenarioSource;
-  /** The `.scnr` says `"collection": "premade"` (SCR-510); a built-in scenario without it is a test. */
+  /** Shipped in `content/premade/` (SCR-600); any other built-in scenario is a test. */
   readonly premade: boolean;
   readonly floors: number | undefined;
   /** The `.scnr` has variants (setups); without them only the blueprint can be played. */
@@ -306,6 +306,8 @@ export function summarizeScenario(args: {
   readonly name?: string;
   readonly description?: string;
   readonly source: ScenarioSource;
+  /** Shipped in `content/premade/`. */
+  readonly premade?: boolean | undefined;
   readonly files: ReadonlyMap<string, unknown>;
   /** Files that are not valid JSON, by path (SCR-131): listed, and named in the problems. */
   readonly raw?: ReadonlyMap<string, string>;
@@ -320,7 +322,6 @@ export function summarizeScenario(args: {
       return `${name} is not valid JSON${v.ok ? "" : `: ${v.message}`}`;
     }),
   ];
-  const pkgDoc = files.get(packageFileIn(args.id, files));
   const elements = {} as Record<ElementId, ElementState>;
   for (const el of ELEMENTS) elements[el.id] = elementState(el, pkg, files);
   const { floors, title } = planInfo(elements.blueprint, files);
@@ -329,7 +330,7 @@ export function summarizeScenario(args: {
     name: args.name ?? meta.name ?? prettyName(args.id),
     description: args.description ?? meta.description ?? title ?? "",
     source: args.source,
-    premade: isObject(pkgDoc) && pkgDoc.collection === "premade",
+    premade: args.premade ?? false,
     floors,
     hasSetup: (pkg?.variants.length ?? 0) > 0,
     variants: pkg?.variants.map((v) => ({ id: v.id, name: v.player.name })) ?? [],

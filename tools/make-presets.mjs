@@ -3,7 +3,7 @@
 // The truth files hold exact wall, door, badge and area geometry in raster pixels, so the presets
 // do not depend on importer quality. Rooms are found by flood-filling the wall raster from each
 // room label. Output: fixtures/buildings/<id>.building.json (the BuildingSpec). These are test
-// buildings only; the game's bundled scenarios are the two folders in content/preset/.
+// buildings only; the game's bundled scenarios are the two folders in content/test/.
 // Committed; `npm run presets` regenerates.
 //
 //   node tools/make-presets.mjs           write the presets

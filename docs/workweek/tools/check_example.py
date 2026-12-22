@@ -601,7 +601,7 @@ def check(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    demo = (WORKWEEK.parent.parent / "content" / "preset" / "full-scenario-test"
+    demo = (WORKWEEK.parent.parent / "content" / "test" / "full-scenario-test"
             / "full-scenario-test.scnr")
     parser.add_argument("scnr", nargs="?", type=Path, default=demo,
                         help="the .scnr package of the scenario (default: the Full Scenario Test)")

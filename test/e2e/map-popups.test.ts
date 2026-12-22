@@ -7,7 +7,7 @@ import { loadPackage, type Scenario } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
-const DIR = "content/preset/test-access/";
+const DIR = "content/test/test-access/";
 const F1 = "f1-floor";
 const F2 = "f2-floor";
 

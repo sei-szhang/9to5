@@ -18,7 +18,7 @@ import {
   type TaskDefinition,
 } from "../../src/workweek";
 
-const DIR = "content/preset/test-epics/";
+const DIR = "content/test/test-epics/";
 const PACKAGE = "test-epics.scnr";
 const readFile = (n: string): unknown => JSON.parse(readFileSync(DIR + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;

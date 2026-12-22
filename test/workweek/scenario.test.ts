@@ -8,7 +8,7 @@ import {
   type ScenarioLoad,
 } from "../../src/workweek";
 
-const DIR = "content/preset/full-scenario-test/";
+const DIR = "content/test/full-scenario-test/";
 type Doc = Record<string, any>;
 
 function readJson(name: string): Doc | undefined {

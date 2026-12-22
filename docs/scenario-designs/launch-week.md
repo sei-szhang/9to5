@@ -125,7 +125,7 @@ Most people carry the story. A few are only there to chat with: they give no tas
 | **Sol Whitaker**, deliveries (chat only)    | Driver | Loading bay and corridor, floor 1 | Is always two minutes ahead of the van                        |
 | **Rosa Adeyemi**, customer care (chat only) | Host   | Customer care, floor 2            | Answers every child’s letter by hand                          |
 
-Each person keeps their own voice, looks and work talks, so two Hosts still sound different.
+Each person keeps their own voice, looks, clothes and work talks, so two Hosts still sound different. No two people dress alike, the avatars included, and clothes fit the job: Gus walks his route in shorts, Hana tests in a white shirt and Winifred wears toy-shop green.
 
 ### What each person does for your social capital
 
@@ -242,6 +242,21 @@ _Floor 3, then the whole building._
 
 Most minigame tasks only name a game and a difficulty, and the game draws one of its built-in levels. The scenario has levels of its own only where the text or the faces are part of the story: the mail about toys, the memos with typos, the faces upstairs and at the buyers’ table, and the plan for launch day.
 
+## Music and thoughts
+
+**Music.** One playful theme plays on every floor: a small toy marching along, whose melody stumbles, rests for a beat and hops back up. The files go in `lib/audio/`:
+
+| File                      | Plays                                       |
+| ------------------------- | ------------------------------------------- |
+| `launch-week.mp3`         | On every floor without a version of its own |
+| `launch-week-floor-1.mp3` | Floor 1: busy and homely                    |
+| `launch-week-floor-2.mp3` | Floor 2: bright and inventive               |
+| `launch-week-floor-3.mp3` | Floor 3: fond and full of wonder            |
+
+A file works as soon as it is there. Until `launch-week.mp3` exists, the built-in track “Desk Bell Routine” plays, because the theme’s clip has the same id. Sound effects and greetings are the built-in ones, and each coworker keeps one voice.
+
+**Thoughts.** What the player thinks when Reputation or a social capital reaches a mark stays with toys, springs, cake and falling over. Each avatar also has a few lines of their own, such as Amara pausing “the experiment”.
+
 ## Quizzes
 
 There are quizzes in the main story, one at Otto’s bench and a newsletter most mornings. Together they reward a player who pays attention.
@@ -329,6 +344,7 @@ The ending text is put together from three parts:
 
 - **Your decision** sets the headline, for example “The penguin who gets up”, “Some assembly, and one button, required” or “An honest penguin”.
 - **Each finished path** adds a line from Otto, Ines or Marcus about what you did together.
+- **A high social capital** adds a line about what people now know you for, such as your name on one of Bea’s cake tins.
 - **Reputation of 70 or more** adds an offer from Winifred to stay on. Everyone else hears that the door is open.
 
 There is no bad ending. If you missed the decision meeting, Winifred decides for you. The last line is always about falling down and getting up.

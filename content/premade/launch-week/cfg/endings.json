@@ -97,6 +97,50 @@
       ]
     },
     {
+      "id": "known-for-skill",
+      "text": "Otto left the small screwdriver on your desk. The good one. There is no note, and none is needed.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "skill",
+          "min": 50
+        }
+      ]
+    },
+    {
+      "id": "known-for-vibe",
+      "text": "Bea has put your name on a cake tin. It is the highest honor the kitchen can give.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "vibe",
+          "min": 50
+        }
+      ]
+    },
+    {
+      "id": "known-for-power",
+      "text": "Sol asked you when the van should leave. You told him, and it left.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "power",
+          "min": 50
+        }
+      ]
+    },
+    {
+      "id": "known-for-rules",
+      "text": "Dot has a new folder with your name and the date on it. It is a very straight label.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "rules",
+          "min": 50
+        }
+      ]
+    },
+    {
       "id": "last-line",
       "text": "Everyone falls over in their first week. You got up."
     }

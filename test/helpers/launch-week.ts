@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import {
   loadPackage,
   type Scenario,
@@ -28,7 +28,8 @@ export function launchWeek(avatarId = "juno"): Scenario {
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
     "launch-week.scnr",
     {
-      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
+      // A sound may be listed before its file is made.
+      asset: (p) => (existsSync(DIR + p) ? new Uint8Array(readFileSync(DIR + p)) : undefined),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
       avatarId,

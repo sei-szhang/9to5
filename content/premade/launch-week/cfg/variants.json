@@ -211,7 +211,8 @@
         "finishes": "cfg/building-finishes.json",
         "access": "cfg/access.json",
         "pictures": "cfg/pictures.json",
-        "endings": "cfg/endings.json"
+        "endings": "cfg/endings.json",
+        "sounds": "cfg/sounds.json"
       }
     }
   ]

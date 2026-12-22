@@ -1,11 +1,16 @@
 {
   "format": "9to5-avatars",
-  "version": 1,
+  "version": 2,
+  "id": "launch-week-avatars",
   "avatars": [
     {
       "id": "juno",
-      "name": "Juno Reyes",
+      "firstName": "Juno",
+      "lastName": "Reyes",
       "person": {
+        "top": "hoodie",
+        "bottom": "pants",
+        "bottomColor": "#3F5F8A",
         "height": "short",
         "size": "medium",
         "skinColor": "#d9a071",
@@ -13,12 +18,27 @@
         "hair": true,
         "hairColor": "#2b1b12",
         "face": "happy"
+      },
+      "thoughts": {
+        "break": [
+          "Break time. I’ll bounce right back.",
+          "Whew. My spring needs a minute."
+        ],
+        "reputation": {
+          "60": [
+            "Look at you, Juno. Still standing!"
+          ]
+        }
       }
     },
     {
       "id": "milo",
-      "name": "Milo Hart",
+      "firstName": "Milo",
+      "lastName": "Hart",
       "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#C9B48A",
         "height": "tall",
         "size": "small",
         "skinColor": "#f5d6c0",
@@ -32,12 +52,27 @@
         "social": {
           "vibe": 10
         }
+      },
+      "thoughts": {
+        "break": [
+          "Time out. There must be someone to chat with."
+        ],
+        "vibe": {
+          "25": [
+            "I’ve been here five minutes and I know everyone’s cake order."
+          ],
+          "50": [
+            "Milo Hart, friend of toys and people. Mostly people."
+          ]
+        }
       }
     },
     {
       "id": "amara",
-      "name": "Amara Osei",
+      "firstName": "Amara",
+      "lastName": "Osei",
       "person": {
+        "top": "dress",
         "height": "medium",
         "size": "medium",
         "skinColor": "#5d3a22",
@@ -51,12 +86,29 @@
           "skill": 15,
           "vibe": -10
         }
+      },
+      "thoughts": {
+        "break": [
+          "Pausing the experiment. I’ll take notes."
+        ],
+        "skill": {
+          "10": [
+            "As calculated. Well, nearly."
+          ],
+          "25": [
+            "I’ve read the parts list for fun, and it finally paid off."
+          ]
+        }
       }
     },
     {
       "id": "kit",
-      "name": "Kit Nakamura",
+      "firstName": "Kit",
+      "lastName": "Nakamura",
       "person": {
+        "top": "long-shirt",
+        "bottom": "shorts",
+        "bottomColor": "#4A4F57",
         "height": "medium",
         "size": "large",
         "skinColor": "#eec39a",
@@ -71,7 +123,183 @@
           "vibe": -5,
           "skill": -10
         }
+      },
+      "thoughts": {
+        "break": [
+          "Easy now. Nobody topples in a hurry."
+        ],
+        "reputation": {
+          "60": [
+            "They nod at me as if I’ve always been here."
+          ]
+        }
       }
     }
-  ]
+  ],
+  "thoughts": {
+    "break": [
+      "I need a breather. Even Wobbert gets wound up again.",
+      "Spring’s run down. Back in a minute.",
+      "Oopsy-topple. I’ll pick that one up later."
+    ],
+    "reputation": {
+      "0": [
+        "Flat on your face, {first}. The only way left is up.",
+        "Even Counter Wobbert looks away when I pass."
+      ],
+      "25": [
+        "They’re putting cushions around me, {first}.",
+        "I wobble, and everyone can see it."
+      ],
+      "40": [
+        "New here, and it shows. Small steps, {first}.",
+        "A bit wobbly, but still on my feet."
+      ],
+      "60": [
+        "They’re starting to count on me. Steady, {first}.",
+        "Someone called me “our {title}”. Our!"
+      ],
+      "75": [
+        "I could stand on that parts poster myself.",
+        "If {first} says it stands, it stands. They said that!"
+      ],
+      "100": [
+        "They’ll put {first} in the glass case, next to the first Wobbert.",
+        "Topple & Co., and {last}. It has a ring to it."
+      ]
+    },
+    "skill": {
+      "-100": [
+        "I couldn’t wind up a wind-up toy, {first}."
+      ],
+      "-75": [
+        "They’ve hidden the good screwdrivers. From me."
+      ],
+      "-50": [
+        "Someone checks every screw I turn. Twice."
+      ],
+      "-25": [
+        "I held the beak the wrong way round. They noticed."
+      ],
+      "-10": [
+        "So many springs. Which one goes where?",
+        "I’ll learn. Everyone started with one loose screw."
+      ],
+      "10": [
+        "That clicked. Literally!",
+        "I’m getting the hang of these springs."
+      ],
+      "25": [
+        "They handed me the small screwdriver. The good one!"
+      ],
+      "50": [
+        "The bench goes quiet when {first} picks up a tool."
+      ],
+      "75": [
+        "I can hear a loose spring from the stairs."
+      ],
+      "100": [
+        "Wind {first} up and anything gets fixed."
+      ]
+    },
+    "vibe": {
+      "-100": [
+        "Even the teddy bears turned their backs, {first}."
+      ],
+      "-75": [
+        "The kitchen empties when I reach for cake."
+      ],
+      "-50": [
+        "One slice of cake left, and nobody told me."
+      ],
+      "-25": [
+        "That came out colder than the loading bay."
+      ],
+      "-10": [
+        "Hm. A kind word would have been free."
+      ],
+      "10": [
+        "That was nice. This place grows on you.",
+        "A smile and a cake tin. I like it here."
+      ],
+      "25": [
+        "Someone kept a slice of cake for me. With my name on it!"
+      ],
+      "50": [
+        "Half the building waves at {first}. The toys do too, I think."
+      ],
+      "75": [
+        "I’m the squeaky toy everyone wants to hug."
+      ],
+      "100": [
+        "They’d sew {first} a button of their own."
+      ]
+    },
+    "power": {
+      "-100": [
+        "I’m the stuffing, {first}. Not even the bear."
+      ],
+      "-75": [
+        "They wound me up and pointed me at the door."
+      ],
+      "-50": [
+        "My idea got shelved. Between the ducks."
+      ],
+      "-25": [
+        "I squeaked when I meant to speak."
+      ],
+      "-10": [
+        "I could have stood up for that one."
+      ],
+      "10": [
+        "I said it, and nobody fell over.",
+        "Straight out with it. That felt good."
+      ],
+      "25": [
+        "They asked what I would do. And then they did it!"
+      ],
+      "50": [
+        "When {first} points, the van leaves."
+      ],
+      "75": [
+        "I hold the wind-up key around here."
+      ],
+      "100": [
+        "One word from {first} and the whole toy box lines up."
+      ]
+    },
+    "rules": {
+      "-100": [
+        "I’m a toy without a safety label, {first}."
+      ],
+      "-75": [
+        "Someone laminated a rule because of me."
+      ],
+      "-50": [
+        "I lost the round sheet. Again. And the pen."
+      ],
+      "-25": [
+        "“Rough edges”, they said. About me, not the toy."
+      ],
+      "-10": [
+        "Was there a form for that? There was a form for that."
+      ],
+      "10": [
+        "Labeled, dated, back on its shelf. Lovely.",
+        "Rule one: pick it up. I can do that."
+      ],
+      "25": [
+        "They let me hold the stamp!"
+      ],
+      "50": [
+        "I sorted the ducks by year. For fun."
+      ],
+      "75": [
+        "You could set the lobby clock by {first}."
+      ],
+      "100": [
+        "Safe, tested and approved: {player}."
+      ]
+    }
+  }
 }

@@ -317,3 +317,24 @@ a.ui-button {
 .data-table .button-row {
   flex-wrap: nowrap;
 }
+
+/* Phones: the screens outside Play, their dialogs and notices follow the UI scale (SCR-861). The
+   Play screen scales its own parts (game/compact.css). */
+@media (max-width: 40rem), (max-height: 30rem) {
+  .app--scaled > .app-header,
+  .app--scaled .app-main > :is(.screen, .lobby),
+  .app--scaled .ui-status-area,
+  .app--scaled .ui-modal {
+    zoom: var(--ui-scale, 1);
+  }
+  .app--scaled .lobby {
+    min-height: calc((100dvh - 2rem) / var(--ui-scale, 1));
+  }
+  .app--scaled .ui-modal {
+    max-height: calc((100dvh - 2 * var(--space-5)) / var(--ui-scale, 1));
+  }
+  .app--scaled .ui-toasts {
+    zoom: var(--ui-scale, 1);
+    width: calc(100vw / var(--ui-scale, 1) - 2 * var(--space-5));
+  }
+}

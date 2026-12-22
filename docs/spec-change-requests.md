@@ -1378,6 +1378,63 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   have no Create from AI, and the prompt says a task only names a game and a difficulty. The
   Library's Minigames tab gains **Built in**, which plays any level by game, difficulty and id.
 - Reason: human asked; AI effort should go into the story.
+
+## SCR-770: Every floor loads at the start
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md FR-BLD-05; 03-data-model.md §3; 08-simulation-movement.md §4. Supersedes the first-visit loading of SCR-040.
+- Change: Play builds every floor behind the start loading screen and keeps them all. There is no loading screen between floors. A scenario's deferred checks still run on a floor's first visit.
+- Reason: human reported that on a tall building the map froze on an elevator click, was slow to type a search into, and was slow to show a floor for the first time. Only three floors were cached, so each of these rebuilt floors.
+- Impact on other modules / phases: `FloorModelCache` keeps every floor by default; `HudState.loadingFloor` is gone; `DebugInfo.floorLoadMs` is the start preparation time. The start loading screen is longer on big buildings.
+
+## SCR-771: Floor dropdown on the full map
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (full map).
+- Change: with more than four floors the map's floor buttons are a dropdown, with "(unknown)" or "(locked)" after a floor's name.
+- Reason: human asked for it, as in the Scenario Editor.
+
+## SCR-860: The start-of-day popup holds the game
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §1, §9.
+- Change: the welcome popup and the day's objectives popup close with Esc or their button, no longer
+  Enter. While one is up the clock and the player stand still and no key opens anything behind it.
+- Reason: human asked for it; time ran and windows opened behind the popup.
+- Impact on other modules / phases: none on data formats.
+
+## SCR-861: Phones show the UI at 80%
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md §6.
+- Change: on a phone-sized window each UI scale setting is shown at 0.8 of its desktop size, and the
+  scale also applies to the object menu, the loading screen and the screens outside Play.
+- Reason: human found the game hard to play on a phone and 80% the right default.
+- Impact on other modules / phases: the saved setting is unchanged; a phone user who had chosen 80%
+  now sees 64%.
+
+## SCR-862: A facing arrow under every figure
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md §4.
+- Change: the ring under the player and coworkers is a navigation arrow in the same color, pointing
+  where the figure faces.
+- Reason: human asked for it.
+- Impact on other modules / phases: `render` only.
+
+## SCR-863: Scenario name in Settings, building name on the Map
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §2.
+- Change: the in-run Settings dialog, the welcome popup and the loading screen show the scenario's
+  name; the full map shows the building's (blueprint) name under its title.
+- Reason: human asked for it; Settings showed the company name.
 - Impact on other modules / phases: none.
 
 ## SCR-890: A work area behind a door hides like any other room

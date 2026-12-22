@@ -340,10 +340,11 @@ conventionality. One answer or message moves a scale by up to 10 points. There a
 separately:
 
 - **Test social interaction** in a coworker's dialog: pick one of three answers. Each coworker asks
-  up to three per run; the circles by their badge show how many are used. It needs no language
+  up to three per run; the gold circles by their badge show how many are used. It needs no language
   model.
 - **Chat** (with a language model): one chat a day with each coworker can be scored, and it counts
-  for only part of its score. Repeating yourself scores nothing.
+  for half. Once today's chat has counted, a **blue circle** shows over their head until the next
+  day. Repeating yourself scores nothing.
 
 ![Answer a test question, or with a language model chat once a day](diagrams/social.svg)
 

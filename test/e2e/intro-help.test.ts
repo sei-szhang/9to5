@@ -21,8 +21,10 @@ describe("Start-of-run popup and Help! app (round 3b item 7)", () => {
     const n = HELP_PAGES.length;
     expect(HELP_PAGES.map((p) => p.id)).toEqual([
       "objective",
+      "screen",
       "controls",
       "tasks",
+      "talk",
       "points",
       "calendar",
       "access",

@@ -16,6 +16,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - Personality types, per-person greetings, work talks and chat manner, and one scored AI chat per
   coworker per day beside the offline question (`03e0b11`; SCR-670, SCR-671, D-720, #219).
 
+- A blue circle shows that today's AI chat with a coworker has counted (`ca28c6e`; SCR-672,
+  #220).
 - The Help! pages and the manual show in-game screenshots where they showed the screen, taken by
   `npm run screenshots`.
 

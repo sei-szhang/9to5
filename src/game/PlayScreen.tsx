@@ -875,9 +875,12 @@ function fetchHandlers(
         ww.setModal({ t: "picture", id });
         return;
       }
-      const got = run?.pickUp(id) ?? [];
-      const what = got.map((a) => run?.itemLabel(a) ?? "item").join(", ");
-      notify(got.length > 0 ? `You picked up: ${what}.` : "There is nothing here for your tasks.");
+      const used = run?.useObject(id);
+      const what = (used?.got ?? []).map((t) => run?.itemLabel(t) ?? "item").join(", ");
+      if (what !== "") notify(`You picked up: ${what}.`);
+      // A task played at this object opens here (SCR-570).
+      if (used?.task) ww.setModal({ t: "task", id: used.task.id, atPlace: true });
+      else if (what === "") notify("There is nothing here for your tasks.");
     },
     enterRoom: (floorId, roomId) => {
       run?.enterRoom(floorId, roomId);
@@ -1466,6 +1469,20 @@ function peopleSource(props: PlayScreenProps): PeopleSource {
 }
 
 /** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */
+/** The start computer's apps; "Go home" ends the day and closes the computer (SCR-571). */
+function computerApps(props: {
+  readonly ww: PlayWorkWeek;
+  readonly session: { current: GameSession | undefined };
+}): ComputerApp[] {
+  const { run, setComputer } = props.ww;
+  const goHome = (): void => {
+    if (!run?.leaveForToday()) return;
+    setComputer(false);
+    props.session.current?.advanceClockTo(minutesOf("17:00"));
+  };
+  return [...workWeekApps(run, goHome), helpApp()];
+}
+
 function DayAndComputer(props: {
   readonly hud: HudState | undefined;
   readonly computer: boolean;
@@ -1536,7 +1553,7 @@ function DayAndComputer(props: {
       {props.computer ? (
         <ComputerScreen
           chat={props.chat}
-          apps={[...workWeekApps(run), helpApp()]}
+          apps={computerApps(props)}
           history={history}
           onHistory={setHistory}
           context={props.ai}

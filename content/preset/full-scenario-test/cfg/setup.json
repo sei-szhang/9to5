@@ -76,7 +76,14 @@
       "ambientPoolId": "quality-ambient",
       "days": [
         {
-          "day": "mon", "meetingOffer": { "meetingCandidateId": "mon-stand-up", "reputation": { "min": 0, "max": 100 } },
+          "day": "mon",
+          "meetingOffer": {
+            "meetingCandidateId": "mon-stand-up",
+            "reputation": {
+              "min": 0,
+              "max": 100
+            }
+          },
           "offer": {
             "type": "task",
             "taskId": "planning-check",
@@ -338,6 +345,10 @@
     {
       "key": "notebook-source",
       "placementId": "break-shelf"
+    },
+    {
+      "key": "test-bench",
+      "placementId": "team-desk"
     }
   ]
 }

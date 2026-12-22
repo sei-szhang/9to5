@@ -78,6 +78,8 @@ const config = z.strictObject({
   pictures: path.optional(),
   /** Locked doors and closed floors (`9to5-access`, SCR-201). */
   access: path.optional(),
+  /** The texts a finished week ends with (`9to5-endings`, SCR-572). */
+  endings: path.optional(),
 });
 
 /** The text of the popup shown when a run starts (round 3b item 7). Every field is optional. */
@@ -289,6 +291,7 @@ export function loadListOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadList |
     ...(v.config.access !== undefined ? { access: v.config.access } : {}),
     ...(v.config.pictures !== undefined ? { pictures: v.config.pictures } : {}),
     ...(lib.imageBank !== undefined ? { imageBank: lib.imageBank } : {}),
+    ...(v.config.endings !== undefined ? { endings: v.config.endings } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
   };

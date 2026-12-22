@@ -53,6 +53,11 @@ export function limitText(l: Limit): string {
   return `Use Help at most ${l.max === 1 ? "once" : `${String(l.max)} times`}`;
 }
 
+/** The `goHome` tasks of a day that the task bank does not have (SCR-571). */
+function unknownMainTasks(d: ObjectiveDay, names: GoalNames): string[] {
+  return (d.goHome?.tasks ?? []).filter((t) => names.task(t) === undefined);
+}
+
 /** Problems of one variant's starting values and objectives against its files. */
 export function checkObjectives(
   files: ScenarioFiles,
@@ -78,6 +83,8 @@ export function checkObjectives(
         add(`objectives ${d.day}: unknown epic "${g.epicId}".`);
       if (g.kind === "reputation") reputation(`objectives ${d.day}`, g.min);
     }
+    for (const t of unknownMainTasks(d, names))
+      add(`objectives ${d.day} goHome: unknown task "${t}".`);
     for (const l of d.limits)
       if (l.kind === "reputation-floor") reputation(`objectives ${d.day}`, l.min);
   }

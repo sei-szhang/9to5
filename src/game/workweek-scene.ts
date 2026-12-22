@@ -243,13 +243,20 @@ function boundFurnishings(scenario: Scenario): PlacedFurnishing[] {
 
 /** One spot per placement an object binding names (SCR-190). */
 function pickupSpots(scenario: Scenario): Spot[] {
+  const { setup, taskBank } = scenario.files;
+  const pickups = new Set(
+    taskBank.tasks.flatMap((t) => (t.activity.type === "fetch" ? [t.activity.pickupKey] : [])),
+  );
+  const searched = new Set(
+    setup.objectBindings.filter((b) => pickups.has(b.key)).map((b) => b.placementId),
+  );
   return boundFurnishings(scenario).map((f) => ({
     id: f.id,
     floorId: f.floorId,
     roomId: f.spaceId,
     position: f.position,
     approach: f.approach ?? f.position,
-    label: `Search the ${f.def.label.toLowerCase()}`,
+    label: `${searched.has(f.id) ? "Search" : "Use"} the ${f.def.label.toLowerCase()}`,
   }));
 }
 

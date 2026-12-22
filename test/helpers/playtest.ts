@@ -580,6 +580,23 @@ export class Playtest {
     return this.run.pickUp(id);
   }
 
+  /** Uses a task's place as a click would: only within reach. Returns what opens there. */
+  useObject(id: string): ReturnType<WorkWeekRun["useObject"]> | undefined {
+    const s = this.pickupSpot(id);
+    if (s.floorId !== this.floorId() || this.distanceTo(s.position) > SPOT_USE_M) return undefined;
+    return this.run.useObject(id);
+  }
+
+  /** "Go home now" on the computer: the clock moves to 17:00 and the day ends (SCR-571). */
+  goHome(): boolean {
+    if (!this.canUseComputer() || !this.run.leaveForToday()) return false;
+    const len = this.dayLengthMinutes * 60;
+    this.dayStartSeconds = this.sim.gameSeconds - len;
+    this.minute = DAY_START_MINUTE + DAY_GAME_MINUTES;
+    if (!this.stepUntil(() => this.dayOver)) throw new Error("The day did not end.");
+    return true;
+  }
+
   /** True when the player is close enough to the start computer to use it. */
   canUseComputer(): boolean {
     const s = this.scene.station;

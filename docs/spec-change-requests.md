@@ -1082,3 +1082,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: minigame tasks may use `gameType` `inbox-sort`, `cable-connect`, `stapler-timing`, `spreadsheet-sum`, `meeting-memory`, `copier-jam`, `coffee-run`, `spot-the-typo` or `calendar-tetris`. Each has a level schema, `docs/workweek/schemas/<gameType>-puzzles-bank.v1.schema.json`, and every level must be winnable. A partly right result (sorting, sums, typos, cables, stapler, memory, coffee) earns PP in proportion and counts as done, not solved. Tasks show their type as "Minigame · <name>". A scenario may have one puzzle bank per game.
 - Reason: human request ("start implementing all remaining minigames"; all playable on mobile, the type shown as a subtype).
 - Impact on other modules / phases: scenario check, Scenario Editor (more bank tabs), Create from AI schemas. Replaces the older roadmap games in docs/workweek/minigames.md.
+
+## SCR-570: Tasks played at a place
+
+- Date / milestone: 2026-12-22 / Launch Week mechanics.
+- Status: implemented-pending-spec.
+- Spec sections affected: docs/workweek/content-formats.md (task bank); gameplay-design.md (tasks).
+- Change: a `trivia` or `minigame` activity may name `placeKey`, an `objectBindings` key of the setup. The task is accepted as usual but played only after using that object: elsewhere its panel says where to go, the offer lists "Where", and the object shows "?" while the task is active. Meeting tasks ignore it.
+- Reason: human asked for it (Launch Week design).
+- Impact on other modules / phases: `workweek` (checks, softlock), `game`. Optional field; existing scenarios load unchanged.
+
+## SCR-571: Going home early
+
+- Date / milestone: 2026-12-22 / Launch Week mechanics.
+- Status: implemented-pending-spec.
+- Spec sections affected: gameplay-design.md (day end).
+- Change: an objective day may carry `goHome: { tasks? }`. Once the day's objectives are met and those tasks finished, the computer's "Go home" app ends the day after listing what would be missed. Time moves to 17:00 as usual, so mail, deadlines and timed unlocks are processed and the day is judged as always.
+- Reason: human asked for it.
+- Impact on other modules / phases: variants file only; a day without `goHome` behaves as before.
+
+## SCR-572: Endings
+
+- Date / milestone: 2026-12-22 / Launch Week mechanics.
+- Status: implemented-pending-spec.
+- Spec sections affected: content-formats.md (new `9to5-endings` v1); gameplay-design.md (week end).
+- Change: an optional Manifest element (`config.endings`) holds `headlines` (first match wins, the last is the default) and `lines` (every match). Conditions: `choice`, `task`, `epic`, `reputation`, `pp`, `social`. It shows on the last day's scorecard when that day is passed. The run remembers the answer picked for each reputation question, whatever the roll; trying a day again forgets that day's answers.
+- Reason: human asked for it.
+- Impact on other modules / phases: variants and `.scnr` accept one more optional path; Scenario Editor and Create from AI cover it.

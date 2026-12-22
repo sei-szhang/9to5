@@ -1,3 +1,4 @@
+import { endingOf, type Ending } from "./endings";
 import {
   dayReport,
   goalNames,
@@ -331,6 +332,8 @@ export interface RunSnapshot {
   readonly socialAwards?: SocialAward[];
   /** Meeting answers, teleports and attendance, and the meetings already announced (SCR-140). */
   readonly meetingStates?: Map<string, MeetingState>;
+  /** The answer picked for each reputation question (SCR-572). */
+  readonly choices?: Map<string, string>;
   /** For day objectives (SCR-531): lowest Reputation and Help uses by day, days checked in. */
   readonly lowReputation?: Map<number, number>;
   readonly helpByDay?: Map<number, number>;
@@ -348,6 +351,21 @@ export function basePp(
   quality: number,
 ): number {
   return Math.floor(reward.ppMin + quality * (reward.ppMax - reward.ppMin) + 0.5);
+}
+
+/** Going home early (SCR-571). */
+export interface GoHome {
+  readonly ready: boolean;
+  /** What still has to be done first. */
+  readonly waiting: readonly string[];
+  /** What leaving now would miss. */
+  readonly missed: readonly string[];
+}
+
+/** The place key of a task played at a place (SCR-570). */
+function placeKeyOf(t: TaskDefinition): string | undefined {
+  const a = t.activity;
+  return a.type === "trivia" || a.type === "minigame" ? a.placeKey : undefined;
 }
 
 /** The availability badge of a coworker. */
@@ -471,6 +489,8 @@ export class WorkWeekRun {
   private readonly lastStatus = new Map<string, MeetingStatus>();
   private readonly lowReputation = new Map<number, number>();
   private readonly helpByDay = new Map<number, number>();
+  /** The answer picked for each reputation question, by prompt id, for the endings (SCR-572). */
+  private readonly choices = new Map<string, string>();
   private readonly checkedIn = new Set<number>();
   private readonly checkInListeners = new Set<(r: DayReport) => void>();
   private readonly statusListeners = new Set<(c: MeetingStatusChange) => void>();
@@ -913,6 +933,7 @@ export class WorkWeekRun {
       social: this.social,
       socialAwards: this.socialAwards,
       meetingStates: this.meetingStates,
+      choices: this.choices,
       lowReputation: this.lowReputation,
       helpByDay: this.helpByDay,
       checkedIn: this.checkedIn,
@@ -949,6 +970,7 @@ export class WorkWeekRun {
     this.social = s.social ?? zeroScores();
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
+    refill(this.choices, s.choices ?? new Map<string, string>());
     refill(this.lowReputation, s.lowReputation ?? new Map<number, number>());
     refill(this.helpByDay, s.helpByDay ?? new Map<number, number>());
     reset(this.checkedIn, s.checkedIn ?? new Set<number>());
@@ -1368,6 +1390,7 @@ export class WorkWeekRun {
     this.changeReputation(delta);
     const result = { choiceId, delta, won, percent };
     flow.answers[v.step.prompt.id] = result;
+    this.choices.set(v.step.prompt.id, choiceId);
     const unlocked = won ? this.access.unlock(choice.reward.unlock ?? [], "talk") : undefined;
     this.changed();
     this.announce(unlocked);
@@ -1582,6 +1605,124 @@ export class WorkWeekRun {
     return room ? `in room ${room}` : undefined;
   }
 
+  // --- Tasks played at a place (SCR-570) ---
+
+  /** The object a task is played at; undefined when it opens anywhere. */
+  placeOf(
+    task: TaskDefinition,
+  ): { readonly placementId: string; readonly name: string; readonly room?: string } | undefined {
+    const key = placeKeyOf(task);
+    if (key === undefined) return undefined;
+    const id = this.files.setup.objectBindings.find((b) => b.key === key)?.placementId;
+    const p = this.files.furnishingLayout.placements.find((x) => x.id === id);
+    if (!p) return undefined;
+    const def = this.files.furnishingBank.definitions.find((d) => d.id === p.furnishingId);
+    const room = this.roomLabel(p.floorId, p.spaceId);
+    return {
+      placementId: p.id,
+      name: (def?.label ?? "object").toLowerCase(),
+      ...(room === undefined ? {} : { room }),
+    };
+  }
+
+  /** "at the copier in room 110", for the task list and offers. */
+  placeText(task: TaskDefinition): string | undefined {
+    const place = this.placeOf(task);
+    if (!place) return undefined;
+    return `at the ${place.name}${place.room === undefined ? "" : ` in room ${place.room}`}`;
+  }
+
+  /** The place an attempt must be played at: none for a meeting's task or a finished attempt. */
+  placeToGo(a: TaskAttempt): string | undefined {
+    if (a.status !== "active" || a.id.startsWith("meeting:")) return undefined;
+    return this.placeText(a.offer.task);
+  }
+
+  /** Active tasks played at placement `placementId`, the earliest deadline first. */
+  tasksAt(placementId: string): TaskAttempt[] {
+    return this.activeAttempts()
+      .filter(
+        (a) =>
+          !a.id.startsWith("meeting:") && this.placeOf(a.offer.task)?.placementId === placementId,
+      )
+      .sort((a, b) => deadlineMinute(a.offer.deadline) - deadlineMinute(b.offer.deadline));
+  }
+
+  /**
+   * The player uses placement `placementId`: items fetched there are picked up, and the task
+   * played there (if any) is the one to open.
+   */
+  useObject(placementId: string): {
+    readonly got: readonly TaskAttempt[];
+    readonly task: TaskAttempt | undefined;
+  } {
+    const got = this.pickUp(placementId);
+    return { got, task: this.tasksAt(placementId)[0] };
+  }
+
+  // --- Going home early (SCR-571) ---
+
+  /** Where today stands on going home early; undefined when the day does not offer it. */
+  goHome(): GoHome | undefined {
+    const { day, minute } = this.today();
+    const entry = objectiveDay(this.variantRules, day);
+    if (!entry?.goHome) return undefined;
+    const report = this.dayReport(day);
+    const finished = this.finishedTaskIds();
+    const waiting = [
+      ...(report && !report.passed
+        ? [
+            ...(report.met < report.need ? report.goals.filter((g) => !g.met) : []),
+            ...report.limits.filter((l) => !l.met),
+          ].map((g) => (g.target === "Finished" ? g.text : `${g.text} (now ${g.current})`))
+        : []),
+      ...(entry.goHome.tasks ?? [])
+        .filter((id) => !finished.has(id))
+        .map((id) => `Finish the task "${this.tasks.get(id)?.title ?? id}"`),
+    ];
+    // A main task that is also a goal is listed once.
+    const once = [...new Set(waiting)];
+    const tonight = weekMinute(day, DAY_END);
+    const lastDay = (at: number): boolean => at > this.now && at <= tonight;
+    const missed = [
+      ...this.activeAttempts()
+        .filter((a) => lastDay(deadlineMinute(a.offer.deadline)))
+        .map((a) => `Unfinished task: ${a.offer.task.title}`),
+      ...[...this.offers.values()]
+        .filter((o) => o.status === "open" && lastDay(deadlineMinute(o.deadline)))
+        .map((o) => `Unanswered offer: ${o.task.title}`),
+      ...this.calendar(day)
+        .filter((e) => e.state.rsvp === "accepted" && weekMinute(day, e.meeting.start) > this.now)
+        .map((e) => `Meeting at ${formatClock(minutesOf(e.meeting.start))}: ${e.meeting.title}`),
+      ...(report?.bonus ?? []).filter((b) => !b.met).map((b) => `Bonus goal: ${b.text}`),
+    ];
+    return { ready: once.length === 0 && minute < DAY_END, waiting: once, missed };
+  }
+
+  /** Ends the workday early: time moves to 17:00 as usual. False when going home is not offered. */
+  leaveForToday(): boolean {
+    if (!this.goHome()?.ready) return false;
+    this.advance(this.today().day, DAY_END);
+    this.changed();
+    return true;
+  }
+
+  // --- Endings (SCR-572) ---
+
+  /** The ending the run has earned so far; undefined when the scenario has no endings. */
+  ending(): Ending | undefined {
+    if (!this.files.endings) return undefined;
+    const bank = this.files.taskBank;
+    return endingOf(this.files.endings, {
+      choices: this.choices,
+      finished: this.finishedTaskIds(),
+      epicTasks: (id) => bank.tasks.filter((t) => t.epicId === id).map((t) => t.id),
+      reputation: this.reputation,
+      social: this.social,
+      pp: this.pp,
+    });
+  }
+
   /** Active attempts, oldest first. */
   activeAttempts(): TaskAttempt[] {
     return [...this.attempts.values()].filter((a) => a.status === "active");
@@ -1689,8 +1830,13 @@ export class WorkWeekRun {
   /** Placement ids of the pickups some task of the scenario names (objects bound to a fetch). */
   pickupIds(): Set<string> {
     const keys = new Set<string>();
-    for (const t of this.tasks.values())
+    for (const t of this.tasks.values()) {
       if (t.activity.type === "fetch") keys.add(t.activity.pickupKey);
+      else {
+        const place = placeKeyOf(t);
+        if (place !== undefined) keys.add(place);
+      }
+    }
     return new Set(
       this.files.setup.objectBindings.filter((b) => keys.has(b.key)).map((b) => b.placementId),
     );
@@ -2055,6 +2201,7 @@ export class WorkWeekRun {
     const delta = won ? choice.reward.reputation : choice.penalty.reputation;
     this.talked.add(key);
     this.retired.add(conv.prompt.id);
+    this.choices.set(conv.prompt.id, choice.id);
     const before = this.reputation;
     this.changeReputation(delta);
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").

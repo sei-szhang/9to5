@@ -1,0 +1,114 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "id": "day-features-tasks",
+  "tasks": [
+    {
+      "id": "unjam-copier",
+      "title": "Unjam the copier",
+      "description": "The copier by your desk has eaten a page. Fix it there.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "copier-tray"
+          ]
+        },
+        "placeKey": "copier"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "shelf-check",
+      "title": "Check the supply shelf",
+      "description": "Answer the question taped to the supply shelf in the break room.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        },
+        "placeKey": "shelf"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "desk-review",
+      "title": "Review the plan",
+      "description": "Answer the question left on the desk in the team office.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-work-selection"
+          ]
+        },
+        "placeKey": "team-desk"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "copier-again",
+      "title": "The copier, again",
+      "description": "It jammed again. You know where it is.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "copier-tray"
+          ]
+        },
+        "placeKey": "copier"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "last-shelf",
+      "title": "Friday stock question",
+      "description": "One last question at the supply shelf.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "delivery-plan"
+          ]
+        },
+        "placeKey": "shelf"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    }
+  ]
+}

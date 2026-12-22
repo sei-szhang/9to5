@@ -112,6 +112,7 @@ export interface ScenarioPaths {
   readonly imageBank?: string;
   readonly pictures?: string;
   readonly socialQuestionBank?: string;
+  readonly endings?: string;
 }
 
 /**
@@ -282,6 +283,39 @@ export interface AccessConfig {
   readonly floors: readonly FloorAccess[];
 }
 
+/** One condition of an ending text (SCR-572); all conditions of a list must hold. */
+export type EndingCondition =
+  | { readonly kind: "choice"; readonly promptId: string; readonly choiceId: string }
+  | { readonly kind: "task"; readonly taskId: string }
+  | { readonly kind: "epic"; readonly epicId: string }
+  | { readonly kind: "reputation" | "pp"; readonly min?: number; readonly max?: number }
+  | {
+      readonly kind: "social";
+      readonly axis: "competence" | "warmth" | "assertiveness" | "conventionality";
+      readonly min?: number;
+      readonly max?: number;
+    };
+
+/** `9to5-endings`: how a variant's week ends, put together from parts (SCR-572). */
+export interface EndingsConfig {
+  readonly format: "9to5-endings";
+  readonly version: 1;
+  readonly id: string;
+  /** The first one whose conditions hold is shown; the last has none (the default). */
+  readonly headlines: readonly {
+    readonly id: string;
+    readonly title: string;
+    readonly text?: string;
+    readonly when?: readonly EndingCondition[];
+  }[];
+  /** Every one whose conditions hold is added, in order. */
+  readonly lines: readonly {
+    readonly id: string;
+    readonly text: string;
+    readonly when?: readonly EndingCondition[];
+  }[];
+}
+
 /** `9to5-people-bank`: fictional people and personalities. */
 export interface PeopleBank {
   readonly format: "9to5-people-bank";
@@ -412,8 +446,18 @@ export type TaskActivity =
       readonly recipientKey: string;
       readonly itemLabel: string;
     }
-  | { readonly type: "trivia"; readonly selection: TriviaSelection }
-  | { readonly type: "minigame"; readonly gameType: string; readonly selection: PuzzleSelection };
+  | {
+      readonly type: "trivia";
+      readonly selection: TriviaSelection;
+      /** Object binding key: the task is played at that object (SCR-570). */
+      readonly placeKey?: string;
+    }
+  | {
+      readonly type: "minigame";
+      readonly gameType: string;
+      readonly selection: PuzzleSelection;
+      readonly placeKey?: string;
+    };
 
 /** A reusable task from the task bank. */
 export interface TaskDefinition {
@@ -542,6 +586,8 @@ export interface ScenarioFiles {
   readonly finishes: BuildingFinishes | undefined;
   /** Locked doors and closed floors (SCR-201); absent: everything is open to the player. */
   readonly access?: AccessConfig | undefined;
+  /** The texts a finished week ends with (SCR-572); absent: the scorecard alone. */
+  readonly endings?: EndingsConfig | undefined;
   readonly decorationBank: DecorationBank | undefined;
   readonly imageBank: ImageBank | undefined;
   readonly pictures: PictureLayout | undefined;

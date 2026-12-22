@@ -36,6 +36,10 @@ export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
   };
   for (const a of run.activeAttempts()) {
     const act = a.offer.task.activity;
+    if (run.placeToGo(a) !== undefined) {
+      const place = run.placeOf(a.offer.task);
+      if (place) marks.set(place.placementId, "?");
+    }
     if (act.type !== "fetch") continue;
     if (a.carrying) markRooms(act.recipientKey);
     else for (const b of objectBindings) if (b.key === act.pickupKey) marks.set(b.placementId, "?");

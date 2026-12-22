@@ -1,0 +1,117 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "id": "day-features-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [
+        {
+          "id": "mon-mail",
+          "emailId": "welcome",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "mon-unjam-copier",
+              "taskId": "unjam-copier",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "tue",
+      "emails": [
+        {
+          "id": "tue-mail",
+          "emailId": "follow-up",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "tue-shelf-check",
+              "taskId": "shelf-check",
+              "deadline": {
+                "day": "tue",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "wed",
+      "emails": [
+        {
+          "id": "wed-mail",
+          "emailId": "midweek-note",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "wed-desk-review",
+              "taskId": "desk-review",
+              "deadline": {
+                "day": "wed",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "thu",
+      "emails": [
+        {
+          "id": "thu-mail",
+          "emailId": "thursday-note",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "thu-copier-again",
+              "taskId": "copier-again",
+              "deadline": {
+                "day": "thu",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "fri",
+      "emails": [
+        {
+          "id": "fri-mail",
+          "emailId": "friday-note",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "fri-last-shelf",
+              "taskId": "last-shelf",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

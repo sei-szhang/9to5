@@ -1,0 +1,149 @@
+{
+  "format": "9to5-furnishing-bank",
+  "version": 2,
+  "id": "fst-furnishings",
+  "definitions": [
+    {
+      "id": "desk-computer",
+      "label": "Desk with computer",
+      "kind": "workstation",
+      "sizeM": [
+        1.5,
+        0.8
+      ],
+      "solid": true,
+      "assetPath": "assets/desk-computer.glb",
+      "interactionOffsetM": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "guest-chair",
+      "label": "Chair",
+      "kind": "seat",
+      "sizeM": [
+        0.54,
+        0.54
+      ],
+      "solid": true,
+      "assetPath": "assets/chair.glb"
+    },
+    {
+      "id": "water-fountain",
+      "label": "Water fountain",
+      "kind": "furniture",
+      "sizeM": [
+        0.58,
+        0.54
+      ],
+      "solid": true,
+      "assetPath": "assets/water-fountain.glb",
+      "interactionOffsetM": [
+        0,
+        0.9
+      ]
+    },
+    {
+      "id": "kitchen-counter",
+      "label": "Kitchen counter",
+      "kind": "furniture",
+      "sizeM": [
+        1.5,
+        0.65
+      ],
+      "solid": true,
+      "color": "#B9B2A6"
+    },
+    {
+      "id": "restroom-fixture",
+      "label": "Toilet",
+      "kind": "furniture",
+      "sizeM": [
+        0.5,
+        0.76
+      ],
+      "solid": true,
+      "assetPath": "assets/toilet.glb",
+      "interactionOffsetM": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "supply-shelf",
+      "label": "Supply shelf",
+      "kind": "pickup",
+      "sizeM": [
+        1.0,
+        0.55
+      ],
+      "solid": true,
+      "color": "#8A6F4E"
+    },
+    {
+      "id": "plant",
+      "label": "Potted plant",
+      "kind": "decor",
+      "sizeM": [
+        0.45,
+        0.45
+      ],
+      "solid": true,
+      "color": "#4F7F4A",
+      "modelKey": "plant"
+    },
+    {
+      "id": "desk",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Desk",
+      "assetPath": "assets/desk.glb",
+      "sizeM": [
+        1.5,
+        0.8
+      ]
+    },
+    {
+      "id": "refrigerator",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Refrigerator",
+      "assetPath": "assets/refrigerator.glb",
+      "sizeM": [
+        0.67,
+        0.74
+      ],
+      "interactionOffsetM": [
+        0,
+        0.95
+      ]
+    },
+    {
+      "id": "conference-table",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Conference room table",
+      "assetPath": "assets/conference-table.glb",
+      "sizeM": [
+        2.8,
+        1.1
+      ]
+    },
+    {
+      "id": "copier",
+      "label": "Copier",
+      "kind": "furniture",
+      "sizeM": [
+        0.8,
+        0.7
+      ],
+      "solid": true,
+      "color": "#9aa3ad",
+      "interactionOffsetM": [
+        0,
+        0.9
+      ]
+    }
+  ]
+}

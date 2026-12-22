@@ -18,6 +18,7 @@ flowchart TD
     access[Access]:::manifest
     pictures[Pictures]:::manifest
     rules[Rules]:::manifest
+    endings[Endings]:::manifest
   end
   subgraph library [Library]
     events[Events]
@@ -41,6 +42,9 @@ flowchart TD
   variants --> pictures
   pictures --> images
   pictures --> blueprint
+  variants --> endings
+  endings --> tasks
+  endings --> dialogue
   variants --> blueprint
   coworkers --> people
   coworkers --> dialogue
@@ -93,6 +97,7 @@ to **Validate JSON** open whatever the current element uses.
 | Finishes | `cfg/building-finishes.json` | Wall, floor and door finishes and windows |
 | Access | `cfg/access.json` (optional) | Locked doors, closed floors and when they open |
 | Pictures | `cfg/pictures.json` (optional) | Which pictures hang on walls and lie on floors (**Preview** sub-tab) |
+| Endings | `cfg/endings.json` (optional) | The text a finished week ends with |
 
 ## Library
 

@@ -56,7 +56,7 @@ export const ELEMENTS: readonly {
     label: "Schedule",
     formats: ["9to5-schedule-bank", "9to5-player-schedule-setup"],
   },
-  { id: "rules", label: "Rules", formats: ["9to5-gameplay-rules", "9to5-access"] },
+  { id: "rules", label: "Rules", formats: ["9to5-gameplay-rules", "9to5-access", "9to5-endings"] },
   { id: "quizzes", label: "Quizzes & puzzles", formats: ["9to5-trivia-bank", "9to5-puzzle-bank"] },
 ];
 
@@ -140,7 +140,14 @@ type LibKey =
   | "scheduleBank"
   | "puzzleBanks";
 type CfgKey =
-  "setup" | "furnishingLayout" | "playerSchedule" | "rules" | "finishes" | "pictures" | "access";
+  | "setup"
+  | "furnishingLayout"
+  | "playerSchedule"
+  | "rules"
+  | "finishes"
+  | "pictures"
+  | "access"
+  | "endings";
 
 /** Which Library and Manifest entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
@@ -155,7 +162,7 @@ const ELEMENT_FILES: Readonly<
   dialogue: [["dialogueBank", "socialQuestionBank"], []],
   tasks: [["taskBank"], []],
   schedule: [["scheduleBank"], ["playerSchedule"]],
-  rules: [[], ["rules", "access"]],
+  rules: [[], ["rules", "access", "endings"]],
   quizzes: [["triviaBank", "puzzleBanks"], []],
 };
 
@@ -199,6 +206,7 @@ const CFG_KEY: Readonly<Record<string, CfgKey>> = {
   "9to5-building-finishes": "finishes",
   "9to5-picture-layout": "pictures",
   "9to5-access": "access",
+  "9to5-endings": "endings",
 };
 
 /** The files the package names for one format. */

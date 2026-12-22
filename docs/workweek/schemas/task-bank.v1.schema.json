@@ -207,6 +207,11 @@
                         "additionalProperties": false
                       }
                     ]
+                  },
+                  "placeKey": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                    "description": "An objectBindings key of the setup: the task is played at that object. Ignored inside a meeting."
                   }
                 },
                 "required": [
@@ -275,6 +280,11 @@
                         "additionalProperties": false
                       }
                     ]
+                  },
+                  "placeKey": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                    "description": "An objectBindings key of the setup: the task is played at that object. Ignored inside a meeting."
                   }
                 },
                 "required": [

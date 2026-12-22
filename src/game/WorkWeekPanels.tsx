@@ -471,12 +471,15 @@ function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Ele
 export function TaskPanel(props: {
   readonly run: WorkWeekRun;
   readonly attemptId: string;
+  /** Opened by using the object the task is played at (SCR-570). */
+  readonly atPlace?: boolean;
   readonly onClose: () => void;
 }): JSX.Element | null {
   const { run } = props;
   useRun(run);
   const a = run.attempts.get(props.attemptId);
   if (!a) return null;
+  const goTo = props.atPlace === true ? undefined : run.placeToGo(a);
   const abandon =
     a.status === "active" ? (
       <button
@@ -494,13 +497,21 @@ export function TaskPanel(props: {
       title={a.offer.task.title}
       onClose={props.onClose}
       actions={abandon}
-      full={!!a.sudoku || !!a.game}
+      full={goTo === undefined && (!!a.sudoku || !!a.game)}
       theme="task"
     >
       <p class="ww-tasks__meta">{attemptStatus(a)}</p>
-      {a.trivia ? <Quiz run={run} attempt={a} /> : null}
-      {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
-      {a.game ? <Minigame run={run} attempt={a} /> : null}
+      {goTo !== undefined ? (
+        <p class="ww-place" role="status">
+          This task is done {goTo}. Go there and use it (marked "?").
+        </p>
+      ) : (
+        <>
+          {a.trivia ? <Quiz run={run} attempt={a} /> : null}
+          {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
+          {a.game ? <Minigame run={run} attempt={a} /> : null}
+        </>
+      )}
       <UnlockLine run={run} attempt={a} />
     </Panel>
   );

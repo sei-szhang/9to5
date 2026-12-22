@@ -487,6 +487,20 @@
                     "at"
                   ],
                   "additionalProperties": false
+                },
+                "goHome": {
+                  "type": "object",
+                  "properties": {
+                    "tasks": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
                 }
               },
               "required": [
@@ -569,6 +583,10 @@
                 "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"
               },
               "access": {
+                "type": "string",
+                "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"
+              },
+              "endings": {
                 "type": "string",
                 "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"
               }

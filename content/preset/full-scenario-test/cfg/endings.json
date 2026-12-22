@@ -1,0 +1,203 @@
+{
+  "format": "9to5-endings",
+  "version": 1,
+  "id": "fst-endings",
+  "headlines": [
+    {
+      "id": "all-of-it",
+      "title": "Everything at once",
+      "text": "Only for a week that did every single thing on the list.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "release-choice",
+          "choiceId": "bold"
+        },
+        {
+          "kind": "task",
+          "taskId": "bench-puzzle"
+        },
+        {
+          "kind": "epic",
+          "epicId": "puzzle-streak"
+        },
+        {
+          "kind": "reputation",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "kind": "pp",
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "kind": "social",
+          "axis": "competence",
+          "min": -100,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "lean-warmth",
+      "title": "Leaning warmth",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "warmth",
+          "min": -100,
+          "max": 100
+        },
+        {
+          "kind": "pp",
+          "min": 1000
+        }
+      ]
+    },
+    {
+      "id": "lean-assertiveness",
+      "title": "Leaning assertiveness",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "assertiveness",
+          "min": -100,
+          "max": 100
+        },
+        {
+          "kind": "pp",
+          "min": 1000
+        }
+      ]
+    },
+    {
+      "id": "lean-conventionality",
+      "title": "Leaning conventionality",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "conventionality",
+          "min": -100,
+          "max": 100
+        },
+        {
+          "kind": "pp",
+          "min": 1000
+        }
+      ]
+    },
+    {
+      "id": "default",
+      "title": "A week at the office",
+      "text": "Five days, and the plants are still alive."
+    }
+  ],
+  "lines": [
+    {
+      "id": "line-choice",
+      "text": "You said you would ship the small change today, and people remembered.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "release-choice",
+          "choiceId": "bold"
+        }
+      ]
+    },
+    {
+      "id": "line-task",
+      "text": "The bench printer has not jammed since.",
+      "when": [
+        {
+          "kind": "task",
+          "taskId": "bench-puzzle"
+        }
+      ]
+    },
+    {
+      "id": "line-epic",
+      "text": "Three puzzles in a row: the break room talks about it.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "puzzle-streak"
+        }
+      ]
+    },
+    {
+      "id": "line-reputation",
+      "text": "Your name comes up when something needs doing.",
+      "when": [
+        {
+          "kind": "reputation",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "line-pp",
+      "text": "The week's numbers are on the board.",
+      "when": [
+        {
+          "kind": "pp",
+          "min": 0,
+          "max": 1000
+        }
+      ]
+    },
+    {
+      "id": "line-social-competence",
+      "text": "A coworker noticed your competence.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "competence",
+          "min": -100,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "line-social-warmth",
+      "text": "A coworker noticed your warmth.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "warmth",
+          "min": -100,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "line-social-assertiveness",
+      "text": "A coworker noticed your assertiveness.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "assertiveness",
+          "min": -100,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "line-social-conventionality",
+      "text": "A coworker noticed your conventionality.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "conventionality",
+          "min": -100,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "text": "See you on Monday."
+    }
+  ]
+}

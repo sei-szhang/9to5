@@ -102,6 +102,7 @@ interface TaskOffer {
   readonly by: number;
   /** The coworker who offers it, or its meeting; none for a mail offer. */
   readonly offeredIn: Need | undefined;
+  readonly inMeeting?: boolean;
 }
 
 /** The meetings the days may draw, as something to reach while they can be joined. */
@@ -174,7 +175,10 @@ function offersOf(files: ScenarioFiles): TaskOffer[] {
     const from = need.by - files.rules.meeting.joinCutoffMinutes;
     const meeting = files.scheduleBank.meetings.find((m) => m.id === candidate.meetingId);
     for (const taskId of meeting?.taskIds ?? [])
-      add({ id: need.id, file: need.file, from, by: end, offeredIn: need }, taskId);
+      add(
+        { id: need.id, file: need.file, from, by: end, offeredIn: need, inMeeting: true },
+        taskId,
+      );
   }
   return out;
 }
@@ -232,9 +236,16 @@ function needsOf(files: ScenarioFiles, o: TaskOffer): Need[] {
     return b ? roomsOf(files, b.coworkerId) : [];
   };
   if (a.type === "talk") return [need("The coworker", person(a.personKey))];
-  if (a.type !== "fetch") return [];
-  const placementId = files.setup.objectBindings.find((b) => b.key === a.pickupKey)?.placementId;
-  const pickup = files.furnishingLayout.placements.filter((p) => p.id === placementId).map(node);
+  const object = (key: string): string[] => {
+    const id = files.setup.objectBindings.find((b) => b.key === key)?.placementId;
+    return files.furnishingLayout.placements.filter((p) => p.id === id).map(node);
+  };
+  if (a.type !== "fetch") {
+    // A task played at a place (SCR-570) is only finished there; a meeting's task is not.
+    if (a.placeKey === undefined || o.inMeeting) return [];
+    return [need("The place", object(a.placeKey))];
+  }
+  const pickup = object(a.pickupKey);
   const room = files.setup.roomBindings.filter((b) => b.key === a.recipientKey).map(node);
   return [need("The pickup", pickup), need("The recipient", [...person(a.recipientKey), ...room])];
 }

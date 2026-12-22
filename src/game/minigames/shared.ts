@@ -9,6 +9,8 @@ export interface GameProps<T extends MinigameType> {
   readonly helped: boolean;
   /** True while the player is deciding about Help: timed games wait. */
   readonly waiting: boolean;
+  /** True once the game has ended: the board stays up to look at and takes no more input. */
+  readonly over: boolean;
   /** Progress saved earlier in this attempt, if any. */
   readonly saved: unknown;
   readonly save: (progress: unknown) => void;

@@ -45,7 +45,7 @@
               "maximum": 2
             },
             "minItems": 5,
-            "maxItems": 5
+            "maxItems": 20
           }
         },
         "required": [

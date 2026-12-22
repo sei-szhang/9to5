@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BLOCKED_MASK, CellFlag, pixelToPlan, Rng, type Vec2 } from "../core";
+import { compileBlueprint, validateBlueprint } from "../plan";
 import { loadPreset } from "../../test/helpers/presets";
 import {
   buildFloorModel,
@@ -152,6 +153,102 @@ describe("geometry description (doc 07 §10)", () => {
       "207",
     ]);
     for (const slab of g.slabs) expect(slab.indices.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("which rooms hide their contents (SCR-890)", () => {
+  type Point = [number, number];
+  const box = (x0: number, y0: number, x1: number, y1: number): Point[] => [
+    [x0, y0],
+    [x1, y0],
+    [x1, y1],
+    [x0, y1],
+  ];
+  /** A work area under a corridor, with the given stretch of wall and door between the two. */
+  const enclosed = (type: string, wallTo: number, door?: string): Record<string, boolean> => {
+    const { plan, problems } = validateBlueprint({
+      format: "9to5-blueprint",
+      version: 2,
+      building: {
+        id: "fb-b",
+        name: "B",
+        units: "m",
+        scale: { method: "known-measurement", estimated: false, notes: "Made up." },
+        wallHeightM: 3,
+        floorToFloorM: 3.6,
+      },
+      floors: [
+        {
+          id: "f1-f",
+          name: "F",
+          level: 1,
+          elevationM: 0,
+          wallHeightM: 3,
+          walls: [
+            {
+              id: "f1-outside",
+              kind: "exterior",
+              thicknessM: 0.25,
+              points: [...box(0, 0, 12, 9), [0, 0]],
+            },
+            {
+              id: "f1-between",
+              kind: "interior",
+              points: [
+                [0, 3],
+                [wallTo, 3],
+              ],
+            },
+          ],
+          spaces: [
+            {
+              id: "f1-hall",
+              name: "Hall",
+              kind: "corridor",
+              type: "corridor",
+              polygon: box(0, 0, 12, 3),
+            },
+            { id: "f1-work", name: "Work", kind: "room", type, polygon: box(0, 3, 12, 9) },
+          ],
+          connections: door
+            ? [
+                {
+                  id: "f1-way",
+                  kind: door,
+                  at: [4, 3],
+                  width: 1.2,
+                  connects: ["f1-hall", "f1-work"],
+                },
+              ]
+            : [],
+          obstacles: [],
+          voids: [],
+          pois: [],
+        },
+      ],
+      connectors: [],
+      starts: [{ floor: "f1-f", at: [2, 1.5], name: "Start" }],
+    });
+    if (!plan) throw new Error(JSON.stringify(problems));
+    const model = buildFloorModel(
+      compileBlueprint(plan, { appVersion: "test", now: "2000-01-01T00:00:00.000Z" }),
+      "f1-f",
+    );
+    return Object.fromEntries(model.geometry.slabs.map((s) => [s.roomId, s.enclosed]));
+  };
+
+  it("hides a work area or lobby behind a door, but never a corridor", () => {
+    expect(enclosed("open-work", 12, "door")).toEqual({ "f1-hall": false, "f1-work": true });
+    expect(enclosed("lobby", 12, "door")).toEqual({ "f1-hall": false, "f1-work": true });
+  });
+
+  it("shows a work area with an open passage or a side without a wall", () => {
+    expect(enclosed("open-work", 12, "opening")["f1-work"]).toBe(false);
+    expect(enclosed("open-work", 8, "door")["f1-work"]).toBe(false);
+  });
+
+  it("always hides an ordinary room", () => {
+    expect(enclosed("office", 8, "door")["f1-work"]).toBe(true);
   });
 });
 

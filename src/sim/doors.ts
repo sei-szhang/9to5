@@ -1,10 +1,19 @@
-import { distanceToSegment, type Vec2 } from "../core";
+import { distanceToSegment, segmentsIntersect, type Vec2 } from "../core";
 import type { FloorModel } from "../world";
 
 /** Door behavior tunables (SCR-031). */
 export const DOOR_CONFIG = {
-  /** An ordinary door swings open when the player's body comes this close to its closed gap. */
+  /**
+   * An ordinary door swings open when the player, heading through it, comes this close to its
+   * closed gap with their body (SCR-830).
+   */
   bumpM: 0.3,
+  /** How far ahead along a walk (or the held direction) the door counts as headed through. */
+  lookAheadM: 1.5,
+  /** Held direction: smallest cosine to the door's normal that counts as pushing at it (60°). */
+  pushCos: 0.5,
+  /** Held direction: how far past the gap's ends the body still pushes on the door. */
+  pushSlackM: 0.2,
   /** An open ordinary door closes once the player is farther than this from its center. */
   closeDistanceM: 3,
   /** Half thickness of the blocker across a closed door gap. */
@@ -36,7 +45,7 @@ type DynamicDoor = FloorModel["geometry"]["doors"][number];
 /**
  * Open/closed state of the doors the player passes (SCR-031, SCR-034). A door starts closed,
  * unless the Access config has it open (SCR-201).
- * Ordinary doors open when the player bumps into them and close when the player walks away
+ * Ordinary doors open when the player heads through them and close when the player walks away
  * ({@link DOOR_CONFIG.closeDistanceM}). Elevator doors are static (SCR-037), so they are not here.
  */
 export class DoorStates {
@@ -118,6 +127,45 @@ export function doorBlocker(d: DynamicDoor): DoorBlocker {
     b: [c[0] + dir[0] * h, c[1] + dir[1] * h],
     half: DOOR_CONFIG.blockerHalfM,
   };
+}
+
+/** Whether the walk `from` → `points` goes through the door's gap within `maxM` (SCR-830). */
+export function routeCrosses(
+  d: DynamicDoor,
+  from: Vec2,
+  points: readonly Vec2[],
+  maxM: number,
+): boolean {
+  const { a, b } = doorBlocker(d);
+  let p = from;
+  let left = maxM;
+  for (const q of points) {
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const k = len > left ? left / len : 1;
+    const end: Vec2 = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+    if (segmentsIntersect(p, end, a, b)) return true;
+    left -= len;
+    if (left <= 0) return false;
+    p = q;
+  }
+  return false;
+}
+
+/**
+ * Whether holding the unit direction `dir` at `from` pushes on the door (SCR-830): mostly toward
+ * it, not along the wall it is in.
+ */
+export function pushesOn(d: DynamicDoor, from: Vec2, dir: Vec2): boolean {
+  const { center: c, dir: along, width } = d.door;
+  const across = dir[0] * -along[1] + dir[1] * along[0];
+  if (Math.abs(across) < DOOR_CONFIG.pushCos) return false;
+  const h = width / 2 + DOOR_CONFIG.pushSlackM;
+  return segmentsIntersect(
+    from,
+    [from[0] + dir[0] * DOOR_CONFIG.lookAheadM, from[1] + dir[1] * DOOR_CONFIG.lookAheadM],
+    [c[0] - along[0] * h, c[1] - along[1] * h],
+    [c[0] + along[0] * h, c[1] + along[1] * h],
+  );
 }
 
 /** How deep a circle reaches into the blockers. */

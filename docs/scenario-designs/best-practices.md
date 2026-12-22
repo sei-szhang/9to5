@@ -66,6 +66,10 @@ with how and when each opens; the points per day; the ending.
   small floor needs only one corridor around a few inner rooms.
 - **Give each floor its own colors** and each important room one large thing you recognize from the
   door.
+- **Hang something in every hallway.** It is where players spend most of their walking time. Reuse a
+  few pictures in different spots, and keep them clear of doors, windows and corners.
+- **Use `open-work` only for areas without a door.** The game hides what is inside a room until its door
+  opens, and an open area with an open passage always shows.
 - **Fill the rooms the story uses** and keep the others simple. Leave a clear path from every door.
 - **Put people where their work is,** in different rooms. Let at most two of them walk around, and never
   someone the player must find for a main task.
@@ -189,13 +193,14 @@ with how and when each opens; the points per day; the ending.
 
 After each scenario, add an entry here: what worked, what did not, and what you would do differently.
 When a lesson holds for any scenario, move it into a section above and keep one line here.
+Write the lesson, not the scenario's facts: counts, names and lists go out of date when it changes.
 
-### Launch Week (easy, five days, 12 people, three floors)
+### Launch Week
 
 - A week with one mystery made every task easier to write: each one could say what it added.
 - The first player found the social questions pointless: every answer gave +6 to +9, so there was no
-  reason to read them. Now an answer gives between +10 and -8, depending on who asks. The same goes for
-  any choice: if you can't lose by not reading, reading has no value.
+  reason to read them. Now a poor answer costs almost as much as a good one gains, depending on who
+  asks. The same goes for any choice: if you can't lose by not reading, reading has no value.
 - One person can offer only one thing a day. A table of people and days, made first, saves rewriting.
 - Furniture that overlaps and pictures over windows were the most common mistakes in the files. Leave
   more space than you think, and place the windows and doors first.

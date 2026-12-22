@@ -20,4 +20,6 @@ what the player does, meets and learns; the files in `content/premade/<name>/` c
 5. **Learn.** Add what you learned to [best-practices.md](best-practices.md). Create from AI hands that
    page to the AI that writes the next scenario.
 
-Keep a design in step with the scenario: when one changes, change the other.
+Keep a design in step with the scenario: when one changes, change the other. Leave out what the files
+already say and what changes with every edit, such as how many people, tasks, questions or points there
+are. Say what they are for instead.

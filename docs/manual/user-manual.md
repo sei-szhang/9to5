@@ -69,12 +69,12 @@ avatar you play.
 
 | Test scenario                     | What to try there                                       |
 | --------------------------------- | ------------------------------------------------------- |
-| Full Scenario Test                | Most features, on three floors, in two variants.        |
-| Test: Minigames                   | All ten minigames: a coworker each, or all by mail.     |
+| Full Scenario Test                | Most features, on several floors, with variants.        |
+| Test: Minigames                   | Every minigame: a coworker each, or all by mail.        |
 | Test: Social & reputation         | Work talks, social capital and personality types.       |
 | Test: Meetings                    | Invitations and meetings from 9:10.                     |
 | Test: Access                      | Locked doors and floors, and the ways to open them.     |
-| Test: Epics                       | A chain of three tasks.                                 |
+| Test: Epics                       | A chain of tasks.                                       |
 | Test: NPC behaviours              | Coworkers who walk around, change floors and greet you. |
 | Test: Objectives                  | Daily objectives, and stronger and weaker avatars.      |
 | Test: Places, going home, endings | Tasks at a place, leaving early and an ending.          |

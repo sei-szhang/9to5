@@ -622,6 +622,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: access status is shown on the map as you encounter it.
 - Impact on other modules / phases: game (`access-map.ts`, discovery state gains an optional field).
 
+## SCR-240: Task chains
+- Date / milestone: 2026-12-22 / round 3c, task chains and epics
+- Status: implemented-pending-spec
+- Spec sections affected: Task bank format; offers.
+- Change: A task may list `requires`, ids of tasks that must be finished (any submitted result) before it can be accepted. Until then a coworker does not offer it, and a mail offer shows "Requires <title>". The list may not contain a cycle, and meeting tasks cannot have one.
+- Reason: Human request: tasks lead to other tasks.
+- Impact on other modules / phases: workweek (run rules, checks), game (offer card).
+
+## SCR-241: Epics
+- Date / milestone: 2026-12-22 / round 3c, task chains and epics
+- Status: implemented-pending-spec
+- Spec sections affected: Task bank format; rewards; scenario validation.
+- Change: The task bank may define `epics` (id, name, description, optional reward of EP, PP and unlocked doors or floors). A task joins one with `epicId`. The epic reward is paid once, when every task of the epic has been finished. The scenario check also reports a chained task that is offered only before its requirements can be done, and the softlock check (SCR-203) follows chains and epic rewards.
+- Reason: Human request: chained tasks are part of an epic.
+- Impact on other modules / phases: `src/workweek/access-check.ts`; saves are unchanged (progress is derived from attempts, the reward from earnings).
+
+## SCR-242: Epics in the task list
+- Date / milestone: 2026-12-22 / round 3c, task chains and epics
+- Status: implemented-pending-spec
+- Spec sections affected: Task list.
+- Change: Once the player has accepted a task of an epic, the list shows a heading row with the epic's name, description, progress and reward, its tasks nested under it, and the tasks not yet accepted as "Locked" or "Open". Sorting and filters apply within and across epics.
+- Reason: Human request: the task menu shows the hierarchy with epic information at the top.
+- Impact on other modules / phases: game (task list).
+
 ## SCR-260: Settings confirmations, model list and graphics presets
 
 - Date / milestone: 2026-12-22, playtest feedback

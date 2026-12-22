@@ -29,6 +29,7 @@ import {
 import { FloorModelCache } from "../../src/world";
 import {
   accessNames,
+  checkInNotice,
   GreetingWatcher,
   WorkWeekRun,
   type CoworkerPose,
@@ -111,6 +112,8 @@ export class Playtest {
   /** The scorecard counters and the NPC interaction log, as the Play screen keeps them. */
   readonly stats = new RunStats();
   readonly notifications: Notification[] = [];
+  /** The mornings saved at day ends, in order (none for a day not passed). */
+  readonly saves: RunSave[] = [];
   /** Every short message of the simulation so far ("Can't go there.", a locked door's text). */
   readonly notices: string[] = [];
   /** The Events tab's history: every notification, stamped with the game time. */
@@ -157,6 +160,9 @@ export class Playtest {
       spawn: scene.spawn,
       events: new EventBus<CoreEvents>(),
       access: this.run.access,
+    });
+    this.run.onCheckIn((report) => {
+      this.notify("info", checkInNotice(report));
     });
     this.run.onUnlocked((u) => {
       this.notify("reward", unlockNotice(u));
@@ -323,7 +329,7 @@ export class Playtest {
       this.day,
       this.run,
       this.stats,
-      (d) => daySave(d, this.run, this.stats, this.discovery.toJSON()),
+      (d) => this.saves.push(daySave(d, this.run, this.stats, this.discovery.toJSON())),
       this.progress?.onDayEnd,
     );
   }

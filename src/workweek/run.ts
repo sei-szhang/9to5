@@ -1,4 +1,10 @@
-import type { VariantRules } from "./objectives";
+import {
+  dayReport,
+  goalNames,
+  objectiveDay,
+  type DayReport,
+  type VariantRules,
+} from "./objectives";
 import { Rng, type PersonLookInput } from "../core";
 import { AccessState, type Unlocked } from "./access";
 import { puzzlePool, triviaPool } from "./check";
@@ -311,6 +317,10 @@ export interface RunSnapshot {
   readonly socialAwards?: SocialAward[];
   /** Meeting answers, teleports and attendance, and the meetings already announced (SCR-140). */
   readonly meetingStates?: Map<string, MeetingState>;
+  /** For day objectives (SCR-531): lowest Reputation and Help uses by day, days checked in. */
+  readonly lowReputation?: Map<number, number>;
+  readonly helpByDay?: Map<number, number>;
+  readonly checkedIn?: Set<number>;
   /** Doors and floors unlocked so far (SCR-202); absent in older saves. */
   readonly unlocked?: Set<string>;
 }
@@ -445,6 +455,10 @@ export class WorkWeekRun {
   /** Questions authored for meetings: work talks do not use them. */
   private readonly meetingPromptIds: ReadonlySet<string>;
   private readonly lastStatus = new Map<string, MeetingStatus>();
+  private readonly lowReputation = new Map<number, number>();
+  private readonly helpByDay = new Map<number, number>();
+  private readonly checkedIn = new Set<number>();
+  private readonly checkInListeners = new Set<(r: DayReport) => void>();
   private readonly statusListeners = new Set<(c: MeetingStatusChange) => void>();
 
   constructor(
@@ -702,6 +716,58 @@ export class WorkWeekRun {
     return true;
   }
 
+  /** Calls `fn` at a day's midday check-in when the player is behind; returns the unsubscribe. */
+  onCheckIn(fn: (r: DayReport) => void): () => void {
+    this.checkInListeners.add(fn);
+    return () => this.checkInListeners.delete(fn);
+  }
+
+  /** Where the player stands on a 0-based weekday's objectives; undefined when it has none. */
+  dayReport(day: number): DayReport | undefined {
+    const bank = this.files.taskBank;
+    return dayReport(
+      this.variantRules,
+      {
+        names: goalNames(this.files),
+        reputation: this.reputation,
+        social: this.social,
+        ppOn: (d) => this.earnings.filter((e) => e.day === d).reduce((s, e) => s + e.pp, 0),
+        finished: this.finishedTaskIds(),
+        epicTasks: (id) => bank.tasks.filter((t) => t.epicId === id).map((t) => t.id),
+        lowestReputation: (d) =>
+          Math.min(this.lowReputation.get(d) ?? this.reputation, this.reputation),
+        helpOn: (d) => this.helpByDay.get(d) ?? 0,
+      },
+      day,
+    );
+  }
+
+  /**
+   * Ends a day's objectives: pays the EP of the bonus goals met on a passed day, once, and returns
+   * the report (undefined when the day asks for nothing).
+   */
+  closeDay(day: number): DayReport | undefined {
+    const report = this.dayReport(day);
+    if (!report?.passed) return report;
+    report.bonus.forEach((b, i) => {
+      const source = `bonus:${String(day)}:${String(i)}`;
+      if (!b.met || this.earnings.some((e) => e.source === source)) return;
+      this.earnings.push({ day, ep: b.ep ?? 0, pp: 0, source });
+    });
+    this.changed();
+    return report;
+  }
+
+  /** Sends today's midday check-in once, when the time has come and the day is not on track. */
+  private checkIn(): void {
+    const { day, minute } = this.today();
+    const at = objectiveDay(this.variantRules, day)?.checkIn?.at;
+    if (at === undefined || this.checkedIn.has(day) || minute < minutesOf(at)) return;
+    this.checkedIn.add(day);
+    const report = this.dayReport(day);
+    if (report && !report.passed) for (const fn of this.checkInListeners) fn(report);
+  }
+
   /** Week minute at which help is ready again; 0 when it has not been used. */
   helpReadyAt = 0;
   /** Times help was used in this run. */
@@ -719,6 +785,8 @@ export class WorkWeekRun {
   private spendHelp(): void {
     this.helpReadyAt = this.now + this.helpCooldownMinutes;
     this.helpUses += 1;
+    const { day } = this.today();
+    this.helpByDay.set(day, (this.helpByDay.get(day) ?? 0) + 1);
   }
 
   /**
@@ -803,6 +871,9 @@ export class WorkWeekRun {
       social: this.social,
       socialAwards: this.socialAwards,
       meetingStates: this.meetingStates,
+      lowReputation: this.lowReputation,
+      helpByDay: this.helpByDay,
+      checkedIn: this.checkedIn,
       unlocked: new Set(this.access.unlocked),
     });
   }
@@ -836,11 +907,23 @@ export class WorkWeekRun {
     this.social = s.social ?? zeroScores();
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
+    refill(this.lowReputation, s.lowReputation ?? new Map<number, number>());
+    refill(this.helpByDay, s.helpByDay ?? new Map<number, number>());
+    reset(this.checkedIn, s.checkedIn ?? new Set<number>());
     this.access.restore(s.unlocked ?? []);
     this.access.advance(this.now);
     this.lastStatus.clear();
     this.syncMeetings(false);
     this.changed();
+  }
+
+  /** Adds `delta` to Reputation within the rules' range, keeping the day's lowest value. */
+  private changeReputation(delta: number): void {
+    const r = this.files.rules.reputation;
+    const before = this.reputation;
+    this.reputation = Math.max(r.min, Math.min(r.max, before + delta));
+    const { day } = this.today();
+    this.lowReputation.set(day, Math.min(this.lowReputation.get(day) ?? before, this.reputation));
   }
 
   private rng(event: string): Rng {
@@ -867,6 +950,7 @@ export class WorkWeekRun {
     const unlocked = this.announce(this.access.advance(target));
     const meetingsChanged = this.syncMeetings(true);
     if (fresh.length > 0 || meetingsChanged || unlocked) this.changed();
+    this.checkIn();
     return fresh;
   }
 
@@ -1238,9 +1322,8 @@ export class WorkWeekRun {
     const roll = this.rng(`roll:meeting:${id}/${v.step.prompt.id}/${choiceId}`).next();
     const won = roll * 100 < percent;
     const delta = won ? choice.reward.reputation : choice.penalty.reputation;
-    const r = this.files.rules.reputation;
     const before = this.reputation;
-    this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
+    this.changeReputation(delta);
     const result = { choiceId, delta, won, percent };
     flow.answers[v.step.prompt.id] = result;
     const unlocked = won ? this.access.unlock(choice.reward.unlock ?? [], "talk") : undefined;
@@ -1886,9 +1969,8 @@ export class WorkWeekRun {
     const delta = won ? choice.reward.reputation : choice.penalty.reputation;
     this.talked.add(key);
     this.retired.add(conv.prompt.id);
-    const r = this.files.rules.reputation;
     const before = this.reputation;
-    this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
+    this.changeReputation(delta);
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
     this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);

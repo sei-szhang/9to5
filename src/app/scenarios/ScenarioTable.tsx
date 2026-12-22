@@ -45,13 +45,14 @@ export function ScenarioTable(props: {
                 {props.badge?.(row)}
                 {row.description ? <span class="scn-table__desc">{row.description}</span> : null}
               </th>
-              <td>{SOURCE_LABEL[row.source]}</td>
-              <td>{row.floors ?? "–"}</td>
+              <td data-label="Source">{SOURCE_LABEL[row.source]}</td>
+              <td data-label="Floors">{row.floors ?? "–"}</td>
               {ELEMENTS.map((e) => {
                 const present = row.elements[e.id].present;
                 return (
                   <td
                     key={e.id}
+                    data-label={e.label}
                     class={`scn-table__el scn-table__el--${present ? "yes" : "no"}`}
                     title={`${e.label}: ${present ? "present" : "missing"}`}
                   >

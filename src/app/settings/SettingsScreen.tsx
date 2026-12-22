@@ -1,6 +1,12 @@
 import { useEffect, useState } from "preact/hooks";
 import type { JSX } from "preact";
-import { defaultSettings, parseSettings, type LlmHealth, type Settings } from "../../core";
+import {
+  defaultSettings,
+  parseSettings,
+  UI_SCALES,
+  type LlmHealth,
+  type Settings,
+} from "../../core";
 import {
   Button,
   Field,
@@ -26,6 +32,8 @@ import {
   type DataCategory,
   type DataEntry,
 } from "../scenarios";
+import { DAY_LENGTH_STOPS, dayLengthStop } from "../play/day-length";
+import { ModelField } from "./ModelField";
 
 /** Props for {@link SettingsScreen}. */
 export interface SettingsScreenProps {
@@ -115,7 +123,7 @@ export function SettingsForm(props: {
           setDraft(structuredClone(saved));
         }}
         onRestore={() => {
-          setDraft(restoreTab(draft, tab));
+          void restoreAfterConfirm(services, tabs, tab, setDraft);
         }}
       />
     </form>
@@ -163,15 +171,6 @@ function LlmSection(
           }}
         />
       </Field>
-      <Field id="llm-model" label="Model">
-        <TextInput
-          id="llm-model"
-          value={draft.llm.model}
-          onInput={(v) => {
-            update((s) => (s.llm.model = v));
-          }}
-        />
-      </Field>
       <Field
         id="llm-key"
         label="API key"
@@ -186,6 +185,7 @@ function LlmSection(
           }}
         />
       </Field>
+      <ModelField services={services} draft={draft} update={update} />
       <TimeoutAndTest services={services} draft={draft} update={update} />
     </Section>
   );
@@ -253,6 +253,13 @@ function HealthLine({
   );
 }
 
+/** What each quality preset changes (see `renderPixelRatio` and `setQuality`). */
+const QUALITY_HINTS: Readonly<Record<Settings["graphics"]["quality"], string>> = {
+  low: "Softer 3D picture at reduced resolution, no shadows. Fastest.",
+  medium: "Sharp 3D picture, no shadows.",
+  high: "Sharpest on high-resolution screens, with shadows. Slowest.",
+};
+
 function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
   return (
     <Section title="Graphics and display">
@@ -273,6 +280,7 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
             update((s) => (s.graphics.quality = v));
           }}
         />
+        <span class="muted">{QUALITY_HINTS[draft.graphics.quality]}</span>
       </div>
       <Switch
         id="low-walls"
@@ -308,6 +316,7 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
           update((s) => (s.graphics.perfStats = v));
         }}
       />
+      <UiScaleField draft={draft} update={update} />
       <div class="ui-field">
         <span class="ui-field__label">Units</span>
         <Segmented
@@ -324,6 +333,67 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
         />
       </div>
     </Section>
+  );
+}
+
+/** "Restore defaults" for the open tab, once the player has confirmed it. */
+async function restoreAfterConfirm(
+  services: AppServices,
+  tabs: readonly TabSpec[],
+  tab: string,
+  setDraft: (change: (draft: Settings) => Settings) => void,
+): Promise<void> {
+  const label = tabs.find((t) => t.id === tab)?.label ?? tab;
+  if (await confirmRestore(services, label)) setDraft((d) => restoreTab(d, tab));
+}
+
+/** Asks before "Restore defaults" replaces what the player set on the open tab. */
+function confirmRestore(services: AppServices, tabLabel: string): Promise<boolean> {
+  return services.modals.open<boolean>({
+    title: "Restore defaults?",
+    dismissResult: false,
+    render: (close) => (
+      <>
+        <p>
+          The {tabLabel.toLowerCase()} settings go back to their defaults. Nothing is stored until
+          you press Save settings.
+        </p>
+        <div class="button-row">
+          <Button
+            onClick={() => {
+              close(false);
+            }}
+          >
+            Cancel
+          </Button>
+          <Button
+            variant="danger"
+            onClick={() => {
+              close(true);
+            }}
+          >
+            Restore
+          </Button>
+        </div>
+      </>
+    ),
+  });
+}
+
+function UiScaleField({ draft, update }: SectionProps): JSX.Element {
+  return (
+    <div class="ui-field">
+      <span class="ui-field__label">UI scale</span>
+      <Segmented
+        name="ui-scale"
+        legend="UI scale"
+        value={draft.ui.scale}
+        options={UI_SCALES.map((v) => ({ value: v, label: v === "auto" ? "Auto" : `${v}%` }))}
+        onChange={(v) => {
+          update((s) => (s.ui.scale = v));
+        }}
+      />
+    </div>
   );
 }
 
@@ -358,15 +428,20 @@ function GameSection({
       >
         <RangeInput
           id="day-length"
-          value={draft.game.dayLengthMinutes}
-          min={1}
-          max={60}
+          value={dayLengthStop(draft.game.dayLengthMinutes)}
+          min={0}
+          max={DAY_LENGTH_STOPS.length - 1}
           step={1}
           disabled={inRun}
-          format={(v) => `${String(v)} min per day (${String(v * 5)} min week)`}
+          format={() => {
+            const m = draft.game.dayLengthMinutes;
+            return `${String(m)} min per day (${String(m * 5)} min week)`;
+          }}
           describedBy="day-length-hint"
-          onChange={(v) => {
-            update((s) => (s.game.dayLengthMinutes = v));
+          onChange={(i) => {
+            update(
+              (s) => (s.game.dayLengthMinutes = DAY_LENGTH_STOPS[i] ?? s.game.dayLengthMinutes),
+            );
           }}
         />
       </Field>
@@ -405,7 +480,7 @@ function FormActions(props: {
  */
 function DataSection({ services }: { readonly services: AppServices }): JSX.Element {
   const [entries, setEntries] = useState<readonly DataEntry[]>([]);
-  const [asking, setAsking] = useState<readonly DataCategory[] | undefined>(undefined);
+  const [asking, setAsking] = useState<DataCategory | "all" | undefined>(undefined);
   const [version, setVersion] = useState(0);
   const folder = userFolderState.value;
   const changed =
@@ -441,46 +516,60 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
     >
       <DataTable
         entries={entries}
-        onReset={(c) => {
-          setAsking([c]);
-        }}
+        asking={asking}
+        onAsk={setAsking}
+        onReset={(c) => void reset([c])}
       />
       <div class="button-row">
-        <Button
-          variant="danger"
-          disabled={all.length === 0}
-          onClick={() => {
-            setAsking(all);
-          }}
-        >
-          Reset everything
-        </Button>
-      </div>
-      {asking ? (
-        <div class="button-row" role="alertdialog" aria-label="Confirm reset">
-          <span>
-            Reset {asking.map((c) => DATA_LABELS[c].label.toLowerCase()).join(", ")}? This cannot be
-            undone.
-          </span>
-          <Button variant="danger" autoFocus onClick={() => void reset(asking)}>
-            Yes, reset
-          </Button>
-          <Button
-            onClick={() => {
+        {asking === "all" ? (
+          <ConfirmReset
+            label="everything"
+            text="Reset everything"
+            onConfirm={() => void reset(all)}
+            onCancel={() => {
               setAsking(undefined);
             }}
+          />
+        ) : (
+          <Button
+            variant="danger"
+            disabled={all.length === 0}
+            onClick={() => {
+              setAsking("all");
+            }}
           >
-            Cancel
+            Reset everything
           </Button>
-        </div>
-      ) : null}
+        )}
+      </div>
     </Section>
+  );
+}
+
+/** The confirm and cancel buttons that take the place of the button that was pressed. */
+function ConfirmReset(props: {
+  readonly label: string;
+  readonly text: string;
+  readonly onConfirm: () => void;
+  readonly onCancel: () => void;
+}): JSX.Element {
+  return (
+    <span class="button-row" role="alertdialog" aria-label={`Confirm reset of ${props.label}`}>
+      <Button variant="danger" onClick={props.onConfirm}>
+        {props.text}
+      </Button>
+      <Button autoFocus onClick={props.onCancel}>
+        Cancel
+      </Button>
+    </span>
   );
 }
 
 /** The categories of cached data with a Reset button each. */
 function DataTable(props: {
   readonly entries: readonly DataEntry[];
+  readonly asking: DataCategory | "all" | undefined;
+  readonly onAsk: (category: DataCategory | undefined) => void;
   readonly onReset: (category: DataCategory) => void;
 }): JSX.Element {
   const { entries } = props;
@@ -495,14 +584,27 @@ function DataTable(props: {
             </th>
             <td>{e.summary}</td>
             <td>
-              <Button
-                disabled={e.count === 0}
-                onClick={() => {
-                  props.onReset(e.id);
-                }}
-              >
-                Reset
-              </Button>
+              {props.asking === e.id ? (
+                <ConfirmReset
+                  label={DATA_LABELS[e.id].label}
+                  text="Reset"
+                  onConfirm={() => {
+                    props.onReset(e.id);
+                  }}
+                  onCancel={() => {
+                    props.onAsk(undefined);
+                  }}
+                />
+              ) : (
+                <Button
+                  disabled={e.count === 0}
+                  onClick={() => {
+                    props.onAsk(e.id);
+                  }}
+                >
+                  Reset
+                </Button>
+              )}
             </td>
           </tr>
         ))}

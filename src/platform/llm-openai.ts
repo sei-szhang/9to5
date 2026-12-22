@@ -70,6 +70,16 @@ export class OpenAiLlmClient implements LlmPort {
     }
   }
 
+  async listModels(signal?: AbortSignal): Promise<readonly string[]> {
+    const conn = this.connection();
+    if (conn.endpoint.trim() === "") {
+      throw new LlmError("not-configured", "No LLM endpoint is configured.");
+    }
+    const response = await this.request(conn, "/models", { method: "GET" }, signal);
+    await assertOk(response);
+    return parseModelIds(await readJson(response));
+  }
+
   /** Sends a non-streaming chat completion request. Throws {@link LlmError} on failure. */
   async complete(request: LlmRequest, signal?: AbortSignal): Promise<LlmResponse> {
     const conn = this.connection();

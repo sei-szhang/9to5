@@ -53,5 +53,7 @@ export class LlmError extends Error {
 /** OpenAI-compatible chat completion client. Phase 1 uses `testConnection` only (doc 02 §4). */
 export interface LlmPort {
   testConnection(signal?: AbortSignal): Promise<LlmHealth>;
+  /** Model ids the endpoint offers, sorted. Throws {@link LlmError} when it can't list them. */
+  listModels(signal?: AbortSignal): Promise<readonly string[]>;
   complete(request: LlmRequest, signal?: AbortSignal): Promise<LlmResponse>;
 }

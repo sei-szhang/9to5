@@ -1,11 +1,12 @@
 // Browser smoke test: opens dist/9to5.html in headless Chromium, visits the lobby, Play, the Work
 // Week Demo and the Scenario Inspector, saves a screenshot of each to test-output/smoke/ and fails on
-// any page error or console error. Usage: npm run smoke (after npm run build).
+// any page error or console error. Then checks the phone layout (smoke-mobile.mjs). Usage: npm run smoke (after npm run build).
 // Env: CHROME_PATH overrides the browser. The page is opened from file://, like a real download.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { smokeMobile } from "./smoke-mobile.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const PAGE_URL = pathToFileURL(join(ROOT, "dist/9to5.html")).href;
@@ -530,6 +531,7 @@ try {
     `step "${step}": ${e instanceof Error ? e.message.split("\n").slice(0, 4).join(" | ") : String(e)}`,
   );
 }
+await smokeMobile(browser, PAGE_URL, OUT, errors, TIMEOUT);
 await browser.close();
 
 if (errors.length > 0) {

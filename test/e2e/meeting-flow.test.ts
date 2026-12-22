@@ -78,6 +78,8 @@ describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
     expect(reputation).not.toBe(50);
     g.leaveMeeting("mon-sync");
     expect(g.run.meetingState("mon-sync").attendance).toBe("attended");
+    // The meeting's own notification, with its total rewards (SCR-304).
+    expect(g.notifications.at(-1)?.text).toMatch(/^Meeting complete: .* Rewards: \d+ EP, -?\d+ PP/);
     expect(g.run.ep).toBe(8);
     expect(g.run.pp).toBe(20);
     expect(g.roomId()).not.toBe(g.run.meeting("mon-sync")?.spaceId);
@@ -93,6 +95,10 @@ describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
     expect(g.run.nextMeetingStep("mon-sync")).toBe(true);
     g.leaveMeeting("mon-sync");
     expect(g.run.meetingState("mon-sync").attendance).toBe("abandoned");
+    // The meeting's own notification, with its total rewards (SCR-304).
+    expect(g.notifications.at(-1)?.text).toMatch(
+      /^Meeting left early: .* Rewards: \d+ EP, -?\d+ PP/,
+    );
     expect(g.run.ep).toBe(4);
     expect(g.tasks("abandoned")).toHaveLength(1);
     expect(g.state().minute).toBe(9 * 60 + 30);

@@ -60,6 +60,8 @@ describe("Social capital (round-3 item 37)", () => {
     expect(coworkerBadges(g.run).get(DEVON)?.social).toBe(3);
     expect(coworkerBadges(g.run).get("mira-at-office")?.social).toBe(0);
     expect(g.run.social).toEqual(total);
+    // Every award that moved an axis is also a notification (SCR-304).
+    expect(g.notifications.filter((n) => n.text.startsWith("Social capital with"))).toHaveLength(3);
     // The HUD bar marker sits where the value is on -100..100.
     for (const axis of SOCIAL_AXES) {
       expect(barFraction(g.run.social[axis], SOCIAL_MIN, SOCIAL_MAX)).toBeCloseTo(

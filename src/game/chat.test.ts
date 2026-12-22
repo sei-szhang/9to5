@@ -13,6 +13,7 @@ import {
   type ChatLlm,
   type ChatPerson,
 } from "./chat";
+import { THOUGHT_BUBBLE } from "../core";
 import { inViewCone } from "./first-person";
 
 const person = (id: string, roomId: string, x: number, floorId = "f1"): ChatPerson => ({
@@ -150,5 +151,44 @@ describe("ChatController", () => {
     const { chat } = setup({ available: true, send: () => Promise.resolve("hey") });
     await chat.say("hi");
     expect(chat.log.map((e) => e.minute)).toEqual([540, 540]);
+  });
+});
+
+describe("thinking bubble (SCR-300)", () => {
+  it("shows while the reply is pending, discards input to that coworker, then clears", async () => {
+    let answer: (text: string) => void = () => undefined;
+    const send = vi.fn(
+      () =>
+        new Promise<string>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    const { chat, speak } = setup({ available: true, send });
+    const first = chat.say("hello");
+    expect(speak).toHaveBeenLastCalledWith("dev", THOUGHT_BUBBLE);
+    await chat.say("are you there?");
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(chat.log.map((e) => e.text)).not.toContain("are you there?");
+    expect(chat.log.at(-1)?.text).toBe("DEV is still thinking. Your message was not sent.");
+    speak.mockClear();
+    answer("Hi!");
+    await first;
+    expect(speak.mock.calls).toEqual([
+      ["dev", undefined],
+      ["dev", "Hi!"],
+    ]);
+    void chat.say("again");
+    expect(send).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("clears when the LLM fails", async () => {
+    const { chat, speak } = setup({
+      available: true,
+      send: () => Promise.reject(new Error("offline")),
+    });
+    await chat.say("hello");
+    expect(speak).toHaveBeenLastCalledWith("dev", undefined);
+    vi.useRealTimers();
   });
 });

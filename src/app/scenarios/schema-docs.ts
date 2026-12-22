@@ -10,11 +10,10 @@ export interface SchemaDoc {
   readonly text: string;
 }
 
-/** The schema of a format at its current version; undefined for an unknown format. */
-export function schemaDoc(format: string): SchemaDoc | undefined {
+/** The schema of a format, at its current version unless told; undefined for an unknown format. */
+export function schemaDoc(format: string, version = currentVersion(format)): SchemaDoc | undefined {
   if (format === "9to5-blueprint")
     return { name: "9to5-blueprint.v2.schema.json", text: floorSchemaText };
-  const version = currentVersion(format);
   const found = bundledSchemas().find((s) => s.format === format && s.version === version);
   if (!found) return undefined;
   return {
@@ -28,7 +27,9 @@ export function schemaDoc(format: string): SchemaDoc | undefined {
  * (the scenario loader checks both).
  */
 export function schemaDocsFor(format: string, doc: unknown): readonly SchemaDoc[] {
-  const main = schemaDoc(format);
+  // A version 1 avatars file still loads, so it is checked against its own schema (SCR-851).
+  const own = (doc as { version?: unknown } | null)?.version;
+  const main = schemaDoc(format, format === "9to5-avatars" && own === 1 ? 1 : undefined);
   if (!main) return [];
   const game = (doc as { gameType?: unknown } | null)?.gameType;
   if (format !== "9to5-puzzle-bank" || typeof game !== "string") return [main];

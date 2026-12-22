@@ -1,12 +1,15 @@
 {
   "format": "9to5-avatars",
-  "version": 1,
+  "version": 2,
   "id": "full-scenario-avatars",
   "avatars": [
     {
       "id": "alice",
-      "name": "Alice",
+      "firstName": "Alice",
       "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#7a6a55",
         "height": "short",
         "size": "small",
         "skinColor": "#f1c9a5",
@@ -18,8 +21,11 @@
     },
     {
       "id": "bob",
-      "name": "Bob",
+      "firstName": "Bob",
       "person": {
+        "top": "long-shirt",
+        "bottom": "skirt",
+        "bottomColor": "#8a8f98",
         "height": "tall",
         "size": "large",
         "skinColor": "#8d5524",
@@ -31,8 +37,11 @@
     },
     {
       "id": "joy",
-      "name": "Joy",
+      "firstName": "Joy",
       "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#5a2f2f",
         "height": "medium",
         "size": "medium",
         "skinColor": "#c68642",
@@ -49,6 +58,43 @@
           "power": -3,
           "rules": 2
         }
+      }
+    },
+    {
+      "id": "sol",
+      "firstName": "Sol",
+      "lastName": "Marek",
+      "person": {
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#2A9D9A",
+        "hairColor": "#3b2a20",
+        "top": "hoodie",
+        "bottom": "long-skirt",
+        "bottomColor": "#5a2f2f"
+      }
+    },
+    {
+      "id": "wren",
+      "firstName": "Wren",
+      "lastName": "Okafor",
+      "person": {
+        "skinColor": "#8d5524",
+        "clothingColor": "#D89A2B",
+        "hairColor": "#000000",
+        "top": "sleeveless",
+        "bottom": "shorts",
+        "bottomColor": "#33527a"
+      }
+    },
+    {
+      "id": "pip",
+      "firstName": "Pip",
+      "lastName": "Larsen",
+      "person": {
+        "skinColor": "#f9dcc4",
+        "clothingColor": "#7A4FA3",
+        "hairColor": "#a5682a",
+        "top": "dress"
       }
     }
   ]

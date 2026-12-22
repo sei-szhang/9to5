@@ -25,6 +25,7 @@ import {
   type ScenarioVariant,
   type VariantIntro,
 } from "./package";
+import { greetByName } from "./greeting";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
 import { buildScenarioWorld, windowConfig, type ScenarioWorld } from "./world";
 
@@ -144,7 +145,7 @@ export function loadScenario(
   const plan = check?.plan;
   if (!loaded.files || !plan || problems.length > 0) return { scenario: undefined, problems };
   const played = options.variant;
-  const files = played ? withPlayerName(loaded.files, played.player.name) : loaded.files;
+  const files = played ? withPlayerName(loaded.files, played.player) : loaded.files;
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.variant));
   problems.push(...checkImages(files, folderAssetOf(options)));
@@ -161,7 +162,7 @@ export function loadScenario(
   if (problems.length > 0) return { scenario: undefined, problems };
   return {
     scenario: {
-      files,
+      files: greeting(files, played),
       plan,
       world,
       finishes: resolveFinishes(files),
@@ -248,13 +249,19 @@ export function checkReferences(
   return out;
 }
 
+/** The files with the player's first name in every greeting. */
+function greeting(files: ScenarioFiles, played: PlayedVariant | undefined): ScenarioFiles {
+  if (!played) return files;
+  return { ...files, dialogueBank: greetByName(files.dialogueBank, played.player.firstName) };
+}
+
 /** The `variant` of a loaded scenario: the avatar's name in its texts, its adjustments in `start`. */
 function playedWith(files: ScenarioFiles, played: PlayedVariant | undefined) {
   if (!played) return {};
   return {
     variant: {
       ...played,
-      intro: withPlayerName(played.intro, played.player.name),
+      intro: withPlayerName(played.intro, played.player),
       start: startWith(played.start, played.adjust, files.rules.reputation),
     },
   };

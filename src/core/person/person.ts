@@ -8,6 +8,10 @@ export const HEIGHTS = ["short", "medium", "tall"] as const;
 export const SIZES = ["small", "medium", "large"] as const;
 /** Allowed faces. */
 export const FACES = ["sad", "neutral", "happy"] as const;
+/** Allowed clothes on the upper body (SCR-850). A dress also covers the lower body. */
+export const TOPS = ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "dress"] as const;
+/** Allowed clothes on the lower body (SCR-850). */
+export const BOTTOMS = ["pants", "shorts", "skirt", "long-skirt"] as const;
 
 /** A height value. */
 export type PersonHeight = (typeof HEIGHTS)[number];
@@ -15,8 +19,12 @@ export type PersonHeight = (typeof HEIGHTS)[number];
 export type PersonSize = (typeof SIZES)[number];
 /** A face value. */
 export type PersonFace = (typeof FACES)[number];
+/** A top value. */
+export type PersonTop = (typeof TOPS)[number];
+/** A bottom value. */
+export type PersonBottom = (typeof BOTTOMS)[number];
 
-/** What a person looks like. "Body color" is the clothing color. */
+/** What a person looks like. "Body color" (`clothingColor`) is the color of the top. */
 export interface PersonLook {
   readonly height: PersonHeight;
   readonly size: PersonSize;
@@ -25,6 +33,9 @@ export interface PersonLook {
   readonly hair: boolean;
   readonly hairColor: string;
   readonly face: PersonFace;
+  readonly top: PersonTop;
+  readonly bottom: PersonBottom;
+  readonly bottomColor: string;
 }
 
 /** The look of anyone whose attributes are not given (the pre-round-3 figure). */
@@ -36,6 +47,9 @@ export const DEFAULT_LOOK: PersonLook = {
   hair: true,
   hairColor: "#3b2a20",
   face: "neutral",
+  top: "long-shirt",
+  bottom: "pants",
+  bottomColor: "#2b2f36",
 };
 
 /** A look with some fields left out (as authored in JSON). */
@@ -59,6 +73,9 @@ export interface LookParams {
   readonly hairColor: string;
   readonly hasHair: boolean;
   readonly face: PersonFace;
+  readonly top: PersonTop;
+  readonly bottom: PersonBottom;
+  readonly bottomColor: string;
 }
 
 const HEIGHT_SCALE: Readonly<Record<PersonHeight, number>> = { short: 0.88, medium: 1, tall: 1.12 };
@@ -74,6 +91,9 @@ export function lookParams(look: PersonLook): LookParams {
     hairColor: look.hairColor,
     hasHair: look.hair,
     face: look.face,
+    top: look.top,
+    bottom: look.bottom,
+    bottomColor: look.bottomColor,
   };
 }
 

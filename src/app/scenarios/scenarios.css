@@ -515,6 +515,39 @@
   }
 }
 
+/* White behind the figure, so every skin and hair color stands out (SCR-853). */
+.vis-stage {
+  background: #fff;
+  border-radius: var(--radius-md);
+}
+/* The value's bar as the game draws it: filled from 0 in its color, also when read-only. */
+.vis-field--slider input[type="range"] {
+  appearance: none;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(
+    to right,
+    var(--color-line) var(--vis-from),
+    var(--vis-color) var(--vis-from),
+    var(--vis-color) var(--vis-to),
+    var(--color-line) var(--vis-to)
+  );
+}
+.vis-field--slider input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.5rem;
+  height: 1.25rem;
+  border-radius: 0.2rem;
+  background: var(--vis-color);
+}
+.vis-field--slider input[type="range"]::-moz-range-thumb {
+  width: 0.5rem;
+  height: 1.25rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: var(--vis-color);
+}
+
 /* Library → Audio → Preview: one row per clip, buttons at the end (SCR-820). */
 .scn-sounds {
   display: grid;

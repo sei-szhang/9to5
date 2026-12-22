@@ -1,11 +1,14 @@
 {
   "format": "9to5-avatars",
-  "version": 1,
+  "version": 2,
   "avatars": [
     {
       "id": "alice",
-      "name": "Alice",
+      "firstName": "Alice",
       "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#7a6a55",
         "height": "short",
         "size": "small",
         "skinColor": "#f1c9a5",
@@ -17,8 +20,11 @@
     },
     {
       "id": "bob",
-      "name": "Bob",
+      "firstName": "Bob",
       "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#8a8f98",
         "height": "tall",
         "size": "large",
         "skinColor": "#8d5524",

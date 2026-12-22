@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "9to5-avatars"
+    },
+    "version": {
+      "type": "number",
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "avatars": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "lastName": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "person": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "height": {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "medium",
+                  "tall"
+                ]
+              },
+              "size": {
+                "type": "string",
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ]
+              },
+              "skinColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "clothingColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "hair": {
+                "type": "boolean"
+              },
+              "hairColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "face": {
+                "type": "string",
+                "enum": [
+                  "sad",
+                  "neutral",
+                  "happy"
+                ]
+              },
+              "top": {
+                "type": "string",
+                "enum": [
+                  "t-shirt",
+                  "long-shirt",
+                  "suit",
+                  "hoodie",
+                  "sleeveless",
+                  "dress"
+                ]
+              },
+              "bottom": {
+                "type": "string",
+                "enum": [
+                  "pants",
+                  "shorts",
+                  "skirt",
+                  "long-skirt"
+                ]
+              },
+              "bottomColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "adjust": {
+            "type": "object",
+            "properties": {
+              "reputation": {
+                "type": "integer",
+                "minimum": -30,
+                "maximum": 30
+              },
+              "social": {
+                "type": "object",
+                "properties": {
+                  "skill": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": 30
+                  },
+                  "vibe": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": 30
+                  },
+                  "power": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": 30
+                  },
+                  "rules": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": 30
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Strengths and weaknesses, added to a variant's starting values. Keep them small: never enough to meet a Monday goal before the day begins or to start below a Reputation floor."
+          }
+        },
+        "required": [
+          "id",
+          "firstName"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Who the player can be. Any avatar plays any variant, so write {player} (full name), {first} or {last}, never a name, in the scenario's texts."
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "avatars"
+  ],
+  "additionalProperties": false
+}

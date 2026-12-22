@@ -373,3 +373,9 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - It covers the kinds of question the coworker can be asked (with and without results), so a chat can reach anything a question can.
 - 0 is always inside it: an axis the message shows nothing about scores nothing, even where every range is positive.
 - An axis the coworker has no ranges for keeps the default -1..1.
+
+
+## D-900: Choices in SCR-850 and SCR-852
+
+- Beyond the tops and bottoms the human named, hoodie, sleeveless, dress and long skirt were added. A dress covers the bottom.
+- A missing first name in a greeting is added in front ("Juno! ..."), which reads well before any line.

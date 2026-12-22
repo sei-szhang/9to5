@@ -64,3 +64,17 @@ describe("the visual avatar editor's edits (SCR-700)", () => {
     expect(parseAvatarsDoc('{"avatars":[1]}')).toBeUndefined();
   });
 });
+
+describe("version 1 avatars files (SCR-851)", () => {
+  it("are shown as version 2, with the name split", () => {
+    const old = {
+      format: "9to5-avatars",
+      version: 1,
+      avatars: [{ id: "a", name: "Ana de la Cruz", person: {} }],
+    };
+    expect(parseAvatarsDoc(toText(old))).toMatchObject({
+      version: 2,
+      avatars: [{ id: "a", firstName: "Ana", lastName: "de la Cruz" }],
+    });
+  });
+});

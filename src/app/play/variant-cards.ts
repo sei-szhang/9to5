@@ -7,6 +7,7 @@ import {
   startWith,
   variantLabel,
   withPlayerName,
+  type PlayerNames,
   type AvatarAdjust,
   type ScenarioAvatar,
   type GoalNames,
@@ -53,8 +54,8 @@ export interface StartValues {
 }
 
 /** A card with the chosen avatar's name where its texts say `{player}`. */
-export function namedCard(card: VariantCard, name: string): VariantCard {
-  return { ...withPlayerName({ ...card, start: undefined }, name), start: card.start };
+export function namedCard(card: VariantCard, who: PlayerNames): VariantCard {
+  return { ...withPlayerName({ ...card, start: undefined }, who), start: card.start };
 }
 
 /** One day's objectives as lines of text. */
@@ -110,13 +111,22 @@ function startOf(v: ScenarioVariant, rules: unknown, by?: AvatarAdjust): StartVa
 export interface AvatarCard {
   readonly id: string;
   readonly name: string;
+  readonly firstName: string;
+  readonly lastName?: string | undefined;
   readonly look: ScenarioAvatar["person"];
   readonly adjust: AvatarAdjust | undefined;
 }
 
 /** One card per avatar, in file order. */
 export function avatarCards(pkg: ScenarioPackage): readonly AvatarCard[] {
-  return pkg.avatars.map((a) => ({ id: a.id, name: a.name, look: a.person, adjust: a.adjust }));
+  return pkg.avatars.map((a) => ({
+    id: a.id,
+    name: a.name,
+    firstName: a.firstName,
+    lastName: a.lastName,
+    look: a.person,
+    adjust: a.adjust,
+  }));
 }
 
 /** The names the blueprint gives a floor and a room, else their ids. */

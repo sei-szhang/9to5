@@ -44,3 +44,4 @@ export { quitNeedsConfirm, weekdayName } from "./Scorecard";
 export type { EpBanking } from "./day-end";
 export { HELP_DIAGRAMS } from "./HelpApp";
 export { HELP_PAGES } from "./help-pages";
+export { Avatar } from "./Avatar";

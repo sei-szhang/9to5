@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { isSolved, loadPackage, type Scenario } from "../../src/workweek";
+import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
 // Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
@@ -31,31 +31,6 @@ function inRoom(minute: number): Playtest {
   g.skipTo(MON, minute);
   expect(g.walkToRoom(m.floorId, m.spaceId)).toBe(true);
   return g;
-}
-
-/** Answers the current step of the meeting correctly. */
-function finishStep(g: Playtest, id: string): void {
-  const v = g.run.meetingView(id);
-  if (!v) throw new Error("not in the meeting");
-  if (v.step.kind === "prompt") {
-    g.run.answerMeetingPrompt(id, v.step.prompt.choices[2]?.id ?? "");
-    return;
-  }
-  const a = v.step.attempt;
-  if (a.trivia) {
-    for (const q of a.trivia.questions) g.run.answer(a.id, q.id, q.correctChoiceId);
-    return;
-  }
-  const solution = g.scenario.files.puzzleBanks
-    .flatMap((b) => b.puzzles)
-    .find((p) => p.id === a.sudoku?.puzzleId)?.solution;
-  if (!solution) throw new Error("no solution");
-  g.run.setBoard(
-    a.id,
-    solution.map((r) => [...r]),
-  );
-  expect(isSolved(solution)).toBe(true);
-  g.run.submitSudoku(a.id);
 }
 
 describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
@@ -95,7 +70,7 @@ describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
       seen.push(v.step.kind);
       expect(v.total).toBe(3);
       expect(g.run.nextMeetingStep("mon-sync")).toBe(false);
-      finishStep(g, "mon-sync");
+      g.finishMeetingStep("mon-sync");
       if (!g.run.nextMeetingStep("mon-sync")) break;
     }
     expect(seen).toEqual(["task", "task", "prompt"]);
@@ -114,7 +89,7 @@ describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
   it("abandoning keeps the finished task's reward and the meeting cannot be rejoined", () => {
     const g = inRoom(9 * 60 + 12);
     expect(g.joinMeeting()).toBe(true);
-    finishStep(g, "mon-sync");
+    g.finishMeetingStep("mon-sync");
     expect(g.run.nextMeetingStep("mon-sync")).toBe(true);
     g.leaveMeeting("mon-sync");
     expect(g.run.meetingState("mon-sync").attendance).toBe("abandoned");
@@ -132,7 +107,7 @@ describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
     expect(g.teleportToMeeting(m.id)).toBeUndefined();
     expect(g.walkToRoom(m.floorId, m.spaceId)).toBe(true);
     expect(g.joinMeeting()).toBe(true);
-    finishStep(g, m.id);
+    g.finishMeetingStep(m.id);
     expect(g.tasks("completed")[0]?.outcome).toBe("solved");
   });
 });

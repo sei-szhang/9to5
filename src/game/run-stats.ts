@@ -3,6 +3,9 @@ import type { WorkWeekRun } from "../workweek";
 /** Days in the run: Monday to Friday (docs/workweek/gameplay-design.md). */
 export const RUN_DAYS = 5;
 
+/** True for Friday: its day end ends the run. */
+export const isLastDay = (day: number): boolean => day >= RUN_DAYS - 1;
+
 /** What the session counts for one day (the run counts tasks, mail, EP and PP). */
 interface DayTally {
   distanceM: number;

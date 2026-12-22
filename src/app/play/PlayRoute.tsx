@@ -8,7 +8,6 @@ import {
   sessionScene,
   type ChatPort,
   type PlayGraphics,
-  type PlayProgress,
   type RunSave,
   weekdayName,
   type SessionScene,
@@ -18,18 +17,13 @@ import {
   folderById,
   loadBrowserFolders,
   openFolder,
-  checkpointSave,
-  loadProgress,
-  applyDayEnd,
-  clearCheckpoint,
   restoreUserFolder,
-  markPlayed,
-  updateProgress,
   type OpenedFolder,
 } from "../scenarios";
 import type { AppServices } from "../composition-root";
 import { hrefFor, playStartOf, playVariantOf } from "../router";
 import { loadPlayable } from "./building-catalog";
+import { runProgress, savedCheckpoint } from "./run-progress";
 import type { TabSpec } from "../../ui";
 import { SettingsForm } from "../settings/SettingsScreen";
 
@@ -40,7 +34,7 @@ type LoadState =
       readonly spec: BuildingSpec;
       readonly scenario?: Scenario;
       readonly scene?: SessionScene;
-      readonly progress?: PlayProgress;
+      readonly progress?: ReturnType<typeof runProgress>;
       /** The seed the scene was built with (a continued checkpoint's, else the run's). */
       readonly seed?: number;
     }
@@ -104,7 +98,8 @@ async function withProgress(
 ): Promise<LoadState> {
   const variant = opened.kind === "scenario" ? opened.scenario.variant?.id : undefined;
   if (variant === undefined) return stateOf(opened, seed);
-  const saved = checkpoint === "fresh" ? undefined : await savedCheckpoint(services, id, variant);
+  const saved =
+    checkpoint === "fresh" ? undefined : await savedCheckpoint(services.storage, id, variant);
   if (saved && checkpoint === "ask") {
     return { t: "offer", save: saved.save, seed: saved.seed };
   }
@@ -115,71 +110,15 @@ async function withProgress(
     ? {
         ...state,
         seed: useSeed,
-        progress: progressOf(services, id, variant, useSeed, resume?.save),
+        progress: runProgress(
+          services.storage,
+          (text) => {
+            services.status.notify("warning", text);
+          },
+          { id, variant, seed: useSeed, resume: resume?.save },
+        ),
       }
     : state;
-}
-
-/** The stored morning checkpoint of a variant, with the seed it was made under. */
-async function savedCheckpoint(
-  services: AppServices,
-  id: string,
-  variant: string,
-): Promise<{ readonly save: RunSave; readonly seed: number } | undefined> {
-  const progress = await loadProgress(services.storage, id);
-  const save = checkpointSave(progress, variant);
-  return save && progress.checkpoint ? { save, seed: progress.checkpoint.seed } : undefined;
-}
-
-/**
- * What Play keeps of this run: each day's EP goes to the scenario bank once (a high-water mark,
- * so replaying a day after loading a save does not bank it twice), the best PP and furthest day of
- * the variant, and the morning checkpoint, all saved by themselves when a day ends (round-3 15,
- * 23, #98; round-3b 12).
- */
-function progressOf(
-  services: AppServices,
-  id: string,
-  variant: string,
-  seed: number,
-  resume: RunSave | undefined,
-): PlayProgress {
-  let banked = resume?.run?.earnings.reduce((n, e) => n + e.ep, 0) ?? 0;
-  const failed = (saved: boolean): void => {
-    if (!saved) {
-      services.status.notify("warning", "Scores could not be saved; they last until you leave.");
-    }
-  };
-  void updateProgress(services.storage, id, (p) => markPlayed(p, new Date().toISOString())).then(
-    (r) => {
-      failed(r.saved);
-    },
-  );
-  return {
-    resume,
-    onDayEnd: ({ day, ep, pp, save }) => {
-      const gain = Math.max(0, ep - banked);
-      banked = Math.max(banked, ep);
-      void updateProgress(services.storage, id, (p) =>
-        applyDayEnd(p, {
-          variant,
-          seed,
-          day,
-          pp,
-          epGain: gain,
-          at: new Date().toISOString(),
-          save,
-        }),
-      ).then((r) => {
-        failed(r.saved);
-      });
-    },
-    onEndRun: () => {
-      void updateProgress(services.storage, id, clearCheckpoint).then((r) => {
-        failed(r.saved);
-      });
-    },
-  };
 }
 
 /** Asks whether to continue from the saved morning or start the week over. */

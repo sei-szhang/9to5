@@ -538,12 +538,7 @@ export class GameSession {
   /** Restores explored rooms from a save: exactly the save's rooms and known
    * locks, nothing explored since. */
   restoreDiscovery(state: DiscoveryState): void {
-    this.discovery.clear();
-    for (const k of state.rooms) {
-      const i = k.indexOf("/");
-      this.discovery.discover(k.slice(0, i), [k.slice(i + 1)]);
-    }
-    this.discovery.encounter(state.access ?? []);
+    this.discovery.restore(state);
   }
 
   /** Map symbols of explored rooms on `floorId`, and of the locks the player knows there. */

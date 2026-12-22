@@ -81,6 +81,16 @@ export class Discovery {
     this.revision += 1;
   }
 
+  /** Explored rooms and known locks become exactly those of a save. */
+  restore(state: DiscoveryState): void {
+    this.clear();
+    for (const k of state.rooms) {
+      const i = k.indexOf("/");
+      this.discover(k.slice(0, i), [k.slice(i + 1)]);
+    }
+    this.encounter(state.access ?? []);
+  }
+
   has(floorId: string, roomId: string): boolean {
     return this.rooms.has(key(floorId, roomId));
   }

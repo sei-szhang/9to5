@@ -6,9 +6,9 @@
     {
       "id": "host",
       "label": "Host",
-      "capital": "warmth",
+      "capital": "vibe",
       "socialCapital": {
-        "warmth": [
+        "vibe": [
           {
             "min": 7,
             "max": 10
@@ -22,7 +22,7 @@
             "max": -4
           }
         ],
-        "conventionality": [
+        "rules": [
           {
             "min": 2,
             "max": 4
@@ -36,7 +36,7 @@
             "max": 0
           }
         ],
-        "assertiveness": [
+        "power": [
           {
             "min": -1,
             "max": 0
@@ -55,9 +55,9 @@
     {
       "id": "expert",
       "label": "Expert",
-      "capital": "competence",
+      "capital": "skill",
       "socialCapital": {
-        "competence": [
+        "skill": [
           {
             "min": 7,
             "max": 10
@@ -71,7 +71,7 @@
             "max": -4
           }
         ],
-        "assertiveness": [
+        "power": [
           {
             "min": 2,
             "max": 4
@@ -85,7 +85,7 @@
             "max": 0
           }
         ],
-        "warmth": [
+        "vibe": [
           {
             "min": -1,
             "max": 0
@@ -104,9 +104,9 @@
     {
       "id": "driver",
       "label": "Driver",
-      "capital": "assertiveness",
+      "capital": "power",
       "socialCapital": {
-        "assertiveness": [
+        "power": [
           {
             "min": 7,
             "max": 10
@@ -120,7 +120,7 @@
             "max": -4
           }
         ],
-        "competence": [
+        "skill": [
           {
             "min": 2,
             "max": 4
@@ -134,7 +134,7 @@
             "max": 0
           }
         ],
-        "conventionality": [
+        "rules": [
           {
             "min": -1,
             "max": 0
@@ -153,9 +153,9 @@
     {
       "id": "keeper",
       "label": "Keeper",
-      "capital": "conventionality",
+      "capital": "rules",
       "socialCapital": {
-        "conventionality": [
+        "rules": [
           {
             "min": 7,
             "max": 10
@@ -169,7 +169,7 @@
             "max": -4
           }
         ],
-        "warmth": [
+        "vibe": [
           {
             "min": 2,
             "max": 4
@@ -183,7 +183,7 @@
             "max": 0
           }
         ],
-        "competence": [
+        "skill": [
           {
             "min": -1,
             "max": 0

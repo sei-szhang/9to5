@@ -75,22 +75,22 @@
               "social": {
                 "type": "object",
                 "properties": {
-                  "competence": {
+                  "skill": {
                     "type": "integer",
                     "minimum": -100,
                     "maximum": 100
                   },
-                  "warmth": {
+                  "vibe": {
                     "type": "integer",
                     "minimum": -100,
                     "maximum": 100
                   },
-                  "assertiveness": {
+                  "power": {
                     "type": "integer",
                     "minimum": -100,
                     "maximum": 100
                   },
-                  "conventionality": {
+                  "rules": {
                     "type": "integer",
                     "minimum": -100,
                     "maximum": 100
@@ -205,10 +205,10 @@
                           "axis": {
                             "type": "string",
                             "enum": [
-                              "competence",
-                              "warmth",
-                              "assertiveness",
-                              "conventionality"
+                              "skill",
+                              "vibe",
+                              "power",
+                              "rules"
                             ]
                           },
                           "min": {
@@ -345,10 +345,10 @@
                           "axis": {
                             "type": "string",
                             "enum": [
-                              "competence",
-                              "warmth",
-                              "assertiveness",
-                              "conventionality"
+                              "skill",
+                              "vibe",
+                              "power",
+                              "rules"
                             ]
                           },
                           "min": {

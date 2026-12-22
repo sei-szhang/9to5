@@ -11,7 +11,7 @@ import { StatBar } from "./StatBar";
 
 /**
  * The four social capital bars (round-3 item 37, SCR-090), each in its own color, filled from 0:
- * short labels on the HUD, full names with their poles on the character sheet and scorecard. An
+ * with their poles on the character sheet and scorecard. An
  * optional `change` adds today's delta beside each label.
  */
 export function SocialBars(props: {
@@ -29,7 +29,7 @@ export function SocialBars(props: {
       {SOCIAL_AXES.map((a) => {
         const info = SOCIAL_AXIS_INFO[a];
         const d = props.change?.[a];
-        const label = full ? `${info.label} (${info.theme})` : info.short;
+        const label = info.label;
         return (
           <div key={a} class="socialbars__axis" data-axis={a}>
             <StatBar

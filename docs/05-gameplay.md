@@ -146,7 +146,7 @@ needs scrolling.
 - **Personality type:** the person's personality, shown with its label and color. A type stands for
   one social capital, a pair or none (neutral): it shows those bars' colors (grey for none) and its
   ranges apply to everyone of the type who gives none of their own (doc 04). They decide how much an
-  offline question or an AI chat can gain. The People directory lists everyone and shows "Type: unknown" until
+  offline question or an AI chat can gain. The People directory lists everyone and shows "Not met yet" until
   the player has been in the same room as that person (kept for the run, and in day save points).
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
@@ -170,8 +170,8 @@ needs scrolling.
   enters a walking coworker's cone, or comes within 2.5 m of a standing one.
 - **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
   Walkers give way to the player for up to 3 s and use stairs and elevators.
-- **Social capital:** four axes with their own colors: competence (clueless–capable), warmth
-  (cold–friendly), assertiveness (deferential–dominant), conventionality (rebel–corporate). One
+- **Social capital:** four axes with their own colors: skill (clueless–capable), vibe
+  (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per coworker per run, shown as
     gold circles. It asks a three-answer question; the chosen answer rolls
@@ -180,16 +180,19 @@ needs scrolling.
   - **AI chat**, with an LLM: one scored chat per coworker per day. A second call scores the
     player's last message as that coworker would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
-    0; for a type that stands for capitals or has ranges, no axis then gains more than its highest or
-    loses more than its lowest preset (-1..1 where it has none); then half counts (`AI_CHAT_AWARD_FACTOR`, halves rounded away from zero). An
-    all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
+    0; each axis is then held within the lowest to the highest range of that coworker's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
+  - The coworker's dialog lists the results with a row per social capital and a column per
+    interaction, a scored chat headed "Chat" with its day. The character sheet has one row per coworker, all their awards added up, the most
+    recently talked to first.
+  - The People directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
+    people whose type stands for that capital; neutral types and people not met yet are left out.
 
 ## 9. Daily objectives, going home, endings
 
 - A variant may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
-  surplus. Objectives show in a popup at the start of a day and atop the task list, with a line
+  surplus. Objectives show in a popup headed by the weekday at the start of a day and atop the task list, with a line
   between them and the tasks; the scorecard
   shows each with value and target. A day not passed ends the run: retry it from its morning or end.
 - **Go home:** when the objectives are met (and `goHome.tasks` finished) the computer's app lists

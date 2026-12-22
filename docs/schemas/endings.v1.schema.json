@@ -186,10 +186,10 @@
               },
               "axis": {
                 "enum": [
-                  "competence",
-                  "warmth",
-                  "assertiveness",
-                  "conventionality"
+                  "skill",
+                  "vibe",
+                  "power",
+                  "rules"
                 ]
               },
               "min": {

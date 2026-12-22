@@ -22,6 +22,7 @@ import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
 import { Minigame } from "./minigames/Minigame";
 import { HelpButton } from "./HelpButton";
+import { weekdayName } from "./Scorecard";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
 import { CloseButton } from "../ui";
 
@@ -514,39 +515,46 @@ function SocialReply(props: { readonly text: string | undefined }): JSX.Element 
   );
 }
 
-/** Each roll with this coworker: the result per axis and the range it came from. */
+/**
+ * Each roll with this coworker (SCR-791): one row per social capital, one column per interaction,
+ * with the result and the range it came from.
+ */
 function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Element {
+  // Tests are numbered; a scored chat says so, with its day (SCR-874).
+  let tests = 0;
+  const heads = props.rolls.map((r) =>
+    r.source === "llm" ? `Chat ${weekdayName(r.day).slice(0, 3)}` : `#${String((tests += 1))}`,
+  );
   return (
-    <table class="social-awards ww-social__rolls" data-testid="social-rolls">
-      <thead>
-        <tr>
-          <th scope="col">#</th>
-          {SOCIAL_AXES.map((a) => (
-            <th
-              key={a}
-              scope="col"
-              class="num"
-              style={{ borderBottomColor: SOCIAL_AXIS_INFO[a].color }}
-            >
-              {SOCIAL_AXIS_INFO[a].short}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {props.rolls.map((r, i) => (
-          <tr key={i}>
-            <td>{String(i + 1)}</td>
-            {SOCIAL_AXES.map((a) => (
-              <td key={a} class="num">
-                <strong>{signed(r.scores[a])}</strong>
-                {r.ranges ? ` (${rangeText(r.ranges[a])})` : ""}
-              </td>
+    <div class="ww-social__scroll">
+      <table class="social-awards ww-social__rolls" data-testid="social-rolls">
+        <thead>
+          <tr>
+            <th scope="col">Capital</th>
+            {heads.map((head, i) => (
+              <th key={i} scope="col" class="num">
+                {head}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {SOCIAL_AXES.map((a) => (
+            <tr key={a}>
+              <th scope="row" style={{ borderLeftColor: SOCIAL_AXIS_INFO[a].color }}>
+                {SOCIAL_AXIS_INFO[a].label}
+              </th>
+              {props.rolls.map((r, i) => (
+                <td key={i} class="num">
+                  <strong>{signed(r.scores[a])}</strong>
+                  {r.ranges ? ` (${rangeText(r.ranges[a])})` : ""}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

@@ -93,9 +93,6 @@ with how and when each opens; the points per day; the ending.
   | **Mentor** | Skill and Vibe | **Captain**    | Power and Rules      |
   |            |                | **Regular**    | A little of all four |
 
-  In the files Skill is `competence`, Vibe is `warmth`, Power is `assertiveness` and Rules is
-  `conventionality`.
-
 - **For new players, use only the four single types:** Expert, Host, Driver and Keeper. Add pairs and
   Regular when the player has to plan who to talk to.
 - **Make the difference easy to notice.** A single type gives a large gain in its own capital, a pair

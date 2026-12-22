@@ -44,10 +44,10 @@
       "adjust": {
         "reputation": 4,
         "social": {
-          "competence": 3,
-          "warmth": 5,
-          "assertiveness": -3,
-          "conventionality": 2
+          "skill": 3,
+          "vibe": 5,
+          "power": -3,
+          "rules": 2
         }
       }
     }

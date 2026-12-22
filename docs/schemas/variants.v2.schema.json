@@ -86,22 +86,22 @@
               "social": {
                 "type": "object",
                 "properties": {
-                  "competence": {
+                  "skill": {
                     "type": "integer",
                     "minimum": -30,
                     "maximum": 30
                   },
-                  "warmth": {
+                  "vibe": {
                     "type": "integer",
                     "minimum": -30,
                     "maximum": 30
                   },
-                  "assertiveness": {
+                  "power": {
                     "type": "integer",
                     "minimum": -30,
                     "maximum": 30
                   },
-                  "conventionality": {
+                  "rules": {
                     "type": "integer",
                     "minimum": -30,
                     "maximum": 30
@@ -183,22 +183,22 @@
               "social": {
                 "type": "object",
                 "properties": {
-                  "competence": {
+                  "skill": {
                     "type": "integer",
                     "minimum": -100,
                     "maximum": 100
                   },
-                  "warmth": {
+                  "vibe": {
                     "type": "integer",
                     "minimum": -100,
                     "maximum": 100
                   },
-                  "assertiveness": {
+                  "power": {
                     "type": "integer",
                     "minimum": -100,
                     "maximum": 100
                   },
-                  "conventionality": {
+                  "rules": {
                     "type": "integer",
                     "minimum": -100,
                     "maximum": 100
@@ -313,10 +313,10 @@
                           "axis": {
                             "type": "string",
                             "enum": [
-                              "competence",
-                              "warmth",
-                              "assertiveness",
-                              "conventionality"
+                              "skill",
+                              "vibe",
+                              "power",
+                              "rules"
                             ]
                           },
                           "min": {
@@ -453,10 +453,10 @@
                           "axis": {
                             "type": "string",
                             "enum": [
-                              "competence",
-                              "warmth",
-                              "assertiveness",
-                              "conventionality"
+                              "skill",
+                              "vibe",
+                              "power",
+                              "rules"
                             ]
                           },
                           "min": {

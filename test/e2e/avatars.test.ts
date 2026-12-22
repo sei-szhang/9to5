@@ -37,9 +37,9 @@ describe("avatars are separate from variants (SCR-620)", () => {
     const run = (avatar: string) => new Playtest(play("preset/test-objectives", "nia", avatar)).run;
     expect(run("nia").reputation).toBe(25);
     expect(run("joy").reputation).toBe(29);
-    expect(run("joy").social.warmth).toBe(5);
+    expect(run("joy").social.vibe).toBe(5);
     expect(run("rex").reputation).toBe(17);
-    expect(run("rex").social.warmth).toBe(-20);
+    expect(run("rex").social.vibe).toBe(-20);
   });
 
   it("never lets an avatar decide a built-in Monday before it begins", () => {

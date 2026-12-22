@@ -167,7 +167,7 @@ The Full Scenario Test's package and its variants file, shortened:
         "hair": true, "hairColor": "#6b3e26", "face": "happy"
       }
     },
-    { "id": "joy", "name": "Joy", "adjust": { "reputation": 4, "social": { "warmth": 5 } } }
+    { "id": "joy", "name": "Joy", "adjust": { "reputation": 4, "social": { "vibe": 5 } } }
   ]
 }
 ```
@@ -242,7 +242,7 @@ lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&a
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
 | social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the coworker says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
-| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices | Personality or person IDs, and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
@@ -338,7 +338,11 @@ Without results the three ranges are mapped to the answers at random on the run 
 
 A personality has an `id`, a `label` and what it stands for:
 
-- `capital`: one social capital (`competence`, `warmth`, `assertiveness`, `conventionality`); or
+The four social capitals are `skill`, `vibe`, `power` and `rules`. Files that use the earlier names
+(`competence`, `warmth`, `assertiveness`, `conventionality`) still load: they are renamed as they are
+read.
+
+- `capital`: one social capital (`skill`, `vibe`, `power`, `rules`); or
 - `capitals`: a list instead, two for a pair (in any order) or none for a neutral type; or
 - `color` only: a type that stands for no capital and changes nothing by itself.
 
@@ -348,16 +352,16 @@ The test scenarios use these types (a convention, not a rule of the format):
 
 | Type       | Capitals                        |
 | ---------- | ------------------------------- |
-| Expert     | competence                      |
-| Host       | warmth                          |
-| Driver     | assertiveness                   |
-| Keeper     | conventionality                 |
-| Mentor     | competence, warmth              |
-| Strategist | competence, assertiveness       |
-| Auditor    | competence, conventionality     |
-| Champion   | warmth, assertiveness           |
-| Diplomat   | warmth, conventionality         |
-| Captain    | assertiveness, conventionality  |
+| Expert     | skill                      |
+| Host       | vibe                          |
+| Driver     | power                   |
+| Keeper     | rules                 |
+| Mentor     | skill, vibe              |
+| Strategist | skill, power       |
+| Auditor    | skill, rules     |
+| Champion   | vibe, power           |
+| Diplomat   | vibe, rules         |
+| Captain    | power, rules  |
 | Regular    | none                            |
 
 Greetings, work talks and the AI chat manner follow the personality unless the person has their own:

@@ -20,10 +20,9 @@ import {
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
   boundScores,
-  scaleChatScores,
   addScores,
   dampenHalo,
-  leaningsOf,
+  spanOf,
   presetRanges,
   rangesFor,
   rollScores,
@@ -35,6 +34,7 @@ import {
   type SocialAxis,
   type SocialRanges,
   type SocialScores,
+  type SocialRange,
 } from "./social";
 import {
   greetingPoolsFor,
@@ -42,7 +42,6 @@ import {
   pinnedPromptIds,
   socialPreset,
   socialQuestionsFor,
-  typeRanges,
   workPromptsFor,
   type Person,
   type PersonalityLook,
@@ -2360,19 +2359,11 @@ export class WorkWeekRun {
   private socialOf(
     coworkerId: string,
     byResult = false,
-  ): {
-    person: Person | undefined;
-    preset: Partial<SocialRanges>;
-    typed: boolean;
-  } {
+  ): { person: Person | undefined; preset: Partial<SocialRanges> } {
     const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
     const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
     const type = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
-    return {
-      person,
-      preset: socialPreset(person, type, byResult),
-      typed: typeRanges(type) !== undefined,
-    };
+    return { person, preset: socialPreset(person, type, byResult) };
   }
 
   /**
@@ -2383,9 +2374,18 @@ export class WorkWeekRun {
     return presetRanges(this.socialOf(coworkerId, byResult).preset);
   }
 
-  /** What the coworker tends to reward per axis, for the LLM scorer ({@link leaningsOf}). */
-  socialLeanings(coworkerId: string): Partial<Record<SocialAxis, string>> {
-    return leaningsOf(this.socialOf(coworkerId).preset);
+  /**
+   * Per axis, the lowest to the highest the coworker's questions can give: the range an AI chat
+   * with them is scored in (SCR-873).
+   */
+  socialSpan(coworkerId: string): Record<SocialAxis, SocialRange> {
+    const pool = socialQuestionsFor(
+      this.files.socialQuestionBank?.questions ?? [],
+      this.socialOf(coworkerId).person,
+    );
+    const kinds = new Set(pool.map(hasResults));
+    if (kinds.size === 0) kinds.add(false);
+    return spanOf([...kinds].map((byResult) => this.socialRanges(coworkerId, byResult)));
   }
 
   /** What the coworker said to the player's latest answer, if the bank gives that answer a reply. */
@@ -2464,17 +2464,15 @@ export class WorkWeekRun {
 
   /**
    * Applies an LLM score of the player's message `text` (already validated): the anti-halo guard,
-   * then the type's ranges, then the AI chat share of the points. An all-zero score is "not enough
-   * to judge" and leaves today's chat open. Undefined when today's chat with this coworker was
-   * already scored or the score was neutral.
+   * then the coworker's span. An all-zero score is "not enough to judge" and leaves today's chat
+   * open. Undefined when today's chat with this coworker was already scored or the score was
+   * neutral.
    */
   awardSocial(coworkerId: string, scores: SocialScores, text: string): SocialAward | undefined {
     if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
     if (!this.canAwardSocial(coworkerId)) return undefined;
-    const { preset, typed } = this.socialOf(coworkerId);
-    const fair = dampenHalo(scores);
-    // A type holds every axis to its ranges, so it gains most where its capitals are (SCR-750).
-    const s = scaleChatScores(typed ? boundScores(fair, presetRanges(preset)) : fair);
+    const ranges = this.socialSpan(coworkerId);
+    const s = boundScores(dampenHalo(scores), ranges);
     if (SOCIAL_AXES.every((a) => s[a] === 0)) return undefined;
     return this.recordSocial({
       coworkerId,
@@ -2482,6 +2480,7 @@ export class WorkWeekRun {
       minute: this.now,
       source: "llm",
       scores: s,
+      ranges,
       text,
     });
   }

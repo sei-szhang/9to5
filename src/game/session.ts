@@ -29,6 +29,7 @@ import {
   DAY_GAME_MINUTES,
   DAY_START_MINUTE,
   FixedStepLoop,
+  routeCrosses,
   type FloorChoice,
   type Simulation,
 } from "../sim";
@@ -63,8 +64,9 @@ import type { RunStats } from "./run-stats";
 import { entranceSpot, type RoomEntrance } from "../workweek";
 
 export { SPOT_USE_M };
-/** A door within this distance of a walking coworker (beyond its half width) is drawn open. */
-const WALKER_DOOR_M = 0.9;
+/** A walker's door opens this far ahead of them, and stays open this far behind (SCR-830). */
+const WALKER_DOOR_AHEAD_M = 1.2;
+const WALKER_DOOR_BEHIND_M = 0.9;
 
 /** How close (m) a click must land to a coworker to pick them. */
 const SPOT_CLICK_M = 0.8;
@@ -704,10 +706,17 @@ export class GameSession {
     );
     if (near.length === 0) return out;
     for (const d of model.geometry.doors) {
-      const c = d.door.center;
-      const r = d.door.width / 2 + WALKER_DOOR_M;
-      if (near.some((p) => Math.hypot(p.position[0] - c[0], p.position[1] - c[1]) <= r))
-        out.push(d.door.id);
+      const through = near.some((p) => {
+        const behind: Vec2 = [
+          p.position[0] - Math.cos(p.facing) * WALKER_DOOR_BEHIND_M,
+          p.position[1] - Math.sin(p.facing) * WALKER_DOOR_BEHIND_M,
+        ];
+        return (
+          routeCrosses(d, p.position, walkers.route(p.id), WALKER_DOOR_AHEAD_M) ||
+          routeCrosses(d, p.position, [behind], WALKER_DOOR_BEHIND_M)
+        );
+      });
+      if (through) out.push(d.door.id);
     }
     return out;
   }

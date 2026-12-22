@@ -1,49 +1,78 @@
 import * as THREE from "three";
 import type { Vec2 } from "../core";
 
-/** An item the player can walk up to and use: a shelf, a parcel, their computer. */
+/** A place that can carry an overhead mark: a shelf, a parcel, their computer, a goal room. */
 export interface Usable {
   readonly id: string;
   readonly floorId: string;
   readonly roomId: string;
   /** Plan center of the item. */
   readonly position: Vec2;
+  /** A mark it always carries (the player's computer). */
+  readonly mark?: OverheadMark;
 }
 
-/** Height of the mark's sprite (m); it is half as wide. */
+/** What is drawn overhead: a new task "!", an objective "?", or the player's own computer. */
+export type OverheadMark = "!" | "?" | "computer";
+
+/** Height and width of a mark's sprite (m). */
 export const USE_MARK_HEIGHT_M = 0.6;
 /** Space between the top of an item and the bottom of its mark (m). */
 const GAP_M = 0.12;
 /** Where the top of an item is taken to be when it has no furnishing to measure (m). */
 const DEFAULT_TOP_M = 1.2;
+/** The computer's own character, so it reads apart from the quest marks. */
+const COMPUTER_GLYPH = "@";
 
-function markTexture(): THREE.CanvasTexture {
+/** A mark's picture: a character with a dark rim, so it contrasts with any wall. */
+function markTexture(mark: OverheadMark): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 64;
+  canvas.width = 128;
   canvas.height = 128;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    // A yellow bar and dot with a dark rim, so one of them contrasts with any wall.
-    ctx.fillStyle = "#FFC21C";
+    ctx.fillStyle = mark === "computer" ? "#4FD8FF" : "#FFC21C";
     ctx.strokeStyle = "#14213D";
-    ctx.lineWidth = 8;
     ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(12, 8);
-    ctx.lineTo(52, 8);
-    ctx.lineTo(42, 80);
-    ctx.lineTo(22, 80);
-    ctx.closePath();
-    ctx.stroke();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(32, 106, 16, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fill();
+    ctx.font = "900 112px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const glyph = mark === "computer" ? COMPUTER_GLYPH : mark;
+    ctx.lineWidth = 14;
+    ctx.strokeText(glyph, 64, 68);
+    ctx.fillText(glyph, 64, 68);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
+}
+
+/** The sprite materials of the marks, made on first use and shared by their sprites. */
+export class MarkMaterials {
+  private readonly made = new Map<OverheadMark, THREE.SpriteMaterial>();
+
+  constructor(private readonly depthTest = true) {}
+
+  get(mark: OverheadMark): THREE.SpriteMaterial {
+    let m = this.made.get(mark);
+    if (!m) {
+      m = new THREE.SpriteMaterial({
+        map: markTexture(mark),
+        transparent: true,
+        depthTest: this.depthTest,
+      });
+      this.made.set(mark, m);
+    }
+    return m;
+  }
+
+  dispose(): void {
+    for (const m of this.made.values()) {
+      m.map?.dispose();
+      m.dispose();
+    }
+    this.made.clear();
+  }
 }
 
 /** Height of the mark's center above the floor, kept under the ceiling. */
@@ -53,32 +82,47 @@ export function useMarkHeight(topM: number | undefined, ceilingM: number): numbe
 }
 
 /**
- * An exclamation mark over every usable item of one floor. A click on one counts as a click on
- * its item; a mark hides with its room's contents.
+ * The marks over the items and goal rooms of one floor. An item without a mark shows nothing. A
+ * click on a mark counts as a click on its item; a mark hides with its room's contents.
  */
 export class UseMarks {
   readonly group = new THREE.Group();
-  private readonly material: THREE.SpriteMaterial | undefined;
-  private readonly items: readonly Usable[];
+  private readonly materials = new MarkMaterials();
+  private hidden: ReadonlySet<string> = new Set();
+  private readonly shown: boolean[];
+  private readonly sprites: THREE.Sprite[] = [];
 
   constructor(
-    items: readonly Usable[],
+    private readonly items: readonly Usable[],
     private readonly elevation: number,
     private readonly ceilingM: number,
+    marks: ReadonlyMap<string, OverheadMark> = new Map(),
   ) {
     this.group.name = "use-marks";
-    this.items = items;
-    if (items.length === 0) return;
-    this.material = new THREE.SpriteMaterial({ map: markTexture(), transparent: true });
     for (const item of items) {
-      const sprite = new THREE.Sprite(this.material);
-      sprite.name = `use-mark:${item.id}`;
-      sprite.scale.set(USE_MARK_HEIGHT_M / 2, USE_MARK_HEIGHT_M, 1);
+      const sprite = new THREE.Sprite();
+      sprite.scale.set(USE_MARK_HEIGHT_M, USE_MARK_HEIGHT_M, 1);
       sprite.position.set(item.position[0], elevation, item.position[1]);
       sprite.userData.pick = "label";
       sprite.userData.anchor = item.position;
+      this.sprites.push(sprite);
       this.group.add(sprite);
     }
+    this.shown = items.map(() => false);
+    this.setMarks(marks);
+  }
+
+  /** Sets which items carry a mark; an item's own `mark` (the computer's) always stays. */
+  setMarks(marks: ReadonlyMap<string, OverheadMark>): void {
+    this.sprites.forEach((sprite, i) => {
+      const item = this.items[i];
+      if (!item) return;
+      const mark = item.mark ?? marks.get(item.id);
+      this.shown[i] = mark !== undefined;
+      sprite.name = `use-mark:${item.id}:${mark ?? "none"}`;
+      if (mark) sprite.material = this.materials.get(mark);
+    });
+    this.showAll();
   }
 
   /** Sets each mark over its item; `topOf` gives an item's height once its model is there. */
@@ -90,13 +134,17 @@ export class UseMarks {
   }
 
   setHidden(hidden: ReadonlySet<string>): void {
+    this.hidden = hidden;
+    this.showAll();
+  }
+
+  private showAll(): void {
     this.group.children.forEach((mark, i) => {
-      mark.visible = !hidden.has(this.items[i]?.roomId ?? "");
+      mark.visible = this.shown[i] === true && !this.hidden.has(this.items[i]?.roomId ?? "");
     });
   }
 
   dispose(): void {
-    this.material?.map?.dispose();
-    this.material?.dispose();
+    this.materials.dispose();
   }
 }

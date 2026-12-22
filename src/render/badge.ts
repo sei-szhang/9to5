@@ -5,6 +5,8 @@ export interface CoworkerBadge {
   readonly label: string;
   /** Social capital awards this coworker gave the player, 0..3: drawn as circles (SCR-090). */
   readonly social?: number;
+  /** The quest mark over the label (SCR-560). */
+  readonly mark?: "!" | "?" | undefined;
 }
 
 /** Radius and gap of the social capital circles, in canvas pixels. */

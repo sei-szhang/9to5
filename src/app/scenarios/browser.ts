@@ -44,19 +44,18 @@ export function browserFolders(): ScenarioFolder[] {
   return Object.entries(stored).map(([id, f]) => {
     const files = new Map<string, unknown>();
     const raw = new Map<string, string>();
+    let bytes = 0;
     for (const [name, text] of Object.entries(f.files)) {
+      bytes += new TextEncoder().encode(text).length;
       try {
         files.set(name, JSON.parse(text));
       } catch {
         raw.set(name, text); // invalid JSON: the editor loads it as text (SCR-131)
       }
     }
-    return {
-      id,
-      files,
-      raw,
-      assets: new Map(Object.entries(f.assets).map(([k, v]) => [k, fromBase64(v)])),
-    };
+    const assets = new Map(Object.entries(f.assets).map(([k, v]) => [k, fromBase64(v)]));
+    for (const data of assets.values()) bytes += data.length;
+    return { id, files, raw, assets, bytes };
   });
 }
 

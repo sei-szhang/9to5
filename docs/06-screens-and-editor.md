@@ -35,21 +35,33 @@ Starting Reputation and all four social capitals are drawn as the bars of the ch
 Daily objectives have one tab per day, the first day open.
 Each picker has a Random choice; Just Play opens with both on Random. The button reads **Start as
 <avatar>**. The record column shows the best
-PP and furthest day of any variant. The ⚙ dialog has **Skills** (empty, a note) and **Reset** (EP
+PP and furthest weekday (Mon to Fri) of any variant; **EP** has its own column, a bold number.
+**Source** is Test, Premade or User, and **Location** is **Local file** or **Browser cache** for user
+scenarios. A row has no Edit button. The filter is shared with the Scenario Inspector and is kept
+while the page is open, so moving between the two, or back from a scenario, keeps it. The ⚙ dialog has **Skills** (empty, a note) and **Reset** (EP
 and PP separately, confirmed).
 
 ## 4. Scenario Inspector
 
-The same table with **Inspect** (and **Delete** for user scenarios, asked twice), filters like
-Play's (its own state, default Premade), **Create scenario** (a `.scnr` and a small valid
-blueprint), **Import scenario** (pick a `.scnr`; one already in the connected folder is opened,
-otherwise the folder around it is copied; a `.zip` where folders cannot be read), **Refresh**. Both
+The same table without Play's columns, with **Config Size** (lines of all JSON files, as the editor
+shows them) and **File Size** (every file in the folder, whatever its kind). Each row has
+**Inspect**, **Copy** and, for user scenarios, **Delete** (asked twice). **Copy** makes a user
+scenario with all the files and a name no other has ("Office (copy)", "Office (copy 2)"), and
+switches the filter to User. Above the table: **Create scenario** (a `.scnr` and a small valid
+blueprint) and **Refresh**. There is no import: a folder put into `content/user/` is listed. Both
 screens show where scenarios are saved, with the connect, reconnect or change folder button, at the
 right of the page header. An empty list says so and points to Test.
 
+A user scenario behaves the same whether it is a local file or in the browser cache. It stays where
+it is until moved: after a folder is connected, reconnected or changed, the game asks whether to move
+the browser ones, and each of them also has **Move to folder**. A move writes a new folder (never an
+existing one), reads it back, then removes the browser copy, taking the records along. Floor plans that
+older versions listed on their own become user scenarios once, unless a scenario already holds the
+same plan. **Test in Play** adds nothing to the lists.
+
 ## 5. Scenario Editor
 
-- Header: **Play**, **Copy to my scenarios** (built-in ones are read-only), **Export zip**, **Help**
+- Header: **Play**, **Export zip** (built-in scenarios are read-only), **Help**
   (the scenario map diagram and file list), **Refresh** (rereads; files edited both here and on disk
   open a keep/use/cancel dialog; files deleted on disk stay as unsaved).
 - A box above the tabs shows the `.scnr`; name, description, author and source are editable.

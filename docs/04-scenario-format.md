@@ -249,6 +249,14 @@ that is missing, a wrong path, a duplicate variant id or a start room with no st
 reported when the scenario loads (Scenario Inspector, Play). Play uses the variant picked in the
 lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&avatar=joy`; `avatar` may be left out).
 
+## Which element uses which
+
+A schema's top-level `x-uses` lists the formats whose ids or keys that file names. It is the one
+source of the editor's **Dependencies** buttons and the arrows of the Help map; scenario files do
+not repeat it (an AI reads a scenario's actual links from its config files). Add to it when a schema
+gains a field that names something in another element. The variants schema is generated, so its list
+is `variantsMeta` in `src/workweek/package.ts`.
+
 ## Files and what they own
 
 | File | Owns | Resolves to |

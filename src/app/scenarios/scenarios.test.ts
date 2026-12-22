@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ELEMENTS, isComplete, isEditable, presentCount, summarizeScenario } from "./analyze";
+import { ELEMENTS, isComplete, presentCount, summarizeScenario } from "./analyze";
 import { bundledFolder, bundledFolders, bundledSummaries, sourceOf } from "./bundled";
 import { openFolder } from "./open";
 
@@ -26,7 +26,6 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
     expect(demo?.meta.author).toBe("9to5 project");
     expect(demo?.metaProblems).toEqual([]);
     expect(demo?.floors).toBe(3);
-    expect(demo && isEditable(demo)).toBe(false);
   });
 
   it("bundles the blueprint schema example, the full scenario test and the focused test presets", () => {

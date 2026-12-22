@@ -1,5 +1,11 @@
 import { GAME_TYPES, gameLabel } from "../../workweek";
-import { AVATARS_FORMAT, PACKAGE_FORMAT, VARIANTS_FORMAT } from "../../workweek";
+import {
+  AVATARS_FORMAT,
+  bundledSchemas,
+  latestVersion,
+  PACKAGE_FORMAT,
+  VARIANTS_FORMAT,
+} from "../../workweek";
 
 /** The section of the scenario an element sits in (SCR-054, SCR-400); `package` is the `.scnr`. */
 export type FormatGroup = "package" | "blueprint" | "library" | "manifest";
@@ -216,43 +222,19 @@ export const FORMATS: readonly FormatInfo[] = [
 ];
 
 /**
- * The formats whose ids or keys each format names, for the help diagram and, through
- * {@link dependenciesOf}, the editor's "Dependencies" buttons. Narrower than {@link FormatInfo.depends}, which is what an AI needs to read.
+ * The formats whose ids or keys each format names, read from the `x-uses` list of its newest
+ * schema (SCR-841), for the help diagram and, through {@link dependenciesOf}, the editor's
+ * "Dependencies" buttons. Narrower than {@link FormatInfo.depends}, which is what an AI needs to
+ * read.
  */
-export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
-  "9to5-dialogue-bank": [FLOOR, "9to5-people-bank"],
-  "9to5-task-bank": [FLOOR, "9to5-trivia-bank", "9to5-puzzle-bank", "9to5-setup"],
-  "9to5-schedule-bank": ["9to5-task-bank", "9to5-dialogue-bank"],
-  "9to5-setup": [
-    FLOOR,
-    "9to5-people-bank",
-    "9to5-dialogue-bank",
-    "9to5-task-bank",
-    "9to5-furnishing-layout",
-  ],
-  "9to5-furnishing-layout": [FLOOR, "9to5-furnishing-bank"],
-  "9to5-player-schedule-setup": ["9to5-schedule-bank", "9to5-task-bank", "9to5-setup"],
-  "9to5-building-finishes": [FLOOR, "9to5-decoration-bank"],
-  "9to5-picture-layout": [FLOOR, "9to5-image-bank"],
-  "9to5-sound-layout": [FLOOR, "9to5-audio-bank", "9to5-people-bank"],
-  "9to5-access": [FLOOR],
-  "9to5-endings": ["9to5-task-bank", "9to5-dialogue-bank"],
-  [VARIANTS_FORMAT]: [
-    FLOOR,
-    // Daily objectives name tasks and epics.
-    TASK_BANK,
-    AVATARS_FORMAT,
-    "9to5-setup",
-    "9to5-furnishing-layout",
-    "9to5-player-schedule-setup",
-    "9to5-gameplay-rules",
-    "9to5-building-finishes",
-    "9to5-picture-layout",
-    "9to5-sound-layout",
-    "9to5-access",
-    "9to5-endings",
-  ],
-};
+export const USES: Readonly<Partial<Record<string, readonly string[]>>> = Object.fromEntries(
+  bundledSchemas().flatMap(({ format, version, doc }) => {
+    const uses = doc["x-uses"];
+    return version === latestVersion(format) && Array.isArray(uses)
+      ? [[format, uses as readonly string[]]]
+      : [];
+  }),
+);
 
 /**
  * The formats behind an element's "Dependencies" buttons: the ones it names and, for a Manifest

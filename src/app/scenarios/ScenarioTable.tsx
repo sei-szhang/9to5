@@ -5,9 +5,17 @@ import type { CountGroup, ScenarioSource, ScenarioSummary } from "./analyze";
 /** Labels of the scenario sources. */
 export const SOURCE_LABEL: Readonly<Record<ScenarioSource, string>> = {
   preset: "Test",
-  user: "Yours",
-  saved: "Saved in browser",
+  user: "User",
 };
+
+const LOCATION_LABEL = { disk: "Local file", browser: "Browser cache" } as const;
+
+/** 950 B, 12 KB, 3.4 MB. */
+export function formatBytes(n: number): string {
+  if (n < 1000) return `${String(n)} B`;
+  if (n < 999_500) return `${String(Math.round(n / 1000))} KB`;
+  return `${(n / 1_000_000).toFixed(1)} MB`;
+}
 
 /** A built-in scenario made to be played is not labelled as a test. */
 const PREMADE_LABEL = "Premade";
@@ -19,13 +27,13 @@ const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = 
 
 /**
  * Table of scenarios (human feedback 13, 14): Blueprint, Manifest and Library (SCR-320, SCR-470).
- * The Scenario Inspector ends a row in one actions cell; with `lobby` (the Play lobby) it ends in
- * Play, Record and Settings cells.
+ * The Scenario Inspector ends a row in the two sizes and one actions cell; with `lobby` (the Play
+ * lobby) it ends in Play, Record, EP and Settings cells.
  */
 export function ScenarioTable(props: {
   readonly rows: readonly ScenarioSummary[];
   readonly actions?: (row: ScenarioSummary) => JSX.Element | null;
-  /** Renders a row's last three cells: Play, Record and Settings. */
+  /** Renders a row's last four cells: Play, Record, EP and Settings. */
   readonly lobby?: (row: ScenarioSummary) => JSX.Element;
   readonly selectedId?: string | undefined;
   /** A small mark shown beside the scenario name (the New and Updated icons). */
@@ -41,6 +49,7 @@ export function ScenarioTable(props: {
           <tr>
             <th scope="col">Scenario</th>
             <th scope="col">Source</th>
+            <th scope="col">Location</th>
             <th scope="col">Floors</th>
             <th scope="col" class="scn-table__el scn-section--blueprint">
               Blueprint
@@ -50,17 +59,7 @@ export function ScenarioTable(props: {
                 {c.label}
               </th>
             ))}
-            {lobby ? (
-              <>
-                <th scope="col">Play</th>
-                <th scope="col">Record</th>
-                <th scope="col">Settings</th>
-              </>
-            ) : (
-              <th scope="col">
-                <span class="visually-hidden">Actions</span>
-              </th>
-            )}
+            <LastHeads lobby={lobby !== undefined} />
           </tr>
         </thead>
         <tbody>
@@ -74,17 +73,56 @@ export function ScenarioTable(props: {
               <td data-label="Source">
                 {row.premade && row.source === "preset" ? PREMADE_LABEL : SOURCE_LABEL[row.source]}
               </td>
+              <td data-label="Location">{row.location ? LOCATION_LABEL[row.location] : "–"}</td>
               <td data-label="Floors">{row.floors ?? "–"}</td>
               <BlueprintCell row={row} />
               {COUNTED.map((c) => (
                 <CountCell key={c.id} row={row} group={c.id} label={c.label} />
               ))}
-              {lobby ? lobby(row) : <td class="scn-table__actions">{props.actions?.(row)}</td>}
+              {lobby ? (
+                lobby(row)
+              ) : (
+                <>
+                  <td class="scn-table__num" data-label="Config Size">
+                    {row.size ? `${row.size.lines.toLocaleString()} lines` : "–"}
+                  </td>
+                  <td class="scn-table__num" data-label="File Size">
+                    {row.size ? formatBytes(row.size.bytes) : "–"}
+                  </td>
+                  <td class="scn-table__actions">{props.actions?.(row)}</td>
+                </>
+              )}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** The last column heads: what the lobby offers, or the Inspector's sizes and actions. */
+function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
+  if (props.lobby)
+    return (
+      <>
+        <th scope="col">Play</th>
+        <th scope="col">Record</th>
+        <th scope="col">EP</th>
+        <th scope="col">Settings</th>
+      </>
+    );
+  return (
+    <>
+      <th scope="col" title="Lines in all the JSON files">
+        Config Size
+      </th>
+      <th scope="col" title="Size of every file in the scenario">
+        File Size
+      </th>
+      <th scope="col">
+        <span class="visually-hidden">Actions</span>
+      </th>
+    </>
   );
 }
 

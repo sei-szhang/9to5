@@ -1,9 +1,9 @@
 import { useEffect, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
-import { listPlayable } from "../play/building-catalog";
-import { summarizeScenario, type ScenarioSummary } from "./analyze";
+import type { ScenarioSummary } from "./analyze";
 import { bundledFolders, summarizeFolder, type ScenarioFolder } from "./bundled";
 import { browserFolders, loadBrowserFolders } from "./browser";
+import { moveSavedPlans } from "./saved-plans";
 import { restoreUserFolder, userFolders, userFolderState } from "./user-folder";
 
 /**
@@ -26,45 +26,30 @@ export function folderById(id: string): ScenarioFolder | undefined {
   return allFolders().find((f) => f.id === id);
 }
 
-/** Every scenario row: presets, then your own, then floor plans saved in this browser. */
+/** A folder's row, with where your own is kept. */
+function rowOf(folder: ScenarioFolder, onDisk: ReadonlySet<string>): ScenarioSummary {
+  const row = summarizeFolder(folder);
+  if (row.source !== "user") return row;
+  return { ...row, location: onDisk.has(folder.id) ? "disk" : "browser" };
+}
+
+/** The rows of every folder read so far. */
+function currentRows(): ScenarioSummary[] {
+  const onDisk = new Set(userFolders().map((f) => f.id));
+  return allFolders().map((f) => rowOf(f, onDisk));
+}
+
+/** Every scenario row: presets, then your own. */
 export async function listScenarios(storage: StoragePort): Promise<ScenarioSummary[]> {
   await loadBrowserFolders(storage);
   await restoreUserFolder();
-  const folders = allFolders().map(summarizeFolder);
-  const saved = (await listPlayable(storage)).map((b) =>
-    withBlueprint(
-      summarizeScenario({
-        id: b.id,
-        name: b.name,
-        description: b.description,
-        source: "saved",
-        files: new Map(),
-      }),
-      b.floors,
-    ),
-  );
-  return [...folders, ...saved];
-}
-
-/** A saved building is a lone floor plan. */
-function withBlueprint(s: ScenarioSummary, floors: number): ScenarioSummary {
-  return {
-    ...s,
-    floors,
-    elements: {
-      ...s.elements,
-      blueprint: {
-        id: "blueprint",
-        present: true,
-        files: [{ name: "blueprint", present: true }],
-      },
-    },
-  };
+  await moveSavedPlans(storage, allFolders());
+  return currentRows();
 }
 
 /** The scenario list, reloaded when `version` changes or the user folder connects. */
 export function useScenarios(storage: StoragePort, version: number): readonly ScenarioSummary[] {
-  const [rows, setRows] = useState<readonly ScenarioSummary[]>(allFolders().map(summarizeFolder));
+  const [rows, setRows] = useState<readonly ScenarioSummary[]>(currentRows);
   const state = userFolderState.value;
   useEffect(() => {
     void listScenarios(storage).then(setRows);

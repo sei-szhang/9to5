@@ -25,10 +25,19 @@ export type ElementId =
   | "audio";
 
 /**
- * Where a scenario comes from: `preset` (shipped in `content/test/` or `content/premade/`, read-only), `user`
- * (`content/user/`) or `saved` (a blueprint saved in this browser).
+ * Where a scenario comes from: `preset` (shipped in `content/test/` or `content/premade/`,
+ * read-only) or `user` (yours).
  */
-export type ScenarioSource = "preset" | "user" | "saved";
+export type ScenarioSource = "preset" | "user";
+
+/** Where one of your scenarios is kept: a file in `content/user/`, or this browser. */
+export type ScenarioLocation = "disk" | "browser";
+
+/** How big a scenario is: lines of its JSON files, and bytes of every file in it. */
+export interface ScenarioSize {
+  readonly lines: number;
+  readonly bytes: number;
+}
 
 /** Column order of the scenario table: label and the file formats that make up each element. */
 export const ELEMENTS: readonly {
@@ -105,6 +114,9 @@ export interface ScenarioSummary {
   readonly name: string;
   readonly description: string;
   readonly source: ScenarioSource;
+  /** Where your own scenario is kept; absent for a built-in one. */
+  readonly location?: ScenarioLocation;
+  readonly size?: ScenarioSize;
   /** Shipped in `content/premade/` (SCR-600); any other built-in scenario is a test. */
   readonly premade: boolean;
   readonly floors: number | undefined;
@@ -377,11 +389,6 @@ export function isComplete(s: ScenarioSummary): boolean {
 /** Number of elements present, for sorting the table. */
 export function presentCount(s: ScenarioSummary): number {
   return ELEMENTS.filter((e) => s.elements[e.id].present).length;
-}
-
-/** Only buildings saved in the browser can be edited or deleted; presets, demos and files cannot. */
-export function isEditable(s: ScenarioSummary): boolean {
-  return s.source === "saved";
 }
 
 /** Where a file sits in the Scenario Editor: the floor plan, Setup or the Library of banks. */

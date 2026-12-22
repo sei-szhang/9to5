@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 furnishing-layout version 2",
   "type": "object",
+  "x-uses": ["9to5-blueprint", "9to5-furnishing-bank"],
   "properties": {
     "format": {
       "const": "9to5-furnishing-layout"

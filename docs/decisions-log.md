@@ -392,6 +392,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - The time does not run while the window is closed, and nothing is refilled. The board is hidden
   while closed. If closed time should count, the clock would have to follow the game's day clock.
 
+
+## D-890: How the size columns are counted
+- Config Size counts lines of each JSON file as the editor shows it (two-space indent), so a scenario counts the same as a local file, in the browser cache and as a copy.
+- File Size adds the bytes of every file in the folder, including kinds the game does not read, but not hidden files such as `.progress.json`.
+
 ## D-901: Details of thought bubbles (SCR-854)
 
 - A mark counts in both directions, so each line is written about the level, not the direction.

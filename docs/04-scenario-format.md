@@ -307,6 +307,7 @@ A personality has an `id` and a `label`, and a `color` or a `capital` (or both).
 
 Greetings, work talks and the AI chat manner follow the personality unless the person has their own:
 
+- A conversation offer in the setup may name its `promptId`, for a talk that belongs to one day (a goodbye on Friday, a question that opens a door). It must be one this coworker could ask, may be named only once, and is never drawn for another day. Without it a prompt is drawn from the rest.
 - `manner` on a person (people bank, up to 240 characters) replaces the personality label in chat prompts.
 - A greeting pool or work prompt in the dialogue bank names exactly one of `personalityId` and `personId`. A person who has greeting pools of their own uses only those; the same goes for work prompts. Meeting questions do not count.
 

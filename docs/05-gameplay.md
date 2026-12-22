@@ -126,7 +126,7 @@ solved. Timed games wait while the Help confirm is open.
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
   range, "YOU" and "REQ" marks and the day. Otherwise an ambient line.
-- **Work talk:** a prompt drawn from the person's own prompts, or their personality's, fixed for that coworker and day,
+- **Work talk:** the prompt the day names (`promptId`), else one drawn from the person's own prompts, or their personality's, that no day names; fixed for that coworker and day,
   retired for the run once answered (another coworker's unused copy is redrawn once). Three
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. One seeded roll applies one. The conversation pays its

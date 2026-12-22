@@ -144,7 +144,46 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
       deadline(file, `${c.id}/${d.day}`, o.deadline, weekMinute(d.day, DAY_START), out);
     }
   }
+  checkNamedPrompts(f, out);
   checkBindings(f, plan, placements, out);
+}
+
+/** Every work talk that names its prompt (SCR-710); a prompt is named at most once. */
+function checkNamedPrompts(f: ScenarioFiles, out: Out): void {
+  const named: string[] = [];
+  for (const c of f.setup.coworkerPlacements)
+    for (const { day, offer } of c.days) {
+      if (offer?.type !== "conversation" || offer.promptId === undefined) continue;
+      checkNamedPrompt(f, c, day, offer.promptId, out);
+      named.push(offer.promptId);
+    }
+  duplicates(f.setup.files.setup, named, "work talk prompt", out);
+}
+
+/** A work talk that names its prompt needs one this coworker can ask. */
+function checkNamedPrompt(
+  f: ScenarioFiles,
+  c: CoworkerPlacement,
+  day: string,
+  promptId: string,
+  out: Out,
+): void {
+  const id = `${c.id}/${day}`;
+  const file = f.setup.files.setup;
+  const prompt = f.dialogueBank.prompts.find((p) => p.id === promptId);
+  if (!prompt) {
+    out.push({ file, id, message: `Unknown work talk prompt "${promptId}".` });
+    return;
+  }
+  const person = f.peopleBank.people.find((p) => p.id === c.personId);
+  const theirs =
+    prompt.personId === undefined
+      ? prompt.personalityId === person?.personalityId
+      : prompt.personId === c.personId;
+  if (person && !theirs)
+    out.push({ file, id, message: `Prompt "${promptId}" belongs to someone else.` });
+  if (f.scheduleBank.meetings.some((m) => m.promptIds?.includes(promptId)))
+    out.push({ file, id, message: `Prompt "${promptId}" is a meeting question.` });
 }
 
 /** A greeting coworker (SCR-170) needs a greeting pool for their personality. */

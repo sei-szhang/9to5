@@ -1234,3 +1234,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a coworker whose chat has counted today shows one blue circle over their head, apart from the gold question circles; it is gone the next day. Their dialog shows the same circle, empty until the chat counts.
 - Reason: human asked for it, and confirmed that the chat counts for half.
 - Impact on other modules / phases: none on data formats.
+
+## SCR-710: A work talk can name its prompt
+
+- Date / milestone: 2026-12-22 / Launch Week.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Personality types"); 05-gameplay.md §8 (work talk).
+- Change: a conversation offer in the setup takes an optional `promptId`. That day asks exactly this prompt, and no other day draws it. The checker reports an unknown prompt, one of another person, a meeting question, and a prompt named twice. Without the field a prompt is drawn as before.
+- Reason: a designed week has talks that only make sense on their day, such as a goodbye on Friday or the question that opens the stockroom on Tuesday.
+- Impact on other modules / phases: `workweek` (run, checks, softlock check); setup schema v3 gains an optional field. Sample: Priya on Monday in the Full Scenario Test.

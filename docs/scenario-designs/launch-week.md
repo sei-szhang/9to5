@@ -1,0 +1,351 @@
+# Launch Week: scenario design
+
+- **Status:** approved by the human on 2026-12-22, being built as `content/premade/launch-week/`.
+- **Author shown in the game:** Claude.
+- **For:** new players. Difficulty Easy.
+
+Launch Week is the first premade scenario: five days at a small toy company, ending in the launch
+of a penguin who can’t stay on his feet. It introduces every main part of the game step by step.
+
+## The idea
+
+Topple & Co. has made toys since 1962. On Friday it launches **Wobbert**, a wind-up penguin whose box says “Falls down. Gets up.” On Tuesday you learn that he only does the first half.
+
+You are **the new Launch Assistant**. Each day you look for the reason in a new part of the building. The answer has been upstairs in a glass case all along: the first Wobbert had a brass button sewn into his boots.
+
+The new hire is unproven, so Reputation starts at 40 instead of the usual 50. Warmth starts at 10, competence at -10, and the other two social scales at 0. The difficulty shown is Easy.
+
+The other avatars start a little higher or lower. The start screen shows only the final numbers for the pair you picked.
+
+The theme is the slogan. Everyone falls over in their first week, and getting up is what counts. The rules follow it too: a day that goes wrong is not the end, because you can get up and try that day again.
+
+- **Tone:** warm and lightly funny. The jokes are about toys and offices, never about a person.
+- **Length:** Monday to Friday, at the default 6 minutes of clock per day. The clock stops during tasks and talks, so a day should take 8 to 14 real minutes a day.
+
+## Who you play
+
+Before the week starts you pick an avatar and a variant. Any avatar works with any variant, and either can be random.
+
+- **An avatar is a name, a look and a few strengths.** The scenario file stores them as adjustments to the variant, and the player sees only the result.
+- **A variant is the role:** its story, difficulty, starting values, objectives, tasks and endings.
+
+| Avatar                                                                           | Starts The New Hire with                                                | Best way through Thursday                 |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------- |
+| **Juno Reyes**, the all-rounder. Short, dark curly hair, sunny yellow clothes    | Reputation 40, Warmth 10, Competence -10. Shown first, for a first game | Any two goals                             |
+| **Milo Hart**, the charmer. Tall and slim, red hair, green clothes               | Reputation 35, Warmth 20, Competence -10                                | Warmth, after one talk with a Host        |
+| **Amara Osei**, the expert. Medium height, black hair, purple clothes            | Reputation 40, Warmth 0, Competence 5                                   | Competence, after one talk with an Expert |
+| **Kit Nakamura**, the familiar face. Medium height, broad, no hair, teal clothes | Reputation 45, Warmth 5, Competence -20                                 | Reputation, after two good answers        |
+
+**Every avatar can win.** Monday, Tuesday and Friday ask for things no avatar changes, and Wednesday can be passed on PP alone. On Thursday, talking to Hosts and Experts is enough on its own for all four, without an AI model. With the lowest results it takes 6 to 10 talks, out of the 18 that these people offer.
+
+The game launches with one variant, **The New Hire**.
+
+**Writing rule:** the texts say “you”, “our new Launch Assistant” or “the new hire”. They never use a fixed name, a pronoun or a remark about looks, so every combination reads correctly.
+
+## The week at a glance
+
+```mermaid
+flowchart TD
+  mon["Monday: Find your feet<br/>Floor 1, front: lobby, mail room, kitchen"]
+  tue["Tuesday: Where toys come from<br/>Floor 1, back: workshop, stockroom"]
+  wed["Wednesday: Big ideas<br/>Floor 2: studio, Toy Box"]
+  thu["Thursday: The wobble<br/>Floor 2: playroom, then floor 3"]
+  fri["Friday: Launch day<br/>Floor 3: showroom, terrace"]
+  mon -->|opens the workshop| tue
+  tue -->|opens floor 2| wed
+  wed -->|opens the playroom| thu
+  thu -->|next morning: the showroom| fri
+```
+
+Finishing the day’s main tasks opens the next place early, even if some answers were wrong. If you don’t finish them, it opens by itself at the time shown.
+
+## Daily objectives
+
+You must pass each day’s objective to reach the next day. Each day introduces one new kind of goal.
+
+| Day       | To pass the day                                                                                                     | Bonus                       |
+| --------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Monday    | Earn 10 PP                                                                                                          | 25 PP pays 3 EP             |
+| Tuesday   | Complete the chain “Where toys come from”: the keys and the test bench                                              | 25 PP pays 3 EP             |
+| Wednesday | One of two: earn 15 PP, or reach Reputation 48                                                                      | Placemat puzzle pays 3 EP   |
+| Thursday  | Two of six: earn 20 PP, reach Reputation 50, reach Warmth 25, Competence 10, Assertiveness 20 or Conventionality 20 | The surprise card pays 4 EP |
+| Friday    | Finish the launch, up to the children’s questions                                                                   | Reputation 60 pays 5 EP     |
+
+- **Gentle by design.** Monday passes with just the talk and the delivery. Tuesday and Friday pass even with wrong answers, as long as the tasks are finished.
+- **A warning in time.** If you are behind, a notice comes at 2:00 PM, or at 12:30 PM on Friday, before the launch.
+- **Head start.** A quarter of Wednesday’s extra PP, up to 5, comes off Thursday’s PP goal.
+- **If you miss it,** the results show each goal beside where you got to, and you can try the same day again.
+- **No limits for The New Hire.** Rules such as “no Help today” are kept for the harder variant.
+
+The objective is a floor, not the point of the day. It asks for about a quarter to a half of the day’s main PP, so there is room to explore.
+
+## The building
+
+The building is new, about 26 by 19 meters per floor. On every floor the corridor is a small loop, with outer rooms around it and inner rooms in the middle. There are always two ways to a room, so exploring pays off. Stairs and elevator sit in the same inner spot on every floor, as a landmark.
+
+![Plans of the three floors. Dashed rooms start locked, and so do floors 2 and 3.](launch-week-floors.svg)
+
+Each floor has its own colors: warm wood and red on 1, paint-box blue and yellow on 2, and deep green and brass on 3. Outer rooms have windows and inner rooms don’t.
+
+## Pictures and props
+
+Pictures make the building feel like a toy company, and three of them let a curious player guess the secret early. Clue pictures have a “!” overhead until they are read.
+
+| Where        | Picture                                                           | Clue                                                            |
+| ------------ | ----------------------------------------------------------------- | --------------------------------------------------------------- |
+| Lobby        | Company logo on the floor, and a framed photo of Winifred in 1962 | The first Wobbert’s boots look oddly lumpy                      |
+| Kitchen      | “Days since last cake: 0”                                         |                                                                 |
+| Workshop     | Poster of Wobbert’s parts                                         | The list has springs, wings and a key, but nothing in the boots |
+| Studio       | A wall of beak sketches                                           |                                                                 |
+| Sales office | A chart that only goes up                                         |                                                                 |
+| Toy Box      | Whiteboard with the launch plan                                   |                                                                 |
+| Playroom     | Hopscotch on the floor                                            |                                                                 |
+| Museum       | The original 1962 drawing                                         | An arrow points to a button in each boot                        |
+| Showroom     | Stage backdrop and red carpet                                     |                                                                 |
+
+**3D props:** Wobbert, a workbench, toy shelves, a copier, a glass case, a stage, a drawing table, a sofa, bunting and a play mat. Every prop is a simple GLB file, and all pictures are drawn as SVG for this scenario.
+
+## The people
+
+Nine people carry the story. Three more are there to chat with: they give no tasks, but each can raise your social capital. Only Gus and Sol walk around, so new players can always find the others.
+
+| Who                                             | Type   | Where                             | What they are like                                            |
+| ----------------------------------------------- | ------ | --------------------------------- | ------------------------------------------------------------- |
+| **Nell Abernathy**, receptionist                | Host   | Lobby, floor 1                    | Has welcomed everyone since 1998 and remembers their shoes    |
+| **Bea Castellanos**, kitchen and office manager | Host   | Kitchen, floor 1                  | Solves most problems with cake                                |
+| **Otto Lindqvist**, workshop lead               | Expert | Workshop, floor 1                 | Speaks softly to machines and less softly to deadlines        |
+| **Gus Okafor**, post and keys                   | Keeper | Walks between floors              | Same route, same minute, every day, and greets you on the way |
+| **Ines Duarte**, toy designer                   | Driver | Studio, floor 2                   | Has strong views on beaks                                     |
+| **Marcus Bell**, head of sales                  | Driver | Sales office, floor 2             | Has already promised it will be amazing                       |
+| **Dot Kowalski**, photographer and printer      | Keeper | Print room, floor 2               | Files every photo by date, even the blurry ones               |
+| **Hana Mori**, safety and testing               | Expert | Playroom, floor 2                 | Drops things for a living and takes notes                     |
+| **Winifred Topple**, founder                    | Keeper | Her office, floor 3               | 84, amused, and slow to give away the answer                  |
+| **Felix Ambrose**, bookkeeper (chat only)       | Expert | Accounts, floor 1                 | Can tell you what a spring cost in 1974                       |
+| **Sol Whitaker**, deliveries (chat only)        | Driver | Loading bay and corridor, floor 1 | Is always two minutes ahead of the van                        |
+| **Rosa Adeyemi**, customer care (chat only)     | Host   | Customer care, floor 2            | Answers every child’s letter by hand                          |
+
+Each person keeps their own voice, looks and work talks, so two Hosts still sound different.
+
+### What each person does for your social capital
+
+The personality type decides it. Each type raises one capital a lot, a second a little, and lowers a third a little. The fourth stays the same. The numbers are the points per talk, and each person can be asked three times per week.
+
+| Type       | Raises most              | Also raises              | Lowers                   | People             |
+| ---------- | ------------------------ | ------------------------ | ------------------------ | ------------------ |
+| **Host**   | Warmth +6 to +9          | Conventionality +2 to +3 | Assertiveness -2 to -1   | Nell, Bea, Rosa    |
+| **Expert** | Competence +6 to +9      | Assertiveness +2 to +3   | Warmth -2 to -1          | Otto, Hana, Felix  |
+| **Driver** | Assertiveness +6 to +9   | Competence +2 to +3      | Conventionality -2 to -1 | Ines, Marcus, Sol  |
+| **Keeper** | Conventionality +6 to +9 | Warmth +2 to +3          | Competence -2 to -1      | Gus, Dot, Winifred |
+
+- **Color.** Each type has the color of its capital’s bar on the character sheet.
+- **Finding out.** The People directory lists everyone from the start, with the type shown as “unknown”. It fills in the first time you see the person in the same room.
+- **Where they are.** All four types can be met on floor 1 on Monday and Tuesday, so nobody has to wait for a locked floor.
+
+**With an AI model,** the three offline questions stay. In addition, one AI chat per person per day is scored, within that type’s ranges. It gives half the points and is shown with one dot.
+
+## Day by day
+
+**Main** tasks carry the story. **Extra** tasks are optional. Names in brackets are the minigame or task type.
+
+### Monday: Find your feet
+
+_Front of floor 1. The workshop, the stockroom and both upper floors are locked._
+
+**Objective:** earn 10 PP.
+
+1. **Main: House rules** (quiz). Two questions, both answered in the welcome mail.
+2. **Main: Say hello to Nell** (talk). She is in the lobby.
+3. **Main: The morning post** (fetch). Nell sends you to the mail room, and the parcel goes to Bea in the kitchen.
+4. **Main: Sort the launch mail** (Inbox Sort). It arrives at 11:30.
+5. **Extra: Tea run** (Coffee Run). From Bea.
+6. **Extra: Name that tool** (quiz). From Otto, only if you open the workshop on Monday. It rewards being quick.
+
+**New to the player:** the daily objective, the marks overhead (“!” new, “?” goal, “@” your computer), Inbox, walking, the map, talking, carrying, quizzes, one minigame, EP and PP, Task Help Request.
+
+**Opens next:** the workshop.
+
+### Tuesday: Where toys come from
+
+_Back of floor 1._
+
+**Objective:** complete the chain “Where toys come from” (tasks 1 and 2).
+
+1. **Main: Keys for Otto** (fetch). Bring wind-up keys from the stockroom, which is locked.
+2. **Main: Rewire the test bench** (Cable Connect). Otto offers it, and solving it opens the stockroom. Gus can open it too, if you give him the right answer in his work talk. Otherwise it opens at noon.
+3. **Main: Sample check** (meeting, 2:00 PM, kitchen). Everyone watches Wobbert fall over. He stays down. One short quiz and one opinion question.
+4. **Extra: three requests** arrive at 12:30, one for each path below.
+5. **Extra: The Topple Times** (quiz). Nell’s newsletter arrives by mail and asks about Monday, such as who the parcel was for.
+
+**New to the player:** locked doors, task chains, meetings, the calendar, work talks and Reputation.
+
+**Opens next:** floor 2.
+
+### Wednesday: Big ideas
+
+_Floor 2, studio side._
+
+**Objective:** earn 15 PP, or reach Reputation 48.
+
+1. **Main: Who’s who upstairs** (Meeting Memory). Match the faces before you meet them.
+2. **Main: Carry the sample upstairs** (fetch). From the workshop to Ines in the studio.
+3. **Main: Wobble huddle** (meeting, noon, Toy Box). Ines invites you. You proofread a leaflet from 1962 (Spot the Typo), and one line stands out: “with a button in his boots”. It ends with an opinion question.
+4. **Extra: Placemat puzzle** (Mini Sudoku). From Bea.
+5. **Extra: Paint review or sales rehearsal.** Both meetings are at 3:00 PM, so you can only attend one.
+6. **Extra: The Topple Times** (quiz). About Tuesday, such as what Otto needed from the stockroom.
+
+**New to the player:** stairs and elevator, invitations from coworkers, the People directory, social capital, choosing between meetings.
+
+**Opens next:** the playroom.
+
+### Thursday: The wobble
+
+_Floor 2, testing side, then floor 3 for the first time._
+
+**Objective:** two of these six: 20 PP, Reputation 50, Warmth 25, Competence 10, Assertiveness 20, Conventionality 20.
+
+1. **Main: Unjam the copier** (Copier Jam). Hana’s test forms are stuck inside.
+2. **Main: Count the wobbles** (Spreadsheet Sum). Hana’s test shows that Wobbert is too light at the bottom.
+3. **Main: The first Wobbert** (fetch). Winifred asks for “the old fellow in the glass case” from the museum. He has a button in his boots.
+4. **Main: The decision** (meeting, 3:00 PM, Winifred’s office). A short quiz on what you found, then your vote on what to do.
+5. **Extra: The surprise card** (fetch). Dot asks only people with Reputation 45 or more.
+6. **Extra: The Topple Times** (quiz). About Monday to Wednesday, such as what the old leaflet said was in the boots.
+
+**The decision** has three good answers, and it shapes the ending:
+
+- Sew a button into every boot tonight, all hands.
+- Let him fall, and put a button in each box so children can fix him.
+- Give the first hundred away with a letter that explains the mistake.
+
+**New to the player:** an objective you can meet in different ways, Reputation as a requirement, a choice that is remembered.
+
+**Opens next:** the showroom, on Friday morning.
+
+### Friday: Launch day
+
+_Floor 3, then the whole building._
+
+**Objective:** finish the launch, up to the children’s questions.
+
+1. **Main: Fit the day together** (Calendar Tetris).
+2. **Main: The star of the show** (fetch). Carry Wobbert from the workshop to the showroom, past every floor you have opened.
+3. **Main: Launch!** (meeting, 2:00 PM, showroom). Cut the ribbon (Stapler Timing), then take questions from the children (a quiz on the week’s story).
+4. **Extra: a launch moment** for each path you finished.
+5. **Extra: goodbyes.** Seven coworkers have a last talk for you, and the terrace opens for the party at 3:00 PM.
+6. **Extra: The Topple Times** (quiz). The hardest one, about the whole week.
+
+**New to the player:** nothing. Friday uses what they already know.
+
+## Quizzes
+
+There are nine quizzes: the five in the main story and Otto’s bench, and four newsletters. Together they reward a player who pays attention.
+
+- **Always in the toy company’s world.** Every question is about its toys, people, tools or week. There is no general trivia.
+- **Memory counts more each day.** Monday’s answers are in the mail in front of you. By Friday the questions reach back to Monday: what you carried, for whom, and who said what.
+- **Fair.** Questions cover only main tasks, mails and clue pictures. A wrong answer costs nothing and shows the right one.
+- **Different on a second run.** Each newsletter draws its three questions from a larger set.
+
+## The three paths
+
+Each path is a chain of three extra tasks, from Tuesday to Thursday. The second step opens a door early when it is fully right. Finishing any path opens the terrace before the party.
+
+| Path                     | Steps                                                                                                                  | Opens early             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| **Make it**, with Otto   | Pin the wings (Stapler Timing), find the brass buttons (fetch), stitch the pocket (Stapler Timing, harder)             | Showroom                |
+| **Dream it**, with Ines  | Proofread the bedtime story (Spot the Typo), color the penguins (Mini Sudoku), bring down the old paint swatch (fetch) | Print room, a day early |
+| **Sell it**, with Marcus | Answer the fan mail (Inbox Sort), price the penguin (Spreadsheet Sum), know the buyers (Meeting Memory)                | Floor 3, a day early    |
+
+On Friday each finished path adds a one-minute launch moment: a wind-up salute, the last penguin to paint, or the front-page quote.
+
+Paths change your points, which doors open early and your ending. Nobody is hurt by a path you skip. The game has one Reputation score for everyone, so “who trusts you” shows up in the ending, not as a score per person.
+
+## Nobody gets stuck
+
+Every lock has a time when it opens by itself, so a failed puzzle never closes off a place you need. A missed objective stops the week, but the same day can be tried again right away.
+
+| What       | Opens early by                                    | Opens anyway |
+| ---------- | ------------------------------------------------- | ------------ |
+| Workshop   | Monday’s main tasks                               | Tue 9:00 AM  |
+| Stockroom  | Otto’s task or Gus’s talk                         | Tue 12:00 PM |
+| Floor 2    | Tuesday’s keys and test bench                     | Wed 9:00 AM  |
+| Print room | Dream it, step 2                                  | Thu 9:00 AM  |
+| Playroom   | Wednesday’s faces and sample                      | Thu 9:00 AM  |
+| Floor 3    | Thursday’s copier and wobbles, or Sell it, step 2 | Thu 12:30 PM |
+| Showroom   | Make it, step 2                                   | Fri 9:00 AM  |
+| Terrace    | Any finished path                                 | Fri 3:00 PM  |
+
+- Each morning’s main tasks start fresh and never need something from the day before.
+- Mail comes at 9:00 AM, plus once on Monday and once on Tuesday, so players rarely walk back to their desk just to read it.
+- Path steps can be finished the next day.
+
+**Time check.** Walking times were estimated with a small model at the default speed. The main tasks fit every day, even for a player who walks twice as far as needed. On Thursday, the tightest day, a player at normal pace can do everything by 4:51 PM. The slower player has time for the main tasks and Marcus’s and Ines’s path steps, and Otto’s step moves to Friday. A player who fails every unlock still reaches every main meeting. The playtest of the built scenario replaces this estimate.
+
+## Points
+
+No task can lose PP, so new players are never punished for trying.
+
+| Part                                        | EP      | Most PP |
+| ------------------------------------------- | ------- | ------- |
+| Main story: 18 tasks and 4 daily bonuses    | 82      | 192     |
+| Extras: 5 tasks and 4 newsletter quizzes    | 29      | 76      |
+| Each path, with its bonus and launch moment | 23      | 53      |
+| Ten work talks                              | 20      | 0       |
+| Five bonus objectives                       | 18      | 0       |
+| **Everything**                              | **218** | **427** |
+
+Task Help Request is ready every 2 hours.
+
+**Reputation check.** Up to five talks and opinion questions come before the end of Thursday. With Juno, a player who answers all five carefully reaches the goal of 50 about 99% of the time. Middle answers get there about 84% of the time, and bold ones about half the time. Milo starts lower and Kit higher. Thursday also passes without Reputation.
+
+## Features it relies on
+
+Three features were added to the game for this design. You can try them in the scenario “Test: Places, going home, endings”.
+
+| Feature                    | How this scenario uses it                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Play a task at a place** | The copier jam is played at the copier, the test bench is rewired at Otto’s bench, and the penguins are colored at the studio table.  |
+| **Go home early**          | Once you have met the day’s objective and finished its main tasks, your computer offers to end the day and lists what you would miss. |
+| **Endings**                | Friday’s scorecard shows a short text picked by your decision, your paths and your Reputation.                                        |
+
+Daily objectives, starting values, overhead marks, pictures and all ten minigames are in the game too. So are the separate avatar pick and the start screen that shows only the final starting values.
+
+Added during the design review:
+
+- **Personality types:** each type raises one capital and has its color, and the directory reveals it on first sight. Each person can have their own greetings, work talks and manner of speaking.
+- **AI chat:** the offline questions stay available when a model is connected, plus one scored chat per person per day. The chat gives half points.
+
+## A second variant, later
+
+**The Relative** is an idea for a harder variant. It is not part of the first build. You are distantly related to Winifred, and everyone assumes that is how you got the job. It works with every avatar. The building, people and most tasks stay the same, so it is mostly new settings and a new welcome text:
+
+- **Start:** Reputation 25, high assertiveness, low competence.
+- **Difficulty:** Hard, with Task Help Request every 5 hours.
+- **Objectives:** reach the usual Reputation of 50 by Wednesday, higher PP goals, and limits such as using Help at most once a day.
+
+## The ending
+
+The ending text is put together from three parts:
+
+- **Your decision** sets the headline, for example “The penguin who gets up”, “Some assembly, and one button, required” or “An honest penguin”.
+- **Each finished path** adds a line from Otto, Ines or Marcus about what you did together.
+- **Reputation of 70 or more** adds an offer from Winifred to stay on. Everyone else hears that the door is open.
+
+There is no bad ending. If you missed the decision meeting, Winifred decides for you. The last line is always about falling down and getting up.
+
+## What it covers
+
+By Friday a player has met every main part of the game:
+
+- **Tasks:** talk, fetch, quiz and all ten minigames, task chains, deadlines, daily and bonus objectives, and Task Help Request.
+- **People:** greetings, a coworker who walks between floors, work talks, Reputation, social capital, chat and the People directory.
+- **Building:** stairs, elevator, pictures to read, locked doors and floors, and every way to open them.
+- **Calendar:** invitations by mail and from coworkers, a clash of two meetings, and meetings with quizzes, minigames and opinion questions.
+
+Everything works without an AI model. With one, coworkers also chat in character, and one chat per person per day can raise social capital.
+
+## How it is checked
+
+1. An automated playtest plays the whole week three ways: main tasks only, all paths, and failing
+   every unlock. It checks that every objective can be met and that a missed one stops the day.
+2. The built game is played in a browser at phone size, with screenshots.
+3. What was learned goes into the best practices guide for scenario design, which grows with every
+   scenario and is given to the AI that helps write one.

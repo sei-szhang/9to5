@@ -117,6 +117,11 @@
                           "required": [],
                           "additionalProperties": false,
                           "minProperties": 1
+                        },
+                        "promptId": {
+                          "description": "The work prompt (dialogue bank) this talk asks. Left out, one is drawn from the person's prompts that no other day names.",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
                         }
                       },
                       "required": [

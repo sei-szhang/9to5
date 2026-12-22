@@ -9,6 +9,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 - Avatars are separate from variants, with optional strengths and weaknesses; variants file
   version 2 (SCR-620, #212).
+- A work talk can name its prompt for a day (SCR-710). Designs of premade scenarios live in
+  [scenario-designs/](scenario-designs/README.md), Launch Week first.
 
 ## 2.0 (2026-12-22)
 

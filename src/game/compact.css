@@ -209,9 +209,6 @@
   .play__map-results {
     flex: 0 1 8rem;
   }
-  .play__map-hint {
-    display: none;
-  }
   .play__controls div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;

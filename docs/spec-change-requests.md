@@ -1456,3 +1456,13 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a scenario may have an audio bank (Library, `lib/audio-bank.json`, files in `lib/audio/`) and a sound layout (Manifest, `cfg/sounds.json`): music per floor, sounds for ten events, and wordless greeting voices for coworkers. A missing file is silent. Settings has an Audio tab after Graphics and display (mute; music, effects and voice volumes). The main menu screens play `src/app/menu/music/main-menu.*` when the build has it. The Audio element's Create from AI gives one prompt per file for any audio AI, built from the scenario.
 - Reason: human asked for it.
 - Impact on other modules / phases: `workweek`, `game`, `sim` (an `AccessRefused` event), settings, editor. Additive data format; older scenarios are unchanged and silent. No audio ships with the game beyond test tones in the Full Scenario Test.
+
+## SCR-864: A legend under the maps
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: the Blueprint View and the full map show a compact legend of their symbols, from one
+  shared component. It replaces the help sentence under the full map.
+- Reason: human asked for it.
+- Impact on other modules / phases: `ui` gains `MapLegend`.

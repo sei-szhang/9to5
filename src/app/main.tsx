@@ -4,12 +4,16 @@ import { App } from "./App";
 import { createServices } from "./composition-root";
 import { SpikeRunner, exposeDiagnostics } from "./diagnostics/spike-runner";
 import { createRouter } from "./router";
+import { dropOldCheckpoints } from "./scenarios/progress";
 
 /** Boots the app: wires services, then renders the shell (doc 02 §3). */
 async function main(): Promise<void> {
   const root = document.getElementById("app");
   if (!root) throw new Error("Missing #app element");
   const services = await createServices();
+  await dropOldCheckpoints(services.storage).catch((error: unknown) => {
+    services.logger.warn("app", `Old checkpoints were not removed: ${String(error)}`);
+  });
   const route = createRouter();
   const spikes = new SpikeRunner(services);
   exposeDiagnostics(spikes);

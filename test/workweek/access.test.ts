@@ -1,7 +1,5 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { decodeSave, encodeSave } from "../../src/game/save-codec";
-import type { RunSave } from "../../src/game/Scorecard";
 import { validateBlueprint } from "../../src/plan";
 import {
   accessNames,
@@ -147,7 +145,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
     expect(access.rewardNames(undefined)).toEqual([]);
   });
 
-  it("keeps unlocks in the checkpoint and goes back to exactly those", () => {
+  it("keeps unlocks in a run snapshot and goes back to exactly those", () => {
     const run = newRun();
     run.advance(0, 540);
     const start = run.snapshot();
@@ -155,8 +153,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
     const q = quiz.trivia!.questions[0]!;
     run.answer(quiz.id, q.id, q.correctChoiceId);
     run.advance(1, 540);
-    const text = encodeSave({ day: 1, run: run.snapshot(), stats: {} } as unknown as RunSave);
-    const saved = decodeSave(text)!.run!;
+    const saved = structuredClone(run.snapshot());
 
     const again = newRun();
     again.restore(saved);

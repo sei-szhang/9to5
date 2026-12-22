@@ -63,7 +63,7 @@ export function applySave(save: RunSave, run: WorkWeekRun | undefined, stats: Ru
  * The end-of-day scorecard (human feedback 26): one row per metric, a column per weekday and a
  * total, EP and PP highlighted. The day is saved on its own (round-3b 12): Monday–Thursday offer
  * the next day, Friday offers a new week, and "End run" goes back to the menu with the EP and PP
- * banked so far.
+ * banked so far. The run is not saved (SCR-310).
  */
 export function Scorecard(props: {
   readonly day: number;
@@ -89,7 +89,7 @@ export function Scorecard(props: {
         <p class="play__dialog-sub">
           {last
             ? "Your week, day by day. Your EP and PP are banked."
-            : `Your day so far. Saved: ${weekdayName(day + 1)} morning is your checkpoint, and your EP and PP are banked.`}
+            : "Your day so far. Your EP and PP are banked. Ending the run or leaving drops the run."}
         </p>
         <ScoreTable day={day} rows={rows} />
         {props.run ? (
@@ -155,12 +155,11 @@ export function QuitButton(props: {
     );
   }
   return (
-    <div class="scorecard__confirm" role="alertdialog" aria-label="Quit to the menu?">
-      <span>
-        You have {String(props.ep)} EP and {String(props.pp)} PP in this run. EP and PP are banked
-        when a day ends, so quitting now drops what you earned since. Your last morning checkpoint
-        stays.
-      </span>
+    <div class="play__quit" role="alertdialog" aria-label="Quit to the menu?">
+      <p>
+        You have {String(props.ep)} EP and {String(props.pp)} PP in this run. This run is not saved.
+        EP and PP are banked when a day ends, so quitting now drops what you earned since.
+      </p>
       <Button variant="danger" onClick={props.onQuit} autoFocus>
         Quit anyway
       </Button>
@@ -185,7 +184,7 @@ export function SavesList(props: {
     <section class="scorecard__saves" aria-label="Saves">
       <h3>Saves</h3>
       <p class="muted">
-        The start of the run is always here. Each day end saves the next morning by itself.
+        Go back within this run. Nothing here is kept once you leave the scenario.
       </p>
       <ul>
         <li>
@@ -206,7 +205,7 @@ export function SavesList(props: {
                 props.onResume(s);
               }}
             >
-              {weekdayName(s.day)} 9:00 AM (saved after {weekdayName(s.day - 1)})
+              {weekdayName(s.day)} 9:00 AM (after {weekdayName(s.day - 1)})
             </Button>
           </li>
         ))}

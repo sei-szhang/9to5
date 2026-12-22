@@ -13,7 +13,7 @@
         2.0,
         4.6
       ],
-      "ambientPoolId": "delivery-ambient",
+      "ambientPoolId": "office-ambient",
       "days": [
         {
           "day": "mon",
@@ -67,7 +67,7 @@
         4.0,
         4.9
       ],
-      "ambientPoolId": "quality-ambient",
+      "ambientPoolId": "review-ambient",
       "days": [
         {
           "day": "mon",
@@ -121,7 +121,7 @@
         6.0,
         4.6
       ],
-      "ambientPoolId": "quality-ambient",
+      "ambientPoolId": "review-ambient",
       "days": [
         {
           "day": "mon",

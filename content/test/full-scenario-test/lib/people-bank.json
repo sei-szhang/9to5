@@ -4,61 +4,12 @@
   "id": "fst-coworkers",
   "personalities": [
     {
-      "id": "delivery-focused",
-      "label": "Delivery focused",
-      "capital": "assertiveness",
+      "id": "expert",
+      "label": "Expert",
+      "capital": "competence",
       "socialCapital": {
-        "assertiveness": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ],
         "competence": [
           {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          }
-        ]
-      }
-    },
-    {
-      "id": "risk-aware",
-      "label": "Risk aware",
-      "capital": "conventionality",
-      "socialCapital": {
-        "conventionality": [
-          {
             "min": 6,
             "max": 9
           },
@@ -69,34 +20,6 @@
           {
             "min": 6,
             "max": 9
-          }
-        ],
-        "warmth": [
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          }
-        ],
-        "competence": [
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
           }
         ]
       }
@@ -119,90 +42,103 @@
             "min": 6,
             "max": 9
           }
-        ],
+        ]
+      }
+    },
+    {
+      "id": "driver",
+      "label": "Driver",
+      "capital": "assertiveness",
+      "socialCapital": {
+        "assertiveness": [
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "keeper",
+      "label": "Keeper",
+      "capital": "conventionality",
+      "socialCapital": {
         "conventionality": [
           {
-            "min": 2,
-            "max": 3
+            "min": 6,
+            "max": 9
           },
           {
-            "min": 2,
-            "max": 3
+            "min": 6,
+            "max": 9
           },
           {
-            "min": 2,
-            "max": 3
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
+            "min": 6,
+            "max": 9
           }
         ]
       }
     },
     {
-      "id": "expert",
-      "label": "Expert",
-      "capital": "competence",
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          }
-        ],
-        "warmth": [
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          }
-        ]
-      }
+      "id": "mentor",
+      "label": "Mentor",
+      "capitals": [
+        "competence",
+        "warmth"
+      ]
     },
     {
-      "id": "new-starter",
-      "label": "New starter",
-      "color": "#8A8A8A"
+      "id": "strategist",
+      "label": "Strategist",
+      "capitals": [
+        "competence",
+        "assertiveness"
+      ]
+    },
+    {
+      "id": "auditor",
+      "label": "Auditor",
+      "capitals": [
+        "competence",
+        "conventionality"
+      ]
+    },
+    {
+      "id": "champion",
+      "label": "Champion",
+      "capitals": [
+        "warmth",
+        "assertiveness"
+      ]
+    },
+    {
+      "id": "diplomat",
+      "label": "Diplomat",
+      "capitals": [
+        "warmth",
+        "conventionality"
+      ]
+    },
+    {
+      "id": "captain",
+      "label": "Captain",
+      "capitals": [
+        "assertiveness",
+        "conventionality"
+      ]
+    },
+    {
+      "id": "regular",
+      "label": "Regular",
+      "capitals": []
     }
   ],
   "people": [
@@ -210,7 +146,7 @@
       "id": "devon",
       "name": "Devon Hale",
       "title": "Delivery lead",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "person": {
         "height": "tall",
         "size": "large",
@@ -220,71 +156,13 @@
         "hairColor": "#2b1b12",
         "face": "happy"
       },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "warmth": [
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 2
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 1
-          }
-        ]
-      },
       "manner": "Brisk and upbeat, talks in next steps"
     },
     {
       "id": "mira",
       "name": "Mira Chen",
       "title": "Quality engineer",
-      "personalityId": "risk-aware",
+      "personalityId": "auditor",
       "person": {
         "height": "short",
         "size": "small",
@@ -293,71 +171,13 @@
         "hair": false,
         "hairColor": "#000000",
         "face": "neutral"
-      },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "warmth": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 1
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          }
-        ],
-        "conventionality": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 2
-          }
-        ]
       }
     },
     {
       "id": "sam",
       "name": "Sam Ortiz",
       "title": "Facilities coordinator",
-      "personalityId": "risk-aware",
+      "personalityId": "host",
       "person": {
         "height": "medium",
         "size": "medium",
@@ -366,43 +186,13 @@
         "hair": true,
         "hairColor": "#d9b45a",
         "face": "sad"
-      },
-      "socialCapital": {
-        "warmth": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 2
-          }
-        ]
       }
     },
     {
       "id": "priya",
       "name": "Priya Nair",
       "title": "Office manager",
-      "personalityId": "host",
+      "personalityId": "diplomat",
       "person": {
         "height": "short",
         "size": "small",
@@ -417,7 +207,7 @@
       "id": "theo",
       "name": "Theo Brandt",
       "title": "Mail clerk",
-      "personalityId": "expert",
+      "personalityId": "keeper",
       "person": {
         "height": "tall",
         "size": "medium",
@@ -432,7 +222,7 @@
       "id": "lena",
       "name": "Lena Fischer",
       "title": "Program manager",
-      "personalityId": "delivery-focused",
+      "personalityId": "champion",
       "person": {
         "height": "medium",
         "size": "large",
@@ -441,7 +231,95 @@
         "hair": true,
         "hairColor": "#a0522d",
         "face": "happy"
+      },
+      "socialCapital": {
+        "competence": [
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": -1,
+            "max": 1
+          }
+        ],
+        "warmth": [
+          {
+            "min": 4,
+            "max": 6
+          },
+          {
+            "min": 4,
+            "max": 6
+          },
+          {
+            "min": 4,
+            "max": 6
+          }
+        ],
+        "assertiveness": [
+          {
+            "min": 4,
+            "max": 6
+          },
+          {
+            "min": 4,
+            "max": 6
+          },
+          {
+            "min": 4,
+            "max": 6
+          }
+        ],
+        "conventionality": [
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": -1,
+            "max": 1
+          },
+          {
+            "min": -1,
+            "max": 1
+          }
+        ]
       }
+    },
+    {
+      "id": "ada",
+      "name": "Ada Kovacs",
+      "title": "Trainer",
+      "personalityId": "mentor"
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno Salas",
+      "title": "Planner",
+      "personalityId": "strategist"
+    },
+    {
+      "id": "colette",
+      "name": "Colette Ngata",
+      "title": "Office captain",
+      "personalityId": "captain"
+    },
+    {
+      "id": "dario",
+      "name": "Dario Venn",
+      "title": "Systems specialist",
+      "personalityId": "expert"
+    },
+    {
+      "id": "elin",
+      "name": "Elin Moss",
+      "title": "Temp",
+      "personalityId": "regular"
     }
   ]
 }

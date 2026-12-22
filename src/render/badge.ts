@@ -118,7 +118,7 @@ export function drawBadge(
   badge: CoworkerBadge | undefined,
   name: string,
   title: string,
-  personality: { readonly label: string; readonly color: string },
+  personality: { readonly label: string; readonly color: string; readonly color2?: string },
 ): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = W;
@@ -152,6 +152,10 @@ export function drawBadge(
   g.fill();
   g.fillStyle = personality.color;
   g.fillRect(lx + 10, 55, 16, 16);
+  if (personality.color2) {
+    g.fillStyle = personality.color2;
+    g.fillRect(lx + 18, 55, 8, 16);
+  }
   g.fillStyle = "#ffffff";
   g.fillText(line, lx + 32, 64);
   return canvas;

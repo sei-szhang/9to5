@@ -9,7 +9,7 @@ import { navGuard } from "../leave-guard";
 import { isPackageFile } from "../../workweek";
 import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { AiPane } from "./AiPane";
-import { byGame, peekFormat, PUZZLE_BANK, tabLabels, USES } from "./formats";
+import { byGame, dependenciesOf, peekFormat, PUZZLE_BANK, tabLabels } from "./formats";
 import { PuzzlePreviewTab } from "./PuzzlePreviewTab";
 import { checkVersions, type VersionProblem } from "./versions";
 import { FileActions, JsonFile } from "./JsonFile";
@@ -81,6 +81,7 @@ export function ScenarioViewer(props: {
         items={(["blueprint", "manifest", "library", "ai"] as const).map((id) => ({
           id,
           label: TOP_LABEL[id],
+          section: id === "ai" ? undefined : id,
           dirty: id !== "ai" && d.tabDirty(id),
           missing: id === "blueprint" && d.floorFile === undefined,
         }))}
@@ -404,6 +405,7 @@ function TabBody(props: {
         <FileTabs
           {...shared}
           {...pickOf(props, "manifest")}
+          section="manifest"
           empty="This scenario has no Manifest elements."
         />
       ) : null}
@@ -428,6 +430,7 @@ function TabBody(props: {
         <FileTabs
           {...shared}
           {...pickOf(props, "library")}
+          section="library"
           empty="This scenario has no Library elements."
           assets={{
             files: d.assets,
@@ -448,22 +451,54 @@ interface Picked {
   readonly library?: string;
 }
 
-/** The scenario's files that `name` uses, in the order of {@link USES}, for its "Go to" buttons. */
-function linksOf(d: Draft, name: string): readonly { name: string; label: string }[] {
+/** The scenario's files that `name` uses, in tab order, for its "Dependencies" buttons. */
+function linksOf(d: Draft, name: string): readonly Link[] {
   const formatOfFile = d.formatOfName;
-  const all = [...d.groups.blueprint, ...d.groups.manifest, ...d.groups.library];
-  return (USES[formatOfFile(name) ?? ""] ?? []).flatMap((format) => {
-    const files = all.filter((n) => formatOfFile(n) === format);
-    // The banks of the games are one element, so one button.
-    if (format === PUZZLE_BANK) {
-      const first = byGame(files, (n) => d.texts.get(n))[0];
-      return first === undefined ? [] : [{ name: first, label: "Minigames" }];
-    }
-    return files.map((n) => ({
-      name: n,
-      label: n === d.floorFile ? "Blueprint" : (d.labels.get(n) ?? n),
-    }));
+  const uses = dependenciesOf(formatOfFile(name) ?? "");
+  // In the order of the tabs: the sections, then each section's sub-tabs.
+  return SECTIONS.flatMap((section) => {
+    const { files, games } = tabOrder(d.groups[section], formatOfFile, (n) => d.texts.get(n));
+    const links = files
+      .filter((n) => uses.includes(formatOfFile(n) ?? ""))
+      .map((n) => ({
+        name: n,
+        section,
+        label: n === d.floorFile ? "Blueprint" : (d.labels.get(n) ?? n),
+      }));
+    // The banks of the games are one element, so one button, where their one tab is.
+    const first = games[0];
+    if (first !== undefined && uses.includes(PUZZLE_BANK))
+      links.push({ name: first, section, label: "Minigames" });
+    return links;
   });
+}
+
+/** The sections in the order of their tabs. */
+const SECTIONS = ["blueprint", "manifest", "library"] as const;
+type Section = (typeof SECTIONS)[number];
+
+interface Link {
+  readonly name: string;
+  readonly label: string;
+  readonly section: Section;
+}
+
+/**
+ * A section's files in the order of its sub-tabs: the furnishing bank (the Assets tab), the other
+ * files, then the puzzle banks, which share the Minigames tab.
+ */
+function tabOrder(
+  names: readonly string[],
+  formatOf: (name: string) => string | undefined,
+  textOf: (name: string) => string | undefined,
+) {
+  const bank = names.find((n) => formatOf(n) === FURNISHING_BANK);
+  const games = byGame(
+    names.filter((n) => formatOf(n) === PUZZLE_BANK),
+    textOf,
+  );
+  const plain = names.filter((n) => n !== bank && !games.includes(n));
+  return { bank, games, files: [...(bank === undefined ? [] : [bank]), ...plain] };
 }
 
 /** The files and picked sub-tab of Manifest or Library; the key keeps their state apart. */
@@ -797,6 +832,8 @@ function Tabs<T extends string>(props: {
   readonly items: readonly {
     readonly id: T;
     readonly label: string;
+    /** Colors a section's tab. */
+    readonly section?: Section | undefined;
     readonly dirty: boolean;
     readonly missing?: boolean;
     readonly disabled?: boolean;
@@ -816,7 +853,7 @@ function Tabs<T extends string>(props: {
           aria-selected={props.active === t.id}
           disabled={t.disabled === true}
           title={t.hint}
-          class={`fp-tab${props.active === t.id ? " fp-tab--active" : ""}${t.missing ? " fp-tab--missing" : ""}`}
+          class={`fp-tab${props.active === t.id ? " fp-tab--active" : ""}${t.missing ? " fp-tab--missing" : ""}${t.section ? ` scn-section--${t.section}` : ""}`}
           onClick={() => {
             props.onPick(t.id);
           }}
@@ -876,6 +913,7 @@ interface FilesProps {
   /** The scenario's picture files, for the Images and Pictures previews (SCR-550). */
   readonly images: AssetsProps;
   readonly files: readonly string[];
+  readonly section: Section;
   readonly empty: string;
   readonly row: ScenarioSummary;
   readonly texts: Texts;
@@ -885,7 +923,7 @@ interface FilesProps {
   readonly formatOf: (name: string) => string | undefined;
   readonly labels: ReadonlyMap<string, string>;
   readonly problems: readonly VersionProblem[];
-  readonly links: (name: string) => readonly { name: string; label: string }[];
+  readonly links: (name: string) => readonly Link[];
   readonly onGo: (name: string) => void;
   readonly onChange: (name: string, text: string) => void;
   readonly onSave: (name: string) => void;
@@ -956,14 +994,11 @@ function FileTabs(
   },
 ): JSX.Element {
   const { assets } = props;
-  const bank = assets ? props.files.find((n) => props.formatOf(n) === FURNISHING_BANK) : undefined;
+  const { bank, games, files } = tabOrder(props.files, props.formatOf, (n) => props.texts.get(n));
   const assetsId = assets ? (bank ?? ASSETS_TAB) : undefined;
-  const games = byGame(
-    props.files.filter((n) => props.formatOf(n) === PUZZLE_BANK),
-    (n) => props.texts.get(n),
-  );
-  const plain = props.files.filter((n) => n !== bank && !games.includes(n));
-  const ids = [...(assetsId === undefined ? [] : [assetsId]), ...plain, ...games];
+  // A Library without a furnishing bank still has its Assets tab, for the models.
+  const added = assetsId !== undefined && bank === undefined ? [assetsId] : [];
+  const ids = [...added, ...files, ...games];
   const current = ids.find((n) => n === props.picked) ?? ids[0];
   if (current === undefined) return <p class="muted">{props.empty}</p>;
   const fileTab = (n: string, label: string) => ({
@@ -1096,7 +1131,7 @@ function FileBody(
           onChange={(t) => {
             props.onChange(current, t);
           }}
-          extra={<GoTo links={props.links(current)} onGo={props.onGo} />}
+          extra={<GoTo links={props.links(current)} from={props.section} onGo={props.onGo} />}
         />
       ) : sub === "schema" ? (
         <SchemaView format={format ?? ""} text={text} />
@@ -1113,7 +1148,9 @@ function FileBody(
 
 /** "Dependencies:" and a button that opens the Edit tab of each file the current one uses. */
 function GoTo(props: {
-  readonly links: readonly { name: string; label: string }[];
+  readonly links: readonly Link[];
+  /** The section of the current element: a button that leaves it is marked. */
+  readonly from: Section;
   readonly onGo: (name: string) => void;
 }): JSX.Element | null {
   if (props.links.length === 0) return null;
@@ -1124,13 +1161,14 @@ function GoTo(props: {
         <button
           key={l.name}
           type="button"
-          class="ui-button ui-button--small"
-          title={`Open ${l.name}`}
+          class={`ui-button ui-button--small scn-dep scn-section--${l.section}`}
+          title={`Open ${l.name} (${TOP_LABEL[l.section]}${l.section === props.from ? "" : ", another section"})`}
           onClick={() => {
             props.onGo(l.name);
           }}
         >
           {l.label}
+          {l.section === props.from ? null : <span aria-hidden="true"> ↗</span>}
         </button>
       ))}
     </span>

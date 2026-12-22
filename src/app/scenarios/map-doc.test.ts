@@ -35,7 +35,7 @@ describe("the scenario map page (SCR-100)", () => {
     const diagram = /```mermaid\n([\s\S]*?)```/.exec(doc)?.[1] ?? "";
     const nodes = new Map<string, string>();
     for (const [, id, label, kind] of diagram.matchAll(
-      /^ +(\w+)\[(\w+)\](?::::(manifest|blueprint))?$/gm,
+      /^ +(\w+)\[(\w+)\](?::::(manifest|blueprint|library))?$/gm,
     )) {
       const group = kind ?? "library";
       const format = FORMATS.find((f) => f.group === group && f.label === label)?.format;

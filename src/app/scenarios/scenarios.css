@@ -71,7 +71,9 @@
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
-  margin-top: 0;
+  justify-content: flex-end;
+  align-self: center;
+  margin: 0 0 0 auto;
 }
 .scn-storage__dot {
   width: 0.6rem;
@@ -341,4 +343,44 @@
   display: grid;
   place-items: center;
   color: #14213d;
+}
+
+/* The three sections' colors, wherever a section is shown: its tab, the Dependencies buttons,
+   the scenario table's headings and the scenario map. Each place also names the section. */
+.scn-section--blueprint {
+  --section-color: var(--color-blueprint);
+}
+.scn-section--manifest {
+  --section-color: var(--color-manifest);
+}
+.scn-section--library {
+  --section-color: var(--color-library);
+}
+.fp-tab.scn-section--blueprint,
+.fp-tab.scn-section--manifest,
+.fp-tab.scn-section--library,
+.ui-button.scn-dep,
+.scn-table thead th.scn-section--blueprint,
+.scn-table thead th.scn-section--manifest,
+.scn-table thead th.scn-section--library,
+.scn-map [data-section] {
+  background: var(--section-color);
+  color: var(--color-ink);
+}
+.ui-button.scn-dep:hover:not(:disabled) {
+  background: var(--section-color);
+  border-color: var(--color-ink);
+}
+.scn-map [data-section] {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.scn-map [data-section="blueprint"] {
+  --section-color: var(--color-blueprint);
+}
+.scn-map [data-section="manifest"] {
+  --section-color: var(--color-manifest);
+}
+.scn-map [data-section="library"] {
+  --section-color: var(--color-library);
 }

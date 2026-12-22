@@ -1,5 +1,8 @@
 flowchart LR
   r[my-office/] --> s[my-office.scnr]
-  r --> b[bp/ blueprint]
-  r --> c[cfg/ Manifest files]
-  r --> l[lib/ Library files<br/>and 3D models]
+  r --> b[bp/ blueprint]:::blueprint
+  r --> c[cfg/ Manifest files]:::manifest
+  r --> l[lib/ Library files<br/>and 3D models]:::library
+  classDef blueprint fill:#cfe6fb,stroke:#1d5f99
+  classDef manifest fill:#d5efd2,stroke:#2e7d32
+  classDef library fill:#ffe0bd,stroke:#a85a00

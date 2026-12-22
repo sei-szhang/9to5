@@ -7,6 +7,19 @@ code; one human set the direction, approved designs and playtested.
 **The interesting part is less the game than how it was run:** one human working with a small "team"
 of AI roles, with the repository as the shared memory and automated checks as the gate.
 
+## Key wins and novel uses of AI
+
+- **One person directing many AI threads:** a coordinator splits the work and specialists build it in
+  parallel ([how](#1-a-coordinator-and-specialist-threads)).
+- **Design reviewed with the AI before building:** a living document that the AI writes and the human
+  comments on ([how](#3-designing-together-in-a-living-document)).
+- **A spec that keeps up with the code:** the AI rewrote it from the finished code, with a UI style
+  guide and a change log tied to commits ([spec](SPEC-README.md)).
+- **A game the AI can test without seeing it:** a scripted player and a real browser check every
+  change ([how](#4-testing-a-game-the-ai-cannot-see)).
+- **A product built for AI authors:** schemas, built-in prompts and a validator let any AI add content
+  ([how](#5-ai-as-the-content-author-not-only-the-coder)).
+
 ## At a glance
 
 Measured on 2026-12-22 at commit `397337d`.
@@ -59,7 +72,19 @@ architecture, data model and decision records. Three rules kept code and spec ho
 Every choice the AI made on its own can be found and overruled later. Architecture rules are also
 enforced by the build: an import that crosses a forbidden module boundary fails CI.
 
-## 3. Testing a game the AI cannot see
+## 3. Designing together in a living document
+
+The first full scenario is being designed before any of it is built:
+
+1. The AI wrote a design spec as a shared, living document: story, days, goals and open questions.
+2. As new game mechanics were merged, the AI brought the design up to date with them.
+3. The human reviews it with comments on the text itself, and the AI is asked to answer in the same
+   comment threads, including where it disagrees or sees a trade-off.
+
+The review is still going on, and the scenario is not built until the design is approved. A comment
+that changes a design costs far less than a rework of finished content.
+
+## 4. Testing a game the AI cannot see
 
 - **Headless playtest harness** ([how it works](playtest-harness.md)): a scripted player walks,
   opens doors, talks to coworkers, plays minigames and runs a full Monday to Friday, with no
@@ -72,7 +97,7 @@ enforced by the build: an import that crosses a forbidden module boundary fails 
 
 Of 252 pull-request CI runs, 206 passed, 25 failed and 21 were cancelled by a newer push.
 
-## 4. AI as the content author, not only the coder
+## 5. AI as the content author, not only the coder
 
 - **Buildings and scenarios are JSON** with published schemas, so any AI can write them and the game
   is the engine that plays them.
@@ -83,7 +108,7 @@ Of 252 pull-request CI runs, 206 passed, 25 failed and 21 were cancelled by a ne
 - **More than one AI:** ChatGPT wrote some of the inputs (early design documents, test floor plans,
   building files), and Claude built the software that reads and checks them.
 
-## 5. Spending tokens with care
+## 6. Spending tokens with care
 
 No savings were measured, so these are practices, not results.
 
@@ -118,7 +143,8 @@ Show the process, and only enough game to make it real.
 | 2 | The coordinator chat and its list of threads | Roles, briefs, parallel work |
 | 2 | One [merged pull request](https://github.com/sei-szhang/9to5/pull/206) and its checks | The gate that makes hands-off merging reasonable |
 | 1 | The [decisions log](decisions-log.md) | AI judgment is written down |
-| 3 | [Live preview](https://sei-szhang.github.io/9to5/): play part of one day in one scenario (walk, talk to a coworker, take a task, play a minigame) | It works |
+| 1 | A screenshot of one comment and its reply from a design review | Design is a conversation before it is code |
+| 2 | [Live preview](https://sei-szhang.github.io/9to5/): play part of one day in one scenario (walk, talk to a coworker, take a task, play a minigame) | It works |
 | 1 | Scenario Editor, **Copy AI instructions** | The next AI can add content |
 
 Keep the other game features for questions. The in-game **Manual** covers them. Rehearse once with

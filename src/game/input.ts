@@ -1,6 +1,7 @@
 import type { Vec2 } from "../core";
 import { screenToPlanDirection } from "../render";
 import type { FirstPersonInput } from "./first-person";
+import { KEYS } from "./keybindings";
 
 /** Keys held for movement. */
 export interface HeldKeys {
@@ -14,18 +15,27 @@ export interface HeldKeys {
   strafeRight: boolean;
 }
 
-const KEY_MAP: Record<string, keyof HeldKeys | undefined> = {
-  KeyW: "up",
-  ArrowUp: "up",
-  KeyS: "down",
-  ArrowDown: "down",
-  KeyA: "left",
-  ArrowLeft: "left",
-  KeyD: "right",
-  ArrowRight: "right",
-  KeyQ: "strafeLeft",
-  KeyE: "strafeRight",
-};
+const KEY_MAP: Record<string, keyof HeldKeys | undefined> = {};
+for (const action of [
+  "moveUp",
+  "moveDown",
+  "moveLeft",
+  "moveRight",
+  "strafeLeft",
+  "strafeRight",
+] as const) {
+  const held: keyof HeldKeys =
+    action === "moveUp"
+      ? "up"
+      : action === "moveDown"
+        ? "down"
+        : action === "moveLeft"
+          ? "left"
+          : action === "moveRight"
+            ? "right"
+            : action;
+  for (const code of KEYS[action]) KEY_MAP[code] = held;
+}
 
 /**
  * Updates held keys for a key event; returns true when the key is a movement key. The player

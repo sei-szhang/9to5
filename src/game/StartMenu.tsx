@@ -1,3 +1,4 @@
+import { isKey } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 
@@ -52,7 +53,7 @@ export function StartMenu(props: {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent): void => {
-      if (e.code !== "Escape") return;
+      if (!isKey(e, "cancel")) return;
       e.stopImmediatePropagation();
       setOpen(false);
     };

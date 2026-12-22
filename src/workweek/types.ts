@@ -32,7 +32,13 @@ export interface ReputationGate {
 
 /** A coworker's nonambient entry for one day: a work conversation or a task offer. */
 export type CoworkerOffer =
-  | { readonly type: "conversation"; readonly ep: number; readonly reputation?: ReputationGate }
+  | {
+      readonly type: "conversation";
+      readonly ep: number;
+      readonly reputation?: ReputationGate;
+      /** The work prompt to ask that day; left out, one is drawn (SCR-710). */
+      readonly promptId?: string;
+    }
   | {
       readonly type: "task";
       readonly taskId: string;

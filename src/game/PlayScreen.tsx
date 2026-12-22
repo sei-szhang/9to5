@@ -1495,8 +1495,8 @@ function DayAndComputer(props: {
             now.ww.setModal({ t: "calendar", meetingId });
           }}
           llmOn={props.chat?.available === true}
-          setBadges={(b) => {
-            props.session.current?.setCoworkerBadges(b);
+          setBadges={(badges, marks) => {
+            props.session.current?.setMarks(badges, marks);
           }}
           spot={() => props.session.current?.chatSpot()}
           onDeclineMeeting={(id) => {

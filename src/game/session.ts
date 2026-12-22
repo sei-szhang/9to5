@@ -18,6 +18,7 @@ import {
   type MinimapTransform,
   type QualityPreset,
   type RenderHandle,
+  type OverheadMark,
   type Usable,
 } from "../render";
 import {
@@ -155,7 +156,7 @@ function finishPrepare(
   return { spawn, placed, models };
 }
 
-/** The items marked overhead as usable: the computer and what fetch tasks search. */
+/** What can carry an overhead mark: the computer, what fetch tasks search, and goal rooms. */
 function usables(
   station: ComputerStation,
   models: FloorModelCache,
@@ -166,7 +167,12 @@ function usables(
     scene?.markers.find((m) => m.id === scene.startId)?.roomId ??
     roomAt(models.get(station.floorId), station.position)?.id ??
     "";
-  return [{ ...station, id: scene?.startId ?? "station", roomId: room }, ...(scene?.pickups ?? [])];
+  const computer = { ...station, id: scene?.startId ?? "station", roomId: room };
+  return [
+    { ...computer, mark: "computer" },
+    ...(scene?.pickups ?? []),
+    ...(scene?.goalRooms ?? []),
+  ];
 }
 
 /** The model cache a session starts from: the scenario's, else a new one. */
@@ -930,9 +936,13 @@ export class GameSession {
     this.renderer.setCameraLock(locked);
   }
 
-  /** What each coworker's badge shows (Work Week). */
-  setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
+  /** What each coworker's label shows, and which items and goal rooms carry a quest mark. */
+  setMarks(
+    badges: ReadonlyMap<string, CoworkerBadge | undefined>,
+    marks: ReadonlyMap<string, OverheadMark>,
+  ): void {
     this.renderer.setCoworkerBadges(badges);
+    this.renderer.setUseMarks(marks);
   }
 
   /** A chat bubble over the player (`"player"`) or a coworker; undefined clears it. */

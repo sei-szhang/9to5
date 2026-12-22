@@ -1058,3 +1058,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A day with objectives shows them in a popup at its start (the first day's are part of the intro popup) and at the top of the task list. At 17:00 the results show each goal, limit and bonus with its current value and target. A day not passed ends the run: the next day cannot be started, and the player tries the day again from its morning or ends the run. Bonus goals pay their EP on a passed day. The midday check-in sends a notice when the day is not on track.
 - Reason: Human request.
 - Impact on other modules / phases: Days and variants without objectives play as before. Saves within the run stay. A new test scenario, Test: Objectives.
+
+## SCR-560: Quest marks overhead
+- Date / milestone: 2026-12-22 / game design feedback
+- Status: implemented-pending-spec
+- Spec sections affected: replaces the constant exclamation mark over usable items (SCR-460).
+- Change: Overhead marks work like a quest system, over coworkers, items and rooms. "!" means something new: a coworker offers a task, a meeting or a work talk. "?" means a goal of the player's is done there: a talk or delivery target, an item still to be fetched, the room a carried item goes to, or the room of a meeting that can be joined now. "?" wins over "!". No mark means nothing to do there. The start computer always shows its own mark, "@".
+- Reason: Human request.
+- Impact on other modules / phases: `render` (marks), `workweek/marks.ts` (rules), `game` (wiring). No data format change.

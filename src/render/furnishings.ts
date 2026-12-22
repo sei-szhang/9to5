@@ -5,6 +5,7 @@ import type { WindowConfig } from "../world";
 import { Character } from "./character";
 import { drawBadge, type CoworkerBadge } from "./badge";
 import { drawSpeech } from "./speech";
+import { MarkMaterials, USE_MARK_HEIGHT_M } from "./use-marks";
 
 /** A placed furnishing as the renderer sees it (Work Week layout, SCR-033). */
 export interface FurnishingVisual {
@@ -159,10 +160,15 @@ function builtIn(f: FurnishingVisual): THREE.Object3D {
   return mesh;
 }
 
+/** From a coworker label's center to the bottom of the quest mark above it (screen meters). */
+const MARK_RISE_M = 0.4;
+
 /** A drawn coworker. */
 interface PersonView {
   character: Character;
   badge: THREE.Sprite;
+  /** The quest mark over the label; hidden without one and while they speak. */
+  mark: THREE.Sprite;
   visual: CoworkerVisual;
   bubble: THREE.Sprite | undefined;
 }
@@ -180,6 +186,7 @@ export class FurnishingLayer {
   private people = new Map<string, PersonView>();
   /** Text of each coworker's speech bubble (chat), kept across floor changes. */
   private speech = new Map<string, string>();
+  private readonly markMaterials = new MarkMaterials(false);
   private badges = new Map<string, CoworkerBadge | undefined>();
   private hidden: ReadonlySet<string> = new Set();
 
@@ -247,8 +254,18 @@ export class FurnishingLayer {
     );
     badge.renderOrder = 5;
     badge.position.set(c.position[0], this.elevation + 2.35, c.position[1]);
-    this.people.set(c.id, { character, badge, visual: c, bubble: undefined });
-    this.group.add(character.root, badge);
+    const mark = new THREE.Sprite();
+    mark.renderOrder = 5;
+    mark.scale.set(USE_MARK_HEIGHT_M, USE_MARK_HEIGHT_M, 1);
+    // At the label's own point, raised on screen (not in the world) so it sits clear of it from
+    // any camera angle.
+    mark.center.set(0.5, -MARK_RISE_M / USE_MARK_HEIGHT_M);
+    mark.position.copy(badge.position);
+    mark.userData.pick = "label";
+    mark.userData.anchor = c.position;
+    mark.visible = false;
+    this.people.set(c.id, { character, badge, mark, visual: c, bubble: undefined });
+    this.group.add(character.root, badge, mark);
     this.paintBadge(c.id);
     this.paintSpeech(c.id);
   }
@@ -269,6 +286,7 @@ export class FurnishingLayer {
       p.bubble.material.dispose();
       p.bubble = undefined;
     }
+    this.showPerson(p);
     const text = this.speech.get(id);
     if (text === undefined) return;
     const canvas = drawSpeech(text, p.visual.personality.color);
@@ -312,6 +330,10 @@ export class FurnishingLayer {
     material.map.colorSpace = THREE.SRGBColorSpace;
     material.needsUpdate = true;
     p.badge.scale.set(canvas.width / 110, canvas.height / 110, 1);
+    const mark = this.badges.get(id)?.mark;
+    p.mark.name = `person-mark:${id}:${mark ?? "none"}`;
+    if (mark) p.mark.material = this.markMaterials.get(mark);
+    this.showPerson(p);
   }
 
   /** How tall furnishing `id` of the shown floor is, once its model is there. */
@@ -331,6 +353,8 @@ export class FurnishingLayer {
     const shown = p.visual.floorId === this.floorId && !this.hidden.has(p.visual.roomId);
     p.character.root.visible = shown;
     p.badge.visible = shown;
+    const hasMark = this.badges.get(p.visual.id)?.mark !== undefined;
+    p.mark.visible = shown && hasMark && !this.speech.has(p.visual.id);
     if (p.bubble) p.bubble.visible = shown;
   }
 
@@ -352,6 +376,8 @@ export class FurnishingLayer {
       );
       if (c.moving === undefined) continue;
       p.badge.position.set(x, p.badge.position.y, z);
+      p.mark.position.set(x, p.mark.position.y, z);
+      p.mark.userData.anchor = c.position;
       if (p.bubble) p.bubble.position.set(x, p.bubble.position.y, z);
       p.character.root.traverse((o) => {
         o.userData.anchor = c.position;
@@ -375,7 +401,7 @@ export class FurnishingLayer {
       }
     }
     for (const p of this.people.values()) {
-      this.group.remove(p.character.root, p.badge);
+      this.group.remove(p.character.root, p.badge, p.mark);
       if (p.bubble) {
         this.group.remove(p.bubble);
         p.bubble.material.map?.dispose();
@@ -393,5 +419,6 @@ export class FurnishingLayer {
   /** Frees GPU resources. */
   dispose(): void {
     this.clear();
+    this.markMaterials.dispose();
   }
 }

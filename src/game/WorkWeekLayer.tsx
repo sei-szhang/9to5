@@ -8,6 +8,9 @@ import {
   accessNames,
   checkInNotice,
   basePp,
+  coworkerMark,
+  itemMarks,
+  type QuestMark,
   WorkWeekRun,
   MeetingRoomWatcher,
   startingNotice,
@@ -119,6 +122,11 @@ export function epicNotice(e: EpicDefinition): string {
   return `Epic complete: ${e.name}.${reward}`;
 }
 
+type SetBadges = (
+  badges: ReadonlyMap<string, CoworkerBadge | undefined>,
+  marks: ReadonlyMap<string, QuestMark>,
+) => void;
+
 /** The run of a Work Week scenario, made once per screen. */
 export function useWorkWeekRun(
   scenario: Scenario | undefined,
@@ -172,7 +180,8 @@ export function WorkWeekLayer(props: {
   /** For the People directory. */
   readonly directory: PeopleSource;
   readonly hud: HudState | undefined;
-  readonly setBadges: (badges: ReadonlyMap<string, CoworkerBadge | undefined>) => void;
+  /** Sends the coworker labels, and the quest marks of items and goal rooms, to the 3D view. */
+  readonly setBadges: SetBadges;
   readonly modal: WorkWeekModal | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
   /** The game menu is open on top: panels show but take no input. */
@@ -489,23 +498,24 @@ export function coworkerBadges(run: WorkWeekRun): Map<string, CoworkerBadge> {
   const badges = new Map<string, CoworkerBadge>();
   for (const c of run.files.setup.coworkerPlacements) {
     const kind = run.badge(c.id);
-    badges.set(c.id, { kind, label: BADGE_LABEL[kind], social: run.socialCount(c.id) });
+    const mark = coworkerMark(run, c.id);
+    badges.set(c.id, { kind, label: BADGE_LABEL[kind], social: run.socialCount(c.id), mark });
   }
   return badges;
 }
 
-function useBadges(
-  run: WorkWeekRun,
-  hud: HudState | undefined,
-  setBadges: (badges: ReadonlyMap<string, CoworkerBadge | undefined>) => void,
-): void {
+function useBadges(run: WorkWeekRun, hud: HudState | undefined, setBadges: SetBadges): void {
   const last = useRef("");
   const badges = coworkerBadges(run);
-  const key = [...badges].map(([id, b]) => `${id}:${b.kind}:${String(b.social ?? 0)}`).join("|");
+  const marks = itemMarks(run);
+  const key = [
+    ...[...badges].map(([id, b]) => `${id}:${b.kind}:${String(b.social ?? 0)}:${b.mark ?? ""}`),
+    ...[...marks].map(([id, m]) => `${id}:${m}`),
+  ].join("|");
   useEffect(() => {
     // The 3D view exists once the HUD reports; send again whenever a badge changes.
     if (!hud || key === last.current) return;
     last.current = key;
-    setBadges(badges);
+    setBadges(badges, marks);
   }, [key, hud === undefined]);
 }

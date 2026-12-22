@@ -215,3 +215,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - EP earned on a day not passed is still banked, as for any day that ends; bonus EP is not paid.
 - A `task` or `epic` goal counts work finished on that day or earlier. `help` counts every use of Help, on a task or a conversation.
 - Carry-over is a share of the previous day's PP above its (already reduced) PP goal; it lowers only the next day's PP goals, not bonus goals. The midday check-in lists only goals and limits, not bonus goals.
+
+## D-610: Quest mark details (SCR-560)
+
+- A work talk counts as something new, so it shows "!".
+- New mail does not change the computer's "@"; the inbox line already says when mail is unread.
+- A coworker's mark sits above their label and hides while their speech bubble is up.
+- Marks hide with a room's contents, so a goal in an unexplored room shows once the room is seen.

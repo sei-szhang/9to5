@@ -1,5 +1,5 @@
 import { Rng, type Vec2 } from "../core";
-import type { CoworkerVisual, FurnishingVisual, SceneDecor } from "../render";
+import type { CoworkerVisual, FurnishingVisual, SceneDecor, Usable } from "../render";
 import type { FloorModelCache, SpawnPoint } from "../world";
 import {
   formatScenarioProblem,
@@ -9,6 +9,7 @@ import {
   type PlacedFurnishing,
   type Scenario,
   roomCenter,
+  roomMarkId,
 } from "../workweek";
 import type { ComputerStation } from "./computer";
 import type { MapMarker } from "./discovery";
@@ -36,6 +37,8 @@ export interface SessionScene {
   readonly spots: readonly Spot[];
   /** Pickups a fetch task names (a shelf, a parcel): walk up and use to take the item (SCR-190). */
   readonly pickups: readonly Spot[];
+  /** Rooms a task or meeting can end in: each carries a "?" while it is the player's goal. */
+  readonly goalRooms: readonly Usable[];
   /** Every coworker's live pose and the walkers' movement (SCR-110). */
   readonly walkers: Walkers;
   /** The start computer's placement id. */
@@ -242,6 +245,7 @@ export function sessionScene(
     station: { floorId: start.floorId, position: start.position },
     spots,
     pickups: pickupSpots(scenario),
+    goalRooms: goalRooms(scenario),
     walkers,
     greeters: greeterIds(scenario),
     startId: start.id,
@@ -249,6 +253,26 @@ export function sessionScene(
     models: scenario.world.models,
     checkFloor: (floorId) => scenario.world.checkFloor(floorId).map(formatScenarioProblem),
   };
+}
+
+/** The rooms a delivery or a meeting can end in (SCR-560). */
+function goalRooms(scenario: Scenario): Usable[] {
+  const { files } = scenario;
+  const keys = new Set([
+    ...files.taskBank.tasks.flatMap((t) =>
+      t.activity.type === "fetch" ? [t.activity.recipientKey] : [],
+    ),
+    ...files.playerSchedule.days.flatMap((d) => d.meetingCandidates.map((c) => c.roomKey)),
+  ]);
+  const rooms = new Map<string, Usable>();
+  for (const r of files.setup.roomBindings) {
+    if (!keys.has(r.key)) continue;
+    const position = roomCenter(scenario.world.spec, r.floorId, r.spaceId);
+    if (!position) continue;
+    const id = roomMarkId(r.floorId, r.spaceId);
+    rooms.set(id, { id, floorId: r.floorId, roomId: r.spaceId, position });
+  }
+  return [...rooms.values()];
 }
 
 /** A map symbol on every room that hosts a meeting, shown from the start (SCR-140). */

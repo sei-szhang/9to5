@@ -1,6 +1,8 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { checkJson, JsonEditor } from "../plans/JsonEditor";
+import { JsonEditor } from "../plans/JsonEditor";
+import { validateFile, type FileVerdict } from "./validate-file";
+import { Verdict } from "./Verdict";
 
 /**
  * One scenario JSON file in the viewer: the shared box with search and a status bar, and a
@@ -19,19 +21,21 @@ export function JsonFile(props: {
   readonly onDiscard?: () => void;
   /** A version problem found by the check, shown under the buttons. */
   readonly problem?: string | undefined;
+  /** The format this file should have, for Validate JSON; else the one the text names. */
+  readonly format?: string | undefined;
   readonly onChange: (text: string) => void;
   readonly extra?: JSX.Element | null;
 }): JSX.Element {
   const { name, text, readOnly } = props;
   const area = useRef<HTMLTextAreaElement>(null);
-  const [verdict, setVerdict] = useState("");
+  const [verdict, setVerdict] = useState<FileVerdict | undefined>();
   useEffect(() => {
     const el = area.current;
     if (!el) return;
     el.value = text ?? "";
     el.readOnly = readOnly;
     const onInput = (): void => {
-      setVerdict("");
+      setVerdict(undefined);
       props.onChange(el.value);
     };
     el.addEventListener("input", onInput);
@@ -40,10 +44,8 @@ export function JsonFile(props: {
     };
   }, []);
   const validate = (): void => {
-    const result = checkJson(area.current?.value ?? "");
-    setVerdict(result.ok ? "Valid JSON." : result.message);
+    setVerdict(validateFile(name, area.current?.value ?? "", props.format));
   };
-  const bad = verdict !== "" && verdict !== "Valid JSON.";
   return (
     <div class="scn-pane">
       <div class="scn-pane__head">
@@ -69,11 +71,9 @@ export function JsonFile(props: {
               />
             ) : null}
             {props.extra}
-            <span class={bad ? "scn-detail__missing" : "muted"} aria-live="polite">
-              {verdict}
-            </span>
           </div>
-          {props.problem ? <p class="scn-detail__missing">{props.problem}</p> : null}
+          {props.problem && !verdict ? <p class="scn-detail__missing">{props.problem}</p> : null}
+          <Verdict verdict={verdict} />
           <JsonEditor area={area} label={name} />
         </>
       )}

@@ -63,7 +63,8 @@ describe("Work Week 1.1 run", () => {
     const offer = run.view("mira-at-office")?.offer;
     expect(offer?.task.id).toBe("planning-check");
     expect(run.accept(offer?.id ?? "")?.trivia?.questions.length).toBe(1);
-    expect(run.badge("mira-at-office")).toBe("ambient");
+    // With the task taken, their meeting invitation shows next.
+    expect(run.badge("mira-at-office")).toBe("meeting");
   });
 
   it("answers a five-choice question and completes the quiz", () => {

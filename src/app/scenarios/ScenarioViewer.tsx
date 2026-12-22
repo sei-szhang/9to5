@@ -12,6 +12,7 @@ import { AiPane } from "./AiPane";
 import { peekFormat, tabLabels, USES } from "./formats";
 import { checkVersions, type VersionProblem } from "./versions";
 import { FileActions, JsonFile } from "./JsonFile";
+import { SchemaView } from "./SchemaView";
 import { metaFileOf, newMeta } from "./meta";
 import { copyScenario, textsOfFolder } from "./store";
 import { refreshDraft, saveDraft, type DraftState } from "./draft-ops";
@@ -854,7 +855,7 @@ interface FilesProps {
   readonly onDiscard: (name: string) => void;
 }
 
-type FileSub = "edit" | "glb" | "ai";
+type FileSub = "edit" | "schema" | "glb" | "ai";
 
 /** Refresh, Export zip and Help of the scenario header (SCR-100, SCR-101). */
 function HeaderTools(props: {
@@ -977,8 +978,11 @@ function FileBody(
   const sub = hasFile ? picked : "glb";
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
+  // From the saved text, so a typo in "format" is reported rather than changing the schema.
+  const format = peekFormat(props.baseline.get(current) ?? text).format;
   const items: { id: FileSub; label: string; dirty: boolean }[] = [
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
+    ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
     ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
     ...(hasFile ? [{ id: "ai" as const, label: "Create from AI", dirty: false }] : []),
   ];
@@ -1001,6 +1005,7 @@ function FileBody(
           dirty={dirty}
           saveLabel={current.split("/").pop() ?? current}
           problem={props.problems.find((p) => p.file === current)?.message}
+          format={format}
           onSave={() => {
             props.onSave(current);
           }}
@@ -1012,6 +1017,8 @@ function FileBody(
           }}
           extra={<GoTo links={props.links(current)} onGo={props.onGo} />}
         />
+      ) : sub === "schema" ? (
+        <SchemaView format={format ?? ""} text={text} />
       ) : (
         <AiPane
           scope={{ kind: "file", name: current }}
@@ -1108,7 +1115,7 @@ function FloorEdit(
   );
 }
 
-type FloorSub = "edit" | "view" | "ai";
+type FloorSub = "edit" | "schema" | "view" | "ai";
 
 /** Whether the blueprint text can be shown as a map; re-checked shortly after typing stops. */
 function useViewable(text: string | undefined): boolean {
@@ -1169,6 +1176,7 @@ function FloorSpecTab(props: {
         onPick={setSub}
         items={[
           { id: "edit" as const, label: "Edit", dirty },
+          { id: "schema" as const, label: "Schema", dirty: false },
           ...(isSpec
             ? [
                 {
@@ -1186,6 +1194,7 @@ function FloorSpecTab(props: {
       <div hidden={active !== "edit"}>
         <FloorEdit {...props} dirty={dirty} isSpec={isSpec} actions={actions} />
       </div>
+      {active === "schema" ? <SchemaView format="9to5-blueprint" text={text} /> : null}
       {active === "view" && file !== undefined && text !== undefined ? (
         <BlueprintView services={props.services} name={file} text={text} />
       ) : null}

@@ -5,10 +5,7 @@ import type { CoworkerBadge } from "../render";
 import {
   accessNames,
   basePp,
-  formatClock,
-  minutesOf,
   WorkWeekRun,
-  type Meeting,
   MeetingRoomWatcher,
   startingNotice,
   type BadgeKind,
@@ -28,7 +25,8 @@ import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import type { ComputerApp } from "./ComputerScreen";
-import { CalendarPanel, MeetingCard, type TeleportFn } from "./Calendar";
+import { CalendarPanel, InviteCard, type TeleportFn } from "./Calendar";
+import type { NotifyAction } from "./events";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
 import "./workweek.css";
@@ -38,7 +36,7 @@ export type WorkWeekModal =
   | { readonly t: "coworker"; readonly id: string }
   | { readonly t: "task"; readonly id: string }
   | { readonly t: "tasks" }
-  | { readonly t: "calendar" }
+  | { readonly t: "calendar"; readonly meetingId?: string }
   | { readonly t: "meeting-join"; readonly id: string }
   | { readonly t: "meeting"; readonly id: string };
 
@@ -48,13 +46,14 @@ export function isMeetingModal(m: WorkWeekModal | undefined): boolean {
 }
 
 const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
+  meeting: "Meeting invite",
   ambient: "Chat",
   conversation: "Work talk",
   task: "Task offer",
 };
 
 /** What the Work Week layer tells the player through the shared notification stack. */
-export type WorkWeekNotify = (kind: "mail" | "reward", text: string) => void;
+export type WorkWeekNotify = (kind: "mail" | "reward", text: string, action?: NotifyAction) => void;
 
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
 export function rewardNotice(a: TaskAttempt): string {
@@ -173,6 +172,8 @@ export function WorkWeekLayer(props: {
   /** Something else (the computer, a floor choice) owns the keyboard: Q does nothing. */
   readonly keysBusy: boolean;
   readonly notify: WorkWeekNotify;
+  /** Opens the calendar with a meeting selected ("Details" on its notification). */
+  readonly onShowMeeting: (id: string) => void;
   /** An LLM is connected (social capital comes from chat then). */
   readonly llmOn?: boolean;
   /** Moves the player to a meeting room's door (the calendar teleport, SCR-140). */
@@ -186,7 +187,7 @@ export function WorkWeekLayer(props: {
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
   useRun(run);
-  useNotifications(run, hud, props.notify);
+  useNotifications(run, hud, props.notify, props.onShowMeeting);
   useBadges(run, hud, props.setBadges);
   useTasksHotkey(modal, setModal, props.paused || props.keysBusy);
   useJoinPrompt(run, hud, props.spot, modal, setModal, props.paused || props.keysBusy);
@@ -215,7 +216,13 @@ export function WorkWeekLayer(props: {
             <TaskPanel run={run} attemptId={modal.id} onClose={close} />
           ) : null}
           {modal?.t === "calendar" ? (
-            <CalendarPanel run={run} onClose={close} onTeleport={props.onTeleport} />
+            <CalendarPanel
+              key={modal.meetingId ?? ""}
+              run={run}
+              focus={modal.meetingId}
+              onClose={close}
+              onTeleport={props.onTeleport}
+            />
           ) : null}
           <MeetingDialogs
             run={run}
@@ -364,29 +371,21 @@ function TaskListPanel(props: {
 
 /** Meeting invitations still waiting for an answer (round 3 item 27: a "meeting invitation" task). */
 function PendingInvitations(props: { readonly run: WorkWeekRun }): JSX.Element | null {
-  const pending = props.run
-    .calendar()
-    .filter(
-      (e) =>
-        e.meeting.invitationId !== undefined &&
-        e.state.rsvp === "none" &&
-        (e.status === "not-started" || e.status === "starting"),
-    );
+  const pending = props.run.invitations().filter((e) => e.state.rsvp === "none");
   if (pending.length === 0) return null;
   return (
     <section aria-label="Meeting invitations">
       <h3 class="ww-cal__heading">Meeting invitations</h3>
       {pending.map((e) => (
-        <MeetingCard key={e.meeting.id} run={props.run} entry={e} />
+        <InviteCard
+          key={e.meeting.id}
+          run={props.run}
+          entry={e}
+          onRespond={(accept) => props.run.respondToInvitation(e.meeting.id, accept)}
+        />
       ))}
     </section>
   );
-}
-
-/** "New on your calendar: Team stand-up, Monday 11:00 AM." */
-export function revealNotice(m: Meeting): string {
-  const day = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][m.day] ?? "";
-  return `New on your calendar: ${m.title}, ${day} ${formatClock(minutesOf(m.start))}.`;
 }
 
 /**
@@ -397,9 +396,12 @@ function useNotifications(
   run: WorkWeekRun,
   hud: HudState | undefined,
   notify: WorkWeekNotify,
+  showMeeting: (id: string) => void,
 ): void {
   const send = useRef(notify);
   send.current = notify;
+  const show = useRef(showMeeting);
+  show.current = showMeeting;
   const day = hud?.clock?.day;
   const minute = hud?.clock?.minute;
   useEffect(() => {
@@ -437,11 +439,13 @@ function useNotifications(
       }),
       run.onMeetingStatus(({ meeting: m, status }) => {
         const e = run.calendar(m.day).find((x) => x.meeting.id === m.id);
-        if (status !== "starting" || !e || e.state.rsvp === "declined") return;
-        send.current("mail", startingNotice(m.title, e.room ?? m.spaceId));
-      }),
-      run.onMeetingRevealed((m) => {
-        send.current("mail", revealNotice(m));
+        if (status !== "starting" || !e) return;
+        send.current("mail", startingNotice(m.title, e.room ?? m.spaceId), {
+          label: "Details",
+          run: () => {
+            show.current(m.id);
+          },
+        });
       }),
     ];
     return () => {

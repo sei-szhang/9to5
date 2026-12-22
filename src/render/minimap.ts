@@ -42,7 +42,7 @@ export function fromMinimap(t: MinimapTransform, px: Vec2): Vec2 {
   return [t.min[0] + (px[0] - t.offset[0]) / t.scale, t.min[1] + (px[1] - t.offset[1]) / t.scale];
 }
 
-/** Draws rooms, walls, POIs and connectors. Redrawn only when the floor changes. */
+/** Draws rooms, walls, the computer station and connectors. Redrawn only when the floor changes. */
 export function drawMinimapBase(
   ctx: CanvasRenderingContext2D,
   model: FloorModel,
@@ -73,20 +73,16 @@ export function drawMinimapBase(
     ctx.lineTo(b[0], b[1]);
     ctx.stroke();
   }
+  // Of the blueprint's points of interest only the player's computer is drawn: nothing else
+  // among them is in the 3D world or can be used.
   for (const poi of model.pois) {
+    if (!isStationPoi(poi.id)) continue;
+    // The player's computer: a bright square with a monitor glyph (issue #40).
     const q = toMinimap(t, poi.position);
-    if (isStationPoi(poi.id)) {
-      // The player's computer: a bright square with a monitor glyph (issue #40).
-      ctx.fillStyle = "#e07a00";
-      ctx.fillRect(q[0] - 5, q[1] - 5, 10, 10);
-      ctx.fillStyle = "#4fc3f7";
-      ctx.fillRect(q[0] - 3, q[1] - 3, 6, 4);
-      continue;
-    }
-    ctx.fillStyle = "#8c52be";
-    ctx.beginPath();
-    ctx.arc(q[0], q[1], 2.5, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = "#e07a00";
+    ctx.fillRect(q[0] - 5, q[1] - 5, 10, 10);
+    ctx.fillStyle = "#4fc3f7";
+    ctx.fillRect(q[0] - 3, q[1] - 3, 6, 4);
   }
   for (const c of model.connectors) {
     const q = toMinimap(t, c.position);

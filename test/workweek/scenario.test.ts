@@ -5,7 +5,6 @@ import {
   formatScenarioProblem,
   isSolved,
   loadPackage,
-  meetingsFeasible,
   type ScenarioLoad,
 } from "../../src/workweek";
 
@@ -79,8 +78,7 @@ describe("Work Week fixture", () => {
     const bank = readJson("lib/sudoku-puzzles-bank.json");
     for (const p of bank?.puzzles ?? []) expect(isSolved(p.solution)).toBe(true);
     const wed = readJson("cfg/player-schedule-setup.json")?.days[2];
-    expect(meetingsFeasible(wed.meetingCandidates, 1)).toBe(true);
-    expect(meetingsFeasible(wed.meetingCandidates, 3)).toBe(false);
+    expect(wed.meetingCandidates.length).toBeGreaterThanOrEqual(wed.meetingsToSelect);
   });
 });
 
@@ -143,13 +141,13 @@ describe("Work Week rejections", () => {
     [
       "impossible meeting pool",
       "cfg/player-schedule-setup.json",
-      (d) => ((d.days[2].meetingsToSelect = 2), (d.days[2].meetingCandidates[1].start = "14:30")),
-      /non-overlapping meetings/,
+      (d) => (d.days[2].meetingsToSelect = 3),
+      /3 meetings cannot be picked from 2/,
     ],
     [
       "unannounced meeting that appears after it starts",
       "cfg/player-schedule-setup.json",
-      (d) => (d.days[0].meetingCandidates[0].appearsAt = "11:00"),
+      (d) => (d.days[3].meetingCandidates[0].appearsAt = "11:00"),
       /appearsAt 11:00 must be from 09:00 and before the meeting starts/,
     ],
     [

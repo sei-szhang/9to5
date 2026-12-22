@@ -84,7 +84,8 @@ instead. Faded walls take no clicks.
 view cone and symbols; a dark block above shows floor and room. Click opens the full map.
 
 **Full map** (M or Tab): one floor, floor buttons with status dots (green unlocked: visited or
-announced; yellow unknown; red locked and met), room search over all floors, live player and cone.
+announced; yellow unknown; red locked and met; with more than four floors a dropdown that says
+"(unknown)" or "(locked)" instead), room search over all floors, live player and cone.
 A floor not yet visited reads "Undiscovered". Symbols (only in explored rooms unless stated): orange
 start computer, coworkers, teal diamond usable item, purple calendar meeting room (always), pictures
 with text, red padlock for a locked door the player came near (green once open). Clicking a room,

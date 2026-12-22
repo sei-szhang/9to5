@@ -166,8 +166,10 @@ function MapFrame(props: {
 
 const STATUS_TONE = { unlocked: "ok", unknown: "warn", locked: "danger" } as const;
 const STATUS_TEXT = { unlocked: "Unlocked", unknown: "Unknown", locked: "Locked" } as const;
+/** An option cannot show the buttons' colored dot, so it says the status; unlocked is normal. */
+const STATUS_SUFFIX = { ok: "", warn: " (unknown)", danger: " (locked)" } as const;
 
-/** The floor buttons, bottom floor first, each with the color of its status (SCR-351). */
+/** The floors to switch between, bottom floor first, each with the color of its status (SCR-351). */
 function floorTabs(spec: BuildingSpec, session: GameSession) {
   return [...spec.floors]
     .sort((a, b) => a.level - b.level)
@@ -328,15 +330,7 @@ function MapHeader(props: {
   return (
     <header class="play__map-head">
       <h2>Map</h2>
-      {props.floors.length > 1 ? (
-        <Segmented
-          name="map-floor"
-          legend="Floor"
-          value={props.floorId}
-          options={props.floors.map((f) => ({ value: f.id, label: f.name, tone: f.tone }))}
-          onChange={props.onFloor}
-        />
-      ) : null}
+      <FloorSwitcher floors={props.floors} floorId={props.floorId} onFloor={props.onFloor} />
       <input
         class="play__map-search"
         type="search"
@@ -352,6 +346,43 @@ function MapHeader(props: {
       />
       <CloseButton onClose={props.onClose} />
     </header>
+  );
+}
+
+/** The most floors shown as buttons; a taller building gets a dropdown (SCR-771). */
+const MAX_FLOOR_BUTTONS = 4;
+
+function FloorSwitcher(props: {
+  readonly floors: ReturnType<typeof floorTabs>;
+  readonly floorId: string;
+  readonly onFloor: (floorId: string) => void;
+}): JSX.Element | null {
+  if (props.floors.length < 2) return null;
+  if (props.floors.length <= MAX_FLOOR_BUTTONS)
+    return (
+      <Segmented
+        name="map-floor"
+        legend="Floor"
+        value={props.floorId}
+        options={props.floors.map((f) => ({ value: f.id, label: f.name, tone: f.tone }))}
+        onChange={props.onFloor}
+      />
+    );
+  return (
+    <select
+      class="ui-input play__map-floors"
+      aria-label="Floor"
+      value={props.floorId}
+      onChange={(e) => {
+        props.onFloor(e.currentTarget.value);
+      }}
+    >
+      {props.floors.map((f) => (
+        <option key={f.id} value={f.id}>
+          {`${f.name}${STATUS_SUFFIX[f.tone]}`}
+        </option>
+      ))}
+    </select>
   );
 }
 

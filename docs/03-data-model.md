@@ -43,8 +43,8 @@ after compiling and reported as `build-*` problems.
 
 `world.buildFloorModel(spec, floorId)` gives the nav grid (0.15 m cells), room index, exact
 collision geometry with clearance maps, door list, connector zones with arrival points, windows,
-wall pictures and a renderer description. The last three floors are cached (all floors of a loaded
-scenario).
+wall pictures and a renderer description. Every floor of the building stays cached; Play builds
+them all before the first frame.
 
 ## 4. Settings
 

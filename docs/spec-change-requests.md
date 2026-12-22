@@ -735,3 +735,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A task of an epic that is not accepted yet says where to get it (Inbox, a coworker and room, a later day or mail time, a meeting) instead of "Not accepted yet". A coworker involved in a chained task says what must be finished first, or where to accept it. A notification says when finishing a task makes another available.
 - Reason: Human feedback: it was not clear why "Count the stock with Sam" could not be accepted after the parcel; it was waiting in the Inbox.
 - Impact on other modules / phases: workweek (`whereToGet`, `chainHints`, `onTaskOpened`), game.
+
+## SCR-390: Schema tab and schema validation in the Scenario Editor
+- Date / milestone: 2026-12-22 / playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: Scenario Editor layout (SCR-045, SCR-054).
+- Change: Every JSON file has a **Schema** sub-tab next to Edit, showing the schema it must match. **Validate JSON** checks syntax, format, version and that schema, and lists each problem with its path, line and what is expected. An older version also gets a note on what to change. Links between files are still checked on Save.
+- Reason: Human feedback: validation should explain why a file does not conform.
+- Impact on other modules / phases: the schema shown, checked and exported for AI comes from one place (`src/app/scenarios/schema-docs.ts`). No data formats change.

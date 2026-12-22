@@ -1,0 +1,249 @@
+{
+  "format": "9to5-variants",
+  "version": 1,
+  "id": "test-objectives-variants",
+  "variants": [
+    {
+      "id": "nia",
+      "helpCooldownHours": 2,
+      "player": {
+        "name": "Nia",
+        "title": "New hire",
+        "startRoom": {
+          "floorId": "f1-floor",
+          "spaceId": "f1-office-west"
+        },
+        "person": {
+          "height": "short",
+          "size": "small",
+          "skinColor": "#f1c9a5",
+          "clothingColor": "#7A4FA3",
+          "hair": true,
+          "hairColor": "#6b3e26",
+          "face": "happy"
+        }
+      },
+      "difficulty": "easy",
+      "start": {
+        "reputation": 25
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "meet-devon"
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 8,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          }
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 6
+            },
+            {
+              "kind": "reputation",
+              "min": 30
+            }
+          ],
+          "pick": 1,
+          "checkIn": {
+            "at": "14:00"
+          }
+        },
+        {
+          "day": "wed",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 8
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          }
+        },
+        {
+          "day": "thu",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 8
+            },
+            {
+              "kind": "social",
+              "axis": "warmth",
+              "min": 1
+            }
+          ],
+          "pick": 1
+        },
+        {
+          "day": "fri",
+          "goals": [
+            {
+              "kind": "epic",
+              "epicId": "puzzle-streak"
+            },
+            {
+              "kind": "reputation",
+              "min": 30
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "social",
+              "axis": "warmth",
+              "min": 3,
+              "ep": 5
+            }
+          ]
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 4
+      },
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
+        "level": "Objectives test.",
+        "role": "You are Nia, brand new and not yet trusted: your Reputation starts low.",
+        "goal": "Meet each day's objectives to reach the next day."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json"
+      }
+    },
+    {
+      "id": "vic",
+      "helpCooldownHours": 5,
+      "player": {
+        "name": "Vic",
+        "title": "Veteran",
+        "startRoom": {
+          "floorId": "f1-floor",
+          "spaceId": "f1-office-east"
+        },
+        "person": {
+          "height": "tall",
+          "size": "large",
+          "skinColor": "#8d5524",
+          "clothingColor": "#C2403A",
+          "hair": false,
+          "hairColor": "#000000",
+          "face": "sad"
+        }
+      },
+      "difficulty": "hard",
+      "start": {
+        "reputation": 75,
+        "social": {
+          "competence": 40,
+          "warmth": -20,
+          "assertiveness": 35,
+          "conventionality": 15
+        }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "reputation",
+              "min": 70
+            },
+            {
+              "kind": "social",
+              "axis": "competence",
+              "min": 40
+            },
+            {
+              "kind": "pp",
+              "min": 12
+            }
+          ],
+          "pick": 3,
+          "bonus": [
+            {
+              "kind": "task",
+              "taskId": "sudoku-break",
+              "ep": 3
+            }
+          ],
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 65
+            },
+            {
+              "kind": "help",
+              "max": 0
+            }
+          ],
+          "checkIn": {
+            "at": "13:00"
+          }
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 15
+            },
+            {
+              "kind": "social",
+              "axis": "assertiveness",
+              "min": 35
+            }
+          ],
+          "limits": [
+            {
+              "kind": "help",
+              "max": 1
+            }
+          ],
+          "checkIn": {
+            "at": "13:00"
+          }
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 6
+      },
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
+        "level": "Objectives test.",
+        "role": "You are Vic, a long-time favorite with a reputation to protect and a sharp tongue.",
+        "goal": "Keep your standing while you get the work done."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json"
+      }
+    }
+  ]
+}

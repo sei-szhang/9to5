@@ -34,6 +34,7 @@ import { teleportToMeeting } from "./meeting-teleport";
 import type { ComputerApp } from "./ComputerScreen";
 import { HelpApp } from "./HelpApp";
 import { IntroPopup } from "./IntroPopup";
+import { ObjectivesPopup } from "./Objectives";
 import { introOf } from "./intro";
 import { RunStats } from "./run-stats";
 import {
@@ -41,6 +42,7 @@ import {
   QuitButton,
   SavesList,
   Scorecard,
+  weekdayName,
   useRunSaves,
   type RunSave,
   type RunSaves,
@@ -119,9 +121,9 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { paused, setPaused, chatOpen, menu, setMenu } = o;
   useApplyGraphics(props.graphics, session);
   const uiScale = useUiScale(props.graphics.uiScale);
-  const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen || o.introOpen);
+  const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen || o.popupOpen);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
-  const recap = useRecap(ww, session, o.closeAll, props.progress, () => events.now());
+  const recap = useRecap(ww, session, o, props.progress, () => events.now());
   const greet = useGreeting(ww.run);
   useGameSession(props, canvas, minimap, session, {
     setHud,
@@ -278,6 +280,8 @@ function useOverlayState(intro: boolean) {
   const [sheetOpen, setSheetOpen] = useState(false);
   /** The start-of-run popup (item 7): open at the start of a run. */
   const [introOpen, setIntroOpen] = useState(intro);
+  /** The day whose objectives popup is up (SCR-531). */
+  const [briefDay, setBriefDay] = useState<number | undefined>(undefined);
   const openMap = (): void => {
     setMenu(undefined);
     setBigMap(true);
@@ -292,6 +296,10 @@ function useOverlayState(intro: boolean) {
   return {
     introOpen,
     setIntroOpen,
+    /** A start-of-run or start-of-day popup is up: the clock waits. */
+    popupOpen: introOpen || briefDay !== undefined,
+    briefDay,
+    setBriefDay,
     sheetOpen,
     setSheetOpen,
     closeAll,
@@ -336,11 +344,19 @@ function Dialogs(p: {
       {p.overlays.introOpen && p.recap.dayEnd === undefined ? (
         <IntroPopup
           intro={introOf(p.props.scenario, p.props.spec.name)}
+          objectives={p.ww.run?.dayReport(0)}
           onClose={() => {
             p.overlays.setIntroOpen(false);
           }}
         />
       ) : null}
+      <Briefing
+        day={p.recap.dayEnd === undefined ? p.overlays.briefDay : undefined}
+        run={p.ww.run}
+        onClose={() => {
+          p.overlays.setBriefDay(undefined);
+        }}
+      />
       <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
       {p.paused ? (
         <SettingsFor props={p.props} setPaused={p.setPaused} recap={p.recap} run={p.ww.run} />
@@ -448,6 +464,8 @@ interface Recap {
   readonly setDayEnd: (day: number | undefined) => void;
   /** Resumes a save, or the start of the run with undefined. */
   readonly resume: (save: RunSave | undefined) => void;
+  /** Moves on from the scorecard of day `ended` to the next morning. */
+  readonly startNextDay: (ended: number) => void;
   /** Counts one AI reply (AI Chat or a coworker's chat answer) on the run and today's column. */
   readonly countAi: () => void;
   /** The game's week minute now; undefined without a clock. */
@@ -458,7 +476,7 @@ interface Recap {
 function useRecap(
   ww: PlayWorkWeek,
   session: { current: GameSession | undefined },
-  closeAll: () => void,
+  overlays: ReturnType<typeof useOverlayState>,
   progress?: PlayProgress,
   now: () => number | undefined = () => undefined,
 ): Recap {
@@ -481,7 +499,7 @@ function useRecap(
     onDayEnd: (day) => {
       setBanking(undefined);
       void finishDay(day, run.current, stats, saves.save, progress?.onDayEnd)?.then(setBanking);
-      closeAll();
+      overlays.closeAll();
       setDayEnd(day);
     },
     resume: (save) => {
@@ -492,7 +510,14 @@ function useRecap(
       setDayEnd(undefined);
       ww.setModal(undefined);
       ww.setComputer(false);
-      closeAll();
+      overlays.closeAll();
+      overlays.setIntroOpen(false);
+      overlays.setBriefDay(target.day);
+    },
+    startNextDay: (ended) => {
+      setDayEnd(undefined);
+      overlays.setBriefDay(ended + 1);
+      session.current?.nextDay();
     },
   };
 }
@@ -514,8 +539,11 @@ function RecapCard(props: {
       run={props.run}
       banking={recap.banking?.day === day ? recap.banking : undefined}
       onNextDay={() => {
-        recap.setDayEnd(undefined);
-        props.session.current?.nextDay();
+        recap.startNextDay(day);
+      }}
+      onRetry={() => {
+        // The morning of this day: its save, or the start of the run for Monday.
+        recap.resume(recap.saves.list.find((s) => s.day === day));
       }}
       onRestart={() => {
         recap.resume(undefined);
@@ -523,6 +551,21 @@ function RecapCard(props: {
       onEndRun={props.onQuit}
     />
   );
+}
+
+/** The objectives popup of a new day, when that day has any. */
+function Briefing(props: {
+  readonly day: number | undefined;
+  readonly run: PlayWorkWeek["run"];
+  readonly onClose: () => void;
+}): JSX.Element | null {
+  const report = props.day === undefined ? undefined : props.run?.dayReport(props.day);
+  useEffect(() => {
+    // A day without objectives has no popup to close.
+    if (props.day !== undefined && !report) props.onClose();
+  }, [props.day, report === undefined]);
+  if (props.day === undefined || !report) return null;
+  return <ObjectivesPopup day={weekdayName(props.day)} report={report} onClose={props.onClose} />;
 }
 
 /** Enter-to-chat: bubbles, the chat log and coworker replies. */

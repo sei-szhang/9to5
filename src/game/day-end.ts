@@ -56,8 +56,9 @@ export function daySave(
 
 /**
  * What happens when a day ends, before the scorecard shows (round-3b 12): the day's Reputation is
- * noted, the next morning is kept for the run on screen (not after the last day) and the day's EP
- * and the run's PP are reported.
+ * noted, its objectives are closed (bonus EP paid, SCR-531), the next morning is kept for the run
+ * on screen (not after the last day, or a day not passed) and the day's EP and the run's PP are
+ * reported.
  */
 export function finishDay(
   day: number,
@@ -67,7 +68,8 @@ export function finishDay(
   report: ((info: DayEndInfo) => Promise<EpBanking>) | undefined,
 ): Promise<EpBanking> | undefined {
   stats.endDay(run?.reputation);
-  if (!isLastDay(day)) save(day);
+  const objectives = run?.closeDay(day);
+  if (!isLastDay(day) && objectives?.passed !== false) save(day);
   if (!run) return undefined;
   const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
   return report?.({ day, dayEp, pp: run.pp });

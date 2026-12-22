@@ -39,6 +39,7 @@ function scorecardText(g: Playtest, day: number): string {
       stats: g.stats,
       run: g.run,
       onNextDay: noop,
+      onRetry: noop,
       onRestart: noop,
       onEndRun: noop,
     }),

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
 import {
   accessNames,
+  checkInNotice,
   basePp,
   coworkerMark,
   itemMarks,
@@ -446,6 +447,9 @@ function useNotifications(
   }, [day, minute]);
   useEffect(() => {
     const offs = [
+      run.onCheckIn((report) => {
+        send.current("info", checkInNotice(report));
+      }),
       run.onCompleted((a) => {
         send.current("reward", rewardNotice(a));
       }),

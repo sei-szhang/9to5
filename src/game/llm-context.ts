@@ -2,6 +2,7 @@ import type { LlmMessage } from "../core";
 import {
   formatClock,
   SOCIAL_AWARD_CAP,
+  SOCIAL_DELTA_MAX,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   type SocialAxis,
@@ -155,7 +156,8 @@ const EARLIER_CHARS = 80;
 /** Axis names with their poles, for the scorer: "competence (clueless -3..+3 capable)". */
 const AXES_TEXT = SOCIAL_AXES.map((a) => {
   const i = SOCIAL_AXIS_INFO[a];
-  return `${a} (${i.low} -3..+3 ${i.high})`;
+  const max = String(SOCIAL_DELTA_MAX);
+  return `${a} (${i.low} -${max}..+${max} ${i.high})`;
 }).join(", ");
 
 const SCORER_RULES =
@@ -166,7 +168,8 @@ const SCORER_RULES =
   "axes, flattery or politeness alone is not competence, and negatives are allowed; " +
   "4) 0 means not enough information. " +
   'Reply with JSON only, exactly: {"competence":n,"warmth":n,"assertiveness":n,"conventionality":n} ' +
-  "with whole numbers n from -3 to 3.";
+  `with whole numbers n from -${String(SOCIAL_DELTA_MAX)} to ${String(SOCIAL_DELTA_MAX)}. ` +
+  "Use the whole scale: a clear impression is worth more than a point or two.";
 
 /**
  * Prompt for the social-capital scorer (round-3 item 37, SCR-090): the shared base block, the

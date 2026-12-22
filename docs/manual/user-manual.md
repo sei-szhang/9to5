@@ -27,7 +27,7 @@ anywhere unless you connect a language model in Settings.
 
 1. Open `9to5.html` and choose **Play**.
 2. Pick **Full Scenario Test**, choose a character and press **Play**.
-3. Read the **Welcome** popup: it says who you are and what your goal is. The clock waits until you
+3. Read the **Welcome** popup: it shows the first day's objectives, if any. The clock waits until you
    press **Start**.
 4. Click the computer in front of you. Open **Help!** for a short tour, then **Inbox** for your
    first tasks.
@@ -229,7 +229,7 @@ room, hears it. Replies need a language model; a thought bubble shows while one 
 
 Four scales, each from -100 to 100, shown as colored bars: competence, warmth, assertiveness and
 conventionality. With a language model, your chat messages are scored. Without one, use **Test
-social interaction** in a coworker's dialog and pick an answer. Each coworker counts up to three
+social interaction** in a coworker's dialog and pick an answer. One answer or message moves a scale by up to 10 points. Each coworker counts up to three
 times per run; the circles by their badge show how many are used.
 
 ![With a language model chat is scored; without one a test question is used](diagrams/social.svg)

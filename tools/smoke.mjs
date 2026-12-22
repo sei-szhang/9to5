@@ -102,7 +102,6 @@ try {
   // A fresh run opens with the intro (item 7); the clock waits until it is closed.
   const intro = page.getByRole("dialog", { name: "Welcome" });
   await intro.waitFor({ timeout: TIMEOUT });
-  await intro.getByText("Your goal").waitFor({ timeout: TIMEOUT });
   await intro.getByText(/click the computer/i).waitFor({ timeout: TIMEOUT });
   await shot("3-intro");
   await intro.getByRole("button", { name: /^Start/ }).click();

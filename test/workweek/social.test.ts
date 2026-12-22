@@ -8,6 +8,7 @@ import {
   checkDocument,
   dampenHalo,
   DEFAULT_SOCIAL_RANGE,
+  SOCIAL_DELTA_MAX,
   isRepeat,
   leaningsOf,
   parseScores,
@@ -34,7 +35,7 @@ describe("Social capital model (SCR-090)", () => {
       conventionality: 3,
     });
     expect(parseScores("```json\n" + ok + "\n```")).toEqual(parseScores(ok));
-    expect(parseScores('{"competence":4,"warmth":0,"assertiveness":0,"conventionality":0}')).toBe(
+    expect(parseScores('{"competence":11,"warmth":0,"assertiveness":0,"conventionality":0}')).toBe(
       undefined,
     );
     expect(parseScores('{"competence":1.5,"warmth":0,"assertiveness":0,"conventionality":0}')).toBe(
@@ -252,10 +253,24 @@ describe("People bank social capital schema", () => {
     const bad = structuredClone(bank);
     const sc = bad.people[0]?.socialCapital;
     if (!sc?.competence) throw new Error("fixture has no competence ranges");
-    sc.competence[0] = { min: -5, max: 1 };
+    sc.competence[0] = { min: -11, max: 1 };
     expect(checkDocument("people.json", bad, "9to5-people-bank").length).toBeGreaterThan(0);
     const two = structuredClone(bank);
     two.people[0]?.socialCapital?.competence?.pop();
     expect(checkDocument("people.json", two, "9to5-people-bank").length).toBeGreaterThan(0);
+  });
+});
+
+describe("the award limit (SCR-533)", () => {
+  it("is the same in the people bank schema as in the code", () => {
+    const schema = JSON.parse(
+      readFileSync("docs/workweek/schemas/people-bank.v1.schema.json", "utf8"),
+    ) as { $defs: { socialRange: { properties: Record<string, object> } } };
+    for (const end of ["min", "max"]) {
+      expect(schema.$defs.socialRange.properties[end]).toMatchObject({
+        minimum: -SOCIAL_DELTA_MAX,
+        maximum: SOCIAL_DELTA_MAX,
+      });
+    }
   });
 });

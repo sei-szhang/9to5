@@ -563,10 +563,18 @@ export class Playtest {
     return this.run.view(id);
   }
 
-  /** Walks up to a pickup (a placement id named by an object binding). */
+  /**
+   * Walks up to a pickup (a placement id named by an object binding). Furniture without its own
+   * approach point is walked up to as far as it allows; true when the player can then use it.
+   */
   walkToPickup(id: string): boolean {
     const spot = this.pickupSpot(id);
-    return this.walkTo(spot.floorId, spot.approach);
+    this.walkTo(spot.floorId, spot.approach);
+    return this.canUsePickup(spot);
+  }
+
+  private canUsePickup(s: Spot): boolean {
+    return s.floorId === this.floorId() && this.distanceTo(s.position) <= SPOT_USE_M;
   }
 
   private pickupSpot(id: string): Spot {
@@ -578,14 +586,14 @@ export class Playtest {
   /** Uses a pickup as a click would: only within reach. Returns the attempts that got their item. */
   pickUp(id: string): TaskAttempt[] | undefined {
     const s = this.pickupSpot(id);
-    if (s.floorId !== this.floorId() || this.distanceTo(s.position) > SPOT_USE_M) return undefined;
+    if (!this.canUsePickup(s)) return undefined;
     return this.run.pickUp(id);
   }
 
   /** Uses a task's place as a click would: only within reach. Returns what opens there. */
   useObject(id: string): ReturnType<WorkWeekRun["useObject"]> | undefined {
     const s = this.pickupSpot(id);
-    if (s.floorId !== this.floorId() || this.distanceTo(s.position) > SPOT_USE_M) return undefined;
+    if (!this.canUsePickup(s)) return undefined;
     return this.run.useObject(id);
   }
 
@@ -716,6 +724,7 @@ export class Playtest {
       return;
     }
     if (v.step.attempt.trivia) this.answerTrivia(v.step.attempt.id);
+    else if (v.step.attempt.game) this.playGame(v.step.attempt.id);
     else this.playSudoku(v.step.attempt.id);
   }
 

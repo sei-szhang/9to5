@@ -28,6 +28,7 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
   [scenario-designs/](scenario-designs/README.md), Launch Week first.
 - A Meeting Memory level can say whose faces to match: coworkers or people made up for the level
   (SCR-711).
+- Launch Week, the first premade scenario; inbox mails keep their line breaks (D-760).
 
 ## 2.0 (2026-12-22)
 

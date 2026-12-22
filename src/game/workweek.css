@@ -100,6 +100,10 @@
 .ww-inbox__body h3 {
   margin: 0 0 var(--space-1);
 }
+/* A mail keeps the line breaks its author wrote (D-760). */
+.ww-inbox__text {
+  white-space: pre-line;
+}
 .ww-offer {
   display: grid;
   gap: var(--space-1);

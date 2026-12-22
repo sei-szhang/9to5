@@ -1,0 +1,104 @@
+{
+  "format": "9to5-endings",
+  "version": 1,
+  "id": "launch-week-endings",
+  "headlines": [
+    {
+      "id": "gets-up",
+      "title": "The penguin who gets up",
+      "text": "You stayed until midnight, all of you, with needles and cocoa. Four thousand boots, four thousand buttons. On Friday two thousand penguins fell over at the same time, and two thousand penguins got up.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "decision-vote",
+          "choiceId": "sew"
+        }
+      ]
+    },
+    {
+      "id": "one-button",
+      "title": "Some assembly, and one button, required",
+      "text": "Every box had a penguin, a needle and one brass button. The children fixed him themselves. By Saturday they had also fixed two bears, a clock and somebody’s uncle’s hat.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "decision-vote",
+          "choiceId": "box"
+        }
+      ]
+    },
+    {
+      "id": "honest-penguin",
+      "title": "An honest penguin",
+      "text": "The first hundred went out free, with a letter: “We got this wrong. Here is how to put it right.” Rosa has answered three hundred letters since. Not one of them is a complaint.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "decision-vote",
+          "choiceId": "letter"
+        }
+      ]
+    },
+    {
+      "id": "winifred-decides",
+      "title": "Winifred’s way",
+      "text": "You were not in the room when it was decided, so Winifred did it alone, with a needle, a lamp and one button at a time. She says she enjoyed it. She has done it before."
+    }
+  ],
+  "lines": [
+    {
+      "id": "with-otto",
+      "text": "Otto hung your first pinned wing over the bench. He says it is there to cover a crack. There is no crack.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "make-it"
+        }
+      ]
+    },
+    {
+      "id": "with-ines",
+      "text": "Ines named the color after you. It is on the tin, in very small letters, next to the word “apricot”.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "dream-it"
+        }
+      ]
+    },
+    {
+      "id": "with-marcus",
+      "text": "Marcus tells every buyer that he taught you everything. You know what the price was before you got there.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "sell-it"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "text": "Winifred slides a key across the table. “Your own hook, dear. Gus has already written the name on it. Do stay.”",
+      "when": [
+        {
+          "kind": "reputation",
+          "min": 70
+        }
+      ]
+    },
+    {
+      "id": "open-door",
+      "text": "Nell says the door is open, today and next week, and that your shoes are welcome too.",
+      "when": [
+        {
+          "kind": "reputation",
+          "max": 69
+        }
+      ]
+    },
+    {
+      "id": "last-line",
+      "text": "Everyone falls over in their first week. You got up."
+    }
+  ]
+}

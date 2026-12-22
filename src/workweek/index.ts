@@ -5,7 +5,14 @@ export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
 export * from "./package";
 export * from "./access";
 export { checkAccess, type RoomRef } from "./access-check";
-export { checkScenario, indexPlan, meetingsFeasible, puzzlePool, triviaPool } from "./check";
+export {
+  checkScenario,
+  indexPlan,
+  meetingsFeasible,
+  puzzlePool,
+  requireCycles,
+  triviaPool,
+} from "./check";
 export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from "./furnish";
 export {
   buildScenarioWorld,
@@ -39,6 +46,8 @@ export {
   hashString,
   WorkWeekRun,
   type BadgeKind,
+  type EpicTask,
+  type EpicView,
   type Earning,
   type RunSnapshot,
   type CoworkerView,

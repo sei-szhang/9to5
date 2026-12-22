@@ -46,6 +46,8 @@ Meeting flow (SCR-210, D-270): join while "starting" from inside the room, the m
 
 Access (SCR-200 to SCR-204, D-260 to D-262): locked doors and closed floors per variant, unlocked by time or by a task's `unlock` reward (`src/workweek/access.ts`, check in `access-check.ts`). This replaced secure doors and restricted areas; the blueprint is version 2.
 
+Task chains and epics (SCR-240 to SCR-242, D-300): `requires` and `epicId` on tasks, `epics` in the task bank; `WorkWeekRun.missingRequirements`, `epics`, `onEpicCompleted`; `groupTasks` for the table; timing and softlock checks in `access-check.ts`.
+
 ## Key decisions
 
 - `workweek` is DOM-free and may import only `core`, `plan` and `world` (dependency-cruiser).

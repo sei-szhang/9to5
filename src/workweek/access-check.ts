@@ -205,40 +205,97 @@ function arrival(e: ReadonlyMap<string, number>, opens: (id: string) => number, 
   return Math.max(inRoom, ...(n.doors ?? []).map(opens));
 }
 
-/**
- * When each lock opens at the earliest, starting in `start`: at its time, or when the player can
- * first finish a task that unlocks it. Repeats until nothing opens earlier, so a task whose place
- * is behind its own lock never opens it.
- */
-function openingTimes(
-  files: ScenarioFiles,
-  config: AccessConfig,
-  graph: ReadonlyMap<string, readonly Edge[]>,
-  start: string,
-): Map<string, number> {
+/** When each lock opens by itself; never for those only a task opens. */
+function timedOpenings(config: AccessConfig | undefined): Map<string, number> {
   const opens = new Map<string, number>();
   const at = (d: DayTime | undefined): number => (d ? deadlineMinute(d) : NEVER);
-  for (const d of config.doors)
+  for (const d of config?.doors ?? [])
     if (d.access === "locked") opens.set(d.connectionId, at(d.unlocksAt));
-  for (const f of config.floors) if (!f.accessible) opens.set(f.floorId, at(f.unlocksAt));
-  const offers = offersOf(files).filter((o) => o.task.reward.unlock);
+  for (const f of config?.floors ?? []) if (!f.accessible) opens.set(f.floorId, at(f.unlocksAt));
+  return opens;
+}
+
+/**
+ * When each lock opens at the earliest, starting in `start`: at its time, or when the player can
+ * first finish a task or an epic that unlocks it; and when each task can first be finished, after
+ * the tasks it requires (SCR-241). Repeats until nothing gets earlier, so a task whose place is
+ * behind its own lock never opens it.
+ */
+function timeline(
+  files: ScenarioFiles,
+  config: AccessConfig | undefined,
+  graph: ReadonlyMap<string, readonly Edge[]>,
+  start: string,
+): { readonly opens: Map<string, number>; readonly finished: Map<string, number> } {
+  const opens = timedOpenings(config);
+  const offers = offersOf(files);
+  const finished = new Map<string, number>();
+  const epics = files.taskBank.epics ?? [];
   for (let changed = true; changed;) {
     changed = false;
     const open = (id: string): number => opens.get(id) ?? 0;
     const e = arrivals(graph, start, open);
+    const unlock = (ids: readonly string[] | undefined, when: number): void => {
+      for (const id of ids ?? []) {
+        if (when >= (opens.get(id) ?? 0)) continue;
+        opens.set(id, when);
+        changed = true;
+      }
+    };
     for (const o of offers) {
-      const taken = o.offeredIn ? Math.max(o.from, arrival(e, open, o.offeredIn)) : o.from;
+      const ready = Math.max(
+        o.from,
+        ...(o.task.requires ?? []).map((r) => finished.get(r) ?? NEVER),
+      );
+      const taken = o.offeredIn ? Math.max(ready, arrival(e, open, o.offeredIn)) : ready;
       if (o.offeredIn && taken >= o.offeredIn.by) continue;
       const done = Math.max(taken, ...needsOf(files, o).map((n) => arrival(e, open, n)));
       if (done >= o.by) continue;
-      for (const id of o.task.reward.unlock ?? []) {
-        if (done >= (opens.get(id) ?? 0)) continue;
-        opens.set(id, done);
+      if (done < (finished.get(o.task.id) ?? NEVER)) {
+        finished.set(o.task.id, done);
         changed = true;
       }
+      unlock(o.task.reward.unlock, done);
+    }
+    for (const epic of epics) {
+      const tasks = files.taskBank.tasks.filter((t) => t.epicId === epic.id);
+      unlock(epic.reward?.unlock, Math.max(...tasks.map((t) => finished.get(t.id) ?? NEVER)));
     }
   }
-  return opens;
+  return { opens, finished };
+}
+
+/**
+ * Chain check (SCR-241): every task with requirements that the variant offers must have an offer
+ * that comes late enough for them, even with no locks at all.
+ */
+export function checkChainTiming(
+  files: ScenarioFiles,
+  plan: Blueprint,
+  startRoom?: RoomRef,
+): ScenarioProblem[] {
+  const chained = new Map(
+    offersOf(files)
+      .filter((o) => o.task.requires)
+      .map((o) => [o.task.id, o]),
+  );
+  if (chained.size === 0) return [];
+  const starts = startsOf(files, startRoom);
+  const graph = graphOf(plan);
+  const times = starts.map((s) => timeline(files, undefined, graph, node(s)).finished);
+  return [...chained.values()]
+    .filter((o) => times.some((finished) => !finished.has(o.task.id)))
+    .map((o) => ({
+      file: o.file,
+      id: o.id,
+      message: `Task "${o.task.id}" can never be finished: it is not offered after the tasks it requires (${(o.task.requires ?? []).join(", ")}) can be done.`,
+    }));
+}
+
+function startsOf(files: ScenarioFiles, startRoom: RoomRef | undefined): readonly RoomRef[] {
+  return startRoom
+    ? [startRoom]
+    : files.furnishingLayout.placements.filter((p) => p.canStart === true);
 }
 
 /** Everything the week asks the player to reach. */
@@ -274,9 +331,7 @@ export function checkSoftlocks(
   if (!config || file === undefined) return [];
   const graph = graphOf(plan);
   const names = accessNames(plan);
-  const starts = startRoom
-    ? [startRoom]
-    : files.furnishingLayout.placements.filter((p) => p.canStart === true);
+  const starts = startsOf(files, startRoom);
   const problems = new Map<string, ScenarioProblem>();
   const report = (p: ScenarioProblem): void => {
     problems.set(`${p.file}|${p.id ?? ""}|${p.message}`, p);
@@ -292,7 +347,7 @@ export function checkSoftlocks(
       });
       continue;
     }
-    const opens = openingTimes(files, config, graph, start);
+    const { opens } = timeline(files, config, graph, start);
     const open = (id: string): number => opens.get(id) ?? 0;
     const free = arrivals(graph, start, () => 0);
     const e = arrivals(graph, start, open);
@@ -353,8 +408,8 @@ function checkUnlockRewards(
   files: ScenarioFiles,
   known: (id: string) => boolean,
 ): ScenarioProblem[] {
-  return files.taskBank.tasks.flatMap((t) =>
-    (t.reward.unlock ?? [])
+  return [...files.taskBank.tasks, ...(files.taskBank.epics ?? [])].flatMap((t) =>
+    (t.reward?.unlock ?? [])
       .filter((id) => !known(id))
       .map((id) => ({
         file: files.setup.files.taskBank,
@@ -406,5 +461,7 @@ export function checkAccess(
   startRoom?: RoomRef,
 ): ScenarioProblem[] {
   const refs = checkAccessConfig(files, plan);
-  return refs.length > 0 ? refs : checkSoftlocks(files, plan, startRoom);
+  if (refs.length > 0) return refs;
+  const chains = checkChainTiming(files, plan, startRoom);
+  return chains.length > 0 ? chains : checkSoftlocks(files, plan, startRoom);
 }

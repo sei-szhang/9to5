@@ -429,6 +429,24 @@
   border-bottom: 2px solid rgb(255 255 255 / 0.3);
   white-space: nowrap;
 }
+.ww-epic__head th {
+  border-top: 2px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.08);
+}
+.ww-epic__progress {
+  font-variant-numeric: tabular-nums;
+}
+.ww-epic .ww-table__row > th {
+  padding-left: var(--space-5, 24px);
+}
+.ww-epic__next {
+  opacity: 0.65;
+}
+.ww-offer__epic {
+  margin: 0;
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
 .ww-table__row {
   border-bottom: 1px solid rgb(255 255 255 / 0.12);
 }

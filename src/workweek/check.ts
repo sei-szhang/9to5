@@ -487,6 +487,7 @@ function checkTasks(f: ScenarioFiles, out: Out): void {
     "meeting",
     out,
   );
+  checkChains(f, out);
   const byId = new Map(f.taskBank.tasks.map((t) => [t.id, t]));
   const prompts = new Set(f.dialogueBank.prompts.map((p) => p.id));
   for (const m of f.scheduleBank.meetings) {
@@ -499,10 +500,67 @@ function checkTasks(f: ScenarioFiles, out: Out): void {
           id: m.id,
           message: `Task "${id}" cannot run in a meeting: use a trivia or minigame task.`,
         });
+      if (byId.get(id)?.requires)
+        out.push({
+          file,
+          id: m.id,
+          message: `Task "${id}" has requirements, so it cannot run in a meeting.`,
+        });
     }
     for (const id of m.promptIds ?? [])
       if (!prompts.has(id)) out.push({ file, id: m.id, message: `Unknown prompt "${id}".` });
   }
+}
+
+/** Task chains and epics (SCR-240): known ids, no cycles in `requires`, no empty epic. */
+function checkChains(f: ScenarioFiles, out: Out): void {
+  const file = f.setup.files.taskBank;
+  const epics = f.taskBank.epics ?? [];
+  duplicates(
+    file,
+    epics.map((e) => e.id),
+    "epic",
+    out,
+  );
+  const byId = new Map(f.taskBank.tasks.map((t) => [t.id, t]));
+  const known = new Set(epics.map((e) => e.id));
+  for (const t of f.taskBank.tasks) {
+    for (const id of t.requires ?? [])
+      if (!byId.has(id)) out.push({ file, id: t.id, message: `Requires unknown task "${id}".` });
+    if (t.epicId !== undefined && !known.has(t.epicId))
+      out.push({ file, id: t.id, message: `Unknown epic "${t.epicId}".` });
+  }
+  for (const e of epics)
+    if (!f.taskBank.tasks.some((t) => t.epicId === e.id))
+      out.push({ file, id: e.id, message: "The epic has no tasks." });
+  for (const cycle of requireCycles(f.taskBank.tasks))
+    out.push({
+      file,
+      id: cycle[0],
+      message: `Tasks require each other in a circle: ${[...cycle, cycle[0]].join(" → ")}.`,
+    });
+}
+
+/** Every cycle met in a depth-first walk of `requires`, each as the task ids around it. */
+export function requireCycles(tasks: readonly TaskDefinition[]): string[][] {
+  const byId = new Map(tasks.map((t) => [t.id, t]));
+  const done = new Set<string>();
+  const path: string[] = [];
+  const out: string[][] = [];
+  const visit = (id: string): void => {
+    const at = path.indexOf(id);
+    if (at >= 0) {
+      out.push(path.slice(at));
+      return;
+    }
+    if (done.has(id)) return;
+    path.push(id);
+    for (const next of byId.get(id)?.requires ?? []) visit(next);
+    path.pop();
+    done.add(id);
+  };
+  for (const t of tasks) visit(t.id);
+  return out;
 }
 
 /** True when `count` candidates can be picked without overlaps (half-open intervals). */

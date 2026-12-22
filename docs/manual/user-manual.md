@@ -10,11 +10,11 @@ list and the Scenario Editor's help), so edit those at their source.
 are an employee: you take on tasks, talk to coworkers, go to meetings and try to finish Friday with
 a good score.
 
-![The main menu leads to Play, the Scenario Inspector, this manual, Settings and About](diagrams/app.svg)
+![The main menu: Play, Scenario Inspector, Manual, Settings and About](screenshots/main-menu.webp)
 
 | Main menu line         | What it is for                                               |
 | ---------------------- | ------------------------------------------------------------ |
-| **Play**               | Pick a scenario and a character, and start the week.         |
+| **Play**               | Pick a scenario, an avatar and a variant, and start.         |
 | **Scenario Inspector** | Look inside a scenario, check it, edit it or make a new one. |
 | **Manual**             | This manual.                                                 |
 | **Settings**           | Language model, graphics, day length and stored data.        |
@@ -27,7 +27,7 @@ anywhere unless you connect a language model in Settings.
 
 1. Open `9to5.html` and choose **Play**.
 2. The list opens on **Premade**, which has no scenario yet, so press **Test**. Press **Play** on
-   **Full Scenario Test**, choose a character in the popup and press **Start as …**.
+   **Full Scenario Test**, choose an avatar and a variant in the popup and press **Start as …**.
 3. Read the **Welcome** popup: it shows the first day's objectives, if any. The clock waits until you
    press **Start**.
 4. Click the computer in front of you. Open **Help!** for a short tour, then **Inbox** for your
@@ -38,8 +38,9 @@ anywhere unless you connect a language model in Settings.
 
 ## Choosing a scenario
 
-A **scenario** is a building with its coworkers, tasks and schedule. A **variant** is one way to
-play it: a character with their own desk, looks, story and difficulty.
+A **scenario** is a building with its coworkers, tasks and schedule. An **avatar** is who you are:
+a name and looks, sometimes with strengths and weaknesses. A **variant** is how the week plays: a
+job with its own desk, story and difficulty. Any avatar goes with any variant.
 
 - The **All**, **Test**, **Premade** and **User** buttons filter the list, which starts on
   **Premade**. Premade scenarios are stories for players, test scenarios try out one feature, and
@@ -50,62 +51,68 @@ play it: a character with their own desk, looks, story and difficulty.
 - **⚙** opens the scenario's settings: **Skills** (nothing to buy yet) and **Reset**, which clears
   the EP bank or the best PP, after asking.
 - **Edit** appears on your own scenarios and opens the Scenario Editor.
-- **Just Play** picks a scenario from the list for you and opens its popup on **Random variant**.
+- **Just Play** picks a scenario from the list for you and opens its popup with both on **Random**.
 
-### The variant popup
+### The start popup
 
-**Play** opens a popup before the run starts. Choose a variant, or **Random variant**, on the left
-(at the top on a phone). The other side shows that character's avatar, difficulty, start room,
-record, story, starting values and each day's objectives. **Start as …** begins the run.
+**Play** opens one popup before the run starts. Pick your **avatar** in the row at the top and your
+**variant** below it (beside its details on a wide screen). Either can be **Random**. The details
+show the variant's difficulty, start room, record, story and each day's objectives, and the
+Reputation and social capital you start with. Those are the final values for the pair you picked, so
+with a random avatar they may not be known yet. Picking an avatar for a variant is part of the
+strategy. **Start as …** begins the run. Records and the EP bank are kept per variant, whichever
+avatar you play.
 
-![Press Play, choose a variant in the popup, read who you are, then Start](diagrams/variant.svg)
+![The start popup: avatars in a row, variants at the left, details at the right](screenshots/start-popup.webp)
 
 ### Test scenarios that show one feature each
 
 | Test scenario                     | What to try there                                       |
 | --------------------------------- | ------------------------------------------------------- |
-| Full Scenario Test                | Most features, on three floors, as Alice or Bob.        |
-| Test: Minigames                   | All ten minigames, one coworker each, in your office.   |
-| Test: Social & reputation         | Work talks and social capital.                          |
+| Full Scenario Test                | Most features, on three floors, in two variants.        |
+| Test: Minigames                   | All ten minigames: a coworker each, or all by mail.     |
+| Test: Social & reputation         | Work talks, social capital and personality types.       |
 | Test: Meetings                    | Invitations and meetings from 9:10.                     |
 | Test: Access                      | Locked doors and floors, and the ways to open them.     |
 | Test: Epics                       | A chain of three tasks.                                 |
 | Test: NPC behaviours              | Coworkers who walk around, change floors and greet you. |
-| Test: Objectives                  | Daily objectives, as an easy and a harder character.    |
+| Test: Objectives                  | Daily objectives, and stronger and weaker avatars.      |
 | Test: Places, going home, endings | Tasks at a place, leaving early and an ending.          |
 | Blueprint Schema                  | A building only, for walking around.                    |
 
 ## The screen
 
-![Desktop: scores top left; floor, camera buttons and minimap top right; chat above Menu; clock bottom; notices bottom right](diagrams/screen.svg)
+![The screen during a run, with its six parts numbered](screenshots/screen.webp)
 
-- **Avatar** (top left): click it, or press **H**, for your character sheet.
-- **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars.
-- **Minimap** (top right, under the floor and room name): click it for the full map. Above it are
-  the **camera buttons**: first person, reset the camera, lock the camera behind you, and hide the
-  minimap.
-- **Menu** (bottom left): Map, Tasks, Calendar, People, Character sheet, Chat and
-  Settings.
-- **Clock** (bottom): the day, the time and how much of the workday has passed.
-- **Chat window** (above the Menu): three tabs. **Chat** is what was said, **Notifications** (blue) is what asks for
-  you, such as mail and meetings, and **Updates** (green) is what happened, such as rewards and
-  unlocks.
-- Notices pop up at the bottom right (at the top on a phone) for new mail, rewards, unlocked doors and meetings that start. Every popup and
-  window closes with the **×** at its top right, or **Esc**.
+1. **Avatar** (top left): click it, or press **H**, for your character sheet.
+2. **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars.
+3. **Minimap** (top right, under the floor and room name): click it for the full map. Above it are
+   the **camera buttons**: first person, reset the camera, lock the camera behind you, and hide the
+   minimap.
+4. **Chat window** (above the Menu): three tabs. **Chat** is what was said, **Notifications** (blue)
+   is what asks for you, such as mail and meetings, and **Updates** (green) is what happened, such
+   as rewards and unlocks. Notices also pop up at the bottom right (at the top on a phone).
+5. **Menu** (bottom left): Map, Tasks, Calendar, People, Character (your character sheet), Chat and
+   Settings.
+6. **Clock** (bottom): the day, the time and how much of the workday has passed.
+
+Every popup and window closes with the **×** at its top right, or **Esc**.
 
 On a phone or a small window the screen is more compact and the chat window starts closed; open it
 from the Menu. You can change the size of buttons and windows with **UI scale** in Settings.
 
 ### Character sheet
 
+![The character sheet's Identity tab](screenshots/character-sheet.webp)
+
 It has four tabs. **Identity** shows your Reputation and, in its own box, your social capital.
 **Stats** has your numbers and when **Task Help Request** is ready again. **Inventory** lists what
-you carry now and a log of pick-ups, deliveries and drops. **NPC interactions** is who you have
-dealt with.
+you carry now and a log of pick-ups, deliveries and drops, each in its own box. **NPC
+interactions** is who you have dealt with.
 
 ### Marks overhead
 
-![An exclamation mark is something new, a question mark finishes a task, the at sign is your computer](diagrams/marks.svg)
+![The office from above with an @ over your computer and a ! over something new](screenshots/marks.webp)
 
 | Mark | Over                             | Meaning                                                      |
 | ---- | -------------------------------- | ------------------------------------------------------------ |
@@ -143,7 +150,7 @@ Press **M** or click the minimap. Click or tap a room, door, stairs, elevator, c
 for a popup that says what and where it is. **Go here** or **Go to floor** walks you there. The
 search box finds rooms.
 
-![On the full map, click a place, read its popup, then Go here](diagrams/map.svg)
+![The full map with the popup of the stairs: Go to floor, or Go here](screenshots/map.webp)
 
 A floor's map is drawn once you have been there; until then it reads **Undiscovered**, though the
 search still lists its rooms. Each floor button has a dot, with words under the map: green for
@@ -171,7 +178,8 @@ meeting and at the end-of-day scorecard.
 ### Daily objectives
 
 Some variants set objectives for some days: PP, a task or epic, Reputation or social capital. A
-popup shows them when the day starts, and the task list (**T**) shows where you stand.
+popup shows them when the day starts, and the task list (**T**) shows where you stand, above a
+line that sets them apart from your tasks.
 
 - A day may ask for all its goals, or let you choose, such as 2 of 3.
 - **Limits** hold all day, such as a lowest Reputation or how often you may use Help.
@@ -213,6 +221,9 @@ you can play the week again.
 - **Coworkers**: click one to see what they offer today.
 - **Meetings**: their tasks happen inside the meeting.
 
+While a quiz or minigame from a coworker is waiting, their dialog also has **Start now**, which
+opens it. If it is played at a place, the dialog says where to go.
+
 ### Kinds of task
 
 | Kind     | What you do                                                                            | How PP is judged          |
@@ -230,8 +241,14 @@ its deadline, drops it. An item you still need to fetch has a **?** above it, an
 
 ### Minigames
 
+![A minigame in its window: Cable Connect](screenshots/minigame.webp)
+
 Each takes under half a minute and works by touch or mouse. Closing the window keeps your progress.
 A partly right result counts as done and pays part of the PP, but it does not open a lock.
+
+Some minigame offers can be replayed. They say **Play** and open at once, and when you finish,
+**Play again** draws a new puzzle until the deadline or 5 PM. Every play pays. A timed game shows
+the time left in a bar at its bottom.
 
 | Game            | What you do                                                               | Help                           |
 | --------------- | ------------------------------------------------------------------------- | ------------------------------ |
@@ -250,6 +267,8 @@ Cable Connect, Spreadsheet Sum, Inbox Sort, Stapler Timing, Meeting Memory, Spot
 Coffee Run can be partly right. Sudoku, Copier Jam and Calendar Tetris are all or nothing.
 
 ### Task list
+
+![The task list, filtered to open tasks](screenshots/tasks.webp)
 
 Press **T**. It is a table you can sort by any column and filter by status, type, difficulty or
 text. It shows rewards, deadlines and what a task unlocks. Reopen or abandon a task there.
@@ -288,19 +307,26 @@ Click a coworker to open their dialog. Depending on the day it holds a **work ta
 offer**, a **meeting invite** or a delivery to hand over. Some coworkers walk around, and may take the stairs or elevator to other floors. They stop when
 you click them or chat to them. Some greet you once a day.
 
-![Click a coworker for work talk, offers and invites, or press Enter to chat](diagrams/coworker.svg)
+![A coworker's dialog with a work talk: three answers with their odds bars](screenshots/coworker.webp)
+
+### Personality types
+
+Each coworker has a type, shown in their dialog with a color. A color that matches one of your
+social capital bars means that type cares about that scale, and how far your answers and chats can
+move it may depend on the type.
 
 ### Finding people
 
 Press **P** for the **People** directory, a list of every coworker that you can search: name, title,
-their own room, where they are now, and what there is to do with them.
+their type, their own room, where they are now, and what there is to do with them. A type reads
+**unknown** until you have been in the same room as that person.
 
-![Press P, search for a name, see where they are](diagrams/people.svg)
+![The People directory: each coworker's type, room, place and what you can do](screenshots/people.webp)
 
 ### Work talks and Reputation
 
-A work talk offers three answers. Each shows what you can gain or lose in Reputation and the chance
-of each. Some entries are locked until your Reputation is high enough; a bar shows where you stand.
+A work talk offers three answers. Each has a bar split by chance: what you can gain in Reputation
+on the left (**▲**) and what you can lose on the right (**▼**, striped). Some entries are locked until your Reputation is high enough; a bar shows where you stand.
 Some answers open a door when they pay off.
 
 ### Chat
@@ -311,13 +337,21 @@ room, hears it. Replies need a language model; a thought bubble shows while one 
 ### Social capital
 
 Four scales, each from -100 to 100, shown as colored bars: competence, warmth, assertiveness and
-conventionality. With a language model, your chat messages are scored. Without one, use **Test
-social interaction** in a coworker's dialog and pick an answer. One answer or message moves a scale by up to 10 points. Each coworker counts up to three
-times per run; the circles by their badge show how many are used.
+conventionality. One answer or message moves a scale by up to 10 points. There are two ways, counted
+separately:
 
-![With a language model chat is scored; without one a test question is used](diagrams/social.svg)
+- **Test social interaction** in a coworker's dialog: pick one of three answers. Each coworker asks
+  up to three per run; the gold circles by their badge show how many are used. It needs no language
+  model.
+- **Chat** (with a language model): one chat a day with each coworker can be scored, and it counts
+  for half. Once today's chat has counted, a **blue circle** shows over their head until the next
+  day. Repeating yourself scores nothing.
+
+![Answer a test question, or with a language model chat once a day](diagrams/social.svg)
 
 ## Meetings and calendar
+
+![The calendar with an accepted meeting](screenshots/calendar.webp)
 
 <!-- help:calendar -->
 
@@ -345,6 +379,8 @@ off; the dialog says what opened or stayed locked. What you unlock stays unlocke
 the run.
 
 ## Your computer
+
+![The computer's desktop with Inbox, Help! and AI Chat](screenshots/computer.webp)
 
 Walk to your computer and click it.
 
@@ -406,14 +442,18 @@ It lists every scenario and whether its parts are there.
 
 ## The Scenario Editor
 
+![The Scenario Editor on the Coworkers element of the Manifest](screenshots/editor.webp)
+
 <!-- scenario-map -->
 
 ### Editing a file
 
-- **Edit** is the JSON itself, with search. **Go to** buttons open the files it names.
+- **Edit** is the JSON itself, with search. The **Dependencies:** buttons open the files it names.
 - **Schema** shows what the file must look like. **Validate JSON** lists each problem with its line
   and what was expected.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
+- The Library's **Minigames** tab has a tab per game. Its **Preview** plays a puzzle as in the
+  game, with **Help** and **Restart**, and nothing is scored.
 - Every element has a tab, even one the scenario has no file for. It opens empty; if you save
   content there, the file is created and added to the scenario.
 - The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**; Images also
@@ -465,7 +505,8 @@ To add one by hand, put the folder in `content/user/` and press **Refresh**.
 | Word     | Meaning                                        |
 | -------- | ---------------------------------------------- |
 | Scenario | A building with its people, tasks and schedule |
-| Variant  | One character's way to play a scenario         |
+| Avatar   | Who you are: name, looks and strengths         |
+| Variant  | One way to play a scenario's week              |
 | Run      | One play-through of a week                     |
 | Premade  | A scenario made for players, not for testing   |
 | Section  | Blueprint, Manifest or Library                 |

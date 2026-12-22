@@ -186,6 +186,16 @@ describe("Test: Minigames", () => {
     expect(win(g, scenario, a?.id ?? "")).toBe("solved");
   });
 
+  it("also mails all ten games on Monday", () => {
+    const g = new Playtest(scenario);
+    g.skipTo(0, 9 * 60 + 5);
+    for (const type of GAME_TYPES) {
+      const a = g.accept(`offer-${type === "sudoku-4x4" ? "sudoku" : type}`);
+      expect(a?.offer.task.activity, type).toMatchObject({ gameType: type, repeatable: true });
+      expect(win(g, scenario, a?.id ?? ""), type).toBe("solved");
+    }
+  });
+
   it("drops an abandoned task from the dialog", () => {
     const g = new Playtest(scenario);
     const coworker = coworkerFor(scenario, "copier-jam");

@@ -1249,7 +1249,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Date / milestone: 2026-12-22 / minigame polish.
 - Status: implemented.
 - Spec sections affected: 04-scenario-format.md (test scenarios).
-- Change: ten coworkers stand in the start room, each offering one game as a repeatable task. The quizzes, meetings, errands and the all-games mail offers are gone from this scenario.
+- Change: ten coworkers stand in the start room, each offering one game as a repeatable task. Monday's mail still offers all ten. The quizzes, meetings and errands are gone from this scenario.
 - Reason: human asked to test every game without walking out of the room.
 - Impact on other modules / phases: none; the Full Scenario Test still covers the rest.
 

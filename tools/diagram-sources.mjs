@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync } from "node:fs";
 
-const help = ["flow", "controls", "tasks", "points", "calendar", "access"];
+const help = ["flow", "tasks", "points", "calendar", "access"];
 
 const manual = readdirSync(new URL("../docs/manual/diagrams/", import.meta.url))
   .filter((f) => f.endsWith(".mmd"))

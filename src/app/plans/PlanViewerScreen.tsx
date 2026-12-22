@@ -5,6 +5,8 @@ import { hrefFor } from "../router";
 import type { ScenarioSummary } from "../scenarios/analyze";
 import { canPickScnr, importFromFile, pickAndImport, type ImportResult } from "../scenarios/import";
 import { createScenario, deleteScenario } from "../scenarios/store";
+import { filterRows, type SourceFilter } from "../scenarios/badges";
+import { SourceFilterButtons } from "../scenarios/SourceFilterButtons";
 import { ScenarioTable } from "../scenarios/ScenarioTable";
 import { ScenarioToolbar } from "../scenarios/ScenarioToolbar";
 import { ScenarioViewer } from "../scenarios/ScenarioViewer";
@@ -22,7 +24,9 @@ export function PlanViewerScreen(props: {
   const { services, buildingId } = props;
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
+  const [filter, setFilter] = useState<SourceFilter>("all");
   const rows = useScenarios(services.storage, version);
+  const shown = filterRows(rows, filter);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
@@ -45,11 +49,11 @@ export function PlanViewerScreen(props: {
     <div class="screen fp-screen">
       <p class="screen__lead">
         A <strong>scenario</strong> is a folder with a <code>&lt;name&gt;.scnr</code> file that
-        lists everything in it: the blueprint next to it, the banks in <code>lib/</code>{" "}
-        (furnishings, people, dialogue, tasks, schedules, quizzes) and, for each variant, the
-        configs in <code>cfg/</code> that say how the banks are used. Create one from scratch, or
-        import a <code>.scnr</code> (a preset's works too) to copy it into your own scenarios, in{" "}
-        <code>content/user/&lt;name&gt;/</code>. Inspect opens one to view or edit.
+        lists everything in it. It has three sections of elements: the Blueprint (the building), the
+        Library in <code>lib/</code> (furnishings, people, dialogue, tasks, schedules, quizzes) and
+        the Manifest in <code>cfg/</code>, which says how each variant uses the Library. Create one
+        from scratch, or import a <code>.scnr</code> (a preset's works too) to copy it into your own
+        scenarios, in <code>content/user/&lt;name&gt;/</code>. Inspect opens one to view or edit.
       </p>
       <NewScenario services={services} onNote={setNote} onChanged={bump} />
       {note ? (
@@ -57,12 +61,16 @@ export function PlanViewerScreen(props: {
           {note}
         </p>
       ) : null}
+      <SourceFilterButtons filter={filter} onChange={setFilter} />
       <ScenarioTable
-        rows={rows}
+        rows={shown}
         actions={(r) => (
           <RowActions row={r} services={services} onNote={setNote} onChanged={bump} />
         )}
       />
+      {shown.length === 0 && rows.length > 0 ? (
+        <p class="muted">No {filter} scenarios yet.</p>
+      ) : null}
     </div>
   );
 }

@@ -120,14 +120,13 @@ try {
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("menuitem", { name: /^Settings/ }).waitFor({ timeout: TIMEOUT });
   await shot("3a-start-menu");
-  await page.getByRole("menuitem", { name: /^Log/ }).click();
-  await page.getByRole("dialog", { name: "Log" }).waitFor({ timeout: TIMEOUT });
-  await shot("3b-log");
   await page.keyboard.press("Escape");
-  await page.getByRole("dialog", { name: "Log" }).waitFor({ state: "detached", timeout: TIMEOUT });
   await page.keyboard.press("KeyG");
   const settings = page.getByRole("dialog", { name: "Settings" });
   await settings.waitFor({ timeout: TIMEOUT });
+  await settings.getByRole("tab", { name: "Log" }).click();
+  await settings.getByLabel("Log lines").waitFor({ timeout: TIMEOUT });
+  await shot("3b-log");
   for (const tab of ["Language model", "Graphics and display", "Game", "Saves", "Controls"]) {
     await settings.getByRole("tab", { name: tab }).waitFor({ timeout: TIMEOUT });
   }
@@ -423,6 +422,18 @@ try {
     timeout: 120_000,
   });
 
+  await begin("undiscovered floor");
+  // A floor not been to has no map (SCR-350): the player just arrived upstairs, so the third is new.
+  await page.keyboard.press("KeyM");
+  await map.waitFor({ timeout: TIMEOUT });
+  await map.getByText("Floor 3", { exact: true }).click();
+  await map.getByText("Undiscovered", { exact: true }).waitFor({ timeout: TIMEOUT });
+  await map.getByText(/Floor status:/).waitFor({ timeout: TIMEOUT });
+  await shot("3k-map-undiscovered");
+  // The Close button, not Esc: an earlier step can leave the Menu open, which takes Esc first.
+  await map.getByRole("button", { name: /^Close/ }).click();
+  await map.waitFor({ state: "detached", timeout: TIMEOUT });
+
   await begin("scenario editor");
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
@@ -439,7 +450,7 @@ try {
   await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
   await shot("5-scenario-viewer");
-  await page.getByRole("tab", { name: "Config" }).click();
+  await page.getByRole("tab", { name: "Manifest" }).click();
   await page.getByRole("tab", { name: "Coworkers" }).click();
   await shot("5a-go-to-buttons");
   await page.getByRole("button", { name: "Validate JSON" }).click();

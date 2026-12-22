@@ -40,11 +40,14 @@ export type CoworkerOffer =
 
 /**
  * Where a walking coworker goes (SCR-110): a random room of `rooms` each time, or the next room of
- * `rooms` in order, round and round. Rooms are space ids on the coworker's own floor.
+ * `rooms` in order, round and round.
  */
 export type WalkWhere =
-  | { readonly type: "random"; readonly rooms: readonly string[] }
-  | { readonly type: "route"; readonly rooms: readonly string[] };
+  | { readonly type: "random"; readonly rooms: readonly WalkRoom[] }
+  | { readonly type: "route"; readonly rooms: readonly WalkRoom[] };
+
+/** A walker's room: a space id on their own floor, or a space on any floor (SCR-450). */
+export type WalkRoom = string | { readonly floorId: string; readonly spaceId: string };
 
 /**
  * When a walking coworker sets off (SCR-110): after a random wait of `everyMinutes` game minutes,

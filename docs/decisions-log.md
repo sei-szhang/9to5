@@ -161,3 +161,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 ## D-480: Maps no longer draw blueprint points of interest
 - The purple dots on the maps were the blueprint's `pois` (information, seating, water, bicycle and so on). They are not 3D objects (SCR-031) and cannot be used, so the maps now draw only the player's computer among them.
+
+## D-510: Details of walking between floors (SCR-450)
+
+- The connector is the one with the fewest rides, then the shortest walk to it plus the straight distance from where it lets off to the room.
+- A walker rides straight to the target floor, without stopping on floors between.
+- There is no ride time: they leave one floor and appear at the other floor's arrival point.
+- On a floor that is not loaded they are not simulated; they count as being in the room they head for.
+- A walker who has waited 3 s for someone now walks on until past them. Before, they moved one step and waited again.

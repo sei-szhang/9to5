@@ -42,6 +42,8 @@ export interface CoworkerVisual {
   readonly personality: { readonly label: string; readonly color: string };
   /** Looks (height, size, colors, hair, face); the default figure when unset. */
   readonly look?: PersonLookInput | undefined;
+  /** Walks around, and may arrive from another floor (SCR-450). */
+  readonly walker?: boolean;
   /** Walking right now (walkers, SCR-110); position, facing and room are then read every frame. */
   readonly moving?: boolean;
   /** Walk cycle phase (radians). */
@@ -218,7 +220,8 @@ export class FurnishingLayer {
       this.items.push({ object, roomId: f.roomId, own: !template });
       this.group.add(object);
     }
-    for (const c of decor.coworkers) if (c.floorId === floorId) this.addPerson(c);
+    // Walkers are all made, hidden while elsewhere, so they can arrive from another floor.
+    for (const c of decor.coworkers) if (c.walker || c.floorId === floorId) this.addPerson(c);
     this.setHidden(this.hidden);
   }
 

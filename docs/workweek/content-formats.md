@@ -78,7 +78,8 @@ A coworker placement may add `walk`; without it the coworker stays at `at` all d
 
 - `where.type` `random`: each time they set off they head for a random room of `rooms` (never the room they are leaving, when there is a choice). `route`: the next room of `rooms` in order, starting again after the last (at least two rooms).
 - `when.type` `random`: they set off after a random wait of `everyMinutes.min`..`max` game minutes, again and again until 17:00. `scheduled`: at each `times` entry (09:00 to 16:59).
-- Rooms are space ids on the coworker's own floor; walkers do not take stairs or elevators. Every walker starts the day at `at` (which must be free floor) at 09:00 and must be able to walk from there to each room.
+- A room is a space id on the coworker's own floor, or `{ "floorId": "f2-floor", "spaceId": "f2-it" }` for any floor (SCR-450). Every walker starts the day at `at` (which must be free floor) at 09:00 and must be able to walk from there to each room.
+- To reach another floor a walker takes the stairs or elevator on their way (the shortest walk to it and on from where it lets off), with locked floors and doors open to them. They are on the new floor as soon as they reach it; after a clock jump, or on a floor the game has not loaded yet, they are put straight in the room.
 - A coworker named in `personBindings` must not walk: a task sends the player to find them where the setup puts them.
 - Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
 - A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.

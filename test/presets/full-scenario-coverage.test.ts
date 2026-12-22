@@ -14,6 +14,7 @@ type Json = Record<string, unknown>;
 const isObject = (v: unknown): v is Json =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
+const OTHER_FLOOR_WALKS = "Walks to another floor are in Test: NPC behaviours (SCR-450).";
 const ONE_SCALE =
   "A building has one scale method; the Blueprint Schema preset samples the others (it uses cad).";
 const DEFAULT_FIGURE =
@@ -27,6 +28,10 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "blueprint/building/scale/method = cad": ONE_SCALE,
   "blueprint/building/scale/method = door-width": ONE_SCALE,
   "blueprint/building/scale/method = known-measurement": ONE_SCALE,
+  "setup/coworkerPlacements[]/walk/where/oneOf0/rooms[]/anyOf1/floorId": OTHER_FLOOR_WALKS,
+  "setup/coworkerPlacements[]/walk/where/oneOf0/rooms[]/anyOf1/spaceId": OTHER_FLOOR_WALKS,
+  "setup/coworkerPlacements[]/walk/where/oneOf1/rooms[]/anyOf1/floorId": OTHER_FLOOR_WALKS,
+  "setup/coworkerPlacements[]/walk/where/oneOf1/rooms[]/anyOf1/spaceId": OTHER_FLOOR_WALKS,
   "blueprint/building/scale/method = scale-bar": ONE_SCALE,
   "variants/variants[]/player/person/face = neutral": DEFAULT_FIGURE,
   "variants/variants[]/player/person/height = medium": DEFAULT_FIGURE,

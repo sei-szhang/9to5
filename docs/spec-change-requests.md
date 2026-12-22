@@ -842,3 +842,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The player's computer and every item an object binding names (for example the supply shelf) have a permanent "USE" label on the floor in front of them, styled like the stair and elevator labels; a click on it counts as a click on the item. The label hides with the contents of an unopened room. Bound items also get their own map symbol (teal diamond) once their room is explored, with an info popup, and room popups list them.
 - Reason: Human feedback: interactable items should have a floor indicator and show up on the map.
 - Impact on other modules / phases: No data format change.
+
+## SCR-450: Walking coworkers change floors
+- Date / milestone: 2026-12-22 / Work Week (round 4 feedback)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md ("Walking coworkers"), `setup.v3.schema.json` (`walk.where.rooms`); extends SCR-110.
+- Change: A room of a walk may be `{ floorId, spaceId }` on any floor. The walker takes the stairs or elevator on their way, as the player does; locked floors and doors do not hold them. A plain space id still means the coworker's own floor. Validation requires stairs or an elevator between the floors and a walkable way to them and from them. "Test: NPC behaviours" adds Omar (stairs) and Nia (elevator).
+- Reason: Feedback: NPC pathing should go between floors.
+- Impact on other modules / phases: `workweek` (`walking.ts`, new `walk-route.ts`, checks, access check), `render` (every walker is built so one can arrive on the floor on screen). A coworker's current floor is their live pose (`Walkers.pose`), not their placement.

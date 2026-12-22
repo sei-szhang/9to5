@@ -11,6 +11,7 @@ import {
   type ScenarioProblem,
   type TaskDefinition,
 } from "./types";
+import { walkRooms } from "./walk-route";
 
 /** A room by floor and space id. */
 export interface RoomRef {
@@ -128,8 +129,8 @@ function meetingsOf(
 function roomsOf(files: ScenarioFiles, coworkerId: string): string[] {
   const c = files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
   if (!c) return [];
-  const rooms = [c.spaceId, ...(c.walk?.where.rooms ?? [])];
-  return rooms.map((spaceId) => node({ floorId: c.floorId, spaceId }));
+  const walked = c.walk ? walkRooms(c.walk, c.floorId) : [];
+  return [{ floorId: c.floorId, spaceId: c.spaceId }, ...walked].map(node);
 }
 
 /** Every offer of the week: mail, coworkers and the tasks of meetings. */

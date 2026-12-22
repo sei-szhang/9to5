@@ -1,0 +1,225 @@
+# Software Engineering Best Practices, in an AI-built project
+
+9to5 is a browser game about a week of office work, played in a building described by data files.
+It ships as one HTML file ([live preview](https://sei-szhang.github.io/9to5/)). Claude wrote the
+code; one human set the direction, approved designs and playtested.
+
+**The interesting part is less the game than how it was built.** This page lists the practices the
+project used, where to see each one, and what is new when AI does the work.
+
+## The short version
+
+**Engineering practices**
+
+1. [Design before code](#1-design-before-code)
+2. [Trace every decision](#2-trace-every-decision)
+3. [Architecture the build enforces](#3-architecture-the-build-enforces)
+4. [Test in layers](#4-test-in-layers)
+5. [One gate for every change](#5-one-gate-for-every-change)
+6. [Plan for parallel work](#6-plan-for-parallel-work)
+7. [Use it responsibly](#7-use-it-responsibly)
+
+**Novel uses of AI**
+
+- [A coordinator and many specialist threads](#a-coordinator-and-specialist-threads)
+- [Designing together in a living document](#designing-together-in-a-living-document)
+- [AI as the content author, not only the coder](#ai-as-the-content-author-not-only-the-coder)
+- [Music from other AIs, sound effects from code](#music-from-other-ais-sound-effects-from-code)
+- [Spending tokens with care](#spending-tokens-with-care)
+
+## At a glance
+
+Measured on 2026-12-22 at commit `af7e044`.
+
+| | |
+| --- | --- |
+| Time from first commit | 9 calendar days (Dec 14 to 22) |
+| Pull requests merged | 188 |
+| Code (no blanks or comments) | 52,350 lines of app, 14,684 of tests, 4,483 of tools |
+| Automated tests | 1,118, all passing, in 150 files |
+| Recorded decisions and spec changes | 206 decisions, 212 spec change requests |
+| Parallel AI work threads | about 125 |
+
+---
+
+# Engineering practices
+
+## 1. Design before code
+
+- The project started from a written [specification](SPEC-README.md): numbered requirements,
+  architecture, data formats, a [UI style guide](09-ui-style-guide.md) and
+  [decision records](adr/).
+- Large or cross-cutting changes wait for the human to approve a design.
+- Each premade scenario has an [approved design](scenario-designs/README.md) before it is built.
+- The spec was later rewritten from the finished code, so that it is meant to be enough to build the
+  app again. That has not been tried.
+
+## 2. Trace every decision
+
+| Situation | What happens |
+| --- | --- |
+| Detail within the spec | Just do it |
+| Spec silent or ambiguous | Add a line to the [decisions log](decisions-log.md) |
+| Behavior, data format or module boundary changes | Add a [spec change request](spec-change-requests.md) |
+| A new spec version | The [changelog](SPEC-CHANGELOG.md) names the commits behind every change |
+
+Every choice the AI made on its own can be found and overruled later.
+
+## 3. Architecture the build enforces
+
+- **[Ports and adapters](02-architecture.md):** the rules of the game are pure code, apart from the
+  browser and the 3D view. An import that crosses a forbidden boundary fails the build.
+- **Deterministic simulation:** the same content, seed and input give the same result, so a failure
+  can be replayed.
+- **The app is an engine:** buildings and scenarios are data files with published
+  [schemas](schemas/). A validator returns a list of problems with element IDs.
+- **[Code rules](10-quality-testing-ci.md) checked by tools:** strict TypeScript, no lint warnings,
+  limits on complexity and function length, a doc comment on every export.
+
+## 4. Test in layers
+
+| Layer | What it catches |
+| --- | --- |
+| Unit tests, with coverage thresholds | Wrong rules, geometry and validation |
+| [Scripted play](playtest-harness.md), no rendering | Broken flows, including a full Monday to Friday |
+| An automated player for the premade scenario | A week that can't be finished, or a path that gets stuck |
+| Scenario coverage | A bundled scenario that no longer loads; a schema field with no example |
+| Drift tests | Schemas, AI prompts and documents that no longer match the code |
+| Browser smoke test, desktop and phone | Console errors and broken screens in the real built file |
+
+A game can't be tested by reading its code. The scripted player is what lets an AI check its own
+work.
+
+## 5. One gate for every change
+
+- Short-lived branches, pull requests, squash merges, no direct pushes to the main branch.
+- Every pull request runs [CI](10-quality-testing-ci.md): lint, format, types, module boundaries,
+  tests in 3 parallel shards, size budget, build and smoke test. The same checks run locally with
+  one command.
+- Merges to main add static analysis (CodeQL), a software bill of materials and a build report.
+- A green gate is enough to merge. So the gate has to be worth trusting.
+
+Of 328 pull-request CI runs, 279 passed, 25 failed and 24 were cancelled by a newer push.
+
+## 6. Plan for parallel work
+
+- Each task is small and has one owner, one branch and one pull request.
+- A coordinator hands out blocks of log numbers and sets the merge order, so that two branches don't
+  claim the same number.
+- Run the full checks before pushing, and again after merging the main branch.
+- Keep knowledge in the repository ([module guides](modules/README.md), spec, logs), so that whoever
+  starts next, human or AI, needs no history.
+
+## 7. Use it responsibly
+
+- **Open source:** [MIT license](../LICENSE). The project is meant to stay open source, and anyone
+  may fork it.
+- **Acceptable use** ([requirements](01-requirements.md#51-acceptable-use)): no simulated violence or
+  harm; no real person without their consent; real building data goes only to an AI model approved
+  for its classification. The AI prompts built into the app repeat the first two rules.
+- **Synthetic data only** in the repository. Real floor plans stay on the user's machine.
+- **Imported files are untrusted:** checked against schemas, with text never inserted as HTML.
+
+---
+
+# Novel uses of AI
+
+## A coordinator and specialist threads
+
+```mermaid
+flowchart TB
+    H([Human]) -->|ideas, feedback, decisions| C[Claude coordinator]
+    C -->|short brief| T1[Thread: a feature]
+    C -->|short brief| T2[Thread: a fix]
+    C -->|short brief| T3[Thread: a design]
+    T1 & T2 & T3 <-.-> R[(Spec, logs, project memory)]
+    T1 & T2 & T3 -->|pull request| CI{CI green?}
+    CI -->|yes, self-merge| M[(main)]
+    M --> P[Live preview]
+    P -->|human playtests| H
+```
+
+- **The coordinator writes no features.** It turns a long list of playtest feedback into small
+  briefs, starts a thread for each and sets the merge order.
+- **Each thread has one job** and its own context. It ends with a summary: what changed, what is
+  open, what comes next.
+- **Threads start cold,** so knowledge lives in the repository and in a shared project memory of
+  standing rules and lessons.
+
+## Designing together in a living document
+
+The first premade scenario was designed before any of it was built:
+
+1. The AI wrote the design as a shared, living document: story, days, goals and open questions.
+2. The human commented on the text itself. The AI answered every comment, updated the design and said
+   where it would push back.
+3. The AI kept the design up to date as new game mechanics were merged.
+4. Missing mechanics were added to the game as general features, so the approved
+   [scenario](scenario-designs/launch-week.md) itself is data files, pictures and models.
+
+A comment that changes a design costs far less than a rework of finished content.
+
+## AI as the content author, not only the coder
+
+- **Any AI can write a scenario.** **Create from AI** gives an outside AI the schemas, an example and
+  the rules a schema can't express. A test fails if a prompt names something the schemas don't have.
+- **The validator talks back:** problems can be copied and pasted to the AI that wrote the file.
+- **Lessons feed the next AI.** A [best practices page for scenario
+  design](scenario-designs/best-practices.md) ships in the package and grows after each scenario. For
+  example, a playtest showed that social questions were pointless when every answer paid about the
+  same, so the page now says to keep the results far apart.
+
+## Music from other AIs, sound effects from code
+
+- Claude wrote [descriptions of the music](prompts/main-menu-music.md) it wanted, ChatGPT and Gemini
+  composed the tracks, and the app credits them.
+- The sound effects and wordless greetings are [generated by a script](../tools/make-sounds.mjs), so
+  they can be tuned and made again.
+
+## Spending tokens with care
+
+No savings were measured, so these are practices, not results.
+
+- A cheaper model (Sonnet) is the default for well-defined work; the strongest (Opus) is kept for
+  design and hard problems.
+- A fresh thread per task, with a short brief, so no thread drags a long history along.
+- No polling: threads sleep until a message or CI event wakes them.
+- The manual and screenshots are updated once after a wave of changes, not after each one.
+
+---
+
+# What did not work, and what changed
+
+| What happened | What changed |
+| --- | --- |
+| Reading floor plans from images took many rounds of tuning and stayed fragile | The image importer was removed. An AI now writes a structured [building file](adr/ADR-017-blueprint-input.md) that the game validates |
+| Long-lived role threads (implementation, design, CI, review, product owner) got expensive | Cut to fewer roles, then module owners, then a small thread per task |
+| Token use climbed fast in the first days | Scope was cut to the essentials, then grown again |
+| Parallel threads took the same log numbers | Number blocks and a fixed merge order |
+| Parallel pull requests still conflict, because each one appends to the same two log files | Merge the main branch and rerun the checks. Not solved |
+| CI took 4 to 7 minutes per run | Parallel jobs and sharded tests ([#160](https://github.com/sei-szhang/9to5/pull/160)) |
+| Red CI runs flooded the human with email: unchecked pushes and test timeouts | Run the full checks before pushing; one generous timeout ([#206](https://github.com/sei-szhang/9to5/pull/206)) |
+
+**Still true:** passing tests do not show that something is fun or looks right. Human playtesting
+kept finding dozens of issues per round, and merging on green CI means no human reads most of the
+code.
+
+---
+
+# Suggested demo (about 10 minutes)
+
+Show the process, and only enough game to make it real.
+
+| Min | Show | Point to make |
+| --- | --- | --- |
+| 1 | "At a glance" above | What one person directed in nine days |
+| 2 | The coordinator chat and its list of threads | Roles, briefs, parallel work |
+| 2 | One [merged pull request](https://github.com/sei-szhang/9to5/pull/206) and its checks | The gate that makes hands-off merging reasonable |
+| 1 | The [decisions log](decisions-log.md) | AI judgment is written down |
+| 1 | A screenshot of one comment and its reply from a design review | Design is a conversation before it is code |
+| 2 | [Live preview](https://sei-szhang.github.io/9to5/): play part of one day of Launch Week (walk, talk to a coworker, take a task, play a minigame) | It works |
+| 1 | Scenario Editor, **Create from AI** | The next AI can add content |
+
+Keep the other game features for questions. The in-game **Manual** covers them. Rehearse once, check
+that no private message is on screen when showing the chat, and have a screen recording ready in case
+the network fails.

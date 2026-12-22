@@ -1234,3 +1234,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a coworker whose chat has counted today shows one blue circle over their head, apart from the gold question circles; it is gone the next day. Their dialog shows the same circle, empty until the chat counts.
 - Reason: human asked for it, and confirmed that the chat counts for half.
 - Impact on other modules / phases: none on data formats.
+
+## SCR-720: Section colors, Dependencies order and folder status
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §4, §5; 09-ui-style-guide.md §2.
+- Change: Blueprint, Manifest and Library have their own color (light blue, light green, light orange) on tabs, Dependencies buttons, table headings and the scenario map. Dependencies buttons follow tab order and mark another section with `↗`. Manifest elements that name tasks also list Trivia and Minigames; Variants also lists Tasks. The saved-folder status moved to the right of the header of Play and the Scenario Inspector.
+- Reason: human asked for it in testing.
+- Impact on other modules / phases: none on data formats. A test fails when a Manifest schema gains an id field whose element is not listed.

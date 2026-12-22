@@ -37,8 +37,9 @@ and PP separately, confirmed).
 The same table with **Inspect** (and **Delete** for user scenarios, asked twice), filters like
 Play's (its own state, default Premade), **Create scenario** (a `.scnr` and a small valid
 blueprint), **Import scenario** (pick a `.scnr`; one already in the connected folder is opened,
-otherwise the folder around it is copied; a `.zip` where folders cannot be read), **Refresh** and
-the folder connect line. An empty list says so and points to Test.
+otherwise the folder around it is copied; a `.zip` where folders cannot be read), **Refresh**. Both
+screens show where scenarios are saved, with the connect, reconnect or change folder button, at the
+right of the page header. An empty list says so and points to Test.
 
 ## 5. Scenario Editor
 
@@ -46,14 +47,17 @@ the folder connect line. An empty list says so and points to Test.
   (the scenario map diagram and file list), **Refresh** (rereads; files edited both here and on disk
   open a keep/use/cancel dialog; files deleted on disk stay as unsaved).
 - A box above the tabs shows the `.scnr`; name, description, author and source are editable.
-- Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. Every manifest and library
+- Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
+  the section colors (doc 09). Every manifest and library
   format has a sub-tab, also when the scenario has no file for it (saving content then creates the
   file and names it). Sub-tab names: Variants, Coworkers, Furnishings, Schedule, Rules, Finishes,
   Access, Pictures, Endings; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
   Minigames.
 - **Minigames** holds every puzzle bank, with a sub-tab per game named after it, Sudoku first.
 - Each file: **Edit** (JSON text with search, line and column, **Validate JSON**, **Dependencies:**
-  buttons for the files it names (one **Minigames** button for all puzzle banks), Save, Discard), **Schema**, **Create from AI**. Nothing is parsed while
+  buttons for the files it uses (one **Minigames** button for all puzzle banks; a Manifest element
+  that names tasks also gets Trivia and Minigames), in tab order, colored by the section they open
+  with `↗` when that is another section, Save, Discard), **Schema**, **Create from AI**. Nothing is parsed while
   typing. A file with a syntax error opens as text. Unsaved tabs and title show `*`.
 - **Validate JSON** checks syntax, format, version and schema and lists each problem with path,
   line and expectation; older versions get a note on what to change.

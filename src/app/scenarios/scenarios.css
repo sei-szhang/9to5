@@ -371,6 +371,9 @@
   background: var(--section-color);
   border-color: var(--color-ink);
 }
+.scn-dep {
+  white-space: pre;
+}
 .scn-map [data-section] {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);

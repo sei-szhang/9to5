@@ -282,3 +282,7 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - "Seen" means the same floor and room, whichever way the player faces.
 - A person with their own greeting pools or work prompts uses only those, so two people of one type can sound different. Once their own prompts are all answered they have no more work talk.
 - A scored chat that comes out neutral does not use up the day.
+
+## D-770: Minigames as a dependency of Manifest elements
+
+- No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.

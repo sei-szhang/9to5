@@ -260,6 +260,14 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Older schema versions stay in `docs/schemas/` because the app still loads them.
 - Launch Week (not built) and the skill tree (backlog proposal) are not part of the spec.
 
+## D-670: Avatar choices the request did not spell out
+
+- A variant is called by its job title (else its id) in the popup and in the reset settings.
+- The popup opens with the variant's own avatar; Just Play opens with both on Random.
+- The editor warns (does not block) when an avatar decides a Monday goal or Reputation floor before the day begins. Built-in scenarios have no such warning.
+- The single-variant tests offer Alice and Bob, both neutral; Full Scenario Test adds Joy as its sample of strengths. Daily objectives test adds Joy (stronger) and Rex (weaker) beside the neutral Nia and Vic.
+- The start popup shows only the final starting values of the chosen combination, never an avatar's adjustments (human asked). With a random avatar they are shown only when all avatars give the same.
+
 ## D-710: The Full Scenario Test samples a PNG picture
 
 - The Full Scenario Test hangs `lib/images/sales-chart.png` in team office 103, so a raster picture (not only SVG) is sampled in play. JPEG uses the same code path and has no sample.

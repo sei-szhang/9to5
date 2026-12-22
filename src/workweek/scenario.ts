@@ -6,14 +6,22 @@ import { checkScenario, indexPlan } from "./check";
 import { resolveLayout } from "./furnish";
 import { glbJson, glbVariants } from "./glb";
 import { loadScenarioFiles, type FileReader } from "./load";
-import { checkObjectives, type VariantRules } from "./objectives";
+import { checkObjectives, goalNames, goalText, type VariantRules } from "./objectives";
+import type { StartValues } from "./objective-schema";
 import {
   dirOf,
   loadListOf,
+  pickAvatar,
   pickVariant,
+  playerOf,
   readPackage,
+  startWith,
+  withPlayerName,
+  type AvatarAdjust,
   type LoadList,
   type PlayerIdentity,
+  type ScenarioPackage,
+  type ScenarioVariant,
   type VariantIntro,
 } from "./package";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
@@ -44,6 +52,10 @@ export interface Scenario {
 /** The parts of a variant a run uses. */
 export interface PlayedVariant extends VariantRules {
   readonly id: string;
+  /** The avatar played, when the run comes from a package. */
+  readonly avatarId?: string;
+  /** The avatar's adjustments to the starting values; already in `start` once loaded. */
+  readonly adjust?: AvatarAdjust | undefined;
   readonly player: PlayerIdentity;
   /** Help cooldown in in-game hours (1 to 8). */
   readonly helpCooldownHours?: number;
@@ -126,9 +138,10 @@ export function loadScenario(
     .filter((p) => p.severity === "error")
     .map((p) => ({ file: planFile, id: p.ids[0], message: formatProblem(p) }));
   const problems = [...loaded.problems, ...planProblems];
-  const files = loaded.files;
   const plan = check?.plan;
-  if (!files || !plan || problems.length > 0) return { scenario: undefined, problems };
+  if (!loaded.files || !plan || problems.length > 0) return { scenario: undefined, problems };
+  const played = options.variant;
+  const files = played ? withPlayerName(loaded.files, played.player.name) : loaded.files;
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.variant));
   problems.push(...checkImages(files, folderAssetOf(options)));
@@ -142,7 +155,6 @@ export function loadScenario(
   const world = buildScenarioWorld(base, plan, files, layout.furnishings, options.lazyFloors);
   problems.push(...world.problems, ...checkStartRoom(files, world, options.variant));
   if (problems.length > 0) return { scenario: undefined, problems };
-  const variant = options.variant ? { variant: options.variant } : {};
   return {
     scenario: {
       files,
@@ -150,7 +162,7 @@ export function loadScenario(
       world,
       finishes: resolveFinishes(files),
       images: imageUrls(files, folderAssetOf(options)),
-      ...variant,
+      ...playedWith(files, played),
     },
     problems,
   };
@@ -215,37 +227,84 @@ export function checkReferences(
           ...p,
           file: pkg.variantsFile ?? packageFile,
         })),
-        ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.player.startRoom) : []),
+        ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.startRoom) : []),
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
         ...checkImages(loaded.files, asset),
+        ...checkAvatarStarts(pkg, v, loaded.files).map((p) => ({
+          ...p,
+          file: pkg.variantsFile ?? packageFile,
+        })),
       ],
       v.id,
     );
-    const room = v.player.startRoom;
-    if (
-      room &&
-      !check.plan.floors.some(
-        (f) => f.id === room.floorId && f.spaces.some((s) => s.id === room.spaceId),
-      )
-    ) {
-      add(
-        [
-          {
-            file: pkg.variantsFile ?? packageFile,
-            id: v.id,
-            message: `The start room "${room.floorId}/${room.spaceId}" is not in the blueprint.`,
-          },
-        ],
-        v.id,
-      );
-    }
+    add(checkRoomExists(pkg.variantsFile ?? packageFile, v, check.plan), v.id);
   }
   return out;
+}
+
+/** The `variant` of a loaded scenario: the avatar's name in its texts, its adjustments in `start`. */
+function playedWith(files: ScenarioFiles, played: PlayedVariant | undefined) {
+  if (!played) return {};
+  return {
+    variant: {
+      ...played,
+      intro: withPlayerName(played.intro, played.player.name),
+      start: startWith(played.start, played.adjust, files.rules.reputation),
+    },
+  };
+}
+
+/** A variant's start room must be in the blueprint. */
+function checkRoomExists(file: string, v: ScenarioVariant, plan: Blueprint): ScenarioProblem[] {
+  const room = v.startRoom;
+  if (
+    !room ||
+    plan.floors.some((f) => f.id === room.floorId && f.spaces.some((s) => s.id === room.spaceId))
+  )
+    return [];
+  const message = `The start room "${room.floorId}/${room.spaceId}" is not in the blueprint.`;
+  return [{ file, id: v.id, message }];
 }
 
 /** The starting values and objectives of the variant played, when there is one. */
 function checkPlayed(files: ScenarioFiles, v: PlayedVariant | undefined): ScenarioProblem[] {
   return v ? checkObjectives(files, v.id, v) : [];
+}
+
+/**
+ * Warnings for an avatar whose adjustments decide Monday before it begins (SCR-620): a goal
+ * already met, or a Reputation floor already broken, that the variant alone does not.
+ */
+function checkAvatarStarts(
+  pkg: ScenarioPackage,
+  v: ScenarioVariant,
+  files: ScenarioFiles,
+): ScenarioProblem[] {
+  const monday = v.objectives?.find((d) => d.day === "mon");
+  if (!monday) return [];
+  const rules = files.rules.reputation;
+  const names = goalNames(files);
+  const out: ScenarioProblem[] = [];
+  const reputationOf = (start: StartValues | undefined) => start?.reputation ?? rules.start;
+  for (const a of pkg.avatars) {
+    const start = startWith(v.start, a.adjust, rules);
+    const warn = (message: string): void => {
+      out.push({ file: "variants", id: v.id, message, severity: "warning" });
+    };
+    for (const g of [...monday.goals, ...monday.bonus]) {
+      if (g.kind !== "reputation" && g.kind !== "social") continue;
+      const value = (s: StartValues | undefined) =>
+        g.kind === "reputation" ? reputationOf(s) : (s?.social?.[g.axis] ?? 0);
+      if (value(start) >= g.min && value(v.start) < g.min)
+        warn(`Avatar "${a.id}" meets "${goalText(g, names)}" before Monday begins.`);
+    }
+    for (const l of monday.limits) {
+      if (l.kind !== "reputation-floor") continue;
+      if (reputationOf(start) < l.min && reputationOf(v.start) >= l.min)
+        warn(`Avatar "${a.id}" starts Monday below the Reputation floor of ${String(l.min)}.`);
+    }
+  }
+  return out;
 }
 
 /** A variant's start room must hold a start computer (SCR-050). */
@@ -276,6 +335,8 @@ export function loadPackage(
   packageFile: string,
   options: Omit<LoadOptions, "variant" | "asset"> & {
     readonly variantId?: string;
+    /** The avatar played (SCR-620); left out, the variant's own default. */
+    readonly avatarId?: string | undefined;
     /** Reads an asset by its path in the scenario folder (`lib/assets/chair.glb`). */
     readonly asset: (path: string) => Uint8Array | undefined;
   },
@@ -284,7 +345,8 @@ export function loadPackage(
   if (!read.pkg) return { scenario: undefined, problems: read.problems };
   const v = pickVariant(read.pkg, options.variantId);
   const list = v ? loadListOf(read.pkg, v) : undefined;
-  if (!v || !list) {
+  const who = v ? pickAvatar(read.pkg, v, options.avatarId) : undefined;
+  if (!v || !list || !who) {
     return {
       scenario: undefined,
       problems: [{ file: packageFile, id: undefined, message: "The package has no variants." }],
@@ -297,7 +359,9 @@ export function loadPackage(
     folderAsset: options.asset,
     variant: {
       id: v.id,
-      player: v.player,
+      avatarId: who.id,
+      adjust: who.adjust,
+      player: playerOf(v, who),
       helpCooldownHours: v.helpCooldownHours,
       intro: v.intro,
       start: v.start,

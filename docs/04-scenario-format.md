@@ -80,32 +80,41 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 `imageBank` (optional, pictures) and
 `puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`, one bank per game).
 
-**`variants`**: each variant uses the same Blueprint and Library with its own Manifest elements and
-its own player. Variant ids are unique, lower-case words with dashes.
+**The variants file** (`cfg/variants.json`, format `9to5-variants`, version 2; JSON Schema
+`docs/schemas/variants.v2.schema.json`, generated from `src/workweek/package.ts`) holds
+`{ "format", "version", "id" (optional), "avatars": [...], "variants": [...] }`. The Scenario Editor
+shows it as the Variants tab under Manifest. **Avatars** are who the player is; **variants** are how a
+run plays (each uses the same Blueprint and Library with its own Manifest elements). Any avatar can be
+played in any variant. Avatar ids and variant ids are each unique, lower-case words with dashes. Best
+scores and banked EP are kept per variant, whichever avatar is played. Wherever a text of the scenario
+(intro, dialogue, task, mail, ending) says `{player}`, the chosen avatar's name is shown.
 
-Variant fields are in the table below.
+A version 1 variants file, whose variants each hold a `player` (name, title, start room, looks), still
+loads: each player becomes an avatar and stays its variant's default. Older versions of the setup
+(1, 2), decoration bank (1), furnishing bank (1) and furnishing layout (1) also load; their schemas
+are in [schemas/](schemas/).
 
-**The variants file** (`cfg/variants.json`, format `9to5-variants`, version 1; JSON Schema
-`docs/schemas/variants.v1.schema.json`, also generated from `src/workweek/package.ts`) holds
-`{ "format", "version", "id" (optional), "variants": [...] }`. The Scenario Editor shows it as the
-Variants tab under Manifest. Each variant uses the same Blueprint and Library with its own
-Manifest elements and its own player. Older versions of the setup (1, 2), decoration bank (1),
-furnishing bank (1) and furnishing layout (1) still load; their schemas are in [schemas/](schemas/).
-Variant ids are unique, lower-case words with dashes.
+| Avatar field | Meaning |
+| ------------ | ------- |
+| `id`         | `alice` |
+| `name`       | The player's name |
+| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `clothingColor` (the "body color"), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
+| `adjust`     | Optional strengths and weaknesses: `reputation` and `social` (any of the four axes), each -30 to 30, added to the variant's starting values and kept within the scales. Without it the avatar is neutral. The editor warns when an avatar meets a Monday goal before the day begins, or starts below a Monday Reputation floor. |
+
+Variant fields:
 
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
 | `id`                    | `alice`                                                                    |
 | `helpCooldownHours`     | Task Help Request cooldown in in-game hours, 1 to 8, default 2. The difficulty knob: a longer wait means less help. Help is ready again at the start of every day. |
-| `player.name`           | The player's name                                                          |
-| `player.title`          | Job title                                                                  |
-| `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
-| `intro`                 | Optional text of the variant popup shown before a run (SCR-120): `background` (the story), `level` (what this level is), `role` (who you are; defaults to the player name and title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `player.startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
+| `title`                 | Job title; also what the variant is called in lists                         |
+| `avatar`                | Optional id of the avatar picked when none is chosen; else the first        |
+| `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
+| `intro`                 | Optional text of the variant popup shown before a run (SCR-120): `background` (the story), `level` (what this level is), `role` (who you are; defaults to the avatar name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
 | `difficulty`            | Optional author's rating: `easy`, `medium` or `hard`. |
 | `start`                 | Optional starting values: `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives, see "Daily objectives" below. |
 | `carryOver`             | Optional `{ percent, max }`: that share of a day's PP above its PP goal, at most `max`, comes off the next day's PP goal. |
-| `player.person`         | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `clothingColor` (the "body color"), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
 | `config.setup`          | `9to5-setup` version 3: coworker placements and bindings (no file list)    |
 | `config.furnishingLayout` | The Furnishings layout: where each furnishing goes. One layout takes any mix of `paletteId` values, so a scenario needs one, shared by its variants |
 | `config.playerSchedule` | The Schedule: which schedule entries the player's day uses                 |
@@ -141,20 +150,25 @@ The Full Scenario Test's package and its variants file, shortened:
 ```json
 {
   "format": "9to5-variants",
-  "version": 1,
+  "version": 2,
+  "avatars": [
+    {
+      "id": "alice",
+      "name": "Alice",
+      "person": {
+        "height": "short", "size": "small", "skinColor": "#f1c9a5", "clothingColor": "#7A4FA3",
+        "hair": true, "hairColor": "#6b3e26", "face": "happy"
+      }
+    },
+    { "id": "joy", "name": "Joy", "adjust": { "reputation": 4, "social": { "warmth": 5 } } }
+  ],
   "variants": [
     {
       "id": "alice",
       "helpCooldownHours": 2,
-      "player": {
-        "name": "Alice",
-        "title": "Analyst",
-        "startRoom": { "floorId": "f1-floor", "spaceId": "f1-office-west" },
-        "person": {
-          "height": "short", "size": "small", "skinColor": "#f1c9a5", "clothingColor": "#7A4FA3",
-          "hair": true, "hairColor": "#6b3e26", "face": "happy"
-        }
-      },
+      "title": "Analyst",
+      "startRoom": { "floorId": "f1-floor", "spaceId": "f1-office-west" },
+      "avatar": "alice",
       "config": {
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
@@ -198,7 +212,7 @@ last day's scorecard when that day is passed.
 A file the package names
 that is missing, a wrong path, a duplicate variant id or a start room with no start computer are
 reported when the scenario loads (Scenario Inspector, Play). Play uses the variant picked in the
-lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob`).
+lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&avatar=joy`; `avatar` may be left out).
 
 ## Files and what they own
 

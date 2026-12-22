@@ -1,32 +1,49 @@
 {
   "format": "9to5-variants",
-  "version": 1,
+  "version": 2,
   "id": "test-access-variants",
+  "avatars": [
+    {
+      "id": "alice",
+      "name": "Alice",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "person": {
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C2403A",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "sad"
+      }
+    }
+  ],
   "variants": [
     {
       "id": "alice",
       "helpCooldownHours": 2,
-      "player": {
-        "name": "Alice",
-        "title": "Analyst",
-        "startRoom": {
-          "floorId": "f1-floor",
-          "spaceId": "f1-office-west"
-        },
-        "person": {
-          "height": "short",
-          "size": "small",
-          "skinColor": "#f1c9a5",
-          "clothingColor": "#7A4FA3",
-          "hair": true,
-          "hairColor": "#6b3e26",
-          "face": "happy"
-        }
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
       },
+      "avatar": "alice",
       "intro": {
         "background": "Northwind Logistics has changed its locks. Your badge does not open everything yet, and nobody quite knows which doors it does open.",
         "level": "A test of locked doors and floors, all within a short walk of your desk.",
-        "role": "You are Alice, an Analyst who sits in the west office on the first floor.",
+        "role": "You are {player}, an Analyst who sits in the west office on the first floor.",
         "goal": "Try the locked east office next door before and after 9:20. Answer the quiz from your Inbox right to unlock floor 2, finish Devon's parcel errand to unlock the supply storage, and find the answer in Sam's work talk that unlocks the copy room. Floor 3 opens on Tuesday morning."
       },
       "config": {

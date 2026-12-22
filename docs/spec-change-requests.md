@@ -1142,6 +1142,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human asked for the spec to match the app and still be enough to build it.
 - Impact on other modules / phases: `workweek` reads the schemas from their new path.
 
+## SCR-620: Avatars are separate from variants
+
+- Date / milestone: 2026-12-22 / Launch Week mechanics.
+- Status: implemented-pending-spec.
+- Spec sections affected: docs/04-scenario-format.md (variants file), `variants.v2.schema.json`, 05-gameplay.md (start of run), 06-screens-and-editor.md (lobby).
+- Change: variants file version 2. A new `avatars` list holds who the player is (`id`, `name`, `person`, optional `adjust` of starting Reputation and social capital, -30 to 30, added to the variant's values and kept within the scales). A variant holds `title`, `startRoom`, an optional default `avatar` and everything else it had. The start popup picks an avatar and a variant independently, each optionally at random. `?avatar=<id>` joins `?variant=`; without it the variant's default avatar is used. `{player}` in scenario texts shows the avatar's name. Version 1 files still load: each player becomes an avatar and stays its variant's default.
+- Reason: human asked for it, so that picking an avatar for a variant is a matter of strategy.
+- Impact on other modules / phases: `workweek` (package, load, checks), `app` (popup, router). Records and EP stay per variant.
+
 ## SCR-630: First person hides the labels of coworkers out of sight
 
 - Date / milestone: 2026-12-22 / bug report.

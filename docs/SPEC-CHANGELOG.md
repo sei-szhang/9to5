@@ -5,6 +5,11 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+## Since 2.0
+
+- Avatars are separate from variants, with optional strengths and weaknesses; variants file
+  version 2 (SCR-620, #212).
+
 ## 2.0 (2026-12-22)
 
 The spec is rewritten from the code on `main` (everything after `64c5935`) and describes only what

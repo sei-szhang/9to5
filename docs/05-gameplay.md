@@ -4,7 +4,9 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 
 ## 1. A run
 
-- The player picks a scenario and a variant. A welcome popup shows the scenario name, the first
+- The player picks a scenario, an avatar and a variant. The avatar is who they are (name, looks and
+  optional strengths and weaknesses that shift the starting Reputation and social capital); the
+  variant is how the run plays. A welcome popup shows the scenario name, the first
   day's objectives and "First time? Click the computer in front of you, then open the Help! app for a
   short manual." The clock waits until it is closed.
 - The variant's start room holds the start computer (`canStart`); the run seed picks one when there
@@ -32,8 +34,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 |---|---|---|
 | EP | The task's fixed EP for any submitted result, plus conversation EP, epic and bonus-goal EP | Scenario EP bank |
 | PP | `round_half_up(ppMin + quality × (ppMax − ppMin))`; may be negative | Best PP per variant |
-| Reputation | Rules' range (0–100), starting 50 or the variant's `start.reputation`; changed by work talks and meeting questions | No |
-| Social capital | Four axes −100…+100, starting 0 or the variant's `start.social` | No |
+| Reputation | Rules' range (0–100), starting 50 or the variant's `start.reputation`, plus the avatar's adjustment; changed by work talks and meeting questions | No |
+| Social capital | Four axes −100…+100, starting 0 or the variant's `start.social`, plus the avatar's adjustment | No |
 
 **EP bank:** at each day end only the EP above the most ever banked for that variant's same day is
 added. The results show earned, already banked and added. There is nothing to spend EP on yet.

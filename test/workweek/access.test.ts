@@ -52,7 +52,9 @@ function rewarding(files: ScenarioFiles, taskId: string, ids: readonly string[])
   return { ...files, taskBank: { ...files.taskBank, tasks } };
 }
 const check = (f: ScenarioFiles): string[] =>
-  checkAccess(f, PLAN, START).map((p) => `${p.file} ${p.id ?? ""}: ${p.message}`);
+  checkAccess(f, PLAN, START).map(
+    (p) => `${p.severity ?? "error"} ${p.file} ${p.id ?? ""}: ${p.message}`,
+  );
 const newRun = (files = FILES): WorkWeekRun =>
   new WorkWeekRun(files, 7, new Map(), undefined, accessNames(PLAN));
 
@@ -83,7 +85,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
     expect(run.access.status("f3-floor")).toBe("unlocked");
   });
 
-  it("unlocks as a task reward when the task is finished, not when it is abandoned", () => {
+  it("unlocks as a task reward for a right result only, not a wrong or abandoned one", () => {
     const run = newRun();
     const seen: Unlocked[] = [];
     run.onUnlocked((u) => seen.push(u));
@@ -91,16 +93,52 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
     const quiz = run.accept("mon-trivia")!;
     expect(run.access.isLocked("f2-floor")).toBe(true);
     const q = quiz.trivia!.questions[0]!;
-    // A wrong answer still finishes the task, so it still pays its EP and its unlock.
-    run.answer(quiz.id, q.id, q.choices.find((c) => c.id !== q.correctChoiceId)!.id);
+    run.answer(quiz.id, q.id, q.correctChoiceId);
     expect(run.access.isLocked("f2-floor")).toBe(false);
     expect(seen).toEqual([{ ids: ["f2-floor"], names: ["Floor 2"], by: "task" }]);
+
+    // A wrong answer finishes the task and pays its EP, but the floor stays locked (SCR-330).
+    const wrong = newRun();
+    wrong.onUnlocked((u) => seen.push(u));
+    wrong.advance(0, 540);
+    wrong.accept("mon-trivia");
+    wrong.answer("mon-trivia", q.id, q.choices.find((c) => c.id !== q.correctChoiceId)!.id);
+    expect(wrong.attempts.get("mon-trivia")?.status).toBe("completed");
+    expect(wrong.access.isLocked("f2-floor")).toBe(true);
+    expect(seen).toHaveLength(1);
 
     const other = newRun();
     other.advance(0, 540);
     other.accept("mon-trivia");
     other.abandon("mon-trivia");
     expect(other.access.isLocked("f2-floor")).toBe(true);
+  });
+
+  it("unlocks with the answer that pays off in a talk, and says so (SCR-331)", () => {
+    const talk = (choice: number): ReturnType<WorkWeekRun["answerPrompt"]> => {
+      const run = newRun();
+      run.advance(0, 540);
+      const prompt = run.view("sam-in-kitchen")!.prompt!;
+      const reply = run.answerPrompt("sam-in-kitchen", prompt.choices[choice]!.id);
+      expect(run.access.isLocked("f1-door-copy")).toBe(choice !== 1);
+      return reply;
+    };
+    expect(talk(1)).toMatchObject({ won: true, access: "Unlocks the door to Copy room 110." });
+    expect(talk(2)?.access).toBeUndefined();
+  });
+
+  it("words the result of one or more locks", () => {
+    const { access } = newRun();
+    const ids = [STORAGE, "f2-floor", "f1-door-mail"];
+    expect(access.resultText(ids, true)).toBe(
+      "Unlocks the door to Supply storage 108 and Floor 2.",
+    );
+    expect(access.resultText(ids, false)).toBe(
+      "The door to Supply storage 108 and Floor 2 stay locked.",
+    );
+    access.unlock(["f2-floor"]);
+    expect(access.resultText(ids, false)).toBe("The door to Supply storage 108 stays locked.");
+    expect(access.resultText(["f1-door-mail"], true)).toBeUndefined();
   });
 
   it("names a reward's unlocks only where the variant has the lock", () => {
@@ -168,7 +206,7 @@ describe("access config checks (SCR-201)", () => {
   });
 });
 
-describe("softlock check (SCR-203)", () => {
+describe("softlock check (SCR-203, SCR-332)", () => {
   it("allows a lock that never opens while nothing the week needs is behind it", () => {
     expect(check(rewarding(withAccess([locked("f1-door-copy")]), "", []))).toEqual([]);
   });
@@ -177,14 +215,17 @@ describe("softlock check (SCR-203)", () => {
     const shut = check(rewarding(withAccess([locked("f1-door-office-west")]), "", []));
     expect(shut).toHaveLength(1);
     expect(shut[0]).toMatch(/starts in "f1-office-west" and can never leave it/);
-    // The quiz can be done at the desk, so its reward lets the player out.
-    expect(
+    expect(shut[0]).toMatch(/^error /);
+    // The quiz can be done at the desk, but a wrong answer would trap the player.
+    const quiz = (at?: DoorAccess["unlocksAt"]): string[] =>
       check(
-        rewarding(withAccess([locked("f1-door-office-west")]), "planning-check", [
+        rewarding(withAccess([locked("f1-door-office-west", at)]), "planning-check", [
           "f1-door-office-west",
         ]),
-      ),
-    ).toEqual([]);
+      );
+    expect(quiz()).toHaveLength(1);
+    expect(quiz()[0]).toMatch(/^error .*stuck there if they miss a reward/);
+    expect(quiz({ day: "mon", at: "10:00" })).toEqual([]);
   });
 
   it("finds a closed start floor", () => {
@@ -200,6 +241,8 @@ describe("softlock check (SCR-203)", () => {
     // The meetings are on Wednesday at 14:00 and 15:00 and can be joined for 15 minutes.
     expect(at("wed", "14:14")).toEqual([]);
     expect(at("wed", "14:15")).toHaveLength(1);
+    // Only a warning: a closed meeting may be meant.
+    expect(at("wed", "14:15")[0]).toMatch(/^warning /);
     expect(at("wed", "14:15")[0]).toMatch(
       /wed-planning: The meeting room cannot be reached in time/,
     );
@@ -231,6 +274,24 @@ describe("softlock check (SCR-203)", () => {
     // Devon can be reached, so checking in with him may open it.
     const other = check(rewarding(withAccess([locked(team)]), "meet-devon", [team]));
     expect(other).toEqual([]);
+  });
+
+  it("counts the answers of talks as a way to unlock", () => {
+    // Sam's talk is in the kitchen on Monday; Mira's storage errand would need the copy room.
+    const files = withAccess([locked("f1-door-team-room")]);
+    const prompts = (unlock: string): ScenarioFiles => ({
+      ...rewarding(files, "", []),
+      dialogueBank: {
+        ...files.dialogueBank,
+        prompts: files.dialogueBank.prompts.map((p) => ({
+          ...p,
+          choices: p.choices.map((c) => ({ ...c, reward: { ...c.reward, unlock: [unlock] } })),
+        })),
+      },
+    });
+    expect(check(prompts("f1-door-copy")).length).toBeGreaterThan(0);
+    expect(check(prompts("f1-door-team-room"))).toEqual([]);
+    expect(check(prompts("f1-door-gone")).join("\n")).toMatch(/lib\/dialogue-bank.json/);
   });
 
   it("finds two locks that each wait for the other", () => {

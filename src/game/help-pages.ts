@@ -84,10 +84,11 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "access",
     title: "Locked doors and floors",
-    lead: "Some doors and floors start locked. They open at a set time, or when you finish the right task.",
+    lead: "Some doors and floors start locked. They open at a set time, or when you do a task well or give the right answer in a talk.",
     points: [
-      "Walk up to a locked door, or try the stairs or elevator, to see when it opens and whether a task can open it.",
-      "A task that opens something says so under Unlocks, next to its EP and PP.",
+      "Walk up to a locked door, or try the stairs or elevator, to see when it opens and whether a task or talk can open it.",
+      "A task that opens something says so under Unlocks, next to its EP and PP. A quiz needs every answer right and a puzzle must be solved; otherwise the door stays locked.",
+      "In a work talk or meeting, some answers open a door when they pay off. The dialog says what opened or stayed locked.",
       "What you unlock stays unlocked for the rest of the run.",
       "The maps show a red padlock on a locked door you came across and a green one once it is unlocked. Locked floors are named on the floor buttons.",
     ],

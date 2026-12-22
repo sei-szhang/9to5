@@ -3,12 +3,15 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { MemoryStorage } from "../../platform/storage-memory";
 import type { AppServices } from "../composition-root";
 import { FakeDir } from "../../../test/helpers/fake-dir";
-import { referenceProblems } from "./references";
+import { referenceCheck } from "./references";
 import { refreshDraft, saveDraft, type DraftState } from "./draft-ops";
 import { summarizeFolder } from "./bundled";
 import { textsOfFolder } from "./store";
 import { useUserFolder } from "./user-folder";
 import { folderById } from "./useScenarios";
+
+const brokenLinks = (...args: Parameters<typeof referenceCheck>): readonly string[] =>
+  referenceCheck(...args).problems;
 
 const SRC = "content/preset/full-scenario-test";
 const ID = "user/mine";
@@ -75,10 +78,23 @@ const diskText = async (path: string): Promise<string> => {
   return file && "getFile" in file ? await (await file.getFile()).text() : "";
 };
 
+describe("access warnings (SCR-332)", () => {
+  it("saves a scenario whose locks close off a coworker, and lists what is out of reach", async () => {
+    const access = JSON.parse(opened().texts.get("cfg/access.json") ?? "") as { doors: object[] };
+    access.doors.push({ connectionId: "f1-door-kitchen", state: "closed", access: "locked" });
+    const out = await saveDraft(opened({ "cfg/access.json": JSON.stringify(access) }), [
+      "cfg/access.json",
+    ]);
+    expect(out?.saved).toBe(true);
+    expect(out?.saved ? out.warnings.join("\n") : "").toMatch(/sam-in-kitchen.*cannot be reached/);
+    expect(await diskText("cfg/access.json")).toContain("f1-door-kitchen");
+  });
+});
+
 describe("cross-reference check (SCR-103)", () => {
   it("finds no broken link in the Full Scenario Test", () => {
     const s = opened();
-    expect(referenceProblems(s.texts, s.folder?.assets ?? new Map())).toEqual([]);
+    expect(brokenLinks(s.texts, s.folder?.assets ?? new Map())).toEqual([]);
   });
 
   it("reports a furnishing id no bank holds", () => {
@@ -88,7 +104,7 @@ describe("cross-reference check (SCR-103)", () => {
     };
     if (doc.placements[0]) doc.placements[0].furnishingId = "no-such-thing";
     const texts = new Map(s.texts).set("cfg/furnishings.json", JSON.stringify(doc));
-    const problems = referenceProblems(texts, s.folder?.assets ?? new Map());
+    const problems = brokenLinks(texts, s.folder?.assets ?? new Map());
     expect(problems.some((p) => p.includes("no-such-thing"))).toBe(true);
   });
 
@@ -96,10 +112,10 @@ describe("cross-reference check (SCR-103)", () => {
     const s = opened();
     const texts = new Map(s.texts);
     texts.delete("lib/people-bank.json");
-    expect(referenceProblems(texts, s.folder?.assets ?? new Map()).join("\n")).toMatch(
+    expect(brokenLinks(texts, s.folder?.assets ?? new Map()).join("\n")).toMatch(
       /lib\/people-bank\.json.*missing/,
     );
-    expect(referenceProblems(s.texts, new Map()).join("\n")).toMatch(/not a GLB/);
+    expect(brokenLinks(s.texts, new Map()).join("\n")).toMatch(/not a GLB/);
   });
 
   it("reports a room the blueprint lacks", () => {
@@ -109,9 +125,7 @@ describe("cross-reference check (SCR-103)", () => {
     };
     if (doc.placements[0]) doc.placements[0].spaceId = "no-such-room";
     const texts = new Map(s.texts).set("cfg/furnishings.json", JSON.stringify(doc));
-    expect(referenceProblems(texts, s.folder?.assets ?? new Map()).join("\n")).toContain(
-      "no-such-room",
-    );
+    expect(brokenLinks(texts, s.folder?.assets ?? new Map()).join("\n")).toContain("no-such-room");
   });
 
   it("does not write a file when saving it would leave a broken link", async () => {

@@ -148,11 +148,11 @@ function useLeaveGuard(services: AppServices, name: string, dirty: boolean): voi
   }, []);
 }
 
-/** The broken links that stopped a save (SCR-103), one per line. */
+/** The broken links that stopped a save (SCR-103), or a save's warnings (SCR-332), one per line. */
 function BrokenLinks({ problems }: { readonly problems: readonly string[] }): JSX.Element | null {
   if (problems.length === 0) return null;
   return (
-    <ul class="scn-detail__missing" aria-label="Broken links">
+    <ul class="scn-detail__missing" aria-label="Scenario problems">
       {problems.map((p) => (
         <li key={p}>{p}</li>
       ))}
@@ -591,7 +591,7 @@ function useDraftActions(a: ActionArgs) {
       set.setRefProblems(out.problems);
       return;
     }
-    set.setRefProblems([]);
+    set.setRefProblems(out.warnings.map((w) => `Warning: ${w}`));
     set.setTexts((m) => new Map([...m, ...out.changed]));
     set.setBaseline((b) => new Map([...b, ...out.changed]));
     gl.markSaved(out.assetNames);

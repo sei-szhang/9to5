@@ -142,7 +142,11 @@
       "ambientPoolId": "quality-ambient",
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
         },
         {
           "day": "tue"

@@ -8,7 +8,7 @@
     },
     "version": {
       "type": "number",
-      "const": 1
+      "const": 2
     },
     "building": {
       "type": "object",
@@ -218,10 +218,6 @@
                     "utility",
                     "unknown"
                   ]
-                },
-                "restricted": {
-                  "default": false,
-                  "type": "boolean"
                 },
                 "note": {
                   "type": "string",

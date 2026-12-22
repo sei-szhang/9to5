@@ -16,7 +16,7 @@ import {
   type SpawnPoint,
 } from "../world";
 import { moveCircle } from "./collision";
-import { DOOR_CONFIG, doorBlocker, DoorStates, type DoorBlocker } from "./doors";
+import { DOOR_CONFIG, doorBlocker, DoorStates, type DoorBlocker, type SimAccess } from "./doors";
 import type { Command } from "./commands";
 import { SIM_CONFIG, type SimConfig } from "./config";
 import { EntityStore, type EntityId } from "./ecs";
@@ -70,6 +70,8 @@ export interface SimOptions {
   readonly config?: SimConfig;
   readonly events?: EventBus<CoreEvents>;
   readonly timeScale?: TimeScaleProvider;
+  /** Locked doors and floors (SCR-201); absent: nothing is locked. */
+  readonly access?: SimAccess | undefined;
   /** Systems in tick order; `createSimulation` passes the doc 08 §2 defaults. */
   readonly systems: readonly SimSystem[];
 }
@@ -92,11 +94,15 @@ export class Simulation {
   readonly notices: string[] = [];
   private currentModel: FloorModel;
   private navigator: Navigator;
+  /** {@link nav} with the locked doors shut, for the lock state named by its key. */
+  private lockedNav: { key: string; nav: Navigator } | undefined;
+  /** Locked doors the player was already told about, until they walk away. */
+  private readonly refused = new Set<string>();
   private roomId: string | undefined;
   private previous: EntitySnapshot[] = [];
   private current: EntitySnapshot[] = [];
   private pendingCommands: Command[] = [];
-  /** Doors the player opened (SCR-031); all start closed. */
+  /** Doors the player opened (SCR-031), and those that start open (SCR-201). */
   readonly doors = new DoorStates();
   private blockerCache: { key: string; blockers: DoorBlocker[] } = { key: "", blockers: [] };
 
@@ -112,6 +118,7 @@ export class Simulation {
     this.player = this.createPlayer(options.spawn);
     this.roomId = roomAt(this.currentModel, options.spawn.position)?.id;
     this.systems = [...options.systems];
+    this.openStartDoors();
     this.current = this.takeSnapshots();
     this.previous = this.current;
   }
@@ -121,9 +128,52 @@ export class Simulation {
     return this.currentModel;
   }
 
-  /** Pathfinding on the current floor for the player's radius. */
+  /** Pathfinding on the current floor for the player's radius; locked doors are shut. */
   get nav(): Navigator {
+    const access = this.options.access;
+    if (!access) return this.navigator;
+    const key = `${this.currentModel.floorId}#${String(access.revision)}`;
+    if (this.lockedNav?.key !== key) {
+      const shut = this.lockedCells(access);
+      this.lockedNav = {
+        key,
+        nav:
+          shut.size > 0
+            ? new Navigator(this.currentModel, this.config.playerRadius, shut)
+            : this.navigator,
+      };
+    }
+    return this.lockedNav.nav;
+  }
+
+  /** Pathfinding as if every door were unlocked, to walk up to a locked one. */
+  get openNav(): Navigator {
     return this.navigator;
+  }
+
+  /** Grid cells across the gaps of the current floor's locked doors. */
+  private lockedCells(access: SimAccess): Set<number> {
+    const { grid, geometry } = this.currentModel;
+    const out = new Set<number>();
+    for (const d of geometry.doors) {
+      if (access.message(d.door.id) === undefined) continue;
+      const { a, b } = doorBlocker(d);
+      const reach = grid.cellM;
+      const lo = grid.cellOf([Math.min(a[0], b[0]) - reach, Math.min(a[1], b[1]) - reach]);
+      const hi = grid.cellOf([Math.max(a[0], b[0]) + reach, Math.max(a[1], b[1]) + reach]);
+      for (let y = lo.y; y <= hi.y; y += 1)
+        for (let x = lo.x; x <= hi.x; x += 1)
+          if (distanceToSegment(grid.center(x, y), a, b) <= reach) out.add(grid.index(x, y));
+    }
+    return out;
+  }
+
+  /** Opens the doors the Access config leaves open at the start of a day. */
+  private openStartDoors(): void {
+    const ids = this.options.access?.openAtStart();
+    if (!ids || ids.size === 0) return;
+    for (const f of this.spec.floors)
+      for (const d of f.doors) if (ids.has(d.id)) this.doors.holdOpen(f.id, d.id);
   }
 
   /** Runs one fixed step with the commands due this tick. */
@@ -199,8 +249,14 @@ export class Simulation {
     const connector = this.spec.connectors.find((c) => c.id === connectorId);
     if (!connector || this.transition.phase !== "idle") return;
     const use = connectorUse(this.spec, connector, this.currentModel.floorId);
+    const options = (use.t === "choose" ? use.options : use.t === "go" ? [use.option] : []).map(
+      (o) => ({ ...o, locked: this.options.access?.message(o.floorId) }),
+    );
     if (use.t === "nowhere") {
       this.notices.push(`${connector.name} doesn't lead to another floor in this building.`);
+    } else if (options.every((o) => o.locked !== undefined)) {
+      // Nowhere to go for now: say why instead of asking.
+      this.notices.push(options.map((o) => o.locked).join(" "));
     } else if (use.t === "go") {
       this.startTransition(use.option.floorId, connector.id);
     } else {
@@ -209,7 +265,7 @@ export class Simulation {
         kind: connector.kind,
         name: connector.name,
         currentFloorId: this.currentModel.floorId,
-        options: use.options,
+        options,
       };
     }
     this.options.events?.emit("PlayerInteracted", {
@@ -250,6 +306,8 @@ export class Simulation {
     this.transition = { phase: "idle" };
     this.choice = undefined;
     this.doors.clear();
+    this.refused.clear();
+    this.openStartDoors();
     this.roomId = roomAt(this.currentModel, spawn.position)?.id;
     this.current = this.takeSnapshots();
     this.previous = this.current;
@@ -274,7 +332,8 @@ export class Simulation {
   /**
    * Doors are automatic (SCR-034): a closed ordinary door opens when the player bumps into it, and
    * an open one closes once the player is {@link DOOR_CONFIG.closeDistanceM} away. Elevator doors
-   * are static (SCR-037) and not part of this.
+   * are static (SCR-037) and not part of this. A locked door does not open: the player is told why,
+   * once per visit (SCR-201).
    */
   private autoDoors(): void {
     const floorId = this.currentModel.floorId;
@@ -282,15 +341,32 @@ export class Simulation {
     for (const d of this.currentModel.geometry.doors) {
       const open = this.doors.isOpen(floorId, d.door.id);
       const b = doorBlocker(d);
+      const c = d.door.center;
+      const away = Math.hypot(p[0] - c[0], p[1] - c[1]) > DOOR_CONFIG.closeDistanceM;
       if (!open) {
         const reach = this.config.playerRadius + b.half + DOOR_CONFIG.bumpM;
-        if (distanceToSegment(p, b.a, b.b) <= reach) this.doors.openDoor(floorId, d);
-      } else {
-        const c = d.door.center;
-        if (Math.hypot(p[0] - c[0], p[1] - c[1]) > DOOR_CONFIG.closeDistanceM)
-          this.doors.closeDoor(floorId, d.door.id);
+        if (distanceToSegment(p, b.a, b.b) <= reach) this.bumpDoor(floorId, d);
+        else if (away) this.refused.delete(d.door.id);
+      } else if (!away) {
+        this.doors.release(floorId, d.door.id);
+      } else if (!this.doors.isHeld(floorId, d.door.id)) {
+        this.doors.closeDoor(floorId, d.door.id);
       }
     }
+  }
+
+  private bumpDoor(floorId: string, d: FloorModel["geometry"]["doors"][number]): void {
+    const locked = this.options.access?.message(d.door.id);
+    if (locked === undefined) {
+      this.refused.delete(d.door.id);
+      this.doors.openDoor(floorId, d);
+      return;
+    }
+    // A walk that was only possible up to this door ends here.
+    if (this.entities.path.get(this.player)?.toLock) this.entities.path.delete(this.player);
+    if (this.refused.has(d.door.id)) return;
+    this.refused.add(d.door.id);
+    this.notices.push(locked);
   }
 
   /** Switches the player to the target floor at the connector's arrival point. */

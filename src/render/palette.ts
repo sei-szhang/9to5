@@ -13,12 +13,9 @@ export const PALETTE = {
   wall: "#F2F1ED",
   wallCap: "#3A3F47",
   accent: "#2F80ED",
-  restricted: "#8A8F98",
   decal: "#2A9D8F",
   door: "#B8875A",
   doorClosed: "#8A8F98",
-  /** Frame around a door into a restricted area (issue #37). */
-  restrictedFrame: "#D32F2F",
   /** Elevator assembly frame and car door panels (SCR-031). */
   elevatorFrame: "#5F6670",
   elevatorPanel: "#B9C0C8",

@@ -13,7 +13,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 WORKWEEK = Path(__file__).resolve().parents[1]
 SCHEMAS = WORKWEEK / "schemas"
-PLAN_SCHEMA = WORKWEEK.parent / "blueprint-spec" / "9to5-blueprint.v1.schema.json"
+PLAN_SCHEMA = WORKWEEK.parent / "blueprint-spec" / "9to5-blueprint.v2.schema.json"
 DAYS = ("mon", "tue", "wed", "thu", "fri")
 ROLE_SCHEMAS = {
     "blueprint": PLAN_SCHEMA,
@@ -195,8 +195,7 @@ def verify_floor_and_setup(bundle, setup):
         local = index(floor["spaces"], f"{floor_id} spaces")
         for id_, row in local.items():
             rooms[floor_id, id_] = row
-            if not row.get("restricted"):
-                graph[floor_id, id_] = set()
+            graph[floor_id, id_] = set()
         for id_, connection in index(floor["connections"], f"{floor_id} connections").items():
             entrances[floor_id, id_] = connection
             labels = [key for key in connection["connects"] if key != "outside"]
@@ -218,7 +217,7 @@ def verify_floor_and_setup(bundle, setup):
             candidate = [(sid, rid) for (sid, rid), room in rooms.items()
                          if sid == stop["floor"] and (sid, rid) in graph
                          and inside(stop["at"], room["polygon"])]
-            require(len(candidate) == 1, f"{connector['id']}: stop needs one unrestricted room")
+            require(len(candidate) == 1, f"{connector['id']}: stop needs one room")
             links.append(candidate[0])
         for first, second in combinations(links, 2):
             graph[first].add(second)

@@ -11,6 +11,7 @@ const FOCUSED = [
   "test-social-reputation",
   "test-npc-behaviours",
   "test-meetings",
+  "test-access",
 ];
 const dir = (id: string): string => `content/preset/${id}/`;
 

@@ -31,6 +31,8 @@ export interface PathFollower {
   /** Ticks without getting closer to the current waypoint. */
   stuck: number;
   best: number;
+  /** The way leads through a locked door: the walk ends in front of it (SCR-201). */
+  toLock?: boolean;
   /** Re-paths done for this target; the path is dropped after a few. */
   repaths: number;
 }

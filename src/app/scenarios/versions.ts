@@ -1,4 +1,4 @@
-import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v1.schema.json?raw";
+import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v2.schema.json?raw";
 import { latestVersion, PACKAGE_FORMAT, PACKAGE_VERSION } from "../../workweek";
 import { infoOf, peekFormat } from "./formats";
 
@@ -10,6 +10,12 @@ export interface VersionProblem {
 
 /** The format id the blueprint had before it was renamed (SCR-061). */
 const LEGACY_BLUEPRINT_FORMAT = "9to5-floorplan";
+
+/** What changed in a format's versions, for files made before the change. */
+const UPGRADE_HINTS: Readonly<Record<string, string>> = {
+  "9to5-blueprint":
+    'Version 2 has no secure rooms: remove every "restricted" field and set "version" to 2. An Access file (9to5-access) now says which doors and floors are locked. ',
+};
 
 const FIX = "Fix it by hand, or give it to an AI with the zip from its Create from AI tab.";
 
@@ -63,7 +69,7 @@ export function checkVersions(texts: ReadonlyMap<string, string>): VersionProble
     } else if (version < current) {
       out.push({
         file,
-        message: `${file} is ${format} version ${String(version)}, but the current schema is version ${String(current)}. ${FIX}`,
+        message: `${file} is ${format} version ${String(version)}, but the current schema is version ${String(current)}. ${UPGRADE_HINTS[format] ?? ""}${FIX}`,
       });
     } else if (version > current) {
       out.push({

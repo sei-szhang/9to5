@@ -1,5 +1,5 @@
 /** The diagram each Help! page shows (drawn as inline SVG in `HelpApp.tsx`). */
-export type HelpDiagram = "flow" | "controls" | "tasks" | "points" | "calendar";
+export type HelpDiagram = "flow" | "controls" | "tasks" | "points" | "calendar" | "access";
 
 /** One page of the Help! manual. */
 export interface HelpPage {
@@ -79,6 +79,18 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "A meeting runs its tasks one after another and cannot be closed, only abandoned. The clock stops while you are in it, then moves to the meeting's end. You keep the rewards of the tasks you finished.",
     ],
     diagram: "calendar",
+  },
+  {
+    id: "access",
+    title: "Locked doors and floors",
+    lead: "Some doors and floors start locked. They open at a set time, or when you finish the right task.",
+    points: [
+      "Walk up to a locked door, or try the stairs or elevator, to see when it opens and whether a task can open it.",
+      "A task that opens something says so under Unlocks, next to its EP and PP.",
+      "What you unlock stays unlocked for the rest of the run.",
+      "The maps show a red padlock on a locked door you came across and a green one once it is unlocked. Locked floors are named on the floor buttons.",
+    ],
+    diagram: "access",
   },
 ];
 

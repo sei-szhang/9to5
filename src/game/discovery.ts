@@ -2,7 +2,7 @@ import type { Vec2 } from "../core";
 import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
-export type MarkerKind = "computer" | "person" | "meeting";
+export type MarkerKind = "computer" | "person" | "meeting" | "locked" | "unlocked";
 
 /** An interactable thing that can show up on the maps once its room has been explored. */
 export interface MapMarker {
@@ -22,6 +22,8 @@ export interface MapMarker {
 export interface DiscoveryState {
   /** Discovered rooms as `floorId/roomId`, sorted. */
   readonly rooms: readonly string[];
+  /** Doors and floors whose lock the player came across (SCR-204), sorted; absent in older saves. */
+  readonly access?: readonly string[];
 }
 
 const key = (floorId: string, roomId: string): string => `${floorId}/${roomId}`;
@@ -33,11 +35,14 @@ const key = (floorId: string, roomId: string): string => `${floorId}/${roomId}`;
  */
 export class Discovery {
   private readonly rooms = new Set<string>();
+  /** Ids of doors and floors whose lock the player knows of. */
+  private readonly locks = new Set<string>();
   /** Bumps whenever a room is added, so drawing code can cache. */
   revision = 0;
 
   constructor(state?: DiscoveryState) {
     for (const r of state?.rooms ?? []) this.rooms.add(r);
+    this.encounter(state?.access ?? []);
   }
 
   /** Marks rooms of `floorId` as explored. Returns true when any was new. */
@@ -54,10 +59,25 @@ export class Discovery {
     return added;
   }
 
-  /** Forgets every explored room (before restoring an earlier save). */
+  /** Notes locks (door and floor ids) the player came across. */
+  encounter(ids: Iterable<string>): void {
+    for (const id of ids) {
+      if (this.locks.has(id)) continue;
+      this.locks.add(id);
+      this.revision += 1;
+    }
+  }
+
+  /** True once the player came across the lock of door or floor `id`. */
+  hasEncountered(id: string): boolean {
+    return this.locks.has(id);
+  }
+
+  /** Forgets every explored room and known lock (before restoring an earlier save). */
   clear(): void {
-    if (this.rooms.size === 0) return;
+    if (this.rooms.size === 0 && this.locks.size === 0) return;
     this.rooms.clear();
+    this.locks.clear();
     this.revision += 1;
   }
 
@@ -73,7 +93,8 @@ export class Discovery {
   }
 
   toJSON(): DiscoveryState {
-    return { rooms: [...this.rooms].sort() };
+    const rooms = [...this.rooms].sort();
+    return this.locks.size > 0 ? { rooms, access: [...this.locks].sort() } : { rooms };
   }
 }
 
@@ -120,6 +141,8 @@ export function drawMarkers(
       ctx.fillRect(q[0] - r, q[1] - r, 2 * r, r * 0.55);
       ctx.fillRect(q[0] - r * 0.5, q[1] - r * 0.05, r * 0.35, r * 0.35);
       ctx.fillRect(q[0] + r * 0.15, q[1] - r * 0.05, r * 0.35, r * 0.35);
+    } else if (m.kind === "locked" || m.kind === "unlocked") {
+      drawPadlock(ctx, q, r, m.kind === "locked");
     } else {
       ctx.fillStyle = "#d9534f";
       ctx.beginPath();
@@ -133,6 +156,29 @@ export function drawMarkers(
       ctx.fillRect(q[0] - r * 0.45, q[1] + r * 0.05, r * 0.9, r * 0.4);
     }
   }
+}
+
+/** A padlock: red and shut, or green with its shackle swung open (shape and color both differ). */
+function drawPadlock(ctx: CanvasRenderingContext2D, q: Vec2, r: number, locked: boolean): void {
+  const color = locked ? "#d32f2f" : "#2e7d32";
+  const edge = ctx.strokeStyle;
+  const width = ctx.lineWidth;
+  const x = q[0] + (locked ? 0 : r * 0.7);
+  const shackle = (): void => {
+    ctx.beginPath();
+    ctx.arc(x, q[1] - r * 0.2, r * 0.6, Math.PI, 0);
+    ctx.stroke();
+  };
+  ctx.lineWidth = width + r * 0.6;
+  shackle();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = r * 0.4;
+  shackle();
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = width;
+  ctx.fillStyle = color;
+  ctx.fillRect(q[0] - r, q[1] - r * 0.2, 2 * r, r * 1.3);
+  ctx.strokeRect(q[0] - r, q[1] - r * 0.2, 2 * r, r * 1.3);
 }
 
 /**

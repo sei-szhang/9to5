@@ -32,7 +32,7 @@ describe("Create from AI packs (SCR-054)", () => {
       "example/blueprint.example.json",
       "example/furnishing-bank.example.json",
       "example/furnishing-layout.example.json",
-      "schema/9to5-blueprint.v1.schema.json",
+      "schema/9to5-blueprint.v2.schema.json",
       "schema/furnishing-bank.v2.schema.json",
       "schema/furnishing-layout.v2.schema.json",
     ]);
@@ -64,7 +64,7 @@ describe("Create from AI packs (SCR-054)", () => {
       { kind: "file", name: "bp/blueprint.json", format: "9to5-blueprint" },
       new Map(),
     );
-    expect(pack?.entries.map((e) => e.path)).toContain("schema/9to5-blueprint.v1.schema.json");
+    expect(pack?.entries.map((e) => e.path)).toContain("schema/9to5-blueprint.v2.schema.json");
     expect(pack?.entries.some((e) => e.path.startsWith("current/"))).toBe(false);
   });
 

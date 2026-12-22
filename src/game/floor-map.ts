@@ -114,6 +114,8 @@ export function nextLeg(
   model: FloorModel,
   from: Vec2,
   targetFloorId: string,
+  /** False for a floor the player may not enter now (SCR-201). */
+  canEnter: (floorId: string) => boolean = () => true,
 ): RouteLeg | undefined {
   const target = spec.floors.find((f) => f.id === targetFloorId);
   if (!target || targetFloorId === model.floorId) return undefined;
@@ -124,7 +126,8 @@ export function nextLeg(
     if (!connector) continue;
     const use = connectorUse(spec, connector, model.floorId);
     const options = use.t === "go" ? [use.option] : use.t === "choose" ? use.options : [];
-    const option = [...options].sort((a, b) => away(a) - away(b))[0];
+    const open = options.filter((o) => canEnter(o.floorId));
+    const option = open.sort((a, b) => away(a) - away(b))[0];
     if (!option || away(option) >= Math.abs(model.level - target.level)) continue;
     const levels = away(option);
     const dist = Math.hypot(zone.position[0] - from[0], zone.position[1] - from[1]);

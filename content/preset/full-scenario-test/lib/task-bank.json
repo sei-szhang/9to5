@@ -135,7 +135,10 @@
       "reward": {
         "ep": 4,
         "ppMin": 0,
-        "ppMax": 12
+        "ppMax": 12,
+        "unlock": [
+          "f1-door-storage"
+        ]
       }
     },
     {

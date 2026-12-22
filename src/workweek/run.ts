@@ -1,4 +1,5 @@
 import { Rng } from "../core";
+import { AccessState, type Unlocked } from "./access";
 import { puzzlePool, triviaPool } from "./check";
 import {
   boostedProbability,
@@ -145,7 +146,7 @@ export type TeleportCheck =
   | { readonly ok: true; readonly meeting: Meeting }
   | {
       readonly ok: false;
-      readonly reason: "unknown" | "not-starting" | "used" | "declined";
+      readonly reason: "unknown" | "not-starting" | "used" | "declined" | "locked";
       readonly message: string;
     };
 
@@ -224,6 +225,8 @@ export interface RunSnapshot {
   /** Meeting answers, teleports and attendance, and the meetings already announced (SCR-140). */
   readonly meetingStates?: Map<string, MeetingState>;
   readonly revealed?: Set<string>;
+  /** Doors and floors unlocked so far (SCR-202); absent in older saves. */
+  readonly unlocked?: Set<string>;
 }
 
 /**
@@ -313,6 +316,9 @@ export class WorkWeekRun {
   private readonly listeners = new Set<() => void>();
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
   private readonly talkListeners = new Set<(t: TalkDone) => void>();
+  private readonly unlockListeners = new Set<(u: Unlocked) => void>();
+  /** Locked doors and floors of the run (SCR-201). */
+  readonly access: AccessState;
   private readonly tasks: ReadonlyMap<string, TaskDefinition>;
   /** The week's meetings, resolved at run start from the Schedule config (SCR-140). */
   readonly meetings: readonly Meeting[];
@@ -332,6 +338,8 @@ export class WorkWeekRun {
     private readonly roomLabels: ReadonlyMap<string, string> = new Map(),
     /** The variant's Task Help Request cooldown in in-game hours (1 to 8, default 2). */
     helpCooldownHours?: number,
+    /** Names of the blueprint's doors and floors by id ({@link accessNames}). */
+    names?: ReadonlyMap<string, string>,
   ) {
     this.helpCooldownMinutes =
       helpCooldownHours === undefined
@@ -339,6 +347,8 @@ export class WorkWeekRun {
         : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
     this.reputation = files.rules.reputation.start;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
+    this.access = new AccessState(files.access, files.taskBank.tasks, names);
+    this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
     this.syncMeetings(false);
@@ -360,6 +370,18 @@ export class WorkWeekRun {
   onTalkDone(fn: (t: TalkDone) => void): () => void {
     this.talkListeners.add(fn);
     return () => this.talkListeners.delete(fn);
+  }
+
+  /** Calls `fn` when doors or floors unlock (by time or a task reward); returns the unsubscribe. */
+  onUnlocked(fn: (u: Unlocked) => void): () => void {
+    this.unlockListeners.add(fn);
+    return () => this.unlockListeners.delete(fn);
+  }
+
+  private announce(u: Unlocked | undefined): boolean {
+    if (!u) return false;
+    for (const fn of this.unlockListeners) fn(u);
+    return true;
   }
 
   /** Week minute at which help is ready again; 0 when it has not been used. */
@@ -463,6 +485,7 @@ export class WorkWeekRun {
       socialAwards: this.socialAwards,
       meetingStates: this.meetingStates,
       revealed: this.revealed,
+      unlocked: new Set(this.access.unlocked),
     });
   }
 
@@ -494,6 +517,8 @@ export class WorkWeekRun {
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
     reset(this.revealed, s.revealed ?? new Set<string>());
+    this.access.restore(s.unlocked ?? []);
+    this.access.advance(this.now);
     this.lastStatus.clear();
     this.syncMeetings(false);
     this.changed();
@@ -520,8 +545,9 @@ export class WorkWeekRun {
     this.now = target;
     const fresh = this.deliver(day, minute);
     this.expire();
+    const unlocked = this.announce(this.access.advance(target));
     const meetingsChanged = this.syncMeetings(true);
-    if (fresh.length > 0 || meetingsChanged) this.changed();
+    if (fresh.length > 0 || meetingsChanged || unlocked) this.changed();
     return fresh;
   }
 
@@ -666,6 +692,8 @@ export class WorkWeekRun {
         reason: "not-starting",
         message: `Teleport works only while the meeting is starting (the first ${String(this.joinMinutes)} minutes).`,
       };
+    const locked = this.access.message(m.floorId) ?? this.access.message(m.entranceConnectionId);
+    if (locked !== undefined) return { ok: false, reason: "locked", message: locked };
     return { ok: true, meeting: m };
   }
 
@@ -993,8 +1021,10 @@ export class WorkWeekRun {
       pp: basePp(reward, quality),
       source: a.id,
     });
+    const unlocked = this.access.unlock(reward.unlock ?? []);
     this.changed();
     for (const fn of this.completedListeners) fn(a);
+    this.announce(unlocked);
   }
 
   /** Answers one trivia question; completes the task after the last answer. */

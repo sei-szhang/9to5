@@ -3,6 +3,7 @@ import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
 import {
+  accessNames,
   basePp,
   formatClock,
   minutesOf,
@@ -14,6 +15,7 @@ import {
   type Scenario,
   type TalkDone,
   type TaskAttempt,
+  type Unlocked,
 } from "../workweek";
 import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
@@ -61,6 +63,12 @@ export function talkNotice(t: TalkDone): string {
   return `Work talk done with ${t.name}. Rewards: ${String(t.ep)} EP.`;
 }
 
+/** The text of the notification when doors or floors unlock, by time or as a task reward. */
+export function unlockNotice(u: Unlocked): string {
+  const what = u.names.join(" and ");
+  return u.by === "task" ? `Task reward: you unlocked ${what}.` : `Now unlocked: ${what}.`;
+}
+
 /** The run of a Work Week scenario, made once per screen. */
 export function useWorkWeekRun(
   scenario: Scenario | undefined,
@@ -74,6 +82,7 @@ export function useWorkWeekRun(
             seed,
             roomLabels(scenario),
             scenario.variant?.helpCooldownHours,
+            accessNames(scenario.plan),
           )
         : undefined,
     [scenario],
@@ -360,6 +369,9 @@ function useNotifications(
       }),
       run.onTalkDone((t) => {
         send.current("reward", talkNotice(t));
+      }),
+      run.onUnlocked((u) => {
+        send.current("reward", unlockNotice(u));
       }),
       run.onMeetingStatus(({ meeting: m, status }) => {
         const e = run.calendar(m.day).find((x) => x.meeting.id === m.id);

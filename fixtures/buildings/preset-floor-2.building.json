@@ -1,5 +1,5 @@
 {
- "schemaVersion": 2,
+ "schemaVersion": 3,
  "id": "preset-floor-2",
  "name": "Floor 2 only",
  "createdAt": "2026-12-15T00:00:00.000Z",
@@ -487,7 +487,6 @@
      "name": "SRV",
      "type": "utility",
      "bookable": false,
-     "restricted": true,
      "labelSource": "user"
     },
     {
@@ -528,7 +527,6 @@
      "name": "CONF B",
      "type": "conference",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -557,7 +555,6 @@
      "name": "HUDDLE",
      "type": "conference",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -586,7 +583,6 @@
      "name": "Print and mail",
      "type": "copy",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -615,7 +611,6 @@
      "name": "Elevator lobby",
      "type": "lobby",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -652,7 +647,6 @@
      "name": "Hoteling",
      "type": "hoteling",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -681,7 +675,6 @@
      "name": "Kitchen",
      "type": "kitchen",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -708,8 +701,7 @@
      ],
      "name": "Corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     }
    ],
    "pois": [
@@ -963,31 +955,6 @@
      "caption": "HUDDLE",
      "captionTruncated": false,
      "roomId": "f1-room-0003"
-    }
-   ],
-   "restrictedAreas": [
-    {
-     "id": "f1-restricted-0001",
-     "origin": "manual",
-     "confidence": 1,
-     "polygon": [
-      [
-       81.4,
-       105.5
-      ],
-      [
-       212.5,
-       105.5
-      ],
-      [
-       212.5,
-       275.7
-      ],
-      [
-       81.4,
-       275.7
-      ]
-     ]
     }
    ],
    "texts": []

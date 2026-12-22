@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9to5 access version 1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "9to5-access"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "buildingId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "doors": {
+      "type": "array",
+      "description": "Doors that differ from the default (closed and unlocked).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "connectionId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A door or double-door connection of the blueprint."
+          },
+          "state": {
+            "enum": [
+              "open",
+              "closed"
+            ],
+            "description": "How the door stands at the start of every day. A locked door must be closed."
+          },
+          "access": {
+            "enum": [
+              "locked",
+              "unlocked"
+            ],
+            "description": "Access at the start of the run."
+          },
+          "unlocksAt": {
+            "type": "object",
+            "description": "When a locked door unlocks by itself. Without it only a task reward unlocks it.",
+            "properties": {
+              "day": {
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+              }
+            },
+            "required": [
+              "day",
+              "at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "connectionId",
+          "state",
+          "access"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "floors": {
+      "type": "array",
+      "description": "Floors that differ from the default (accessible).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "floorId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessible": {
+            "type": "boolean",
+            "description": "False: stairs and elevators refuse to go there until it unlocks."
+          },
+          "unlocksAt": {
+            "type": "object",
+            "description": "When an inaccessible floor opens by itself. Without it only a task reward opens it.",
+            "properties": {
+              "day": {
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri"
+                ]
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+              }
+            },
+            "required": [
+              "day",
+              "at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "floorId",
+          "accessible"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "buildingId",
+    "doors",
+    "floors"
+  ],
+  "additionalProperties": false
+}

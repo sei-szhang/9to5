@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CellFlag, EventBus, pixelToPlan, Rng, type CoreEvents, type Vec2 } from "../core";
+import { CellFlag, EventBus, Rng, type CoreEvents, type Vec2 } from "../core";
 import { loadPreset } from "../../test/helpers/presets";
 import { chooseSpawn, FloorModelCache, roomAt, type SpawnPoint } from "../world";
 import {
@@ -56,9 +56,9 @@ const near = (a: Vec2, b: Vec2, d: number) => Math.hypot(a[0] - b[0], a[1] - b[1
 
 describe("headless walk tests (doc 08 §9)", () => {
   for (const floorId of ["f1", "f2"]) {
-    it(`reaches every labeled, non-restricted room on ${floorId} within 60 s each`, () => {
+    it(`reaches every labeled room on ${floorId} within 60 s each`, () => {
       const sim = newSim(arrivalSpawn(floorId, "stair-a"));
-      for (const room of sim.model.rooms.filter((r) => r.label && !r.restricted)) {
+      for (const room of sim.model.rooms.filter((r) => r.label)) {
         const target = room.interiorPoint!;
         const ok = runUntil(
           sim,
@@ -143,8 +143,7 @@ describe("collision property (doc 08 §4, §9)", () => {
       sim.step(cmds);
       const p = sim.playerTransform().pos;
       expect(
-        sim.model.grid.flagsAt(p) &
-          (CellFlag.WALL | CellFlag.OUTSIDE | CellFlag.OBSTACLE | CellFlag.RESTRICTED),
+        sim.model.grid.flagsAt(p) & (CellFlag.WALL | CellFlag.OUTSIDE | CellFlag.OBSTACLE),
       ).toBe(0);
       expect(circleOverlap(sim.model, p, SIM_CONFIG.playerRadius)).toBeLessThanOrEqual(
         SIM_CONFIG.maxOverlap + 1e-9,
@@ -182,8 +181,8 @@ describe("controls", () => {
 
   it("reports 'Can't go there.' for an unreachable target", () => {
     const sim = newSim(arrivalSpawn("f1", "stair-a"));
-    const it106 = pixelToPlan(demo.floors[0]!.transform, [590, 340]);
-    sim.step([{ t: "MoveTo", tick: 0, target: it106 }]);
+    const street: Vec2 = [-40, -40]; // far outside the building
+    sim.step([{ t: "MoveTo", tick: 0, target: street }]);
     expect(sim.notices.length).toBe(1);
   });
 

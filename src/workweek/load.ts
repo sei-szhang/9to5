@@ -51,7 +51,7 @@ function read(
 
 /**
  * Loads a variant's setup and every file its manifest names (from the `.scnr` package), plus the
- * optional building finishes and decoration bank, checking each against its JSON schema
+ * optional building finishes, access config and decoration bank, checking each against its JSON schema
  * (docs/workweek/content-formats.md). Problems name files by their path in the folder.
  */
 export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): LoadedFiles {
@@ -81,6 +81,8 @@ export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): L
     paths.finishes !== undefined
       ? read(reader, paths.finishes, "9to5-building-finishes", problems)
       : undefined;
+  const access =
+    paths.access !== undefined ? read(reader, paths.access, "9to5-access", problems) : undefined;
   const decorationBank =
     paths.decorationBank !== undefined
       ? read(reader, paths.decorationBank, "9to5-decoration-bank", problems)
@@ -99,11 +101,12 @@ export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): L
     files: {
       ...(docs as Omit<
         ScenarioFiles,
-        "setup" | "puzzleBanks" | "finishes" | "decorationBank" | "socialQuestionBank"
+        "setup" | "puzzleBanks" | "finishes" | "access" | "decorationBank" | "socialQuestionBank"
       >),
       setup,
       puzzleBanks: puzzleBanks as unknown as ScenarioFiles["puzzleBanks"],
       finishes: finishes as ScenarioFiles["finishes"],
+      access: access as ScenarioFiles["access"],
       decorationBank: decorationBank as ScenarioFiles["decorationBank"],
       socialQuestionBank: socialQuestionBank as ScenarioFiles["socialQuestionBank"],
     },

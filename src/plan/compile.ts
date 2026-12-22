@@ -14,7 +14,6 @@ import {
   type Vec2,
   type WallSpec,
 } from "../core";
-import { isSecureConnection } from "./validate-contract";
 import {
   OUTSIDE,
   type Blueprint,
@@ -117,7 +116,6 @@ function wallsAndDoors(
     return {
       ...toDoor(c, at, widthPx, angle, hosts),
       swingSide: swingInto(floor, c, angle),
-      ...(isSecureConnection(floor, c) ? { secure: true } : {}),
       ...(elevatorId !== undefined ? { elevatorId } : {}),
     };
   });
@@ -196,7 +194,6 @@ function toRoom(s: PlanSpace): RoomSpec {
     name: s.name,
     type: s.type ?? KIND_TYPE[s.kind],
     bookable: false,
-    restricted: s.restricted,
   };
 }
 
@@ -331,7 +328,6 @@ function toFloor(plan: Blueprint, floor: PlanFloor, elevationM: number): FloorSp
       })),
     ],
     bookableAreas: [],
-    restrictedAreas: [],
     texts: [],
   };
 }

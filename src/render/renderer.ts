@@ -146,14 +146,7 @@ export interface RenderHandle {
 }
 
 /** Box kinds that belong to a door: a click on them selects that door (issue #20). */
-const DOOR_PARTS = new Set([
-  "lintel",
-  "door-leaf",
-  "door-closed",
-  "restricted-frame",
-  "elevator-frame",
-  "elevator-panel",
-]);
+const DOOR_PARTS = new Set(["lintel", "door-leaf", "elevator-frame", "elevator-panel"]);
 /** Seconds a door takes to swing or slide fully open or shut. */
 const DOOR_ANIMATE_S = 0.35;
 
@@ -289,8 +282,6 @@ class ThreeRenderer implements RenderHandle {
     const colors: Record<string, string> = {
       lintel: PALETTE.wall,
       "door-leaf": PALETTE.door,
-      "door-closed": PALETTE.doorClosed,
-      "restricted-frame": PALETTE.restrictedFrame,
       "elevator-frame": PALETTE.elevatorFrame,
       "elevator-panel": PALETTE.elevatorPanel,
       column: PALETTE.column,

@@ -13,8 +13,7 @@ DOM-free. Area: **Editor** (shared with Shell).
   1 px = 1 cm with a 2 m margin (`translateM = [-2, -2]`, so plan meters = file meters). Walls
   stay closed across doors; the game carves doors into their host walls.
 - **Revised contract** (SCR-030, `validate-contract.ts`): ID prefixes, names, room numbers,
-  overlaps, elevator stacks, exits, gameplay access; `isSecureConnection` derives secure doors,
-  which compile to `DoorSpec.secure`, and car doors get `DoorSpec.elevatorId`.
+  overlaps, elevator stacks, exits; car doors get `DoorSpec.elevatorId`.
 - **Problem codes** are stable kebab-case (`connection-space-mismatch`, `space-no-connection`,
   …); `build-*` codes come from `checkBuildingInvariants` on the compiled spec.
 - **Tests**: `npx vitest run --project unit test/plan` on `docs/blueprint-spec/schema-example.json`

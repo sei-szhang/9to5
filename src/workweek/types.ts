@@ -94,6 +94,7 @@ export interface ScenarioPaths {
   readonly playerSchedule: string;
   readonly rules: string;
   readonly finishes?: string;
+  readonly access?: string;
   readonly decorationBank?: string;
   readonly socialQuestionBank?: string;
 }
@@ -200,6 +201,39 @@ export interface BuildingFinishes {
     readonly presetId?: string;
     readonly windows?: boolean;
   }[];
+}
+
+/** One door of an access config. */
+export interface DoorAccess {
+  /** A door or double-door connection of the blueprint. */
+  readonly connectionId: string;
+  /** How the door stands at the start of every day. */
+  readonly state: "open" | "closed";
+  /** Access at the start of the run. */
+  readonly access: "locked" | "unlocked";
+  /** When a locked door unlocks by itself. */
+  readonly unlocksAt?: DayTime;
+}
+
+/** One floor of an access config. */
+export interface FloorAccess {
+  readonly floorId: string;
+  /** False: stairs and elevators refuse to go there until it unlocks. */
+  readonly accessible: boolean;
+  /** When an inaccessible floor opens by itself. */
+  readonly unlocksAt?: DayTime;
+}
+
+/** `9to5-access`: which doors and floors a variant starts with locked (SCR-201). */
+export interface AccessConfig {
+  readonly format: "9to5-access";
+  readonly version: 1;
+  readonly id: string;
+  readonly buildingId: string;
+  /** Doors not listed are closed and unlocked. */
+  readonly doors: readonly DoorAccess[];
+  /** Floors not listed are accessible. */
+  readonly floors: readonly FloorAccess[];
 }
 
 /** `9to5-people-bank`: fictional people and personalities. */
@@ -340,7 +374,13 @@ export interface TaskDefinition {
   readonly description: string;
   readonly difficulty: Difficulty;
   readonly activity: TaskActivity;
-  readonly reward: { readonly ep: number; readonly ppMin: number; readonly ppMax: number };
+  readonly reward: {
+    readonly ep: number;
+    readonly ppMin: number;
+    readonly ppMax: number;
+    /** Blueprint door and floor ids the task unlocks for the rest of the run (SCR-202). */
+    readonly unlock?: readonly string[];
+  };
 }
 
 /** `9to5-task-bank`. */
@@ -435,6 +475,8 @@ export interface ScenarioFiles {
   readonly rules: GameplayRules;
   readonly puzzleBanks: readonly PuzzleBank[];
   readonly finishes: BuildingFinishes | undefined;
+  /** Locked doors and closed floors (SCR-201); absent: everything is open to the player. */
+  readonly access?: AccessConfig | undefined;
   readonly decorationBank: DecorationBank | undefined;
   /** Questions for "Test social interaction" without an LLM (SCR-160); a built-in one if absent. */
   readonly socialQuestionBank: SocialQuestionBank | undefined;

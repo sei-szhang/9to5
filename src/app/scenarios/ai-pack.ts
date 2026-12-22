@@ -1,4 +1,4 @@
-import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v1.schema.json?raw";
+import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v2.schema.json?raw";
 import floorExampleText from "../../../docs/blueprint-spec/schema-example.json?raw";
 import authoringGuide from "../../../docs/workweek/authoring-guide.md?raw";
 import scenarioFolders from "../../../docs/scenario-folders.md?raw";
@@ -32,7 +32,7 @@ const PRESET = "preset/full-scenario-test";
 
 /** The schema file of a format at its current version: `[zip path, text]`, or undefined. */
 function schemaOf(format: string): [string, string] | undefined {
-  if (format === "9to5-blueprint") return ["schema/9to5-blueprint.v1.schema.json", floorSchemaText];
+  if (format === "9to5-blueprint") return ["schema/9to5-blueprint.v2.schema.json", floorSchemaText];
   const version = currentVersion(format);
   const found = bundledSchemas().find((s) => s.format === format && s.version === version);
   if (!found) return undefined;

@@ -87,6 +87,25 @@ const DIAGRAMS: Readonly<Record<HelpDiagram, () => JSX.Element>> = {
       ))}
     </svg>
   ),
+  access: () => (
+    <svg viewBox="0 0 400 80" role="img" aria-label="A locked door opens at a time or by a task">
+      {(
+        [
+          ["Locked", "#d32f2f", 0],
+          ["Time or task", "#4a5d7a", 1],
+          ["Unlocked", "#2e7d32", 2],
+        ] as const
+      ).map(([t, color, i]) => (
+        <g key={t}>
+          <rect x={20 + i * 135} y={20} width={100} height={40} rx={6} fill={color} />
+          <text x={70 + i * 135} y={45} text-anchor="middle" font-size="13" fill="#fff">
+            {t}
+          </text>
+          {i < 2 ? <path d={`M${122 + i * 135} 40 h31`} stroke="#4a5d7a" stroke-width="2" /> : null}
+        </g>
+      ))}
+    </svg>
+  ),
   points: () => (
     <svg viewBox="0 0 400 80" role="img" aria-label="EP is fixed, PP depends on quality">
       <rect x={10} y={15} width={170} height={24} rx={4} fill="#4a8f5c" />

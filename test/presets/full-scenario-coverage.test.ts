@@ -19,6 +19,9 @@ const ONE_SCALE =
 const DEFAULT_FIGURE =
   "Two variants cannot show all three values; medium and neutral are what an omitted field gives.";
 
+const FLOOR_DAYS =
+  "Two floors besides the start floor cannot show five days; the doors sample every unlock day.";
+
 /** Schema keys that need no sample, each with the reason. */
 const EXEMPT: Readonly<Record<string, string>> = {
   "blueprint/building/scale/method = cad": ONE_SCALE,
@@ -28,6 +31,10 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "variants/variants[]/player/person/face = neutral": DEFAULT_FIGURE,
   "variants/variants[]/player/person/height = medium": DEFAULT_FIGURE,
   "variants/variants[]/player/person/size = medium": DEFAULT_FIGURE,
+  "access/floors[]/unlocksAt/day = mon": FLOOR_DAYS,
+  "access/floors[]/unlocksAt/day = tue": FLOOR_DAYS,
+  "access/floors[]/unlocksAt/day = thu": FLOOR_DAYS,
+  "access/floors[]/unlocksAt/day = fri": FLOOR_DAYS,
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .scnr (the loader ignores it).",
 };
@@ -37,7 +44,7 @@ function schemaOf(doc: Json): { name: string; schema: Json } {
   if (format === "blueprint") {
     return {
       name: "blueprint",
-      schema: JSON.parse(read("docs/blueprint-spec/9to5-blueprint.v1.schema.json")) as Json,
+      schema: JSON.parse(read("docs/blueprint-spec/9to5-blueprint.v2.schema.json")) as Json,
     };
   }
   if (format === "scenario") {

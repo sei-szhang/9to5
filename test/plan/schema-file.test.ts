@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { z } from "zod";
 import { blueprintSchema } from "../../src/plan";
 
-const PATH = "docs/blueprint-spec/9to5-blueprint.v1.schema.json";
+const PATH = "docs/blueprint-spec/9to5-blueprint.v2.schema.json";
 
 it("published JSON Schema matches the zod schema (UPDATE_SCHEMA=1 to regenerate)", () => {
   const text = `${JSON.stringify(z.toJSONSchema(blueprintSchema, { io: "input", unrepresentable: "any" }), null, 2)}\n`;

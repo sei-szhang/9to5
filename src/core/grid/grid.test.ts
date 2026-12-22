@@ -25,25 +25,13 @@ describe("FlagGrid (doc 03 §8)", () => {
     expect(inBounds(grid, 4, 0)).toBe(false);
   });
 
-  it("FR-MOV-02 treats walls, obstacles, restricted and outside cells as blocked", () => {
-    const grid = new FlagGrid(5, 1);
-    const flags = [
-      CellFlag.WALKABLE,
-      CellFlag.WALL,
-      CellFlag.OBSTACLE,
-      CellFlag.RESTRICTED,
-      CellFlag.OUTSIDE,
-    ];
+  it("FR-MOV-02 treats walls, obstacles and outside cells as blocked", () => {
+    const grid = new FlagGrid(4, 1);
+    const flags = [CellFlag.WALKABLE, CellFlag.WALL, CellFlag.OBSTACLE, CellFlag.OUTSIDE];
     flags.forEach((f, x) => {
       grid.set(x, 0, f);
     });
-    expect([0, 1, 2, 3, 4].map((x) => grid.isPassable(x, 0))).toEqual([
-      true,
-      false,
-      false,
-      false,
-      false,
-    ]);
+    expect([0, 1, 2, 3].map((x) => grid.isPassable(x, 0))).toEqual([true, false, false, false]);
     expect(BLOCKED_MASK & CellFlag.DOOR).toBe(0);
     expect(grid.isPassable(7, 0)).toBe(false);
   });

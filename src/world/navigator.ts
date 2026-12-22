@@ -32,16 +32,18 @@ export class Navigator {
   constructor(
     readonly model: FloorModel,
     readonly radius: number = model.config.agentRadiusM,
+    /** Grid cells the agent may not enter although they are open (locked doors, SCR-201). */
+    shut: ReadonlySet<number> = new Set(),
   ) {
     const { grid, clearance, reach } = model;
     this.finder = new PathFinder(grid);
     this.passableCell = (x, y) => {
       const i = grid.index(x, y);
-      return i >= 0 && !grid.isBlockedIndex(i) && (reach[i] ?? 0) >= radius;
+      return i >= 0 && !shut.has(i) && !grid.isBlockedIndex(i) && (reach[i] ?? 0) >= radius;
     };
     this.roomyCell = (x, y) => {
       const i = grid.index(x, y);
-      return i >= 0 && !grid.isBlockedIndex(i) && (clearance[i] ?? 0) >= radius;
+      return i >= 0 && !shut.has(i) && !grid.isBlockedIndex(i) && (clearance[i] ?? 0) >= radius;
     };
   }
 

@@ -204,7 +204,7 @@ function checkWorld(
   coworkers0: readonly PlacedCoworker[],
   lazy: boolean,
 ): ScenarioWorld {
-  const models = new FloorModelCache(spec, Math.max(3, spec.floors.length));
+  const models = new FloorModelCache(spec);
   const checked = new Map<string, FloorCheck>();
   const check = (floorId: string): FloorCheck => {
     const found = checked.get(floorId);

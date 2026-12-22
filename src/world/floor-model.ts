@@ -253,6 +253,11 @@ function indexRooms(grid: NavGrid, rooms: readonly PlanRoom[]): Uint16Array {
   return index;
 }
 
+/** Clearance is not measured beyond this; farther geometry counts as this far. */
+const FAR_M = 3;
+/** Covers rounding in the search bounds of {@link computeClearance}. */
+const SLACK_M = 1e-6;
+
 function computeClearance(
   grid: NavGrid,
   collision: CollisionGeometry,
@@ -261,17 +266,27 @@ function computeClearance(
   const clearance = new Float32Array(n);
   const reach = new Float32Array(n);
   const k = grid.cellM / 3;
+  // Distance changes by at most the step between two points, so a neighbor's result bounds the
+  // search and most of the floor's geometry is never looked at. The results stay exact.
+  const offCenter = Math.SQRT2 * k + SLACK_M;
   for (let y = 0; y < grid.height; y += 1) {
+    let previous = Infinity;
     for (let x = 0; x < grid.width; x += 1) {
       const i = y * grid.width + x;
-      if (grid.isBlockedIndex(i)) continue;
+      if (grid.isBlockedIndex(i)) {
+        previous = Infinity;
+        continue;
+      }
       const c = grid.center(x, y);
-      const center = Math.max(0, collision.distance(c));
+      const signed = collision.distance(c, Math.min(FAR_M, previous + grid.cellM + SLACK_M));
+      previous = signed;
+      const center = Math.max(0, signed);
+      const near = Math.min(FAR_M, signed + offCenter);
       let best = center;
       for (const dz of [-k, 0, k])
         for (const dx of [-k, 0, k])
           if (dx !== 0 || dz !== 0)
-            best = Math.max(best, collision.distance([c[0] + dx, c[1] + dz]));
+            best = Math.max(best, collision.distance([c[0] + dx, c[1] + dz], near));
       clearance[i] = center;
       reach[i] = best;
     }

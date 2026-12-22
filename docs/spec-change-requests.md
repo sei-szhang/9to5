@@ -1415,3 +1415,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Play and the Scenario Inspector no longer list floor plans saved on their own in the browser; the ones already there become user scenarios once (skipped when a scenario holds the same plan). Play rows have no Edit button. Import and "Copy to my scenarios" are gone; the Inspector has **Copy** on every row. New columns: Location, EP (Play), Config Size and File Size (Inspector). Record shows the furthest weekday. Play and the Inspector share one filter.
 - Reason: human asked for it in testing.
 - Impact on other modules / phases: none on file formats. Without folder access there is no way to bring an exported zip back in.
+
+## SCR-841: Which element uses which is written in the schemas
+- Date / milestone: 2026-12-22, feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Which element uses which"), schemas/.
+- Change: the newest schema of each format that names other elements has an `x-uses` list; the editor's Dependencies buttons and Help map read it. Scenario files are unchanged.
+- Reason: human asked for the dependencies to live with the JSON; agreed to keep them in the schemas.
+- Impact on other modules / phases: schemas gain an annotation keyword that validators ignore.

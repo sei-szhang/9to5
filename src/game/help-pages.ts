@@ -1,5 +1,6 @@
-/** The diagram each Help! page shows (`diagrams/<name>.mmd`). */
-export type HelpDiagram = "flow" | "controls" | "tasks" | "points" | "calendar" | "access";
+/** The picture each Help! page shows: a diagram or an in-game screenshot (see HelpApp). */
+export type HelpDiagram =
+  "flow" | "screen" | "marks" | "tasks" | "talk" | "points" | "calendar" | "access";
 
 /** One page of the Help! manual. */
 export interface HelpPage {
@@ -13,8 +14,9 @@ export interface HelpPage {
 }
 
 /**
- * The pages of the Help! app, in order. Add a page here for every new feature (and a diagram key
- * with its Mermaid source in `diagrams/` when a picture helps): docs/playtest-harness.md says so.
+ * The pages of the Help! app, in order. Add a page here for every new feature (with a picture key:
+ * a Mermaid flow in `diagrams/`, or a screenshot taken by tools/screenshots.mjs):
+ * docs/playtest-harness.md says so.
  */
 export const HELP_PAGES: readonly HelpPage[] = [
   {
@@ -23,35 +25,57 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Work 9 to 5, Monday to Friday, and score as many points as you can.",
     points: [
       "Get tasks from your Inbox and coworkers, and finish them on time.",
-      "Talk to coworkers to build Reputation (unlocks better work) and social capital.",
+      "Talk to coworkers to build Reputation and social capital. Their types differ.",
       "At 5 PM you see a scorecard, then a new day starts.",
       "Some days have objectives: miss them and the run ends.",
     ],
     diagram: "flow",
   },
   {
+    id: "screen",
+    title: "The screen",
+    lead: "What is where during a run.",
+    points: [
+      "1 your character (H). 2 scores and social capital.",
+      "3 map and camera buttons. Click the small map to enlarge.",
+      "4 chat and notices. 5 Menu. 6 day and time.",
+    ],
+    diagram: "screen",
+  },
+  {
     id: "controls",
     title: "Controls",
     lead: "Click or tap to walk and to use things.",
     points: [
-      "Keys: Esc Menu, M map, T tasks, C calendar, P people, H character sheet, Enter chat, G settings.",
-      "Eye button: first person (A/D turn). Chat reaches whoever you face.",
-      "On the map, click a room, door or person for details or to go there.",
-      "Overhead: ! is something new, ? finishes a task, @ is your computer.",
+      "Keys: Esc Menu, M map, T tasks, C calendar, P people, H character, G settings.",
+      "WASD moves, right-drag turns, wheel zooms. Eye button: first person.",
+      "On the map, click a room or person to go there.",
+      "Overhead: ! new, ? finishes a task, @ your computer.",
     ],
-    diagram: "controls",
+    diagram: "marks",
   },
   {
     id: "tasks",
     title: "Tasks",
     lead: "Quizzes, minigames and errands, each with a deadline.",
     points: [
-      "Press T for your tasks. Closing a task window does not abandon it.",
+      "Press T for your tasks. A coworker who gave one offers Start now.",
       "Stuck? Task Help Request gives a hint, then cools down.",
       "Errand items show in your Inventory (H).",
       "Epics are task chains: finish one step to open the next.",
     ],
     diagram: "tasks",
+  },
+  {
+    id: "talk",
+    title: "Coworkers",
+    lead: "Click a coworker to talk, or press Enter to chat.",
+    points: [
+      "Work talk: each bar shows the chance to gain (▲) or lose (▼) Reputation.",
+      "Test social interaction builds social capital. Coworker types differ.",
+      "With an AI model, one chat a day each also counts, for half.",
+    ],
+    diagram: "talk",
   },
   {
     id: "points",

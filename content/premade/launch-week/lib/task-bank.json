@@ -1,0 +1,961 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "id": "launch-week-tasks",
+  "epics": [
+    {
+      "id": "find-your-feet",
+      "name": "Find your feet",
+      "description": "Your first day, from the house rules to the launch mail. Finishing it opens the workshop.",
+      "reward": {
+        "ep": 2,
+        "pp": 2,
+        "unlock": [
+          "f1-door-workshop"
+        ]
+      }
+    },
+    {
+      "id": "where-toys-come-from",
+      "name": "Where toys come from",
+      "description": "Keys and cables for Otto. Finishing it opens floor 2.",
+      "reward": {
+        "ep": 2,
+        "pp": 2,
+        "unlock": [
+          "f2-floor"
+        ]
+      }
+    },
+    {
+      "id": "big-ideas",
+      "name": "Big ideas",
+      "description": "Meet floor 2 and bring the sample along. Finishing it opens the playroom.",
+      "reward": {
+        "ep": 3,
+        "pp": 2,
+        "unlock": [
+          "f2-door-playroom"
+        ]
+      }
+    },
+    {
+      "id": "the-wobble",
+      "name": "The wobble",
+      "description": "Find out why Wobbert stays down. Finishing it opens floor 3.",
+      "reward": {
+        "ep": 3,
+        "pp": 2,
+        "unlock": [
+          "f3-floor"
+        ]
+      }
+    },
+    {
+      "id": "make-it",
+      "name": "Make it, with Otto",
+      "description": "Wings, buttons and a pocket. Finishing it opens the terrace.",
+      "reward": {
+        "ep": 5,
+        "pp": 5,
+        "unlock": [
+          "f3-door-terrace"
+        ]
+      }
+    },
+    {
+      "id": "dream-it",
+      "name": "Dream it, with Ines",
+      "description": "A story, four colors and the right orange. Finishing it opens the terrace.",
+      "reward": {
+        "ep": 5,
+        "pp": 5,
+        "unlock": [
+          "f3-door-terrace"
+        ]
+      }
+    },
+    {
+      "id": "sell-it",
+      "name": "Sell it, with Marcus",
+      "description": "Fan mail, a price and four buyers. Finishing it opens the terrace.",
+      "reward": {
+        "ep": 5,
+        "pp": 5,
+        "unlock": [
+          "f3-door-terrace"
+        ]
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "house-rules",
+      "title": "House rules",
+      "description": "Two questions about our welcome mail. Reading it again is allowed.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "rules-fallen-toy",
+            "rules-launch"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      },
+      "epicId": "find-your-feet"
+    },
+    {
+      "id": "hello-nell",
+      "title": "Say hello to Nell",
+      "description": "Nell sits at the red desk in the lobby. Walk there, click Nell and say hello.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "nell"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 4
+      },
+      "epicId": "find-your-feet"
+    },
+    {
+      "id": "morning-post",
+      "title": "The morning post",
+      "description": "Pick up the parcel from the shelf in the mail room and take it to Bea in the kitchen.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "post-shelf",
+        "recipientKey": "bea",
+        "itemLabel": "Parcel for Bea"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "find-your-feet",
+      "requires": [
+        "hello-nell"
+      ]
+    },
+    {
+      "id": "launch-mail",
+      "title": "Sort the launch mail",
+      "description": "The launch mail is piling up. Decide which messages are urgent and which can wait.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "launch-mail"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "find-your-feet"
+    },
+    {
+      "id": "tea-run",
+      "title": "Tea run",
+      "description": "Carry a full cup down the corridor for Bea. Mind the crates.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "tea-run"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "name-that-tool",
+      "title": "Name that tool",
+      "description": "Two questions from Otto about what Wobbert is made of. The poster on the wall may help.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "tool-key",
+            "tool-boots"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "keys-for-otto",
+      "title": "Keys for Otto",
+      "description": "Take a tray of wind-up keys from the shelf in the stockroom to Otto in the workshop. The stockroom is locked until noon, unless you find a way in sooner.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "key-shelf",
+        "recipientKey": "otto",
+        "itemLabel": "Tray of wind-up keys"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "where-toys-come-from"
+    },
+    {
+      "id": "test-bench",
+      "title": "Rewire the test bench",
+      "description": "Three cables came loose at Otto’s bench. The stockroom lock hangs on the same wire, so fixing it opens that door too.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "test-bench"
+          ]
+        },
+        "placeKey": "ottos-bench"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12,
+        "unlock": [
+          "f1-door-stockroom"
+        ]
+      },
+      "epicId": "where-toys-come-from"
+    },
+    {
+      "id": "sample-quiz",
+      "title": "What did we see?",
+      "description": "Two questions about the box and the penguin.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "check-box",
+            "check-result"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "whos-who",
+      "title": "Who’s who upstairs",
+      "description": "Floor 2 is open today. Match the faces before you meet them.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "floor-two-faces"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "big-ideas"
+    },
+    {
+      "id": "sample-upstairs",
+      "title": "Carry the sample upstairs",
+      "description": "Take the Wobbert sample from the workshop to Ines in the studio on floor 2. He is wrapped in a tea towel.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "sample",
+        "recipientKey": "ines",
+        "itemLabel": "Wobbert sample, wrapped in a tea towel"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "big-ideas"
+    },
+    {
+      "id": "old-leaflet",
+      "title": "The leaflet from 1962",
+      "description": "Ines wants to print the old leaflet again. Find the three typos, and read what it says.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "leaflet-1962"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "placemat",
+      "title": "Placemat puzzle",
+      "description": "Bea prints puzzles on the placemats. Fill in the numbers so that each row, column and box has 1 to 4.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "placemat"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "paint-mix",
+      "title": "Mix the apricot",
+      "description": "Ines needs the right two pots. Pick the two numbers that add up to the target.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "mix-the-apricot"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "applause",
+      "title": "Applause on cue",
+      "description": "Marcus practices his speech. Press on the beat, and he will pause for applause.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "applause-beat"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "copier-jam",
+      "title": "Unjam the copier",
+      "description": "Hana’s test forms are stuck in the big copier in the print room on floor 2. Slide the sheets back in order.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "test-forms"
+          ]
+        },
+        "placeKey": "print-copier"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "the-wobble"
+    },
+    {
+      "id": "count-wobbles",
+      "title": "Count the wobbles",
+      "description": "Hana weighed Wobbert piece by piece. Find the two numbers that add up in each round, and see where he is too light.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "wobble-count"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "the-wobble",
+      "requires": [
+        "copier-jam"
+      ]
+    },
+    {
+      "id": "first-wobbert",
+      "title": "The first Wobbert",
+      "description": "Winifred would like “the old fellow in the glass case” from the museum, on this floor. Have a look at his boots on the way.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "glass-case",
+        "recipientKey": "winifred",
+        "itemLabel": "The first Wobbert"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "decision-quiz",
+      "title": "What do we know?",
+      "description": "Two questions on what you found out today.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "decide-count",
+            "decide-boots"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "surprise-card",
+      "title": "The surprise card",
+      "description": "Dot printed a secret thank-you card for Winifred. Take it from the cabinet in the print room to Bea, who will hide it in the cake box.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "card-cabinet",
+        "recipientKey": "bea",
+        "itemLabel": "Card for Winifred, signed by all"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "launch-day-plan",
+      "title": "Fit the day together",
+      "description": "Cake, sound check, stage and balloons. Fit all four into the morning.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "launch-day"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "star-of-the-show",
+      "title": "The star of the show",
+      "description": "Carry Wobbert from the workshop up to the showroom on floor 3, past everything you opened this week.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "sample",
+        "recipientKey": "showroom",
+        "itemLabel": "Wobbert, star of the show"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "cut-the-ribbon",
+      "title": "Cut the ribbon",
+      "description": "Press when the scissors are in the green.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "cut-the-ribbon"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "childrens-questions",
+      "title": "The children’s questions",
+      "description": "Three children in the front row have their hands up.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "kids-up",
+            "kids-who",
+            "kids-first-year"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "times-tue",
+      "title": "The Topple Times: Tuesday quiz",
+      "description": "Three questions about Monday.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "topple",
+          "subcategoryId": "times-tue",
+          "count": 3
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "times-wed",
+      "title": "The Topple Times: Wednesday quiz",
+      "description": "Three questions about Tuesday.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "topple",
+          "subcategoryId": "times-wed",
+          "count": 3
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "times-thu",
+      "title": "The Topple Times: Thursday quiz",
+      "description": "Three questions about Monday to Wednesday.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "topple",
+          "subcategoryId": "times-thu",
+          "count": 3
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "times-fri",
+      "title": "The Topple Times: Friday quiz",
+      "description": "Three questions about the whole week. The hard one.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "topple",
+          "subcategoryId": "times-fri",
+          "count": 3
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "make-1",
+      "title": "Pin the wings",
+      "description": "Otto has two hundred wings to pin. Press when the pin is in the green.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "pin-the-wings"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "make-it"
+    },
+    {
+      "id": "make-2",
+      "title": "Find the brass buttons",
+      "description": "Otto is sure there is a crate of old brass buttons in the stockroom. Bring them to the workshop.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "button-crate",
+        "recipientKey": "otto",
+        "itemLabel": "Crate of brass buttons"
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 12,
+        "unlock": [
+          "f3-door-showroom"
+        ]
+      },
+      "epicId": "make-it",
+      "requires": [
+        "make-1"
+      ]
+    },
+    {
+      "id": "make-3",
+      "title": "Stitch the pocket",
+      "description": "One small pocket inside the boot, just big enough for a button. Sew it at Otto’s bench.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "stitch-the-pocket"
+          ]
+        },
+        "placeKey": "ottos-bench"
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 14
+      },
+      "epicId": "make-it",
+      "requires": [
+        "make-2"
+      ]
+    },
+    {
+      "id": "make-4",
+      "title": "The wind-up salute",
+      "description": "Twelve Wobberts, one key each. Wind them on the beat so that they all salute together.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "wind-up-salute"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "requires": [
+        "make-3"
+      ]
+    },
+    {
+      "id": "dream-1",
+      "title": "Proofread the bedtime story",
+      "description": "Every Wobbert comes with a bedtime story. Find the three typos before the printer does.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "bedtime-story"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "dream-it"
+    },
+    {
+      "id": "dream-2",
+      "title": "Color the penguins",
+      "description": "Four colors, no two alike in a row, a column or a box. Do it at the big table in the studio.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "penguin-colors"
+          ]
+        },
+        "placeKey": "studio-table"
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 12,
+        "unlock": [
+          "f2-door-print"
+        ]
+      },
+      "epicId": "dream-it",
+      "requires": [
+        "dream-1"
+      ]
+    },
+    {
+      "id": "dream-3",
+      "title": "The old paint swatch",
+      "description": "The first Wobbert’s true orange is on a shelf in the museum on floor 3. Bring the swatch to Ines in the studio.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "swatch-shelf",
+        "recipientKey": "ines",
+        "itemLabel": "Paint swatch from 1962"
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 14
+      },
+      "epicId": "dream-it",
+      "requires": [
+        "dream-2"
+      ]
+    },
+    {
+      "id": "dream-4",
+      "title": "The last penguin to paint",
+      "description": "One penguin is still white. Give it the last colors.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "last-penguin"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "requires": [
+        "dream-3"
+      ]
+    },
+    {
+      "id": "sell-1",
+      "title": "Answer the fan mail",
+      "description": "The children are writing already. Decide who needs an answer today.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "fan-mail"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "sell-it"
+    },
+    {
+      "id": "sell-2",
+      "title": "Price the penguin",
+      "description": "Marcus wants a price that feels like a hug. Find the two numbers that add up.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "price-the-penguin"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 12,
+        "unlock": [
+          "f3-floor"
+        ]
+      },
+      "epicId": "sell-it",
+      "requires": [
+        "sell-1"
+      ]
+    },
+    {
+      "id": "sell-3",
+      "title": "Know the buyers",
+      "description": "Four toy shop owners are coming on Friday. Learn their faces at Marcus’s desk in the sales office.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "the-buyers"
+          ]
+        },
+        "placeKey": "marcus-desk"
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 14
+      },
+      "epicId": "sell-it",
+      "requires": [
+        "sell-2"
+      ]
+    },
+    {
+      "id": "sell-4",
+      "title": "The front-page quote",
+      "description": "The newspaper wants a line from you. Take out the three typos before it prints.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "front-page"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "requires": [
+        "sell-3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "format": "9to5-social-question-bank",
+  "version": 1,
+  "id": "launch-week-social-questions",
+  "questions": [
+    {
+      "id": "cover-counter",
+      "question": "Your coworker asks: “Can you mind my desk for ten minutes?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Of course. Is there anything that bites?"
+        },
+        {
+          "id": "b",
+          "text": "Ten minutes, then I have a penguin to carry."
+        },
+        {
+          "id": "c",
+          "text": "I will find someone who can."
+        }
+      ]
+    },
+    {
+      "id": "best-toy",
+      "question": "Your coworker asks: “What was your favorite toy as a child?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "A bear with one ear. I still have him."
+        },
+        {
+          "id": "b",
+          "text": "Anything with a spring in it."
+        },
+        {
+          "id": "c",
+          "text": "A box. The toy came in it."
+        }
+      ]
+    },
+    {
+      "id": "late-idea",
+      "question": "Your coworker asks: “I had an idea at three in the morning. Want to hear it?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Yes! Start in the middle."
+        },
+        {
+          "id": "b",
+          "text": "Write it down first, and then tell me."
+        },
+        {
+          "id": "c",
+          "text": "After my tea, please."
+        }
+      ]
+    },
+    {
+      "id": "wobbert-name",
+      "question": "Your coworker asks: “Do you think Wobbert is a good name?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "It is perfect. He looks like one."
+        },
+        {
+          "id": "b",
+          "text": "I would have tested three."
+        },
+        {
+          "id": "c",
+          "text": "It is on two thousand boxes, so yes."
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "question": "Your coworker asks: “Is the squeaking bothering you?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Which squeaking? I like it."
+        },
+        {
+          "id": "b",
+          "text": "A little. Shall we oil it?"
+        },
+        {
+          "id": "c",
+          "text": "Yes. Close the door, please."
+        }
+      ]
+    },
+    {
+      "id": "mistake",
+      "question": "Your coworker asks: “I sent the wrong label to the printer. What would you do?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Tell Dot now. She will be glad to know."
+        },
+        {
+          "id": "b",
+          "text": "Fix it, then tell her."
+        },
+        {
+          "id": "c",
+          "text": "Call it a limited edition."
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "question": "Your coworker asks: “We are eating on the stairs today. Coming?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Save me a step."
+        },
+        {
+          "id": "b",
+          "text": "Only if we talk about something other than penguins."
+        },
+        {
+          "id": "c",
+          "text": "Another day. I am nearly done here."
+        }
+      ]
+    },
+    {
+      "id": "help-carry",
+      "question": "Your coworker asks: “These crates are heavier than they look. Any chance?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "I will take that end."
+        },
+        {
+          "id": "b",
+          "text": "Let us get the trolley. That is what it is for."
+        },
+        {
+          "id": "c",
+          "text": "Ask Sol. Sol enjoys it."
+        }
+      ]
+    },
+    {
+      "id": "friday",
+      "question": "Your coworker asks: “Are you nervous about Friday?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "A bit. It helps that you asked."
+        },
+        {
+          "id": "b",
+          "text": "No. We know what to do."
+        },
+        {
+          "id": "c",
+          "text": "I will be nervous on Saturday."
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "question": "Your coworker asks: “Is this blue too blue?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "It is a happy blue. Keep it."
+        },
+        {
+          "id": "b",
+          "text": "Hold it next to the box and see."
+        },
+        {
+          "id": "c",
+          "text": "Yes."
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "question": "Your coworker asks: “Did Winifred really sew the first one herself?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Ask her! I want to hear it too."
+        },
+        {
+          "id": "b",
+          "text": "It is in the museum, with a label."
+        },
+        {
+          "id": "c",
+          "text": "Does it matter? He stands up."
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "question": "Your coworker asks: “Marcus told everyone that your idea was his. Awkward?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "It is fine. It was a good idea twice."
+        },
+        {
+          "id": "b",
+          "text": "I will have a quiet word with him."
+        },
+        {
+          "id": "c",
+          "text": "I will tell the story myself at lunch."
+        }
+      ]
+    }
+  ]
+}

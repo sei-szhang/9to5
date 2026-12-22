@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useMemo, useState } from "preact/hooks";
 import {
   compileBlueprint,
   type PlanFloor,
@@ -15,62 +15,21 @@ import type { AppServices } from "../composition-root";
 import { downloadText } from "../download";
 import { playHref } from "../router";
 import { saveSpec } from "./spec-store";
-import { JsonEditor } from "./JsonEditor";
 import { validateFile, type FileVerdict } from "../scenarios/validate-file";
-import { Verdict } from "../scenarios/Verdict";
 import { StartPicker, type StartRoom } from "./StartPicker";
-import { FloorSvg } from "./FloorSvg";
-import { floorPoints, placeIndex, viewBoxOf, type ElementPlace } from "./plan-geometry";
+import { FloorViewport } from "./FloorViewport";
+import {
+  boxOf,
+  floorPoints,
+  floorStats,
+  placeIndex,
+  type Box,
+  type ElementPlace,
+} from "./plan-geometry";
 import "./plans.css";
 
-/**
- * The blueprint's JSON editor with its controls below it (SCR-100): Validate JSON, the file's Save
- * and Discard (`extra`) and the verdict. The box is uncontrolled, so even a large file stays fast;
- * edits go back to the viewer through `onChange`. A preset's text cannot be edited.
- */
-export function BlueprintEdit(props: {
-  readonly name: string;
-  readonly text: string;
-  readonly readOnly: boolean;
-  readonly extra?: JSX.Element | null | undefined;
-  readonly onChange: (text: string) => void;
-}): JSX.Element {
-  const { name, text, readOnly } = props;
-  const area = useRef<HTMLTextAreaElement>(null);
-  const [verdict, setVerdict] = useState<FileVerdict | undefined>();
-  useEffect(() => {
-    const el = area.current;
-    if (!el) return;
-    el.value = text;
-    el.readOnly = readOnly;
-    const onInput = (): void => {
-      setVerdict(undefined);
-      props.onChange(el.value);
-    };
-    el.addEventListener("input", onInput);
-    return () => {
-      el.removeEventListener("input", onInput);
-    };
-  }, []);
-  const validate = (): void => {
-    setVerdict(blueprintVerdict(name, area.current?.value ?? text));
-  };
-  return (
-    <section class="fp-editor">
-      <JsonEditor area={area} label={`${name} (blueprint JSON)`} />
-      <div class="fp-actions">
-        <button type="button" class="ui-button" onClick={validate}>
-          Validate JSON
-        </button>
-        {readOnly ? <span class="muted">Built-in scenarios are read-only.</span> : props.extra}
-      </div>
-      <Verdict verdict={verdict} />
-    </section>
-  );
-}
-
 /** The schema check of a blueprint and, once it passes, the first line of the geometry check. */
-function blueprintVerdict(name: string, text: string): FileVerdict {
+export function blueprintVerdict(name: string, text: string): FileVerdict {
   const schema = validateFile(name, text, "9to5-blueprint");
   if (!schema.ok) return schema;
   const { problems } = validateBlueprintText(text);
@@ -85,103 +44,148 @@ export function viewableCheck(text: string): PlanCheck | undefined {
   return check.plan ? check : undefined;
 }
 
-/**
- * The View tab (SCR-100): the floor map at the top left, the problems to its right with the
- * problem-list buttons above them, and Test in Play at the bottom. Only for a text that parses.
- */
-export function BlueprintView(props: {
-  readonly services: AppServices;
+interface ViewProps {
   readonly name: string;
   readonly text: string;
-}): JSX.Element {
+  /** The floor shown, kept by the caller so it survives a visit to another tab. */
+  readonly floorId: string | undefined;
+  readonly onFloor: (floorId: string) => void;
+  /** A click on the room that is already flashing. */
+  readonly onTestRoom: (room: StartRoom) => void;
+}
+
+/**
+ * The View tab (SCR-100, SCR-740): a floor picker with the floor's counts above the floor map, and
+ * the problems to its right with the problem-list buttons above them. Only for a text that parses.
+ */
+export function BlueprintView(props: ViewProps): JSX.Element {
   const check = useMemo(() => validateBlueprintText(props.text), [props.text]);
   if (!check.plan) {
     return <p class="muted">Fix the JSON in Edit to see the map.</p>;
   }
-  return (
-    <Report services={props.services} loaded={{ name: props.name, text: props.text, check }} />
-  );
-}
-
-interface Loaded {
-  readonly name: string;
-  readonly text: string;
-  readonly check: PlanCheck;
+  return <Report {...props} check={check} plan={check.plan} />;
 }
 
 /** Zooms to the selected problem's first element when it is on this floor, else the whole floor. */
 function viewFor(
   places: ReadonlyMap<string, ElementPlace>,
   selected: PlanProblem | undefined,
-  floor: PlanFloor | undefined,
-): string {
-  if (!floor) return viewBoxOf([], 1);
+  floor: PlanFloor,
+): Box {
   const id = selected?.ids[0] ?? "";
   const place = selected
     ? (places.get(`${selected.floorId ?? ""}/${id}`) ?? places.get(id))
     : undefined;
-  return place?.floorId === floor.id
-    ? viewBoxOf(place.points, 3)
-    : viewBoxOf(floorPoints(floor), 1);
+  return place?.floorId === floor.id ? boxOf(place.points, 3) : boxOf(floorPoints(floor), 1);
 }
 
-function Report({ services, loaded }: { services: AppServices; loaded: Loaded }): JSX.Element {
-  const { check } = loaded;
-  const plan = check.plan;
-  const [floorId, setFloorId] = useState(plan?.floors[0]?.id);
+function Report(props: ViewProps & { check: PlanCheck; plan: Blueprint }): JSX.Element {
+  const { check, plan } = props;
   const [selected, setSelected] = useState<PlanProblem | undefined>();
-  const places = useMemo(() => (plan ? placeIndex(plan) : new Map<string, ElementPlace>()), [plan]);
-  const floor = plan?.floors.find((f) => f.id === floorId) ?? plan?.floors[0];
-  const viewBox = viewFor(places, selected, floor);
+  /** The part of the floor on screen once dragged or zoomed; undefined shows the default. */
+  const [box, setBox] = useState<Box | undefined>();
+  const [room, setRoom] = useState<string | undefined>();
+  const places = useMemo(() => placeIndex(plan), [plan]);
+  const floor = plan.floors.find((f) => f.id === props.floorId) ?? plan.floors[0];
+  const show = (floorId: string): void => {
+    props.onFloor(floorId);
+    setBox(undefined);
+    setRoom(undefined);
+  };
   const select = (p: PlanProblem): void => {
     setSelected(p);
+    setBox(undefined);
     const target = p.floorId ?? places.get(p.ids[0] ?? "")?.floorId;
-    if (target) setFloorId(target);
+    if (target) show(target);
   };
+  if (!floor) return <p class="muted">The blueprint has no floors.</p>;
+  const click = (id: string | undefined): void => {
+    if (check.playable && id !== undefined && id === room)
+      props.onTestRoom({ floorId: floor.id, roomId: id });
+    else setRoom(id);
+  };
+  const flashed = floor.spaces.find((s) => s.id === room);
   return (
     <section class="fp-report">
       <div class="scn-floor__view">
-        {plan && floor ? (
-          <div class="fp-view">
-            <div class="fp-floors" role="tablist">
-              {plan.floors.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={f.id === floor.id}
-                  class={`ui-button${f.id === floor.id ? " ui-button--primary" : ""}`}
-                  onClick={() => {
-                    setFloorId(f.id);
-                    setSelected(undefined);
-                  }}
-                >
-                  {f.name}
-                </button>
-              ))}
-            </div>
-            <FloorSvg
-              plan={plan}
-              floor={floor}
-              viewBox={viewBox}
-              highlight={new Set(selected?.ids ?? [])}
-            />
+        <div class="fp-view">
+          <FloorBar
+            plan={plan}
+            floor={floor}
+            onFloor={(id) => {
+              setSelected(undefined);
+              show(id);
+            }}
+          />
+          <FloorViewport
+            plan={plan}
+            floor={floor}
+            home={viewFor(places, selected, floor)}
+            box={box}
+            onBox={setBox}
+            highlight={new Set(selected?.ids ?? [])}
+            flash={room}
+            onClick={click}
+          />
+          <div class="fp-actions">
+            <button
+              type="button"
+              class="ui-button ui-button--small"
+              disabled={box === undefined && selected === undefined}
+              onClick={() => {
+                setBox(undefined);
+                setSelected(undefined);
+              }}
+            >
+              Whole floor
+            </button>
+            <span class="muted" aria-live="polite">
+              {flashed
+                ? `${flashed.id} · ${flashed.name}${check.playable ? ": click it again to test from there." : ""}`
+                : "Drag to move, scroll or pinch to zoom, click a room."}
+            </span>
           </div>
-        ) : null}
+        </div>
         <div class="scn-floor__problems">
-          <Summary loaded={loaded} />
+          <Summary check={check} name={props.name} />
           <ProblemList problems={check.problems} selected={selected} onSelect={select} />
         </div>
       </div>
-      {plan && check.playable ? (
-        <TestPanel services={services} plan={plan} text={loaded.text} />
-      ) : null}
     </section>
   );
 }
 
-function Summary({ loaded }: { loaded: Loaded }): JSX.Element {
-  const { check, name } = loaded;
+/** The floor picker with the shown floor's counts beside it. */
+function FloorBar(props: {
+  readonly plan: Blueprint;
+  readonly floor: PlanFloor;
+  readonly onFloor: (floorId: string) => void;
+}): JSX.Element {
+  const { plan, floor } = props;
+  return (
+    <div class="fp-floorbar">
+      <label>
+        Floor{" "}
+        <select
+          class="ui-input"
+          value={floor.id}
+          onChange={(e) => {
+            props.onFloor(e.currentTarget.value);
+          }}
+        >
+          {plan.floors.map((f) => (
+            <option key={f.id} value={f.id}>
+              {f.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <span class="muted fp-floorbar__stats">{floorStats(plan, floor)}</span>
+    </div>
+  );
+}
+
+function Summary({ check, name }: { check: PlanCheck; name: string }): JSX.Element {
   const text = formatProblemList(check.problems);
   const [note, setNote] = useState("");
   return (
@@ -224,13 +228,31 @@ function Summary({ loaded }: { loaded: Loaded }): JSX.Element {
   );
 }
 
-function TestPanel(props: {
+/** What the Test tab holds: the list's filter and the picked start room. */
+export interface TestPick {
+  readonly filter: string;
+  readonly start: StartRoom | undefined;
+}
+
+/** The Test tab (SCR-741): pick a start room and Test in Play from it. */
+export function BlueprintTest(props: {
   readonly services: AppServices;
-  readonly plan: Blueprint;
   readonly text: string;
+  readonly pick: TestPick;
+  readonly onPick: (pick: TestPick) => void;
 }): JSX.Element {
-  const { services, plan } = props;
-  const [start, setStart] = useState<StartRoom | undefined>();
+  const { services, pick } = props;
+  const check = useMemo(() => validateBlueprintText(props.text), [props.text]);
+  const plan = check.plan;
+  if (!plan || !check.playable) {
+    return <p class="muted">Fix the errors in Edit to test it. View lists them.</p>;
+  }
+  // A room removed by an edit since it was picked cannot start a test.
+  const start = plan.floors.some(
+    (f) => f.id === pick.start?.floorId && f.spaces.some((s) => s.id === pick.start?.roomId),
+  )
+    ? pick.start
+    : undefined;
   const test = async (): Promise<void> => {
     const spec: BuildingSpec = compileBlueprint(plan, {
       now: new Date().toISOString(),
@@ -242,7 +264,17 @@ function TestPanel(props: {
   return (
     <div class="fp-test">
       <h3>Test in Play</h3>
-      <StartPicker plan={plan} value={start} onChange={setStart} />
+      <StartPicker
+        plan={plan}
+        value={start}
+        onChange={(next) => {
+          props.onPick({ ...pick, start: next });
+        }}
+        filter={pick.filter}
+        onFilter={(filter) => {
+          props.onPick({ ...pick, filter });
+        }}
+      />
       <button
         type="button"
         class="ui-button ui-button--primary"

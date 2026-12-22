@@ -1,0 +1,86 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "launch-week-inbox-sort",
+  "gameType": "inbox-sort",
+  "puzzles": [
+    {
+      "id": "launch-mail",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.5,
+      "emails": [
+        {
+          "subject": "Stage delivery: which door, today?",
+          "urgent": true
+        },
+        {
+          "subject": "Fun facts about penguins, part 9",
+          "urgent": false
+        },
+        {
+          "subject": "Printer needs the box text by noon",
+          "urgent": true
+        },
+        {
+          "subject": "Lost: one left mitten",
+          "urgent": false
+        },
+        {
+          "subject": "Reporter is asking for a time",
+          "urgent": true
+        },
+        {
+          "subject": "Lunch menu for next month",
+          "urgent": false
+        },
+        {
+          "subject": "Launch permit expires today",
+          "urgent": true
+        },
+        {
+          "subject": "Old newsletter from 1998",
+          "urgent": false
+        }
+      ]
+    },
+    {
+      "id": "fan-mail",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.2,
+      "emails": [
+        {
+          "subject": "My birthday is TOMORROW, please help",
+          "urgent": true
+        },
+        {
+          "subject": "I drew your duck",
+          "urgent": false
+        },
+        {
+          "subject": "My bear lost his ear just now",
+          "urgent": true
+        },
+        {
+          "subject": "Do penguins have knees?",
+          "urgent": false
+        },
+        {
+          "subject": "We are at the door with 30 children",
+          "urgent": true
+        },
+        {
+          "subject": "Thank you for the robot",
+          "urgent": false
+        },
+        {
+          "subject": "He is stuck in the letterbox!!",
+          "urgent": true
+        },
+        {
+          "subject": "A poem about wool",
+          "urgent": false
+        }
+      ]
+    }
+  ]
+}

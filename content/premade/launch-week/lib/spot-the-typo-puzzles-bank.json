@@ -1,0 +1,38 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "launch-week-spot-the-typo",
+  "gameType": "spot-the-typo",
+  "puzzles": [
+    {
+      "id": "bedtime-story",
+      "difficulty": "easy",
+      "memo": "Wobbert climbed the snowy hill, one slow step at a tiem. At the top he slipped, rolled and tumbeled all the way home. “Again!” said Wobbert, and up he went, becuase the moon was still awake.",
+      "typos": [
+        "tiem",
+        "tumbeled",
+        "becuase"
+      ]
+    },
+    {
+      "id": "leaflet-1962",
+      "difficulty": "easy",
+      "memo": "Meet Wobbert, the penguin with a button in his boots! Wind the key genttly and set him on a flat tabel. He falls down. He gets up. Made by hand at Topple & Co. for childern of every age.",
+      "typos": [
+        "genttly",
+        "tabel",
+        "childern"
+      ]
+    },
+    {
+      "id": "front-page",
+      "difficulty": "easy",
+      "memo": "“He falls down, and then he gets up,” said the new Launch Assistant on Friday. “That is the whole sceret.” The crowd cheerd, and one small pengiun took a bow.",
+      "typos": [
+        "sceret",
+        "cheerd",
+        "pengiun"
+      ]
+    }
+  ]
+}

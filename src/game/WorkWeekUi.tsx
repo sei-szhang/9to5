@@ -189,7 +189,7 @@ export function InboxApp({
           <>
             <h3>{msg.subject}</h3>
             <p class="ww-inbox__meta">From {msg.sender}</p>
-            <p>{msg.body}</p>
+            <p class="ww-inbox__text">{msg.body}</p>
             {msg.offerIds.map((id) => {
               const o = run.offers.get(id);
               return o ? <OfferCard key={id} run={run} offer={o} onPlay={onPlay} /> : null;

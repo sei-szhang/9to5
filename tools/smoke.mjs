@@ -562,7 +562,7 @@ try {
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
   const save = page.getByRole("button", { name: "Save", exact: true });
   const discard = page.getByRole("button", { name: "Discard changes" });
-  const box = page.locator(".fp-editor textarea").first();
+  const box = page.locator(".scn-floor textarea").first();
   const dirtyEdit = async () => {
     await box.click();
     await page.keyboard.press("Control+End");
@@ -585,9 +585,18 @@ try {
   if (await save.first().isEnabled()) throw new Error("Save did not finish");
   await begin("scenario editor blueprint view and help");
   await page.getByRole("tab", { name: "View" }).click();
-  await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
   await page.getByRole("button", { name: "Copy problem list" }).waitFor({ timeout: TIMEOUT });
   await shot("5d-blueprint-view");
+  // A click flashes a room; a second click on it opens Test, filtered to that room.
+  await page.locator(".fp-svg").scrollIntoViewIfNeeded();
+  const room = await page.locator("polygon.fp-space").first().boundingBox();
+  const inRoom = [room.x + room.width / 2, room.y + room.height / 3];
+  await page.mouse.click(...inRoom);
+  await page.locator(".fp-flash").waitFor({ timeout: TIMEOUT });
+  await page.mouse.click(...inRoom);
+  await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
+  if ((await page.getByLabel("Filter start rooms").inputValue()) === "")
+    throw new Error("the clicked room is not filtered in Test");
   await page.getByRole("tab", { name: "Edit" }).first().click();
   await page.getByRole("button", { name: "Help", exact: true }).click();
   await page.getByRole("img", { name: /use names from/ }).waitFor({ timeout: TIMEOUT });

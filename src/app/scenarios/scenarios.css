@@ -241,6 +241,11 @@
   gap: var(--space-3);
   align-items: start;
 }
+@media (max-width: 800px) {
+  .scn-floor__view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .scn-floor__problems {
   display: flex;
   flex-direction: column;

@@ -33,9 +33,9 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "setup/coworkerPlacements[]/walk/where/oneOf1/rooms[]/anyOf1/floorId": OTHER_FLOOR_WALKS,
   "setup/coworkerPlacements[]/walk/where/oneOf1/rooms[]/anyOf1/spaceId": OTHER_FLOOR_WALKS,
   "blueprint/building/scale/method = scale-bar": ONE_SCALE,
-  "variants/avatars[]/person/face = neutral": DEFAULT_FIGURE,
-  "variants/avatars[]/person/height = medium": DEFAULT_FIGURE,
-  "variants/avatars[]/person/size = medium": DEFAULT_FIGURE,
+  "avatars/avatars[]/person/face = neutral": DEFAULT_FIGURE,
+  "avatars/avatars[]/person/height = medium": DEFAULT_FIGURE,
+  "avatars/avatars[]/person/size = medium": DEFAULT_FIGURE,
   "access/floors[]/unlocksAt/day = mon": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = tue": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = thu": FLOOR_DAYS,
@@ -162,6 +162,7 @@ function scenarioDocs(): Json[] {
   }
   const variantsFile = pkg.variants as string;
   files.add(variantsFile);
+  files.add(pkg.avatars as string);
   const variants = JSON.parse(read(`${FOLDER}${variantsFile}`)) as {
     variants: { config: Record<string, string> }[];
   };

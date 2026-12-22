@@ -43,7 +43,8 @@ content/user/my-office/
     <game>-puzzles-bank.json   one per minigame used
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     the Manifest: how a variant uses the Library
-    variants.json            the variants (who plays, where, with which elements)
+    variants.json            the variants (where and how a run plays, with which elements)
+    avatars.json             the avatars (who the player can be)
     setup.json  furnishings.json  player-schedule-setup.json
     gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json
 ```
@@ -72,6 +73,7 @@ it; a test fails when they differ).
 | `blueprint`   | yes      | Path of the blueprint (`bp/blueprint.json`)                                 |
 | `library`     | with variants | Paths of the banks (below)                                            |
 | `variants`    | with library | Path of the variants file (`cfg/variants.json`, below); none means blueprint only |
+| `avatars`     | with variants | Path of the avatars file (`cfg/avatars.json`, below); left out only with a version 1 or 2 variants file |
 
 Paths are relative to the folder, lower-case, `/` between folders, ending in `.json`, never `..`.
 
@@ -80,19 +82,23 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 `imageBank` (optional, pictures) and
 `puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`, one bank per game).
 
-**The variants file** (`cfg/variants.json`, format `9to5-variants`, version 2; JSON Schema
-`docs/schemas/variants.v2.schema.json`, generated from `src/workweek/package.ts`) holds
-`{ "format", "version", "id" (optional), "avatars": [...], "variants": [...] }`. The Scenario Editor
-shows it as the Variants tab under Manifest. **Avatars** are who the player is; **variants** are how a
-run plays (each uses the same Blueprint and Library with its own Manifest elements). Any avatar can be
-played in any variant. Avatar ids and variant ids are each unique, lower-case words with dashes. Best
-scores and banked EP are kept per variant, whichever avatar is played. Wherever a text of the scenario
-(intro, dialogue, task, mail, ending) says `{player}`, the chosen avatar's name is shown.
+**The variants file** (`cfg/variants.json`, format `9to5-variants`, version 3; JSON Schema
+`docs/schemas/variants.v3.schema.json`) holds `{ "format", "version", "id" (optional), "variants": [...] }`.
+**The avatars file** (`cfg/avatars.json`, format `9to5-avatars`, version 1; JSON Schema
+`docs/schemas/avatars.v1.schema.json`) holds `{ "format", "version", "id" (optional), "avatars": [...] }`.
+Both schemas are generated from `src/workweek/package.ts`, and the Scenario Editor shows each as a tab
+under Manifest. **Avatars** are who the player is; **variants** are how a run plays (each uses the same
+Blueprint and Library with its own Manifest elements). Any avatar can be played in any variant. Avatar
+ids and variant ids are each unique, lower-case words with dashes. Best scores and banked EP are kept
+per variant, whichever avatar is played. Wherever a text of the scenario (intro, dialogue, task, mail,
+ending) says `{player}`, the chosen avatar's name is shown.
 
-A version 1 variants file, whose variants each hold a `player` (name, title, start room, looks), still
-loads: each player becomes an avatar and stays its variant's default. Older versions of the setup
-(1, 2), decoration bank (1), furnishing bank (1) and furnishing layout (1) also load; their schemas
-are in [schemas/](schemas/).
+Older variants files still load. Version 2 held `avatars` beside `variants`; version 1 variants each
+hold a `player` (name, title, start room, looks), and each player becomes an avatar that stays its
+variant's default. Such a scenario has no `avatars` field in its `.scnr`, and its **Avatars** tab offers
+**Move the avatars to their own file**. A scenario that names an avatars file and still has `avatars` in
+its variants file is refused. Older versions of the setup (1, 2), decoration bank (1), furnishing bank
+(1) and furnishing layout (1) also load; their schemas are in [schemas/](schemas/).
 
 | Avatar field | Meaning |
 | ------------ | ------- |
@@ -143,14 +149,15 @@ The Full Scenario Test's package and its variants file, shortened:
     "scheduleBank": "lib/schedule-bank.json",
     "puzzleBanks": [{ "gameType": "sudoku-4x4", "file": "lib/sudoku-puzzles-bank.json" }]
   },
-  "variants": "cfg/variants.json"
+  "variants": "cfg/variants.json",
+  "avatars": "cfg/avatars.json"
 }
 ```
 
 ```json
 {
-  "format": "9to5-variants",
-  "version": 2,
+  "format": "9to5-avatars",
+  "version": 1,
   "avatars": [
     {
       "id": "alice",
@@ -161,7 +168,14 @@ The Full Scenario Test's package and its variants file, shortened:
       }
     },
     { "id": "joy", "name": "Joy", "adjust": { "reputation": 4, "social": { "warmth": 5 } } }
-  ],
+  ]
+}
+```
+
+```json
+{
+  "format": "9to5-variants",
+  "version": 3,
   "variants": [
     {
       "id": "alice",

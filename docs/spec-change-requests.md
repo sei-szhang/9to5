@@ -1270,3 +1270,21 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Inbox Sort, Stapler Timing, Meeting Memory and Coffee Run show the time left in one bar at the bottom of the game, with the seconds inside, instead of a text countdown or a bar of their own.
 - Reason: human asked for it.
 - Impact on other modules / phases: `game` only.
+
+## SCR-700: Avatars in their own file
+
+- Date / milestone: 2026-12-22 / Scenario Editor.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (folder layout, `.scnr`, variants file, avatars file).
+- Change: avatars move from `cfg/variants.json` to `cfg/avatars.json` (`9to5-avatars` version 1), named by a new `.scnr` field `avatars`. The variants file becomes version 3 without `avatars`. Versions 1 and 2 still load, and the editor moves their avatars out with one button. The `.scnr` stays version 3, since the field is optional.
+- Reason: human asked for avatars in a separate file with its own tab.
+- Impact on other modules / phases: `workweek` (`package.ts`), Scenario Editor, Create from AI, the bundled scenarios.
+
+## SCR-701: Visual avatar editor
+
+- Date / milestone: 2026-12-22 / Scenario Editor (first part of editing through a viewer, issue #152).
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §5.
+- Change: the Avatars element opens in **Visualize**, where the avatar turns in 3D and every field is edited, with add, duplicate and delete. Edit stays for the JSON.
+- Reason: human asked for it, as the first JSON file that can be edited completely without reading it.
+- Impact on other modules / phases: `render` now exports the character figure; the shared form controls are for the next visual editors.

@@ -287,3 +287,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - 14 obstacles in 20 s (was 5 in 15 s), in lanes that often put the next box where a dodge leads.
 - "Solve button" in the Cable Connect feedback was read as a Submit button, as asked for Spot the Typo.
+
+## D-750: Choices in the visual avatar editor (SCR-700, SCR-701)
+
+- "Initial values" are shown as what each variant starts this avatar with. They are edited through the avatar's adjustments; a variant's own `start` stays in the variants file.
+- An id is applied when the box is left, and only when it is well formed and free.
+- Deleting an avatar removes it as the default of any variant; the last avatar cannot be deleted.
+- The editor writes the file with two-space indentation, so hand formatting such as one-line objects is not kept.

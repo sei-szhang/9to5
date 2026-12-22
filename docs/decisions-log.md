@@ -318,3 +318,14 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Speech bubbles and the figure's accent use a pair's first color; the swatches show both.
 - In test scenarios people take the type's ranges. One person in the Full Scenario Test keeps ranges of their own, to sample that field. Its five new coworkers are chat only, on floor 2.
 - Test scenarios list only the types they use; the Full Scenario Test lists all eleven.
+
+## D-810: How the shared levels are made and graded (SCR-760)
+
+- `tools/make-minigame-levels.mjs` (`npm run levels`) writes them, deterministically; the email and
+  memo texts are written by hand beside it. A test checks that each is winnable, not a repeat, and
+  asks more per second than the one before.
+- The logic games' time limits are cut where needed so that this holds.
+- Spreadsheet Sum, Copier Jam, Cable Connect, Spot the Typo, Calendar Tetris and Sudoku show
+  Start first, so that no time to think is free.
+- Test: Minigames lost its own banks; the Full Scenario Test keeps its own levels and adds one of
+  each new mechanic.

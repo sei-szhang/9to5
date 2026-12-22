@@ -40,7 +40,7 @@ content/user/my-office/
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
     social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  image-bank.json
-    <game>-puzzles-bank.json   one per minigame used
+    <game>-puzzles-bank.json   own minigame levels, only where the built-in ones will not do
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     the Manifest: how a variant uses the Library
     variants.json            the variants (where and how a run plays, with which elements)
@@ -213,6 +213,8 @@ not passed ends the run.
 
 ### Places and endings
 
+A `minigame` activity names a `gameType` and picks its level with `selection` (`draw` 1, optionally
+by `difficulty`, or `fixed` `puzzleIds`); `"seconds"` (5 to 30) shortens the level's time limit.
 A `minigame` activity with `"repeatable": true` can be played again after it is finished (doc 05).
 
 A `trivia` or `minigame` task with `"placeKey"` (an `objectBindings` key of the setup) is played at
@@ -250,7 +252,7 @@ lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&a
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
 | pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}` | Image ids, blueprint rooms |
-| `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A Meeting Memory level may name its four faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
+| `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts |
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,

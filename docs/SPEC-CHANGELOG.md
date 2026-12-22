@@ -24,6 +24,9 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - Minigame polish: feedback in every game, Submit for Cable Connect and Spot the Typo, drag and
   drop in Calendar Tetris, a longer Coffee Run, and one coworker per game in Test: Minigames
   (SCR-690 to SCR-693, #222).
+- Every minigame has 10 easy, 10 medium and 10 hard levels built in, with time limits and new
+  mechanics to make them harder; a task only names a game and a difficulty, and AI no longer writes
+  levels (SCR-760, SCR-761, D-810).
 - A work talk can name its prompt for a day (SCR-710). Designs of premade scenarios live in
   [scenario-designs/](scenario-designs/README.md), Launch Week first.
 - A Meeting Memory level can say whose faces to match: coworkers or people made up for the level

@@ -1335,3 +1335,29 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a personality may name a pair of social capitals or none (`capitals`, beside the single `capital`). A pair shows both colors, a neutral type grey. A type without ranges takes defaults (single +6..+9, pair +4..+6 on both, neutral +1..+3 on all four). A scored AI chat with such a type is now held to -1..1 on the axes the type has no range for, so it gains most in its own capitals. The bundled test scenarios use eleven types; Delivery focused, Risk aware and New starter are gone, with their dialogue reassigned. Scenarios with older types load and play as before.
 - Reason: human asked for it and approved the names, gains and colors.
 - Impact on other modules / phases: `workweek`, `game` and `render` (two-color swatches). Additive format change.
+
+## SCR-760: Built-in minigame levels, time limits and harder mechanics
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; 05-gameplay.md §7; puzzle bank and task bank schemas.
+- Change: 10 easy, 10 medium and 10 hard levels of every game are part of the game. A task draws
+  by difficulty (the scenario's own levels of that difficulty take over when it has any) or names
+  a level, and may set `seconds`. Puzzle banks are optional. Every built-in level has a time limit
+  of at most 30 s. New optional level fields: `seconds`; Cable Connect `size`, `walls` and up to 6
+  pairs; Stapler Timing `hits`, `presses`, `zoneSwing`, `swingSeconds`, `shrink`, `surge`;
+  Spreadsheet Sum `pick`; Meeting Memory `pairs`, `preview`, `swapEvery`; Coffee Run two-lane
+  obstacles and `sight`; wider limits elsewhere. Levels written before still load and play.
+- Reason: human asked for many levels per game, with control over difficulty.
+- Impact on other modules / phases: none on saved data.
+
+## SCR-761: Create from AI writes no minigame levels
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: the whole-scenario pack leaves out the puzzle bank schema and example, puzzle bank tabs
+  have no Create from AI, and the prompt says a task only names a game and a difficulty. The
+  Library's Minigames tab gains **Built in**, which plays any level by game, difficulty and id.
+- Reason: human asked; AI effort should go into the story.
+- Impact on other modules / phases: none.

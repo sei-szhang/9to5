@@ -946,3 +946,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: "Go to <floor>" toward a floor whose lock the player has not met walks to the stairs or elevator, and the refusal is given there. A lock already met still refuses at once.
 - Reason: Human request: the map must not reveal whether a floor is locked before the player finds out.
 - Impact on other modules / phases: game (`session.ts`).
+
+## SCR-410: Short Help! pages and Inspector source filters
+- Date / milestone: 2026-12-22, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: Help! app (SCR-120); Scenario Inspector (SCR-054).
+- Change: The Help! pages are rewritten to about half the text, so each fits its window without scrolling on desktop and phone. The Help window is taller than the computer's desktop, its page is white in either theme, and its diagrams are colored; upright phones leave the diagrams out. The Scenario Inspector has the Play menu's All / Preset / User filters (its own choice: it does not change what Just Play picks from). The welcome popup's short sections are no longer centered, which looked like an indent.
+- Reason: Human feedback.
+- Impact on other modules / phases: game, app. No data format change.

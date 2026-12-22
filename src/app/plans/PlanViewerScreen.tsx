@@ -5,6 +5,8 @@ import { hrefFor } from "../router";
 import type { ScenarioSummary } from "../scenarios/analyze";
 import { canPickScnr, importFromFile, pickAndImport, type ImportResult } from "../scenarios/import";
 import { createScenario, deleteScenario } from "../scenarios/store";
+import { filterRows, type SourceFilter } from "../scenarios/badges";
+import { SourceFilterButtons } from "../scenarios/SourceFilterButtons";
 import { ScenarioTable } from "../scenarios/ScenarioTable";
 import { ScenarioToolbar } from "../scenarios/ScenarioToolbar";
 import { ScenarioViewer } from "../scenarios/ScenarioViewer";
@@ -22,7 +24,9 @@ export function PlanViewerScreen(props: {
   const { services, buildingId } = props;
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
+  const [filter, setFilter] = useState<SourceFilter>("all");
   const rows = useScenarios(services.storage, version);
+  const shown = filterRows(rows, filter);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
@@ -57,12 +61,16 @@ export function PlanViewerScreen(props: {
           {note}
         </p>
       ) : null}
+      <SourceFilterButtons filter={filter} onChange={setFilter} />
       <ScenarioTable
-        rows={rows}
+        rows={shown}
         actions={(r) => (
           <RowActions row={r} services={services} onNote={setNote} onChanged={bump} />
         )}
       />
+      {shown.length === 0 && rows.length > 0 ? (
+        <p class="muted">No {filter} scenarios yet.</p>
+      ) : null}
     </div>
   );
 }

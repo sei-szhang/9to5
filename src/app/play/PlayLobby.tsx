@@ -14,7 +14,6 @@ import {
   loadProgress,
   randomVariant,
   rowBadge,
-  SOURCE_FILTERS,
   type SourceFilter,
   type ScenarioBadge,
   type BestScore,
@@ -22,6 +21,7 @@ import {
   saveProgress,
   ScenarioTable,
   ScenarioToolbar,
+  SourceFilterButtons,
   useScenarios,
   type ScenarioSummary,
 } from "../scenarios";
@@ -85,7 +85,7 @@ export function PlayLobby({
           {note}
         </p>
       ) : null}
-      <FilterButtons
+      <SourceFilterButtons
         filter={filter}
         onChange={(f) => {
           setFilter(f);
@@ -143,30 +143,6 @@ function BadgeIcon(props: {
     <span class={`scn-badge scn-badge--${props.badge}`} title={b.tip}>
       <span aria-hidden="true">{b.icon}</span> {b.label}
     </span>
-  );
-}
-
-/** The All / Preset / User quick filters. */
-function FilterButtons(props: {
-  readonly filter: SourceFilter;
-  readonly onChange: (f: SourceFilter) => void;
-}): JSX.Element {
-  return (
-    <div class="scn-filters" role="group" aria-label="Show scenarios">
-      {SOURCE_FILTERS.map((f) => (
-        <button
-          key={f.id}
-          type="button"
-          class={`ui-button${props.filter === f.id ? " ui-button--primary" : ""}`}
-          aria-pressed={props.filter === f.id}
-          onClick={() => {
-            props.onChange(f.id);
-          }}
-        >
-          {f.label}
-        </button>
-      ))}
-    </div>
   );
 }
 

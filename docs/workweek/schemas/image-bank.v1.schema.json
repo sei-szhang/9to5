@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9to5 image-bank version 1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "9to5-image-bank"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "description": "A picture; give exactly one of svg and file.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "svg": {
+            "description": "The picture as SVG text with a viewBox. No scripts, event handlers or links to anything outside.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200000
+          },
+          "file": {
+            "description": "Or a picture file next to the bank: .svg, .png or .jpg.",
+            "type": "string",
+            "pattern": "^(?:[a-z0-9][a-z0-9_-]*/)*[a-z0-9][a-z0-9._-]*[.](?:svg|png|jpg|jpeg)$"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "images"
+  ],
+  "additionalProperties": false
+}

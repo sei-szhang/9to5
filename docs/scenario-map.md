@@ -16,6 +16,7 @@ flowchart TD
     schedule[Schedule]:::manifest
     finishes[Finishes]:::manifest
     access[Access]:::manifest
+    pictures[Pictures]:::manifest
     rules[Rules]:::manifest
   end
   subgraph library [Library]
@@ -24,6 +25,7 @@ flowchart TD
     tasks[Tasks]
     assets[Assets]
     decor[Decor]
+    images[Images]
     people[People]
     trivia[Trivia]
     puzzles[Puzzles]
@@ -36,6 +38,9 @@ flowchart TD
   variants --> rules
   variants --> finishes
   variants --> access
+  variants --> pictures
+  pictures --> images
+  pictures --> blueprint
   variants --> blueprint
   coworkers --> people
   coworkers --> dialogue
@@ -87,6 +92,7 @@ to **Validate JSON** open whatever the current element uses.
 | Rules | `cfg/gameplay-rules.json` | Clock, Reputation range and meeting limits |
 | Finishes | `cfg/building-finishes.json` | Wall, floor and door finishes and windows |
 | Access | `cfg/access.json` (optional) | Locked doors, closed floors and when they open |
+| Pictures | `cfg/pictures.json` (optional) | Which pictures hang on walls and lie on floors (**Preview** sub-tab) |
 
 ## Library
 
@@ -94,6 +100,7 @@ to **Validate JSON** open whatever the current element uses.
 | --- | ---- | ------------- |
 | Assets | `lib/furnishing-bank.json`, `lib/assets/*.glb` | Furniture and props: size, color and 3D model (**GLB** sub-tab) |
 | Decor | `lib/decoration-bank.json` | Finish and palette presets |
+| Images | `lib/image-bank.json`, `lib/images/*` (optional) | Pictures for walls and floors: SVG text or files (**Preview** sub-tab) |
 | People | `lib/people-bank.json` | Coworkers: name, title, personality and looks |
 | Dialogue | `lib/dialogue-bank.json` | What coworkers say, and work-talk answers and what they unlock |
 | Social | `lib/social-question-bank.json` (optional) | Questions for "Test social interaction" without AI |

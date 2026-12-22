@@ -43,3 +43,4 @@ export {
 } from "./furnishings";
 export type { CoworkerBadge } from "./badge";
 export type { Usable } from "./use-marks";
+export type { PictureVisual } from "./pictures";

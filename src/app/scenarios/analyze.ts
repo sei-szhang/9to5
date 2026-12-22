@@ -37,7 +37,12 @@ export const ELEMENTS: readonly {
   {
     id: "finishes",
     label: "Finishes",
-    formats: ["9to5-building-finishes", "9to5-decoration-bank"],
+    formats: [
+      "9to5-building-finishes",
+      "9to5-decoration-bank",
+      "9to5-picture-layout",
+      "9to5-image-bank",
+    ],
   },
   { id: "people", label: "People", formats: ["9to5-people-bank"] },
   {
@@ -126,6 +131,7 @@ export function prettyName(id: string): string {
 type LibKey =
   | "furnishingBank"
   | "decorationBank"
+  | "imageBank"
   | "peopleBank"
   | "dialogueBank"
   | "socialQuestionBank"
@@ -133,14 +139,18 @@ type LibKey =
   | "taskBank"
   | "scheduleBank"
   | "puzzleBanks";
-type CfgKey = "setup" | "furnishingLayout" | "playerSchedule" | "rules" | "finishes" | "access";
+type CfgKey =
+  "setup" | "furnishingLayout" | "playerSchedule" | "rules" | "finishes" | "pictures" | "access";
 
 /** Which Library and Manifest entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
   Record<Exclude<ElementId, "blueprint">, readonly [readonly LibKey[], readonly CfgKey[]]>
 > = {
   furnishings: [["furnishingBank"], ["furnishingLayout"]],
-  finishes: [["decorationBank"], ["finishes"]],
+  finishes: [
+    ["decorationBank", "imageBank"],
+    ["finishes", "pictures"],
+  ],
   people: [["peopleBank"], []],
   dialogue: [["dialogueBank", "socialQuestionBank"], []],
   tasks: [["taskBank"], []],
@@ -172,6 +182,7 @@ function namedFiles(pkg: ScenarioPackage, id: ElementId): readonly string[] {
 const LIB_KEY: Readonly<Record<string, LibKey>> = {
   "9to5-furnishing-bank": "furnishingBank",
   "9to5-decoration-bank": "decorationBank",
+  "9to5-image-bank": "imageBank",
   "9to5-people-bank": "peopleBank",
   "9to5-dialogue-bank": "dialogueBank",
   "9to5-social-question-bank": "socialQuestionBank",
@@ -186,6 +197,7 @@ const CFG_KEY: Readonly<Record<string, CfgKey>> = {
   "9to5-player-schedule-setup": "playerSchedule",
   "9to5-gameplay-rules": "rules",
   "9to5-building-finishes": "finishes",
+  "9to5-picture-layout": "pictures",
   "9to5-access": "access",
 };
 
@@ -344,6 +356,7 @@ export type FileGroup = "blueprint" | "setup" | "library";
 
 /** The file formats that are banks: the repository of things the setup draws on. */
 const BANK_FORMATS: ReadonlySet<string> = new Set([
+  "9to5-image-bank",
   "9to5-furnishing-bank",
   "9to5-decoration-bank",
   "9to5-people-bank",

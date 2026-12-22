@@ -33,7 +33,7 @@ describe("files added in empty editor tabs (SCR-471)", () => {
     ]);
     const row = summarizeScenario({ id: "user/solo", source: "user", files });
     const layout = layoutFiles(row, files);
-    expect(layout.library).toHaveLength(9);
+    expect(layout.library).toHaveLength(10);
     expect(layout.blanks.size).toBe(Object.keys(SLOTS).length);
   });
 

@@ -1,3 +1,4 @@
+import { checkImages, imageUrl, type FolderAsset } from "./images";
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import type { WindowConfig } from "../world";
 import { checkAccess } from "./access-check";
@@ -16,7 +17,7 @@ import {
   type VariantIntro,
 } from "./package";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
-import { buildScenarioWorld, type ScenarioWorld } from "./world";
+import { buildScenarioWorld, windowConfig, type ScenarioWorld } from "./world";
 
 /** Surface colors of one floor's rooms (docs/workweek/content-formats.md, "Building finishes"). */
 export interface Finishes {
@@ -34,6 +35,8 @@ export interface Scenario {
   readonly plan: Blueprint;
   readonly world: ScenarioWorld;
   readonly finishes: Finishes;
+  /** The image bank's pictures as data URLs, by image id (SCR-550). */
+  readonly images: ReadonlyMap<string, string>;
   /** The variant played (SCR-050): its id and the player's identity. */
   readonly variant?: PlayedVariant;
 }
@@ -52,17 +55,6 @@ export interface ScenarioLoad {
   /** Present when there are no problems (warnings do not count). */
   readonly scenario: Scenario | undefined;
   readonly problems: readonly ScenarioProblem[];
-}
-
-/** Procedural switch, per-room opt-outs and manual windows of the finishes (SCR-180). */
-function windowConfig(files: ScenarioFiles): WindowConfig {
-  const fin = files.finishes;
-  const optOut = new Set(
-    (fin?.roomOverrides ?? [])
-      .filter((o) => o.windows === false)
-      .map((o) => `${o.floorId}/${o.spaceId}`),
-  );
-  return { procedural: fin?.proceduralWindows === true, optOut, manual: fin?.windows ?? [] };
 }
 
 /** Room colors: the room preset's field, then the default preset's, then the renderer's. */
@@ -87,8 +79,26 @@ export function resolveFinishes(files: ScenarioFiles): Finishes {
   };
 }
 
+/** How picture files are read; without a reader, none are there. */
+const folderAssetOf = (options: LoadOptions): FolderAsset =>
+  options.folderAsset ?? (() => undefined);
+
+/** Data URLs of the image bank's pictures, by id. */
+function imageUrls(files: ScenarioFiles, asset: FolderAsset): Map<string, string> {
+  const bank = files.setup.files.imageBank;
+  const out = new Map<string, string>();
+  if (bank === undefined) return out;
+  for (const def of files.imageBank?.images ?? []) {
+    const url = imageUrl(def, bank, asset);
+    if (url !== undefined) out.set(def.id, url);
+  }
+  return out;
+}
+
 /** Options of {@link loadScenario}. */
 export interface LoadOptions {
+  /** Reads a file by its path in the scenario folder: picture files of the image bank. */
+  readonly folderAsset?: FolderAsset;
   /** Reads a bundled asset (a GLB) by its path relative to the furnishing bank. */
   readonly asset: (path: string) => Uint8Array | undefined;
   readonly now: string;
@@ -121,6 +131,7 @@ export function loadScenario(
   if (!files || !plan || problems.length > 0) return { scenario: undefined, problems };
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.variant));
+  problems.push(...checkImages(files, folderAssetOf(options)));
   // The softlock check follows ids across files, so it needs them all to be right.
   if (problems.length === 0)
     problems.push(...checkAccess(files, plan, options.variant?.player.startRoom).filter(isError));
@@ -133,7 +144,14 @@ export function loadScenario(
   if (problems.length > 0) return { scenario: undefined, problems };
   const variant = options.variant ? { variant: options.variant } : {};
   return {
-    scenario: { files, plan, world, finishes: resolveFinishes(files), ...variant },
+    scenario: {
+      files,
+      plan,
+      world,
+      finishes: resolveFinishes(files),
+      images: imageUrls(files, folderAssetOf(options)),
+      ...variant,
+    },
     problems,
   };
 }
@@ -199,6 +217,7 @@ export function checkReferences(
         })),
         ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.player.startRoom) : []),
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
+        ...checkImages(loaded.files, asset),
       ],
       v.id,
     );
@@ -275,6 +294,7 @@ export function loadPackage(
   return loadScenario(reader, list, {
     ...options,
     asset: (p) => options.asset(bankDir + p),
+    folderAsset: options.asset,
     variant: {
       id: v.id,
       player: v.player,

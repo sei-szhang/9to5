@@ -51,3 +51,10 @@ export { solidifyClosedRooms } from "./closed-rooms";
 export { triangulate } from "./triangulate";
 export { FloorModelCache } from "./cache";
 export { corridorTypicalWidth, resolveWorldScale, toGameSpec, type WorldScale } from "./scale";
+export {
+  PICTURE_DEFAULTS,
+  placePictures,
+  type PicturePlacement,
+  type PictureSpec,
+  type PictureProblem,
+} from "./pictures";

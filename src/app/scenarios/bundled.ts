@@ -11,12 +11,15 @@ const TEXT_FILES = import.meta.glob<string>("../../../content/preset/*/**/*.{jso
   query: "?raw",
 });
 
-/** GLB assets of every preset, as data URLs. */
-const GLB_FILES = import.meta.glob<string>("../../../content/preset/*/**/*.glb", {
-  eager: true,
-  import: "default",
-  query: "?inline",
-});
+/** GLB and picture files of every preset, as data URLs. */
+const GLB_FILES = import.meta.glob<string>(
+  "../../../content/preset/*/**/*.{glb,svg,png,jpg,jpeg}",
+  {
+    eager: true,
+    import: "default",
+    query: "?inline",
+  },
+);
 
 const MARKER = "/content/";
 
@@ -41,7 +44,11 @@ function split(path: string): { id: string; rel: string } {
 }
 
 function decodeDataUrl(url: string): Uint8Array {
-  const bin = atob(url.slice(url.indexOf(",") + 1));
+  const comma = url.indexOf(",");
+  // Vite inlines an SVG percent-encoded, everything else as base64.
+  if (!url.slice(0, comma).endsWith(";base64"))
+    return new TextEncoder().encode(decodeURIComponent(url.slice(comma + 1)));
+  const bin = atob(url.slice(comma + 1));
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
   return out;

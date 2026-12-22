@@ -48,6 +48,13 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "the wall, floor and door finishes",
   },
   {
+    format: "9to5-image-bank",
+    label: "Images",
+    group: "library",
+    depends: [],
+    about: "the pictures walls and floors can show",
+  },
+  {
     format: "9to5-people-bank",
     label: "People",
     group: "library",
@@ -138,6 +145,13 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "which finishes and windows rooms get",
   },
   {
+    format: "9to5-picture-layout",
+    label: "Pictures",
+    group: "manifest",
+    depends: [FLOOR, "9to5-image-bank", "9to5-building-finishes"],
+    about: "which pictures hang on walls and lie on floors",
+  },
+  {
     format: "9to5-access",
     label: "Access",
     group: "manifest",
@@ -155,6 +169,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-player-schedule-setup",
       "9to5-gameplay-rules",
       "9to5-building-finishes",
+      "9to5-picture-layout",
       "9to5-access",
     ],
     about:
@@ -180,6 +195,7 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-furnishing-layout": [FLOOR, "9to5-furnishing-bank"],
   "9to5-player-schedule-setup": ["9to5-schedule-bank", "9to5-task-bank", "9to5-setup"],
   "9to5-building-finishes": [FLOOR, "9to5-decoration-bank"],
+  "9to5-picture-layout": [FLOOR, "9to5-image-bank"],
   "9to5-access": [FLOOR],
   [VARIANTS_FORMAT]: [
     FLOOR,
@@ -188,6 +204,7 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "9to5-player-schedule-setup",
     "9to5-gameplay-rules",
     "9to5-building-finishes",
+    "9to5-picture-layout",
     "9to5-access",
   ],
 };

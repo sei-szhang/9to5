@@ -17,6 +17,7 @@ import { metaFileOf, newMeta } from "./meta";
 import { copyScenario, textsOfFolder } from "./store";
 import { refreshDraft, saveDraft, type DraftState } from "./draft-ops";
 import { AssetsTab } from "./AssetsTab";
+import { ImageBankPreview, PictureLayoutPreview } from "./ImagesTab";
 import { MapHelp } from "./MapHelp";
 import { folderById } from "./useScenarios";
 import { makeZip, type ZipEntry } from "./zip";
@@ -377,6 +378,7 @@ function TabBody(props: {
 }): JSX.Element {
   const { tab, d, row, services, readOnly } = props;
   const shared = {
+    images: { files: d.assets, unsaved: new Set(d.unsavedAssets), onAdd: d.addAsset },
     row,
     texts: d.texts,
     baseline: d.baseline,
@@ -865,6 +867,8 @@ interface AssetsProps {
 
 interface FilesProps {
   readonly assets?: AssetsProps;
+  /** The scenario's picture files, for the Images and Pictures previews (SCR-550). */
+  readonly images: AssetsProps;
   readonly files: readonly string[];
   readonly empty: string;
   readonly row: ScenarioSummary;
@@ -882,7 +886,7 @@ interface FilesProps {
   readonly onDiscard: (name: string) => void;
 }
 
-type FileSub = "edit" | "schema" | "glb" | "ai";
+type FileSub = "edit" | "schema" | "glb" | "preview" | "ai";
 
 /** Refresh, Export zip and Help of the scenario header (SCR-100, SCR-101). */
 function HeaderTools(props: {
@@ -928,6 +932,8 @@ function HeaderTools(props: {
 
 const ASSETS_TAB = "assets:";
 const FURNISHING_BANK = "9to5-furnishing-bank";
+const IMAGE_BANK = "9to5-image-bank";
+const PICTURE_LAYOUT = "9to5-picture-layout";
 
 /**
  * A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. In the
@@ -976,6 +982,50 @@ function FileTabs(
   );
 }
 
+/** The Preview sub-tab of the image bank and of the picture layout (SCR-550). */
+function PicturePreview(props: FilesProps & { readonly current: string }): JSX.Element {
+  const { current, images } = props;
+  if (props.formatOf(current) === IMAGE_BANK) {
+    return (
+      <ImageBankPreview
+        bankPath={current}
+        text={props.texts.get(current)}
+        assets={images.files}
+        unsaved={images.unsaved}
+        readOnly={props.readOnly}
+        onAdd={images.onAdd}
+      />
+    );
+  }
+  const bank = [...props.texts.keys()].find((n) => props.formatOf(n) === IMAGE_BANK);
+  return (
+    <PictureLayoutPreview
+      text={props.texts.get(current)}
+      bankText={bank === undefined ? undefined : props.texts.get(bank)}
+      bankPath={bank}
+      assets={images.files}
+    />
+  );
+}
+
+/** The sub-tabs of one element: what can be done with its file and its binaries. */
+function subTabs(
+  format: string | undefined,
+  hasFile: boolean,
+  dirty: boolean,
+  glb: AssetsProps | undefined,
+): { id: FileSub; label: string; dirty: boolean }[] {
+  return [
+    ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
+    ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
+    ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
+    ...(format === IMAGE_BANK || format === PICTURE_LAYOUT
+      ? [{ id: "preview" as const, label: "Preview", dirty: false }]
+      : []),
+    ...(hasFile ? [{ id: "ai" as const, label: "Create from AI", dirty: false }] : []),
+  ];
+}
+
 /** One element of the Library or Manifest: Edit and Create from AI, and GLB for the Assets sub-tab. */
 function FileBody(
   props: FilesProps & { readonly current: string; readonly glb: AssetsProps | undefined },
@@ -987,12 +1037,7 @@ function FileBody(
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
   const format = props.formatOf(current);
-  const items: { id: FileSub; label: string; dirty: boolean }[] = [
-    ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
-    ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
-    ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
-    ...(hasFile ? [{ id: "ai" as const, label: "Create from AI", dirty: false }] : []),
-  ];
+  const items = subTabs(format, hasFile, dirty, glb);
   return (
     <>
       <Tabs nested active={sub} onPick={setSub} items={items} />
@@ -1003,6 +1048,8 @@ function FileBody(
           readOnly={props.readOnly}
           onAdd={glb.onAdd}
         />
+      ) : sub === "preview" ? (
+        <PicturePreview {...props} current={current} />
       ) : sub === "edit" ? (
         <JsonFile
           key={`${current}:${String(props.epoch)}`}

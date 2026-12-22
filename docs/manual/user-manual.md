@@ -67,17 +67,24 @@ play it: a character with their own desk, looks, story and difficulty.
 
 ![Avatar and scores top left, minimap and camera buttons top right, Menu and clock bottom](diagrams/screen.svg)
 
-- **Avatar** (top left): click it for your character sheet.
-- **EP, PP and Reputation**, with your **social capital** bars under them.
+- **Avatar** (top left): click it, or press **H**, for your character sheet.
+- **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars.
 - **Minimap** (top right): click it for the full map. Under it are the **camera buttons**: reset the
   camera, first person, lock the camera behind you, and hide the minimap.
-- **Menu** (bottom left): Map, Tasks, Calendar, Chat, Log and Settings.
+- **Menu** (bottom left): Map, Tasks, Calendar, Character sheet, Chat and Settings.
 - **Clock** (bottom): the day, the time and how much of the workday has passed.
 - **Chat window**: what was said, and an Events list of mail and rewards.
-- Notices pop up for new mail, rewards, unlocked doors and meetings that start.
+- Notices pop up for new mail, rewards, unlocked doors and meetings that start. Every popup and
+  window closes with the **×** at its top right, or **Esc**.
 
 On a phone or a small window the screen is more compact and the chat window starts closed. You can
 change the size of buttons and windows with **UI scale** in Settings.
+
+### Character sheet
+
+It shows your stats, when **Task Help Request** is ready again, your Reputation and social capital
+awards, the coworkers you have dealt with, and your **Inventory**: what you carry now and a log of
+pick-ups, deliveries and drops.
 
 ## Moving and looking
 
@@ -103,6 +110,11 @@ for a popup that says what and where it is. **Go here** or **Go to floor** walks
 search box finds rooms.
 
 ![On the full map, click a place, read its popup, then Go here](diagrams/map.svg)
+
+A floor's map is drawn once you have been there; until then it reads **Undiscovered**, though the
+search still lists its rooms. Each floor button has a dot, with words under the map: green for
+unlocked, yellow for unknown, red for locked. A lock you have not met yet is only found out when you
+walk to the stairs or elevator.
 
 | On the map      | Meaning                                          |
 | --------------- | ------------------------------------------------ |
@@ -147,8 +159,8 @@ you can play the week again.
 | Trivia | Answer multiple-choice questions.                                                      | The share you got right |
 | Puzzle | Solve a small Sudoku. It is not checked until you submit.                              | Solved or not           |
 
-While you carry something it shows on the screen. Abandoning the task, or missing its deadline,
-drops it.
+What you carry is listed in your character sheet's **Inventory**. Abandoning the task, or missing
+its deadline, drops it. Items you can use are marked in the office and on the maps.
 
 ### Task list
 
@@ -234,7 +246,9 @@ times per run; the circles by their badge show how many are used.
 
 A task opens its lock only with a fully right result: every quiz answer, or a solved puzzle. A
 worse result still pays EP, but the lock stays unless something else opens it. Walking coworkers
-are not stopped by locks.
+are not stopped by locks. Some answers in a work talk or meeting also open a door when they pay
+off; the dialog says what opened or stayed locked. What you unlock stays unlocked for the rest of
+the run.
 
 ## Your computer
 
@@ -269,7 +283,8 @@ settings**. **Restore defaults** asks first.
 | **Game**                 | Work week length (applies to the next run)                                           |
 | **Data**                 | What this browser keeps for 9to5, with a reset per kind or for everything            |
 
-In a run, two more tabs appear: **Saves** and **Controls**.
+In a run, three more tabs appear: **Saves**, **Controls** and **Log** (filter it, copy it or export
+it).
 
 ### Connecting a language model
 
@@ -281,6 +296,7 @@ in this browser.
 
 It lists every scenario and whether its parts are there.
 
+- **All**, **Preset** and **User** filter the list.
 - **Inspect** opens a scenario in the Scenario Editor.
 - **Create scenario** makes a new one with a small building.
 - **Import scenario** copies one in: pick its `.scnr` file (or a .zip in browsers that cannot
@@ -334,15 +350,15 @@ To add one by hand, put the folder in `content/user/` and press **Refresh**.
 
 ## Troubleshooting
 
-| Problem                              | What to do                                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| The game is slow                     | Settings: Graphics quality **Low**; turn on **Low walls**.                                       |
-| Text or buttons are too small or big | Change **UI scale**.                                                                             |
-| AI Chat says it needs an endpoint    | Set up a language model in Settings and press **Test connection**.                               |
-| A scenario will not play or save     | Open it in the Scenario Inspector and read the problem list.                                     |
-| My scenarios are gone                | Connect the `content/user` folder again (**Reconnect**), or check that you use the same browser. |
-| I cannot open a door                 | Walk up to it: it says when or how it opens.                                                     |
-| I need to report a bug               | **About** has the version, diagnostics and a log you can export.                                 |
+| Problem                              | What to do                                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| The game is slow                     | Settings: Graphics quality **Low**; turn on **Low walls**.                                              |
+| Text or buttons are too small or big | Change **UI scale**.                                                                                    |
+| AI Chat says it needs an endpoint    | Set up a language model in Settings and press **Test connection**.                                      |
+| A scenario will not play or save     | Open it in the Scenario Inspector and read the problem list.                                            |
+| My scenarios are gone                | Connect the `content/user` folder again (**Reconnect**), or check that you use the same browser.        |
+| I cannot open a door                 | Walk up to it: it says when or how it opens.                                                            |
+| I need to report a bug               | **About** has the version and diagnostics. The log exports from there, or from Settings → Log in a run. |
 
 ## Words used here
 

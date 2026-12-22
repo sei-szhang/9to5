@@ -1,0 +1,497 @@
+import type { JSX } from "preact";
+import { useMemo, useState } from "preact/hooks";
+import { FACES, HEIGHTS, resolveLook, SIZES } from "../../../core";
+import { Avatar } from "../../../game";
+import {
+  ADJUST_MAX,
+  SOCIAL_AXES,
+  SOCIAL_AXIS_INFO,
+  splitAvatars,
+  startWith,
+  type StartValues,
+  type VariantsRead,
+} from "../../../workweek";
+import { FileActions } from "../JsonFile";
+import { validateFile } from "../validate-file";
+import { Verdict } from "../Verdict";
+import {
+  addAvatar,
+  idProblem,
+  newAvatarsDoc,
+  parseAvatarsDoc,
+  parseObject,
+  removeAvatar,
+  retargetVariants,
+  toText,
+  withAdjust,
+  withAvatar,
+  withLook,
+  type AvatarEntry,
+  type AvatarsDoc,
+} from "./avatar-doc";
+import { AvatarPreview } from "./AvatarPreview";
+import { ChoiceField, ColorField, OffsetField } from "./fields";
+
+const SKIN = ["#f9dcc4", "#f1c9a5", "#e0b896", "#c68642", "#8d5524", "#5a3825"];
+const CLOTHING = ["#5b6470", "#2f6fb2", "#2e8b57", "#c2403a", "#7a4fa3", "#d89a2b"];
+const HAIR = ["#000000", "#3b2a20", "#6b3e26", "#a5682a", "#d9b380", "#9a9a9a"];
+
+/** What the visual editor needs of the scenario's draft. */
+export interface AvatarEditorProps {
+  readonly file: string;
+  readonly texts: ReadonlyMap<string, string>;
+  readonly metaFile: string;
+  readonly readOnly: boolean;
+  readonly formatOf: (name: string) => string | undefined;
+  readonly dirtyIn: (names: readonly string[]) => string[];
+  readonly onChange: (name: string, text: string) => void;
+  readonly onSaveMany: (names: readonly string[]) => void;
+  readonly onDiscardMany: (names: readonly string[]) => void;
+}
+
+/** The name of the scenario's variants file. */
+function variantsName(props: AvatarEditorProps): string | undefined {
+  return [...props.texts.keys()].find((n) => props.formatOf(n) === "9to5-variants");
+}
+
+/** Save and Discard of everything the editor changes: the avatars, and what names them. */
+function EditorActions(props: AvatarEditorProps): JSX.Element | null {
+  if (props.readOnly) return null;
+  const variants = variantsName(props);
+  const names = [props.file, ...(variants === undefined ? [] : [variants])];
+  // The .scnr belongs here only when this editor has just named the avatars file in it.
+  const meta = parseObject(props.texts.get(props.metaFile));
+  if (meta?.avatars === props.file) names.push(props.metaFile);
+  const dirty = props.dirtyIn(names);
+  const others = dirty.filter((n) => n !== props.file);
+  return (
+    <div class="fp-actions">
+      <FileActions
+        label={props.file}
+        dirty={dirty.length > 0}
+        onSave={() => {
+          props.onSaveMany(dirty);
+        }}
+        onDiscard={() => {
+          props.onDiscardMany(dirty);
+        }}
+      />
+      {others.length > 0 ? <span class="muted">Also covers {others.join(" and ")}.</span> : null}
+    </div>
+  );
+}
+
+/** Shown while there is no avatars file: move them out of an older variants file, or start one. */
+function NoFile(props: AvatarEditorProps): JSX.Element {
+  const variants = variantsName(props);
+  const split = splitAvatars(
+    parseObject(variants === undefined ? undefined : props.texts.get(variants)),
+  );
+  const meta = parseObject(props.texts.get(props.metaFile));
+  const create = (): void => {
+    if (split && variants !== undefined) {
+      props.onChange(props.file, toText(split.avatars));
+      props.onChange(variants, toText(split.variants));
+    } else props.onChange(props.file, toText(newAvatarsDoc()));
+    if (meta) props.onChange(props.metaFile, toText({ ...meta, avatars: props.file }));
+  };
+  return (
+    <div class="scn-pane">
+      <p>
+        {split
+          ? `This scenario keeps its avatars inside ${variants ?? "the variants file"}. They have their own file now.`
+          : "This scenario has no avatars file yet."}
+      </p>
+      {props.readOnly ? null : (
+        <p>
+          <button type="button" class="ui-button ui-button--primary" onClick={create}>
+            {split ? "Move the avatars to their own file" : "Add an avatar"}
+          </button>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The starting values each variant gives this avatar. */
+function StartTable(
+  props: AvatarEditorProps & { readonly avatar: AvatarEntry },
+): JSX.Element | null {
+  const name = variantsName(props);
+  const doc = parseObject(name === undefined ? undefined : props.texts.get(name));
+  const list = (Array.isArray(doc?.variants) ? doc.variants : []) as VariantsRead["variants"];
+  const rows = list.flatMap((v) => {
+    const rules = parseObject(props.texts.get(v.config.rules))?.reputation as
+      { start: number; min: number; max: number } | undefined;
+    if (!rules) return [];
+    const base: StartValues | undefined = v.start;
+    const with_ = startWith(base, props.avatar.adjust, rules);
+    return [
+      {
+        id: v.id,
+        title: v.title || v.id,
+        reputation: with_?.reputation ?? rules.start,
+        social: SOCIAL_AXES.map((a) => with_?.social?.[a] ?? 0),
+        isDefault: v.avatar === props.avatar.id,
+      },
+    ];
+  });
+  if (rows.length === 0) return null;
+  return (
+    <div class="vis-starts">
+      <table class="scn-table" aria-label="Starting values">
+        <thead>
+          <tr>
+            <th>Starts with, in</th>
+            <th>Reputation</th>
+            {SOCIAL_AXES.map((a) => (
+              <th key={a} title={SOCIAL_AXIS_INFO[a].label}>
+                {SOCIAL_AXIS_INFO[a].short}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.id}>
+              <td>
+                {r.title}
+                {r.isDefault ? <span class="muted"> · default here</span> : null}
+              </td>
+              <td>{r.reputation}</td>
+              {r.social.map((n, i) => (
+                <td key={SOCIAL_AXES[i]}>{n}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** The id box: applied when left, and only when it is a free, well-formed id. */
+function IdField(props: {
+  readonly id: string;
+  readonly disabled: boolean;
+  readonly problemOf: (id: string) => string | undefined;
+  readonly onRename: (id: string) => void;
+}): JSX.Element {
+  const [problem, setProblem] = useState<string>();
+  return (
+    <label class="vis-field">
+      <span class="vis-field__label">Id</span>
+      <input
+        type="text"
+        value={props.id}
+        disabled={props.disabled}
+        onChange={(e) => {
+          const next = e.currentTarget.value.trim();
+          const why = next === props.id ? undefined : props.problemOf(next);
+          setProblem(why);
+          if (why !== undefined) e.currentTarget.value = props.id;
+          else if (next !== props.id) props.onRename(next);
+        }}
+      />
+      {problem ? <span class="scn-detail__missing">{problem}</span> : null}
+    </label>
+  );
+}
+
+/** The looks of one avatar. */
+function LooksFields(props: {
+  readonly avatar: AvatarEntry;
+  readonly disabled: boolean;
+  readonly onChange: (next: AvatarEntry) => void;
+}): JSX.Element {
+  const { avatar, disabled } = props;
+  const look = resolveLook(avatar.person);
+  const set = (key: string, value: unknown): void => {
+    props.onChange(withLook(avatar, key, value));
+  };
+  return (
+    <>
+      <h4>Looks</h4>
+      <ChoiceField
+        label="Height"
+        options={HEIGHTS}
+        value={look.height}
+        disabled={disabled}
+        onChange={(v) => {
+          set("height", v);
+        }}
+      />
+      <ChoiceField
+        label="Size"
+        options={SIZES}
+        value={look.size}
+        disabled={disabled}
+        onChange={(v) => {
+          set("size", v);
+        }}
+      />
+      <ColorField
+        label="Skin"
+        value={look.skinColor}
+        swatches={SKIN}
+        disabled={disabled}
+        onChange={(v) => {
+          set("skinColor", v);
+        }}
+      />
+      <ColorField
+        label="Clothing"
+        value={look.clothingColor}
+        swatches={CLOTHING}
+        disabled={disabled}
+        onChange={(v) => {
+          set("clothingColor", v);
+        }}
+      />
+      <ChoiceField
+        label="Hair"
+        options={["yes", "no"]}
+        value={look.hair ? "yes" : "no"}
+        disabled={disabled}
+        onChange={(v) => {
+          set("hair", v === "yes");
+        }}
+      />
+      <ColorField
+        label="Hair color"
+        value={look.hairColor}
+        swatches={HAIR}
+        disabled={disabled || !look.hair}
+        onChange={(v) => {
+          set("hairColor", v);
+        }}
+      />
+      <ChoiceField
+        label="Face"
+        options={FACES}
+        value={look.face}
+        disabled={disabled}
+        onChange={(v) => {
+          set("face", v);
+        }}
+      />
+    </>
+  );
+}
+
+/** What one avatar adds to the starting values. */
+function AdjustFields(props: {
+  readonly avatar: AvatarEntry;
+  readonly disabled: boolean;
+  readonly onChange: (next: AvatarEntry) => void;
+}): JSX.Element {
+  const { avatar, disabled } = props;
+  return (
+    <>
+      <h4>Strengths and weaknesses</h4>
+      <p class="muted">Added to a variant's starting values. 0 is neutral.</p>
+      <OffsetField
+        label="Reputation"
+        max={ADJUST_MAX}
+        value={avatar.adjust?.reputation ?? 0}
+        disabled={disabled}
+        onChange={(n) => {
+          props.onChange(withAdjust(avatar, "reputation", n));
+        }}
+      />
+      {SOCIAL_AXES.map((a) => (
+        <OffsetField
+          key={a}
+          label={SOCIAL_AXIS_INFO[a].label}
+          max={ADJUST_MAX}
+          value={avatar.adjust?.social?.[a] ?? 0}
+          disabled={disabled}
+          onChange={(n) => {
+            props.onChange(withAdjust(avatar, a, n));
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
+/** Every field of one avatar. */
+function AvatarForm(props: {
+  readonly avatar: AvatarEntry;
+  readonly disabled: boolean;
+  readonly problemOf: (id: string) => string | undefined;
+  readonly onChange: (next: AvatarEntry) => void;
+  readonly onRename: (id: string) => void;
+}): JSX.Element {
+  const { avatar, disabled } = props;
+  return (
+    <div class="vis-form">
+      <label class="vis-field">
+        <span class="vis-field__label">Name</span>
+        <input
+          type="text"
+          maxLength={60}
+          value={avatar.name ?? ""}
+          disabled={disabled}
+          onInput={(e) => {
+            props.onChange({ ...avatar, name: e.currentTarget.value });
+          }}
+        />
+      </label>
+      <IdField
+        key={avatar.id}
+        id={avatar.id ?? ""}
+        disabled={disabled}
+        problemOf={props.problemOf}
+        onRename={props.onRename}
+      />
+      <LooksFields avatar={avatar} disabled={disabled} onChange={props.onChange} />
+      <AdjustFields avatar={avatar} disabled={disabled} onChange={props.onChange} />
+    </div>
+  );
+}
+
+/** The list of avatars with Add, Duplicate and Delete. */
+function AvatarList(props: {
+  readonly doc: AvatarsDoc;
+  readonly index: number;
+  readonly readOnly: boolean;
+  readonly onPick: (index: number) => void;
+  readonly onAdd: (from?: AvatarEntry) => void;
+  readonly onRemove: () => void;
+}): JSX.Element {
+  const { doc, index } = props;
+  return (
+    <div class="vis-list">
+      <div class="vis-choices" role="group" aria-label="Avatars">
+        {doc.avatars.map((a, i) => (
+          <button
+            key={i}
+            type="button"
+            class={`ui-button vis-person${i === index ? " vis-choice--on" : ""}`}
+            aria-pressed={i === index}
+            onClick={() => {
+              props.onPick(i);
+            }}
+          >
+            <Avatar look={a.person} size={28} label="" />
+            {a.name !== "" && a.name !== undefined ? a.name : a.id}
+          </button>
+        ))}
+      </div>
+      {props.readOnly ? null : (
+        <div class="vis-choices">
+          <button
+            type="button"
+            class="ui-button ui-button--small"
+            onClick={() => {
+              props.onAdd();
+            }}
+          >
+            Add avatar
+          </button>
+          <button
+            type="button"
+            class="ui-button ui-button--small"
+            onClick={() => {
+              props.onAdd(doc.avatars[index]);
+            }}
+          >
+            Duplicate
+          </button>
+          <button
+            type="button"
+            class="ui-button ui-button--small"
+            disabled={doc.avatars.length < 2}
+            title={doc.avatars.length < 2 ? "A scenario needs at least one avatar" : undefined}
+            onClick={props.onRemove}
+          >
+            Delete
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The Visualize tab of the avatars file (SCR-700, the first visual editor of issue #152): the
+ * picked avatar turning in 3D beside every one of its fields. Each change is written into the
+ * file's text at once, so Edit, Save and Discard work on the same draft.
+ */
+export function AvatarEditor(props: AvatarEditorProps): JSX.Element {
+  const text = props.texts.get(props.file);
+  const doc = useMemo(() => parseAvatarsDoc(text), [text]);
+  const verdict = useMemo(
+    () => (text === undefined ? undefined : validateFile(props.file, text, "9to5-avatars")),
+    [text],
+  );
+  const [picked, setPicked] = useState(0);
+  if (text === undefined) return <NoFile {...props} />;
+  const invalid = verdict && !verdict.ok ? <Verdict verdict={verdict} /> : null;
+  const index = Math.min(picked, (doc?.avatars.length ?? 0) - 1);
+  const avatar = doc?.avatars[index];
+  if (!doc || !avatar) {
+    return (
+      <div class="scn-pane">
+        <p>Fix the file in Edit to see the avatars.</p>
+        {invalid}
+        <EditorActions {...props} />
+      </div>
+    );
+  }
+  const write = (next: AvatarsDoc): void => {
+    props.onChange(props.file, toText(next));
+  };
+  /** Keeps the variants that default to `from` pointing at an avatar that exists. */
+  const retarget = (from: string | undefined, to: string | undefined): void => {
+    const name = variantsName(props);
+    if (name === undefined || from === undefined) return;
+    const next = retargetVariants(parseObject(props.texts.get(name)), from, to);
+    if (next) props.onChange(name, toText(next));
+  };
+  return (
+    <div class="scn-pane">
+      <EditorActions {...props} />
+      {invalid}
+      <AvatarList
+        doc={doc}
+        index={index}
+        readOnly={props.readOnly}
+        onPick={setPicked}
+        onAdd={(from) => {
+          write(addAvatar(doc, from));
+          setPicked(doc.avatars.length);
+        }}
+        onRemove={() => {
+          retarget(avatar.id, undefined);
+          write(removeAvatar(doc, index));
+        }}
+      />
+      <div class="vis-editor">
+        <div class="vis-view">
+          <AvatarPreview look={avatar.person} label={`${avatar.name ?? "Avatar"}, turning`} />
+          <div class="vis-view__portrait">
+            <Avatar look={avatar.person} size={56} label="Portrait" />
+            <span class="muted">Portrait in the game. Drag the figure to turn it.</span>
+          </div>
+        </div>
+        <div>
+          <AvatarForm
+            avatar={avatar}
+            disabled={props.readOnly}
+            problemOf={(id) => idProblem(doc, index, id)}
+            onChange={(next) => {
+              write(withAvatar(doc, index, next));
+            }}
+            onRename={(id) => {
+              retarget(avatar.id, id);
+              write(withAvatar(doc, index, { ...avatar, id }));
+            }}
+          />
+          <StartTable {...props} avatar={avatar} />
+        </div>
+      </div>
+    </div>
+  );
+}

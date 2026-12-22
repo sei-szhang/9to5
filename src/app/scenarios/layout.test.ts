@@ -31,9 +31,11 @@ describe("scenario file layout (SCR-045)", () => {
       "lib/task-bank.json",
       "lib/trivia-bank.json",
     ]);
-    expect(layout.setup.slice(0, 3)).toEqual([
+    expect(layout.setup.slice(0, 4)).toEqual([
       "full-scenario-test.scnr",
       "cfg/variants.json",
+      "cfg/avatars.json",
+
       "cfg/setup.json",
     ]);
     expect(layout.setup).toContain("cfg/furnishings.json");
@@ -41,6 +43,25 @@ describe("scenario file layout (SCR-045)", () => {
     expect(layout.setup).toContain("cfg/player-schedule-setup.json");
     expect(layout.setup).toContain("cfg/gameplay-rules.json");
     expect(layout.setup).toContain("cfg/building-finishes.json");
+  });
+
+  it("gives an older scenario, with its avatars in the variants, an Avatars tab to move them to", () => {
+    const folder = bundledFolder("preset/full-scenario-test")!;
+    const files = new Map(folder.files);
+    const { avatars: _, ...pkg } = files.get("full-scenario-test.scnr") as Record<string, unknown>;
+    const { avatars } = files.get("cfg/avatars.json") as { avatars: unknown };
+    files.set("full-scenario-test.scnr", pkg);
+    files.set("cfg/variants.json", {
+      ...(files.get("cfg/variants.json") as object),
+      version: 2,
+      avatars,
+    });
+    files.delete("cfg/avatars.json");
+    const row = summarizeFolder({ ...folder, files });
+    expect(row.counts.manifest.missing).toEqual([]);
+    const layout = layoutFiles(row, files);
+    expect(layout.blanks.get("cfg/avatars.json")).toBe("9to5-avatars");
+    expect(layout.setup).toContain("cfg/avatars.json");
   });
 
   it("names folders safely and avoids clashes", () => {

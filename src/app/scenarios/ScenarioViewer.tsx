@@ -6,10 +6,11 @@ import { BlueprintEdit, BlueprintView, viewableCheck } from "../plans/BlueprintP
 import { loadSpecText } from "../plans/spec-store";
 import { hrefFor, playHref } from "../router";
 import { navGuard } from "../leave-guard";
-import { isPackageFile } from "../../workweek";
+import { AVATARS_FORMAT, isPackageFile } from "../../workweek";
 import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { AiPane } from "./AiPane";
 import { byGame, peekFormat, PUZZLE_BANK, tabLabels, USES } from "./formats";
+import { AvatarEditor } from "./visual/AvatarEditor";
 import { PuzzlePreviewTab } from "./PuzzlePreviewTab";
 import { checkVersions, type VersionProblem } from "./versions";
 import { FileActions, JsonFile } from "./JsonFile";
@@ -397,6 +398,7 @@ function TabBody(props: {
     onDiscard: (name: string) => {
       d.discard([name]);
     },
+    ...severalOf(d),
   };
   return (
     <>
@@ -441,6 +443,18 @@ function TabBody(props: {
       ) : null}
     </>
   );
+}
+
+/** What a visual editor uses to change and save several files together (issue #152). */
+function severalOf(d: Draft) {
+  return {
+    metaFile: d.metaFile,
+    dirtyIn: d.dirtyIn,
+    onSaveMany: (names: readonly string[]): void => {
+      void d.save(names);
+    },
+    onDiscardMany: d.discard,
+  };
 }
 
 interface Picked {
@@ -630,6 +644,7 @@ function useDraft(props: {
     formatOfName: g.formatOfName,
     versionProblems,
     floorFile,
+    metaFile,
     allNames: [...allNames, ...gl.unsaved],
     assets: gl.assets,
     unsavedAssets: gl.unsaved,
@@ -890,9 +905,14 @@ interface FilesProps {
   readonly onChange: (name: string, text: string) => void;
   readonly onSave: (name: string) => void;
   readonly onDiscard: (name: string) => void;
+  /** The `.scnr`, and several files at once, for the visual editors (#152). */
+  readonly metaFile: string;
+  readonly dirtyIn: (names: readonly string[]) => string[];
+  readonly onSaveMany: (names: readonly string[]) => void;
+  readonly onDiscardMany: (names: readonly string[]) => void;
 }
 
-type FileSub = "edit" | "schema" | "glb" | "preview" | "ai";
+type FileSub = "visual" | "edit" | "schema" | "glb" | "preview" | "ai";
 
 /** Refresh, Export zip and Help of the scenario header (SCR-100, SCR-101). */
 function HeaderTools(props: {
@@ -997,7 +1017,14 @@ function FileTabs(
       />
       {inGames ? <Tabs nested active={current} onPick={props.onPick} items={gameTabs} /> : null}
       <FileBody
-        key={current === assetsId ? "assets" : "file"}
+        // Avatars start afresh, so they open in their visual editor whatever was open before.
+        key={
+          current === assetsId
+            ? "assets"
+            : props.formatOf(current) === AVATARS_FORMAT
+              ? "avatars"
+              : "file"
+        }
         {...props}
         current={current}
         glb={current === assetsId ? assets : undefined}
@@ -1032,6 +1059,51 @@ function PicturePreview(props: FilesProps & { readonly current: string }): JSX.E
   );
 }
 
+/** The Preview sub-tab: a puzzle to play, or the pictures (SCR-651, SCR-550). */
+function Preview(
+  props: FilesProps & { readonly current: string; readonly text: string | undefined },
+): JSX.Element {
+  const { current, text } = props;
+  return props.formatOf(current) === PUZZLE_BANK ? (
+    <PuzzlePreviewTab key={current} name={current} text={text} texts={props.texts} />
+  ) : (
+    <PicturePreview {...props} current={current} />
+  );
+}
+
+/** The Edit sub-tab: the element's JSON, with its own Save and Discard and its dependencies. */
+function EditPane(
+  props: FilesProps & {
+    readonly current: string;
+    readonly text: string | undefined;
+    readonly dirty: boolean;
+    readonly format: string | undefined;
+  },
+): JSX.Element {
+  const { current, text, dirty, format } = props;
+  return (
+    <JsonFile
+      name={current}
+      text={text}
+      readOnly={props.readOnly}
+      dirty={dirty}
+      saveLabel={current.split("/").pop() ?? current}
+      problem={props.problems.find((p) => p.file === current)?.message}
+      format={format}
+      onSave={() => {
+        props.onSave(current);
+      }}
+      onDiscard={() => {
+        props.onDiscard(current);
+      }}
+      onChange={(t) => {
+        props.onChange(current, t);
+      }}
+      extra={<GoTo links={props.links(current)} onGo={props.onGo} />}
+    />
+  );
+}
+
 /** The sub-tabs of one element: what can be done with its file and its binaries. */
 function subTabs(
   format: string | undefined,
@@ -1040,6 +1112,8 @@ function subTabs(
   glb: AssetsProps | undefined,
 ): { id: FileSub; label: string; dirty: boolean }[] {
   return [
+    // The first sub-tab is the one shown: an element with a complete visual editor opens in it.
+    ...(format === AVATARS_FORMAT ? [{ id: "visual" as const, label: "Visualize", dirty }] : []),
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
     ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
     ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
@@ -1056,16 +1130,16 @@ function FileBody(
 ): JSX.Element {
   const { current, glb } = props;
   const hasFile = current !== ASSETS_TAB;
-  const [picked, setSub] = useState<FileSub>("edit");
+  const [picked, setSub] = useState<FileSub | undefined>();
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
   const format = props.formatOf(current);
   const items = subTabs(format, hasFile, dirty, glb);
   // The tab picked on another file may not exist on this one.
-  const sub = !hasFile ? "glb" : items.some((i) => i.id === picked) ? picked : "edit";
+  const sub = !hasFile ? "glb" : (items.find((i) => i.id === picked)?.id ?? items[0]?.id);
   return (
     <>
-      <Tabs nested active={sub} onPick={setSub} items={items} />
+      <Tabs nested active={sub ?? "edit"} onPick={setSub} items={items} />
       {sub === "glb" && glb ? (
         <AssetsTab
           assets={glb.files}
@@ -1073,30 +1147,18 @@ function FileBody(
           readOnly={props.readOnly}
           onAdd={glb.onAdd}
         />
-      ) : sub === "preview" && format === PUZZLE_BANK ? (
-        <PuzzlePreviewTab key={current} name={current} text={text} texts={props.texts} />
+      ) : sub === "visual" ? (
+        <AvatarEditor key={current} {...props} file={current} />
       ) : sub === "preview" ? (
-        <PicturePreview {...props} current={current} />
+        <Preview {...props} current={current} text={text} />
       ) : sub === "edit" ? (
-        <JsonFile
+        <EditPane
           key={`${current}:${String(props.epoch)}`}
-          name={current}
+          {...props}
+          current={current}
           text={text}
-          readOnly={props.readOnly}
           dirty={dirty}
-          saveLabel={current.split("/").pop() ?? current}
-          problem={props.problems.find((p) => p.file === current)?.message}
           format={format}
-          onSave={() => {
-            props.onSave(current);
-          }}
-          onDiscard={() => {
-            props.onDiscard(current);
-          }}
-          onChange={(t) => {
-            props.onChange(current, t);
-          }}
-          extra={<GoTo links={props.links(current)} onGo={props.onGo} />}
         />
       ) : sub === "schema" ? (
         <SchemaView format={format ?? ""} text={text} />

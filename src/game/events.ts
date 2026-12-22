@@ -52,6 +52,12 @@ export class EventLog {
     for (const fn of this.listeners) fn();
   }
 
+  /** Puts the history back to `entries`, as when a day is reloaded (SCR-781). */
+  restore(entries: readonly GameEvent[]): void {
+    this.entries.splice(0, this.entries.length, ...entries);
+    for (const fn of this.listeners) fn();
+  }
+
   /** Calls `fn` after the log changes; returns the unsubscribe function. */
   subscribe(fn: () => void): () => void {
     this.listeners.add(fn);

@@ -49,9 +49,10 @@ import {
 import { ChatLayer } from "./ChatLayer";
 import { useUiScale, type UiScale } from "./ui-scale";
 import { EventLog } from "./events";
+import type { RunLogs } from "./day-end";
 import { LogPanel, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
-import { runSocial, type ChatPerson } from "./chat";
+import { runSocial, type ChatController, type ChatPerson } from "./chat";
 import { AvatarHud } from "./AvatarHud";
 import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
@@ -124,7 +125,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const uiScale = useUiScale(props.graphics.uiScale);
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
-  const recap = useRecap(ww, session, o, props.progress, () => events.now());
+  const recap = useRecap(ww, session, o, events, props.progress);
   const greet = useGreeting(ww.run);
   useGameSession(props, canvas, minimap, session, {
     setHud,
@@ -471,8 +472,33 @@ interface Recap {
   readonly startNextDay: (ended: number) => void;
   /** Counts one AI reply (AI Chat or a coworker's chat answer) on the run and today's column. */
   readonly countAi: () => void;
+  /** The chat window's and AI Chat's lines, which a reload puts back (SCR-781). */
+  readonly logs: ReturnType<typeof useRunLogs>;
   /** The game's week minute now; undefined without a clock. */
   readonly now: () => number | undefined;
+}
+
+/** The lines of the chat window and AI Chat, kept here so a save can hold them (SCR-781). */
+function useRunLogs(events: EventLog) {
+  const chat = useRef<ChatController | undefined>(undefined);
+  const [history, setHistory] = useState<AiLine[]>([]);
+  const ai = useRef(history);
+  ai.current = history;
+  return {
+    chat,
+    history,
+    setHistory,
+    take: (): RunLogs => ({
+      events: [...events.entries],
+      chat: [...(chat.current?.log ?? [])],
+      ai: ai.current,
+    }),
+    put: (logs: RunLogs): void => {
+      events.restore(logs.events);
+      chat.current?.restore(logs.chat);
+      setHistory([...logs.ai]);
+    },
+  };
 }
 
 /** Counters, saves and the end-of-day scorecard of the run on screen (human feedback 26). */
@@ -480,11 +506,12 @@ function useRecap(
   ww: PlayWorkWeek,
   session: { current: GameSession | undefined },
   overlays: ReturnType<typeof useOverlayState>,
+  events: EventLog,
   progress?: PlayProgress,
-  now: () => number | undefined = () => undefined,
 ): Recap {
+  const logs = useRunLogs(events);
   const stats = useMemo(() => new RunStats(), []);
-  const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON());
+  const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON(), logs.take);
   const [dayEnd, setDayEnd] = useState<number | undefined>(undefined);
   const [banking, setBanking] = useState<EpBanking | undefined>(undefined);
   const run = useRef(ww.run);
@@ -492,10 +519,11 @@ function useRecap(
   return {
     stats,
     saves,
+    logs,
     dayEnd,
     banking,
     setDayEnd,
-    now,
+    now: () => events.now(),
     countAi: () => {
       countAiReply(run.current, stats);
     },
@@ -508,6 +536,7 @@ function useRecap(
     resume: (save) => {
       const target = save ?? saves.start;
       applySave(target, ww.run, stats);
+      logs.put(target.logs);
       if (target.discovery) session.current?.restoreDiscovery(target.discovery);
       session.current?.restartAt(target.day);
       setDayEnd(undefined);
@@ -612,6 +641,7 @@ function PlayChat(props: {
       social={ww.run ? runSocial(ww.run) : undefined}
       openSignal={props.openSignal}
       greetSink={props.greetSink}
+      logSink={recap.logs.chat}
       events={props.events}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
     />
@@ -1512,7 +1542,6 @@ function DayAndComputer(props: {
   // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);
   latest.current = props;
-  const [history, setHistory] = useState<AiLine[]>([]);
   return (
     <>
       {props.hud?.clock ? <DayClock clock={props.hud.clock} /> : null}
@@ -1564,8 +1593,8 @@ function DayAndComputer(props: {
         <ComputerScreen
           chat={props.chat}
           apps={computerApps(props)}
-          history={history}
-          onHistory={setHistory}
+          history={props.recap.logs.history}
+          onHistory={props.recap.logs.setHistory}
           context={props.ai}
           onClose={() => {
             props.ww.setComputer(false);

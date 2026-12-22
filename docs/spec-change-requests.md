@@ -1457,3 +1457,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   shared component. It replaces the help sentence under the full map.
 - Reason: human asked for it.
 - Impact on other modules / phases: `ui` gains `MapLegend`.
+
+## SCR-780: Inbox list, and nothing to start from the task list
+
+- Date / milestone: 2026-12-22 / feedback on tasks and inbox.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §3, §4, §11.
+- Change: the Inbox opens with no mail selected; mail from earlier days is grayed; mail with a button still to press has a "!". The task list no longer lists meeting invitations. Declining a meeting (from mail or a coworker) is final.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game`, `workweek` (`canAcceptMeeting`).
+
+## SCR-781: Reloading a day restores the chat window and AI Chat
+
+- Date / milestone: 2026-12-22 / same feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §1.
+- Change: a day save also keeps the Chat, event and AI Chat lines; loading it puts them back, so a replayed day does not list the same mail or rewards twice.
+- Reason: human asked for it (duplicate "New mail" lines after a reload).
+- Impact on other modules / phases: `game` only; saves live in memory, so no stored format changes.
+
+## SCR-782: Events tab in the chat window
+
+- Date / milestone: 2026-12-22 / same feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §10.
+- Change: a tab Events between Chat and Notifications lists notifications and updates together in time order, each in its own color.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game` only.

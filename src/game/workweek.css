@@ -70,6 +70,7 @@
   overflow: auto;
 }
 .ww-inbox__item {
+  position: relative;
   display: grid;
   width: 100%;
   gap: 2px;
@@ -90,6 +91,27 @@
 .ww-inbox__item.is-unread .ww-inbox__subject::before {
   content: "● ";
   color: #b26a00;
+}
+.ww-inbox__item.is-old .ww-inbox__subject,
+.ww-inbox__item.is-old .ww-inbox__meta {
+  color: #6b7280;
+  opacity: 0.75;
+}
+.ww-inbox__mark {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 1.25rem;
+  border-radius: 50%;
+  background: #ffca28;
+  color: #1f2430;
+  font-weight: 800;
+  line-height: 1.25rem;
+  text-align: center;
+}
+/* Room for the mark beside a long subject. */
+.ww-inbox__subject {
+  padding-right: 1.5rem;
 }
 .ww-inbox__meta,
 .ww-tasks__meta {

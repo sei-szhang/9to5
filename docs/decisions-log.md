@@ -278,7 +278,7 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 ## D-720: Details of personality types and the daily AI chat (SCR-670, SCR-671)
 
-- A scored AI chat counts for half (`AI_CHAT_AWARD_FACTOR` in `workweek/social.ts`). The human has been asked; change that one value.
+- A scored AI chat counts for half (`AI_CHAT_AWARD_FACTOR` in `workweek/social.ts`). The human confirmed it; change that one value to retune.
 - "Seen" means the same floor and room, whichever way the player faces.
 - A person with their own greeting pools or work prompts uses only those, so two people of one type can sound different. Once their own prompts are all answered they have no more work talk.
 - A scored chat that comes out neutral does not use up the day.

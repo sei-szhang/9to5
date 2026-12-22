@@ -249,3 +249,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-650: Shipped scenarios keep the preset/ id
 
 - Scenarios in `content/test/` and `content/premade/` both have the id `preset/<name>`. Links and stored progress survive the move, and a later move from test to premade. A name is used in only one of the two folders (checked by a test).
+
+## D-710: The Full Scenario Test samples a PNG picture
+
+- The Full Scenario Test hangs `lib/images/sales-chart.png` in team office 103, so a raster picture (not only SVG) is sampled in play. JPEG uses the same code path and has no sample.
+
+## D-711: Known gap, a furnishing's `modelKey` is not drawn
+
+- The furnishing bank accepts `modelKey` and the checker only rejects it next to `assetPath`. The 3D view does not read it: a furnishing without a GLB is drawn from its `kind` and `color`. The shipped `plant` banks set `"modelKey": "plant"` and look the same without it, so no code changes for now.

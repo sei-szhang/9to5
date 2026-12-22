@@ -37,7 +37,9 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 Main menu → **Play** lists the scenarios in a table that shows whether each has a blueprint and
 how many of the possible Manifest and Library elements it has (the Scenario Inspector has the same columns): the presets in `content/preset/` and your own folders in
 `content/user/` (git-ignored), one folder per scenario with a `<name>.scnr` package that lists its
-files and variants (`docs/scenario-folders.md`). **Play** runs the 9-to-5 clock. In Chrome or
+files and variants (`docs/scenario-folders.md`). The lists filter by All, Test, Premade and User and start on Premade,
+which is empty until a premade scenario ships; the built-in ones are under Test. **Play** opens a
+popup to choose a variant, then runs the 9-to-5 clock. In Chrome or
 Edge, **Connect content/user folder** lets Refresh, Save, Create, Import and Delete work on
 `content/user/` directly; elsewhere your scenarios are kept in the browser (see `content/README.md`). Main menu → **Scenario Inspector** lists the same scenarios; **Inspect** opens
 the Scenario Editor, a tab per part of the scenario, and checks its blueprint. Controls: WASD or arrow keys
@@ -75,6 +77,10 @@ content packs, build and size budget, the same checks as `npm run ci`. They run 
 and the final **Lint, test, build** check is green only when all of them are. Each run's summary page shows
 the coverage numbers and the lines-of-code table from `scripts/sloc.sh`, and its **Artifacts** section has `9to5-html-<commit>`: download it, unzip,
 and open `9to5.html` in Chrome. Coverage HTML, `junit.xml` and `sloc.json` are in `test-reports`.
+
+**Build report.** Pushes to `main` (and manual runs) also produce `build-report-<commit>`: the unit
+test results, a CycloneDX SBOM and CodeQL static analysis results, summarized on the run page. CodeQL
+alerts appear under the Security tab, and they never block a merge. Pull requests skip this.
 
 **Live preview (optional).** Pushes to `main` can also publish `9to5.html` to GitHub Pages. GitHub
 Pages for a private repository needs a paid plan (GitHub Pro or higher), and the published site is

@@ -89,7 +89,7 @@ to **Validate JSON** open whatever the current element uses.
 
 | Tab | File | What it holds |
 | --- | ---- | ------------- |
-| Variants | `cfg/variants.json` | The ways to play: player, looks, intro, start room, Manifest elements |
+| Variants | `cfg/variants.json` | The ways to play: player, looks, intro, start room, difficulty, starting values, daily objectives, Manifest elements |
 | Coworkers | `cfg/setup.json` | Where coworkers stand or walk, and their dialogue and tasks |
 | Furnishings | `cfg/furnishings.json` | Where each piece of furniture goes, and its palette |
 | Schedule | `cfg/player-schedule-setup.json` | When mail arrives and which meetings can happen, and where |
@@ -110,9 +110,9 @@ to **Validate JSON** open whatever the current element uses.
 | Dialogue | `lib/dialogue-bank.json` | What coworkers say, and work-talk answers and what they unlock |
 | Social | `lib/social-question-bank.json` (optional) | Questions for "Test social interaction" without AI |
 | Events | `lib/schedule-bank.json` | Email texts and meeting templates |
-| Tasks | `lib/task-bank.json` | Tasks and epics: type, difficulty, rewards, timing, unlocks and which tasks come first |
+| Tasks | `lib/task-bank.json` | Tasks and epics: type, difficulty, rewards, timing, unlocks, which tasks come first and where one is played |
 | Trivia | `lib/trivia-bank.json` | Multiple-choice questions |
-| Puzzles | `lib/sudoku-puzzles-bank.json` | Sudoku boards |
+| Puzzles | `lib/sudoku-puzzles-bank.json` and one per minigame | Levels for Sudoku and each minigame |
 
 ## Saving and outside editing
 

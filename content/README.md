@@ -13,7 +13,11 @@ Bundled into `9to5.html` at build time (only the presets):
 | Preset folder           | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |
 | `full-scenario-test/`   | "Full Scenario Test": the synthetic scenario with Blueprint, Library, Manifest, GLBs and two variants (Alice, Bob) |
+| `test-*/`               | "Test: …" scenarios, each showing one feature: minigames, social and reputation, meetings, access, epics, NPC behaviours, objectives, and places, going home and endings |
 | `blueprint-schema/`    | "Blueprint Schema": the blueprint schema example (blueprint only; uses every kind and type the schema allows; copy of `docs/blueprint-spec/schema-example.json`) |
+
+The Play and Scenario Inspector lists filter by All, Test, Premade and User, and start on Premade. A
+preset is Test unless its `.scnr` says `"collection": "premade"`; none does yet.
 
 A **scenario** is one folder. It holds:
 

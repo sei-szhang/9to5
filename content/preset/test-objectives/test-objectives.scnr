@@ -1,0 +1,28 @@
+{
+  "format": "9to5-scenario",
+  "version": 3,
+  "name": "Test: Objectives",
+  "description": "Daily objectives and starting values (SCR-530). Nia starts with low Reputation and easy goals that build up to an epic; Vic starts high and has to keep it, with no Help on Monday. To see a day fail, do nothing until 17:00 (Settings can shorten the day).",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test content).",
+  "created": "2026-12-22",
+  "modified": "2026-12-22T12:00:00.000Z",
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "socialQuestionBank": "lib/social-question-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json",
+    "puzzleBanks": [
+      {
+        "gameType": "sudoku-4x4",
+        "file": "lib/sudoku-puzzles-bank.json"
+      }
+    ]
+  },
+  "variants": "cfg/variants.json"
+}

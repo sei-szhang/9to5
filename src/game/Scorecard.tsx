@@ -2,7 +2,8 @@ import type { JSX } from "preact";
 import { SocialBars } from "./SocialBars";
 import { useMemo, useState } from "preact/hooks";
 import { Button } from "../ui";
-import type { WorkWeekRun } from "../workweek";
+import type { DayReport, WorkWeekRun } from "../workweek";
+import { ObjectiveList } from "./Objectives";
 import type { DiscoveryState } from "./discovery";
 import { bankingText, daySave, type EpBanking, type RunSave } from "./day-end";
 export type { RunSave } from "./day-end";
@@ -72,13 +73,21 @@ export function Scorecard(props: {
   /** What this day added to the EP bank (SCR-311). */
   readonly banking?: EpBanking | undefined;
   readonly onNextDay: () => void;
+  /** Plays the day that was not passed again, from its morning (SCR-531). */
+  readonly onRetry: () => void;
   readonly onRestart: () => void;
   readonly onEndRun: () => void;
 }): JSX.Element {
   const { day } = props;
   const last = isLastDay(day);
   const rows = scorecardRows(props.stats, day, props.run);
-  const title = last ? "The week is over" : `End of ${weekdayName(day)}`;
+  const objectives = props.run?.dayReport(day);
+  const failed = objectives?.passed === false;
+  const title = failed
+    ? `Run over: ${weekdayName(day)} not passed`
+    : last
+      ? "The week is over"
+      : `End of ${weekdayName(day)}`;
   return (
     <div class="play__scrim">
       <div
@@ -89,15 +98,18 @@ export function Scorecard(props: {
       >
         <h2>{title}</h2>
         <p class="play__dialog-sub">
-          {last
-            ? "Your week, day by day. Your results are recorded."
-            : "Your day so far. It is recorded; ending the run or leaving drops the rest of the run."}
+          {failed
+            ? `${failureText(objectives)} ${last ? "The week is not passed" : `You can't start ${weekdayName(day + 1)}`}. Try ${weekdayName(day)} again, or end the run.`
+            : last
+              ? "Your week, day by day. Your results are recorded."
+              : "Your day so far. It is recorded; ending the run or leaving drops the rest of the run."}
         </p>
         {props.banking ? (
           <p class="scorecard__banked" role="status">
             {bankingText(props.banking, weekdayName(day))}
           </p>
         ) : null}
+        <DayObjectives report={objectives} />
         <ScoreTable day={day} rows={rows} />
         {props.run ? (
           <section class="scorecard__social" aria-label="Social capital">
@@ -111,7 +123,11 @@ export function Scorecard(props: {
         ) : null}
         <InteractionLog log={props.stats.interactionLog()} />
         <div class="play__pause-actions">
-          {last ? (
+          {failed ? (
+            <Button variant="primary" onClick={props.onRetry} autoFocus>
+              Try {weekdayName(day)} again
+            </Button>
+          ) : last ? (
             <Button variant="primary" onClick={props.onRestart} autoFocus>
               Play the week again
             </Button>
@@ -126,6 +142,27 @@ export function Scorecard(props: {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Why a day was not passed, in one sentence. */
+export function failureText(r: DayReport): string {
+  const parts: string[] = [];
+  if (r.met < r.need) parts.push(`you met ${String(r.met)} of the ${String(r.need)} goals needed`);
+  const broken = r.limits.filter((l) => !l.met).length;
+  if (broken > 0) parts.push(`you broke ${broken === 1 ? "a limit" : `${String(broken)} limits`}`);
+  const why = parts.join(" and ");
+  return `${why.charAt(0).toUpperCase()}${why.slice(1)}.`;
+}
+
+/** The day's objectives with what was reached and what was asked. */
+function DayObjectives(props: { readonly report: DayReport | undefined }): JSX.Element | null {
+  if (!props.report) return null;
+  return (
+    <section class="scorecard__objectives" aria-label="Objectives">
+      <h3>Objectives</h3>
+      <ObjectiveList report={props.report} view="result" />
+    </section>
   );
 }
 

@@ -20,6 +20,7 @@ function Key(props: {
   readonly icon: keyof typeof ICONS;
   readonly label: string;
   readonly pressed?: boolean;
+  readonly disabled: boolean;
   readonly onClick: () => void;
 }): JSX.Element {
   return (
@@ -29,6 +30,7 @@ function Key(props: {
       aria-label={props.label}
       title={props.label}
       aria-pressed={props.pressed}
+      disabled={props.disabled}
       onClick={props.onClick}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -38,15 +40,11 @@ function Key(props: {
   );
 }
 
-/** The main menu's small music player, bottom right: the track, who made it, and its keys. */
-export function MiniPlayer({ services }: { readonly services: AppServices }): JSX.Element | null {
-  const state = menuPlayer.state.value;
-  const { audio } = services.settings.shown.value;
-  const track = TRACKS[state.index];
-  if (!track) return null;
-  const save = (menu: Partial<Settings["audio"]["menu"]>, muted?: boolean): void => {
-    const saved = services.settings.settings.value;
-    void services.settings.save({
+/** Keeps the player's toggles in Settings. */
+function saver({ settings }: AppServices) {
+  return (menu: Partial<Settings["audio"]["menu"]>, muted?: boolean): void => {
+    const saved = settings.settings.value;
+    void settings.save({
       ...saved,
       audio: {
         ...saved.audio,
@@ -55,14 +53,35 @@ export function MiniPlayer({ services }: { readonly services: AppServices }): JS
       },
     });
   };
+}
+
+/** The menus' small music player, bottom right: the track, who made it, and its keys. */
+export function MiniPlayer(props: {
+  readonly services: AppServices;
+  /** A run has no menu music, so no player. */
+  readonly hidden: boolean;
+}): JSX.Element | null {
+  const { services } = props;
+  const state = menuPlayer.state.value;
+  const { audio } = services.settings.shown.value;
+  const track = TRACKS[state.index];
+  if (!track || props.hidden) return null;
+  const save = saver(services);
   const muted = audio.muted || audio.menu.muted;
   return (
-    <aside class="mini-player" aria-label="Menu music" data-menu-player>
+    <aside
+      class="mini-player"
+      aria-label="Menu music"
+      aria-disabled={state.held}
+      title={state.held ? "Off while you listen to the sounds here" : undefined}
+      data-menu-player
+    >
       <p class="mini-player__track">
         <strong>{track.label}</strong> <span>by {track.credit}</span>
       </p>
       <div class="mini-player__keys">
         <Key
+          disabled={state.held}
           icon="previous"
           label="Previous track"
           onClick={() => {
@@ -70,6 +89,7 @@ export function MiniPlayer({ services }: { readonly services: AppServices }): JS
           }}
         />
         <Key
+          disabled={state.held}
           icon={state.on ? "pause" : "play"}
           label={state.on ? "Pause music" : "Play music"}
           onClick={() => {
@@ -77,6 +97,7 @@ export function MiniPlayer({ services }: { readonly services: AppServices }): JS
           }}
         />
         <Key
+          disabled={state.held}
           icon="next"
           label="Next track"
           onClick={() => {
@@ -84,6 +105,7 @@ export function MiniPlayer({ services }: { readonly services: AppServices }): JS
           }}
         />
         <Key
+          disabled={state.held}
           icon="repeat"
           label="Repeat this track"
           pressed={audio.menu.repeat}
@@ -92,6 +114,7 @@ export function MiniPlayer({ services }: { readonly services: AppServices }): JS
           }}
         />
         <Key
+          disabled={state.held}
           icon="shuffle"
           label="Shuffle"
           pressed={audio.menu.shuffle}
@@ -100,6 +123,7 @@ export function MiniPlayer({ services }: { readonly services: AppServices }): JS
           }}
         />
         <Key
+          disabled={state.held}
           icon={muted ? "muted" : "sound"}
           label={muted ? "Unmute" : "Mute"}
           pressed={muted}

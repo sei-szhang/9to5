@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { builtinBytes } from "../../game";
 import { AUDIO_FILE, audioFileProblem, BUILTIN_CLIPS, dirOf, type AudioClip } from "../../workweek";
 import { downloadBytes, downloadText } from "../download";
+import { menuPlayer } from "../menu/menu-player";
 import { soundPrompts, withSoundList } from "./sound-list";
 import { makeZip } from "./zip";
 
@@ -199,13 +200,6 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
       <ul class="scn-sounds" data-testid="builtin-sounds">
         {BUILTIN_CLIPS.map((c) => (
           <li key={c.id}>
-            <span>
-              <strong>{c.label}</strong>{" "}
-              <span class="muted">
-                {c.id}
-                {c.credit ? `, by ${c.credit}` : ""}
-              </span>
-            </span>
             <button
               type="button"
               class="ui-button"
@@ -217,6 +211,13 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
             >
               {preview.playing === c.id ? "Stop" : "Play"}
             </button>
+            <span>
+              <strong>{c.label}</strong>{" "}
+              <span class="muted">
+                {c.id}
+                {c.credit ? `, by ${c.credit}` : ""}
+              </span>
+            </span>
           </li>
         ))}
       </ul>
@@ -228,6 +229,8 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
 export function AudioBankPreview(props: Props): JSX.Element {
   const [note, setNote] = useState("");
   const preview = usePreviewPlayer();
+  // The menu music waits while the sounds are being listened to (SCR-910).
+  useEffect(() => menuPlayer.hold(), []);
   const clips = bankOf(props.files.get(props.bankPath))?.clips ?? [];
   const bytesOf = (c: AudioClip) => props.assets.get(`${dirOf(props.bankPath)}${c.file}`);
   const ready = clips.filter((c) => bytesOf(c)).length;
@@ -256,6 +259,17 @@ export function AudioBankPreview(props: Props): JSX.Element {
           const bytes = bytesOf(c);
           return (
             <li key={c.id}>
+              <button
+                type="button"
+                class="ui-button"
+                disabled={!bytes}
+                aria-label={`${preview.playing === c.id ? "Stop" : "Play"} ${c.label}`}
+                onClick={() => {
+                  if (bytes) preview.toggle(c, bytes);
+                }}
+              >
+                {preview.playing === c.id ? "Stop" : "Play"}
+              </button>
               <span>
                 <strong>{c.label}</strong>{" "}
                 <span class="muted">
@@ -263,31 +277,17 @@ export function AudioBankPreview(props: Props): JSX.Element {
                   {bytes ? `(${String(Math.ceil(bytes.byteLength / 1024))} KB)` : "(no file yet)"}
                 </span>
               </span>
-              <span class="scn-actions">
-                {bytes ? (
-                  <button
-                    type="button"
-                    class="ui-button"
-                    aria-label={`${preview.playing === c.id ? "Stop" : "Play"} ${c.label}`}
-                    onClick={() => {
-                      preview.toggle(c, bytes);
-                    }}
-                  >
-                    {preview.playing === c.id ? "Stop" : "Play"}
-                  </button>
-                ) : null}
-                <FilePicker
-                  label="Choose file"
-                  testId={`audio-${c.id}`}
-                  disabled={props.readOnly}
-                  onFiles={async (files) => {
-                    const file = files[0];
-                    if (!file) return;
-                    const bytes = new Uint8Array(await file.arrayBuffer());
-                    setNote(place(props, c, file.name, bytes));
-                  }}
-                />
-              </span>
+              <FilePicker
+                label="Choose file"
+                testId={`audio-${c.id}`}
+                disabled={props.readOnly}
+                onFiles={async (files) => {
+                  const file = files[0];
+                  if (!file) return;
+                  const bytes = new Uint8Array(await file.arrayBuffer());
+                  setNote(place(props, c, file.name, bytes));
+                }}
+              />
             </li>
           );
         })}

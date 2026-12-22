@@ -1656,3 +1656,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: after connecting, reconnecting or changing the content/user folder while scenarios are kept in the browser, the game asks whether to move them; each such row in the Inspector also has **Move to folder**. A move writes into a new folder (never an existing one), reads every file back, then removes the browser copy and takes the records along. Saving no longer moves a browser scenario to disk by itself. Delete removes only the listed copy.
 - Reason: human asked for it.
 - Impact on other modules / phases: none on file formats.
+
+## SCR-910: The music player on every menu screen
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md; replaces the "main menu only" player of SCR-821 and D-870.
+- Change: the music player shows on every screen except a run, the Scenario Editor included, and the music now plays there too. On Library → Audio → Preview the music waits and the player's buttons are disabled; leaving the tab resumes from the same place if it was playing. Each preview row starts with its Play button.
+- Reason: human asked for it.
+- Impact on other modules / phases: `app` only.

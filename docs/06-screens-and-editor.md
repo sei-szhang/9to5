@@ -104,7 +104,7 @@ same plan. **Test in Play** adds nothing to the lists.
   lower-case name). **Images** and **Pictures** have a Preview and **Add image**. **Audio** has a Preview (every clip, Play,
 **Choose file**, **Add audio files** by name, **Make the sound list**); its Create from AI gives a
 prompt per file, not a schema. Sound settings are an **Audio** tab in Settings,
-after Graphics and display. Its Preview also plays the built-in sounds. The menu screens play the four built-in tracks, with a small player bottom right of the main menu (previous, play or pause, next, repeat, shuffle, mute; title and maker).
+after Graphics and display. Its Preview also plays the built-in sounds. Every screen but a run plays the four built-in tracks, with a small player bottom right (previous, play or pause, next, repeat, shuffle, mute; title and maker). On the Audio element's Preview the music waits and the player is grayed out; leaving the tab resumes it, unless it was paused. In the preview lists Play comes first in each row.
 - **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**
   (no cost) and **Restart**. It plays the edited text, saved or not, and lists the problems instead
   when the text breaks the schema. Nothing is scored or stored.

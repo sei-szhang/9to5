@@ -396,3 +396,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-890: How the size columns are counted
 - Config Size counts lines of each JSON file as the editor shows it (two-space indent), so a scenario counts the same as a local file, in the browser cache and as a copy.
 - File Size adds the bytes of every file in the folder, including kinds the game does not read, but not hidden files such as `.progress.json`.
+
+## D-960: Greeting voices closer together
+
+- The low and high greetings are now the middle "hey" two semitones down and up, in place of two much lower and higher hums (human found them too extreme).
+- The Full Scenario Test's own sound files are tenth-of-a-second test tones; their labels say so.

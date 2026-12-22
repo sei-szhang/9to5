@@ -107,6 +107,7 @@ export function SettingsForm(props: {
   const validation = parseSettings(draft);
   const error = validation.ok ? undefined : validation.error.message;
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
+  useFollowPlayer(saved, setDraft);
   usePreview(services, draft, dirty);
   const update = (change: (next: Settings) => void): void => {
     const next = structuredClone(draft);
@@ -157,6 +158,17 @@ export function SettingsForm(props: {
       />
     </form>
   );
+}
+
+/**
+ * The music player saves its own toggles while Settings is open (SCR-910): the draft takes them,
+ * so a later Save does not put the old ones back.
+ */
+function useFollowPlayer(saved: Settings, setDraft: (change: (d: Settings) => Settings) => void) {
+  const { muted, menu } = saved.audio;
+  useEffect(() => {
+    setDraft((d) => ({ ...d, audio: { ...d.audio, muted, menu } }));
+  }, [muted, menu.muted, menu.repeat, menu.shuffle]);
 }
 
 /** Previews an unsaved draft in the running game; closing without saving goes back. */

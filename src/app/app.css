@@ -339,7 +339,17 @@ a.ui-button {
   }
 }
 
-/* The main menu's music player, small, bottom right (SCR-821). */
+/* The menus' music player, small, bottom right (SCR-821, SCR-910). Pages keep room under
+   themselves so it never covers their last line. */
+.app:has(.mini-player) .app-main {
+  padding-bottom: 6rem;
+}
+.mini-player[aria-disabled="true"] {
+  opacity: 0.45;
+}
+.mini-player__key:disabled {
+  cursor: default;
+}
 .mini-player {
   position: fixed;
   right: var(--space-4, 1rem);
@@ -379,7 +389,7 @@ a.ui-button {
   color: inherit;
   cursor: pointer;
 }
-.mini-player__key:hover {
+.mini-player__key:not(:disabled):hover {
   background: rgb(127 127 127 / 18%);
 }
 .mini-player__key[aria-pressed="true"] {
@@ -394,6 +404,10 @@ a.ui-button {
 @media (max-width: 40rem) {
   .mini-player {
     position: static;
+    align-self: flex-end;
     justify-self: end;
+  }
+  .app:has(.mini-player) .app-main {
+    padding-bottom: 0;
   }
 }

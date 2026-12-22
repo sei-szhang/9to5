@@ -12,13 +12,13 @@
     },
     {
       "id": "blip",
-      "label": "Test blip",
+      "label": "Test tone, as a scenario's own effect",
       "kind": "effect",
       "file": "audio/effect.wav"
     },
     {
       "id": "hello-low",
-      "label": "Test hello",
+      "label": "Test tone, as a scenario's own greeting",
       "kind": "voice",
       "file": "audio/voice.wav"
     }

@@ -65,4 +65,17 @@ describe("the menu music player (SCR-821)", () => {
     player.skip(1);
     expect(playing()).toEqual([url(3)]);
   });
+
+  it("waits while sounds are previewed and keeps Pause as it was (SCR-910)", () => {
+    const { player, made, playing } = make();
+    player.set(true, sound);
+    const release = player.hold();
+    expect([player.state.value.held, playing()]).toEqual([true, []]);
+    release();
+    expect(playing()).toEqual([url(0)]);
+    expect(made).toHaveLength(1);
+    player.toggle();
+    player.hold()();
+    expect(playing()).toEqual([]);
+  });
 });

@@ -179,19 +179,30 @@ export function attemptStatus(a: TaskAttempt): string {
   return "Done";
 }
 
+/** The name of the coworker a person binding points at (else the key itself). */
+function personName(run: WorkWeekRun, key: string): { name: string; coworker: string | undefined } {
+  const coworker = run.files.setup.personBindings.find((b) => b.key === key)?.coworkerId;
+  const person = run.files.setup.coworkerPlacements.find((c) => c.id === coworker)?.personId;
+  return { name: run.files.peopleBank.people.find((p) => p.id === person)?.name ?? key, coworker };
+}
+
+/** "Take it to ...": the recipient is a room or a person. */
+function recipientText(run: WorkWeekRun, key: string): string {
+  const room = run.files.setup.roomBindings.find((b) => b.key === key);
+  if (room) return `room ${run.roomLabel(room.floorId, room.spaceId) ?? key}`;
+  const { name, coworker } = personName(run, key);
+  const label = coworker ? run.roomOf(coworker) : undefined;
+  return label ? `${name} in room ${label}` : name;
+}
+
 /** What to do next for an active task. */
 function objective(a: TaskAttempt, run: WorkWeekRun): string {
   const act = a.offer.task.activity;
-  if (act.type === "talk" || act.type === "fetch") {
-    const key = act.type === "talk" ? act.personKey : act.recipientKey;
-    const coworker = run.files.setup.personBindings.find((b) => b.key === key)?.coworkerId;
-    const person = run.files.setup.coworkerPlacements.find((c) => c.id === coworker)?.personId;
-    const name = run.files.peopleBank.people.find((p) => p.id === person)?.name ?? key;
-    const room = coworker ? run.roomOf(coworker) : undefined;
-    const where = room ? ` in room ${room}` : "";
-    return act.type === "talk"
-      ? `Find ${name}${where} and confirm.`
-      : `Fetch tasks arrive in Work Week 1.2 (${name}${where}).`;
+  if (act.type === "talk") return `Find ${recipientText(run, act.personKey)} and confirm.`;
+  if (act.type === "fetch") {
+    const target = `Take it to ${recipientText(run, act.recipientKey)}.`;
+    if (a.carrying) return `You have the ${act.itemLabel}. ${target}`;
+    return `Find the ${act.itemLabel} (${run.pickupLabel(act.pickupKey) ?? "pickup"}). ${target}`;
   }
   return act.type === "trivia" ? "Answer the question." : "Solve the Sudoku.";
 }

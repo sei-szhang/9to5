@@ -33,6 +33,8 @@ export interface SessionScene {
   readonly spawn: SpawnPoint;
   readonly station: ComputerStation;
   readonly spots: readonly Spot[];
+  /** Pickups a fetch task names (a shelf, a parcel): walk up and use to take the item (SCR-190). */
+  readonly pickups: readonly Spot[];
   /** Every coworker's live pose and the walkers' movement (SCR-110). */
   readonly walkers: Walkers;
   /** The start computer's placement id. */
@@ -126,6 +128,33 @@ function greeterIds(scenario: Scenario): ReadonlySet<string> {
   );
 }
 
+/** The map symbol of the start computer. */
+function startMarker(start: PlacedFurnishing): MapMarker {
+  return {
+    id: start.id,
+    floorId: start.floorId,
+    roomId: start.spaceId,
+    position: start.position,
+    kind: "computer",
+    label: "Your computer",
+  };
+}
+
+/** One spot per placement an object binding names (SCR-190). */
+function pickupSpots(scenario: Scenario): Spot[] {
+  const bound = new Set(scenario.files.setup.objectBindings.map((b) => b.placementId));
+  return scenario.world.furnishings
+    .filter((f) => bound.has(f.id))
+    .map((f) => ({
+      id: f.id,
+      floorId: f.floorId,
+      roomId: f.spaceId,
+      position: f.position,
+      approach: f.approach ?? f.position,
+      label: `Search the ${f.def.label.toLowerCase()}`,
+    }));
+}
+
 /**
  * Builds the session scene: furnishings and coworkers for the renderer, the spawn beside the
  * seeded start computer, the computer station, and one spot per coworker.
@@ -138,21 +167,13 @@ export function sessionScene(
   const start = pickStart(scenario, seed);
   if (!start) return undefined;
   const walkers = new Walkers(scenario.world.coworkers, seed);
-  const people = new Map(scenario.files.peopleBank.people.map((p) => [p.id, p]));
-  const personalities = new Map(scenario.files.peopleBank.personalities.map((p) => [p.id, p]));
+  const { files } = scenario;
+  const people = new Map(files.peopleBank.people.map((p) => [p.id, p]));
+  const personalities = new Map(files.peopleBank.personalities.map((p) => [p.id, p]));
   const furnishings = scenario.world.furnishings.map(furnishingVisual);
   const coworkers: CoworkerVisual[] = [];
   const spots: Spot[] = [];
-  const markers: MapMarker[] = [
-    {
-      id: start.id,
-      floorId: start.floorId,
-      roomId: start.spaceId,
-      position: start.position,
-      kind: "computer",
-      label: "Your computer",
-    },
-  ];
+  const markers: MapMarker[] = [startMarker(start)];
   for (const c of scenario.world.coworkers) {
     const pose = walkers.pose(c.placement.id);
     if (!pose) continue;
@@ -202,6 +223,7 @@ export function sessionScene(
     spawn: startSpawn(start),
     station: { floorId: start.floorId, position: start.position },
     spots,
+    pickups: pickupSpots(scenario),
     walkers,
     greeters: greeterIds(scenario),
     startId: start.id,

@@ -66,11 +66,11 @@ async function saveBrowserPlan(services: AppServices, text: string): Promise<str
   return `Saved "${spec.name}" in this browser.`;
 }
 
-/** Today as `YYYY-MM-DD`, written into `modified` of a `.scnr` text when it parses. */
+/** Now as an ISO timestamp, written into `modified` of a `.scnr` text when it parses. */
 function withModified(text: string): string {
   try {
     const doc = JSON.parse(text) as Record<string, unknown>;
-    return JSON.stringify({ ...doc, modified: new Date().toISOString().slice(0, 10) }, null, 2);
+    return JSON.stringify({ ...doc, modified: new Date().toISOString() }, null, 2);
   } catch {
     return text;
   }

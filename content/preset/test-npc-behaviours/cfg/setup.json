@@ -18,8 +18,12 @@
         {
           "day": "mon",
           "offer": {
-            "type": "conversation",
-            "ep": 2
+            "type": "task",
+            "taskId": "fetch-parcel",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
           }
         },
         {
@@ -339,6 +343,10 @@
     {
       "key": "notebook-source",
       "placementId": "break-shelf"
+    },
+    {
+      "key": "west-parcel-source",
+      "placementId": "west-parcel"
     }
   ]
 }

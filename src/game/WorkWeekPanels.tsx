@@ -88,6 +88,20 @@ export function CoworkerPanel(props: {
           </button>
         </div>
       ))}
+      {view.turnInTasks.map((a) => (
+        <div key={a.id} class="ww-offer">
+          <strong>{a.offer.task.title}</strong>
+          <p class="ww-offer__desc">You are carrying: {run.itemLabel(a) ?? "the item"}.</p>
+          <button
+            type="button"
+            class="computer__button"
+            data-testid="turn-in"
+            onClick={() => run.turnIn(coworkerId)}
+          >
+            Hand over the {run.itemLabel(a) ?? "item"}
+          </button>
+        </div>
+      ))}
       {view.prompt && !reply ? <WorkTalkPrompt run={run} view={view} onAnswer={setReply} /> : null}
       {reply ? (
         <p class="ww-line">

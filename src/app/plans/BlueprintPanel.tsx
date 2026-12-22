@@ -62,7 +62,7 @@ export function BlueprintEdit(props: {
         <button type="button" class="ui-button" onClick={validate}>
           Validate JSON
         </button>
-        {readOnly ? <span class="muted">Presets are read-only.</span> : props.extra}
+        {readOnly ? <span class="muted">Built-in scenarios are read-only.</span> : props.extra}
       </div>
       <Verdict verdict={verdict} />
     </section>

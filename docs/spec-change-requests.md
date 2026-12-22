@@ -1019,6 +1019,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human asked for a complete manual with diagrams.
 - Impact on other modules / phases: A feature that changes what the player sees updates the manual. A test fails when a Help! page or manual diagram is left out.
 
+## SCR-510: Test, Premade and User scenario lists
+- Date / milestone: 2026-12-22 / playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 01 FR-APP-02 (lobby), docs/scenario-folders.md (`.scnr` fields); replaces the filters of SCR-150.
+- Change: The filters of the Play lobby and the Scenario Inspector are All, Test, Premade and User, and both start on Premade. A `.scnr` may say `"collection": "premade"` (or `"test"`). A built-in scenario is Premade when it says so and Test otherwise, so every scenario now shipped is Test. Scenarios of your own are User whatever the field says. An empty list says so and points to Test.
+- Reason: Human asked that new players do not play test scenarios.
+- Impact on other modules / phases: An optional field of the version 3 package; older files load unchanged, and links and progress are keyed by folder as before. A premade scenario is a folder under `content/preset/` with the field set.
+
 ## SCR-520: Build report for main
 - Date / milestone: 2026-12-22 / backlog (issue #129)
 - Status: implemented-pending-spec

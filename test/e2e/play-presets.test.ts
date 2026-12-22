@@ -44,13 +44,15 @@ describe("focused test presets (round-3c)", () => {
     }
   });
 
-  it("the Preset filter and Just Play only offer presets, and User offers none here", () => {
+  it("every built-in scenario is under Test, so Premade and User are empty for now", () => {
     const rows = bundledFolders().map(summarizeFolder);
     expect(filterRows(rows, "user")).toHaveLength(0);
+    expect(filterRows(rows, "premade")).toHaveLength(0);
+    expect(filterRows(rows, "test")).toHaveLength(rows.length);
     expect(pickJustPlay(filterRows(rows, "user"))).toBeUndefined();
     const ids = new Set<string>();
     for (let i = 0; i < 40; i += 1) {
-      const pick = pickJustPlay(filterRows(rows, "preset"), () => i / 40);
+      const pick = pickJustPlay(filterRows(rows, "test"), () => i / 40);
       expect(pick?.row.source).toBe("preset");
       ids.add(pick?.row.id ?? "");
     }

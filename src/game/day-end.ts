@@ -18,8 +18,30 @@ export interface RunSave {
 /** What a day end hands to Play's progress storage. */
 export interface DayEndInfo {
   readonly day: number;
-  readonly ep: number;
+  /** EP earned during that day. */
+  readonly dayEp: number;
+  /** The run's PP so far. */
   readonly pp: number;
+}
+
+/** What a day end did to the EP bank (SCR-311), shown with the day's results. */
+export interface EpBanking {
+  /** The 0-based weekday that ended. */
+  readonly day: number;
+  readonly earned: number;
+  /** Already banked for this day, in this run or an earlier one. */
+  readonly before: number;
+  readonly added: number;
+}
+
+/** The sentence about the EP bank in the day results. */
+export function bankingText(b: EpBanking, dayName: string): string {
+  const earned = `You earned ${String(b.earned)} EP on ${dayName}.`;
+  if (b.before === 0) return `${earned} ${String(b.added)} EP added to your bank.`;
+  const had = `${earned} ${String(b.before)} EP was already banked for this day, so`;
+  return b.added > 0
+    ? `${had} only the extra ${String(b.added)} EP was added to your bank.`
+    : `${had} nothing was added. Only EP above ${String(b.before)} counts.`;
 }
 
 /** The save that resumes the morning after `endedDay`. */
@@ -34,19 +56,21 @@ export function daySave(
 
 /**
  * What happens when a day ends, before the scorecard shows (round-3b 12): the day's Reputation is
- * noted, the next morning is kept for the run on screen (not after the last day) and EP and PP are
- * reported.
+ * noted, the next morning is kept for the run on screen (not after the last day) and the day's EP
+ * and the run's PP are reported.
  */
 export function finishDay(
   day: number,
   run: WorkWeekRun | undefined,
   stats: RunStats,
   save: (endedDay: number) => unknown,
-  report: ((info: DayEndInfo) => void) | undefined,
-): void {
+  report: ((info: DayEndInfo) => Promise<EpBanking>) | undefined,
+): Promise<EpBanking> | undefined {
   stats.endDay(run?.reputation);
   if (!isLastDay(day)) save(day);
-  if (run) report?.({ day, ep: run.ep, pp: run.pp });
+  if (!run) return undefined;
+  const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
+  return report?.({ day, dayEp, pp: run.pp });
 }
 
 /** Counts one AI reply on the run and on today's scorecard column. */

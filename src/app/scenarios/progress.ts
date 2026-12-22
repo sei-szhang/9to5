@@ -3,8 +3,8 @@ import { userRoot, type DirEntry } from "./user-folder";
 
 /**
  * What a scenario remembers between plays (round-3 items 15 and 23, issue #98): the best PP of
- * each variant and when it was reached and the scenario's EP bank (all variants together). Runs are
- * not saved (SCR-310). It is kept where the scenario's files are: in the connected
+ * each variant and when it was reached and the scenario's EP bank (all variants together) with what each
+ * variant's days have put into it (SCR-311). Runs are not saved (SCR-310). It is kept where the scenario's files are: in the connected
  * `content/user/<name>/.progress.json` for a scenario on disk, else in browser storage.
  */
 
@@ -20,12 +20,17 @@ export interface BestScore {
   readonly day: number;
 }
 
+/** Variant id → 1-based day → EP. */
+export type BankedDays = Readonly<Record<string, Readonly<Record<string, number>>>>;
+
 /** Everything a scenario remembers between plays. */
 export interface ScenarioProgress {
   readonly version: 1;
   /** EP banked across all variants. */
   readonly ep: number;
   readonly best: Readonly<Record<string, BestScore>>;
+  /** The most EP banked for each day (1 = Monday) of each variant, over all runs (SCR-311). */
+  readonly banked?: BankedDays;
   /** When a run of the scenario last started (ISO time); absent when it was never played. */
   readonly lastPlayed?: string;
 }
@@ -46,6 +51,18 @@ function parseBest(
   return best;
 }
 
+/** The banked days of a progress file, leaving out anything that is not an amount of EP. */
+function parseBanked(raw: BankedDays | undefined): BankedDays | undefined {
+  const out: Record<string, Record<string, number>> = {};
+  for (const [variant, days] of Object.entries(raw ?? {})) {
+    const kept = Object.entries((days as Readonly<Record<string, number>> | null) ?? {}).filter(
+      ([, ep]) => typeof ep === "number" && ep > 0,
+    );
+    if (kept.length > 0) out[variant] = Object.fromEntries(kept);
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
 /** Reads progress text; anything unusable gives an empty progress. */
 export function parseProgress(text: string | undefined): ScenarioProgress {
   if (!text) return emptyProgress();
@@ -53,10 +70,12 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
     const d = JSON.parse(text) as Partial<ScenarioProgress> | null;
     if (d?.version !== 1) return emptyProgress();
     const best = parseBest(d.best);
+    const banked = parseBanked(d.banked);
     return {
       version: 1,
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
       best,
+      ...(banked ? { banked } : {}),
       ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
     };
   } catch {
@@ -64,38 +83,53 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
   }
 }
 
+/** The EP already banked for a variant's day (1 = Monday). */
+export function bankedOn(p: ScenarioProgress, variant: string, day: number): number {
+  return p.banked?.[variant]?.[String(day)] ?? 0;
+}
+
 /**
- * A day ended: banks `epGain` (EP earned beyond what was banked before) and raises the variant's
- * best PP when `pp` (the run's PP so far) beats it.
+ * A day ended: banks the part of `dayEp` above what this variant's day has banked before, in any
+ * run (SCR-311), and raises the variant's best PP when `pp` (the run's PP so far) beats it.
  */
 export function recordDay(
   p: ScenarioProgress,
   day: {
     readonly variant: string;
     readonly pp: number;
-    readonly epGain: number;
+    /** EP earned during the day that just ended. */
+    readonly dayEp: number;
     readonly at: string;
     /** The 1-based in-game day that just ended (1 = Monday). */
-    readonly day?: number;
+    readonly day: number;
   },
 ): ScenarioProgress {
   const old = p.best[day.variant];
-  const reached = Math.max(old?.day ?? 0, day.day ?? 0);
+  const reached = Math.max(old?.day ?? 0, day.day);
   const better = !old || day.pp > old.pp;
   const entry: BestScore = better
     ? { pp: day.pp, at: day.at, day: reached }
     : { ...old, day: reached };
-  return { ...p, ep: p.ep + Math.max(0, day.epGain), best: { ...p.best, [day.variant]: entry } };
+  const next = { ...p, best: { ...p.best, [day.variant]: entry } };
+  const before = bankedOn(p, day.variant, day.day);
+  if (day.dayEp <= before) return next;
+  const days = { ...p.banked?.[day.variant], [String(day.day)]: day.dayEp };
+  return {
+    ...next,
+    ep: p.ep + day.dayEp - before,
+    banked: { ...p.banked, [day.variant]: days },
+  };
 }
 
 /** The scenario's EP and every variant's best PP and furthest day back to nothing. */
 export function resetScores(p: ScenarioProgress): ScenarioProgress {
-  return { ...p, ep: 0, best: {} };
+  return { ...resetEp(p), best: {} };
 }
 
-/** The EP bank back to zero; best PP and days stay. */
+/** The EP bank back to zero, so every day can be banked again; best PP and days stay. */
 export function resetEp(p: ScenarioProgress): ScenarioProgress {
-  return { ...p, ep: 0 };
+  const { banked: _dropped, ...rest } = p;
+  return { ...rest, ep: 0 };
 }
 
 /** Every variant's best PP back to zero (and its furthest day); the EP bank stays. */

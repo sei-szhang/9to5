@@ -35,6 +35,22 @@ export function useModalKeys(onClose: () => void): void {
     window.addEventListener("keydown", onKey, { capture: true });
     return () => {
       window.removeEventListener("keydown", onKey, { capture: true });
+      releaseFocus();
     };
   }, []);
+}
+
+/**
+ * Gives the keys back to the page when a panel closes: a button clicked in the panel (e.g. the
+ * Calendar's Week) can keep focus as it is removed, and Chrome may then send the next key press (G for
+ * Settings) to that detached button, where no window hotkey sees it (SCR-140).
+ */
+export function releaseFocus(): void {
+  const a = document.activeElement;
+  if (
+    a instanceof HTMLElement &&
+    a !== document.body &&
+    (!a.isConnected || a.closest('[role="dialog"]'))
+  )
+    a.blur();
 }

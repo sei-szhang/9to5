@@ -59,7 +59,7 @@ import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSh
 import { placeName, recordInteraction } from "./interactions";
 import "./compact.css";
 import { useSounds } from "./sound/hooks";
-import type { SoundPlayer, Volumes } from "./sound/player";
+import type { Volumes } from "./sound/player";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -138,9 +138,8 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     setComputer: ww.setComputer,
     setLoading,
     openMap: o.openMap,
-    ...spotHandlers(props, recap, ww, sounds.player),
+    ...spotHandlers(props, recap, ww, sounds),
     greet: greet.say,
-    sound: sounds.hear,
     recap,
     access: ww.run?.access,
   });
@@ -862,14 +861,15 @@ function spotHandlers(
   props: PlayScreenProps,
   recap: Recap,
   ww: PlayWorkWeek,
-  sounds: SoundPlayer | undefined,
-): Pick<SessionSetters, "openSpot" | "see" | "pickup" | "enterRoom"> {
+  sounds: ReturnType<typeof useSounds>,
+): Pick<SessionSetters, "openSpot" | "see" | "pickup" | "enterRoom" | "sound"> {
   return {
+    sound: sounds.hear,
     see: (ids) => {
       ww.run?.see(ids);
     },
     openSpot: (id) => {
-      sounds?.greet(id);
+      sounds.player?.greet(id);
       logInteraction(props, recap, id, ww.openSpot);
     },
     ...fetchHandlers(ww, props.onNotice),

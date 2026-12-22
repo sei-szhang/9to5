@@ -291,15 +291,27 @@ export function leaningsOf(
   return out;
 }
 
+/** How well an answer lands, in the order of the three preset ranges it rolls from (SCR-800). */
+export const SOCIAL_RESULTS = ["good", "okay", "poor"] as const;
+/** One of {@link SOCIAL_RESULTS}. */
+export type SocialResult = (typeof SOCIAL_RESULTS)[number];
+
 /** One answer of a social question. */
 export interface SocialAnswer {
   readonly id: string;
   readonly text: string;
+  /** How it lands: rolls from the first, second or third preset range. Without it, by chance. */
+  readonly result?: SocialResult;
+  /** What the coworker says back. */
+  readonly reply?: string;
 }
 
 /** A question of the social question bank: exactly three answers. */
 export interface SocialQuestion {
   readonly id: string;
+  /** Asked only by this person or, instead, by everyone of this type; without either by anyone. */
+  readonly personId?: string;
+  readonly personalityId?: string;
   readonly question: string;
   readonly answers: readonly SocialAnswer[];
 }
@@ -328,6 +340,11 @@ export interface AskedSocialQuestion {
   readonly rangeOf: readonly number[];
 }
 
+/** True when the question's answers say how they land. */
+export function hasResults(q: SocialQuestion): boolean {
+  return q.answers.some((a) => a.result !== undefined);
+}
+
 /** Fisher-Yates with `rng`: a new array. */
 function shuffled<T>(items: readonly T[], rng: Rng): T[] {
   const out = [...items];
@@ -340,7 +357,7 @@ function shuffled<T>(items: readonly T[], rng: Rng): T[] {
 
 /**
  * The question for award number `index` (0-based) of one coworker, and which preset range each of
- * its answers rolls from (a random mapping on the run seed). `order` and `mapping` are streams of
+ * its answers rolls from: the one its `result` names, else a random mapping on the run seed. `order` and `mapping` are streams of
  * that coworker and run. Questions come from `pool` in a seeded shuffle, so a coworker's three
  * questions differ while the pool has three or more; a smaller pool repeats (index wraps).
  */
@@ -352,7 +369,11 @@ export function askSocialQuestion(
 ): AskedSocialQuestion {
   const sequence = shuffled(pool.length > 0 ? pool : [DEFAULT_SOCIAL_QUESTION], order);
   const question = sequence[Math.max(0, index) % sequence.length] ?? DEFAULT_SOCIAL_QUESTION;
-  return { question, rangeOf: shuffled([0, 1, 2], mapping) };
+  const chance = shuffled([0, 1, 2], mapping);
+  const rangeOf = question.answers.map((a, i) =>
+    a.result ? SOCIAL_RESULTS.indexOf(a.result) : (chance[i] ?? 0),
+  );
+  return { question, rangeOf };
 }
 
 /** All awards added up per coworker, the most recently awarded first (SCR-791). */

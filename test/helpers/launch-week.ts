@@ -1,9 +1,24 @@
 import { readFileSync } from "node:fs";
-import { loadPackage, type Scenario, type TaskAttempt } from "../../src/workweek";
+import {
+  loadPackage,
+  type Scenario,
+  type SocialResult,
+  type TaskAttempt,
+  type WorkWeekRun,
+} from "../../src/workweek";
 import { Playtest } from "./playtest";
 
 const DIR = "content/premade/launch-week/";
 const cached = new Map<string, Scenario>();
+
+/** Answers a coworker's next social question with the answer that lands as told. */
+export function answerSocial(run: WorkWeekRun, coworkerId: string, result: SocialResult): void {
+  const answers = run.socialQuestion(coworkerId)?.question.answers ?? [];
+  run.testSocial(
+    coworkerId,
+    answers.findIndex((a) => a.result === result),
+  );
+}
 
 /** The bundled Launch Week, loaded once per avatar. Treat the result as read-only. */
 export function launchWeek(avatarId = "juno"): Scenario {
@@ -156,13 +171,12 @@ export class LaunchWeekBot {
     this.expectTrue(!!this.g.run.answerPrompt(id, pick), `${person} has a work talk`);
   }
 
-  /** Social talks with a coworker, up to three in the week. */
+  /** Social talks with a coworker, up to three in the week, with the answer that suits them. */
   chat(person: string, times = 3): void {
     if (!this.reach(person)) return;
     this.g.talkTo(`${person}-at-work`);
     for (let i = 0; i < times; i += 1) {
-      this.g.run.socialQuestion(`${person}-at-work`);
-      this.g.run.testSocial(`${person}-at-work`, 0);
+      answerSocial(this.g.run, `${person}-at-work`, "good");
     }
   }
 

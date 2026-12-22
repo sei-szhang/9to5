@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { Rng } from "../../src/core";
 import {
   addScores,
+  awardTotals,
+  type SocialAward,
   AI_CHAT_AWARD_FACTOR,
   askSocialQuestion,
   DEFAULT_SOCIAL_QUESTION,
@@ -16,6 +18,8 @@ import {
   presetRanges,
   rangesFor,
   rollScores,
+  socialQuestionsFor,
+  typeRanges,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
   WorkWeekRun,
@@ -227,6 +231,44 @@ describe("Social question pool (SCR-160)", () => {
     expect(askSocialQuestion([], 0, new Rng(1), new Rng(1)).question).toBe(DEFAULT_SOCIAL_QUESTION);
   });
 
+  it("lets an answer say which range it rolls from (SCR-800)", () => {
+    const base = q("q1");
+    const results = ["poor", "good", "okay"] as const;
+    const named = { ...base, answers: base.answers.map((a, i) => ({ ...a, result: results[i]! })) };
+    for (let seed = 1; seed < 9; seed += 1)
+      expect(askSocialQuestion([named], 0, new Rng(seed), new Rng(seed)).rangeOf).toEqual([
+        2, 0, 1,
+      ]);
+  });
+
+  it("asks a person's own questions, else their type's, else the ones for anyone", () => {
+    const pool = [
+      q("any"),
+      { ...q("mine"), personId: "ann" },
+      { ...q("host"), personalityId: "host" },
+    ];
+    const ids = (id: string, personalityId: string): string[] =>
+      socialQuestionsFor(pool, { id, name: id, title: id, personalityId }).map((x) => x.id);
+    expect(ids("ann", "host")).toEqual(["mine"]);
+    expect(ids("bob", "host")).toEqual(["host"]);
+    expect(ids("cat", "expert")).toEqual(["any"]);
+  });
+
+  it("gives default ranges for good, okay and poor answers, and shows the reply", () => {
+    const run = new WorkWeekRun(files(), 7);
+    const mira = "mira-at-office";
+    const asked = run.socialQuestion(mira)!.question;
+    expect(asked.personId).toBe("mira");
+    const poor = asked.answers.find((x) => x.result === "poor");
+    const a = run.testSocial(mira, asked.answers.indexOf(poor!));
+    expect(run.socialReply(mira)).toBe(poor?.reply);
+    expect(run.socialReply(DEVON)).toBeUndefined();
+    expect(a?.ranges).toEqual(rangesFor(run.socialRanges(mira, true), 2));
+    expect(a?.scores.competence).toBeLessThan(0);
+    const pair = typeRanges({ id: "p", label: "P", capitals: ["warmth", "competence"] }, true);
+    expect(pair?.warmth?.map((r) => Math.sign(r.max))).toEqual([1, 1, -1]);
+  });
+
   it("maps answers to a permutation of the three ranges, seeded", () => {
     const a = askSocialQuestion([q("q1")], 0, new Rng(1), new Rng(9));
     expect(a.rangeOf.slice().sort()).toEqual([0, 1, 2]);
@@ -274,5 +316,28 @@ describe("the award limit (SCR-533)", () => {
         maximum: SOCIAL_DELTA_MAX,
       });
     }
+  });
+});
+
+const award = (coworkerId: string, warmth: number): SocialAward => ({
+  coworkerId,
+  day: 0,
+  minute: 0,
+  source: "test",
+  scores: { competence: 1, warmth, assertiveness: 0, conventionality: 0 },
+});
+
+describe("social capital totals (SCR-791)", () => {
+  it("adds up each coworker's awards, the latest talked to first", () => {
+    expect(awardTotals([award("nell", 2), award("omar", 3), award("nell", -5)])).toEqual([
+      {
+        coworkerId: "nell",
+        scores: { competence: 2, warmth: -3, assertiveness: 0, conventionality: 0 },
+      },
+      {
+        coworkerId: "omar",
+        scores: { competence: 1, warmth: 3, assertiveness: 0, conventionality: 0 },
+      },
+    ]);
   });
 });

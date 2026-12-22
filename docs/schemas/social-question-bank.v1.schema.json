@@ -23,6 +23,16 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
+          "personId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "Asked only by this person. A person with questions of their own asks only those."
+          },
+          "personalityId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "Asked by everyone of this personality type who has no questions of their own. Without personId and personalityId: asked by anyone who has neither."
+          },
           "question": {
             "type": "string",
             "minLength": 1,
@@ -43,18 +53,50 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 200
+                },
+                "result": {
+                  "enum": [
+                    "good",
+                    "okay",
+                    "poor"
+                  ],
+                  "description": "How the answer lands with this coworker: it rolls from the first, second or third of their social capital ranges. Give it to all three answers or to none; without it the ranges are mapped by chance."
+                },
+                "reply": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "What the coworker says back."
                 }
               },
-              "required": ["id", "text"],
+              "required": [
+                "id",
+                "text"
+              ],
               "additionalProperties": false
             }
           }
         },
-        "required": ["id", "question", "answers"],
-        "additionalProperties": false
+        "required": [
+          "id",
+          "question",
+          "answers"
+        ],
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "personId",
+            "personalityId"
+          ]
+        }
       }
     }
   },
-  "required": ["format", "version", "id", "questions"],
+  "required": [
+    "format",
+    "version",
+    "id",
+    "questions"
+  ],
   "additionalProperties": false
 }

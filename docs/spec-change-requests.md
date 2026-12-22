@@ -1336,6 +1336,24 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked for it and approved the names, gains and colors.
 - Impact on other modules / phases: `workweek`, `game` and `render` (two-color swatches). Additive format change.
 
+## SCR-800: Social answers that depend on what they say
+
+- Date / milestone: 2026-12-22 / feedback on Launch Week.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Social questions"); 05-gameplay.md §8 (social capital).
+- Change: an answer of a social question takes an optional `result` (`good`, `okay`, `poor`) and `reply`, and a question an optional `personId` or `personalityId`. The result picks the coworker's first, second or third range; types without ranges of their own have defaults for the three. Without results the ranges are mapped by chance, as before.
+- Reason: human found that every answer paid about the same, so there was no reason to read.
+- Impact on other modules / phases: `workweek` (social, personality, run, checks), the coworker dialog; the social question bank schema gains optional fields. Launch Week has 36 new questions. Sample: Mira and the Keeper type in the Full Scenario Test.
+
+## SCR-720: Section colors, Dependencies order and folder status
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §4, §5; 09-ui-style-guide.md §2.
+- Change: Blueprint, Manifest and Library have their own color (light blue, light green, light orange) on tabs, Dependencies buttons, table headings and the scenario map. Dependencies buttons follow tab order and mark another section with `↗`. Manifest elements that name tasks also list Trivia and Minigames; Variants also lists Tasks. The saved-folder status moved to the right of the header of Play and the Scenario Inspector.
+- Reason: human asked for it in testing.
+- Impact on other modules / phases: none on data formats. A test fails when a Manifest schema gains an id field whose element is not listed.
+
 ## SCR-790: Start popup shows bars and a tab per day
 
 - Date / milestone: 2026-12-22 / feedback wave.

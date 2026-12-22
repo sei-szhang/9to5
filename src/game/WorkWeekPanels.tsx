@@ -466,6 +466,7 @@ function SocialPanel(props: {
             : `Chat with ${props.name} (Enter): one chat a day can also count.`}
         </p>
       ) : null}
+      {asking ? null : <SocialReply text={run.socialReply(coworkerId)} />}
       {asked && asking ? (
         <div class="ww-social__question" data-testid="social-question">
           <p>{asked.question.question}</p>
@@ -499,6 +500,16 @@ function SocialPanel(props: {
       )}
       {rolls.length > 0 ? <SocialRolls rolls={rolls} /> : null}
     </section>
+  );
+}
+
+/** What the coworker said to the latest answer, when the question gives that answer a reply. */
+function SocialReply(props: { readonly text: string | undefined }): JSX.Element | null {
+  if (props.text === undefined) return null;
+  return (
+    <p class="ww-social__reply" data-testid="social-reply">
+      “{props.text}”
+    </p>
   );
 }
 

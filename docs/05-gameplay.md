@@ -152,8 +152,9 @@ shared timer bar at the bottom of the game, the seconds written inside it.
   (cold–friendly), assertiveness (deferential–dominant), conventionality (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per coworker per run, shown as
-    gold circles. It asks a three-answer question; the coworker's three preset ranges are mapped to
-    the answers at random (run seed) and the chosen one is rolled.
+    gold circles. It asks a three-answer question; the chosen answer rolls
+    from the coworker's good, okay or poor range, as its `result` says (by chance on the run seed
+    when the answers name none), and the coworker's reply to it shows.
   - **AI chat**, with an LLM: one scored chat per coworker per day. A second call scores the
     player's last message as that coworker would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to

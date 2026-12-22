@@ -670,3 +670,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: In a window at most 640 px wide or 480 px high the HUD takes a compact form (small avatar and minimap, camera buttons two by two, social capital as four unlabeled bars, Menu and clock in one row), the chat window starts closed, dialogs and windows use the screen and scroll inside, controls are at least 40 px, and mail and reward toasts wait while a window is open. Dialogs never exceed the window on any screen size. The scenario table shows one card per scenario on upright phones.
 - Reason: Human feedback: the game covered the whole screen on a phone.
 - Impact on other modules / phases: new windows and popups should use the existing dialog or window classes to get this layout.
+
+## SCR-310: Runs are not saved
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (clock and daily state, checkpoints), doc 03 §8 (saves), doc 11 §6a (saving and loading)
+- Change: A run lasts only while its scenario is on screen. The day-end checkpoint and the "Continue where you left off?" screen are gone, as is the Checkpoints row in Settings → Data; checkpoints stored earlier are removed. What stays between plays: the scenario's EP bank and each variant's best PP and furthest day, written when a day ends. Leaving mid-run keeps the finished days' results and drops everything after the last day end. Going back to an earlier morning (Saves tab) works within the run only.
+- Reason: Human feedback: a stored run can break when its scenario changes, and could collect EP or PP twice.
+- Impact on other modules / phases: run state no longer needs a text form (the save codec is removed), so new run state needs only `snapshot` and `restore`.

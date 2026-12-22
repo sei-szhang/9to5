@@ -163,7 +163,11 @@ function SudokuTry(props: Try & { readonly level: SudokuPuzzle }): JSX.Element {
       {(timeUp) => (
         <>
           {timeUp && !props.over ? (
-            <TimeUp onUp={() => props.done(isSolved(board) ? 1 : 0)} />
+            <TimeUp
+              onUp={() => {
+                props.done(isSolved(board) ? 1 : 0);
+              }}
+            />
           ) : null}
           {view}
         </>

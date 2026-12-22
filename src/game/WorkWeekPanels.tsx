@@ -808,30 +808,48 @@ export function Sudoku({
       {s.seconds === undefined ? (
         view
       ) : (
-        <Clock
-          seconds={s.seconds}
-          initial={s.elapsed ? { started: true, t: s.elapsed } : undefined}
-          save={(clock) => {
-            run.setSudokuElapsed(attempt.id, clock.t);
-          }}
-          stopped={asking}
-          over={!active}
-        >
-          {(timeUp) => (
-            <>
-              {timeUp && active ? (
-                <TimeUp
-                  onUp={() => {
-                    run.submitSudoku(attempt.id);
-                  }}
-                />
-              ) : null}
-              {view}
-            </>
-          )}
-        </Clock>
+        <TimedSudoku run={run} attempt={attempt} seconds={s.seconds} stopped={asking}>
+          {view}
+        </TimedSudoku>
       )}
     </div>
+  );
+}
+
+/** A Sudoku with a time limit (SCR-760): when it runs out, the board is submitted as it is. */
+function TimedSudoku(props: {
+  readonly run: WorkWeekRun;
+  readonly attempt: TaskAttempt;
+  readonly seconds: number;
+  readonly stopped: boolean;
+  readonly children: JSX.Element;
+}): JSX.Element {
+  const { run, attempt } = props;
+  const elapsed = attempt.sudoku?.elapsed;
+  const active = attempt.status === "active";
+  return (
+    <Clock
+      seconds={props.seconds}
+      initial={elapsed ? { started: true, t: elapsed } : undefined}
+      save={(clock) => {
+        run.setSudokuElapsed(attempt.id, clock.t);
+      }}
+      stopped={props.stopped}
+      over={!active}
+    >
+      {(timeUp) => (
+        <>
+          {timeUp && active ? (
+            <TimeUp
+              onUp={() => {
+                run.submitSudoku(attempt.id);
+              }}
+            />
+          ) : null}
+          {props.children}
+        </>
+      )}
+    </Clock>
   );
 }
 

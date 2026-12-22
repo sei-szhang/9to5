@@ -524,7 +524,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "meeting-memory": {
     label: "Meeting Memory",
-    instruction: "Flip two cards at a time and match the pairs of coworkers.",
+    instruction: "Flip two cards at a time and match the pairs of people.",
     helpEffect: "Shows every card for 2 seconds.",
     check: () => undefined,
     solve: (l) => memoryPairs(l),

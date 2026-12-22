@@ -297,35 +297,36 @@ function swapped(order: readonly number[], matched: readonly number[], rng: Rng)
   return next;
 }
 
-/** Columns of the card table for this many cards. */
-const columnsFor = (cards: number): number => (cards === 6 ? 3 : cards === 10 ? 5 : 4);
+/** What Meeting Memory keeps while its window is closed. */
+interface MemoryState {
+  readonly started: boolean;
+  readonly t: number;
+  readonly open: readonly number[];
+  readonly matched: readonly number[];
+  readonly helped: boolean;
+  /** Seconds left of every card being shown. */
+  readonly peek: number;
+  readonly misses: number;
+  /** The face under each card. */
+  readonly order: readonly number[];
+  /** Cards that have just changed places. */
+  readonly moved: readonly number[];
+}
 
-/** Flip two cards at a time to match the pairs of coworker faces. */
-export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
-  const { level, people } = props;
-  const pairs = memoryPairs(level);
-  const rng = new Rng(props.seed);
-  const faces = memoryFaces(level, people, rng);
-  const [s, set] = useSaved(props, () => ({
-    started: !level.preview,
-    t: 0,
-    open: [] as number[],
-    matched: [] as number[],
-    helped: false,
-    /** Seconds left of every card being shown. */
-    peek: 0,
-    misses: 0,
-    order: shuffledOrder(pairs * 2, rng).map((i) => i % pairs),
-    moved: [] as number[],
-  }));
-  const card = (i: number): number => s.order[i] ?? 0;
+/** Runs the time: the look at the start, the cards that turn back and, on some levels, swap. */
+function useMemoryClock(
+  props: GameProps<"meeting-memory">,
+  s: MemoryState,
+  set: (next: MemoryState) => void,
+  pairs: number,
+): void {
+  const { level } = props;
   const mismatch = s.open.length === 2;
   const running = s.t > 0 || s.open.length > 0 || s.peek > 0 || (s.started && !!level.preview);
-  useEffect(() => {
-    if (!props.helped || s.helped) return;
-    set({ ...s, started: true, helped: true, peek: 2 });
-  }, [props.helped]);
   const flipBack = useRef(0);
+  useEffect(() => {
+    if (!mismatch) flipBack.current = 0;
+  }, [mismatch]);
   useTicker(running && !props.waiting && !props.over, (dt) => {
     if (s.peek > 0) {
       set({ ...s, peek: Math.max(0, s.peek - dt) });
@@ -341,14 +342,39 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
         const every = level.swapEvery ?? 0;
         moved = [];
         if (every > 0 && misses % every === 0) {
-          order = swapped(order, s.matched, new Rng(props.seed + misses));
+          order = swapped(s.order, s.matched, new Rng(props.seed + misses));
           moved = order.flatMap((face, i) => (face === s.order[i] ? [] : [i]));
         }
       }
     }
     set({ ...s, t, open, order, moved, misses });
-    if (t >= level.seconds) props.done(s.matched.length);
+    if (t >= level.seconds && pairs > s.matched.length) props.done(s.matched.length);
   });
+}
+
+/** Columns of the card table for this many cards. */
+const columnsFor = (cards: number): number => (cards === 6 ? 3 : cards === 10 ? 5 : 4);
+
+/** Flip two cards at a time to match the pairs of coworker faces. */
+export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
+  const { level, people } = props;
+  const pairs = memoryPairs(level);
+  const rng = new Rng(props.seed);
+  const faces = memoryFaces(level, people, rng);
+  const [s, set] = useSaved<MemoryState>(props, () => ({
+    started: !level.preview,
+    t: 0,
+    open: [],
+    matched: [],
+    helped: false,
+    peek: 0,
+    misses: 0,
+    order: shuffledOrder(pairs * 2, rng).map((i) => i % pairs),
+    moved: [],
+  }));
+  const card = (i: number): number => s.order[i] ?? 0;
+  const mismatch = s.open.length === 2;
+  useMemoryClock(props, s, set, pairs);
   const flip = (i: number): void => {
     if (props.over || s.peek > 0 || mismatch || s.open.includes(i) || s.matched.includes(card(i)))
       return;
@@ -359,7 +385,6 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
       set({ ...s, open: [], moved: [], matched });
       if (matched.length === pairs) props.done(pairs);
     } else {
-      flipBack.current = 0;
       set({ ...s, open, moved: [] });
     }
   };

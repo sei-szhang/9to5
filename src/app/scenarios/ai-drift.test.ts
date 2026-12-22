@@ -70,7 +70,8 @@ describe("Create from AI stays in step with the schemas", () => {
     const formats = FORMATS.map((f) => f.format);
     for (const format of Object.keys(RULES)) expect(formats).toContain(format);
     const order = writingOrder();
-    expect([...order].sort()).toEqual([...formats].sort());
+    // The minigame levels are built into the game, so no AI writes them (SCR-760).
+    expect([...order].sort()).toEqual(formats.filter((f) => f !== "9to5-puzzle-bank").sort());
     for (const f of FORMATS) {
       for (const dep of f.depends) {
         expect(order.indexOf(dep)).toBeLessThan(order.indexOf(f.format));

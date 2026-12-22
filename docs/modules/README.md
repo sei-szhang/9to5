@@ -2,58 +2,30 @@
 
 Start here before working on an issue. Each module has a short guide next to its code
 (`src/<module>/README.md`): purpose, public API, allowed imports, data it owns, tests and
-gotchas. The spec (docs 01–14) stays the source of requirements; these guides only say where
+gotchas. The spec (`docs/SPEC-README.md`) is the source of requirements; these guides only say where
 things are and what to watch out for. Keep them up to date in the same PR as the code.
 
-Not part of the spec package: implementation threads may edit `docs/modules/` and the module
-READMEs freely.
+## Areas
 
-## Work areas
-
-Implementation work is split into areas, each with its own working thread. An issue
-belongs to the area of the module it mostly changes.
-
-| Area                | Modules                                                                                                                                                        | Typical issues                                                                             |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Blueprints          | [`plan`](../../src/plan/README.md), `app/plans` (Scenario Editor screen)                                                                                       | Blueprint spec schema, validator, compiler, viewer (SCR-028)                               |
-| World and rendering | [`world`](../../src/world/README.md), [`render`](../../src/render/README.md), [`game`](../../src/game/README.md), presets                                      | 3D view, camera, minimap, HUD, Play screen, presets (doc 07, 08 §8)                        |
-| Simulation          | [`sim`](../../src/sim/README.md), [`workweek`](../../src/workweek/README.md), [`content`](../../src/content/README.md)                                         | Movement, collision, connectors, and [Work Week rules and content](../workweek/handoff.md) |
-| Shell (shared)      | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | Schemas, ports, settings, storage, routing, build                                          |
-
-Shell changes are small and go with the area that needs them. A change to a persisted data
-format (`BuildingSpec`, `ImportProfile`, content pack, `SaveGame`) always needs an SCR.
+| Area                | Modules                                                                                                                    | Spec |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---- |
+| Blueprints          | [`plan`](../../src/plan/README.md), `app/plans`                                                                            | blueprint-spec, doc 03 |
+| World and rendering | [`world`](../../src/world/README.md), [`render`](../../src/render/README.md), [`game`](../../src/game/README.md)          | docs 07, 09 |
+| Simulation and week | [`sim`](../../src/sim/README.md), [`workweek`](../../src/workweek/README.md)                                              | docs 04, 05, 08 |
+| Shell               | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | docs 01, 02, 06 |
 
 ## Dependency rules
 
-From doc 02 §3, enforced by `npm run boundaries` (`.dependency-cruiser.cjs`). Arrows mean
-"may import".
-
-```
-core      ← everything
-plan      → core                   (floor-plan file: schema, validator, compiler; SCR-028)
-workweek  → core, plan, world      (Work Week content, validation, run rules; SCR-033)
-world     → core
-sim       → core, world
-content   → core
-render    → core, world            (no Preact, no sim internals)
-ui        → core (types)           (no Three.js)
-game      → core, world, sim, render, ui, content, workweek
-platform  → core                   (adapters for core ports)
-app       → everything             (composition root)
-```
-
-- Import another module only through its `index.ts`. Deep imports are refused.
-- `core`, `plan`, `world`, `sim`, `workweek`, `content` are DOM-free: no `window`, `document`,
-  `performance`, `fetch`, `Worker` (inject a port, e.g. `ClockPort`). `Math.random` and
-  `Date.now` are banned outside `core/rng` and `platform` (use `Rng`, `ClockPort`).
-- Lint: complexity ≤ 15, ≤ 80 lines per function, every export has a doc comment.
+Doc 02 §3, enforced by `npm run boundaries` (`.dependency-cruiser.cjs`): import other modules only
+through their `index.ts`; `core`, `plan`, `world`, `sim`, `workweek` are DOM-free. Lint: complexity
+≤ 15, ≤ 80 lines per function, every export has a doc comment.
 
 ## Everyday commands
 
 | Command                                                  | What                                                                                                |
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `npm ci`                                                 | Install (Node ≥ 22; Windows Git Bash: `scripts/build.sh`)                                           |
-| `npm run ci`                                             | Everything CI runs: lint, format, typecheck, boundaries, unit + golden, content, build, size budget |
+| `npm run ci`                                             | Everything CI runs: lint, format, typecheck, boundaries, unit, content, build, size budget |
 | `npx vitest run --project unit src/<module> test/<area>` | One module's tests                                                                                  |
 | `npm run test:perf`                                      | Timing budgets                                                                                      |
 | `npm run presets`                                        | Regenerate the preset buildings (CI checks they are current)                                        |
@@ -61,8 +33,4 @@ app       → everything             (composition root)
 
 ## Process reminders
 
-- Branch, PR with `Closes #N`, then the PO thread reviews and merges. Never push to `main`.
-- Small deviations: `docs/decisions-log.md` (D-NNN). Behavior, requirement, data format or
-  module-boundary changes: `docs/spec-change-requests.md` (SCR-NNN). Never edit spec-package
-  files in `docs/` (01–14, ADRs, prompts).
-- On GitHub and in repo docs, call the owner "human".
+See doc 10 §4. Never push to `main`. On GitHub and in repo docs, call the owner "human".

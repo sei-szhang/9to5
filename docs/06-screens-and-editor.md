@@ -14,12 +14,15 @@ text is written once. Diagrams are Mermaid sources committed as SVG.
 ## 2. Settings
 
 Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
-(open tab). Tabs: **Language model** (endpoint, key masked, model dropdown from **Get models** or
-typed, timeout, enable, Test connection), **Graphics and display** (quality with a line describing
-each preset, low walls, camera turn speed, performance stats, UI scale, units), **Game** (work week
-length slider with set stops from 1 to 60 minutes, default 6), **Data** (stored categories with
-per-kind and full reset; Reset and Cancel replace the pressed button to confirm). In a run the same
-dialog (G) adds **Saves**, **Controls** and **Log** (level filter, Copy, Export).
+(open tab). The running game shows the draft's display settings at once; closing the dialog without
+saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
+**Graphics and display** (quality with a line describing each preset, low walls, camera turn speed,
+performance stats, UI scale, units), **Language model** (endpoint, key masked, model dropdown from
+**Get models** or typed, timeout, enable, Test connection), **Game** (work week length slider with
+set stops from 1 to 60 minutes, default 6), **Log** (in a run; level filter, Copy, Export) and
+**Data** (main menu only; stored categories with per-kind and full reset; Reset and Cancel replace
+the pressed button to confirm). The first tab opens. The in-run dialog (G) keeps its top in one
+place while the tabs change its height.
 
 ## 3. Play lobby
 

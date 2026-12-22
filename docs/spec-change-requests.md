@@ -1234,3 +1234,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a coworker whose chat has counted today shows one blue circle over their head, apart from the gold question circles; it is gone the next day. Their dialog shows the same circle, empty until the chat counts.
 - Reason: human asked for it, and confirmed that the chat counts for half.
 - Impact on other modules / phases: none on data formats.
+
+## SCR-730: Settings previews, order and the Data tab
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §2.
+- Change: the running game shows a draft's display settings at once (still stored only by Save settings). Tab order is Saves, Controls, Graphics and display, Language model, Game, Log, Data. Data is in the main menu's Settings only. The in-game dialog keeps its top in one place across tabs.
+- Reason: human asked.
+- Impact on other modules / phases: none on data formats.

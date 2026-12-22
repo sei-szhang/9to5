@@ -1,3 +1,5 @@
+import { upgradeAxisNames } from "../../workweek";
+import { parseJson } from "./bundled";
 import floorExampleText from "../../../docs/blueprint-spec/schema-example.json?raw";
 import bestPractices from "../../../docs/scenario-designs/best-practices.md?raw";
 import { fileInstructions, scenarioInstructions } from "./ai-prompts";
@@ -57,6 +59,13 @@ function filesByFormat(files: ReadonlyMap<string, string>): Map<string, string[]
   return out;
 }
 
+/** A file's text as given to the AI: old capital names are replaced (SCR-870). */
+function currentText(text: string): string {
+  const doc = parseJson(text);
+  const next = upgradeAxisNames(doc);
+  return next === doc ? text : JSON.stringify(next, null, 2);
+}
+
 /** Formats no AI is asked to write: the minigame levels are built into the game (SCR-760). */
 const NOT_WRITTEN: readonly string[] = [PUZZLE_BANK];
 
@@ -79,7 +88,8 @@ function filePack(
   if (!info) return undefined;
   const entries = new Map<string, ZipEntry>();
   addFormat(entries, info.format);
-  if (text !== undefined) entries.set(`current/${name}`, entry(`current/${name}`, text));
+  if (text !== undefined)
+    entries.set(`current/${name}`, entry(`current/${name}`, currentText(text)));
   const byFormat = filesByFormat(files);
   // The package lists every file, so it needs them all.
   const needed =
@@ -92,7 +102,7 @@ function filePack(
         });
   for (const file of needed) {
     if (file === name) continue;
-    entries.set(`current/${file}`, entry(`current/${file}`, files.get(file) ?? ""));
+    entries.set(`current/${file}`, entry(`current/${file}`, currentText(files.get(file) ?? "")));
   }
   const instructions = fileInstructions(info);
   entries.set("INSTRUCTIONS.md", entry("INSTRUCTIONS.md", instructions));
@@ -122,7 +132,8 @@ export function writingOrder(): string[] {
 function wholePack(files: ReadonlyMap<string, string>): AiPack {
   const entries = new Map<string, ZipEntry>();
   for (const f of FORMATS) if (!NOT_WRITTEN.includes(f.format)) addFormat(entries, f.format);
-  for (const [name, text] of files) entries.set(`current/${name}`, entry(`current/${name}`, text));
+  for (const [name, text] of files)
+    entries.set(`current/${name}`, entry(`current/${name}`, currentText(text)));
   const instructions = scenarioInstructions(writingOrder());
   entries.set("INSTRUCTIONS.md", entry("INSTRUCTIONS.md", instructions));
   entries.set("BEST-PRACTICES.md", entry("BEST-PRACTICES.md", bestPractices));

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { distanceToSegment, type Vec2 } from "../../src/core";
 import { compileBlueprint, validateBlueprintText } from "../../src/plan";
-import { createSimulation, DOOR_CONFIG, type Simulation } from "../../src/sim";
+import { createSimulation, DOOR_CONFIG, routeCrosses, type Simulation } from "../../src/sim";
 import { FloorModelCache } from "../../src/world";
 
 /** Doors you open and close, elevator doors, labels and walls on the schema example (SCR-031). */
@@ -48,6 +48,49 @@ describe("automatic doors (SCR-034)", () => {
     expect(s.doors.isOpen("f1-floor", door)).toBe(true);
     walkSouth(s, 1);
     expect(s.playerTransform().pos[1]).toBeGreaterThan(7.6);
+  });
+
+  it("stay shut when the player only walks past, by keyboard or on the way elsewhere", () => {
+    // Along the wall the door is in, brushing it.
+    const s = sim([13.5, 6.66]);
+    for (let i = 0; i < 40; i += 1)
+      s.step([{ t: "MoveDir", tick: s.tick, dir: [1, 0], hurry: true }]);
+    expect(s.playerTransform().pos[0]).toBeGreaterThan(16);
+    expect(s.doors.openOn("f1-floor").size).toBe(0);
+
+    const t = sim([13.5, 6.66]);
+    t.step([{ t: "MoveTo", tick: t.tick, target: [16.5, 6.66] }]);
+    for (let i = 0; i < 90; i += 1) t.step([]);
+    expect(t.playerTransform().pos[0]).toBeGreaterThan(16);
+    expect(t.doors.openOn("f1-floor").size).toBe(0);
+  });
+
+  it("open on the way to a room behind them", () => {
+    const s = sim([13.5, 6]);
+    s.step([{ t: "MoveTo", tick: s.tick, target: [15, 9] }]);
+    for (let i = 0; i < 150; i += 1) s.step([]);
+    expect(s.doors.isOpen("f1-floor", door)).toBe(true);
+    expect(s.playerTransform().pos[1]).toBeGreaterThan(8.5);
+  });
+
+  it("open for a walker only when their route goes through (SCR-830)", () => {
+    const d = new FloorModelCache(spec)
+      .get("f1-floor")
+      .geometry.doors.find((x) => x.door.id === door)!;
+    expect(routeCrosses(d, [13.5, 6.6], [[17, 6.6]], 10)).toBe(false);
+    expect(
+      routeCrosses(
+        d,
+        [13.5, 6.6],
+        [
+          [15, 6.6],
+          [15, 8],
+        ],
+        10,
+      ),
+    ).toBe(true);
+    // Too far along the route to count yet.
+    expect(routeCrosses(d, [15, 3], [[15, 8]], 1.2)).toBe(false);
   });
 
   it("close again once the player is far enough away", () => {

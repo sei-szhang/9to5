@@ -1448,6 +1448,24 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human saw into Launch Week's workshop through its closed door.
 - Impact on other modules / phases: `world` geometry (`enclosed` of a slab). No data-format change.
 
+## SCR-820: Music and sound effects
+
+- Date / milestone: 2026-12-22 / sound.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Music and sound"); 06-screens-and-editor.md §2, §5.
+- Change: a scenario may have an audio bank (Library, `lib/audio-bank.json`, files in `lib/audio/`) and a sound layout (Manifest, `cfg/sounds.json`): music per floor, sounds for ten events, and wordless greeting voices for coworkers. A missing file is silent. Settings has an Audio tab after Graphics and display (mute; music, effects and voice volumes). The Audio element's Create from AI gives one prompt per file for any audio AI, built from the scenario.
+- Reason: human asked for it.
+- Impact on other modules / phases: `workweek`, `game`, `sim` (an `AccessRefused` event), settings, editor. Additive data format; older scenarios are unchanged and silent.
+
+## SCR-821: Built-in sounds, menu music player, music in the test scenarios
+
+- Date / milestone: 2026-12-22 / sound.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Music and sound"); 06-screens-and-editor.md.
+- Change: the game ships four music tracks (two made by ChatGPT, two by Gemini) and its own sound effects and greetings, once each, under ids starting `game-`. A layout may name them like clips of its own bank; a bank clip with the same id wins. Effects and greetings now play by default: a cue or coworker with no file of the scenario's own gets the built-in one, also in a scenario with no sound layout. Music still plays only where a layout names it. The built file's CSP allows `media-src data: blob:` (doc 02), without which the editor's Play buttons of SCR-820 did nothing. The main menu screens have a small player bottom right (previous, play or pause, next, repeat, shuffle, mute) showing each track's title and maker; its mute, repeat and shuffle are kept in settings (`audio.menu`). The test scenarios with a variant use the four tracks as floor music.
+- Reason: human asked for the player, the tracks in the test scenarios and ready-made effects.
+- Impact on other modules / phases: `workweek` (built-in clip list), `game`, `app`, settings. Replaces the optional `main-menu.*` file of SCR-820. A missing file is no longer silent for effects and greetings. The built 9to5.html grows by about 6 MB, nearly all music.
+
 ## SCR-864: A legend under the maps
 
 - Date / milestone: 2026-12-22 / testing feedback.
@@ -1457,6 +1475,105 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   shared component. It replaces the help sentence under the full map.
 - Reason: human asked for it.
 - Impact on other modules / phases: `ui` gains `MapLegend`.
+
+## SCR-780: Inbox list, and nothing to start from the task list
+
+- Date / milestone: 2026-12-22 / feedback on tasks and inbox.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §3, §4, §11.
+- Change: the Inbox opens with no mail selected; mail from earlier days is grayed; mail with a button still to press has a "!". The task list no longer lists meeting invitations. Declining a meeting (from mail or a coworker) is final.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game`, `workweek` (`canAcceptMeeting`).
+
+## SCR-781: Reloading a day restores the chat window and AI Chat
+
+- Date / milestone: 2026-12-22 / same feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §1.
+- Change: a day save also keeps the Chat, event and AI Chat lines; loading it puts them back, so a replayed day does not list the same mail or rewards twice.
+- Reason: human asked for it (duplicate "New mail" lines after a reload).
+- Impact on other modules / phases: `game` only; saves live in memory, so no stored format changes.
+
+## SCR-782: Events tab in the chat window
+
+- Date / milestone: 2026-12-22 / same feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §10.
+- Change: a tab Events between Chat and Notifications lists notifications and updates together in time order, each in its own color.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game` only.
+
+## SCR-830: Doors open only when someone heads through them
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 08-simulation-movement.md §4; 01-requirements.md FR-MOV-03; changes SCR-034.
+- Change: a closed door no longer opens because the player is near it. The player's route must cross its gap, or the held direction must push at it. Walking coworkers' doors follow their route the same way.
+- Reason: human saw doors fling open while auto-walking past them.
+- Impact on other modules / phases: `sim` (door rule), `workweek` (`Walkers.route`), `game` (walker doors). No data format changes.
+
+## SCR-790: Start popup shows bars and a tab per day
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §3.
+- Change: the starting Reputation and social capitals are bars, all four capitals shown, zeros included. Daily objectives are one tab per day, the first day open.
+- Reason: human asked.
+- Impact on other modules / phases: none on data formats.
+
+## SCR-791: Social interaction results layout
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §8.
+- Change: in a coworker's dialog the social capitals are rows and the interactions columns. In the character sheet the capitals stay columns, with one row per coworker adding up every award; the "When" column and the "(test)" mark are gone.
+- Reason: human asked. "(test)" marked an award from the Test social interaction button and read like part of the coworker's name.
+- Impact on other modules / phases: `workweek` gains `awardTotals`; awards are stored as before.
+
+## SCR-792: Daily popup headed by the weekday
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §9.
+- Change: the popup at the start of a day is headed by the weekday alone, and the welcome popup's first-day section likewise.
+- Reason: human asked.
+- Impact on other modules / phases: none.
+
+## SCR-870: The social capitals are Skill, Vibe, Power and Rules
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; 05-gameplay.md §8; 09-ui-style-guide.md; the schemas of avatars, variants, people bank and endings.
+- Change: skill, vibe, power and rules replace competence, warmth, assertiveness and conventionality in the UI, the file formats, the schemas and the AI prompts. Files with the earlier names load unchanged in meaning; the visual avatar editor and the Create from AI packages write the new names.
+- Reason: human asked for the simpler words.
+- Impact on other modules / phases: data format change with no version bump; `upgradeAxisNames` renames on read. A schema checker outside the game rejects the earlier names.
+
+## SCR-871: Tester title and character sheet tab order
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §1; 06-screens-and-editor.md.
+- Change: a run with no variant (a Blueprint test) shows "Scenario Tester" under "You". Stats is the last tab of the character sheet.
+- Reason: human asked.
+- Impact on other modules / phases: none.
+
+## SCR-872: People filters by social capital
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §8.
+- Change: All, Skill, Vibe, Power and Rules filters in People; "Type: unknown" reads "Not met yet". Neutral types and people not met yet match no capital filter.
+- Reason: human asked; the type names mean little to most players.
+- Impact on other modules / phases: `PersonalityLook` carries its capitals.
+
+## SCR-873: AI chat scores across the coworker's own range
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §8.
+- Change: an AI chat's score on each axis runs from the lowest to the highest that coworker's questions can give, replacing the half-points rule. 0 is always allowed. A reply with "+7" is read; a chat that counts nothing says why. The coworker's dialog marks the chat column.
+- Reason: human asked for a wide range, and reported that chats with one coworker paid nothing without saying so.
+- Impact on other modules / phases: `workweek` (`socialSpan`, `spanOf`), `game` (scorer prompt, dialog). No data format change.
 
 ## SCR-850: Clothes for avatars and coworkers
 

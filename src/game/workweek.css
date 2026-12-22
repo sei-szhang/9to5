@@ -70,6 +70,7 @@
   overflow: auto;
 }
 .ww-inbox__item {
+  position: relative;
   display: grid;
   width: 100%;
   gap: 2px;
@@ -90,6 +91,27 @@
 .ww-inbox__item.is-unread .ww-inbox__subject::before {
   content: "● ";
   color: #b26a00;
+}
+.ww-inbox__item.is-old .ww-inbox__subject,
+.ww-inbox__item.is-old .ww-inbox__meta {
+  color: #6b7280;
+  opacity: 0.75;
+}
+.ww-inbox__mark {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 1.25rem;
+  border-radius: 50%;
+  background: #ffca28;
+  color: #1f2430;
+  font-weight: 800;
+  line-height: 1.25rem;
+  text-align: center;
+}
+/* Room for the mark beside a long subject. */
+.ww-inbox__subject {
+  padding-right: 1.5rem;
 }
 .ww-inbox__meta,
 .ww-tasks__meta {
@@ -655,6 +677,14 @@
   vertical-align: middle;
   color: #1c86c4;
 }
+.ww-social__scroll {
+  overflow-x: auto;
+}
+.ww-social__rolls th[scope="row"] {
+  border-left: 3px solid transparent;
+  padding-left: var(--space-2);
+  text-align: left;
+}
 .ww-social__reply {
   margin: 0 0 0.5rem;
   font-style: italic;
@@ -866,6 +896,26 @@
   background: #fff;
   color: #1b1f27;
   font: inherit;
+}
+.ww-people__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ww-people__filter {
+  --filter-color: #5b6270;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--filter-color);
+  border-radius: 999px;
+  background: #fff;
+  color: #1b1f27;
+  font: inherit;
+  cursor: pointer;
+}
+.ww-people__filter[aria-pressed="true"] {
+  background: var(--filter-color);
+  color: #fff;
+  font-weight: 600;
 }
 .ww-people,
 .ww-people__actions {

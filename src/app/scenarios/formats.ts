@@ -63,6 +63,13 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "the pictures walls and floors can show",
   },
   {
+    format: "9to5-audio-bank",
+    label: "Audio",
+    group: "library",
+    depends: [],
+    about: "music, sound effects and voices",
+  },
+  {
     format: "9to5-people-bank",
     label: "People",
     group: "library",
@@ -160,6 +167,13 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "which pictures hang on walls and lie on floors",
   },
   {
+    format: "9to5-sound-layout",
+    label: "Sounds",
+    group: "manifest",
+    depends: [FLOOR, "9to5-audio-bank", "9to5-people-bank"],
+    about: "music per floor, sounds per event",
+  },
+  {
     format: "9to5-access",
     label: "Access",
     group: "manifest",
@@ -193,6 +207,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-gameplay-rules",
       "9to5-building-finishes",
       "9to5-picture-layout",
+      "9to5-sound-layout",
       "9to5-access",
       "9to5-endings",
     ],
@@ -219,6 +234,7 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-player-schedule-setup": ["9to5-schedule-bank", "9to5-task-bank", "9to5-setup"],
   "9to5-building-finishes": [FLOOR, "9to5-decoration-bank"],
   "9to5-picture-layout": [FLOOR, "9to5-image-bank"],
+  "9to5-sound-layout": [FLOOR, "9to5-audio-bank", "9to5-people-bank"],
   "9to5-access": [FLOOR],
   "9to5-endings": ["9to5-task-bank", "9to5-dialogue-bank"],
   [VARIANTS_FORMAT]: [
@@ -232,6 +248,7 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "9to5-gameplay-rules",
     "9to5-building-finishes",
     "9to5-picture-layout",
+    "9to5-sound-layout",
     "9to5-access",
     "9to5-endings",
   ],

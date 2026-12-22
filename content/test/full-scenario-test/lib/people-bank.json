@@ -6,9 +6,9 @@
     {
       "id": "expert",
       "label": "Expert",
-      "capital": "competence",
+      "capital": "skill",
       "socialCapital": {
-        "competence": [
+        "skill": [
           {
             "min": 6,
             "max": 9
@@ -27,9 +27,9 @@
     {
       "id": "host",
       "label": "Host",
-      "capital": "warmth",
+      "capital": "vibe",
       "socialCapital": {
-        "warmth": [
+        "vibe": [
           {
             "min": 6,
             "max": 9
@@ -48,9 +48,9 @@
     {
       "id": "driver",
       "label": "Driver",
-      "capital": "assertiveness",
+      "capital": "power",
       "socialCapital": {
-        "assertiveness": [
+        "power": [
           {
             "min": 6,
             "max": 9
@@ -69,9 +69,9 @@
     {
       "id": "keeper",
       "label": "Keeper",
-      "capital": "conventionality",
+      "capital": "rules",
       "socialCapital": {
-        "conventionality": [
+        "rules": [
           {
             "min": 6,
             "max": 9
@@ -91,48 +91,48 @@
       "id": "mentor",
       "label": "Mentor",
       "capitals": [
-        "competence",
-        "warmth"
+        "skill",
+        "vibe"
       ]
     },
     {
       "id": "strategist",
       "label": "Strategist",
       "capitals": [
-        "competence",
-        "assertiveness"
+        "skill",
+        "power"
       ]
     },
     {
       "id": "auditor",
       "label": "Auditor",
       "capitals": [
-        "competence",
-        "conventionality"
+        "skill",
+        "rules"
       ]
     },
     {
       "id": "champion",
       "label": "Champion",
       "capitals": [
-        "warmth",
-        "assertiveness"
+        "vibe",
+        "power"
       ]
     },
     {
       "id": "diplomat",
       "label": "Diplomat",
       "capitals": [
-        "warmth",
-        "conventionality"
+        "vibe",
+        "rules"
       ]
     },
     {
       "id": "captain",
       "label": "Captain",
       "capitals": [
-        "assertiveness",
-        "conventionality"
+        "power",
+        "rules"
       ]
     },
     {
@@ -249,7 +249,7 @@
         "face": "happy"
       },
       "socialCapital": {
-        "competence": [
+        "skill": [
           {
             "min": -1,
             "max": 1
@@ -263,7 +263,7 @@
             "max": 1
           }
         ],
-        "warmth": [
+        "vibe": [
           {
             "min": 4,
             "max": 6
@@ -277,7 +277,7 @@
             "max": 6
           }
         ],
-        "assertiveness": [
+        "power": [
           {
             "min": 4,
             "max": 6
@@ -291,7 +291,7 @@
             "max": 6
           }
         ],
-        "conventionality": [
+        "rules": [
           {
             "min": -1,
             "max": 1

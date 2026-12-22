@@ -21,7 +21,8 @@ export type ElementId =
   | "tasks"
   | "schedule"
   | "rules"
-  | "quizzes";
+  | "quizzes"
+  | "audio";
 
 /**
  * Where a scenario comes from: `preset` (shipped in `content/test/` or `content/premade/`, read-only), `user`
@@ -69,6 +70,7 @@ export const ELEMENTS: readonly {
     label: "Quizzes & minigames",
     formats: ["9to5-trivia-bank", "9to5-puzzle-bank"],
   },
+  { id: "audio", label: "Audio", formats: ["9to5-audio-bank", "9to5-sound-layout"] },
 ];
 
 /** A preset's building (a compiled BuildingSpec) stands in for a floor plan spec. */
@@ -145,6 +147,7 @@ type LibKey =
   | "furnishingBank"
   | "decorationBank"
   | "imageBank"
+  | "audioBank"
   | "peopleBank"
   | "dialogueBank"
   | "socialQuestionBank"
@@ -159,6 +162,7 @@ type CfgKey =
   | "rules"
   | "finishes"
   | "pictures"
+  | "sounds"
   | "access"
   | "endings";
 
@@ -177,6 +181,7 @@ const ELEMENT_FILES: Readonly<
   schedule: [["scheduleBank"], ["playerSchedule"]],
   rules: [[], ["rules", "access", "endings"]],
   quizzes: [["triviaBank", "puzzleBanks"], []],
+  audio: [["audioBank"], ["sounds"]],
 };
 
 /** The files a package names for an element (every variant's Manifest elements together). */
@@ -203,6 +208,7 @@ const LIB_KEY: Readonly<Record<string, LibKey>> = {
   "9to5-furnishing-bank": "furnishingBank",
   "9to5-decoration-bank": "decorationBank",
   "9to5-image-bank": "imageBank",
+  "9to5-audio-bank": "audioBank",
   "9to5-people-bank": "peopleBank",
   "9to5-dialogue-bank": "dialogueBank",
   "9to5-social-question-bank": "socialQuestionBank",
@@ -218,6 +224,7 @@ const CFG_KEY: Readonly<Record<string, CfgKey>> = {
   "9to5-gameplay-rules": "rules",
   "9to5-building-finishes": "finishes",
   "9to5-picture-layout": "pictures",
+  "9to5-sound-layout": "sounds",
   "9to5-access": "access",
   "9to5-endings": "endings",
 };
@@ -383,6 +390,7 @@ export type FileGroup = "blueprint" | "setup" | "library";
 /** The file formats that are banks: the repository of things the setup draws on. */
 const BANK_FORMATS: ReadonlySet<string> = new Set([
   "9to5-image-bank",
+  "9to5-audio-bank",
   "9to5-furnishing-bank",
   "9to5-decoration-bank",
   "9to5-people-bank",

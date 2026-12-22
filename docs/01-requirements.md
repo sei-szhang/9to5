@@ -74,7 +74,7 @@ representing real people (all characters are fictional).
 |---|---|
 | FR-MOV-01 | Click or hold to walk (pathfinding), and WASD or arrows relative to the camera. The player always runs. |
 | FR-MOV-02 | Collision against exact wall, obstacle and locked-door geometry. |
-| FR-MOV-03 | Doors open when walked into and close behind the player. Stairs and elevators change floors. |
+| FR-MOV-03 | Doors open when someone heads through them, not when passed by, and close behind the player. Stairs and elevators change floors. |
 | FR-MOV-04 | Third-person camera (turn, zoom, lock behind, reset) and a first-person view with touch controls. |
 | FR-MOV-05 | Full-floor map with room search, info popups and walking to a target on any floor; a floor's map is revealed by visiting it. |
 

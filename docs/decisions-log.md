@@ -338,10 +338,42 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - The clearance map bounds each distance search by the neighbouring cell's result, and wall distances are computed without temporary points. Output is bit-identical on the presets and a six-floor test building; a floor builds about 2.5 times faster.
 
+## D-870: How sounds play
+
+- Web Audio, started by the first click, tap or key. Music loops and crossfades over 1.5 s; a cue does not repeat within 0.4 s, a greeting within 2.5 s; a hidden tab is silent.
+- A coworker without a voice of their own gets one picked from their id, so it stays the same.
+- Menu music also plays on the Play list, Manual, Settings and About: a browser allows sound only after a click, and the first click leaves the menu. It stops in a run and in the Scenario Editor. The player shows on the main menu only.
+- Walking coworkers' doors, footsteps and typing make no sound. Room sounds and special themes for meetings, minigames and day end are left for later.
+
+## D-871: Built-in audio files
+
+- Music is re-encoded to MP3 96 kbps stereo, about -18 LUFS, with end silence trimmed, to keep the single HTML file small. A track is stored once and shared by the menu and every scenario.
+- The effects and greetings are synthesized by `tools/make-sounds.mjs` (needs ffmpeg). Change the script and run it to change a sound.
+- The menu plays the tracks in turn. Repeat replays the current one; shuffle picks another at random.
+
 ## D-910: The inspector and editor are not scaled on phones
 
 - SCR-861 covers the screens used to play. The Scenario Inspector and Editor keep their size: their
   drag and zoom maps and JSON editor work in screen pixels and are meant for a desktop.
+| D-830 | 2026-12-22 | Inbox, Events tab and reload feedback. | "Add an Events tab which combines Notifications and Updates" is read as a new tab beside the other two. "!" marks mail with a button to press, not mail whose accepted task is still open. |
+
+
+## D-840: Day tabs and the objectives heading (SCR-790, SCR-792)
+
+- Tabs are labelled with three letters so a week fits one row on a phone; the panel names the day in full.
+- The task list keeps its "Today's objectives" heading, which tells the objectives from the tasks under it. Only the daily popups changed.
+
+## D-920: How old capital names are read (SCR-870)
+
+- They are renamed on read, not accepted by the schemas, so the rest of the code knows one spelling.
+- Renamed: object keys, and the values of `capital`, `capitals` and `axis`. Free text and ids are left alone.
+
+## D-921: The range of an AI chat (SCR-873)
+
+- It covers the kinds of question the coworker can be asked (with and without results), so a chat can reach anything a question can.
+- 0 is always inside it: an axis the message shows nothing about scores nothing, even where every range is positive.
+- An axis the coworker has no ranges for keeps the default -1..1.
+
 
 ## D-900: Choices in SCR-850 and SCR-852
 

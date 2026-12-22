@@ -65,8 +65,8 @@ describe("Launch Week's objectives", () => {
         for (let talk = 0; talk < 3; talk += 1) {
           answerSocial(run, `${person}-at-work`, "good");
         }
-      expect(run.social.warmth).toBeGreaterThanOrEqual(25);
-      expect(run.social.competence).toBeGreaterThanOrEqual(10);
+      expect(run.social.vibe).toBeGreaterThanOrEqual(25);
+      expect(run.social.skill).toBeGreaterThanOrEqual(10);
     }
   });
 });
@@ -92,10 +92,10 @@ describe("Launch Week's social questions", () => {
 
   it("pay for reading: always pressing the same button earns far less", () => {
     const main = {
-      host: "warmth",
-      expert: "competence",
-      driver: "assertiveness",
-      keeper: "conventionality",
+      host: "vibe",
+      expert: "skill",
+      driver: "power",
+      keeper: "rules",
     } as const;
     const total = (choose: (run: WorkWeekRun, id: string) => void): number => {
       const { run } = new Playtest(launchWeek());

@@ -1,0 +1,100 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "fst-sounds",
+  "buildingId": "fb-full-scenario-test",
+  "mood": "Friendly and unhurried.",
+  "music": {
+    "default": "game-clock-in",
+    "floors": [
+      {
+        "floorId": "f1-floor",
+        "clipId": "game-clock-in"
+      },
+      {
+        "floorId": "f2-floor",
+        "clipId": "game-first-light"
+      },
+      {
+        "floorId": "f3-floor",
+        "clipId": "game-desk-bell-routine"
+      }
+    ]
+  },
+  "effects": [
+    {
+      "cue": "door",
+      "clipIds": [
+        "game-door",
+        "game-door-2"
+      ]
+    },
+    {
+      "cue": "door-locked",
+      "clipIds": [
+        "game-door-locked"
+      ]
+    },
+    {
+      "cue": "stairs",
+      "clipIds": [
+        "game-stairs"
+      ]
+    },
+    {
+      "cue": "elevator",
+      "clipIds": [
+        "game-elevator"
+      ]
+    },
+    {
+      "cue": "mail",
+      "clipIds": [
+        "game-mail"
+      ]
+    },
+    {
+      "cue": "task-done",
+      "clipIds": [
+        "game-task-done"
+      ]
+    },
+    {
+      "cue": "points",
+      "clipIds": [
+        "game-points"
+      ]
+    },
+    {
+      "cue": "minigame-win",
+      "clipIds": [
+        "game-minigame-win"
+      ]
+    },
+    {
+      "cue": "minigame-miss",
+      "clipIds": [
+        "game-minigame-miss"
+      ]
+    },
+    {
+      "cue": "meeting-start",
+      "clipIds": [
+        "game-meeting-start"
+      ]
+    }
+  ],
+  "greetings": {
+    "voices": [
+      "game-hello-low",
+      "game-hello-mid",
+      "game-hello-high"
+    ],
+    "people": [
+      {
+        "personId": "devon",
+        "clipId": "game-hello-high"
+      }
+    ]
+  }
+}

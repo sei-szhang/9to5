@@ -4,6 +4,7 @@ import { Button } from "../ui";
 import type { DayReport } from "../workweek";
 import { ObjectiveList } from "./Objectives";
 import { FIRST_TIME_HINT } from "./intro";
+import { weekdayName } from "./Scorecard";
 
 /**
  * The popup shown when a run starts: the first day's objectives and the first-time help line. Who
@@ -12,7 +13,7 @@ import { FIRST_TIME_HINT } from "./intro";
 export function IntroPopup(props: {
   /** The scenario's name. */
   readonly title: string;
-  /** Today's objectives, when the first day has some (SCR-531). */
+  /** The first day's objectives, when the first day has some (SCR-531). */
   readonly objectives?: DayReport | undefined;
   readonly onClose: () => void;
 }): JSX.Element {
@@ -30,7 +31,7 @@ export function IntroPopup(props: {
         <h2>{props.title}</h2>
         {props.objectives ? (
           <section class="intro__section">
-            <h3>Today's objectives</h3>
+            <h3>{weekdayName(0)}</h3>
             <ObjectiveList report={props.objectives} view="asked" />
             <p>Miss them and the run ends at 17:00.</p>
           </section>

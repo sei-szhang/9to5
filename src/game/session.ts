@@ -29,6 +29,7 @@ import {
   DAY_GAME_MINUTES,
   DAY_START_MINUTE,
   FixedStepLoop,
+  routeCrosses,
   type FloorChoice,
   type Simulation,
 } from "../sim";
@@ -63,8 +64,9 @@ import type { RunStats } from "./run-stats";
 import { entranceSpot, type RoomEntrance } from "../workweek";
 
 export { SPOT_USE_M };
-/** A door within this distance of a walking coworker (beyond its half width) is drawn open. */
-const WALKER_DOOR_M = 0.9;
+/** A walker's door opens this far ahead of them, and stays open this far behind (SCR-830). */
+const WALKER_DOOR_AHEAD_M = 1.2;
+const WALKER_DOOR_BEHIND_M = 0.9;
 
 /** How close (m) a click must land to a coworker to pick them. */
 const SPOT_CLICK_M = 0.8;
@@ -249,6 +251,11 @@ export interface ViewCone {
   readonly contains: (p: Vec2) => boolean;
 }
 
+/** What the session tells the sound player. */
+export type SessionSound =
+  | { readonly t: "floor"; readonly floorId: string }
+  | { readonly t: "cue"; readonly cue: "door" | "door-locked" | "stairs" | "elevator" };
+
 /** Options of {@link GameSession}. */
 export interface SessionOptions {
   readonly canvas: HTMLCanvasElement;
@@ -277,6 +284,8 @@ export interface SessionOptions {
   readonly access?: AccessState | undefined;
   /** The player is on a floor for the first time, so its map is now shown (SCR-350). */
   readonly onFloorDiscovered?: (floorName: string) => void;
+  /** The player changed floor, or did something that makes a sound (SCR-820). */
+  readonly onSound?: (sound: SessionSound) => void;
   /** A coworker who greets says hello to the player (once a day each, SCR-170). */
   readonly onGreet?: (coworkerId: string) => void;
   /** Coworkers in the player's room: seeing one reveals their personality type (SCR-670). */
@@ -414,6 +423,15 @@ export class GameSession {
     this.discovery.visitFloor(spawn.floorId);
     this.syncFloor();
     this.bindInput();
+    this.cleanups.push(
+      this.events.on("FloorChanged", ({ via }) => {
+        const link = this.sim.model.connectors.find((c) => c.connectorId === via);
+        this.cue(link?.kind === "elevator" ? "elevator" : "stairs");
+      }),
+      this.events.on("AccessRefused", () => {
+        this.cue("door-locked");
+      }),
+    );
     const stats = options.stats;
     if (stats) {
       this.cleanups.push(
@@ -649,6 +667,23 @@ export class GameSession {
 
   private doorKey = "";
   private floorLoads = 0;
+  /** The floor and its open doors at the last look, to hear a door open. */
+  private heardDoors: { floorId: string; open: ReadonlySet<string> } | undefined;
+
+  private cue(cue: Extract<SessionSound, { t: "cue" }>["cue"]): void {
+    this.options.onSound?.({ t: "cue", cue });
+  }
+
+  /** A door that opened for the player since the last look makes a sound; a walker's does not. */
+  private hearDoors(floorId: string, open: ReadonlySet<string>): void {
+    const before = this.heardDoors;
+    this.heardDoors = { floorId, open };
+    if (before?.floorId !== floorId) return;
+    const opened = [...open].some(
+      (id) => !before.open.has(id) && !this.sim.doors.isHeld(floorId, id),
+    );
+    if (opened) this.cue("door");
+  }
 
   /**
    * Moves the walking coworkers on with the game clock (SCR-110). Without a clock (no day length)
@@ -704,10 +739,17 @@ export class GameSession {
     );
     if (near.length === 0) return out;
     for (const d of model.geometry.doors) {
-      const c = d.door.center;
-      const r = d.door.width / 2 + WALKER_DOOR_M;
-      if (near.some((p) => Math.hypot(p.position[0] - c[0], p.position[1] - c[1]) <= r))
-        out.push(d.door.id);
+      const through = near.some((p) => {
+        const behind: Vec2 = [
+          p.position[0] - Math.cos(p.facing) * WALKER_DOOR_BEHIND_M,
+          p.position[1] - Math.sin(p.facing) * WALKER_DOOR_BEHIND_M,
+        ];
+        return (
+          routeCrosses(d, p.position, walkers.route(p.id), WALKER_DOOR_AHEAD_M) ||
+          routeCrosses(d, p.position, [behind], WALKER_DOOR_BEHIND_M)
+        );
+      });
+      if (through) out.push(d.door.id);
     }
     return out;
   }
@@ -724,6 +766,7 @@ export class GameSession {
     if (key === this.doorKey) return;
     this.doorKey = key;
     const open = this.sim.doors.openOn(model.floorId);
+    this.hearDoors(model.floorId, open);
     this.renderer.setOpenDoors(walking.length > 0 ? new Set([...open, ...walking]) : open);
     const shown = shownRooms(model, open, room);
     // A door left open far away shows its room, but only coming near it explores it (SCR-204).
@@ -1214,6 +1257,7 @@ export class GameSession {
     const model = this.sim.model;
     if (model.floorId === this.loadedFloor) return;
     this.loadedFloor = model.floorId;
+    this.options.onSound?.({ t: "floor", floorId: model.floorId });
     if (this.discovery.visitFloor(model.floorId)) {
       const name = this.spec.floors.find((f) => f.id === model.floorId)?.name ?? model.floorId;
       this.options.onFloorDiscovered?.(name);

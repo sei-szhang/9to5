@@ -40,6 +40,7 @@ content/user/my-office/
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
     social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  image-bank.json
+    audio-bank.json  audio/*.mp3|ogg|wav|m4a
     <game>-puzzles-bank.json   own minigame levels, only where the built-in ones will not do
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     the Manifest: how a variant uses the Library
@@ -47,6 +48,7 @@ content/user/my-office/
     avatars.json             the avatars (who the player can be)
     setup.json  furnishings.json  player-schedule-setup.json
     gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json
+    sounds.json
 ```
 
 The `.scnr` file is named after its folder (`my-office/my-office.scnr`) and works like a C#
@@ -173,7 +175,7 @@ The Full Scenario Test's package and its variants file, shortened:
         "hair": true, "hairColor": "#6b3e26", "face": "happy"
       }
     },
-    { "id": "joy", "firstName": "Joy", "adjust": { "reputation": 4, "social": { "warmth": 5 } } }
+    { "id": "joy", "firstName": "Joy", "adjust": { "reputation": 4, "social": { "vibe": 5 } } }
   ]
 }
 ```
@@ -248,7 +250,7 @@ lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&a
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
 | social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the coworker says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
-| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices | Personality or person IDs, and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
@@ -258,12 +260,35 @@ lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&a
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
 | pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}` | Image ids, blueprint rooms |
+| audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt | None |
+| sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts |
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
 meters.
+
+## Music and sound
+
+`cfg/sounds.json` (`9to5-sound-layout`) says what plays; `lib/audio-bank.json`
+(`9to5-audio-bank`) holds the clips. Both are optional. A file that is there must be the kind
+its name says, else it is a problem. A clip whose file is not there is passed over, so a
+scenario can list its sounds before they are made.
+
+**Built-in clips** ship with the game, and a layout names them like its own: the music
+`game-clock-in` and `game-first-light` (ChatGPT), `game-desk-bell-routine` and
+`game-before-the-first-cup` (Gemini); the effects `game-<cue>` (plus `game-door-2`); and the
+greetings `game-hello-low`, `-mid` and `-high`. A bank clip with the same id wins. An event or
+coworker with no file of the scenario's own gets the built-in sound, so only music needs files
+or a layout.
+
+- `music.floors[]` names a music clip per floor; `music.default` plays where none is named.
+- `effects[]` gives clips per `cue` (several are variations): `door`, `door-locked`, `stairs`,
+  `elevator`, `mail`, `task-done`, `points`, `minigame-win`, `minigame-miss`, `meeting-start`.
+- `greetings.voices[]` are voice clips coworkers share; `greetings.people[]` fixes one for a
+  person. A greeting plays when the player opens a coworker.
+- `mood` (layout) and each clip's `mood` go into the prompts an audio AI gets.
 
 ## Building finishes
 
@@ -344,7 +369,11 @@ Without results the three ranges are mapped to the answers at random on the run 
 
 A personality has an `id`, a `label` and what it stands for:
 
-- `capital`: one social capital (`competence`, `warmth`, `assertiveness`, `conventionality`); or
+The four social capitals are `skill`, `vibe`, `power` and `rules`. Files that use the earlier names
+(`competence`, `warmth`, `assertiveness`, `conventionality`) still load: they are renamed as they are
+read.
+
+- `capital`: one social capital (`skill`, `vibe`, `power`, `rules`); or
 - `capitals`: a list instead, two for a pair (in any order) or none for a neutral type; or
 - `color` only: a type that stands for no capital and changes nothing by itself.
 
@@ -354,16 +383,16 @@ The test scenarios use these types (a convention, not a rule of the format):
 
 | Type       | Capitals                        |
 | ---------- | ------------------------------- |
-| Expert     | competence                      |
-| Host       | warmth                          |
-| Driver     | assertiveness                   |
-| Keeper     | conventionality                 |
-| Mentor     | competence, warmth              |
-| Strategist | competence, assertiveness       |
-| Auditor    | competence, conventionality     |
-| Champion   | warmth, assertiveness           |
-| Diplomat   | warmth, conventionality         |
-| Captain    | assertiveness, conventionality  |
+| Expert     | skill                      |
+| Host       | vibe                          |
+| Driver     | power                   |
+| Keeper     | rules                 |
+| Mentor     | skill, vibe              |
+| Strategist | skill, power       |
+| Auditor    | skill, rules     |
+| Champion   | vibe, power           |
+| Diplomat   | vibe, rules         |
+| Captain    | power, rules  |
 | Regular    | none                            |
 
 Greetings, work talks and the AI chat manner follow the personality unless the person has their own:

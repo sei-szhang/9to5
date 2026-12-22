@@ -1,6 +1,19 @@
 import type { RunSnapshot, WorkWeekRun } from "../workweek";
+import type { AiLine } from "./ai-chat";
+import type { ChatEntry } from "./chat";
 import type { DiscoveryState } from "./discovery";
+import type { GameEvent } from "./events";
 import { isLastDay, type RunStats, type StatsSnapshot } from "./run-stats";
+
+/** What the chat window and the computer's AI Chat showed (SCR-781). */
+export interface RunLogs {
+  readonly events: readonly GameEvent[];
+  readonly chat: readonly ChatEntry[];
+  readonly ai: readonly AiLine[];
+}
+
+/** The logs before anything happened. */
+export const NO_LOGS: RunLogs = { events: [], chat: [], ai: [] };
 
 /**
  * A save made on the scorecard (SCR-039): the state at the start of `day` (the next morning).
@@ -13,6 +26,8 @@ export interface RunSave {
   readonly stats: StatsSnapshot;
   /** Explored rooms (map symbols, D-089); undefined before the 3D view exists. */
   readonly discovery: DiscoveryState | undefined;
+  /** Put back on a reload, so nothing from the abandoned time stays listed. */
+  readonly logs: RunLogs;
 }
 
 /** What a day end hands to Play's progress storage. */
@@ -50,8 +65,9 @@ export function daySave(
   run: WorkWeekRun | undefined,
   stats: RunStats,
   discovery: DiscoveryState | undefined,
+  logs: RunLogs = NO_LOGS,
 ): RunSave {
-  return { day: endedDay + 1, run: run?.snapshot(), stats: stats.snapshot(), discovery };
+  return { day: endedDay + 1, run: run?.snapshot(), stats: stats.snapshot(), discovery, logs };
 }
 
 /**

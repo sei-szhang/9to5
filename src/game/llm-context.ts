@@ -5,6 +5,7 @@ import {
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   type SocialAxis,
+  type SocialRange,
 } from "../workweek";
 
 /**
@@ -141,8 +142,8 @@ export const HOW_AM_I_DOING = "How am I doing so far?";
 
 /** What the scorer knows about the coworker beyond {@link NpcContext} (SCR-090). */
 export interface ScorerContext {
-  /** Typical delta per axis from the coworker's preset ranges, e.g. { competence: "0..+2" }. */
-  readonly leanings?: Readonly<Partial<Record<SocialAxis, string>>> | undefined;
+  /** The lowest and highest this coworker can give per axis; without it the whole scale. */
+  readonly span?: Readonly<Record<SocialAxis, SocialRange>> | undefined;
   /** The player's messages this coworker already scored (newest last, at most a few). */
   readonly earlier?: readonly string[] | undefined;
 }
@@ -153,27 +154,30 @@ const MAX_EARLIER = 3;
 /** Longest earlier message quoted in the scoring prompt. */
 const EARLIER_CHARS = 80;
 
-/** Axis names with their poles, for the scorer: "competence (clueless -3..+3 capable)". */
-const AXES_TEXT = SOCIAL_AXES.map((a) => {
-  const i = SOCIAL_AXIS_INFO[a];
-  const max = String(SOCIAL_DELTA_MAX);
-  return `${a} (${i.low} -${max}..+${max} ${i.high})`;
-}).join(", ");
+/** Axis names with their ranges and poles, for the scorer: "skill (clueless -3 to 3 capable)". */
+function axesText(span: ScorerContext["span"]): string {
+  return SOCIAL_AXES.map((a) => {
+    const i = SOCIAL_AXIS_INFO[a];
+    const min = String(span?.[a].min ?? -SOCIAL_DELTA_MAX);
+    const max = String(span?.[a].max ?? SOCIAL_DELTA_MAX);
+    return `${a} (${i.low} ${min} to ${max} ${i.high})`;
+  }).join(", ");
+}
 
 const SCORER_RULES =
   "Judge only the player's last message, as this coworker would perceive it. Guardrails: " +
-  "1) fit the coworker's manner and leanings (what impresses one person may annoy another); " +
+  "1) fit the coworker's manner and ranges (what impresses one person may annoy another); " +
   "2) a message that repeats the sentiment of an earlier one scores 0 on every axis; " +
   "3) no halo effect: score each axis on its own evidence, most messages move only one or two " +
-  "axes, flattery or politeness alone is not competence, and negatives are allowed; " +
+  "axes, flattery or politeness alone is not skill, and negatives are allowed; " +
   "4) 0 means not enough information. " +
-  'Reply with JSON only, exactly: {"competence":n,"warmth":n,"assertiveness":n,"conventionality":n} ' +
-  `with whole numbers n from -${String(SOCIAL_DELTA_MAX)} to ${String(SOCIAL_DELTA_MAX)}. ` +
-  "Use the whole scale: a clear impression is worth more than a point or two.";
+  'Reply with JSON only, exactly: {"skill":n,"vibe":n,"power":n,"rules":n} ' +
+  "with whole numbers n inside each axis's range. " +
+  "Use the whole range: a clear impression is worth more than a point or two.";
 
 /**
  * Prompt for the social-capital scorer (round-3 item 37, SCR-090): the shared base block, the
- * coworker and their leanings, the player's earlier scored messages to this coworker (so a repeat
+ * coworker and their ranges, the player's earlier scored messages to this coworker (so a repeat
  * scores 0), the guardrails, and only the player's last message. Replies are strict JSON, checked
  * by `parseScores`.
  */
@@ -186,17 +190,11 @@ export function scoringMessages(
   const who = `Coworker: ${npc.name}${npc.title ? `, ${npc.title}` : ""}${
     npc.personality ? `; manner: ${npc.personality}` : ""
   }.`;
-  const lean = ctx.leanings
-    ? SOCIAL_AXES.filter((a) => ctx.leanings?.[a])
-        .map((a) => `${a} ${ctx.leanings?.[a] ?? ""}`)
-        .join(", ")
-    : "";
   const earlier = (ctx.earlier ?? [])
     .slice(-MAX_EARLIER)
     .map((t) => `"${truncate(t, EARLIER_CHARS)}"`)
     .join("; ");
-  const parts = [contextBlock(world), who, `Axes: ${AXES_TEXT}.`];
-  if (lean) parts.push(`Leanings: ${lean}.`);
+  const parts = [contextBlock(world), who, `Axes: ${axesText(ctx.span)}.`];
   if (earlier) parts.push(`Already scored from the player: ${earlier}.`);
   parts.push(SCORER_RULES);
   return [

@@ -6,14 +6,14 @@
     {
       "id": "driver",
       "label": "Driver",
-      "capital": "assertiveness"
+      "capital": "power"
     },
     {
       "id": "auditor",
       "label": "Auditor",
       "capitals": [
-        "competence",
-        "conventionality"
+        "skill",
+        "rules"
       ]
     },
     {

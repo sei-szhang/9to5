@@ -8,7 +8,10 @@ export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from ".
 export {
   buildScenarioWorld,
   startSpawn,
+  entranceSpot,
+  roomCenter,
   COWORKER_REACH_M,
+  type RoomEntrance,
   type PlacedCoworker,
   type PlacedFurnishing,
   type ScenarioWorld,
@@ -37,14 +40,19 @@ export {
   type Earning,
   type RunSnapshot,
   type CoworkerView,
+  type CalendarEntry,
   type InboxMessage,
+  type MeetingState,
+  type MeetingStatusChange,
   type Offer,
+  type TeleportCheck,
   type SudokuState,
   type TalkDone,
   type TaskAttempt,
   type TriviaState,
 } from "./run";
 export * from "./tasklist";
+export * from "./meetings";
 export * from "./help";
 export {
   departures,

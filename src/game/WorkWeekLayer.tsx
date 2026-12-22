@@ -4,7 +4,10 @@ import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
 import {
   basePp,
+  formatClock,
+  minutesOf,
   WorkWeekRun,
+  type Meeting,
   type BadgeKind,
   type Scenario,
   type TalkDone,
@@ -14,13 +17,15 @@ import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import type { ComputerApp } from "./ComputerScreen";
+import { CalendarPanel, MeetingCard, type TeleportFn } from "./Calendar";
 import "./workweek.css";
 
 /** An open Work Week panel. */
 export type WorkWeekModal =
   | { readonly t: "coworker"; readonly id: string }
   | { readonly t: "task"; readonly id: string }
-  | { readonly t: "tasks" };
+  | { readonly t: "tasks" }
+  | { readonly t: "calendar" };
 
 const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
   ambient: "Chat",
@@ -104,6 +109,8 @@ export function WorkWeekLayer(props: {
   readonly notify: WorkWeekNotify;
   /** An LLM is connected (social capital comes from chat then). */
   readonly llmOn?: boolean;
+  /** Moves the player to a meeting room's door (the calendar teleport, SCR-140). */
+  readonly onTeleport?: TeleportFn;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
   useRun(run);
@@ -134,6 +141,9 @@ export function WorkWeekLayer(props: {
           {modal?.t === "task" ? (
             <TaskPanel run={run} attemptId={modal.id} onClose={close} />
           ) : null}
+          {modal?.t === "calendar" ? (
+            <CalendarPanel run={run} onClose={close} onTeleport={props.onTeleport} />
+          ) : null}
           {modal?.t === "tasks" ? (
             <TaskListPanel
               run={run}
@@ -149,9 +159,14 @@ export function WorkWeekLayer(props: {
   );
 }
 
-/** T opens the task list, and closes any open Work Week panel (typing in a field is exempt). */
+/**
+ * T opens the task list and C the calendar; either closes any open Work Week panel (typing in a
+ * field is exempt).
+ */
 function isTasksKey(e: KeyboardEvent): boolean {
-  if ((!isKey(e, "tasks") && !isKey(e, "cancel")) || e.repeat) return false;
+  if ((!isKey(e, "tasks") && !isKey(e, "calendar") && !isKey(e, "cancel")) || e.repeat) {
+    return false;
+  }
   if (e.ctrlKey || e.metaKey || e.altKey) return false;
   const t = e.target as HTMLElement | null;
   return t?.tagName !== "INPUT" && t?.tagName !== "TEXTAREA";
@@ -170,15 +185,15 @@ function useTasksHotkey(
       const s = state.current;
       if (s.blocked) return;
       if (isKey(e, "cancel")) {
-        // Esc closes the task list; other panels close themselves.
-        if (s.modal?.t !== "tasks") return;
+        // Esc closes the task list and the calendar; other panels close themselves.
+        if (s.modal?.t !== "tasks" && s.modal?.t !== "calendar") return;
         e.stopImmediatePropagation();
         s.setModal(undefined);
         return;
       }
       e.preventDefault();
       e.stopImmediatePropagation();
-      s.setModal(s.modal ? undefined : { t: "tasks" });
+      s.setModal(s.modal ? undefined : { t: isKey(e, "calendar") ? "calendar" : "tasks" });
     };
     // Capture and registered at mount, so it runs before an open panel's own key trap.
     window.addEventListener("keydown", onKey, { capture: true });
@@ -203,11 +218,39 @@ function TaskListPanel(props: {
           </button>
         </div>
         <div class="ww-panel__body">
+          <PendingInvitations run={props.run} />
           <TasksList run={props.run} onOpen={props.onOpen} />
         </div>
       </div>
     </div>
   );
+}
+
+/** Meeting invitations still waiting for an answer (round 3 item 27: a "meeting invitation" task). */
+function PendingInvitations(props: { readonly run: WorkWeekRun }): JSX.Element | null {
+  const pending = props.run
+    .calendar()
+    .filter(
+      (e) =>
+        e.meeting.invitationId !== undefined &&
+        e.state.rsvp === "none" &&
+        (e.status === "not-started" || e.status === "starting"),
+    );
+  if (pending.length === 0) return null;
+  return (
+    <section aria-label="Meeting invitations">
+      <h3 class="ww-cal__heading">Meeting invitations</h3>
+      {pending.map((e) => (
+        <MeetingCard key={e.meeting.id} run={props.run} entry={e} />
+      ))}
+    </section>
+  );
+}
+
+/** "New on your calendar: Team stand-up, Monday 11:00 AM." */
+export function revealNotice(m: Meeting): string {
+  const day = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][m.day] ?? "";
+  return `New on your calendar: ${m.title}, ${day} ${formatClock(minutesOf(m.start))}.`;
 }
 
 /**
@@ -236,6 +279,9 @@ function useNotifications(
       }),
       run.onTalkDone((t) => {
         send.current("reward", talkNotice(t));
+      }),
+      run.onMeetingRevealed((m) => {
+        send.current("mail", revealNotice(m));
       }),
     ];
     return () => {

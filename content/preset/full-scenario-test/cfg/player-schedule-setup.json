@@ -53,8 +53,17 @@
           ]
         }
       ],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
+      "meetingsToSelect": 1,
+      "meetingCandidates": [
+        {
+          "id": "mon-stand-up",
+          "meetingId": "team-stand-up",
+          "start": "11:00",
+          "end": "11:30",
+          "roomKey": "upstairs-conference",
+          "appearsAt": "10:00"
+        }
+      ]
     },
     {
       "day": "tue",
@@ -146,8 +155,16 @@
           ]
         }
       ],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
+      "meetingsToSelect": 1,
+      "meetingCandidates": [
+        {
+          "id": "thu-review",
+          "meetingId": "weekly-review",
+          "start": "10:00",
+          "end": "10:45",
+          "roomKey": "meeting-room"
+        }
+      ]
     },
     {
       "day": "fri",

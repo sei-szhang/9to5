@@ -7,6 +7,29 @@ const box = { fill: "#e8eef7", stroke: "#4a5d7a", "stroke-width": 2 } as const;
 
 /** Simple inline diagrams, one per {@link HelpDiagram}. */
 const DIAGRAMS: Readonly<Record<HelpDiagram, () => JSX.Element>> = {
+  calendar: () => (
+    <svg
+      viewBox="0 0 400 90"
+      role="img"
+      aria-label="A day from 9 to 5 with two meetings and a line at the current time"
+    >
+      <rect x={10} y={30} width={380} height={40} rx={4} {...box} />
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((h) => (
+        <g key={h}>
+          <path d={`M${10 + h * 47.5} 30 v40`} stroke="#b7c3d6" stroke-width="1" />
+          <text x={10 + h * 47.5} y={22} text-anchor="middle" font-size="10" fill="#1b2433">
+            {String(((h + 8) % 12) + 1)}
+          </text>
+        </g>
+      ))}
+      <rect x={105} y={36} width={24} height={28} rx={3} fill="#7e57c2" />
+      <rect x={295} y={36} width={36} height={28} rx={3} fill="#7e57c2" />
+      <path d="M200 26 v48" stroke="#e53935" stroke-width="2" />
+      <text x={200} y={86} text-anchor="middle" font-size="10" fill="#1b2433">
+        now
+      </text>
+    </svg>
+  ),
   flow: () => (
     <svg viewBox="0 0 400 80" role="img" aria-label="Morning, tasks, 5 PM scorecard, next day">
       {["9 AM Start", "Do tasks", "5 PM Recap", "Next day"].map((t, i) => (

@@ -1,0 +1,30 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "id": "test-meetings-schedule-bank",
+  "emails": [
+    {
+      "id": "meeting-invite",
+      "sender": "Office coordinator",
+      "subject": "Meeting invitation",
+      "body": "You are invited to a short meeting in conference room 104 this morning. Accept or decline below; it is on your calendar (C)."
+    }
+  ],
+  "meetings": [
+    {
+      "id": "morning-sync",
+      "title": "Morning sync",
+      "taskIds": [
+        "meeting-purpose",
+        "meeting-delivery"
+      ]
+    },
+    {
+      "id": "pop-up-huddle",
+      "title": "Pop-up huddle",
+      "taskIds": [
+        "meeting-delivery"
+      ]
+    }
+  ]
+}

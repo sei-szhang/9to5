@@ -112,8 +112,9 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
 function MapHint(): JSX.Element {
   return (
     <p class="play__map-hint">
-      Click a room to walk there. Symbols mark computers and people in rooms you have explored;
-      hover one to see what it is. Rooms on other floors are reached by stairs or elevator.
+      Click a room to walk there. Symbols mark computers and people in rooms you have explored, and
+      every meeting room (purple); hover one to see what it is. Rooms on other floors are reached by
+      stairs or elevator.
     </p>
   );
 }

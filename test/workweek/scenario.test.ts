@@ -147,6 +147,24 @@ describe("Work Week rejections", () => {
       /non-overlapping meetings/,
     ],
     [
+      "unannounced meeting that appears after it starts",
+      "cfg/player-schedule-setup.json",
+      (d) => (d.days[0].meetingCandidates[0].appearsAt = "11:00"),
+      /appearsAt 11:00 must be from 09:00 and before the meeting starts/,
+    ],
+    [
+      "invited meeting that also has appearsAt",
+      "cfg/player-schedule-setup.json",
+      (d) => (d.days[2].meetingCandidates[0].appearsAt = "10:00"),
+      /cannot also have appearsAt/,
+    ],
+    [
+      "meeting ending after 16:30",
+      "cfg/player-schedule-setup.json",
+      (d) => (d.days[3].meetingCandidates[0].end = "16:45"),
+      /must start by 09:00 and end by 16:30/,
+    ],
+    [
       "bad Sudoku givens",
       "lib/sudoku-puzzles-bank.json",
       (d) => {

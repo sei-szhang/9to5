@@ -158,6 +158,15 @@ try {
   await tasks.waitFor({ timeout: TIMEOUT });
   await page.keyboard.press("Escape");
   await tasks.waitFor({ state: "detached", timeout: TIMEOUT });
+  step = "calendar: C opens, week view, Esc closes";
+  const calendar = page.getByRole("dialog", { name: "Calendar" });
+  await page.keyboard.press("KeyC");
+  await calendar.waitFor({ timeout: TIMEOUT });
+  await calendar.getByRole("button", { name: "Week" }).click();
+  await shot("calendar-week");
+  await page.keyboard.press("Escape");
+  await calendar.waitFor({ state: "detached", timeout: TIMEOUT });
+  step = "G opens Settings";
   // G opens Settings.
   await page.keyboard.press("KeyG");
   await settings.waitFor({ timeout: TIMEOUT });
@@ -476,7 +485,38 @@ try {
   await mine.getByRole("button", { name: /Delete/ }).click();
   await mine.getByRole("button", { name: /Delete/ }).click();
 } catch (e) {
-  await shot(`failed-${step.replaceAll(" ", "-")}`).catch(() => undefined);
+  await shot(`failed-${step.replace(/[^a-z0-9]+/gi, "-")}`).catch(() => undefined);
+  const where = await page
+    .evaluate(() => {
+      const doc = globalThis.document;
+      const a = doc.activeElement;
+      const dialogs = [...doc.querySelectorAll('[role="dialog"]')].map((d) =>
+        d.getAttribute("aria-label"),
+      );
+      return `focus=${a ? `${a.tagName}.${String(a.className)} "${(a.textContent ?? "").slice(0, 40)}"` : "none"} dialogs=${JSON.stringify(dialogs)}`;
+    })
+    .catch(() => "page unavailable");
+  console.log(`state at failure: ${where}`);
+  const keyTrace = await page
+    .evaluate(async () => {
+      const seen = [];
+      const w = globalThis;
+      const capture = (e) => seen.push(`window-capture:${e.code}`);
+      const bubble = (e) => seen.push(`window-bubble:${e.code}:${String(e.defaultPrevented)}`);
+      w.addEventListener("keydown", capture, { capture: true });
+      w.addEventListener("keydown", bubble);
+      w.document.body.dispatchEvent(
+        new w.KeyboardEvent("keydown", { code: "KeyG", key: "g", bubbles: true }),
+      );
+      await new Promise((r) => setTimeout(r, 300));
+      w.removeEventListener("keydown", capture, { capture: true });
+      w.removeEventListener("keydown", bubble);
+      const menus = w.document.querySelectorAll('[role="menu"]').length;
+      const settings = w.document.querySelectorAll('[aria-label="Settings"]').length;
+      return `${seen.join(",")} menus=${String(menus)} settingsNow=${String(settings)}`;
+    })
+    .catch((err) => `trace failed: ${String(err)}`);
+  console.log(`key trace: ${keyTrace}`);
   errors.push(
     `step "${step}": ${e instanceof Error ? e.message.split("\n").slice(0, 4).join(" | ") : String(e)}`,
   );

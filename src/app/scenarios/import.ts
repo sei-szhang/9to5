@@ -114,7 +114,7 @@ export async function importFromFile(storage: StoragePort, file: File): Promise<
   const assets = new Map<string, Uint8Array>();
   for (const e of entries) {
     if (/\.(json|scnr)$/i.test(e.path)) texts.set(e.path, dec.decode(e.data));
-    else if (/\.(glb|svg|png|jpe?g)$/i.test(e.path)) assets.set(e.path, e.data);
+    else if (/\.(glb|svg|png|jpe?g|mp3|ogg|wav|m4a)$/i.test(e.path)) assets.set(e.path, e.data);
   }
   const found = scenarioInTree(texts, assets);
   if (!found) return { message: `${file.name} holds no .scnr file, so nothing was imported.` };

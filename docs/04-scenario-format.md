@@ -40,6 +40,7 @@ content/user/my-office/
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
     social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  image-bank.json
+    audio-bank.json  audio/*.mp3|ogg|wav|m4a
     <game>-puzzles-bank.json   own minigame levels, only where the built-in ones will not do
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     the Manifest: how a variant uses the Library
@@ -47,6 +48,7 @@ content/user/my-office/
     avatars.json             the avatars (who the player can be)
     setup.json  furnishings.json  player-schedule-setup.json
     gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json
+    sounds.json
 ```
 
 The `.scnr` file is named after its folder (`my-office/my-office.scnr`) and works like a C#
@@ -252,12 +254,35 @@ lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&a
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
 | pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}` | Image ids, blueprint rooms |
+| audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt | None |
+| sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts |
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
 meters.
+
+## Music and sound
+
+`cfg/sounds.json` (`9to5-sound-layout`) says what plays; `lib/audio-bank.json`
+(`9to5-audio-bank`) holds the clips. Both are optional. A file that is there must be the kind
+its name says, else it is a problem. A clip whose file is not there is passed over, so a
+scenario can list its sounds before they are made.
+
+**Built-in clips** ship with the game, and a layout names them like its own: the music
+`game-clock-in` and `game-first-light` (ChatGPT), `game-desk-bell-routine` and
+`game-before-the-first-cup` (Gemini); the effects `game-<cue>` (plus `game-door-2`); and the
+greetings `game-hello-low`, `-mid` and `-high`. A bank clip with the same id wins. An event or
+coworker with no file of the scenario's own gets the built-in sound, so only music needs files
+or a layout.
+
+- `music.floors[]` names a music clip per floor; `music.default` plays where none is named.
+- `effects[]` gives clips per `cue` (several are variations): `door`, `door-locked`, `stairs`,
+  `elevator`, `mail`, `task-done`, `points`, `minigame-win`, `minigame-miss`, `meeting-start`.
+- `greetings.voices[]` are voice clips coworkers share; `greetings.people[]` fixes one for a
+  person. A greeting plays when the player opens a coworker.
+- `mood` (layout) and each clip's `mood` go into the prompts an audio AI gets.
 
 ## Building finishes
 

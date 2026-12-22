@@ -1,0 +1,101 @@
+import { useEffect, useMemo } from "preact/hooks";
+import type { SessionSound } from "../session";
+import type { Scenario, SoundCue, TaskAttempt, WorkWeekRun } from "../../workweek";
+import { scenarioSounds } from "./plan";
+import { SoundPlayer, type Volumes } from "./player";
+
+/** The cue of a finished task: a miss, a game won, or plain work done. */
+export function completionCue(a: TaskAttempt): SoundCue {
+  if (a.outcome === "failed" || a.quality === 0) return "minigame-miss";
+  return a.game || a.sudoku ? "minigame-win" : "task-done";
+}
+
+/** Plays the cues of what happens in a run: mail, meetings, tasks and points. */
+export function runSounds(run: WorkWeekRun, play: (cue: SoundCue) => void): () => void {
+  let mail = run.inbox.length;
+  const points = (): void => {
+    play("points");
+  };
+  const offs = [
+    run.subscribe(() => {
+      if (run.inbox.length > mail) play("mail");
+      mail = run.inbox.length;
+    }),
+    run.onMeetingStatus(({ status }) => {
+      if (status === "starting") play("meeting-start");
+    }),
+    run.onCompleted((a) => {
+      play(completionCue(a));
+    }),
+    run.onMeetingAnswer((change) => {
+      if (change > 0) play("points");
+    }),
+    run.onTalkDone(points),
+    run.onSocialAward(points),
+    run.onMeetingDone(points),
+    run.onEpicCompleted(points),
+  ];
+  return () => {
+    for (const off of offs) off();
+  };
+}
+
+/**
+ * Starts `player` at the first click, tap or key (at once when the page had one) and silences it
+ * while the tab is hidden. Returns how to stop listening.
+ */
+export function attachPlayer(player: SoundPlayer): () => void {
+  const unlock = (): void => {
+    player.unlock();
+  };
+  const hidden = (): void => {
+    player.setHidden(document.hidden);
+  };
+  const events = ["pointerdown", "keydown", "touchend"] as const;
+  for (const e of events) window.addEventListener(e, unlock, { capture: true });
+  document.addEventListener("visibilitychange", hidden);
+  // Coming from another screen, the click that led here already allows sound.
+  if ("userActivation" in navigator && navigator.userActivation.hasBeenActive) unlock();
+  return () => {
+    for (const e of events) window.removeEventListener(e, unlock, { capture: true });
+    document.removeEventListener("visibilitychange", hidden);
+  };
+}
+
+/**
+ * The sound of one Play screen: a player when the scenario has sounds, started by the first click,
+ * tap or key, silent while the tab is hidden and closed on leaving.
+ */
+export function useSounds(
+  scenario: Scenario | undefined,
+  run: WorkWeekRun | undefined,
+  volumes: Volumes,
+): { player: SoundPlayer | undefined; hear: (sound: SessionSound) => void } {
+  const player = useMemo(() => {
+    const plan = scenarioSounds(scenario);
+    return plan && new SoundPlayer(plan, volumes);
+  }, [scenario]);
+  useEffect(() => {
+    player?.setVolumes(volumes);
+  }, [player, volumes.muted, volumes.music, volumes.effects, volumes.voices]);
+  useEffect(() => {
+    if (!player) return;
+    const off = attachPlayer(player);
+    if (navigator.webdriver) (globalThis as Record<string, unknown>).__nineToFiveSounds = player;
+    return () => {
+      off();
+      player.dispose();
+    };
+  }, [player]);
+  useEffect(() => {
+    if (!player || !run) return;
+    return runSounds(run, (cue) => {
+      player.cue(cue);
+    });
+  }, [player, run]);
+  const hear = (sound: SessionSound): void => {
+    if (sound.t === "floor") player?.setFloor(sound.floorId);
+    else player?.cue(sound.cue);
+  };
+  return { player, hear };
+}

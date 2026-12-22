@@ -514,3 +514,19 @@
     min-width: 6rem;
   }
 }
+
+/* Library → Audio → Preview: one row per clip, buttons at the end (SCR-820). */
+.scn-sounds {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+.scn-sounds li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}

@@ -118,7 +118,8 @@
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "access": "cfg/access.json"
+        "access": "cfg/access.json",
+        "sounds": "cfg/sounds.json"
       }
     },
     {
@@ -220,7 +221,8 @@
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "access": "cfg/access.json"
+        "access": "cfg/access.json",
+        "sounds": "cfg/sounds.json"
       }
     }
   ]

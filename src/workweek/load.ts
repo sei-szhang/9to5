@@ -29,6 +29,8 @@ const OPTIONAL_SLOTS: typeof SLOTS = [
   ["socialQuestionBank", "9to5-social-question-bank"],
   ["imageBank", "9to5-image-bank"],
   ["pictures", "9to5-picture-layout"],
+  ["audioBank", "9to5-audio-bank"],
+  ["sounds", "9to5-sound-layout"],
 ];
 
 /** Result of {@link loadScenarioFiles}: the files when every schema check passed. */

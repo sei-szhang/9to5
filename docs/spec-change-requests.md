@@ -1448,6 +1448,24 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human saw into Launch Week's workshop through its closed door.
 - Impact on other modules / phases: `world` geometry (`enclosed` of a slab). No data-format change.
 
+## SCR-820: Music and sound effects
+
+- Date / milestone: 2026-12-22 / sound.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Music and sound"); 06-screens-and-editor.md §2, §5.
+- Change: a scenario may have an audio bank (Library, `lib/audio-bank.json`, files in `lib/audio/`) and a sound layout (Manifest, `cfg/sounds.json`): music per floor, sounds for ten events, and wordless greeting voices for coworkers. A missing file is silent. Settings has an Audio tab after Graphics and display (mute; music, effects and voice volumes). The Audio element's Create from AI gives one prompt per file for any audio AI, built from the scenario.
+- Reason: human asked for it.
+- Impact on other modules / phases: `workweek`, `game`, `sim` (an `AccessRefused` event), settings, editor. Additive data format; older scenarios are unchanged and silent.
+
+## SCR-821: Built-in sounds, menu music player, music in the test scenarios
+
+- Date / milestone: 2026-12-22 / sound.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Music and sound"); 06-screens-and-editor.md.
+- Change: the game ships four music tracks (two made by ChatGPT, two by Gemini) and its own sound effects and greetings, once each, under ids starting `game-`. A layout may name them like clips of its own bank; a bank clip with the same id wins. Effects and greetings now play by default: a cue or coworker with no file of the scenario's own gets the built-in one, also in a scenario with no sound layout. Music still plays only where a layout names it. The built file's CSP allows `media-src data: blob:` (doc 02), without which the editor's Play buttons of SCR-820 did nothing. The main menu screens have a small player bottom right (previous, play or pause, next, repeat, shuffle, mute) showing each track's title and maker; its mute, repeat and shuffle are kept in settings (`audio.menu`). The test scenarios with a variant use the four tracks as floor music.
+- Reason: human asked for the player, the tracks in the test scenarios and ready-made effects.
+- Impact on other modules / phases: `workweek` (built-in clip list), `game`, `app`, settings. Replaces the optional `main-menu.*` file of SCR-820. A missing file is no longer silent for effects and greetings. The built 9to5.html grows by about 6 MB, nearly all music.
+
 ## SCR-864: A legend under the maps
 
 - Date / milestone: 2026-12-22 / testing feedback.

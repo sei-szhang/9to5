@@ -117,6 +117,8 @@ export interface ScenarioPaths {
   readonly decorationBank?: string;
   readonly imageBank?: string;
   readonly pictures?: string;
+  readonly audioBank?: string;
+  readonly sounds?: string;
   readonly socialQuestionBank?: string;
   readonly endings?: string;
 }
@@ -615,6 +617,8 @@ export interface ScenarioFiles {
   readonly decorationBank: DecorationBank | undefined;
   readonly imageBank: ImageBank | undefined;
   readonly pictures: PictureLayout | undefined;
+  readonly audioBank: AudioBank | undefined;
+  readonly sounds: SoundLayout | undefined;
   /** Questions for "Test social interaction" without an LLM (SCR-160); a built-in one if absent. */
   readonly socialQuestionBank: SocialQuestionBank | undefined;
 }
@@ -626,4 +630,65 @@ export interface ScenarioProblem {
   readonly message: string;
   /** A warning is shown to the author but stops neither saving nor playing (SCR-332). */
   readonly severity?: "warning";
+}
+
+/** What can make a sound effect, in the order the editor lists them. */
+export const SOUND_CUES = [
+  "door",
+  "door-locked",
+  "stairs",
+  "elevator",
+  "mail",
+  "task-done",
+  "points",
+  "minigame-win",
+  "minigame-miss",
+  "meeting-start",
+] as const;
+/** Something that happens in play and can make a sound. */
+export type SoundCue = (typeof SOUND_CUES)[number];
+
+/** Music loops; effects and voices play once. */
+export type ClipKind = "music" | "effect" | "voice";
+
+/** One sound of the audio bank. */
+export interface AudioClip {
+  readonly id: string;
+  readonly label: string;
+  readonly kind: ClipKind;
+  /** The file, relative to the bank. */
+  readonly file: string;
+  /** How it should sound; added to the prompt an audio AI gets. */
+  readonly mood?: string;
+}
+
+/** `9to5-audio-bank`: the sounds a scenario can play. */
+export interface AudioBank {
+  readonly format: "9to5-audio-bank";
+  readonly version: 1;
+  readonly id: string;
+  readonly clips: readonly AudioClip[];
+}
+
+/** `9to5-sound-layout`: which clip plays on which floor and for which event. */
+export interface SoundLayout {
+  readonly format: "9to5-sound-layout";
+  readonly version: 1;
+  readonly id: string;
+  readonly buildingId: string;
+  /** The feel of the whole scenario's music, for the prompts. */
+  readonly mood?: string;
+  readonly music?: {
+    /** Plays on a floor that names no music of its own. */
+    readonly default?: string;
+    readonly floors?: readonly { readonly floorId: string; readonly clipId: string }[];
+  };
+  /** Several clips for one cue are variations: one is picked each time. */
+  readonly effects?: readonly { readonly cue: SoundCue; readonly clipIds: readonly string[] }[];
+  readonly greetings?: {
+    /** The voices coworkers share out between them. */
+    readonly voices: readonly string[];
+    /** A coworker who always has one voice. */
+    readonly people?: readonly { readonly personId: string; readonly clipId: string }[];
+  };
 }

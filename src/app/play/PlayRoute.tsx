@@ -195,7 +195,7 @@ export function PlayRoute(props: {
   return (
     <PlayScreen
       spec={state.spec}
-      graphics={settings.graphics satisfies PlayGraphics}
+      graphics={{ ...settings.graphics, uiScale: settings.ui.scale } satisfies PlayGraphics}
       seed={state.seed ?? seed}
       start={playStartOf(location.hash) ?? "random"}
       scene={state.scene}

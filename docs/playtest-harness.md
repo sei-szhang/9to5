@@ -61,6 +61,9 @@ artifact (kept 14 days). Locally, Playwright's Chromium is used, or set `CHROME_
 To cover another screen, add a step with `page.goto`/clicks, a `waitFor` on something that only
 exists when it works, and a `shot("n-name")`.
 
+The last part (`tools/smoke-mobile.mjs`) repeats the Play HUD, Task board, Calendar, Chat and UI scale 130% on an
+iPhone 13 and a Pixel 7 profile and fails when a panel leaves the screen or HUD blocks overlap. Add a new panel's selector to `PANELS` there.
+
 ## Timeouts
 
 The unit project (which includes `test/e2e/`) uses a 20 s test timeout and a 30 s hook timeout (`vitest.config.ts`, #112). Loading a whole scenario took up to 6 s on a busy CI runner, which flaked the old 5 s default.

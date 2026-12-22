@@ -33,51 +33,6 @@
         "hairColor": "#000000",
         "face": "sad"
       }
-    },
-    {
-      "id": "joy",
-      "firstName": "Joy",
-      "person": {
-        "top": "suit",
-        "bottom": "pants",
-        "bottomColor": "#5a2f2f",
-        "height": "medium",
-        "size": "medium",
-        "skinColor": "#c68642",
-        "clothingColor": "#2E8B57",
-        "hair": true,
-        "hairColor": "#1c1c1c",
-        "face": "happy"
-      },
-      "adjust": {
-        "reputation": 4,
-        "social": {
-          "vibe": 5
-        }
-      }
-    },
-    {
-      "id": "rex",
-      "firstName": "Rex",
-      "person": {
-        "top": "hoodie",
-        "bottom": "long-skirt",
-        "bottomColor": "#1f4d3a",
-        "height": "tall",
-        "size": "medium",
-        "skinColor": "#e0ac69",
-        "clothingColor": "#4A5568",
-        "hair": true,
-        "hairColor": "#a0522d",
-        "face": "sad"
-      },
-      "adjust": {
-        "reputation": -8,
-        "social": {
-          "vibe": -20,
-          "skill": 10
-        }
-      }
     }
   ]
 }

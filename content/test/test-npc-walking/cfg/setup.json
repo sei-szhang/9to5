@@ -1,0 +1,187 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "test-npc-walking-setup",
+  "buildingId": "fb-full-scenario-test",
+  "coworkerPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "priya-wanders",
+      "personId": "priya",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        6,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "random",
+          "rooms": [
+            "f1-office-west",
+            "f1-office-east",
+            "f1-conference",
+            "f1-corridor"
+          ]
+        },
+        "when": {
+          "type": "random",
+          "everyMinutes": {
+            "min": 5,
+            "max": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "theo-mail-round",
+      "personId": "theo",
+      "floorId": "f1-floor",
+      "spaceId": "f1-corridor",
+      "at": [
+        3,
+        7
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "route",
+          "rooms": [
+            "f1-office-east",
+            "f1-conference",
+            "f1-office-west",
+            "f1-corridor"
+          ]
+        },
+        "when": {
+          "type": "random",
+          "everyMinutes": {
+            "min": 5,
+            "max": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "lena-meetings",
+      "personId": "lena",
+      "floorId": "f1-floor",
+      "spaceId": "f1-corridor",
+      "at": [
+        6,
+        7
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "route",
+          "rooms": [
+            "f1-office-west",
+            "f1-kitchen",
+            "f1-corridor"
+          ]
+        },
+        "when": {
+          "type": "scheduled",
+          "times": [
+            "09:02",
+            "09:15",
+            "09:30",
+            "09:45",
+            "10:00",
+            "10:30",
+            "11:00",
+            "11:30",
+            "12:00",
+            "13:00",
+            "14:00",
+            "15:00",
+            "16:00"
+          ]
+        }
+      }
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": []
+}

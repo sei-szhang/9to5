@@ -1,0 +1,31 @@
+{
+  "format": "9to5-variants",
+  "version": 3,
+  "id": "test-task-chains-variants",
+  "variants": [
+    {
+      "id": "alice",
+      "helpCooldownHours": 2,
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "avatar": "alice",
+      "intro": {
+        "background": "A short visit to Northwind Logistics to try one thing.",
+        "level": "A test of task chains.",
+        "role": "You are {player}, an Analyst who sits in the west office.",
+        "goal": "Sign in with Devon, then take the errands in your Inbox in order."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    }
+  ]
+}

@@ -402,3 +402,12 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - A mark counts in both directions, so each line is written about the level, not the direction.
 - Several marks at once give one thought, the furthest from the middle.
 - In first person the cloud is behind the camera, so the thought shows in the chat log only.
+
+## D-950: What a focused test scenario still carries (SCR-900)
+
+- The office shell (ground floor, furniture, finishes, music) stays, as in Test: Minigames.
+- The format needs a coworker, a work-talk prompt, a task and a quiz question, so a scenario that
+  uses none of one keeps a single quiet one.
+- Engine tests that need a rich scenario (lock softlocks, task chains) load their own copy from
+  `test/fixtures/scenarios/`, which is not built into the game.
+- Every timed unlock is on Monday morning, so nothing waits for a later day.

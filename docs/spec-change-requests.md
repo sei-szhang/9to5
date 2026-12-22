@@ -1665,3 +1665,17 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: the avatars file takes optional `thoughts`, for everyone and per avatar. The player thinks one when Reputation or a social capital reaches or passes a mark, and after closing a minigame midway.
 - Reason: human asked.
 - Impact on other modules / phases: data format of `cfg/avatars.json`; `workweek` (marks, run), `game` (chat), `render` (cloud). The Full Scenario Test and Test: social and reputation hold thoughts.
+
+## SCR-900: One small test scenario per feature
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none (shipped content).
+- Change: every "Test: …" scenario holds only what its one feature needs, and all of it can be
+  tried from the first morning. Scenarios covering several features are split. Those that need no
+  upper floor keep the ground floor of the Full Scenario Test building. The Full Scenario Test is
+  unchanged.
+- Reason: human asked.
+- Impact on other modules / phases: the ids `preset/test-access`, `preset/test-day-features`,
+  `preset/test-npc-behaviours` and `preset/test-social-reputation` are gone, so their links and
+  records no longer match anything.

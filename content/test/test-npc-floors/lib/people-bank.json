@@ -1,0 +1,69 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "id": "fst-coworkers",
+  "personalities": [
+    {
+      "id": "regular",
+      "label": "Regular",
+      "capitals": []
+    },
+    {
+      "id": "captain",
+      "label": "Captain",
+      "capitals": [
+        "power",
+        "rules"
+      ]
+    },
+    {
+      "id": "auditor",
+      "label": "Auditor",
+      "capitals": [
+        "skill",
+        "rules"
+      ]
+    },
+    {
+      "id": "driver",
+      "label": "Driver",
+      "capital": "power"
+    }
+  ],
+  "people": [
+    {
+      "id": "omar",
+      "name": "Omar Haddad",
+      "title": "Systems analyst",
+      "personalityId": "regular",
+      "person": {
+        "top": "sleeveless",
+        "bottom": "skirt",
+        "bottomColor": "#2b2f36",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#2F7D6D",
+        "hair": true,
+        "hairColor": "#1b1b1b",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "nia",
+      "name": "Nia Okafor",
+      "title": "IT technician",
+      "personalityId": "captain",
+      "person": {
+        "top": "dress",
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#6b4226",
+        "clothingColor": "#C9A227",
+        "hair": true,
+        "hairColor": "#1b1b1b",
+        "face": "neutral"
+      }
+    }
+  ]
+}

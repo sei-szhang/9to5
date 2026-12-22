@@ -24,12 +24,6 @@
       "id": "lobby-stone",
       "label": "Stone lobby",
       "floorColor": "#9A9A94"
-    },
-    {
-      "id": "server-dark",
-      "label": "Dark floor",
-      "floorColor": "#6E7378",
-      "wallColor": "#F4F4F4"
     }
   ]
 }

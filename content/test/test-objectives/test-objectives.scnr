@@ -2,11 +2,11 @@
   "format": "9to5-scenario",
   "version": 3,
   "name": "Test: Objectives",
-  "description": "Daily objectives and starting values (SCR-530). Nia starts with low Reputation and easy goals that build up to an epic; Vic starts high and has to keep it, with no Help on Monday. To see a day fail, do nothing until 17:00 (Settings can shorten the day).",
+  "description": "Daily goals, bonus goals, limits and the midday check-in, in two variants: an easy one for a new hire and a hard one for a veteran. Ground floor of the Full Scenario Test building.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test content).",
   "created": "2026-12-22",
-  "modified": "2026-12-22T17:30:00.000Z",
+  "modified": "2026-12-22T22:00:00.000Z",
   "blueprint": "bp/blueprint.json",
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",

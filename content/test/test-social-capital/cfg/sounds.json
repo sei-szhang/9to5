@@ -1,0 +1,15 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "test-social-capital-sounds",
+  "buildingId": "fb-full-scenario-test",
+  "music": {
+    "default": "game-clock-in",
+    "floors": [
+      {
+        "floorId": "f1-floor",
+        "clipId": "game-clock-in"
+      }
+    ]
+  }
+}

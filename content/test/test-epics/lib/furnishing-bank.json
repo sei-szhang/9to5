@@ -75,7 +75,7 @@
       "label": "Supply shelf",
       "kind": "pickup",
       "sizeM": [
-        1.0,
+        1,
         0.55
       ],
       "solid": true,

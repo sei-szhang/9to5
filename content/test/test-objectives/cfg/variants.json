@@ -12,9 +12,11 @@
         "spaceId": "f1-office-west"
       },
       "avatar": "nia",
-      "difficulty": "easy",
-      "start": {
-        "reputation": 25
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
+        "level": "Objectives test.",
+        "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
+        "goal": "Meet each day's objectives to reach the next day."
       },
       "objectives": [
         {
@@ -106,19 +108,16 @@
         "percent": 50,
         "max": 4
       },
-      "intro": {
-        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
-        "level": "Objectives test.",
-        "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
-        "goal": "Meet each day's objectives to reach the next day."
+      "start": {
+        "reputation": 25
       },
+      "difficulty": "easy",
       "config": {
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "access": "cfg/access.json",
         "sounds": "cfg/sounds.json"
       }
     },
@@ -131,15 +130,11 @@
         "spaceId": "f1-office-east"
       },
       "avatar": "vic",
-      "difficulty": "hard",
-      "start": {
-        "reputation": 75,
-        "social": {
-          "skill": 40,
-          "vibe": -20,
-          "power": 35,
-          "rules": 15
-        }
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
+        "level": "Objectives test.",
+        "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
+        "goal": "Keep your standing while you get the work done."
       },
       "objectives": [
         {
@@ -209,19 +204,22 @@
         "percent": 50,
         "max": 6
       },
-      "intro": {
-        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
-        "level": "Objectives test.",
-        "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
-        "goal": "Keep your standing while you get the work done."
+      "start": {
+        "reputation": 75,
+        "social": {
+          "skill": 40,
+          "vibe": -20,
+          "power": 35,
+          "rules": 15
+        }
       },
+      "difficulty": "hard",
       "config": {
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "access": "cfg/access.json",
         "sounds": "cfg/sounds.json"
       }
     }

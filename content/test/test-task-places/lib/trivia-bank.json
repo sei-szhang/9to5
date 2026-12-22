@@ -1,0 +1,83 @@
+{
+  "format": "9to5-trivia-bank",
+  "version": 1,
+  "id": "fst-trivia",
+  "categories": [
+    {
+      "id": "agile",
+      "label": "Agile",
+      "subcategories": [
+        {
+          "id": "sprint-planning",
+          "label": "Sprint Planning"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "sprint-goal-purpose",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "easy",
+      "question": "What does the Sprint Goal primarily communicate?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Why this Sprint is valuable"
+        },
+        {
+          "id": "b",
+          "text": "Who will approve each pull request"
+        },
+        {
+          "id": "c",
+          "text": "Which day the review begins"
+        },
+        {
+          "id": "d",
+          "text": "How much budget remains"
+        },
+        {
+          "id": "e",
+          "text": "How many tickets each person owns"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Sprint Goal gives the Sprint a shared purpose and explains its value.",
+      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
+    },
+    {
+      "id": "sprint-work-selection",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "easy",
+      "question": "Who selects Product Backlog items for the Sprint through discussion with the Product Owner?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The external stakeholders"
+        },
+        {
+          "id": "b",
+          "text": "The Developers"
+        },
+        {
+          "id": "c",
+          "text": "The Scrum Master alone"
+        },
+        {
+          "id": "d",
+          "text": "The project sponsor"
+        },
+        {
+          "id": "e",
+          "text": "The most senior engineer alone"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "The Developers make the selection in discussion with the Product Owner, informed by capacity and the Definition of Done.",
+      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "id": "epics-tasks",
+  "epics": [
+    {
+      "id": "first-day",
+      "name": "First day setup",
+      "description": "Badge, parcel and stock count: everything your first morning needs.",
+      "reward": {
+        "ep": 5,
+        "pp": 10,
+        "unlock": [
+          "f2-floor"
+        ]
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "meet-devon",
+      "title": "Check in with Devon",
+      "description": "Find Devon in the team office and confirm receipt of the handoff.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "delivery-contact"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "planning-check",
+      "title": "Badge quiz",
+      "description": "Answer one question about Sprint Planning. Get it right and reception opens floor 2 for your badge.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6,
+        "unlock": [
+          "f2-floor"
+        ]
+      }
+    },
+    {
+      "id": "planning-draw",
+      "title": "Planning practice",
+      "description": "Answer one question from the Sprint Planning pool.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "agile",
+          "subcategoryId": "sprint-planning",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "sudoku-break",
+      "title": "Sudoku break",
+      "description": "Solve a small Sudoku grid.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "sudoku-a"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "sudoku-random",
+      "title": "Sudoku practice",
+      "description": "Play an eligible level from the Sudoku bank.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "sudoku-second",
+      "title": "Sudoku follow-up",
+      "description": "Solve a different small Sudoku grid.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "sudoku-b"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "deliver-notebook",
+      "title": "Deliver the handoff notebook",
+      "description": "Collect a notebook from the break room shelf and take it to Mira.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "notebook-source",
+        "recipientKey": "quality-contact",
+        "itemLabel": "Handoff notebook"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "meeting-purpose",
+      "title": "Planning discussion",
+      "description": "Answer questions on the Sprint Goal and the selection of work.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose",
+            "sprint-work-selection"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": -4,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "meeting-delivery",
+      "title": "Delivery discussion",
+      "description": "Answer questions on delivery planning and the Sprint Backlog.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "delivery-plan",
+            "sprint-backlog-parts"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": -1,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "planning-medium",
+      "title": "Planning deep dive",
+      "description": "Answer one medium question from the Sprint Planning pool.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "agile",
+          "subcategoryId": "sprint-planning",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "review-hard",
+      "title": "Review versus retrospective",
+      "description": "Answer one hard question from the Sprint Planning pool.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "agile",
+          "subcategoryId": "sprint-planning",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 6,
+        "ppMin": -2,
+        "ppMax": 14
+      }
+    },
+    {
+      "id": "sudoku-medium",
+      "title": "Sudoku, medium",
+      "description": "Play a medium level from the Sudoku bank.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "sudoku-hard",
+      "title": "Sudoku, hard",
+      "description": "Play a hard level from the Sudoku bank.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 7,
+        "ppMin": -3,
+        "ppMax": 16
+      }
+    },
+    {
+      "id": "fetch-parcel",
+      "title": "Bring the parcel to Mira",
+      "description": "Pick up the parcel from the shelf in the west office and take it to Mira in the team room. Mira has the key to the supply storage.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "west-parcel-source",
+        "recipientKey": "quality-contact",
+        "itemLabel": "Parcel"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10,
+        "unlock": [
+          "f1-door-storage"
+        ]
+      }
+    },
+    {
+      "id": "setup-sign-in",
+      "title": "Sign in",
+      "description": "Answer one question so Devon can activate your badge.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      },
+      "epicId": "first-day"
+    },
+    {
+      "id": "setup-parcel",
+      "title": "Collect your welcome parcel",
+      "description": "Pick up the parcel from the shelf in the west office and take it to Mira in the team room. Mira then opens the supply storage for you.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "west-parcel-source",
+        "recipientKey": "quality-contact",
+        "itemLabel": "Welcome parcel"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8,
+        "unlock": [
+          "f1-door-storage"
+        ]
+      },
+      "epicId": "first-day",
+      "requires": [
+        "setup-sign-in"
+      ]
+    },
+    {
+      "id": "setup-stock",
+      "title": "Count the stock with Sam",
+      "description": "Sam is in the supply storage. Find them and confirm the count.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "stock-contact"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      },
+      "epicId": "first-day",
+      "requires": [
+        "setup-parcel"
+      ]
+    }
+  ]
+}

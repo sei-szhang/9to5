@@ -1,7 +1,7 @@
 # plan
 
 Structured floor-plan input (SCR-028, `docs/proposals/structured-blueprint-input.md`): the
-`9to5-blueprint` v1 JSON format, its validator and the compiler into `BuildingSpec`. Pure and
+`9to5-blueprint` v2 JSON format, its validator and the compiler into `BuildingSpec`. Pure and
 DOM-free. Area: **Editor** (shared with Shell).
 
 - **Public API** (`index.ts`): `blueprintSchema` / `Blueprint`; `validateBlueprintText(text)` and

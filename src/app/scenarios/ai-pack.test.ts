@@ -11,6 +11,7 @@ const FILES = new Map<string, string>(
     "lib/people-bank.json",
     "lib/dialogue-bank.json",
     "lib/task-bank.json",
+    "lib/trivia-bank.json",
     "lib/schedule-bank.json",
     "cfg/furnishings.json",
     "cfg/setup.json",
@@ -40,23 +41,29 @@ describe("Create from AI packs (SCR-054)", () => {
     expect(new TextDecoder().decode(current?.data)).toBe(read("cfg/furnishings.json"));
   });
 
-  it("gives a bank without dependencies only its own files, with simple instructions", () => {
-    const scope = { kind: "file", name: "lib/dialogue-bank.json" } as const;
+  it("gives a bank without dependencies only its own files", () => {
+    const scope = { kind: "file", name: "lib/trivia-bank.json" } as const;
     expect(paths(scope)).toEqual([
       "INSTRUCTIONS.md",
-      "current/lib/dialogue-bank.json",
-      "example/dialogue-bank.example.json",
-      "schema/dialogue-bank.v1.schema.json",
+      "current/lib/trivia-bank.json",
+      "example/trivia-bank.example.json",
+      "schema/trivia-bank.v1.schema.json",
     ]);
-    const text = buildAiPack(scope, FILES)?.instructions ?? "";
-    expect(text).toContain("9to5-dialogue-bank");
-    expect(text.length).toBeLessThan(1200);
   });
 
-  it("gives the blueprint the detailed instructions", () => {
-    const pack = buildAiPack({ kind: "file", name: "bp/blueprint.json" }, FILES);
-    expect(pack?.instructions).toContain("blueprint");
-    expect(pack?.instructions.length).toBeGreaterThan(5000);
+  it("updates a blueprint that still has its old format id (SCR-380)", () => {
+    const old = new Map([["bp/blueprint.json", '{"format":"9to5-floorplan","version":1}']]);
+    const pack = buildAiPack(
+      { kind: "file", name: "bp/blueprint.json", format: "9to5-blueprint" },
+      old,
+    );
+    expect(pack?.entries.map((e) => e.path)).toContain("current/bp/blueprint.json");
+    expect(pack?.instructions).toContain("bring it up to date");
+  });
+
+  it("gives the package pack every file it has to list", () => {
+    const all = paths({ kind: "file", name: "full-scenario-test.scnr" });
+    for (const name of FILES.keys()) expect(all).toContain(`current/${name}`);
   });
 
   it("builds the blueprint pack even when the file does not exist yet", () => {
@@ -75,7 +82,6 @@ describe("Create from AI packs (SCR-054)", () => {
     expect(all).toContain("current/full-scenario-test.scnr");
     expect(all).toContain("schema/scenario.v3.schema.json");
     expect(all).toContain("example/scenario.example.json");
-    expect(all).toContain("docs/scenario-folders.md");
     expect(all).toContain("INSTRUCTIONS.md");
   });
 

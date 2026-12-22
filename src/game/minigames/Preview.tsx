@@ -20,13 +20,7 @@ import {
 } from "../../workweek";
 import { SudokuGrid, SudokuPad, useDigitKeys } from "../WorkWeekPanels";
 import type { GameProps } from "./shared";
-import { VIEWS } from "./Minigame";
-
-/** How a try went, in the words of the game's own window. */
-export function resultText(quality: number): string {
-  if (quality === 1) return "Solved!";
-  return quality === 0 ? "Not solved." : `Partly done: ${String(Math.round(quality * 100))}%.`;
-}
+import { GameResult, VIEWS } from "./Minigame";
 
 /**
  * One puzzle of a bank, played outside a run for the Scenario Editor (SCR-651): the game's own
@@ -46,7 +40,7 @@ export function PuzzlePreview(props: {
     setHelped(false);
     setQuality(undefined);
   };
-  const shared = { key: round, helped, done: setQuality, over: quality !== undefined };
+  const shared = { helped, done: setQuality, over: quality !== undefined };
   const game = isMinigameType(props.gameType) ? props.gameType : undefined;
   return (
     <div class="mg-preview" data-game={props.gameType}>
@@ -67,16 +61,20 @@ export function PuzzlePreview(props: {
           Restart
         </button>
       </div>
+      {quality !== undefined ? <GameResult quality={quality} /> : null}
+      {/* The key is given by name: Restart has to mount a fresh board. */}
       {game ? (
-        <Game {...shared} gameType={game} level={props.level} seed={round} people={props.people} />
+        <Game
+          key={round}
+          {...shared}
+          gameType={game}
+          level={props.level}
+          seed={round}
+          people={props.people}
+        />
       ) : (
-        <SudokuTry {...shared} level={props.level as SudokuPuzzle} />
+        <SudokuTry key={round} {...shared} level={props.level as SudokuPuzzle} />
       )}
-      {quality !== undefined ? (
-        <p class="mg__result" data-testid="minigame-result">
-          {resultText(quality)}
-        </p>
-      ) : null}
     </div>
   );
 }
@@ -87,7 +85,7 @@ interface Try {
   readonly done: (quality: number) => void;
 }
 
-/** A minigame; its view goes away once it ends, as in a run. */
+/** A minigame; its board stays up once it ends, as in a run. */
 function Game(
   props: Try & {
     readonly gameType: MinigameType;
@@ -96,7 +94,6 @@ function Game(
     readonly people: PeopleBank["people"];
   },
 ): JSX.Element | null {
-  if (props.over) return null;
   const rules = rulesOf(props.gameType);
   const level = props.level as Levels[MinigameType];
   const View = VIEWS[props.gameType] as unknown as FunctionComponent<GameProps<MinigameType>>;
@@ -108,6 +105,7 @@ function Game(
         seed={props.seed}
         helped={props.helped}
         waiting={false}
+        over={props.over}
         saved={undefined}
         save={() => undefined}
         done={(answer) => {

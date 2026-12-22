@@ -4,265 +4,6 @@
   "id": "fst-tasks",
   "tasks": [
     {
-      "id": "meet-devon",
-      "title": "Check in with Devon",
-      "description": "Find Devon in the team office and confirm receipt of the handoff.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "talk",
-        "personKey": "delivery-contact"
-      },
-      "reward": {
-        "ep": 4,
-        "ppMin": 0,
-        "ppMax": 8
-      }
-    },
-    {
-      "id": "planning-check",
-      "title": "Planning warm-up",
-      "description": "Answer one question about Sprint Planning.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "fixed",
-          "questionIds": [
-            "sprint-goal-purpose"
-          ]
-        }
-      },
-      "reward": {
-        "ep": 3,
-        "ppMin": 0,
-        "ppMax": 6
-      }
-    },
-    {
-      "id": "planning-draw",
-      "title": "Planning practice",
-      "description": "Answer one question from the Sprint Planning pool.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "draw",
-          "categoryId": "agile",
-          "subcategoryId": "sprint-planning",
-          "count": 1,
-          "difficulty": "easy"
-        }
-      },
-      "reward": {
-        "ep": 3,
-        "ppMin": 0,
-        "ppMax": 6
-      }
-    },
-    {
-      "id": "sudoku-break",
-      "title": "Sudoku break",
-      "description": "Solve a small Sudoku grid.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "minigame",
-        "gameType": "sudoku-4x4",
-        "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "sudoku-a"
-          ]
-        }
-      },
-      "reward": {
-        "ep": 3,
-        "ppMin": 0,
-        "ppMax": 8
-      }
-    },
-    {
-      "id": "sudoku-random",
-      "title": "Sudoku practice",
-      "description": "Play an eligible level from the Sudoku bank.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "minigame",
-        "gameType": "sudoku-4x4",
-        "selection": {
-          "mode": "draw",
-          "count": 1,
-          "difficulty": "easy"
-        }
-      },
-      "reward": {
-        "ep": 3,
-        "ppMin": 0,
-        "ppMax": 8
-      }
-    },
-    {
-      "id": "sudoku-second",
-      "title": "Sudoku follow-up",
-      "description": "Solve a different small Sudoku grid.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "minigame",
-        "gameType": "sudoku-4x4",
-        "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "sudoku-b"
-          ]
-        }
-      },
-      "reward": {
-        "ep": 3,
-        "ppMin": 0,
-        "ppMax": 8
-      }
-    },
-    {
-      "id": "deliver-notebook",
-      "title": "Deliver the handoff notebook",
-      "description": "Collect a notebook from the break room shelf and take it to Mira.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "fetch",
-        "pickupKey": "notebook-source",
-        "recipientKey": "quality-contact",
-        "itemLabel": "Handoff notebook"
-      },
-      "reward": {
-        "ep": 4,
-        "ppMin": 0,
-        "ppMax": 12
-      }
-    },
-    {
-      "id": "meeting-purpose",
-      "title": "Planning discussion",
-      "description": "Answer questions on the Sprint Goal and the selection of work.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "fixed",
-          "questionIds": [
-            "sprint-goal-purpose",
-            "sprint-work-selection"
-          ]
-        }
-      },
-      "reward": {
-        "ep": 4,
-        "ppMin": -4,
-        "ppMax": 12
-      }
-    },
-    {
-      "id": "meeting-delivery",
-      "title": "Delivery discussion",
-      "description": "Answer questions on delivery planning and the Sprint Backlog.",
-      "difficulty": "medium",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "fixed",
-          "questionIds": [
-            "delivery-plan",
-            "sprint-backlog-parts"
-          ]
-        }
-      },
-      "reward": {
-        "ep": 4,
-        "ppMin": -1,
-        "ppMax": 8
-      }
-    },
-    {
-      "id": "planning-medium",
-      "title": "Planning deep dive",
-      "description": "Answer one medium question from the Sprint Planning pool.",
-      "difficulty": "medium",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "draw",
-          "categoryId": "agile",
-          "subcategoryId": "sprint-planning",
-          "count": 1,
-          "difficulty": "medium"
-        }
-      },
-      "reward": {
-        "ep": 4,
-        "ppMin": 0,
-        "ppMax": 10
-      }
-    },
-    {
-      "id": "review-hard",
-      "title": "Review versus retrospective",
-      "description": "Answer one hard question from the Sprint Planning pool.",
-      "difficulty": "hard",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "draw",
-          "categoryId": "agile",
-          "subcategoryId": "sprint-planning",
-          "count": 1,
-          "difficulty": "hard"
-        }
-      },
-      "reward": {
-        "ep": 6,
-        "ppMin": -2,
-        "ppMax": 14
-      }
-    },
-    {
-      "id": "sudoku-medium",
-      "title": "Sudoku, medium",
-      "description": "Play a medium level from the Sudoku bank.",
-      "difficulty": "medium",
-      "activity": {
-        "type": "minigame",
-        "gameType": "sudoku-4x4",
-        "selection": {
-          "mode": "draw",
-          "count": 1,
-          "difficulty": "medium"
-        }
-      },
-      "reward": {
-        "ep": 5,
-        "ppMin": 0,
-        "ppMax": 12
-      }
-    },
-    {
-      "id": "sudoku-hard",
-      "title": "Sudoku, hard",
-      "description": "Play a hard level from the Sudoku bank.",
-      "difficulty": "hard",
-      "activity": {
-        "type": "minigame",
-        "gameType": "sudoku-4x4",
-        "selection": {
-          "mode": "draw",
-          "count": 1,
-          "difficulty": "hard"
-        }
-      },
-      "reward": {
-        "ep": 7,
-        "ppMin": -3,
-        "ppMax": 16
-      }
-    },
-    {
       "id": "game-sudoku",
       "title": "Sudoku",
       "description": "Solve a small Sudoku grid.",
@@ -284,7 +25,7 @@
     },
     {
       "id": "game-inbox-sort",
-      "title": "Triage the inbox",
+      "title": "Inbox Sort",
       "description": "File eight emails before they slip past.",
       "difficulty": "easy",
       "activity": {
@@ -304,7 +45,7 @@
     },
     {
       "id": "game-cable-connect",
-      "title": "Untangle the cables",
+      "title": "Cable Connect",
       "description": "Plug three cables in without crossing them.",
       "difficulty": "easy",
       "activity": {
@@ -324,7 +65,7 @@
     },
     {
       "id": "game-stapler-timing",
-      "title": "Staple the handouts",
+      "title": "Stapler Timing",
       "description": "Staple on the beat three times.",
       "difficulty": "easy",
       "activity": {
@@ -344,7 +85,7 @@
     },
     {
       "id": "game-spreadsheet-sum",
-      "title": "Balance the budget sheet",
+      "title": "Spreadsheet Sum",
       "description": "Find the two cells that add up.",
       "difficulty": "easy",
       "activity": {
@@ -364,7 +105,7 @@
     },
     {
       "id": "game-meeting-memory",
-      "title": "Remember the faces",
+      "title": "Meeting Memory",
       "description": "Match the pairs of coworkers.",
       "difficulty": "easy",
       "activity": {
@@ -384,7 +125,7 @@
     },
     {
       "id": "game-copier-jam",
-      "title": "Clear the copier jam",
+      "title": "Copier Jam",
       "description": "Slide the sheets back into order.",
       "difficulty": "easy",
       "activity": {
@@ -404,7 +145,7 @@
     },
     {
       "id": "game-coffee-run",
-      "title": "Coffee run",
+      "title": "Coffee Run",
       "description": "Carry a full cup down the hallway.",
       "difficulty": "easy",
       "activity": {
@@ -424,7 +165,7 @@
     },
     {
       "id": "game-spot-the-typo",
-      "title": "Proofread the memo",
+      "title": "Spot the Typo",
       "description": "Find the three typos.",
       "difficulty": "easy",
       "activity": {
@@ -444,7 +185,7 @@
     },
     {
       "id": "game-calendar-tetris",
-      "title": "Book the day",
+      "title": "Calendar Tetris",
       "description": "Fit four meetings into the calendar.",
       "difficulty": "easy",
       "activity": {

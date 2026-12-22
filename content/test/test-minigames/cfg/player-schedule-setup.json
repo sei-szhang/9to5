@@ -7,37 +7,6 @@
       "day": "mon",
       "emails": [
         {
-          "id": "mon-welcome",
-          "emailId": "welcome",
-          "at": "09:00",
-          "offers": [
-            {
-              "id": "mon-talk",
-              "taskId": "meet-devon",
-              "deadline": {
-                "day": "mon",
-                "at": "17:00"
-              }
-            },
-            {
-              "id": "mon-trivia",
-              "taskId": "planning-check",
-              "deadline": {
-                "day": "mon",
-                "at": "14:30"
-              }
-            },
-            {
-              "id": "mon-puzzle",
-              "taskId": "sudoku-break",
-              "deadline": {
-                "day": "mon",
-                "at": "17:00"
-              }
-            }
-          ]
-        },
-        {
           "id": "games-mail",
           "emailId": "games-note",
           "at": "09:00",
@@ -130,116 +99,25 @@
     },
     {
       "day": "tue",
-      "emails": [
-        {
-          "id": "tue-puzzle-mail",
-          "emailId": "follow-up",
-          "at": "09:00",
-          "offers": [
-            {
-              "id": "tue-puzzle",
-              "taskId": "sudoku-random",
-              "deadline": {
-                "day": "wed",
-                "at": "12:00"
-              }
-            }
-          ]
-        },
-        {
-          "id": "tue-mid-mail",
-          "emailId": "midweek-note",
-          "at": "13:00",
-          "offers": [
-            {
-              "id": "tue-medium",
-              "taskId": "sudoku-medium",
-              "deadline": {
-                "day": "tue",
-                "at": "17:00"
-              }
-            }
-          ]
-        }
-      ],
+      "emails": [],
       "meetingsToSelect": 0,
       "meetingCandidates": []
     },
     {
       "day": "wed",
-      "emails": [
-        {
-          "id": "wed-invite-a",
-          "emailId": "planning-invite",
-          "at": "09:00",
-          "meetingCandidateId": "wed-planning"
-        },
-        {
-          "id": "wed-invite-b",
-          "emailId": "planning-invite",
-          "at": "09:00",
-          "meetingCandidateId": "wed-check-in"
-        }
-      ],
-      "meetingsToSelect": 1,
-      "meetingCandidates": [
-        {
-          "id": "wed-planning",
-          "meetingId": "sprint-planning",
-          "start": "14:00",
-          "end": "14:45",
-          "roomKey": "meeting-room"
-        },
-        {
-          "id": "wed-check-in",
-          "meetingId": "planning-check-in",
-          "start": "15:00",
-          "end": "15:30",
-          "roomKey": "meeting-room"
-        }
-      ]
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
     },
     {
       "day": "thu",
-      "emails": [
-        {
-          "id": "thu-mail",
-          "emailId": "thursday-note",
-          "at": "09:00",
-          "offers": [
-            {
-              "id": "thu-puzzle",
-              "taskId": "sudoku-break",
-              "deadline": {
-                "day": "thu",
-                "at": "16:00"
-              }
-            }
-          ]
-        }
-      ],
+      "emails": [],
       "meetingsToSelect": 0,
       "meetingCandidates": []
     },
     {
       "day": "fri",
-      "emails": [
-        {
-          "id": "fri-mail",
-          "emailId": "friday-note",
-          "at": "09:00",
-          "offers": [
-            {
-              "id": "fri-puzzle",
-              "taskId": "sudoku-second",
-              "deadline": {
-                "day": "fri",
-                "at": "15:00"
-              }
-            }
-          ]
-        }
-      ],
+      "emails": [],
       "meetingsToSelect": 0,
       "meetingCandidates": []
     }

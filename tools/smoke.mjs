@@ -513,6 +513,11 @@ try {
   await page.getByRole("textbox", { name: /setup.*schema/ }).waitFor({ timeout: TIMEOUT });
   await shot("5a2-schema-tab");
   await page.getByRole("tab", { name: "Edit" }).click();
+  // The avatars open in their visual editor, with the figure turning (SCR-700).
+  await page.getByRole("tab", { name: "Avatars" }).click();
+  await page.getByTestId("avatar-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  await shot("5a3-avatar-editor");
+  await page.getByRole("tab", { name: "Coworkers" }).click();
   await page
     .getByRole("group", { name: "Dependencies" })
     .getByRole("button", { name: "People" })

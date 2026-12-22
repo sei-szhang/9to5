@@ -11,6 +11,7 @@ In the diagram, **yellow** boxes are Manifest elements, **blue** boxes are Libra
 flowchart TD
   subgraph manifest [Manifest]
     variants[Variants]:::manifest
+    avatars[Avatars]:::manifest
     coworkers[Coworkers]:::manifest
     layout[Furnishings]:::manifest
     schedule[Schedule]:::manifest
@@ -33,6 +34,7 @@ flowchart TD
     social[Social]
   end
   blueprint[Blueprint]:::blueprint
+  variants --> avatars
   variants --> coworkers
   variants --> layout
   variants --> schedule
@@ -89,7 +91,8 @@ to **Validate JSON** open whatever the current element uses.
 
 | Tab | File | What it holds |
 | --- | ---- | ------------- |
-| Variants | `cfg/variants.json` | The ways to play: player, looks, intro, start room, difficulty, starting values, daily objectives, Manifest elements |
+| Avatars | `cfg/avatars.json` | Who the player can be: name, looks and strengths (**Visualize** sub-tab) |
+| Variants | `cfg/variants.json` | The ways to play: default avatar, job, intro, start room, difficulty, starting values, daily objectives, Manifest elements |
 | Coworkers | `cfg/setup.json` | Where coworkers stand or walk, and their dialogue and tasks |
 | Furnishings | `cfg/furnishings.json` | Where each piece of furniture goes, and its palette |
 | Schedule | `cfg/player-schedule-setup.json` | When mail arrives and which meetings can happen, and where |

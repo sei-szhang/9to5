@@ -1,0 +1,55 @@
+{
+  "format": "9to5-avatars",
+  "version": 1,
+  "id": "full-scenario-avatars",
+  "avatars": [
+    {
+      "id": "alice",
+      "name": "Alice",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "person": {
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C2403A",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "sad"
+      }
+    },
+    {
+      "id": "joy",
+      "name": "Joy",
+      "person": {
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#2E8B57",
+        "hair": true,
+        "hairColor": "#1c1c1c",
+        "face": "happy"
+      },
+      "adjust": {
+        "reputation": 4,
+        "social": {
+          "competence": 3,
+          "warmth": 5,
+          "assertiveness": -3,
+          "conventionality": 2
+        }
+      }
+    }
+  ]
+}

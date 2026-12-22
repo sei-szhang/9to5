@@ -7,6 +7,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
+- Avatars have their own file (`cfg/avatars.json`), variants file version 3, and a visual avatar
+  editor (SCR-700, SCR-701).
 - Avatars are separate from variants, with optional strengths and weaknesses; variants file
   version 2 (SCR-620, #212).
 

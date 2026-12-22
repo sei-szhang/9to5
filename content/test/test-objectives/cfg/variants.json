@@ -1,74 +1,7 @@
 {
   "format": "9to5-variants",
-  "version": 2,
+  "version": 3,
   "id": "test-objectives-variants",
-  "avatars": [
-    {
-      "id": "nia",
-      "name": "Nia",
-      "person": {
-        "height": "short",
-        "size": "small",
-        "skinColor": "#f1c9a5",
-        "clothingColor": "#7A4FA3",
-        "hair": true,
-        "hairColor": "#6b3e26",
-        "face": "happy"
-      }
-    },
-    {
-      "id": "vic",
-      "name": "Vic",
-      "person": {
-        "height": "tall",
-        "size": "large",
-        "skinColor": "#8d5524",
-        "clothingColor": "#C2403A",
-        "hair": false,
-        "hairColor": "#000000",
-        "face": "sad"
-      }
-    },
-    {
-      "id": "joy",
-      "name": "Joy",
-      "person": {
-        "height": "medium",
-        "size": "medium",
-        "skinColor": "#c68642",
-        "clothingColor": "#2E8B57",
-        "hair": true,
-        "hairColor": "#1c1c1c",
-        "face": "happy"
-      },
-      "adjust": {
-        "reputation": 4,
-        "social": {
-          "warmth": 5
-        }
-      }
-    },
-    {
-      "id": "rex",
-      "name": "Rex",
-      "person": {
-        "height": "tall",
-        "size": "medium",
-        "skinColor": "#e0ac69",
-        "clothingColor": "#4A5568",
-        "hair": true,
-        "hairColor": "#a0522d",
-        "face": "sad"
-      },
-      "adjust": {
-        "reputation": -8,
-        "social": {
-          "warmth": -20,
-          "competence": 10
-        }
-      }
-    }
-  ],
   "variants": [
     {
       "id": "nia",

@@ -3,6 +3,8 @@ import { packageSchema } from "../../workweek";
 /** Where a file the editor adds goes, by format, and what names it in the scenario (SCR-471). */
 export interface Slot {
   readonly path: string;
+  /** The `.scnr` field that names the file itself (the variants and avatars files). */
+  readonly top?: "variants" | "avatars";
   /** The `.scnr` `library` key or variant `config` key; the variants file has neither. */
   readonly library?: string;
   readonly config?: string;
@@ -23,7 +25,8 @@ export const SLOTS: Readonly<Record<string, Slot>> = {
   "9to5-schedule-bank": bank("scheduleBank", "schedule-bank"),
   "9to5-trivia-bank": bank("triviaBank", "trivia-bank"),
   "9to5-puzzle-bank": bank("puzzleBanks", "sudoku-puzzles-bank"),
-  "9to5-variants": { path: "cfg/variants.json" },
+  "9to5-variants": { path: "cfg/variants.json", top: "variants" },
+  "9to5-avatars": { path: "cfg/avatars.json", top: "avatars" },
   "9to5-setup": config("setup", "setup"),
   "9to5-furnishing-layout": config("furnishingLayout", "furnishings"),
   "9to5-player-schedule-setup": config("playerSchedule", "player-schedule-setup"),
@@ -89,7 +92,7 @@ export interface Linked {
   readonly unnamed: readonly string[];
 }
 
-/** The banks and the variants file among `fresh`, named in the package; the paths it named. */
+/** The banks, variants and avatars files among `fresh`, named in the package; the paths it named. */
 function nameInPackage(
   pkg: Json,
   fresh: readonly Slot[],
@@ -99,8 +102,8 @@ function nameInPackage(
   for (const s of fresh) {
     if (s.library !== undefined) {
       if (nameBank(pkg, s.library, s.path, texts.get(s.path))) named.push(s.path);
-    } else if (s.config === undefined && pkg.variants === undefined) {
-      pkg.variants = s.path;
+    } else if (s.top !== undefined && pkg[s.top] === undefined) {
+      pkg[s.top] = s.path;
       named.push(s.path);
     }
   }
@@ -118,7 +121,7 @@ function nameInVariants(text: string | undefined, fresh: readonly Slot[]): strin
 
 /**
  * A file added in an empty tab becomes part of the scenario when it is saved: it is named in the
- * `.scnr` (banks and the variants file) or in the variants (configs). `texts` is the scenario as it
+ * `.scnr` (banks, variants and avatars files) or in the variants (configs). `texts` is the scenario as it
  * will be on disk and `saving` the files being saved. A package takes banks only as a complete
  * set with a variants file, so a scenario without a library keeps the files unnamed until it has
  * them all.

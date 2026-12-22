@@ -1,35 +1,7 @@
 {
   "format": "9to5-variants",
-  "version": 2,
+  "version": 3,
   "id": "test-access-variants",
-  "avatars": [
-    {
-      "id": "alice",
-      "name": "Alice",
-      "person": {
-        "height": "short",
-        "size": "small",
-        "skinColor": "#f1c9a5",
-        "clothingColor": "#7A4FA3",
-        "hair": true,
-        "hairColor": "#6b3e26",
-        "face": "happy"
-      }
-    },
-    {
-      "id": "bob",
-      "name": "Bob",
-      "person": {
-        "height": "tall",
-        "size": "large",
-        "skinColor": "#8d5524",
-        "clothingColor": "#C2403A",
-        "hair": false,
-        "hairColor": "#000000",
-        "face": "sad"
-      }
-    }
-  ],
   "variants": [
     {
       "id": "alice",

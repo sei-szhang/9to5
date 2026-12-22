@@ -225,7 +225,7 @@ export function checkReferences(
         ...links,
         ...checkObjectives(loaded.files, v.id, v).map((p) => ({
           ...p,
-          file: pkg.variantsFile ?? packageFile,
+          file: pkg.avatarsFile ?? pkg.variantsFile ?? packageFile,
         })),
         ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.startRoom) : []),
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),

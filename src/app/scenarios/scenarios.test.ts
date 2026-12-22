@@ -179,14 +179,14 @@ describe("opening a scenario folder", () => {
   it("counts Manifest and Library files out of all possible ones (SCR-320)", () => {
     const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
     expect(demo?.counts).toEqual({
-      manifest: { have: 9, total: 9, missing: [] },
+      manifest: { have: 10, total: 10, missing: [] },
       library: { have: 10, total: 10, missing: [] },
     });
     const files = new Map(bundledFolder(DEMO_ID)?.files);
     files.delete("lib/task-bank.json");
     files.delete("cfg/access.json");
     const s = summarizeScenario({ id: DEMO_ID, source: "user", files });
-    expect(s.counts.manifest).toEqual({ have: 8, total: 9, missing: ["Access"] });
+    expect(s.counts.manifest).toEqual({ have: 9, total: 10, missing: ["Access"] });
     expect(s.counts.library).toEqual({ have: 9, total: 10, missing: ["Tasks"] });
   });
 });

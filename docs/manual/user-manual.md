@@ -445,6 +445,17 @@ It lists every scenario and whether its parts are there.
 
 <!-- scenario-map -->
 
+### Editing avatars
+
+**Manifest**, **Avatars** opens in **Visualize**, a form that edits the whole file without JSON.
+
+- Pick an avatar, or use **Add avatar**, **Duplicate** or **Delete**.
+- The figure turns as you change its height, size, colors, hair and face. Drag it to turn it.
+- The sliders add strengths and weaknesses to **Reputation** and social capital. The table below
+  shows what each variant starts that avatar with.
+- **Save** keeps your changes. An older scenario first offers to move its avatars into their own
+  file.
+
 ### Editing a file
 
 - **Edit** is the JSON itself, with search. The **Dependencies:** buttons open the files it names.

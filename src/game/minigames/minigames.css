@@ -237,11 +237,25 @@
   gap: var(--space-2);
   width: min(100%, 28rem);
 }
-.mg__cards {
-  grid-template-columns: repeat(4, 1fr);
-}
+.mg__cards,
 .mg__sheet {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(var(--mg-columns, 4), 1fr);
+}
+/* Many pairs: smaller, squarer cards, so that the table fits without scrolling. */
+.mg__cards.is-many {
+  gap: var(--space-1);
+  width: min(100%, 24rem);
+}
+.mg__cards.is-many .mg__card {
+  aspect-ratio: 1;
+  font-size: 1.5rem;
+}
+.mg__cards.is-many .mg__name {
+  font-size: 0.7rem;
+}
+.mg__card.is-moved {
+  border-color: #ffb300;
+  box-shadow: 0 0 0 3px #ffca28;
 }
 .mg .mg__sheet .computer__button.mg__big {
   min-width: 0;

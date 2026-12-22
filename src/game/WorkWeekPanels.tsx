@@ -18,6 +18,7 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { Avatar } from "./Avatar";
+import { Clock, TimeUp } from "./minigames/Clock";
 import { Minigame } from "./minigames/Minigame";
 import { HelpButton } from "./HelpButton";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
@@ -761,6 +762,7 @@ export function Sudoku({
   const s = attempt.sudoku;
   const [sel, setSel] = useState<[number, number] | undefined>();
   const [board, setBoard] = useState(s?.board ?? []);
+  const [asking, setAsking] = useState(false);
   const putRef = useDigitKeys();
   if (!s) return <></>;
   const active = attempt.status === "active";
@@ -772,34 +774,63 @@ export function Sudoku({
     run.setBoard(attempt.id, next);
   };
   putRef.current = put;
+  const view = (
+    <div class="ww-sudoku">
+      <SudokuGrid
+        board={board}
+        givens={s.givens}
+        selected={sel}
+        active={active}
+        onSelect={setSel}
+      />
+      <SudokuPad
+        size={n}
+        active={active}
+        filled={isFilled(board)}
+        onPut={put}
+        onSubmit={() => {
+          run.submitSudoku(attempt.id);
+        }}
+      />
+    </div>
+  );
   return (
     <div class="ww-sudoku-wrap">
       <HelpButton
         run={run}
         active={active}
         effect="Fills in most of the board."
+        onAsking={setAsking}
         onConfirm={() => {
           if (run.helpSudoku(attempt.id)) setBoard(s.board);
         }}
       />
-      <div class="ww-sudoku">
-        <SudokuGrid
-          board={board}
-          givens={s.givens}
-          selected={sel}
-          active={active}
-          onSelect={setSel}
-        />
-        <SudokuPad
-          size={n}
-          active={active}
-          filled={isFilled(board)}
-          onPut={put}
-          onSubmit={() => {
-            run.submitSudoku(attempt.id);
+      {s.seconds === undefined ? (
+        view
+      ) : (
+        <Clock
+          seconds={s.seconds}
+          initial={s.elapsed ? { started: true, t: s.elapsed } : undefined}
+          save={(clock) => {
+            run.setSudokuElapsed(attempt.id, clock.t);
           }}
-        />
-      </div>
+          stopped={asking}
+          over={!active}
+        >
+          {(timeUp) => (
+            <>
+              {timeUp && active ? (
+                <TimeUp
+                  onUp={() => {
+                    run.submitSudoku(attempt.id);
+                  }}
+                />
+              ) : null}
+              {view}
+            </>
+          )}
+        </Clock>
+      )}
     </div>
   );
 }

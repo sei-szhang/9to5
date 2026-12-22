@@ -44,13 +44,13 @@
                     "minimum": -9999,
                     "maximum": 9999
                   },
-                  "minItems": 6,
-                  "maxItems": 6
+                  "minItems": 4,
+                  "maxItems": 12
                 },
                 "target": {
                   "type": "integer",
-                  "minimum": -19998,
-                  "maximum": 19998
+                  "minimum": -29997,
+                  "maximum": 29997
                 }
               },
               "required": [
@@ -59,8 +59,20 @@
               ],
               "additionalProperties": false
             },
-            "minItems": 3,
-            "maxItems": 3
+            "minItems": 2,
+            "maxItems": 6
+          },
+          "pick": {
+            "description": "Cells that add up to the target, 2 when left out.",
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 3
+          },
+          "seconds": {
+            "description": "Time limit. Left out, the level is untimed.",
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 30
           }
         },
         "required": [

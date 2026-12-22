@@ -426,6 +426,8 @@ export interface SudokuPuzzle {
   readonly difficulty: Difficulty;
   readonly givens: readonly (readonly number[])[];
   readonly solution: readonly (readonly number[])[];
+  /** Time limit (SCR-760); untimed when left out. */
+  readonly seconds?: number;
 }
 
 /** `9to5-puzzle-bank` (the levels of one minigame). */
@@ -473,6 +475,8 @@ export type TaskActivity =
       readonly gameType: string;
       readonly selection: PuzzleSelection;
       readonly placeKey?: string;
+      /** A shorter time limit than the level's own (SCR-760). */
+      readonly seconds?: number;
       /** A finished attempt can be played again, and pays again (SCR-650). */
       readonly repeatable?: boolean;
     };

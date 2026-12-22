@@ -281,7 +281,13 @@
                       }
                     ]
                   },
-                  "repeatable": {
+                  "seconds": {
+                  "type": "integer",
+                  "minimum": 5,
+                  "maximum": 30,
+                  "description": "A shorter time limit than the level's own."
+                },
+                "repeatable": {
                     "type": "boolean",
                     "description": "A finished attempt can be played again until its deadline; each play pays and counts again."
                   },

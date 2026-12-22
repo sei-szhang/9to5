@@ -1,7 +1,7 @@
 import "../play.css";
 import "../workweek.css";
 import "./minigames.css";
-import type { FunctionComponent, JSX } from "preact";
+import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { Rng } from "../../core";
 import {
@@ -19,8 +19,9 @@ import {
   type SudokuPuzzle,
 } from "../../workweek";
 import { SudokuGrid, SudokuPad, useDigitKeys } from "../WorkWeekPanels";
-import type { GameProps } from "./shared";
-import { GameResult, VIEWS } from "./Minigame";
+import { Board } from "./Board";
+import { Clock, TimeUp } from "./Clock";
+import { GameResult } from "./Minigame";
 
 /**
  * One puzzle of a bank, played outside a run for the Scenario Editor (SCR-651): the game's own
@@ -96,10 +97,10 @@ function Game(
 ): JSX.Element | null {
   const rules = rulesOf(props.gameType);
   const level = props.level as Levels[MinigameType];
-  const View = VIEWS[props.gameType] as unknown as FunctionComponent<GameProps<MinigameType>>;
   return (
     <div class="mg">
-      <View
+      <Board
+        gameType={props.gameType}
         people={props.people}
         level={level}
         seed={props.seed}
@@ -129,7 +130,7 @@ function SudokuTry(props: Try & { readonly level: SudokuPuzzle }): JSX.Element {
     if (sel && !props.over) setBoard(setCell(givens, board, sel[0], sel[1], v));
   };
   useDigitKeys().current = put;
-  return (
+  const view = (
     <div class="ww-sudoku">
       <SudokuGrid
         board={board}
@@ -148,5 +149,25 @@ function SudokuTry(props: Try & { readonly level: SudokuPuzzle }): JSX.Element {
         }}
       />
     </div>
+  );
+  const { seconds } = props.level;
+  if (seconds === undefined) return view;
+  return (
+    <Clock
+      seconds={seconds}
+      initial={undefined}
+      save={() => undefined}
+      stopped={false}
+      over={props.over}
+    >
+      {(timeUp) => (
+        <>
+          {timeUp && !props.over ? (
+            <TimeUp onUp={() => props.done(isSolved(board) ? 1 : 0)} />
+          ) : null}
+          {view}
+        </>
+      )}
+    </Clock>
   );
 }

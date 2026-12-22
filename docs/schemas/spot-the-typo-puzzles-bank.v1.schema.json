@@ -35,7 +35,7 @@
           "memo": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 320
+            "maxLength": 400
           },
           "typos": {
             "type": "array",
@@ -44,8 +44,14 @@
               "minLength": 1,
               "maxLength": 30
             },
-            "minItems": 3,
-            "maxItems": 3
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "seconds": {
+            "description": "Time limit. Left out, the level is untimed.",
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 30
           }
         },
         "required": [

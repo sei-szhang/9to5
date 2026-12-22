@@ -3,6 +3,9 @@ import { checkEndings } from "./endings";
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
 import {
+  drawLevels,
+  findLevel,
+  GAME_TYPES,
   isMinigameType,
   memoryFacesProblem,
   rulesOf,
@@ -477,16 +480,13 @@ export function triviaPool(f: ScenarioFiles, t: TaskDefinition): readonly string
     .map((q) => q.id);
 }
 
-/** Puzzles a minigame draw can pick from. */
+/** Puzzles a minigame task can pick from: its own, or the shared set (SCR-760). */
 export function puzzlePool(f: ScenarioFiles, t: TaskDefinition): readonly string[] {
   const a = t.activity;
   if (a.type !== "minigame") return [];
   const s = a.selection;
   if (s.mode === "fixed") return s.puzzleIds;
-  const bank = f.puzzleBanks.find((b) => b.gameType === a.gameType);
-  return (bank?.puzzles ?? [])
-    .filter((p) => s.difficulty === undefined || p.difficulty === s.difficulty)
-    .map((p) => p.id);
+  return drawLevels(f, a.gameType, s.difficulty).map((p) => p.id);
 }
 
 /** A task played at a place names an object binding of the setup (SCR-570). */
@@ -528,20 +528,13 @@ function checkTask(f: ScenarioFiles, t: TaskDefinition, out: Out): void {
     );
   }
   if (a.type === "minigame") {
-    const bank = f.puzzleBanks.find((b) => b.gameType === a.gameType);
-    if (!bank) {
-      out.push({ file, id: t.id, message: `No puzzle bank for game "${a.gameType}".` });
+    if (!GAME_TYPES.includes(a.gameType)) {
+      out.push({ file, id: t.id, message: `Unknown game "${a.gameType}".` });
       return;
     }
-    const known = new Set(bank.puzzles.map((p) => p.id));
-    poolCheck(
-      file,
-      t.id,
-      puzzlePool(f, t),
-      known,
-      a.selection.mode === "draw" ? a.selection.count : 0,
-      out,
-    );
+    const pool = puzzlePool(f, t);
+    const known = new Set(pool.filter((id) => findLevel(f, a.gameType, id) !== undefined));
+    poolCheck(file, t.id, pool, known, a.selection.mode === "draw" ? a.selection.count : 0, out);
   }
 }
 

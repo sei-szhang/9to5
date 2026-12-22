@@ -51,7 +51,15 @@ import {
   type MeetingStatus,
 } from "./meetings";
 import { isSolved, startBoard, type Board } from "./sudoku";
-import { isMinigameType, rulesOf, type Answers, type Levels, type MinigameType } from "./minigames";
+import {
+  capSeconds,
+  findLevel,
+  isMinigameType,
+  rulesOf,
+  type Answers,
+  type Levels,
+  type MinigameType,
+} from "./minigames";
 import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
@@ -206,7 +214,11 @@ export interface TriviaState {
 
 /** Sudoku progress of an attempt: the selected puzzle and the current entries. */
 export interface SudokuState {
+  readonly gameType: string;
   readonly puzzleId: string;
+  /** The time limit, and the seconds of it used (SCR-760); untimed without one. */
+  readonly seconds?: number;
+  elapsed?: number;
   readonly givens: Board;
   board: Board;
 }
@@ -871,10 +883,9 @@ export class WorkWeekRun {
   helpSudoku(attemptId: string): boolean {
     const a = this.attempts.get(attemptId);
     if (!this.canProgress(a) || !a.sudoku || !this.help.ready) return false;
-    const solution = this.files.puzzleBanks
-      .filter((b) => !isMinigameType(b.gameType))
-      .flatMap((b) => b.puzzles as readonly SudokuPuzzle[])
-      .find((p) => p.id === a.sudoku?.puzzleId)?.solution;
+    const { gameType, puzzleId } = a.sudoku;
+    const level = findLevel(this.files, gameType, puzzleId) as SudokuPuzzle | undefined;
+    const solution = level?.solution;
     if (!solution) return false;
     a.sudoku.board = solveMost(
       a.sudoku.board,
@@ -1624,9 +1635,9 @@ export class WorkWeekRun {
     if (a.type !== "minigame") return {};
     const pool = puzzlePool(this.files, task);
     const id = a.selection.mode === "draw" ? sample(pool, 1, rng)[0] : pool[0];
-    const bank = this.files.puzzleBanks.find((b) => b.gameType === a.gameType);
-    const level = bank?.puzzles.find((p) => p.id === id);
-    if (!level) return {};
+    const found = id === undefined ? undefined : findLevel(this.files, a.gameType, id);
+    if (!found) return {};
+    const level = capSeconds(a.gameType, found, a.seconds);
     if (isMinigameType(a.gameType)) {
       const seed = this.rng(`game:${attemptId}`).int(0, 1_000_000);
       return {
@@ -1638,8 +1649,9 @@ export class WorkWeekRun {
         },
       };
     }
-    const { givens } = level as SudokuPuzzle;
-    return { sudoku: { puzzleId: level.id, givens, board: startBoard(givens) } };
+    const { givens, seconds } = level as SudokuPuzzle;
+    const sudoku = { gameType: a.gameType, puzzleId: level.id, givens, board: startBoard(givens) };
+    return { sudoku: seconds === undefined ? sudoku : { ...sudoku, seconds, elapsed: 0 } };
   }
 
   /** The room number (or name) a coworker sits in, if the plan labels it. */
@@ -1844,6 +1856,12 @@ export class WorkWeekRun {
   setBoard(attemptId: string, board: Board): void {
     const a = this.attempts.get(attemptId);
     if (a?.status === "active" && a.sudoku) a.sudoku.board = board;
+  }
+
+  /** Keeps the seconds used of a timed Sudoku while its window is closed (SCR-760). */
+  setSudokuElapsed(attemptId: string, seconds: number): void {
+    const a = this.attempts.get(attemptId);
+    if (a?.status === "active" && a.sudoku) a.sudoku.elapsed = seconds;
   }
 
   /** Submits a filled Sudoku: solved or a failed attempt. */

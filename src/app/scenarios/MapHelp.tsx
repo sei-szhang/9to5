@@ -132,5 +132,6 @@ export function Markdown({ text }: { readonly text: string }): JSX.Element {
 
 /** The scenario map page (docs/scenario-map.md), for the Help button of the Scenario Editor. */
 export function MapHelp(): JSX.Element {
-  return <Markdown text={scenarioMap} />;
+  // The popup has the page's title already, so the first heading is left out.
+  return <Markdown text={scenarioMap.replace(/^# .*\n/, "")} />;
 }

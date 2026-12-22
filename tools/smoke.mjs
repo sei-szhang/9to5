@@ -408,6 +408,12 @@ try {
   await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
   await shot("5-scenario-viewer");
+  await page.getByRole("tab", { name: "Config" }).click();
+  await page.getByRole("tab", { name: "Coworkers" }).click();
+  await shot("5a-go-to-buttons");
+  await page.getByRole("group", { name: "Go to" }).getByRole("button", { name: "People" }).click();
+  await page.getByText("lib/people-bank.json").first().waitFor({ timeout: TIMEOUT });
+  await page.getByRole("tab", { name: "Assets" }).click();
 
   await begin("scenario editor create from ai");
   await page.getByRole("tab", { name: "Create from AI" }).first().click();

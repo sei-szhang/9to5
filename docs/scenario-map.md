@@ -3,45 +3,48 @@
 A scenario is one folder. The Scenario Editor shows it as tabs: **Blueprint** is the building,
 **Library** holds content that every variant shares, and **Config** says how a variant uses it.
 
-An arrow means "uses names from". If you rename or delete something, fix whatever points to it.
+In the diagram, **yellow** boxes are Config tabs and **blue** boxes are Library tabs. An arrow
+means "uses names from". If you rename or delete something, fix whatever points to it.
 
 ```mermaid
-flowchart LR
-  subgraph config [Config]
-    coworkers[Coworkers]
-    layout[Furnishings]
-    schedule[Schedule]
-    finishes[Finishes]
-  end
-  subgraph library [Library]
-    people[People]
-    assets[Assets]
-    events[Events]
-    decor[Decor]
-    tasks[Tasks]
-    dialogue[Dialogue]
-    trivia[Trivia]
-    puzzles[Puzzles]
-  end
+flowchart TD
+  coworkers[Coworkers]:::config
+  layout[Furnishings]:::config
+  schedule[Schedule]:::config
+  finishes[Finishes]:::config
+  people[People]
+  assets[Assets]
+  events[Events]
+  decor[Decor]
+  tasks[Tasks]
+  dialogue[Dialogue]
+  trivia[Trivia]
+  puzzles[Puzzles]
   coworkers --> people
   coworkers --> dialogue
   coworkers --> tasks
+  coworkers --> layout
   layout --> assets
   schedule --> events
   schedule --> tasks
+  schedule --> coworkers
   finishes --> decor
-  people --> dialogue
+  dialogue --> people
   events --> tasks
   events --> dialogue
-  tasks --> dialogue
   tasks --> trivia
   tasks --> puzzles
+  tasks -.-> coworkers
+  classDef config fill:#fff3d6,stroke:#b7791f
 ```
 
-**Variants** (a Config tab) picks one file for each Config tab and a start room. Coworkers,
-Furnishings, Schedule, Finishes, Access and Variants also name rooms, doors or floors of the
-**Blueprint**, and so can the rewards of **Tasks**. **Rules** and **Social** use no names from
-other tabs.
+The dotted arrow is for talk and fetch tasks, which name people, rooms and objects by keys that
+**Coworkers** sets.
+
+**Variants** (a Config tab) picks the Config files and a start room. **Coworkers**, **Furnishings**,
+**Finishes**, **Access**, **Variants** and the rewards of **Tasks** also name rooms, doors or floors
+of the **Blueprint**. In the editor, the **Go to** buttons next to **Validate JSON** open whatever
+the current file uses.
 
 ## Blueprint and package
 

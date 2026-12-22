@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FORMATS, infoOf } from "./formats";
+import { FORMATS, USES } from "./formats";
 
 const doc = readFileSync("docs/scenario-map.md", "utf8");
 
@@ -30,17 +30,22 @@ describe("the scenario map page (SCR-100)", () => {
     }
   });
 
-  it("draws every dependency between Library tabs, by tab name", () => {
+  it("draws the same links between Config and Library tabs as the Go to buttons", () => {
     const diagram = /```mermaid\n([\s\S]*?)```/.exec(doc)?.[1] ?? "";
-    const id = (format: string): string | undefined =>
-      new RegExp(`(\\w+)\\[${infoOf(format)?.label ?? ""}\\]`).exec(
-        diagram.slice(diagram.indexOf("subgraph library")),
-      )?.[1];
-    for (const f of FORMATS.filter((x) => x.group === "library" && x.depends.length > 0)) {
-      for (const dep of f.depends) {
-        expect(diagram, `${f.format} -> ${dep}`).toContain(`${id(f.format)} --> ${id(dep)}\n`);
-      }
+    const nodes = new Map<string, string>();
+    for (const [, id, label, config] of diagram.matchAll(/^ {2}(\w+)\[(\w+)\](:::config)?$/gm)) {
+      const group = config ? "config" : "library";
+      const format = FORMATS.find((f) => f.group === group && f.label === label)?.format;
+      if (id !== undefined && format !== undefined) nodes.set(id, format);
     }
+    const drawn = [...diagram.matchAll(/(\w+) -(?:\.-)?-?> (\w+)/g)].map(
+      ([, a, b]) => `${nodes.get(a ?? "") ?? a} -> ${nodes.get(b ?? "") ?? b}`,
+    );
+    const shown = new Set(nodes.values());
+    const want = [...shown].flatMap((f) =>
+      (USES[f] ?? []).filter((d) => shown.has(d)).map((d) => `${f} -> ${d}`),
+    );
+    expect(drawn.sort()).toEqual(want.sort());
   });
 
   it("gives every tab a unique name", () => {

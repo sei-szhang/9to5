@@ -136,7 +136,12 @@
 }
 .scn-map {
   min-width: 0;
+}
+.scn-map code {
   overflow-wrap: anywhere;
+}
+.scn-map td:first-child {
+  white-space: nowrap;
 }
 .scn-map table {
   width: 100%;

@@ -650,6 +650,6 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Date / milestone: 2026-12-22 / playtest feedback, items 20 and 21
 - Status: implemented-pending-spec
 - Spec sections affected: Scenario Editor layout (SCR-045, SCR-054, SCR-100, SCR-102); Help! app.
-- Change: Every JSON format has its own tab name. In the Library the furnishing bank and the GLB models are one **Assets** tab with Edit, GLB and Create from AI; the schedule bank's tab is **Events**. Config keeps **Furnishings** and **Schedule**. The editor's Help shows one diagram of which tabs use which, and lists each file once. No file names or formats change.
+- Change: Every JSON format has its own tab name. In the Library the furnishing bank and the GLB models are one **Assets** tab with Edit, GLB and Create from AI; the schedule bank's tab is **Events**. Config keeps **Furnishings** and **Schedule**. The editor's Help shows one diagram of which tabs use which, and lists each file once. On each file's Edit sub-tab, **Go to** buttons next to Validate JSON open the files it uses. No file names or formats change.
 - Reason: Human feedback: two tabs shared a name, and the help repeated itself with diagrams that were hard to read.
 - Impact on other modules / phases: none on data.

@@ -1,3 +1,4 @@
+import { BUILTIN_CLIPS } from "./audio";
 import { greetingPoolsFor } from "./personality";
 import { checkEndings } from "./endings";
 import { polygonContains } from "../core";
@@ -976,7 +977,8 @@ function checkSounds(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     const message = "The sounds' building id differs from the plan's.";
     out.push({ file, id: layout.buildingId, message });
   }
-  const kinds = new Map(clips.map((c) => [c.id, c.kind]));
+  // A bank clip with a built-in id takes its place.
+  const kinds = new Map([...BUILTIN_CLIPS, ...clips].map((c) => [c.id, c.kind]));
   const clip: ClipCheck = (id, kind) => {
     const found = kinds.get(id);
     if (found === undefined) out.push({ file, id, message: `Unknown clip "${id}".` });

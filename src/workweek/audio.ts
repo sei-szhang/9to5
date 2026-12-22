@@ -1,5 +1,5 @@
 import { dirOf } from "./package";
-import type { ScenarioFiles, ScenarioProblem } from "./types";
+import type { ClipKind, ScenarioFiles, ScenarioProblem, SoundCue } from "./types";
 
 /**
  * Music and sound effects (SCR-820). The audio bank (`lib/audio-bank.json`) lists the clips and
@@ -58,3 +58,59 @@ export function checkAudio(
   }
   return out;
 }
+
+/** A clip that ships with the game, for any sound layout to name (SCR-821). */
+export interface BuiltinClip {
+  readonly id: string;
+  readonly label: string;
+  readonly kind: ClipKind;
+  /** The file in src/game/sound/builtin. */
+  readonly file: string;
+  /** The AI that made a music track. */
+  readonly credit?: "ChatGPT" | "Gemini";
+  /** The event an effect plays for when the scenario has no sound of its own. */
+  readonly cue?: SoundCue;
+}
+
+const track = (name: string, label: string, credit: "ChatGPT" | "Gemini"): BuiltinClip => ({
+  id: `game-${name}`,
+  label,
+  kind: "music",
+  file: `${name}.mp3`,
+  credit,
+});
+const effect = (name: string, label: string, cue: SoundCue): BuiltinClip => ({
+  id: `game-${name}`,
+  label,
+  kind: "effect",
+  file: `sfx-${name}.mp3`,
+  cue,
+});
+const greeting = (name: string, label: string): BuiltinClip => ({
+  id: `game-${name}`,
+  label,
+  kind: "voice",
+  file: `sfx-${name}.mp3`,
+});
+
+/** The music, sound effects and greetings every scenario can use. Music is in playlist order. */
+export const BUILTIN_CLIPS: readonly BuiltinClip[] = [
+  track("clock-in", "Clock In", "ChatGPT"),
+  track("first-light", "First Light", "ChatGPT"),
+  track("desk-bell-routine", "Desk Bell Routine", "Gemini"),
+  track("before-the-first-cup", "Before the First Cup", "Gemini"),
+  effect("door", "Door opens", "door"),
+  effect("door-2", "Door opens, higher", "door"),
+  effect("door-locked", "Locked door", "door-locked"),
+  effect("stairs", "Stairs", "stairs"),
+  effect("elevator", "Elevator", "elevator"),
+  effect("mail", "New mail", "mail"),
+  effect("task-done", "Task done", "task-done"),
+  effect("points", "Points earned", "points"),
+  effect("minigame-win", "Game won", "minigame-win"),
+  effect("minigame-miss", "Missed", "minigame-miss"),
+  effect("meeting-start", "Meeting soon", "meeting-start"),
+  greeting("hello-low", "Greeting, low voice"),
+  greeting("hello-mid", "Greeting, middle voice"),
+  greeting("hello-high", "Greeting, high voice"),
+];

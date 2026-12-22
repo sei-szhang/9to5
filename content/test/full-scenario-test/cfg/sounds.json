@@ -5,11 +5,19 @@
   "buildingId": "fb-full-scenario-test",
   "mood": "Friendly and unhurried.",
   "music": {
-    "default": "office-hum",
+    "default": "game-clock-in",
     "floors": [
       {
+        "floorId": "f1-floor",
+        "clipId": "game-clock-in"
+      },
+      {
         "floorId": "f2-floor",
-        "clipId": "upstairs"
+        "clipId": "game-first-light"
+      },
+      {
+        "floorId": "f3-floor",
+        "clipId": "game-desk-bell-routine"
       }
     ]
   },
@@ -17,74 +25,75 @@
     {
       "cue": "door",
       "clipIds": [
-        "blip",
-        "blip-two"
+        "game-door",
+        "game-door-2"
       ]
     },
     {
       "cue": "door-locked",
       "clipIds": [
-        "blip"
+        "game-door-locked"
       ]
     },
     {
       "cue": "stairs",
       "clipIds": [
-        "blip"
+        "game-stairs"
       ]
     },
     {
       "cue": "elevator",
       "clipIds": [
-        "blip"
+        "game-elevator"
       ]
     },
     {
       "cue": "mail",
       "clipIds": [
-        "blip"
+        "game-mail"
       ]
     },
     {
       "cue": "task-done",
       "clipIds": [
-        "blip"
+        "game-task-done"
       ]
     },
     {
       "cue": "points",
       "clipIds": [
-        "blip"
+        "game-points"
       ]
     },
     {
       "cue": "minigame-win",
       "clipIds": [
-        "blip"
+        "game-minigame-win"
       ]
     },
     {
       "cue": "minigame-miss",
       "clipIds": [
-        "blip"
+        "game-minigame-miss"
       ]
     },
     {
       "cue": "meeting-start",
       "clipIds": [
-        "blip"
+        "game-meeting-start"
       ]
     }
   ],
   "greetings": {
     "voices": [
-      "hello-low",
-      "hello-high"
+      "game-hello-low",
+      "game-hello-mid",
+      "game-hello-high"
     ],
     "people": [
       {
         "personId": "devon",
-        "clipId": "hello-high"
+        "clipId": "game-hello-high"
       }
     ]
   }

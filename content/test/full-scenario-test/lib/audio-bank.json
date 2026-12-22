@@ -5,16 +5,10 @@
   "clips": [
     {
       "id": "office-hum",
-      "label": "Office music",
+      "label": "Test tone, as a scenario's own music",
       "kind": "music",
       "file": "audio/music.wav",
       "mood": "A calm, light office tune."
-    },
-    {
-      "id": "upstairs",
-      "label": "Upstairs music",
-      "kind": "music",
-      "file": "audio/music.wav"
     },
     {
       "id": "blip",
@@ -23,20 +17,8 @@
       "file": "audio/effect.wav"
     },
     {
-      "id": "blip-two",
-      "label": "Second test blip",
-      "kind": "effect",
-      "file": "audio/effect.wav"
-    },
-    {
       "id": "hello-low",
-      "label": "Low hello",
-      "kind": "voice",
-      "file": "audio/voice.wav"
-    },
-    {
-      "id": "hello-high",
-      "label": "High hello",
+      "label": "Test hello",
       "kind": "voice",
       "file": "audio/voice.wav"
     }

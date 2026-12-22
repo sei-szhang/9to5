@@ -15,7 +15,13 @@ describe("Settings schema (doc 03 §5)", () => {
         perfStats: false,
       },
       game: { dayLengthMinutes: 6 },
-      audio: { muted: false, music: 0.5, effects: 0.8, voices: 0.8 },
+      audio: {
+        muted: false,
+        music: 0.5,
+        effects: 0.8,
+        voices: 0.8,
+        menu: { muted: false, repeat: false, shuffle: false },
+      },
       ui: { units: "imperial", scale: "auto" },
     });
   });

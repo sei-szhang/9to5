@@ -49,8 +49,7 @@ function split(path: string): { id: string; rel: string; premade: boolean } {
   return { id: `preset/${name ?? ""}`, rel: rest.join("/"), premade: list === "premade" };
 }
 
-/** The bytes of a data URL the build inlined. */
-export function decodeDataUrl(url: string): Uint8Array {
+function decodeDataUrl(url: string): Uint8Array {
   const comma = url.indexOf(",");
   // Vite inlines an SVG percent-encoded, everything else as base64.
   if (!url.slice(0, comma).endsWith(";base64"))

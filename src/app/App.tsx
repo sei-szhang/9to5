@@ -9,7 +9,7 @@ import { DiagnosticsScreen } from "./diagnostics/DiagnosticsScreen";
 import type { SpikeRunner } from "./diagnostics/spike-runner";
 import { ManualScreen } from "./manual/ManualScreen";
 import { MainMenu } from "./menu/MainMenu";
-import { useMenuMusic } from "./menu/menu-music";
+import { useMenuMusic } from "./menu/menu-player";
 import { hrefFor, type Route } from "./router";
 import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
@@ -85,7 +85,7 @@ function renderScreen(
 ): JSX.Element {
   switch (route) {
     case "menu":
-      return <MainMenu />;
+      return <MainMenu services={services} />;
     case "play":
       return param === undefined ? (
         <PlayLobby storage={services.storage} modals={services.modals} />

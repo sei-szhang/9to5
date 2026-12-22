@@ -342,8 +342,14 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - Web Audio, started by the first click, tap or key. Music loops and crossfades over 1.5 s; a cue does not repeat within 0.4 s, a greeting within 2.5 s; a hidden tab is silent.
 - A coworker without a voice of their own gets one picked from their id, so it stays the same.
-- Menu music also plays on the Play list, Manual, Settings and About: a browser allows sound only after a click, and the first click leaves the menu. It stops in a run and in the Scenario Editor.
+- Menu music also plays on the Play list, Manual, Settings and About: a browser allows sound only after a click, and the first click leaves the menu. It stops in a run and in the Scenario Editor. The player shows on the main menu only.
 - Walking coworkers' doors, footsteps and typing make no sound. Room sounds and special themes for meetings, minigames and day end are left for later.
+
+## D-871: Built-in audio files
+
+- Music is re-encoded to MP3 96 kbps stereo, about -18 LUFS, with end silence trimmed, to keep the single HTML file small. A track is stored once and shared by the menu and every scenario.
+- The effects and greetings are synthesized by `tools/make-sounds.mjs` (needs ffmpeg). Change the script and run it to change a sound.
+- The menu plays the tracks in turn. Repeat replays the current one; shuffle picks another at random.
 
 ## D-910: The inspector and editor are not scaled on phones
 

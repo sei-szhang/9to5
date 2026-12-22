@@ -9,6 +9,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 - Music and sound effects: an audio bank and a sound layout, volume settings, and audio prompts in
   Create from AI (SCR-820, D-870).
+- Built-in music, effects and greetings, a music player on the main menu, and floor music in the
+  test scenarios (SCR-821, D-871).
 - Avatars have their own file (`cfg/avatars.json`), variants file version 3, and a visual avatar
   editor (SCR-700, SCR-701).
 - Avatars are separate from variants, with optional strengths and weaknesses; variants file

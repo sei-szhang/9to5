@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { AUDIO_FILE, audioFileProblem, dirOf, type AudioClip } from "../../workweek";
+import { builtinBytes } from "../../game";
+import { AUDIO_FILE, audioFileProblem, BUILTIN_CLIPS, dirOf, type AudioClip } from "../../workweek";
 import { downloadBytes, downloadText } from "../download";
 import { soundPrompts, withSoundList } from "./sound-list";
 import { makeZip } from "./zip";
@@ -85,7 +86,7 @@ function usePreviewPlayer() {
     },
     [],
   );
-  const toggle = (c: AudioClip, bytes: Uint8Array): void => {
+  const toggle = (c: { readonly id: string; readonly file: string }, bytes: Uint8Array): void => {
     stop.current();
     stop.current = () => undefined;
     if (playing === c.id) {
@@ -186,6 +187,43 @@ function FilePicker(props: {
   );
 }
 
+/** The clips that ship with the game, to hear them (SCR-821). */
+function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePreviewPlayer> }) {
+  return (
+    <>
+      <h3>Built in</h3>
+      <p class="muted">
+        Every scenario can name these. Effects and greetings also play on their own where the
+        scenario brings no file.
+      </p>
+      <ul class="scn-sounds" data-testid="builtin-sounds">
+        {BUILTIN_CLIPS.map((c) => (
+          <li key={c.id}>
+            <span>
+              <strong>{c.label}</strong>{" "}
+              <span class="muted">
+                {c.id}
+                {c.credit ? `, by ${c.credit}` : ""}
+              </span>
+            </span>
+            <button
+              type="button"
+              class="ui-button"
+              aria-label={`${preview.playing === c.id ? "Stop" : "Play"} ${c.label}`}
+              onClick={() => {
+                const bytes = builtinBytes(c.id);
+                if (bytes) preview.toggle(c, bytes);
+              }}
+            >
+              {preview.playing === c.id ? "Stop" : "Play"}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 /** Library → Audio → Preview (SCR-820): every clip, whether its file is there, and Play. */
 export function AudioBankPreview(props: Props): JSX.Element {
   const [note, setNote] = useState("");
@@ -254,6 +292,7 @@ export function AudioBankPreview(props: Props): JSX.Element {
           );
         })}
       </ul>
+      <BuiltinSounds preview={preview} />
     </div>
   );
 }
@@ -266,6 +305,10 @@ export function SoundAiPane(props: Props): JSX.Element {
   return (
     <section class="fp-help">
       <h2>Create the sounds with an AI</h2>
+      <p class="muted">
+        Effects and greetings are built in, so only the music needs an AI. Make the others too if
+        you want this scenario to sound different.
+      </p>
       <ol>
         <li>
           <strong>Make the sound list</strong>: a clip for each floor, event and voice.

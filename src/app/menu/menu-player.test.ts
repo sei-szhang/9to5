@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { BUILTIN_URLS } from "../../game";
+import { MenuPlayer, TRACKS, type AudioElement } from "./menu-player";
+
+const sound = { volume: 0.5, muted: false, repeat: false, shuffle: false };
+
+function make(random = () => 0) {
+  const made: (AudioElement & { playing: boolean })[] = [];
+  const player = new MenuPlayer(() => {
+    const element = {
+      src: "",
+      volume: 1,
+      muted: false,
+      loop: false,
+      onended: null,
+      playing: false,
+      play() {
+        this.playing = true;
+        return Promise.resolve();
+      },
+      pause() {
+        this.playing = false;
+      },
+    };
+    made.push(element);
+    return element;
+  }, random);
+  const playing = () => made.filter((e) => e.playing).map((e) => e.src);
+  return { player, made, playing };
+}
+
+const url = (i: number) => BUILTIN_URLS.get(TRACKS[i]?.id ?? "") ?? "";
+
+describe("the menu music player (SCR-821)", () => {
+  it("has the four tracks, each with its maker", () => {
+    expect(TRACKS.map((t) => [t.label, t.credit])).toEqual([
+      ["Clock In", "ChatGPT"],
+      ["First Light", "ChatGPT"],
+      ["Desk Bell Routine", "Gemini"],
+      ["Before the First Cup", "Gemini"],
+    ]);
+  });
+
+  it("plays one track after another, one at a time, and stops off the menu", () => {
+    const { player, made, playing } = make();
+    player.set(true, sound);
+    expect(playing()).toEqual([url(0)]);
+    made[0]?.onended?.(new Event("ended"));
+    expect(playing()).toEqual([url(1)]);
+    player.skip(-1);
+    expect(playing()).toEqual([url(0)]);
+    player.set(false, sound);
+    expect(playing()).toEqual([]);
+    player.set(true, sound);
+    expect(playing()).toEqual([url(0)]);
+  });
+
+  it("stays paused until asked, repeats, mutes and shuffles to another track", () => {
+    const { player, made, playing } = make(() => 0.99);
+    player.set(true, { ...sound, repeat: true, muted: true, shuffle: true });
+    expect([made[0]?.loop, made[0]?.muted]).toEqual([true, true]);
+    player.toggle();
+    player.sync();
+    expect(playing()).toEqual([]);
+    player.skip(1);
+    expect(playing()).toEqual([url(3)]);
+  });
+});

@@ -266,9 +266,16 @@ meters.
 ## Music and sound
 
 `cfg/sounds.json` (`9to5-sound-layout`) says what plays; `lib/audio-bank.json`
-(`9to5-audio-bank`) holds the clips. Both are optional. **A clip whose file is not there is
-silent**, so a scenario can list its sounds before they are made. A file that is there must be
-the kind its name says, else it is a problem.
+(`9to5-audio-bank`) holds the clips. Both are optional. A file that is there must be the kind
+its name says, else it is a problem. A clip whose file is not there is passed over, so a
+scenario can list its sounds before they are made.
+
+**Built-in clips** ship with the game, and a layout names them like its own: the music
+`game-clock-in` and `game-first-light` (ChatGPT), `game-desk-bell-routine` and
+`game-before-the-first-cup` (Gemini); the effects `game-<cue>` (plus `game-door-2`); and the
+greetings `game-hello-low`, `-mid` and `-high`. A bank clip with the same id wins. An event or
+coworker with no file of the scenario's own gets the built-in sound, so only music needs files
+or a layout.
 
 - `music.floors[]` names a music clip per floor; `music.default` plays where none is named.
 - `effects[]` gives clips per `cue` (several are variations): `door`, `door-locked`, `stairs`,

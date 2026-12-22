@@ -26,24 +26,26 @@ const layout: SoundLayout = {
 describe("the sound plan (SCR-820)", () => {
   const plan = soundPlan(layout, clips);
 
-  it("gives each floor its music, else the default, and leaves missing files silent", () => {
-    expect(plan?.musicOf("f2")).toBe("b");
-    expect(plan?.musicOf("f1")).toBe("a");
-    expect(plan?.musicOf("f3")).toBe("a");
-    expect(plan?.effects("door")).toEqual(["a"]);
-    expect(plan?.effects("mail")).toEqual([]);
-    expect(soundPlan(layout, new Map())).toBeUndefined();
+  it("gives each floor its music, else the default, and falls back to built-in effects", () => {
+    expect(plan.musicOf("f2")).toBe("b");
+    expect(plan.musicOf("f1")).toBe("a");
+    expect(plan.musicOf("f3")).toBe("a");
+    expect(plan.effects("door")).toEqual(["a"]);
+    expect(plan.effects("mail")).toEqual(["game-mail"]);
+    const bare = soundPlan(undefined, new Map());
+    expect(bare.musicOf("f1")).toBeUndefined();
+    expect(bare.effects("door")).toEqual(["game-door", "game-door-2"]);
+    expect(bare.voiceOf("bo")).toMatch(/^game-hello-/);
   });
 
   it("gives a coworker the same voice every time, or the one they are given", () => {
-    expect(plan?.voiceOf("ann")).toBe("v2");
-    expect(["v1", "v2"]).toContain(plan?.voiceOf("bo"));
-    expect(plan?.voiceOf("bo")).toBe(plan?.voiceOf("bo"));
+    expect(plan.voiceOf("ann")).toBe("v2");
+    expect(["v1", "v2"]).toContain(plan.voiceOf("bo"));
+    expect(plan.voiceOf("bo")).toBe(plan.voiceOf("bo"));
   });
 
   it("does not repeat a cue at once, and needs no audio device to keep track", () => {
     let now = 0;
-    if (!plan) throw new Error("no plan");
     const player = new SoundPlayer(
       plan,
       { muted: false, music: 1, effects: 1, voices: 1 },
@@ -56,7 +58,7 @@ describe("the sound plan (SCR-820)", () => {
     player.cue("door");
     player.cue("mail");
     player.unlock();
-    expect(player.played).toEqual(["music:b", "door", "door"]);
+    expect(player.played).toEqual(["music:b", "door", "door", "mail"]);
   });
 });
 
@@ -67,11 +69,11 @@ describe("the Full Scenario Test's sounds", () => {
     if (opened?.kind !== "scenario") throw new Error("not opened");
     const plan = scenarioSounds(opened.scenario);
     for (const cue of SOUND_CUES) expect(plan?.effects(cue).length, cue).toBeGreaterThan(0);
-    expect(plan?.musicOf("f2-floor")).toBe("upstairs");
-    expect(plan?.musicOf("f1-floor")).toBe("office-hum");
-    const bytes = plan?.clips.get("office-hum");
-    expect(bytes && audioFileProblem("x.wav", bytes)).toBeUndefined();
-    expect(bytes && audioFileProblem("x.mp3", bytes)).toContain("not the kind");
+    expect(plan?.musicOf("f2-floor")).toBe("game-first-light");
+    expect(plan?.musicOf("f1-floor")).toBe("game-clock-in");
+    const bytes = plan?.clips.get("game-door");
+    expect(bytes && audioFileProblem("x.mp3", bytes)).toBeUndefined();
+    expect(bytes && audioFileProblem("x.wav", bytes)).toContain("not the kind");
   });
 });
 

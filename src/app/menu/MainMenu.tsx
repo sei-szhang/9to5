@@ -1,5 +1,7 @@
 import type { JSX } from "preact";
 import { hrefFor, type Route } from "../router";
+import type { AppServices } from "../composition-root";
+import { MiniPlayer } from "./MiniPlayer";
 import { GITHUB_URL, qrModules, qrPath } from "./qr";
 
 /** One row of the lobby directory. */
@@ -87,7 +89,7 @@ const DESTINATIONS: readonly Destination[] = [
 ];
 
 /** Main menu styled as a lobby directory board (FR-APP-01). */
-export function MainMenu(): JSX.Element {
+export function MainMenu({ services }: { readonly services: AppServices }): JSX.Element {
   return (
     <div class="lobby">
       <header class="lobby__header">
@@ -116,6 +118,7 @@ export function MainMenu(): JSX.Element {
         </ul>
       </nav>
       <GithubLink />
+      <MiniPlayer services={services} />
     </div>
   );
 }

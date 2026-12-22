@@ -157,6 +157,8 @@ export class SoundPlayer {
       gain.connect(bus);
       source.start();
       this.music = { id, source, gain };
+      // A decoded track is large: keep only the one that plays.
+      this.buffers.delete(id);
     });
   }
 

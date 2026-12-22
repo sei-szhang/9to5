@@ -66,6 +66,11 @@
   align-items: center;
   margin-bottom: 0.5rem;
 }
+.fp-floorbar label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
 .fp-floorbar select {
   max-width: 16rem;
 }

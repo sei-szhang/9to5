@@ -27,7 +27,7 @@ anywhere unless you connect a language model in Settings.
 
 1. Open `9to5.html` and choose **Play**.
 2. Pick **Full Scenario Test**, choose a character and press **Play**.
-3. Read the **Welcome** popup: it says who you are and what your goal is. The clock waits until you
+3. Read the **Welcome** popup: it shows the first day's objectives, if any. The clock waits until you
    press **Start**.
 4. Click the computer in front of you. Open **Help!** for a short tour, then **Inbox** for your
    first tasks.

@@ -322,3 +322,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-770: Minigames as a dependency of Manifest elements
 
 - No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.
+
+## D-900: Choices in SCR-850 and SCR-852
+
+- Beyond the tops and bottoms the human named, hoodie, sleeveless, dress and long skirt were added. A dress covers the bottom.
+- A missing first name in a greeting is added in front ("Juno! ..."), which reads well before any line.

@@ -49,12 +49,15 @@ describe("scenario file layout (SCR-045)", () => {
     const folder = bundledFolder("preset/full-scenario-test")!;
     const files = new Map(folder.files);
     const { avatars: _, ...pkg } = files.get("full-scenario-test.scnr") as Record<string, unknown>;
-    const { avatars } = files.get("cfg/avatars.json") as { avatars: unknown };
+    const { avatars } = files.get("cfg/avatars.json") as { avatars: object[] };
     files.set("full-scenario-test.scnr", pkg);
     files.set("cfg/variants.json", {
       ...(files.get("cfg/variants.json") as object),
       version: 2,
-      avatars,
+      // Version 2 of the variants file wrote one `name` per avatar.
+      avatars: (avatars as { firstName: string; lastName?: string }[]).map(
+        ({ firstName, lastName: _l, ...a }) => ({ ...a, name: firstName }),
+      ),
     });
     files.delete("cfg/avatars.json");
     const row = summarizeFolder({ ...folder, files });

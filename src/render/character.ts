@@ -1,5 +1,11 @@
 import * as THREE from "three";
-import { lookParams, resolveLook, type PersonFace, type PersonLookInput } from "../core";
+import {
+  lookParams,
+  resolveLook,
+  type LookParams,
+  type PersonFace,
+  type PersonLookInput,
+} from "../core";
 
 /** Animation input of a character (mirrors sim snapshots without depending on `sim`). */
 export interface CharacterPose {
@@ -25,7 +31,7 @@ export class Character {
     this.root.add(this.body);
     const body = new THREE.MeshLambertMaterial({ color: params.clothingColor });
     const skin = new THREE.MeshLambertMaterial({ color: params.skinColor });
-    const dark = new THREE.MeshLambertMaterial({ color: "#2b2f36" });
+    const lower = new THREE.MeshLambertMaterial({ color: params.bottomColor });
     this.torso = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.6, 0.44), body);
     this.torso.position.y = 1.15;
     const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.14, 1), skin);
@@ -42,22 +48,7 @@ export class Character {
       cap.name = "hair";
       this.body.add(cap);
     }
-    for (const side of [-1, 1]) {
-      this.addLimb(
-        new THREE.BoxGeometry(0.12, 0.85, 0.14),
-        dark,
-        [0, 0.85, side * 0.11],
-        side,
-        false,
-      );
-      this.addLimb(
-        new THREE.BoxGeometry(0.1, 0.62, 0.1),
-        body,
-        [0, 1.42, side * 0.28],
-        -side,
-        true,
-      );
-    }
+    this.addClothes(params, body, skin, lower);
     const ring = new THREE.Mesh(
       new THREE.RingGeometry(0.32, 0.4, 24),
       new THREE.MeshBasicMaterial({ color: accentColor, side: THREE.DoubleSide }),
@@ -124,23 +115,107 @@ export class Character {
     head.add(decal);
   }
 
+  /** Arms and legs, dressed for the look's top and bottom, and what each top adds (SCR-850). */
+  private addClothes(
+    look: LookParams,
+    cloth: THREE.Material,
+    skin: THREE.Material,
+    lower: THREE.Material,
+  ): void {
+    const dress = look.top === "dress";
+    const sleeve = SLEEVE_M[look.top];
+    // What covers each leg: trousers or shorts; a skirt or dress leaves the legs bare.
+    const trouser = dress
+      ? 0
+      : look.bottom === "pants"
+        ? 0.85
+        : look.bottom === "shorts"
+          ? 0.38
+          : 0;
+    for (const side of [-1, 1]) {
+      this.addLimb([0, 0.85, side * 0.11], side, false, [0.12, 0.14], 0.85, trouser, lower, skin);
+      this.addLimb([0, 1.42, side * 0.28], -side, true, [0.1, 0.1], 0.62, sleeve, cloth, skin);
+    }
+    if (dress) this.addSkirt(0.36, cloth, "dress");
+    else if (look.bottom === "skirt") this.addSkirt(0.36, lower, "skirt");
+    else if (look.bottom === "long-skirt") this.addSkirt(0.68, lower, "long-skirt");
+    if (look.top === "suit") this.addSuitFront();
+    if (look.top === "hoodie") this.addHood(cloth);
+  }
+
+  /**
+   * A limb that swings from `pivotAt`: `covered` metres of clothing from the top, bare skin for
+   * the rest.
+   */
   private addLimb(
-    geometry: THREE.BoxGeometry,
-    material: THREE.Material,
     pivotAt: [number, number, number],
     sign: number,
     arm: boolean,
+    [w, d]: [number, number],
+    length: number,
+    covered: number,
+    cloth: THREE.Material,
+    skin: THREE.Material,
   ): void {
     const pivot = new THREE.Group();
     pivot.position.set(...pivotAt);
-    const mesh = new THREE.Mesh(geometry, material);
-    const p = geometry.parameters as { height: number };
-    mesh.position.y = -p.height / 2;
-    pivot.add(mesh);
+    const piece = (from: number, to: number, material: THREE.Material, grow: number): void => {
+      if (to - from <= 0) return;
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w + grow, to - from, d + grow), material);
+      mesh.position.y = -(from + to) / 2;
+      pivot.add(mesh);
+    };
+    piece(0, covered, cloth, 0);
+    // Skin is a touch thinner than the cloth, so a sleeve or trouser leg has an edge.
+    piece(covered, length, skin, covered > 0 ? -0.015 : -0.01);
     this.body.add(pivot);
     this.limbs.push({ pivot, sign, arm });
   }
+
+  /** A flared skirt from the hips down, `length` metres long. */
+  private addSkirt(length: number, material: THREE.Material, name: string): void {
+    const geometry = new THREE.CylinderGeometry(0.19, 0.22 + length * 0.12, length, 12);
+    const skirt = new THREE.Mesh(geometry, material);
+    skirt.position.y = 0.9 - length / 2;
+    skirt.scale.set(0.85, 1, 1.15);
+    skirt.name = name;
+    this.body.add(skirt);
+  }
+
+  /** A white shirt front and a dark tie on the torso. */
+  private addSuitFront(): void {
+    const panel = (width: number, height: number, color: string, x: number, y: number): void => {
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(width, height),
+        new THREE.MeshLambertMaterial({ color }),
+      );
+      mesh.rotation.y = Math.PI / 2;
+      mesh.position.set(x, y, 0);
+      mesh.name = "suit";
+      this.torso.add(mesh);
+    };
+    panel(0.14, 0.36, "#ffffff", 0.132, 0.12);
+    panel(0.045, 0.3, "#7a1f2b", 0.134, 0.11);
+  }
+
+  /** A hood folded down behind the neck. */
+  private addHood(material: THREE.Material): void {
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.3), material);
+    hood.position.set(-0.15, 0.22, 0);
+    hood.name = "hood";
+    this.torso.add(hood);
+  }
 }
+
+/** How much of each arm a top covers (the arm is 0.62 m). */
+const SLEEVE_M: Readonly<Record<LookParams["top"], number>> = {
+  "t-shirt": 0.22,
+  "long-shirt": 0.62,
+  suit: 0.62,
+  hoodie: 0.62,
+  sleeveless: 0,
+  dress: 0.16,
+};
 
 function disposeMesh(mesh: THREE.Mesh): void {
   mesh.geometry.dispose();

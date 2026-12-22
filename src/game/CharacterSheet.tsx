@@ -34,7 +34,8 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
     ["Height", l.height],
     ["Size", l.size],
     ["Skin", l.skinColor],
-    ["Clothing", l.clothingColor],
+    ["Top", `${l.top} (${l.clothingColor})`],
+    ["Bottom", l.top === "dress" ? "covered by the dress" : `${l.bottom} (${l.bottomColor})`],
     ["Hair", l.hair ? `yes (${l.hairColor})` : "no"],
     ["Face", l.face],
   ];

@@ -29,6 +29,9 @@
       "title": "Delivery lead",
       "personalityId": "driver",
       "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#8a8f98",
         "height": "tall",
         "size": "large",
         "skinColor": "#c68642",
@@ -44,6 +47,9 @@
       "title": "Quality engineer",
       "personalityId": "auditor",
       "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#5a2f2f",
         "height": "short",
         "size": "small",
         "skinColor": "#f1c9a5",
@@ -59,6 +65,9 @@
       "title": "Facilities coordinator",
       "personalityId": "regular",
       "person": {
+        "top": "hoodie",
+        "bottom": "long-skirt",
+        "bottomColor": "#1f4d3a",
         "height": "medium",
         "size": "medium",
         "skinColor": "#8d5524",

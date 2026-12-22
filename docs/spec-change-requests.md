@@ -1353,3 +1353,39 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Blueprint, Manifest and Library have their own color (light blue, light green, light orange) on tabs, Dependencies buttons, table headings and the scenario map. Dependencies buttons follow tab order and mark another section with `↗`. Manifest elements that name tasks also list Trivia and Minigames; Variants also lists Tasks. The saved-folder status moved to the right of the header of Play and the Scenario Inspector.
 - Reason: human asked for it in testing.
 - Impact on other modules / phases: none on data formats. A test fails when a Manifest schema gains an id field whose element is not listed.
+
+## SCR-850: Clothes for avatars and coworkers
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (avatar fields); 07-world-rendering-camera.md §4.
+- Change: `person` takes `top` (t-shirt, long-shirt, suit, hoodie, sleeveless, dress), `bottom` (pants, shorts, skirt, long-skirt) and `bottomColor`; `clothingColor` is the top's color. Left out, a figure looks as before (long shirt, dark pants). The test scenarios dress everyone differently.
+- Reason: human asked; it tells people apart.
+- Impact on other modules / phases: `core` (look), `render`, `game` (portrait, character sheet); people bank and Meeting Memory schemas gain optional fields.
+
+## SCR-851: First and last name; avatars file version 2
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("The avatars file").
+- Change: an avatar has `firstName` and an optional `lastName` in place of `name`. Version 1 files and avatars inside older variants files still load, splitting `name` at its first space. Texts may say `{first}` and `{last}` beside `{player}`.
+- Reason: human asked.
+- Impact on other modules / phases: data format of `cfg/avatars.json`; `workweek`, `app`.
+
+## SCR-852: Greetings say the first name
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Greeting coworkers").
+- Change: a greeting line without the player's first name starts with it.
+- Reason: human asked; no scenario needs rewriting.
+- Impact on other modules / phases: `workweek`.
+
+## SCR-853: Portraits on white, adjustment sliders in bar colors
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §5.
+- Change: portraits and the editor's 3D figure have a white background; the Reputation and social sliders of Visualize are drawn like the game's bars, in their colors.
+- Reason: human asked; dark skin was hard to see.
+- Impact on other modules / phases: none on data formats.

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   GREETING_CONFIG,
   GreetingWatcher,
+  greetByName,
   inGreetingRange,
   type GreeterPose,
   type GreetPlayer,
@@ -65,5 +66,27 @@ describe("GreetingWatcher", () => {
     const walking = pose({ moving: true });
     expect(w.update(0, player(7, 10), [walking])).toEqual([]);
     expect(w.update(0, player(12, 10), [walking])).toEqual(["ann"]);
+  });
+});
+
+describe("greetings say the first name (SCR-852)", () => {
+  it("adds it to a greeting that lacks it, and to nothing else", () => {
+    const pool = (use: "greeting" | "ambient", ...texts: string[]) => ({
+      id: use,
+      use,
+      lines: texts.map((text, i) => ({ id: String(i), text })),
+    });
+    const bank = greetByName(
+      {
+        format: "9to5-dialogue-bank",
+        linePools: [pool("greeting", "Hello.", "Hi, Juno."), pool("ambient", "Hm.")],
+        prompts: [],
+      },
+      "Juno",
+    );
+    expect(bank.linePools.map((p) => p.lines.map((l) => l.text))).toEqual([
+      ["Juno! Hello.", "Hi, Juno."],
+      ["Hm."],
+    ]);
   });
 });

@@ -148,6 +148,9 @@
       "title": "Delivery lead",
       "personalityId": "driver",
       "person": {
+        "top": "hoodie",
+        "bottom": "long-skirt",
+        "bottomColor": "#1f4d3a",
         "height": "tall",
         "size": "large",
         "skinColor": "#c68642",
@@ -164,6 +167,9 @@
       "title": "Quality engineer",
       "personalityId": "auditor",
       "person": {
+        "top": "sleeveless",
+        "bottom": "skirt",
+        "bottomColor": "#2b2f36",
         "height": "short",
         "size": "small",
         "skinColor": "#f1c9a5",
@@ -179,6 +185,7 @@
       "title": "Facilities coordinator",
       "personalityId": "host",
       "person": {
+        "top": "dress",
         "height": "medium",
         "size": "medium",
         "skinColor": "#8d5524",
@@ -194,6 +201,9 @@
       "title": "Office manager",
       "personalityId": "diplomat",
       "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#7a6a55",
         "height": "short",
         "size": "small",
         "skinColor": "#c68642",
@@ -209,6 +219,9 @@
       "title": "Mail clerk",
       "personalityId": "keeper",
       "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#8a8f98",
         "height": "tall",
         "size": "medium",
         "skinColor": "#f1c27d",
@@ -224,6 +237,9 @@
       "title": "Program manager",
       "personalityId": "champion",
       "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#5a2f2f",
         "height": "medium",
         "size": "large",
         "skinColor": "#e0ac69",
@@ -295,31 +311,36 @@
       "id": "ada",
       "name": "Ada Kovacs",
       "title": "Trainer",
-      "personalityId": "mentor"
+      "personalityId": "mentor",
+      "person": {"top": "t-shirt", "clothingColor": "#2E8B57", "bottom": "shorts"}
     },
     {
       "id": "bruno",
       "name": "Bruno Salas",
       "title": "Planner",
-      "personalityId": "strategist"
+      "personalityId": "strategist",
+      "person": {"top": "suit", "clothingColor": "#33527A", "bottom": "skirt"}
     },
     {
       "id": "colette",
       "name": "Colette Ngata",
       "title": "Office captain",
-      "personalityId": "captain"
+      "personalityId": "captain",
+      "person": {"top": "hoodie", "clothingColor": "#C2403A", "bottom": "long-skirt"}
     },
     {
       "id": "dario",
       "name": "Dario Venn",
       "title": "Systems specialist",
-      "personalityId": "expert"
+      "personalityId": "expert",
+      "person": {"top": "sleeveless", "clothingColor": "#D89A2B", "bottom": "pants"}
     },
     {
       "id": "elin",
       "name": "Elin Moss",
       "title": "Temp",
-      "personalityId": "regular"
+      "personalityId": "regular",
+      "person": {"top": "dress", "clothingColor": "#7A4FA3"}
     }
   ]
 }

@@ -61,7 +61,7 @@ export function VariantSelect(props: {
       <section class="variants__detail" aria-live="polite" data-testid="variant-detail">
         {card ? (
           <Detail
-            card={namedCard(card, avatar?.name ?? "your avatar")}
+            card={namedCard(card, avatar ?? { name: "your avatar", firstName: "your avatar" })}
             start={startFor(card, avatar, avatars)}
             best={progress.best[card.id]}
           />

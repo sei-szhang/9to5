@@ -104,7 +104,10 @@
                             "neutral",
                             "happy"
                           ]
-                        }
+                        },
+                        "top": {"enum": ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "dress"]},
+                        "bottom": {"enum": ["pants", "shorts", "skirt", "long-skirt"]},
+                        "bottomColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
                       },
                       "additionalProperties": false
                     }

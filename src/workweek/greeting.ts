@@ -1,4 +1,5 @@
 import type { Vec2 } from "../core";
+import type { DialogueBank } from "./types";
 
 /**
  * NPC greetings (round-3 item 35, SCR-170): a coworker flagged `greets` says hello once a day. A
@@ -77,4 +78,26 @@ export function inSameRoom(player: GreetPlayer, poses: Iterable<GreeterPose>): s
   for (const p of poses)
     if (p.floorId === player.floorId && p.roomId === player.roomId) out.push(p.id);
   return out;
+}
+
+/**
+ * Every greeting says the player's first name (SCR-852): a line that does not already hold it
+ * starts with it.
+ */
+export function greetByName(bank: DialogueBank, firstName: string): DialogueBank {
+  return {
+    ...bank,
+    linePools: bank.linePools.map((pool) =>
+      pool.use !== "greeting"
+        ? pool
+        : {
+            ...pool,
+            lines: pool.lines.map((line) =>
+              line.text.includes(firstName)
+                ? line
+                : { ...line, text: `${firstName}! ${line.text}` },
+            ),
+          },
+    ),
+  };
 }

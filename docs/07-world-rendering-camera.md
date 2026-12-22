@@ -41,7 +41,9 @@ and darkens its floor unless the player is inside or one of its doors is open.
 ## 4. Characters and marks
 
 Low-poly figures from primitives, about 1.75 m, scaled by `height` (short 0.88, tall 1.12) and
-`size`, tinted skin, clothing and hair, with a small face decal; idle breathing and a distance-driven
+`size`, tinted skin and hair, with a small face decal. Clothes follow `top` (sleeve length; a suit
+has a shirt front and tie, a hoodie a hood, a dress a skirt) and `bottom` (trousers, shorts, or a short
+or long flared skirt over bare legs), each in its own color. Idle breathing and a distance-driven
 walk cycle. The player has an accent ring; coworkers a personality-color ring and a name and title
 label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan
 `#4FD8FF`, dark outline), gold social-question circles, the blue AI chat circle, the chat-cone triangle.

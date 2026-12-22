@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { resetData } from "../../src/app/scenarios/data";
+import { bankingText } from "../../src/game/day-end";
 import { quitNeedsConfirm } from "../../src/game/Scorecard";
 import { runProgress } from "../../src/app/play/run-progress";
 import {
@@ -51,8 +52,25 @@ describe("High scores and EP bank (round-3 15, 23, #98; SCR-310)", () => {
     const stored = await loadProgress(storage, ID);
     expect(stored.ep).toBe(ep);
     expect(stored.best.alice).toMatchObject({ pp, day: 1 });
-    expect(Object.keys(stored).sort()).toEqual(["best", "ep", "lastPlayed", "version"]);
+    expect(Object.keys(stored).sort()).toEqual(["banked", "best", "ep", "lastPlayed", "version"]);
     expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("adds only the extra when a day is finished again, in this run or a new one", async () => {
+    const storage = new MemoryStorage();
+    const run = { id: ID, variant: "alice" };
+    const progress = runProgress(storage, vi.fn(), run);
+    const g = playMonday("alice");
+    const { ep } = g.run;
+    const info = { day: 0, dayEp: ep, pp: g.run.pp };
+    expect(await progress.onDayEnd(info)).toEqual({ day: 0, earned: ep, before: 0, added: ep });
+    // Back to Monday morning in the same run, then a new run after leaving.
+    expect(await progress.onDayEnd(info)).toMatchObject({ before: ep, added: 0 });
+    const again = runProgress(storage, vi.fn(), run);
+    const more = await again.onDayEnd({ ...info, dayEp: ep + 2 });
+    expect(more).toEqual({ day: 0, earned: ep + 2, before: ep, added: 2 });
+    expect((await loadProgress(storage, ID)).ep).toBe(ep + 2);
+    expect(bankingText(more, "Monday")).toContain("only the extra 2 EP was added");
   });
 
   it("removes checkpoints that older versions stored", async () => {
@@ -71,15 +89,15 @@ describe("High scores and EP bank (round-3 15, 23, #98; SCR-310)", () => {
   it("keeps Bob's best PP apart from Alice's while EP is shared", async () => {
     const storage = new MemoryStorage();
     await updateProgress(storage, ID, (p) =>
-      recordDay(p, { variant: "alice", pp: 8, epGain: 3, at: "a" }),
+      recordDay(p, { variant: "alice", pp: 8, dayEp: 3, day: 1, at: "a" }),
     );
     const { progress } = await updateProgress(storage, ID, (p) =>
-      recordDay(p, { variant: "bob", pp: 5, epGain: 4, at: "b" }),
+      recordDay(p, { variant: "bob", pp: 5, dayEp: 4, day: 1, at: "b" }),
     );
     expect(progress.ep).toBe(7);
     expect(progress.best).toEqual({
-      alice: { pp: 8, at: "a", day: 0 },
-      bob: { pp: 5, at: "b", day: 0 },
+      alice: { pp: 8, at: "a", day: 1 },
+      bob: { pp: 5, at: "b", day: 1 },
     });
   });
 });
@@ -95,7 +113,7 @@ describe("Quit confirmation and Data reset (round-3b 12)", () => {
   it("the Data tab reset of progress leaves nothing behind", async () => {
     const storage = new MemoryStorage();
     await updateProgress(storage, ID, (p) =>
-      recordDay(p, { variant: "alice", pp: 3, epGain: 5, at: "t", day: 2 }),
+      recordDay(p, { variant: "alice", pp: 3, dayEp: 5, at: "t", day: 2 }),
     );
     const none = { resetSettings: () => Promise.resolve(), forgetFolder: () => Promise.resolve() };
     await resetData(storage, ["progress"], none);

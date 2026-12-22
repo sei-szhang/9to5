@@ -281,7 +281,8 @@ export interface DialoguePrompt {
   readonly choices: readonly {
     readonly id: string;
     readonly text: string;
-    readonly reward: ReputationOutcome;
+    /** Doors and floors in `unlock` open when the roll gives the reward (SCR-331). */
+    readonly reward: ReputationOutcome & { readonly unlock?: readonly string[] };
     readonly penalty: ReputationOutcome;
   }[];
   readonly followUpPoolId: string;
@@ -382,7 +383,7 @@ export interface TaskDefinition {
     readonly ep: number;
     readonly ppMin: number;
     readonly ppMax: number;
-    /** Blueprint door and floor ids the task unlocks for the rest of the run (SCR-202). */
+    /** Blueprint door and floor ids a fully right result unlocks for the rest of the run (SCR-330). */
     readonly unlock?: readonly string[];
   };
 }
@@ -504,4 +505,6 @@ export interface ScenarioProblem {
   readonly file: string;
   readonly id: string | undefined;
   readonly message: string;
+  /** A warning is shown to the author but stops neither saving nor playing (SCR-332). */
+  readonly severity?: "warning";
 }

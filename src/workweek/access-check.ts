@@ -5,6 +5,7 @@ import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
   type AccessConfig,
   type DayTime,
+  type DialoguePrompt,
   type MeetingCandidate,
   type ScenarioFiles,
   type ScenarioProblem,
@@ -177,6 +178,44 @@ function offersOf(files: ScenarioFiles): TaskOffer[] {
   return out;
 }
 
+/** A chance to answer a question whose best outcome unlocks something (SCR-331). */
+interface TalkOffer {
+  readonly from: number;
+  readonly at: Need;
+  readonly unlock: readonly string[];
+}
+
+/** Every question of the week that may unlock something: work talks and meeting questions. */
+function talksOf(files: ScenarioFiles): TalkOffer[] {
+  const meetingPrompts = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
+  const unlocks = (use: (p: DialoguePrompt) => boolean): string[] =>
+    files.dialogueBank.prompts
+      .filter(use)
+      .flatMap((p) => p.choices.flatMap((c) => c.reward.unlock ?? []));
+  const out: TalkOffer[] = [];
+  for (const c of files.setup.coworkerPlacements) {
+    const personality = files.peopleBank.people.find((p) => p.id === c.personId)?.personalityId;
+    const unlock = unlocks((p) => p.personalityId === personality && !meetingPrompts.has(p.id));
+    for (const d of c.days) {
+      if (d.offer?.type !== "conversation") continue;
+      const at: Need = {
+        file: files.setup.files.setup,
+        id: `${c.id}/${d.day}`,
+        what: "The coworker",
+        rooms: roomsOf(files, c.id),
+        by: weekMinute(d.day, "17:00"),
+      };
+      out.push({ from: weekMinute(d.day, "09:00"), at, unlock });
+    }
+  }
+  for (const { need, candidate } of meetingsOf(files)) {
+    const meeting = files.scheduleBank.meetings.find((m) => m.id === candidate.meetingId);
+    const unlock = unlocks((p) => meeting?.promptIds?.includes(p.id) === true);
+    out.push({ from: need.by - files.rules.meeting.joinCutoffMinutes, at: need, unlock });
+  }
+  return out.filter((t) => t.unlock.length > 0);
+}
+
 /** The places a task sends the player to, in order. */
 function needsOf(files: ScenarioFiles, o: TaskOffer): Need[] {
   const a = o.task.activity;
@@ -217,7 +256,7 @@ function timedOpenings(config: AccessConfig | undefined): Map<string, number> {
 
 /**
  * When each lock opens at the earliest, starting in `start`: at its time, or when the player can
- * first finish a task or an epic that unlocks it; and when each task can first be finished, after
+ * first get the best result of a task, an epic or a question that unlocks it; and when each task can first be finished, after
  * the tasks it requires (SCR-241). Repeats until nothing gets earlier, so a task whose place is
  * behind its own lock never opens it.
  */
@@ -229,6 +268,7 @@ function timeline(
 ): { readonly opens: Map<string, number>; readonly finished: Map<string, number> } {
   const opens = timedOpenings(config);
   const offers = offersOf(files);
+  const talks = talksOf(files);
   const finished = new Map<string, number>();
   const epics = files.taskBank.epics ?? [];
   for (let changed = true; changed;) {
@@ -256,6 +296,10 @@ function timeline(
         changed = true;
       }
       unlock(o.task.reward.unlock, done);
+    }
+    for (const t of talks) {
+      const when = Math.max(t.from, arrival(e, open, t.at));
+      if (when < t.at.by) unlock(t.unlock, when);
     }
     for (const epic of epics) {
       const tasks = files.taskBank.tasks.filter((t) => t.epicId === epic.id);
@@ -315,11 +359,83 @@ function allNeeds(files: ScenarioFiles): Need[] {
   return out;
 }
 
+/** One start room with the variant's locks. */
+interface Situation {
+  readonly graph: ReadonlyMap<string, readonly Edge[]>;
+  readonly start: string;
+  /** When each lock opens. */
+  readonly opens: ReadonlyMap<string, number>;
+  readonly names: ReadonlyMap<string, string>;
+}
+
+type Opens = (id: string) => number;
+const opensIn =
+  (s: Situation): Opens =>
+  (id) =>
+    s.opens.get(id) ?? 0;
+const reachIn = (s: Situation): Map<string, number> => arrivals(s.graph, s.start, opensIn(s));
+const canLeave = (reached: ReadonlyMap<string, number>): boolean =>
+  [...reached.values()].filter((t) => t < NEVER).length > 1;
+
+/** The locks that would each make `reached` true if they were open from the start. */
+function blockers(
+  s: Situation,
+  reached: (m: ReadonlyMap<string, number>, opens: Opens) => boolean,
+): string {
+  const ids = [...s.opens.keys()].filter((id) => {
+    const without: Opens = (x) => (x === id ? 0 : opensIn(s)(x));
+    return reached(arrivals(s.graph, s.start, without), without);
+  });
+  const list = ids.map((id) => `${s.names.get(id) ?? id} (${id})`).join(" or ");
+  return ids.length > 0 ? `the lock on ${list}` : "several locks";
+}
+
 /**
- * The softlock check (SCR-203): with the variant's locks, the player must be able to leave the
- * start room and reach every meeting room, pickup, recipient and task-giving coworker in time.
- * Places the player could not reach without any locks are other checks' business. A lock that never
- * opens is fine while nothing the week needs is behind it.
+ * Whether the player is truly stuck: they can never leave the start room, or only by a reward they
+ * may miss. The start room is where every day begins, so nothing else can trap them (SCR-332).
+ */
+function stuckProblem(
+  best: Situation,
+  timed: ReadonlyMap<string, number>,
+  room: RoomRef,
+  file: string,
+): ScenarioProblem | undefined {
+  if (!canLeave(arrivals(best.graph, best.start, () => 0))) return undefined;
+  const byTime = { ...best, opens: timed };
+  if (canLeave(reachIn(byTime))) return undefined;
+  const lock = blockers(byTime, canLeave);
+  const message = canLeave(reachIn(best))
+    ? `The player starts in "${room.spaceId}" and is stuck there if they miss a reward: ${lock} opens only as a reward. Give it an unlock time too.`
+    : `The player starts in "${room.spaceId}" and can never leave it: ${lock} never opens.`;
+  return { file, id: room.spaceId, message };
+}
+
+/** Places of the week that locks keep the player from, even with the best results. */
+function shutOut(files: ScenarioFiles, s: Situation): ScenarioProblem[] {
+  const free = arrivals(s.graph, s.start, () => 0);
+  const reached = reachIn(s);
+  return allNeeds(files).flatMap((n) => {
+    if (arrival(free, () => 0, n) === NEVER) return [];
+    const at = arrival(reached, opensIn(s), n);
+    if (at < n.by) return [];
+    const why = blockers(s, (m, opens) => arrival(m, opens, n) < n.by);
+    const when = at === NEVER ? "never opens for the player" : "opens too late";
+    return [
+      {
+        file: n.file,
+        id: n.id,
+        message: `${n.what} cannot be reached${at === NEVER ? "" : " in time"}: ${why} ${when}.`,
+        severity: "warning" as const,
+      },
+    ];
+  });
+}
+
+/**
+ * The softlock check (SCR-203, SCR-332). An error where the player would be truly stuck in the
+ * start room. A warning for every meeting room, pickup, recipient and coworker that the locks keep
+ * out of reach whatever the player does: that may be meant, so the author decides. Places the
+ * player could not reach without any locks are other checks' business.
  */
 export function checkSoftlocks(
   files: ScenarioFiles,
@@ -331,57 +447,20 @@ export function checkSoftlocks(
   if (!config || file === undefined) return [];
   const graph = graphOf(plan);
   const names = accessNames(plan);
-  const starts = startsOf(files, startRoom);
   const problems = new Map<string, ScenarioProblem>();
-  const report = (p: ScenarioProblem): void => {
-    problems.set(`${p.file}|${p.id ?? ""}|${p.message}`, p);
-  };
-  for (const s of starts) {
+  for (const s of startsOf(files, startRoom)) {
     const start = node(s);
     const closed = config.floors.find((f) => f.floorId === s.floorId && !f.accessible);
-    if (closed) {
-      report({
-        file,
-        id: closed.floorId,
-        message: "The player starts on this floor, so it must be accessible.",
-      });
-      continue;
-    }
-    const { opens } = timeline(files, config, graph, start);
-    const open = (id: string): number => opens.get(id) ?? 0;
-    const free = arrivals(graph, start, () => 0);
-    const e = arrivals(graph, start, open);
-    /** Locks that would each make `rooms` reachable by `by` if they were open from the start. */
-    const blockers = (
-      reached: (m: ReadonlyMap<string, number>, opens: (id: string) => number) => boolean,
-    ): string => {
-      const ids = [...opens.keys()].filter((id) => {
-        const without = (x: string): number => (x === id ? 0 : open(x));
-        return reached(arrivals(graph, start, without), without);
-      });
-      const list = ids.map((id) => `${names.get(id) ?? id} (${id})`).join(" or ");
-      return ids.length > 0 ? `the lock on ${list}` : "several locks";
-    };
-    if (free.size > 1 && [...e.values()].filter((t) => t < NEVER).length === 1) {
-      report({
-        file,
-        id: s.spaceId,
-        message: `The player starts in "${s.spaceId}" and can never leave it: ${blockers((m) => m.size > 1)} never opens.`,
-      });
-      continue;
-    }
-    for (const n of allNeeds(files)) {
-      if (arrival(free, () => 0, n) === NEVER) continue;
-      const at = arrival(e, open, n);
-      if (at < n.by) continue;
-      const why = blockers((m, without) => arrival(m, without, n) < n.by);
-      const when = at === NEVER ? "never opens for the player" : "opens too late";
-      report({
-        file: n.file,
-        id: n.id,
-        message: `${n.what} cannot be reached${at === NEVER ? "" : " in time"}: ${why} ${when}.`,
-      });
-    }
+    const best = { graph, start, names, opens: timeline(files, config, graph, start).opens };
+    const stuck = closed
+      ? {
+          file,
+          id: closed.floorId,
+          message: "The player starts on this floor, so it must be accessible.",
+        }
+      : stuckProblem(best, timedOpenings(config), s, file);
+    for (const p of stuck ? [stuck] : shutOut(files, best))
+      problems.set(`${p.file}|${p.id ?? ""}|${p.message}`, p);
   }
   return [...problems.values()];
 }
@@ -403,17 +482,28 @@ function unlockTimeProblem(locked: boolean, at: DayTime | undefined): string | u
     : `Unlock time ${at.at} is outside the workday (09:00–16:59).`;
 }
 
-/** Task rewards may only unlock doors and floors of the blueprint. */
+/** Rewards of tasks, epics and answers may only unlock doors and floors of the blueprint. */
 function checkUnlockRewards(
   files: ScenarioFiles,
   known: (id: string) => boolean,
 ): ScenarioProblem[] {
-  return [...files.taskBank.tasks, ...(files.taskBank.epics ?? [])].flatMap((t) =>
-    (t.reward?.unlock ?? [])
+  const { taskBank, dialogueBank } = files.setup.files;
+  const rewards = [
+    ...[...files.taskBank.tasks, ...(files.taskBank.epics ?? [])].map((t) => ({
+      file: taskBank,
+      id: t.id,
+      unlock: t.reward?.unlock ?? [],
+    })),
+    ...files.dialogueBank.prompts.flatMap((p) =>
+      p.choices.map((c) => ({ file: dialogueBank, id: p.id, unlock: c.reward.unlock ?? [] })),
+    ),
+  ];
+  return rewards.flatMap((r) =>
+    r.unlock
       .filter((id) => !known(id))
       .map((id) => ({
-        file: files.setup.files.taskBank,
-        id: t.id,
+        file: r.file,
+        id: r.id,
         message: `The reward unlocks "${id}", which is not a door or floor of the blueprint.`,
       })),
   );

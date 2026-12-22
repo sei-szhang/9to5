@@ -78,7 +78,7 @@ export const FORMATS: readonly FormatInfo[] = [
     group: "library",
     depends: ["9to5-dialogue-bank", "9to5-trivia-bank", "9to5-puzzle-bank"],
     about:
-      "the tasks that can be offered: type, difficulty, rewards (EP, PP and, optionally, the doors and floors finishing it unlocks) and timing; a task may require other tasks (requires, no circles, never on meeting tasks) and belong to an epic (epicId, defined in epics with a name, description and optional reward); a required task must be offered before the task that waits for it can be taken",
+      "the tasks that can be offered: type, difficulty, rewards (EP, PP and, optionally, the doors and floors a fully right result unlocks) and timing; a task may require other tasks (requires, no circles, never on meeting tasks) and belong to an epic (epicId, defined in epics with a name, description and optional reward); a required task must be offered before the task that waits for it can be taken",
   },
   {
     format: "9to5-schedule-bank",

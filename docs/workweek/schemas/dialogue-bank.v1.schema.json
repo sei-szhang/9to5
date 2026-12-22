@@ -111,6 +111,16 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 100
+                    },
+                    "unlock": {
+                      "type": "array",
+                      "description": "Blueprint door (connection) and floor ids this answer unlocks for the rest of the run when its reward is rolled (see 9to5-access). Use percent 100 to make it certain.",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
                     }
                   },
                   "required": [

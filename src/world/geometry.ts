@@ -124,8 +124,44 @@ export interface GeometryDescription {
   readonly decals: readonly PlanMesh[];
 }
 
-/** Room types that are open circulation or open areas: never hidden (SCR-031). */
+/** Room types that can be open areas, whose contents then always show (SCR-031, SCR-890). */
 export const OPEN_TYPES: ReadonlySet<RoomType> = new Set(["corridor", "lobby", "open-work"]);
+
+/** An open side at least this long keeps an open area's contents in view. */
+const OPEN_SIDE_M = 0.75;
+const EDGE_STEP_M = 0.25;
+
+/**
+ * Whether a room's contents hide while its doors are shut. A corridor's never do. A lobby or open
+ * work area is open only where part of its outline has neither a wall nor a door, such as an open
+ * passage; with walls and doors all around it hides like any other room.
+ */
+function isEnclosed(
+  type: RoomType,
+  polygon: readonly Vec2[],
+  doors: readonly PlanDoor[],
+  walls: readonly WallPiece[],
+): boolean {
+  if (type === "corridor") return false;
+  if (!OPEN_TYPES.has(type)) return true;
+  const near = (p: Vec2, d: PlanDoor, slack: number): boolean =>
+    Math.hypot(p[0] - d.center[0], p[1] - d.center[1]) <= d.width / 2 + slack;
+  const passages = doors.filter((d) => d.kind === "opening");
+  const shut = (p: Vec2): boolean =>
+    !passages.some((d) => near(p, d, 0)) &&
+    (walls.some((w) => distanceToSegment(p, w.a, w.b) <= w.thickness / 2 + 0.3) ||
+      doors.some((d) => near(p, d, 0.3)));
+  let open = 0;
+  polygon.forEach((a, i) => {
+    const b = polygon[(i + 1) % polygon.length] ?? a;
+    const steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / EDGE_STEP_M);
+    for (let s = 0; s < steps; s += 1) {
+      const t = (s + 0.5) / steps;
+      if (!shut([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])) open += EDGE_STEP_M;
+    }
+  });
+  return open < OPEN_SIDE_M;
+}
 
 /** Rooms 0.5 m to either side of a door. */
 function sideRooms(
@@ -180,7 +216,7 @@ export function describeGeometry(
     slabs: floor.rooms.map((r, i) => ({
       material: MATERIAL_BY_TYPE[r.type] ?? "base",
       roomId: r.id,
-      enclosed: !OPEN_TYPES.has(r.type),
+      enclosed: isEnclosed(r.type, rooms[i]?.polygon ?? [], doors, walls),
       ...planMesh(rooms[i]?.polygon ?? []),
     })),
     walls,

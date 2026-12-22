@@ -33,6 +33,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
   (SCR-711).
 - Launch Week, the first premade scenario; inbox mails keep their line breaks (D-760).
 - Social questions can belong to a person or type, and their answers say how they land (SCR-800).
+- A lobby or open work area behind doors hides its contents like any other room (SCR-890). Launch
+  Week has pictures in its hallways and uses the built-in minigame levels.
 
 ## 2.0 (2026-12-22)
 

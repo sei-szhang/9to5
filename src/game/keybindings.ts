@@ -16,7 +16,6 @@ export const KEYS = {
   map: ["KeyM"],
   tasks: ["KeyT"],
   calendar: ["KeyC"],
-  log: ["KeyL"],
   settings: ["KeyG"],
   // The Tab key also toggles the floor map.
   mapAlt: ["Tab"],

@@ -32,6 +32,7 @@ import { CalendarPanel, MeetingCard, type TeleportFn } from "./Calendar";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
 import "./workweek.css";
+import { CloseButton } from "../ui";
 
 /** An open Work Week panel. */
 export type WorkWeekModal =
@@ -349,9 +350,7 @@ function TaskListPanel(props: {
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
           <span>Tasks</span>
-          <button type="button" class="computer__button" onClick={props.onClose}>
-            Close
-          </button>
+          <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
           <PendingInvitations run={props.run} />

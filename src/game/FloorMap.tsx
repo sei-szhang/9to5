@@ -8,7 +8,7 @@ import {
   toMinimap,
   type MinimapTransform,
 } from "../render";
-import { Button, Segmented } from "../ui";
+import { Segmented, CloseButton } from "../ui";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
 import { drawMarkers } from "./discovery";
 import { drawMapLabels, drawRoomOutlines, fitPlan, searchRooms, type RoomHit } from "./floor-map";
@@ -336,9 +336,7 @@ function MapHeader(props: {
           if (e.key === "Enter") props.onEnter();
         }}
       />
-      <Button variant="ghost" onClick={props.onClose}>
-        Close <kbd>Tab</kbd>
-      </Button>
+      <CloseButton onClose={props.onClose} />
     </header>
   );
 }

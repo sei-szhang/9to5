@@ -888,22 +888,7 @@ function HeaderTools(props: {
           void services.modals.open<boolean>({
             title: "How a scenario fits together",
             dismissResult: false,
-            render: (close) => (
-              <>
-                <MapHelp />
-                <p class="scn-actions">
-                  <button
-                    type="button"
-                    class="ui-button ui-button--primary"
-                    onClick={() => {
-                      close(true);
-                    }}
-                  >
-                    Close
-                  </button>
-                </p>
-              </>
-            ),
+            render: () => <MapHelp />,
           });
         }}
       >

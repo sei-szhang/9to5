@@ -161,3 +161,4 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 ## D-480: Maps no longer draw blueprint points of interest
 - The purple dots on the maps were the blueprint's `pois` (information, seating, water, bicycle and so on). They are not 3D objects (SCR-031) and cannot be used, so the maps now draw only the player's computer among them.
+| D-500 | 2026-12-22 | Which events go under Notifications and which under Updates (SCR-440). | By the event's kind: `mail` (new mail, meeting starting) is a Notification; `reward` and `info` are Updates. The confirmation after a teleport to a meeting is now `info`, so it lists under Updates. | Notifications ask for attention; Updates report results. |

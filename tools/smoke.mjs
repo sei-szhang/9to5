@@ -181,8 +181,9 @@ try {
   await chat.getByLabel("Chat message").fill("Hello");
   await page.keyboard.press("Enter");
   await chat.getByText("Hello").waitFor({ timeout: TIMEOUT });
-  await chat.getByRole("tab", { name: "Events" }).click();
-  await shot("3e-chat-events");
+  await chat.getByRole("tab", { name: "Updates" }).click();
+  await chat.getByRole("tab", { name: "Notifications" }).click();
+  await shot("3e-chat-notifications");
   await chat.getByRole("button", { name: "Close chat window" }).click();
   await chat.waitFor({ state: "detached", timeout: TIMEOUT });
 
@@ -268,7 +269,7 @@ try {
   await sheet.getByText("1 conversation", { exact: true }).waitFor({ timeout: TIMEOUT });
   await sheet.getByText("Devon", { exact: false }).first().waitFor({ timeout: TIMEOUT });
   await shot("3g-character-sheet");
-  await sheet.getByRole("tab", { name: "Reputation" }).click();
+  await sheet.getByRole("tab", { name: "Identity" }).click();
   await sheet.getByTestId("social-awards").waitFor({ timeout: TIMEOUT });
   await shot("3g2-character-sheet-social");
   await page.keyboard.press("Escape");

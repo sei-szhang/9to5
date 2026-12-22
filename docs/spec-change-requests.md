@@ -842,3 +842,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The player's computer and every item an object binding names (for example the supply shelf) have a permanent "USE" label on the floor in front of them, styled like the stair and elevator labels; a click on it counts as a click on the item. The label hides with the contents of an unopened room. Bound items also get their own map symbol (teal diamond) once their room is explored, with an info popup, and room popups list them.
 - Reason: Human feedback: interactable items should have a floor indicator and show up on the map.
 - Impact on other modules / phases: No data format change.
+
+## SCR-440: Notifications and Updates tabs replace Events
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek UI (chat window); changes the tabs of SCR-043.
+- Change: The chat window has the tabs Chat, Notifications (blue text) and Updates (green text). Notifications lists what asks for attention: mail, meeting invitations and a meeting starting. Updates lists what happened: rewards, Reputation changes, finished tasks and epics, newly opened tasks, unlocks and other notices.
+- Reason: Human feedback: the Events tab was too coarse.
+- Impact on other modules / phases: No data format change.
+
+## SCR-441: Identity tab and dialog separators
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek UI (character sheet, coworker dialog).
+- Change: The character sheet's Reputation tab is renamed Identity. Social capital (heading, four bars and the text below) sits in its own box, spaced from the Reputation bar. The coworker dialog has a gray line under the portrait header.
+- Reason: Human feedback.
+- Impact on other modules / phases: UI only.

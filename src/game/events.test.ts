@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { EventLog } from "./events";
+import { EventLog, eventTab } from "./events";
 
 describe("EventLog", () => {
   it("keeps events in order with their game time and tells listeners", () => {
@@ -18,5 +18,13 @@ describe("EventLog", () => {
     off();
     log.add("reward", "x");
     expect(seen).toHaveBeenCalledTimes(2);
+  });
+
+  it("lists mail under Notifications and results under Updates", () => {
+    expect((["mail", "reward", "info"] as const).map(eventTab)).toEqual([
+      "notifications",
+      "updates",
+      "updates",
+    ]);
   });
 });

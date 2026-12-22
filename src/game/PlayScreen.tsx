@@ -1,4 +1,4 @@
-import type { NotifyAction } from "./events";
+import type { EventKind, NotifyAction } from "./events";
 import { countAiReply, finishDay, type DayEndInfo } from "./day-end";
 import { codeOf, isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
@@ -94,8 +94,7 @@ export interface PlayScreenProps {
   readonly progress?: PlayProgress | undefined;
   readonly onQuit: () => void;
   /** Mail and reward notifications, with the other notifications (bottom right). */
-  readonly onNotify?:
-    ((kind: "mail" | "reward", text: string, action?: NotifyAction) => void) | undefined;
+  readonly onNotify?: ((kind: EventKind, text: string, action?: NotifyAction) => void) | undefined;
   readonly onNotice: (text: string) => void;
 }
 
@@ -539,7 +538,7 @@ function PlayChat(props: {
   /** Counts up each time the start menu's Chat line is chosen. */
   readonly openSignal: number;
   readonly greetSink: { current: ((id: string, text: string) => void) | undefined };
-  /** The notification history for the Events tab (also the source of time stamps). */
+  /** The notification history for the Notifications and Updates tabs (also the source of time stamps). */
   readonly events: EventLog;
 }): JSX.Element {
   const { ww, recap } = props;
@@ -1457,7 +1456,7 @@ function DayAndComputer(props: {
             if (msg === undefined) {
               setModal(undefined);
               const m = run.meeting(id);
-              if (m) props.notify?.("mail", `Teleported to the door of ${m.title}.`);
+              if (m) props.notify?.("info", `Teleported to the door of ${m.title}.`);
             }
             return msg;
           }}

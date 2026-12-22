@@ -218,7 +218,7 @@
   }
 }
 /* An open window has its Close button where the toasts are; mail and rewards wait (they are also
-   in the HUD mail line and the Events tab). */
+   in the HUD mail line and the chat window tabs). */
 @media (max-width: 40rem), (max-height: 30rem) {
   .app:has(.play :is(.computer, .play__scrim, .play__map-scrim, [aria-modal="true"]))
     :is(.ui-toast--mail, .ui-toast--reward) {

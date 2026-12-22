@@ -463,6 +463,8 @@ export class GameSession {
     (globalThis as Record<string, unknown>).__nineToFiveE2E = {
       /** How many windows the floor on screen draws (SCR-180). */
       windowCount: (): number => this.renderer.windowCount(),
+      /** Coworkers whose overhead label is shown (SCR-630). */
+      labelledCoworkers: (): string[] => this.renderer.labelledCoworkers(),
       /** How many pictures the floor on screen draws (SCR-550). */
       pictureCount: (): number => this.renderer.pictureCount(),
       /** Client pixel of a coworker's chest, or undefined when they are off screen. */

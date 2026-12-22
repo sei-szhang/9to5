@@ -1125,3 +1125,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: an optional Manifest element (`config.endings`) holds `headlines` (first match wins, the last is the default) and `lines` (every match). Conditions: `choice`, `task`, `epic`, `reputation`, `pp`, `social`. It shows on the last day's scorecard when that day is passed. The run remembers the answer picked for each reputation question, whatever the roll; trying a day again forgets that day's answers.
 - Reason: human asked for it.
 - Impact on other modules / phases: variants and `.scnr` accept one more optional path; Scenario Editor and Create from AI cover it.
+
+## SCR-630: First person hides the labels of coworkers out of sight
+
+- Date / milestone: 2026-12-22 / bug report.
+- Status: implemented-pending-spec.
+- Spec sections affected: gameplay-design.md ("First person").
+- Change: in first person a coworker's name label, availability badge, social capital circles, quest mark and speech bubble show only while a sight line from the eye reaches their head or body. Walls, lintels, shut doors and columns block it; open doors and windows do not; furniture does not count. The whole label shows or hides (it is never cut in half by a wall), and a hidden label cannot be clicked. Third person is unchanged.
+- Reason: human reported labels showing through walls.
+- Impact on other modules / phases: `render` only (`sight.ts`). No data format change.

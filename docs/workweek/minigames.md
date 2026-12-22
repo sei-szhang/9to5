@@ -1,5 +1,9 @@
 # Minigames — MVP and roadmap
 
+## Current games (SCR-500)
+
+Sudoku and nine more are implemented: `inbox-sort`, `cable-connect`, `stapler-timing`, `spreadsheet-sum`, `meeting-memory`, `copier-jam`, `coffee-run`, `spot-the-typo` and `calendar-tetris`. All play by touch. A partly right result earns PP in proportion where the game allows one, and counts as done, not solved. Rules and solvers are in `src/workweek/minigames/`. The sections below are the earlier plan: its hold on other games and its list of candidates are superseded.
+
 ## Minigame scope (round 3)
 
 Every minigame should be solvable in under 30 seconds, and the set should mix genres (puzzle, action and so on). Sudoku stays, as a 4×4 grid with 2×2 boxes and 4–6 blanks (game type `sudoku-4x4`). The 6×6 grid (`sudoku-6x6`, 2×3 boxes) is still supported by the code, schema and checker but no longer used by the demo. All other proposed minigames are on hold until the human picks from `plans/minigame-proposals.md`. Help fills all but one blank of a Sudoku.

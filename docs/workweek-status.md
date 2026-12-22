@@ -43,8 +43,17 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | (inventory PR) | Character sheet Inventory tab with a pick-up, delivery and drop log; Character sheet in the Menu (H); HUD stats in three columns as tall as the avatar | SCR-340, SCR-341, SCR-342, D-400 |
 | (floor status PR) | A floor's map appears once the player has been there ("Undiscovered" before, with a notification on the first visit); each floor is marked unlocked, unknown or locked on the map | SCR-350 to SCR-352, D-410 |
 | (floor walking PR) | Walking coworkers change floors by the stairs or elevator on their way (`walk-route.ts`); "Test: NPC behaviours" has Omar (stairs) and Nia (elevator) | SCR-450, D-510 |
+| #194 | CI build report on main: unit test results, SBOM, CodeQL | SCR-520, D-570 |
+| #195 | All / Test / Premade / User scenario filters, starting on Premade; `collection` in the `.scnr` | SCR-510, D-560 |
+| #198, #201 | Variant popup before a run | SCR-540, D-590 |
+| #199, #203 | Difficulty, starting values and daily objectives per variant; "Test: Objectives" | SCR-530, SCR-531, D-580 |
+| #200 | Nine more minigames | SCR-500, D-551, D-552 |
+| #202 | Quest marks overhead (`!`, `?`, `@`) | SCR-560, D-610 |
+| #204 | Pictures on walls and floors from an image bank | SCR-550, D-600 |
+| #205 | Shorter start popup; social capital awards up to 10 | SCR-532, SCR-533 |
+| #207 | Tasks at a place, going home early, endings; "Test: Places, going home, endings" | SCR-570 to 572, D-620 |
 
-How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Play". Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
+How to try it: Play → Test → Full Scenario Test → "Play" → choose a variant. Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 
 Meeting flow (SCR-210, D-270): join while "starting" from inside the room, the meeting dialog (opening lines, tasks, reputation questions), clock jump to the meeting's end. API on `WorkWeekRun`: `canJoin`, `joinMeeting`, `meetingView`, `answerMeetingPrompt`, `nextMeetingStep`, `leaveMeeting`.
 
@@ -81,4 +90,4 @@ Task chains and epics (SCR-240 to SCR-242, D-300): `requires` and `epicId` on ta
 
 ## Removed (SCR-047, 2026-12-21)
 
-The needs system is gone (code, schema fields, banks). Only two presets ship: Floor Spec Schema and Full Scenario Test. The prose in `docs/workweek/` (imported) still describes needs; ignore those parts.
+The needs system is gone (code, schema fields, banks). (At that time only two presets shipped; see `content/README.md` for today's list.) The prose in `docs/workweek/` (imported) still describes needs; ignore those parts.

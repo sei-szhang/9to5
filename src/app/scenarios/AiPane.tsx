@@ -6,7 +6,7 @@ import { makeZip } from "./zip";
 
 /**
  * Create from AI (SCR-054): two buttons for any AI that writes this JSON, or the whole scenario.
- * **Download spec** is one zip with the schema, an example and the current JSON (plus the files it
+ * **Download spec** is one zip with the schema, an example and the current JSON (plus the elements it
  * depends on); **Copy AI instructions** puts the matching instructions on the clipboard.
  */
 export function AiPane(props: {
@@ -37,8 +37,8 @@ export function AiPane(props: {
       <ol>
         <li>
           <strong>Download spec</strong>: a zip with the schema, an example and the current JSON
-          {props.scope.kind === "all" ? " of every file" : ", plus the files it depends on"}. Give
-          it to any AI together with your source material.
+          {props.scope.kind === "all" ? " of every element" : ", plus the elements it depends on"}.
+          Give it to any AI together with your source material.
         </li>
         <li>
           <strong>Copy AI instructions</strong> and paste them into the same chat. The AI asks what

@@ -1,17 +1,18 @@
 # How a scenario fits together
 
 A scenario is one folder. The Scenario Editor shows it as tabs: **Blueprint** is the building,
-**Library** holds content that every variant shares, and **Config** says how a variant uses it.
+**Library** holds content that every variant shares, and **Manifest** says how a variant uses it. These three are the
+scenario's **sections**, and each holds **elements**.
 
-In the diagram, **yellow** boxes are Config tabs and **blue** boxes are Library tabs. An arrow
+In the diagram, **yellow** boxes are Manifest elements and **blue** boxes are Library elements. An arrow
 means "uses names from". If you rename or delete something, fix whatever points to it.
 
 ```mermaid
 flowchart TD
-  coworkers[Coworkers]:::config
-  layout[Furnishings]:::config
-  schedule[Schedule]:::config
-  finishes[Finishes]:::config
+  coworkers[Coworkers]:::manifest
+  layout[Furnishings]:::manifest
+  schedule[Schedule]:::manifest
+  finishes[Finishes]:::manifest
   people[People]
   assets[Assets]
   events[Events]
@@ -35,29 +36,29 @@ flowchart TD
   tasks --> trivia
   tasks --> puzzles
   tasks -.-> coworkers
-  classDef config fill:#fff3d6,stroke:#b7791f
+  classDef manifest fill:#fff3d6,stroke:#b7791f
 ```
 
 The dotted arrow is for talk and fetch tasks, which name people, rooms and objects by keys that
 **Coworkers** sets.
 
-**Variants** (a Config tab) picks the Config files and a start room. **Coworkers**, **Furnishings**,
+**Variants** (a Manifest element) picks the Manifest elements and a start room. **Coworkers**, **Furnishings**,
 **Finishes**, **Access**, **Variants** and the rewards in **Tasks** and **Dialogue** also name rooms,
 doors or floors of the **Blueprint**. In the editor, the **Go to** buttons next to **Validate JSON** open whatever
-the current file uses.
+the current element uses.
 
 ## Blueprint and package
 
 | Tab | File | What it holds |
 | --- | ---- | ------------- |
 | Blueprint | `bp/blueprint.json` | Floors, walls, rooms, doors, stairs and elevators |
-| Box above the tabs | `<name>.scnr` | Name, author and the list of every file |
+| Box above the tabs | `<name>.scnr` | Name, author and the list of every element's file |
 
-## Config
+## Manifest
 
 | Tab | File | What it holds |
 | --- | ---- | ------------- |
-| Variants | `cfg/variants.json` | The ways to play: player, looks, intro, start room, config files |
+| Variants | `cfg/variants.json` | The ways to play: player, looks, intro, start room, Manifest elements |
 | Coworkers | `cfg/setup.json` | Where coworkers stand or walk, and their dialogue and tasks |
 | Furnishings | `cfg/furnishings.json` | Where each piece of furniture goes, and its palette |
 | Schedule | `cfg/player-schedule-setup.json` | When mail arrives and which meetings can happen, and where |

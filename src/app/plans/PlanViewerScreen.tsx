@@ -45,11 +45,11 @@ export function PlanViewerScreen(props: {
     <div class="screen fp-screen">
       <p class="screen__lead">
         A <strong>scenario</strong> is a folder with a <code>&lt;name&gt;.scnr</code> file that
-        lists everything in it: the blueprint next to it, the banks in <code>lib/</code>{" "}
-        (furnishings, people, dialogue, tasks, schedules, quizzes) and, for each variant, the
-        configs in <code>cfg/</code> that say how the banks are used. Create one from scratch, or
-        import a <code>.scnr</code> (a preset's works too) to copy it into your own scenarios, in{" "}
-        <code>content/user/&lt;name&gt;/</code>. Inspect opens one to view or edit.
+        lists everything in it. It has three sections of elements: the Blueprint (the building), the
+        Library in <code>lib/</code> (furnishings, people, dialogue, tasks, schedules, quizzes) and
+        the Manifest in <code>cfg/</code>, which says how each variant uses the Library. Create one
+        from scratch, or import a <code>.scnr</code> (a preset's works too) to copy it into your own
+        scenarios, in <code>content/user/&lt;name&gt;/</code>. Inspect opens one to view or edit.
       </p>
       <NewScenario services={services} onNote={setNote} onChanged={bump} />
       {note ? (

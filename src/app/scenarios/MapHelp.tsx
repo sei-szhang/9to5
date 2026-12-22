@@ -32,7 +32,7 @@ function diagramBlock(lines: readonly string[], at: number, key: number): Block 
       key={key}
       class="scn-map__diagram"
       src={diagram}
-      alt="Which Config and Library tabs use names from which Library tabs"
+      alt="Which Manifest and Library tabs use names from which Library tabs"
     />,
     i + 1,
   ];

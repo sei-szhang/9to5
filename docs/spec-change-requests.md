@@ -886,3 +886,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Mail and reward notices keep dark text in dark mode, as does the AI Chat. On phones, notices are smaller and mail and reward text is cut after two lines (the full text is in the Events tab); while a window is open, other notices move to the bottom.
 - Reason: Human feedback: grey text on a white popup was hard to read and it was too big.
 - Impact on other modules / phases: none.
+
+## SCR-400: The Config section is now the Manifest
+
+- Date / milestone: 2026-12-22, Increment 1 polish
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md ("Words we use"), docs/scenario-map.md; screen wording of the Scenario Editor, Scenario Inspector and Play (SCR-054, SCR-320).
+- Change: A scenario has three sections, Blueprint, Manifest and Library, and each section holds elements. "Config" is renamed Manifest wherever it means that section. The `cfg/` folder, format ids and the `config` key of a `.scnr` variant are unchanged, so existing scenarios load as before. Other meanings of "config" (build, app settings) are unchanged. Earlier entries in the logs keep the old word.
+- Reason: Human: "Config" was overloaded.
+- Impact on other modules / phases: `app/scenarios` group and tab ids are `manifest`; `workweek`'s `LoadManifest`/`manifestOf` are `LoadList`/`loadListOf`, so "manifest" has one meaning.

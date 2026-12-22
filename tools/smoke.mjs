@@ -431,7 +431,8 @@ try {
   await map.getByText("Undiscovered", { exact: true }).waitFor({ timeout: TIMEOUT });
   await map.getByText(/Floor status:/).waitFor({ timeout: TIMEOUT });
   await shot("3k-map-undiscovered");
-  await page.keyboard.press("Escape");
+  // The Close button, not Esc: an earlier step can leave the Menu open, which takes Esc first.
+  await map.getByRole("button", { name: /^Close/ }).click();
   await map.waitFor({ state: "detached", timeout: TIMEOUT });
 
   await begin("scenario editor");

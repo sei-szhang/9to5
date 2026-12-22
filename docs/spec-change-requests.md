@@ -827,6 +827,22 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human playtest feedback.
 - Impact: Scenarios whose pools overlap may now draw overlapping meetings for the same seed.
 
+## SCR-420: Ceilings in first person
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (walls and cutaway); narrows the "No ceilings" rule of SCR-031.
+- Change: In the first-person view every room has a ceiling at the floor's wall height, and every wall stands at full height even with Low walls on. The third-person view is unchanged (no ceilings).
+- Reason: Human feedback: ceilings should completely render in first person.
+- Impact on other modules / phases: Rendering only.
+
+## SCR-421: Floor labels and map symbols for usable items
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (floor labels, maps); extends SCR-190, SCR-230 and SCR-271.
+- Change: The player's computer and every item an object binding names (for example the supply shelf) have a permanent "USE" label on the floor in front of them, styled like the stair and elevator labels; a click on it counts as a click on the item. The label hides with the contents of an unopened room. Bound items also get their own map symbol (teal diamond) once their room is explored, with an info popup, and room popups list them.
+- Reason: Human feedback: interactable items should have a floor indicator and show up on the map.
+- Impact on other modules / phases: No data format change.
+
 ## SCR-311: The EP bank counts each day once
 
 - Date / milestone: 2026-12-22, playtest feedback

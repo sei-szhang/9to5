@@ -37,6 +37,14 @@ import {
   type SocialRange,
 } from "./social";
 import {
+  BREAK_THOUGHT,
+  markPassed,
+  REPUTATION_MARKS,
+  SOCIAL_MARKS,
+  strongest,
+  type Mark,
+} from "./thoughts";
+import {
   greetingPoolsFor,
   personalityLook,
   pinnedPromptIds,
@@ -535,6 +543,8 @@ export class WorkWeekRun {
   private readonly checkedIn = new Set<number>();
   private readonly checkInListeners = new Set<(r: DayReport) => void>();
   private readonly statusListeners = new Set<(c: MeetingStatusChange) => void>();
+  private readonly thoughtListeners = new Set<(text: string) => void>();
+  private thoughtCount = 0;
 
   constructor(
     readonly files: ScenarioFiles,
@@ -561,6 +571,25 @@ export class WorkWeekRun {
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
     this.pinnedPrompts = pinnedPromptIds(files.setup.coworkerPlacements);
     this.syncMeetings(false);
+  }
+
+  /** Calls `fn` with each thought the player has; returns the unsubscribe function (SCR-854). */
+  onThought(fn: (text: string) => void): () => void {
+    this.thoughtListeners.add(fn);
+    return () => this.thoughtListeners.delete(fn);
+  }
+
+  /** The player thinks: at a mark just reached, or `"break"` after leaving a minigame. */
+  think(about: "break" | Mark): void {
+    const thoughts = this.variantRules.thoughts;
+    const lines =
+      about === "break"
+        ? (thoughts?.break ?? [BREAK_THOUGHT])
+        : thoughts?.[about.topic]?.[String(about.mark)];
+    if (!lines?.length) return;
+    this.thoughtCount += 1;
+    const [text] = sample(lines, 1, this.rng(`thought:${String(this.thoughtCount)}`));
+    if (text !== undefined) for (const fn of this.thoughtListeners) fn(text);
   }
 
   /** Calls `fn` after every change; returns the unsubscribe function. */
@@ -1039,6 +1068,8 @@ export class WorkWeekRun {
     this.reputation = Math.max(r.min, Math.min(r.max, before + delta));
     const { day } = this.today();
     this.lowReputation.set(day, Math.min(this.lowReputation.get(day) ?? before, this.reputation));
+    const mark = markPassed(REPUTATION_MARKS, before, this.reputation);
+    if (mark !== undefined) this.think({ topic: "reputation", mark });
   }
 
   private rng(event: string): Rng {
@@ -2446,10 +2477,18 @@ export class WorkWeekRun {
   }
 
   private recordSocial(award: SocialAward): SocialAward {
+    const before = this.social;
     this.social = addScores(this.social, award.scores);
     this.socialAwards.push(award);
     this.changed();
     for (const fn of this.socialListeners) fn(award);
+    const passed = strongest(
+      SOCIAL_AXES.flatMap((a) => {
+        const mark = markPassed(SOCIAL_MARKS, before[a], this.social[a]);
+        return mark === undefined ? [] : [{ topic: a, mark }];
+      }),
+    );
+    if (passed) this.think(passed);
     return award;
   }
 

@@ -3,6 +3,7 @@ export * from "./types";
 export { bundledSchemas, checkDocument, latestVersion, schemaFor } from "./schemas";
 export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
 export * from "./package";
+export * from "./thoughts";
 export * from "./access";
 export { checkAccess, type RoomRef } from "./access-check";
 export { checkScenario, indexPlan, puzzlePool, requireCycles, triviaPool } from "./check";

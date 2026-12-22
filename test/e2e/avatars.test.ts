@@ -115,14 +115,18 @@ describe("avatars are separate from variants (SCR-620)", () => {
 
   it("still loads a version 2 file, which holds the avatars, and can split it", () => {
     const { avatars } = read("cfg/avatars.json") as { avatars: Record<string, unknown>[] };
-    const named = avatars.map(({ firstName, lastName, ...a }) => ({
+    const named = avatars.map(({ firstName, lastName, thoughts: _own, ...a }) => ({
       ...a,
       name: [firstName, lastName].filter(Boolean).join(" "),
     }));
     const old = { ...(read("cfg/variants.json") as object), version: 2, avatars: named };
     loads(older(old));
     expect(splitAvatars(old)).toMatchObject({
-      avatars: { format: "9to5-avatars", version: 2, avatars },
+      avatars: {
+        format: "9to5-avatars",
+        version: 2,
+        avatars: avatars.map(({ thoughts: _own, ...a }) => a),
+      },
       variants: read("cfg/variants.json"),
     });
   });

@@ -396,3 +396,9 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-890: How the size columns are counted
 - Config Size counts lines of each JSON file as the editor shows it (two-space indent), so a scenario counts the same as a local file, in the browser cache and as a copy.
 - File Size adds the bytes of every file in the folder, including kinds the game does not read, but not hidden files such as `.progress.json`.
+
+## D-901: Details of thought bubbles (SCR-854)
+
+- A mark counts in both directions, so each line is written about the level, not the direction.
+- Several marks at once give one thought, the furthest from the middle.
+- In first person the cloud is behind the camera, so the thought shows in the chat log only.

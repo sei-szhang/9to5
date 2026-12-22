@@ -1656,3 +1656,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: after connecting, reconnecting or changing the content/user folder while scenarios are kept in the browser, the game asks whether to move them; each such row in the Inspector also has **Move to folder**. A move writes into a new folder (never an existing one), reads every file back, then removes the browser copy and takes the records along. Saving no longer moves a browser scenario to disk by itself. Delete removes only the listed copy.
 - Reason: human asked for it.
 - Impact on other modules / phases: none on file formats.
+
+## SCR-854: Thought bubbles
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Thoughts").
+- Change: the avatars file takes optional `thoughts`, for everyone and per avatar. The player thinks one when Reputation or a social capital reaches or passes a mark, and after closing a minigame midway.
+- Reason: human asked.
+- Impact on other modules / phases: data format of `cfg/avatars.json`; `workweek` (marks, run), `game` (chat), `render` (cloud). The Full Scenario Test and Test: social and reputation hold thoughts.

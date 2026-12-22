@@ -289,3 +289,4 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - An id is applied when the box is left, and only when it is well formed and free.
 - Deleting an avatar removes it as the default of any variant; the last avatar cannot be deleted.
 - The editor writes the file with two-space indentation, so hand formatting such as one-line objects is not kept.
+| D-790 | 2026-12-22 | Details of SCR-740. | (1) A clicked room flashes until another is clicked; the second click needs no timing. (2) Lobbies, corridors and open areas are clickable too, as they can be start rooms. (3) A test filter that is exactly a space id shows only that space. (4) Zoom limits: down to 3 m wide, out to twice the floor. |

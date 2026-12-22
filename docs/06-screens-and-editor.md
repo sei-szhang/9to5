@@ -67,7 +67,15 @@ the folder connect line. An empty list says so and points to Test.
   shows them, and **Save** writes them. Renaming or deleting an avatar updates the variants that default
   to it. On a narrow screen the figure stays at the top while the fields scroll. An older scenario shows
   one button that moves its avatars out of the variants file.
-- **Blueprint** adds **View**: floor map, problem list with Copy and Download, **Test in Play**.
+- **Blueprint** is one file, so it has no "Save Blueprint" bar. Its Edit tab has Validate JSON, Save
+  and Discard above the text, like every other file. Validate also reports the geometry check.
+- **Blueprint** adds **View** and **Test**, both off while the JSON does not parse.
+  - **View**: a floor dropdown with that floor's counts (rooms, other areas, doors, openings,
+    stairways, elevators), the floor map, and the problem list with Copy and Download.
+    Drag moves the map, the mouse wheel or a pinch zooms it, **Whole floor** or another floor resets
+    it. A click on a room makes it flash; a second click on it opens **Test** filtered to that room
+    (only with no errors).
+  - **Test**: the filterable list of rooms and **Test in Play** from the picked one.
 - **Assets** adds **GLB**: list, rotating preview, size and palettes, **Add GLB** (valid GLBs only,
   lower-case name). **Images** and **Pictures** have a Preview and **Add image**.
 - **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**

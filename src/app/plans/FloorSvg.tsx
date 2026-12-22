@@ -1,4 +1,4 @@
-import type { JSX } from "preact";
+import type { JSX, SVGAttributes } from "preact";
 import type { Blueprint, PlanFloor } from "../../plan";
 
 type P = readonly [number, number];
@@ -16,6 +16,10 @@ export interface FloorSvgProps {
   readonly viewBox: string;
   /** Element ids to highlight (from the selected problem). */
   readonly highlight: ReadonlySet<string>;
+  /** Space that flashes (the clicked room). */
+  readonly flash?: string | undefined;
+  /** Attributes for the `<svg>` itself: the map's drag, wheel and pinch handlers. */
+  readonly handlers?: SVGAttributes<SVGSVGElement> | undefined;
 }
 
 function Spaces({
@@ -124,8 +128,15 @@ function Markers({ plan, floor, highlight }: FloorSvgProps): JSX.Element {
 /** Top-down drawing of one floor in plan meters (y down), with highlighted elements. */
 export function FloorSvg(props: FloorSvgProps): JSX.Element {
   const { floor, highlight } = props;
+  const flashed = floor.spaces.find((s) => s.id === props.flash);
   return (
-    <svg class="fp-svg" viewBox={props.viewBox} role="img" aria-label={`Plan of ${floor.name}`}>
+    <svg
+      {...props.handlers}
+      class="fp-svg"
+      viewBox={props.viewBox}
+      role="img"
+      aria-label={`Plan of ${floor.name}`}
+    >
       <Spaces floor={floor} highlight={highlight} />
       <g>
         {floor.walls.map((w) => (
@@ -141,6 +152,7 @@ export function FloorSvg(props: FloorSvgProps): JSX.Element {
       </g>
       <Connections floor={floor} highlight={highlight} />
       <Markers {...props} />
+      {flashed ? <polygon key={flashed.id} class="fp-flash" points={pts(flashed.polygon)} /> : null}
       <Labels floor={floor} />
     </svg>
   );

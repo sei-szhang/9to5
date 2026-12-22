@@ -1,5 +1,5 @@
 import type { NotifyAction } from "./events";
-import { countAiReply, finishDay, type DayEndInfo } from "./day-end";
+import { countAiReply, finishDay, type DayEndInfo, type EpBanking } from "./day-end";
 import { codeOf, isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -102,8 +102,8 @@ export interface PlayScreenProps {
 
 /** What the app keeps of a scenario's runs. */
 export interface PlayProgress {
-  /** A day ended (its scorecard is up) with the run's EP and PP so far. */
-  readonly onDayEnd: (info: DayEndInfo) => void;
+  /** A day ended (its scorecard is up): records it and says what reached the EP bank. */
+  readonly onDayEnd: (info: DayEndInfo) => Promise<EpBanking>;
 }
 
 const MINIMAP_PX = 200;
@@ -461,6 +461,8 @@ interface Recap {
   readonly stats: RunStats;
   readonly saves: RunSaves;
   readonly dayEnd: number | undefined;
+  /** What the day on the scorecard added to the EP bank, once recorded. */
+  readonly banking: EpBanking | undefined;
   readonly onDayEnd: (day: number) => void;
   readonly setDayEnd: (day: number | undefined) => void;
   /** Resumes a save, or the start of the run with undefined. */
@@ -482,19 +484,22 @@ function useRecap(
   const stats = useMemo(() => new RunStats(), []);
   const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON());
   const [dayEnd, setDayEnd] = useState<number | undefined>(undefined);
+  const [banking, setBanking] = useState<EpBanking | undefined>(undefined);
   const run = useRef(ww.run);
   run.current = ww.run;
   return {
     stats,
     saves,
     dayEnd,
+    banking,
     setDayEnd,
     now,
     countAi: () => {
       countAiReply(run.current, stats);
     },
     onDayEnd: (day) => {
-      finishDay(day, run.current, stats, saves.save, progress?.onDayEnd);
+      setBanking(undefined);
+      void finishDay(day, run.current, stats, saves.save, progress?.onDayEnd)?.then(setBanking);
       closeAll();
       setDayEnd(day);
     },
@@ -526,6 +531,7 @@ function RecapCard(props: {
       day={day}
       stats={recap.stats}
       run={props.run}
+      banking={recap.banking?.day === day ? recap.banking : undefined}
       onNextDay={() => {
         recap.setDayEnd(undefined);
         props.session.current?.nextDay();

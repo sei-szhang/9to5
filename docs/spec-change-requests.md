@@ -850,3 +850,20 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A People entry in the game menu, hotkey P, opens a searchable list of every coworker in the scenario: name, title, their own room, where they are now (floor and room, "walking" while moving) and what there is to do with them (hand in, task talk, task offer, meeting invitation, work talk, chat).
 - Reason: Human feedback: a quick searchable directory of all people.
 - Impact on other modules / phases: No data format change.
+
+## SCR-311: The EP bank counts each day once
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (rewards, EP), doc 03 §8 (stored progress)
+- Change: When a day ends, only the EP above the most that the same variant's same day has banked before, in any run, is added to the scenario's EP bank. The day results say what was earned, what was already banked and what was added. PP stays a best score. Editing a scenario keeps what is banked; resetting EP clears it.
+- Reason: Human feedback: repeating a day must not farm EP.
+- Impact on other modules / phases: stored progress gains an optional `banked` map (variant → day → EP).
+
+## SCR-272: Windows show from both sides of their wall
+- Date / milestone: 2026-12-22, human feedback (windows).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md ("Procedural exterior windows"); amends SCR-270.
+- Change: A see-through wall (in front of the camera) keeps its window openings, with a nearly solid frame and light glass, so a window is seen from the back as well as the front. Lowered walls (Low walls) still have none.
+- Reason: Human feedback: a window must show on the other side of its wall.
+- Impact on other modules / phases: `render` only (`meshes.ts` `WallMesh`, `windows.ts`, `renderer.ts`). No data format change.

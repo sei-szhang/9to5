@@ -622,6 +622,10 @@
 .scorecard {
   width: min(48rem, calc(100vw - 2rem));
 }
+.scorecard__banked {
+  margin: 0;
+  font-weight: 600;
+}
 .scorecard__table {
   width: 100%;
   border-collapse: collapse;

@@ -719,3 +719,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A run lasts only while its scenario is on screen. The day-end checkpoint and the "Continue where you left off?" screen are gone, as is the Checkpoints row in Settings → Data; checkpoints stored earlier are removed. What stays between plays: the scenario's EP bank and each variant's best PP and furthest day, written when a day ends. Leaving mid-run keeps the finished days' results and drops everything after the last day end. Going back to an earlier morning (Saves tab) works within the run only.
 - Reason: Human feedback: a stored run can break when its scenario changes, and could collect EP or PP twice.
 - Impact on other modules / phases: run state no longer needs a text form (the save codec is removed), so new run state needs only `snapshot` and `restore`.
+
+## SCR-311: The EP bank counts each day once
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (rewards, EP), doc 03 §8 (stored progress)
+- Change: When a day ends, only the EP above the most that the same variant's same day has banked before, in any run, is added to the scenario's EP bank. The day results say what was earned, what was already banked and what was added. PP stays a best score. Editing a scenario keeps what is banked; resetting EP clears it.
+- Reason: Human feedback: repeating a day must not farm EP.
+- Impact on other modules / phases: stored progress gains an optional `banked` map (variant → day → EP).

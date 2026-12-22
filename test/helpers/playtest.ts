@@ -305,7 +305,7 @@ export class Playtest {
 
   private finish(): void {
     this.dayOver = true;
-    finishDay(
+    void finishDay(
       this.day,
       this.run,
       this.stats,

@@ -1,6 +1,7 @@
 import { isPackageFile, packageName, readPackage, type ScenarioPackage } from "../../workweek";
 import { checkJson } from "../plans/JsonEditor";
 import { FORMATS } from "./formats";
+import { SLOTS } from "./slots";
 import { metaFileOf, readMeta, type ScenarioMeta } from "./meta";
 
 /** The parts a scenario can have (human feedback 13/14, SCR-036). */
@@ -357,6 +358,8 @@ export interface FileLayout {
   readonly setup: readonly string[];
   /** One bank per file. */
   readonly library: readonly string[];
+  /** Files the scenario lacks that still get an empty tab: path to format (SCR-471). */
+  readonly blanks: ReadonlyMap<string, string>;
 }
 
 /** The group of each file a package names: blueprint, library banks, Manifest elements. */
@@ -371,6 +374,21 @@ function rolesOf(pkg: ScenarioPackage): Map<string, FileGroup> {
   for (const v of pkg.variants)
     for (const p of Object.values(v.config)) if (p !== undefined) roles.set(p, "setup");
   return roles;
+}
+
+/** The formats a scenario has no file for, neither there nor named, each at its usual path. */
+function blankFiles(
+  pkg: ScenarioPackage | undefined,
+  names: ReadonlySet<string>,
+  docs: ReadonlyMap<string, unknown>,
+): Map<string, string> {
+  const found = new Set([...docs.values()].map(formatOf));
+  return new Map(
+    Object.entries(SLOTS)
+      .filter(([format, slot]) => !found.has(format) && !names.has(slot.path))
+      .filter(([format]) => !pkg || filesOfFormat(pkg, format).length === 0)
+      .map(([format, slot]) => [slot.path, format]),
+  );
 }
 
 /**
@@ -410,9 +428,17 @@ export function layoutFiles(row: ScenarioSummary, docs: ReadonlyMap<string, unkn
           ? 2
           : 3;
   setupFiles.push(...([...names].some(isPackageFile) ? [] : [meta]));
+  const blanks = blankFiles(pkg, names, docs);
+  for (const [path, format] of blanks) {
+    names.add(path);
+    if (!BANK_FORMATS.has(format)) setupFiles.push(path);
+  }
   return {
     blueprint: first,
     setup: [...new Set(setupFiles)].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)),
-    library: [...names].filter((n) => groupOf(n) === "library").sort(),
+    library: [...names]
+      .filter((n) => BANK_FORMATS.has(blanks.get(n) ?? "") || groupOf(n) === "library")
+      .sort(),
+    blanks,
   };
 }

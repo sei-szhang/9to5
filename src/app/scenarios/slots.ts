@@ -1,0 +1,131 @@
+import { packageSchema } from "../../workweek";
+
+/** Where a file the editor adds goes, by format, and what names it in the scenario (SCR-471). */
+export interface Slot {
+  readonly path: string;
+  /** The `.scnr` `library` key or variant `config` key; the variants file has neither. */
+  readonly library?: string;
+  readonly config?: string;
+}
+
+const bank = (key: string, file: string): Slot => ({ path: `lib/${file}.json`, library: key });
+const config = (key: string, file: string): Slot => ({ path: `cfg/${file}.json`, config: key });
+
+/** One slot per Library and Manifest format. */
+export const SLOTS: Readonly<Record<string, Slot>> = {
+  "9to5-furnishing-bank": bank("furnishingBank", "furnishing-bank"),
+  "9to5-decoration-bank": bank("decorationBank", "decoration-bank"),
+  "9to5-people-bank": bank("peopleBank", "people-bank"),
+  "9to5-dialogue-bank": bank("dialogueBank", "dialogue-bank"),
+  "9to5-social-question-bank": bank("socialQuestionBank", "social-question-bank"),
+  "9to5-task-bank": bank("taskBank", "task-bank"),
+  "9to5-schedule-bank": bank("scheduleBank", "schedule-bank"),
+  "9to5-trivia-bank": bank("triviaBank", "trivia-bank"),
+  "9to5-puzzle-bank": bank("puzzleBanks", "sudoku-puzzles-bank"),
+  "9to5-variants": { path: "cfg/variants.json" },
+  "9to5-setup": config("setup", "setup"),
+  "9to5-furnishing-layout": config("furnishingLayout", "furnishings"),
+  "9to5-player-schedule-setup": config("playerSchedule", "player-schedule-setup"),
+  "9to5-gameplay-rules": config("rules", "gameplay-rules"),
+  "9to5-building-finishes": config("finishes", "building-finishes"),
+  "9to5-access": config("access", "access"),
+};
+
+/** The one puzzle game there is; a new puzzle bank is named for it. */
+const PUZZLE_GAME = "sudoku-4x4";
+
+type Json = Record<string, unknown>;
+const asObject = (text: string | undefined): Json | undefined => {
+  try {
+    const doc = JSON.parse(text ?? "null") as unknown;
+    return typeof doc === "object" && doc !== null && !Array.isArray(doc)
+      ? (doc as Json)
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};
+const pretty = (doc: Json): string => JSON.stringify(doc, null, 2);
+
+/** Names a bank file in the package's library unless the library has one already. */
+function nameBank(pkg: Json, key: string, path: string): boolean {
+  const library = { ...((pkg.library ?? {}) as Json) };
+  const now = library[key];
+  if (Array.isArray(now) ? now.length > 0 : now !== undefined) return false;
+  library[key] = key === "puzzleBanks" ? [{ gameType: PUZZLE_GAME, file: path }] : path;
+  pkg.library = library;
+  return true;
+}
+
+/** Names a config file in every variant that has none of its kind; the new variants text. */
+function nameConfig(text: string | undefined, key: string, path: string): string | undefined {
+  const doc = asObject(text);
+  if (!doc || !Array.isArray(doc.variants)) return undefined;
+  const variants = (doc.variants as Json[]).map((v) => {
+    const now = (v.config ?? {}) as Json;
+    if (now[key] !== undefined) return v;
+    return { ...v, config: { ...now, [key]: path } };
+  });
+  const changed = variants.some((v, i) => v !== (doc.variants as Json[])[i]);
+  return changed ? pretty({ ...doc, variants }) : undefined;
+}
+
+/** What linking new files changed, and the files that cannot be named yet. */
+export interface Linked {
+  readonly changed: ReadonlyMap<string, string>;
+  readonly unnamed: readonly string[];
+}
+
+/** The banks and the variants file among `fresh`, named in the package; the paths it named. */
+function nameInPackage(pkg: Json, fresh: readonly Slot[]): string[] {
+  const named: string[] = [];
+  for (const s of fresh) {
+    if (s.library !== undefined) {
+      if (nameBank(pkg, s.library, s.path)) named.push(s.path);
+    } else if (s.config === undefined && pkg.variants === undefined) {
+      pkg.variants = s.path;
+      named.push(s.path);
+    }
+  }
+  return named;
+}
+
+/** The variants text with the configs among `fresh` named in it, or undefined when unchanged. */
+function nameInVariants(text: string | undefined, fresh: readonly Slot[]): string | undefined {
+  let now = text;
+  for (const s of fresh) {
+    if (s.config !== undefined) now = nameConfig(now, s.config, s.path) ?? now;
+  }
+  return now === text ? undefined : now;
+}
+
+/**
+ * A file added in an empty tab becomes part of the scenario when it is saved: it is named in the
+ * `.scnr` (banks and the variants file) or in the variants (configs). `texts` is the scenario as it
+ * will be on disk and `saving` the files being saved. A package takes banks only as a complete
+ * set with a variants file, so a scenario without a library keeps the files unnamed until it has
+ * them all.
+ */
+export function linkNewFiles(
+  texts: ReadonlyMap<string, string>,
+  saving: readonly string[],
+  metaFile: string,
+): Linked {
+  const changed = new Map<string, string>();
+  const pkg = asObject(texts.get(metaFile));
+  if (!pkg) return { changed, unnamed: [] };
+  const slots = Object.values(SLOTS).filter((s) => texts.has(s.path));
+  const fresh = pkg.library === undefined ? slots : slots.filter((s) => saving.includes(s.path));
+  const next: Json = { ...pkg };
+  const named = nameInPackage(next, fresh);
+  if (named.length > 0) {
+    const whole = (next.library === undefined) === (next.variants === undefined);
+    if (!whole || !packageSchema.safeParse(next).success) return { changed, unnamed: named };
+    changed.set(metaFile, pretty(next));
+  }
+  if (typeof next.variants === "string") {
+    const text = nameInVariants(texts.get(next.variants), fresh);
+    if (text !== undefined) changed.set(next.variants, text);
+  }
+  return { changed, unnamed: [] };
+}

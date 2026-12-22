@@ -51,7 +51,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Accepted tasks stay active until you finish them, abandon them or their deadline passes.",
       "Stuck? Task Help Request lets you ask for a hint; it then needs a cooldown before you can ask again.",
       "Closing a task window does not abandon it. Reopen it from the task list.",
-      "Some tasks form an epic: finish one to open the next. The task list shows the epic with your progress, and finishing all of it can pay a reward.",
+      "Some tasks form an epic: finish one to open the next. The task list shows the epic with your progress, and finishing all of it can pay a reward. A step that is not open yet says what to do, and so do the people it involves.",
     ],
     diagram: "tasks",
   },

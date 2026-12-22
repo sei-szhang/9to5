@@ -1,3 +1,5 @@
+import type { PersonLookInput } from "../../core";
+
 /** The minigames besides Sudoku (SCR-500). */
 export const MINIGAME_TYPES = [
   "inbox-sort",
@@ -22,6 +24,11 @@ interface Level {
   readonly difficulty: "easy" | "medium" | "hard";
 }
 
+/** A face of Meeting Memory: someone in the people bank, or a person made up for the level. */
+export type MemoryFace =
+  | { readonly personId: string }
+  | { readonly name: string; readonly person?: PersonLookInput | undefined };
+
 /** One level of each minigame, as its bank lists it. */
 export interface Levels {
   "inbox-sort": Level & {
@@ -33,7 +40,11 @@ export interface Levels {
   "spreadsheet-sum": Level & {
     readonly rounds: readonly { readonly cells: readonly number[]; readonly target: number }[];
   };
-  "meeting-memory": Level & { readonly seconds: number };
+  "meeting-memory": Level & {
+    readonly seconds: number;
+    /** The four faces to match (SCR-711); left out, they are drawn from the scenario's coworkers. */
+    readonly people?: readonly MemoryFace[] | undefined;
+  };
   "copier-jam": Level & { readonly tiles: readonly number[] };
   "coffee-run": Level & { readonly seconds: number; readonly obstacles: readonly number[] };
   "spot-the-typo": Level & { readonly memo: string; readonly typos: readonly string[] };

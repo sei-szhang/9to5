@@ -20,7 +20,7 @@ The other avatars start a little higher or lower. The start screen shows only th
 The theme is the slogan. Everyone falls over in their first week, and getting up is what counts. The rules follow it too: a day that goes wrong is not the end, because you can get up and try that day again.
 
 - **Tone:** warm and lightly funny. The jokes are about toys and offices, never about a person.
-- **Length:** Monday to Friday, at the default 6 minutes of clock per day. The clock stops during tasks and talks, so a day should take 8 to 14 real minutes a day.
+- **Length:** Monday to Friday, at the default 6 minutes of clock per day. The clock stops during tasks and talks, so a day should take 8 to 14 real minutes.
 
 ## Who you play
 

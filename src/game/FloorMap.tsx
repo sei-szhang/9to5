@@ -8,7 +8,7 @@ import {
   toMinimap,
   type MinimapTransform,
 } from "../render";
-import { Segmented, CloseButton } from "../ui";
+import { Segmented, CloseButton, MapLegend, type MapSymbol } from "../ui";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
 import { drawMarkers } from "./discovery";
 import { drawMapLabels, drawRoomOutlines, fitPlan, searchRooms, type RoomHit } from "./floor-map";
@@ -23,6 +23,19 @@ export interface FloorMapProps {
   readonly session: GameSession;
   readonly onClose: () => void;
 }
+
+/** What the legend under the map explains. */
+const MAP_SYMBOLS: readonly MapSymbol[] = [
+  "you",
+  "person",
+  "computer",
+  "item",
+  "meeting",
+  "stairs",
+  "elevator",
+  "locked",
+  "unlocked",
+];
 
 /** A mouse event's position in the element's own pixels; the UI scale zooms what is on screen. */
 function localPoint(el: HTMLElement, e: MouseEvent): [number, number] {
@@ -106,7 +119,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
           ) : null}
         </div>
         <FloorStatusNote session={session} floorId={floorId} />
-        <MapHint />
+        <MapLegend symbols={MAP_SYMBOLS} />
       </div>
     </div>
   );
@@ -187,17 +200,6 @@ function FloorStatusNote(props: {
   return (
     <p class="play__map-access" data-status={status}>
       <strong>Floor status: {STATUS_TEXT[status]}.</strong> {access?.text}
-    </p>
-  );
-}
-
-function MapHint(): JSX.Element {
-  return (
-    <p class="play__map-hint">
-      Click or tap a room, door, stairs, elevator or symbol for details and to go there. Symbols
-      mark computers, people and usable items (teal diamond) in rooms you have explored, and every
-      meeting room (purple calendar). A padlock marks a door with a lock you came across: red is
-      locked, green is unlocked.
     </p>
   );
 }

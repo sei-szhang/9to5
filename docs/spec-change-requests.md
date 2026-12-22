@@ -1002,3 +1002,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The character sheet's Reputation tab is renamed Identity. Social capital (heading, four bars and the text below) sits in its own box, spaced from the Reputation bar. The coworker dialog has a gray line under the portrait header.
 - Reason: Human feedback.
 - Impact on other modules / phases: UI only.
+
+## SCR-450: Walking coworkers change floors
+- Date / milestone: 2026-12-22 / Work Week (round 4 feedback)
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md ("Walking coworkers"), `setup.v3.schema.json` (`walk.where.rooms`); extends SCR-110.
+- Change: A room of a walk may be `{ floorId, spaceId }` on any floor. The walker takes the stairs or elevator on their way, as the player does; locked floors and doors do not hold them. A plain space id still means the coworker's own floor. Validation requires stairs or an elevator between the floors and a walkable way to them and from them. "Test: NPC behaviours" adds Omar (stairs) and Nia (elevator).
+- Reason: Feedback: NPC pathing should go between floors.
+- Impact on other modules / phases: `workweek` (`walking.ts`, new `walk-route.ts`, checks, access check), `render` (every walker is built so one can arrive on the floor on screen). A coworker's current floor is their live pose (`Walkers.pose`), not their placement.

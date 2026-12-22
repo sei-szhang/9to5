@@ -115,6 +115,7 @@ function coworkerVisual(
     get phase() {
       return pose.phase;
     },
+    walker: pose.walker,
     name: person?.name ?? c.placement.id,
     title: person?.title ?? "",
     personality: { label: personality?.label ?? "", color: personality?.color ?? "#888888" },

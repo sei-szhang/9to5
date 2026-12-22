@@ -14,6 +14,7 @@ import {
   type TaskDefinition,
   type Weekday,
 } from "./types";
+import { walkRooms } from "./walk-route";
 
 type Out = ScenarioProblem[];
 const DAY_START = "09:00";
@@ -172,8 +173,10 @@ function checkWalk(
   const walk = c.walk;
   if (!walk) return;
   const id = `${c.id}/walk`;
-  for (const room of walk.where.rooms) space(plan, file, id, c.floorId, room, out);
-  if (walk.where.type === "random" && walk.where.rooms.every((r) => r === c.spaceId))
+  const rooms = walkRooms(walk, c.floorId);
+  for (const r of rooms) space(plan, file, id, r.floorId, r.spaceId, out);
+  const own = rooms.every((r) => r.floorId === c.floorId && r.spaceId === c.spaceId);
+  if (walk.where.type === "random" && own)
     out.push({ file, id, message: "A random walk needs a room other than the coworker's own." });
   const when = walk.when;
   if (when.type === "random" && when.everyMinutes.min > when.everyMinutes.max)

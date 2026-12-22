@@ -1,0 +1,22 @@
+{
+  "format": "9to5-scenario",
+  "version": 3,
+  "name": "Test: NPC floor changes",
+  "description": "Coworkers who change floors: Omar by the stairs and Nia by the elevator, from 9:03 on. Same building as the Full Scenario Test.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test blueprint).",
+  "created": "2026-12-22",
+  "modified": "2026-12-22T22:00:00.000Z",
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json"
+  },
+  "variants": "cfg/variants.json",
+  "avatars": "cfg/avatars.json"
+}

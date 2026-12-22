@@ -1,0 +1,98 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "id": "fst-dialogue",
+  "linePools": [
+    {
+      "id": "review-ambient",
+      "personalityId": "auditor",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I’m going over the notes."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll be here if you need a second look."
+        }
+      ]
+    },
+    {
+      "id": "office-ambient",
+      "personalityId": "driver",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning. I’m clearing my queue."
+        },
+        {
+          "id": "line-2",
+          "text": "The break room has fresh supplies."
+        }
+      ]
+    },
+    {
+      "id": "auditor-follow-up",
+      "personalityId": "auditor",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "That gives me something concrete to weigh."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll make a note of the tradeoff."
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "kitchen-rota",
+      "personalityId": "regular",
+      "question": "The kitchen rota is empty again. What do we do?",
+      "choices": [
+        {
+          "id": "fill",
+          "text": "Put my name down for this week.",
+          "reward": {
+            "reputation": 5,
+            "percent": 75
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 25
+          }
+        },
+        {
+          "id": "ask",
+          "text": "Ask around at lunch.",
+          "reward": {
+            "reputation": 3,
+            "percent": 85
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 15
+          }
+        },
+        {
+          "id": "ignore",
+          "text": "Someone else will sort it.",
+          "reward": {
+            "reputation": 8,
+            "percent": 30
+          },
+          "penalty": {
+            "reputation": -6,
+            "percent": 70
+          }
+        }
+      ],
+      "followUpPoolId": "auditor-follow-up"
+    }
+  ]
+}

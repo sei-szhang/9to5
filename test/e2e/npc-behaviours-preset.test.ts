@@ -1,28 +1,10 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
+import { testScenario } from "../helpers/test-scenario";
 
-const DIR = "content/test/test-npc-behaviours/";
-
-function scenario(): Scenario {
-  const load = loadPackage(
-    (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-npc-behaviours.scnr",
-    {
-      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
-      now: "2000-01-01T00:00:00.000Z",
-      appVersion: "test",
-    },
-  );
-  expect(load.problems).toEqual([]);
-  if (!load.scenario) throw new Error("no scenario");
-  return load.scenario;
-}
-
-/** "Test: NPC behaviours" (SCR-111): every walker kind right next to Alice's desk. */
-describe("Test: NPC behaviours preset", () => {
-  const s = scenario();
+/** "Test: NPC walking" (SCR-111): every walker kind right next to Alice's desk. */
+describe("Test: NPC walking", () => {
+  const s = testScenario("test-npc-walking");
 
   it("has Alice only and one idle, random, route and scheduled coworker", () => {
     expect(s.variant?.id).toBe("alice");
@@ -46,15 +28,15 @@ describe("Test: NPC behaviours preset", () => {
 });
 
 /** Mira's second task needs Reputation 45 or less, on Tuesday (SCR-302). */
-describe("Test: NPC behaviours, Mira's Reputation-gated task", () => {
-  const s = scenario();
+describe("Test: Reputation, Mira's gated task", () => {
+  const s = testScenario("test-reputation");
 
-  /** Takes the answer of Priya's work talk that lowers Reputation to 45 or less; true if one does. */
+  /** Takes the answer of Sam's work talk that lowers Reputation to 45 or less; true if one does. */
   function lower(seed: number): Playtest | undefined {
     for (let i = 0; i < 3; i += 1) {
       const g = new Playtest(s, { seed });
-      const choice = g.run.view("priya-wanders")?.prompt?.choices[i];
-      if (choice) g.run.answerPrompt("priya-wanders", choice.id);
+      const choice = g.run.view("sam-in-kitchen")?.prompt?.choices[i];
+      if (choice) g.run.answerPrompt("sam-in-kitchen", choice.id);
       if (g.run.reputation <= 45) return g;
     }
     return undefined;
@@ -85,8 +67,8 @@ describe("Test: NPC behaviours, Mira's Reputation-gated task", () => {
         const g = new Playtest(s, { seed });
         g.nextDay();
         expect(g.run.view("mira-at-office")?.offer).toBeUndefined();
-        const choice = g.run.view("priya-wanders")?.prompt?.choices[i];
-        g.run.answerPrompt("priya-wanders", choice?.id ?? "");
+        const choice = g.run.view("sam-in-kitchen")?.prompt?.choices[i];
+        g.run.answerPrompt("sam-in-kitchen", choice?.id ?? "");
         if (g.run.reputation > 45) continue;
         expect(g.run.view("mira-at-office")?.offer?.task.id).toBe("deliver-notebook");
         done = true;
@@ -98,7 +80,22 @@ describe("Test: NPC behaviours, Mira's Reputation-gated task", () => {
   it("notifies the Reputation change with the work talk's EP", () => {
     const g = lower(1);
     expect(g?.notifications.map((n) => n.text)).toContainEqual(
-      expect.stringMatching(/^Work talk done with .*Rewards: 1 EP, Reputation -\d+\.$/),
+      expect.stringMatching(/^Work talk done with .*Rewards: 3 EP, Reputation -\d+\.$/),
     );
+  });
+});
+
+describe("Test: NPC greetings", () => {
+  it("has two coworkers who greet, one of them on a round", () => {
+    const s = testScenario("test-npc-greetings");
+    const greeters = s.files.setup.coworkerPlacements.filter((c) => c.greets);
+    expect(greeters.map((c) => [c.id, c.walk?.where.type])).toEqual([
+      ["devon-at-office", undefined],
+      ["theo-mail-round", "route"],
+    ]);
+    const g = new Playtest(s);
+    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    g.wait(1);
+    expect(g.greetings.map((x) => x.id)).toContain("devon-at-office");
   });
 });

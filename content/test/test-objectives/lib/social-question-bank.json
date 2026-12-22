@@ -7,45 +7,90 @@
       "id": "late-deadline",
       "question": "Your coworker asks: \"The deadline just moved up a day. Can you cover for me?\"",
       "answers": [
-        { "id": "a", "text": "Sure, I will take it. Send me the details." },
-        { "id": "b", "text": "Only if we agree what I get in return." },
-        { "id": "c", "text": "Sorry, my plate is full. Ask the lead." }
+        {
+          "id": "a",
+          "text": "Sure, I will take it. Send me the details."
+        },
+        {
+          "id": "b",
+          "text": "Only if we agree what I get in return."
+        },
+        {
+          "id": "c",
+          "text": "Sorry, my plate is full. Ask the lead."
+        }
       ]
     },
     {
       "id": "lunch-invite",
       "question": "Your coworker asks: \"A few of us are going out for lunch. Want to join?\"",
       "answers": [
-        { "id": "a", "text": "Love to! Where are we going?" },
-        { "id": "b", "text": "Maybe next time. I have a report to finish." },
-        { "id": "c", "text": "Let me pick the place and I am in." }
+        {
+          "id": "a",
+          "text": "Love to! Where are we going?"
+        },
+        {
+          "id": "b",
+          "text": "Maybe next time. I have a report to finish."
+        },
+        {
+          "id": "c",
+          "text": "Let me pick the place and I am in."
+        }
       ]
     },
     {
       "id": "process-change",
       "question": "Your coworker asks: \"What do you think of the new review process?\"",
       "answers": [
-        { "id": "a", "text": "It is fine. Rules are rules, and it keeps us consistent." },
-        { "id": "b", "text": "Honestly it slows us down. We should drop the extra step." },
-        { "id": "c", "text": "Whatever the team decides works for me." }
+        {
+          "id": "a",
+          "text": "It is fine. Rules are rules, and it keeps us consistent."
+        },
+        {
+          "id": "b",
+          "text": "Honestly it slows us down. We should drop the extra step."
+        },
+        {
+          "id": "c",
+          "text": "Whatever the team decides works for me."
+        }
       ]
     },
     {
       "id": "mistake-spotted",
       "question": "Your coworker says: \"I think I made a mistake in the report I sent around.\"",
       "answers": [
-        { "id": "a", "text": "No worries, let us fix it together right now." },
-        { "id": "b", "text": "Send a correction to everyone before anyone else finds it." },
-        { "id": "c", "text": "I would not mention it unless someone asks." }
+        {
+          "id": "a",
+          "text": "No worries, let us fix it together right now."
+        },
+        {
+          "id": "b",
+          "text": "Send a correction to everyone before anyone else finds it."
+        },
+        {
+          "id": "c",
+          "text": "I would not mention it unless someone asks."
+        }
       ]
     },
     {
       "id": "new-tool",
       "question": "Your coworker asks: \"Should we try the new planning tool the vendor pitched?\"",
       "answers": [
-        { "id": "a", "text": "Let us run a small pilot and compare the results." },
-        { "id": "b", "text": "Yes, I will push for it in the next meeting." },
-        { "id": "c", "text": "Not yet. The current tool is approved and works." }
+        {
+          "id": "a",
+          "text": "Let us run a small pilot and compare the results."
+        },
+        {
+          "id": "b",
+          "text": "Yes, I will push for it in the next meeting."
+        },
+        {
+          "id": "c",
+          "text": "Not yet. The current tool is approved and works."
+        }
       ]
     }
   ]

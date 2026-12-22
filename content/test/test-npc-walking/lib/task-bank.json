@@ -1,0 +1,27 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "id": "test-npc-walking-tasks",
+  "tasks": [
+    {
+      "id": "planning-check",
+      "title": "Planning warm-up",
+      "description": "Answer one question about Sprint Planning.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    }
+  ]
+}

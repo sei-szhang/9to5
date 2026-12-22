@@ -1,0 +1,69 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "id": "test-task-places-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [
+        {
+          "id": "mon-mail",
+          "emailId": "welcome",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "mon-unjam-copier",
+              "taskId": "unjam-copier",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "mon-shelf-check",
+              "taskId": "shelf-check",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "mon-desk-review",
+              "taskId": "desk-review",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "tue",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "wed",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "thu",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "fri",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

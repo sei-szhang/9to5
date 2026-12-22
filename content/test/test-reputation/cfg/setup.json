@@ -1,0 +1,179 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "test-reputation-setup",
+  "buildingId": "fb-full-scenario-test",
+  "coworkerPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "min": 55
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "min": 55
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "min": 55
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "min": 55
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "min": 55
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mira-at-office",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        4,
+        4.9
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-check",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "deliver-notebook",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            },
+            "reputation": {
+              "max": 45
+            }
+          }
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "sam-in-kitchen",
+      "personId": "sam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        6,
+        4.6
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 3
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [
+    {
+      "key": "quality-contact",
+      "coworkerId": "mira-at-office"
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "notebook-source",
+      "placementId": "break-shelf"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "format": "9to5-variants",
+  "version": 3,
+  "id": "test-avatars-variants",
+  "variants": [
+    {
+      "id": "nia",
+      "helpCooldownHours": 2,
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "avatar": "nia",
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
+        "level": "A test of variants and avatars.",
+        "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
+        "goal": "Compare the character sheet across variants and avatars."
+      },
+      "start": {
+        "reputation": 25
+      },
+      "difficulty": "easy",
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    },
+    {
+      "id": "vic",
+      "helpCooldownHours": 5,
+      "title": "Veteran",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-east"
+      },
+      "avatar": "vic",
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
+        "level": "A test of variants and avatars.",
+        "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
+        "goal": "Compare the character sheet across variants and avatars."
+      },
+      "start": {
+        "reputation": 75,
+        "social": {
+          "skill": 40,
+          "vibe": -20,
+          "power": 35,
+          "rules": 15
+        }
+      },
+      "difficulty": "hard",
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    }
+  ]
+}

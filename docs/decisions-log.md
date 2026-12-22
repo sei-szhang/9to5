@@ -403,6 +403,15 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Several marks at once give one thought, the furthest from the middle.
 - In first person the cloud is behind the camera, so the thought shows in the chat log only.
 
+## D-950: What a focused test scenario still carries (SCR-900)
+
+- The office shell (ground floor, furniture, finishes, music) stays, as in Test: Minigames.
+- The format needs a coworker, a work-talk prompt, a task and a quiz question, so a scenario that
+  uses none of one keeps a single quiet one.
+- Engine tests that need a rich scenario (lock softlocks, task chains) load their own copy from
+  `test/fixtures/scenarios/`, which is not built into the game.
+- Every timed unlock is on Monday morning, so nothing waits for a later day.
+
 ## D-960: Greeting voices closer together
 
 - The low and high greetings are now the middle "hey" two semitones down and up, in place of two much lower and higher hums (human found them too extreme).

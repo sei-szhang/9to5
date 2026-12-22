@@ -5,19 +5,29 @@ import { bundledFolders, filterRows, summarizeFolder } from "../../src/app/scena
 import { loadPackage } from "../../src/workweek";
 
 const FOCUSED = [
-  "test-minigames",
-  "test-social-reputation",
-  "test-npc-behaviours",
-  "test-meetings",
-  "test-access",
+  "test-avatars",
+  "test-endings",
   "test-epics",
+  "test-fetch-tasks",
+  "test-going-home",
+  "test-locked-doors",
+  "test-locked-floors",
+  "test-meetings",
+  "test-minigames",
+  "test-npc-floors",
+  "test-npc-greetings",
+  "test-npc-walking",
   "test-objectives",
-  "test-day-features",
+  "test-personality-types",
+  "test-reputation",
+  "test-social-capital",
+  "test-task-chains",
+  "test-task-places",
 ];
 const dir = (id: string): string => `content/test/${id}/`;
 
 describe("focused test presets (round-3c)", () => {
-  it.each(FOCUSED)("%s loads cleanly and reuses the Full Scenario Test blueprint", (id) => {
+  it.each(FOCUSED)("%s loads cleanly on the Full Scenario Test building", (id) => {
     const load = loadPackage(
       (n) => JSON.parse(readFileSync(dir(id) + n, "utf8")) as unknown,
       `${id}.scnr`,
@@ -29,9 +39,16 @@ describe("focused test presets (round-3c)", () => {
     );
     expect(load.problems).toEqual([]);
     expect(load.scenario).toBeDefined();
-    expect(readFileSync(dir(id) + "bp/blueprint.json", "utf8")).toBe(
-      readFileSync(dir("full-scenario-test") + "bp/blueprint.json", "utf8"),
-    );
+    // The same building; a scenario that needs no upper floor keeps the ground floor alone.
+    const plan = (of: string) =>
+      JSON.parse(readFileSync(dir(of) + "bp/blueprint.json", "utf8")) as {
+        floors: { id: string; walls: unknown; spaces: unknown }[];
+      };
+    const full = plan("full-scenario-test").floors;
+    for (const floor of plan(id).floors) {
+      const same = full.find((f) => f.id === floor.id);
+      expect([floor.walls, floor.spaces]).toEqual([same?.walls, same?.spaces]);
+    }
   });
 
   it("each is listed as a preset whose name and description state its scope", () => {

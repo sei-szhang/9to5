@@ -1,0 +1,53 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "id": "test-locked-floors-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [
+        {
+          "id": "mon-mail",
+          "emailId": "welcome",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "mon-trivia",
+              "taskId": "planning-check",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "tue",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "wed",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "thu",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "fri",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

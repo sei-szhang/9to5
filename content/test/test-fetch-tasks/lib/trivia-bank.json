@@ -1,0 +1,51 @@
+{
+  "format": "9to5-trivia-bank",
+  "version": 1,
+  "id": "fst-trivia",
+  "categories": [
+    {
+      "id": "agile",
+      "label": "Agile",
+      "subcategories": [
+        {
+          "id": "sprint-planning",
+          "label": "Sprint Planning"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "sprint-goal-purpose",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "easy",
+      "question": "What does the Sprint Goal primarily communicate?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Why this Sprint is valuable"
+        },
+        {
+          "id": "b",
+          "text": "Who will approve each pull request"
+        },
+        {
+          "id": "c",
+          "text": "Which day the review begins"
+        },
+        {
+          "id": "d",
+          "text": "How much budget remains"
+        },
+        {
+          "id": "e",
+          "text": "How many tickets each person owns"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Sprint Goal gives the Sprint a shared purpose and explains its value.",
+      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
+    }
+  ]
+}

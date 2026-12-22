@@ -77,23 +77,24 @@ record, story, starting values and each day's objectives. **Start as …** begin
 
 ## The screen
 
-![Avatar and scores top left, minimap and camera buttons top right, Menu and clock bottom](diagrams/screen.svg)
+![Desktop: scores top left; floor, camera buttons and minimap top right; chat above Menu; clock bottom; notices bottom right](diagrams/screen.svg)
 
 - **Avatar** (top left): click it, or press **H**, for your character sheet.
 - **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars.
-- **Minimap** (top right): click it for the full map. Under it are the **camera buttons**: reset the
-  camera, first person, lock the camera behind you, and hide the minimap.
+- **Minimap** (top right, under the floor and room name): click it for the full map. Above it are
+  the **camera buttons**: first person, reset the camera, lock the camera behind you, and hide the
+  minimap.
 - **Menu** (bottom left): Map, Tasks, Calendar, People, Character sheet, Chat and
   Settings.
 - **Clock** (bottom): the day, the time and how much of the workday has passed.
-- **Chat window**: three tabs. **Chat** is what was said, **Notifications** (blue) is what asks for
+- **Chat window** (above the Menu): three tabs. **Chat** is what was said, **Notifications** (blue) is what asks for
   you, such as mail and meetings, and **Updates** (green) is what happened, such as rewards and
   unlocks.
-- Notices pop up for new mail, rewards, unlocked doors and meetings that start. Every popup and
+- Notices pop up at the bottom right (at the top on a phone) for new mail, rewards, unlocked doors and meetings that start. Every popup and
   window closes with the **×** at its top right, or **Esc**.
 
-On a phone or a small window the screen is more compact and the chat window starts closed. You can
-change the size of buttons and windows with **UI scale** in Settings.
+On a phone or a small window the screen is more compact and the chat window starts closed; open it
+from the Menu. You can change the size of buttons and windows with **UI scale** in Settings.
 
 ### Character sheet
 

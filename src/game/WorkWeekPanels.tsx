@@ -1,20 +1,22 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useContext, useEffect, useRef, useState } from "preact/hooks";
+import { useContext, useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
-  conflicts,
   boxShape,
   isFilled,
   setCell,
+  type Board,
   type CoworkerView,
   rangeText,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   type DialogueLine,
+  type ReputationGate,
   type SocialAward,
   type TaskAttempt,
   type WorkWeekRun,
 } from "../workweek";
+import { Avatar } from "./Avatar";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
 
 const BADGE_TEXT = { ambient: "Chat", conversation: "Work talk", task: "Task offer" } as const;
@@ -66,6 +68,83 @@ function Panel(props: {
   );
 }
 
+/** The coworker's portrait with name and title, as on the character sheet (SCR-303). */
+function PersonHeader({ view }: { readonly view: CoworkerView }): JSX.Element {
+  return (
+    <div class="ww-person" data-testid="person-header">
+      <Avatar look={view.look} size={64} label={`Portrait of ${view.name}`} />
+      <div class="ww-person__who">
+        <strong class="ww-person__name">{view.name}</strong>
+        <span>{view.title}</span>
+        <span class="ww-person__kind">
+          <span class="ww-person__swatch" style={{ background: view.personality.color }} />
+          {view.personality.label}
+        </span>
+      </div>
+      <span class={`ww-badge ww-badge--${view.badge}`}>{BADGE_TEXT[view.badge]}</span>
+    </div>
+  );
+}
+
+/**
+ * A Reputation requirement (SCR-302): the bar with the accepted side colored, a YOU tick above
+ * it and a REQ tick below it for each limit.
+ */
+function ReputationBar(props: {
+  readonly run: WorkWeekRun;
+  readonly gate: ReputationGate;
+}): JSX.Element {
+  const { gate, run } = props;
+  const { min: lo, max: hi } = run.files.rules.reputation;
+  const at = (v: number): number => Math.min(100, Math.max(0, ((v - lo) / (hi - lo)) * 100));
+  const you = Math.round(run.reputation);
+  const reqs = [
+    ...(gate.min !== undefined ? [{ v: gate.min, word: "or more" }] : []),
+    ...(gate.max !== undefined ? [{ v: gate.max, word: "or less" }] : []),
+  ];
+  const from = at(gate.min ?? lo);
+  const to = at(gate.max ?? hi);
+  // Shifting a label by its own share of the bar keeps it inside at both ends.
+  const place = (v: number): { left: string; transform: string } => ({
+    left: `${String(at(v))}%`,
+    transform: `translateX(-${String(at(v))}%)`,
+  });
+  return (
+    <div class="ww-repgate" data-testid="rep-gate" data-met={gate.met ? "yes" : "no"}>
+      <p class="ww-repgate__title">
+        <strong>
+          Reputation needed for {gate.day === "Today" ? "today's" : `${gate.day}'s`} {gate.what}
+        </strong>{" "}
+        <span class={gate.met ? "ww-repgate__met" : "ww-repgate__unmet"}>
+          {gate.met ? "✓ You qualify" : "✗ Not yet"}
+        </span>
+      </p>
+      <div class="ww-repgate__marks">
+        <span class="ww-repgate__label" style={place(you)} data-testid="rep-you">
+          YOU {you}
+        </span>
+      </div>
+      <div class="ww-repgate__track">
+        <span
+          class="ww-repgate__zone"
+          style={{ left: `${String(from)}%`, width: `${String(Math.max(0, to - from))}%` }}
+        />
+        {reqs.map((r) => (
+          <span key={r.word} class="ww-repgate__tick ww-repgate__tick--req" style={place(r.v)} />
+        ))}
+        <span class="ww-repgate__tick ww-repgate__tick--you" style={place(you)} />
+      </div>
+      <div class="ww-repgate__marks">
+        {reqs.map((r) => (
+          <span key={r.word} class="ww-repgate__label" style={place(r.v)} data-testid="rep-req">
+            REQ {r.v} {r.word}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Talking to a coworker (WW1.1-03, WW1.1-05): the availability badge with its text, the
  * personality label beside its color, an ambient line, today's work conversation or task offer,
@@ -82,26 +161,38 @@ export function CoworkerPanel(props: {
   useRun(run);
   const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(coworkerId));
   const [reply, setReply] = useState<ReturnType<WorkWeekRun["answerPrompt"]>>();
+  const [talkEp, setTalkEp] = useState(0);
   const view = run.view(coworkerId);
   if (!view) return null;
   return (
     <Panel title={view.name} onClose={props.onClose} theme="person">
-      <div class="ww-person">
-        <span class="ww-person__swatch" style={{ background: view.personality.color }} />
-        <span>
-          {view.title} · <strong>{view.personality.label}</strong>
-        </span>
-        <span class={`ww-badge ww-badge--${view.badge}`}>{BADGE_TEXT[view.badge]}</span>
-      </div>
+      <PersonHeader view={view} />
       {ambient ? <p class="ww-line">“{ambient.text}”</p> : null}
       <PersonTasks run={run} view={view} />
-      {view.prompt && !reply ? <WorkTalkPrompt run={run} view={view} onAnswer={setReply} /> : null}
+      {run.chainHints(coworkerId).map((hint) => (
+        <p key={hint} class="ww-gatehint" data-testid="chain-hint">
+          {hint}
+        </p>
+      ))}
+      {view.prompt && !reply ? (
+        <WorkTalkPrompt
+          run={run}
+          view={view}
+          onAnswer={(r) => {
+            setTalkEp(view.conversationEp ?? 0);
+            setReply(r);
+          }}
+        />
+      ) : null}
       {reply ? (
         <p class="ww-line">
           “{reply.line?.text ?? "Thanks."}”{" "}
           <span class="ww-delta" data-testid="prompt-result">
             {reply.won ? "Paid off" : "Backfired"}: Reputation {signed(reply.delta)} (
             {reply.percent}% chance)
+          </span>{" "}
+          <span class="ww-delta" data-testid="talk-ep">
+            +{talkEp} EP
           </span>
         </p>
       ) : null}
@@ -110,6 +201,7 @@ export function CoworkerPanel(props: {
           {reply.access}
         </p>
       ) : null}
+      {view.gate ? <ReputationBar run={run} gate={view.gate} /> : null}
       {view.gateHint ? (
         <p class="ww-gatehint" data-testid="gate-hint">
           {view.gateHint}
@@ -186,6 +278,9 @@ function WorkTalkPrompt(props: {
     <div class="ww-prompt">
       <p>
         <strong>Work talk:</strong> {view.prompt.question}
+      </p>
+      <p class="ww-tasks__meta" data-testid="talk-reward">
+        Answering earns {view.conversationEp ?? 0} EP.
       </p>
       {view.prompt.choices.map((c, i) => {
         const win = view.promptOdds[c.id] ?? c.reward.percent;
@@ -382,6 +477,7 @@ export function HelpButton(props: {
   readonly onConfirm: () => void;
 }): JSX.Element {
   const { run } = props;
+  useRun(run);
   const [asking, setAsking] = useState(false);
   const h = run.help;
   const cool = `${(run.helpCooldownMinutes / 60).toFixed(run.helpCooldownMinutes % 60 === 0 ? 0 : 1)} h`;
@@ -505,7 +601,8 @@ function useDigitKeys(): { current: (v: number) => void } {
   const putRef = useRef<(v: number) => void>(() => undefined);
   const paused = useRef(false);
   paused.current = useContext(PausedContext);
-  useEffect(() => {
+  // A layout effect listens before the panel's key trap (a plain effect), which swallows every key.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (paused.current) return;
       const n = Number(e.key);
@@ -520,6 +617,55 @@ function useDigitKeys(): { current: (v: number) => void } {
   return putRef;
 }
 
+/** The cells of a Sudoku board; locked once the attempt is over. */
+function SudokuGrid(props: {
+  readonly board: Board;
+  readonly givens: Board;
+  readonly selected: readonly [number, number] | undefined;
+  readonly active: boolean;
+  readonly onSelect: (cell: [number, number]) => void;
+}): JSX.Element {
+  const { board, givens, selected } = props;
+  const n = board.length;
+  const shape = boxShape(n) ?? { rows: 2, cols: 2 };
+  return (
+    <div
+      class="ww-sudoku__grid"
+      role="grid"
+      aria-label={`Sudoku, ${String(n)} by ${String(n)}`}
+      style={{ "--ww-sudoku-n": n }}
+    >
+      {board.map((row, r) =>
+        row.map((v, c) => {
+          const given = (givens[r]?.[c] ?? 0) !== 0;
+          const cls = [
+            "ww-sudoku__cell",
+            given ? "is-given" : "",
+            selected?.[0] === r && selected[1] === c ? "is-selected" : "",
+            c % shape.cols === shape.cols - 1 && c < n - 1 ? "box-right" : "",
+            r % shape.rows === shape.rows - 1 && r < n - 1 ? "box-bottom" : "",
+          ].join(" ");
+          return (
+            <button
+              key={`${String(r)}-${String(c)}`}
+              type="button"
+              role="gridcell"
+              class={cls}
+              disabled={!props.active}
+              aria-label={`Row ${String(r + 1)}, column ${String(c + 1)}: ${v === 0 ? "empty" : String(v)}`}
+              onClick={() => {
+                if (!given) props.onSelect([r, c]);
+              }}
+            >
+              {v === 0 ? "" : v}
+            </button>
+          );
+        }),
+      )}
+    </div>
+  );
+}
+
 /** The grid of a Sudoku attempt, with Help and the number pad. */
 export function Sudoku({
   run,
@@ -528,15 +674,14 @@ export function Sudoku({
   readonly run: WorkWeekRun;
   readonly attempt: TaskAttempt;
 }): JSX.Element {
+  useRun(run);
   const s = attempt.sudoku;
   const [sel, setSel] = useState<[number, number] | undefined>();
   const [board, setBoard] = useState(s?.board ?? []);
   const putRef = useDigitKeys();
   if (!s) return <></>;
   const active = attempt.status === "active";
-  const bad = conflicts(board);
   const n = board.length;
-  const shape = boxShape(n) ?? { rows: 2, cols: 2 };
   const put = (v: number): void => {
     if (!sel || !active) return;
     const next = setCell(s.givens, board, sel[0], sel[1], v);
@@ -545,41 +690,7 @@ export function Sudoku({
   };
   putRef.current = put;
   return (
-    <div class="ww-sudoku">
-      <div
-        class="ww-sudoku__grid"
-        role="grid"
-        aria-label={`Sudoku, ${String(n)} by ${String(n)}`}
-        style={{ "--ww-sudoku-n": n }}
-      >
-        {board.map((row, r) =>
-          row.map((v, c) => {
-            const given = (s.givens[r]?.[c] ?? 0) !== 0;
-            const cls = [
-              "ww-sudoku__cell",
-              given ? "is-given" : "",
-              sel?.[0] === r && sel[1] === c ? "is-selected" : "",
-              bad.has(`${String(r)},${String(c)}`) ? "is-conflict" : "",
-              c % shape.cols === shape.cols - 1 && c < n - 1 ? "box-right" : "",
-              r % shape.rows === shape.rows - 1 && r < n - 1 ? "box-bottom" : "",
-            ].join(" ");
-            return (
-              <button
-                key={`${String(r)}-${String(c)}`}
-                type="button"
-                role="gridcell"
-                class={cls}
-                aria-label={`Row ${String(r + 1)}, column ${String(c + 1)}: ${v === 0 ? "empty" : String(v)}`}
-                onClick={() => {
-                  if (!given) setSel([r, c]);
-                }}
-              >
-                {v === 0 ? "" : v}
-              </button>
-            );
-          }),
-        )}
-      </div>
+    <div class="ww-sudoku-wrap">
       <HelpButton
         run={run}
         active={active}
@@ -588,15 +699,24 @@ export function Sudoku({
           if (run.helpSudoku(attempt.id)) setBoard(s.board);
         }}
       />
-      <SudokuPad
-        size={n}
-        active={active}
-        filled={isFilled(board)}
-        onPut={put}
-        onSubmit={() => {
-          run.submitSudoku(attempt.id);
-        }}
-      />
+      <div class="ww-sudoku">
+        <SudokuGrid
+          board={board}
+          givens={s.givens}
+          selected={sel}
+          active={active}
+          onSelect={setSel}
+        />
+        <SudokuPad
+          size={n}
+          active={active}
+          filled={isFilled(board)}
+          onPut={put}
+          onSubmit={() => {
+            run.submitSudoku(attempt.id);
+          }}
+        />
+      </div>
     </div>
   );
 }

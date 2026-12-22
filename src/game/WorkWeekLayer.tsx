@@ -17,7 +17,13 @@ import {
   type TaskAttempt,
   type Unlocked,
   type EpicDefinition,
+  signed,
+  SOCIAL_AXES,
+  type SocialAward,
+  type MeetingDone,
+  type TaskDefinition,
 } from "../workweek";
+import { socialSummary } from "./chat";
 import type { HudState } from "./session";
 import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
@@ -61,7 +67,32 @@ export function rewardNotice(a: TaskAttempt): string {
 
 /** The text of the notification for a finished work talk (it earned EP, no PP). */
 export function talkNotice(t: TalkDone): string {
-  return `Work talk done with ${t.name}. Rewards: ${String(t.ep)} EP.`;
+  const rep = t.reputation === 0 ? "" : `, Reputation ${signed(t.reputation)}`;
+  return `Work talk done with ${t.name}. Rewards: ${String(t.ep)} EP${rep}.`;
+}
+
+/** The text of the notification when a meeting question moves Reputation. */
+export function meetingAnswerNotice(change: number): string {
+  return `Meeting question answered: Reputation ${signed(change)}.`;
+}
+
+/** The text of the notification when a meeting is over, with its total rewards. */
+export function meetingDoneNotice(d: MeetingDone): string {
+  const head = d.attended ? "Meeting complete" : "Meeting left early";
+  const moved = d.reputation === 0 ? "" : `, Reputation ${signed(d.reputation)}`;
+  const earned = `${String(d.ep)} EP, ${String(d.pp)} PP${moved}`;
+  return `${head}: ${d.meeting.title}. Rewards: ${earned}.`;
+}
+
+/** The text of the notification for social capital gained or lost with a coworker. */
+export function socialNotice(name: string, award: SocialAward): string {
+  return `Social capital with ${name}: ${socialSummary(award.scores)}.`;
+}
+
+/** The notification of an award, or undefined when no axis moved. */
+export function socialAwardNotice(run: WorkWeekRun, award: SocialAward): string | undefined {
+  if (SOCIAL_AXES.every((a) => award.scores[a] === 0)) return undefined;
+  return socialNotice(run.view(award.coworkerId)?.name ?? award.coworkerId, award);
 }
 
 /** The text of the notification when doors or floors unlock, by time or as a reward. */
@@ -69,6 +100,11 @@ export function unlockNotice(u: Unlocked): string {
   const what = u.names.join(" and ");
   if (u.by === "time") return `Now unlocked: ${what}.`;
   return `${u.by === "task" ? "Task" : "Talk"} reward: you unlocked ${what}.`;
+}
+
+/** The text of the notification when a chained task becomes available (SCR-360). */
+export function openedNotice(t: TaskDefinition, where: string): string {
+  return `Now available: ${t.title}. ${where}.`;
 }
 
 /** The text of the notification when the last task of an epic is finished (SCR-242). */
@@ -377,11 +413,24 @@ function useNotifications(
       run.onCompleted((a) => {
         send.current("reward", rewardNotice(a));
       }),
+      run.onTaskOpened((t) => {
+        send.current("reward", openedNotice(t, run.whereToGet(t)));
+      }),
       run.onEpicCompleted((e) => {
         send.current("reward", epicNotice(e));
       }),
       run.onTalkDone((t) => {
         send.current("reward", talkNotice(t));
+      }),
+      run.onMeetingAnswer((change) => {
+        if (change !== 0) send.current("reward", meetingAnswerNotice(change));
+      }),
+      run.onMeetingDone((d) => {
+        send.current("reward", meetingDoneNotice(d));
+      }),
+      run.onSocialAward((a) => {
+        const text = socialAwardNotice(run, a);
+        if (text) send.current("reward", text);
       }),
       run.onUnlocked((u) => {
         send.current("reward", unlockNotice(u));

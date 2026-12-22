@@ -1,4 +1,4 @@
-import { Rng } from "../core";
+import { Rng, type PersonLookInput } from "../core";
 import { AccessState, type Unlocked } from "./access";
 import { puzzlePool, triviaPool } from "./check";
 import {
@@ -33,7 +33,7 @@ import {
   type MeetingStatus,
 } from "./meetings";
 import { isSolved, startBoard, type Board } from "./sudoku";
-import { deadlineMinute, minutesOf, weekMinute } from "./time";
+import { deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
   type CoworkerPlacement,
@@ -47,6 +47,7 @@ import {
   type TriviaQuestion,
 } from "./types";
 
+const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /** 17:00: no offer can be accepted or activity started at or after it. */
 const DAY_END = minutesOf("17:00");
 
@@ -202,6 +203,8 @@ export interface EpicTask {
   readonly state: "locked" | "open" | "active" | "done";
   /** Titles of the required tasks still to finish. */
   readonly waitingFor: readonly string[];
+  /** Where to get it: "Accept it in your Inbox" ({@link WorkWeekRun.whereToGet}). */
+  readonly next: string;
 }
 
 /** An epic with the progress of the run. */
@@ -214,11 +217,33 @@ export interface EpicView {
   readonly done: number;
 }
 
+/** A meeting the player finished or left, with what it paid in total (SCR-304). */
+export interface MeetingDone {
+  readonly meeting: Meeting;
+  readonly attended: boolean;
+  readonly ep: number;
+  readonly pp: number;
+  readonly reputation: number;
+}
+
 /** A finished work conversation: who it was with and the EP it earned. */
 export interface TalkDone {
   readonly coworkerId: string;
   readonly name: string;
   readonly ep: number;
+  /** How far the answer moved Reputation, after clamping. */
+  readonly reputation: number;
+}
+
+/** A Reputation requirement as the coworker dialog shows it (SCR-302). */
+export interface ReputationGate {
+  readonly min: number | undefined;
+  readonly max: number | undefined;
+  /** "Today" or the weekday name the entry belongs to. */
+  readonly day: string;
+  readonly what: "task offer" | "work talk";
+  /** True when the present Reputation satisfies it. */
+  readonly met: boolean;
 }
 
 /** EP and PP earned once, by a completed task or a finished work conversation. */
@@ -287,6 +312,10 @@ export interface CoworkerView {
   readonly promptHelped: boolean;
   /** Says more of this coworker's entries open at another Reputation, when there are any. */
   readonly gateHint: string | undefined;
+  /** Today's Reputation requirement, else the next one still closed (SCR-302). */
+  readonly gate: ReputationGate | undefined;
+  /** The coworker's looks, for the portrait. */
+  readonly look: PersonLookInput | undefined;
   readonly conversationEp: number | undefined;
   readonly offer: Offer | undefined;
   /** Active talk tasks whose objective is this coworker. */
@@ -364,6 +393,10 @@ export class WorkWeekRun {
   private readonly listeners = new Set<() => void>();
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
   private readonly talkListeners = new Set<(t: TalkDone) => void>();
+  private readonly meetingAnswerListeners = new Set<(change: number) => void>();
+  private readonly meetingDoneListeners = new Set<(d: MeetingDone) => void>();
+  private readonly socialListeners = new Set<(a: SocialAward) => void>();
+  private readonly openedListeners = new Set<(t: TaskDefinition) => void>();
   private readonly epicListeners = new Set<(e: EpicDefinition) => void>();
   private readonly unlockListeners = new Set<(u: Unlocked) => void>();
   /** Locked doors and floors of the run (SCR-201). */
@@ -421,10 +454,46 @@ export class WorkWeekRun {
     return () => this.talkListeners.delete(fn);
   }
 
+  /** Calls `fn` with the Reputation change of each answered meeting question. */
+  onMeetingAnswer(fn: (change: number) => void): () => void {
+    this.meetingAnswerListeners.add(fn);
+    return () => this.meetingAnswerListeners.delete(fn);
+  }
+
+  /** Calls `fn` when the player finishes or leaves a meeting; returns the unsubscribe. */
+  onMeetingDone(fn: (d: MeetingDone) => void): () => void {
+    this.meetingDoneListeners.add(fn);
+    return () => this.meetingDoneListeners.delete(fn);
+  }
+
+  /** Calls `fn` for every social capital award; returns the unsubscribe. */
+  onSocialAward(fn: (a: SocialAward) => void): () => void {
+    this.socialListeners.add(fn);
+    return () => this.socialListeners.delete(fn);
+  }
+
   /** Calls `fn` when doors or floors unlock (by time or as a reward); returns the unsubscribe. */
   onUnlocked(fn: (u: Unlocked) => void): () => void {
     this.unlockListeners.add(fn);
     return () => this.unlockListeners.delete(fn);
+  }
+
+  /** Calls `fn` when finishing a task meets the last requirement of another. */
+  onTaskOpened(fn: (t: TaskDefinition) => void): () => void {
+    this.openedListeners.add(fn);
+    return () => this.openedListeners.delete(fn);
+  }
+
+  private announceOpened(done: TaskDefinition): void {
+    for (const t of this.files.taskBank.tasks) {
+      if (!t.requires?.includes(done.id) || this.missingRequirements(t).length > 0) continue;
+      if ([...this.attempts.values()].some((a) => a.offer.task.id === t.id)) continue;
+      // Only the first time: a repeat of `done` opens nothing new.
+      const times = [...this.attempts.values()].filter(
+        (a) => a.status === "completed" && a.offer.task.id === done.id,
+      ).length;
+      if (times === 1) for (const fn of this.openedListeners) fn(t);
+    }
   }
 
   /** Calls `fn` when the last task of an epic is finished; returns the unsubscribe. */
@@ -450,6 +519,96 @@ export class WorkWeekRun {
     return task.requires.filter((id) => !done.has(id)).map((id) => this.tasks.get(id)?.title ?? id);
   }
 
+  private personName(coworkerId: string): string {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    return this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name ?? coworkerId;
+  }
+
+  /** The delivered Inbox offer of a task that can still be taken. */
+  private inInbox(taskId: string): boolean {
+    return [...this.offers.values()].some(
+      (o) =>
+        o.source === "mail" &&
+        o.task.id === taskId &&
+        o.status === "open" &&
+        deadlineMinute(o.deadline) > this.now,
+    );
+  }
+
+  /** The offers of a task still to come: who or what makes them, and from which week minute. */
+  private laterOffers(taskId: string): { at: number; text: string }[] {
+    const today = this.today().day;
+    const out: { at: number; text: string }[] = [];
+    for (const c of this.files.setup.coworkerPlacements)
+      for (const d of c.days) {
+        const day = WEEKDAYS.indexOf(d.day);
+        if (d.offer?.type !== "task" || d.offer.taskId !== taskId || day < today) continue;
+        const made = this.offers.get(`${c.id}/${String(day)}`);
+        if (made && made.status !== "open") continue;
+        if (deadlineMinute(d.offer.deadline) <= this.now) continue;
+        if (day === today && !this.gateOpen(d.offer.reputation)) continue;
+        const room = this.roomOf(c.id);
+        const where = room ? ` in room ${room}` : "";
+        const name = this.personName(c.id);
+        const text =
+          day === today
+            ? `Ask ${name}${where} for it`
+            : `${name} offers it on ${DAY_NAMES[day] ?? d.day}`;
+        out.push({ at: weekMinute(day, "09:00"), text });
+      }
+    this.files.playerSchedule.days.forEach((d, day) => {
+      for (const e of d.emails) {
+        if (this.delivered.has(e.id) || !e.offers?.some((o) => o.taskId === taskId)) continue;
+        const at = weekMinute(day, e.at);
+        const when = `${DAY_NAMES[day] ?? d.day} ${formatClock(minutesOf(e.at))}`;
+        out.push({ at, text: `It arrives by mail on ${when}` });
+      }
+    });
+    return out.sort((a, b) => a.at - b.at);
+  }
+
+  /** What the player does next to get a task they have not accepted (SCR-360). */
+  whereToGet(task: TaskDefinition): string {
+    if (this.inInbox(task.id)) return "Accept it in your Inbox, at your computer";
+    const meeting = this.meetings.find(
+      (m) => m.taskIds.includes(task.id) && this.knows(m) && this.statusOf(m.id) !== "done",
+    );
+    if (meeting) return `It is part of the meeting "${meeting.title}"`;
+    return this.laterOffers(task.id)[0]?.text ?? "It is not offered again this week";
+  }
+
+  /**
+   * What a coworker says about chained tasks that involve them and cannot be taken from them yet:
+   * what has to be finished first, or where to accept the task (SCR-360).
+   */
+  chainHints(coworkerId: string): string[] {
+    const keys = new Set(this.personKeyOf(coworkerId));
+    const own = this.files.setup.coworkerPlacements.find((c) => c.id === coworkerId);
+    const today = own?.days[this.today().day % WEEKDAYS.length]?.offer;
+    const offersToday = today?.type === "task" ? today.taskId : undefined;
+    const attempts = [...this.attempts.values()];
+    const started = new Set(attempts.map((a) => a.offer.task.epicId));
+    return this.files.taskBank.tasks.flatMap((t) => {
+      if (!t.requires && t.epicId === undefined) return [];
+      if (attempts.some((a) => a.offer.task.id === t.id)) return [];
+      const a = t.activity;
+      const about =
+        (a.type === "talk" && keys.has(a.personKey)) ||
+        (a.type === "fetch" && keys.has(a.recipientKey));
+      const mine = offersToday === t.id;
+      // Only what the player has heard of: nothing about tasks still hidden from them.
+      const known = this.inInbox(t.id) || (t.epicId !== undefined && started.has(t.epicId));
+      if (!mine && !(about && known)) return [];
+      const waiting = this.missingRequirements(t);
+      if (waiting.length > 0) {
+        const first = waiting.map((w) => `"${w}"`).join(" and ");
+        return [`"${t.title}" comes after ${first}. Finish that first.`];
+      }
+      // Their own offer is on the panel already.
+      return mine ? [] : [`About "${t.title}": ${this.whereToGet(t)}.`];
+    });
+  }
+
   /** The epics the player has started (accepted one of their tasks), in bank order. */
   epics(): EpicView[] {
     const done = this.finishedTaskIds();
@@ -470,7 +629,7 @@ export class WorkWeekRun {
                 : waitingFor.length > 0
                   ? "locked"
                   : "open";
-            return { task, state, waitingFor };
+            return { task, state, waitingFor, next: this.whereToGet(task) };
           },
         );
         const missed = attempts.filter(
@@ -929,12 +1088,14 @@ export class WorkWeekRun {
     const won = roll * 100 < percent;
     const delta = won ? choice.reward.reputation : choice.penalty.reputation;
     const r = this.files.rules.reputation;
+    const before = this.reputation;
     this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
     const result = { choiceId, delta, won, percent };
     flow.answers[v.step.prompt.id] = result;
     const unlocked = won ? this.access.unlock(choice.reward.unlock ?? [], "talk") : undefined;
     this.changed();
     this.announce(unlocked);
+    for (const fn of this.meetingAnswerListeners) fn(this.reputation - before);
     return result;
   }
 
@@ -971,8 +1132,24 @@ export class WorkWeekRun {
     const v = this.meetingView(id);
     if (!v) return undefined;
     if (v.step.kind === "task") this.abandon(v.step.attempt.id);
-    this.setAttendance(id, v.stepDone && v.index + 1 === v.total ? "attended" : "abandoned");
+    const attended = v.stepDone && v.index + 1 === v.total;
+    this.setAttendance(id, attended ? "attended" : "abandoned");
+    const done = this.meetingTotals(v.meeting, attended);
+    for (const fn of this.meetingDoneListeners) fn(done);
     return v.meeting;
+  }
+
+  /** The sum of what the meeting's tasks paid and its questions moved. */
+  private meetingTotals(meeting: Meeting, attended: boolean): MeetingDone {
+    const paid = this.earnings.filter((e) => e.source.startsWith(`meeting:${meeting.id}/`));
+    const answers = Object.values(this.meetingStates.get(meeting.id)?.flow?.answers ?? {});
+    return {
+      meeting,
+      attended,
+      ep: paid.reduce((s, e) => s + e.ep, 0),
+      pp: paid.reduce((s, e) => s + e.pp, 0),
+      reputation: answers.reduce((s, a) => s + a.delta, 0),
+    };
   }
 
   /** Records attendance (the meeting flow: joined, abandoned, attended). */
@@ -1155,6 +1332,7 @@ export class WorkWeekRun {
     this.changed();
     for (const fn of this.completedListeners) fn(a);
     this.announce(unlocked);
+    this.announceOpened(a.offer.task);
     if (!epic) return;
     for (const fn of this.epicListeners) fn(epic.epic);
     this.announce(epic.unlocked);
@@ -1378,24 +1556,34 @@ export class WorkWeekRun {
       const act = a.offer.task.activity;
       return act.type === "talk" && keys.has(act.personKey);
     });
+    const offerOpen = offer?.status === "open" && this.canAccept(offer.id);
+    const { gate, closed } = this.shownGate(c, offerOpen || conv !== undefined);
     return {
       placement: c,
-      name: person?.name ?? c.id,
-      title: person?.title ?? "",
+      ...this.identity(c, person),
       personality,
       badge,
       prompt: conv?.prompt,
       promptOdds: conv ? this.oddsOf(c, conv.prompt) : {},
       promptHelped: conv ? this.promptBoost.has(this.slot(c).key) : false,
-      gateHint: this.gateHint(c),
+      gateHint: this.gateHint(closed),
+      gate,
       conversationEp: conv?.ep,
-      offer: offer?.status === "open" && this.canAccept(offer.id) ? offer : undefined,
+      offer: offerOpen ? offer : undefined,
       talkTasks,
       turnInTasks: this.carried().filter((a) => {
         const act = a.offer.task.activity;
         return act.type === "fetch" && keys.has(act.recipientKey);
       }),
     };
+  }
+
+  /** Who the coworker dialog is about: the portrait header's facts. */
+  private identity(
+    c: CoworkerPlacement,
+    person: ScenarioFiles["peopleBank"]["people"][number] | undefined,
+  ): { name: string; title: string; look: PersonLookInput | undefined } {
+    return { name: person?.name ?? c.id, title: person?.title ?? "", look: person?.person };
   }
 
   /** Reward chance (percent) of each choice today, with the help boost if help was used. */
@@ -1408,24 +1596,51 @@ export class WorkWeekRun {
     return odds;
   }
 
-  /**
-   * "More from this person at another Reputation": looks at today's and the coming days'
-   * gated entries that are closed at the present Reputation (SCR-080, #96).
-   */
-  private gateHint(c: CoworkerPlacement): string | undefined {
+  /** Today's and the coming days' Reputation requirements with this coworker, in day order. */
+  private gates(c: CoworkerPlacement): ReputationGate[] {
     const first = this.today().day % WEEKDAYS.length;
-    for (let i = first; i < WEEKDAYS.length; i += 1) {
-      const entry = c.days[i]?.offer;
+    const names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    return c.days.slice(first).flatMap((d, i) => {
+      const entry = d.offer;
       const g = entry?.reputation;
-      if (!entry || !g || this.gateOpen(g)) continue;
-      const need =
-        g.min !== undefined && this.reputation < g.min
-          ? `a Reputation of ${String(g.min)} or more`
-          : `a Reputation of ${String(g.max)} or less`;
-      const what = entry.type === "task" ? "task offer" : "work talk";
-      return `${i === first ? "Today's" : "A later"} ${what} from here needs ${need}. Yours is ${String(Math.round(this.reputation))}.`;
-    }
-    return undefined;
+      if (!entry || !g) return [];
+      return [
+        {
+          min: g.min,
+          max: g.max,
+          day: i === 0 ? "Today" : (names[first + i] ?? d.day),
+          what: entry.type === "task" ? ("task offer" as const) : ("work talk" as const),
+          met: this.gateOpen(g),
+        },
+      ];
+    });
+  }
+
+  /**
+   * The requirement the dialog draws: today's, while it is closed or what it gates is on the
+   * table, else the next closed one (which the hint names).
+   */
+  private shownGate(
+    c: CoworkerPlacement,
+    onTable: boolean,
+  ): { gate: ReputationGate | undefined; closed: ReputationGate | undefined } {
+    const gates = this.gates(c);
+    const today = gates.find((g) => g.day === "Today");
+    const closed = gates.find((g) => !g.met);
+    return { gate: today && (!today.met || onTable) ? today : closed, closed };
+  }
+
+  /**
+   * "More from this person at another Reputation": names the day of the next closed entry, so a
+   * requirement for a later day is not mistaken for today's (SCR-080, SCR-302).
+   */
+  private gateHint(g: ReputationGate | undefined): string | undefined {
+    if (!g) return undefined;
+    const need =
+      g.min !== undefined && this.reputation < g.min
+        ? `a Reputation of ${String(g.min)} or more`
+        : `a Reputation of ${String(g.max)} or less`;
+    return `${g.day}'s ${g.what} from here needs ${need}. Yours is ${String(Math.round(this.reputation))}.`;
   }
 
   /**
@@ -1503,13 +1718,15 @@ export class WorkWeekRun {
     this.talked.add(key);
     this.retired.add(conv.prompt.id);
     const r = this.files.rules.reputation;
+    const before = this.reputation;
     this.reputation = Math.max(r.min, Math.min(r.max, this.reputation + delta));
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
     this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
     const line = pool ? sample(pool.lines, 1, this.rng(`follow:${key}`))[0] : undefined;
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
-    for (const fn of this.talkListeners) fn({ coworkerId: c.id, name: who, ep: conv.ep });
+    for (const fn of this.talkListeners)
+      fn({ coworkerId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
     const ids = choice.reward.unlock ?? [];
     const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
     this.changed();
@@ -1564,6 +1781,7 @@ export class WorkWeekRun {
     this.social = addScores(this.social, award.scores);
     this.socialAwards.push(award);
     this.changed();
+    for (const fn of this.socialListeners) fn(award);
     return award;
   }
 

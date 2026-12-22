@@ -654,6 +654,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human request: the task menu shows the hierarchy with epic information at the top.
 - Impact on other modules / phases: game (task list).
 
+## SCR-280: Scenario Editor tab names and help diagrams
+- Date / milestone: 2026-12-22 / playtest feedback, items 20 and 21
+- Status: implemented-pending-spec
+- Spec sections affected: Scenario Editor layout (SCR-045, SCR-054, SCR-100, SCR-102); Help! app.
+- Change: Every JSON format has its own tab name. In the Library the furnishing bank and the GLB models are one **Assets** tab with Edit, GLB and Create from AI; the schedule bank's tab is **Events**. Config keeps **Furnishings** and **Schedule**. The editor's Help shows one diagram of which tabs use which, and lists each file once. On each file's Edit sub-tab, **Go to** buttons next to Validate JSON open the files it uses. No file names or formats change.
+- Reason: Human feedback: two tabs shared a name, and the help repeated itself with diagrams that were hard to read.
+- Impact on other modules / phases: none on data.
+
 ## SCR-260: Settings confirmations, model list and graphics presets
 
 - Date / milestone: 2026-12-22, playtest feedback
@@ -711,6 +719,54 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
 - Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
 
+## SCR-300: Thinking bubble while a coworker replies
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: local chat (SCR-038, SCR-051).
+- Change: From the moment a chat line is sent until the reply arrives or fails, the coworker shows a thought bubble. Further lines addressed to that coworker are discarded, and the chat window says the message was not sent.
+- Reason: Human feedback.
+- Impact on other modules / phases: game chat; a thought bubble style in render.
+
+## SCR-301: White dialog bodies with a colored title bar
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: Play dialogs (playtest feedback 5: distinct windows).
+- Change: The computer, coworker, task, meeting, task list and calendar windows have a white body. Their kind is told apart by the color of the title bar and frame.
+- Reason: Human feedback: color coding was hard to see on colored bodies.
+- Impact on other modules / phases: styles only.
+
+## SCR-302: Reputation requirement bar
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: coworker dialog (SCR-080).
+- Change: A coworker entry with a Reputation requirement shows a bar with the accepted side colored and labeled YOU and REQ marks. The requirement names its day ("Tuesday's task offer"), not "a later" one. The "Test: NPC behaviours" preset gives Priya a work talk on Tuesday too.
+- Reason: Human feedback. A requirement for a later day read as today's, and on Tuesday that preset had no way to lower Reputation.
+- Impact on other modules / phases: workweek coworker view; preset content.
+
+## SCR-303: Portrait header in the coworker dialog
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: coworker dialog.
+- Change: The dialog starts with the coworker's avatar, name and title, drawn as on the character sheet.
+- Reason: Human feedback.
+- Impact on other modules / phases: none.
+
+## SCR-304: Every reward and finished activity is a notification
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: notifications and the Events tab.
+- Change: The work talk dialog states its EP. Notifications (and so events) also report Reputation changes from talks and meeting questions, social capital awards, and a finished or abandoned meeting with its total rewards.
+- Reason: Human feedback.
+- Impact on other modules / phases: workweek run listeners; game notices.
+
+## SCR-305: Sudoku without live checking
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: Sudoku minigame (WW1.1-04).
+- Change: Entries are not marked as conflicting while playing. Help sits above the board, as in the quiz. After submitting, the board and number pad are locked.
+- Reason: Human feedback.
+- Impact on other modules / phases: none.
+
 ## SCR-310: Runs are not saved
 
 - Date / milestone: 2026-12-22, playtest feedback
@@ -719,6 +775,38 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A run lasts only while its scenario is on screen. The day-end checkpoint and the "Continue where you left off?" screen are gone, as is the Checkpoints row in Settings → Data; checkpoints stored earlier are removed. What stays between plays: the scenario's EP bank and each variant's best PP and furthest day, written when a day ends. Leaving mid-run keeps the finished days' results and drops everything after the last day end. Going back to an earlier morning (Saves tab) works within the run only.
 - Reason: Human feedback: a stored run can break when its scenario changes, and could collect EP or PP twice.
 - Impact on other modules / phases: run state no longer needs a text form (the save codec is removed), so new run state needs only `snapshot` and `restore`.
+
+## SCR-360: Next-step hints for chained tasks
+- Date / milestone: 2026-12-22 / round 3c follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: Task list; coworker dialog; notifications (SCR-240 to SCR-242).
+- Change: A task of an epic that is not accepted yet says where to get it (Inbox, a coworker and room, a later day or mail time, a meeting) instead of "Not accepted yet". A coworker involved in a chained task says what must be finished first, or where to accept it. A notification says when finishing a task makes another available.
+- Reason: Human feedback: it was not clear why "Count the stock with Sam" could not be accepted after the parcel; it was waiting in the Inbox.
+- Impact on other modules / phases: workweek (`whereToGet`, `chainHints`, `onTaskOpened`), game.
+
+## SCR-270: Windows are see-through openings
+- Date / milestone: 2026-12-22, human feedback (windows).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md ("Procedural exterior windows"); amends SCR-180.
+- Change: A window is now a real opening in the drawn wall with a frame and a faint pane, not glass painted on a solid wall. Visual only: collision, navigation, picking and shadows treat the wall as solid. The opening shows while the frame does (a faded or lowered wall has neither). In first person there is a sky and ground to the horizon, so there is something to see outside.
+- Reason: Human feedback: windows must be actual windows that show the other side.
+- Impact on other modules / phases: `render` only (`meshes.ts` `wallSegments`, `WallMesh`, `windows.ts`, `renderer.ts`, `palette.ts`). No data format change.
+
+## SCR-271: Floor labels at stair and elevator entry points
+- Date / milestone: 2026-12-22, human feedback (stair and elevator entry).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (connectors and props).
+- Change: Every stair and elevator stop has a permanent round label on the floor ("STAIRS" or "ELEVATOR", dark disc with white ring), turned to read upright from the camera. It sits on the entry badge, or in front of the steps when they would cover it. The blue nearby ring goes around the label, and clicking the label uses the connector.
+- Reason: Human feedback: the entry point showed only once it had been clicked.
+- Impact on other modules / phases: `render` only (`connector-labels.ts`). No data format change.
+
+## SCR-380: Create from AI prompts rewritten
+- Date / milestone: 2026-12-22, human feedback (Create from AI instructions).
+- Status: implemented-pending-spec
+- Spec sections affected: none in the spec package; amends SCR-054 (Create from AI) and docs/blueprint-spec/authoring-handoff.md ("AI instructions").
+- Change: Every Copy AI instructions prompt is short and asks the AI to check first what is not clear (extend or start new, what experience, floor plans for a new building). Prompts name no versions or file formats beyond the format id; the schema and example in the zip carry those. They keep only the rules a schema cannot check, and ask the AI to bring an older file up to date (a blueprint with the old format id still gets the blueprint pack). Sections are called Blueprint, Library and Manifest, and hold elements. The package pack includes every element, other packs also include the elements they name, and the whole-scenario zip no longer carries the two guide documents.
+- Reason: Human feedback: the blueprint prompt still said version 1, and the prompts were long and repeated what the JSON already says.
+- Impact on other modules / phases: `app` only. No data format change.
 
 ## SCR-311: The EP bank counts each day once
 

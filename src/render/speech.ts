@@ -1,3 +1,5 @@
+import { THOUGHT_BUBBLE } from "../core";
+
 const W = 320;
 const LINE_H = 26;
 const PAD = 12;
@@ -22,8 +24,37 @@ export function wrapLines(
   return lines;
 }
 
+/** A thought bubble: a cloud with three dots, trailing two small circles down to the head. */
+function drawThought(accent: string): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = 110;
+  const g = canvas.getContext("2d");
+  if (!g) return canvas;
+  g.fillStyle = "#ffffff";
+  g.strokeStyle = accent;
+  g.lineWidth = 4;
+  const oval = (x: number, y: number, rx: number, ry: number): void => {
+    g.beginPath();
+    g.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+    g.stroke();
+    g.fill();
+  };
+  oval(W / 2, 37, 66, 34);
+  oval(W / 2 - 18, 83, 11, 9);
+  oval(W / 2 - 4, 101, 7, 6);
+  g.fillStyle = "#1b1f27";
+  for (const dx of [-26, 0, 26]) {
+    g.beginPath();
+    g.arc(W / 2 + dx, 37, 8, 0, 2 * Math.PI);
+    g.fill();
+  }
+  return canvas;
+}
+
 /** A speech bubble over a head: white rounded box with a tail, text wrapped to a few lines. */
 export function drawSpeech(text: string, accent: string): HTMLCanvasElement {
+  if (text === THOUGHT_BUBBLE) return drawThought(accent);
   const probe = document.createElement("canvas").getContext("2d");
   if (probe) probe.font = FONT;
   const lines = probe ? wrapLines(text, W - 2 * PAD, (s) => probe.measureText(s).width) : [text];

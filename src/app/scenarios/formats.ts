@@ -11,7 +11,7 @@ export interface FormatInfo {
   readonly group: FormatGroup;
   /** Formats whose current files an AI needs to see to write this one. */
   readonly depends: readonly string[];
-  /** One line for the AI instructions: what the file holds. */
+  /** What the file holds, for the AI instructions; its rules are in `ai-prompts.ts`. */
   readonly about: string;
 }
 
@@ -24,8 +24,7 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Package",
     group: "package",
     depends: [],
-    about:
-      "the scenario package: name, author, the list of files and the name of the variants file",
+    about: "the scenario package, which names the scenario and lists its files",
   },
   {
     format: FLOOR,
@@ -36,57 +35,52 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-furnishing-bank",
-    label: "Furnishings",
+    label: "Assets",
     group: "library",
     depends: [],
-    about: "the furniture and props that can be placed, with models and sizes",
+    about: "the furniture and props that can be placed",
   },
   {
     format: "9to5-decoration-bank",
     label: "Decor",
     group: "library",
     depends: [],
-    about: "the wall, floor and door finishes and their palettes",
+    about: "the wall, floor and door finishes",
   },
   {
     format: "9to5-people-bank",
     label: "People",
     group: "library",
     depends: ["9to5-dialogue-bank"],
-    about:
-      "the coworkers: names, titles, personalities, looks and social capital ranges (per axis competence, warmth, assertiveness and conventionality, three {min, max} ranges of whole numbers -3..3 that fit the personality)",
+    about: "the coworkers: who they are, personality and looks",
   },
   {
     format: "9to5-dialogue-bank",
     label: "Dialogue",
     group: "library",
     depends: [],
-    about:
-      "what coworkers say, grouped by personality and situation; each work-talk prompt has exactly three answers with a Reputation reward and penalty, each with its chance (adding to 100), mixing risky and safe answers",
+    about: "what coworkers say",
   },
   {
     format: "9to5-social-question-bank",
     label: "Social",
     group: "library",
     depends: [],
-    about:
-      'the questions "Test social interaction" asks when no AI is connected, each with exactly three answers; the coworker\'s three social capital ranges are mapped to the answers at random',
+    about: "the questions of the social test used without an AI",
   },
   {
     format: "9to5-task-bank",
     label: "Tasks",
     group: "library",
     depends: ["9to5-dialogue-bank", "9to5-trivia-bank", "9to5-puzzle-bank"],
-    about:
-      "the tasks that can be offered: type, difficulty, rewards (EP, PP and, optionally, the doors and floors a fully right result unlocks) and timing; a task may require other tasks (requires, no circles, never on meeting tasks) and belong to an epic (epicId, defined in epics with a name, description and optional reward); a required task must be offered before the task that waits for it can be taken",
+    about: "the tasks the player can be offered, with rewards and timing",
   },
   {
     format: "9to5-schedule-bank",
-    label: "Schedule",
+    label: "Events",
     group: "library",
     depends: ["9to5-task-bank", "9to5-dialogue-bank"],
-    about:
-      "the emails of the week and the meeting templates: title, the ordered meeting tasks they run (trivia or minigame tasks only), optional opening dialogue lines, and optional promptIds, reputation questions from the Dialogue library asked after the tasks",
+    about: "the emails and meetings of the week",
   },
   {
     format: "9to5-trivia-bank",
@@ -100,52 +94,55 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Puzzles",
     group: "library",
     depends: [],
-    about: "the minigame boards (4x4 Sudoku; 6x6 also works)",
+    about: "the Sudoku boards",
   },
   {
     format: "9to5-setup",
     label: "Coworkers",
     group: "config",
-    depends: [FLOOR, "9to5-people-bank", "9to5-dialogue-bank", "9to5-task-bank"],
-    about:
-      "where coworkers stand or walk (random rooms or a route, at random or scheduled times) and which dialogue and tasks they are bound to",
+    depends: [
+      FLOOR,
+      "9to5-people-bank",
+      "9to5-dialogue-bank",
+      "9to5-task-bank",
+      "9to5-furnishing-layout",
+    ],
+    about: "where coworkers stand or walk, and what they offer",
   },
   {
     format: "9to5-furnishing-layout",
     label: "Furnishings",
     group: "config",
     depends: [FLOOR, "9to5-furnishing-bank"],
-    about: "where each furnishing goes in which room, with any mix of palettes (paletteId)",
+    about: "where each furnishing goes",
   },
   {
     format: "9to5-player-schedule-setup",
     label: "Schedule",
     group: "config",
-    depends: [FLOOR, "9to5-schedule-bank", "9to5-task-bank"],
-    about:
-      "which emails arrive when and the meeting candidates of each day: meetingsToSelect of them are drawn with the run seed (no overlaps, all ending by 16:30, in a room key from the Coworkers config); a meeting is announced either by an email with meetingCandidateId (an invitation) or, without one, is on the calendar from the start or appears unannounced at appearsAt",
+    depends: [FLOOR, "9to5-schedule-bank", "9to5-task-bank", "9to5-setup"],
+    about: "which emails and meetings happen on which day",
   },
   {
     format: "9to5-gameplay-rules",
     label: "Rules",
     group: "config",
     depends: ["9to5-task-bank", "9to5-schedule-bank"],
-    about: "the numbers behind gameplay: rewards, penalties and timing",
+    about: "the numbers behind rewards, penalties and timing",
   },
   {
     format: "9to5-building-finishes",
     label: "Finishes",
     group: "config",
     depends: [FLOOR, "9to5-decoration-bank"],
-    about: "which finish each room, wall and floor gets, and its windows (procedural and manual)",
+    about: "which finishes and windows rooms get",
   },
   {
     format: "9to5-access",
     label: "Access",
     group: "config",
     depends: [FLOOR, "9to5-task-bank", "9to5-setup", "9to5-player-schedule-setup"],
-    about:
-      "optional: which doors start open or closed and locked or unlocked, which floors start inaccessible, and when each unlocks (unlocksAt, a day and time) if a task reward does not unlock it first (reward.unlock in the task bank, a list of door and floor ids); a locked door starts closed, the start floor is accessible, and every meeting room, pickup, recipient and task-giving coworker must be reachable in time, so never put the way to open a lock behind that same lock",
+    about: "which doors and floors start locked and when they open",
   },
   {
     format: VARIANTS_FORMAT,
@@ -161,9 +158,39 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-access",
     ],
     about:
-      "the ways to play the scenario: who the player is, the intro popup text (background, level, role, goal), where the day starts and which configs it uses",
+      "the ways to play: who the player is, the intro text, the start room and the manifest elements used",
   },
 ];
+
+/**
+ * The formats whose ids or keys each format names, for the editor's "Go to" buttons and the help
+ * diagram. Narrower than {@link FormatInfo.depends}, which is what an AI needs to read.
+ */
+export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
+  "9to5-dialogue-bank": [FLOOR, "9to5-people-bank"],
+  "9to5-task-bank": [FLOOR, "9to5-trivia-bank", "9to5-puzzle-bank", "9to5-setup"],
+  "9to5-schedule-bank": ["9to5-task-bank", "9to5-dialogue-bank"],
+  "9to5-setup": [
+    FLOOR,
+    "9to5-people-bank",
+    "9to5-dialogue-bank",
+    "9to5-task-bank",
+    "9to5-furnishing-layout",
+  ],
+  "9to5-furnishing-layout": [FLOOR, "9to5-furnishing-bank"],
+  "9to5-player-schedule-setup": ["9to5-schedule-bank", "9to5-task-bank", "9to5-setup"],
+  "9to5-building-finishes": [FLOOR, "9to5-decoration-bank"],
+  "9to5-access": [FLOOR],
+  [VARIANTS_FORMAT]: [
+    FLOOR,
+    "9to5-setup",
+    "9to5-furnishing-layout",
+    "9to5-player-schedule-setup",
+    "9to5-gameplay-rules",
+    "9to5-building-finishes",
+    "9to5-access",
+  ],
+};
 
 /** The info of a format, or undefined for an unknown one. */
 export function infoOf(format: string): FormatInfo | undefined {

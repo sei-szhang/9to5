@@ -1,8 +1,8 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
-import { Avatar } from "../../game";
+import { Avatar, SocialBars, StatBar } from "../../game";
 import { randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
-import { namedCard, type AvatarCard, type VariantCard } from "./variant-cards";
+import { namedCard, type AvatarCard, type StartValues, type VariantCard } from "./variant-cards";
 import "./variant-select.css";
 
 /** The picker's choice for "Random variant". */
@@ -122,7 +122,7 @@ function Avatars(props: {
 function Detail(props: {
   readonly card: VariantCard;
   /** The starting values of the chosen combination; undefined while they are not known. */
-  readonly start: readonly string[] | undefined;
+  readonly start: StartValues | undefined;
   readonly best: BestScore | undefined;
 }): JSX.Element {
   const { card, best } = props;
@@ -142,7 +142,7 @@ function Detail(props: {
       </header>
       <Block heading="Who you are" text={card.role} />
       <Start values={props.start} />
-      <Objectives days={card.days} carryOver={card.carryOver} />
+      <Objectives key={card.id} days={card.days} carryOver={card.carryOver} />
       <Block heading="Your goal" text={card.goal} />
       <Block heading="Background" text={card.background} />
       <h4>This level</h4>
@@ -163,13 +163,13 @@ function startFor(
   card: VariantCard,
   chosen: AvatarCard | undefined,
   avatars: readonly AvatarCard[],
-): readonly string[] | undefined {
+): StartValues | undefined {
   if (chosen) return card.start(chosen.adjust);
   const all = avatars.map((a) => card.start(a.adjust));
-  return new Set(all.map((v) => v.join())).size === 1 ? all[0] : undefined;
+  return new Set(all.map((v) => JSON.stringify(v))).size === 1 ? all[0] : undefined;
 }
 
-function Start(props: { readonly values: readonly string[] | undefined }) {
+function Start(props: { readonly values: StartValues | undefined }) {
   if (!props.values)
     return (
       <>
@@ -177,42 +177,64 @@ function Start(props: { readonly values: readonly string[] | undefined }) {
         <p>Depends on the avatar picked.</p>
       </>
     );
-  return props.values.length > 0 ? (
-    <>
+  const { reputation, social } = props.values;
+  return (
+    <div class="variants__start" data-testid="variant-start">
       <h4>You start with</h4>
-      <p>{props.values.join(" · ")}</p>
-    </>
-  ) : null;
+      {reputation ? <StatBar label="Reputation" {...reputation} /> : null}
+      <SocialBars values={social} variant="full" />
+    </div>
+  );
 }
 
-/** Each day's goals, limits and bonus goals; nothing for a variant without objectives. */
+/**
+ * Each day's goals, limits and bonus goals, one tab per day with the first day open (SCR-790);
+ * nothing for a variant without objectives.
+ */
 function Objectives(props: {
   readonly days: VariantCard["days"];
   readonly carryOver: string | undefined;
 }): JSX.Element | null {
-  if (props.days.length === 0) return null;
+  const [index, setIndex] = useState(0);
+  const d = props.days[index] ?? props.days[0];
+  if (!d) return null;
   return (
     <>
       <h4>Daily objectives</h4>
       <p class="muted">Meet a day's objectives to reach the next day.</p>
-      <dl class="variants__days">
-        {props.days.map((d) => (
-          <div key={d.day}>
-            <dt>
-              {d.day}
-              {d.pick ? <span class="muted"> · {d.pick}</span> : null}
-            </dt>
-            {[...d.goals, ...d.limits].map((line) => (
-              <dd key={line}>{line}</dd>
-            ))}
-            {d.bonus.map((line) => (
-              <dd key={line} class="muted">
-                Bonus: {line}
-              </dd>
-            ))}
-          </div>
+      <div class="variants__tabs" role="tablist" aria-label="Days">
+        {props.days.map((day, i) => (
+          <button
+            key={day.day}
+            type="button"
+            role="tab"
+            class="variants__tab"
+            aria-label={day.day}
+            aria-selected={day === d}
+            onClick={() => {
+              setIndex(i);
+            }}
+          >
+            {day.day.slice(0, 3)}
+          </button>
         ))}
-      </dl>
+      </div>
+      <div role="tabpanel" aria-label={d.day}>
+        <dl class="variants__days">
+          <dt>
+            {d.day}
+            {d.pick ? <span class="muted"> · {d.pick}</span> : null}
+          </dt>
+          {[...d.goals, ...d.limits].map((line) => (
+            <dd key={line}>{line}</dd>
+          ))}
+          {d.bonus.map((line) => (
+            <dd key={line} class="muted">
+              Bonus: {line}
+            </dd>
+          ))}
+        </dl>
+      </div>
       {props.carryOver ? <p class="muted">{props.carryOver}</p> : null}
     </>
   );

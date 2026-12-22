@@ -356,3 +356,20 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - SCR-861 covers the screens used to play. The Scenario Inspector and Editor keep their size: their
   drag and zoom maps and JSON editor work in screen pixels and are meant for a desktop.
 | D-830 | 2026-12-22 | Inbox, Events tab and reload feedback. | "Add an Events tab which combines Notifications and Updates" is read as a new tab beside the other two. "!" marks mail with a button to press, not mail whose accepted task is still open. |
+
+
+## D-840: Day tabs and the objectives heading (SCR-790, SCR-792)
+
+- Tabs are labelled with three letters so a week fits one row on a phone; the panel names the day in full.
+- The task list keeps its "Today's objectives" heading, which tells the objectives from the tasks under it. Only the daily popups changed.
+
+## D-920: How old capital names are read (SCR-870)
+
+- They are renamed on read, not accepted by the schemas, so the rest of the code knows one spelling.
+- Renamed: object keys, and the values of `capital`, `capitals` and `axis`. Free text and ids are left alone.
+
+## D-921: The range of an AI chat (SCR-873)
+
+- It covers the kinds of question the coworker can be asked (with and without results), so a chat can reach anything a question can.
+- 0 is always inside it: an axis the message shows nothing about scores nothing, even where every range is positive.
+- An axis the coworker has no ranges for keeps the default -1..1.

@@ -96,10 +96,10 @@ export const startValues = z.strictObject({
   reputation: z.number().min(0).optional(),
   social: z
     .strictObject({
-      competence: social.optional(),
-      warmth: social.optional(),
-      assertiveness: social.optional(),
-      conventionality: social.optional(),
+      skill: social.optional(),
+      vibe: social.optional(),
+      power: social.optional(),
+      rules: social.optional(),
     })
     .optional(),
 });

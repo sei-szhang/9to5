@@ -63,14 +63,17 @@ export function ObjectiveList(props: {
   );
 }
 
-/** Shown at the start of a day that has objectives (SCR-531); the clock waits until it closes. */
+/**
+ * Shown at the start of a day that has objectives (SCR-531), headed by the day alone (SCR-792);
+ * the clock waits until it closes.
+ */
 export function ObjectivesPopup(props: {
   readonly day: string;
   readonly report: DayReport;
   readonly onClose: () => void;
 }): JSX.Element {
   const dialog = useStartPopupKeys(props.onClose);
-  const title = `${props.day}: today's objectives`;
+  const title = props.day;
   return (
     <div class="play__scrim intro-scrim">
       <div

@@ -677,6 +677,14 @@
   vertical-align: middle;
   color: #1c86c4;
 }
+.ww-social__scroll {
+  overflow-x: auto;
+}
+.ww-social__rolls th[scope="row"] {
+  border-left: 3px solid transparent;
+  padding-left: var(--space-2);
+  text-align: left;
+}
 .ww-social__reply {
   margin: 0 0 0.5rem;
   font-style: italic;
@@ -888,6 +896,26 @@
   background: #fff;
   color: #1b1f27;
   font: inherit;
+}
+.ww-people__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ww-people__filter {
+  --filter-color: #5b6270;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--filter-color);
+  border-radius: 999px;
+  background: #fff;
+  color: #1b1f27;
+  font: inherit;
+  cursor: pointer;
+}
+.ww-people__filter[aria-pressed="true"] {
+  background: var(--filter-color);
+  color: #fff;
+  font-weight: 600;
 }
 .ww-people,
 .ww-people__actions {

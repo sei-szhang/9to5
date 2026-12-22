@@ -1,3 +1,4 @@
+import { upgradeAxisNames } from "./axis-names";
 import { z } from "zod";
 import { FACES, HEIGHTS, SIZES } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
@@ -79,10 +80,10 @@ const adjustments = z.strictObject({
   reputation: adjust.optional(),
   social: z
     .strictObject({
-      competence: adjust.optional(),
-      warmth: adjust.optional(),
-      assertiveness: adjust.optional(),
-      conventionality: adjust.optional(),
+      skill: adjust.optional(),
+      vibe: adjust.optional(),
+      power: adjust.optional(),
+      rules: adjust.optional(),
     })
     .optional(),
 });
@@ -423,7 +424,7 @@ export function readPackage(file: string, doc: unknown, read: PathReader): Packa
   const cast =
     variantsFile === undefined
       ? { avatars: [], variants: [], problems: [] }
-      : readCast(file, variantsFile, avatarsFile, read);
+      : readCast(file, variantsFile, avatarsFile, (p) => upgradeAxisNames(read(p)));
   const problems: ScenarioProblem[] = [...cast.problems];
   if (variantsFile !== undefined && !rest.library) {
     problems.push({ file, id: undefined, message: "Variants need a library of banks." });

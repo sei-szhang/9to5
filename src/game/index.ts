@@ -8,6 +8,8 @@ export {
   type PlayScreenProps,
 } from "./PlayScreen";
 export { ComputerScreen, type ChatPort } from "./ComputerScreen";
+export { SocialBars } from "./SocialBars";
+export { StatBar } from "./StatBar";
 export { placeStation, type ComputerStation } from "./computer";
 export {
   GameSession,

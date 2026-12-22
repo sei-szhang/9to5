@@ -1,12 +1,19 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { swatchBackground, type PersonalityLook, type WorkWeekRun } from "../workweek";
+import {
+  SOCIAL_AXES,
+  SOCIAL_AXIS_INFO,
+  swatchBackground,
+  type PersonalityLook,
+  type SocialAxis,
+  type WorkWeekRun,
+} from "../workweek";
 import { isKey } from "./keybindings";
-import { directory, searchDirectory, type DirectoryPerson } from "./people";
+import { directory, filterByCapital, searchDirectory, type DirectoryPerson } from "./people";
 import { isCompactScreen } from "./ui-scale";
 import { releaseFocus, useRun } from "./ww-hooks";
 
-/** A person's personality type, unknown until the player has seen them (SCR-670). */
+/** A person's personality type, hidden until the player has seen them (SCR-670). */
 function PersonType({ type }: { readonly type: PersonalityLook | undefined }): JSX.Element {
   return (
     <div class="ww-people__sub ww-person__kind" data-testid="people-type">
@@ -16,8 +23,34 @@ function PersonType({ type }: { readonly type: PersonalityLook | undefined }): J
           {type.label}
         </>
       ) : (
-        "Type: unknown"
+        "Not met yet"
       )}
+    </div>
+  );
+}
+
+/** Quick filters: everyone, or those whose type stands for one social capital (SCR-872). */
+function CapitalFilters(props: {
+  readonly chosen: SocialAxis | undefined;
+  readonly onChoose: (axis: SocialAxis | undefined) => void;
+}): JSX.Element {
+  const option = (axis: SocialAxis | undefined): JSX.Element => (
+    <button
+      key={axis ?? "all"}
+      type="button"
+      class="ww-people__filter"
+      aria-pressed={props.chosen === axis}
+      style={axis ? { "--filter-color": SOCIAL_AXIS_INFO[axis].color } : undefined}
+      onClick={() => {
+        props.onChoose(axis);
+      }}
+    >
+      {axis ? SOCIAL_AXIS_INFO[axis].label : "All"}
+    </button>
+  );
+  return (
+    <div class="ww-people__filters" role="group" aria-label="Filter by social capital">
+      {[undefined, ...SOCIAL_AXES].map(option)}
     </div>
   );
 }
@@ -38,7 +71,8 @@ export function PeoplePanel(props: {
     return releaseFocus;
   }, []);
   const all = directory(props.run, props.people, props.floorName);
-  const shown = searchDirectory(all, query);
+  const [capital, setCapital] = useState<SocialAxis>();
+  const shown = searchDirectory(filterByCapital(all, capital), query);
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label="People">
       <div class="computer__screen computer__screen--task ww-panel">
@@ -66,6 +100,7 @@ export function PeoplePanel(props: {
               }
             }}
           />
+          <CapitalFilters chosen={capital} onChoose={setCapital} />
           {shown.length === 0 ? <p class="computer__note">No one matches.</p> : null}
           <ul class="ww-people">
             {shown.map((p) => (

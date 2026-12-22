@@ -13,7 +13,7 @@ Topple & Co. has made toys since 1962. On Friday it launches **Wobbert**, a wind
 
 You are **the new Launch Assistant**. Each day you look for the reason in a new part of the building. The answer has been upstairs in a glass case all along: the first Wobbert had a brass button sewn into his boots.
 
-The new hire is unproven, so Reputation starts at 40 instead of the usual 50. Warmth starts at 10, competence at -10, and the other two social scales at 0. The difficulty shown is Easy.
+The new hire is unproven, so Reputation starts at 40 instead of the usual 50. Vibe starts at 10, skill at -10, and the other two social scales at 0. The difficulty shown is Easy.
 
 The other avatars start a little higher or lower. The start screen shows only the final numbers for the pair you picked.
 
@@ -29,12 +29,12 @@ Before the week starts you pick an avatar and a variant. Any avatar works with a
 - **An avatar is a name, a look and a few strengths.** The scenario file stores them as adjustments to the variant, and the player sees only the result.
 - **A variant is the role:** its story, difficulty, starting values, objectives, tasks and endings.
 
-| Avatar                                                                           | Starts The New Hire with                                                | Best way through Thursday                 |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------- |
-| **Juno Reyes**, the all-rounder. Short, dark curly hair, sunny yellow clothes    | Reputation 40, Warmth 10, Competence -10. Shown first, for a first game | Any two goals                             |
-| **Milo Hart**, the charmer. Tall and slim, red hair, green clothes               | Reputation 35, Warmth 20, Competence -10                                | Warmth, after one talk with a Host        |
-| **Amara Osei**, the expert. Medium height, black hair, purple clothes            | Reputation 40, Warmth 0, Competence 5                                   | Competence, after one talk with an Expert |
-| **Kit Nakamura**, the familiar face. Medium height, broad, no hair, teal clothes | Reputation 45, Warmth 5, Competence -20                                 | Reputation, after two good answers        |
+| Avatar                                                                           | Starts The New Hire with                                         | Best way through Thursday            |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------ |
+| **Juno Reyes**, the all-rounder. Short, dark curly hair, sunny yellow clothes    | Reputation 40, Vibe 10, Skill -10. Shown first, for a first game | Any two goals                        |
+| **Milo Hart**, the charmer. Tall and slim, red hair, green clothes               | Reputation 35, Vibe 20, Skill -10                                | Vibe, after one talk with a Host     |
+| **Amara Osei**, the expert. Medium height, black hair, purple clothes            | Reputation 40, Vibe 0, Skill 5                                   | Skill, after one talk with an Expert |
+| **Kit Nakamura**, the familiar face. Medium height, broad, no hair, teal clothes | Reputation 45, Vibe 5, Skill -20                                 | Reputation, after two good answers   |
 
 **Every avatar can win.** Monday, Tuesday and Friday ask for things no avatar changes, and Wednesday can be passed on PP alone. On Thursday, talking to Hosts and Experts is enough on its own for all four, without an AI model. That takes good answers: a player who presses the same button every time earns less than a third of what a reader does.
 
@@ -63,13 +63,13 @@ Finishing the day’s main tasks opens the next place early, even if some answer
 
 You must pass each day’s objective to reach the next day. Each day introduces one new kind of goal.
 
-| Day       | To pass the day                                                                                                     | Bonus                       |
-| --------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Monday    | Earn 10 PP                                                                                                          | 25 PP pays 3 EP             |
-| Tuesday   | Complete the chain “Where toys come from”: the keys and the test bench                                              | 25 PP pays 3 EP             |
-| Wednesday | One of two: earn 15 PP, or reach Reputation 48                                                                      | Placemat puzzle pays 3 EP   |
-| Thursday  | Two of six: earn 20 PP, reach Reputation 50, reach Warmth 25, Competence 10, Assertiveness 20 or Conventionality 20 | The surprise card pays 4 EP |
-| Friday    | Finish the launch, up to the children’s questions                                                                   | Reputation 60 pays 5 EP     |
+| Day       | To pass the day                                                                            | Bonus                       |
+| --------- | ------------------------------------------------------------------------------------------ | --------------------------- |
+| Monday    | Earn 10 PP                                                                                 | 25 PP pays 3 EP             |
+| Tuesday   | Complete the chain “Where toys come from”: the keys and the test bench                     | 25 PP pays 3 EP             |
+| Wednesday | One of two: earn 15 PP, or reach Reputation 48                                             | Placemat puzzle pays 3 EP   |
+| Thursday  | Two of six: earn 20 PP, reach Reputation 50, reach Vibe 25, Skill 10, Power 20 or Rules 20 | The surprise card pays 4 EP |
+| Friday    | Finish the launch, up to the children’s questions                                          | Reputation 60 pays 5 EP     |
 
 - **Gentle by design.** Monday passes with just the talk and the delivery. Tuesday and Friday pass even with wrong answers, as long as the tasks are finished.
 - **A warning in time.** If you are behind, a notice comes at 2:00 PM, or at 12:30 PM on Friday, before the launch.
@@ -133,18 +133,18 @@ The personality type and the player's answer decide it. Each person asks a few q
 
 The numbers are the points for a good, an okay and a poor answer. The fourth capital hardly moves.
 
-| Type       | Main capital                         | Second capital                             | Third capital                             | People             |
-| ---------- | ------------------------------------ | ------------------------------------------ | ----------------------------------------- | ------------------ |
-| **Host**   | Warmth +7 to +10, +2 to +5, -8 to -4 | Conventionality +2 to +4, 0 to +2, -2 to 0 | Assertiveness -1 to 0, -2 to -1, -3 to -1 | Nell, Bea, Rosa    |
-| **Expert** | Competence, the same                 | Assertiveness, the same                    | Warmth, the same                          | Otto, Hana, Felix  |
-| **Driver** | Assertiveness, the same              | Competence, the same                       | Conventionality, the same                 | Ines, Marcus, Sol  |
-| **Keeper** | Conventionality, the same            | Warmth, the same                           | Competence, the same                      | Gus, Dot, Winifred |
+| Type       | Main capital                       | Second capital                   | Third capital                     | People             |
+| ---------- | ---------------------------------- | -------------------------------- | --------------------------------- | ------------------ |
+| **Host**   | Vibe +7 to +10, +2 to +5, -8 to -4 | Rules +2 to +4, 0 to +2, -2 to 0 | Power -1 to 0, -2 to -1, -3 to -1 | Nell, Bea, Rosa    |
+| **Expert** | Skill, the same                    | Power, the same                  | Vibe, the same                    | Otto, Hana, Felix  |
+| **Driver** | Power, the same                    | Skill, the same                  | Rules, the same                   | Ines, Marcus, Sol  |
+| **Keeper** | Rules, the same                    | Vibe, the same                   | Skill, the same                   | Gus, Dot, Winifred |
 
 - **Color.** Each type has the color of its capital’s bar on the character sheet.
-- **Finding out.** The People directory lists everyone from the start, with the type shown as “unknown”. It fills in the first time you see the person in the same room.
+- **Finding out.** The People directory lists everyone from the start, with the type shown as “Not met yet”. It fills in the first time you see the person in the same room.
 - **Where they are.** All four types can be met on floor 1 on Monday and Tuesday, so nobody has to wait for a locked floor.
 
-**With an AI model,** the offline questions stay. In addition, one AI chat per person per day is scored, within that type’s ranges. It gives half the points and is shown with one dot.
+**With an AI model,** the offline questions stay. In addition, one AI chat per person per day is scored, within the range that person’s questions can give, and is shown with one dot.
 
 ## Day by day
 
@@ -204,7 +204,7 @@ _Floor 2, studio side._
 
 _Floor 2, testing side, then floor 3 for the first time._
 
-**Objective:** two of these six: 20 PP, Reputation 50, Warmth 25, Competence 10, Assertiveness 20, Conventionality 20.
+**Objective:** two of these six: 20 PP, Reputation 50, Vibe 25, Skill 10, Power 20, Rules 20.
 
 1. **Main: Unjam the copier** (Copier Jam). Hana’s test forms are stuck inside.
 2. **Main: Count the wobbles** (Spreadsheet Sum). Hana’s test shows that Wobbert is too light at the bottom.
@@ -313,13 +313,13 @@ Daily objectives, starting values, overhead marks, pictures and the minigames ar
 Added during the design review:
 
 - **Personality types:** each type raises one capital and has its color, and the directory reveals it on first sight. Each person can have their own greetings, work talks and manner of speaking.
-- **AI chat:** the offline questions stay available when a model is connected, plus one scored chat per person per day. The chat gives half points.
+- **AI chat:** the offline questions stay available when a model is connected, plus one scored chat per person per day. The chat scores within the range of the person’s questions.
 
 ## A second variant, later
 
 **The Relative** is an idea for a harder variant. It is not part of the first build. You are distantly related to Winifred, and everyone assumes that is how you got the job. It works with every avatar. The building, people and most tasks stay the same, so it is mostly new settings and a new welcome text:
 
-- **Start:** Reputation 25, high assertiveness, low competence.
+- **Start:** Reputation 25, high power, low skill.
 - **Difficulty:** Hard, with Task Help Request every 5 hours.
 - **Objectives:** reach the usual Reputation of 50 by Wednesday, higher PP goals, and limits such as using Help at most once a day.
 

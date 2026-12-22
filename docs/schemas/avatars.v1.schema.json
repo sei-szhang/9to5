@@ -86,22 +86,22 @@
               "social": {
                 "type": "object",
                 "properties": {
-                  "competence": {
+                  "skill": {
                     "type": "integer",
                     "minimum": -30,
                     "maximum": 30
                   },
-                  "warmth": {
+                  "vibe": {
                     "type": "integer",
                     "minimum": -30,
                     "maximum": 30
                   },
-                  "assertiveness": {
+                  "power": {
                     "type": "integer",
                     "minimum": -30,
                     "maximum": 30
                   },
-                  "conventionality": {
+                  "rules": {
                     "type": "integer",
                     "minimum": -30,
                     "maximum": 30

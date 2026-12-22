@@ -1,3 +1,4 @@
+import { upgradeAxisNames } from "./axis-names";
 import { checkDocument } from "./schemas";
 import { moduleSchemaName } from "./minigames";
 import type { LoadList } from "./package";
@@ -47,7 +48,7 @@ function read(
   problems: ScenarioProblem[],
   extra?: string,
 ): unknown {
-  const doc = reader(name);
+  const doc = upgradeAxisNames(reader(name));
   if (doc === undefined) {
     problems.push({ file: name, id: undefined, message: "The file is missing." });
     return undefined;

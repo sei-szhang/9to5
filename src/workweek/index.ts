@@ -33,6 +33,7 @@ export {
 } from "./scenario";
 export * from "./greeting";
 export * from "./social";
+export { upgradeAxisNames } from "./axis-names";
 export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";

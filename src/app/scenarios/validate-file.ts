@@ -1,3 +1,4 @@
+import { upgradeAxisNames } from "../../workweek";
 import { checkJson } from "../plans/JsonEditor";
 import { checkSchema, type SchemaIssue } from "./schema-check";
 import { schemaDocsFor, type SchemaDoc } from "./schema-docs";
@@ -97,7 +98,7 @@ function schemaProblems(
 export function validateFile(name: string, text: string, expected?: string): FileVerdict {
   const syntax = checkJson(text);
   if (!syntax.ok) return { ok: false, summary: "Not valid JSON.", problems: [syntax.message] };
-  const doc = JSON.parse(text) as unknown;
+  const doc = upgradeAxisNames(JSON.parse(text) as unknown);
   const own = (doc as { format?: unknown } | null)?.format;
   const format = expected ?? (typeof own === "string" ? own : "");
   const wrongKind =

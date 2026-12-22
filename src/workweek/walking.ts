@@ -190,6 +190,11 @@ export class Walkers {
     return this.states.get(id)?.pose;
   }
 
+  /** The points a walker still has to pass on this floor, in order. */
+  route(id: string): readonly Vec2[] {
+    return this.states.get(id)?.path ?? [];
+  }
+
   /** The departures of a walker on `day` (for tests and the docs' examples). */
   plan(id: string, day: number): readonly Departure[] {
     const s = this.states.get(id);

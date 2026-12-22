@@ -7,6 +7,7 @@ import {
   AVATARS_VERSION,
   type ScenarioAvatar,
   type SocialAxis,
+  upgradeAxisNames,
 } from "../../../workweek";
 
 /** An avatar as written in the file: every field may still be missing or half-typed. */
@@ -21,7 +22,7 @@ const isObject = (v: unknown): v is Json =>
 /** The JSON object in `text`, or undefined. */
 export function parseObject(text: string | undefined): Json | undefined {
   try {
-    const doc = JSON.parse(text ?? "") as unknown;
+    const doc = upgradeAxisNames(JSON.parse(text ?? "") as unknown);
     return isObject(doc) ? doc : undefined;
   } catch {
     return undefined;

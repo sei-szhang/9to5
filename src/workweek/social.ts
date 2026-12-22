@@ -6,11 +6,11 @@ import type { Rng } from "../core";
  * {@link SOCIAL_DELTA_MAX} points. There are two sources. "Test social interaction" (SCR-160):
  * the coworker asks a question from the social question bank and the chosen answer rolls from one
  * of their three preset ranges per axis, at most {@link SOCIAL_AWARD_CAP} times per run. With an
- * LLM connected, one scored chat per coworker per day counts as well (SCR-671), at
- * {@link AI_CHAT_AWARD_FACTOR} of its points. Pure: no DOM.
+ * LLM connected, one scored chat per coworker per day counts as well (SCR-671), within the span of
+ * that coworker's other ranges (SCR-873). Pure: no DOM.
  */
 
-export const SOCIAL_AXES = ["competence", "warmth", "assertiveness", "conventionality"] as const;
+export const SOCIAL_AXES = ["skill", "vibe", "power", "rules"] as const;
 /** One of the four social capital axes. */
 export type SocialAxis = (typeof SOCIAL_AXES)[number];
 
@@ -34,56 +34,41 @@ export const SOCIAL_MAX = 100;
 export const SOCIAL_DELTA_MAX = 10;
 /** "Test social interaction" awards a coworker gives per run (per run, not per day). */
 export const SOCIAL_AWARD_CAP = 3;
-/**
- * Share of a scored AI chat's points that counts (SCR-671): about half an offline question, so
- * players without an AI model are not left behind. Change this one value to retune it.
- */
-export const AI_CHAT_AWARD_FACTOR = 0.5;
 /** Range used for a coworker the people bank gives no preset ranges. */
 export const DEFAULT_SOCIAL_RANGE: SocialRange = { min: -1, max: 1 };
 
-/** How each axis is shown: name, the poles, a short HUD label and its color. */
+/** How each axis is shown: name, the poles and its color (SCR-870). */
 export const SOCIAL_AXIS_INFO: Readonly<
   Record<
     SocialAxis,
     {
       readonly label: string;
-      readonly short: string;
-      readonly theme: string;
       readonly low: string;
       readonly high: string;
       readonly color: string;
     }
   >
 > = {
-  competence: {
-    label: "Competence",
-    short: "Skill",
-    theme: "skill",
+  skill: {
+    label: "Skill",
     low: "clueless",
     high: "capable",
     color: "#3B82C4",
   },
-  warmth: {
-    label: "Warmth",
-    short: "Vibe",
-    theme: "vibe",
+  vibe: {
+    label: "Vibe",
     low: "cold",
     high: "friendly",
     color: "#E07A3F",
   },
-  assertiveness: {
-    label: "Assertiveness",
-    short: "Power",
-    theme: "power",
+  power: {
+    label: "Power",
     low: "deferential",
     high: "dominant",
     color: "#B5418A",
   },
-  conventionality: {
-    label: "Conventionality",
-    short: "Rules",
-    theme: "rules",
+  rules: {
+    label: "Rules",
     low: "rebel",
     high: "corporate",
     color: "#4E9A5B",
@@ -92,7 +77,7 @@ export const SOCIAL_AXIS_INFO: Readonly<
 
 /** All axes at 0. */
 export function zeroScores(): Record<SocialAxis, number> {
-  return { competence: 0, warmth: 0, assertiveness: 0, conventionality: 0 };
+  return { skill: 0, vibe: 0, power: 0, rules: 0 };
 }
 
 /** `v` rounded and clamped to `lo`..`hi`. */
@@ -163,6 +148,8 @@ export function rangeText(r: SocialRange): string {
  * accepted (models add them); anything else, including extra keys, is rejected.
  */
 export function parseScores(reply: string): SocialScores | undefined {
+  // Models copy the "+7" they see elsewhere, which JSON does not allow.
+  reply = reply.replace(/:\s*\+(?=\d)/g, ": ");
   const start = reply.indexOf("{");
   const end = reply.lastIndexOf("}");
   if (start < 0 || end <= start) return undefined;
@@ -232,26 +219,13 @@ export function dampenHalo(s: SocialScores): SocialScores {
   return { ...s, [lowest]: 0 };
 }
 
-/**
- * The scorer's points held within a type's ranges: no gain above an axis's highest preset and no
- * loss below its lowest. An axis scored 0 stays 0, and one without ranges is left as it is.
- */
-export function boundScores(s: SocialScores, preset: Partial<SocialRanges>): SocialScores {
+/** The scorer's points held within a coworker's span ({@link spanOf}). */
+export function boundScores(
+  s: SocialScores,
+  span: Readonly<Record<SocialAxis, SocialRange>>,
+): SocialScores {
   const out = zeroScores();
-  for (const a of SOCIAL_AXES) {
-    const rs = preset[a];
-    out[a] = rs?.length
-      ? clampInt(s[a], Math.min(0, ...rs.map((r) => r.min)), Math.max(0, ...rs.map((r) => r.max)))
-      : s[a];
-  }
-  return out;
-}
-
-/** An AI chat's points scaled by {@link AI_CHAT_AWARD_FACTOR}, halves rounded away from zero. */
-export function scaleChatScores(s: SocialScores): SocialScores {
-  const out = zeroScores();
-  for (const a of SOCIAL_AXES)
-    out[a] = Math.sign(s[a]) * Math.round(Math.abs(s[a]) * AI_CHAT_AWARD_FACTOR);
+  for (const a of SOCIAL_AXES) out[a] = clampInt(s[a], span[a].min, span[a].max);
   return out;
 }
 
@@ -264,7 +238,7 @@ export interface SocialAward {
   /** "llm": scored chat message; "test": rolled by "Test social interaction". */
   readonly source: "llm" | "test";
   readonly scores: SocialScores;
-  /** For a test roll, the ranges it rolled from. */
+  /** The ranges it rolled from, or for a chat the span it was scored within. */
   readonly ranges?: Readonly<Record<SocialAxis, SocialRange>>;
   /** For a test roll, the question asked and the answer chosen (SCR-160). */
   readonly question?: { readonly id: string; readonly answerId: string };
@@ -273,20 +247,17 @@ export interface SocialAward {
 }
 
 /**
- * The span of each axis the people bank gives ranges for ("0..+3"), for the LLM scorer: what this
- * person tends to reward or punish. Axes without preset ranges are left out.
+ * The lowest to the highest each axis can get from any of `sets` of ranges, 0 always included (a
+ * message that shows nothing on an axis scores 0): the range of an AI chat (SCR-873).
  */
-export function leaningsOf(
-  preset: Partial<SocialRanges> | undefined,
-): Partial<Record<SocialAxis, string>> {
-  const out: Partial<Record<SocialAxis, string>> = {};
+export function spanOf(sets: readonly SocialRanges[]): Record<SocialAxis, SocialRange> {
+  const out = {} as Record<SocialAxis, SocialRange>;
   for (const a of SOCIAL_AXES) {
-    const rs = preset?.[a];
-    if (!rs?.length) continue;
-    out[a] = rangeText({
-      min: Math.min(...rs.map((r) => r.min)),
-      max: Math.max(...rs.map((r) => r.max)),
-    });
+    const rs = sets.flatMap((s) => s[a]);
+    out[a] = {
+      min: clampInt(Math.min(0, ...rs.map((r) => r.min)), -SOCIAL_DELTA_MAX, 0),
+      max: clampInt(Math.max(0, ...rs.map((r) => r.max)), 0, SOCIAL_DELTA_MAX),
+    };
   }
   return out;
 }
@@ -374,4 +345,23 @@ export function askSocialQuestion(
     a.result ? SOCIAL_RESULTS.indexOf(a.result) : (chance[i] ?? 0),
   );
   return { question, rangeOf };
+}
+
+/** All awards added up per coworker, the most recently awarded first (SCR-791). */
+export function awardTotals(
+  awards: readonly SocialAward[],
+): readonly { readonly coworkerId: string; readonly scores: SocialScores }[] {
+  const totals = new Map<string, SocialScores>();
+  for (const { coworkerId, scores } of awards) {
+    const before = totals.get(coworkerId);
+    // Re-inserted, so the map's order is by each coworker's latest award.
+    totals.delete(coworkerId);
+    totals.set(
+      coworkerId,
+      before
+        ? (Object.fromEntries(SOCIAL_AXES.map((a) => [a, before[a] + scores[a]])) as SocialScores)
+        : scores,
+    );
+  }
+  return [...totals].map(([coworkerId, scores]) => ({ coworkerId, scores })).reverse();
 }

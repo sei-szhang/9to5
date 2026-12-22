@@ -279,7 +279,7 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
 | pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}` | Image ids, blueprint rooms |
-| audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt | None |
+| audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt, optional `credit` (who made it) | None |
 | sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts |

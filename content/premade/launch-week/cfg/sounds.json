@@ -5,21 +5,7 @@
   "buildingId": "fb-topple-and-co",
   "mood": "Playful, warm and a little wobbly, like a small toy that tips over and carries on.",
   "music": {
-    "default": "game-desk-bell-routine",
-    "floors": [
-      {
-        "floorId": "f1-floor",
-        "clipId": "floor-1"
-      },
-      {
-        "floorId": "f2-floor",
-        "clipId": "floor-2"
-      },
-      {
-        "floorId": "f3-floor",
-        "clipId": "floor-3"
-      }
-    ]
+    "default": "wind-up-waltz"
   },
   "greetings": {
     "voices": [

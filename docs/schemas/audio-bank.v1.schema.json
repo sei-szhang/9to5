@@ -45,6 +45,12 @@
             "type": "string",
             "maxLength": 300,
             "description": "How it should sound; added to the prompt an audio AI gets."
+          },
+          "credit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Who made it, a person or an AI."
           }
         },
         "required": [

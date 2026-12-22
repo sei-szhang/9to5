@@ -34,18 +34,40 @@
           },
           "seconds": {
             "type": "integer",
-            "minimum": 8,
-            "maximum": 20
+            "minimum": 5,
+            "maximum": 30
           },
           "obstacles": {
+            "description": "The lane of each obstacle, or the two lanes a wide one blocks.",
             "type": "array",
             "items": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 2
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              ]
             },
-            "minItems": 5,
-            "maxItems": 20
+            "minItems": 4,
+            "maxItems": 30
+          },
+          "sight": {
+            "description": "Seconds an obstacle is in sight before it arrives, 1.8 when left out.",
+            "type": "number",
+            "minimum": 0.8,
+            "maximum": 3
           }
         },
         "required": [

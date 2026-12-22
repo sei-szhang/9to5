@@ -1354,6 +1354,43 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked for it in testing.
 - Impact on other modules / phases: none on data formats. A test fails when a Manifest schema gains an id field whose element is not listed.
 
+## SCR-760: Built-in minigame levels, time limits and harder mechanics
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; 05-gameplay.md §7; puzzle bank and task bank schemas.
+- Change: 10 easy, 10 medium and 10 hard levels of every game are part of the game. A task draws
+  by difficulty (the scenario's own levels of that difficulty take over when it has any) or names
+  a level, and may set `seconds`. Puzzle banks are optional. Every built-in level has a time limit
+  of at most 30 s. New optional level fields: `seconds`; Cable Connect `size`, `walls` and up to 6
+  pairs; Stapler Timing `hits`, `presses`, `zoneSwing`, `swingSeconds`, `shrink`, `surge`;
+  Spreadsheet Sum `pick`; Meeting Memory `pairs`, `preview`, `swapEvery`; Coffee Run two-lane
+  obstacles and `sight`; wider limits elsewhere. Levels written before still load and play.
+- Reason: human asked for many levels per game, with control over difficulty.
+- Impact on other modules / phases: none on saved data.
+
+## SCR-761: Create from AI writes no minigame levels
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: the whole-scenario pack leaves out the puzzle bank schema and example, puzzle bank tabs
+  have no Create from AI, and the prompt says a task only names a game and a difficulty. The
+  Library's Minigames tab gains **Built in**, which plays any level by game, difficulty and id.
+- Reason: human asked; AI effort should go into the story.
+- Impact on other modules / phases: none.
+
+## SCR-890: A work area behind a door hides like any other room
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md §3.
+- Change: a room of type `lobby` or `open-work` always shows its contents only when part of its
+  outline is open: an `opening`, or a stretch without a wall. With walls and doors all around, it
+  hides its contents until a door opens or the player is inside. Corridors always show, as before.
+- Reason: human saw into Launch Week's workshop through its closed door.
+- Impact on other modules / phases: `world` geometry (`enclosed` of a slab). No data-format change.
+
 ## SCR-850: Clothes for avatars and coworkers
 
 - Date / milestone: 2026-12-22 / feedback wave.

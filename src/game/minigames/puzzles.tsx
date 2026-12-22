@@ -1,14 +1,14 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { memoWords, slide, solveSlide, sumPairs, tilesSolved, typoIndices } from "../../workweek";
-import { useSaved, type GameProps } from "./shared";
+import { memoWords, slide, solveSlide, sumChoices, tilesSolved, typoIndices } from "../../workweek";
+import { useSaved, useTimeUp, type GameProps } from "./shared";
 
 /** Milliseconds a finished round of Spreadsheet Sum stays up before the next. */
 const ROUND_FLASH_MS = 900;
 
-/** Three rounds: pick the two cells that add up to the target. */
+/** A few rounds: pick the cells that add up to the target. */
 export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element {
-  const { rounds } = props.level;
+  const { rounds, pick: count = 2 } = props.level;
   const [s, set] = useSaved(props, () => ({ picks: [] as number[][], sel: [] as number[] }));
   const [flash, setFlash] = useState(false);
   useEffect(() => {
@@ -23,9 +23,12 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
   // A round just answered (and the last one, once the game ends) stays up, marked.
   const answered = flash || s.picks.length >= rounds.length;
   const index = answered ? s.picks.length - 1 : s.picks.length;
-  const round = rounds[index];
+  useTimeUp(props.timeUp, props.over, () => {
+    props.done(s.picks);
+  });
+  const round = rounds[index] ?? rounds[0];
   if (!round) return <></>;
-  const right = sumPairs(round).flat();
+  const right = sumChoices(round, count).flat();
   const chosen = answered ? (s.picks[index] ?? []) : s.sel;
   const total = chosen.reduce((sum, i) => sum + (round.cells[i] ?? 0), 0);
   const good = chosen.every((i) => right.includes(i));
@@ -37,7 +40,7 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
   const pick = (i: number): void => {
     if (answered || props.over) return;
     const sel = s.sel.includes(i) ? s.sel.filter((j) => j !== i) : [...s.sel, i];
-    if (sel.length < 2) {
+    if (sel.length < count) {
       set({ ...s, sel });
       return;
     }
@@ -58,9 +61,9 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
       <p class={`mg__sum${answered ? (good ? " is-good" : " is-bad") : ""}`} aria-live="polite">
         {answered
           ? `${values.join(" + ")} = ${String(total)} ${good ? "✓" : "✗"}`
-          : `${values[0] ?? "?"} + ? = ${String(round.target)}`}
+          : `${Array.from({ length: count }, (_, i) => values[i] ?? "?").join(" + ")} = ${String(round.target)}`}
       </p>
-      <div class="mg__sheet">
+      <div class="mg__sheet" style={{ "--mg-columns": round.cells.length % 3 === 0 ? 3 : 4 }}>
         {round.cells.map((v, i) => (
           <button
             key={`${String(index)}-${String(i)}`}
@@ -96,6 +99,9 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
     const rest = solveSlide(tiles) ?? [];
     finish([...s.moves, ...rest.slice(0, -2)], true);
   }, [props.helped]);
+  useTimeUp(props.timeUp, props.over, () => {
+    props.done(s.moves);
+  });
   const movable = (i: number): boolean => slide(tiles, i).join() !== tiles.join();
   const place = (i: number): { left: string; top: string } => ({
     left: `${String((i % 3) * (100 / 3))}%`,
@@ -150,13 +156,18 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
   );
 }
 
-/** Mark the three typos in a memo, then submit. */
+/** Mark the typos in a memo, then submit. */
 export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
   const { level } = props;
   const [s, set] = useSaved(props, () => ({ marks: [] as number[], sent: false }));
   const typos = typoIndices(level);
-  const hinted = props.helped ? typos.slice(0, 2) : [];
+  const hinted = props.helped ? typos.slice(0, -1) : [];
   const shown = s.sent || props.over;
+  const submit = (): void => {
+    set({ ...s, sent: true });
+    props.done(s.marks);
+  };
+  useTimeUp(props.timeUp, shown, submit);
   const toggle = (i: number): void => {
     if (shown) return;
     const marks = s.marks.includes(i)
@@ -202,10 +213,7 @@ export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
           type="button"
           class="computer__button mg__big mg__submit"
           disabled={s.marks.length === 0}
-          onClick={() => {
-            set({ ...s, sent: true });
-            props.done(s.marks);
-          }}
+          onClick={submit}
         >
           Submit
         </button>

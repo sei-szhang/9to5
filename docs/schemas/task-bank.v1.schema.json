@@ -228,7 +228,8 @@
                   },
                   "gameType": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                    "description": "sudoku-4x4, sudoku-6x6, inbox-sort, cable-connect, stapler-timing, spreadsheet-sum, meeting-memory, copier-jam, coffee-run, spot-the-typo or calendar-tetris. Each has 10 easy, 10 medium and 10 hard levels built in."
                   },
                   "selection": {
                     "oneOf": [
@@ -281,7 +282,13 @@
                       }
                     ]
                   },
-                  "repeatable": {
+                  "seconds": {
+                  "type": "integer",
+                  "minimum": 5,
+                  "maximum": 30,
+                  "description": "A shorter time limit than the level's own."
+                },
+                "repeatable": {
                     "type": "boolean",
                     "description": "A finished attempt can be played again until its deadline; each play pays and counts again."
                   },

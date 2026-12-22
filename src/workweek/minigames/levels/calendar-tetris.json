@@ -1,0 +1,1644 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "shared-calendar-tetris",
+  "gameType": "calendar-tetris",
+  "puzzles": [
+    {
+      "id": "calendar-tetris-easy-01",
+      "difficulty": "easy",
+      "seconds": 30,
+      "rows": 3,
+      "columns": 3,
+      "busy": [[2, 0]],
+      "blocks": [
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Design",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Town hall",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-02",
+      "difficulty": "easy",
+      "seconds": 28,
+      "rows": 3,
+      "columns": 3,
+      "busy": [[1, 1]],
+      "blocks": [
+        {
+          "label": "Audit",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Retro",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Budget",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Kickoff",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-03",
+      "difficulty": "easy",
+      "seconds": 29,
+      "rows": 3,
+      "columns": 4,
+      "busy": [
+        [0, 3],
+        [2, 0],
+        [2, 1]
+      ],
+      "blocks": [
+        {
+          "label": "Offsite prep",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Coffee chat",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Standup",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Workshop",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-04",
+      "difficulty": "easy",
+      "seconds": 28,
+      "rows": 3,
+      "columns": 4,
+      "busy": [
+        [0, 0],
+        [1, 0],
+        [2, 0]
+      ],
+      "blocks": [
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Design",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Lunch",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-05",
+      "difficulty": "easy",
+      "seconds": 29,
+      "rows": 3,
+      "columns": 4,
+      "busy": [
+        [1, 2],
+        [2, 1]
+      ],
+      "blocks": [
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Check-in",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-06",
+      "difficulty": "easy",
+      "seconds": 27,
+      "rows": 3,
+      "columns": 4,
+      "busy": [
+        [2, 1],
+        [2, 3]
+      ],
+      "blocks": [
+        {
+          "label": "Kickoff",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Client call",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "1:1",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-07",
+      "difficulty": "easy",
+      "seconds": 28,
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [0, 3],
+        [1, 0],
+        [1, 3],
+        [2, 0],
+        [2, 1]
+      ],
+      "blocks": [
+        {
+          "label": "Training",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Design",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Lunch",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-08",
+      "difficulty": "easy",
+      "seconds": 27,
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [0, 0],
+        [0, 2],
+        [0, 3],
+        [1, 0],
+        [1, 3]
+      ],
+      "blocks": [
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Offsite prep",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "1:1",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-09",
+      "difficulty": "easy",
+      "seconds": 28,
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [0, 3],
+        [1, 3],
+        [3, 1],
+        [3, 3]
+      ],
+      "blocks": [
+        {
+          "label": "Design",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Client call",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Check-in",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Forecast",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-easy-10",
+      "difficulty": "easy",
+      "seconds": 27,
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+        [1, 2]
+      ],
+      "blocks": [
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Review",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Forecast",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Client call",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-01",
+      "difficulty": "medium",
+      "seconds": 27,
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [1, 2],
+        [1, 3],
+        [2, 2]
+      ],
+      "blocks": [
+        {
+          "label": "Audit",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Workshop",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Design",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-02",
+      "difficulty": "medium",
+      "seconds": 26,
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [0, 0],
+        [1, 0],
+        [1, 1]
+      ],
+      "blocks": [
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Training",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Lunch",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-03",
+      "difficulty": "medium",
+      "seconds": 25,
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [0, 0],
+        [0, 1],
+        [1, 1]
+      ],
+      "blocks": [
+        {
+          "label": "Standup",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Lunch",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        },
+        {
+          "label": "Coffee chat",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-04",
+      "difficulty": "medium",
+      "seconds": 25,
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [2, 3],
+        [3, 3]
+      ],
+      "blocks": [
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 1],
+            [1, 1],
+            [2, 0],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Retro",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Coffee chat",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Review",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-05",
+      "difficulty": "medium",
+      "seconds": 27,
+      "rows": 4,
+      "columns": 5,
+      "busy": [
+        [0, 0],
+        [1, 1],
+        [3, 1],
+        [3, 2]
+      ],
+      "blocks": [
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Budget",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Workshop",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Forecast",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-06",
+      "difficulty": "medium",
+      "seconds": 26,
+      "rows": 4,
+      "columns": 5,
+      "busy": [
+        [2, 0],
+        [3, 0],
+        [3, 1],
+        [3, 2]
+      ],
+      "blocks": [
+        {
+          "label": "Review",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Design",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Retro",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Sync",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-07",
+      "difficulty": "medium",
+      "seconds": 26,
+      "rows": 4,
+      "columns": 5,
+      "busy": [
+        [0, 1],
+        [0, 2],
+        [1, 2]
+      ],
+      "blocks": [
+        {
+          "label": "Coffee chat",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "1:1",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Client call",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Workshop",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-08",
+      "difficulty": "medium",
+      "seconds": 26,
+      "rows": 4,
+      "columns": 5,
+      "busy": [
+        [0, 4],
+        [3, 1]
+      ],
+      "blocks": [
+        {
+          "label": "Check-in",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [3, 0]
+          ]
+        },
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Hiring",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Training",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-09",
+      "difficulty": "medium",
+      "seconds": 25,
+      "rows": 4,
+      "columns": 5,
+      "busy": [
+        [1, 3],
+        [3, 0]
+      ],
+      "blocks": [
+        {
+          "label": "Coffee chat",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "1:1",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Design",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Standup",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Review",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-medium-10",
+      "difficulty": "medium",
+      "seconds": 25,
+      "rows": 4,
+      "columns": 5,
+      "busy": [[3, 2]],
+      "blocks": [
+        {
+          "label": "Offsite prep",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Training",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Review",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Coffee chat",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-01",
+      "difficulty": "hard",
+      "seconds": 25,
+      "rows": 4,
+      "columns": 5,
+      "busy": [[2, 2]],
+      "blocks": [
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "1:1",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Hiring",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-02",
+      "difficulty": "hard",
+      "seconds": 24,
+      "rows": 5,
+      "columns": 5,
+      "busy": [
+        [0, 3],
+        [0, 4],
+        [1, 0],
+        [1, 1],
+        [2, 1],
+        [4, 0]
+      ],
+      "blocks": [
+        {
+          "label": "Town hall",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [0, 3]
+          ]
+        },
+        {
+          "label": "Sync",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Hiring",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-03",
+      "difficulty": "hard",
+      "seconds": 24,
+      "rows": 5,
+      "columns": 5,
+      "busy": [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+        [3, 3],
+        [4, 4]
+      ],
+      "blocks": [
+        {
+          "label": "Training",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Standup",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Offsite prep",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Audit",
+          "cells": [
+            [0, 0],
+            [0, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-04",
+      "difficulty": "hard",
+      "seconds": 24,
+      "rows": 5,
+      "columns": 5,
+      "busy": [
+        [0, 1],
+        [0, 2],
+        [1, 3],
+        [2, 0]
+      ],
+      "blocks": [
+        {
+          "label": "1:1",
+          "cells": [
+            [0, 2],
+            [1, 0],
+            [1, 1],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Training",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Town hall",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [0, 3]
+          ]
+        },
+        {
+          "label": "Audit",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-05",
+      "difficulty": "hard",
+      "seconds": 24,
+      "rows": 5,
+      "columns": 5,
+      "busy": [
+        [0, 0],
+        [0, 1],
+        [0, 2]
+      ],
+      "blocks": [
+        {
+          "label": "Town hall",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Sync",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Client call",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Standup",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-06",
+      "difficulty": "hard",
+      "seconds": 24,
+      "rows": 5,
+      "columns": 5,
+      "busy": [
+        [0, 4],
+        [2, 1]
+      ],
+      "blocks": [
+        {
+          "label": "Offsite prep",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Coffee chat",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Training",
+          "cells": [
+            [0, 2],
+            [1, 0],
+            [1, 1],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Check-in",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-07",
+      "difficulty": "hard",
+      "seconds": 24,
+      "rows": 5,
+      "columns": 5,
+      "busy": [[0, 4]],
+      "blocks": [
+        {
+          "label": "Kickoff",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Check-in",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Lunch",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Audit",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [3, 0]
+          ]
+        },
+        {
+          "label": "Workshop",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-08",
+      "difficulty": "hard",
+      "seconds": 25,
+      "rows": 5,
+      "columns": 5,
+      "busy": [[4, 0]],
+      "blocks": [
+        {
+          "label": "Audit",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Training",
+          "cells": [
+            [0, 1],
+            [0, 2],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Town hall",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Coffee chat",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Lunch",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Interview",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-09",
+      "difficulty": "hard",
+      "seconds": 25,
+      "rows": 5,
+      "columns": 5,
+      "busy": [],
+      "blocks": [
+        {
+          "label": "Forecast",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1],
+            [2, 0]
+          ]
+        },
+        {
+          "label": "Sync",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 0]
+          ]
+        },
+        {
+          "label": "Demo",
+          "cells": [
+            [0, 1],
+            [1, 0],
+            [1, 1],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Check-in",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Training",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Standup",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        },
+        {
+          "label": "Roadmap",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-tetris-hard-10",
+      "difficulty": "hard",
+      "seconds": 25,
+      "rows": 6,
+      "columns": 5,
+      "busy": [
+        [4, 2],
+        [5, 0],
+        [5, 1],
+        [5, 2]
+      ],
+      "blocks": [
+        {
+          "label": "Budget",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [2, 0],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Workshop",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 2]
+          ]
+        },
+        {
+          "label": "Onboarding",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [2, 1]
+          ]
+        },
+        {
+          "label": "Planning",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Town hall",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Standup",
+          "cells": [
+            [0, 0],
+            [0, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "label": "Lunch",
+          "cells": [
+            [0, 0],
+            [1, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    }
+  ]
+}

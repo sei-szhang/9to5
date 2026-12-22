@@ -36,8 +36,7 @@ describe("New and Updated badges", () => {
     expect(scenarioBadge("2026-12-21T09:59:59.000Z", played)).toBeUndefined();
     expect(scenarioBadge("2026-12-21T10:00:00.000Z", played)).toBeUndefined();
   });
-  it("floor plans saved in the browser carry no badge", () => {
-    expect(rowBadge(row("b", "saved"), undefined)).toBeUndefined();
+  it("a row never played is badged new", () => {
     expect(rowBadge(row("p", "preset", "2026-12-21"), undefined)).toBe("new");
   });
   it("last played is stored with progress and survives resets", () => {
@@ -55,7 +54,7 @@ describe("source filters and Just Play", () => {
     row("preset/a", "preset"),
     row("preset/b", "preset", undefined, true),
     row("user/c", "user", undefined, true),
-    row("saved-d", "saved"),
+    row("user/d", "user"),
   ];
   const ids = (f: Parameters<typeof filterRows>[1]): string[] =>
     filterRows(rows, f).map((r) => r.id);
@@ -63,7 +62,7 @@ describe("source filters and Just Play", () => {
     expect(ids("all")).toHaveLength(4);
     expect(ids("test")).toEqual(["preset/a"]);
     expect(ids("premade")).toEqual(["preset/b"]);
-    expect(ids("user")).toEqual(["user/c", "saved-d"]);
+    expect(ids("user")).toEqual(["user/c", "user/d"]);
     expect(DEFAULT_FILTER).toBe("premade");
   });
   it("Just Play draws only from the filtered rows", () => {

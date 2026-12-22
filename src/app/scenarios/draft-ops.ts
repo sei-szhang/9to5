@@ -1,7 +1,5 @@
-import { compileBlueprint, validateBlueprintText } from "../../plan";
 import type { AppServices } from "../composition-root";
 import { checkJson } from "../plans/JsonEditor";
-import { saveSpec } from "../plans/spec-store";
 import type { ScenarioSummary } from "./analyze";
 import { loadBrowserFolders } from "./browser";
 import type { ScenarioFolder } from "./bundled";
@@ -55,20 +53,6 @@ export function syntaxChecked(
   return out;
 }
 
-/** Saves an edited floor plan kept in this browser (the plan must be playable). */
-async function saveBrowserPlan(services: AppServices, text: string): Promise<string> {
-  const check = validateBlueprintText(text);
-  if (!check.plan || !check.playable) {
-    return "Not saved: fix the floor plan's errors first (Validate JSON lists them).";
-  }
-  const spec = compileBlueprint(check.plan, {
-    now: new Date().toISOString(),
-    appVersion: __APP_VERSION__,
-  });
-  await saveSpec(services.storage, spec, text);
-  return `Saved "${spec.name}" in this browser.`;
-}
-
 /** Now as an ISO timestamp, written into `modified` of a `.scnr` text when it parses. */
 function withModified(text: string): string {
   try {
@@ -112,12 +96,6 @@ export async function saveDraft(
   );
   if (typeof changed === "string") return { saved: false, note: changed, problems: [] };
   if (changed.size === 0 && assetNames.length === 0) return undefined;
-  if (s.row.source === "saved") {
-    const note = await saveBrowserPlan(s.services, changed.get("blueprint.json") ?? "");
-    return note.startsWith("Saved")
-      ? { saved: true, note, changed, assetNames, warnings: [] }
-      : { saved: false, note, problems: [] };
-  }
   const meta = s.texts.get(s.metaFile);
   if (meta !== undefined) changed.set(s.metaFile, meta);
   const unnamed = nameNewFiles(s, changed);

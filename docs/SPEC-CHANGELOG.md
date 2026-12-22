@@ -39,6 +39,9 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - Social questions can belong to a person or type, and their answers say how they land (SCR-800).
 - A lobby or open work area behind doors hides its contents like any other room (SCR-890). Launch
   Week has pictures in its hallways and uses the built-in minigame levels.
+- One kind of user scenario wherever it is kept; Copy replaces Import and "Copy to my scenarios"; Location, EP and size columns (SCR-840, D-890).
+- Which element uses which is listed in each schema (`x-uses`, SCR-841).
+- Scenarios kept in the browser can be moved to the connected folder (SCR-842).
 
 ## 2.0 (2026-12-22)
 

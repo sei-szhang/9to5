@@ -9,6 +9,7 @@ import {
   packageSchema,
   VARIANTS_FORMAT,
   VARIANTS_VERSION,
+  variantsMeta,
   variantsSchema,
 } from "./package";
 
@@ -36,11 +37,11 @@ describe("the .scnr, variants and avatars JSON Schemas", () => {
   it("are up to date with the zod schemas (run with UPDATE_SCHEMAS=1 to rewrite them)", () => {
     if (process.env.UPDATE_SCHEMAS === "1") {
       writeFileSync(PACKAGE_FILE, generated(packageSchema));
-      writeFileSync(VARIANTS_FILE, generated(variantsSchema));
+      writeFileSync(VARIANTS_FILE, generated(variantsSchema.meta(variantsMeta)));
       writeFileSync(AVATARS_FILE, generated(avatarsSchema));
     }
     expect(readFileSync(PACKAGE_FILE, "utf8")).toBe(generated(packageSchema));
-    expect(readFileSync(VARIANTS_FILE, "utf8")).toBe(generated(variantsSchema));
+    expect(readFileSync(VARIANTS_FILE, "utf8")).toBe(generated(variantsSchema.meta(variantsMeta)));
     expect(readFileSync(AVATARS_FILE, "utf8")).toBe(generated(avatarsSchema));
   });
 

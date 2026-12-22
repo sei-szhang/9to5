@@ -54,6 +54,7 @@ describe("a file with a syntax error on disk (SCR-131)", () => {
       ["cfg/gameplay-rules.json", bad],
     ]),
     binaries: new Map(),
+    bytes: 0,
   });
 
   it("loads as raw text, not as a deleted file", () => {

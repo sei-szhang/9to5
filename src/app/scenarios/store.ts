@@ -1,10 +1,11 @@
 import type { StoragePort } from "../../core";
-import { isPackageFile, PACKAGE_EXT } from "../../workweek";
+import { isPackageFile } from "../../workweek";
 import type { ScenarioSummary } from "./analyze";
 import { deleteBrowserFolder, putBrowserFolder, storedFolder, type StoredFolder } from "./browser";
-import type { ScenarioFolder } from "./bundled";
 import { BLUEPRINT_FILE, metaFileOf, newMeta } from "./meta";
+import { folderName, freeName } from "./names";
 import { newBlueprintText } from "./template";
+import { summarizeFolder, type ScenarioFolder } from "./bundled";
 import { allFolders, folderById } from "./useScenarios";
 import {
   refreshUserFolder,
@@ -34,39 +35,9 @@ export function toBase64(bytes: Uint8Array): string {
   return btoa(bin);
 }
 
-/** A folder name from a title: lower-case letters, digits, dash; "scenario" when nothing is left. */
-export function folderName(title: string): string {
-  const slug = title
-    .trim()
-    .toLowerCase()
-    .replace(/[^\w.-]+/g, "-")
-    .replace(/[._]+/g, "-")
-    .replace(/^[^a-z0-9]+|-+$/g, "");
-  return slug || "scenario";
-}
-
-/** `name`, or `name-2`, `name-3`, ... when a scenario with that id already exists. */
-export function freeName(name: string, taken: ReadonlySet<string>): string {
-  if (!taken.has(`user/${name}`)) return name;
-  let n = 2;
-  while (taken.has(`user/${name}-${String(n)}`)) n += 1;
-  return `${name}-${String(n)}`;
-}
-
 /** Ids of every scenario folder now listed. */
 export function takenIds(): Set<string> {
   return new Set(allFolders().map((f) => f.id));
-}
-
-/** The texts with the top-level `.scnr` renamed to `<name>.scnr` (it must match its folder). */
-export function withPackageName(
-  texts: ReadonlyMap<string, string>,
-  name: string,
-): Map<string, string> {
-  const own = `${name}${PACKAGE_EXT}`;
-  const pkg = [...texts.keys()].find(isPackageFile);
-  if (pkg === undefined || pkg === own) return new Map(texts);
-  return new Map([...texts].map(([k, v]) => [k === pkg ? own : k, v] as const));
 }
 
 const isOnDisk = (id: string): boolean => userFolders().some((f) => f.id === id);
@@ -86,13 +57,12 @@ export async function saveFolder(
   const base = folderById(id);
   const kept: StoredFolder | undefined = storedFolder(id);
   const root = userRoot();
-  if (root) {
-    // A scenario kept in this browser moves to disk whole on its first save after connecting.
+  // A scenario kept in this browser stays there until it is moved (SCR-842).
+  if (root && (isOnDisk(id) || kept === undefined)) {
     const whole = !isOnDisk(id) && base !== undefined;
     const texts = whole ? new Map([...textsOfFolder(base), ...changed]) : changed;
     const bins = new Map([...(whole ? base.assets : []), ...(assets ?? [])]);
     await writeScenarioFiles(root, name, texts, bins);
-    if (kept) await deleteBrowserFolder(storage, id);
     await refreshUserFolder();
     return "folder";
   }
@@ -131,75 +101,57 @@ export async function createScenario(storage: StoragePort, title: string): Promi
   return id;
 }
 
-/** A scenario read for import: a name and its files by path in the folder. */
-export interface ImportedScenario {
-  readonly name: string;
-  readonly texts: ReadonlyMap<string, string>;
-  readonly assets: ReadonlyMap<string, Uint8Array>;
+/** "Office (copy)", or "Office (copy 2)", ...: a title no listed scenario has. */
+export function copyTitle(name: string, taken: ReadonlySet<string>): string {
+  const base = name.replace(/ \(copy(?: \d+)?\)$/, "");
+  let title = `${base} (copy)`;
+  for (let n = 2; taken.has(title); n += 1) title = `${base} (copy ${String(n)})`;
+  return title;
 }
 
-/**
- * Finds the scenario in a tree of files (a picked folder or an unzipped archive): the folder that
- * holds a `.scnr` at its top, with the paths made relative to it. `want` names the `.scnr` the
- * player picked; undefined when there is no such file.
- */
-export function scenarioInTree(
-  texts: ReadonlyMap<string, string>,
-  assets: ReadonlyMap<string, Uint8Array>,
-  want?: string,
-): ImportedScenario | undefined {
-  const pkgs = [...texts.keys()].filter(
-    (p) => p.endsWith(PACKAGE_EXT) && (want === undefined || p.split("/").pop() === want),
-  );
-  const pkg = pkgs.sort((a, b) => a.split("/").length - b.split("/").length)[0];
-  if (pkg === undefined) return undefined;
-  const dir = pkg.slice(0, pkg.lastIndexOf("/") + 1);
-  const inside = <T>(m: ReadonlyMap<string, T>): Map<string, T> =>
-    new Map(
-      [...m].filter(([k]) => k.startsWith(dir)).map(([k, v]) => [k.slice(dir.length), v] as const),
-    );
-  const name = (pkg.split("/").pop() ?? "imported").slice(0, -PACKAGE_EXT.length);
-  return { name, texts: inside(texts), assets: inside(assets) };
+/** The `.scnr` text of a copy: its own title, changed now. A broken text is kept as it is. */
+function retitled(text: string | undefined, title: string): string {
+  const now = new Date().toISOString();
+  if (text === undefined) return JSON.stringify(newMeta(title, now.slice(0, 10)), null, 2);
+  try {
+    const doc = JSON.parse(text) as Record<string, unknown>;
+    return JSON.stringify({ ...doc, name: title, modified: now }, null, 2);
+  } catch {
+    return text;
+  }
 }
 
-/** Copies an imported scenario into a new user scenario; returns its id. */
-export async function importScenario(
-  storage: StoragePort,
-  imported: ImportedScenario,
-): Promise<string> {
-  const name = freeName(folderName(imported.name), takenIds());
-  await saveFolder(storage, `user/${name}`, withPackageName(imported.texts, name), imported.assets);
-  return `user/${name}`;
-}
-
-/** Copies a scenario (a preset, say) into a new user scenario with the texts given. */
+/** Copies any scenario, with all its files, into a new one of yours under a new name. */
 export async function copyScenario(
   storage: StoragePort,
   from: ScenarioSummary,
-  texts: ReadonlyMap<string, string>,
-): Promise<string> {
+): Promise<{ readonly id: string; readonly title: string; readonly where: SavedTo }> {
   const folder = folderById(from.id);
-  const name = freeName(folderName(from.name), takenIds());
-  await saveFolder(storage, `user/${name}`, withPackageName(texts, name), folder?.assets);
-  return `user/${name}`;
+  if (!folder) throw new Error(`There is no scenario called ${from.id}.`);
+  const titles = new Set(allFolders().map((f) => summarizeFolder(f).name));
+  const title = copyTitle(from.name, titles);
+  const name = freeName(folderName(title), takenIds());
+  const id = `user/${name}`;
+  const texts = textsOfFolder(folder);
+  const old = [...texts.keys()].find(isPackageFile);
+  const meta = retitled(old === undefined ? undefined : texts.get(old), title);
+  if (old !== undefined) texts.delete(old);
+  texts.set(metaFileOf(id), meta);
+  const where = await saveFolder(storage, id, texts, folder.assets);
+  return { id, title, where };
 }
 
 /**
- * Deletes a scenario completely: the saved browser plan, or the user folder with every file in it
- * (on disk when it is in the connected folder, and any copy in this browser). Returns what
- * happened, in words.
+ * Deletes one of your scenarios where the list shows it: the folder in the connected
+ * `content/user/` with every file in it, else the copy in this browser. Returns what happened, in
+ * words.
  */
 export async function deleteScenario(
   storage: StoragePort,
   row: ScenarioSummary,
 ): Promise<string | undefined> {
-  if (row.source === "saved") {
-    await storage.deleteBuilding(row.id);
-    return undefined;
-  }
   if (row.source !== "user") return undefined;
   const root = userRoot();
-  const inBrowser = await deleteBrowserFolder(storage, row.id);
   if (root && isOnDisk(row.id)) {
     try {
       await removeScenarioDir(root, row.id.replace(/^user\//, ""));
@@ -210,5 +162,7 @@ export async function deleteScenario(
     await refreshUserFolder();
     return `Deleted ${row.name} and all its files from content/user.`;
   }
-  return inBrowser ? `Deleted ${row.name} from this browser.` : undefined;
+  return (await deleteBrowserFolder(storage, row.id))
+    ? `Deleted ${row.name} from this browser.`
+    : undefined;
 }

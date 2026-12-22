@@ -50,9 +50,10 @@ export class FakeFile implements FileEntry {
     readonly name: string,
     public data: Uint8Array,
   ) {}
-  getFile(): Promise<{ text(): Promise<string>; arrayBuffer(): Promise<ArrayBuffer> }> {
+  getFile(): ReturnType<FileEntry["getFile"]> {
     const bytes = this.data;
     return Promise.resolve({
+      size: bytes.length,
       text: () => Promise.resolve(new TextDecoder().decode(bytes)),
       arrayBuffer: () => Promise.resolve(bytes.slice().buffer),
     });

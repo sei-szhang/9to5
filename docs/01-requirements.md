@@ -52,7 +52,7 @@ representing real people (all characters are fictional).
 
 | ID | Requirement |
 |---|---|
-| FR-PLY-01 | A table of scenarios: name and description, source, floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, record (best PP, furthest day, EP bank), settings (reset scores). On narrow screens each row is a card. |
+| FR-PLY-01 | A table of scenarios: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, record (best PP, furthest weekday), EP bank, settings (reset scores). On narrow screens each row is a card. |
 | FR-PLY-02 | Filters **All**, **Test**, **Premade** (default), **User**. The folder decides: `content/test/`, `content/premade/` or the player's own `content/user/`. |
 | FR-PLY-03 | **New** marks a scenario never played; **Updated** marks one whose `modified` is later than the last play. |
 | FR-PLY-04 | **Play** opens a start popup with an avatar picker and a variant picker, each with a random choice (title, start room, record, intro, difficulty, starting values of the pair, objectives). **Just Play** picks a random scenario with variants from the filtered list and opens its popup on "Random variant". A `?variant=` link starts directly. A blueprint-only scenario starts directly and is walkable. |
@@ -100,7 +100,7 @@ representing real people (all characters are fictional).
 |---|---|
 | FR-SCN-01 | A scenario is one folder with a `<name>.scnr` file listing its Blueprint, Manifest and Library files and variants. |
 | FR-SCN-02 | Every JSON format has a JSON Schema. Loading checks schema, cross-references, assets, fit and reachability. |
-| FR-SCN-03 | Scenario Inspector: list, create, import, delete. Scenario Editor: edit, validate, schema view, save, discard, export zip, copy a preset. |
+| FR-SCN-03 | Scenario Inspector: list with config and file size, create, copy, delete. Scenario Editor: edit, validate, schema view, save, discard, export zip. |
 | FR-SCN-04 | **Create from AI** on every element and on the whole scenario: a downloadable spec zip and copyable instructions. |
 | FR-SCN-05 | Saving refuses a scenario with any broken reference. |
 | FR-SCN-07 | Built-in scenarios have the id `preset/<name>` in either `content/test/` or `content/premade/`; a name is used in only one of them. |

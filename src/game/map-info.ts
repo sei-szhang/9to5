@@ -1,0 +1,313 @@
+import { distance, type BuildingSpec, type Vec2 } from "../core";
+import type { AccessState } from "../workweek";
+import {
+  roomAt,
+  type ConnectorZone,
+  type DoorInfo,
+  type FloorModel,
+  type RoomInfo,
+} from "../world";
+import { accessMarkers, knownFloorAccess } from "./access-map";
+import type { Discovery, MapMarker } from "./discovery";
+import { roomTitle } from "./object-info";
+
+/**
+ * The full-floor map's info popups (SCR-230): which point of interest a click or tap picks, what
+ * its popup says and which commands it offers. Pure, so the map and the headless playtest harness
+ * share it. A selection is kept by id and described again on every refresh, so the popup of a
+ * walking coworker follows them.
+ */
+
+/** What a popup is about. */
+export interface MapPoi {
+  readonly kind: "room" | "door" | "link" | "person" | "computer";
+  readonly id: string;
+  readonly floorId: string;
+}
+
+/** A command of a popup: walk somewhere, possibly on another floor. */
+export interface MapCommand {
+  readonly id: string;
+  readonly label: string;
+  readonly floorId: string;
+  readonly target: Vec2;
+  /** The stairs or elevator to take, when the command names one. */
+  readonly via?: string;
+  /** The destination floor is known to be locked (SCR-204). */
+  readonly disabled: boolean;
+}
+
+/** The content of a popup. */
+export interface MapInfo {
+  readonly poi: MapPoi;
+  readonly title: string;
+  readonly lines: readonly string[];
+  /** Plan point the popup belongs to. */
+  readonly position: Vec2;
+  readonly commands: readonly MapCommand[];
+}
+
+/** What the popups read about one floor, as the player knows it now. */
+export interface MapSources {
+  readonly spec: BuildingSpec;
+  /** The model of any floor. */
+  readonly model: (floorId: string) => FloorModel;
+  /** The floor shown on the map. */
+  readonly floorId: string;
+  readonly playerFloorId: string;
+  /** The symbols the map shows on this floor (explored rooms, known locks, meeting rooms). */
+  readonly markers: readonly MapMarker[];
+  readonly explored: (roomId: string) => boolean;
+  /** Live state of a floor the player knows has a lock (SCR-204). */
+  readonly floorAccess: (
+    floorId: string,
+  ) => { readonly locked: boolean; readonly text: string } | undefined;
+  readonly person: (id: string) =>
+    | {
+        readonly name: string;
+        readonly title?: string | undefined;
+        readonly moving?: boolean | undefined;
+      }
+    | undefined;
+}
+
+/** The symbols a floor's map shows: the locks the player knows and what they have explored. */
+export function mapMarkers(
+  discovery: Discovery,
+  access: AccessState | undefined,
+  scene: readonly MapMarker[],
+  model: FloorModel,
+): MapMarker[] {
+  return [...accessMarkers(discovery, access, model), ...discovery.visible(scene, model.floorId)];
+}
+
+/** {@link MapSources} of one floor, from the game's state. */
+export function mapSources(game: {
+  readonly spec: BuildingSpec;
+  readonly model: (floorId: string) => FloorModel;
+  readonly floorId: string;
+  readonly playerFloorId: string;
+  readonly discovery: Discovery;
+  readonly access: AccessState | undefined;
+  readonly markers: readonly MapMarker[];
+  readonly person: MapSources["person"];
+}): MapSources {
+  const { floorId, discovery, access } = game;
+  return {
+    spec: game.spec,
+    model: game.model,
+    floorId,
+    playerFloorId: game.playerFloorId,
+    markers: mapMarkers(discovery, access, game.markers, game.model(floorId)),
+    explored: (roomId) => discovery.has(floorId, roomId),
+    floorAccess: (id) => knownFloorAccess(discovery, access, id),
+    person: game.person,
+  };
+}
+
+/** The largest pick distance of a door, meters, so doors don't swallow taps on small rooms. */
+const DOOR_PICK_MAX_M = 1;
+
+/** The point of interest at plan point `p`: a symbol, stairs or elevator, door, else the room. */
+export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | undefined {
+  const model = s.model(s.floorId);
+  const at = (kind: MapPoi["kind"], id: string): MapPoi => ({ kind, id, floorId: s.floorId });
+  const marker = nearest(s.markers, p, () => radiusM);
+  if (marker) {
+    if (marker.kind === "person") return at("person", marker.id);
+    if (marker.kind === "computer") return at("computer", marker.id);
+    if (marker.kind === "meeting") return at("room", marker.roomId);
+    return at("door", marker.id.slice("access:".length));
+  }
+  const link = nearest(model.connectors, p, () => radiusM);
+  if (link) return at("link", link.connectorId);
+  const door = nearest(model.doors, p, (d) =>
+    Math.min(Math.max(radiusM, d.widthM / 2), DOOR_PICK_MAX_M),
+  );
+  if (door) return at("door", door.id);
+  const room = roomAt(model, p);
+  return room ? at("room", room.id) : undefined;
+}
+
+/** The popup of a point of interest; undefined once a symbol is no longer on the map. */
+export function mapInfo(s: MapSources, poi: MapPoi): MapInfo | undefined {
+  if (poi.floorId !== s.floorId) return undefined;
+  const model = s.model(s.floorId);
+  switch (poi.kind) {
+    case "room": {
+      const room = model.rooms.find((r) => r.id === poi.id);
+      return room && roomInfo(s, model, poi, room);
+    }
+    case "door": {
+      const door = model.doors.find((d) => d.id === poi.id);
+      return door && doorInfo(s, model, poi, door);
+    }
+    case "link": {
+      const zone = model.connectors.find((c) => c.connectorId === poi.id);
+      return zone && linkInfo(s, poi, zone);
+    }
+    case "person":
+    case "computer":
+      return symbolInfo(s, model, poi);
+  }
+}
+
+function nearest<T extends { readonly position: Vec2 }>(
+  items: readonly T[],
+  p: Vec2,
+  radius: (item: T) => number,
+): T | undefined {
+  let best: { item: T; d: number } | undefined;
+  for (const item of items) {
+    const d = distance(item.position, p);
+    if (d <= radius(item) && (!best || d < best.d)) best = { item, d };
+  }
+  return best?.item;
+}
+
+const floorName = (s: MapSources, floorId: string): string =>
+  s.spec.floors.find((f) => f.id === floorId)?.name ?? floorId;
+
+function command(
+  s: MapSources,
+  floorId: string,
+  target: Vec2,
+  label?: string,
+  via?: string,
+): MapCommand {
+  const away = floorId !== s.playerFloorId;
+  return {
+    id: label === undefined ? "go" : `floor:${floorId}`,
+    label: label ?? (away ? `Go to ${floorName(s, floorId)}` : "Go here"),
+    floorId,
+    target,
+    ...(via === undefined ? {} : { via }),
+    disabled: away && s.floorAccess(floorId)?.locked === true,
+  };
+}
+
+/** The floor's lock line, when the player knows of one. */
+function floorLines(s: MapSources): string[] {
+  const access = s.floorAccess(s.floorId);
+  return access ? [access.text] : [];
+}
+
+/** One "Go to <floor>" command per other floor a stairs or elevator serves, bottom floor first. */
+function floorCommands(s: MapSources, zone: ConnectorZone): MapCommand[] {
+  const connector = s.spec.connectors.find((c) => c.id === zone.connectorId);
+  const stops = new Set((connector?.stops ?? []).map((x) => x.floorId));
+  return [...s.spec.floors]
+    .filter((f) => f.id !== s.floorId && stops.has(f.id))
+    .sort((a, b) => a.level - b.level)
+    .flatMap((f) => {
+      const there = s.model(f.id).connectors.find((c) => c.connectorId === zone.connectorId);
+      return there ? [command(s, f.id, there.arrival, `Go to ${f.name}`, zone.connectorId)] : [];
+    });
+}
+
+/** What is known about the other floors a stairs or elevator leads to. */
+function servedLines(s: MapSources, commands: readonly MapCommand[]): string[] {
+  return commands.flatMap((c) => s.floorAccess(c.floorId)?.text ?? []);
+}
+
+function roomInfo(
+  s: MapSources,
+  model: FloorModel,
+  poi: MapPoi,
+  room: RoomInfo,
+): MapInfo | undefined {
+  const position = room.interiorPoint ?? room.polygon[0];
+  if (!position) return undefined;
+  const title = roomTitle(room);
+  const inside = s.markers.filter((m) => m.roomId === room.id);
+  const zones = model.connectors.filter((c) => roomAt(model, c.position)?.id === room.id);
+  const links = zones.flatMap((z) => floorCommands(s, z));
+  const here = inside.flatMap((m) => (m.kind === "person" ? [m.label] : []));
+  const locks = inside.flatMap((m) =>
+    m.kind === "locked" || m.kind === "unlocked" ? [m.label] : [],
+  );
+  const lines = [
+    floorName(s, s.floorId),
+    ...(inside.some((m) => m.kind === "meeting") ? ["Meeting room"] : []),
+    ...(inside.some((m) => m.kind === "computer") ? ["Your computer is here."] : []),
+    ...(!s.explored(room.id)
+      ? ["Not explored yet."]
+      : here.length > 0
+        ? [`Here now: ${here.join(", ")}`]
+        : []),
+    ...floorLines(s),
+    ...locks,
+    ...servedLines(s, links),
+  ];
+  return {
+    poi,
+    title,
+    lines: [...new Set(lines)],
+    position,
+    commands: [command(s, s.floorId, position), ...links],
+  };
+}
+
+function doorInfo(s: MapSources, model: FloorModel, poi: MapPoi, door: DoorInfo): MapInfo {
+  const rooms = door.roomIds.flatMap((id) => model.rooms.filter((r) => r.id === id));
+  const names = rooms.map(roomTitle);
+  if (door.leadsOutside) names.push("Outside");
+  const lock = s.markers.find((m) => m.id === `access:${door.id}`);
+  const title = rooms.some((r) => r.type === "elevator")
+    ? "Elevator door"
+    : door.kind === "opening"
+      ? "Opening"
+      : door.kind === "double"
+        ? "Double door"
+        : "Door";
+  return {
+    poi,
+    title,
+    lines: [
+      names.length > 1 ? `Between ${names.join(" and ")}` : `To ${names[0] ?? "Outside"}`,
+      ...floorLines(s),
+      ...(lock ? [lock.label] : []),
+    ],
+    position: door.position,
+    commands: [command(s, s.floorId, door.position)],
+  };
+}
+
+function linkInfo(s: MapSources, poi: MapPoi, zone: ConnectorZone): MapInfo {
+  const links = floorCommands(s, zone);
+  return {
+    poi,
+    title: zone.name,
+    lines: [
+      // Only when the name does not already say what it is.
+      ...(zone.name.toLowerCase().startsWith(zone.kind)
+        ? []
+        : [zone.kind === "elevator" ? "Elevator" : "Stairs"]),
+      `On ${floorName(s, s.floorId)}`,
+      ...floorLines(s),
+      ...servedLines(s, links),
+    ],
+    position: zone.position,
+    commands: [...links, command(s, s.floorId, zone.position)],
+  };
+}
+
+/** A coworker, where they are now, or the start computer. */
+function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | undefined {
+  const marker = s.markers.find((m) => m.id === poi.id);
+  if (!marker) return undefined;
+  const room = model.rooms.find((r) => r.id === marker.roomId);
+  const person = poi.kind === "person" ? s.person(poi.id) : undefined;
+  return {
+    poi,
+    title: marker.label,
+    lines: [
+      ...(person?.title ? [person.title] : []),
+      `In ${roomTitle(room)}, ${floorName(s, s.floorId)}`,
+      ...(person?.moving ? ["Walking"] : []),
+      ...floorLines(s),
+    ],
+    position: marker.position,
+    commands: [command(s, s.floorId, marker.position)],
+  };
+}

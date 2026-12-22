@@ -10,8 +10,10 @@ import {
 } from "../render";
 import { Button, Segmented } from "../ui";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
-import { drawMarkers, markerAt, type MapMarker } from "./discovery";
+import { drawMarkers } from "./discovery";
 import { drawMapLabels, drawRoomOutlines, fitPlan, searchRooms, type RoomHit } from "./floor-map";
+import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "./map-info";
+import { MapPopup } from "./MapPopup";
 import { roomTitle } from "./object-info";
 import type { GameSession } from "./session";
 
@@ -31,8 +33,8 @@ function localPoint(el: HTMLElement, e: MouseEvent): [number, number] {
 
 /**
  * Large full-floor map (issue #23, SCR-022): every room labelled, stairs and elevators, the
- * player and the view cone, a floor switcher and room search. A click on a room walks there,
- * across floors if needed.
+ * player and the view cone, a floor switcher and room search. A click or tap on a point of
+ * interest opens its info popup, whose commands walk there, across floors if needed (SCR-230).
  */
 export function FloorMap(props: FloorMapProps): JSX.Element {
   const { spec, session } = props;
@@ -45,18 +47,22 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
     () => searchRooms(spec, (id) => session.floorModel(id), query),
     [spec, query],
   );
-  const highlight = useMemo(() => highlighted(model, hits, hover), [model, hits, hover]);
+  const picking = usePicking(session, floorId);
+  const { picked } = picking;
+  symbolRef.current =
+    picked?.kind === "person" || picked?.kind === "computer" ? picked.id : undefined;
+  const room = picked?.kind === "room" && picked.floorId === floorId ? picked.id : undefined;
+  const highlight = useMemo(
+    () => highlighted(model, hits, [hover, room]),
+    [model, hits, hover, room],
+  );
   const canvas = useRef<HTMLCanvasElement>(null);
   const transform = useMapCanvas(canvas, session, model, highlight, symbolRef);
-  const go = (target: RoomHit | { floorId: string; point: Vec2 }): void => {
+  const go = (target: RoomHit): void => {
     walkTo(session, target);
     props.onClose();
   };
-
-  const planAt = (e: MouseEvent): Vec2 | undefined => {
-    const at = canvas.current && localPoint(canvas.current, e);
-    return transform.current && at ? fromMinimap(transform.current, at) : undefined;
-  };
+  useTestHook(canvas, transform);
 
   return (
     <div class="play__map-scrim">
@@ -73,31 +79,15 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
           onClose={props.onClose}
         />
         <div class="play__map-body">
-          <div class="play__map-frame">
-            <canvas
-              ref={canvas}
-              class="play__map-canvas"
-              aria-label={`Map of ${model.name}. Click a room to walk there.`}
-              onPointerMove={(e) => {
-                const p = planAt(e);
-                setHover(p ? roomAt(model, p)?.id : undefined);
-                const m = p && symbolAt(session, floorId, p, transform.current);
-                symbolRef.current = m ? m.id : undefined;
-                e.currentTarget.title = m ? m.label : "";
-              }}
-              onPointerLeave={() => {
-                setHover(undefined);
-              }}
-              onPointerDown={(e) => {
-                if (e.button !== 0) return;
-                const p = planAt(e);
-                if (!p) return;
-                const room = roomAt(model, p);
-                if (room?.interiorPoint) go({ floorId, room, floorName: model.name });
-                else go({ floorId, point: p });
-              }}
-            />
-          </div>
+          <MapFrame
+            session={session}
+            model={model}
+            canvas={canvas}
+            transform={transform}
+            picking={picking}
+            onHover={setHover}
+            onClose={props.onClose}
+          />
           {query.trim() ? (
             <SearchResults
               hits={hits}
@@ -112,6 +102,51 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
         <AccessNote session={session} floorId={floorId} />
         <MapHint />
       </div>
+    </div>
+  );
+}
+
+/** The map canvas and the popup of the picked point. */
+function MapFrame(props: {
+  readonly session: GameSession;
+  readonly model: FloorModel;
+  readonly canvas: { current: HTMLCanvasElement | null };
+  readonly transform: { current: MinimapTransform | undefined };
+  readonly picking: ReturnType<typeof usePicking>;
+  readonly onHover: (roomId: string | undefined) => void;
+  readonly onClose: () => void;
+}): JSX.Element {
+  const { model, canvas, transform, picking } = props;
+  const planAt = (e: MouseEvent): Vec2 | undefined => planPoint(e, canvas, transform.current);
+  const { info } = picking;
+  return (
+    <div class="play__map-frame">
+      <canvas
+        ref={canvas}
+        class="play__map-canvas"
+        aria-label={`Map of ${model.name}. Click or tap a point of interest for details.`}
+        onPointerMove={(e) => {
+          const p = planAt(e);
+          props.onHover(p ? roomAt(model, p)?.id : undefined);
+        }}
+        onPointerLeave={() => {
+          props.onHover(undefined);
+        }}
+        onPointerDown={(e) => {
+          picking.pointer.current = e.pointerType;
+        }}
+        onClick={(e) => {
+          const p = planAt(e);
+          if (p) picking.pickAtPoint(p, transform.current);
+        }}
+      />
+      <Popup
+        session={props.session}
+        info={info?.poi.floorId === model.floorId ? info : undefined}
+        transform={transform}
+        onMapClose={props.onClose}
+        onClose={picking.unpick}
+      />
     </div>
   );
 }
@@ -143,32 +178,128 @@ function AccessNote(props: {
 function MapHint(): JSX.Element {
   return (
     <p class="play__map-hint">
-      Click a room to walk there. Symbols mark computers and people in rooms you have explored, and
-      every meeting room (purple). A padlock marks a door with a lock you came across: red is
-      locked, green is unlocked. Hover a symbol to see what it is. Rooms on other floors are reached
-      by stairs or elevator.
+      Click or tap a room, door, stairs, elevator or symbol for details and to go there. Symbols
+      mark computers and people in rooms you have explored, and every meeting room (purple). A
+      padlock marks a door with a lock you came across: red is locked, green is unlocked.
     </p>
   );
 }
 
-/** The explored-room symbol near plan point `p`, if any. */
-function symbolAt(
+/** The picked point of interest, its popup content, and how the pointer that picks it is read. */
+function usePicking(session: GameSession, floorId: string) {
+  const [picked, setPicked] = useState<MapPoi>();
+  const pointer = useRef("mouse");
+  return {
+    picked,
+    info: useMapInfo(session, picked),
+    pointer,
+    pickAtPoint: (p: Vec2, t: MinimapTransform | undefined): void => {
+      setPicked(pickAt(session, floorId, p, pointer.current, t));
+    },
+    unpick: (): void => {
+      setPicked(undefined);
+    },
+  };
+}
+
+function planPoint(
+  e: MouseEvent,
+  canvas: { current: HTMLCanvasElement | null },
+  t: MinimapTransform | undefined,
+): Vec2 | undefined {
+  const at = canvas.current && localPoint(canvas.current, e);
+  return t && at ? fromMinimap(t, at) : undefined;
+}
+
+/** The popup of the picked point; a command walks there and closes the map. */
+function Popup(props: {
+  readonly session: GameSession;
+  readonly info: MapInfo | undefined;
+  readonly transform: { current: MinimapTransform | undefined };
+  readonly onMapClose: () => void;
+  readonly onClose: () => void;
+}): JSX.Element | null {
+  const { info } = props;
+  if (!info) return null;
+  return (
+    <MapPopup
+      key={`${info.poi.floorId}/${info.poi.kind}/${info.poi.id}`}
+      info={info}
+      anchor={() => anchorOf(props.transform.current, info.position)}
+      onCommand={(c) => {
+        props.session.runMapCommand(c);
+        props.onMapClose();
+      }}
+      onClose={props.onClose}
+    />
+  );
+}
+
+/** How near (CSS pixels) a click or a finger must land to a symbol, stairs or door. */
+const PICK_PX = { mouse: 10, touch: 22 } as const;
+const PICK_MAX_M = 2;
+/** How often the open popup reads the game again, so it follows a walking coworker. */
+const POPUP_REFRESH_MS = 200;
+
+/** The content of the open popup, kept current; undefined when nothing is picked. */
+function useMapInfo(session: GameSession, picked: MapPoi | undefined): MapInfo | undefined {
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    if (!picked) return undefined;
+    const timer = window.setInterval(() => {
+      setTick((n) => n + 1);
+    }, POPUP_REFRESH_MS);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [picked]);
+  return picked && mapInfo(session.mapSources(picked.floorId), picked);
+}
+
+/** The point of interest under a click; a finger gets a wider reach than the mouse. */
+function pickAt(
   session: GameSession,
   floorId: string,
   p: Vec2,
+  pointerType: string,
   t: MinimapTransform | undefined,
-): MapMarker | undefined {
-  return markerAt(session.discoveredMarkers(floorId), p, 10 / (t?.scale ?? 1));
+): MapPoi | undefined {
+  const px = PICK_PX[pointerType === "touch" ? "touch" : "mouse"];
+  const radius = Math.min(px / (t?.scale ?? 1), PICK_MAX_M);
+  return mapPoiAt(session.mapSources(floorId), p, radius);
 }
 
-/** Walks to a room (its interior point) or, for a click outside rooms, to the point. */
-function walkTo(session: GameSession, target: RoomHit | { floorId: string; point: Vec2 }): void {
-  if ("room" in target) {
-    const point = target.room.interiorPoint ?? target.room.polygon[0];
-    if (point) session.goTo(target.floorId, point);
-  } else {
-    session.goTo(target.floorId, target.point, true);
-  }
+function anchorOf(t: MinimapTransform | undefined, p: Vec2): Vec2 {
+  return t ? toMinimap(t, p) : [0, 0];
+}
+
+/** Under browser automation only: lets the smoke test click a plan point of the map. */
+function useTestHook(
+  canvas: { current: HTMLCanvasElement | null },
+  transform: { current: MinimapTransform | undefined },
+): void {
+  useEffect(() => {
+    if (!navigator.webdriver) return undefined;
+    const g = globalThis as Record<string, unknown>;
+    g.__nineToFiveMap = (p: Vec2): Vec2 | undefined => {
+      const el = canvas.current;
+      if (!el || !transform.current) return undefined;
+      const rect = el.getBoundingClientRect();
+      // The UI scale zooms what is on screen, as in localPoint.
+      const k = rect.width / Math.max(el.clientWidth, 1);
+      const px = toMinimap(transform.current, p);
+      return [rect.left + px[0] * k, rect.top + px[1] * k];
+    };
+    return () => {
+      delete g.__nineToFiveMap;
+    };
+  }, []);
+}
+
+/** Walks to a room (its interior point). */
+function walkTo(session: GameSession, target: RoomHit): void {
+  const point = target.room.interiorPoint ?? target.room.polygon[0];
+  if (point) session.goTo(target.floorId, point);
 }
 
 function MapHeader(props: {
@@ -243,14 +374,14 @@ function SearchResults(props: {
   );
 }
 
-/** Rooms to outline: the hovered one and search matches on the shown floor. */
+/** Rooms to outline: the hovered and picked ones and search matches on the shown floor. */
 function highlighted(
   model: FloorModel,
   hits: readonly RoomHit[],
-  hover: string | undefined,
+  extra: readonly (string | undefined)[],
 ): RoomInfo[] {
   const ids = new Set(hits.filter((h) => h.floorId === model.floorId).map((h) => h.room.id));
-  if (hover) ids.add(hover);
+  for (const id of extra) if (id !== undefined) ids.add(id);
   return model.rooms.filter((r) => ids.has(r.id));
 }
 

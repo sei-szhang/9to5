@@ -56,4 +56,27 @@ describe("Test: Epics preset", () => {
     expect(g.run.epics()[0]?.done).toBe(3);
     expect(g.walkToRoom("f2-floor", "f2-hoteling")).toBe(true);
   });
+
+  it("goes on after a missed unlock, and says what stays locked (SCR-330)", () => {
+    const base = scenario();
+    // Here the sign-in quiz opens the storage room, not the parcel.
+    const tasks = base.files.taskBank.tasks.map((t) => {
+      const { ep, ppMin, ppMax } = t.reward;
+      const unlock = t.id === "setup-sign-in" ? { unlock: [STORAGE] } : {};
+      return { ...t, reward: { ep, ppMin, ppMax, ...unlock } };
+    });
+    const files = { ...base.files, taskBank: { ...base.files.taskBank, tasks } };
+    const play = (right: boolean): Playtest => {
+      const g = new Playtest({ ...base, files }, { dayLengthMinutes: 60 });
+      expect(g.walkToCoworker("devon-at-office")).toBe(true);
+      const id = g.talkTo("devon-at-office")?.offer?.id ?? "";
+      g.accept(id);
+      g.answerTrivia(id, right);
+      return g;
+    };
+    const missed = play(false);
+    expect(missed.run.epics()[0]).toMatchObject({ done: 1, stillLocked: ["Supply storage 108"] });
+    expect(missed.run.canAccept("mon-parcel")).toBe(true);
+    expect(play(true).run.epics()[0]).toMatchObject({ done: 1, stillLocked: [] });
+  });
 });

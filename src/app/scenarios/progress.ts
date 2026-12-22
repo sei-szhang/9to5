@@ -1,11 +1,10 @@
 import type { StoragePort } from "../../core";
-import { decodeSave, encodeSave, type RunSave } from "../../game";
 import { userRoot, type DirEntry } from "./user-folder";
 
 /**
  * What a scenario remembers between plays (round-3 items 15 and 23, issue #98): the best PP of
- * each variant and when it was reached, the scenario's EP bank (all variants together) and the
- * latest morning checkpoint. It is kept where the scenario's files are: in the connected
+ * each variant and when it was reached and the scenario's EP bank (all variants together). Runs are
+ * not saved (SCR-310). It is kept where the scenario's files are: in the connected
  * `content/user/<name>/.progress.json` for a scenario on disk, else in browser storage.
  */
 
@@ -21,27 +20,17 @@ export interface BestScore {
   readonly day: number;
 }
 
-/** The morning checkpoint: the variant and seed it belongs to and the save as text. */
-export interface StoredCheckpoint {
-  readonly variant: string;
-  readonly seed: number;
-  /** 0-based weekday the checkpoint resumes at 9:00. */
-  readonly day: number;
-  readonly save: string;
-}
-
 /** Everything a scenario remembers between plays. */
 export interface ScenarioProgress {
   readonly version: 1;
   /** EP banked across all variants. */
   readonly ep: number;
   readonly best: Readonly<Record<string, BestScore>>;
-  readonly checkpoint?: StoredCheckpoint;
   /** When a run of the scenario last started (ISO time); absent when it was never played. */
   readonly lastPlayed?: string;
 }
 
-/** Nothing earned, nothing saved. */
+/** Nothing earned. */
 export const emptyProgress = (): ScenarioProgress => ({ version: 1, ep: 0, best: {} });
 
 /** The best scores of a progress file, leaving out entries that are not scores. */
@@ -64,13 +53,10 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
     const d = JSON.parse(text) as Partial<ScenarioProgress> | null;
     if (d?.version !== 1) return emptyProgress();
     const best = parseBest(d.best);
-    const c = d.checkpoint;
-    const ok = c !== undefined && typeof c.save === "string" && typeof c.variant === "string";
     return {
       version: 1,
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
       best,
-      ...(ok ? { checkpoint: c } : {}),
       ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
     };
   } catch {
@@ -102,7 +88,7 @@ export function recordDay(
   return { ...p, ep: p.ep + Math.max(0, day.epGain), best: { ...p.best, [day.variant]: entry } };
 }
 
-/** The scenario's EP and every variant's best PP and furthest day back to nothing (the checkpoint stays). */
+/** The scenario's EP and every variant's best PP and furthest day back to nothing. */
 export function resetScores(p: ScenarioProgress): ScenarioProgress {
   return { ...p, ep: 0, best: {} };
 }
@@ -120,51 +106,6 @@ export function resetPp(p: ScenarioProgress): ScenarioProgress {
 /** A run started at `at` (ISO time): the scenario's last played time (round-3c, SCR-150). */
 export function markPlayed(p: ScenarioProgress, at: string): ScenarioProgress {
   return { ...p, lastPlayed: at };
-}
-
-/** Drops the morning checkpoint (the run was ended). */
-export function clearCheckpoint(p: ScenarioProgress): ScenarioProgress {
-  const { checkpoint: _dropped, ...rest } = p;
-  return rest;
-}
-
-/**
- * A day ended (round-3b 12): banks its EP, raises the variant's best PP and furthest day, and keeps
- * the next morning as the checkpoint, all at once. After the last day (`save` undefined) the week
- * is over and the checkpoint goes.
- */
-export function applyDayEnd(
-  p: ScenarioProgress,
-  end: {
-    readonly variant: string;
-    readonly seed: number;
-    /** 0-based weekday that ended. */
-    readonly day: number;
-    readonly pp: number;
-    readonly epGain: number;
-    readonly at: string;
-    readonly save: RunSave | undefined;
-  },
-): ScenarioProgress {
-  const scored = recordDay(p, { ...end, day: end.day + 1 });
-  return end.save
-    ? withCheckpoint(scored, end.variant, end.seed, end.save)
-    : clearCheckpoint(scored);
-}
-
-/** Keeps a morning save as the checkpoint of `variant`. */
-export function withCheckpoint(
-  p: ScenarioProgress,
-  variant: string,
-  seed: number,
-  save: RunSave,
-): ScenarioProgress {
-  return { ...p, checkpoint: { variant, seed, day: save.day, save: encodeSave(save) } };
-}
-
-/** The checkpoint's save, or undefined when there is none or it can't be read. */
-export function checkpointSave(p: ScenarioProgress, variant: string): RunSave | undefined {
-  return p.checkpoint?.variant === variant ? decodeSave(p.checkpoint.save) : undefined;
 }
 
 /** Key prefix of a scenario's progress in the blob store. */
@@ -234,6 +175,21 @@ export async function updateProgress(
 ): Promise<{ readonly progress: ScenarioProgress; readonly saved: boolean }> {
   const progress = change(await loadProgress(storage, id));
   return { progress, saved: await saveProgress(storage, id, progress) };
+}
+
+/**
+ * Removes the run checkpoints that older versions left in browser storage (SCR-310), and the
+ * whole record when nothing else is in it. Files on disk drop theirs the next time they are saved.
+ */
+export async function dropOldCheckpoints(storage: StoragePort): Promise<void> {
+  for (const k of await storage.listImageKeys()) {
+    if (!k.startsWith(PROGRESS_PREFIX)) continue;
+    const text = await (await storage.getImage(k))?.text();
+    if (!text?.includes('"checkpoint":')) continue;
+    const next = JSON.stringify(parseProgress(text));
+    if (next === JSON.stringify(emptyProgress())) await storage.deleteImage(k);
+    else await storage.putImage(k, new Blob([next], { type: "application/json" }));
+  }
 }
 
 /** Picks a variant at random for "Random variant" (`rnd` is 0 to 1, from the browser's crypto). */

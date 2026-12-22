@@ -42,8 +42,8 @@ The dotted arrow is for talk and fetch tasks, which name people, rooms and objec
 **Coworkers** sets.
 
 **Variants** (a Config tab) picks the Config files and a start room. **Coworkers**, **Furnishings**,
-**Finishes**, **Access**, **Variants** and the rewards of **Tasks** also name rooms, doors or floors
-of the **Blueprint**. In the editor, the **Go to** buttons next to **Validate JSON** open whatever
+**Finishes**, **Access**, **Variants** and the rewards in **Tasks** and **Dialogue** also name rooms,
+doors or floors of the **Blueprint**. In the editor, the **Go to** buttons next to **Validate JSON** open whatever
 the current file uses.
 
 ## Blueprint and package
@@ -72,7 +72,7 @@ the current file uses.
 | Assets | `lib/furnishing-bank.json`, `lib/assets/*.glb` | Furniture and props: size, color and 3D model (**GLB** sub-tab) |
 | Decor | `lib/decoration-bank.json` | Finish and palette presets |
 | People | `lib/people-bank.json` | Coworkers: name, title, personality and looks |
-| Dialogue | `lib/dialogue-bank.json` | What coworkers say, and work-talk answers |
+| Dialogue | `lib/dialogue-bank.json` | What coworkers say, and work-talk answers and what they unlock |
 | Social | `lib/social-question-bank.json` (optional) | Questions for "Test social interaction" without AI |
 | Events | `lib/schedule-bank.json` | Email texts and meeting templates |
 | Tasks | `lib/task-bank.json` | Tasks and epics: type, difficulty, rewards, timing, unlocks and which tasks come first |

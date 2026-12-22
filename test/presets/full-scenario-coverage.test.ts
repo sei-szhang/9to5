@@ -25,6 +25,8 @@ const FLOOR_DAYS =
 
 /** Schema keys that need no sample, each with the reason. */
 const EXEMPT: Readonly<Record<string, string>> = {
+  "people-bank/personalities[]/color":
+    "Only types from before capitals have a color of their own; the types here take theirs from their capitals.",
   "blueprint/building/scale/method = cad": ONE_SCALE,
   "blueprint/building/scale/method = door-width": ONE_SCALE,
   "blueprint/building/scale/method = known-measurement": ONE_SCALE,

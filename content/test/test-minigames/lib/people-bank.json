@@ -4,14 +4,72 @@
   "id": "fst-coworkers",
   "personalities": [
     {
-      "id": "delivery-focused",
-      "label": "Delivery focused",
-      "color": "#C46A39"
+      "id": "expert",
+      "label": "Expert",
+      "capital": "competence"
     },
     {
-      "id": "risk-aware",
-      "label": "Risk aware",
-      "color": "#4C78B8"
+      "id": "host",
+      "label": "Host",
+      "capital": "warmth"
+    },
+    {
+      "id": "driver",
+      "label": "Driver",
+      "capital": "assertiveness"
+    },
+    {
+      "id": "keeper",
+      "label": "Keeper",
+      "capital": "conventionality"
+    },
+    {
+      "id": "mentor",
+      "label": "Mentor",
+      "capitals": [
+        "competence",
+        "warmth"
+      ]
+    },
+    {
+      "id": "strategist",
+      "label": "Strategist",
+      "capitals": [
+        "competence",
+        "assertiveness"
+      ]
+    },
+    {
+      "id": "auditor",
+      "label": "Auditor",
+      "capitals": [
+        "competence",
+        "conventionality"
+      ]
+    },
+    {
+      "id": "champion",
+      "label": "Champion",
+      "capitals": [
+        "warmth",
+        "assertiveness"
+      ]
+    },
+    {
+      "id": "diplomat",
+      "label": "Diplomat",
+      "capitals": [
+        "warmth",
+        "conventionality"
+      ]
+    },
+    {
+      "id": "captain",
+      "label": "Captain",
+      "capitals": [
+        "assertiveness",
+        "conventionality"
+      ]
     }
   ],
   "people": [
@@ -19,7 +77,7 @@
       "id": "sam",
       "name": "Sam Sudoku",
       "title": "Sudoku",
-      "personalityId": "delivery-focused",
+      "personalityId": "expert",
       "person": {
         "height": "tall",
         "size": "medium",
@@ -34,7 +92,7 @@
       "id": "ivy",
       "name": "Ivy Inbox",
       "title": "Inbox Sort",
-      "personalityId": "risk-aware",
+      "personalityId": "host",
       "person": {
         "height": "short",
         "size": "medium",
@@ -49,7 +107,7 @@
       "id": "cal",
       "name": "Cal Cables",
       "title": "Cable Connect",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "person": {
         "height": "medium",
         "size": "small",
@@ -64,7 +122,7 @@
       "id": "stan",
       "name": "Stan Stapler",
       "title": "Stapler Timing",
-      "personalityId": "risk-aware",
+      "personalityId": "keeper",
       "person": {
         "height": "tall",
         "size": "small",
@@ -79,7 +137,7 @@
       "id": "shay",
       "name": "Shay Sheets",
       "title": "Spreadsheet Sum",
-      "personalityId": "delivery-focused",
+      "personalityId": "mentor",
       "person": {
         "height": "short",
         "size": "large",
@@ -94,7 +152,7 @@
       "id": "mel",
       "name": "Mel Memory",
       "title": "Meeting Memory",
-      "personalityId": "risk-aware",
+      "personalityId": "strategist",
       "person": {
         "height": "medium",
         "size": "large",
@@ -109,7 +167,7 @@
       "id": "kit",
       "name": "Kit Copier",
       "title": "Copier Jam",
-      "personalityId": "delivery-focused",
+      "personalityId": "auditor",
       "person": {
         "height": "tall",
         "size": "medium",
@@ -124,7 +182,7 @@
       "id": "cody",
       "name": "Cody Coffee",
       "title": "Coffee Run",
-      "personalityId": "risk-aware",
+      "personalityId": "champion",
       "person": {
         "height": "short",
         "size": "medium",
@@ -139,7 +197,7 @@
       "id": "tess",
       "name": "Tess Typo",
       "title": "Spot the Typo",
-      "personalityId": "delivery-focused",
+      "personalityId": "diplomat",
       "person": {
         "height": "medium",
         "size": "small",
@@ -154,7 +212,7 @@
       "id": "cam",
       "name": "Cam Calendar",
       "title": "Calendar Tetris",
-      "personalityId": "risk-aware",
+      "personalityId": "captain",
       "person": {
         "height": "tall",
         "size": "small",

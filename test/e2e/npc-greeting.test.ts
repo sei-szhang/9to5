@@ -50,7 +50,7 @@ describe("NPC greetings", () => {
     expect(g.walkToCoworker(DEVON)).toBe(true);
     const first = g.greetings.filter((x) => x.id === DEVON);
     expect(first).toHaveLength(1);
-    // The line comes from the greeting pool of Devon's personality (delivery-focused).
+    // The line comes from the greeting pool of Devon's personality (driver).
     expect(first[0]?.text.length).toBeGreaterThan(0);
     expect(g.run.greetingLine(DEVON)?.text).toBe(first[0]?.text);
     // Walk away and come back: no second greeting today.

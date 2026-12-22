@@ -311,6 +311,14 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 | D-790 | 2026-12-22 | Details of SCR-740. | (1) A clicked room flashes until another is clicked; the second click needs no timing. (2) Lobbies, corridors and open areas are clickable too, as they can be start rooms. (3) A test filter that is exactly a space id shows only that space. (4) Zoom limits: down to 3 m wide, out to twice the floor. |
 
 
+## D-800: Details of the eleven types (SCR-750)
+
+- "Affinity" covers the offline questions and the scored AI chat. Work talk's Reputation odds are unchanged.
+- A pair's colors follow the order of the bars, whichever order the file gives.
+- Speech bubbles and the figure's accent use a pair's first color; the swatches show both.
+- In test scenarios people take the type's ranges. One person in the Full Scenario Test keeps ranges of their own, to sample that field. Its five new coworkers are chat only, on floor 2.
+- Test scenarios list only the types they use; the Full Scenario Test lists all eleven.
+
 ## D-770: Minigames as a dependency of Manifest elements
 
 - No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.

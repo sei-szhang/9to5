@@ -42,8 +42,8 @@ Edge, **Connect content/user folder** lets Refresh, Save, Create, Import and Del
 `content/user/` directly; elsewhere your scenarios are kept in the browser (see `content/README.md`). Main menu → **Scenario Inspector** lists the same scenarios; **Inspect** opens
 the Scenario Editor, a tab per part of the scenario, and checks its blueprint. Controls: WASD or arrow keys
 (camera-relative), click or hold to walk (always running), click stairs, elevators, computers and
-coworkers to use them, mouse wheel to zoom, T for the task list, M for the floor map, L for the
-log, G for Settings, Esc for the Menu, F3 for the performance overlay. The eye button by the
+coworkers to use them, mouse wheel to zoom, T for the task list, M for the floor map, G for
+Settings (its Log tab has the game log), Esc for the Menu, F3 for the performance overlay. The eye button by the
 minimap switches to first person (W/S walk, A/D turn, Q/E strafe, right-drag looks around; a
 joystick on touch screens). The Menu button
 (bottom left) opens all of these.

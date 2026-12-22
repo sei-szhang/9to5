@@ -19,6 +19,7 @@ import {
 } from "../workweek";
 import { Avatar } from "./Avatar";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
+import { CloseButton } from "../ui";
 
 const BADGE_TEXT = {
   ambient: "Chat",
@@ -63,9 +64,7 @@ function Panel(props: {
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.actions}
-            <button type="button" class="computer__button" onClick={props.onClose}>
-              Close
-            </button>
+            <CloseButton onClose={props.onClose} />
           </span>
         </div>
         <div class="ww-panel__body">{props.children}</div>

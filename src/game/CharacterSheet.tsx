@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { resolveLook, type PersonLookInput } from "../core";
-import { Button } from "../ui";
+import { CloseButton } from "../ui";
 import {
   formatStamp,
   signed,
@@ -63,7 +63,7 @@ export function CharacterSheet(props: {
         aria-modal="true"
         aria-label="Character sheet"
       >
-        <header class="charsheet__head">
+        <header class="charsheet__head dialog-head">
           <Avatar look={player.person} size={72} label={`Avatar of ${player.name}`} />
           <div class="charsheet__who">
             <h2 data-testid="sheet-name">{player.name}</h2>
@@ -73,6 +73,7 @@ export function CharacterSheet(props: {
             remainingMin={run?.help.minutesLeft ?? 0}
             totalMin={run?.helpCooldownMinutes ?? HELP_BAR_MINUTES}
           />
+          <CloseButton onClose={props.onClose} autoFocus />
         </header>
         <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
           {SHEET_TABS.map((t) => (
@@ -95,11 +96,6 @@ export function CharacterSheet(props: {
         {tab === "stats" ? <StatsTable stats={stats} run={run} /> : null}
         {tab === "inventory" ? <InventoryTab run={run} placeOf={props.placeOf} /> : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
-        <div class="play__pause-actions">
-          <Button variant="primary" onClick={props.onClose} autoFocus>
-            Close <kbd>Esc</kbd>
-          </Button>
-        </div>
       </div>
     </div>
   );

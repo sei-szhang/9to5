@@ -4,10 +4,13 @@ import type { CountGroup, ScenarioSource, ScenarioSummary } from "./analyze";
 
 /** Labels of the scenario sources. */
 export const SOURCE_LABEL: Readonly<Record<ScenarioSource, string>> = {
-  preset: "Preset",
+  preset: "Test",
   user: "Yours",
   saved: "Saved in browser",
 };
+
+/** A built-in scenario made to be played is not labelled as a test. */
+const PREMADE_LABEL = "Premade";
 
 const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = [
   { id: "manifest", label: "Manifest" },
@@ -68,7 +71,9 @@ export function ScenarioTable(props: {
                 {props.badge?.(row)}
                 {row.description ? <span class="scn-table__desc">{row.description}</span> : null}
               </th>
-              <td data-label="Source">{SOURCE_LABEL[row.source]}</td>
+              <td data-label="Source">
+                {row.premade && row.source === "preset" ? PREMADE_LABEL : SOURCE_LABEL[row.source]}
+              </td>
               <td data-label="Floors">{row.floors ?? "–"}</td>
               <BlueprintCell row={row} />
               {COUNTED.map((c) => (

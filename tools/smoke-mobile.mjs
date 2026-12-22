@@ -93,6 +93,7 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
     };
     try {
       await page.goto(`${url}#/play`);
+      await page.getByRole("button", { name: "Test", exact: true }).click({ timeout });
       await page.locator('a[href="#/play/preset%2Ffull-scenario-test"]').click({ timeout });
       const intro = page.getByRole("dialog", { name: "Welcome" });
       await intro.waitFor({ timeout });

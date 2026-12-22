@@ -183,3 +183,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - There is no ride time: they leave one floor and appear at the other floor's arrival point.
 - On a floor that is not loaded they are not simulated; they count as being in the room they head for.
 - A walker who has waited 3 s for someone now walks on until past them. Before, they moved one step and waited again.
+
+## D-560: How the scenario lists work (SCR-510)
+
+- The mark is in the `.scnr`, not in a folder name, so no folder moved and no link or saved progress changed.
+- Test is the default for a built-in scenario, so a new one never reaches new players by accident.
+- The Source column says Test or Premade for built-in scenarios, and screen text says "built-in" where it said "preset".
+- The chosen filter is not remembered between visits.

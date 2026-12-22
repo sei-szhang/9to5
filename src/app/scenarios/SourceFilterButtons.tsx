@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { SOURCE_FILTERS, type SourceFilter } from "./badges";
 
-/** The All / Preset / User quick filters of the Play lobby and the Scenario Inspector. */
+/** The All / Test / Premade / User quick filters of the Play lobby and the Scenario Inspector. */
 export function SourceFilterButtons(props: {
   readonly filter: SourceFilter;
   readonly onChange: (f: SourceFilter) => void;

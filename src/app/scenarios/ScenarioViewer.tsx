@@ -67,7 +67,9 @@ export function ScenarioViewer(props: {
         dirty={dirtyAll}
       />
       <p class="muted" aria-live="polite">
-        {readOnly ? "Presets are read-only; copy one to your scenarios to edit it. " : ""}
+        {readOnly
+          ? "Built-in scenarios are read-only; copy one to your scenarios to edit it. "
+          : ""}
         {d.note}
       </p>
       <VersionList problems={d.versionProblems} />

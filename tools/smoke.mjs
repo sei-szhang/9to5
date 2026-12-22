@@ -77,6 +77,8 @@ try {
 
   await begin("play lobby");
   await page.locator('a[href="#/play"]').first().click();
+  // The list starts on Premade; the scenarios used here are test ones.
+  await page.getByRole("button", { name: "Test", exact: true }).click();
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
   await shot("2-play-lobby");
 
@@ -445,6 +447,7 @@ try {
 
   await begin("scenario editor");
   await page.goto(`${PAGE_URL}#/plans`);
+  await page.getByRole("button", { name: "Test", exact: true }).click();
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
   await shot("4-scenario-editor");
 
@@ -547,6 +550,7 @@ try {
   await page.getByRole("link", { name: /Scenario Inspector/ }).click();
   await page.getByRole("button", { name: "Create scenario" }).waitFor({ timeout: TIMEOUT });
   // Delete the scenario again so the run leaves nothing behind.
+  await page.getByRole("button", { name: "User", exact: true }).click();
   const mine = page.locator("tr", { hasText: "Smoke Edit" }).first();
   await mine.getByRole("button", { name: /Delete/ }).click();
   await mine.getByRole("button", { name: /Delete/ }).click();

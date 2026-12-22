@@ -23,6 +23,9 @@ const DEFAULT_FIGURE =
 const FLOOR_DAYS =
   "Two floors besides the start floor cannot show five days; the doors sample every unlock day.";
 
+const LIST_MARK =
+  "Says which list a built-in scenario is in (SCR-510); test scenarios leave it out.";
+
 /** Schema keys that need no sample, each with the reason. */
 const EXEMPT: Readonly<Record<string, string>> = {
   "blueprint/building/scale/method = cad": ONE_SCALE,
@@ -40,6 +43,9 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "access/floors[]/unlocksAt/day = tue": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = thu": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = fri": FLOOR_DAYS,
+  "scenario/collection": LIST_MARK,
+  "scenario/collection = premade": LIST_MARK,
+  "scenario/collection = test": LIST_MARK,
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .scnr (the loader ignores it).",
 };

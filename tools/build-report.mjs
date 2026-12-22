@@ -117,7 +117,7 @@ export function buildSections({ tests, sbom, findings }) {
 const escapeHtml = (text) =>
   String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-const cell = (text) => escapeHtml(text).replace(/\|/g, "\\|").replace(/\s+/g, " ");
+const cell = (text) => escapeHtml(text).replace(/[\\|]/g, "\\$&").replace(/\s+/g, " ");
 
 const more = (rows) =>
   rows.length > MAX_ROWS ? [`${rows.length - MAX_ROWS} more rows are not shown.`] : [];

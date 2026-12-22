@@ -10,4 +10,3 @@ export {
 } from "./problems";
 export { serializeBlueprint } from "./serialize";
 export { nameHasNumber, overlapArea, roomNumbers } from "./validate-contract";
-export { AUTHORING_PROMPT } from "./authoring";

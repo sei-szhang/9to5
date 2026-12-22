@@ -7,6 +7,7 @@ export * from "./geometry";
 export * from "./grid";
 export * from "./path";
 export * from "./rng";
+export * from "./bubble";
 export * from "./events";
 export * from "./log/logger";
 export type * from "./ports/clock";

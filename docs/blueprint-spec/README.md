@@ -5,13 +5,13 @@ v2, SCR-028, SCR-200). Any AI that can read floor plans can write one; 9to5 chec
 and plays it. Real plans and specs derived from them stay local: only synthetic fixtures go into
 this repo.
 
-| File                                                             | What                                                                                                                                                                                                  |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`9to5-blueprint.v2.schema.json`](9to5-blueprint.v2.schema.json) | JSON Schema (generated from `src/plan/schema.ts`; `UPDATE_SCHEMA=1 npx vitest run --project unit test/plan` regenerates it, CI checks it is current)                                                  |
-| [`schema-example.json`](schema-example.json)                     | Schema example: a minimal valid plan that uses every kind and type value of the schema at least once (two floors, a stairwell with stairs, an elevator car, a void; also the acceptance test fixture) |
-| [`authoring-handoff.md`](authoring-handoff.md)                   | Contract: authoring rules for the AI and the cross-object checks 9to5 enforces (prefixed IDs, names)                                                                                                  |
-| [`../scenario-folders.md`](../scenario-folders.md)               | Where a blueprint goes: one folder per scenario with a `scenario.json` metadata file (SCR-041)                                                                                                        |
-| [`../../src/plan/authoring.ts`](../../src/plan/authoring.ts)     | The instructions for the AI (`AUTHORING_PROMPT`), also shown and copyable on the Floor Plans screen                                                                                                   |
+| File                                                                             | What                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`9to5-blueprint.v2.schema.json`](9to5-blueprint.v2.schema.json)                 | JSON Schema (generated from `src/plan/schema.ts`; `UPDATE_SCHEMA=1 npx vitest run --project unit test/plan` regenerates it, CI checks it is current)                                                  |
+| [`schema-example.json`](schema-example.json)                                     | Schema example: a minimal valid plan that uses every kind and type value of the schema at least once (two floors, a stairwell with stairs, an elevator car, a void; also the acceptance test fixture) |
+| [`authoring-handoff.md`](authoring-handoff.md)                                   | Contract: authoring rules for the AI and the cross-object checks 9to5 enforces (prefixed IDs, names)                                                                                                  |
+| [`../scenario-folders.md`](../scenario-folders.md)                               | Where a blueprint goes: one folder per scenario with a `scenario.json` metadata file (SCR-041)                                                                                                        |
+| [`../../src/app/scenarios/ai-prompts.ts`](../../src/app/scenarios/ai-prompts.ts) | The instructions for the AI, copied from Create from AI (SCR-380)                                                                                                                                     |
 
 ## Workflow
 

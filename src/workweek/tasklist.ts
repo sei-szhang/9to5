@@ -43,25 +43,25 @@ export const TYPE_LABELS: Readonly<Record<TaskActivity["type"], string>> = {
 
 /** Type label color (the text is always written out, so color is never the only cue). */
 export const TYPE_COLORS: Readonly<Record<TaskActivity["type"], string>> = {
-  talk: "#4fc3f7",
-  fetch: "#ba68c8",
-  trivia: "#ffb74d",
-  minigame: "#4db6ac",
+  talk: "#0277bd",
+  fetch: "#7b1fa2",
+  trivia: "#a14f00",
+  minigame: "#00695c",
 };
 
 /** Status label color by the attempt's state. */
 export const STATUS_COLORS: Readonly<Record<TaskAttempt["status"], string>> = {
-  active: "#4fc3f7",
-  completed: "#66bb6a",
-  abandoned: "#9e9e9e",
-  expired: "#ef5350",
+  active: "#0277bd",
+  completed: "#2e7d32",
+  abandoned: "#616161",
+  expired: "#c62828",
 };
 
 /** Difficulty color (also written out as text, so color is never the only cue). */
 export const DIFFICULTY_COLORS: Readonly<Record<Difficulty, string>> = {
-  easy: "#66bb6a",
-  medium: "#ffca28",
-  hard: "#ef5350",
+  easy: "#2e7d32",
+  medium: "#8a6100",
+  hard: "#c62828",
 };
 
 /** "open" covers active tasks; an expired task counts as abandoned (it was never finished). */

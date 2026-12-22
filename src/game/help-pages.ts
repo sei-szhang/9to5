@@ -1,4 +1,4 @@
-/** The diagram each Help! page shows (drawn as inline SVG in `HelpApp.tsx`). */
+/** The diagram each Help! page shows (`diagrams/<name>.mmd`). */
 export type HelpDiagram = "flow" | "controls" | "tasks" | "points" | "calendar" | "access";
 
 /** One page of the Help! manual. */
@@ -14,7 +14,7 @@ export interface HelpPage {
 
 /**
  * The pages of the Help! app, in order. Add a page here for every new feature (and a diagram key
- * with its SVG in `HelpApp.tsx` when a picture helps): docs/playtest-harness.md says so.
+ * with its Mermaid source in `diagrams/` when a picture helps): docs/playtest-harness.md says so.
  */
 export const HELP_PAGES: readonly HelpPage[] = [
   {

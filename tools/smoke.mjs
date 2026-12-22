@@ -405,7 +405,7 @@ try {
     .click();
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Library" }).click();
-  await page.getByRole("tab", { name: "Furnishings" }).click();
+  await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
   await shot("5-scenario-viewer");
 
@@ -455,7 +455,9 @@ try {
   await shot("5d-blueprint-view");
   await page.getByRole("tab", { name: "Edit" }).first().click();
   await page.getByRole("button", { name: "Help", exact: true }).click();
-  await page.getByText("What depends on what").waitFor({ timeout: TIMEOUT });
+  await page.getByRole("img", { name: /use names from/ }).waitFor({ timeout: TIMEOUT });
+  const overflow = await page.getByRole("dialog").evaluate((el) => el.scrollWidth - el.clientWidth);
+  if (overflow > 0) throw new Error(`the scenario help scrolls sideways by ${overflow}px`);
   await shot("5e-scenario-map-help");
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
@@ -466,6 +468,7 @@ try {
   writeFileSync(bad, "this is not a model");
   await page.getByRole("tab", { name: "Library" }).click();
   await page.getByRole("tab", { name: "Assets" }).click();
+  await page.getByRole("tab", { name: "GLB" }).click();
   const addGlb = page.getByTestId("add-glb");
   await addGlb.setInputFiles(bad);
   await page.getByText(/not a valid GLB/).waitFor({ timeout: TIMEOUT });

@@ -1,97 +1,82 @@
 # How a scenario fits together
 
-A 9to5 scenario is one folder. This page shows which files it holds, what each one does and which
-file depends on which. Use it when you edit a scenario in the Scenario Editor, or when you ask an
-AI to write one.
+A scenario is one folder. The Scenario Editor shows it as tabs: **Blueprint** is the building,
+**Library** holds content that every variant shares, and **Config** says how a variant uses it.
 
-## The big picture
+An arrow means "uses names from". If you rename or delete something, fix whatever points to it.
 
-```
-                         my-office.scnr           the package: the one file that lists the rest
-                               |
-        +----------------------+-----------------------------+
-        |                      |                             |
-  bp/blueprint.json      lib/  (the library)           cfg/variants.json
-  the building           banks every variant           who plays, where, and
-  (floors, rooms,        shares                        which configs they use
-  doors, stairs)              |                             |
-        ^                     |                             v
-        |                     |              cfg/ (the configs, one set per variant)
-        |                     |                  setup.json            coworkers
-        |                     |                  furnishings.json      furniture layout
-        +---------------------+------------------ player-schedule-setup.json   the day
-                              |                  gameplay-rules.json   rewards, timing
-                              |                  building-finishes.json   colors of rooms
-                              v
-                    lib/assets/*.glb   3D models named by the furnishing bank
-```
-
-Read it from the top: the `.scnr` names every file, the **blueprint** is the building everything
-else is placed in, the **library** holds the content, and the **configs** say how one variant
-uses that content.
-
-## The three kinds of file
-
-| Kind | Where | What it is |
-| ---- | ----- | ---------- |
-| Package | `<name>.scnr` | Name, author, the path of every file and the variants file |
-| Blueprint | `bp/blueprint.json` | The building: floors, walls, rooms, doors, stairs, elevators |
-| Library | `lib/*.json`, `lib/assets/*.glb` | Banks of content that every variant shares |
-| Config | `cfg/*.json` | How one variant uses the blueprint and the library |
-
-## What depends on what
-
-An arrow means "refers to ids in". If you rename or delete an id, fix everything to its left.
-
-```
- people-bank ------> dialogue-bank
- social-question-bank (optional; no references, the offline social test maps people-bank ranges to its answers)
- task-bank --------> dialogue-bank, trivia-bank, sudoku-puzzles-bank
- schedule-bank ----> task-bank
-
- setup (coworkers) -> blueprint (rooms), people-bank, dialogue-bank, task-bank
- furnishings -------> blueprint (rooms), furnishing-bank (+ its GLB models and palettes)
- player-schedule ---> blueprint (rooms), schedule-bank, task-bank
- gameplay-rules ----> task-bank, schedule-bank
- building-finishes -> blueprint (rooms), decoration-bank
- access            -> blueprint (doors, floors); task-bank rewards `unlock` them
- variants ----------> blueprint (start room), and one setup / furnishings /
-                      player-schedule / rules / finishes file each
+```mermaid
+flowchart LR
+  subgraph config [Config]
+    coworkers[Coworkers]
+    layout[Furnishings]
+    schedule[Schedule]
+    finishes[Finishes]
+  end
+  subgraph library [Library]
+    people[People]
+    assets[Assets]
+    events[Events]
+    decor[Decor]
+    tasks[Tasks]
+    dialogue[Dialogue]
+    trivia[Trivia]
+    puzzles[Puzzles]
+  end
+  coworkers --> people
+  coworkers --> dialogue
+  coworkers --> tasks
+  layout --> assets
+  schedule --> events
+  schedule --> tasks
+  finishes --> decor
+  people --> dialogue
+  events --> tasks
+  events --> dialogue
+  tasks --> dialogue
+  tasks --> trivia
+  tasks --> puzzles
 ```
 
-## What each file does
+**Variants** (a Config tab) picks one file for each Config tab and a start room. Coworkers,
+Furnishings, Schedule, Finishes, Access and Variants also name rooms, doors or floors of the
+**Blueprint**, and so can the rewards of **Tasks**. **Rules** and **Social** use no names from
+other tabs.
 
-**Library**
+## Blueprint and package
 
-- `furnishing-bank.json`: the furniture and props that can be placed: size, color, GLB model.
-- `decoration-bank.json`: wall and floor colors (presets).
-- `people-bank.json`: the coworkers: name, title, personality and looks.
-- `dialogue-bank.json`: what coworkers say, by personality, and the work-talk answers.
-- `social-question-bank.json` (optional): the questions "Test social interaction" asks when no AI is connected, three answers each.
-- `task-bank.json`: the tasks that can be offered: type, difficulty, rewards and timing.
-- `schedule-bank.json`: the timed events of a day (mail, meetings) and the tasks they offer. A meeting template lists its trivia or minigame `taskIds`, optional opening `dialogue` and optional `promptIds` (reputation questions from `dialogue-bank.json`).
-- `trivia-bank.json`, `sudoku-puzzles-bank.json`: the questions and puzzle boards that tasks draw on.
-- `assets/*.glb`: the 3D models. Add them in the Library's **Assets** tab.
+| Tab | File | What it holds |
+| --- | ---- | ------------- |
+| Blueprint | `bp/blueprint.json` | Floors, walls, rooms, doors, stairs and elevators |
+| Box above the tabs | `<name>.scnr` | Name, author and the list of every file |
 
-**Configs** (one file per variant, or shared)
+## Config
 
-- `variants.json`: the ways to play: player name, title, looks, start room and the config files used.
-- `setup.json`: which coworker stands where (or walks around their floor, `walk`), and which dialogue and tasks they are bound to.
-- `furnishings.json`: where each furnishing goes; any mix of palettes.
-- `player-schedule-setup.json`: which schedule entries your day uses and where they happen.
-- `gameplay-rules.json`: the numbers behind rewards, penalties and timing.
-- `access.json` (optional): which doors start open or locked, which floors are closed, and when they unlock.
-- `building-finishes.json`: which finish each room gets.
+| Tab | File | What it holds |
+| --- | ---- | ------------- |
+| Variants | `cfg/variants.json` | The ways to play: player, looks, intro, start room, config files |
+| Coworkers | `cfg/setup.json` | Where coworkers stand or walk, and their dialogue and tasks |
+| Furnishings | `cfg/furnishings.json` | Where each piece of furniture goes, and its palette |
+| Schedule | `cfg/player-schedule-setup.json` | When mail arrives and which meetings can happen, and where |
+| Rules | `cfg/gameplay-rules.json` | Clock, Reputation range and meeting limits |
+| Finishes | `cfg/building-finishes.json` | Wall, floor and door finishes and windows |
+| Access | `cfg/access.json` (optional) | Locked doors, closed floors and when they open |
 
-## When you save
+## Library
 
-The editor checks every link before it saves. A scenario with a broken link cannot be saved: it
-names the files that are missing, the ids that no bank holds, the rooms the blueprint lacks and the
-GLB models that are not in `lib/assets/`. Fix the list, then save again. Use **Save** in the
-scenario header to save related files together.
+| Tab | File | What it holds |
+| --- | ---- | ------------- |
+| Assets | `lib/furnishing-bank.json`, `lib/assets/*.glb` | Furniture and props: size, color and 3D model (**GLB** sub-tab) |
+| Decor | `lib/decoration-bank.json` | Finish and palette presets |
+| People | `lib/people-bank.json` | Coworkers: name, title, personality and looks |
+| Dialogue | `lib/dialogue-bank.json` | What coworkers say, and work-talk answers |
+| Social | `lib/social-question-bank.json` (optional) | Questions for "Test social interaction" without AI |
+| Events | `lib/schedule-bank.json` | Email texts and meeting templates |
+| Tasks | `lib/task-bank.json` | Tasks: type, difficulty, rewards, timing and unlocks |
+| Trivia | `lib/trivia-bank.json` | Multiple-choice questions |
+| Puzzles | `lib/sudoku-puzzles-bank.json` | Sudoku boards |
 
-## Editing outside the editor
+## Saving and outside editing
 
-The files are plain JSON. Edit them with any editor, then press **Refresh** in the Scenario Editor
-to load them. If you also changed the same file in the editor, you choose which copy to keep. If a
-file was deleted on disk, the editor still holds it, and Save writes it again.
+A scenario with a broken link cannot be saved. The editor lists what is missing; fix it and save
+again. If you edit the files in another editor, press **Refresh** to load them.

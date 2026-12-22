@@ -36,7 +36,7 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-furnishing-bank",
-    label: "Furnishings",
+    label: "Assets",
     group: "library",
     depends: [],
     about: "the furniture and props that can be placed, with models and sizes",
@@ -82,7 +82,7 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-schedule-bank",
-    label: "Schedule",
+    label: "Events",
     group: "library",
     depends: ["9to5-task-bank", "9to5-dialogue-bank"],
     about:

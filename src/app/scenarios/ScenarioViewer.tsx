@@ -764,7 +764,7 @@ function zipEntries(
   return entries;
 }
 
-/** The Library's Assets tab: GLB models, with the ones added and not saved yet (SCR-102). */
+/** The GLB view of the Library's Assets tab: models, with the ones added and not saved yet (SCR-102). */
 interface AssetsProps {
   readonly files: ReadonlyMap<string, Uint8Array>;
   readonly unsaved: ReadonlySet<string>;
@@ -787,7 +787,7 @@ interface FilesProps {
   readonly onDiscard: (name: string) => void;
 }
 
-type FileSub = "edit" | "ai";
+type FileSub = "edit" | "glb" | "ai";
 
 /** Refresh, Export zip and Help of the scenario header (SCR-100, SCR-101). */
 function HeaderTools(props: {
@@ -847,62 +847,81 @@ function HeaderTools(props: {
 }
 
 const ASSETS_TAB = "assets:";
+const FURNISHING_BANK = "9to5-furnishing-bank";
 
-/** A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. */
+/**
+ * A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. In the
+ * Library the furnishing bank and the GLB models share one **Assets** sub-tab, with a GLB view.
+ */
 function FileTabs(props: FilesProps): JSX.Element {
-  const [name, setName] = useState(props.files[0] ?? ASSETS_TAB);
   const { assets } = props;
-  const assetsOn = name === ASSETS_TAB || props.files.length === 0 ? assets : undefined;
-  const current = props.files.includes(name) ? name : (props.files[0] ?? "");
-  if (props.files.length === 0 && !assets) return <p class="muted">{props.empty}</p>;
+  const bank = assets
+    ? props.files.find(
+        (n) => peekFormat(props.baseline.get(n) ?? props.texts.get(n)).format === FURNISHING_BANK,
+      )
+    : undefined;
+  const assetsId = assets ? (bank ?? ASSETS_TAB) : undefined;
+  const plain = props.files.filter((n) => n !== bank);
+  const ids = [...(assetsId === undefined ? [] : [assetsId]), ...plain];
+  const [name, setName] = useState(ids[0] ?? "");
+  const current = ids.includes(name) ? name : ids[0];
+  if (current === undefined) return <p class="muted">{props.empty}</p>;
+  const fileTab = (n: string, label: string) => ({
+    id: n,
+    label,
+    dirty: props.texts.get(n) !== props.baseline.get(n),
+    missing: !props.texts.has(n),
+  });
   return (
     <div class="scn-nested">
       <Tabs
         nested
-        active={assetsOn ? ASSETS_TAB : current}
+        active={current}
         onPick={setName}
-        items={[
-          ...props.files.map((n) => ({
-            id: n,
-            label: props.labels.get(n) ?? n,
-            dirty: props.texts.get(n) !== props.baseline.get(n),
-            missing: !props.texts.has(n),
-          })),
-          ...(assets ? [{ id: ASSETS_TAB, label: "Assets", dirty: assets.unsaved.size > 0 }] : []),
-        ]}
+        items={ids.map((n) => {
+          if (n !== assetsId) return fileTab(n, props.labels.get(n) ?? n);
+          const unsaved = (assets?.unsaved.size ?? 0) > 0;
+          if (n === ASSETS_TAB) return { id: n, label: "Assets", dirty: unsaved };
+          const tab = fileTab(n, "Assets");
+          return { ...tab, dirty: tab.dirty || unsaved };
+        })}
       />
-      {assetsOn ? (
-        <AssetsTab
-          assets={assetsOn.files}
-          unsaved={assetsOn.unsaved}
-          readOnly={props.readOnly}
-          onAdd={assetsOn.onAdd}
-        />
-      ) : (
-        <FileBody {...props} current={current} />
-      )}
+      <FileBody
+        key={current === assetsId ? "assets" : "file"}
+        {...props}
+        current={current}
+        glb={current === assetsId ? assets : undefined}
+      />
     </div>
   );
 }
 
-/** One file of the Library or Config: Edit and Create from AI. */
-function FileBody(props: FilesProps & { readonly current: string }): JSX.Element {
-  const { current } = props;
-  const [sub, setSub] = useState<FileSub>("edit");
+/** One file of the Library or Config: Edit and Create from AI, and GLB for the Assets sub-tab. */
+function FileBody(
+  props: FilesProps & { readonly current: string; readonly glb: AssetsProps | undefined },
+): JSX.Element {
+  const { current, glb } = props;
+  const hasFile = current !== ASSETS_TAB;
+  const [picked, setSub] = useState<FileSub>("edit");
+  const sub = hasFile ? picked : "glb";
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
+  const items: { id: FileSub; label: string; dirty: boolean }[] = [
+    ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
+    ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
+    ...(hasFile ? [{ id: "ai" as const, label: "Create from AI", dirty: false }] : []),
+  ];
   return (
     <>
-      <Tabs
-        nested
-        active={sub}
-        onPick={setSub}
-        items={[
-          { id: "edit" as const, label: "Edit", dirty },
-          { id: "ai" as const, label: "Create from AI", dirty: false },
-        ]}
-      />
-      {sub === "edit" ? (
+      <Tabs nested active={sub} onPick={setSub} items={items} />
+      {sub === "glb" && glb ? (
+        <AssetsTab
+          assets={glb.files}
+          unsaved={glb.unsaved}
+          readOnly={props.readOnly}
+          onAdd={glb.onAdd}
+        />
+      ) : sub === "edit" ? (
         <JsonFile
           key={`${current}:${String(props.epoch)}`}
           name={current}

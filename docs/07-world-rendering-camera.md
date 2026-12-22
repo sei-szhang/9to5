@@ -42,7 +42,8 @@ and darkens its floor unless the player is inside or one of its doors is open.
 
 Low-poly figures from primitives, about 1.75 m, scaled by `height` (short 0.88, tall 1.12) and
 `size`, tinted skin, clothing and hair, with a small face decal; idle breathing and a distance-driven
-walk cycle. The player has an accent ring; coworkers a personality-color ring and a name and title
+walk cycle. Every figure stands on a flat navigation arrow that points where it faces: the player's
+in the accent color, a coworker's in the personality color. Coworkers also have a name and title
 label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan
 `#4FD8FF`, dark outline), gold social-question circles, the blue AI chat circle, the chat-cone triangle.
 

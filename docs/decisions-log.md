@@ -322,3 +322,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-770: Minigames as a dependency of Manifest elements
 
 - No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.
+
+## D-910: The inspector and editor are not scaled on phones
+
+- SCR-861 covers the screens used to play. The Scenario Inspector and Editor keep their size: their
+  drag and zoom maps and JSON editor work in screen pixels and are meant for a desktop.

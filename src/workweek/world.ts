@@ -12,7 +12,6 @@ import {
 import { PX_PER_M, type Blueprint } from "../plan";
 import {
   FloorModelCache,
-  type FloorModel,
   Navigator,
   resolveWorldScale,
   toGameSpec,

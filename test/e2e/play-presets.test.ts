@@ -6,7 +6,12 @@ import { loadPackage } from "../../src/workweek";
 
 vi.setConfig({ testTimeout: 60_000 });
 
-const FOCUSED = ["test-minigames", "test-social-reputation", "test-npc-behaviours", "test-meetings"];
+const FOCUSED = [
+  "test-minigames",
+  "test-social-reputation",
+  "test-npc-behaviours",
+  "test-meetings",
+];
 const dir = (id: string): string => `content/preset/${id}/`;
 
 describe("focused test presets (round-3c)", () => {

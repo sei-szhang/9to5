@@ -21,7 +21,8 @@ import {
   yawAfterDrag,
 } from "./camera-math";
 import { Character, type CharacterPose } from "./character";
-import { ConnectorLabels, UseLabels, type Usable } from "./connector-labels";
+import { ConnectorLabels } from "./connector-labels";
+import { UseMarks, type Usable } from "./use-marks";
 import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
 import { boxBatch, boxMatrix, planGeometry, unitBox, WallMesh } from "./meshes";
 import { PALETTE } from "./palette";
@@ -116,7 +117,7 @@ export interface RenderHandle {
   setHiddenRooms(hidden: ReadonlySet<string>): void;
   /** Work Week furnishings, coworkers and finishes (SCR-033); call before the first floor loads. */
   setDecor(decor: SceneDecor): void;
-  /** The items that get a "USE" floor label; call before the first floor loads. */
+  /** The items that get an exclamation mark overhead; call before the first floor loads. */
   setUsables(items: readonly Usable[]): void;
   /** How many windows the loaded floor draws (SCR-180). */
   windowCount(): number;
@@ -201,7 +202,7 @@ class ThreeRenderer implements RenderHandle {
   private walls: WallMesh | undefined;
   private windows: WindowMeshes | undefined;
   private connectorLabels: ConnectorLabels | undefined;
-  private useLabels: UseLabels | undefined;
+  private useMarks: UseMarks | undefined;
   private usables: readonly Usable[] = [];
   private ceiling: THREE.Mesh | undefined;
   private readonly outdoors = outdoorGround();
@@ -345,7 +346,7 @@ class ThreeRenderer implements RenderHandle {
     this.follow.ready = false;
   }
 
-  /** The stair, elevator and "USE" floor labels, and the ceiling first person sees. */
+  /** The stair and elevator floor labels, the marks over usable items and the ceiling first person sees. */
   private addFloorLabels(group: THREE.Group, model: FloorModel): void {
     const g = model.geometry;
     this.connectorLabels = new ConnectorLabels(
@@ -354,12 +355,13 @@ class ThreeRenderer implements RenderHandle {
       g.boxes.filter((b) => b.kind.startsWith("stair")).flatMap((b) => b.instances),
     );
     group.add(this.connectorLabels.group);
-    this.useLabels = new UseLabels(
+    this.useMarks = new UseMarks(
       this.usables.filter((u) => u.floorId === model.floorId),
       this.elevation,
+      model.wallHeightM,
     );
-    this.useLabels.setHidden(this.hiddenRooms);
-    group.add(this.useLabels.group);
+    this.useMarks.setHidden(this.hiddenRooms);
+    group.add(this.useMarks.group);
     this.ceiling = ceilingPlane(g.slabs, this.elevation + model.wallHeightM);
     this.ceiling.visible = Boolean(this.firstPerson);
     group.add(this.ceiling);
@@ -389,7 +391,7 @@ class ThreeRenderer implements RenderHandle {
       this.updateCutaway([x, z], frame.dt);
     }
     this.connectorLabels?.face(this.viewDirection());
-    this.useLabels?.face(this.viewDirection());
+    this.useMarks?.place((id) => this.furnish.topOf(id));
     this.animateDoors(frame.dt);
     this.updateChatCone(frame.dt);
     this.furnish.update(frame.dt);
@@ -587,7 +589,7 @@ class ThreeRenderer implements RenderHandle {
   setHiddenRooms(hidden: ReadonlySet<string>): void {
     this.hiddenRooms = hidden;
     this.furnish.setHidden(hidden);
-    this.useLabels?.setHidden(hidden);
+    this.useMarks?.setHidden(hidden);
     for (const [id, overlay] of this.roomOverlays) overlay.visible = hidden.has(id);
     const m = new THREE.Matrix4();
     const zero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -904,8 +906,8 @@ class ThreeRenderer implements RenderHandle {
     this.windows = undefined;
     this.connectorLabels?.dispose();
     this.connectorLabels = undefined;
-    this.useLabels?.dispose();
-    this.useLabels = undefined;
+    this.useMarks?.dispose();
+    this.useMarks = undefined;
     this.ceiling = undefined;
     this.doorBatches = [];
     this.propRooms = [];

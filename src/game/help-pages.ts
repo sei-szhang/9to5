@@ -38,7 +38,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "WASD or the arrow keys move you; right-drag turns the camera; the mouse wheel zooms.",
       "Esc opens the Menu. M map, T tasks, C calendar, Enter chat, L log, G settings.",
       "On the map, click or tap a room, door, stairs or person for details and to walk there.",
-      "Items you can use, like a supply shelf or your computer, have a USE label on the floor in front of them and a symbol on the maps.",
+      "Items you can use, like a supply shelf or your computer, have an exclamation mark over them and a symbol on the maps.",
       "The eye button switches to first person, where A/D turn and the chat reaches whoever you face.",
     ],
     diagram: "controls",

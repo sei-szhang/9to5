@@ -842,3 +842,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The player's computer and every item an object binding names (for example the supply shelf) have a permanent "USE" label on the floor in front of them, styled like the stair and elevator labels; a click on it counts as a click on the item. The label hides with the contents of an unopened room. Bound items also get their own map symbol (teal diamond) once their room is explored, with an info popup, and room popups list them.
 - Reason: Human feedback: interactable items should have a floor indicator and show up on the map.
 - Impact on other modules / phases: No data format change.
+
+## SCR-460: Exclamation mark over usable items
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (markers); replaces the "USE" floor label of SCR-421.
+- Change: Every usable item (the player's computer and the items object bindings name) has a yellow exclamation mark above it instead of a floor label. It stays under the ceiling, is hidden by walls in front of it and with the contents of an unopened room, and a click on it counts as a click on the item. The map symbol of SCR-421 and the stair and elevator floor labels are unchanged.
+- Reason: Human feedback: items should have an exclamation mark overhead instead of a floor marker.
+- Impact on other modules / phases: Rendering only.

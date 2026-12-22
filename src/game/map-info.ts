@@ -309,7 +309,7 @@ function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | un
       ...(person?.title ? [person.title] : []),
       `In ${roomTitle(room)}, ${floorName(s, s.floorId)}`,
       ...(person?.moving ? ["Walking"] : []),
-      ...(poi.kind === "person" ? [] : ["To use it, stand at its floor label and click it."]),
+      ...(poi.kind === "person" ? [] : ["To use it, walk up to it and click it."]),
       ...floorLines(s),
     ],
     position: marker.position,

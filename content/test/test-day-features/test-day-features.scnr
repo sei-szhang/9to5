@@ -27,5 +27,6 @@
       }
     ]
   },
-  "variants": "cfg/variants.json"
+  "variants": "cfg/variants.json",
+  "avatars": "cfg/avatars.json"
 }

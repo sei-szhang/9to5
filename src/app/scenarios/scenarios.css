@@ -387,3 +387,125 @@
 .scn-map [data-section="library"] {
   --section-color: var(--color-library);
 }
+
+/* ---------- Visual JSON editors (issue #152): the avatar editor ---------- */
+.vis-list {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.vis-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.vis-person {
+  gap: var(--space-2);
+}
+.vis-choice--on,
+.vis-choice--on:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.vis-editor {
+  display: grid;
+  grid-template-columns: minmax(14rem, 2fr) 3fr;
+  gap: var(--space-3);
+  align-items: start;
+  margin-top: var(--space-3);
+}
+.vis-view {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+}
+.vis-stage {
+  height: 22rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.vis-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.vis-view__portrait {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.vis-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.vis-form h4 {
+  margin: var(--space-2) 0 0;
+}
+.vis-form p {
+  margin: 0;
+}
+.vis-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.vis-field__label {
+  min-width: 8rem;
+  font-size: var(--text-sm);
+}
+.vis-field--slider input[type="range"] {
+  flex: 1;
+  min-width: 8rem;
+}
+.vis-number {
+  width: 4.5rem;
+}
+.vis-color {
+  width: 2.75rem;
+  height: 2rem;
+  padding: 0;
+}
+.vis-swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.vis-swatch--on {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.vis-swatch:disabled,
+.vis-color:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.vis-starts {
+  overflow-x: auto;
+  margin-top: var(--space-3);
+}
+@media (max-width: 40rem) {
+  /* Not a grid, so the figure stays on screen while the fields scroll under it. */
+  .vis-editor {
+    display: block;
+  }
+  .vis-stage {
+    height: 11rem;
+  }
+  .vis-view__portrait {
+    display: none;
+  }
+  .vis-field__label {
+    min-width: 6rem;
+  }
+}

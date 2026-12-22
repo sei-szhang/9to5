@@ -18,7 +18,11 @@ export const PACKAGE_VERSION = 3;
 /** Format id of the variants file (`cfg/variants.json`, SCR-061). */
 export const VARIANTS_FORMAT = "9to5-variants";
 /** The variants file version this build reads. */
-export const VARIANTS_VERSION = 2;
+export const VARIANTS_VERSION = 3;
+/** Format id of the avatars file (`cfg/avatars.json`, SCR-700). */
+export const AVATARS_FORMAT = "9to5-avatars";
+/** The avatars file version this build reads. */
+export const AVATARS_VERSION = 1;
 /** File extension of a scenario package. */
 export const PACKAGE_EXT = ".scnr";
 
@@ -146,18 +150,35 @@ const variant = z.strictObject({
   config,
 });
 
-/** The zod schema of a variants file (`cfg/variants.json`), version 2. */
+/** Who the player can be, as a list (in the avatars file, and inside version 2 variants files). */
+const avatarList = z
+  .array(avatar)
+  .min(1)
+  .describe(
+    "Who the player can be. Any avatar plays any variant, so write {player}, never a name, in the scenario's texts.",
+  );
+
+/** The zod schema of an avatars file (`cfg/avatars.json`), version 1 (SCR-700). */
+export const avatarsSchema = z.strictObject({
+  format: z.literal(AVATARS_FORMAT),
+  version: z.literal(AVATARS_VERSION),
+  id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
+  avatars: avatarList,
+});
+
+/** The zod schema of a variants file (`cfg/variants.json`), version 3. */
 export const variantsSchema = z.strictObject({
   format: z.literal(VARIANTS_FORMAT),
   version: z.literal(VARIANTS_VERSION),
   id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
-  avatars: z
-    .array(avatar)
-    .min(1)
-    .describe(
-      "Who the player can be. Any avatar plays any variant, so write {player}, never a name, in the scenario's texts.",
-    ),
   variants: z.array(variant).min(1),
+});
+
+/** A version 2 file held the avatars beside the variants (SCR-620). */
+const variantsV2Schema = z.strictObject({
+  ...variantsSchema.shape,
+  version: z.literal(2),
+  avatars: avatarList,
 });
 
 /** A version 1 variant held its player (name, title, start room, looks) itself. */
@@ -170,7 +191,7 @@ const variantV1 = variant.omit({ title: true, startRoom: true, avatar: true }).e
   }),
 });
 const variantsV1Schema = z.strictObject({
-  ...variantsSchema.omit({ avatars: true }).shape,
+  ...variantsSchema.shape,
   version: z.literal(1),
   variants: z.array(variantV1).min(1),
 });
@@ -179,7 +200,7 @@ const variantsV1Schema = z.strictObject({
  * A version 1 file as version 2: each player becomes an avatar named after its variant (players
  * with the same name and looks become one), which stays that variant's default.
  */
-function fromV1(old: z.infer<typeof variantsV1Schema>): z.infer<typeof variantsSchema> {
+function fromV1(old: z.infer<typeof variantsV1Schema>): z.infer<typeof variantsV2Schema> {
   const avatars = new Map<string, ScenarioAvatar>();
   const variants = old.variants.map(({ player, ...v }) => {
     const { name, title, person, startRoom: room } = player;
@@ -188,7 +209,29 @@ function fromV1(old: z.infer<typeof variantsV1Schema>): z.infer<typeof variantsS
     avatars.set(key, found);
     return { ...v, title, ...(room ? { startRoom: room } : {}), avatar: found.id };
   });
-  return { ...old, version: VARIANTS_VERSION, avatars: [...avatars.values()], variants };
+  return { ...old, version: 2, avatars: [...avatars.values()], variants };
+}
+
+/**
+ * A version 1 or 2 variants document split into the two files of today: the avatars file and a
+ * version 3 variants file. Undefined when the document holds no avatars or does not parse.
+ */
+export function splitAvatars(
+  doc: unknown,
+): { readonly avatars: object; readonly variants: object } | undefined {
+  const raw = (doc ?? {}) as Record<string, unknown>;
+  let old: Record<string, unknown> = raw;
+  if (raw.version === 1) {
+    const parsed = variantsV1Schema.safeParse(doc);
+    if (!parsed.success) return undefined;
+    old = fromV1(parsed.data);
+  }
+  const { avatars, ...rest } = old;
+  if (!Array.isArray(avatars)) return undefined;
+  return {
+    avatars: { format: AVATARS_FORMAT, version: AVATARS_VERSION, avatars },
+    variants: { ...rest, version: VARIANTS_VERSION },
+  };
 }
 
 /** The zod schema of a `.scnr` file, version 3. */
@@ -205,14 +248,18 @@ export const packageSchema = z.strictObject({
   library: library.optional(),
   /** Path of the variants file (`cfg/variants.json`); needed with a library. */
   variants: path.optional(),
+  /** Path of the avatars file (`cfg/avatars.json`); needed with a version 3 variants file. */
+  avatars: path.optional(),
 });
 
 /** A parsed `.scnr` file, as stored (the variants are only named). */
 export type PackageFile = z.infer<typeof packageSchema>;
 /** A package with its variants file read: `variants` holds the variants themselves. */
-export interface ScenarioPackage extends Omit<PackageFile, "variants"> {
+export interface ScenarioPackage extends Omit<PackageFile, "variants" | "avatars"> {
   /** Path of the variants file, when the package names one. */
   readonly variantsFile: string | undefined;
+  /** Path of the avatars file, when the package names one. */
+  readonly avatarsFile: string | undefined;
   readonly avatars: readonly ScenarioAvatar[];
   readonly variants: readonly ScenarioVariant[];
 }
@@ -251,86 +298,137 @@ export function isPackageFile(name: string): boolean {
 /** Reads a file of the scenario folder by its path: the parsed JSON, or undefined when missing. */
 export type PathReader = (path: string) => unknown;
 
-/** Parses and checks a variants document; the variants, or the problems. */
-export function readVariants(
+/** The first problems of a failed parse, one per field. */
+function issuesOf(
   file: string,
-  doc: unknown,
-): {
-  readonly avatars: readonly ScenarioAvatar[];
+  list: readonly { path: PropertyKey[]; message: string }[],
+): ScenarioProblem[] {
+  return list.slice(0, 8).map((i) => ({
+    file,
+    id: undefined,
+    message: `${i.path.length > 0 ? `${i.path.map(String).join(".")}: ` : ""}${i.message}`,
+  }));
+}
+
+/** Ids used twice in a list, as problems. */
+function duplicates(file: string, what: string, list: readonly { id: string }[]) {
+  const seen = new Set<string>();
+  const out: ScenarioProblem[] = [];
+  for (const { id } of list) {
+    if (seen.has(id)) out.push({ file, id, message: `Duplicate ${what} id.` });
+    seen.add(id);
+  }
+  return out;
+}
+
+/** What a variants document holds; `avatars` only for versions 1 and 2, which held their own. */
+export interface VariantsRead {
+  readonly avatars: readonly ScenarioAvatar[] | undefined;
   readonly variants: readonly ScenarioVariant[];
   readonly problems: ScenarioProblem[];
-} {
-  const old = (doc as { version?: unknown } | null)?.version === 1;
-  const parsed = old
-    ? variantsV1Schema.transform(fromV1).safeParse(doc)
-    : variantsSchema.safeParse(doc);
-  const issues = (list: readonly { path: PropertyKey[]; message: string }[]): ScenarioProblem[] =>
-    list.slice(0, 8).map((i) => ({
+}
+
+/** Parses and checks a variants document; the variants, or the problems. */
+export function readVariants(file: string, doc: unknown): VariantsRead {
+  const version = (doc as { version?: unknown } | null)?.version;
+  const parsed =
+    version === 1
+      ? variantsV1Schema.transform(fromV1).safeParse(doc)
+      : version === 2
+        ? variantsV2Schema.safeParse(doc)
+        : variantsSchema.safeParse(doc);
+  if (!parsed.success)
+    return { avatars: undefined, variants: [], problems: issuesOf(file, parsed.error.issues) };
+  const { variants } = parsed.data;
+  const avatars = "avatars" in parsed.data ? parsed.data.avatars : undefined;
+  return { avatars, variants, problems: duplicates(file, "variant", variants) };
+}
+
+/** Parses and checks an avatars document. */
+export function readAvatars(
+  file: string,
+  doc: unknown,
+): { readonly avatars: readonly ScenarioAvatar[]; readonly problems: ScenarioProblem[] } {
+  const parsed = avatarsSchema.safeParse(doc);
+  if (!parsed.success) return { avatars: [], problems: issuesOf(file, parsed.error.issues) };
+  return { avatars: parsed.data.avatars, problems: [] };
+}
+
+/** The variants and avatars a package names, from whichever files hold them. */
+function readCast(
+  file: string,
+  variantsFile: string,
+  avatarsFile: string | undefined,
+  read: PathReader,
+) {
+  const missing = (path: string, what: string): ScenarioProblem => ({
+    file: path,
+    id: undefined,
+    message: `The ${what} file is missing.`,
+  });
+  const doc = read(variantsFile);
+  if (doc === undefined)
+    return { avatars: [], variants: [], problems: [missing(variantsFile, "variants")] };
+  const r = readVariants(variantsFile, doc);
+  const problems = [...r.problems];
+  let avatars = r.avatars ?? [];
+  if (avatarsFile !== undefined) {
+    const list = read(avatarsFile);
+    if (list === undefined) problems.push(missing(avatarsFile, "avatars"));
+    else {
+      const a = readAvatars(avatarsFile, list);
+      avatars = a.avatars;
+      problems.push(...a.problems);
+    }
+    if (r.avatars !== undefined)
+      problems.push({
+        file: variantsFile,
+        id: undefined,
+        message: `Avatars are in ${avatarsFile} now: remove "avatars" here and set "version" to ${String(VARIANTS_VERSION)}.`,
+      });
+  } else if (r.avatars === undefined && r.variants.length > 0) {
+    problems.push({
       file,
       id: undefined,
-      message: `${i.path.length > 0 ? `${i.path.map(String).join(".")}: ` : ""}${i.message}`,
-    }));
-  if (!parsed.success) return { avatars: [], variants: [], problems: issues(parsed.error.issues) };
-  const problems: ScenarioProblem[] = [];
-  const seen = new Set<string>();
-  for (const v of parsed.data.variants) {
-    if (seen.has(v.id)) problems.push({ file, id: v.id, message: "Duplicate variant id." });
-    seen.add(v.id);
+      message: 'This variants file needs an avatars file: add "avatars": "cfg/avatars.json".',
+    });
   }
-  const { avatars, variants } = parsed.data;
-  const ids = new Set<string>();
-  for (const a of avatars) {
-    if (ids.has(a.id)) problems.push({ file, id: a.id, message: "Duplicate avatar id." });
-    ids.add(a.id);
-  }
-  for (const v of variants)
-    if (v.avatar !== undefined && !ids.has(v.avatar))
-      problems.push({ file, id: v.id, message: `Unknown avatar "${v.avatar}".` });
-  return { avatars, variants, problems };
+  problems.push(...duplicates(avatarsFile ?? variantsFile, "avatar", avatars));
+  const ids = new Set(avatars.map((a) => a.id));
+  if (ids.size > 0)
+    for (const v of r.variants)
+      if (v.avatar !== undefined && !ids.has(v.avatar))
+        problems.push({
+          file: variantsFile,
+          id: v.id,
+          message: `Unknown avatar "${v.avatar}".`,
+        });
+  return { avatars, variants: r.variants, problems };
 }
 
 /**
- * Parses and checks a `.scnr` document: the schema, then the variants file it names (read with
- * `read`), and that a package with variants has a library (and the reverse).
+ * Parses and checks a `.scnr` document: the schema, then the variants and avatars files it names
+ * (read with `read`), and that a package with variants has a library (and the reverse).
  */
 export function readPackage(file: string, doc: unknown, read: PathReader): PackageResult {
   const parsed = packageSchema.safeParse(doc);
   if (!parsed.success) {
-    return {
-      pkg: undefined,
-      problems: parsed.error.issues.slice(0, 8).map((i) => ({
-        file,
-        id: undefined,
-        message: `${i.path.length > 0 ? `${i.path.map(String).join(".")}: ` : ""}${i.message}`,
-      })),
-    };
+    return { pkg: undefined, problems: issuesOf(file, parsed.error.issues) };
   }
-  const { variants: variantsFile, ...rest } = parsed.data;
-  const problems: ScenarioProblem[] = [];
-  let variants: readonly ScenarioVariant[] = [];
-  let avatars: readonly ScenarioAvatar[] = [];
-  if (variantsFile !== undefined) {
-    const text = read(variantsFile);
-    if (text === undefined) {
-      problems.push({
-        file: variantsFile,
-        id: undefined,
-        message: "The variants file is missing.",
-      });
-    } else {
-      const r = readVariants(variantsFile, text);
-      variants = r.variants;
-      avatars = r.avatars;
-      problems.push(...r.problems);
-    }
-  }
+  const { variants: variantsFile, avatars: avatarsFile, ...rest } = parsed.data;
+  const cast =
+    variantsFile === undefined
+      ? { avatars: [], variants: [], problems: [] }
+      : readCast(file, variantsFile, avatarsFile, read);
+  const problems: ScenarioProblem[] = [...cast.problems];
   if (variantsFile !== undefined && !rest.library) {
     problems.push({ file, id: undefined, message: "Variants need a library of banks." });
   }
   if (rest.library && variantsFile === undefined) {
     problems.push({ file, id: undefined, message: "A library needs a variants file." });
   }
-  const pkg: ScenarioPackage = { ...rest, variantsFile, avatars, variants };
+  const { avatars, variants } = cast;
+  const pkg: ScenarioPackage = { ...rest, variantsFile, avatarsFile, avatars, variants };
   return { pkg: problems.length === 0 ? pkg : undefined, problems };
 }
 
@@ -404,6 +502,7 @@ export function withPlayerName<T>(value: T, name: string): T {
 export function packageFiles(pkg: ScenarioPackage): string[] {
   const out = new Set<string>([pkg.blueprint]);
   if (pkg.variantsFile !== undefined) out.add(pkg.variantsFile);
+  if (pkg.avatarsFile !== undefined) out.add(pkg.avatarsFile);
   if (pkg.library) {
     const { puzzleBanks, ...banks } = pkg.library;
     for (const p of Object.values(banks)) if (p !== undefined) out.add(p);

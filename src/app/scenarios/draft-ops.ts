@@ -85,7 +85,7 @@ function withModified(text: string): string {
  */
 function nameNewFiles(s: DraftState, changed: Map<string, string>): readonly string[] {
   const disk = new Map([...s.baseline, ...changed]);
-  for (const n of [s.metaFile, "cfg/variants.json"]) {
+  for (const n of [s.metaFile, "cfg/variants.json", "cfg/avatars.json"]) {
     const text = s.texts.get(n);
     if (text !== undefined) disk.set(n, text);
   }

@@ -283,6 +283,13 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - A person with their own greeting pools or work prompts uses only those, so two people of one type can sound different. Once their own prompts are all answered they have no more work talk.
 - A scored chat that comes out neutral does not use up the day.
 
+## D-750: Choices in the visual avatar editor (SCR-700, SCR-701)
+
+- "Initial values" are shown as what each variant starts this avatar with. They are edited through the avatar's adjustments; a variant's own `start` stays in the variants file.
+- An id is applied when the box is left, and only when it is well formed and free.
+- Deleting an avatar removes it as the default of any variant; the last avatar cannot be deleted.
+- The editor writes the file with two-space indentation, so hand formatting such as one-line objects is not kept.
+
 ## D-770: Minigames as a dependency of Manifest elements
 
 - No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.

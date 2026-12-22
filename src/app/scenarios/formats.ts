@@ -1,5 +1,5 @@
 import { GAME_TYPES, gameLabel } from "../../workweek";
-import { PACKAGE_FORMAT, VARIANTS_FORMAT } from "../../workweek";
+import { AVATARS_FORMAT, PACKAGE_FORMAT, VARIANTS_FORMAT } from "../../workweek";
 
 /** The section of the scenario an element sits in (SCR-054, SCR-400); `package` is the `.scnr`. */
 export type FormatGroup = "package" | "blueprint" | "library" | "manifest";
@@ -174,11 +174,19 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "how a finished week ends",
   },
   {
+    format: AVATARS_FORMAT,
+    label: "Avatars",
+    group: "manifest",
+    depends: [],
+    about: "the players",
+  },
+  {
     format: VARIANTS_FORMAT,
     label: "Variants",
     group: "manifest",
     depends: [
       FLOOR,
+      AVATARS_FORMAT,
       "9to5-setup",
       "9to5-furnishing-layout",
       "9to5-player-schedule-setup",
@@ -188,8 +196,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-access",
       "9to5-endings",
     ],
-    about:
-      "the avatars, and the ways to play: job, intro text, start room and manifest elements used",
+    about: "the ways to play: job, intro, start room, elements",
   },
 ];
 
@@ -218,6 +225,7 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
     FLOOR,
     // Daily objectives name tasks and epics.
     TASK_BANK,
+    AVATARS_FORMAT,
     "9to5-setup",
     "9to5-furnishing-layout",
     "9to5-player-schedule-setup",

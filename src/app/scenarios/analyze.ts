@@ -1,4 +1,5 @@
 import {
+  AVATARS_FORMAT,
   isPackageFile,
   packageName,
   readPackage,
@@ -230,6 +231,7 @@ function filesOfFormat(pkg: ScenarioPackage, format: string): readonly string[] 
     return Array.isArray(v) ? v.map((p) => p.file) : [];
   }
   const cfg = CFG_KEY[format];
+  if (format === AVATARS_FORMAT) return pkg.avatarsFile === undefined ? [] : [pkg.avatarsFile];
   if (cfg === undefined) return pkg.variantsFile === undefined ? [] : [pkg.variantsFile];
   return pkg.variants.flatMap((v) => v.config[cfg] ?? []);
 }
@@ -247,6 +249,8 @@ function countGroup(
   const found = new Set([...files.values()].map(formatOf));
   const has = (format: string): boolean => {
     if (!pkg) return found.has(format);
+    // A version 2 variants file holds the avatars itself.
+    if (format === AVATARS_FORMAT && pkg.avatarsFile === undefined) return pkg.avatars.length > 0;
     const named = filesOfFormat(pkg, format);
     return named.length > 0 && named.every((n) => files.has(n));
   };
@@ -405,6 +409,7 @@ export interface FileLayout {
 function rolesOf(pkg: ScenarioPackage): Map<string, FileGroup> {
   const roles = new Map<string, FileGroup>([[pkg.blueprint, "blueprint"]]);
   if (pkg.variantsFile !== undefined) roles.set(pkg.variantsFile, "setup");
+  if (pkg.avatarsFile !== undefined) roles.set(pkg.avatarsFile, "setup");
   if (pkg.library) {
     const { puzzleBanks, ...banks } = pkg.library;
     for (const p of Object.values(banks)) if (p !== undefined) roles.set(p, "library");
@@ -463,9 +468,11 @@ export function layoutFiles(row: ScenarioSummary, docs: ReadonlyMap<string, unkn
       ? 0
       : n.split("/").pop() === "variants.json"
         ? 1
-        : n.split("/").pop() === "setup.json"
+        : n.split("/").pop() === "avatars.json"
           ? 2
-          : 3;
+          : n.split("/").pop() === "setup.json"
+            ? 3
+            : 4;
   setupFiles.push(...([...names].some(isPackageFile) ? [] : [meta]));
   const blanks = blankFiles(pkg, names, docs);
   for (const [path, format] of blanks) {

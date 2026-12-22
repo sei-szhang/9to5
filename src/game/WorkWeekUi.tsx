@@ -3,6 +3,9 @@ import { useEffect, useState } from "preact/hooks";
 import { MeetingCard } from "./Calendar";
 import {
   arrangeTasks,
+  groupTasks,
+  type EpicTask,
+  type EpicView,
   DIFFICULTY_COLORS,
   rewardText,
   minutesLeft,
@@ -42,6 +45,8 @@ export function OfferCard(props: {
   const t = offer.task;
   const can = run.canAccept(offer.id);
   const unlocks = run.access.rewardNames(t.reward.unlock);
+  const waitingFor = run.missingRequirements(t);
+  const epic = run.files.taskBank.epics?.find((e) => e.id === t.epicId);
   const status =
     offer.status === "accepted"
       ? "Accepted"
@@ -49,13 +54,16 @@ export function OfferCard(props: {
         ? "Expired"
         : can
           ? undefined
-          : "Not available now";
+          : waitingFor.length > 0
+            ? `Requires ${waitingFor.join(", ")}`
+            : "Not available now";
   return (
     <div class="ww-offer">
       <div class="ww-offer__head">
         <strong>{t.title}</strong>
         <span class="ww-offer__difficulty">{t.difficulty}</span>
       </div>
+      {epic ? <p class="ww-offer__epic">Part of {epic.name}</p> : null}
       <p class="ww-offer__desc">{t.description}</p>
       <dl class="ww-offer__facts">
         <dt>EP</dt>
@@ -236,6 +244,7 @@ export function TasksList(props: {
     return <p class="computer__note">No tasks yet. Accept offers in Inbox or from coworkers.</p>;
   }
   const shown = arrangeTasks(all, filters, sort.key, sort.dir);
+  const groups = groupTasks(all, shown, run.epics(), filters);
   const set = (patch: Partial<TaskFilters>): void => {
     setFilters({ ...filters, ...patch });
   };
@@ -249,8 +258,8 @@ export function TasksList(props: {
   return (
     <div class="ww-tasklist">
       <TaskFilterBar filters={filters} set={set} />
-      {shown.length === 0 ? <p class="computer__note">No tasks match these filters.</p> : null}
-      {shown.length > 0 ? (
+      {groups.length === 0 ? <p class="computer__note">No tasks match these filters.</p> : null}
+      {groups.length > 0 ? (
         <table class="ww-table">
           <thead>
             <tr>
@@ -277,14 +286,79 @@ export function TasksList(props: {
               })}
             </tr>
           </thead>
-          <tbody>
-            {shown.map((a) => (
-              <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} />
-            ))}
-          </tbody>
+          {groups.map((g) =>
+            g.kind === "task" ? (
+              <tbody key={g.attempt.id}>
+                <TaskRow run={run} attempt={g.attempt} onOpen={props.onOpen} />
+              </tbody>
+            ) : (
+              <tbody key={g.view.epic.id} class="ww-epic" data-epic={g.view.epic.id}>
+                <EpicHeader run={run} view={g.view} />
+                {g.attempts.map((a) => (
+                  <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} />
+                ))}
+                {g.upcoming.map((t) => (
+                  <UpcomingRow key={t.task.id} item={t} />
+                ))}
+              </tbody>
+            ),
+          )}
         </table>
       ) : null}
     </div>
+  );
+}
+
+/** The epic's heading row: name, description, progress and what finishing it pays. */
+function EpicHeader(props: { readonly run: WorkWeekRun; readonly view: EpicView }): JSX.Element {
+  const { epic, tasks, done } = props.view;
+  const reward = epic.reward;
+  const unlocks = props.run.access.rewardNames(reward?.unlock);
+  const complete = done === tasks.length;
+  return (
+    <tr class="ww-epic__head">
+      <th scope="rowgroup" colSpan={COLUMNS.length}>
+        <div class="ww-table__task">
+          <strong>{epic.name}</strong>
+          <span class="ww-epic__progress">
+            {done} of {tasks.length} done
+          </span>
+          <progress max={tasks.length} value={done} aria-label={`${epic.name} progress`} />
+          <span class="ww-tasks__meta">{epic.description}</span>
+          {reward ? (
+            <span class="ww-tasks__meta">
+              {complete ? "Epic reward earned" : "Epic reward"}: EP {reward.ep} · PP {reward.pp}
+              {unlocks.length > 0 ? ` · unlocks ${unlocks.join(", ")}` : ""}
+            </span>
+          ) : null}
+        </div>
+      </th>
+    </tr>
+  );
+}
+
+/** A task of a started epic that the player has not accepted yet. */
+function UpcomingRow(props: { readonly item: EpicTask }): JSX.Element {
+  const { task: t, state, waitingFor } = props.item;
+  return (
+    <tr class="ww-table__row ww-epic__next" data-epic-task={t.id} data-status={state}>
+      <th scope="row">
+        <div class="ww-table__task">
+          <strong>{t.title}</strong>
+          <span class="ww-tasks__meta">
+            {state === "locked" ? `Requires ${waitingFor.join(", ")}` : "Not accepted yet"}
+          </span>
+        </div>
+      </th>
+      <td>{TYPE_LABELS[t.activity.type]}</td>
+      <td>
+        <span class="ww-tasks__diff">{t.difficulty}</span>
+      </td>
+      <td class="ww-table__num">{t.reward.ep}</td>
+      <td class="ww-table__num">{t.reward.ppMax}</td>
+      <td>{state === "locked" ? "Locked" : "Open"}</td>
+      <td />
+    </tr>
   );
 }
 

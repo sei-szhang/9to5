@@ -39,7 +39,13 @@ import {
 import { EventLog } from "../../src/game/events";
 import { recordInteraction } from "../../src/game/interactions";
 import { RunStats } from "../../src/game/run-stats";
-import { revealNotice, rewardNotice, talkNotice, unlockNotice } from "../../src/game/WorkWeekLayer";
+import {
+  epicNotice,
+  revealNotice,
+  rewardNotice,
+  talkNotice,
+  unlockNotice,
+} from "../../src/game/WorkWeekLayer";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
 import {
   entranceSpot,
@@ -142,6 +148,9 @@ export class Playtest {
     });
     this.run.onTalkDone((t) => {
       this.notify("reward", talkNotice(t));
+    });
+    this.run.onEpicCompleted((e) => {
+      this.notify("reward", epicNotice(e));
     });
     this.run.onCompleted((a) => {
       this.notify("reward", rewardNotice(a));

@@ -262,3 +262,4 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - The popup opens with the variant's own avatar; Just Play opens with both on Random.
 - The editor warns (does not block) when an avatar decides a Monday goal or Reputation floor before the day begins. Built-in scenarios have no such warning.
 - The single-variant tests offer Alice and Bob, both neutral; Full Scenario Test adds Joy as its sample of strengths. Daily objectives test adds Joy (stronger) and Rex (weaker) beside the neutral Nia and Vic.
+- The start popup shows only the final starting values of the chosen combination, never an avatar's adjustments (human asked). With a random avatar they are shown only when all avatars give the same.

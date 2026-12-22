@@ -90,7 +90,7 @@ try {
   // The avatar radios are visually hidden, so their labels are clicked.
   await picker.getByRole("radio", { name: /Coordinator/ }).check();
   await picker.locator("label", { hasText: "Joy" }).click();
-  await picker.getByText("Joy: Reputation +4").waitFor({ timeout: TIMEOUT });
+  await picker.getByText("Reputation 39").waitFor({ timeout: TIMEOUT });
   await picker.getByRole("radio", { name: /Analyst/ }).check();
   await picker.locator("label", { hasText: "Alice" }).click();
   await shot("2b-variant-popup");

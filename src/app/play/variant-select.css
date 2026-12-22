@@ -30,10 +30,6 @@
   padding: 0;
   border: 0;
 }
-.variants__avatars p {
-  margin: var(--space-2) 0 0;
-  font-size: var(--text-sm);
-}
 .variants__avatar {
   display: grid;
   justify-items: center;

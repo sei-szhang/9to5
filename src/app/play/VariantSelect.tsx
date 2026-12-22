@@ -62,7 +62,7 @@ export function VariantSelect(props: {
         {card ? (
           <Detail
             card={namedCard(card, avatar?.name ?? "your avatar")}
-            adjust={avatar?.adjust}
+            start={startFor(card, avatar, avatars)}
             best={progress.best[card.id]}
           />
         ) : (
@@ -78,13 +78,12 @@ export function VariantSelect(props: {
   );
 }
 
-/** The small avatar picker, with the chosen avatar's strengths and weaknesses under it. */
+/** The small avatar picker. */
 function Avatars(props: {
   readonly avatars: readonly AvatarCard[];
   readonly chosen: string;
   readonly onChoose: (id: string) => void;
 }): JSX.Element {
-  const chosen = props.avatars.find((a) => a.id === props.chosen);
   const option = (id: string, name: string, picture: JSX.Element): JSX.Element => (
     <label class="variants__avatar" key={id}>
       <input
@@ -101,11 +100,6 @@ function Avatars(props: {
       <span>{name}</span>
     </label>
   );
-  const note = !chosen
-    ? "One of the avatars is picked when you start."
-    : chosen.strengths.length > 0
-      ? `${chosen.name}: ${chosen.strengths.join(" · ")}`
-      : `${chosen.name} has no strengths or weaknesses.`;
   return (
     <div class="variants__avatars">
       <fieldset>
@@ -121,16 +115,14 @@ function Avatars(props: {
           </span>,
         )}
       </fieldset>
-      <p class="muted" data-testid="avatar-note">
-        {note}
-      </p>
     </div>
   );
 }
 
 function Detail(props: {
   readonly card: VariantCard;
-  readonly adjust: AvatarCard["adjust"];
+  /** The starting values of the chosen combination; undefined while they are not known. */
+  readonly start: readonly string[] | undefined;
   readonly best: BestScore | undefined;
 }): JSX.Element {
   const { card, best } = props;
@@ -149,7 +141,7 @@ function Detail(props: {
         </p>
       </header>
       <Block heading="Who you are" text={card.role} />
-      <Start values={card.start(props.adjust)} />
+      <Start values={props.start} />
       <Objectives days={card.days} carryOver={card.carryOver} />
       <Block heading="Your goal" text={card.goal} />
       <Block heading="Background" text={card.background} />
@@ -163,7 +155,28 @@ function Detail(props: {
   );
 }
 
-function Start(props: { readonly values: readonly string[] }) {
+/**
+ * What a run starts with, avatar included (only the totals are shown, SCR-620). A random avatar
+ * has no known totals unless every avatar gives the same ones.
+ */
+function startFor(
+  card: VariantCard,
+  chosen: AvatarCard | undefined,
+  avatars: readonly AvatarCard[],
+): readonly string[] | undefined {
+  if (chosen) return card.start(chosen.adjust);
+  const all = avatars.map((a) => card.start(a.adjust));
+  return new Set(all.map((v) => v.join())).size === 1 ? all[0] : undefined;
+}
+
+function Start(props: { readonly values: readonly string[] | undefined }) {
+  if (!props.values)
+    return (
+      <>
+        <h4>You start with</h4>
+        <p>Depends on the avatar picked.</p>
+      </>
+    );
   return props.values.length > 0 ? (
     <>
       <h4>You start with</h4>

@@ -105,26 +105,11 @@ export interface AvatarCard {
   readonly name: string;
   readonly look: ScenarioAvatar["person"];
   readonly adjust: AvatarAdjust | undefined;
-  /** "Warmth +5", one per strength or weakness; empty for a neutral avatar. */
-  readonly strengths: readonly string[];
 }
 
 /** One card per avatar, in file order. */
 export function avatarCards(pkg: ScenarioPackage): readonly AvatarCard[] {
-  return pkg.avatars.map((a) => {
-    const reputation = a.adjust?.reputation;
-    const social = SOCIAL_AXES.flatMap((axis) => {
-      const value = a.adjust?.social?.[axis];
-      return value ? [`${SOCIAL_AXIS_INFO[axis].label} ${signed(value)}`] : [];
-    });
-    return {
-      id: a.id,
-      name: a.name,
-      look: a.person,
-      adjust: a.adjust,
-      strengths: [...(reputation ? [`Reputation ${signed(reputation)}`] : []), ...social],
-    };
-  });
+  return pkg.avatars.map((a) => ({ id: a.id, name: a.name, look: a.person, adjust: a.adjust }));
 }
 
 /** The names the blueprint gives a floor and a room, else their ids. */

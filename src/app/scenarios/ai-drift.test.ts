@@ -67,6 +67,12 @@ describe("Create from AI stays in step with the schemas", () => {
     expect(whole.instructions.length).toBeLessThan(6500);
   });
 
+  it("states the rule on violence and real people in every prompt", () => {
+    for (const pack of [whole, ...FORMATS.map((f) => packOf(f.format))]) {
+      expect(pack.instructions).toContain("No violence or harm, and no real person");
+    }
+  });
+
   it("asks before writing", () => {
     for (const f of FORMATS) {
       expect(packOf(f.format).instructions).toContain("ask me whatever is not already clear");

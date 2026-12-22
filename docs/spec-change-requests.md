@@ -1697,3 +1697,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: the music player shows on every screen except a run, the Scenario Editor included, and the music now plays there too. On Library → Audio → Preview the music waits and the player's buttons are disabled; leaving the tab resumes from the same place if it was playing. Each preview row starts with its Play button.
 - Reason: human asked for it.
 - Impact on other modules / phases: `app` only.
+
+## SCR-940: MIT license and acceptable-use rules
+
+- Date / milestone: 2026-12-22 / demo preparation.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md (non-goals, NFR-UX-02, new §5.1 with NFR-USE-01 to 03).
+- Change: the repository has an MIT `LICENSE`. The game must not be used to simulate violence or
+  harm; a scenario uses no real person without their consent; real building data and personal
+  details go only to an AI model approved for their classification. The README states the rules and
+  every Create from AI prompt carries the first two.
+- Reason: human asked.
+- Impact on other modules / phases: `app` prompt text only. No data format changes.

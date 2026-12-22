@@ -22,6 +22,8 @@ export type Cell = readonly [number, number];
 interface Level {
   readonly id: string;
   readonly difficulty: "easy" | "medium" | "hard";
+  /** Time limit (SCR-760); a level without one is untimed unless its game always has a clock. */
+  readonly seconds?: number | undefined;
 }
 
 /** A face of Meeting Memory: someone in the people bank, or a person made up for the level. */
@@ -35,18 +37,50 @@ export interface Levels {
     readonly secondsPerEmail: number;
     readonly emails: readonly { readonly subject: string; readonly urgent: boolean }[];
   };
-  "cable-connect": Level & { readonly pairs: readonly (readonly [Cell, Cell])[] };
-  "stapler-timing": Level & { readonly zoneWidth: number; readonly sweepSeconds: number };
+  "cable-connect": Level & {
+    /** Side of the grid, 5 when left out. */
+    readonly size?: number | undefined;
+    readonly pairs: readonly (readonly [Cell, Cell])[];
+    /** Cells no cable may cross. */
+    readonly walls?: readonly Cell[] | undefined;
+  };
+  "stapler-timing": Level & {
+    readonly zoneWidth: number;
+    readonly sweepSeconds: number;
+    readonly hits?: number | undefined;
+    readonly presses?: number | undefined;
+    /** How far the green zone travels to each side of the middle (share of the bar). */
+    readonly zoneSwing?: number | undefined;
+    readonly swingSeconds?: number | undefined;
+    /** The zone's width is multiplied by this after every hit. */
+    readonly shrink?: number | undefined;
+    /** How much the marker speeds up and slows down, 0 (even) to 0.6. */
+    readonly surge?: number | undefined;
+  };
   "spreadsheet-sum": Level & {
+    /** Cells to pick each round, 2 when left out. */
+    readonly pick?: number | undefined;
     readonly rounds: readonly { readonly cells: readonly number[]; readonly target: number }[];
   };
   "meeting-memory": Level & {
     readonly seconds: number;
-    /** The four faces to match (SCR-711); left out, they are drawn from the scenario's coworkers. */
+    /** Pairs to find, 4 when left out (or as many as `people` names). */
+    readonly pairs?: number | undefined;
+    /** Seconds every card is shown before the clock starts. */
+    readonly preview?: number | undefined;
+    /** After this many misses, two face-down cards change places. */
+    readonly swapEvery?: number | undefined;
+    /** The faces to match (SCR-711); left out, they are drawn from the scenario's coworkers. */
     readonly people?: readonly MemoryFace[] | undefined;
   };
   "copier-jam": Level & { readonly tiles: readonly number[] };
-  "coffee-run": Level & { readonly seconds: number; readonly obstacles: readonly number[] };
+  "coffee-run": Level & {
+    readonly seconds: number;
+    /** For each obstacle, the lane it is in, or the two lanes it blocks. */
+    readonly obstacles: readonly (number | readonly number[])[];
+    /** Seconds an obstacle is in sight before it arrives, 1.8 when left out. */
+    readonly sight?: number | undefined;
+  };
   "spot-the-typo": Level & { readonly memo: string; readonly typos: readonly string[] };
   "calendar-tetris": Level & {
     readonly rows: number;
@@ -69,9 +103,9 @@ export interface Answers {
   "inbox-sort": readonly (boolean | null)[];
   /** For each pair, the cells of its cable from one end to the other (empty: not laid). */
   "cable-connect": readonly (readonly Cell[])[];
-  /** Marker position (0 to 1) at each press. */
+  /** Seconds on the game's clock at each press. */
   "stapler-timing": readonly number[];
-  /** For each round, the two picked cell indices. */
+  /** For each round, the picked cell indices. */
   "spreadsheet-sum": readonly (readonly number[])[];
   /** Number of pairs matched. */
   "meeting-memory": number;

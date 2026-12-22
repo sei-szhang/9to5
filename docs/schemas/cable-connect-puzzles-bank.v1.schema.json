@@ -41,7 +41,7 @@
                 "items": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 4
+                  "maximum": 6
                 },
                 "minItems": 2,
                 "maxItems": 2
@@ -50,7 +50,34 @@
               "maxItems": 2
             },
             "minItems": 3,
-            "maxItems": 3
+            "maxItems": 6
+          },
+          "size": {
+            "description": "Side of the grid, 5 when left out.",
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 7
+          },
+          "walls": {
+            "description": "Cells no cable may cross.",
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "maxItems": 12
+          },
+          "seconds": {
+            "description": "Time limit. Left out, the level is untimed.",
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 30
           }
         },
         "required": [

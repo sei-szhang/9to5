@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   blockFits,
   drawCable,
+  findLevel,
   gameLabel,
   loadPackage,
   MINIGAME_TYPES,
@@ -156,9 +157,8 @@ function coworkerFor(scenario: Scenario, gameType: string): string {
 function win(g: Playtest, scenario: Scenario, id: string): string | undefined {
   const sudoku = g.run.attempts.get(id)?.sudoku;
   if (!sudoku) return g.playGame(id);
-  const level = scenario.files.puzzleBanks
-    .flatMap((b) => b.puzzles as readonly SudokuPuzzle[])
-    .find((p) => p.id === sudoku.puzzleId);
+  const level = findLevel(scenario.files, sudoku.gameType, sudoku.puzzleId) as
+    SudokuPuzzle | undefined;
   g.run.setBoard(id, level?.solution ?? []);
   return g.run.submitSudoku(id);
 }

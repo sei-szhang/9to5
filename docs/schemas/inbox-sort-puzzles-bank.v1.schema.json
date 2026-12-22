@@ -34,7 +34,7 @@
           },
           "secondsPerEmail": {
             "type": "number",
-            "minimum": 1.5,
+            "minimum": 1.2,
             "maximum": 3.5
           },
           "emails": {
@@ -57,8 +57,8 @@
               ],
               "additionalProperties": false
             },
-            "minItems": 8,
-            "maxItems": 8
+            "minItems": 6,
+            "maxItems": 12
           }
         },
         "required": [

@@ -1,0 +1,334 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "shared-spreadsheet-sum",
+  "gameType": "spreadsheet-sum",
+  "puzzles": [
+    {
+      "id": "spreadsheet-sum-easy-01",
+      "difficulty": "easy",
+      "seconds": 30,
+      "rounds": [
+        { "cells": [14, 17, 9, 15], "target": 24 },
+        { "cells": [11, 13, 16, 19], "target": 29 },
+        { "cells": [12, 5, 10, 19], "target": 31 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-02",
+      "difficulty": "easy",
+      "seconds": 28,
+      "rounds": [
+        { "cells": [13, 10, 3, 15], "target": 28 },
+        { "cells": [13, 7, 16, 29], "target": 36 },
+        { "cells": [24, 18, 16, 12], "target": 42 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-03",
+      "difficulty": "easy",
+      "seconds": 30,
+      "rounds": [
+        { "cells": [11, 13, 20, 19, 14, 8], "target": 31 },
+        { "cells": [16, 3, 17, 12, 6, 20], "target": 29 },
+        { "cells": [12, 15, 5, 19, 17, 9], "target": 28 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-04",
+      "difficulty": "easy",
+      "seconds": 29,
+      "rounds": [
+        { "cells": [20, 21, 9, 3, 16, 17], "target": 38 },
+        { "cells": [27, 28, 3, 4, 6, 16], "target": 20 },
+        { "cells": [11, 3, 8, 19, 10, 22], "target": 11 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-05",
+      "difficulty": "easy",
+      "seconds": 28,
+      "rounds": [
+        { "cells": [28, 44, 41, 45, 15, 43], "target": 88 },
+        { "cells": [17, 18, 41, 6, 8, 21], "target": 49 },
+        { "cells": [47, 31, 19, 5, 44, 13], "target": 91 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-06",
+      "difficulty": "easy",
+      "seconds": 27,
+      "rounds": [
+        { "cells": [22, 38, 37, 52, 54, 25], "target": 60 },
+        { "cells": [41, 8, 29, 25, 15, 30], "target": 33 },
+        { "cells": [18, 33, 17, 19, 28, 49], "target": 77 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-07",
+      "difficulty": "easy",
+      "seconds": 26,
+      "rounds": [
+        { "cells": [25, 50, 74, 59, 12, 8], "target": 84 },
+        { "cells": [66, 37, 18, 57, 72, 60], "target": 103 },
+        { "cells": [28, 60, 23, 26, 56, 72], "target": 54 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-08",
+      "difficulty": "easy",
+      "seconds": 25,
+      "rounds": [
+        { "cells": [83, 89, 74, 68, 24, 34], "target": 163 },
+        { "cells": [48, 92, 45, 41, 53, 9], "target": 133 },
+        { "cells": [76, 40, 47, 10, 14, 33], "target": 80 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-09",
+      "difficulty": "easy",
+      "seconds": 30,
+      "rounds": [
+        { "cells": [15, 38, 10, 11, 12, 25], "target": 37 },
+        { "cells": [10, 33, 42, 5, 22, 15], "target": 75 },
+        { "cells": [27, 50, 36, 7, 39, 23], "target": 30 },
+        { "cells": [12, 37, 16, 35, 8, 26], "target": 20 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-easy-10",
+      "difficulty": "easy",
+      "seconds": 29,
+      "rounds": [
+        { "cells": [77, 23, 27, 60, 30, 18], "target": 45 },
+        { "cells": [10, 76, 86, 73, 67, 74], "target": 96 },
+        { "cells": [33, 17, 70, 25, 15, 67], "target": 100 },
+        { "cells": [40, 27, 37, 78, 59, 34], "target": 118 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-01",
+      "difficulty": "medium",
+      "seconds": 28,
+      "rounds": [
+        { "cells": [55, 32, 59, 38, 43, 24, 58, 8], "target": 91 },
+        { "cells": [14, 42, 33, 35, 23, 57, 27, 50], "target": 65 },
+        { "cells": [13, 8, 38, 29, 52, 50, 33, 44], "target": 52 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-02",
+      "difficulty": "medium",
+      "seconds": 27,
+      "rounds": [
+        { "cells": [78, 26, 88, 50, 99, 30, 68, 79], "target": 105 },
+        { "cells": [13, 87, 77, 98, 78, 25, 73, 43], "target": 102 },
+        { "cells": [70, 19, 62, 80, 32, 54, 31, 56], "target": 124 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-03",
+      "difficulty": "medium",
+      "seconds": 30,
+      "rounds": [
+        { "cells": [49, 50, 23, 48, 24, 12, 56, 38], "target": 36 },
+        { "cells": [55, 52, 7, 56, 40, 18, 49, 59], "target": 73 },
+        { "cells": [43, 57, 31, 47, 46, 20, 28, 14], "target": 59 },
+        { "cells": [24, 45, 31, 39, 9, 18, 36, 58], "target": 84 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-04",
+      "difficulty": "medium",
+      "seconds": 29,
+      "rounds": [
+        { "cells": [41, 30, 32, 34, 57, 45, 50, 18], "target": 73 },
+        { "cells": [33, 87, 55, 66, 86, 16, 30, 46], "target": 173 },
+        { "cells": [36, 24, 71, 13, 35, 37, 91, 26], "target": 128 },
+        { "cells": [48, 69, 75, 40, 68, 16, 65, 67], "target": 107 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-05",
+      "difficulty": "medium",
+      "seconds": 28,
+      "rounds": [
+        { "cells": [152, 44, 65, 41, 193, 27, 75, 128], "target": 71 },
+        { "cells": [180, 38, 144, 149, 42, 150, 53, 95], "target": 275 },
+        { "cells": [147, 164, 152, 110, 121, 162, 41, 127], "target": 151 },
+        { "cells": [80, 117, 32, 98, 108, 101, 70, 186], "target": 287 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-06",
+      "difficulty": "medium",
+      "seconds": 28,
+      "rounds": [
+        { "cells": [61, 29, 40, 17, 43, 14, 70, 69, 55], "target": 78 },
+        { "cells": [60, 11, 24, 17, 59, 42, 72, 64, 75], "target": 114 },
+        { "cells": [67, 62, 93, 82, 39, 36, 33, 98, 66], "target": 165 },
+        { "cells": [34, 36, 49, 37, 14, 44, 20, 60, 12], "target": 32 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-07",
+      "difficulty": "medium",
+      "seconds": 27,
+      "rounds": [
+        { "cells": [41, 170, 118, 131, 117, 66, 86, 181, 160], "target": 222 },
+        { "cells": [87, 23, 141, 183, 28, 127, 21, 152, 37], "target": 51 },
+        { "cells": [76, 112, 181, 191, 129, 136, 155, 183, 177], "target": 303 },
+        { "cells": [142, 153, 175, 39, 88, 165, 61, 130, 43], "target": 253 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-08",
+      "difficulty": "medium",
+      "seconds": 26,
+      "rounds": [
+        { "cells": [179, 259, 150, 224, 288, 248, 484, 445, 201], "target": 669 },
+        { "cells": [78, 242, 334, 472, 114, 165, 447, 327, 451], "target": 412 },
+        { "cells": [58, 488, 255, 93, 291, 51, 287, 195, 277], "target": 539 },
+        { "cells": [68, 490, 463, 122, 211, 196, 99, 269, 97], "target": 585 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-09",
+      "difficulty": "medium",
+      "seconds": 30,
+      "rounds": [
+        { "cells": [72, 13, 70, 10, 39, 94, 28, 82, 27], "target": 176 },
+        { "cells": [75, 40, 72, 80, 16, 38, 67, 37, 64], "target": 77 },
+        { "cells": [38, 70, 17, 74, 28, 57, 47, 60, 62], "target": 102 },
+        { "cells": [86, 79, 20, 83, 24, 58, 53, 91, 11], "target": 110 },
+        { "cells": [55, 92, 97, 64, 65, 13, 59, 74, 39], "target": 136 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-medium-10",
+      "difficulty": "medium",
+      "seconds": 29,
+      "rounds": [
+        { "cells": [281, 301, 177, 106, 470, 134, 283, 293, 71], "target": 564 },
+        { "cells": [175, 201, 272, 354, 315, 118, 62, 105, 466], "target": 473 },
+        { "cells": [135, 120, 216, 76, 369, 406, 358, 228, 165], "target": 393 },
+        { "cells": [455, 124, 364, 434, 399, 52, 83, 339, 350], "target": 391 },
+        { "cells": [481, 121, 395, 462, 71, 113, 122, 232, 458], "target": 603 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-01",
+      "difficulty": "hard",
+      "seconds": 28,
+      "pick": 3,
+      "rounds": [
+        { "cells": [3, 23, 18, 15, 21, 27], "target": 54 },
+        { "cells": [7, 5, 30, 22, 25, 6], "target": 33 },
+        { "cells": [13, 27, 26, 16, 24, 8], "target": 51 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-02",
+      "difficulty": "hard",
+      "seconds": 27,
+      "pick": 3,
+      "rounds": [
+        { "cells": [17, 11, 42, 30, 47, 49], "target": 94 },
+        { "cells": [27, 30, 23, 46, 41, 43], "target": 119 },
+        { "cells": [32, 41, 11, 37, 46, 44], "target": 101 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-03",
+      "difficulty": "hard",
+      "seconds": 28,
+      "pick": 3,
+      "rounds": [
+        { "cells": [18, 7, 10, 19, 28, 6, 13, 30], "target": 30 },
+        { "cells": [4, 17, 13, 23, 28, 22, 9, 6], "target": 33 },
+        { "cells": [8, 14, 23, 10, 17, 30, 12, 26], "target": 32 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-04",
+      "difficulty": "hard",
+      "seconds": 27,
+      "pick": 3,
+      "rounds": [
+        { "cells": [17, 49, 29, 5, 48, 46, 8, 32], "target": 111 },
+        { "cells": [33, 30, 20, 6, 37, 8, 17, 9], "target": 90 },
+        { "cells": [27, 31, 30, 12, 41, 47, 34, 24], "target": 80 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-05",
+      "difficulty": "hard",
+      "seconds": 28,
+      "pick": 3,
+      "rounds": [
+        { "cells": [40, 29, 39, 30, 38, 19, 20, 42, 37], "target": 115 },
+        { "cells": [9, 36, 34, 5, 27, 39, 21, 48, 40], "target": 122 },
+        { "cells": [30, 7, 25, 23, 42, 27, 15, 47, 16], "target": 60 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-06",
+      "difficulty": "hard",
+      "seconds": 27,
+      "pick": 3,
+      "rounds": [
+        { "cells": [75, 68, 54, 66, 29, 70, 22, 71, 93], "target": 159 },
+        { "cells": [29, 28, 96, 60, 65, 78, 62, 36, 70], "target": 125 },
+        { "cells": [13, 82, 45, 94, 90, 74, 42, 99, 37], "target": 129 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-07",
+      "difficulty": "hard",
+      "seconds": 29,
+      "pick": 3,
+      "rounds": [
+        { "cells": [31, 18, 10, 34, 25, 43, 17, 35], "target": 109 },
+        { "cells": [25, 40, 50, 39, 24, 8, 47, 6], "target": 85 },
+        { "cells": [9, 7, 31, 24, 34, 18, 36, 22], "target": 78 },
+        { "cells": [28, 12, 36, 9, 42, 41, 40, 30], "target": 76 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-08",
+      "difficulty": "hard",
+      "seconds": 28,
+      "pick": 3,
+      "rounds": [
+        { "cells": [61, 58, 66, 15, 62, 47, 74, 10], "target": 179 },
+        { "cells": [83, 32, 87, 55, 14, 75, 17, 99], "target": 200 },
+        { "cells": [76, 19, 9, 28, 17, 56, 79, 55], "target": 107 },
+        { "cells": [85, 88, 54, 79, 10, 81, 58, 60], "target": 222 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-09",
+      "difficulty": "hard",
+      "seconds": 28,
+      "pick": 3,
+      "rounds": [
+        { "cells": [14, 49, 7, 50, 16, 5, 28, 40, 27], "target": 115 },
+        { "cells": [30, 7, 14, 35, 23, 9, 50, 40, 19], "target": 113 },
+        { "cells": [38, 29, 26, 35, 50, 40, 5, 22, 6], "target": 54 },
+        { "cells": [48, 31, 35, 26, 33, 12, 38, 44, 13], "target": 84 }
+      ]
+    },
+    {
+      "id": "spreadsheet-sum-hard-10",
+      "difficulty": "hard",
+      "seconds": 27,
+      "pick": 3,
+      "rounds": [
+        { "cells": [46, 67, 65, 86, 64, 76, 13, 59, 83], "target": 139 },
+        { "cells": [82, 46, 18, 52, 10, 76, 12, 66, 23], "target": 180 },
+        { "cells": [94, 17, 70, 79, 99, 62, 10, 37, 30], "target": 116 },
+        { "cells": [60, 14, 38, 21, 15, 19, 79, 39, 24], "target": 75 }
+      ]
+    }
+  ]
+}

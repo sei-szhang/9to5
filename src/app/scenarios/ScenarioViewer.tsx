@@ -17,7 +17,7 @@ import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { AiPane } from "./AiPane";
 import { byGame, dependenciesOf, peekFormat, PUZZLE_BANK, tabLabels } from "./formats";
 import { AvatarEditor } from "./visual/AvatarEditor";
-import { PuzzlePreviewTab } from "./PuzzlePreviewTab";
+import { PuzzlePreviewTab, SharedLevelsTab } from "./PuzzlePreviewTab";
 import { checkVersions, type VersionProblem } from "./versions";
 import { JsonFile } from "./JsonFile";
 import { SchemaView } from "./SchemaView";
@@ -1008,6 +1008,8 @@ const PICTURE_LAYOUT = "9to5-picture-layout";
 
 /** The Library sub-tab that holds every puzzle bank, one tab per game below it (SCR-652). */
 const GAMES_TAB = "minigames:";
+/** The tab under Minigames that plays the levels built into the game (SCR-760). */
+const SHARED_TAB = "minigames:shared";
 
 /**
  * A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. In the
@@ -1023,9 +1025,12 @@ function FileTabs(
   const { assets } = props;
   const { bank, games, files } = tabOrder(props.files, props.formatOf, (n) => props.texts.get(n));
   const assetsId = assets ? (bank ?? ASSETS_TAB) : undefined;
+  // Only the Library has the Assets tab, and only it has the minigames.
+  const shared = assets ? [SHARED_TAB] : [];
+  const inner = [...shared, ...games];
   // A Library without a furnishing bank still has its Assets tab, for the models.
   const added = assetsId !== undefined && bank === undefined ? [assetsId] : [];
-  const ids = [...added, ...files, ...games];
+  const ids = [...added, ...files, ...inner];
   const current = ids.find((n) => n === props.picked) ?? ids[0];
   if (current === undefined) return <p class="muted">{props.empty}</p>;
   const fileTab = (n: string, label: string) => ({
@@ -1034,16 +1039,20 @@ function FileTabs(
     dirty: props.texts.get(n) !== props.baseline.get(n),
     missing: !props.texts.has(n),
   });
-  const inGames = games.includes(current);
+  const inGames = inner.includes(current);
   const gameTabs = games.map((n) => fileTab(n, props.labels.get(n) ?? n));
-  const top = [...ids.filter((n) => !games.includes(n)), ...(games.length > 0 ? [GAMES_TAB] : [])];
+  const innerTabs = [
+    ...shared.map((id) => ({ id, label: "Built in", dirty: false, missing: false })),
+    ...gameTabs,
+  ];
+  const top = [...ids.filter((n) => !inner.includes(n)), ...(inner.length > 0 ? [GAMES_TAB] : [])];
   return (
     <div class="scn-nested">
       <Tabs
         nested
         active={inGames ? GAMES_TAB : current}
         onPick={(id) => {
-          props.onPick(id === GAMES_TAB ? (games[0] ?? id) : id);
+          props.onPick(id === GAMES_TAB ? (inner[0] ?? id) : id);
         }}
         items={top.map((n) => {
           if (n === GAMES_TAB) {
@@ -1057,20 +1066,24 @@ function FileTabs(
           return { ...tab, dirty: tab.dirty || unsaved };
         })}
       />
-      {inGames ? <Tabs nested active={current} onPick={props.onPick} items={gameTabs} /> : null}
-      <FileBody
-        // Avatars start afresh, so they open in their visual editor whatever was open before.
-        key={
-          current === assetsId
-            ? "assets"
-            : props.formatOf(current) === AVATARS_FORMAT
-              ? "avatars"
-              : "file"
-        }
-        {...props}
-        current={current}
-        glb={current === assetsId ? assets : undefined}
-      />
+      {inGames ? <Tabs nested active={current} onPick={props.onPick} items={innerTabs} /> : null}
+      {current === SHARED_TAB ? (
+        <SharedLevelsTab texts={props.texts} />
+      ) : (
+        <FileBody
+          // Avatars start afresh, so they open in their visual editor whatever was open before.
+          key={
+            current === assetsId
+              ? "assets"
+              : props.formatOf(current) === AVATARS_FORMAT
+                ? "avatars"
+                : "file"
+          }
+          {...props}
+          current={current}
+          glb={current === assetsId ? assets : undefined}
+        />
+      )}
     </div>
   );
 }
@@ -1162,7 +1175,10 @@ function subTabs(
     ...(format === IMAGE_BANK || format === PICTURE_LAYOUT || (format === PUZZLE_BANK && hasFile)
       ? [{ id: "preview" as const, label: "Preview", dirty: false }]
       : []),
-    ...(hasFile ? [{ id: "ai" as const, label: "Create from AI", dirty: false }] : []),
+    // Minigame levels are built in, so no AI is asked to write them (SCR-760).
+    ...(hasFile && format !== PUZZLE_BANK
+      ? [{ id: "ai" as const, label: "Create from AI", dirty: false }]
+      : []),
   ];
 }
 

@@ -85,7 +85,10 @@ Anything read or answered is a **white** window with a colored title bar and 10 
 serif face, task and minigame green `#1e4a2b`. Meeting, task list and calendar follow the same
 pattern. Desktop apps are 52 px rounded purple icons (`#7e57c2`) with labels. Availability badges:
 chat `#3d4652`, work talk `#2e6b57`, task `#8a5a14`, meeting `#5e35b1`, each with icon and text.
-Offers are pale cards (`#f1f3f6`). Minigame pieces use `#1d4ed8` for player entries.
+Offers are pale cards (`#f1f3f6`). Work talk odds sit on a white
+strip in each answer: green `#1f7a3d` gain, red-striped loss, percent inside each part, "▲ +N" and
+"−N ▼" at the ends. In the character sheet, Social capital, "Carrying now" and "Log" are each a
+bordered box. Minigame pieces use `#1d4ed8` for player entries.
 
 **3D palette:** floors base `#D9D6CF`, office `#C9CED6`, conference `#C6D3CB`, kitchen `#E3D7C1`,
 restroom `#DDE3E6`; walls `#F2F1ED` with caps `#3A3F47`; doors `#B8875A`; background `#1E2226`;

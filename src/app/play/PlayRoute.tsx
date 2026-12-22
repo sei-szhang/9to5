@@ -19,7 +19,7 @@ import {
   type OpenedFolder,
 } from "../scenarios";
 import type { AppServices } from "../composition-root";
-import { hrefFor, playStartOf, playVariantOf } from "../router";
+import { hrefFor, playAvatarOf, playStartOf, playVariantOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 import { runProgress } from "./run-progress";
 import type { TabSpec } from "../../ui";
@@ -63,6 +63,7 @@ async function loadState(
       { now: new Date().toISOString(), appVersion: __APP_VERSION__ },
       true,
       playVariantOf(location.hash),
+      playAvatarOf(location.hash),
     );
     const who = opened.kind === "scenario" ? opened.scenario.variant?.player.name : undefined;
     services.logger.info(

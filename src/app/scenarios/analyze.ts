@@ -1,4 +1,10 @@
-import { isPackageFile, packageName, readPackage, type ScenarioPackage } from "../../workweek";
+import {
+  isPackageFile,
+  packageName,
+  readPackage,
+  type ScenarioPackage,
+  variantLabel,
+} from "../../workweek";
 import { checkJson } from "../plans/JsonEditor";
 import { FORMATS } from "./formats";
 import { SLOTS } from "./slots";
@@ -101,8 +107,10 @@ export interface ScenarioSummary {
   readonly floors: number | undefined;
   /** The `.scnr` has variants (setups); without them only the blueprint can be played. */
   readonly hasSetup: boolean;
-  /** The variants of the `.scnr` (id and player name), in file order. */
+  /** The variants of the `.scnr` (id and job title), in file order. */
   readonly variants: readonly { readonly id: string; readonly name: string }[];
+  /** The avatars of the `.scnr` (id and name), in file order. */
+  readonly avatars: readonly { readonly id: string; readonly name: string }[];
   readonly elements: Readonly<Record<ElementId, ElementState>>;
   readonly counts: Readonly<Record<CountGroup, GroupCount>>;
   /** Every JSON file of the scenario, by name. */
@@ -337,7 +345,8 @@ export function summarizeScenario(args: {
     premade: args.premade ?? false,
     floors,
     hasSetup: (pkg?.variants.length ?? 0) > 0,
-    variants: pkg?.variants.map((v) => ({ id: v.id, name: v.player.name })) ?? [],
+    variants: pkg?.variants.map((v) => ({ id: v.id, name: variantLabel(v) })) ?? [],
+    avatars: pkg?.avatars.map((a) => ({ id: a.id, name: a.name })) ?? [],
     elements,
     counts: {
       manifest: countGroup("manifest", pkg, files),

@@ -250,11 +250,23 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - Scenarios in `content/test/` and `content/premade/` both have the id `preset/<name>`. Links and stored progress survive the move, and a later move from test to premade. A name is used in only one of the two folders (checked by a test).
 
+## D-690: "Start now" covers tasks from that coworker only
+
+- The button shows for tasks the coworker offered, for as long as they are active, also when the dialog is opened again. Mail tasks start from the task list as before. Meeting tasks already run inside the meeting.
+
 ## D-660: What the spec 2.0 rewrite leaves out
 
 - The Python fixture checker (`check_example.py`) is removed: it no longer matched the formats, and the app's checks and tests cover the same rules.
 - Older schema versions stay in `docs/schemas/` because the app still loads them.
 - Launch Week (not built) and the skill tree (backlog proposal) are not part of the spec.
+
+## D-670: Avatar choices the request did not spell out
+
+- A variant is called by its job title (else its id) in the popup and in the reset settings.
+- The popup opens with the variant's own avatar; Just Play opens with both on Random.
+- The editor warns (does not block) when an avatar decides a Monday goal or Reputation floor before the day begins. Built-in scenarios have no such warning.
+- The single-variant tests offer Alice and Bob, both neutral; Full Scenario Test adds Joy as its sample of strengths. Daily objectives test adds Joy (stronger) and Rex (weaker) beside the neutral Nia and Vic.
+- The start popup shows only the final starting values of the chosen combination, never an avatar's adjustments (human asked). With a random avatar they are shown only when all avatars give the same.
 
 ## D-710: The Full Scenario Test samples a PNG picture
 

@@ -20,6 +20,8 @@ import {
   wrapAngle,
   yawAfterDrag,
 } from "./camera-math";
+import { shapeChatCone, type ChatConeShape } from "./chat-cone";
+export type { ChatConeShape } from "./chat-cone";
 import { Character, type CharacterPose } from "./character";
 import { ConnectorLabels } from "./connector-labels";
 import { UseMarks, type OverheadMark, type Usable } from "./use-marks";
@@ -57,14 +59,6 @@ export interface RenderEntity {
   readonly previous: { readonly position: Vec2; readonly facing: number };
   readonly current: { readonly position: Vec2; readonly facing: number };
   readonly pose: CharacterPose;
-}
-
-/** The ground triangle chat aims with: where it starts, which way it points, how wide and far. */
-export interface ChatConeShape {
-  readonly origin: Vec2;
-  readonly facing: number;
-  readonly halfAngle: number;
-  readonly range: number;
 }
 
 /** Per-frame input (doc 07 §8). */
@@ -582,26 +576,7 @@ class ThreeRenderer implements RenderHandle {
       this.coneMesh.renderOrder = 5;
       this.scene.add(this.coneMesh);
     }
-    // A fan of thin triangles from the player out to the arc, so the edge matches the cone test.
-    const steps = 8;
-    const pts: number[] = [];
-    for (let i = 0; i < steps; i += 1) {
-      const a0 = c.facing - c.halfAngle + (2 * c.halfAngle * i) / steps;
-      const a1 = c.facing - c.halfAngle + (2 * c.halfAngle * (i + 1)) / steps;
-      pts.push(
-        c.origin[0],
-        0,
-        c.origin[1],
-        c.origin[0] + Math.cos(a0) * c.range,
-        0,
-        c.origin[1] + Math.sin(a0) * c.range,
-        c.origin[0] + Math.cos(a1) * c.range,
-        0,
-        c.origin[1] + Math.sin(a1) * c.range,
-      );
-    }
-    this.coneMesh.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
-    this.coneMesh.position.y = this.elevation + 0.03;
+    shapeChatCone(this.coneMesh.geometry, c, this.elevation);
     this.coneMesh.visible = true;
     this.coneClock += dt;
     (this.coneMesh.material as THREE.MeshBasicMaterial).opacity =

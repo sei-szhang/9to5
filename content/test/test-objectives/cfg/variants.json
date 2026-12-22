@@ -1,28 +1,84 @@
 {
   "format": "9to5-variants",
-  "version": 1,
+  "version": 2,
   "id": "test-objectives-variants",
+  "avatars": [
+    {
+      "id": "nia",
+      "name": "Nia",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "vic",
+      "name": "Vic",
+      "person": {
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C2403A",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "sad"
+      }
+    },
+    {
+      "id": "joy",
+      "name": "Joy",
+      "person": {
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#2E8B57",
+        "hair": true,
+        "hairColor": "#1c1c1c",
+        "face": "happy"
+      },
+      "adjust": {
+        "reputation": 4,
+        "social": {
+          "warmth": 5
+        }
+      }
+    },
+    {
+      "id": "rex",
+      "name": "Rex",
+      "person": {
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#4A5568",
+        "hair": true,
+        "hairColor": "#a0522d",
+        "face": "sad"
+      },
+      "adjust": {
+        "reputation": -8,
+        "social": {
+          "warmth": -20,
+          "competence": 10
+        }
+      }
+    }
+  ],
   "variants": [
     {
       "id": "nia",
       "helpCooldownHours": 2,
-      "player": {
-        "name": "Nia",
-        "title": "New hire",
-        "startRoom": {
-          "floorId": "f1-floor",
-          "spaceId": "f1-office-west"
-        },
-        "person": {
-          "height": "short",
-          "size": "small",
-          "skinColor": "#f1c9a5",
-          "clothingColor": "#7A4FA3",
-          "hair": true,
-          "hairColor": "#6b3e26",
-          "face": "happy"
-        }
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
       },
+      "avatar": "nia",
       "difficulty": "easy",
       "start": {
         "reputation": 25
@@ -120,7 +176,7 @@
       "intro": {
         "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
         "level": "Objectives test.",
-        "role": "You are Nia, brand new and not yet trusted: your Reputation starts low.",
+        "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
         "goal": "Meet each day's objectives to reach the next day."
       },
       "config": {
@@ -135,23 +191,12 @@
     {
       "id": "vic",
       "helpCooldownHours": 5,
-      "player": {
-        "name": "Vic",
-        "title": "Veteran",
-        "startRoom": {
-          "floorId": "f1-floor",
-          "spaceId": "f1-office-east"
-        },
-        "person": {
-          "height": "tall",
-          "size": "large",
-          "skinColor": "#8d5524",
-          "clothingColor": "#C2403A",
-          "hair": false,
-          "hairColor": "#000000",
-          "face": "sad"
-        }
+      "title": "Veteran",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-east"
       },
+      "avatar": "vic",
       "difficulty": "hard",
       "start": {
         "reputation": 75,
@@ -233,7 +278,7 @@
       "intro": {
         "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
         "level": "Objectives test.",
-        "role": "You are Vic, a long-time favorite with a reputation to protect and a sharp tongue.",
+        "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
         "goal": "Keep your standing while you get the work done."
       },
       "config": {

@@ -182,7 +182,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-endings",
     ],
     about:
-      "the ways to play: who the player is, the intro text, the start room and the manifest elements used",
+      "the avatars, and the ways to play: job, intro text, start room and manifest elements used",
   },
 ];
 

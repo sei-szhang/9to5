@@ -1,6 +1,8 @@
+import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { ChatController, NO_ONE_IN_FRONT, type ChatPerson } from "../../src/game/chat";
 import { FIRST_PERSON_CONFIG, inViewCone, planVector } from "../../src/game/first-person";
+import { shapeChatCone } from "../../src/render/chat-cone";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
@@ -49,5 +51,33 @@ describe("Chat cone (round-3 item 17)", () => {
     await behind.chat.say("hi");
     expect(behind.send).not.toHaveBeenCalled();
     expect(behind.chat.log.at(-1)).toMatchObject({ from: "system", text: NO_ONE_IN_FRONT });
+  });
+});
+
+/** Is the mesh drawn by a camera looking down at (x, z)? The renderer culls by bounding sphere. */
+function drawn(mesh: THREE.Mesh, x: number, z: number): boolean {
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(x, 12, z + 8);
+  camera.lookAt(x, 0, z);
+  camera.updateMatrixWorld();
+  mesh.updateMatrixWorld();
+  const view = new THREE.Matrix4().multiplyMatrices(
+    camera.projectionMatrix,
+    camera.matrixWorldInverse,
+  );
+  return new THREE.Frustum().setFromProjectionMatrix(view).intersectsObject(mesh);
+}
+
+describe("Chat cone on screen (SCR-642)", () => {
+  it("is still drawn after the player walks far from where it first showed", () => {
+    const mesh = new THREE.Mesh(new THREE.BufferGeometry());
+    const cone = { facing: 0, halfAngle: 0.6, range: 3 };
+    shapeChatCone(mesh.geometry, { ...cone, origin: [0, 0] }, 0);
+    expect(drawn(mesh, 0, 0)).toBe(true);
+    shapeChatCone(mesh.geometry, { ...cone, origin: [60, 40] }, 0);
+    expect(drawn(mesh, 60, 40)).toBe(true);
+    // And on an upper floor.
+    shapeChatCone(mesh.geometry, { ...cone, origin: [60, 40] }, 4);
+    expect(mesh.geometry.boundingSphere?.center.y).toBeCloseTo(4.03);
   });
 });

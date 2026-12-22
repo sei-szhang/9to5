@@ -1,32 +1,49 @@
 {
   "format": "9to5-variants",
-  "version": 1,
+  "version": 2,
   "id": "day-features-variants",
+  "avatars": [
+    {
+      "id": "alice",
+      "name": "Alice",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "person": {
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C2403A",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "sad"
+      }
+    }
+  ],
   "variants": [
     {
       "id": "alice",
       "helpCooldownHours": 2,
-      "player": {
-        "name": "Alice",
-        "title": "Analyst",
-        "startRoom": {
-          "floorId": "f1-floor",
-          "spaceId": "f1-office-west"
-        },
-        "person": {
-          "height": "short",
-          "size": "small",
-          "skinColor": "#f1c9a5",
-          "clothingColor": "#7A4FA3",
-          "hair": true,
-          "hairColor": "#6b3e26",
-          "face": "happy"
-        }
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
       },
+      "avatar": "alice",
       "intro": {
         "background": "A quiet week at Northwind Logistics, mostly spent with a temperamental copier.",
         "level": "Test: tasks done at a place, going home early, and endings.",
-        "role": "You are Alice, an Analyst in the west office.",
+        "role": "You are {player}, an Analyst in the west office.",
         "goal": "Do each day's task where it is, then go home from your computer. Talk to Devon on Monday: your answer shapes the ending."
       },
       "config": {

@@ -24,51 +24,55 @@ export function InventoryTab(props: {
   const log = [...(run?.inventory ?? [])].reverse();
   return (
     <section class="inventory" aria-label="Inventory">
-      <h3>Carrying now</h3>
-      {carried.length === 0 ? (
-        <p class="charsheet__empty">Nothing.</p>
-      ) : (
-        <ul class="inventory__carried" data-testid="inventory-carried">
-          {carried.map((a) => (
-            <li key={a.id}>
-              <strong>{run?.itemLabel(a) ?? "item"}</strong> for {a.offer.task.title}
-            </li>
-          ))}
-        </ul>
-      )}
-      <h3>Log</h3>
-      {log.length === 0 ? (
-        <p class="charsheet__empty">
-          Nothing yet. Items you pick up and deliver for tasks are listed here.
-        </p>
-      ) : (
-        <div class="inventory__scroll">
-          <table class="social-awards" data-testid="inventory-log">
-            <thead>
-              <tr>
-                <th scope="col">When</th>
-                <th scope="col">What</th>
-                <th scope="col">Where</th>
-              </tr>
-            </thead>
-            <tbody>
-              {log.map((e, i) => (
-                <tr key={log.length - i} data-action={e.action}>
-                  <td>{formatStamp(e.minute)}</td>
-                  <td>
-                    {ACTION_TEXT[e.action]}: <strong>{e.item}</strong>
-                    <div class="inventory__task">{e.task}</div>
-                  </td>
-                  <td>
-                    {e.to === undefined ? null : <div>To {e.to}</div>}
-                    {where(e, placeOf) || "–"}
-                  </td>
+      <div class="charsheet__box" data-testid="inventory-carried-box">
+        <h3>Carrying now</h3>
+        {carried.length === 0 ? (
+          <p class="charsheet__empty">Nothing.</p>
+        ) : (
+          <ul class="inventory__carried" data-testid="inventory-carried">
+            {carried.map((a) => (
+              <li key={a.id}>
+                <strong>{run?.itemLabel(a) ?? "item"}</strong> for {a.offer.task.title}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div class="charsheet__box" data-testid="inventory-log-box">
+        <h3>Log</h3>
+        {log.length === 0 ? (
+          <p class="charsheet__empty">
+            Nothing yet. Items you pick up and deliver for tasks are listed here.
+          </p>
+        ) : (
+          <div class="inventory__scroll">
+            <table class="social-awards" data-testid="inventory-log">
+              <thead>
+                <tr>
+                  <th scope="col">When</th>
+                  <th scope="col">What</th>
+                  <th scope="col">Where</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+              <tbody>
+                {log.map((e, i) => (
+                  <tr key={log.length - i} data-action={e.action}>
+                    <td>{formatStamp(e.minute)}</td>
+                    <td>
+                      {ACTION_TEXT[e.action]}: <strong>{e.item}</strong>
+                      <div class="inventory__task">{e.task}</div>
+                    </td>
+                    <td>
+                      {e.to === undefined ? null : <div>To {e.to}</div>}
+                      {where(e, placeOf) || "–"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

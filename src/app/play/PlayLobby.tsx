@@ -5,7 +5,7 @@ import type { ModalStore } from "../../ui";
 import { Tabs } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { pickJustPlay } from "./just-play";
-import { variantCards } from "./variant-cards";
+import { avatarCards, variantCards } from "./variant-cards";
 import { RANDOM, VariantSelect } from "./VariantSelect";
 import {
   DEFAULT_FILTER,
@@ -137,6 +137,7 @@ function useVariantPopup(
     if (opening.current) return;
     opening.current = true;
     const cards = variantCards(pkg, (name) => folder.files.get(name));
+    const avatars = avatarCards(pkg);
     void loadProgress(storage, row.id).then(async (progress) => {
       if (!live.current) return;
       await modals.open({
@@ -149,11 +150,12 @@ function useVariantPopup(
           return (
             <VariantSelect
               cards={cards}
+              avatars={avatars}
               progress={progress}
               initial={initial ?? cards[0]?.id ?? RANDOM}
-              onStart={(id) => {
+              onStart={(id, avatar) => {
                 done(true);
-                location.hash = playHref(row.id, undefined, id);
+                location.hash = playHref(row.id, undefined, id, avatar);
               }}
             />
           );

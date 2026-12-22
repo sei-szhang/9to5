@@ -645,3 +645,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Once the player has accepted a task of an epic, the list shows a heading row with the epic's name, description, progress and reward, its tasks nested under it, and the tasks not yet accepted as "Locked" or "Open". Sorting and filters apply within and across epics.
 - Reason: Human request: the task menu shows the hierarchy with epic information at the top.
 - Impact on other modules / phases: game (task list).
+
+## SCR-260: Settings confirmations, model list and graphics presets
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 05 (Settings screen, FR-PLT-01), doc 07 §6 (graphics quality presets)
+- Change: (1) "Restore defaults" asks for confirmation. (2) "Get models" asks the endpoint for its model list and the Model setting is a dropdown of it; a name can still be typed, and a failed or empty list switches to a text box. `LlmPort` gains `listModels`. (3) Low quality draws the 3D view at 75% resolution, so it differs from Medium on every screen; each preset has a one-line description; antialiasing is always on. (4) The work week length slider stops at set values (1 to 60 minutes per day) with the 6-minute default in the middle. (5) A data reset is confirmed where it was asked: Reset and Cancel replace the button that was pressed.
+- Reason: human playtest feedback.
+- Impact on other modules / phases: fakes of `LlmPort` need `listModels`. No stored format changes; a saved day length between two stops is kept until the slider is moved.

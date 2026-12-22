@@ -311,3 +311,8 @@ a.ui-button {
   flex: none;
   border-radius: 4px;
 }
+
+/* The reset confirmation stays on the row it belongs to. */
+.data-table .button-row {
+  flex-wrap: nowrap;
+}

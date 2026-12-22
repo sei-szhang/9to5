@@ -176,7 +176,7 @@ const SPARE_FACES = ["☕", "📎", "🖨️", "🌵"];
 
 /** Flip two cards at a time to match the pairs of coworker faces. */
 export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
-  const { level, run } = props;
+  const { level, people } = props;
   const [s, set] = useSaved(props, () => ({
     t: 0,
     open: [] as number[],
@@ -184,7 +184,6 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
     helped: false,
   }));
   const [peek, setPeek] = useState(0);
-  const people = run.files.peopleBank.people;
   const rng = new Rng(props.seed);
   const faces = shuffledOrder(people.length, rng)
     .slice(0, 4)

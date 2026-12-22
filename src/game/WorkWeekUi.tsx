@@ -50,24 +50,14 @@ export function OfferCard(props: {
   readonly run: WorkWeekRun;
   readonly offer: Offer;
   readonly onAccepted?: (attempt: TaskAttempt) => void;
+  /** Opens a task's window: a repeatable minigame starts straight from its offer (SCR-650). */
+  readonly onPlay?: ((attemptId: string) => void) | undefined;
 }): JSX.Element {
   const { run, offer } = props;
   const t = offer.task;
-  const can = run.canAccept(offer.id);
   const unlocks = run.access.rewardNames(t.reward.unlock);
   const place = run.placeText(t);
-  const waitingFor = run.missingRequirements(t);
   const epic = run.files.taskBank.epics?.find((e) => e.id === t.epicId);
-  const status =
-    offer.status === "accepted"
-      ? "Accepted"
-      : offer.status === "expired"
-        ? "Expired"
-        : can
-          ? undefined
-          : waitingFor.length > 0
-            ? `Requires ${waitingFor.join(", ")}`
-            : "Not available now";
   return (
     <div class="ww-offer">
       <div class="ww-offer__head">
@@ -101,26 +91,72 @@ export function OfferCard(props: {
           </>
         ) : null}
       </dl>
-      {status ? (
-        <span class="ww-offer__status">{status}</span>
-      ) : (
-        <button
-          type="button"
-          class="computer__button ww-offer__accept"
-          onClick={() => {
-            const a = run.accept(offer.id);
-            if (a) props.onAccepted?.(a);
-          }}
-        >
-          Accept
-        </button>
-      )}
+      <OfferAction {...props} />
     </div>
   );
 }
 
+/**
+ * The foot of an offer: Accept, or why it cannot be taken. A repeatable minigame says Play, opens
+ * its window at once and offers Play again when finished (SCR-650).
+ */
+function OfferAction(props: Parameters<typeof OfferCard>[0]): JSX.Element {
+  const { run, offer, onPlay } = props;
+  const t = offer.task;
+  const quick = t.activity.type === "minigame" && t.activity.repeatable === true;
+  const again = run.canReplay(offer.id);
+  const playing = quick && run.attempts.get(offer.id)?.status === "active";
+  if (onPlay && (again || playing)) {
+    return (
+      <button
+        type="button"
+        class="computer__button ww-offer__accept"
+        onClick={() => {
+          if (again) run.replay(offer.id);
+          onPlay(offer.id);
+        }}
+      >
+        {again ? "Play again" : "Open"}
+      </button>
+    );
+  }
+  const can = run.canAccept(offer.id);
+  const waitingFor = run.missingRequirements(t);
+  const status =
+    offer.status === "accepted"
+      ? "Accepted"
+      : offer.status === "expired"
+        ? "Expired"
+        : can
+          ? undefined
+          : waitingFor.length > 0
+            ? `Requires ${waitingFor.join(", ")}`
+            : "Not available now";
+  if (status) return <span class="ww-offer__status">{status}</span>;
+  return (
+    <button
+      type="button"
+      class="computer__button ww-offer__accept"
+      onClick={() => {
+        const a = run.accept(offer.id);
+        if (!a) return;
+        props.onAccepted?.(a);
+        if (quick) onPlay?.(a.id);
+      }}
+    >
+      {quick && onPlay ? "Play" : "Accept"}
+    </button>
+  );
+}
+
 /** The computer's Inbox app: messages newest first, each with its task offers. */
-export function InboxApp({ run }: { readonly run: WorkWeekRun }): JSX.Element {
+export function InboxApp({
+  run,
+  onPlay,
+}: {
+  readonly run: WorkWeekRun;
+  readonly onPlay?: (attemptId: string) => void;
+}): JSX.Element {
   useRun(run);
   const [open, setOpen] = useState<string | undefined>(run.inbox[0]?.id);
   const msg = run.inbox.find((m) => m.id === open);
@@ -156,7 +192,7 @@ export function InboxApp({ run }: { readonly run: WorkWeekRun }): JSX.Element {
             <p>{msg.body}</p>
             {msg.offerIds.map((id) => {
               const o = run.offers.get(id);
-              return o ? <OfferCard key={id} run={run} offer={o} /> : null;
+              return o ? <OfferCard key={id} run={run} offer={o} onPlay={onPlay} /> : null;
             })}
             {msg.meetingId !== undefined ? (
               <MailInvite run={run} meetingId={msg.meetingId} />

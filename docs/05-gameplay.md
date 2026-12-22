@@ -64,6 +64,10 @@ Expiry and abandonment pay nothing.
 - **Carrying** is logged in the character sheet's Inventory (pick-up, delivery, drop).
 - **Placed tasks** (`placeKey`): accepted as usual but played only after using that object, which
   shows "?" while the task is active.
+- **Repeatable minigames** (`repeatable`): the Inbox offer says **Play** and opens the game at once.
+  A finished attempt offers **Play again** (on the offer and in its window) until the deadline and
+  before 17:00, with a newly drawn puzzle and shuffle. Each play pays and counts again; while a
+  replay is open the task counts as not finished.
 - **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
   result). An epic groups tasks; it pays its reward once when all are finished. The list shows an
   epic heading with progress once one of its tasks was accepted, the others as "Locked" or "Open",
@@ -123,7 +127,7 @@ solved. Timed games wait while the Help confirm is open.
   EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
 - **Starting from the dialog:** while a quiz or minigame task this coworker gave is active, their
-  dialog lists it with **Start now**, which opens it. A placed task says where to go instead.
+  dialog lists it with **Start now**, which opens it. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. The nearest coworker within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
   bubble shows while waiting and further lines to them are refused. With no one in front: "No one

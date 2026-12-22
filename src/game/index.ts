@@ -45,3 +45,4 @@ export type { EpBanking } from "./day-end";
 export { HELP_DIAGRAMS } from "./HelpApp";
 export { HELP_PAGES } from "./help-pages";
 export { Avatar } from "./Avatar";
+export { PuzzlePreview } from "./minigames/Preview";

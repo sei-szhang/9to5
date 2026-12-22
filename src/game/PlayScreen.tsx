@@ -1473,13 +1473,17 @@ function computerApps(props: {
   readonly ww: PlayWorkWeek;
   readonly session: { current: GameSession | undefined };
 }): ComputerApp[] {
-  const { run, setComputer } = props.ww;
+  const { run, setComputer, setModal } = props.ww;
+  const play = (id: string): void => {
+    setComputer(false);
+    setModal({ t: "task", id });
+  };
   const goHome = (): void => {
     if (!run?.leaveForToday()) return;
     setComputer(false);
     props.session.current?.advanceClockTo(minutesOf("17:00"));
   };
-  return [...workWeekApps(run, goHome), helpApp()];
+  return [...workWeekApps(run, goHome, play), helpApp()];
 }
 
 function DayAndComputer(props: {

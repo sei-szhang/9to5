@@ -1174,3 +1174,27 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: the triangle was culled as off screen once the player had walked away from where it first appeared, because its bounds were computed only once. The bounds now follow each shape.
 - Reason: human reported that the triangle sometimes does not appear.
 - Impact on other modules / phases: none.
+
+## SCR-650: Repeatable minigame tasks
+- Date / milestone: 2026-12-22 / minigame testing
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md (task bank); gameplay-design.md (offers).
+- Change: a `minigame` activity may set `repeatable: true`. Its Inbox offer says Play and opens the game at once. A finished attempt can be played again (from the offer or its window) until the deadline and before 17:00, with a newly drawn puzzle and shuffle. Each play pays and counts again. While a replay is open the task counts as not finished.
+- Reason: Human asked that every minigame be easy to test.
+- Impact on other modules / phases: `workweek` (run), `game`. Optional field; existing task banks load unchanged. Used by Test: Minigames (all ten games) and once in the Full Scenario Test.
+
+## SCR-651: Preview tab for puzzle banks
+- Date / milestone: 2026-12-22 / Scenario Editor
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (editor tabs).
+- Change: each puzzle bank has a Preview tab next to Edit and Schema: pick a puzzle and play it with the game's own screen, with Help and Restart. It plays the edited text, saved or not; a text that breaks the schema shows the problems instead. Nothing is scored or stored.
+- Reason: Human asked to try each puzzle in the editor.
+- Impact on other modules / phases: `game` exports `PuzzlePreview` to `app`.
+
+## SCR-652: One Minigames element in the Library
+- Date / milestone: 2026-12-22 / Scenario Editor
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (editor tabs, element names); docs/scenario-map.md.
+- Change: the separate puzzle bank tabs are one Library tab, Minigames, with a tab per game named after the game, Sudoku first. The element "Puzzles" is renamed "Minigames" (table column "Quizzes & minigames"). The buttons that open the files an element uses are labelled "Dependencies:" instead of "Go to:", with one Minigames button for all puzzle banks.
+- Reason: Human found the tabs too many and too wordy.
+- Impact on other modules / phases: none; file names, formats and `.scnr` entries are unchanged.

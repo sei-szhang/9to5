@@ -57,7 +57,11 @@ export const ELEMENTS: readonly {
     formats: ["9to5-schedule-bank", "9to5-player-schedule-setup"],
   },
   { id: "rules", label: "Rules", formats: ["9to5-gameplay-rules", "9to5-access", "9to5-endings"] },
-  { id: "quizzes", label: "Quizzes & puzzles", formats: ["9to5-trivia-bank", "9to5-puzzle-bank"] },
+  {
+    id: "quizzes",
+    label: "Quizzes & minigames",
+    formats: ["9to5-trivia-bank", "9to5-puzzle-bank"],
+  },
 ];
 
 /** A preset's building (a compiled BuildingSpec) stands in for a floor plan spec. */

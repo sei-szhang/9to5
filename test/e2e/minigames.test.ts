@@ -4,10 +4,11 @@ import {
   blockFits,
   drawCable,
   gameLabel,
+  loadPackage,
   MINIGAME_TYPES,
   rulesOf,
+  type SudokuPuzzle,
   typeLabel,
-  loadPackage,
   type Scenario,
 } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
@@ -61,6 +62,26 @@ describe("minigames (SCR-500)", () => {
     expect(g.run.helpGame(a?.id ?? "")).toBe(true);
     expect(a?.game?.helped).toBe(true);
     expect(g.run.helpGame(b?.id ?? "")).toBe(false);
+  });
+
+  it("plays a repeatable minigame again, and pays again (SCR-650)", () => {
+    const g = onFriday();
+    const a = g.accept("offer-stapler-timing");
+    expect(g.run.canReplay(a?.id ?? "")).toBe(false);
+    g.playGame(a?.id ?? "");
+    const ep = g.run.ep;
+    const again = g.run.replay(a?.id ?? "");
+    expect(again?.status).toBe("active");
+    expect(again?.game?.seed).not.toBe(a?.game?.seed);
+    expect(g.playGame(a?.id ?? "")).toBe("solved");
+    expect(g.run.ep).toBe(ep + (a?.offer.task.reward.ep ?? 0));
+  });
+
+  it("does not replay a task that is not repeatable", () => {
+    const g = onFriday();
+    const a = g.accept("offer-copier-jam");
+    g.playGame(a?.id ?? "");
+    expect(g.run.canReplay(a?.id ?? "")).toBe(false);
   });
 
   it("keeps progress while the panel is closed, and abandoning pays nothing", () => {
@@ -135,5 +156,42 @@ describe("starting a task in the coworker's dialog (SCR-641)", () => {
     expect(g.run.startableFrom(coworker)).toEqual([a]);
     g.run.abandon(a?.id ?? "");
     expect(g.run.startableFrom(coworker)).toEqual([]);
+  });
+});
+
+describe("Test: Minigames", () => {
+  it("offers all ten games on Monday morning, each repeatable and winnable", () => {
+    const dir = "content/test/test-minigames/";
+    const load = loadPackage(
+      (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
+      "test-minigames.scnr",
+      {
+        asset: (p) => new Uint8Array(readFileSync(dir + p)),
+        now: "2000-01-01T00:00:00.000Z",
+        appVersion: "test",
+      },
+    );
+    if (!load.scenario) throw new Error(JSON.stringify(load.problems));
+    const g = new Playtest(load.scenario);
+    g.skipTo(0, 9 * 60 + 5);
+    const sudoku = g.accept("offer-sudoku");
+    const solveSudoku = (): string | undefined => {
+      const id = sudoku?.id ?? "";
+      const played = g.run.attempts.get(id)?.sudoku;
+      const level = load.scenario?.files.puzzleBanks
+        .flatMap((b) => b.puzzles as readonly SudokuPuzzle[])
+        .find((p) => p.id === played?.puzzleId);
+      g.run.setBoard(id, level?.solution ?? []);
+      return g.run.submitSudoku(id);
+    };
+    expect(solveSudoku()).toBe("solved");
+    expect(g.run.replay(sudoku?.id ?? "")).toBeDefined();
+    expect(solveSudoku()).toBe("solved");
+    for (const type of MINIGAME_TYPES) {
+      const a = g.accept(`offer-${type}`);
+      expect(g.playGame(a?.id ?? ""), type).toBe("solved");
+      expect(g.run.replay(a?.id ?? ""), type).toBeDefined();
+      expect(g.playGame(a?.id ?? ""), type).toBe("solved");
+    }
   });
 });

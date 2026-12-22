@@ -1,5 +1,5 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import type { Levels, MinigameType, WorkWeekRun } from "../../workweek";
+import type { Levels, MinigameType, PeopleBank } from "../../workweek";
 import { PausedContext } from "../ww-hooks";
 
 /** What every minigame view gets. */
@@ -14,7 +14,8 @@ export interface GameProps<T extends MinigameType> {
   readonly save: (progress: unknown) => void;
   /** Ends the game with what the player did. */
   readonly done: (answer: unknown) => void;
-  readonly run: WorkWeekRun;
+  /** The scenario's coworkers, for the faces of Meeting Memory. */
+  readonly people: PeopleBank["people"];
 }
 
 /** State that survives closing the panel. */

@@ -4,7 +4,6 @@
  * says what to ask the person and the few rules a JSON Schema cannot check. Words in double quotes
  * must exist in a schema; `ai-pack.test.ts` checks that.
  */
-import { GAME_TYPES } from "../../workweek";
 import { infoOf, type FormatInfo } from "./formats";
 
 const BLUEPRINT = "9to5-blueprint";
@@ -32,7 +31,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-task-bank": [
     'A pool has at least as many items as the task draws. "requires" makes no circle and is never used on a meeting task; a required task is offered before the one that waits for it.',
     // The levels are built into the game (SCR-760), so an AI spends nothing on them.
-    `Write no minigame levels. A task names a "gameType" (${GAME_TYPES.join(", ")}) and a "difficulty".`,
+    'Write no minigame levels: a minigame task only names a "gameType" and a "difficulty".',
   ],
   "9to5-schedule-bank": ["Meetings run only trivia or minigame tasks."],
   "9to5-trivia-bank": ["Each question has one clearly right answer."],

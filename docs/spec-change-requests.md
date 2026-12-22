@@ -799,3 +799,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Every stair and elevator stop has a permanent round label on the floor ("STAIRS" or "ELEVATOR", dark disc with white ring), turned to read upright from the camera. It sits on the entry badge, or in front of the steps when they would cover it. The blue nearby ring goes around the label, and clicking the label uses the connector.
 - Reason: Human feedback: the entry point showed only once it had been clicked.
 - Impact on other modules / phases: `render` only (`connector-labels.ts`). No data format change.
+
+## SCR-410: Short Help! pages and Inspector source filters
+- Date / milestone: 2026-12-22, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: Help! app (SCR-120); Scenario Inspector (SCR-054).
+- Change: The Help! pages are rewritten to about half the text, so each fits its window without scrolling on desktop and phone. The Help window is taller than the computer's desktop, its page is white in either theme, and its diagrams are colored; upright phones leave the diagrams out. The Scenario Inspector has the Play menu's All / Preset / User filters (its own choice: it does not change what Just Play picks from). The welcome popup's short sections are no longer centered, which looked like an indent.
+- Reason: Human feedback.
+- Impact on other modules / phases: game, app. No data format change.

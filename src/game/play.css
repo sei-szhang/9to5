@@ -1021,7 +1021,13 @@
 .intro {
   max-width: 34rem;
   text-align: left;
-  align-items: stretch;
+  /* Stretch, or each short section shrinks and is centered, which looks indented. */
+  justify-items: stretch;
+}
+.intro h2,
+.intro .play__pause-actions {
+  justify-content: center;
+  text-align: center;
 }
 .intro__section h3 {
   margin: 0;
@@ -1038,10 +1044,18 @@
 .help {
   display: grid;
   gap: 0.5rem;
-  padding: 0.75rem;
+  line-height: 1.4;
+}
+/* The manual gets a taller window than the desktop, so a page fits without scrolling. */
+.computer__screen:has(.help) {
+  height: min(600px, 92%);
+}
+.computer__app-body:has(.help) {
+  background: #fff;
 }
 .help h3 {
   margin: 0;
+  color: #1f4e79;
 }
 .help__lead {
   margin: 0;
@@ -1050,18 +1064,42 @@
 .help__diagram img {
   display: block;
   max-width: 100%;
-  height: auto;
+  max-height: 110px;
   margin: 0 auto;
-  border-radius: 6px;
 }
 .help__points {
+  display: grid;
+  gap: 0.25rem;
   margin: 0;
   padding-left: 1.2rem;
+}
+.help__points li::marker {
+  color: #1f4e79;
 }
 .help__nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+/* The window is white in either theme, so the unfilled Back button needs dark ink. */
+.help__nav .ui-button:not(.ui-button--primary) {
+  color: #1b1f27;
+}
+/* On an upright phone the diagrams would be too small to read; the points say the same. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .help__diagram {
+    display: none;
+  }
+}
+/* A phone on its side has little height: smaller diagrams and tighter rows. */
+@media (max-height: 30rem) {
+  .help {
+    gap: 0.25rem;
+    font-size: var(--text-sm);
+  }
+  .help__diagram img {
+    max-height: 56px;
+  }
 }
 .intro-scrim {
   z-index: 30;

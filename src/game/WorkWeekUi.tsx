@@ -273,6 +273,7 @@ function TodaysObjectives(props: { readonly run: WorkWeekRun }): JSX.Element | n
     <section class="ww-objectives" aria-label="Today's objectives">
       <h3 class="ww-cal__heading">Today's objectives</h3>
       <ObjectiveList report={report} view="progress" />
+      <hr class="ww-objectives__rule" />
     </section>
   );
 }

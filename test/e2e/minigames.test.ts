@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   blockFits,
@@ -6,11 +7,29 @@ import {
   MINIGAME_TYPES,
   rulesOf,
   typeLabel,
+  loadPackage,
+  type Scenario,
 } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
 const FRI = 4;
+
+/** Test: Minigames, where coworkers hand out games and quizzes. */
+function testMinigames(): Scenario {
+  const dir = "content/test/test-minigames/";
+  const loaded = loadPackage(
+    (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
+    "test-minigames.scnr",
+    {
+      asset: (p) => new Uint8Array(readFileSync(dir + p)),
+      now: "2000-01-01T00:00:00.000Z",
+      appVersion: "test",
+    },
+  );
+  if (!loaded.scenario) throw new Error(JSON.stringify(loaded.problems));
+  return loaded.scenario;
+}
 
 /** A run on Friday morning, when the Full Scenario Test mails one task per minigame. */
 function onFriday(): Playtest {
@@ -99,5 +118,22 @@ describe("minigames (SCR-500)", () => {
     const placed = [{ block: 0, row: 0, column: 0 }];
     expect(blockFits(level, placed, { block: 1, row: 0, column: 0 })).toBe(false);
     expect(blockFits(level, placed, { block: 1, row: 0, column: 1 })).toBe(true);
+  });
+});
+
+describe("starting a task in the coworker's dialog (SCR-641)", () => {
+  it.each([
+    ["devon-at-office", "minigame"],
+    ["mira-at-office", "trivia"],
+  ])("%s: an accepted %s task can be started until it is finished", (coworker, type) => {
+    const g = new Playtest(testMinigames());
+    expect(g.walkToCoworker(coworker)).toBe(true);
+    const offer = g.talkTo(coworker)?.offer;
+    expect(offer?.task.activity.type).toBe(type);
+    expect(g.run.startableFrom(coworker)).toEqual([]);
+    const a = g.run.accept(offer?.id ?? "");
+    expect(g.run.startableFrom(coworker)).toEqual([a]);
+    g.run.abandon(a?.id ?? "");
+    expect(g.run.startableFrom(coworker)).toEqual([]);
   });
 });

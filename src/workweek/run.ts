@@ -1638,6 +1638,16 @@ export class WorkWeekRun {
     return this.placeText(a.offer.task);
   }
 
+  /** Active quiz and minigame tasks this coworker gave, for "Start now" in their dialog. */
+  startableFrom(coworkerId: string): TaskAttempt[] {
+    return this.activeAttempts().filter(
+      (a) =>
+        a.offer.source === "coworker" &&
+        a.offer.coworkerId === coworkerId &&
+        (a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined),
+    );
+  }
+
   /** Active tasks played at placement `placementId`, the earliest deadline first. */
   tasksAt(placementId: string): TaskAttempt[] {
     return this.activeAttempts()

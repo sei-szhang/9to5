@@ -1181,11 +1181,20 @@
 }
 
 /* Inventory tab of the character sheet (SCR-340). */
+.inventory {
+  display: grid;
+  gap: var(--space-3);
+}
+.charsheet__box {
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
 .inventory h3 {
   margin: 0 0 var(--space-1);
 }
 .inventory__carried {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   padding-left: var(--space-4);
 }
 .inventory__scroll {

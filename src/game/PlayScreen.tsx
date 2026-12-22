@@ -421,7 +421,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "sheet",
-      label: "Character sheet",
+      label: "Character",
       key: "H",
       code: codeOf("sheet"),
       run: () => {
@@ -1321,7 +1321,7 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
   [
     "Menu button (bottom left)",
-    "Map (M), Tasks (T), Calendar (C), People (P), Character sheet (H), Chat (Enter) and Settings (G); Esc opens it",
+    "Map (M), Tasks (T), Calendar (C), People (P), Character (H), Chat (Enter) and Settings (G); Esc opens it",
   ],
   ["G", "Open Settings (its Log tab has the game log)"],
   ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],

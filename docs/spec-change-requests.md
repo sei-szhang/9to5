@@ -1133,3 +1133,27 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: `content/preset/` is split into `content/test/` and `content/premade/`, next to `content/user/`. The folder a shipped scenario is in decides its filter, and the `.scnr` field `collection` is removed (a file that has it is now reported as having an unknown field; no shipped scenario had it). A premade scenario is a folder under `content/premade/`.
 - Reason: Human asked that the files under content/ match the app's filters.
 - Impact on other modules / phases: Scenario ids stay `preset/<name>` in both folders, so links and stored progress are unchanged (D-650).
+
+## SCR-640: Work talk odds are drawn as a bar
+- Date / milestone: 2026-12-22 / feedback on NPC dialogs.
+- Status: implemented-pending-spec.
+- Spec sections affected: gameplay-design.md (work talk answers).
+- Change: each answer shows its Reputation gain (left, "▲") and loss (right, "▼") beside one bar split by the chance of each. The loss part is striped, so color is not the only cue. The objectives of the day are set off from the task table by a line, and the inventory's "Carrying now" and "Log" are each boxed. The start menu line "Character sheet" is named "Character".
+- Reason: human asked for it.
+- Impact on other modules / phases: manual.
+
+## SCR-641: Start a task from the coworker's dialog
+- Date / milestone: 2026-12-22 / feedback on NPC dialogs.
+- Status: implemented-pending-spec.
+- Spec sections affected: gameplay-design.md (task offers).
+- Change: while a quiz or minigame task a coworker gave is active, their dialog lists it with "Start now", which opens the task. A task played at a place says where to go instead.
+- Reason: human asked for it.
+- Impact on other modules / phases: manual.
+
+## SCR-642: The chat triangle stays visible anywhere
+- Date / milestone: 2026-12-22 / bug report.
+- Status: implemented-pending-spec.
+- Spec sections affected: none (bug fix).
+- Change: the triangle was culled as off screen once the player had walked away from where it first appeared, because its bounds were computed only once. The bounds now follow each shape.
+- Reason: human reported that the triangle sometimes does not appear.
+- Impact on other modules / phases: none.

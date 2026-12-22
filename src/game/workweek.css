@@ -539,17 +539,54 @@
   background: #f1f3f6;
 }
 
+/* Work talk odds (SCR-640): gain on the left, loss on the right, one bar split by chance. */
 .ww-odds {
   display: flex;
-  gap: 0.75em;
+  align-items: center;
+  gap: 0.4em;
+  max-width: 22rem;
+  margin-top: 0.3em;
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-md);
+  background: #fff;
   font-size: 0.85em;
-  margin-top: 0.15em;
+}
+.ww-odds__amt {
+  flex: none;
+  min-width: 3.3em;
+  white-space: nowrap;
 }
 .ww-odds__win {
-  color: #1f7a3d;
+  color: #1b6e35;
 }
 .ww-odds__lose {
-  color: #b3261e;
+  color: #a5211a;
+  text-align: right;
+}
+.ww-odds__bar {
+  display: flex;
+  flex: 1;
+  height: 1.35em;
+  overflow: hidden;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.35em;
+  text-align: center;
+  white-space: nowrap;
+}
+.ww-odds__chance--win {
+  background: #1f7a3d;
+}
+/* Stripes, so the loss part does not rely on color. */
+.ww-odds__chance--lose {
+  flex: 1;
+  background: repeating-linear-gradient(135deg, #b3261e 0 4px, #8c1a14 4px 8px);
+}
+.ww-objectives__rule {
+  margin: var(--space-3) 0;
+  border: 0;
+  border-top: 2px solid #c5ccd6;
 }
 .ww-gatehint {
   font-size: 0.85em;

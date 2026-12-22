@@ -37,6 +37,21 @@ WASD or arrows, click to walk and use things, M map, T tasks, Enter chat, G sett
 Scenarios are folders in `content/test/` and `content/premade/` (built in) and `content/user/` (yours, git-ignored); see
 `content/README.md`.
 
+## Rules for scenarios and contributions
+
+These are the project's rules for anyone who writes a scenario or contributes to the game. They are
+not terms of the license.
+
+- **No violence or harm.** The game must not be used to simulate violence or harm.
+- **Real people need consent.** Do not put a real person in a scenario (name, likeness, voice or
+  personal details) without their consent. When their details are fed to an AI, use a model
+  approved for that data's classification.
+- **Real building data stays protected.** Floor plans of a real building, and files made from them,
+  may be sensitive. Feed them only to an AI model approved for that data's classification, and do
+  not commit them to this repository.
+
+The built-in scenarios use fictional people and synthetic buildings only.
+
 ## Scripts
 
 | Script                                        | What it does                                                                            |
@@ -71,6 +86,11 @@ to `main` deploys to `https://sei-szhang.github.io/9to5/`.
 ## Documentation
 
 Start at [`docs/SPEC-README.md`](docs/SPEC-README.md).
+
+## License and forking
+
+9to5 is open source under the [MIT license](LICENSE), and the project is meant to stay open source.
+Anyone may fork it, change it and share their version, keeping the license notice.
 
 ## Layout
 

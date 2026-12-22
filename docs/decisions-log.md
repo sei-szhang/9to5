@@ -421,3 +421,12 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - Same treatment as the menu tracks: 96 kbps stereo, about -18 LUFS. The quiet tail at the end is cut
   so that the loop has no long gap. It is not in the menu's playlist.
+
+## D-990: How the use rules are worded
+
+- The MIT license cannot limit use, so the rules are the project's rules for scenarios and
+  contributions, stated outside the license.
+- "Non-functional building data" in the request is read as non-fictional (real) building data.
+- The copyright line says "9to5 authors".
+- The README says the project is meant to stay open source and anyone may fork it. It states an
+  intention: MIT does not require forks to stay open.

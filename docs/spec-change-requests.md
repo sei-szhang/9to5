@@ -1706,3 +1706,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: "Wind-up Waltz" by Gemini plays on every floor of Launch Week, in place of a built-in track and the listed versions per floor. A clip of an audio bank takes an optional `credit`, shown on the Audio element's Preview tab as for the built-in tracks.
 - Reason: human supplied the music.
 - Impact on other modules / phases: audio bank schema gains an optional field.
+
+## SCR-940: MIT license and acceptable-use rules
+
+- Date / milestone: 2026-12-22 / demo preparation.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md (non-goals, NFR-UX-02, new §5.1 with NFR-USE-01 to 03).
+- Change: the repository has an MIT `LICENSE`. The game must not be used to simulate violence or
+  harm; a scenario uses no real person without their consent; real building data and personal
+  details go only to an AI model approved for their classification. The README states the rules and
+  every Create from AI prompt carries the first two.
+- Reason: human asked.
+- Impact on other modules / phases: `app` prompt text only. No data format changes.

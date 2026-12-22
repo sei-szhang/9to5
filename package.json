@@ -4,7 +4,7 @@
   "private": true,
   "description": "Nine to Five (9to5): office floor plan screenshots to playable multi-floor 3D levels.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },

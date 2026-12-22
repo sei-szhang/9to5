@@ -21,7 +21,10 @@ The tone is meta, a bit humorous, educational and safe for any office audience.
 | G5 | Run on a locked-down work laptop: Chrome only, no install, integrated graphics, offline. |
 
 **Non-goals:** photorealism, multiplayer, server code, CAD or image parsing inside the app, and
-representing real people (all characters are fictional).
+simulating violence or harm.
+
+The source code is under the MIT license (`LICENSE`). The rules in §5.1 are project rules for
+scenarios and contributions, not license terms.
 
 ## 3. Operating environment
 
@@ -126,7 +129,17 @@ representing real people (all characters are fictional).
 | NFR-DET-01 | Simulation and run are deterministic for a given content, seed and input. |
 | NFR-MAINT-01 | Module boundaries enforced in CI; strict TypeScript; lint and format clean; short TSDoc on exports. |
 | NFR-UX-01 | One design system (doc 09), keyboard accessible, visible focus, light and dark themes, reduced-motion support. |
-| NFR-UX-02 | Office-safe content, fictional names only. |
+| NFR-UX-02 | Built-in content is office-safe, with fictional people and synthetic buildings only. |
+
+### 5.1 Acceptable use
+
+| ID | Requirement |
+|---|---|
+| NFR-USE-01 | The game MUST NOT be used to simulate violence or harm. No mechanic or built-in content depicts either. |
+| NFR-USE-02 | A scenario MUST NOT include a real person (name, likeness, voice or personal details) without their consent. |
+| NFR-USE-03 | Real building data and real people's details are fed to an AI only if its model is approved for that data's classification. |
+
+The README states these rules, and the Create from AI instructions carry NFR-USE-01 and 02.
 
 ## 6. Acceptance
 

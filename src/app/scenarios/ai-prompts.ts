@@ -75,6 +75,10 @@ const SCHEMA_RULE =
   'Follow the schema exactly, including its "format" and "version". Add no fields it does not have.';
 const CHECK = "I check it with Validate JSON in 9to5 and will paste any problems back to you.";
 
+/** The project's rules on what a scenario may show (NFR-USE-01, 02). */
+const SAFETY =
+  "No violence or harm, and no real person (name, likeness, voice or details) without their consent.";
+
 /** For an older file, which matters most for a large blueprint. */
 const UPDATE =
   "If current/ is older than the schema, bring it up to date: keep its ids and content, change only what the schema and these rules require, and tell me what you changed. If it is too large to return whole, give me a short script that makes the changes instead.";
@@ -102,6 +106,7 @@ export function fileInstructions(info: FormatInfo): string {
     "",
     "Then write it:",
     `- ${SCHEMA_RULE}`,
+    `- ${SAFETY}`,
     "- Refer only to ids that exist in current/, or that you create.",
     ...rulesOf(info.format),
     ...(blueprint
@@ -148,6 +153,7 @@ export function scenarioInstructions(order: readonly string[]): string {
     "",
     "For every element (one JSON file each):",
     `- ${SCHEMA_RULE}`,
+    `- ${SAFETY}`,
     `- ${UPDATE}`,
     "- Otherwise return each new or changed element complete, with its path in the folder.",
     "",

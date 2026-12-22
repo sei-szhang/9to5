@@ -1448,6 +1448,16 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human saw into Launch Week's workshop through its closed door.
 - Impact on other modules / phases: `world` geometry (`enclosed` of a slab). No data-format change.
 
+## SCR-864: A legend under the maps
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: the Blueprint View and the full map show a compact legend of their symbols, from one
+  shared component. It replaces the help sentence under the full map.
+- Reason: human asked for it.
+- Impact on other modules / phases: `ui` gains `MapLegend`.
+
 ## SCR-780: Inbox list, and nothing to start from the task list
 
 - Date / milestone: 2026-12-22 / feedback on tasks and inbox.

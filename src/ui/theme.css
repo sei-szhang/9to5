@@ -668,3 +668,23 @@ kbd,
   min-width: 3rem;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Map legend (SCR-864) ---------- */
+.ui-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+}
+.ui-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.ui-legend svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}

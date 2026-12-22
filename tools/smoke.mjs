@@ -124,7 +124,8 @@ try {
   await helpTitle.getByText("Objective and flow").waitFor({ timeout: TIMEOUT });
   await shot("3-help-app");
   await computer.getByTestId("help-app").getByRole("button", { name: "Next" }).click();
-  await helpTitle.getByText("Controls").waitFor({ timeout: TIMEOUT });
+  await helpTitle.getByText("The screen").waitFor({ timeout: TIMEOUT });
+  await shot("3-help-screen");
   await computer.getByTestId("help-app").getByRole("button", { name: "Back" }).click();
   await helpTitle.getByText("Objective and flow").waitFor({ timeout: TIMEOUT });
   await page.keyboard.press("Escape");

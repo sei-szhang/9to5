@@ -7,14 +7,14 @@ import { CHAPTERS, type Chapter } from "./chapters";
 import { Markdown } from "./Markdown";
 import "./manual.css";
 
-/** The rendered manual diagrams, by the path the Markdown names them with. */
+/** The manual's diagrams and screenshots, by the path the Markdown names them with. */
 const IMAGES = new Map(
   Object.entries(
-    import.meta.glob<string>("../../../docs/manual/diagrams/*.svg", {
+    import.meta.glob<string>("../../../docs/manual/{diagrams/*.svg,screenshots/*.webp}", {
       eager: true,
       import: "default",
     }),
-  ).map(([path, url]) => [path.slice(path.indexOf("diagrams/")), url]),
+  ).map(([path, url]) => [path.slice(path.indexOf("/manual/") + "/manual/".length), url]),
 );
 
 function figure(src: string | undefined, alt: string): JSX.Element {
@@ -33,7 +33,8 @@ function helpPage(id: string): ComponentChildren {
   return (
     <>
       <p>{page.lead}</p>
-      {figure(diagram.src, diagram.alt)}
+      {/* The chapter shows a screenshot itself, so GitHub readers see it too. */}
+      {diagram.shot ? null : figure(diagram.src, diagram.alt)}
       <ul>
         {page.points.map((p) => (
           <li key={p}>{p}</li>

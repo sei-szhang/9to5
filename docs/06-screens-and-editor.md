@@ -24,7 +24,7 @@ dialog (G) adds **Saves**, **Controls** and **Log** (level filter, Copy, Export)
 ## 3. Play lobby
 
 Requirements FR-PLY-01–05. The start popup has a small avatar picker across the
-top a divider, then the variants at the left and
+top, a divider, then the variants at the left and
 the selected variant at the right (stacked on phones), showing what the two start with together (totals only, never the
 avatar's adjustments).
 Each picker has a Random choice; Just Play opens with both on Random. The button reads **Start as

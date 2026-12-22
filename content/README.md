@@ -27,7 +27,7 @@ The folder decides which one a scenario is under; Premade is empty so far.
 A **scenario** is one folder. It holds:
 
 - `<folder>.scnr`: the package (format `9to5-scenario` version 3): metadata and the path of every file of the
-  scenario, including `cfg/variants.json`. Every scenario has one; `docs/scenario-folders.md` describes it.
+  scenario, including `cfg/variants.json`. Every scenario has one; `docs/04-scenario-format.md` describes it.
 - The blueprint (`9to5-blueprint`) in `bp/blueprint.json`. A folder with only the `.scnr` and a blueprint is playable.
 - `lib/`: the banks and `lib/assets/*.glb`, shared by every variant.
 - `cfg/`: the Manifest, each variant's elements (setup v3, furnishing layout, player schedule, rules, finishes).
@@ -47,9 +47,8 @@ worked out from the files the `.scnr` names):
 | Rules             | gameplay rules                                                       |
 | Quizzes & puzzles | trivia bank and puzzle banks                                         |
 
-The formats are documented in `docs/workweek/content-formats.md`, the package in
-`docs/scenario-folders.md`, and the JSON Schemas in `docs/workweek/schemas/` (setup version 3 is
-`setup.v3.schema.json`). Use synthetic data only in committed folders.
+The formats are documented in `docs/04-scenario-format.md` and the JSON Schemas in `docs/schemas/`
+(setup version 3 is `setup.v3.schema.json`). Use synthetic data only in committed folders.
 
 ## Refresh, save, import, delete
 
@@ -58,5 +57,4 @@ Your scenarios are not built into `9to5.html`. In Chrome or Edge, **Connect cont
 **Save**, **Create scenario**, **Import scenario** and **Delete** change files there. The browser
 remembers the folder; after a reload it may ask once more (**Reconnect**). Without a connected
 folder (other browsers, or the GitHub-hosted page) your scenarios are kept in this browser and
-**Export zip** downloads one. The line under Refresh says which is in use. No local server is
-needed (the old `npm run serve` scenario API is gone).
+**Export zip** downloads one. The line under Refresh says which is in use.

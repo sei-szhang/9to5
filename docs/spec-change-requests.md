@@ -1134,6 +1134,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human asked that the files under content/ match the app's filters.
 - Impact on other modules / phases: Scenario ids stay `preset/<name>` in both folders, so links and stored progress are unchanged (D-650).
 
+## SCR-610: Design spec 2.0
+- Date / milestone: 2026-12-22 / design spec update
+- Status: implemented
+- Spec sections affected: all of docs/. SCR entries marked "implemented-pending-spec", up to SCR-600 and SCR-630, are folded in.
+- Change: the spec is rewritten from the code. Work Week documents are merged into docs 01 to 10, schemas move to `docs/schemas/`, a UI style guide is added, and the changelog names commit IDs. No data format or behavior changes.
+- Reason: Human asked for the spec to match the app and still be enough to build it.
+- Impact on other modules / phases: `workweek` reads the schemas from their new path.
+
 ## SCR-630: First person hides the labels of coworkers out of sight
 
 - Date / milestone: 2026-12-22 / bug report.

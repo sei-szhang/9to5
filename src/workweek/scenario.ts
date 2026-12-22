@@ -19,7 +19,7 @@ import {
 import type { ScenarioFiles, ScenarioProblem } from "./types";
 import { buildScenarioWorld, windowConfig, type ScenarioWorld } from "./world";
 
-/** Surface colors of one floor's rooms (docs/workweek/content-formats.md, "Building finishes"). */
+/** Surface colors of one floor's rooms (docs/04-scenario-format.md, "Building finishes"). */
 export interface Finishes {
   readonly defaultFloor: string | undefined;
   readonly defaultWall: string | undefined;

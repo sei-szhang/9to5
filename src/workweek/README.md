@@ -1,6 +1,6 @@
 # workweek
 
-Work Week content (docs/workweek, SCR-033): loading, validation and, from Work Week 1.1, the run
+Work Week content (docs/04-scenario-format.md): loading, validation and, from Work Week 1.1, the run
 rules. Pure and DOM-free. Area: **Simulation**.
 
 - **Public API** (`index.ts`): `loadPackage(reader, "<name>.scnr", { variantId, asset, now,
@@ -11,7 +11,7 @@ appVersion })` reads the `.scnr` package (`package.ts`, SCR-050) and loads one v
   eligible start computers) and resolved `Finishes`. Also the content types (`types.ts`),
   `formatScenarioProblem`, Sudoku rules (`sudoku.ts`) and week-time helpers (`time.ts`).
 - **Imports**: `core`, `plan`, `world`.
-- **Validation layers**: (1) each file against its JSON schema in `docs/workweek/schemas`
+- **Validation layers**: (1) each file against its JSON schema in `docs/schemas`
   (embedded and converted with `z.fromJSONSchema`; two keyword forms Zod cannot read are checked by
   hand in `check.ts`), (2) the blueprint validator, (3) cross-file rules in `check.ts`
   (references, answer keys, Sudoku grids, pool sizes, deadlines, meeting pools), (4) GLB assets
@@ -26,5 +26,5 @@ appVersion })` reads the `.scnr` package (`package.ts`, SCR-050) and loads one v
   `answerPrompt`, `confirmTalk`, trivia `answer`, Sudoku `setBoard`/`submitSudoku`, `abandon`.
   `subscribe` notifies the UI after each change. Every draw uses `hashString(seed:event)`.
 - **Tests**: `npx vitest run --project unit test/workweek` loads the bundled example and checks
-  the rejections listed in docs/workweek/acceptance-checks.md ("Ingest", "Furnishings");
+  the rejections listed in docs/10-quality-testing-ci.md ("Ingest", "Furnishings");
   `test/workweek/run.test.ts` covers the "Work Week 1.1" row.

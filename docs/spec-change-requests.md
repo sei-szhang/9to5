@@ -1042,3 +1042,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Play and Just Play open a popup before a scenario with variants starts. The choices (each variant and "Random variant") are on the left; the chosen variant's avatar, name, title, start room, record, intro texts and difficulty are on the right (stacked on phones). Just Play picks the scenario and opens its popup on "Random variant". The row's Record column shows the best PP and furthest day of any variant; each variant's own record is in the popup. Links with `?variant=` start directly.
 - Reason: Human asked that players know what they are getting into before they choose.
 - Impact on other modules / phases: `app/play` only; `game` now exports `Avatar`. No data format change.
+
+## SCR-530: Daily objectives and starting values per variant
+- Date / milestone: 2026-12-22 / playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: variants file (`9to5-variants` version 1, docs/scenario-folders.md); run rules (docs/workweek/gameplay-design.md).
+- Change: A variant may say its difficulty, its starting Reputation and social capital, and what each day asks for: goals (PP, a task, an epic, Reputation, social capital), how many of them must be met, bonus goals that pay EP, day-long limits, a midday check-in, and how extra PP carries over to the next day. A day that is not passed ends the run.
+- Reason: Human request, to gate progress, add difficulty and give variants different identities.
+- Impact on other modules / phases: All fields are optional, so existing scenarios load and play unchanged. The variant picker reads them. Delivered in steps: the format and starting values first, then the rules and screens.

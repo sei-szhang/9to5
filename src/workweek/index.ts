@@ -74,3 +74,14 @@ export {
   type Departure,
   type WalkObstacle,
 } from "./walking";
+export * from "./objectives";
+export {
+  DIFFICULTIES,
+  type BonusGoal,
+  type CarryOver,
+  type Difficulty as VariantDifficulty,
+  type Goal,
+  type Limit,
+  type ObjectiveDay,
+  type StartValues,
+} from "./objective-schema";

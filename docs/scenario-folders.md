@@ -39,11 +39,13 @@ content/user/my-office/
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
     social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  sudoku-puzzles-bank.json
+    <game>-puzzles-bank.json   one for each minigame the tasks use
+    image-bank.json  images/*  pictures for walls and floors (optional)
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
   cfg/                     the Manifest: how a variant uses the Library
     variants.json            the variants (who plays, where, with which elements)
     setup.json  furnishings.json  player-schedule-setup.json
-    gameplay-rules.json  building-finishes.json  access.json
+    gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json
 ```
 
 The `.scnr` file is named after its folder (`my-office/my-office.scnr`) and works like a C#
@@ -76,7 +78,10 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
 `scheduleBank` (required), `decorationBank` (optional, used by building finishes), `socialQuestionBank` (optional, SCR-160: the questions of the offline social test; without it one built-in question is used) and
-`puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`).
+`imageBank` (optional, SCR-550: pictures for walls and floors) and
+`puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`, one per game: `sudoku-4x4`,
+`sudoku-6x6`, `inbox-sort`, `cable-connect`, `stapler-timing`, `spreadsheet-sum`, `meeting-memory`,
+`copier-jam`, `coffee-run`, `spot-the-typo` or `calendar-tetris`).
 
 **`variants`**: each variant uses the same Blueprint and Library with its own Manifest elements and
 its own player. Variant ids are unique, lower-case words with dashes.
@@ -119,6 +124,9 @@ Manifest elements and its own player. Variant ids are unique, lower-case words w
 | `config.playerSchedule` | The Schedule: which schedule entries the player's day uses                 |
 | `config.rules`          | Gameplay rules (no day length: that is a game setting)                     |
 | `config.finishes`       | Building finishes (optional)                                               |
+| `config.access`           | Locked doors and closed floors (optional, SCR-201)                         |
+| `config.pictures`         | Which pictures hang on walls and lie on floors (optional, SCR-550)         |
+| `config.endings`          | The texts a finished week ends with (optional, SCR-572)                    |
 
 The Full Scenario Test's package and its variants file, shortened:
 

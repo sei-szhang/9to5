@@ -23,6 +23,17 @@ The [schema files](schemas) define structure. The rules below define cross-file 
 | player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 
+## Pictures, endings and minigames
+
+| File | Owns | Resolves to |
+|---|---|---|
+| image-bank.json | Optional (SCR-550). `9to5-image-bank`: pictures as SVG text (`svg`) or `.svg`, `.png`, `.jpg` files next to the bank (`file`, at most 2 MB). SVG with scripts, event handlers or outside links is refused | Named by `library.imageBank` |
+| pictures.json | Optional (SCR-550). `9to5-picture-layout`: each picture on a side of a room (`on: "wall"`, `side`, `offsetM`, `bottomM`) or on its floor (`at` or `atPct`, `yawDeg`), with `widthM`, `heightM` and an optional `popup` (title, text) | Images and blueprint spaces. A wall picture fits one stretch of wall, clear of doors, windows and other pictures |
+| endings.json | Optional (SCR-572). `9to5-endings` v1: `headlines` (first match, the last is the default) and `lines` (every match), see [scenario folders](../scenario-folders.md) | Task, dialogue prompt and choice IDs |
+| `<gameType>-puzzles-bank.json` | Levels of one minigame (SCR-500). Every level must be winnable; the schema is `schemas/<gameType>-puzzles-bank.v1.schema.json` | Shared puzzle-bank envelope; tasks pick by `gameType` |
+
+A `trivia` or `minigame` task may set `placeKey`, an `objectBindings` key of the setup, to be played at that object (SCR-570).
+
 ## EP and local LLM (Work Week 1.2)
 
 Use the existing `task.reward.ep` and coworker conversation `offer.ep` fields for EP awards. PP remains the Friday score. The LLM-use count is run state, persisted at the morning checkpoint.

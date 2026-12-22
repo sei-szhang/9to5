@@ -1,13 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { mapInfo, mapPoiAt } from "../../src/game/map-info";
-import { useLabelSpot, USE_LABEL_RADIUS_M, type Usable } from "../../src/render/connector-labels";
-import { SPOT_USE_M } from "../../src/game/workweek-scene";
+import { useMarkHeight, USE_MARK_HEIGHT_M } from "../../src/render/use-marks";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
 vi.setConfig({ testTimeout: 60_000 });
 
-/** Items a fetch task searches: their map symbol, popup and "USE" floor label. */
+/** Items a fetch task searches: their map symbol, popup and overhead mark. */
 describe("usable items", () => {
   const start = () => new Playtest(demoScenario(), { seed: 7 });
 
@@ -30,18 +29,9 @@ describe("usable items", () => {
     expect(info.commands.map((c) => c.label)).toEqual(["Go here"]);
   });
 
-  it("puts the floor label clear of the item, within reach of it", () => {
-    const item: Usable = {
-      id: "shelf",
-      floorId: "f",
-      roomId: "r",
-      position: [0, 0],
-      approach: [0, 1],
-      footprint: [1.2, 0.5],
-    };
-    const [x, z] = useLabelSpot(item);
-    expect(x).toBe(0);
-    expect(z).toBeGreaterThanOrEqual(0.25 + USE_LABEL_RADIUS_M - 0.01);
-    expect(z).toBeLessThan(SPOT_USE_M);
+  it("puts the mark above the item and under the ceiling", () => {
+    const half = USE_MARK_HEIGHT_M / 2;
+    expect(useMarkHeight(0.75, 3) - half).toBeGreaterThan(0.75);
+    expect(useMarkHeight(2.9, 3) + half).toBeLessThanOrEqual(3);
   });
 });

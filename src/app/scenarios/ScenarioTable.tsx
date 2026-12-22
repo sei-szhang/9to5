@@ -16,14 +16,14 @@ export const SOURCE_LABEL: Readonly<Record<ScenarioSource, string>> = {
 };
 
 const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = [
-  { id: "config", label: "Config" },
+  { id: "manifest", label: "Manifest" },
   { id: "library", label: "Library" },
 ];
 
 /**
  * Table of scenarios (human feedback 13, 14). The Scenario Inspector shows a present/missing cell
  * per element and one actions cell. With `lobby` (the Play lobby, SCR-320) the elements are
- * summed up as Blueprint, Config and Library, and the row ends in Play, Record and Settings cells.
+ * summed up as Blueprint, Manifest and Library, and the row ends in Play, Record and Settings cells.
  */
 export function ScenarioTable(props: {
   readonly rows: readonly ScenarioSummary[];

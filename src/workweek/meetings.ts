@@ -4,7 +4,7 @@ import { WEEKDAYS, type MeetingCandidate, type ScenarioFiles, type TaskDefinitio
 
 /**
  * Meetings (round 3 item 27, issues #102 and #103; docs/workweek/gameplay-design.md "Meetings").
- * The week's meetings are resolved once at run start from the Schedule config's per-day candidates
+ * The week's meetings are resolved once at run start from the Schedule element's per-day candidates
  * and counts, with the run seed. Pure: no DOM, no clock of its own.
  */
 
@@ -13,7 +13,7 @@ export type MeetingStatus = "not-started" | "starting" | "started" | "done";
 
 /** A resolved meeting occurrence of the week. */
 export interface Meeting {
-  /** The occurrence id (the candidate's id in the Schedule config). */
+  /** The occurrence id (the candidate's id in the Schedule element). */
   readonly id: string;
   /** 0-based weekday. */
   readonly day: number;

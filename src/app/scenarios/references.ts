@@ -10,7 +10,7 @@ export interface ReferenceCheck {
 
 /**
  * The broken links of a scenario as it would be on disk (SCR-100): the `.scnr` names files that
- * are not there, a config names an id that no bank holds, a room that the blueprint lacks or a
+ * are not there, a Manifest element names an id that no bank holds, a room that the blueprint lacks or a
  * GLB that is not in `lib/assets/`. `texts` are the JSON texts by path, `assets` the GLBs. A file
  * that is not valid JSON counts as missing (the editor's own check reports its syntax). `problems`
  * is empty when every link holds; a saved scenario must have none. `warnings` do not stop a save.

@@ -37,6 +37,8 @@ export class Discovery {
   private readonly rooms = new Set<string>();
   /** Ids of doors and floors whose lock the player knows of. */
   private readonly locks = new Set<string>();
+  /** Floors the player has been on; only their maps are shown (SCR-350). */
+  private readonly floors = new Set<string>();
   /** Bumps whenever a room is added, so drawing code can cache. */
   revision = 0;
 
@@ -45,11 +47,25 @@ export class Discovery {
     this.encounter(state?.access ?? []);
   }
 
+  /** Marks `floorId` as been on. Returns true the first time. */
+  visitFloor(floorId: string): boolean {
+    if (this.floors.has(floorId)) return false;
+    this.floors.add(floorId);
+    this.revision += 1;
+    return true;
+  }
+
+  /** True once the player has been on the floor. */
+  visitedFloor(floorId: string): boolean {
+    return this.floors.has(floorId);
+  }
+
   /** Marks rooms of `floorId` as explored. Returns true when any was new. */
   discover(floorId: string, roomIds: Iterable<string>): boolean {
     let added = false;
     for (const id of roomIds) {
       const k = key(floorId, id);
+      this.floors.add(floorId);
       if (!this.rooms.has(k)) {
         this.rooms.add(k);
         added = true;
@@ -75,7 +91,8 @@ export class Discovery {
 
   /** Forgets every explored room and known lock (before restoring an earlier save). */
   clear(): void {
-    if (this.rooms.size === 0 && this.locks.size === 0) return;
+    if (this.rooms.size === 0 && this.locks.size === 0 && this.floors.size === 0) return;
+    this.floors.clear();
     this.rooms.clear();
     this.locks.clear();
     this.revision += 1;

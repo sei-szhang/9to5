@@ -19,7 +19,12 @@ const FADED_FRAME_OPACITY = 0.85;
  */
 export class WindowMeshes {
   readonly group = new THREE.Group();
-  private readonly items: { group: THREE.Group; piece: number; faded: boolean }[] = [];
+  private readonly items: {
+    group: THREE.Group;
+    parts: THREE.Mesh[];
+    piece: number;
+    faded: boolean;
+  }[] = [];
   private readonly shared: THREE.BufferGeometry;
   private readonly glass: THREE.Material;
   private readonly frame: THREE.Material;
@@ -62,6 +67,7 @@ export class WindowMeshes {
       g.name = `window:${w.id}`;
       g.position.set(w.center[0], elevation + w.sill + w.height / 2, w.center[1]);
       g.rotation.y = w.rotationY;
+      const parts: THREE.Mesh[] = [];
       const part = (
         material: THREE.Material,
         x: number,
@@ -74,6 +80,7 @@ export class WindowMeshes {
         m.position.set(x, y, 0);
         m.scale.set(sx, sy, sz);
         g.add(m);
+        parts.push(m);
       };
       part(this.glass, 0, 0, w.width, w.height, depth);
       const halfW = w.width / 2 - BAR_M / 2;
@@ -82,7 +89,7 @@ export class WindowMeshes {
       part(this.frame, 0, -halfH, w.width, BAR_M, depth + PROUD_M);
       part(this.frame, -halfW, 0, BAR_M, w.height, depth + PROUD_M);
       part(this.frame, halfW, 0, BAR_M, w.height, depth + PROUD_M);
-      this.items.push({ group: g, piece: w.pieceIndex, faded: false });
+      this.items.push({ group: g, parts, piece: w.pieceIndex, faded: false });
       this.group.add(g);
     }
   }
@@ -99,7 +106,7 @@ export class WindowMeshes {
       if (faded === it.faded) continue;
       it.faded = faded;
       const swap = faded ? this.fadedOf : this.solidOf;
-      for (const mesh of it.group.children as THREE.Mesh[]) {
+      for (const mesh of it.parts) {
         mesh.material = swap.get(mesh.material as THREE.Material) ?? mesh.material;
       }
     }

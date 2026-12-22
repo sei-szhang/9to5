@@ -38,6 +38,17 @@ export function StatusArea({ store, context }: StatusAreaProps): JSX.Element {
               </span>
             ) : null}
             <span class="ui-toast__text">{toast.text}</span>
+            {toast.action ? (
+              <Button
+                small
+                onClick={() => {
+                  toast.action?.run();
+                  store.dismiss(toast.id);
+                }}
+              >
+                {toast.action.label}
+              </Button>
+            ) : null}
             <Button
               variant="ghost"
               small

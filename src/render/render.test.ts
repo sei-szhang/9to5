@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Material, Mesh } from "three";
+import { Mesh, type Material } from "three";
 import type { Vec2 } from "../core";
 import { buildFloorModel, type ConnectorZone, type WallPiece } from "../world";
 import { loadPreset } from "../../test/helpers/presets";
@@ -322,14 +322,18 @@ describe("windows on a wall out of the way (SCR-272)", () => {
     pieceIndex: 0,
   };
   const opacities = (w: WindowMeshes): number[] =>
-    w.group.children[0]!.children.map((m) => ((m as Mesh).material as Material).opacity);
+    w.group.children[0]!.children.flatMap((m) =>
+      m instanceof Mesh ? [(m.material as Material).opacity] : [],
+    );
 
   it("stay on a see-through wall, faded, and come back solid", () => {
     const windows = new WindowMeshes([placement], 0);
     const solid = opacities(windows);
     windows.setCuts([1], true);
     expect(windows.group.children[0]!.visible).toBe(true);
-    opacities(windows).forEach((o, i) => expect(o).toBeLessThanOrEqual(solid[i]!));
+    opacities(windows).forEach((o, i) => {
+      expect(o).toBeLessThanOrEqual(solid[i]!);
+    });
     windows.setCuts([0], true);
     expect(opacities(windows)).toEqual(solid);
   });

@@ -22,13 +22,10 @@ function walk(value: unknown, naming: boolean): unknown {
     return next.some((v, i) => v !== value[i]) ? next : value;
   }
   if (typeof value !== "object" || value === null) return value;
-  let changed = false;
-  const entries = Object.entries(value).map(([k, v]) => {
-    const next = [renamed(k), walk(v, NAMING.has(k))] as const;
-    changed ||= next[0] !== k || next[1] !== v;
-    return next;
-  });
-  return changed ? Object.fromEntries(entries) : value;
+  const before = Object.entries(value);
+  const after = before.map(([k, v]) => [renamed(k), walk(v, NAMING.has(k))] as const);
+  const same = after.every(([k, v], i) => k === before[i]?.[0] && v === before[i][1]);
+  return same ? value : Object.fromEntries(after);
 }
 
 /** `doc` with the old capital names replaced; `doc` itself when it has none. */

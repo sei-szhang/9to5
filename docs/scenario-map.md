@@ -1,50 +1,72 @@
 # How a scenario fits together
 
 A scenario is one folder. The Scenario Editor shows it as tabs: **Blueprint** is the building,
-**Library** holds content that every variant shares, and **Config** says how a variant uses it.
+**Library** holds content that every variant shares, and **Manifest** says how a variant uses it.
 
-In the diagram, **yellow** boxes are Config tabs and **blue** boxes are Library tabs. An arrow
-means "uses names from". If you rename or delete something, fix whatever points to it.
+In the diagram, **yellow** boxes are Manifest tabs, **blue** boxes are Library tabs and the
+**green** box is the Blueprint. An arrow means "uses names from". If you rename or delete something, fix whatever points to it.
 
 ```mermaid
 flowchart TD
-  coworkers[Coworkers]:::config
-  layout[Furnishings]:::config
-  schedule[Schedule]:::config
-  finishes[Finishes]:::config
-  people[People]
-  assets[Assets]
-  events[Events]
-  decor[Decor]
-  tasks[Tasks]
-  dialogue[Dialogue]
-  trivia[Trivia]
-  puzzles[Puzzles]
+  subgraph manifest [Manifest]
+    variants[Variants]:::config
+    coworkers[Coworkers]:::config
+    layout[Furnishings]:::config
+    schedule[Schedule]:::config
+    finishes[Finishes]:::config
+    access[Access]:::config
+    rules[Rules]:::config
+  end
+  subgraph library [Library]
+    events[Events]
+    dialogue[Dialogue]
+    tasks[Tasks]
+    assets[Assets]
+    decor[Decor]
+    people[People]
+    trivia[Trivia]
+    puzzles[Puzzles]
+    social[Social]
+  end
+  blueprint[Blueprint]:::blueprint
+  variants --> coworkers
+  variants --> layout
+  variants --> schedule
+  variants --> rules
+  variants --> finishes
+  variants --> access
+  variants --> blueprint
   coworkers --> people
   coworkers --> dialogue
   coworkers --> tasks
   coworkers --> layout
+  coworkers --> blueprint
   layout --> assets
+  layout --> blueprint
   schedule --> events
   schedule --> tasks
   schedule --> coworkers
   finishes --> decor
+  finishes --> blueprint
+  access --> blueprint
   dialogue --> people
+  dialogue --> blueprint
   events --> tasks
   events --> dialogue
   tasks --> trivia
   tasks --> puzzles
   tasks -.-> coworkers
+  tasks --> blueprint
   classDef config fill:#fff3d6,stroke:#b7791f
+  classDef blueprint fill:#e3f4e8,stroke:#2e7d32
 ```
 
 The dotted arrow is for talk and fetch tasks, which name people, rooms and objects by keys that
-**Coworkers** sets.
+**Coworkers** sets. **Social** has no arrows: it only supplies the questions for the social test
+used without an AI.
 
-**Variants** (a Config tab) picks the Config files and a start room. **Coworkers**, **Furnishings**,
-**Finishes**, **Access**, **Variants** and the rewards in **Tasks** and **Dialogue** also name rooms,
-doors or floors of the **Blueprint**. In the editor, the **Go to** buttons next to **Validate JSON** open whatever
-the current file uses.
+**Variants** picks the Manifest files and a start room. In the editor, the **Go to** buttons next
+to **Validate JSON** open whatever the current file uses.
 
 ## Blueprint and package
 
@@ -53,7 +75,7 @@ the current file uses.
 | Blueprint | `bp/blueprint.json` | Floors, walls, rooms, doors, stairs and elevators |
 | Box above the tabs | `<name>.scnr` | Name, author and the list of every file |
 
-## Config
+## Manifest
 
 | Tab | File | What it holds |
 | --- | ---- | ------------- |

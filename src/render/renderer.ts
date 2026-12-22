@@ -321,7 +321,7 @@ class ThreeRenderer implements RenderHandle {
     }
     if (placed) {
       this.windows = new WindowMeshes(placed, this.elevation);
-      this.windows.setCuts(this.cuts);
+      this.windows.setCuts(this.cuts, !this.lowWalls);
       group.add(this.windows.group);
     }
     this.connectorLabels = new ConnectorLabels(
@@ -444,6 +444,7 @@ class ThreeRenderer implements RenderHandle {
   setLowWalls(on: boolean): void {
     this.lowWalls = on;
     this.walls?.setMode(on ? "cut" : "fade");
+    this.windows?.setCuts(this.cuts, !on);
     const lintels = this.floorGroup.getObjectByName("boxes:lintel");
     if (lintels) lintels.visible = !on;
   }
@@ -726,7 +727,7 @@ class ThreeRenderer implements RenderHandle {
         : cutTargets(this.walls.pieces, player, [this.camera.position.x, this.camera.position.z]);
     if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) {
       this.walls.setCuts(this.cuts);
-      this.windows?.setCuts(this.cuts);
+      this.windows?.setCuts(this.cuts, !this.lowWalls);
     }
   }
 

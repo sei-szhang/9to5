@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Material, Mesh } from "three";
 import type { Vec2 } from "../core";
 import { buildFloorModel, type ConnectorZone, type WallPiece } from "../world";
 import { loadPreset } from "../../test/helpers/presets";
@@ -17,6 +18,7 @@ import { CONNECTOR_LABEL_RADIUS_M, labelSpot } from "./connector-labels";
 import { animateCuts, cutTargets } from "./cutaway";
 import { fromMinimap, minimapTransform, toMinimap } from "./minimap";
 import { planGeometry, wallSegments } from "./meshes";
+import { WindowMeshes } from "./windows";
 import { cutWallHeight, resolvePick, WALL_STEP_BACK_M } from "./picking";
 
 const DEG = Math.PI / 180;
@@ -303,5 +305,38 @@ describe("stair and elevator labels (SCR-271)", () => {
     expect(x).toBe(0);
     expect(z - CONNECTOR_LABEL_RADIUS_M).toBeGreaterThanOrEqual(0.38);
     expect(z - CONNECTOR_LABEL_RADIUS_M).toBeLessThan(0.46);
+  });
+});
+
+describe("windows on a wall out of the way (SCR-272)", () => {
+  const placement = {
+    id: "w",
+    roomId: "r",
+    source: "procedural" as const,
+    center: [2, 0] as Vec2,
+    width: 1.2,
+    height: 0.9,
+    sill: 1,
+    thickness: 0.2,
+    rotationY: 0,
+    pieceIndex: 0,
+  };
+  const opacities = (w: WindowMeshes): number[] =>
+    w.group.children[0]!.children.map((m) => ((m as Mesh).material as Material).opacity);
+
+  it("stay on a see-through wall, faded, and come back solid", () => {
+    const windows = new WindowMeshes([placement], 0);
+    const solid = opacities(windows);
+    windows.setCuts([1], true);
+    expect(windows.group.children[0]!.visible).toBe(true);
+    opacities(windows).forEach((o, i) => expect(o).toBeLessThanOrEqual(solid[i]!));
+    windows.setCuts([0], true);
+    expect(opacities(windows)).toEqual(solid);
+  });
+
+  it("are gone with a lowered wall", () => {
+    const windows = new WindowMeshes([placement], 0);
+    windows.setCuts([1], false);
+    expect(windows.group.children[0]!.visible).toBe(false);
   });
 });

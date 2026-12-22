@@ -448,8 +448,8 @@
   overflow: hidden;
   border: 10px solid #2b2f36;
   border-radius: 12px;
-  background: linear-gradient(160deg, #1f4e79, #2a7a8c);
-  color: #fff;
+  background: #fff;
+  color: #1b1f27;
   box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
 }
 .computer__bar {
@@ -457,8 +457,9 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--space-2) var(--space-3);
-  background: rgb(0 0 0 / 0.35);
+  background: #1f4e79;
   font-weight: 700;
+  color: #fff;
 }
 .computer__bar-actions {
   display: flex;
@@ -466,15 +467,21 @@
 }
 .computer__button {
   padding: var(--space-1) var(--space-3);
-  border: 1px solid rgb(255 255 255 / 0.5);
+  border: 1px solid #b9bfc9;
   border-radius: var(--radius-sm);
-  background: rgb(255 255 255 / 0.12);
-  color: #fff;
+  background: #eef0f3;
+  color: #1b1f27;
   cursor: pointer;
 }
 .computer__button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+/* Buttons on the colored title bar stay light (white dialog bodies, SCR-301). */
+.computer__bar .computer__button {
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
 }
 .computer__desktop {
   display: flex;
@@ -492,11 +499,11 @@
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: #fff;
+  color: #1b1f27;
   cursor: pointer;
 }
 .computer__app:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.15);
+  background: rgb(0 0 0 / 0.07);
 }
 .computer__app:disabled {
   opacity: 0.4;
@@ -511,10 +518,11 @@
   border-radius: 12px;
   background: #7e57c2;
   font-weight: 800;
+  color: #fff;
 }
 .computer__note {
   width: 100%;
-  color: rgb(255 255 255 / 0.8);
+  color: #4b5563;
   font-size: var(--text-sm);
 }
 .computer__chat {
@@ -563,6 +571,7 @@
 .computer__input .computer__button {
   border-color: var(--color-accent);
   background: var(--color-accent);
+  color: #fff;
 }
 .play__loading {
   position: fixed;
@@ -605,18 +614,16 @@
 }
 .computer__screen--person {
   border-color: #5a3a1e;
-  background: linear-gradient(160deg, #8a4b2a, #c27c3a);
   font-family: Georgia, "Times New Roman", serif;
 }
 .computer__screen--person .computer__bar {
-  background: rgb(60 25 5 / 0.45);
+  background: #8a4b2a;
 }
 .computer__screen--task {
   border-color: #1e4a2b;
-  background: linear-gradient(160deg, #1f5c3a, #4a8f4f);
 }
 .computer__screen--task .computer__bar {
-  background: rgb(0 40 10 / 0.4);
+  background: #1f5c3a;
 }
 /* End-of-day scorecard (human feedback 26, SCR-039). */
 .scorecard {

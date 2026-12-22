@@ -719,6 +719,54 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
 - Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
 
+## SCR-300: Thinking bubble while a coworker replies
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: local chat (SCR-038, SCR-051).
+- Change: From the moment a chat line is sent until the reply arrives or fails, the coworker shows a thought bubble. Further lines addressed to that coworker are discarded, and the chat window says the message was not sent.
+- Reason: Human feedback.
+- Impact on other modules / phases: game chat; a thought bubble style in render.
+
+## SCR-301: White dialog bodies with a colored title bar
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: Play dialogs (playtest feedback 5: distinct windows).
+- Change: The computer, coworker, task, meeting, task list and calendar windows have a white body. Their kind is told apart by the color of the title bar and frame.
+- Reason: Human feedback: color coding was hard to see on colored bodies.
+- Impact on other modules / phases: styles only.
+
+## SCR-302: Reputation requirement bar
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: coworker dialog (SCR-080).
+- Change: A coworker entry with a Reputation requirement shows a bar with the accepted side colored and labeled YOU and REQ marks. The requirement names its day ("Tuesday's task offer"), not "a later" one. The "Test: NPC behaviours" preset gives Priya a work talk on Tuesday too.
+- Reason: Human feedback. A requirement for a later day read as today's, and on Tuesday that preset had no way to lower Reputation.
+- Impact on other modules / phases: workweek coworker view; preset content.
+
+## SCR-303: Portrait header in the coworker dialog
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: coworker dialog.
+- Change: The dialog starts with the coworker's avatar, name and title, drawn as on the character sheet.
+- Reason: Human feedback.
+- Impact on other modules / phases: none.
+
+## SCR-304: Every reward and finished activity is a notification
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: notifications and the Events tab.
+- Change: The work talk dialog states its EP. Notifications (and so events) also report Reputation changes from talks and meeting questions, social capital awards, and a finished or abandoned meeting with its total rewards.
+- Reason: Human feedback.
+- Impact on other modules / phases: workweek run listeners; game notices.
+
+## SCR-305: Sudoku without live checking
+- Date / milestone: 2026-12-22 / round 4, NPC dialogs
+- Status: implemented-pending-spec
+- Spec sections affected: Sudoku minigame (WW1.1-04).
+- Change: Entries are not marked as conflicting while playing. Help sits above the board, as in the quiz. After submitting, the board and number pad are locked.
+- Reason: Human feedback.
+- Impact on other modules / phases: none.
+
 ## SCR-310: Runs are not saved
 
 - Date / milestone: 2026-12-22, playtest feedback

@@ -1,4 +1,4 @@
-import type { LlmMessage, Vec2 } from "../core";
+import { THOUGHT_BUBBLE, type LlmMessage, type Vec2 } from "../core";
 import {
   isRepeat,
   parseScores,
@@ -183,6 +183,8 @@ export class ChatController {
   private nextId = 1;
   private readonly listeners = new Set<() => void>();
   private readonly timers = new Map<string, unknown>();
+  /** Coworkers whose reply is on its way. */
+  private readonly thinking = new Set<string>();
 
   constructor(private readonly deps: ChatDeps) {}
 
@@ -196,33 +198,38 @@ export class ChatController {
   async say(raw: string): Promise<void> {
     const text = raw.replace(/\s+/g, " ").trim().slice(0, CHAT_MAX_CHARS);
     if (text === "") return;
+    const llm = this.deps.llm;
+    const person = llm?.available ? this.addressee() : undefined;
+    // Input to a coworker who is still thinking is discarded (SCR-300).
+    if (person && this.thinking.has(person.id)) {
+      this.add("system", "", `${person.name} is still thinking. Your message was not sent.`);
+      return;
+    }
     const earlier = [...this.log];
     this.add("you", "You", text);
     this.bubble(PLAYER_ID, text);
-    const llm = this.deps.llm;
     if (!llm?.available) {
       this.add("system", "", NO_ONE_HEARS);
       return;
     }
-    const cone = this.deps.cone();
-    const person = cone
-      ? nearestInCone(cone, this.deps.spot().roomId, this.deps.people)
-      : undefined;
     if (!person) {
       this.add("system", "", NO_ONE_IN_FRONT);
       return;
     }
     this.deps.onAddress?.(person.id);
+    this.think(person.id);
     try {
       const reply = (
         await llm.send(replyMessages(person, earlier, text, this.deps.world?.()))
       ).trim();
+      this.stopThinking(person.id);
       this.deps.onAiMessage();
       if (reply === "") return;
       this.deps.onInteraction?.(person.id);
       this.add("npc", person.name, reply);
       this.bubble(person.id, reply);
     } catch (error) {
+      this.stopThinking(person.id);
       const why = error instanceof Error ? error.message : "unknown error";
       this.add("system", "", `${person.name} did not answer (${why}).`);
       return;
@@ -230,11 +237,38 @@ export class ChatController {
     await this.score(llm, person, text);
   }
 
+  /** The nearest coworker in the player's frontal cone. */
+  private addressee(): ChatPerson | undefined {
+    const cone = this.deps.cone();
+    return cone ? nearestInCone(cone, this.deps.spot().roomId, this.deps.people) : undefined;
+  }
+
   /** A coworker greets the player (SCR-170): a bubble over their head and a line in the chat. */
   greet(personId: string, text: string): void {
     const person = this.deps.people.find((p) => p.id === personId);
     this.add("npc", person?.name ?? personId, text);
-    this.bubble(personId, text);
+    if (!this.thinking.has(personId)) this.bubble(personId, text);
+  }
+
+  private think(who: string): void {
+    this.thinking.add(who);
+    this.clearBubbleTimer(who);
+    this.deps.speak(who, THOUGHT_BUBBLE);
+  }
+
+  private stopThinking(who: string): void {
+    if (this.thinking.delete(who)) this.deps.speak(who, undefined);
+  }
+
+  private clearBubbleTimer(who: string): void {
+    const clear =
+      this.deps.clearTimer ??
+      ((h) => {
+        clearTimeout(h as number);
+      });
+    const old = this.timers.get(who);
+    if (old !== undefined) clear(old);
+    this.timers.delete(who);
   }
 
   /**
@@ -279,13 +313,7 @@ export class ChatController {
 
   private bubble(who: string, text: string): void {
     const set = this.deps.setTimer ?? ((fn, ms) => setTimeout(fn, ms));
-    const clear =
-      this.deps.clearTimer ??
-      ((h) => {
-        clearTimeout(h as number);
-      });
-    const old = this.timers.get(who);
-    if (old !== undefined) clear(old);
+    this.clearBubbleTimer(who);
     this.deps.speak(who, truncateBubble(text));
     this.timers.set(
       who,

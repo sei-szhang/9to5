@@ -186,7 +186,11 @@
           }
         },
         {
-          "day": "tue"
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 1
+          }
         },
         {
           "day": "wed"

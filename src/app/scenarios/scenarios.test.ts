@@ -139,7 +139,7 @@ describe("the content folder layout (SCR-042)", () => {
 describe("opening a scenario folder", () => {
   it("opens the demo with its GLBs in lib/assets and its picture file, as the bank names them", () => {
     const folder = bundledFolder(DEMO_ID);
-    expect(folder?.assets.size).toBe(8);
+    expect(folder?.assets.size).toBe(9);
     expect(folder?.assets.has("lib/images/company-logo.svg")).toBe(true);
     expect(folder?.assets.has("lib/assets/chair.glb")).toBe(true);
     const opened = folder && openFolder(folder, STAMP);

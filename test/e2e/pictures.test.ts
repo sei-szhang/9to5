@@ -40,8 +40,14 @@ describe("pictures", () => {
     const g = start();
     const model = g.scene.models!.get("f1-floor");
     const drawn = g.scene.decor.pictures!(model);
-    expect(drawn).toHaveLength(6);
-    expect(drawn.every((p) => p.url.startsWith("data:image/svg+xml"))).toBe(true);
+    expect(drawn).toHaveLength(7);
+    expect(drawn.every((p) => /^data:image\/(svg\+xml|png)/.test(p.url))).toBe(true);
+    expect(drawn.find((p) => p.id === "chart-team")?.url).toMatch(/^data:image\/png;base64,/);
+    expect(
+      demoScenario()
+        .world.checkFloor("f1-floor")
+        .filter((p) => p.file.endsWith("pictures.json")),
+    ).toEqual([]);
     expect(drawn.filter((p) => p.readable)).toHaveLength(2);
   });
 });

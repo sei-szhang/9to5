@@ -255,3 +255,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - The Python fixture checker (`check_example.py`) is removed: it no longer matched the formats, and the app's checks and tests cover the same rules.
 - Older schema versions stay in `docs/schemas/` because the app still loads them.
 - Launch Week (not built) and the skill tree (backlog proposal) are not part of the spec.
+
+## D-710: The Full Scenario Test samples a PNG picture
+
+- The Full Scenario Test hangs `lib/images/sales-chart.png` in team office 103, so a raster picture (not only SVG) is sampled in play. JPEG uses the same code path and has no sample.
+
+## D-711: Known gap, a furnishing's `modelKey` is not drawn
+
+- The furnishing bank accepts `modelKey` and the checker only rejects it next to `assetPath`. The 3D view does not read it: a furnishing without a GLB is drawn from its `kind` and `color`. The shipped `plant` banks set `"modelKey": "plant"` and look the same without it, so no code changes for now.

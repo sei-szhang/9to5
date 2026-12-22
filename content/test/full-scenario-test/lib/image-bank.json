@@ -9,6 +9,11 @@
       "file": "images/company-logo.svg"
     },
     {
+      "id": "sales-chart",
+      "label": "Sales chart (PNG)",
+      "file": "images/sales-chart.png"
+    },
+    {
       "id": "quiet-poster",
       "label": "Quiet hours poster",
       "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><rect width='200' height='140' fill='#F4EBD9'/><text x='100' y='40' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='#C46A39'>QUIET HOURS</text><path d='M40 100h120M40 116h80' stroke='#2F3E46' stroke-width='8'/><circle cx='100' cy='68' r='16' fill='#4E8F5A'/></svg>"

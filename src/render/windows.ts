@@ -9,8 +9,9 @@ const BAR_M = 0.06;
 const PROUD_M = 0.012;
 
 /**
- * Windows of one floor: a glass pane and a four-bar frame per window, set into the host wall's
- * faces. They are drawn only: no collision, no picking, no effect on navigation. Each one hides
+ * Windows of one floor: a clear glass pane and a four-bar frame per window, around the opening
+ * `WallMesh` cuts in the host wall. They are drawn only: no collision, no picking, no effect on
+ * navigation. Each one hides
  * with its wall when the cutaway fades or lowers it, and shows in first person.
  */
 export class WindowMeshes {
@@ -26,9 +27,11 @@ export class WindowMeshes {
     this.glass = new THREE.MeshLambertMaterial({
       color: WINDOW_COLORS.glass,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.18,
       emissive: WINDOW_COLORS.glass,
-      emissiveIntensity: 0.7,
+      emissiveIntensity: 0.5,
+      // One faint sheet: what is behind stays visible.
+      depthWrite: false,
     });
     this.frame = new THREE.MeshLambertMaterial({
       color: WINDOW_COLORS.frame,

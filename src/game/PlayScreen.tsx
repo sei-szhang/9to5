@@ -132,9 +132,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     setComputer: ww.setComputer,
     setLoading,
     openMap: o.openMap,
-    openSpot: (id) => {
-      logInteraction(props, recap, id, ww.openSpot);
-    },
+    ...spotHandlers(props, recap, ww),
     greet: greet.say,
     recap,
   });
@@ -788,6 +786,8 @@ interface SessionSetters {
   readonly openMap: () => void;
   readonly openSpot: (id: string) => void;
   readonly greet: (id: string) => void;
+  readonly pickup: (id: string) => void;
+  readonly enterRoom: (floorId: string, roomId: string) => void;
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
 }
 
@@ -817,6 +817,40 @@ function useGreeting(run: WorkWeekRun | undefined): {
     say: (id) => {
       const line = latest.current?.greetingLine(id);
       if (line) sink.current?.(id, line.text);
+    },
+  };
+}
+
+/** Talking to a coworker (logged on the run), using a pickup, entering a room. */
+function spotHandlers(
+  props: PlayScreenProps,
+  recap: Recap,
+  ww: PlayWorkWeek,
+): Pick<SessionSetters, "openSpot" | "pickup" | "enterRoom"> {
+  return {
+    openSpot: (id) => {
+      logInteraction(props, recap, id, ww.openSpot);
+    },
+    ...fetchHandlers(ww.run, props.onNotice),
+  };
+}
+
+/**
+ * Fetch task hooks (SCR-190): using a pickup tells the player what they picked up (or that there
+ * is nothing for them); entering a room turns in items addressed to it.
+ */
+function fetchHandlers(
+  run: WorkWeekRun | undefined,
+  notify: (text: string) => void,
+): Pick<SessionSetters, "pickup" | "enterRoom"> {
+  return {
+    pickup: (id) => {
+      const got = run?.pickUp(id) ?? [];
+      const what = got.map((a) => run?.itemLabel(a) ?? "item").join(", ");
+      notify(got.length > 0 ? `You picked up: ${what}.` : "There is nothing here for your tasks.");
+    },
+    enterRoom: (floorId, roomId) => {
+      run?.enterRoom(floorId, roomId);
     },
   };
 }
@@ -852,6 +886,8 @@ function useGameSession(
           scene: props.scene,
           onSpot: set.openSpot,
           onGreet: set.greet,
+          onPickup: set.pickup,
+          onEnterRoom: set.enterRoom,
           stats: set.recap.stats,
           onDayEnd: set.recap.onDayEnd,
           dayLengthMinutes: props.dayLengthMinutes,

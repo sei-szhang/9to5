@@ -140,6 +140,8 @@ export interface TaskAttempt {
   outcome?: "solved" | "failed" | "done";
   readonly trivia?: TriviaState;
   readonly sudoku?: SudokuState;
+  /** Fetch tasks: true while the player carries the item this attempt owns (SCR-190). */
+  carrying?: boolean;
 }
 
 /** A finished work conversation: who it was with and the EP it earned. */
@@ -217,6 +219,8 @@ export interface CoworkerView {
   readonly offer: Offer | undefined;
   /** Active talk tasks whose objective is this coworker. */
   readonly talkTasks: readonly TaskAttempt[];
+  /** Active fetch tasks whose item is carried and whose recipient is this coworker (SCR-190). */
+  readonly turnInTasks: readonly TaskAttempt[];
 }
 
 /** Stable 32-bit hash of a string (FNV-1a), for per-event random streams. */
@@ -691,6 +695,7 @@ export class WorkWeekRun {
     for (const a of this.attempts.values()) {
       if (a.status === "active" && deadlineMinute(a.offer.deadline) <= this.now) {
         a.status = "expired";
+        delete a.carrying;
         changed = true;
       }
     }
@@ -767,6 +772,20 @@ export class WorkWeekRun {
     return c ? this.roomLabels.get(`${c.floorId}/${c.spaceId}`) : undefined;
   }
 
+  /** The room number (or name) of a room by floor and space id, if the plan labels it. */
+  roomLabel(floorId: string, spaceId: string): string | undefined {
+    return this.roomLabels.get(`${floorId}/${spaceId}`);
+  }
+
+  /** Where a pickup key's item is: "Floor room label", for the task list. */
+  pickupLabel(pickupKey: string): string | undefined {
+    const id = this.files.setup.objectBindings.find((b) => b.key === pickupKey)?.placementId;
+    const p = this.files.furnishingLayout.placements.find((x) => x.id === id);
+    if (!p) return undefined;
+    const room = this.roomLabel(p.floorId, p.spaceId);
+    return room ? `in room ${room}` : undefined;
+  }
+
   /** Active attempts, oldest first. */
   activeAttempts(): TaskAttempt[] {
     return [...this.attempts.values()].filter((a) => a.status === "active");
@@ -829,7 +848,91 @@ export class WorkWeekRun {
     const a = this.attempts.get(attemptId);
     if (a?.status !== "active") return;
     a.status = "abandoned";
+    delete a.carrying;
     this.changed();
+  }
+
+  // --- Fetch tasks (SCR-190) ---
+
+  /** Placement ids of the pickups some task of the scenario names (objects bound to a fetch). */
+  pickupIds(): Set<string> {
+    const keys = new Set<string>();
+    for (const t of this.tasks.values())
+      if (t.activity.type === "fetch") keys.add(t.activity.pickupKey);
+    return new Set(
+      this.files.setup.objectBindings.filter((b) => keys.has(b.key)).map((b) => b.placementId),
+    );
+  }
+
+  /** Active fetch attempts whose pickup is placement `placementId` and whose item is not yet carried. */
+  private waitingFor(placementId: string): TaskAttempt[] {
+    const keys = new Set(
+      this.files.setup.objectBindings
+        .filter((b) => b.placementId === placementId)
+        .map((b) => b.key),
+    );
+    return this.activeAttempts().filter((a) => {
+      const act = a.offer.task.activity;
+      return act.type === "fetch" && keys.has(act.pickupKey) && !a.carrying;
+    });
+  }
+
+  /**
+   * The player uses pickup `placementId`: every active fetch task bound to it that is not yet
+   * carried now has its item in hand. Returns those attempts (none: nothing to pick up here).
+   */
+  pickUp(placementId: string): TaskAttempt[] {
+    const got = this.waitingFor(placementId).filter((a) => this.canProgress(a));
+    for (const a of got) a.carrying = true;
+    if (got.length > 0) this.changed();
+    return got;
+  }
+
+  /** Active fetch attempts whose item the player carries, oldest first. */
+  carried(): TaskAttempt[] {
+    return this.activeAttempts().filter((a) => a.carrying === true);
+  }
+
+  /** The label of what an attempt's fetch task carries ("Handoff notebook"). */
+  itemLabel(a: TaskAttempt): string | undefined {
+    const act = a.offer.task.activity;
+    return act.type === "fetch" ? act.itemLabel : undefined;
+  }
+
+  /** Turns in every carried item addressed to `coworkerId`; returns the finished attempts. */
+  turnIn(coworkerId: string): TaskAttempt[] {
+    const keys = new Set(this.personKeyOf(coworkerId));
+    const done = this.carried().filter((a) => {
+      const act = a.offer.task.activity;
+      return act.type === "fetch" && keys.has(act.recipientKey) && this.canProgress(a);
+    });
+    for (const a of done) {
+      delete a.carrying;
+      this.finish(a, 1, "done");
+    }
+    return done;
+  }
+
+  /**
+   * The player is in `floorId/spaceId`: carried items addressed to that room (a room binding as
+   * the recipient) are turned in. Returns the finished attempts.
+   */
+  enterRoom(floorId: string, spaceId: string): TaskAttempt[] {
+    const rooms = new Set(
+      this.files.setup.roomBindings
+        .filter((b) => b.floorId === floorId && b.spaceId === spaceId)
+        .map((b) => b.key),
+    );
+    if (rooms.size === 0) return [];
+    const done = this.carried().filter((a) => {
+      const act = a.offer.task.activity;
+      return act.type === "fetch" && rooms.has(act.recipientKey) && this.canProgress(a);
+    });
+    for (const a of done) {
+      delete a.carrying;
+      this.finish(a, 1, "done");
+    }
+    return done;
   }
 
   private personKeyOf(coworkerId: string): string[] {
@@ -933,6 +1036,10 @@ export class WorkWeekRun {
       conversationEp: conv?.ep,
       offer: offer?.status === "open" && this.canAccept(offer.id) ? offer : undefined,
       talkTasks,
+      turnInTasks: this.carried().filter((a) => {
+        const act = a.offer.task.activity;
+        return act.type === "fetch" && keys.has(act.recipientKey);
+      }),
     };
   }
 

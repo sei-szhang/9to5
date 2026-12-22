@@ -405,6 +405,7 @@ function checkTask(f: ScenarioFiles, t: TaskDefinition, out: Out): void {
   const a = t.activity;
   const people = new Set(f.setup.personBindings.map((b) => b.key));
   const objects = new Set(f.setup.objectBindings.map((b) => b.key));
+  const rooms = new Set(f.setup.roomBindings.map((b) => b.key));
   if (t.reward.ppMin > t.reward.ppMax)
     out.push({ file, id: t.id, message: "PP minimum is above PP maximum." });
   if (a.type === "talk" && !people.has(a.personKey)) {
@@ -413,7 +414,7 @@ function checkTask(f: ScenarioFiles, t: TaskDefinition, out: Out): void {
   if (a.type === "fetch") {
     if (!objects.has(a.pickupKey))
       out.push({ file, id: t.id, message: `Unknown pickup key "${a.pickupKey}".` });
-    if (!people.has(a.recipientKey)) {
+    if (!people.has(a.recipientKey) && !rooms.has(a.recipientKey)) {
       out.push({ file, id: t.id, message: `Unknown recipient key "${a.recipientKey}".` });
     }
   }

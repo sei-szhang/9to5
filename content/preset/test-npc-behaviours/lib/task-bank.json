@@ -261,6 +261,23 @@
         "ppMin": -3,
         "ppMax": 16
       }
+    },
+    {
+      "id": "fetch-parcel",
+      "title": "Bring the parcel to Mira",
+      "description": "Pick up the parcel from the shelf in the west office and take it to Mira in the team room.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "west-parcel-source",
+        "recipientKey": "quality-contact",
+        "itemLabel": "Parcel"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
     }
   ]
 }

@@ -189,7 +189,9 @@ export class Playtest {
       this.models,
       { floorId: p.floorId, position: p.pos },
     );
-    const player = { floorId: p.floorId, roomId: this.sim.currentRoom()?.id, position: p.pos };
+    const room = this.sim.currentRoom()?.id;
+    if (room !== undefined) this.run.enterRoom(p.floorId, room);
+    const player = { floorId: p.floorId, roomId: room, position: p.pos };
     for (const id of this.greetWatcher.update(
       this.day,
       player,
@@ -386,6 +388,25 @@ export class Playtest {
     this.stats.talkedTo(id);
     if (c) recordInteraction(this.stats, this.scenario, c, this.day * 1440 + this.minute);
     return this.run.view(id);
+  }
+
+  /** Walks up to a pickup (a placement id named by an object binding). */
+  walkToPickup(id: string): boolean {
+    const spot = this.pickupSpot(id);
+    return this.walkTo(spot.floorId, spot.approach);
+  }
+
+  private pickupSpot(id: string): Spot {
+    const s = this.scene.pickups.find((x) => x.id === id);
+    if (!s) throw new Error(`No pickup ${id}`);
+    return s;
+  }
+
+  /** Uses a pickup as a click would: only within reach. Returns the attempts that got their item. */
+  pickUp(id: string): TaskAttempt[] | undefined {
+    const s = this.pickupSpot(id);
+    if (s.floorId !== this.floorId() || this.distanceTo(s.position) > SPOT_USE_M) return undefined;
+    return this.run.pickUp(id);
   }
 
   /** True when the player is close enough to the start computer to use it. */

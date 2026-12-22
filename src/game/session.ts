@@ -62,6 +62,8 @@ const WALKER_DOOR_M = 0.9;
 
 /** How close (m) a click must land to a coworker to pick them. */
 const SPOT_CLICK_M = 0.8;
+/** How near a click on an object must be to a pickup's center. */
+const PICKUP_CLICK_M = 1.0;
 
 /** HUD state published to the Play screen (doc 08 §8). */
 export interface HudState {
@@ -231,6 +233,10 @@ export interface SessionOptions {
   readonly onGreet?: (coworkerId: string) => void;
   /** The player uses a spot (talks to a coworker) within reach. */
   readonly onSpot?: (id: string) => void;
+  /** The player uses a pickup (a shelf or parcel a fetch task names) within reach (SCR-190). */
+  readonly onPickup?: (id: string) => void;
+  /** The player is now in this room (SCR-190: room recipients of a fetch task). */
+  readonly onEnterRoom?: (floorId: string, roomId: string) => void;
   /** A click on the minimap opens the full-floor map (human feedback). */
   readonly onOpenMap?: () => void;
   /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
@@ -629,6 +635,7 @@ export class GameSession {
       if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
       this.stepWalkers(steps / this.sim.config.tickHz);
       this.checkGreetings();
+      this.checkRoom();
     }
     this.syncFloor();
     this.syncDoors();
@@ -673,6 +680,30 @@ export class GameSession {
       s.floorId === this.sim.model.floorId &&
       Math.hypot(p[0] - s.position[0], p[1] - s.position[1]) <= radius
     );
+  }
+
+  /** The nearest pickup within `radius` of `p` on the current floor. */
+  private pickupNear(p: Vec2, radius: number): Spot | undefined {
+    let best: { spot: Spot; d: number } | undefined;
+    for (const spot of this.options.scene?.pickups ?? []) {
+      if (spot.floorId !== this.sim.model.floorId) continue;
+      const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
+      if (d <= radius && (!best || d < best.d)) best = { spot, d };
+    }
+    return best?.spot;
+  }
+
+  private lastRoom: string | undefined;
+
+  /** Tells the run when the player steps into another room (SCR-190). */
+  private checkRoom(): void {
+    const onEnter = this.options.onEnterRoom;
+    if (!onEnter) return;
+    const room = this.sim.currentRoom()?.id;
+    const key = room === undefined ? undefined : `${this.sim.model.floorId}/${room}`;
+    if (key === this.lastRoom) return;
+    this.lastRoom = key;
+    if (room !== undefined) onEnter(this.sim.model.floorId, room);
   }
 
   /** The nearest spot (coworker) within `radius` of `p` on the current floor. */
@@ -851,6 +882,8 @@ export class GameSession {
     }
     const spot = this.spotNear(pos, SPOT_USE_M);
     if (spot) return `Click — ${spot.label}`;
+    const pickup = this.pickupNear(pos, SPOT_USE_M);
+    if (pickup) return `Click — ${pickup.label}`;
     if (!near) return undefined;
     return `Click — ${near.kind === "elevator" ? "Call the elevator" : `Take ${near.name}`}`;
   }
@@ -1253,11 +1286,31 @@ export class GameSession {
     }
     const spot = picked.objectPoint ? this.spotNear(picked.objectPoint, SPOT_CLICK_M) : undefined;
     if (spot) return this.clickSpot(spot);
+    const pickup = picked.objectPoint
+      ? this.pickupNear(picked.objectPoint, PICKUP_CLICK_M)
+      : undefined;
+    if (pickup) return this.clickPickup(pickup);
     // No info pop-up on click any more (issue #2 feedback 8): a click on an object walks there,
     // and a click on a stair or elevator badge also uses it.
     this.options.onObjectMenu?.(undefined);
     this.route = undefined;
     this.moveTo(hit, picked.objectPoint !== undefined);
+    return false;
+  }
+
+  /** A click on a pickup uses it within reach and walks up to it otherwise (SCR-190). */
+  private clickPickup(pickup: Spot): boolean {
+    this.options.onObjectMenu?.(undefined);
+    this.route = undefined;
+    if (this.pickupNear(this.sim.playerTransform().pos, SPOT_USE_M) === pickup) {
+      this.options.onPickup?.(pickup.id);
+      return true;
+    }
+    const nav = this.sim.nav;
+    const target = nav.canStand(pickup.approach)
+      ? pickup.approach
+      : (nav.nearestStandable(pickup.approach, SPOT_USE_M) ?? pickup.approach);
+    this.moveTo(target, false);
     return false;
   }
 

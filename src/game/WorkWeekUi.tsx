@@ -1,4 +1,5 @@
-import type { JSX } from "preact";
+import type { ComponentChildren, JSX } from "preact";
+import { ObjectiveList } from "./Objectives";
 import { useEffect, useState } from "preact/hooks";
 import { InviteCard } from "./Calendar";
 import {
@@ -243,6 +244,28 @@ const COLUMNS: readonly [TaskSort, string][] = [
   ["due", "Due"],
 ];
 
+/** The task list before any task was accepted. */
+function NoTasks(props: { readonly children: ComponentChildren }): JSX.Element {
+  return (
+    <>
+      {props.children}
+      <p class="computer__note">No tasks yet. Accept offers in Inbox or from coworkers.</p>
+    </>
+  );
+}
+
+/** Where the player stands on today's objectives (SCR-531). */
+function TodaysObjectives(props: { readonly run: WorkWeekRun }): JSX.Element | null {
+  const report = props.run.dayReport(Math.floor(props.run.now / 1440));
+  if (!report) return null;
+  return (
+    <section class="ww-objectives" aria-label="Today's objectives">
+      <h3 class="ww-cal__heading">Today's objectives</h3>
+      <ObjectiveList report={report} view="progress" />
+    </section>
+  );
+}
+
 /**
  * Task table: click a column header to sort (again to reverse), quick filters for status, type,
  * difficulty and text. Open tasks come first, soonest due first, until the player chooses.
@@ -256,9 +279,8 @@ export function TasksList(props: {
   const [filters, setFilters] = useState<TaskFilters>({ ...NO_FILTERS, status: "open" });
   const [sort, setSort] = useState<{ key: TaskSort; dir: SortDir }>({ key: "due", dir: "asc" });
   const all = [...run.attempts.values()];
-  if (all.length === 0) {
-    return <p class="computer__note">No tasks yet. Accept offers in Inbox or from coworkers.</p>;
-  }
+  const today = <TodaysObjectives run={run} />;
+  if (all.length === 0) return <NoTasks>{today}</NoTasks>;
   const shown = arrangeTasks(all, filters, sort.key, sort.dir);
   const groups = groupTasks(all, shown, run.epics(), filters);
   const set = (patch: Partial<TaskFilters>): void => {
@@ -273,6 +295,7 @@ export function TasksList(props: {
   };
   return (
     <div class="ww-tasklist">
+      {today}
       <TaskFilterBar filters={filters} set={set} />
       {groups.length === 0 ? <p class="computer__note">No tasks match these filters.</p> : null}
       {groups.length > 0 ? (

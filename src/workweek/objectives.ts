@@ -1,5 +1,12 @@
-import { SOCIAL_AXIS_INFO } from "./social";
-import type { CarryOver, Goal, Limit, ObjectiveDay, StartValues } from "./objective-schema";
+import { SOCIAL_AXIS_INFO, type SocialAxis } from "./social";
+import type {
+  BonusGoal,
+  CarryOver,
+  Goal,
+  Limit,
+  ObjectiveDay,
+  StartValues,
+} from "./objective-schema";
 import type { ScenarioFiles, ScenarioProblem } from "./types";
 
 /** What a variant says about starting values and daily objectives (SCR-530). */
@@ -75,4 +82,152 @@ export function checkObjectives(
       if (l.kind === "reputation-floor") reputation(`objectives ${d.day}`, l.min);
   }
   return out;
+}
+
+const WEEK = ["mon", "tue", "wed", "thu", "fri"] as const;
+
+/** The entry of the 0-based weekday `day`, when the variant asks something of it. */
+export function objectiveDay(rules: VariantRules, day: number): ObjectiveDay | undefined {
+  return rules.objectives?.find((d) => d.day === WEEK[day]);
+}
+
+/** What a run has to show for its objectives. */
+export interface ObjectiveState {
+  readonly names: GoalNames;
+  readonly reputation: number;
+  readonly social: Readonly<Record<SocialAxis, number>>;
+  /** PP earned on a 0-based weekday. */
+  readonly ppOn: (day: number) => number;
+  /** Ids of the tasks finished so far. */
+  readonly finished: ReadonlySet<string>;
+  /** Ids of the tasks of an epic. */
+  readonly epicTasks: (epicId: string) => readonly string[];
+  /** The lowest Reputation of a day. */
+  readonly lowestReputation: (day: number) => number;
+  /** How often Help was used on a day. */
+  readonly helpOn: (day: number) => number;
+}
+
+/** One goal or limit with where the player stands. */
+export interface GoalStatus {
+  readonly text: string;
+  readonly current: string;
+  readonly target: string;
+  readonly met: boolean;
+  /** EP a bonus goal pays. */
+  readonly ep?: number;
+}
+
+/** A day's objectives and where the player stands on them. */
+export interface DayReport {
+  /** 0-based weekday. */
+  readonly day: number;
+  readonly goals: readonly GoalStatus[];
+  /** How many goals must be met. */
+  readonly need: number;
+  readonly met: number;
+  readonly bonus: readonly GoalStatus[];
+  readonly limits: readonly GoalStatus[];
+  /** PP taken off today's PP goal by yesterday's extra PP. */
+  readonly carried: number;
+  /** Enough goals met and every limit kept. */
+  readonly passed: boolean;
+}
+
+/** PP carried into `day`: a share of the PP the day before earned above its goal. */
+function carriedInto(rules: VariantRules, state: ObjectiveState, day: number): number {
+  const rule = rules.carryOver;
+  if (!rule || day <= 0) return 0;
+  const goal = objectiveDay(rules, day - 1)?.goals.find((g) => g.kind === "pp");
+  if (goal?.kind !== "pp") return 0;
+  const target = Math.max(0, goal.min - carriedInto(rules, state, day - 1));
+  const extra = Math.max(0, state.ppOn(day - 1) - target);
+  return Math.min(rule.max, Math.floor((extra * rule.percent) / 100));
+}
+
+function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number): GoalStatus {
+  const text = goalText(g, state.names);
+  const number = (current: number, target: number): GoalStatus => ({
+    text,
+    current: String(Math.round(current)),
+    target: String(target),
+    met: current >= target,
+  });
+  switch (g.kind) {
+    case "pp": {
+      const target = Math.max(0, g.min - carried);
+      return { ...number(state.ppOn(day), target), text: `Earn ${String(target)} PP` };
+    }
+    case "reputation":
+      return number(state.reputation, g.min);
+    case "social":
+      return number(state.social[g.axis], g.min);
+    case "task": {
+      const met = state.finished.has(g.taskId);
+      return { text, current: met ? "Finished" : "Not finished", target: "Finished", met };
+    }
+    case "epic": {
+      const ids = state.epicTasks(g.epicId);
+      const done = ids.filter((id) => state.finished.has(id)).length;
+      const total = `${String(ids.length)} tasks`;
+      return {
+        text,
+        current: `${String(done)} of ${total}`,
+        target: total,
+        met: done === ids.length,
+      };
+    }
+  }
+}
+
+function limitStatus(l: Limit, state: ObjectiveState, day: number): GoalStatus {
+  const text = limitText(l);
+  if (l.kind === "help") {
+    const used = state.helpOn(day);
+    return { text, current: String(used), target: `at most ${String(l.max)}`, met: used <= l.max };
+  }
+  const low = state.lowestReputation(day);
+  return {
+    text,
+    current: `lowest ${String(Math.round(low))}`,
+    target: `at least ${String(l.min)}`,
+    met: low >= l.min,
+  };
+}
+
+/** Where the player stands on `day`'s objectives; undefined when the day asks for nothing. */
+export function dayReport(
+  rules: VariantRules,
+  state: ObjectiveState,
+  day: number,
+): DayReport | undefined {
+  const entry = objectiveDay(rules, day);
+  if (!entry) return undefined;
+  const carried = carriedInto(rules, state, day);
+  const goals = entry.goals.map((g) => goalStatus(g, state, day, carried));
+  const bonus = entry.bonus.map((g: BonusGoal) => ({
+    ...goalStatus(g, state, day, 0),
+    ep: g.ep,
+  }));
+  const limits = entry.limits.map((l) => limitStatus(l, state, day));
+  const need = entry.pick ?? goals.length;
+  const met = goals.filter((g) => g.met).length;
+  const passed = met >= need && limits.every((l) => l.met);
+  return { day, goals, need, met, bonus, limits, carried, passed };
+}
+
+/** "All of these" or "Any 2 of these", for a day with goals. */
+export function needText(need: number, count: number): string {
+  if (need >= count) return count === 1 ? "This goal" : "All of these";
+  return `Any ${String(need)} of these ${String(count)}`;
+}
+
+/** The midday notice of a day that is not on track. */
+export function checkInNotice(report: DayReport): string {
+  const open = [
+    ...(report.met < report.need ? report.goals.filter((g) => !g.met) : []),
+    ...report.limits.filter((l) => !l.met),
+  ];
+  const list = open.map((g) => `${g.text} (now ${g.current})`).join("; ");
+  return `Midday check-in: you are behind on today's objectives. ${list}.`;
 }

@@ -210,6 +210,12 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - All of it is in the variants file, per variant, because the human asked for objectives per variant. `bonus`, `limits` and `checkIn` are per day; `carryOver` is per variant.
 - A variant's `start` overrides the gameplay rules' starting Reputation; social capital otherwise starts at 0.
 
+## D-581: Details of judging a day (SCR-531)
+- A day is passed when `pick` goals (default all) are met and every limit is kept. Bonus goals never fail a day.
+- EP earned on a day not passed is still banked, as for any day that ends; bonus EP is not paid.
+- A `task` or `epic` goal counts work finished on that day or earlier. `help` counts every use of Help, on a task or a conversation.
+- Carry-over is a share of the previous day's PP above its (already reduced) PP goal; it lowers only the next day's PP goals, not bonus goals. The midday check-in lists only goals and limits, not bonus goals.
+
 ## D-610: Quest mark details (SCR-560)
 
 - A work talk counts as something new, so it shows "!".

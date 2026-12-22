@@ -7,7 +7,7 @@ import {
   type CalendarEntry,
   type WorkWeekRun,
 } from "../workweek";
-import { useModalKeys, useRun } from "./ww-hooks";
+import { useRun } from "./ww-hooks";
 
 /** The calendar's time span: 09:00 to 17:00. */
 const DAY_FROM = 9 * 60;
@@ -279,7 +279,9 @@ export function CalendarPanel(props: {
 }): JSX.Element {
   const { run } = props;
   useRun(run);
-  useModalKeys(props.onClose);
+  // Like the task list, the calendar has no key trap of its own: C and Esc close it through the
+  // Work Week layer's hotkey (WorkWeekLayer `useTasksHotkey`). With a trap that swallows every key,
+  // the first key press right after closing was lost on CI's Chrome (G did not open Settings).
   const today = Math.min(4, Math.floor(run.now / 1440));
   const nowMinute = run.now % 1440;
   const [view, setView] = useState<"day" | "week">("day");

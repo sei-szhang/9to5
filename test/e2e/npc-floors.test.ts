@@ -1,10 +1,8 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { Vec2 } from "../../src/core";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
-
-vi.setConfig({ testTimeout: 60_000 });
 
 const DIR = "content/preset/test-npc-behaviours/";
 

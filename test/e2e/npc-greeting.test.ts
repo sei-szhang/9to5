@@ -1,10 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { Vec2 } from "../../src/core";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
 // Building the demo world is slow on a busy CI runner (issue #112): allow 60 s a test.
-vi.setConfig({ testTimeout: 60_000 });
 
 const DEVON = "devon-at-office"; // stands still, greets
 const THEO = "theo-mail-round"; // walks a mail round, greets

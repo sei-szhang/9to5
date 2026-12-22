@@ -151,13 +151,13 @@
       "properties": {
         "min": {
           "type": "integer",
-          "minimum": -3,
-          "maximum": 3
+          "minimum": -10,
+          "maximum": 10
         },
         "max": {
           "type": "integer",
-          "minimum": -3,
-          "maximum": 3
+          "minimum": -10,
+          "maximum": 10
         }
       },
       "required": [
@@ -168,7 +168,7 @@
     },
     "socialRanges": {
       "type": "array",
-      "description": "Three ranges: the first, second and third award roll from them in turn. Each end is a whole number from -3 to 3, min <= max.",
+      "description": "Three ranges: the first, second and third award roll from them in turn. Each end is a whole number from -10 to 10, min <= max.",
       "items": {
         "$ref": "#/$defs/socialRange"
       },

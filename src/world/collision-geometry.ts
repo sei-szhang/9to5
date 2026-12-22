@@ -20,6 +20,11 @@ interface Solid {
 export class CollisionGeometry {
   private readonly buckets = new Map<number, number[]>();
   private readonly shapes: (Capsule | Solid)[] = [];
+  /** Bounding box of each shape, to skip those that cannot be the nearest one. */
+  private readonly boxes: Box[] = [];
+  /** Last query that measured each shape, and the number of queries so far. */
+  private readonly seenBy: number[] = [];
+  private queries = 0;
   private readonly bucketM = 2;
 
   constructor(capsules: readonly Capsule[], solids: readonly Solid[]) {
@@ -33,14 +38,31 @@ export class CollisionGeometry {
    */
   distance(p: Vec2, maxM = 3): number {
     let best = maxM;
-    for (const i of this.nearby(p, maxM)) {
-      const shape = this.shapes[i];
-      if (!shape) continue;
-      const d =
-        "half" in shape
-          ? distanceToSegment(p, shape.a, shape.b) - shape.half
-          : solidDistance(shape.polygon, p);
-      if (d < best) best = d;
+    // Walks the buckets in place: this runs nine times per navigation cell when a floor is built.
+    const query = ++this.queries;
+    const x0 = Math.floor((p[0] - maxM) / this.bucketM);
+    const x1 = Math.floor((p[0] + maxM) / this.bucketM);
+    const z0 = Math.floor((p[1] - maxM) / this.bucketM);
+    const z1 = Math.floor((p[1] + maxM) / this.bucketM);
+    for (let z = z0; z <= z1; z += 1) {
+      for (let x = x0; x <= x1; x += 1) {
+        const list = this.buckets.get(bucketKey(x, z));
+        if (!list) continue;
+        for (const i of list) {
+          // A shape spans several buckets; measure it once per query.
+          if (this.seenBy[i] === query) continue;
+          this.seenBy[i] = query;
+          const shape = this.shapes[i];
+          const box = this.boxes[i];
+          // A shape is never closer than its box, so most need no exact distance.
+          if (!shape || !box || !boxCloserThan(box, p, best)) continue;
+          const d =
+            "half" in shape
+              ? distanceToSegment(p, shape.a, shape.b) - shape.half
+              : solidDistance(shape.polygon, p);
+          if (d < best) best = d;
+        }
+      }
     }
     return best;
   }
@@ -48,12 +70,20 @@ export class CollisionGeometry {
   private add(shape: Capsule | Solid, points: readonly Vec2[], pad: number): void {
     const index = this.shapes.length;
     this.shapes.push(shape);
+    this.seenBy.push(0);
     const xs = points.map((p) => p[0]);
     const zs = points.map((p) => p[1]);
-    const x0 = Math.floor((Math.min(...xs) - pad) / this.bucketM);
-    const x1 = Math.floor((Math.max(...xs) + pad) / this.bucketM);
-    const z0 = Math.floor((Math.min(...zs) - pad) / this.bucketM);
-    const z1 = Math.floor((Math.max(...zs) + pad) / this.bucketM);
+    const box: Box = {
+      minX: Math.min(...xs) - pad,
+      maxX: Math.max(...xs) + pad,
+      minZ: Math.min(...zs) - pad,
+      maxZ: Math.max(...zs) + pad,
+    };
+    this.boxes.push(box);
+    const x0 = Math.floor(box.minX / this.bucketM);
+    const x1 = Math.floor(box.maxX / this.bucketM);
+    const z0 = Math.floor(box.minZ / this.bucketM);
+    const z1 = Math.floor(box.maxZ / this.bucketM);
     for (let z = z0; z <= z1; z += 1)
       for (let x = x0; x <= x1; x += 1) {
         const key = bucketKey(x, z);
@@ -62,18 +92,21 @@ export class CollisionGeometry {
         else this.buckets.set(key, [index]);
       }
   }
+}
 
-  private nearby(p: Vec2, r: number): Set<number> {
-    const out = new Set<number>();
-    const x0 = Math.floor((p[0] - r) / this.bucketM);
-    const x1 = Math.floor((p[0] + r) / this.bucketM);
-    const z0 = Math.floor((p[1] - r) / this.bucketM);
-    const z1 = Math.floor((p[1] + r) / this.bucketM);
-    for (let z = z0; z <= z1; z += 1)
-      for (let x = x0; x <= x1; x += 1)
-        for (const i of this.buckets.get(bucketKey(x, z)) ?? []) out.add(i);
-    return out;
-  }
+interface Box {
+  readonly minX: number;
+  readonly maxX: number;
+  readonly minZ: number;
+  readonly maxZ: number;
+}
+
+/** True when a shape inside `box` could have a signed distance from `p` below `d`. */
+function boxCloserThan(box: Box, p: Vec2, d: number): boolean {
+  const dx = Math.max(box.minX - p[0], p[0] - box.maxX, 0);
+  const dz = Math.max(box.minZ - p[1], p[1] - box.maxZ, 0);
+  if (dx === 0 && dz === 0) return true;
+  return d > 0 && dx * dx + dz * dz < d * d;
 }
 
 function bucketKey(x: number, z: number): number {

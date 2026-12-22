@@ -105,7 +105,7 @@ Manifest elements and its own player. Variant ids are unique, lower-case words w
 | `player.name`           | The player's name                                                          |
 | `player.title`          | Job title                                                                  |
 | `player.startRoom`      | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
-| `intro`                 | Optional text of the popup shown when a run starts (SCR-120): `background` (the story), `level` (what this level is), `role` (who you are; defaults to the player name and title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `player.startRoom`, close to where the player stands, because the popup tells new players to click it. |
+| `intro`                 | Optional text of the variant popup shown before a run (SCR-120, SCR-532): `background` (the story), `level` (what this level is), `role` (who you are; defaults to the player name and title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `player.startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
 | `difficulty`            | Optional author's rating: `easy`, `medium` or `hard` (SCR-530). |
 | `start`                 | Optional starting values (SCR-530): `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives (SCR-530), see "Daily objectives" below. |

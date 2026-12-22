@@ -1,10 +1,8 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
-
-vi.setConfig({ testTimeout: 60_000 });
 
 const DIR = "content/preset/test-npc-behaviours/";
 const PICKUP = "west-parcel";

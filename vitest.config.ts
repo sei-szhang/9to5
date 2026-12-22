@@ -19,9 +19,11 @@ export default defineConfig({
         extends: true,
         test: {
           name: "unit",
-          // Scenario and e2e tests load a whole scenario; 5 s flaked on CI (#112).
-          testTimeout: 20_000,
-          hookTimeout: 30_000,
+          // Scenario and e2e tests load whole scenarios, and a CI shard with coverage runs them
+          // several times slower than a laptop; 5 s, 20 s and 30 s each flaked (#112, D-630).
+          // A generous limit costs nothing unless a test hangs, so test files do not override it.
+          testTimeout: 60_000,
+          hookTimeout: 60_000,
           include: ["src/**/*.test.ts", "test/**/*.test.ts"],
           exclude: ["test/perf/**"],
         },

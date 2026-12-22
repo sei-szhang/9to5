@@ -4,11 +4,15 @@ import { useEffect } from "preact/hooks";
 import { Button } from "../ui";
 import type { DayReport } from "../workweek";
 import { ObjectiveList } from "./Objectives";
-import type { Intro } from "./intro";
+import { FIRST_TIME_HINT } from "./intro";
 
-/** The popup shown when a run starts: background, level, who you are, your goal (item 7). */
+/**
+ * The popup shown when a run starts: the first day's objectives and the first-time help line. Who
+ * you are and the story are in the variant popup before it (SCR-532).
+ */
 export function IntroPopup(props: {
-  readonly intro: Intro;
+  /** The scenario's name. */
+  readonly title: string;
   /** Today's objectives, when the first day has some (SCR-531). */
   readonly objectives?: DayReport | undefined;
   readonly onClose: () => void;
@@ -29,13 +33,7 @@ export function IntroPopup(props: {
   return (
     <div class="play__scrim intro-scrim">
       <div class="play__dialog intro" role="dialog" aria-modal="true" aria-label="Welcome">
-        <h2>{props.intro.title}</h2>
-        {props.intro.sections.map((s) => (
-          <section key={s.heading} class="intro__section">
-            <h3>{s.heading}</h3>
-            <p>{s.text}</p>
-          </section>
-        ))}
+        <h2>{props.title}</h2>
         {props.objectives ? (
           <section class="intro__section">
             <h3>Today's objectives</h3>
@@ -44,7 +42,7 @@ export function IntroPopup(props: {
           </section>
         ) : null}
         <p class="intro__hint" data-testid="intro-hint">
-          {props.intro.firstTime}
+          {FIRST_TIME_HINT}
         </p>
         <div class="play__pause-actions">
           <Button variant="primary" onClick={props.onClose} autoFocus>

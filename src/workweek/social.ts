@@ -2,7 +2,7 @@ import type { Rng } from "../core";
 
 /**
  * Social capital (round-3 item 37, SCR-090): four axes the player builds up in a run by talking
- * to coworkers. Each runs from -100 to +100 and starts at 0. An award moves every axis by -3..+3;
+ * to coworkers. Each runs from -100 to +100 and starts at 0. An award moves every axis by up to {@link SOCIAL_DELTA_MAX} points;
  * a coworker awards at most {@link SOCIAL_AWARD_CAP} times per run. With an LLM the award comes
  * from a scoring prompt on the player's last chat message; without one, the
  * coworker asks a question from the social question bank and the chosen answer rolls from one of
@@ -16,7 +16,7 @@ export type SocialAxis = (typeof SOCIAL_AXES)[number];
 /** A value per axis (totals, or one award's deltas). */
 export type SocialScores = Readonly<Record<SocialAxis, number>>;
 
-/** An inclusive range of whole deltas, each end in -3..3. */
+/** An inclusive range of whole deltas, each end within {@link SOCIAL_DELTA_MAX}. */
 export interface SocialRange {
   readonly min: number;
   readonly max: number;
@@ -30,7 +30,7 @@ export const SOCIAL_MIN = -100;
 /** Highest total of an axis. */
 export const SOCIAL_MAX = 100;
 /** Largest delta of one award on one axis. */
-export const SOCIAL_DELTA_MAX = 3;
+export const SOCIAL_DELTA_MAX = 10;
 /** Awards a coworker gives per run (Shen's answer: per run, not per day). */
 export const SOCIAL_AWARD_CAP = 3;
 /** Range used for a coworker the people bank gives no preset ranges. */
@@ -119,7 +119,7 @@ export function rangesFor(ranges: SocialRanges, index: number): Record<SocialAxi
   return out;
 }
 
-/** One whole delta per axis, uniformly from each range (ends included, clamped to -3..3). */
+/** One whole delta per axis, uniformly from each range (ends included, clamped to the largest delta). */
 export function rollScores(
   ranges: Readonly<Record<SocialAxis, SocialRange>>,
   rng: Rng,
@@ -153,7 +153,7 @@ export function rangeText(r: SocialRange): string {
 
 /**
  * The scorer's reply as deltas, or undefined when it is not a JSON object with exactly the four
- * axes as whole numbers in -3..3. A reply wrapped in a code fence or with text around the object is
+ * axes as whole numbers within {@link SOCIAL_DELTA_MAX}. A reply wrapped in a code fence or with text around the object is
  * accepted (models add them); anything else, including extra keys, is rejected.
  */
 export function parseScores(reply: string): SocialScores | undefined {

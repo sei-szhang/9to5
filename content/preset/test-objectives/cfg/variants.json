@@ -86,7 +86,7 @@
             {
               "kind": "social",
               "axis": "warmth",
-              "min": 1
+              "min": 6
             }
           ],
           "pick": 1
@@ -107,7 +107,7 @@
             {
               "kind": "social",
               "axis": "warmth",
-              "min": 3,
+              "min": 15,
               "ep": 5
             }
           ]
@@ -212,7 +212,7 @@
             {
               "kind": "social",
               "axis": "assertiveness",
-              "min": 35
+              "min": 40
             }
           ],
           "limits": [

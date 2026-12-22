@@ -35,7 +35,6 @@ import type { ComputerApp } from "./ComputerScreen";
 import { HelpApp } from "./HelpApp";
 import { IntroPopup } from "./IntroPopup";
 import { ObjectivesPopup } from "./Objectives";
-import { introOf } from "./intro";
 import { RunStats } from "./run-stats";
 import {
   applySave,
@@ -343,7 +342,7 @@ function Dialogs(p: {
       ) : null}
       {p.overlays.introOpen && p.recap.dayEnd === undefined ? (
         <IntroPopup
-          intro={introOf(p.props.scenario, p.props.spec.name)}
+          title={p.props.spec.name}
           objectives={p.ww.run?.dayReport(0)}
           onClose={() => {
             p.overlays.setIntroOpen(false);

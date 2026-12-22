@@ -1,9 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { placeWindows } from "../../src/world";
 import { demoScenario } from "../helpers/demo-scenario";
 
 // Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
-vi.setConfig({ testTimeout: 30_000 });
 
 /** Windows of the Full Scenario Test per floor (SCR-180): procedural plus the manual four. */
 describe("Full Scenario Test windows", () => {

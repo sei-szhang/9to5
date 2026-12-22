@@ -66,7 +66,7 @@ jobs:
       - name: Unit and golden tests with coverage
         env:
           SHARDED: "1"
-        run: npx vitest run --project unit --coverage --reporter=blob --reporter=default --shard=${{ matrix.shard }}/3
+        run: npx vitest run --project unit --coverage --reporter=blob --reporter=default --reporter=github-actions --shard=${{ matrix.shard }}/3
       - name: Upload blob report
         if: always()
         uses: actions/upload-artifact@v5
@@ -191,11 +191,12 @@ jobs:
           path: _site
 
   # One check that is green only when every job above is. Keeps the old check name for the PR merge
-  # step; a skipped or cancelled job counts as a failure.
+  # step; a skipped or cancelled job counts as a failure. A run cancelled by a newer push skips this
+  # job, so that it does not report a failure of its own.
   build-test:
     name: Lint, test, build
     needs: [checks, test, report, build-smoke]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

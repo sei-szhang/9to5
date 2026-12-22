@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 import {
@@ -14,7 +14,6 @@ const MON = 0;
 const TUE = 1;
 
 // Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
-vi.setConfig({ testTimeout: 30_000 });
 
 describe("Full Scenario Test (as Alice), scripted playthrough", () => {
   it("starts at the computer on Monday 09:00 with the welcome mail", () => {
@@ -175,30 +174,25 @@ describe("Full Scenario Test variants (SCR-050)", () => {
   it.each([
     ["alice", "Alice", "f1-office-west", "west-desk"],
     ["bob", "Bob", "f1-office-east", "east-desk"],
-  ])(
-    "plays as %s: starts in the variant's room at its computer",
-    (id, name, room, desk) => {
-      const scenario = demoScenario(id);
-      expect(scenario.variant?.player.name).toBe(name);
-      for (const seed of [1, 2, 3, 99]) {
-        const g = new Playtest(scenario, { seed });
-        expect(g.scene.startId).toBe(desk);
-        expect(g.state().roomId).toBe(room);
-        expect(g.canUseComputer()).toBe(true);
-      }
-      // The run plays the same week: welcome mail, then a walk to a coworker and a talk.
-      const g = new Playtest(scenario);
-      expect(g.useComputer()?.[0]?.subject).toBe("Welcome to the office");
-      expect(g.accept("mon-talk")?.status).toBe("active");
-      expect(g.walkToCoworker("devon-at-office")).toBe(true);
-      expect(g.talkTo("devon-at-office")?.talkTasks.map((t) => t.id)).toEqual(["mon-talk"]);
-      // The next morning starts in the variant's room again.
-      g.nextDay();
-      expect(g.state()).toMatchObject({ day: TUE, minute: 540, roomId: room });
-      // Five playthroughs: 13 s on a fast machine, past the 30 s default on a busy CI runner.
-    },
-    60_000,
-  );
+  ])("plays as %s: starts in the variant's room at its computer", (id, name, room, desk) => {
+    const scenario = demoScenario(id);
+    expect(scenario.variant?.player.name).toBe(name);
+    for (const seed of [1, 2, 3, 99]) {
+      const g = new Playtest(scenario, { seed });
+      expect(g.scene.startId).toBe(desk);
+      expect(g.state().roomId).toBe(room);
+      expect(g.canUseComputer()).toBe(true);
+    }
+    // The run plays the same week: welcome mail, then a walk to a coworker and a talk.
+    const g = new Playtest(scenario);
+    expect(g.useComputer()?.[0]?.subject).toBe("Welcome to the office");
+    expect(g.accept("mon-talk")?.status).toBe("active");
+    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    expect(g.talkTo("devon-at-office")?.talkTasks.map((t) => t.id)).toEqual(["mon-talk"]);
+    // The next morning starts in the variant's room again.
+    g.nextDay();
+    expect(g.state()).toMatchObject({ day: TUE, minute: 540, roomId: room });
+  });
 
   it("plays every variant on one Furnishings layout that mixes palettes", () => {
     const alice = demoScenario("alice");

@@ -28,10 +28,11 @@ import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import type { ComputerApp } from "./ComputerScreen";
 import { CalendarPanel, InviteCard, type TeleportFn } from "./Calendar";
-import type { NotifyAction } from "./events";
+import type { EventKind, NotifyAction } from "./events";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
 import "./workweek.css";
+import { CloseButton } from "../ui";
 
 /** An open Work Week panel. */
 export type WorkWeekModal =
@@ -56,7 +57,7 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 };
 
 /** What the Work Week layer tells the player through the shared notification stack. */
-export type WorkWeekNotify = (kind: "mail" | "reward", text: string, action?: NotifyAction) => void;
+export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyAction) => void;
 
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
 export function rewardNotice(a: TaskAttempt): string {
@@ -381,9 +382,7 @@ function TaskListPanel(props: {
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
           <span>Tasks</span>
-          <button type="button" class="computer__button" onClick={props.onClose}>
-            Close
-          </button>
+          <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
           <PendingInvitations run={props.run} />

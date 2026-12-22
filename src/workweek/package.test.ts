@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { manifestOf, packageFiles, packageName, pickVariant, readPackage } from "./package";
+import { loadListOf, packageFiles, packageName, pickVariant, readPackage } from "./package";
 
 const DIR = "content/preset/full-scenario-test/";
 const doc = (): Record<string, unknown> =>
@@ -37,10 +37,10 @@ describe("the .scnr package (SCR-050)", () => {
     for (const f of files) expect(() => readFileSync(DIR + f), f).not.toThrow();
   });
 
-  it("builds a variant's manifest from the library and its configs", () => {
+  it("builds a variant's file list from the Library and Manifest", () => {
     const pkg = readPackage("x.scnr", doc(), read).pkg;
     const bob = pkg && pickVariant(pkg, "bob");
-    const m = pkg && bob ? manifestOf(pkg, bob) : undefined;
+    const m = pkg && bob ? loadListOf(pkg, bob) : undefined;
     expect(m?.paths).toMatchObject({
       setup: "cfg/setup.json",
       blueprint: "bp/blueprint.json",

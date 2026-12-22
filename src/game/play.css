@@ -168,7 +168,8 @@
 }
 .play__scrim {
   position: absolute;
-  z-index: 3;
+  /* Above the HUD, so the Menu button never covers a popup. */
+  z-index: 8;
   inset: 0;
   display: grid;
   place-items: center;
@@ -183,7 +184,8 @@
   gap: var(--space-4);
   justify-items: center;
   min-width: 18rem;
-  padding: var(--space-5) var(--space-6);
+  --dialog-pad: var(--space-5);
+  padding: var(--dialog-pad) var(--space-6);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-ink);
@@ -297,6 +299,7 @@
 }
 .play__map {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   gap: var(--space-3);
   box-sizing: border-box;
@@ -310,6 +313,8 @@
   box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
 }
 .play__map-head {
+  position: relative;
+  padding-right: 3rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -327,8 +332,11 @@
   border-radius: var(--radius-md);
   font: inherit;
 }
-.play__map-head > :last-child {
-  margin-left: auto;
+/* The close button keeps the top right corner when the header wraps (SCR-370). */
+.play__map-head > .ui-close {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 .play__map-body {
   position: relative;
@@ -420,11 +428,31 @@
   margin: 0;
   font-size: var(--text-sm);
 }
-.play__map-access::before {
-  content: "🔓 ";
+.play__map-access[data-status="unlocked"] strong {
+  color: var(--color-ok);
 }
-.play__map-access[data-locked="true"]::before {
-  content: "🔒 ";
+.play__map-access[data-status="unknown"] strong {
+  color: var(--color-warn);
+}
+.play__map-access[data-status="locked"] strong {
+  color: var(--color-danger);
+}
+.play__map-undiscovered {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--color-ink-muted);
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-md);
+}
+.play__map-undiscovered p {
+  margin: var(--space-1);
+}
+.play__map-results button:disabled {
+  cursor: default;
+  opacity: 0.55;
+  background: none;
+  color: inherit;
 }
 .play__map-hint {
   margin: 0;
@@ -463,6 +491,8 @@
 }
 .computer__bar-actions {
   display: flex;
+  align-items: center;
+  margin-left: auto;
   gap: var(--space-2);
 }
 .computer__button {
@@ -531,7 +561,7 @@
   flex-direction: column;
   min-height: 0;
   background: #f7f8fa;
-  color: var(--color-ink);
+  color: #1e2226;
 }
 .computer__messages {
   flex: 1;
@@ -539,7 +569,7 @@
   padding: var(--space-3);
 }
 .computer__messages .computer__note {
-  color: var(--color-ink-muted);
+  color: #5a6169;
 }
 .computer__msg {
   max-width: 80%;
@@ -555,6 +585,7 @@
 }
 .computer__msg--assistant {
   background: #e6e8ec;
+  color: #1e2226;
 }
 .computer__error {
   color: #b3261e;
@@ -733,8 +764,13 @@
   align-items: center;
   gap: var(--space-3);
 }
+.logwin {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
 .logwin__lines {
-  height: 50vh;
+  height: 40vh;
   overflow: auto;
   padding: var(--space-2);
   border: 1px solid var(--color-line-strong);
@@ -789,35 +825,53 @@
 
 /* Avatar HUD and character sheet (round-3 item 22). */
 .avatarhud {
+  /* The avatar frame and the stats box share this height (SCR-341). */
+  --hud-h: 4.25rem;
   position: absolute;
   top: var(--space-4);
   left: var(--space-4);
   display: flex;
   gap: var(--space-2);
   align-items: flex-start;
-  max-width: 14rem;
 }
 .avatarhud__avatar {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--hud-h);
+  height: var(--hud-h);
   padding: 0;
   border: 2px solid var(--color-line-strong);
   border-radius: var(--radius-md);
-  background: transparent;
+  overflow: hidden;
+  background: #2b3340;
   cursor: pointer;
   line-height: 0;
+}
+.avatarhud__avatar svg {
+  width: 100%;
+  height: 100%;
 }
 .avatarhud__avatar:hover,
 .avatarhud__avatar:focus-visible {
   border-color: var(--color-accent);
 }
 .avatarhud__stats {
-  display: grid;
-  gap: var(--space-1);
-  min-width: 7rem;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  height: var(--hud-h);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   background: rgb(0 0 0 / 0.45);
   color: #fff;
   font-size: var(--text-sm);
+  line-height: 1.2;
+}
+.avatarhud__main {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 6rem;
 }
 .avatarhud__pts,
 .charsheet__pts {
@@ -939,6 +993,18 @@
 .charsheet__who {
   flex: 1;
 }
+/* Social capital sits in its own box, set off from the Reputation bar (SCR-441). */
+.charsheet__social {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+.charsheet__social h3 {
+  margin: 0;
+}
 .charsheet__tabs {
   display: flex;
   gap: var(--space-1);
@@ -995,7 +1061,12 @@
   display: grid;
   gap: var(--space-1);
 }
+/* Two columns: Skill over Vibe, then Power over Rules. */
 .socialbars--hud {
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: 4.5rem;
+  column-gap: var(--space-3);
   font-size: 0.85em;
 }
 .socialbars--full {
@@ -1025,7 +1096,13 @@
 .intro {
   max-width: 34rem;
   text-align: left;
-  align-items: stretch;
+  /* Stretch, or each short section shrinks and is centered, which looks indented. */
+  justify-items: stretch;
+}
+.intro h2,
+.intro .play__pause-actions {
+  justify-content: center;
+  text-align: center;
 }
 .intro__section h3 {
   margin: 0;
@@ -1042,10 +1119,18 @@
 .help {
   display: grid;
   gap: 0.5rem;
-  padding: 0.75rem;
+  line-height: 1.4;
+}
+/* The manual gets a taller window than the desktop, so a page fits without scrolling. */
+.computer__screen:has(.help) {
+  height: min(600px, 92%);
+}
+.computer__app-body:has(.help) {
+  background: #fff;
 }
 .help h3 {
   margin: 0;
+  color: #1f4e79;
 }
 .help__lead {
   margin: 0;
@@ -1054,25 +1139,63 @@
 .help__diagram img {
   display: block;
   max-width: 100%;
-  height: auto;
+  max-height: 110px;
   margin: 0 auto;
-  border-radius: 6px;
 }
 .help__points {
+  display: grid;
+  gap: 0.25rem;
   margin: 0;
   padding-left: 1.2rem;
+}
+.help__points li::marker {
+  color: #1f4e79;
 }
 .help__nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+/* The window is white in either theme, so the unfilled Back button needs dark ink. */
+.help__nav .ui-button:not(.ui-button--primary) {
+  color: #1b1f27;
+}
+/* On an upright phone the diagrams would be too small to read; the points say the same. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .help__diagram {
+    display: none;
+  }
+}
+/* A phone on its side has little height: smaller diagrams and tighter rows. */
+@media (max-height: 30rem) {
+  .help {
+    gap: 0.25rem;
+    font-size: var(--text-sm);
+  }
+  .help__diagram img {
+    max-height: 56px;
+  }
+}
 .intro-scrim {
   z-index: 30;
 }
 
-.avatarhud__carry {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: #ffd27a;
+/* Inventory tab of the character sheet (SCR-340). */
+.inventory h3 {
+  margin: 0 0 var(--space-1);
+}
+.inventory__carried {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-4);
+}
+.inventory__scroll {
+  max-height: 16rem;
+  overflow: auto;
+}
+.inventory td {
+  vertical-align: top;
+}
+.inventory__task {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
 }

@@ -1,6 +1,7 @@
 import { isPackageFile, packageName, readPackage, type ScenarioPackage } from "../../workweek";
 import { checkJson } from "../plans/JsonEditor";
 import { FORMATS } from "./formats";
+import { SLOTS } from "./slots";
 import { metaFileOf, readMeta, type ScenarioMeta } from "./meta";
 
 /** The parts a scenario can have (human feedback 13/14, SCR-036). */
@@ -71,7 +72,7 @@ export interface ElementState {
 }
 
 /** The two file groups the Play lobby counts, as the Scenario Editor's tabs name them. */
-export type CountGroup = "config" | "library";
+export type CountGroup = "manifest" | "library";
 
 /** How many of a group's possible files a scenario has, and the names of those it lacks. */
 export interface GroupCount {
@@ -132,7 +133,7 @@ type LibKey =
   | "puzzleBanks";
 type CfgKey = "setup" | "furnishingLayout" | "playerSchedule" | "rules" | "finishes" | "access";
 
-/** Which library and config entries of a `.scnr` make up each element. */
+/** Which Library and Manifest entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
   Record<Exclude<ElementId, "blueprint">, readonly [readonly LibKey[], readonly CfgKey[]]>
 > = {
@@ -146,7 +147,7 @@ const ELEMENT_FILES: Readonly<
   quizzes: [["triviaBank", "puzzleBanks"], []],
 };
 
-/** The files a package names for an element (every variant's configs together). */
+/** The files a package names for an element (every variant's Manifest elements together). */
 function namedFiles(pkg: ScenarioPackage, id: ElementId): readonly string[] {
   if (id === "blueprint") return [pkg.blueprint];
   const [libKeys, cfgKeys] = ELEMENT_FILES[id];
@@ -310,7 +311,7 @@ export function summarizeScenario(args: {
     variants: pkg?.variants.map((v) => ({ id: v.id, name: v.player.name })) ?? [],
     elements,
     counts: {
-      config: countGroup("config", pkg, files),
+      manifest: countGroup("manifest", pkg, files),
       library: countGroup("library", pkg, files),
     },
     files: [...new Set([...files.keys(), ...raw.keys()])].sort(),
@@ -357,9 +358,11 @@ export interface FileLayout {
   readonly setup: readonly string[];
   /** One bank per file. */
   readonly library: readonly string[];
+  /** Files the scenario lacks that still get an empty tab: path to format (SCR-471). */
+  readonly blanks: ReadonlyMap<string, string>;
 }
 
-/** The group of each file a package names: blueprint, library banks, variant configs. */
+/** The group of each file a package names: blueprint, library banks, Manifest elements. */
 function rolesOf(pkg: ScenarioPackage): Map<string, FileGroup> {
   const roles = new Map<string, FileGroup>([[pkg.blueprint, "blueprint"]]);
   if (pkg.variantsFile !== undefined) roles.set(pkg.variantsFile, "setup");
@@ -371,6 +374,21 @@ function rolesOf(pkg: ScenarioPackage): Map<string, FileGroup> {
   for (const v of pkg.variants)
     for (const p of Object.values(v.config)) if (p !== undefined) roles.set(p, "setup");
   return roles;
+}
+
+/** The formats a scenario has no file for, neither there nor named, each at its usual path. */
+function blankFiles(
+  pkg: ScenarioPackage | undefined,
+  names: ReadonlySet<string>,
+  docs: ReadonlyMap<string, unknown>,
+): Map<string, string> {
+  const found = new Set([...docs.values()].map(formatOf));
+  return new Map(
+    Object.entries(SLOTS)
+      .filter(([format, slot]) => !found.has(format) && !names.has(slot.path))
+      .filter(([format]) => !pkg || filesOfFormat(pkg, format).length === 0)
+      .map(([format, slot]) => [slot.path, format]),
+  );
 }
 
 /**
@@ -410,9 +428,17 @@ export function layoutFiles(row: ScenarioSummary, docs: ReadonlyMap<string, unkn
           ? 2
           : 3;
   setupFiles.push(...([...names].some(isPackageFile) ? [] : [meta]));
+  const blanks = blankFiles(pkg, names, docs);
+  for (const [path, format] of blanks) {
+    names.add(path);
+    if (!BANK_FORMATS.has(format)) setupFiles.push(path);
+  }
   return {
     blueprint: first,
     setup: [...new Set(setupFiles)].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)),
-    library: [...names].filter((n) => groupOf(n) === "library").sort(),
+    library: [...names]
+      .filter((n) => BANK_FORMATS.has(blanks.get(n) ?? "") || groupOf(n) === "library")
+      .sort(),
+    blanks,
   };
 }

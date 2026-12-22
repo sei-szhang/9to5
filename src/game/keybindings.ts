@@ -17,8 +17,8 @@ export const KEYS = {
   tasks: ["KeyT"],
   calendar: ["KeyC"],
   people: ["KeyP"],
-  log: ["KeyL"],
   settings: ["KeyG"],
+  sheet: ["KeyH"],
   // The Tab key also toggles the floor map.
   mapAlt: ["Tab"],
   // Chat opens on Enter (the start menu entry has no `code`; ChatLayer handles Enter itself).

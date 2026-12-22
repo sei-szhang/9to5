@@ -9,7 +9,7 @@ import {
   groupTasks,
   indexPlan,
   loadScenarioFiles,
-  manifestOf,
+  loadListOf,
   NO_FILTERS,
   readPackage,
   requireCycles,
@@ -22,7 +22,7 @@ const DIR = "content/preset/test-epics/";
 const PACKAGE = "test-epics.scnr";
 const readFile = (n: string): unknown => JSON.parse(readFileSync(DIR + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;
-const FILES = loadScenarioFiles(readFile, manifestOf(pkg, pkg.variants[0]!)!).files!;
+const FILES = loadScenarioFiles(readFile, loadListOf(pkg, pkg.variants[0]!)!).files!;
 const PLAN = validateBlueprint(readFile("bp/blueprint.json")).plan!;
 const START = { floorId: "f1-floor", spaceId: "f1-office-west" };
 const STORAGE = "f1-door-storage";

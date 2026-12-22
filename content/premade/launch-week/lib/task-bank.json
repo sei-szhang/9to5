@@ -179,10 +179,9 @@
         "type": "minigame",
         "gameType": "coffee-run",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "tea-run"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -233,16 +232,15 @@
     {
       "id": "test-bench",
       "title": "Rewire the test bench",
-      "description": "Three cables came loose at Otto’s bench. The stockroom lock hangs on the same wire, so fixing it opens that door too.",
+      "description": "The cables came loose at Otto’s bench. The stockroom lock hangs on the same wire, so fixing it opens that door too.",
       "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "cable-connect",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "test-bench"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         },
         "placeKey": "ottos-bench"
       },
@@ -347,10 +345,9 @@
         "type": "minigame",
         "gameType": "sudoku-4x4",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "placemat"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -368,10 +365,9 @@
         "type": "minigame",
         "gameType": "spreadsheet-sum",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "mix-the-apricot"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -389,10 +385,9 @@
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "applause-beat"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -410,10 +405,9 @@
         "type": "minigame",
         "gameType": "copier-jam",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "test-forms"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         },
         "placeKey": "print-copier"
       },
@@ -433,10 +427,9 @@
         "type": "minigame",
         "gameType": "spreadsheet-sum",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "wobble-count"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -551,10 +544,9 @@
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "cut-the-ribbon"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -674,10 +666,9 @@
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "pin-the-wings"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -720,10 +711,9 @@
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "stitch-the-pocket"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
         },
         "placeKey": "ottos-bench"
       },
@@ -746,10 +736,9 @@
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "wind-up-salute"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -792,10 +781,9 @@
         "type": "minigame",
         "gameType": "sudoku-4x4",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "penguin-colors"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
         },
         "placeKey": "studio-table"
       },
@@ -842,10 +830,9 @@
         "type": "minigame",
         "gameType": "sudoku-4x4",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "last-penguin"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -888,10 +875,9 @@
         "type": "minigame",
         "gameType": "spreadsheet-sum",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "price-the-penguin"
-          ]
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
         }
       },
       "reward": {

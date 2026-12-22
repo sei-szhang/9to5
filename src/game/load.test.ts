@@ -41,7 +41,7 @@ async function builds(fn: () => Promise<unknown>): Promise<string[]> {
   return built;
 }
 
-describe("lazy floor loading (SCR-040)", () => {
+describe("floor loading (SCR-040, SCR-770)", () => {
   it("the cache reports and accepts models without building", () => {
     const spec = preset("preset-demo-office");
     const cache = new FloorModelCache(spec, 1);
@@ -56,17 +56,17 @@ describe("lazy floor loading (SCR-040)", () => {
     expect(cache.building).toBe(spec);
   });
 
-  it("prepares a multi-floor building by building only the start floor, once", async () => {
+  it("prepares a multi-floor building by building every floor once", async () => {
     const spec = preset("preset-loop-office");
     let floor = "";
     const built = await builds(async () => {
       const p = await prepareSession(spec, { seed: 3, start: "random" }, () => undefined);
       floor = p.spawn.floorId;
-      expect(p.models.has(floor)).toBe(true);
-      expect(p.models.size).toBe(1);
+      expect(p.models.size).toBe(spec.floors.length);
       expect(p.loadMs).toBeGreaterThan(0);
     });
-    expect(built).toEqual([floor]);
+    expect(built[0]).toBe(floor);
+    expect([...built].sort()).toEqual(spec.floors.map((f) => f.id).sort());
   }, 30000);
 
   it("adding the station to a built floor matches a full rebuild", () => {
@@ -94,7 +94,7 @@ describe("lazy floor loading (SCR-040)", () => {
     const world = lazy.scenario?.world;
     const start = world?.starts[0]?.floorId ?? "";
     expect(world?.models.has(start)).toBe(true);
-    // The second floor is built when the player first goes there.
+    // The second floor is checked when the player first goes there.
     expect(world?.deferred).toEqual(["f2-floor"]);
     expect(world?.checkFloor(start)).toEqual([]);
     expect(world?.checkFloor("f2-floor")).toEqual([]);

@@ -38,8 +38,8 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
   Locked doors never open. A coworker's door opens the same way, from 1.2 m ahead of them to 0.9 m
   behind.
 - Using stairs or an elevator (click within reach): stairs with stops both ways and elevators show a
-  floor picker ("Stay here" is its ×). Fade out 0.35 s, load (with a loading screen on a first
-  visit), place at the arrival point, fade in. Input is ignored meanwhile. A locked floor refuses.
+  floor picker ("Stay here" is its ×). Fade out 0.35 s, place at the arrival point, fade in (the
+  floor is already built). Input is ignored meanwhile. A locked floor refuses.
 
 ## 5. Controls
 

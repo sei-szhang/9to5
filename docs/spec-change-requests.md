@@ -1125,3 +1125,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: an optional Manifest element (`config.endings`) holds `headlines` (first match wins, the last is the default) and `lines` (every match). Conditions: `choice`, `task`, `epic`, `reputation`, `pp`, `social`. It shows on the last day's scorecard when that day is passed. The run remembers the answer picked for each reputation question, whatever the roll; trying a day again forgets that day's answers.
 - Reason: human asked for it.
 - Impact on other modules / phases: variants and `.scnr` accept one more optional path; Scenario Editor and Create from AI cover it.
+
+## SCR-620: Avatars are separate from variants
+
+- Date / milestone: 2026-12-22 / Launch Week mechanics.
+- Status: implemented-pending-spec.
+- Spec sections affected: docs/scenario-folders.md (variants file), `variants.v2.schema.json`, docs/workweek/gameplay-design.md (start of run).
+- Change: variants file version 2. A new `avatars` list holds who the player is (`id`, `name`, `person`, optional `adjust` of starting Reputation and social capital, -30 to 30, added to the variant's values and kept within the scales). A variant holds `title`, `startRoom`, an optional default `avatar` and everything else it had. The start popup picks an avatar and a variant independently, each optionally at random. `?avatar=<id>` joins `?variant=`; without it the variant's default avatar is used. `{player}` in scenario texts shows the avatar's name. Version 1 files still load: each player becomes an avatar and stays its variant's default.
+- Reason: human asked for it, so that picking an avatar for a variant is a matter of strategy.
+- Impact on other modules / phases: `workweek` (package, load, checks), `app` (popup, router). Records and EP stay per variant.

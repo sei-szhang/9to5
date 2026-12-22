@@ -259,7 +259,7 @@ describe("Work Week rejections", () => {
     [
       "a start room without a start computer",
       "cfg/variants.json",
-      (d) => (d.variants[0].player.startRoom.spaceId = "f1-kitchen"),
+      (d) => (d.variants[0].startRoom.spaceId = "f1-kitchen"),
       /start room "f1-floor\/f1-kitchen" has no start computer/,
     ],
     [

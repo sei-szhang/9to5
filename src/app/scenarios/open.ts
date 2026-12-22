@@ -49,6 +49,7 @@ export function openFolder(
   /** For Play: build and check only the start floor now (SCR-040). */
   lazyFloors = false,
   variantId?: string,
+  avatarId?: string,
 ): OpenedFolder {
   const { files } = folder;
   const file = packageFileOf(folder);
@@ -75,6 +76,7 @@ export function openFolder(
         ...stamp,
         lazyFloors,
         ...(variantId !== undefined ? { variantId } : {}),
+        ...(avatarId !== undefined ? { avatarId } : {}),
       },
     );
     if (!load.scenario) {

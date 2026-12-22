@@ -73,8 +73,8 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
   it("lists the variants of the Full Scenario Test", () => {
     const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
     expect(demo?.variants).toEqual([
-      { id: "alice", name: "Alice" },
-      { id: "bob", name: "Bob" },
+      { id: "alice", name: "Analyst" },
+      { id: "bob", name: "Coordinator" },
     ]);
   });
 

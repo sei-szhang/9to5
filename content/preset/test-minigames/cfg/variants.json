@@ -1,32 +1,49 @@
 {
   "format": "9to5-variants",
-  "version": 1,
+  "version": 2,
   "id": "test-minigames-variants",
+  "avatars": [
+    {
+      "id": "alice",
+      "name": "Alice",
+      "person": {
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "person": {
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C2403A",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "sad"
+      }
+    }
+  ],
   "variants": [
     {
       "id": "alice",
       "helpCooldownHours": 2,
-      "player": {
-        "name": "Alice",
-        "title": "Analyst",
-        "startRoom": {
-          "floorId": "f1-floor",
-          "spaceId": "f1-office-west"
-        },
-        "person": {
-          "height": "short",
-          "size": "small",
-          "skinColor": "#f1c9a5",
-          "clothingColor": "#7A4FA3",
-          "hair": true,
-          "hairColor": "#6b3e26",
-          "face": "happy"
-        }
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
       },
+      "avatar": "alice",
       "intro": {
         "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
         "level": "Level 1: the west office. A friendly, compact workplace with a handful of coworkers, simple tasks and plenty of time between deadlines.",
-        "role": "You are Alice, an Analyst who sits in the west office on the first floor.",
+        "role": "You are {player}, an Analyst who sits in the west office on the first floor.",
         "goal": "Get through the work week. Accept tasks from your Inbox and coworkers, finish them before their deadlines and earn as much EP and PP as you can while keeping your Reputation up."
       },
       "config": {

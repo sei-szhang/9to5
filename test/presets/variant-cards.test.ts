@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { variantCards } from "../../src/app/play/variant-cards";
+import { avatarCards, variantCards } from "../../src/app/play/variant-cards";
 import { bundledFolders, packageOf } from "../../src/app/scenarios";
 
 describe("variant popup cards (SCR-540)", () => {
@@ -8,18 +8,19 @@ describe("variant popup cards (SCR-540)", () => {
     const pkg = folder && packageOf(folder);
     if (!folder || !pkg) throw new Error("the Full Scenario Test is missing");
     const cards = variantCards(pkg, (name) => folder.files.get(name));
-    expect(cards.map((c) => c.name)).toEqual(["Alice", "Bob"]);
+    expect(cards.map((c) => c.title)).toEqual(["Analyst", "Coordinator"]);
+    expect(cards.map((c) => c.avatarId)).toEqual(["alice", "bob"]);
     expect(cards[0]).toMatchObject({
       title: "Analyst",
       startsIn: "Floor 1, West office 101",
       helpHours: 2,
       difficulty: "Easy",
     });
-    expect(cards[0]?.start[0]).toMatch(/^Reputation \d+$/);
+    expect(cards[0]?.start()[0]).toMatch(/^Reputation \d+$/);
     expect(cards[0]?.days[0]).toMatchObject({ day: "Monday", pick: "Meet 1 of these" });
     expect(cards[1]?.difficulty).toBe("Hard");
     expect(cards[1]?.goal).toContain("Keep requests moving");
-    expect(cards[1]?.look).toMatchObject({ height: "tall", face: "sad" });
+    expect(avatarCards(pkg)[1]?.look).toMatchObject({ height: "tall", face: "sad" });
   });
 
   it("shows a variant's rating, starting values and daily objectives", () => {
@@ -46,7 +47,11 @@ describe("variant popup cards (SCR-540)", () => {
     };
     const [card] = variantCards({ ...pkg, variants: [rated] }, (name) => folder.files.get(name));
     expect(card?.difficulty).toBe("Hard");
-    expect(card?.start).toEqual(["Reputation 20", "Warmth -2 (cold)"]);
+    expect(card?.start()).toEqual(["Reputation 20", "Warmth -2 (cold)"]);
+    expect(card?.start({ reputation: -30, social: { warmth: 5 } })).toEqual([
+      "Reputation 0",
+      "Warmth +3 (friendly)",
+    ]);
     expect(card?.days).toEqual([
       {
         day: "Tuesday",

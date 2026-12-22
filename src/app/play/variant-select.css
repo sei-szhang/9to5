@@ -1,4 +1,7 @@
-/* The variant popup (SCR-540): picker left, the chosen variant right; stacked on phones. */
+/*
+ * The start popup (SCR-540, SCR-620): avatars across the top, then the variant picker left and
+ * the chosen variant right; stacked on phones.
+ */
 .ui-modal:has(.variants) {
   width: min(48rem, 100%);
 }
@@ -7,6 +10,46 @@
   grid-template-columns: 13rem minmax(0, 1fr);
   gap: var(--space-4);
   align-items: start;
+}
+.variants__avatars,
+.variants__divider {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.variants__divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+.variants__avatars fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.variants__avatars p {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+}
+.variants__avatar {
+  display: grid;
+  justify-items: center;
+  min-width: 4rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.variants__avatar:has(input:checked) {
+  border-color: currentcolor;
+  background: var(--color-accent-soft);
+}
+.variants__avatar:has(input:focus-visible) {
+  outline: 2px solid currentcolor;
 }
 .variants__list {
   display: grid;
@@ -68,7 +111,6 @@
   gap: var(--space-4);
   align-items: center;
 }
-.variants__who .avatar,
 .variants__mystery {
   flex: none;
 }
@@ -81,6 +123,11 @@
   background: #2b3340;
   color: #fff;
   font-size: 3rem;
+}
+.variants__mystery--small {
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
 }
 /* The Start button stays in view while a long description scrolls. */
 .variants__actions {

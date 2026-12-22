@@ -19,9 +19,10 @@ describe("the .scnr package (SCR-050)", () => {
   it("reads the Full Scenario Test with variants Alice and Bob", () => {
     const { pkg, problems } = readPackage("full-scenario-test.scnr", doc(), read);
     expect(problems).toEqual([]);
-    expect(pkg?.variants.map((v) => [v.id, v.player.name, v.player.startRoom?.spaceId])).toEqual([
-      ["alice", "Alice", "f1-office-west"],
-      ["bob", "Bob", "f1-office-east"],
+    expect(pkg?.avatars.map((a) => a.id)).toEqual(["alice", "bob", "joy"]);
+    expect(pkg?.variants.map((v) => [v.id, v.avatar, v.startRoom?.spaceId])).toEqual([
+      ["alice", "alice", "f1-office-west"],
+      ["bob", "bob", "f1-office-east"],
     ]);
     expect(pkg && pickVariant(pkg)?.id).toBe("alice");
     expect(pkg && pickVariant(pkg, "bob")?.id).toBe("bob");

@@ -245,3 +245,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - A run cancelled by a newer push no longer fails the "Lint, test, build" job.
 - Test shards also report failures as annotations, so the run page names the failing test.
 - Before pushing to a pull request branch, run `npm run ci` and `npm run smoke`, again after merging main.
+
+## D-670: Avatar choices the request did not spell out
+
+- A variant is called by its job title (else its id) in the popup and in the reset settings.
+- The popup opens with the variant's own avatar; Just Play opens with both on Random.
+- The editor warns (does not block) when an avatar decides a Monday goal or Reputation floor before the day begins. Built-in scenarios have no such warning.
+- The single-variant tests offer Alice and Bob, both neutral; Full Scenario Test adds Joy as its sample of strengths. Daily objectives test adds Joy (stronger) and Rex (weaker) beside the neutral Nia and Vic.

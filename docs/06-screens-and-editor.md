@@ -21,7 +21,8 @@ performance stats, UI scale, units), **Language model** (endpoint, key masked, m
 **Get models** or typed, timeout, enable, Test connection), **Game** (work week length slider with
 set stops from 1 to 60 minutes, default 6), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset; Reset and Cancel replace
-the pressed button to confirm). The first tab opens. The in-run dialog (G) keeps its top in one
+the pressed button to confirm). The first tab opens. The in-run dialog (G) shows the scenario's name under its title (the full map
+shows the building's) and keeps its top in one
 place while the tabs change its height.
 
 ## 3. Play lobby

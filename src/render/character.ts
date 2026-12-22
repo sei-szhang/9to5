@@ -8,8 +8,29 @@ export interface CharacterPose {
 }
 
 /**
+ * A flat navigation arrow on the floor under a person, pointing where they face (+x). It reaches
+ * past the body on every side, so the tip and both tails stay visible from above.
+ */
+function facingArrow(color: string): THREE.Mesh {
+  const shape = new THREE.Shape();
+  shape.moveTo(0.6, 0);
+  shape.lineTo(-0.36, 0.4);
+  shape.lineTo(-0.16, 0);
+  shape.lineTo(-0.36, -0.4);
+  shape.closePath();
+  const arrow = new THREE.Mesh(
+    new THREE.ShapeGeometry(shape),
+    new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }),
+  );
+  arrow.name = "facing-arrow";
+  arrow.rotation.x = -Math.PI / 2;
+  arrow.position.y = 0.02;
+  return arrow;
+}
+
+/**
  * Procedural low-poly humanoid (doc 08 §7): 1.75 m tall, faces local +x, arms and legs pivot at
- * shoulders and hips, accent ring underneath.
+ * shoulders and hips, an accent arrow underneath.
  */
 export class Character {
   readonly root = new THREE.Group();
@@ -58,13 +79,7 @@ export class Character {
         true,
       );
     }
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.32, 0.4, 24),
-      new THREE.MeshBasicMaterial({ color: accentColor, side: THREE.DoubleSide }),
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.02;
-    this.root.add(ring);
+    this.root.add(facingArrow(accentColor));
     this.root.traverse((o) => {
       o.castShadow = true;
     });

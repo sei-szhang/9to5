@@ -72,6 +72,8 @@ export interface PlayGraphics {
 /** Props for {@link PlayScreen}. */
 export interface PlayScreenProps {
   readonly spec: BuildingSpec;
+  /** The scenario's name; a lone building goes by its own. */
+  readonly title?: string | undefined;
   readonly graphics: PlayGraphics;
   readonly seed: number;
   /** Start room or "random" (see `SessionOptions.start`). */
@@ -121,7 +123,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { paused, setPaused, chatOpen, menu, setMenu } = o;
   useApplyGraphics(props.graphics, session);
   const uiScale = useUiScale(props.graphics.uiScale);
-  const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen || o.popupOpen);
+  const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const recap = useRecap(ww, session, o, events, props.progress);
   const greet = useGreeting(ww.run);
@@ -140,7 +142,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   return (
     <div class="play" style={{ "--ui-scale": uiScale }}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
-      {loading ? <LoadingScreen name={props.spec.name} loading={loading} /> : null}
+      {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
       <Corner hud={hud} minimap={minimap} session={session} />
       <Hud hud={hud} />
       <PlayerHud hud={hud} scenario={props.scenario} run={ww.run} onOpenSheet={o.setSheetOpen} />
@@ -159,7 +161,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         session={session}
         ww={ww}
         recap={recap}
-        blocked={paused || o.bigMap || menu !== undefined || hud?.choice !== undefined}
+        blocked={chatBlocked(o, hud)}
         openSignal={chatOpen}
         greetSink={greet.sink}
         events={events}
@@ -170,6 +172,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         chat={countedChat(props.chat, recap.countAi)}
         ww={ww}
         paused={paused}
+        popupOpen={o.popupOpen}
         session={session}
         recap={recap}
         ai={() => aiContext(props.scenario, ww.run, events)}
@@ -263,6 +266,7 @@ function usePlayInput(
     set: { setMenu, setBigMap, setChatOpen, setPaused, setSheetOpen: o.setSheetOpen },
     blocked:
       paused ||
+      o.popupOpen ||
       recap.dayEnd !== undefined ||
       hud?.choice !== undefined ||
       ww.computer ||
@@ -343,7 +347,7 @@ function Dialogs(p: {
       ) : null}
       {p.overlays.introOpen && p.recap.dayEnd === undefined ? (
         <IntroPopup
-          title={p.props.spec.name}
+          title={p.props.title ?? p.props.spec.name}
           objectives={p.ww.run?.dayReport(0)}
           onClose={() => {
             p.overlays.setIntroOpen(false);
@@ -686,7 +690,7 @@ function SettingsFor(p: {
 }): JSX.Element {
   return (
     <SettingsDialog
-      name={p.props.spec.name}
+      name={p.props.title ?? p.props.spec.name}
       renderSettings={p.props.renderSettings}
       saves={p.recap.saves.list}
       onLoad={p.recap.resume}
@@ -1173,7 +1177,11 @@ function ObjectMenuPopup(props: {
       class="play__menu"
       role="dialog"
       aria-label={info.title}
-      style={{ left: `${String(left)}px`, top: `${String(top)}px` }}
+      style={{
+        // Divided by the zoom a phone puts on the menu, so it opens where the click was.
+        left: `calc(${String(left)}px / var(--menu-zoom, 1))`,
+        top: `calc(${String(top)}px / var(--menu-zoom, 1))`,
+      }}
     >
       <div class="dialog-head">
         <h2 class="play__menu-title">{info.title}</h2>
@@ -1466,11 +1474,16 @@ interface PlayWorkWeek {
 function usePlayWorkWeek(
   props: PlayScreenProps,
   session: { current: GameSession | undefined },
-  paused: boolean,
+  o: ReturnType<typeof useOverlayState>,
+  ready: boolean,
 ): PlayWorkWeek {
   const run = useWorkWeekRun(props.scenario, props.seed);
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
-  const [computer, setComputer] = usePausingComputer(session, paused || modal !== undefined);
+  const [computer, setComputer] = usePausingComputer(
+    session,
+    o.paused || o.sheetOpen || o.popupOpen || modal !== undefined,
+    ready,
+  );
   const openSpot = (id: string): void => {
     setModal({ t: "coworker", id });
   };
@@ -1516,6 +1529,8 @@ function DayAndComputer(props: {
   readonly chat: ChatPort | undefined;
   readonly ww: PlayWorkWeek;
   readonly paused: boolean;
+  /** A start-of-run or start-of-day popup is up. */
+  readonly popupOpen: boolean;
   readonly session: { current: GameSession | undefined };
   /** While a scorecard is up the task-list key does nothing. */
   readonly recap: Recap;
@@ -1537,9 +1552,7 @@ function DayAndComputer(props: {
           hud={props.hud}
           {...layerModal(props.ww)}
           paused={props.paused}
-          keysBusy={
-            props.computer || props.recap.dayEnd !== undefined || props.hud?.choice !== undefined
-          }
+          keysBusy={keysBusy(props)}
           notify={(kind, text, action) => {
             props.notify?.(kind, text, action);
           }}
@@ -1592,6 +1605,21 @@ function DayAndComputer(props: {
   );
 }
 
+/** The computer, a start popup, the scorecard or a floor choice has the keys. */
+function keysBusy(p: {
+  readonly computer: boolean;
+  readonly popupOpen: boolean;
+  readonly recap: Recap;
+  readonly hud: HudState | undefined;
+}): boolean {
+  return p.computer || p.popupOpen || p.recap.dayEnd !== undefined || p.hud?.choice !== undefined;
+}
+
+/** A dialog, a map, the object menu or a floor choice is up: the chat takes no input. */
+function chatBlocked(o: ReturnType<typeof useOverlayState>, hud: HudState | undefined): boolean {
+  return o.paused || o.popupOpen || o.bigMap || o.menu !== undefined || hud?.choice !== undefined;
+}
+
 /** Puts the player just outside the meeting room's door. */
 function stepOut(m: Meeting | undefined, session: GameSession | undefined): void {
   const spot = m ? session?.entranceSpot(m) : undefined;
@@ -1602,11 +1630,13 @@ function stepOut(m: Meeting | undefined, session: GameSession | undefined): void
 function usePausingComputer(
   session: { current: GameSession | undefined },
   paused: boolean,
+  /** The session exists; it is made after loading, so a popup already up must pause it then. */
+  ready: boolean,
 ): [boolean, (open: boolean) => void] {
   const [computer, setComputer] = useState(false);
   useEffect(() => {
     session.current?.setPaused(paused || computer);
-  }, [paused, computer]);
+  }, [paused, computer, ready]);
   return [computer, setComputer];
 }
 

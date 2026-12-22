@@ -96,7 +96,14 @@ with how and when each opens; the points per day; the ending.
   Regular when the player has to plan who to talk to.
 - **Make the difference easy to notice.** A single type gives a large gain in its own capital, a pair
   gives a medium gain in both, and Regular gives a small gain in all four. Set `capital`
-  or `capitals` and leave out `socialCapital` to get these gains. Add ranges only for someone special.
+  or `capitals` and leave out `socialCapital` to get these gains. Add ranges only for someone special, from the best to the worst
+  answer.
+- **Make social questions worth reading.** Give each coworker at least three questions of their own,
+  with a good, an okay and a poor answer (`result`) and a short `reply` to each. The good one fits what
+  this person cares about: a Host wants kindness, an Expert facts, a Driver a decision, a Keeper the
+  proper way. The poor one should be right for somebody else, not silly. Mix the order of the answers.
+- **Keep the results far apart.** A good answer gains a lot, an okay one a little, and a poor one costs
+  something. If every answer pays about the same, players stop reading and press the first button.
 - **Let the player meet every type early,** before an objective asks for social capital.
 - **Write "you" to the player.** Use `{player}` for the name. Never use a fixed name, a pronoun or a
   remark about looks, because the player picks the avatar.
@@ -189,6 +196,9 @@ When a lesson holds for any scenario, move it into a section above and keep one 
 ### Launch Week (easy, five days, 12 people, three floors)
 
 - A week with one mystery made every task easier to write: each one could say what it added.
+- The first player found the social questions pointless: every answer gave +6 to +9, so there was no
+  reason to read them. Now an answer gives between +10 and -8, depending on who asks. The same goes for
+  any choice: if you can't lose by not reading, reading has no value.
 - One person can offer only one thing a day. A table of people and days, made first, saves rewriting.
 - Furniture that overlaps and pictures over windows were the most common mistakes in the files. Leave
   more space than you think, and place the windows and doors first.

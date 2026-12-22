@@ -356,7 +356,8 @@ Four scales, each from -100 to 100, shown as colored bars: competence, warmth, a
 conventionality. One answer or message moves a scale by up to 10 points. There are two ways, counted
 separately:
 
-- **Test social interaction** in a coworker's dialog: pick one of three answers. Each coworker asks
+- **Test social interaction** in a coworker's dialog: pick one of three answers. In many scenarios it
+  matters which: think about who is asking and what they care about. A poor answer can cost points. Each coworker asks
   up to three per run; the gold circles by their badge show how many are used. It needs no language
   model.
 - **Chat** (with a language model): one chat a day with each coworker can be scored, and it counts

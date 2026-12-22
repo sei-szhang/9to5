@@ -283,13 +283,24 @@ function checkSocialQuestions(f: ScenarioFiles, out: Out): void {
     "social question",
     out,
   );
-  for (const q of qs)
+  const people = new Set(f.peopleBank.people.map((p) => p.id));
+  const types = new Set(f.peopleBank.personalities.map((p) => p.id));
+  for (const q of qs) {
+    const report = (message: string): void => void out.push({ file, id: q.id, message });
     duplicates(
       file,
       q.answers.map((a) => a.id),
       `answer of ${q.id}, the`,
       out,
     );
+    if (q.personId !== undefined && !people.has(q.personId))
+      report(`Unknown person "${q.personId}".`);
+    if (q.personalityId !== undefined && !types.has(q.personalityId))
+      report(`Unknown personality "${q.personalityId}".`);
+    const named = q.answers.filter((a) => a.result !== undefined).length;
+    if (named !== 0 && named !== q.answers.length)
+      report("Give all three answers a result, or none.");
+  }
 }
 
 function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {

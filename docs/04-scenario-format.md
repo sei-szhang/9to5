@@ -239,8 +239,8 @@ lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&a
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
-| social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); a coworker's three preset ranges are mapped to the three answers at random; fewer than three questions repeat | None |
-| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, mapped to the answers at random on the run seed; the LLM scorer reads them as leanings) | Personality IDs |
+| social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the coworker says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices | Personality or person IDs, and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
@@ -314,6 +314,23 @@ A coworker placement may add `walk`; without it the coworker stays at `at` all d
 - A coworker named in `personBindings` must not walk: a task sends the player to find them where the setup puts them.
 - Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
 - A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.
+
+## Social questions
+
+A coworker asks their own questions when they have any, else their type's, else the ones that name
+nobody. Give each at least three, since a coworker asks three per run.
+
+An answer with a `result` rolls from that range of the coworker, on every axis: `good` the first of
+the three, `okay` the second, `poor` the third. So the ranges of a type or person go from best to
+worst, and a poor one may be negative. A type without `socialCapital` then takes these defaults:
+
+| Type | good | okay | poor |
+| --- | --- | --- | --- |
+| single capital | +7..+10 | +2..+4 | -6..-3 |
+| pair, on both | +5..+7 | +1..+3 | -4..-2 |
+| neutral, on all four | +2..+4 | 0..+1 | -2..-1 |
+
+Without results the three ranges are mapped to the answers at random on the run seed.
 
 ## Personality types
 

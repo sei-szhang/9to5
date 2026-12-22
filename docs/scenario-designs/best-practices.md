@@ -109,6 +109,20 @@ with how and when each opens; the points per day; the ending.
 - **Write "you" to the player.** Use `{player}` for the name. Never use a fixed name, a pronoun or a
   remark about looks, because the player picks the avatar.
 
+- **Dress everyone differently.** `top`, `bottom` and their colors tell people apart from across the
+  room. Let the clothes fit the job, and give the avatars outfits nobody else has.
+
+## Thoughts and music
+
+- **Write thoughts in the world of the scenario.** In a toy company a bad day is a loose spring, not a
+  bad day. Fill every mark, make lines stronger toward the ends, and give the marks players reach most
+  (Reputation 40 and 60, capitals 10 and 25) more than one line.
+- **Laugh with the player.** Even the lowest marks should make them smile, and never mention looks.
+- **Give each avatar a few lines of their own** that fit who they are, starting with `break`.
+- **One theme is enough for the music.** Describe its mood and one musical idea taken from the story.
+  Versions per floor can come later: a floor without its file plays the theme.
+- **It plays for minutes,** so ask for a gentle track that loops without a gap.
+
 ## Work talks and choices
 
 - **Three answers that a sensible person could give.** One bold with a high reward and a high risk,

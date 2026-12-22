@@ -1666,6 +1666,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked.
 - Impact on other modules / phases: data format of `cfg/avatars.json`; `workweek` (marks, run), `game` (chat), `render` (cloud). The Full Scenario Test and Test: social and reputation hold thoughts.
 
+## SCR-920: Launch Week uses the newer features
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
+- Change: Launch Week has floor music, a set voice per coworker, distinct outfits, themed thoughts for everyone and per avatar, and ending lines for a high social capital. Its music files are listed before they are made; the main theme's clip shares the id of a built-in track, which plays until the file is there.
+- Reason: human asked for music and thoughts on theme, and for the scenario to keep up with the game.
+- Impact on other modules / phases: none.
+
 ## SCR-900: One small test scenario per feature
 
 - Date / milestone: 2026-12-22 / feedback wave.

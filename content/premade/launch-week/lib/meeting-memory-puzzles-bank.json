@@ -31,6 +31,9 @@
         {
           "name": "Mr. Pym",
           "person": {
+            "top": "suit",
+            "bottom": "pants",
+            "bottomColor": "#3A1F1F",
             "height": "tall",
             "size": "small",
             "skinColor": "#f1c9a5",
@@ -43,6 +46,9 @@
         {
           "name": "Ms. Osgood",
           "person": {
+            "top": "sleeveless",
+            "bottom": "skirt",
+            "bottomColor": "#5A2F2F",
             "height": "short",
             "size": "large",
             "skinColor": "#8d5524",
@@ -55,6 +61,9 @@
         {
           "name": "Dr. Lark",
           "person": {
+            "top": "hoodie",
+            "bottom": "pants",
+            "bottomColor": "#8A8F98",
             "height": "medium",
             "size": "medium",
             "skinColor": "#eec39a",
@@ -67,6 +76,7 @@
         {
           "name": "Aunt Fern",
           "person": {
+            "top": "dress",
             "height": "short",
             "size": "small",
             "skinColor": "#5d3a22",

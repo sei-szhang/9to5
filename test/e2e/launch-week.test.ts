@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { answerSocial, LaunchWeekBot, launchWeek } from "../helpers/launch-week";
-import type { WorkWeekRun } from "../../src/workweek";
+import { REPUTATION_MARKS, SOCIAL_MARKS, type WorkWeekRun } from "../../src/workweek";
+import { scenarioSounds, soundPlan } from "../../src/game/sound/plan";
 import { Playtest } from "../helpers/playtest";
 
 const ALL_DAYS = [true, true, true, true, true];
@@ -13,9 +15,9 @@ describe("Launch Week, played from Monday to Friday", () => {
     expect(bot.week()).toEqual(ALL_DAYS);
     expect(bot.trouble).toEqual([]);
     expect(Math.max(...bot.finished)).toBeLessThan(FIVE_PM);
-    // Without a path the ending has only the lines everyone gets.
+    // Without a path: the lines everyone gets, and one for the capital the chats raised most.
     expect(bot.g.run.ending()?.title).toBe("An honest penguin");
-    expect(bot.g.run.ending()?.lines).toHaveLength(2);
+    expect(bot.g.run.ending()?.lines).toHaveLength(3);
   });
 
   it("fits every task, path and extra in the week, for all its points", () => {
@@ -131,5 +133,68 @@ describe("Launch Week's locks", () => {
       g.skipTo(day, hour * 60);
       expect(locked(id)).toBe(false);
     }
+  });
+});
+
+describe("Launch Week's music (SCR-920)", () => {
+  const { files } = launchWeek();
+  const floors = files.sounds?.music?.floors ?? [];
+
+  it("plays on every floor, also before its own files are made", () => {
+    const plan = scenarioSounds(launchWeek());
+    expect(floors).toHaveLength(3);
+    for (const f of floors) expect(plan?.musicOf(f.floorId)).toBeDefined();
+  });
+
+  it("uses a file as soon as it is there: the theme everywhere, a floor's version on its floor", () => {
+    const theme = files.sounds?.music?.default ?? "";
+    const file = files.audioBank?.clips.find((c) => c.id === theme)?.file;
+    expect(file).toBe("audio/launch-week.mp3");
+    const bytes = new Uint8Array([1]);
+    const [first, second] = floors;
+    const plan = soundPlan(
+      files.sounds,
+      new Map([
+        [theme, bytes],
+        [first?.clipId ?? "", bytes],
+      ]),
+    );
+    expect(plan.clips.get(theme)).toBe(bytes);
+    expect(plan.musicOf(first?.floorId ?? "")).toBe(first?.clipId);
+    expect(plan.musicOf(second?.floorId ?? "")).toBe(theme);
+  });
+});
+
+describe("Launch Week's people (SCR-920)", () => {
+  it("all dress differently, the four avatars too", () => {
+    const people = launchWeek().files.peopleBank.people.map((p) => p.person);
+    const avatars = (
+      JSON.parse(readFileSync("content/premade/launch-week/cfg/avatars.json", "utf8")) as {
+        avatars: { person: (typeof people)[number] }[];
+      }
+    ).avatars.map((a) => a.person);
+    const outfits = [...people, ...avatars].map((p) => {
+      expect(p?.top).toBeDefined();
+      return [p?.top, p?.clothingColor, p?.bottom].join(" ");
+    });
+    expect(new Set(outfits).size).toBe(outfits.length);
+  });
+});
+
+describe("Launch Week's thoughts (SCR-920)", () => {
+  it("has a line of its own for every mark, and each avatar takes a break in their own words", () => {
+    const breaks = AVATARS.map((avatar) => {
+      const { run } = new Playtest(launchWeek(avatar));
+      const heard: string[] = [];
+      run.onThought((t) => heard.push(t));
+      for (const mark of REPUTATION_MARKS) run.think({ topic: "reputation", mark });
+      for (const topic of ["skill", "vibe", "power", "rules"] as const)
+        for (const mark of SOCIAL_MARKS) run.think({ topic, mark });
+      expect(heard).toHaveLength(REPUTATION_MARKS.length + 4 * SOCIAL_MARKS.length);
+      expect(heard.join(" ")).not.toMatch(/[{}]/);
+      run.think("break");
+      return heard.at(-1);
+    });
+    expect(new Set(breaks).size).toBe(AVATARS.length);
   });
 });

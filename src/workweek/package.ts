@@ -40,6 +40,8 @@ const library = z.strictObject({
   decorationBank: path.optional(),
   /** Pictures for walls and floors (`9to5-image-bank`, SCR-550). */
   imageBank: path.optional(),
+  /** Music and sound clips (`9to5-audio-bank`, SCR-820). */
+  audioBank: path.optional(),
   socialQuestionBank: path.optional(),
   peopleBank: path,
   dialogueBank: path,
@@ -106,6 +108,8 @@ const config = z.strictObject({
   finishes: path.optional(),
   /** Where pictures hang and lie (`9to5-picture-layout`, SCR-550). */
   pictures: path.optional(),
+  /** Which clip plays where (`9to5-sound-layout`, SCR-820). */
+  sounds: path.optional(),
   /** Locked doors and closed floors (`9to5-access`, SCR-201). */
   access: path.optional(),
   /** The texts a finished week ends with (`9to5-endings`, SCR-572). */
@@ -539,6 +543,8 @@ export function loadListOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadList |
     ...(v.config.access !== undefined ? { access: v.config.access } : {}),
     ...(v.config.pictures !== undefined ? { pictures: v.config.pictures } : {}),
     ...(lib.imageBank !== undefined ? { imageBank: lib.imageBank } : {}),
+    ...(v.config.sounds !== undefined ? { sounds: v.config.sounds } : {}),
+    ...(lib.audioBank !== undefined ? { audioBank: lib.audioBank } : {}),
     ...(v.config.endings !== undefined ? { endings: v.config.endings } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),

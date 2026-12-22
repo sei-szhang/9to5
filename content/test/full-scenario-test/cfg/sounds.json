@@ -1,0 +1,91 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "fst-sounds",
+  "buildingId": "fb-full-scenario-test",
+  "mood": "Friendly and unhurried.",
+  "music": {
+    "default": "office-hum",
+    "floors": [
+      {
+        "floorId": "f2-floor",
+        "clipId": "upstairs"
+      }
+    ]
+  },
+  "effects": [
+    {
+      "cue": "door",
+      "clipIds": [
+        "blip",
+        "blip-two"
+      ]
+    },
+    {
+      "cue": "door-locked",
+      "clipIds": [
+        "blip"
+      ]
+    },
+    {
+      "cue": "stairs",
+      "clipIds": [
+        "blip"
+      ]
+    },
+    {
+      "cue": "elevator",
+      "clipIds": [
+        "blip"
+      ]
+    },
+    {
+      "cue": "mail",
+      "clipIds": [
+        "blip"
+      ]
+    },
+    {
+      "cue": "task-done",
+      "clipIds": [
+        "blip"
+      ]
+    },
+    {
+      "cue": "points",
+      "clipIds": [
+        "blip"
+      ]
+    },
+    {
+      "cue": "minigame-win",
+      "clipIds": [
+        "blip"
+      ]
+    },
+    {
+      "cue": "minigame-miss",
+      "clipIds": [
+        "blip"
+      ]
+    },
+    {
+      "cue": "meeting-start",
+      "clipIds": [
+        "blip"
+      ]
+    }
+  ],
+  "greetings": {
+    "voices": [
+      "hello-low",
+      "hello-high"
+    ],
+    "people": [
+      {
+        "personId": "devon",
+        "clipId": "hello-high"
+      }
+    ]
+  }
+}

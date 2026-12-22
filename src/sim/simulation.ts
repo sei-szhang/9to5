@@ -367,6 +367,7 @@ export class Simulation {
     if (this.refused.has(d.door.id)) return;
     this.refused.add(d.door.id);
     this.notices.push(locked);
+    this.options.events?.emit("AccessRefused", { id: d.door.id });
   }
 
   /** Switches the player to the target floor at the connector's arrival point. */

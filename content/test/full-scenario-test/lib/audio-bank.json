@@ -1,0 +1,44 @@
+{
+  "format": "9to5-audio-bank",
+  "version": 1,
+  "id": "fst-audio-bank",
+  "clips": [
+    {
+      "id": "office-hum",
+      "label": "Office music",
+      "kind": "music",
+      "file": "audio/music.wav",
+      "mood": "A calm, light office tune."
+    },
+    {
+      "id": "upstairs",
+      "label": "Upstairs music",
+      "kind": "music",
+      "file": "audio/music.wav"
+    },
+    {
+      "id": "blip",
+      "label": "Test blip",
+      "kind": "effect",
+      "file": "audio/effect.wav"
+    },
+    {
+      "id": "blip-two",
+      "label": "Second test blip",
+      "kind": "effect",
+      "file": "audio/effect.wav"
+    },
+    {
+      "id": "hello-low",
+      "label": "Low hello",
+      "kind": "voice",
+      "file": "audio/voice.wav"
+    },
+    {
+      "id": "hello-high",
+      "label": "High hello",
+      "kind": "voice",
+      "file": "audio/voice.wav"
+    }
+  ]
+}

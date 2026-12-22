@@ -8,6 +8,7 @@ import { DiagnosticsScreen } from "./diagnostics/DiagnosticsScreen";
 import type { SpikeRunner } from "./diagnostics/spike-runner";
 import { ManualScreen } from "./manual/ManualScreen";
 import { MainMenu } from "./menu/MainMenu";
+import { useMenuMusic } from "./menu/menu-music";
 import { hrefFor, type Route } from "./router";
 import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
@@ -39,6 +40,7 @@ export interface AppProps {
 
 /** App shell: screen header, the routed screen, status area and modal host. */
 export function App({ services, route, param, spikes }: AppProps): JSX.Element {
+  useMenuMusic(services, route, param);
   const screen = useMemo(() => renderScreen(route, param, services, spikes), [route, param]);
   const parent = PARENT[route] ?? "menu";
   // Play mode is fullscreen, with its own pause menu instead of the header.

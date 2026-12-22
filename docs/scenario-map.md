@@ -18,6 +18,7 @@ flowchart TD
     finishes[Finishes]:::manifest
     access[Access]:::manifest
     pictures[Pictures]:::manifest
+    sounds[Sounds]:::manifest
     rules[Rules]:::manifest
     endings[Endings]:::manifest
   end
@@ -28,6 +29,7 @@ flowchart TD
     assets[Assets]:::library
     decor[Decor]:::library
     images[Images]:::library
+    audio[Audio]:::library
     people[People]:::library
     trivia[Trivia]:::library
     puzzles[Minigames]:::library
@@ -44,6 +46,10 @@ flowchart TD
   variants --> pictures
   pictures --> images
   pictures --> blueprint
+  variants --> sounds
+  sounds --> audio
+  sounds --> people
+  sounds --> blueprint
   variants --> endings
   endings --> tasks
   endings --> dialogue
@@ -106,6 +112,7 @@ goes to another section.
 | Finishes | `cfg/building-finishes.json` | Wall, floor and door finishes and windows |
 | Access | `cfg/access.json` (optional) | Locked doors, closed floors and when they open |
 | Pictures | `cfg/pictures.json` (optional) | Which pictures hang on walls and lie on floors (**Preview** sub-tab) |
+| Sounds | `cfg/sounds.json` (optional) | Which music plays on each floor and which sound each event makes |
 | Endings | `cfg/endings.json` (optional) | The text a finished week ends with |
 
 ## Library
@@ -115,6 +122,7 @@ goes to another section.
 | Assets | `lib/furnishing-bank.json`, `lib/assets/*.glb` | Furniture and props: size, color and 3D model (**GLB** sub-tab) |
 | Decor | `lib/decoration-bank.json` | Finish and palette presets |
 | Images | `lib/image-bank.json`, `lib/images/*` (optional) | Pictures for walls and floors: SVG text or files (**Preview** sub-tab) |
+| Audio | `lib/audio-bank.json`, `lib/audio/*` (optional) | Music, sound effects and voices (**Preview** and **Create from AI** sub-tabs) |
 | People | `lib/people-bank.json` | Coworkers: name, title, personality and looks |
 | Dialogue | `lib/dialogue-bank.json` | What coworkers say, and work-talk answers and what they unlock |
 | Social | `lib/social-question-bank.json` (optional) | Questions for "Test social interaction" without AI |

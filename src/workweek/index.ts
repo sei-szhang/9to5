@@ -39,6 +39,7 @@ export * from "./time";
 export { endingOf, type Ending } from "./endings";
 export { glbJson, glbVariants } from "./glb";
 export * from "./images";
+export * from "./audio";
 export {
   basePp,
   hashString,

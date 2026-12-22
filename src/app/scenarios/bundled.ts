@@ -13,7 +13,7 @@ const TEXT_FILES = import.meta.glob<string>("../../../content/{test,premade}/*/*
 
 /** GLB and picture files of every preset, as data URLs. */
 const GLB_FILES = import.meta.glob<string>(
-  "../../../content/{test,premade}/*/**/*.{glb,svg,png,jpg,jpeg}",
+  "../../../content/{test,premade}/*/**/*.{glb,svg,png,jpg,jpeg,mp3,ogg,wav,m4a}",
   {
     eager: true,
     import: "default",
@@ -49,7 +49,8 @@ function split(path: string): { id: string; rel: string; premade: boolean } {
   return { id: `preset/${name ?? ""}`, rel: rest.join("/"), premade: list === "premade" };
 }
 
-function decodeDataUrl(url: string): Uint8Array {
+/** The bytes of a data URL the build inlined. */
+export function decodeDataUrl(url: string): Uint8Array {
   const comma = url.indexOf(",");
   // Vite inlines an SVG percent-encoded, everything else as base64.
   if (!url.slice(0, comma).endsWith(";base64"))

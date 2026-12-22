@@ -46,3 +46,6 @@ export { HELP_DIAGRAMS } from "./HelpApp";
 export { HELP_PAGES } from "./help-pages";
 export { Avatar } from "./Avatar";
 export { PuzzlePreview } from "./minigames/Preview";
+export { attachPlayer } from "./sound/hooks";
+export type { SoundPlan } from "./sound/plan";
+export { SoundPlayer } from "./sound/player";

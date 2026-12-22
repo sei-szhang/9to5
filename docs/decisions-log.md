@@ -322,3 +322,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-770: Minigames as a dependency of Manifest elements
 
 - No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.
+
+## D-870: How sounds play
+
+- Web Audio, started by the first click, tap or key. Music loops and crossfades over 1.5 s; a cue does not repeat within 0.4 s, a greeting within 2.5 s; a hidden tab is silent.
+- A coworker without a voice of their own gets one picked from their id, so it stays the same.
+- Menu music also plays on the Play list, Manual, Settings and About: a browser allows sound only after a click, and the first click leaves the menu. It stops in a run and in the Scenario Editor.
+- Walking coworkers' doors, footsteps and typing make no sound. Room sounds and special themes for meetings, minigames and day end are left for later.

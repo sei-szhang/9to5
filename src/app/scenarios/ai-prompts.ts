@@ -53,6 +53,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "A wall picture fits on one side of its room, clear of doors, windows and other pictures.",
     'Give a picture a "popup" only when there is something worth reading, such as a clue.',
   ],
+  "9to5-audio-bank": ['Make no audio: name files audio/<id>.mp3 and describe the sound in "mood".'],
   "9to5-access": [
     "A locked door starts closed. Never put the only way to open a lock behind that same lock.",
   ],

@@ -1353,3 +1353,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Blueprint, Manifest and Library have their own color (light blue, light green, light orange) on tabs, Dependencies buttons, table headings and the scenario map. Dependencies buttons follow tab order and mark another section with `↗`. Manifest elements that name tasks also list Trivia and Minigames; Variants also lists Tasks. The saved-folder status moved to the right of the header of Play and the Scenario Inspector.
 - Reason: human asked for it in testing.
 - Impact on other modules / phases: none on data formats. A test fails when a Manifest schema gains an id field whose element is not listed.
+
+## SCR-820: Music and sound effects
+
+- Date / milestone: 2026-12-22 / sound.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Music and sound"); 05-gameplay.md; 06-screens-and-editor.md §2, §5.
+- Change: a scenario may have an audio bank (Library, `lib/audio-bank.json`, files in `lib/audio/`) and a sound layout (Manifest, `cfg/sounds.json`): music per floor, sounds for ten events, and wordless greeting voices for coworkers. A missing file is silent. Settings has an Audio tab after Graphics and display (mute; music, effects and voice volumes). The main menu screens play `src/app/menu/music/main-menu.*` when the build has it. The Audio element's Create from AI gives one prompt per file for any audio AI, built from the scenario.
+- Reason: human asked for it.
+- Impact on other modules / phases: `workweek`, `game`, `sim` (an `AccessRefused` event), settings, editor. Additive data format; older scenarios are unchanged and silent. No audio ships with the game beyond test tones in the Full Scenario Test.

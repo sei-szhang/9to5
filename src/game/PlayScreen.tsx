@@ -18,6 +18,7 @@ import {
   type HudState,
   type ObjectMenu,
   type SessionOptions,
+  type SessionSound,
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
@@ -57,6 +58,8 @@ import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { placeName, recordInteraction } from "./interactions";
 import "./compact.css";
+import { useSounds } from "./sound/hooks";
+import type { SoundPlayer, Volumes } from "./sound/player";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
 export interface PlayGraphics {
@@ -72,6 +75,8 @@ export interface PlayGraphics {
 export interface PlayScreenProps {
   readonly spec: BuildingSpec;
   readonly graphics: PlayGraphics;
+  /** Volumes of music, effects and voices (SCR-820). */
+  readonly volumes: Volumes;
   readonly seed: number;
   /** Start room or "random" (see `SessionOptions.start`). */
   readonly start?: SessionOptions["start"];
@@ -122,6 +127,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const uiScale = useUiScale(props.graphics.uiScale);
   const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen || o.popupOpen);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
+  const sounds = useSounds(props.scenario, ww.run, props.volumes);
   const recap = useRecap(ww, session, o, props.progress, () => events.now());
   const greet = useGreeting(ww.run);
   useGameSession(props, canvas, minimap, session, {
@@ -130,8 +136,9 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     setComputer: ww.setComputer,
     setLoading,
     openMap: o.openMap,
-    ...spotHandlers(props, recap, ww),
+    ...spotHandlers(props, recap, ww, sounds.player),
     greet: greet.say,
+    sound: sounds.hear,
     recap,
     access: ww.run?.access,
   });
@@ -807,6 +814,7 @@ interface SessionSetters {
   readonly openMap: () => void;
   readonly openSpot: (id: string) => void;
   readonly greet: (id: string) => void;
+  readonly sound: (sound: SessionSound) => void;
   readonly see: (ids: readonly string[]) => void;
   readonly pickup: (id: string) => void;
   readonly enterRoom: (floorId: string, roomId: string) => void;
@@ -850,12 +858,14 @@ function spotHandlers(
   props: PlayScreenProps,
   recap: Recap,
   ww: PlayWorkWeek,
+  sounds: SoundPlayer | undefined,
 ): Pick<SessionSetters, "openSpot" | "see" | "pickup" | "enterRoom"> {
   return {
     see: (ids) => {
       ww.run?.see(ids);
     },
     openSpot: (id) => {
+      sounds?.greet(id);
       logInteraction(props, recap, id, ww.openSpot);
     },
     ...fetchHandlers(ww, props.onNotice),
@@ -923,6 +933,7 @@ function useGameSession(
           access: set.access,
           onSpot: set.openSpot,
           onGreet: set.greet,
+          onSound: set.sound,
           onSee: set.see,
           onPickup: set.pickup,
           onEnterRoom: set.enterRoom,

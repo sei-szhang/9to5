@@ -1,0 +1,188 @@
+import { Rng } from "../../core";
+import type { SoundCue } from "../../workweek";
+import type { SoundPlan } from "./plan";
+
+/** How loud each kind of sound is, 0 to 1, and the switch for all of them. */
+export interface Volumes {
+  readonly muted: boolean;
+  readonly music: number;
+  readonly effects: number;
+  readonly voices: number;
+}
+
+/** Seconds a floor's music takes to fade into the next. */
+export const FADE_S = 1.5;
+/** The shortest time between two plays of one cue. */
+export const CUE_GAP_MS = 400;
+/** The shortest time between two greetings. */
+export const GREET_GAP_MS = 2500;
+
+type Bus = "music" | "effects" | "voices";
+
+interface Playing {
+  readonly id: string;
+  readonly source: AudioBufferSourceNode;
+  readonly gain: GainNode;
+}
+
+/** What the player needs from the outside, so tests can pass their own. */
+export interface SoundHost {
+  readonly context: () => AudioContext | undefined;
+  readonly now: () => number;
+  readonly random: () => number;
+}
+
+/** Which variation plays; it decides nothing in the game, so it has a generator of its own. */
+const variation = new Rng(1);
+
+const browserHost: SoundHost = {
+  context: () => (typeof AudioContext === "undefined" ? undefined : new AudioContext()),
+  now: () => performance.now(),
+  random: () => variation.next(),
+};
+
+/**
+ * Plays a scenario's sounds through Web Audio. Nothing is created until {@link unlock}, which the
+ * first click, tap or key calls: browsers allow no sound before one.
+ */
+export class SoundPlayer {
+  private ctx: AudioContext | undefined;
+  private readonly buses = new Map<Bus, GainNode>();
+  private readonly buffers = new Map<string, Promise<AudioBuffer | undefined>>();
+  private readonly lastPlayed = new Map<string, number>();
+  private floor: string | undefined;
+  private music: Playing | undefined;
+  /** The clip wanted now; a slow decode must not start music that is no longer wanted. */
+  private wanted: string | undefined;
+  private disposed = false;
+  /** What was asked to play, newest last, for tests. */
+  readonly played: string[] = [];
+
+  constructor(
+    private readonly plan: SoundPlan,
+    private volumes: Volumes,
+    private readonly host: SoundHost = browserHost,
+  ) {}
+
+  /** Starts audio (from a user gesture), and the current floor's music. */
+  unlock(): void {
+    if (this.disposed) return;
+    if (!this.ctx) {
+      this.ctx = this.host.context();
+      if (!this.ctx) return;
+      for (const bus of ["music", "effects", "voices"] as const) {
+        const gain = this.ctx.createGain();
+        gain.connect(this.ctx.destination);
+        this.buses.set(bus, gain);
+      }
+      this.setVolumes(this.volumes);
+      this.startMusic();
+    }
+    if (this.ctx.state === "suspended") void this.ctx.resume();
+  }
+
+  /** Stops the sound while the tab is hidden. */
+  setHidden(hidden: boolean): void {
+    if (!this.ctx) return;
+    void (hidden ? this.ctx.suspend() : this.ctx.resume());
+  }
+
+  setVolumes(volumes: Volumes): void {
+    this.volumes = volumes;
+    for (const [bus, gain] of this.buses) gain.gain.value = volumes.muted ? 0 : volumes[bus];
+  }
+
+  /** The player is on this floor now: its music fades in. */
+  setFloor(floorId: string): void {
+    this.floor = floorId;
+    this.startMusic();
+  }
+
+  /** Plays one of the cue's clips, unless it has just played. */
+  cue(cue: SoundCue): void {
+    const ids = this.plan.effects(cue);
+    const id = ids[Math.floor(this.host.random() * ids.length)];
+    if (id !== undefined) this.once(cue, id, "effects", CUE_GAP_MS);
+  }
+
+  /** A coworker's greeting as a talk with them starts. */
+  greet(personId: string): void {
+    const id = this.plan.voiceOf(personId);
+    if (id !== undefined) this.once("greeting", id, "voices", GREET_GAP_MS);
+  }
+
+  dispose(): void {
+    this.disposed = true;
+    this.music = undefined;
+    void this.ctx?.close();
+    this.ctx = undefined;
+  }
+
+  private once(key: string, id: string, bus: Bus, gapMs: number): void {
+    const now = this.host.now();
+    if (now - (this.lastPlayed.get(key) ?? -Infinity) < gapMs) return;
+    this.lastPlayed.set(key, now);
+    this.played.push(key);
+    const ctx = this.ctx;
+    const out = this.buses.get(bus);
+    if (!ctx || !out || this.volumes.muted || this.volumes[bus] === 0) return;
+    void this.buffer(id).then((buffer) => {
+      if (!buffer || this.ctx !== ctx) return;
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(out);
+      source.start();
+    });
+  }
+
+  private startMusic(): void {
+    const id = this.floor === undefined ? undefined : this.plan.musicOf(this.floor);
+    if (this.floor !== undefined) this.played.push(`music:${id ?? ""}`);
+    const ctx = this.ctx;
+    if (!ctx || id === this.wanted) return;
+    this.wanted = id;
+    this.fadeOut();
+    if (id === undefined) return;
+    void this.buffer(id).then((buffer) => {
+      const bus = this.buses.get("music");
+      if (!buffer || !bus || this.ctx !== ctx || this.wanted !== id || this.music?.id === id)
+        return;
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(1, ctx.currentTime + FADE_S);
+      source.connect(gain);
+      gain.connect(bus);
+      source.start();
+      this.music = { id, source, gain };
+    });
+  }
+
+  private fadeOut(): void {
+    const old = this.music;
+    const ctx = this.ctx;
+    if (!old || !ctx) return;
+    this.music = undefined;
+    old.gain.gain.setValueAtTime(old.gain.gain.value, ctx.currentTime);
+    old.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + FADE_S);
+    old.source.stop(ctx.currentTime + FADE_S);
+  }
+
+  /** A decoded clip; undefined when the browser cannot play the file. */
+  private buffer(id: string): Promise<AudioBuffer | undefined> {
+    let found = this.buffers.get(id);
+    if (!found) {
+      const bytes = this.plan.clips.get(id);
+      const ctx = this.ctx;
+      // decodeAudioData takes the buffer away, so it gets a copy.
+      found =
+        bytes && ctx
+          ? ctx.decodeAudioData(bytes.slice().buffer).catch(() => undefined)
+          : Promise.resolve(undefined);
+      this.buffers.set(id, found);
+    }
+    return found;
+  }
+}

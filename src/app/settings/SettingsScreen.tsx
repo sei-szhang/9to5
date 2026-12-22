@@ -41,7 +41,7 @@ export interface SettingsScreenProps {
 }
 
 /** The tabs in the order shown, in the main menu and in game; each place has only some of them. */
-const TAB_ORDER = ["saves", "controls", "graphics", "llm", "game", "log", "data"];
+const TAB_ORDER = ["saves", "controls", "graphics", "audio", "llm", "game", "log", "data"];
 
 /** `tabs` in {@link TAB_ORDER}. */
 export function orderTabs(tabs: readonly TabSpec[]): readonly TabSpec[] {
@@ -51,6 +51,39 @@ export function orderTabs(tabs: readonly TabSpec[]): readonly TabSpec[] {
 /** The Settings screen of the main menu. */
 export function SettingsScreen({ services }: SettingsScreenProps): JSX.Element {
   return <SettingsForm services={services} className="screen screen--narrow" />;
+}
+
+/** The tabs that edit the draft. */
+function sectionTabs({
+  services,
+  draft,
+  update,
+  error,
+  inRun,
+}: SectionProps & {
+  readonly services: AppServices;
+  readonly error: string | undefined;
+  readonly inRun: boolean;
+}): TabSpec[] {
+  return [
+    {
+      id: "llm",
+      label: "Language model",
+      flagged: error !== undefined,
+      content: <LlmSection services={services} draft={draft} update={update} error={error} />,
+    },
+    {
+      id: "graphics",
+      label: "Graphics and display",
+      content: <GraphicsSection draft={draft} update={update} />,
+    },
+    { id: "audio", label: "Audio", content: <AudioSection draft={draft} update={update} /> },
+    {
+      id: "game",
+      label: "Game",
+      content: <GameSection draft={draft} update={update} inRun={inRun} />,
+    },
+  ];
 }
 
 /**
@@ -94,27 +127,12 @@ export function SettingsForm(props: {
   const extra = props.extraTabs ?? [];
   const data = { id: "data", label: "Data", content: <DataSection services={services} /> };
   const tabs = orderTabs([
-    {
-      id: "llm",
-      label: "Language model",
-      flagged: error !== undefined,
-      content: <LlmSection services={services} draft={draft} update={update} error={error} />,
-    },
-    {
-      id: "graphics",
-      label: "Graphics and display",
-      content: <GraphicsSection draft={draft} update={update} />,
-    },
-    {
-      id: "game",
-      label: "Game",
-      content: <GameSection draft={draft} update={update} inRun={inRun} />,
-    },
+    ...sectionTabs({ services, draft, update, error, inRun }),
     ...(inRun ? [] : [data]),
     ...extra,
   ]);
   const [tab, setTab] = useState(() => tabs[0]?.id ?? "graphics");
-  const onSettingsTab = tab === "graphics" || tab === "llm" || tab === "game";
+  const onSettingsTab = tab === "graphics" || tab === "audio" || tab === "llm" || tab === "game";
   return (
     <form
       class={props.className ?? ""}
@@ -429,8 +447,49 @@ export function restoreTab(draft: Settings, tab: string): Settings {
   else if (tab === "graphics") {
     next.graphics = defaults.graphics;
     next.ui = defaults.ui;
-  } else if (tab === "game") next.game = defaults.game;
+  } else if (tab === "audio") next.audio = defaults.audio;
+  else if (tab === "game") next.game = defaults.game;
   return next;
+}
+
+const VOLUMES = [
+  ["music", "Music"],
+  ["effects", "Sound effects"],
+  ["voices", "Coworker voices"],
+] as const;
+
+function AudioSection({ draft, update }: SectionProps): JSX.Element {
+  return (
+    <Section
+      title="Audio"
+      description="Menu music, and the sounds of scenarios that have audio files."
+    >
+      <Switch
+        id="mute"
+        label="Mute all sound"
+        checked={draft.audio.muted}
+        onChange={(v) => {
+          update((s) => (s.audio.muted = v));
+        }}
+      />
+      {VOLUMES.map(([key, label]) => (
+        <Field key={key} id={`volume-${key}`} label={`${label} volume`}>
+          <RangeInput
+            id={`volume-${key}`}
+            value={draft.audio[key]}
+            min={0}
+            max={1}
+            step={0.05}
+            disabled={draft.audio.muted}
+            format={(v) => `${String(Math.round(v * 100))}%`}
+            onChange={(v) => {
+              update((s) => (s.audio[key] = v));
+            }}
+          />
+        </Field>
+      ))}
+    </Section>
+  );
 }
 
 function GameSection({

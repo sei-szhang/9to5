@@ -1,4 +1,5 @@
 import { checkImages, imageUrl, type FolderAsset } from "./images";
+import { checkAudio, clipBytes } from "./audio";
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import type { WindowConfig } from "../world";
 import { checkAccess } from "./access-check";
@@ -45,6 +46,8 @@ export interface Scenario {
   readonly finishes: Finishes;
   /** The image bank's pictures as data URLs, by image id (SCR-550). */
   readonly images: ReadonlyMap<string, string>;
+  /** The audio clips whose files are there, by clip id (SCR-820). */
+  readonly audio: ReadonlyMap<string, Uint8Array>;
   /** The variant played (SCR-050): its id and the player's identity. */
   readonly variant?: PlayedVariant;
 }
@@ -145,6 +148,7 @@ export function loadScenario(
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.variant));
   problems.push(...checkImages(files, folderAssetOf(options)));
+  problems.push(...checkAudio(files, folderAssetOf(options)));
   // The softlock check follows ids across files, so it needs them all to be right.
   if (problems.length === 0)
     problems.push(...checkAccess(files, plan, options.variant?.player.startRoom).filter(isError));
@@ -162,6 +166,7 @@ export function loadScenario(
       world,
       finishes: resolveFinishes(files),
       images: imageUrls(files, folderAssetOf(options)),
+      audio: clipBytes(files, folderAssetOf(options)),
       ...playedWith(files, played),
     },
     problems,
@@ -230,6 +235,7 @@ export function checkReferences(
         ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.startRoom) : []),
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
         ...checkImages(loaded.files, asset),
+        ...checkAudio(loaded.files, asset),
         ...checkAvatarStarts(pkg, v, loaded.files).map((p) => ({
           ...p,
           file: pkg.variantsFile ?? packageFile,

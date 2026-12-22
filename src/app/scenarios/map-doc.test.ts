@@ -9,6 +9,7 @@ describe("the scenario map page (SCR-100)", () => {
     for (const name of [
       "/blueprint.json",
       "/variants.json",
+      "/avatars.json",
       "/setup.json",
       "/furnishings.json",
       "/player-schedule-setup.json",

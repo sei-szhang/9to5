@@ -13,6 +13,8 @@ const LEGACY_BLUEPRINT_FORMAT = "9to5-floorplan";
 
 /** What changed in a format's versions, for files made before the change. */
 const UPGRADE_HINTS: Readonly<Record<string, string>> = {
+  "9to5-variants":
+    'Version 3 keeps the avatars in their own file: open Avatars in the Manifest and press "Move the avatars to their own file". ',
   "9to5-blueprint":
     'Version 2 has no secure rooms: remove every "restricted" field and set "version" to 2. An Access file (9to5-access) now says which doors and floors are locked. ',
 };

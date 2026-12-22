@@ -145,5 +145,9 @@ export class Character {
 function disposeMesh(mesh: THREE.Mesh): void {
   mesh.geometry.dispose();
   const mats: THREE.Material[] = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-  for (const m of mats) m.dispose();
+  for (const m of mats) {
+    // The face is a canvas texture, which the material does not free by itself.
+    if ("map" in m && m.map instanceof THREE.Texture) m.map.dispose();
+    m.dispose();
+  }
 }

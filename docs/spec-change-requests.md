@@ -842,3 +842,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The player's computer and every item an object binding names (for example the supply shelf) have a permanent "USE" label on the floor in front of them, styled like the stair and elevator labels; a click on it counts as a click on the item. The label hides with the contents of an unopened room. Bound items also get their own map symbol (teal diamond) once their room is explored, with an info popup, and room popups list them.
 - Reason: Human feedback: interactable items should have a floor indicator and show up on the map.
 - Impact on other modules / phases: No data format change.
+
+## SCR-311: The EP bank counts each day once
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (rewards, EP), doc 03 §8 (stored progress)
+- Change: When a day ends, only the EP above the most that the same variant's same day has banked before, in any run, is added to the scenario's EP bank. The day results say what was earned, what was already banked and what was added. PP stays a best score. Editing a scenario keeps what is banked; resetting EP clears it.
+- Reason: Human feedback: repeating a day must not farm EP.
+- Impact on other modules / phases: stored progress gains an optional `banked` map (variant → day → EP).

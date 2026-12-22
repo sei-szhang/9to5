@@ -28,12 +28,13 @@ function diagramBlock(lines: readonly string[], at: number, key: number): Block 
   let i = at + 1;
   while (i < lines.length && !(lines[i] ?? "").startsWith("```")) i += 1;
   return [
-    <img
-      key={key}
-      class="scn-map__diagram"
-      src={diagram}
-      alt="Which Blueprint, Manifest and Library tabs use names from which others"
-    />,
+    <div key={key} class="scn-map__scroll">
+      <img
+        class="scn-map__diagram"
+        src={diagram}
+        alt="Which Blueprint, Manifest and Library tabs use names from which others"
+      />
+    </div>,
     i + 1,
   ];
 }

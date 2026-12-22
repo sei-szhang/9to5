@@ -22,7 +22,8 @@ function ModalFrame({ modal }: { readonly modal: OpenModal }): JSX.Element {
   const titleId = `ui-modal-title-${modal.id}`;
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    // preventScroll: a long dialog opens at its top, not at its buttons.
+    dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus({ preventScroll: true });
     return () => previous?.focus();
   }, []);
   const onKeyDown = (event: KeyboardEvent): void => {

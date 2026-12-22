@@ -1208,13 +1208,12 @@ export class WorkWeekRun {
     return m.invitationId !== undefined && this.delivered.has(m.invitationId);
   }
 
-  /** Whether an offered meeting can still be accepted: not answered yes, and not past starting. */
+  /** Whether an offered meeting can still be answered: not answered yet, and not past starting. */
   canAcceptMeeting(id: string): boolean {
     const m = this.meeting(id);
     if (!m) return false;
     const st = this.meetingStates.get(id);
-    if (st && (st.rsvp === "accepted" || st.rsvp === "removed" || st.attendance !== "none"))
-      return false;
+    if (st && (st.rsvp !== "none" || st.attendance !== "none")) return false;
     const status = meetingStatus(m, this.now, this.joinMinutes);
     return status === "not-started" || status === "starting";
   }

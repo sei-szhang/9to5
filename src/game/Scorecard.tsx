@@ -5,7 +5,14 @@ import { Button } from "../ui";
 import type { DayReport, WorkWeekRun } from "../workweek";
 import { ObjectiveList } from "./Objectives";
 import type { DiscoveryState } from "./discovery";
-import { bankingText, daySave, type EpBanking, type RunSave } from "./day-end";
+import {
+  bankingText,
+  daySave,
+  NO_LOGS,
+  type EpBanking,
+  type RunLogs,
+  type RunSave,
+} from "./day-end";
 export type { RunSave } from "./day-end";
 import { InteractionLog } from "./InteractionLog";
 import { isLastDay, RUN_DAYS, RunStats, scorecardRows, type ScoreRow } from "./run-stats";
@@ -32,6 +39,8 @@ export function useRunSaves(
   run: WorkWeekRun | undefined,
   stats: RunStats,
   discovery: () => DiscoveryState | undefined,
+  /** The chat window's and AI Chat's lines so far; read through refs, at any later time. */
+  logs: () => RunLogs,
 ): RunSaves {
   const start = useMemo<RunSave>(
     () => ({
@@ -39,12 +48,13 @@ export function useRunSaves(
       run: run?.snapshot(),
       stats: new RunStats().snapshot(),
       discovery: { rooms: [] },
+      logs: NO_LOGS,
     }),
     [run],
   );
   const [list, setList] = useState<readonly RunSave[]>([]);
   const save = (endedDay: number): RunSave => {
-    const next = daySave(endedDay, run, stats, discovery());
+    const next = daySave(endedDay, run, stats, discovery(), logs());
     setList((old) =>
       [...old.filter((s) => s.day !== next.day), next].sort((a, b) => a.day - b.day),
     );

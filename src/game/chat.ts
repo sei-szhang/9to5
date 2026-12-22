@@ -195,6 +195,12 @@ export class ChatController {
     return () => this.listeners.delete(fn);
   }
 
+  /** Puts the log back to `entries`, as when a day is reloaded (SCR-781). */
+  restore(entries: readonly ChatEntry[]): void {
+    this.log.splice(0, this.log.length, ...entries);
+    for (const fn of this.listeners) fn();
+  }
+
   /** Says `raw` as the player, then lets the nearest person in the frontal cone reply. */
   async say(raw: string): Promise<void> {
     const text = raw.replace(/\s+/g, " ").trim().slice(0, CHAT_MAX_CHARS);

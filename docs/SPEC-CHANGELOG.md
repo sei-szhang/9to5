@@ -46,6 +46,27 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - Launch Week has floor music, outfits, themed thoughts and ending lines for social capital
   (SCR-920).
 - Launch Week plays "Wind-up Waltz" on every floor; a sound can say who made it (SCR-930).
+- The full map and the Blueprint View have a legend (`c3083d1`; SCR-864, #244).
+- Every floor loads at the start, with a floor dropdown on the map of a tall building (`a45154e`;
+  SCR-770, SCR-771, #234).
+- The daily popup holds the game, figures have facing arrows, and phones scale the UI (`2b1211e`;
+  SCR-860 to 863, D-910, #241).
+- Social capitals are Skill, Vibe, Power and Rules everywhere (`2b2d107`; SCR-870, D-920).
+- People filters by capital, "Scenario Tester" title, and AI chat scored across the coworker's own
+  range (`b851025`; SCR-871 to 873, D-921).
+- Doors open only when someone heads through them (`5420533`; SCR-830, #238).
+- Inbox marks, an Events tab, and a reload that restores the chat window (`b2e2bb6`; SCR-780 to
+  782, #236).
+- Start popup bars and day tabs, and the social results layout (`3515a7e`; SCR-790 to 792, D-840).
+- Avatars have first and last names and clothes, as do coworkers (`664f8d6`; SCR-850 to 853,
+  D-900, #243).
+- Minigames score by time and care, and a closed game can be resumed (`8f79356`; SCR-810, SCR-880,
+  #242).
+- Thought bubbles (`4852257`; SCR-854, D-901, #245).
+- One small test scenario per feature (`7cc0c17`; SCR-900, D-950, #246).
+- The music player shows on every menu screen (`a0213e1`; SCR-910, D-960, #248).
+- The play screen's clock stays clear of the mail line in a narrow window; the manual and its
+  screenshots are refreshed (D-1000).
 
 ## 2.0 (2026-12-22)
 

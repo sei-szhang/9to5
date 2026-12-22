@@ -245,6 +245,7 @@ try {
   await page.locator(".mg").first().waitFor();
   // The "New mail" notice would cover the game: wait for it to go.
   await page.getByText(/^New mail:/).waitFor({ state: "hidden" });
+  await page.getByRole("button", { name: /^Start \(/ }).click();
   await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
   await esc(page);
   await esc(page);
@@ -260,13 +261,16 @@ try {
   await page.waitForTimeout(8000);
   pc = await computer(page);
   await pc.getByRole("button", { name: /Inbox/ }).click();
-  for (const mail of await pc.locator(".computer__mail, [data-testid='mail-row']").all())
+  for (const mail of await pc.locator(".ww-inbox__item").all()) {
     await mail.click();
-  for (const accept of await pc.getByRole("button", { name: "Accept" }).all()) await accept.click();
+    const accept = pc.locator(".ww-inbox__body").getByRole("button", { name: "Accept" });
+    if (await accept.count()) await accept.first().click();
+  }
   await esc(page);
   await esc(page);
   await page.keyboard.press("KeyC");
   const calendar = page.getByRole("dialog", { name: "Calendar" });
+  await calendar.getByText(/No meetings on your calendar/).waitFor({ state: "hidden" });
   await shot(page, "calendar", {
     of: calendar.locator(".computer__screen"),
     height: 420,

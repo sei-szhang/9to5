@@ -57,7 +57,8 @@ it is until moved: after a folder is connected, reconnected or changed, the game
 the browser ones, and each of them also has **Move to folder**. A move writes a new folder (never an
 existing one), reads it back, then removes the browser copy, taking the records along. Floor plans that
 older versions listed on their own become user scenarios once, unless a scenario already holds the
-same plan. **Test in Play** adds nothing to the lists.
+same plan. **Test in Play** adds nothing to the lists. Such a run has no
+variant: "Scenario Tester" shows under "You".
 
 ## 5. Scenario Editor
 

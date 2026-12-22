@@ -225,6 +225,10 @@ is a notification. The chat window has tabs **Chat**, **Events** (notifications 
 together, each keeping its color), **Notifications** (needs attention: mail, invitations, meetings
 starting) and **Updates** (what happened), each line stamped with game time.
 
+The player thinks a line in a bubble when Reputation or a social capital reaches or passes a mark,
+and after closing a minigame midway. The lines come from the avatars file
+([04](04-scenario-format.md)); a thought changes nothing.
+
 ## 11. Meetings
 
 - At run start each day's `meetingsToSelect` candidates are drawn with the run seed (overlaps

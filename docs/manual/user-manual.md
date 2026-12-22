@@ -10,14 +10,14 @@ list and the Scenario Editor's help), so edit those at their source.
 are an employee: you take on tasks, talk to coworkers, go to meetings and try to finish Friday with
 a good score.
 
-![The main menu: Play, Scenario Inspector, Manual, Settings and About](screenshots/main-menu.webp)
+![The main menu: Play, Scenario Inspector, Manual, Settings and About, with the music player at the bottom right](screenshots/main-menu.webp)
 
 | Main menu line         | What it is for                                               |
 | ---------------------- | ------------------------------------------------------------ |
 | **Play**               | Pick a scenario, an avatar and a variant, and start.         |
 | **Scenario Inspector** | Look inside a scenario, check it, edit it or make a new one. |
 | **Manual**             | This manual.                                                 |
-| **Settings**           | Language model, graphics, day length and stored data.        |
+| **Settings**           | Language model, graphics, sound, day length and stored data. |
 | **About**              | Version, what your browser can do, diagnostics and the log.  |
 
 9to5 is one HTML file that runs in your browser, preferably Chrome or Edge. Nothing is sent
@@ -26,8 +26,9 @@ anywhere unless you connect a language model in Settings.
 ## Quick start
 
 1. Open `9to5.html` and choose **Play**.
-2. The list opens on **Premade**, which has no scenario yet, so press **Test**. Press **Play** on
-   **Full Scenario Test**, choose an avatar and a variant in the popup and press **Start as …**.
+2. The list opens on **Premade**. Press **Play** on **Launch Week**, a gentle first week at a small
+   toy company, choose an avatar and a variant in the popup and press **Start as …**. The **Test**
+   button lists the scenarios that try out features.
 3. Read the **Welcome** popup: it shows the first day's objectives, if any. The clock waits until you
    press **Start**.
 4. Click the computer in front of you. Open **Help!** for a short tour, then **Inbox** for your
@@ -101,9 +102,10 @@ avatar you play.
 3. **Minimap** (top right, under the floor and room name): click it for the full map. Above it are
    the **camera buttons**: first person, reset the camera, lock the camera behind you, and hide the
    minimap.
-4. **Chat window** (above the Menu): three tabs. **Chat** is what was said, **Notifications** (blue)
-   is what asks for you, such as mail and meetings, and **Updates** (green) is what happened, such
-   as rewards and unlocks. Notices also pop up at the bottom right (at the top on a phone).
+4. **Chat window** (above the Menu): four tabs. **Chat** is what was said, **Notifications** (blue)
+   is what asks for you, such as mail and meetings, **Updates** (green) is what happened, such as
+   rewards and unlocks, and **Events** lists those two together. Notices also pop up at the bottom
+   right (at the top on a phone).
 5. **Menu** (bottom left): Map, Tasks, Calendar, People, Character (your character sheet), Chat and
    Settings.
 6. **Clock** (bottom): the day, the time and how much of the workday has passed.
@@ -112,6 +114,14 @@ Every popup and window closes with the **×** at its top right, or **Esc**.
 
 On a phone or a small window the screen is more compact and the chat window starts closed; open it
 from the Menu. You can change the size of buttons and windows with **UI scale** in Settings.
+
+### Sound
+
+Menus play music, with a small player at the bottom right: previous, play or pause, next, repeat,
+shuffle and mute. In a run a scenario may set music for each floor. Doors, lifts, mail, rewards and
+other events have sound effects, and coworkers greet you in wordless voices. A browser starts sound
+at your first click, tap or key. **Settings → Audio** mutes everything or sets the volume of music,
+effects and voices.
 
 ### Character sheet
 
@@ -147,9 +157,9 @@ sideways with Q and E. On a touch screen a joystick appears on the left. Right-d
 
 ### Stairs, elevators and doors
 
-Click stairs or an elevator to change floor; an elevator asks which floor. A floor loads the first
-time you visit it. Doors open as you use them, and what is inside a room stays hidden until you
-have opened it. Walls between you and the camera turn see-through.
+Click stairs or an elevator to change floor; an elevator asks which floor. Every floor loads when the
+run starts. A door opens only when you head through it, and what is inside a room stays hidden
+until you have opened it. Walls between you and the camera turn see-through.
 
 ### Pictures
 
@@ -168,6 +178,9 @@ A floor's map is drawn once you have been there; until then it reads **Undiscove
 search still lists its rooms. Each floor button has a dot, with words under the map: green for
 unlocked, yellow for unknown, red for locked. A lock you have not met yet is only found out when you
 walk to the stairs or elevator.
+
+A key under the map names every symbol. A building with many floors has a floor list in place of
+the floor buttons.
 
 | On the map      | Meaning                                                     |
 | --------------- | ----------------------------------------------------------- |
@@ -229,7 +242,8 @@ you can play the week again.
 
 ### Where tasks come from
 
-- **Inbox**: open it on your computer. Some mail carries a task offer.
+- **Inbox**: open it on your computer and pick a message. Some mail carries a task offer; a **!**
+  marks one that still has something to do, and mail from earlier days is grayed.
 - **Coworkers**: click one to see what they offer today.
 - **Meetings**: their tasks happen inside the meeting.
 
@@ -336,12 +350,12 @@ your social capital bars, and they tell you where talking to that person can mov
 | Host       | Vibe         | A lot                      |
 | Driver     | Power        | A lot                      |
 | Keeper     | Rules        | A lot                      |
-| Mentor     | Skill, vibe  | Medium, on both            |
-| Strategist | Skill, power | Medium, on both            |
-| Auditor    | Skill, rules | Medium, on both            |
-| Champion   | Vibe, power  | Medium, on both            |
-| Diplomat   | Vibe, rules  | Medium, on both            |
-| Captain    | Power, rules | Medium, on both            |
+| Mentor     | Skill, Vibe  | Medium, on both            |
+| Strategist | Skill, Power | Medium, on both            |
+| Auditor    | Skill, Rules | Medium, on both            |
+| Champion   | Vibe, Power  | Medium, on both            |
+| Diplomat   | Vibe, Rules  | Medium, on both            |
+| Captain    | Power, Rules | Medium, on both            |
 | Regular    | None (grey)  | A little, on all four      |
 
 This goes for test questions and for AI chat. A scenario may give one person their own strengths, or
@@ -369,8 +383,8 @@ room, hears it. Replies need a language model; a thought bubble shows while one 
 
 ### Social capital
 
-Four scales, each from -100 to 100, shown as colored bars: skill, vibe, power and
-rules. One answer or message moves a scale by up to 10 points. There are two ways, counted
+Four scales, each from -100 to 100, shown as colored bars: **Skill**, **Vibe**, **Power** and
+**Rules**. One answer or message moves a scale by up to 10 points. There are two ways, counted
 separately:
 
 - **Test social interaction** in a coworker's dialog: pick one of three answers. In many scenarios it
@@ -383,6 +397,11 @@ separately:
 
 ![Answer a test question, or with a language model chat once a day](diagrams/social.svg)
 
+## Thoughts
+
+Now and then your character thinks something in a bubble: when Reputation or a social capital
+reaches a mark, or after you close a minigame midway. A thought changes nothing.
+
 ## Meetings and calendar
 
 ![The calendar with an accepted meeting](screenshots/calendar.webp)
@@ -390,7 +409,7 @@ separately:
 <!-- help:calendar -->
 
 - Accept an invitation in your Inbox or from the coworker who invites you. You can accept until the
-  meeting stops **Starting**.
+  meeting stops **Starting**. **Decline** is final.
 - Only accepted meetings are on your calendar. An entry shows the room, time, length, tasks,
   possible rewards and who invited you; after you attend, what you earned.
 - Meetings may overlap, but you attend one at a time. Click a time to list everything then.
@@ -429,7 +448,8 @@ Walk to your computer and click it.
 ## Saving and leaving
 
 Runs are **not saved**. A run lasts while its scenario is on screen. The **Saves** tab in the
-in-game Settings lets you go back to an earlier morning of the same run.
+in-game Settings lets you go back to an earlier morning of the same run, with the chat window as it
+was then.
 
 ![Each day end writes EP and best PP; leaving drops everything after the last day end](diagrams/saving.svg)
 
@@ -447,6 +467,7 @@ change as you pick them, and closing without saving puts them back. **Restore de
 | **Saves** (in a run)     | Go back to an earlier morning                                                        |
 | **Controls** (in a run)  | The list of keys and clicks                                                          |
 | **Graphics and display** | Quality, low walls, camera turn speed, performance stats, UI scale, units            |
+| **Audio**                | Mute all sound; music, effects and voice volumes                                     |
 | **Language model**       | Server address, key, model (**Get models** lists them), timeout, **Test connection** |
 | **Game**                 | Work week length (applies to the next run)                                           |
 | **Log** (in a run)       | Filter the game log, copy it or export it                                            |
@@ -488,9 +509,11 @@ It lists every scenario and whether its parts are there.
 **Manifest**, **Avatars** opens in **Visualize**, a form that edits the whole file without JSON.
 
 - Pick an avatar, or use **Add avatar**, **Duplicate** or **Delete**.
-- The figure turns as you change its height, size, colors, hair and face. Drag it to turn it.
+- Give a first name and, if you like, a last name. The figure turns as you change its height, size,
+  clothes, colors, hair and face. Drag it to turn it.
 - The sliders add strengths and weaknesses to **Reputation** and social capital. The table below
   shows what each variant starts that avatar with.
+- What an avatar thinks in its bubbles is written in **Edit**.
 - **Save** keeps your changes. An older scenario first offers to move its avatars into their own
   file.
 
@@ -505,6 +528,8 @@ It lists every scenario and whether its parts are there.
 - The Library's **Minigames** tab has **Built in**, which plays any level of the game's own set by
   game and difficulty, and a tab for each game the scenario has levels of its own for. **Preview**
   there plays them with **Help** and **Restart**; nothing is scored.
+- The Library's **Audio** element has a **Preview** that plays each clip, and a **Create from AI** with
+  one prompt per sound file for any audio AI. The Manifest's **Sounds** says where each one plays.
 - Every element has a tab, even one the scenario has no file for. It opens empty; if you save
   content there, the file is created and added to the scenario.
 - The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**; Images also
@@ -541,7 +566,11 @@ tab.
 
 ![Download the spec, give it to an AI, paste the answer, validate, fix, save](diagrams/ai.svg)
 
-For a new building, show the AI your floor plan. Do not share plans you are not allowed to.
+For a new building, show the AI your floor plan.
+
+Three rules hold for every scenario. Do not use it to simulate violence or harm. Do not put a real
+person in it without their consent. Give floor plans of a real building, and personal details, only
+to an AI model approved for that data.
 
 The zip for the whole scenario also has **best practices** for a scenario that is good to play. The AI
 shows you a short design first. Approve it before it writes the files.
@@ -563,6 +592,7 @@ To add one by hand, put the folder in `content/user/` and press **Refresh**.
 | AI Chat says it needs an endpoint    | Set up a language model in Settings and press **Test connection**.                                      |
 | A scenario will not play or save     | Open it in the Scenario Inspector and read the problem list.                                            |
 | My scenarios are gone                | Connect the `content/user` folder again (**Reconnect**), or check that you use the same browser.        |
+| There is no sound                    | Click once in the page, then check **Settings → Audio**.                                                |
 | I cannot open a door                 | Walk up to it: it says when or how it opens.                                                            |
 | I need to report a bug               | **About** has the version and diagnostics. The log exports from there, or from Settings → Log in a run. |
 

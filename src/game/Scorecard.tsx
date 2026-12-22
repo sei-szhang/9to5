@@ -148,7 +148,10 @@ export function Scorecard(props: {
 /** Why a day was not passed, in one sentence. */
 export function failureText(r: DayReport): string {
   const parts: string[] = [];
-  if (r.met < r.need) parts.push(`you met ${String(r.met)} of the ${String(r.need)} goals needed`);
+  if (r.met < r.need)
+    parts.push(
+      `you met ${String(r.met)} of the ${String(r.need)} ${r.need === 1 ? "goal" : "goals"} needed`,
+    );
   const broken = r.limits.filter((l) => !l.met).length;
   if (broken > 0) parts.push(`you broke ${broken === 1 ? "a limit" : `${String(broken)} limits`}`);
   const why = parts.join(" and ");

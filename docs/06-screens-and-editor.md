@@ -1,0 +1,71 @@
+# 06 — Screens and Scenario Editor
+
+The non-play screens. Their look is in doc 09; the Play screen's HUD and windows are in doc 09 §4.
+
+## 1. Main menu, About, Manual
+
+The menu lists Play, Scenario Inspector, Manual, Settings and About, each with a one-line
+description, and the repository link with a QR code drawn in the page. About: version, build hash
+and time, capability list, diagnostics, log. The Manual: `manual/user-manual.md` by chapter with
+contents, search, previous/next; comments such as `<!-- help:tasks -->`, `<!-- controls -->` and
+`<!-- scenario-map -->` pull in the in-game Help! pages, the controls table and the scenario map so
+text is written once. Diagrams are Mermaid sources committed as SVG.
+
+## 2. Settings
+
+Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
+(open tab). Tabs: **Language model** (endpoint, key masked, model dropdown from **Get models** or
+typed, timeout, enable, Test connection), **Graphics and display** (quality with a line describing
+each preset, low walls, camera turn speed, performance stats, UI scale, units), **Game** (work week
+length slider with set stops from 1 to 60 minutes, default 6), **Data** (stored categories with
+per-kind and full reset; Reset and Cancel replace the pressed button to confirm). In a run the same
+dialog (G) adds **Saves**, **Controls** and **Log** (level filter, Copy, Export).
+
+## 3. Play lobby
+
+Requirements FR-PLY-01–05. The start popup has a small avatar picker across the
+top (with the chosen avatar's strengths and weaknesses), a divider, then the variants at the left and
+the selected variant at the right (stacked on phones), showing what the two start with together.
+Each picker has a Random choice; Just Play opens with both on Random. The button reads **Start as
+<avatar>**. The record column shows the best
+PP and furthest day of any variant. The ⚙ dialog has **Skills** (empty, a note) and **Reset** (EP
+and PP separately, confirmed).
+
+## 4. Scenario Inspector
+
+The same table with **Inspect** (and **Delete** for user scenarios, asked twice), filters like
+Play's (its own state, default Premade), **Create scenario** (a `.scnr` and a small valid
+blueprint), **Import scenario** (pick a `.scnr`; one already in the connected folder is opened,
+otherwise the folder around it is copied; a `.zip` where folders cannot be read), **Refresh** and
+the folder connect line. An empty list says so and points to Test.
+
+## 5. Scenario Editor
+
+- Header: **Play**, **Copy to my scenarios** (built-in ones are read-only), **Export zip**, **Help**
+  (the scenario map diagram and file list), **Refresh** (rereads; files edited both here and on disk
+  open a keep/use/cancel dialog; files deleted on disk stay as unsaved).
+- A box above the tabs shows the `.scnr`; name, description, author and source are editable.
+- Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. Every manifest and library
+  format has a sub-tab, also when the scenario has no file for it (saving content then creates the
+  file and names it). Sub-tab names: Variants, Coworkers, Furnishings, Schedule, Rules, Finishes,
+  Access, Pictures, Endings; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
+  and "Puzzles: <bank>".
+- Each file: **Edit** (JSON text with search, line and column, **Validate JSON**, **Go to** buttons
+  for the files it names, Save, Discard), **Schema**, **Create from AI**. Nothing is parsed while
+  typing. A file with a syntax error opens as text. Unsaved tabs and title show `*`.
+- **Validate JSON** checks syntax, format, version and schema and lists each problem with path,
+  line and expectation; older versions get a note on what to change.
+- **Save** writes nothing unless the whole scenario as it would be on disk has no broken link.
+  Softlock warnings are listed but do not block.
+- **Blueprint** adds **View**: floor map, problem list with Copy and Download, **Test in Play**.
+- **Assets** adds **GLB**: list, rotating preview, size and palettes, **Add GLB** (valid GLBs only,
+  lower-case name). **Images** and **Pictures** have a Preview and **Add image**.
+
+## 6. Create from AI
+
+**Download spec** gives one zip: schema, an example, the current JSON and every file it depends on
+(all files of each format); the package pack includes every element. **Copy AI instructions** gives
+a short prompt that asks the AI to check what is unclear first (extend or new, what experience, floor
+plans for a new building), states only rules a schema cannot check, and asks it to bring older files
+up to date. Prompts name the format id, not versions. Source: `src/app/scenarios/ai-prompts.ts`; a
+test fails when packs or prompts drift from the schemas.

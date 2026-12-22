@@ -263,9 +263,9 @@ describe("People bank social capital schema", () => {
 
 describe("the award limit (SCR-533)", () => {
   it("is the same in the people bank schema as in the code", () => {
-    const schema = JSON.parse(
-      readFileSync("docs/workweek/schemas/people-bank.v1.schema.json", "utf8"),
-    ) as { $defs: { socialRange: { properties: Record<string, object> } } };
+    const schema = JSON.parse(readFileSync("docs/schemas/people-bank.v1.schema.json", "utf8")) as {
+      $defs: { socialRange: { properties: Record<string, object> } };
+    };
     for (const end of ["min", "max"]) {
       expect(schema.$defs.socialRange.properties[end]).toMatchObject({
         minimum: -SOCIAL_DELTA_MAX,

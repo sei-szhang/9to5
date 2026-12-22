@@ -1,11 +1,11 @@
 import { z } from "zod";
 import type { ScenarioProblem } from "./types";
 
-/** The Work Week JSON schemas (docs/workweek/schemas), embedded in the build. */
-const SCHEMA_FILES = import.meta.glob<Record<string, unknown>>(
-  "../../docs/workweek/schemas/*.schema.json",
-  { eager: true, import: "default" },
-);
+/** The Work Week JSON schemas (docs/schemas), embedded in the build. */
+const SCHEMA_FILES = import.meta.glob<Record<string, unknown>>("../../docs/schemas/*.schema.json", {
+  eager: true,
+  import: "default",
+});
 
 type Json = Record<string, unknown>;
 

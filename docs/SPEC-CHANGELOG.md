@@ -1,6 +1,215 @@
 # Changelog
 
-## 1.2 — 2026-12-15
+Every change names the commits on `main` that made it (short hashes; `git show <hash>`). The
+tables at the end of each version list every commit, oldest first. Behavior detail for a change is
+in [spec-change-requests.md](spec-change-requests.md) (SCR) and
+[decisions-log.md](decisions-log.md) (D).
+
+## Since 2.0
+
+- Avatars are separate from variants, with optional strengths and weaknesses; variants file
+  version 2 (SCR-620, #212).
+
+## 2.0 (2026-12-22)
+
+The spec is rewritten from the code on `main` (everything after `64c5935`) and describes only what
+exists now.
+
+### Product
+- Buildings come from a blueprint written by a person or an AI, not from screenshots. The image
+  importer, building editor and OCR were removed (`164ba97`, `47683e5`, `1ed0312`).
+- The Work Week replaces the earlier Phase 2 plan: Inbox, tasks, coworkers, quiz and Sudoku,
+  scorecard, EP and PP (`cd838af`, `8606b29`, `16d7f77`, `4cb6602`, `b7db492`). The needs system
+  is gone (`e192e31`).
+- Scenarios are `.scnr` packages with variants, in Blueprint, Manifest and Library sections
+  (`e98c64e`, `6f456c4`, `2213841`, `0a50d0f`, `c0591a4`, `27a2858`).
+
+### Gameplay
+- Reputation risk and social capital (`6ca9aad`, `d90d89e`, `8278d0a`, `31e6312`).
+- Meetings and calendar (`9534f56`, `17e4ded`, `6ab26a6`). Task chains, epics, fetch tasks and
+  tasks at a place (`d28608e`, `5ec5d93`, `d888975`, `397337d`).
+- Access rules for doors and floors (`7be64bc`, `5c9b661`).
+- Difficulty, starting values, daily objectives, going home and endings (`b283570`, `af95b24`,
+  `397337d`). Variant popup (`f5eb17f`, `ecc28ef`).
+- Eleven minigames (`89efbfb`, `33c1b80`, `8048723`). Help with a cooldown (`dd95baf`, `f3c8a54`).
+- Saving: a run is dropped when left; high scores and the EP bank stay (`741dc52`, `18bd0ad`,
+  `f02cbbf`, `8caaf0c`).
+- Coworkers walk, change floors, greet and have appearances (`d705eda`, `c63c497`, `d9899b3`,
+  `f5b1c02`).
+- First person hides the labels of coworkers out of sight (`3d7786f`).
+
+### World and screens
+- First-person view, windows, stairs, wall and floor pictures (`26900a0`, `eb9f3c1`, `c4f02aa`,
+  `6e819b4`). Automatic doors and always run (`9948e6f`).
+- HUD, character sheet, inventory, People, maps and popups, overhead marks (`80964ee`, `588558a`,
+  `ca9d6e7`, `f4e3180`, `aa86df7`, `87b64ed`, `f5abd81`). Phone layout and UI scale (`48f85af`,
+  `1424fc4`).
+- Play lobby filters, Scenario Inspector and Editor, Create from AI, in-app manual (`020e782`,
+  `ba25ce7`, `52f7346`, `0248aca`, `04e16d2`, `e6d1b21`).
+
+### Engineering
+- CI shards, build report, longer test timeout (`49dd48c`, `a486da4`, `bdd8418`).
+
+### Documents
+- New: [09 UI style guide](09-ui-style-guide.md) with screenshots, ADR-017, ADR-018,
+  [04 Scenario format](04-scenario-format.md) (from the scenario folder, content format and
+  authoring documents).
+- The Work Week documents were merged into documents 01 to 10. Schemas moved from
+  `docs/workweek/schemas/` to `docs/schemas/`. The Python fixture checker was removed; the app's
+  own checks and the tests cover it.
+- Removed: the notation, importer, building editor, Phase 2, content pack, authoring and manual
+  outline documents, spikes, ADR-009 and ADR-012 to 014, and the structured floor-plan proposal.
+  They are in history at `27a2858`.
+- Code comments that cite "doc NN §N" use the 1.2 numbering. Read them with `git show
+  64c5935:docs/<file>`.
+
+### Commits after 1.2
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 32590a8 | 2026-12-15 | #27 | feat(game): full-floor map with room search and cross-floor walking | SCR-022 |
+| b21b527 | 2026-12-15 | #28 | fix(render,game): picking hits walls and props before the floor |  |
+| ef02b2e | 2026-12-15 | #31 | feat(editor): editor model with undo, save conversion, align and link | SCR-023 |
+| 1ca41a4 | 2026-12-15 | #32 | feat(editor): import wizard from screenshots to a playable building |  |
+| a22a93c | 2026-12-16 | #38 | feat(importer): re-tune on the floor-plan extraction suite | SCR-024 |
+| 2470226 | 2026-12-16 | #41 | World: whole-building scale, solid doorless rooms, safe spawn | SCR-025 |
+| 26c5888 | 2026-12-16 | #42 | feat(editor): click the plan to place start points and link stairs/elevators; delete saved buildings |  |
+| ec9edc5 | 2026-12-16 | #43 | fix(render): smooth camera look-ahead, stable shadows, red frame on restricted doors |  |
+| 2089a6c | 2026-12-16 | #44 | feat(play): 9to5 clock with % bar and 5 PM rollover to the next day | SCR-026 |
+| f4429c5 | 2026-12-16 | #45 | feat(play): Free Play and Timed (9to5) modes in the lobby |  |
+| eb0b9b3 | 2026-12-16 | #46 | feat(play): computer station at the start point with an AI Chat app | SCR-027 |
+| 4883c75 | 2026-12-16 | #47 | fix(editor): plan clicks land under the cursor; hand-placed start points win; easier stair links |  |
+| 893a76b | 2026-12-16 | #48 | fix(editor): save moves off-wall doors onto their nearest wall instead of failing |  |
+| 060d903 | 2026-12-16 | #49 | feat(app): Edit saved buildings from the Play lobby; blueprint file names on Extract and scale |  |
+| b9e6bbf | 2026-12-16 | #50 | feat(editor): Rooms step plan with unlabeled rooms, Next unlabeled, click-to-fill missed rooms |  |
+| 0f105e9 | 2026-12-16 | #51 | feat(editor): sanitized geometry export for diagnosing real plans |  |
+| e78fd20 | 2026-12-16 | #52 | fix(importer): close doors jamb to jamb; host only walls a door sits in |  |
+| bcc3a40 | 2026-12-16 | #53 | fix(importer): cut holes into room outlines; 41-case suite ratchet |  |
+| 0b19b82 | 2026-12-16 | #54 | fix(importer): pair gaps at skewed jamb stubs; door gaps 8-96 px |  |
+| e418d01 | 2026-12-16 | #55 | fix(play): computer opens only within reach; distinct station prop and minimap mark |  |
+| 01134f1 | 2026-12-16 | #56 | Proposal: structured floor-plan input (docs only) |  |
+| 164ba97 | 2026-12-16 | #57 | feat(plan): 9to5-floorplan v1 schema, validator, compiler; retire 41-case suite from CI | SCR-028 |
+| 47683e5 | 2026-12-16 | #58 | feat(app): Floor Plans viewer: open/paste file, problem list (zoom, copy, download), play |  |
+| 21a6de7 | 2026-12-17 | #59 | feat: floorplan spec authoring package in repo and AI-neutral instructions in Floor Plans |  |
+| 199c15f | 2026-12-17 | #60 | fix(play): doors swing into rooms, no lintel over openings, plaque at every door, no click pop-up |  |
+| f6fd7b9 | 2026-12-17 | #61 | feat(app): footer shows commit and build time (issue #24) |  |
+| 68a75f0 | 2026-12-17 | #62 | feat(plans): save/reload specs, JSON box with Clear, Free Play test from a chosen room; Play starts in a random room |  |
+| 3c39d5e | 2026-12-17 | #63 | feat(play): loading screen with progress bar |  |
+| 1ed0312 | 2026-12-17 | #64 | refactor: remove building editor, image importer, blueprint folder and Tesseract OCR | SCR-029 |
+| cd838af | 2026-12-18 | #65 | docs: Work Week MVP docs and revised floorplan handoff; prefix Work Week sample IDs |  |
+| b0b782c | 2026-12-18 | #66 | feat(plan): revised floorplan v1 contract, secure and elevator doors | SCR-030 |
+| 5d31a8b | 2026-12-18 | #67 | feat(play): usable doors, elevator assemblies, hidden room contents, see-through walls, plaque placement, lintel z-fight fix | SCR-031 |
+| 4a1e222 | 2026-12-18 | #68 | feat(plans): Floor Plans tabs, delete saved specs, large JSON editor with search and status bar |  |
+| 44e9d2a | 2026-12-18 | #69 | feat(app): settings in the pause menu, Enable LLM, camera speed, perf stats setting, Controls page, Shift toggle, HUD layout, touch gestures, diagnostics Run all | SCR-032 |
+| 8606b29 | 2026-12-18 | #70 | feat(workweek): load and validate the Work Week setup, banks, layout and finishes | SCR-033 |
+| 16d7f77 | 2026-12-18 | #71 | feat(play): Work Week Demo with GLB furnishings, palettes, finishes and coworkers |  |
+| 4cb6602 | 2026-12-19 | #72 | feat(workweek): Inbox, timed mail, coworker talk and offers, quiz and 6x6 Sudoku |  |
+| 4b5d5a1 | 2026-12-19 | #73 | docs: Work Week 1.1 status and handoff |  |
+| 9948e6f | 2026-12-19 | #75 | feat(play): automatic doors, always run, Q task list, notifications, settings and chat polish | SCR-034 |
+| 7925f0c | 2026-12-19 | #76 | feat(workweek): task list details, status/type filters, sort | SCR-035 |
+| e98c64e | 2026-12-19 | #74 | feat(content): content/ scenario folders, Scenario Editor and scenario table | SCR-036 |
+| 67eee8d | 2026-12-19 | #77 | feat(plan): elevator-door connection kind, static elevator doors | SCR-037 |
+| 3a858cb | 2026-12-19 | #78 | feat(game): show discovered computers and people on the maps |  |
+| ee1c168 | 2026-12-19 | #79 | Remember chosen scenario folders; add two-floor example to content/ |  |
+| 1579516 | 2026-12-19 | #81 | feat(game): Enter chat with bubbles, chat log and nearest coworker LLM replies | SCR-038 |
+| d27ca27 | 2026-12-19 | #82 | test: headless playtest harness, scripted Work Week Demo playthroughs, browser smoke test in CI |  |
+| b7db492 | 2026-12-19 | #80 | feat(play): end-of-day scorecard, EP/PP awards, in-memory run saves | SCR-039 |
+| ef0fec8 | 2026-12-19 | #83 | feat(play): load only the start floor, other floors on first visit with a loading screen | SCR-040 |
+| a1526a5 | 2026-12-19 | #84 | fix(build): rename scorecard.ts to run-stats.ts (Windows case collision); CI path-case check |  |
+| c04d62e | 2026-12-19 | #85 | feat(world): room-number plaque on an inner wall for rooms without a door |  |
+| 1894d99 | 2026-12-19 | #86 | feat(play): start menu, Settings tabs, Log window, camera buttons | SCR-041 |
+| 6f456c4 | 2026-12-19 | #87 | Scenario folders, metadata and Scenario Viewer | SCR-042 |
+| 8572e51 | 2026-12-19 | #88 | feat(play): chat window with Events tab, task list labels and time left | SCR-043 |
+| 832a1b1 | 2026-12-19 | #89 | feat(plan): schema example with a stairwell; compile stair treads | SCR-044 |
+| 18609a8 | 2026-12-19 | #90 | feat(play): Timed Play and Free Play for every scenario |  |
+| e3f8b27 | 2026-12-19 | #113 | fix(play): chat window starts open on the Chat tab |  |
+| 679dfd2 | 2026-12-19 | #114 | Fix Esc, click prompt and stairs |  |
+| ba25ce7 | 2026-12-19 | #115 | Overhaul Scenario Editor: Setup/Floor Spec/Library, save/discard, create/import | SCR-045 |
+| 49b9a84 | 2026-12-21 | #117 | Fix HUD and input quick wins: T tasks, G settings, Esc menu, clock seconds, letters, name/title label, search n/N | SCR-046 |
+| e192e31 | 2026-12-21 | #116 | Remove the needs system and the extra presets | SCR-047 |
+| 148d92f | 2026-12-21 | #119 | Render stairs by direction, light floors from above, click-a-coworker smoke test |  |
+| 1783434 | 2026-12-21 | #118 | Make the task list a sortable, filterable table; test the offer lifecycle | SCR-048 |
+| 26900a0 | 2026-12-21 | #121 | Add a first-person view with W/S walk, A/D turn, Q/E strafe and a touch joystick | SCR-049 |
+| 2213841 | 2026-12-21 | #123 | Restructure scenarios into .scnr packages with variants and a content/user folder grant | SCR-050 |
+| b2fd2ed | 2026-12-21 | #122 | Chat with the NPC in front of you: frontal cone and aiming triangle | SCR-051 |
+| f5b1c02 | 2026-12-21 | #124 | Render person attributes (height, size, colors, hair, face) on the player and coworkers | SCR-052 |
+| 52f7346 | 2026-12-21 | #125 | Rework Scenario Inspector and Editor tabs | SCR-054 |
+| 741dc52 | 2026-12-21 | #126 | Add variant picker, high scores, EP bank and reload-proof checkpoints | SCR-053 |
+| 80964ee | 2026-12-21 | #128 | Add avatar HUD, character sheet and NPC interaction log | SCR-055 |
+| 00ab684 | 2026-12-21 | #127 | Grow the Full Scenario Test to cover every schema feature | SCR-056 |
+| dd95baf | 2026-12-21 | #120 | Replace LLM help with a cooldown Help button | SCR-056 |
+| 037245d | 2026-12-21 | #131 | Ground NPC and AI chat prompts in game state | SCR-057 |
+| 2267bd8 | 2026-12-21 | #132 | Renumber help SCR/D entries to SCR-057, D-115 (collided with #127) | SCR-058 |
+| 8acc7ab | 2026-12-21 | #130 | Polish character sheet and HUD | SCR-059 |
+| 18bd0ad | 2026-12-21 | #134 | Auto-save at day end, End run, Data tab, Just Play | SCR-060 |
+| 89efbfb | 2026-12-21 | #145 | Make Sudoku 4x4 and easier | SCR-070 |
+| 6ca9aad | 2026-12-21 | #146 | Make reputation answers risky and show gates | SCR-080 |
+| 0a50d0f | 2026-12-21 | #133 | Rename to Blueprint, variants file, one Furnishings layout, drop Free Play and OCR | SCR-061 |
+| d90d89e | 2026-12-21 | #147 | Add social capital: four axes, LLM scoring, test rolls, 3 awards per coworker | SCR-090 |
+| a120235 | 2026-12-21 | #148 | Scenario Editor round 2: map Help, Blueprint Edit/View, Assets tab, reference check, Refresh | SCR-100, SCR-101, SCR-102, SCR-103 |
+| 125a76d | 2026-12-21 | #149 | Add start-of-run intro popup and Help! app | SCR-120 |
+| f3c8a54 | 2026-12-21 | #150 | Per-variant help cooldown and load malformed JSON files as text | SCR-130, SCR-131 |
+| c2fd31a | 2026-12-21 | #153 | Play filters, New/Updated marks and focused test presets | SCR-150 |
+| d705eda | 2026-12-21 | #151 | Add walking coworkers | SCR-110 |
+| 45ea0c0 | 2026-12-21 | #156 | Add Test: NPC behaviours preset | SCR-111 |
+| 8278d0a | 2026-12-21 | #155 | Offline social test asks questions; all LLM calls count as AI usage | SCR-160 |
+| d9899b3 | 2026-12-21 | #157 | Add NPC greetings | SCR-170 |
+| eb9f3c1 | 2026-12-21 | #158 | Add procedural and manual room windows | SCR-180 |
+| d28608e | 2026-12-21 | #159 | Finish fetch tasks and compare Updated badge by timestamp | SCR-190, SCR-191 |
+| 49dd48c | 2026-12-21 | #160 | Speed up CI: parallel jobs, sharded tests, smoke test reports leftover dialogs |  |
+| 9534f56 | 2026-12-21 | #154 | Add meetings model, Calendar and Test: Meetings preset | SCR-140 |
+| 26bf840 | 2026-12-21 | #161 | Centralize keyboard bindings in src/game/keybindings.ts |  |
+| 17e4ded | 2026-12-21 | #162 | Add meeting join flow and meeting dialog | SCR-210 |
+| 7be64bc | 2026-12-21 | #163 | Add Access config for doors and floors, remove secure areas | SCR-200, SCR-201, SCR-202, SCR-203, SCR-204 |
+| 4b5ba3d | 2026-12-21 | #164 | Add full-week scripted playthrough, Monday to Friday (#101) |  |
+| 5ec5d93 | 2026-12-21 | #165 | Add task chains and epics with a Test: Epics preset | SCR-240, SCR-241, SCR-242 |
+| 9b97ac4 | 2026-12-21 | #167 | Polish settings: confirmations, model dropdown, graphics presets, day length slider | SCR-260 |
+| 48f85af | 2026-12-21 | #170 | Fit the Play screen on phones and add a UI scale setting | SCR-250, SCR-251 |
+| 5c9b661 | 2026-12-21 | #171 | Unlock doors only for right results and talk answers | SCR-330, SCR-331, SCR-332 |
+| f4e3180 | 2026-12-21 | #166 | Add map info popups in place of tooltips | SCR-230 |
+| f02cbbf | 2026-12-21 | #172 | Stop saving runs and lay out the quit confirmation on its own line | SCR-310 |
+| 2697cfb | 2026-12-21 | #168 | Simplify Play menu columns | SCR-320 |
+| d888975 | 2026-12-21 | #174 | Say where to get the next chained task, and notify when it opens | SCR-360 |
+| 1a5305c | 2026-12-21 | #173 | Tidy Scenario Editor tab names and help | SCR-280 |
+| c4f02aa | 2026-12-21 | #169 | Real window openings and floor labels at stairs and elevators | SCR-270, SCR-271 |
+| 33c1b80 | 2026-12-21 | #176 | Improve NPC dialogs, reward notices and Sudoku | SCR-300, SCR-301, SCR-302, SCR-303, SCR-304, SCR-305 |
+| 04e16d2 | 2026-12-21 | #179 | Rewrite the Create from AI instructions | SCR-380 |
+| 6ab26a6 | 2026-12-21 | #175 | Meetings on the calendar only when accepted; overlaps, results and a Details link | SCR-290, SCR-291 |
+| 0248aca | 2026-12-21 | #182 | Add Schema tabs and validate JSON against the schema | SCR-390 |
+| c83c614 | 2026-12-21 | #184 | First-person ceilings, floor labels for usable items, no stray map dots | SCR-420, SCR-421, D-480 |
+| 8caaf0c | 2026-12-21 | #178 | Bank only the EP a day earns above its best | SCR-311 |
+| daf9967 | 2026-12-21 | #185 | Keep windows visible on see-through walls | SCR-272 |
+| 1424fc4 | 2026-12-22 | #181 | Readable phone notices, close buttons top right, Log in Settings | SCR-370, SCR-371, SCR-372 |
+| c0591a4 | 2026-12-22 | #192 | Rename the Config section to Manifest | SCR-400 |
+| 588558a | 2026-12-22 | #177 | Add inventory tab, Character sheet menu entry (H) and three-column HUD | SCR-340, SCR-341, SCR-342 |
+| aa86df7 | 2026-12-22 | #180 | Show floor status and hide unvisited floor maps | SCR-350, SCR-351, SCR-352 |
+| 4a38ea8 | 2026-12-22 | #183 | Short Help! pages, Inspector source filters, unindented welcome popup | SCR-410 |
+| fb57d5f | 2026-12-22 | #186 | Show every tab in the scenario map and its title once |  |
+| e81fe9b | 2026-12-22 | #187 | Exclamation mark over usable items instead of a floor label | SCR-460 |
+| df17ac4 | 2026-12-22 | #188 | Match the Inspector table to Play; blank editor tabs | SCR-470, SCR-471 |
+| 87b64ed | 2026-12-22 | #189 | Split Events into Notifications and Updates; Identity tab; dialog header line | SCR-440, SCR-441 |
+| ca9d6e7 | 2026-12-22 | #190 | Add the People directory (P) | SCR-430, D-490 |
+| c63c497 | 2026-12-22 | #191 | Walking coworkers change floors by stairs or elevator | SCR-450, D-510 |
+| e6d1b21 | 2026-12-22 | #193 | Add the user manual to the main menu | SCR-490 |
+| a486da4 | 2026-12-22 | #194 | CI: build report on main (unit tests, SBOM, CodeQL) | SCR-520, D-570 |
+| c9c7c5a | 2026-12-22 | #197 | Add a skill tree proposal for the backlog |  |
+| 020e782 | 2026-12-22 | #195 | Test, Premade and User scenario lists, starting on Premade | SCR-510, D-560 |
+| f5eb17f | 2026-12-22 | #198 | Variant popup before a run | SCR-540, D-590 |
+| b283570 | 2026-12-22 | #199 | Variant format for difficulty, starting values and daily objectives | SCR-530, D-580 |
+| ecc28ef | 2026-12-22 | #201 | Variant popup: difficulty, starting values, objectives |  |
+| f5abd81 | 2026-12-22 | #202 | Quest-style overhead marks: ! new, ? goal, @ computer | SCR-560, D-610 |
+| af95b24 | 2026-12-22 | #203 | Daily objectives gate the next day, with a test scenario | SCR-531, D-581 |
+| 6e819b4 | 2026-12-22 | #204 | Wall and floor pictures from an image bank | SCR-550, D-600 |
+| 8048723 | 2026-12-22 | #200 | Add the nine remaining minigames | SCR-500 |
+| 31e6312 | 2026-12-22 | #205 | Shorter start popup; larger, distinct social capital awards | SCR-532, SCR-533, D-582 |
+| bdd8418 | 2026-12-22 | #206 | Cut CI failure emails: longer test timeout, faster floor build, no failing check on superseded runs | D-630 |
+| 397337d | 2026-12-22 | #207 | Tasks at a place, going home early and endings | SCR-570, SCR-571, SCR-572, D-620 |
+| 3063c8a | 2026-12-22 | #209 | Add AI showcase page for the demo |  |
+| 23f211f | 2026-12-22 | #208 | Update the manual, help and docs for this wave |  |
+| 27a2858 | 2026-12-22 | #210 | Split content/preset into content/test and content/premade to match the list filters | SCR-600, D-650 |
+| 3d7786f | 2026-12-22 | #211 | First person: hide coworker labels behind walls | SCR-630 |
+
+## 1.2 (2026-12-15, commit `64c5935`, #25)
 
 Folds the implementation's spec change requests SCR-001 to SCR-014 and SCR-016 to SCR-021 into the spec. SCR-015 (manager NPC and meetings) stays proposed for Phase 2.
 
@@ -34,6 +243,28 @@ Folds the implementation's spec change requests SCR-001 to SCR-014 and SCR-016 t
 - `BuildingSpec` schema v2 and preset regeneration.
 - FR-EDT-11 and the blueprint folder list in M4.
 
+### Commits up to 1.2
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 3e9e808 | 2026-12-14 |  | feat(app): M1 foundation, app shell, platform adapters and spikes |  |
+| e0cdc5c | 2026-12-14 |  | docs: format README |  |
+| deb9cd7 | 2026-12-14 |  | docs(spikes): record SP-1..SP-4 results |  |
+| 42a71b5 | 2026-12-14 |  | chore: engine-strict Node check, CI on node:26, laptop spike results |  |
+| b768852 | 2026-12-14 |  | feat(core,content,platform): M2 core, content validator, storage, code sandbox |  |
+| cb66ef2 | 2026-12-15 |  | feat(app,platform): M2.1 owner feedback: settings tabs, blueprint folder, Git Bash scripts | SCR-013, SCR-014, SCR-015 |
+| fcfa1ea | 2026-12-15 |  | wip: presets, world, sim (render and play screen in progress) |  |
+| e075622 | 2026-12-15 |  | feat(world,sim,render,game,app): presets and walking (M5 brought forward) | SCR-016 |
+| f5f3e6d | 2026-12-15 | #9 | ci: GitHub Actions build, test and 9to5.html artifact; optional Pages preview |  |
+| c915166 | 2026-12-15 | #13 | CI: show lines of code on each run's summary | SCR-017 |
+| cf4c8a7 | 2026-12-15 | #14 | M3: importer pipeline S0–S11, worker protocol and golden tests | SCR-018 |
+| 04a4b3b | 2026-12-15 | #15 | feat(presets): generated 3-floor loop office preset |  |
+| 300edba | 2026-12-15 | #16 | feat(render,game): right-drag rotates the camera, Home resets | SCR-019 |
+| e300a59 | 2026-12-15 | #17 | Docs: module map and per-module guides |  |
+| 77fd5fe | 2026-12-15 | #18 | feat(game): floor and room name above the minimap |  |
+| d4942d3 | 2026-12-15 | #19 | feat(game,world): click an object to open its info menu | SCR-020 |
+| 64c5935 | 2026-12-15 | #25 | docs(spec): spec v1.2, fold in SCR-001..014 and SCR-016..021 | SCR-021 |
+
 ## 1.1 — 2026-12-14
 
 Game vision changed from a single-day arcade loop to a **workplace-training roguelite** (one work week per run, ~30 min).
@@ -60,3 +291,5 @@ Game vision changed from a single-day arcade loop to a **workplace-training rogu
 
 ### Removed
 - Meeting Bots, minigames, single Break meter, desk finale with screen capture, in-game performance review document (replaced by the daily recap, run result and Friday presentation).
+
+1.1 predates the repository; it arrived with the first commit, `3e9e808`.

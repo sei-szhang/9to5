@@ -1134,11 +1134,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human asked that the files under content/ match the app's filters.
 - Impact on other modules / phases: Scenario ids stay `preset/<name>` in both folders, so links and stored progress are unchanged (D-650).
 
+## SCR-610: Design spec 2.0
+- Date / milestone: 2026-12-22 / design spec update
+- Status: implemented
+- Spec sections affected: all of docs/. SCR entries marked "implemented-pending-spec", up to SCR-600 and SCR-630, are folded in.
+- Change: the spec is rewritten from the code. Work Week documents are merged into docs 01 to 10, schemas move to `docs/schemas/`, a UI style guide is added, and the changelog names commit IDs. No data format or behavior changes.
+- Reason: Human asked for the spec to match the app and still be enough to build it.
+- Impact on other modules / phases: `workweek` reads the schemas from their new path.
+
 ## SCR-620: Avatars are separate from variants
 
 - Date / milestone: 2026-12-22 / Launch Week mechanics.
 - Status: implemented-pending-spec.
-- Spec sections affected: docs/scenario-folders.md (variants file), `variants.v2.schema.json`, docs/workweek/gameplay-design.md (start of run).
+- Spec sections affected: docs/04-scenario-format.md (variants file), `variants.v2.schema.json`, 05-gameplay.md (start of run), 06-screens-and-editor.md (lobby).
 - Change: variants file version 2. A new `avatars` list holds who the player is (`id`, `name`, `person`, optional `adjust` of starting Reputation and social capital, -30 to 30, added to the variant's values and kept within the scales). A variant holds `title`, `startRoom`, an optional default `avatar` and everything else it had. The start popup picks an avatar and a variant independently, each optionally at random. `?avatar=<id>` joins `?variant=`; without it the variant's default avatar is used. `{player}` in scenario texts shows the avatar's name. Version 1 files still load: each player becomes an avatar and stays its variant's default.
 - Reason: human asked for it, so that picking an avatar for a variant is a matter of strategy.
 - Impact on other modules / phases: `workweek` (package, load, checks), `app` (popup, router). Records and EP stay per variant.

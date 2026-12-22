@@ -1,0 +1,185 @@
+# 05 — Gameplay
+
+What happens in a run. The files that configure it are in doc 04; the screens are in docs 06 and 09.
+
+## 1. A run
+
+- The player picks a scenario, an avatar and a variant. The avatar is who they are (name, looks and
+  optional strengths and weaknesses that shift the starting Reputation and social capital); the
+  variant is how the run plays. A welcome popup shows the scenario name, the first
+  day's objectives and "First time? Click the computer in front of you, then open the Help! app for a
+  short manual." The clock waits until it is closed.
+- The variant's start room holds the start computer (`canStart`); the run seed picks one when there
+  are several. Every morning starts there at 09:00.
+- A week is Monday to Friday, 09:00 to 17:00. A day takes the player's **Work week length** setting
+  in real minutes (default 6). The HUD clock shows seconds and a progress bar.
+- The clock stops while a dialog, the computer, a minigame, a meeting, the character sheet, the
+  Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it.
+- Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
+  order. Nothing passes 17:00. An offer can be accepted only strictly before its deadline.
+- At 17:00 the screen holds on the **scorecard**: one row per metric (EP, PP, tasks completed and
+  accepted, emails, people talked to, distance, rooms visited, floor changes, AI messages,
+  Reputation, social capital with the day's change, conversations), a column per weekday and a
+  total, plus objective results (§9). From it: **Start <next day>** or **End run**; after Friday,
+  **Play the week again**.
+- Runs are **not saved**. Leaving the scenario discards the run; the day-end writes of the EP bank,
+  best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
+  Monday 09:00). Quit asks first when something would be lost.
+- Explored rooms, open doors and the like reset as follows: doors close each morning; explored maps
+  and unlocked locks last for the run.
+
+## 2. Scores
+
+| Score | Rule | Kept after the run |
+|---|---|---|
+| EP | The task's fixed EP for any submitted result, plus conversation EP, epic and bonus-goal EP | Scenario EP bank |
+| PP | `round_half_up(ppMin + quality × (ppMax − ppMin))`; may be negative | Best PP per variant |
+| Reputation | Rules' range (0–100), starting 50 or the variant's `start.reputation`, plus the avatar's adjustment; changed by work talks and meeting questions | No |
+| Social capital | Four axes −100…+100, starting 0 or the variant's `start.social`, plus the avatar's adjustment | No |
+
+**EP bank:** at each day end only the EP above the most ever banked for that variant's same day is
+added. The results show earned, already banked and added. There is nothing to spend EP on yet.
+
+## 3. The computer
+
+Click the computer (within 1.8 m). Apps: **Inbox** (mail, task offers, meeting invitations),
+**Tasks** (the task list), **AI Chat**, **Help!** (short paged manual that fits its window), and
+**Go home** when allowed (§9). AI Chat needs an LLM; it gets only the day and time, the player,
+the place, active tasks and deadlines, EP, PP, Reputation, time left and the last five events, has a
+"How am I doing?" button, stamps each line with in-game time and cannot change the game.
+
+## 4. Tasks
+
+An **offer** comes from a scheduled email or from a coworker's entry for the day. It names a task in
+the bank, a deadline and shows title, type, difficulty (color plus text), EP, PP range, deadline,
+what it unlocks and, for a placed task, "Where". States: offered → active → completed (solved or
+not), abandoned or expired. Closing a panel keeps the attempt and its entries; **Abandon** ends it.
+Expiry and abandonment pay nothing.
+
+| Type | How it is done | Quality |
+|---|---|---|
+| Talk | Reach the named coworker and confirm | 1 |
+| Fetch | Use the named item (`pickupKey`) to pick up; hand it to the person or enter the room (`recipientKey`) | 1 |
+| Trivia | Multiple choice (five choices, one right, explanation after) | share correct |
+| Minigame | One level of a game (§7) | per game |
+
+- **Carrying** is logged in the character sheet's Inventory (pick-up, delivery, drop).
+- **Placed tasks** (`placeKey`): accepted as usual but played only after using that object, which
+  shows "?" while the task is active.
+- **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
+  result). An epic groups tasks; it pays its reward once when all are finished. The list shows an
+  epic heading with progress once one of its tasks was accepted, the others as "Locked" or "Open",
+  with a hint where to get the next step. A notice says when finishing a task opens another.
+- **Task list:** a sortable table (Task, Type, Difficulty, EP, PP, Status, Due) with quick filters
+  for status (default Open), type, difficulty and text. Minigames show as "Minigame · <name>".
+  Pending meeting invitations are listed above it.
+
+## 5. Help
+
+Every task panel has **Help**, with a confirm dialog naming the effect and cost. It starts one
+cooldown shared by all tasks: the variant's `helpCooldownHours` (1–8, default 2), ready again each
+morning. The character sheet shows a bar for it. Help never changes grading. Trivia: hides about
+half the wrong answers of the first open question. Sudoku: fills about 75 % of the empty or wrong
+cells (small boards: all but one). Minigames: §7. Work talk: raises each answer's reward chance by
+5 to 25 points (cap 95 %) once for that prompt.
+
+## 6. Objectives, access and places
+
+Objectives are in §9. **Access:** doors may start locked and floors closed. A lock can open at a
+weekday and time, from a task's `reward.unlock` when the result is fully right (all answers right,
+puzzle solved, talk or delivery done), or from a talk or meeting answer's `unlock` when that answer
+pays off. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
+with the reason and, if known, when it opens. Walking coworkers ignore locks.
+
+## 7. Minigames
+
+Each under 30 seconds, playable by touch, mouse and keyboard, opened in the computer window with a
+one-line instruction. Levels are banked JSON (schema `schemas/<game>-puzzles-bank.v1.schema.json`);
+every level must be winnable. A partly right result earns PP in proportion and counts as done, not
+solved. Timed games wait while the Help confirm is open.
+
+| `gameType` | Play | Quality | Help |
+|---|---|---|---|
+| `sudoku-4x4` (also `sudoku-6x6`) | Fill the grid; not checked until Submit, then locked. 4×4 has 2×2 boxes and 4–6 blanks. | solved or not | fills cells |
+| `inbox-sort` | File each email Urgent or Later before it reaches the end of the belt | share right | files the next 6 |
+| `cable-connect` | 5×5 grid, join three color pairs without crossing | share of cables | lays two |
+| `stapler-timing` | Press while the sweeping marker is in the green zone; 6 presses, 3 hits win, 30 s | hits / 3 | zone ×2.5 (max 80 %) |
+| `spreadsheet-sum` | Each round, pick the two cells that add to the target (exactly one pair) | share of rounds | greys wrong cells |
+| `meeting-memory` | Flip two cards, match four coworker pairs within the time | pairs / 4 | shows all for 2 s |
+| `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last | solved or not | all but last two moves |
+| `coffee-run` | Three lanes; dodge obstacles carrying coffee | 1 − hits / obstacles | one obstacle left |
+| `spot-the-typo` | Click the three typos in a memo; three misses end it | typos found | highlights two |
+| `calendar-tetris` | Fit every meeting block into the day grid | all placed or not | places all but one |
+
+## 8. Coworkers
+
+- A coworker is a person from the people bank at an authored placement. Over their head: name and
+  title, and a quest mark (§10). Clicking (within 1.8 m) opens their dialog with a portrait header.
+- Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
+  optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
+  range, "YOU" and "REQ" marks and the day. Otherwise an ambient line.
+- **Work talk:** a prompt drawn for the coworker's personality, fixed for that coworker and day,
+  retired for the run once answered (another coworker's unused copy is redrawn once). Three
+  lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
+  (summing to 100), shown before choosing. One seeded roll applies one. The conversation pays its
+  EP, shows a follow-up line and may unlock (§6).
+- **Chat:** Enter, type, Enter. The nearest coworker within a 35° half-angle, 4 m cone in the same
+  room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
+  bubble shows while waiting and further lines to them are refused. With no one in front: "No one
+  in front of you. Face someone nearby and try again." With no LLM: "No one, not even AI, hears
+  you...". A flashing triangle shows the cone while typing.
+- **Greetings** (`greets`): once a day, without an LLM, a bubble and chat line when the player
+  enters a walking coworker's cone, or comes within 2.5 m of a standing one.
+- **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
+  Walkers give way to the player for up to 3 s and use stairs and elevators.
+- **Social capital:** four axes with their own colors: competence (clueless–capable), warmth
+  (cold–friendly), assertiveness (deferential–dominant), conventionality (rebel–corporate). One
+  award moves each by −10…+10. A coworker gives at most 3 awards per run, shown as gold circles.
+  With an LLM a second call scores the player's last message as that coworker would and must return
+  exactly four integers in JSON; repeats (word overlap ≥ 0.6) are not scored, an all-positive score
+  has its smallest axis set to 0, an all-zero score uses no award. Without one, **Test social
+  interaction** asks a three-answer question; the coworker's three preset ranges are mapped to the
+  answers at random (run seed) and the chosen one is rolled.
+
+## 9. Daily objectives, going home, endings
+
+- A variant may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
+  many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
+  and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
+  surplus. Objectives show in a popup at the start of a day and atop the task list; the scorecard
+  shows each with value and target. A day not passed ends the run: retry it from its morning or end.
+- **Go home:** when the objectives are met (and `goHome.tasks` finished) the computer's app lists
+  what would be missed and ends the day at 17:00 as usual.
+- **Endings:** on passing the last day, the first matching headline and every matching line show on
+  the scorecard. Conditions: a reputation answer chosen (whatever the roll), a task, an epic,
+  Reputation, week PP, social capital.
+
+## 10. Marks and notices
+
+Overhead marks over coworkers, items and rooms: **"!"** something new (an offer, meeting or work
+talk, an unread picture), **"?"** a goal is done here (talk or delivery target, item to fetch,
+destination room, joinable meeting room, placed task), none when nothing. "?" wins. The start
+computer always shows **"@"**.
+
+Every reward, Reputation change, social capital award, unlock, finished meeting and new floor map
+is a notification. The chat window has tabs **Chat**, **Notifications** (needs attention: mail,
+invitations, meetings starting) and **Updates** (what happened), each line stamped with game time.
+
+## 11. Meetings
+
+- At run start each day's `meetingsToSelect` candidates are drawn with the run seed (overlaps
+  allowed); all end by 16:30.
+- A meeting reaches the player by Inbox invitation, by a coworker's `meetingOffer`, or unannounced
+  at `appearsAt` with a game-written invitation. It is on the Calendar only once **accepted**
+  (until it stops being starting); the invitation then disappears.
+- Status: Not started, **Starting** (first 15 minutes), Started, Done. A "starting" notice has a
+  **Details** button to the Calendar.
+- Calendar (C): Day view (a 9-to-5 strip per day with a now line) and Week view. An entry shows
+  name, room, day, time, length, task count, reward range, who invited, and after attending what was
+  earned. Buttons: **Delete** (permanent) and **Teleport** (to outside the room's door, once, while
+  starting, refused if locked).
+- **Join** from inside the room while starting; a dialog offers it, "Not now" puts the player
+  outside and walking in asks again. No late joining, no penalty for missing.
+- The meeting dialog cannot be closed, only **Abandon** (confirmed; keeps what was earned; no
+  rejoin). It shows opening lines, then the tasks and reputation questions one at a time, each
+  paying at once. Then the clock jumps to the scheduled end and the player stands outside the door.

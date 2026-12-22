@@ -1,58 +1,57 @@
-# Nine to Five (9to5) — Design Specification Package
+# Nine to Five (9to5) — Design Specification
 
-**Baseline version:** 1.2 (2026-12-15). See [SPEC-CHANGELOG.md](SPEC-CHANGELOG.md).
-**Work Week MVP:** Start with the [handoff](workweek/handoff.md) and [Work Week subphases](workweek/requirements.md).
+**Version 2.0** (2026-12-22). Changes and the commits behind them: [SPEC-CHANGELOG.md](SPEC-CHANGELOG.md).
 
-## What 9to5 is
+Nine to Five is a browser game played in an office building: a five-day work week of tasks,
+coworkers, meetings and short minigames, ending in a score. The building and every piece of
+content are data files that an AI can write, so the app is an engine and a **scenario** is the
+game. It ships as one HTML file that runs offline.
 
-Nine to Five is a **workplace-training roguelite** played in **your own office building**. Work Week uses a [floorplan spec](floorplan-spec/README.md), a fixed furnishing layout, and authored content. You return to the same office each morning, respond to coworkers and take tasks through Inbox. Performance Points determine the Friday result. The [gameplay guide](workweek/gameplay-design.md) describes the clock, needs, Reputation and meetings.
-
-It is meant to be meta, a bit humorous, educational, and safe for any office audience.
-
-## Package contents
-
-| File | Contents |
-|---|---|
-| `docs/01-requirements.md` | Goals, constraints, phases, numbered functional and non-functional requirements, acceptance criteria |
-| `docs/02-architecture.md` | Module structure, dependency rules, runtime model, delivery as a single HTML file |
-| `docs/03-data-model.md` | `BuildingSpec`, `ImportProfile`, coordinate systems, units, versioning |
-| `docs/04-notation-reference.md` | Confirmed visual conventions of the source floor plans |
-| `docs/05-importer-pipeline.md` | Image-processing pipeline, stage by stage, with default parameters |
-| `docs/06-building-editor.md` | The Building Import Wizard (UX and behavior) |
-| `docs/07-world-rendering-camera.md` | Level generation, low-poly look, Diablo-style camera, wall cutaway, performance budgets |
-| `docs/08-simulation-movement.md` | Entity model, fixed-step simulation, controls, collision, pathfinding, floor transitions |
-| `docs/09-phase2-gameplay-design.md` | Historical gameplay design. See [current Work Week gameplay](workweek/gameplay-design.md). |
-| `docs/10-quality-testing-ci.md` | Coding standards, testing strategy, golden tests, CI, LOC measurement, definition of done |
-| `docs/11-user-manual-outline.md` | Required structure of the user manual |
-| `docs/12-real-plan-validation.md` | Data-handling rules and the debugging loop for real floor plans |
-| `docs/13-content-packs.md` | Legacy content-pack format. See [current Work Week formats](workweek/content-formats.md). |
-| `docs/14-content-authoring-guide.md` | Legacy content-pack authoring. See [Work Week authoring](workweek/authoring-guide.md). |
-| `content/sample-engineering.9to5pack.json` | Generic sample pack: a software engineer's first week at a fictional engineering company |
-| `tools/validate-content-pack.mjs` | Reference content validator (runs every challenge solution and snippet) |
-| `prompts/content-generation-prompt.md` | Prompt for generating a content pack from work documents with an approved LLM |
-| `CHANGELOG.md` | Changes between package versions |
-| `docs/adr/` | Architecture Decision Records |
-| `fixtures/` | Synthetic floor plans (SVG, PNG, WebP) with expected-result truth files |
-| `tools/make-fixture-truth.mjs` | Regenerates the truth files from the fixture SVGs |
-| `prompts/implementation-kickoff.md` | The prompt to give an AI model to implement Phase 1 |
-| `prompts/model-comparison-rubric.md` | How to compare implementations from different models |
+This package is meant to be enough to build the whole application again.
 
 ## Reading order
 
-For Work Week implementers: [handoff](workweek/handoff.md) → [requirements](workweek/requirements.md) → [gameplay](workweek/gameplay-design.md) → [content formats](workweek/content-formats.md) → [acceptance checks](workweek/acceptance-checks.md). The numbered baseline docs remain useful for existing systems. The historical image notation, importer and wizard docs describe the workflow before structured floorplan input (SCR-028/029).
+| Document | Covers |
+|---|---|
+| [01 Requirements](01-requirements.md) | Goals, environment, numbered requirements, acceptance |
+| [02 Architecture](02-architecture.md) | Modules and boundaries, technology, ports, runtime, delivery |
+| [03 Data model](03-data-model.md) | Coordinates, compiled building, settings, run state, storage |
+| [04 Scenario format](04-scenario-format.md) | Scenario folders, `.scnr`, every file and its cross-file rules, how to author |
+| [05 Gameplay](05-gameplay.md) | The week, scores, tasks, minigames, coworkers, meetings, objectives |
+| [06 Screens and editor](06-screens-and-editor.md) | Menu, lobby, settings, Scenario Inspector and Editor, Create from AI |
+| [07 World, rendering, camera](07-world-rendering-camera.md) | 3D level, camera, maps, performance |
+| [08 Simulation and movement](08-simulation-movement.md) | Loop, movement, pathfinding, doors, controls |
+| [09 UI style guide](09-ui-style-guide.md) | Colors, type, components, layouts, screenshots |
+| [10 Quality, testing, CI](10-quality-testing-ci.md) | Code rules, tests, pipeline, definition of done |
 
-## Hard constraints (from the tasking)
+## Reference files
 
-1. Executable or web app → **web app** (single HTML file, Chrome)
-2. Professional UI
-3. Language: C, C++, Rust, C# or JavaScript; **no Python** → **TypeScript compiled to JavaScript**
-4. **≥ 5,000 lines of code**, excluding comments and blank lines
-5. Demonstrate software engineering best practices, including documented architecture
-6. Well-structured user manual
+| Path | What it is |
+|---|---|
+| [blueprint-spec/](blueprint-spec/README.md) | Building file: JSON Schema, example, authoring contract |
+| [schemas/](schemas) | JSON Schemas of every scenario file |
+| [scenario-map.md](scenario-map.md) | Which file uses which (shown in the Scenario Editor) |
+| [ai-showcase.md](ai-showcase.md) | How AI was used to build 9to5, for the demo |
+| [manual/](manual/user-manual.md) | User manual (shown in the app) |
+| [adr/](adr) | Architecture decision records |
+| [modules/](modules/README.md) | Where the code of each module is |
+| [playtest-harness.md](playtest-harness.md) | Scripted play and smoke tests |
+| [prompts/](prompts/implementation-kickoff.md) | Kickoff prompt and a rubric to compare implementations |
+| [ui/](ui) | Screenshots for the style guide |
 
-## Conventions in this package
+## Project records and future work
 
-- **MUST / SHOULD / MAY** follow RFC 2119 meaning.
-- Requirements have IDs (`FR-IMP-03`, `NFR-PERF-01`) so code, tests and reviews can refer to them.
-- "Plan" means a floor plan screenshot. "Floor" means one level of the building in the game.
-- Default numbers (thresholds, sizes) are **starting values**. Implementations MUST make them configurable and tune them against the golden fixtures, not hard-code them.
+These are history and ideas, not part of the specification: [decisions log](decisions-log.md),
+[spec change requests](spec-change-requests.md), and the [skill tree proposal](proposals/skill-tree.md)
+(not built; EP has nothing to buy yet).
+
+## Where it came from
+
+The first tasking asked for: a web app, a professional UI, TypeScript or another allowed language
+(no Python), at least 5,000 lines of code, demonstrated software engineering practice with
+documented architecture, and a user manual. All still hold (doc 01).
+
+## Conventions
+
+MUST / SHOULD / MAY follow RFC 2119. Requirement ids (`FR-WW-03`) are for tests and reviews.
+"Human" is the project owner. Numbers are defaults; keep them as named constants.

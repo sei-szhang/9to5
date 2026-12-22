@@ -840,7 +840,7 @@ function checkPictures(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
 }
 
 /**
- * Cross-file checks beyond JSON Schema (docs/workweek/content-formats.md, "Validation beyond
+ * Cross-file checks beyond JSON Schema (docs/04-scenario-format.md, "Validation beyond
  * JSON Schema"): references, answer keys, Sudoku grids, pool sizes, deadlines and meeting pools.
  * World checks (footprints, approaches, reachability) are in {@link checkScenarioWorld}.
  */

@@ -1,13 +1,13 @@
-# ADR-011: Diablo-style isometric camera with wall cutaway
+# ADR-011: Isometric-style camera with see-through walls, plus first person
 
-**Status:** Accepted · **Date:** 2026-12-14
+**Status:** Accepted, revised in spec 2.0 · **Date:** 2026-12-14
 
 ## Context
-First-person and isometric views were compared. The game needs situational awareness (avoiding bots), tolerance of imperfect imported geometry, low GPU cost, audience-friendly viewing, and room for future RPG elements (skills, loot).
+The game needs situational awareness, low GPU cost and audience-friendly viewing. Playtesting later asked for a close view as well.
 
 ## Decision
-Perspective camera with narrow FOV at 45° yaw (default; the player may turn it with right-drag since spec v1.2, SCR-019) and fixed ~55° pitch following the player, with walls between camera and player faded or lowered. No first-person mode.
+The default is a narrow-FOV perspective camera at 45° yaw (turnable) and 55° pitch that follows the player, with occluding walls made see-through and no ceilings. A first-person view with ceilings is one button away.
 
 ## Consequences
-- No ceilings needed; less art; cheaper rendering.
-- Requires a robust cutaway so walls never hide the player.
+- The default view is cheap and readable.
+- Walls, ceilings and marks have to work from both views.

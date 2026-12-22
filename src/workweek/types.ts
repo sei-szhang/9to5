@@ -1,7 +1,7 @@
 import type { PictureSpec } from "../world";
 /**
- * Work Week content as the game reads it (docs/workweek/content-formats.md). The JSON schemas in
- * docs/workweek/schemas are the authority; these types cover the fields the game uses and are
+ * Work Week content as the game reads it (docs/04-scenario-format.md). The JSON schemas in
+ * docs/schemas are the authority; these types cover the fields the game uses and are
  * only applied to documents that passed those schemas.
  */
 import type { Levels, MinigameType } from "./minigames/types";

@@ -115,15 +115,50 @@
 .scn-leave p {
   margin-top: 0;
 }
-.scn-variant {
+.scn-play {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  margin-right: 0.5rem;
+  gap: var(--space-2);
 }
-.scn-variant__score {
+.scn-record {
   font-size: 0.85em;
+}
+.scn-record span {
+  display: block;
+  white-space: nowrap;
+}
+/* Narrow screens (phones): each Play lobby row becomes a block, each cell labeled. */
+@media (max-width: 56rem) {
+  .scn-table--lobby,
+  .scn-table--lobby tbody {
+    display: block;
+  }
+  .scn-table--lobby thead {
+    display: none;
+  }
+  .scn-table--lobby tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .scn-table--lobby th,
+  .scn-table--lobby td {
+    padding: var(--space-1) var(--space-2);
+    border: 0;
+    text-align: left !important;
+  }
+  .scn-table--lobby th {
+    flex-basis: 100%;
+  }
+  .scn-table--lobby td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--color-ink-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
 }
 .scn-settings {
   display: grid;

@@ -645,3 +645,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Once the player has accepted a task of an epic, the list shows a heading row with the epic's name, description, progress and reward, its tasks nested under it, and the tasks not yet accepted as "Locked" or "Open". Sorting and filters apply within and across epics.
 - Reason: Human request: the task menu shows the hierarchy with epic information at the top.
 - Impact on other modules / phases: game (task list).
+
+## SCR-320: Play table counts config and library files; Play, Record and Settings columns
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 01 FR-APP-02 (Play list); SCR-036 (scenario table).
+- Change: In the Play list the per-part check marks are replaced by three columns: **Blueprint** (present or missing), **Config** and **Library**, each shown as "have/possible" with a green check mark when complete. The possible files are one per config format (7, the Variants file included) and one per library format (9). The variant choice with the Play button, the scenario record (best PP, furthest day, EP bank) and the settings button each have their own column. On narrow screens each row is a block with labeled cells. The Scenario Inspector keeps its per-part columns.
+- Reason: Human feedback: fewer columns are easier to read.
+- Impact on other modules / phases: `app` only (`scenarios` summary gains `counts`; `ScenarioTable`, `PlayLobby`). No data format change.

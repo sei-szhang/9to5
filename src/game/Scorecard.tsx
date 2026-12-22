@@ -2,10 +2,12 @@ import type { JSX } from "preact";
 import { SocialBars } from "./SocialBars";
 import { useMemo, useState } from "preact/hooks";
 import { Button } from "../ui";
-import type { RunSnapshot, WorkWeekRun } from "../workweek";
+import type { WorkWeekRun } from "../workweek";
 import type { DiscoveryState } from "./discovery";
+import { daySave, type RunSave } from "./day-end";
+export type { RunSave } from "./day-end";
 import { InteractionLog } from "./InteractionLog";
-import { RUN_DAYS, RunStats, scorecardRows, type ScoreRow, type StatsSnapshot } from "./run-stats";
+import { isLastDay, RUN_DAYS, RunStats, scorecardRows, type ScoreRow } from "./run-stats";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
@@ -13,19 +15,6 @@ const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as co
 /** "Monday" for 0; days past Friday read as Friday. */
 export function weekdayName(day: number): string {
   return DAY_NAMES[Math.min(Math.max(0, day), RUN_DAYS - 1)] ?? "Monday";
-}
-
-/**
- * A save made on the scorecard (SCR-039): the state at the start of `day` (the next morning).
- * Saves live only as long as the run on screen; quitting to the menu drops them.
- */
-export interface RunSave {
-  /** The 0-based weekday the save resumes at 9:00. */
-  readonly day: number;
-  readonly run: RunSnapshot | undefined;
-  readonly stats: StatsSnapshot;
-  /** Explored rooms (map symbols, D-089); undefined before the 3D view exists. */
-  readonly discovery: DiscoveryState | undefined;
 }
 
 /** Saves of the current run and the state it started from. */
@@ -54,12 +43,7 @@ export function useRunSaves(
   );
   const [list, setList] = useState<readonly RunSave[]>([]);
   const save = (endedDay: number): RunSave => {
-    const next: RunSave = {
-      day: endedDay + 1,
-      run: run?.snapshot(),
-      stats: stats.snapshot(),
-      discovery: discovery(),
-    };
+    const next = daySave(endedDay, run, stats, discovery());
     setList((old) =>
       [...old.filter((s) => s.day !== next.day), next].sort((a, b) => a.day - b.day),
     );
@@ -90,7 +74,7 @@ export function Scorecard(props: {
   readonly onEndRun: () => void;
 }): JSX.Element {
   const { day } = props;
-  const last = day >= RUN_DAYS - 1;
+  const last = isLastDay(day);
   const rows = scorecardRows(props.stats, day, props.run);
   const title = last ? "The week is over" : `End of ${weekdayName(day)}`;
   return (

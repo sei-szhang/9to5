@@ -503,6 +503,9 @@ tab.
 
 For a new building, show the AI your floor plan. Do not share plans you are not allowed to.
 
+The zip for the whole scenario also has **best practices** for a scenario that is good to play. The AI
+shows you a short design first. Approve it before it writes the files.
+
 ## Scenario folders
 
 A scenario is one folder. Its `<name>.scnr` file lists every other file.

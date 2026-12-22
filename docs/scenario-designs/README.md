@@ -17,4 +17,7 @@ what the player does, meets and learns; the files in `content/premade/<name>/` c
 3. **Build.** The scenario itself is only configuration: JSON files, models and pictures. No code.
 4. **Check.** Play the whole week with the [playtest harness](../playtest-harness.md) and in a browser.
 
+5. **Learn.** Add what you learned to [best-practices.md](best-practices.md). Create from AI hands that
+   page to the AI that writes the next scenario.
+
 Keep a design in step with the scenario: when one changes, change the other.

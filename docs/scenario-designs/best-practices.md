@@ -1,0 +1,199 @@
+# Best practices for scenario design
+
+What makes a 9to5 scenario good to play, for any building and any theme. It is written for whoever
+designs one, a person or an AI. The schemas say what a file may hold; this page says what to put in
+it. It grows after each scenario: see [Lessons per scenario](#lessons-per-scenario) at the end.
+
+The numbers here are starting points that worked. Change them when the scenario needs it.
+
+## Where to put your effort
+
+Players remember the story, the people and the moments that surprised them. Spend most of your effort
+there: who works here, what is going wrong this week, what the player finds out, and what the quizzes
+ask about it.
+
+Do not spend it on minigame puzzles. For a minigame task, choose the game and the difficulty that
+suit the moment. Write a level of your own only when its text is part of the story, such as a memo
+with a clue in it.
+
+## Work in this order
+
+1. **Agree on the idea.** Ask the person for the theme, the player's role, the tone, the difficulty
+   and the length. Suggest one clear idea if they have none.
+2. **Write a one-page design** and let the person approve it before you write any JSON. Use the
+   outline below.
+3. **Building, then furniture.** Keep a building the person gives you as it is. Fit the story to
+   its real rooms.
+4. **People and what they say.**
+5. **Tasks, quizzes and mails, day by day.**
+6. **Objectives, starting values, locks and endings.** They depend on the points above.
+7. **Check** with the list near the end, then let the person play it.
+
+**Outline of a design:** the idea in three sentences; the player's role; each day with its title,
+objective, main tasks, extras and what opens next; the people with their type and place; the locks
+with how and when each opens; the points per day; the ending.
+
+## Story
+
+- **One question for the whole week.** Something is wrong or missing, and each day brings one part of
+  the answer. Finish the week with the event everyone has been preparing for.
+- **A choice near the end.** Give two or three good answers, none of them wrong. The ending should
+  remember which one the player chose.
+- **Hide the answer in plain sight.** A picture, an old memo or a remark early in the week can hint
+  at it. A curious player feels clever, and nobody else is held back.
+- **Every task has a reason in the story.** "Unjam the copier, the test forms are stuck in it" is
+  better than "Play Copier Jam".
+- **Invent the company and the people.** Do not use real people or private details, unless the person
+  asks for it and only they will play.
+- **Jokes are about things and situations,** never about a person's looks, background or job.
+
+## The first day and the pace
+
+- **Teach one new thing at a time.** Start with the computer and one short talk close by. Leave
+  meetings, other floors, chains and hard choices for later days.
+- **Three to five main tasks a day** and two to four extras. Main tasks carry the story and always fit
+  in the day. Extras are for players who want more.
+- **Mix the kinds of task.** Avoid two quizzes or two of the same minigame in a row. Follow a task at
+  the desk with one that makes the player walk.
+- **Each day opens a new place.** A new room or floor each day is a reward in itself.
+- **The last day teaches nothing new.** It uses what the player knows and gives every thread an end.
+- **Send mail in the morning,** and at most once more in the day. Mail can only be read at the
+  computer, so every extra mail is a walk back.
+
+## The building
+
+- **A loop is better than a dead end.** With two ways to a room, walking feels like exploring. A
+  small floor needs only one corridor around a few inner rooms.
+- **Give each floor its own colors** and each important room one large thing you recognize from the
+  door.
+- **Fill the rooms the story uses** and keep the others simple. Leave a clear path from every door.
+- **Put people where their work is,** in different rooms. Let at most two of them walk around, and never
+  someone the player must find for a main task.
+- **Keep tasks that follow each other close,** except when the walk is the point.
+
+## People
+
+- **Six to ten people with a part in the story,** and a few to chat with who give no tasks.
+- **A voice each.** Give everyone their own greetings, remarks and `manner`, so that two people of the
+  same personality type still sound different. Read three lines without the names: can you tell who
+  is speaking?
+- **Use the personality types to spread the social capital.** A type raises the capital it is named
+  after:
+
+  | Type       | Raises         | Type           | Raises               |
+  | ---------- | -------------- | -------------- | -------------------- |
+  | **Expert** | Skill          | **Strategist** | Skill and Power      |
+  | **Host**   | Vibe           | **Auditor**    | Skill and Rules      |
+  | **Driver** | Power          | **Champion**   | Vibe and Power       |
+  | **Keeper** | Rules          | **Diplomat**   | Vibe and Rules       |
+  | **Mentor** | Skill and Vibe | **Captain**    | Power and Rules      |
+  |            |                | **Regular**    | A little of all four |
+
+  In the files Skill is `competence`, Vibe is `warmth`, Power is `assertiveness` and Rules is
+  `conventionality`.
+
+- **For new players, use only the four single types:** Expert, Host, Driver and Keeper. Add pairs and
+  Regular when the player has to plan who to talk to.
+- **Make the difference easy to notice.** A single type gives a large gain in its own capital, a pair
+  gives a medium gain in both, and Regular gives a small gain in all four. Keep losses rare and small.
+- **Let the player meet every type early,** before an objective asks for social capital.
+- **Write "you" to the player.** Use `{player}` for the name. Never use a fixed name, a pronoun or a
+  remark about looks, because the player picks the avatar.
+
+## Work talks and choices
+
+- **Three answers that a sensible person could give.** One bold with a high reward and a high risk,
+  one in the middle, one safe with a small reward.
+- **No answer that is always best.** Change the order too, so that the safe one is not always last.
+- **Tie important talks to a day** with `promptId`, so that they fit what has just happened.
+- **One thing per person per day.** Someone offers a task, a talk or an invitation on a day, not two of
+  them. Plan this in a small table of people and days.
+
+## Quizzes
+
+- **Every question is about this company and this week.** No general knowledge.
+- **Ask only about what every player has seen:** main tasks, mails that all players get, and clue
+  pictures. Never about an extra.
+- **Test memory more as the week goes on.** On the first day the answer is in the mail in front of
+  you. On the last day, ask what was carried, for whom and who said what.
+- **Wrong answers should be possible** but clearly wrong to someone who paid attention. Use things
+  that appear elsewhere in the story. Say why the right one is right.
+- **Give a larger set than the task draws,** so a second run is different.
+
+## Minigames
+
+- **Match the game to the moment:** Inbox Sort for a full mailbox, Meeting Memory for new faces, Spot
+  the Typo for a memo, Calendar Tetris for a busy day.
+- **Start easy.** Use easy levels on the first days, medium in the middle, and hard ones only for
+  extras or a hard scenario. Less time makes the same content harder.
+- **Use each game once or twice,** and give the second time a harder level.
+- **Play it where it belongs.** A task can wait at an object (`placeKey`), such as the copier or a
+  workbench.
+
+## Objectives and points
+
+- **Ask for a quarter to a half of what the day's main tasks can pay.** The objective keeps the
+  player going; it should not decide every step.
+- **Introduce one new kind of goal a day:** first points, then a chain of tasks, then a choice of
+  goals, and social capital last.
+- **Let the player choose.** "Two of these six" lets different players win in different ways.
+- **Warn in time.** Set the `checkIn` notice early enough to do something about it.
+- **Do not take points away in an easy scenario.** Let `ppMin` be 0, so that trying is always worth
+  it.
+- **Pay extras well, but less than the main tasks.**
+
+## Avatars and variants
+
+- **An avatar is a small strategic choice.** One is balanced; each of the others is ahead in one
+  thing and behind in another, by 5 to 15 points. That makes one objective easier and another
+  harder.
+- **Every avatar must be able to win every variant.** Check the hardest pair for each objective.
+- **A variant changes how the week plays:** starting values, objectives, limits, how often Help is
+  ready. One good variant is better than three that feel the same.
+
+## Locks and paths
+
+- **Every lock also opens by itself.** Give it a time, before the first main task that needs the
+  place. A failed puzzle must never close off the story.
+- **A lock is a reward, not a wall.** Doing well opens the place earlier than the clock does.
+- **Never put the way to open a lock behind that lock.**
+- **Two or three optional paths** of about three steps each, with one person per path, add more than
+  many loose extras. Let each path open something early and add a line to the ending.
+
+## The ending
+
+- **Build it from what the player did:** a headline from the big choice, a line for each finished path,
+  and one for a high Reputation.
+- **There is always a headline,** also for a player who skipped the choice.
+- **Close with the theme** of the first day.
+
+## Before you hand it over
+
+- [ ] All main tasks of each day fit before 17:00, with walking, and most of the extras too.
+- [ ] A player who gets every quiz and puzzle wrong still reaches every main meeting.
+- [ ] Every objective can be met by every avatar.
+- [ ] A task that waits for another is offered on the same day or later, and its deadline can be met.
+- [ ] Nobody has two offers on one day, and nobody a task needs is walking around.
+- [ ] Every quiz answer appears in something all players have seen.
+- [ ] No text has a fixed player name, a pronoun for the player or a real person.
+- [ ] Every lock has a time when it opens.
+- [ ] The ending has text for every choice, and for no choice.
+- [ ] Names, places and times are the same in mails, tasks, quizzes and signs.
+
+## Lessons per scenario
+
+After each scenario, add an entry here: what worked, what did not, and what you would do differently.
+When a lesson holds for any scenario, move it into a section above and keep one line here.
+
+### Launch Week (easy, five days, 12 people, three floors)
+
+- A week with one mystery made every task easier to write: each one could say what it added.
+- One person can offer only one thing a day. A table of people and days, made first, saves rewriting.
+- Furniture that overlaps and pictures over windows were the most common mistakes in the files. Leave
+  more space than you think, and place the windows and doors first.
+- Rows of chairs, a rug and one large object make a room look right. Many small things do not.
+- Long mails need scrolling on a phone. Keep them to two or three short paragraphs.
+- An automated player that goes through the whole week is worth having. It showed that every path fits
+  in the day and that a player who fails still gets to the end.
+- The odds of a Reputation goal are worth calculating. Six careful answers reached it nearly every
+  time, six bold ones only one time in three. That is a fair difference.

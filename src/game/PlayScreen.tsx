@@ -95,7 +95,7 @@ export interface PlayScreenProps {
   readonly onQuit: () => void;
   /** Mail and reward notifications, with the other notifications (bottom right). */
   readonly onNotify?:
-    ((kind: "mail" | "reward", text: string, action?: NotifyAction) => void) | undefined;
+    ((kind: "mail" | "reward" | "info", text: string, action?: NotifyAction) => void) | undefined;
   readonly onNotice: (text: string) => void;
 }
 
@@ -704,7 +704,9 @@ function usePlayKeys(
 
 function isTyping(e: KeyboardEvent): boolean {
   const t = e.target as HTMLElement | null;
-  return t?.tagName === "INPUT" || t?.tagName === "TEXTAREA";
+  // A radio (the map's floor buttons) is not typing: Esc still closes the map.
+  if (t instanceof HTMLInputElement) return t.type !== "radio";
+  return t?.tagName === "TEXTAREA";
 }
 
 /** Applies saved display settings to the running session whenever they change. */
@@ -863,6 +865,9 @@ function useGameSession(
           dayLengthMinutes: props.dayLengthMinutes,
           onHud: set.setHud,
           onNotice: props.onNotice,
+          onFloorDiscovered: (name) => {
+            props.onNotify?.("info", `New floor map discovered: ${name}.`);
+          },
           onObjectMenu: set.setMenu,
           onComputer: () => {
             set.setComputer(true);

@@ -79,3 +79,19 @@ export function knownFloorAccess(
   if (status === undefined) return undefined;
   return { locked: status === "locked", text: accessLabel(access, floorId) };
 }
+
+/** What the player knows of a floor (SCR-351): unknown until visited or found locked. */
+export type FloorStatus = "unlocked" | "unknown" | "locked";
+
+/** Unknown until visited or found locked; a lock that opened counts as known. */
+export function floorStatus(
+  discovery: Discovery,
+  access: AccessState | undefined,
+  floorId: string,
+): FloorStatus {
+  const lock = access?.status(floorId);
+  // A lock that opened was announced ("Now unlocked"), so the player knows even from afar.
+  if (lock === "unlocked") return "unlocked";
+  if (lock === "locked") return discovery.hasEncountered(floorId) ? "locked" : "unknown";
+  return discovery.visitedFloor(floorId) ? "unlocked" : "unknown";
+}

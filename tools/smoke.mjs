@@ -422,6 +422,18 @@ try {
     timeout: 120_000,
   });
 
+  await begin("undiscovered floor");
+  // A floor not been to has no map (SCR-350): the player just arrived upstairs, so the third is new.
+  await page.keyboard.press("KeyM");
+  await map.waitFor({ timeout: TIMEOUT });
+  await map.getByText("Floor 3", { exact: true }).click();
+  await map.getByText("Undiscovered", { exact: true }).waitFor({ timeout: TIMEOUT });
+  await map.getByText(/Floor status:/).waitFor({ timeout: TIMEOUT });
+  await shot("3k-map-undiscovered");
+  // The Close button, not Esc: an earlier step can leave the Menu open, which takes Esc first.
+  await map.getByRole("button", { name: /^Close/ }).click();
+  await map.waitFor({ state: "detached", timeout: TIMEOUT });
+
   await begin("scenario editor");
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });

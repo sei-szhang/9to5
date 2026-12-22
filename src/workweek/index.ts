@@ -33,6 +33,7 @@ export {
 export * from "./greeting";
 export * from "./social";
 export * from "./sudoku";
+export * from "./minigames";
 export * from "./time";
 export { glbJson, glbVariants } from "./glb";
 export {

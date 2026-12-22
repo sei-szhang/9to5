@@ -1,3 +1,4 @@
+import { gameLabel } from "./minigames";
 import { deadlineMinute } from "./time";
 import type { EpicTask, EpicView, TaskAttempt } from "./run";
 import type { Difficulty, TaskActivity, TaskDefinition } from "./types";
@@ -38,8 +39,14 @@ export const TYPE_LABELS: Readonly<Record<TaskActivity["type"], string>> = {
   talk: "Talk",
   fetch: "Fetch",
   trivia: "Trivia",
-  minigame: "Puzzle",
+  minigame: "Minigame",
 };
+
+/** The type as shown on a task: minigames add which game it is (SCR-500). */
+export function typeLabel(activity: TaskActivity): string {
+  const type = TYPE_LABELS[activity.type];
+  return activity.type === "minigame" ? `${type} · ${gameLabel(activity.gameType)}` : type;
+}
 
 /** Type label color (the text is always written out, so color is never the only cue). */
 export const TYPE_COLORS: Readonly<Record<TaskActivity["type"], string>> = {

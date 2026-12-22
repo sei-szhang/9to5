@@ -1,0 +1,47 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "fst-spreadsheet-sum",
+  "gameType": "spreadsheet-sum",
+  "puzzles": [
+    {
+      "id": "sum-budget",
+      "difficulty": "easy",
+      "rounds": [
+        {
+          "cells": [
+            12,
+            7,
+            25,
+            30,
+            9,
+            18
+          ],
+          "target": 43
+        },
+        {
+          "cells": [
+            46,
+            13,
+            28,
+            52,
+            39,
+            17
+          ],
+          "target": 65
+        },
+        {
+          "cells": [
+            104,
+            87,
+            66,
+            124,
+            93,
+            58
+          ],
+          "target": 191
+        }
+      ]
+    }
+  ]
+}

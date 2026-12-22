@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { Minigame } from "./minigames/Minigame";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { formatClock, minutesOf, type MeetingView, type WorkWeekRun } from "../workweek";
 import { isKey } from "./keybindings";
@@ -185,6 +186,7 @@ function MeetingStep(props: {
       <p class="ww-offer__desc">{a.offer.task.description}</p>
       {a.trivia ? <Quiz run={run} attempt={a} /> : null}
       {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
+      {a.game ? <Minigame run={run} attempt={a} /> : null}
       {a.outcome === "solved" ? <p class="ww-line">Solved.</p> : null}
       {a.outcome === "failed" ? <p class="ww-line">Not solved.</p> : null}
       <UnlockLine run={run} attempt={a} />
@@ -213,7 +215,7 @@ export function MeetingDialog(props: {
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label={v.meeting.title}>
       <div
-        class={`computer__screen computer__screen--task ww-panel${step.kind === "task" && step.attempt.sudoku ? " ww-panel--full" : ""}`}
+        class={`computer__screen computer__screen--task ww-panel${step.kind === "task" && (step.attempt.sudoku ?? step.attempt.game) ? " ww-panel--full" : ""}`}
       >
         <div class="computer__bar">
           <span>{v.meeting.title}</span>

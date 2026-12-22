@@ -6,6 +6,7 @@
  * rules and notifications as the Play screen. It never touches the DOM or WebGL. Everything is
  * deterministic for a seed. See docs/playtest-harness.md for how to add a scenario test.
  */
+import { rulesOf, type SudokuPuzzle } from "../../src/workweek";
 import { EventBus, type CoreEvents, type Vec2 } from "../../src/core";
 import { STATION_USE_M } from "../../src/game/computer";
 import { accessMarkers, encounterAccess } from "../../src/game/access-map";
@@ -609,13 +610,23 @@ export class Playtest {
     const bank = this.scenario.files.puzzleBanks.find((b) =>
       b.puzzles.some((p) => p.id === puzzleId),
     );
-    const solution = bank?.puzzles.find((p) => p.id === puzzleId)?.solution;
+    const level = bank?.puzzles.find((p) => p.id === puzzleId) as SudokuPuzzle | undefined;
+    const solution = level?.solution;
     if (!solution) return undefined;
     this.run.setBoard(
       attemptId,
       solve ? solution : solution.map((row, r) => (r === 0 ? [...row].reverse() : row)),
     );
     return this.run.submitSudoku(attemptId);
+  }
+
+  /** Plays the task's minigame (SCR-500): the winning answer, or nothing at all. */
+  playGame(attemptId: string, solve = true): "solved" | "failed" | "done" | undefined {
+    const game = this.run.attempts.get(attemptId)?.game;
+    if (!game) return undefined;
+    const rules = rulesOf(game.gameType);
+    const lose = game.gameType === "meeting-memory" ? 0 : [];
+    return this.run.submitGame(attemptId, solve ? rules.solve(game.level) : lose);
   }
 
   // ---- Reading state ----------------------------------------------------------------------

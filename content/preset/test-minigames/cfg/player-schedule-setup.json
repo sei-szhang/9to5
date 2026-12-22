@@ -51,6 +51,85 @@
               }
             }
           ]
+        },
+        {
+          "id": "games-mail",
+          "emailId": "games-note",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "offer-inbox-sort",
+              "taskId": "game-inbox-sort",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-cable-connect",
+              "taskId": "game-cable-connect",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-stapler-timing",
+              "taskId": "game-stapler-timing",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-spreadsheet-sum",
+              "taskId": "game-spreadsheet-sum",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-meeting-memory",
+              "taskId": "game-meeting-memory",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-copier-jam",
+              "taskId": "game-copier-jam",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-coffee-run",
+              "taskId": "game-coffee-run",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-spot-the-typo",
+              "taskId": "game-spot-the-typo",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-calendar-tetris",
+              "taskId": "game-calendar-tetris",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            }
+          ]
         }
       ],
       "meetingsToSelect": 0,

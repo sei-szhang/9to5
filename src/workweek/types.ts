@@ -3,6 +3,7 @@
  * docs/workweek/schemas are the authority; these types cover the fields the game uses and are
  * only applied to documents that passed those schemas.
  */
+import type { Levels, MinigameType } from "./minigames/types";
 import type { PersonLookInput } from "../core";
 import type { ManualWindow } from "../world";
 import type { SocialQuestionBank, SocialRanges } from "./social";
@@ -343,12 +344,13 @@ export interface SudokuPuzzle {
   readonly solution: readonly (readonly number[])[];
 }
 
-/** `9to5-puzzle-bank` (Sudoku levels in Work Week 1.1). */
+/** `9to5-puzzle-bank` (the levels of one minigame). */
 export interface PuzzleBank {
   readonly format: "9to5-puzzle-bank";
   readonly gameType: string;
   readonly id: string;
-  readonly puzzles: readonly SudokuPuzzle[];
+  /** Sudoku levels, or the levels of the bank's minigame (SCR-500). */
+  readonly puzzles: readonly (SudokuPuzzle | Levels[MinigameType])[];
 }
 
 /** How a trivia task picks its questions. */

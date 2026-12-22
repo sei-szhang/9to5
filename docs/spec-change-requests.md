@@ -1018,3 +1018,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The main menu has a Manual line (route `#/manual/<chapter>`, also linked from About). It shows `docs/manual/user-manual.md` one chapter at a time, with contents, search and previous/next. The Help! pages, the controls list and the Scenario Editor's scenario map are included from their sources. The chapters follow the game as it is now, not doc 11's outline, which describes the removed image importer.
 - Reason: Human asked for a complete manual with diagrams.
 - Impact on other modules / phases: A feature that changes what the player sees updates the manual. A test fails when a Help! page or manual diagram is left out.
+
+## SCR-500: Nine more minigames
+- Date / milestone: 2026-12-22
+- Status: implemented-pending-spec
+- Spec sections affected: Work Week minigames (docs/workweek/minigames.md), content formats (`9to5-puzzle-bank`), task list.
+- Change: minigame tasks may use `gameType` `inbox-sort`, `cable-connect`, `stapler-timing`, `spreadsheet-sum`, `meeting-memory`, `copier-jam`, `coffee-run`, `spot-the-typo` or `calendar-tetris`. Each has a level schema, `docs/workweek/schemas/<gameType>-puzzles-bank.v1.schema.json`, and every level must be winnable. A partly right result (sorting, sums, typos, cables, stapler, memory, coffee) earns PP in proportion and counts as done, not solved. Tasks show their type as "Minigame · <name>". A scenario may have one puzzle bank per game.
+- Reason: human request ("start implementing all remaining minigames"; all playable on mobile, the type shown as a subtype).
+- Impact on other modules / phases: scenario check, Scenario Editor (more bank tabs), Create from AI schemas. Replaces the older roadmap games in docs/workweek/minigames.md.

@@ -1,5 +1,6 @@
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
+import { isMinigameType, rulesOf, type Levels, type MinigameType } from "./minigames";
 import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
@@ -13,6 +14,7 @@ import {
   type Setup,
   type TaskDefinition,
   type Weekday,
+  type SudokuPuzzle,
 } from "./types";
 import { walkRooms } from "./walk-route";
 
@@ -360,7 +362,13 @@ function checkPuzzles(f: ScenarioFiles, out: Out): void {
       out,
     );
     const size = sizeOfGameType(bank.gameType);
-    for (const p of bank.puzzles) {
+    for (const level of bank.puzzles) {
+      if (isMinigameType(bank.gameType)) {
+        const why = rulesOf(bank.gameType).check(level as Levels[MinigameType]);
+        if (why !== undefined) out.push({ file, id: level.id, message: why });
+        continue;
+      }
+      const p = level as SudokuPuzzle;
       if (size !== undefined && p.solution.length !== size)
         out.push({
           file,

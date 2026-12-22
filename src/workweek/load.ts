@@ -1,4 +1,5 @@
 import { checkDocument } from "./schemas";
+import { moduleSchemaName } from "./minigames";
 import type { LoadList } from "./package";
 import type { ScenarioFiles, ScenarioPaths, ScenarioProblem, Setup } from "./types";
 
@@ -17,12 +18,6 @@ const SLOTS: readonly (readonly [keyof ScenarioPaths, string])[] = [
   ["playerSchedule", "9to5-player-schedule-setup"],
   ["rules", "9to5-gameplay-rules"],
 ];
-
-/** Puzzle module schemas by game type (docs/workweek/minigames.md). */
-const PUZZLE_SCHEMAS: Readonly<Record<string, string>> = {
-  "sudoku-4x4": "sudoku-puzzles-bank",
-  "sudoku-6x6": "sudoku-puzzles-bank",
-};
 
 /** Result of {@link loadScenarioFiles}: the files when every schema check passed. */
 export interface LoadedFiles {
@@ -65,7 +60,7 @@ export function loadScenarioFiles(reader: FileReader, list: LoadList): LoadedFil
     if (file !== undefined) docs[slot] = read(reader, file, format, problems);
   }
   const puzzleBanks = list.puzzleBanks.map((p) => {
-    const extra = PUZZLE_SCHEMAS[p.gameType];
+    const extra = moduleSchemaName(p.gameType);
     if (!extra) {
       problems.push({ file: p.file, id: p.gameType, message: "Unknown game module." });
       return undefined;

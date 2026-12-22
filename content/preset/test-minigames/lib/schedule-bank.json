@@ -44,6 +44,12 @@
       "sender": "Office coordinator",
       "subject": "Friday wrap-up",
       "body": "One more puzzle before the weekend."
+    },
+    {
+      "id": "games-note",
+      "sender": "Office coordinator",
+      "subject": "A tray of small jobs",
+      "body": "Nine quick desk jobs are waiting. Pick any of them."
     }
   ],
   "meetings": [

@@ -33,6 +33,7 @@ import {
   type MeetingStatus,
 } from "./meetings";
 import { isSolved, startBoard, type Board } from "./sudoku";
+import { isMinigameType, rulesOf, type Answers, type Levels, type MinigameType } from "./minigames";
 import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
@@ -45,6 +46,7 @@ import {
   type ScheduledEmail,
   type TaskDefinition,
   type TriviaQuestion,
+  type SudokuPuzzle,
 } from "./types";
 
 /** "09:05" for 545. */
@@ -191,6 +193,17 @@ export interface SudokuState {
   board: Board;
 }
 
+/** Progress of a minigame attempt other than Sudoku (SCR-500). */
+export interface GameState {
+  readonly gameType: MinigameType;
+  readonly level: Levels[MinigameType];
+  /** Seeds what the game shuffles, so reopening the panel shows the same board. */
+  readonly seed: number;
+  helped: boolean;
+  /** The game's own progress, kept while the panel is closed. */
+  progress?: unknown;
+}
+
 /** An accepted task (one attempt per offer). */
 export interface TaskAttempt {
   readonly id: string;
@@ -206,6 +219,7 @@ export interface TaskAttempt {
   outcome?: "solved" | "failed" | "done";
   readonly trivia?: TriviaState;
   readonly sudoku?: SudokuState;
+  readonly game?: GameState;
   /** Fetch tasks: true while the player carries the item this attempt owns (SCR-190). */
   carrying?: boolean;
 }
@@ -747,7 +761,8 @@ export class WorkWeekRun {
     const a = this.attempts.get(attemptId);
     if (!this.canProgress(a) || !a.sudoku || !this.help.ready) return false;
     const solution = this.files.puzzleBanks
-      .flatMap((b) => b.puzzles)
+      .filter((b) => !isMinigameType(b.gameType))
+      .flatMap((b) => b.puzzles as readonly SudokuPuzzle[])
       .find((p) => p.id === a.sudoku?.puzzleId)?.solution;
     if (!solution) return false;
     a.sudoku.board = solveMost(
@@ -758,6 +773,33 @@ export class WorkWeekRun {
     this.spendHelp();
     this.changed();
     return true;
+  }
+
+  /** Minigame help (SCR-500): the game applies its effect. Starts the cooldown. */
+  helpGame(attemptId: string): boolean {
+    const a = this.attempts.get(attemptId);
+    if (!this.canProgress(a) || !a.game || a.game.helped || !this.help.ready) return false;
+    a.game.helped = true;
+    this.spendHelp();
+    this.changed();
+    return true;
+  }
+
+  /** Keeps a minigame's progress while its panel is closed. */
+  setGameProgress(attemptId: string, progress: unknown): void {
+    const a = this.attempts.get(attemptId);
+    if (a?.status === "active" && a.game) a.game.progress = progress;
+  }
+
+  /** Ends a minigame with what the player did: solved, partly done or failed. */
+  submitGame(attemptId: string, answer: unknown): "solved" | "failed" | "done" | undefined {
+    const a = this.attempts.get(attemptId);
+    if (!this.canProgress(a) || !a.game) return undefined;
+    const g = a.game;
+    const score = rulesOf(g.gameType).score(g.level, answer as Answers[MinigameType], g.helped);
+    const outcome = score === 1 ? "solved" : score === 0 ? "failed" : "done";
+    this.finish(a, score, outcome);
+    return outcome;
   }
 
   /** Counts one AI message (a reply from the LLM). */
@@ -1179,14 +1221,14 @@ export class WorkWeekRun {
       status: "accepted",
     };
     const rng = this.rng(`select:${id}`);
-    const sudoku = task.activity.type === "minigame" ? this.pickPuzzle(task, rng) : undefined;
+    const puzzle = task.activity.type === "minigame" ? this.pickPuzzle(task, id, rng) : {};
     this.attempts.set(id, {
       id,
       offer,
       status: "active",
       acceptedAt: this.now,
       ...(task.activity.type === "trivia" ? { trivia: this.pickTrivia(task, rng) } : {}),
-      ...(sudoku ? { sudoku } : {}),
+      ...puzzle,
     });
   }
 
@@ -1381,14 +1423,14 @@ export class WorkWeekRun {
     offer.status = "accepted";
     const a = offer.task.activity;
     const rng = this.rng(`select:${offerId}`);
-    const sudoku = a.type === "minigame" ? this.pickPuzzle(offer.task, rng) : undefined;
+    const puzzle = a.type === "minigame" ? this.pickPuzzle(offer.task, offerId, rng) : {};
     const attempt: TaskAttempt = {
       id: offerId,
       offer,
       status: "active",
       acceptedAt: this.now,
       ...(a.type === "trivia" ? { trivia: this.pickTrivia(offer.task, rng) } : {}),
-      ...(sudoku ? { sudoku } : {}),
+      ...puzzle,
     };
     this.attempts.set(offerId, attempt);
     this.changed();
@@ -1406,15 +1448,31 @@ export class WorkWeekRun {
     return { questions: ids.flatMap((id) => byId.get(id) ?? []), answers: {}, eliminated: {} };
   }
 
-  private pickPuzzle(task: TaskDefinition, rng: Rng): SudokuState | undefined {
+  private pickPuzzle(
+    task: TaskDefinition,
+    attemptId: string,
+    rng: Rng,
+  ): { sudoku?: SudokuState; game?: GameState } {
     const a = task.activity;
-    if (a.type !== "minigame") return undefined;
+    if (a.type !== "minigame") return {};
     const pool = puzzlePool(this.files, task);
     const id = a.selection.mode === "draw" ? sample(pool, 1, rng)[0] : pool[0];
     const bank = this.files.puzzleBanks.find((b) => b.gameType === a.gameType);
-    const puzzle = bank?.puzzles.find((p) => p.id === id);
-    if (!puzzle) return undefined;
-    return { puzzleId: puzzle.id, givens: puzzle.givens, board: startBoard(puzzle.givens) };
+    const level = bank?.puzzles.find((p) => p.id === id);
+    if (!level) return {};
+    if (isMinigameType(a.gameType)) {
+      const seed = this.rng(`game:${attemptId}`).int(0, 1_000_000);
+      return {
+        game: {
+          gameType: a.gameType,
+          level: level as Levels[MinigameType],
+          seed,
+          helped: false,
+        },
+      };
+    }
+    const { givens } = level as SudokuPuzzle;
+    return { sudoku: { puzzleId: level.id, givens, board: startBoard(givens) } };
   }
 
   /** The room number (or name) a coworker sits in, if the plan labels it. */

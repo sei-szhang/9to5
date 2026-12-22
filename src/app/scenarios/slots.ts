@@ -31,7 +31,7 @@ export const SLOTS: Readonly<Record<string, Slot>> = {
   "9to5-access": config("access", "access"),
 };
 
-/** The one puzzle game there is; a new puzzle bank is named for it. */
+/** The game of a new puzzle bank that does not say. */
 const PUZZLE_GAME = "sudoku-4x4";
 
 type Json = Record<string, unknown>;
@@ -45,14 +45,24 @@ const asObject = (text: string | undefined): Json | undefined => {
     return undefined;
   }
 };
+const isPuzzleBank = (text: string): boolean => asObject(text)?.format === "9to5-puzzle-bank";
 const pretty = (doc: Json): string => JSON.stringify(doc, null, 2);
 
 /** Names a bank file in the package's library unless the library has one already. */
-function nameBank(pkg: Json, key: string, path: string): boolean {
+function nameBank(pkg: Json, key: string, path: string, text: string | undefined): boolean {
   const library = { ...((pkg.library ?? {}) as Json) };
   const now = library[key];
-  if (Array.isArray(now) ? now.length > 0 : now !== undefined) return false;
-  library[key] = key === "puzzleBanks" ? [{ gameType: PUZZLE_GAME, file: path }] : path;
+  if (key === "puzzleBanks") {
+    // One bank per game.
+    const game = asObject(text)?.gameType;
+    const gameType = typeof game === "string" ? game : PUZZLE_GAME;
+    const banks = Array.isArray(now) ? (now as Json[]) : [];
+    if (banks.some((b) => b.gameType === gameType || b.file === path)) return false;
+    library[key] = [...banks, { gameType, file: path }];
+  } else {
+    if (now !== undefined) return false;
+    library[key] = path;
+  }
   pkg.library = library;
   return true;
 }
@@ -77,11 +87,15 @@ export interface Linked {
 }
 
 /** The banks and the variants file among `fresh`, named in the package; the paths it named. */
-function nameInPackage(pkg: Json, fresh: readonly Slot[]): string[] {
+function nameInPackage(
+  pkg: Json,
+  fresh: readonly Slot[],
+  texts: ReadonlyMap<string, string>,
+): string[] {
   const named: string[] = [];
   for (const s of fresh) {
     if (s.library !== undefined) {
-      if (nameBank(pkg, s.library, s.path)) named.push(s.path);
+      if (nameBank(pkg, s.library, s.path, texts.get(s.path))) named.push(s.path);
     } else if (s.config === undefined && pkg.variants === undefined) {
       pkg.variants = s.path;
       named.push(s.path);
@@ -114,10 +128,14 @@ export function linkNewFiles(
   const changed = new Map<string, string>();
   const pkg = asObject(texts.get(metaFile));
   if (!pkg) return { changed, unnamed: [] };
-  const slots = Object.values(SLOTS).filter((s) => texts.has(s.path));
+  // Besides the usual file of each format, every other puzzle bank: there is one per game.
+  const banks = [...texts]
+    .filter(([path, text]) => path !== SLOTS["9to5-puzzle-bank"]?.path && isPuzzleBank(text))
+    .map(([path]) => ({ path, library: "puzzleBanks" }));
+  const slots = [...Object.values(SLOTS).filter((s) => texts.has(s.path)), ...banks];
   const fresh = pkg.library === undefined ? slots : slots.filter((s) => saving.includes(s.path));
   const next: Json = { ...pkg };
-  const named = nameInPackage(next, fresh);
+  const named = nameInPackage(next, fresh, texts);
   if (named.length > 0) {
     const whole = (next.library === undefined) === (next.variants === undefined);
     if (!whole || !packageSchema.safeParse(next).success) return { changed, unnamed: named };

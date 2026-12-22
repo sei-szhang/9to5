@@ -1,3 +1,4 @@
+import { MINIGAME_TYPES } from "./minigames";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadListOf, packageFiles, packageName, pickVariant, readPackage } from "./package";
@@ -31,7 +32,7 @@ describe("the .scnr package (SCR-050)", () => {
     const pkg = readPackage("x.scnr", doc(), read).pkg;
     const files = pkg ? packageFiles(pkg) : [];
     expect(files).toContain("bp/blueprint.json");
-    expect(files.filter((f) => f.startsWith("lib/")).length).toBe(9);
+    expect(files.filter((f) => f.startsWith("lib/")).length).toBe(18);
     expect(files).toContain("cfg/variants.json");
     expect(files.filter((f) => f.startsWith("cfg/")).length).toBe(7);
     for (const f of files) expect(() => readFileSync(DIR + f), f).not.toThrow();
@@ -48,9 +49,9 @@ describe("the .scnr package (SCR-050)", () => {
       furnishingLayout: "cfg/furnishings.json",
       decorationBank: "lib/decoration-bank.json",
     });
-    expect(m?.puzzleBanks).toEqual([
-      { gameType: "sudoku-4x4", file: "lib/sudoku-puzzles-bank.json" },
-    ]);
+    // One puzzle bank per game (SCR-500).
+    expect(m?.puzzleBanks.map((b) => b.gameType)).toEqual(["sudoku-4x4", ...MINIGAME_TYPES]);
+    expect(m?.puzzleBanks[0]?.file).toBe("lib/sudoku-puzzles-bank.json");
   });
 
   it("accepts a blueprint alone and rejects broken packages", () => {

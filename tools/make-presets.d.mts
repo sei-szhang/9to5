@@ -1,7 +1,7 @@
 /** Preset definition (fixture or generated `loop-N` floors and an optional spawn). */
 export interface PresetDef {
   readonly id: string;
-  /** Folder under `content/preset/`; absent for fixture-only buildings. */
+  /** Folder under `content/test/`; absent for fixture-only buildings. */
   readonly folder?: string;
   /** A test building in `fixtures/buildings/`, not a scenario. */
   readonly fixture?: boolean;

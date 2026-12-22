@@ -234,7 +234,7 @@ describe("Social question pool (SCR-160)", () => {
 
   it("checks the bank schema: exactly three answers", () => {
     const bank = JSON.parse(
-      readFileSync("content/preset/full-scenario-test/lib/social-question-bank.json", "utf8"),
+      readFileSync("content/test/full-scenario-test/lib/social-question-bank.json", "utf8"),
     ) as { questions: { answers: unknown[] }[] };
     expect(checkDocument("sq.json", bank, "9to5-social-question-bank")).toEqual([]);
     const bad = structuredClone(bank);
@@ -245,7 +245,7 @@ describe("Social question pool (SCR-160)", () => {
 
 describe("People bank social capital schema", () => {
   const bank = JSON.parse(
-    readFileSync("content/preset/full-scenario-test/lib/people-bank.json", "utf8"),
+    readFileSync("content/test/full-scenario-test/lib/people-bank.json", "utf8"),
   ) as { people: { socialCapital?: Record<string, { min: number; max: number }[]> }[] };
 
   it("accepts the Full Scenario Test and rejects bad ranges", () => {

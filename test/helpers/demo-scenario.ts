@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { loadPackage, type Scenario } from "../../src/workweek";
 
-const DIR = "content/preset/full-scenario-test/";
+const DIR = "content/test/full-scenario-test/";
 const cached = new Map<string, Scenario>();
 
 /**

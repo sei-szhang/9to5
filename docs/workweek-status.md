@@ -53,7 +53,7 @@ Last updated 2026-12-19, after Work Week 1.1. Spec and gameplay source of truth:
 | #205 | Shorter start popup; social capital awards up to 10 | SCR-532, SCR-533 |
 | #207 | Tasks at a place, going home early, endings; "Test: Places, going home, endings" | SCR-570 to 572, D-620 |
 
-How to try it: Play → Test → Full Scenario Test → "Play" → choose a variant. Content lives in `content/preset/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
+How to try it: Play → Test → Full Scenario Test → "Play" → choose a variant. Content lives in `content/test/<name>/` and `content/user/<name>/`, one folder per scenario with a `<name>.scnr` package that lists its files (blueprint in `bp/`, banks in `lib/`, configs and `variants.json` in `cfg/`); the Full Scenario Test (three floors) has Alice (west office) and Bob (east office). Play uses the first variant or `?variant=<id>` (SCR-050, `docs/scenario-folders.md`). Your own scenarios live in a connected `content/user/` folder (Chrome/Edge) or in browser storage.
 
 Meeting flow (SCR-210, D-270): join while "starting" from inside the room, the meeting dialog (opening lines, tasks, reputation questions), clock jump to the meeting's end. API on `WorkWeekRun`: `canJoin`, `joinMeeting`, `meetingView`, `answerMeetingPrompt`, `nextMeetingStep`, `leaveMeeting`.
 

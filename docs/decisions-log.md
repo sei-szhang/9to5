@@ -245,3 +245,7 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - A run cancelled by a newer push no longer fails the "Lint, test, build" job.
 - Test shards also report failures as annotations, so the run page names the failing test.
 - Before pushing to a pull request branch, run `npm run ci` and `npm run smoke`, again after merging main.
+
+## D-650: Shipped scenarios keep the preset/ id
+
+- Scenarios in `content/test/` and `content/premade/` both have the id `preset/<name>`. Links and stored progress survive the move, and a later move from test to premade. A name is used in only one of the two folders (checked by a test).

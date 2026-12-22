@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildAiPack } from "./ai-pack";
 
-const DIR = "content/preset/full-scenario-test/";
+const DIR = "content/test/full-scenario-test/";
 const read = (p: string): string => readFileSync(`${DIR}${p}`, "utf8");
 const FILES = new Map<string, string>(
   [

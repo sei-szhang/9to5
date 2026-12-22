@@ -1,11 +1,11 @@
 import { summarizeScenario, type ScenarioSource, type ScenarioSummary } from "./analyze";
 
 /**
- * Every JSON and `.scnr` file of a preset scenario folder, as text (`content/preset/<name>/**`).
- * Only presets are built in: your own scenarios are read from `content/user/` through the folder
+ * Every JSON and `.scnr` file of a shipped scenario folder, as text (`content/test/<name>/**` and
+ * `content/premade/<name>/**`). Only these are built in: your own scenarios are read from `content/user/` through the folder
  * you connect, or from this browser (SCR-050).
  */
-const TEXT_FILES = import.meta.glob<string>("../../../content/preset/*/**/*.{json,scnr}", {
+const TEXT_FILES = import.meta.glob<string>("../../../content/{test,premade}/*/**/*.{json,scnr}", {
   eager: true,
   import: "default",
   query: "?raw",
@@ -13,7 +13,7 @@ const TEXT_FILES = import.meta.glob<string>("../../../content/preset/*/**/*.{jso
 
 /** GLB and picture files of every preset, as data URLs. */
 const GLB_FILES = import.meta.glob<string>(
-  "../../../content/preset/*/**/*.{glb,svg,png,jpg,jpeg}",
+  "../../../content/{test,premade}/*/**/*.{glb,svg,png,jpg,jpeg}",
   {
     eager: true,
     import: "default",
@@ -23,9 +23,15 @@ const GLB_FILES = import.meta.glob<string>(
 
 const MARKER = "/content/";
 
-/** A scenario folder: its id (`preset/<name>` or `user/<name>`) and its files by path. */
+/**
+ * A scenario folder: its id (`preset/<name>` for a shipped one, or `user/<name>`) and its files by
+ * path. The id does not say whether a shipped scenario is Test or Premade, so links and progress
+ * stay the same when it moves between the two (SCR-600).
+ */
 export interface ScenarioFolder {
   readonly id: string;
+  /** Shipped in `content/premade/`; false or absent for a test or your own. */
+  readonly premade?: boolean;
   /** Parsed JSON files (and the `.scnr`) by path in the folder (`lib/people-bank.json`). */
   readonly files: ReadonlyMap<string, unknown>;
   /** GLBs by path in the folder (`lib/assets/chair.glb`). */
@@ -37,10 +43,10 @@ export interface ScenarioFolder {
   readonly raw?: ReadonlyMap<string, string>;
 }
 
-/** `preset/<name>` and the path inside that folder. */
-function split(path: string): { id: string; rel: string } {
-  const parts = path.slice(path.indexOf(MARKER) + MARKER.length).split("/");
-  return { id: parts.slice(0, 2).join("/"), rel: parts.slice(2).join("/") };
+/** `preset/<name>`, the path inside that folder, and whether it is in `content/premade/`. */
+function split(path: string): { id: string; rel: string; premade: boolean } {
+  const [list, name, ...rest] = path.slice(path.indexOf(MARKER) + MARKER.length).split("/");
+  return { id: `preset/${name ?? ""}`, rel: rest.join("/"), premade: list === "premade" };
 }
 
 function decodeDataUrl(url: string): Uint8Array {
@@ -65,12 +71,14 @@ export function parseJson(text: string): unknown {
 
 let cache: ScenarioFolder[] | undefined;
 
-/** The preset scenario folders under `content/preset/`, by id. */
+/** The shipped scenario folders (`content/test/` and `content/premade/`), by id. */
 export function bundledFolders(): ScenarioFolder[] {
   if (cache) return cache;
   const files = new Map<string, Map<string, unknown>>();
+  const premade = new Set<string>();
   for (const [path, text] of Object.entries(TEXT_FILES)) {
-    const { id, rel } = split(path);
+    const { id, rel, premade: isPremade } = split(path);
+    if (isPremade) premade.add(id);
     const doc = parseJson(text);
     if (doc === undefined) continue;
     const folder = files.get(id) ?? new Map<string, unknown>();
@@ -86,7 +94,12 @@ export function bundledFolders(): ScenarioFolder[] {
   }
   cache = [...files]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([id, docs]) => ({ id, files: docs, assets: assets.get(id) ?? new Map() }));
+    .map(([id, docs]) => ({
+      id,
+      premade: premade.has(id),
+      files: docs,
+      assets: assets.get(id) ?? new Map(),
+    }));
   return cache;
 }
 
@@ -95,7 +108,7 @@ export function bundledFolder(id: string): ScenarioFolder | undefined {
   return bundledFolders().find((f) => f.id === id);
 }
 
-/** Where a folder came from: `content/preset/` ships with the game, `content/user/` is yours. */
+/** Where a folder came from: `preset` ships with the game, `user` is yours. */
 export function sourceOf(id: string): ScenarioSource | undefined {
   if (id.startsWith("preset/")) return "preset";
   if (id.startsWith("user/")) return "user";
@@ -107,6 +120,7 @@ export function summarizeFolder(folder: ScenarioFolder): ScenarioSummary {
   return summarizeScenario({
     id: folder.id,
     source: sourceOf(folder.id) ?? "user",
+    premade: folder.premade,
     files: folder.files,
     raw: folder.raw ?? new Map(),
   });

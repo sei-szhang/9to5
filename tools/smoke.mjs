@@ -567,7 +567,7 @@ try {
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
   await begin("scenario editor assets");
-  const glbDir = join(ROOT, "content/preset/full-scenario-test/lib/assets");
+  const glbDir = join(ROOT, "content/test/full-scenario-test/lib/assets");
   const glb = readdirSync(glbDir).find((n) => n.endsWith(".glb"));
   const bad = join(OUT, "not-a-model.glb");
   writeFileSync(bad, "this is not a model");

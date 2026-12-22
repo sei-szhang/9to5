@@ -1,4 +1,4 @@
-import type { WorkWeekRun } from "../workweek";
+import type { PersonalityLook, WorkWeekRun } from "../workweek";
 
 /**
  * The People directory (P): everyone placed in the scenario, where they sit, where they are now and
@@ -32,6 +32,8 @@ export interface DirectoryEntry {
   /** Floor, and the room when the plan labels it. */
   readonly location: string;
   readonly walking: boolean;
+  /** Personality type; undefined until the player has seen them (SCR-670). */
+  readonly type: PersonalityLook | undefined;
   /** What there is to do with them now; always at least "Chat". */
   readonly actions: readonly string[];
 }
@@ -65,6 +67,7 @@ export function directory(
         room: run.roomOf(p.id),
         location: here ? `${floorName(p.floorId)}, ${here}` : floorName(p.floorId),
         walking: p.moving === true,
+        type: run.knownPersonality(p.id),
         actions: actionsFor(run, p.id),
       };
     })
@@ -78,7 +81,9 @@ export function searchDirectory(
 ): DirectoryEntry[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return entries.filter((e) => {
-    const text = [e.name, e.title, e.room ?? "", e.location, ...e.actions].join(" ").toLowerCase();
+    const text = [e.name, e.title, e.room ?? "", e.location, e.type?.label ?? "", ...e.actions]
+      .join(" ")
+      .toLowerCase();
     return words.every((w) => text.includes(w));
   });
 }

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { Rng } from "../../src/core";
 import {
   addScores,
+  AI_CHAT_AWARD_FACTOR,
   askSocialQuestion,
   DEFAULT_SOCIAL_QUESTION,
   checkDocument,
@@ -132,7 +133,8 @@ describe("Social capital in a run", () => {
     expect(run.socialCount(DEVON)).toBe(SOCIAL_AWARD_CAP);
     expect(run.socialQuestion(DEVON)).toBeUndefined();
     expect(run.testSocial(DEVON, 0)).toBeUndefined();
-    expect(run.canAwardSocial(DEVON)).toBe(false);
+    // The questions and the daily AI chat are counted apart (SCR-671).
+    expect(run.canAwardSocial(DEVON)).toBe(true);
     for (const axis of SOCIAL_AXES) {
       expect(run.social[axis]).toBe(awards.reduce((s, a) => s + (a?.scores[axis] ?? 0), 0));
     }
@@ -153,20 +155,22 @@ describe("Social capital in a run", () => {
     expect(seen.size).toBeGreaterThan(3);
   });
 
-  it("caps LLM awards per coworker per run, across days, and ignores neutral scores", () => {
+  it("scores one AI chat per coworker per day at part of its points, ignoring neutral ones", () => {
     const run = new WorkWeekRun(files(), 7);
-    const s = { competence: 1, warmth: 0, assertiveness: 2, conventionality: -1 };
+    const s = { competence: 3, warmth: 0, assertiveness: 4, conventionality: -2 };
+    const half = { competence: 2, warmth: 0, assertiveness: 2, conventionality: -1 };
+    expect(AI_CHAT_AWARD_FACTOR).toBe(0.5);
     expect(run.awardSocial(DEVON, zeroScores(), "hm")).toBeUndefined();
+    expect(run.chatScoredToday(DEVON)).toBe(false);
+    // Devon is a typed personality with their own ranges: the score is held within them first.
+    expect(run.awardSocial(DEVON, s, "a")?.scores).toEqual({ ...half, conventionality: -1 });
+    expect(run.awardSocial(DEVON, s, "b")).toBeUndefined();
     expect(run.socialCount(DEVON)).toBe(0);
-    expect(run.awardSocial(DEVON, s, "a")?.text).toBe("a");
-    run.advance(1, 540);
-    expect(run.awardSocial(DEVON, s, "b")?.day).toBe(1);
-    run.advance(2, 540);
-    expect(run.awardSocial(DEVON, s, "c")).toBeDefined();
-    expect(run.awardSocial(DEVON, s, "d")).toBeUndefined();
-    expect(run.socialTexts(DEVON)).toEqual(["a", "b", "c"]);
-    expect(run.socialOnDay(1)).toEqual(s);
-    expect(run.social.assertiveness).toBe(6);
+    for (const day of [1, 2, 3, 4]) {
+      run.advance(day, 540);
+      expect(run.awardSocial(DEVON, s, `d${String(day)}`)?.day).toBe(day);
+    }
+    expect(run.socialTexts(DEVON)).toHaveLength(5);
   });
 
   it("keeps social capital in the day checkpoint", () => {
@@ -188,10 +192,8 @@ describe("Social capital in a run", () => {
   it("gives the scorer the people bank's leanings", () => {
     const run = new WorkWeekRun(files(), 7);
     expect(run.socialLeanings(DEVON)).toMatchObject({ assertiveness: "0..+3" });
-    expect(Object.keys(run.socialLeanings("sam-in-kitchen")).sort()).toEqual([
-      "conventionality",
-      "warmth",
-    ]);
+    // Sam gives only two axes of their own; the rest comes from the personality's ranges.
+    expect(run.socialLeanings("sam-in-kitchen")).toMatchObject({ competence: "-2..-1" });
   });
 });
 

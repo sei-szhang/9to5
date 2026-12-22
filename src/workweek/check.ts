@@ -1,3 +1,4 @@
+import { greetingPoolsFor } from "./personality";
 import { checkEndings } from "./endings";
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
@@ -150,9 +151,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
 function checkGreeter(f: ScenarioFiles, c: CoworkerPlacement, out: Out): void {
   const person = f.peopleBank.people.find((p) => p.id === c.personId);
   if (!person) return;
-  const has = f.dialogueBank.linePools.some(
-    (p) => p.use === "greeting" && p.personalityId === person.personalityId && p.lines.length > 0,
-  );
+  const has = greetingPoolsFor(f.dialogueBank, person).some((p) => p.lines.length > 0);
   if (!has) {
     out.push({
       file: f.setup.files.setup,
@@ -265,7 +264,15 @@ function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
         message: `Unknown personality "${p.personalityId}".`,
       });
     }
-  for (const p of f.peopleBank.people)
+  for (const p of f.peopleBank.personalities)
+    if (p.color === undefined && p.capital === undefined) {
+      out.push({
+        file: f.setup.files.peopleBank,
+        id: p.id,
+        message: "A personality needs a color or a capital.",
+      });
+    }
+  for (const p of [...f.peopleBank.personalities, ...f.peopleBank.people])
     for (const [axis, ranges] of Object.entries(p.socialCapital ?? {}))
       ranges.forEach((r, i) => {
         if (r.min > r.max)
@@ -275,6 +282,10 @@ function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
             message: `Social capital range ${String(i + 1)} of ${axis} has min ${String(r.min)} above max ${String(r.max)}.`,
           });
       });
+  checkDialogue(f, personalities, out);
+}
+
+function checkDialogue(f: ScenarioFiles, personalities: ReadonlySet<string>, out: Out): void {
   const file = f.setup.files.dialogueBank;
   const pools = f.dialogueBank.linePools;
   duplicates(
@@ -289,9 +300,17 @@ function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
     "prompt",
     out,
   );
-  for (const p of pools) {
-    if (!personalities.has(p.personalityId))
+  const people = new Set(f.peopleBank.people.map((p) => p.id));
+  const checkOwner = (p: { id: string; personalityId?: string; personId?: string }): void => {
+    if ((p.personalityId === undefined) === (p.personId === undefined))
+      out.push({ file, id: p.id, message: "Give exactly one of personalityId and personId." });
+    else if (p.personalityId !== undefined && !personalities.has(p.personalityId))
       out.push({ file, id: p.id, message: "Unknown personality." });
+    else if (p.personId !== undefined && !people.has(p.personId))
+      out.push({ file, id: p.id, message: `Unknown person "${p.personId}".` });
+  };
+  for (const p of pools) {
+    checkOwner(p);
     duplicates(
       file,
       p.lines.map((l) => `${p.id}/${l.id}`),
@@ -301,8 +320,7 @@ function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
   }
   const followUps = new Set(pools.filter((p) => p.use === "follow-up").map((p) => p.id));
   for (const p of f.dialogueBank.prompts) {
-    if (!personalities.has(p.personalityId))
-      out.push({ file, id: p.id, message: "Unknown personality." });
+    checkOwner(p);
     if (!followUps.has(p.followUpPoolId)) {
       out.push({ file, id: p.id, message: `Unknown follow-up pool "${p.followUpPoolId}".` });
     }

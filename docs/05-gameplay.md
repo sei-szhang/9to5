@@ -113,15 +113,20 @@ solved. Timed games wait while the Help confirm is open.
 
 - A coworker is a person from the people bank at an authored placement. Over their head: name and
   title, and a quest mark (§10). Clicking (within 1.8 m) opens their dialog with a portrait header.
+- **Personality type:** the person's personality, shown with its label and color. One may name a
+  social capital: its color is then that bar's color, and its ranges apply to everyone of the type
+  who gives none of their own. The People directory lists everyone and shows "Type: unknown" until
+  the player has been in the same room as that person (kept for the run, and in day save points).
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
   range, "YOU" and "REQ" marks and the day. Otherwise an ambient line.
-- **Work talk:** a prompt drawn for the coworker's personality, fixed for that coworker and day,
+- **Work talk:** a prompt drawn from the person's own prompts, or their personality's, fixed for that coworker and day,
   retired for the run once answered (another coworker's unused copy is redrawn once). Three
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. One seeded roll applies one. The conversation pays its
   EP, shows a follow-up line and may unlock (§6).
-- **Chat:** Enter, type, Enter. The nearest coworker within a 35° half-angle, 4 m cone in the same
+- **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they
+  speak. The nearest coworker within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
   bubble shows while waiting and further lines to them are refused. With no one in front: "No one
   in front of you. Face someone nearby and try again." With no LLM: "No one, not even AI, hears
@@ -132,12 +137,16 @@ solved. Timed games wait while the Help confirm is open.
   Walkers give way to the player for up to 3 s and use stairs and elevators.
 - **Social capital:** four axes with their own colors: competence (clueless–capable), warmth
   (cold–friendly), assertiveness (deferential–dominant), conventionality (rebel–corporate). One
-  award moves each by −10…+10. A coworker gives at most 3 awards per run, shown as gold circles.
-  With an LLM a second call scores the player's last message as that coworker would and must return
-  exactly four integers in JSON; repeats (word overlap ≥ 0.6) are not scored, an all-positive score
-  has its smallest axis set to 0, an all-zero score uses no award. Without one, **Test social
-  interaction** asks a three-answer question; the coworker's three preset ranges are mapped to the
-  answers at random (run seed) and the chosen one is rolled.
+  award moves each by −10…+10. There are two sources, counted apart.
+  - **Test social interaction**, with or without an LLM: at most 3 per coworker per run, shown as
+    gold circles. It asks a three-answer question; the coworker's three preset ranges are mapped to
+    the answers at random (run seed) and the chosen one is rolled.
+  - **AI chat**, with an LLM: one scored chat per coworker per day. A second call scores the
+    player's last message as that coworker would and must return exactly four integers in JSON;
+    repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
+    0; for a type with ranges, no axis then gains more than its highest or loses more than its
+    lowest preset; then half counts (`AI_CHAT_AWARD_FACTOR`, halves rounded away from zero). An
+    all-zero score leaves today's chat open.
 
 ## 9. Daily objectives, going home, endings
 

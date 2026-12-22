@@ -210,8 +210,8 @@ lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob`)
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
 | social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); a coworker's three preset ranges are mapped to the three answers at random; fewer than three questions repeat | None |
-| people-bank.json | Fictional people, personality display metadata, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, mapped to the answers at random on the run seed; the LLM scorer reads them as leanings) | Personality IDs |
-| dialogue-bank.json | Ambient and follow-up pools, work prompts, signed Reputation choices | Personality IDs and follow-up pool IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of competence, warmth, assertiveness, conventionality, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, mapped to the answers at random on the run seed; the LLM scorer reads them as leanings) | Personality IDs |
+| dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices | Personality or person IDs, and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
 | task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
@@ -285,12 +285,21 @@ A coworker placement may add `walk`; without it the coworker stays at `at` all d
 - Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
 - A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.
 
+## Personality types
+
+A personality has an `id` and a `label`, and a `color` or a `capital` (or both). `capital` names one social capital (`competence`, `warmth`, `assertiveness`, `conventionality`): the type is then shown in that bar's color and `color` is not used. It may carry `socialCapital` ranges, in the same shape as a person's; they apply to every person of the type, and a person's own ranges replace them axis by axis.
+
+Greetings, work talks and the AI chat manner follow the personality unless the person has their own:
+
+- `manner` on a person (people bank, up to 240 characters) replaces the personality label in chat prompts.
+- A greeting pool or work prompt in the dialogue bank names exactly one of `personalityId` and `personId`. A person who has greeting pools of their own uses only those; the same goes for work prompts. Meeting questions do not count.
+
 ## Greeting coworkers
 
 A coworker placement may add `"greets": true`. Once per game day that coworker says hello to the player, with no LLM: a bubble over their head and a line in the chat.
 
 - A coworker who is walking greets when the player enters their frontal cone (35° either side, 4 m, same room). One who stands still (or is between walks) greets when the player is within 2.5 m in the same room.
-- The line is drawn from a dialogue bank line pool with `"use": "greeting"` whose `personalityId` is the coworker's personality (all such pools are merged). Each greeter's personality needs at least one greeting pool with lines.
+- The line is drawn from the dialogue bank line pools with `"use": "greeting"` for the person, or else for their personality (all such pools are merged). Each greeter needs at least one of them with lines.
 - A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
 
 ## Validation beyond JSON Schema
@@ -358,7 +367,7 @@ Besides the Full Scenario Test, `content/test/test-minigames/` ("Test: Minigames
 
 1. Start from a copy of the Full Scenario Test or **Create scenario**. Load the blueprint by itself and check the architecture and IDs.
 2. Author the furnishing bank and fixed layout. Walk from each starting office to every interactive approach and test doors. Iterate on furnishing layout independently of the work schedule. Assign color presets with the separate building finishes file. Keep physical decor in the furnishing layout. Use plans, dimensions and stable placement IDs to describe wanted changes.
-3. Add fictional people, personality colors and labels. Use one distinct work stance per personality and author plausible tradeoffs with both positive and negative Reputation choices. Add ambient and follow-up lines in their own role-specific pools. Avoid a universal “correct” Reputation response.
+3. Add fictional people and personality types (a capital and ranges, or a color and a label). Use one distinct work stance per personality and author plausible tradeoffs with both positive and negative Reputation choices. Add ambient and follow-up lines in their own role-specific pools. Avoid a universal “correct” Reputation response.
 4. Author clearly tagged trivia and use prebuilt puzzle banks. Five plausible choices with one clear answer, an explanation, and a source when applicable make factual questions reviewable. Fit question subject and wording to the task context. For minigames, use the supplied fixtures or offline banks and generators (doc 05 §7).
 5. Create reusable tasks first, then wire them to weekday Inbox or coworker offers with visible deadlines. Put actual times, room bindings, allowed meeting candidates and task availability in setup files. Chain tasks with `requires` and group them with `epicId` and an entry in `epics`; offer each step on the same day as, or after, the step before it. Offer meetings with an email (`meetingCandidateId`) or a coworker day (`meetingOffer`); only accepted meetings reach the calendar, and meetings may overlap.
 6. Validate before sharing it. Test with fixed selections first, then add banks large enough for seeded variety. Load different seeds to verify diversity while the fixed layout stays consistent.

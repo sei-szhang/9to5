@@ -7,7 +7,7 @@ import type { PictureSpec } from "../world";
 import type { Levels, MinigameType } from "./minigames/types";
 import type { PersonLookInput } from "../core";
 import type { ManualWindow } from "../world";
-import type { SocialQuestionBank, SocialRanges } from "./social";
+import type { SocialAxis, SocialQuestionBank, SocialRanges } from "./social";
 
 /** A workday. */
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
@@ -322,7 +322,12 @@ export interface PeopleBank {
   readonly personalities: readonly {
     readonly id: string;
     readonly label: string;
-    readonly color: string;
+    /** Left out when `capital` is given: the capital's bar color is shown (SCR-670). */
+    readonly color?: string | undefined;
+    /** The social capital this type stands for (SCR-670). */
+    readonly capital?: SocialAxis | undefined;
+    /** Preset ranges for everyone of this type; a person's own axis wins. */
+    readonly socialCapital?: Partial<SocialRanges> | undefined;
   }[];
   readonly people: readonly {
     readonly id: string;
@@ -331,6 +336,8 @@ export interface PeopleBank {
     readonly personalityId: string;
     /** Looks (SCR-052); any field left out takes the default figure's. */
     readonly person?: PersonLookInput | undefined;
+    /** How they speak in AI chat; without it, the personality's label (SCR-670). */
+    readonly manner?: string | undefined;
     /**
      * Social capital preset ranges (SCR-090): three ranges per axis for the rolls of "Test social
      * interaction" without an LLM, and the coworker's leanings in the LLM scoring prompt.
@@ -356,7 +363,9 @@ export interface ReputationOutcome {
 /** A work conversation prompt: exactly three lettered choices that each risk Reputation. */
 export interface DialoguePrompt {
   readonly id: string;
-  readonly personalityId: string;
+  /** Exactly one of `personalityId` (everyone of that type) and `personId` (one person). */
+  readonly personalityId?: string;
+  readonly personId?: string;
   readonly question: string;
   readonly choices: readonly {
     readonly id: string;
@@ -373,7 +382,8 @@ export interface DialogueBank {
   readonly format: "9to5-dialogue-bank";
   readonly linePools: readonly {
     readonly id: string;
-    readonly personalityId: string;
+    readonly personalityId?: string;
+    readonly personId?: string;
     readonly use: "ambient" | "follow-up" | "greeting";
     readonly lines: readonly DialogueLine[];
   }[];

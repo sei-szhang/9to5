@@ -621,7 +621,7 @@ function chatPeople(scene: SessionScene | undefined): ChatPerson[] {
     id: c.id,
     name: c.name,
     title: c.title,
-    personality: c.personality.label,
+    personality: c.manner ?? c.personality.label,
     get floorId() {
       return c.floorId;
     },
@@ -807,6 +807,7 @@ interface SessionSetters {
   readonly openMap: () => void;
   readonly openSpot: (id: string) => void;
   readonly greet: (id: string) => void;
+  readonly see: (ids: readonly string[]) => void;
   readonly pickup: (id: string) => void;
   readonly enterRoom: (floorId: string, roomId: string) => void;
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
@@ -849,8 +850,11 @@ function spotHandlers(
   props: PlayScreenProps,
   recap: Recap,
   ww: PlayWorkWeek,
-): Pick<SessionSetters, "openSpot" | "pickup" | "enterRoom"> {
+): Pick<SessionSetters, "openSpot" | "see" | "pickup" | "enterRoom"> {
   return {
+    see: (ids) => {
+      ww.run?.see(ids);
+    },
     openSpot: (id) => {
       logInteraction(props, recap, id, ww.openSpot);
     },
@@ -919,6 +923,7 @@ function useGameSession(
           access: set.access,
           onSpot: set.openSpot,
           onGreet: set.greet,
+          onSee: set.see,
           onPickup: set.pickup,
           onEnterRoom: set.enterRoom,
           stats: set.recap.stats,

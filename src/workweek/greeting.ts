@@ -69,3 +69,12 @@ export class GreetingWatcher {
     return out;
   }
 }
+
+/** The coworkers in the player's room now: the player has seen them (SCR-670). */
+export function inSameRoom(player: GreetPlayer, poses: Iterable<GreeterPose>): string[] {
+  if (player.roomId === undefined) return [];
+  const out: string[] = [];
+  for (const p of poses)
+    if (p.floorId === player.floorId && p.roomId === player.roomId) out.push(p.id);
+  return out;
+}

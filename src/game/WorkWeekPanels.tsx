@@ -383,48 +383,47 @@ function SocialPanel(props: {
         </span>{" "}
         <span data-testid="social-count">
           {left > 0
-            ? `${String(left)} of ${String(SOCIAL_AWARD_CAP)} left this run`
-            : "No more this run"}
+            ? `${String(left)} of ${String(SOCIAL_AWARD_CAP)} questions left this run`
+            : "No more questions this run"}
         </span>
       </p>
       {props.llmOn ? (
-        left > 0 ? (
-          <p class="ww-social__hint">Chat with {props.name} (Enter) to earn social capital.</p>
-        ) : null
-      ) : (
-        <>
-          {asked && asking ? (
-            <div class="ww-social__question" data-testid="social-question">
-              <p>{asked.question.question}</p>
-              {asked.question.answers.map((ans, i) => (
-                <button
-                  key={ans.id}
-                  type="button"
-                  class="computer__button"
-                  data-testid={`social-answer-${String(i)}`}
-                  onClick={() => {
-                    run.testSocial(coworkerId, i);
-                    setAsking(false);
-                  }}
-                >
-                  {`${"ABC"[i] ?? ""}. ${ans.text}`}
-                </button>
-              ))}
-            </div>
-          ) : (
+        <p class="ww-social__hint" data-testid="social-chat-hint">
+          {run.chatScoredToday(coworkerId)
+            ? `Today's chat with ${props.name} has counted.`
+            : `Chat with ${props.name} (Enter): one chat a day can also count.`}
+        </p>
+      ) : null}
+      {asked && asking ? (
+        <div class="ww-social__question" data-testid="social-question">
+          <p>{asked.question.question}</p>
+          {asked.question.answers.map((ans, i) => (
             <button
+              key={ans.id}
               type="button"
               class="computer__button"
-              data-testid="social-test"
-              disabled={left <= 0}
+              data-testid={`social-answer-${String(i)}`}
               onClick={() => {
-                setAsking(true);
+                run.testSocial(coworkerId, i);
+                setAsking(false);
               }}
             >
-              Test social interaction
+              {`${"ABC"[i] ?? ""}. ${ans.text}`}
             </button>
-          )}
-        </>
+          ))}
+        </div>
+      ) : (
+        <button
+          type="button"
+          class="computer__button"
+          data-testid="social-test"
+          disabled={left <= 0}
+          onClick={() => {
+            setAsking(true);
+          }}
+        >
+          Test social interaction
+        </button>
       )}
       {rolls.length > 0 ? <SocialRolls rolls={rolls} /> : null}
     </section>

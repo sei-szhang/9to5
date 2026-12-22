@@ -43,6 +43,8 @@ export interface CoworkerVisual {
   /** Job title shown under the name (empty hides it). */
   readonly title?: string;
   readonly personality: { readonly label: string; readonly color: string };
+  /** How they speak in AI chat, when the person has their own (SCR-670). */
+  readonly manner?: string;
   /** Looks (height, size, colors, hair, face); the default figure when unset. */
   readonly look?: PersonLookInput | undefined;
   /** Walks around, and may arrive from another floor (SCR-450). */

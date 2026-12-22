@@ -17,6 +17,7 @@ import {
   roomCenter,
   floorPictures,
   roomMarkId,
+  personalityLook,
 } from "../workweek";
 import type { ComputerStation } from "./computer";
 import type { MapMarker } from "./discovery";
@@ -130,7 +131,8 @@ function coworkerVisual(
     walker: pose.walker,
     name: person?.name ?? c.placement.id,
     title: person?.title ?? "",
-    personality: { label: personality?.label ?? "", color: personality?.color ?? "#888888" },
+    personality: personalityLook(personality),
+    ...(person?.manner ? { manner: person.manner } : {}),
     look: person?.person,
   };
 }

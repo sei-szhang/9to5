@@ -1150,3 +1150,21 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: in first person a coworker's name label, availability badge, social capital circles, quest mark and speech bubble show only while a sight line from the eye reaches their head or body. Walls, lintels, shut doors and columns block it; open doors and windows do not; furniture does not count. The whole label shows or hides (it is never cut in half by a wall), and a hidden label cannot be clicked. Third person is unchanged.
 - Reason: human reported labels showing through walls.
 - Impact on other modules / phases: `render` only (`sight.ts`). No data format change.
+
+## SCR-670: Personality types
+
+- Date / milestone: 2026-12-22 / Launch Week mechanics.
+- Status: implemented.
+- Spec sections affected: 03-data-model.md (run state); 04-scenario-format.md ("Personality types", people and dialogue banks); 05-gameplay.md §8.
+- Change: a personality may name one social capital (`capital`) and carry `socialCapital` ranges for everyone of the type; `color` is optional when it has a capital. A person may set `manner`. Greeting pools and work prompts may name a `personId` instead of a `personalityId`. The People directory shows each person's type, as "unknown" until the player has been in the same room. All fields are additions: existing scenarios load and play as before, apart from the directory line.
+- Reason: human asked for it in the Launch Week design review.
+- Impact on other modules / phases: `workweek` (new `personality.ts`), `game` (directory, sightings), Create from AI through the schemas.
+
+## SCR-671: One AI chat a day, beside the offline question
+
+- Date / milestone: 2026-12-22 / Launch Week mechanics.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §8 (social capital).
+- Change: "Test social interaction" stays when an LLM is connected (3 per coworker per run). The scored chat is counted apart: one per coworker per day, at half its points, and within the type's ranges when the type has them. Before, a connected LLM replaced the questions and shared the limit of 3.
+- Reason: human asked for both. The share of one half is Claude's suggestion, not yet confirmed (D-720).
+- Impact on other modules / phases: none on data formats. The circles over a head count the offline questions only.

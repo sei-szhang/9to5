@@ -9,6 +9,19 @@
       "difficulty": "easy",
       "zoneWidth": 0.24,
       "sweepSeconds": 1.4
+    },
+    {
+      "id": "stapler-shaky",
+      "difficulty": "hard",
+      "seconds": 30,
+      "hits": 4,
+      "presses": 7,
+      "zoneWidth": 0.18,
+      "sweepSeconds": 1.25,
+      "zoneSwing": 0.22,
+      "swingSeconds": 4,
+      "shrink": 0.9,
+      "surge": 0.35
     }
   ]
 }

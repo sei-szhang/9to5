@@ -54,6 +54,13 @@
           }
         }
       ]
+    },
+    {
+      "id": "memory-offsite",
+      "difficulty": "hard",
+      "seconds": 29,
+      "pairs": 7,
+      "preview": 3
     }
   ]
 }

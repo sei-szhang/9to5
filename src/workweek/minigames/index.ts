@@ -3,6 +3,7 @@ import { GAMES, type GameRules } from "./rules";
 import { MINIGAME_TYPES, type MinigameType } from "./types";
 
 export * from "./rules";
+export * from "./shared-levels";
 export * from "./types";
 
 /** Whether a game type is one of the minigames besides Sudoku. */

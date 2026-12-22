@@ -14,6 +14,8 @@ export interface GameProps<T extends MinigameType> {
   /** Progress saved earlier in this attempt, if any. */
   readonly saved: unknown;
   readonly save: (progress: unknown) => void;
+  /** True when the level's time ran out: the game ends with what is there (SCR-760). */
+  readonly timeUp: boolean;
   /** Ends the game with what the player did. */
   readonly done: (answer: unknown) => void;
   /** The scenario's coworkers, for the faces of Meeting Memory. */
@@ -33,6 +35,13 @@ export function useSaved<S>(
       setState(() => next);
     },
   ];
+}
+
+/** Calls `end` once when the time runs out on a board still being played. */
+export function useTimeUp(timeUp: boolean, over: boolean, end: () => void): void {
+  useEffect(() => {
+    if (timeUp && !over) end();
+  }, [timeUp]);
 }
 
 /** Calls `tick` with the seconds since the last frame while `running` and no menu is on top. */

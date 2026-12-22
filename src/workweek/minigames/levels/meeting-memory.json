@@ -1,0 +1,190 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "shared-meeting-memory",
+  "gameType": "meeting-memory",
+  "puzzles": [
+    {
+      "id": "meeting-memory-easy-01",
+      "difficulty": "easy",
+      "seconds": 30,
+      "pairs": 3,
+      "preview": 3
+    },
+    {
+      "id": "meeting-memory-easy-02",
+      "difficulty": "easy",
+      "seconds": 28,
+      "pairs": 3,
+      "preview": 3
+    },
+    {
+      "id": "meeting-memory-easy-03",
+      "difficulty": "easy",
+      "seconds": 28,
+      "pairs": 3,
+      "preview": 2
+    },
+    {
+      "id": "meeting-memory-easy-04",
+      "difficulty": "easy",
+      "seconds": 25,
+      "pairs": 3,
+      "preview": 2
+    },
+    {
+      "id": "meeting-memory-easy-05",
+      "difficulty": "easy",
+      "seconds": 25,
+      "pairs": 3,
+      "preview": 1
+    },
+    {
+      "id": "meeting-memory-easy-06",
+      "difficulty": "easy",
+      "seconds": 30,
+      "pairs": 4,
+      "preview": 3
+    },
+    {
+      "id": "meeting-memory-easy-07",
+      "difficulty": "easy",
+      "seconds": 28,
+      "pairs": 4,
+      "preview": 3
+    },
+    {
+      "id": "meeting-memory-easy-08",
+      "difficulty": "easy",
+      "seconds": 29,
+      "pairs": 4,
+      "preview": 2
+    },
+    {
+      "id": "meeting-memory-easy-09",
+      "difficulty": "easy",
+      "seconds": 27,
+      "pairs": 4,
+      "preview": 2
+    },
+    {
+      "id": "meeting-memory-easy-10",
+      "difficulty": "easy",
+      "seconds": 27,
+      "pairs": 4,
+      "preview": 1
+    },
+    { "id": "meeting-memory-medium-01", "difficulty": "medium", "seconds": 28, "pairs": 4 },
+    {
+      "id": "meeting-memory-medium-02",
+      "difficulty": "medium",
+      "seconds": 30,
+      "pairs": 5,
+      "preview": 3
+    },
+    {
+      "id": "meeting-memory-medium-03",
+      "difficulty": "medium",
+      "seconds": 30,
+      "pairs": 5,
+      "preview": 2
+    },
+    {
+      "id": "meeting-memory-medium-04",
+      "difficulty": "medium",
+      "seconds": 28,
+      "pairs": 5,
+      "preview": 2
+    },
+    {
+      "id": "meeting-memory-medium-05",
+      "difficulty": "medium",
+      "seconds": 28,
+      "pairs": 5,
+      "preview": 1
+    },
+    { "id": "meeting-memory-medium-06", "difficulty": "medium", "seconds": 29, "pairs": 5 },
+    { "id": "meeting-memory-medium-07", "difficulty": "medium", "seconds": 28, "pairs": 5 },
+    {
+      "id": "meeting-memory-medium-08",
+      "difficulty": "medium",
+      "seconds": 30,
+      "pairs": 6,
+      "preview": 3
+    },
+    {
+      "id": "meeting-memory-medium-09",
+      "difficulty": "medium",
+      "seconds": 30,
+      "pairs": 6,
+      "preview": 2
+    },
+    {
+      "id": "meeting-memory-medium-10",
+      "difficulty": "medium",
+      "seconds": 30,
+      "pairs": 6,
+      "preview": 1
+    },
+    { "id": "meeting-memory-hard-01", "difficulty": "hard", "seconds": 30, "pairs": 6 },
+    {
+      "id": "meeting-memory-hard-02",
+      "difficulty": "hard",
+      "seconds": 29,
+      "pairs": 6,
+      "preview": 2,
+      "swapEvery": 4
+    },
+    {
+      "id": "meeting-memory-hard-03",
+      "difficulty": "hard",
+      "seconds": 30,
+      "pairs": 6,
+      "swapEvery": 4
+    },
+    {
+      "id": "meeting-memory-hard-04",
+      "difficulty": "hard",
+      "seconds": 30,
+      "pairs": 6,
+      "swapEvery": 3
+    },
+    {
+      "id": "meeting-memory-hard-05",
+      "difficulty": "hard",
+      "seconds": 29,
+      "pairs": 7,
+      "preview": 3
+    },
+    { "id": "meeting-memory-hard-06", "difficulty": "hard", "seconds": 30, "pairs": 7 },
+    {
+      "id": "meeting-memory-hard-07",
+      "difficulty": "hard",
+      "seconds": 30,
+      "pairs": 7,
+      "swapEvery": 4
+    },
+    {
+      "id": "meeting-memory-hard-08",
+      "difficulty": "hard",
+      "seconds": 30,
+      "pairs": 8,
+      "preview": 3
+    },
+    {
+      "id": "meeting-memory-hard-09",
+      "difficulty": "hard",
+      "seconds": 30,
+      "pairs": 8,
+      "preview": 2
+    },
+    {
+      "id": "meeting-memory-hard-10",
+      "difficulty": "hard",
+      "seconds": 30,
+      "pairs": 8,
+      "preview": 2,
+      "swapEvery": 4
+    }
+  ]
+}

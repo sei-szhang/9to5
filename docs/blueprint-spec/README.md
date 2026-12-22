@@ -18,7 +18,7 @@ this repo.
 1. Give the AI the floor plans, the schema, the example and the instructions (Create from AI packs them).
 2. In the Scenario Editor, paste the result into the Blueprint tab and Validate.
 3. If there are problems, **Copy problem list**, paste it back to the AI and load the corrected file.
-4. With no errors, **Test in Play**. Keep the final file; it is the source of truth.
+4. With no errors, **Test in Play** from the **Test** tab. Keep the final file; it is the source of truth.
 
 ## Format in short
 

@@ -56,16 +56,62 @@
   border-color: #4a3aa8;
   background: #ece9fb;
 }
-.fp-floors {
+.fp-view {
+  min-width: 0;
+}
+.fp-floorbar {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
   margin-bottom: 0.5rem;
+}
+.fp-floorbar label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.fp-floorbar select {
+  max-width: 16rem;
 }
 .fp-svg {
   width: 100%;
   height: 70vh;
   background: #fff;
   border: 1px solid #ccc;
+  /* Drag and pinch move the map, not the page. */
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.fp-svg:active {
+  cursor: grabbing;
+}
+@media (max-width: 800px) {
+  .fp-svg {
+    height: 55vh;
+  }
+}
+.fp-flash {
+  fill: #ffb300;
+  stroke: #e65100;
+  stroke-width: 0.15;
+  pointer-events: none;
+  animation: fp-flash 0.8s ease-in-out infinite alternate;
+}
+@keyframes fp-flash {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-flash {
+    animation: none;
+    opacity: 0.55;
+  }
 }
 .fp-space {
   fill: #e9eef7;

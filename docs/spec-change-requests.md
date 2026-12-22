@@ -1315,3 +1315,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: the running game shows a draft's display settings at once (still stored only by Save settings). Tab order is Saves, Controls, Graphics and display, Language model, Game, Log, Data. Data is in the main menu's Settings only. The in-game dialog keeps its top in one place across tabs.
 - Reason: human asked.
 - Impact on other modules / phases: none on data formats.
+
+## SCR-740: Blueprint View and Test tabs rework
+
+- Date: 2026-12-22
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §5.
+- Change: the Blueprint's Validate, Save and Discard moved above the editor and its "Save Blueprint"
+  bar is gone. View picks the floor from a dropdown with the floor's counts beside it, can be dragged
+  and zoomed, and a room clicked twice opens the new **Test** tab, which now holds Test in Play.
+- Reason: human asked for it; many floor buttons ran over the problem list.
+- Impact on other modules / phases: none; editor only, no data format changes.

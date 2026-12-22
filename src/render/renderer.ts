@@ -22,7 +22,7 @@ import {
 } from "./camera-math";
 import { Character, type CharacterPose } from "./character";
 import { ConnectorLabels } from "./connector-labels";
-import { UseMarks, type Usable } from "./use-marks";
+import { UseMarks, type OverheadMark, type Usable } from "./use-marks";
 import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
 import { boxBatch, boxMatrix, planGeometry, unitBox, WallMesh } from "./meshes";
 import { PALETTE } from "./palette";
@@ -119,6 +119,8 @@ export interface RenderHandle {
   setDecor(decor: SceneDecor): void;
   /** The items that get an exclamation mark overhead; call before the first floor loads. */
   setUsables(items: readonly Usable[]): void;
+  /** Which usable items carry a quest mark, by item id. */
+  setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
   /** How many windows the loaded floor draws (SCR-180). */
   windowCount(): number;
   /** What each coworker's badge shows (undefined hides it). */
@@ -204,6 +206,7 @@ class ThreeRenderer implements RenderHandle {
   private connectorLabels: ConnectorLabels | undefined;
   private useMarks: UseMarks | undefined;
   private usables: readonly Usable[] = [];
+  private marks: ReadonlyMap<string, OverheadMark> = new Map();
   private ceiling: THREE.Mesh | undefined;
   private readonly outdoors = outdoorGround();
   private doorBatches: DoorBatch[] = [];
@@ -268,6 +271,11 @@ class ThreeRenderer implements RenderHandle {
 
   setUsables(items: readonly Usable[]): void {
     this.usables = items;
+  }
+
+  setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void {
+    this.marks = marks;
+    this.useMarks?.setMarks(marks);
   }
 
   loadFloor(model: FloorModel): void {
@@ -359,6 +367,7 @@ class ThreeRenderer implements RenderHandle {
       this.usables.filter((u) => u.floorId === model.floorId),
       this.elevation,
       model.wallHeightM,
+      this.marks,
     );
     this.useMarks.setHidden(this.hiddenRooms);
     group.add(this.useMarks.group);

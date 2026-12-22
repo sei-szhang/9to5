@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 import {
   coffeeObstacles,
   type Levels,
@@ -7,11 +7,11 @@ import {
   memoryFaces,
   type MemoryCard,
   shuffledOrder,
-  STAPLER_HITS,
-  STAPLER_PRESSES,
-  STAPLER_SECONDS,
-  staplerHit,
+  memoryPairs,
+  staplerCenter,
   staplerMarker,
+  staplerPresses,
+  staplerTargets,
   staplerZone,
 } from "../../workweek";
 import { Rng } from "../../core";
@@ -184,13 +184,15 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
 /** A marker sweeps a bar; staple while it is in the green zone. */
 export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
   const { level, helped } = props;
-  const [s, set] = useSaved(props, () => ({ started: false, t: 0, presses: [] as number[] }));
-  const hits = s.presses.filter((at) => staplerHit(level, helped, at)).length;
+  const [s, set] = useSaved(props, () => ({ started: false, t: 0, times: [] as number[] }));
+  const goal = staplerTargets(level);
+  const presses = staplerPresses(level, helped, s.times);
+  const hits = presses.filter((p) => p.hit).length;
   const running = s.started && !props.waiting && !props.over;
   useTicker(running, (dt) => {
     const t = s.t + dt;
     set({ ...s, t });
-    if (t >= STAPLER_SECONDS) props.done(s.presses);
+    if (t >= goal.seconds) props.done(s.times);
   });
   const press = (): void => {
     if (props.over) return;
@@ -199,33 +201,34 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
       return;
     }
     if (!running) return;
-    const at = staplerMarker(level, s.t);
-    const presses = [...s.presses, at];
-    set({ ...s, presses });
-    const good = hits + (staplerHit(level, helped, at) ? 1 : 0);
-    if (good >= STAPLER_HITS || presses.length >= STAPLER_PRESSES) props.done(presses);
+    const times = [...s.times, s.t];
+    set({ ...s, times });
+    const good = staplerPresses(level, helped, times).filter((p) => p.hit).length;
+    if (good >= goal.hits || times.length >= goal.presses) props.done(times);
   };
   useGameKeys([" "], press);
-  const zone = staplerZone(level, helped);
-  const last = s.presses[s.presses.length - 1];
-  const stapled = last !== undefined && staplerHit(level, helped, last);
+  const zone = staplerZone(level, helped, hits);
+  const stapled = presses[presses.length - 1]?.hit;
   return (
     <>
       <p class="mg__count">
-        Hits {hits} of {STAPLER_HITS} · presses left {STAPLER_PRESSES - s.presses.length}
+        Hits {hits} of {goal.hits} · presses left {goal.presses - s.times.length}
       </p>
       <div class="mg__staple">
         <div class="mg__bar">
-          <div class="mg__zone" style={{ left: percent(0.5 - zone / 2), width: percent(zone) }} />
+          <div
+            class="mg__zone"
+            style={{ left: percent(staplerCenter(level, s.t) - zone / 2), width: percent(zone) }}
+          />
           <div class="mg__marker" style={{ left: percent(staplerMarker(level, s.t)) }} />
         </div>
         {/* Where each staple landed, under the bar; the newest is the largest. */}
         <div class="mg__hits" aria-hidden="true">
-          {s.presses.map((at, i) => (
+          {presses.map((p, i) => (
             <span
               key={i}
-              class={`mg__hit${staplerHit(level, helped, at) ? " is-right" : " is-wrong"}${i === s.presses.length - 1 ? " is-last" : ""}`}
-              style={{ left: percent(at) }}
+              class={`mg__hit${p.hit ? " is-right" : " is-wrong"}${i === presses.length - 1 ? " is-last" : ""}`}
+              style={{ left: percent(p.at) }}
             >
               ▲
             </span>
@@ -233,22 +236,22 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
         </div>
       </div>
       <p
-        key={s.presses.length}
+        key={s.times.length}
         class={`mg__toast${stapled ? " is-good" : " is-bad"}`}
         aria-live="polite"
       >
-        {last === undefined ? "" : stapled ? "✓ Ka-chunk!" : "✗ Missed"}
+        {stapled === undefined ? "" : stapled ? "✓ Ka-chunk!" : "✗ Missed"}
       </p>
       {/* Pointer down, not click: the press counts the moment the finger lands. */}
       <button type="button" class="computer__button mg__big" onPointerDown={press}>
         {s.started ? "Staple!" : "Start"}
       </button>
-      <TimerBar left={STAPLER_SECONDS - s.t} total={STAPLER_SECONDS} label="left" />
+      <TimerBar left={goal.seconds - s.t} total={goal.seconds} label="left" />
     </>
   );
 }
 
-const SPARE_FACES = ["☕", "📎", "🖨️", "🌵"];
+const SPARE_FACES = ["☕", "📎", "🖨️", "🌵", "🗂️", "💡", "🔑", "⏰"];
 
 /** One card of Meeting Memory: a coworker's face and name once it is up. */
 function Card(props: {
@@ -256,6 +259,7 @@ function Card(props: {
   readonly person: MemoryCard | undefined;
   readonly up: boolean;
   readonly state: string;
+  readonly size: number;
   readonly onFlip: () => void;
 }): JSX.Element {
   const { face, person, up } = props;
@@ -271,7 +275,7 @@ function Card(props: {
         "?"
       ) : person ? (
         <>
-          <Avatar look={person.look} size={56} />
+          <Avatar look={person.look} size={props.size} />
           <span class="mg__name">{person.label}</span>
         </>
       ) : (
@@ -281,70 +285,139 @@ function Card(props: {
   );
 }
 
-/** Flip two cards at a time to match the pairs of coworker faces. */
-export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
-  const { level, people } = props;
-  const [s, set] = useSaved(props, () => ({
-    t: 0,
-    open: [] as number[],
-    matched: [] as number[],
-    helped: false,
-  }));
-  const [peek, setPeek] = useState(0);
-  const rng = new Rng(props.seed);
-  const faces = memoryFaces(level, people, rng);
-  const cards = shuffledOrder(8, rng).map((i) => i % 4);
-  const card = (i: number): number => cards[i] ?? 0;
-  const started = s.t > 0 || s.open.length > 0;
+/** Two face-down cards to change places after a miss, drawn from the seed. */
+function swapped(order: readonly number[], matched: readonly number[], rng: Rng): number[] {
+  const hidden = order.flatMap((face, i) => (matched.includes(face) ? [] : [i]));
+  const a = hidden[rng.int(0, hidden.length - 1)] ?? 0;
+  const others = hidden.filter((i) => order[i] !== order[a]);
+  const b = others[rng.int(0, others.length - 1)];
+  if (b === undefined) return [...order];
+  const next = [...order];
+  [next[a], next[b]] = [next[b] ?? 0, next[a] ?? 0];
+  return next;
+}
+
+/** What Meeting Memory keeps while its window is closed. */
+interface MemoryState {
+  readonly started: boolean;
+  readonly t: number;
+  readonly open: readonly number[];
+  readonly matched: readonly number[];
+  readonly helped: boolean;
+  /** Seconds left of every card being shown. */
+  readonly peek: number;
+  readonly misses: number;
+  /** The face under each card. */
+  readonly order: readonly number[];
+  /** Cards that have just changed places. */
+  readonly moved: readonly number[];
+}
+
+/** Runs the time: the look at the start, the cards that turn back and, on some levels, swap. */
+function useMemoryClock(
+  props: GameProps<"meeting-memory">,
+  s: MemoryState,
+  set: (next: MemoryState) => void,
+  pairs: number,
+): void {
+  const { level } = props;
   const mismatch = s.open.length === 2;
-  useEffect(() => {
-    if (!props.helped || s.helped) return;
-    setPeek(2);
-    set({ ...s, helped: true });
-  }, [props.helped]);
+  const running = s.t > 0 || s.open.length > 0 || s.peek > 0 || (s.started && !!level.preview);
   const flipBack = useRef(0);
-  useTicker((started || peek > 0) && !props.waiting && !props.over, (dt) => {
-    if (peek > 0) {
-      setPeek(Math.max(0, peek - dt));
+  useEffect(() => {
+    if (!mismatch) flipBack.current = 0;
+  }, [mismatch]);
+  useTicker(running && !props.waiting && !props.over, (dt) => {
+    if (s.peek > 0) {
+      set({ ...s, peek: Math.max(0, s.peek - dt) });
       return;
     }
     const t = s.t + dt;
-    let open = s.open;
+    let { open, order, moved, misses } = s;
     if (mismatch) {
       flipBack.current += dt;
-      if (flipBack.current >= 0.8) open = [];
+      if (flipBack.current >= 0.8) {
+        open = [];
+        misses += 1;
+        const every = level.swapEvery ?? 0;
+        moved = [];
+        if (every > 0 && misses % every === 0) {
+          order = swapped(s.order, s.matched, new Rng(props.seed + misses));
+          moved = order.flatMap((face, i) => (face === s.order[i] ? [] : [i]));
+        }
+      }
     }
-    set({ ...s, t, open });
-    if (t >= level.seconds) props.done(s.matched.length);
+    set({ ...s, t, open, order, moved, misses });
+    if (t >= level.seconds && pairs > s.matched.length) props.done(s.matched.length);
   });
+}
+
+/** Columns of the card table for this many cards. */
+const columnsFor = (cards: number): number => (cards === 6 ? 3 : cards === 10 ? 5 : 4);
+
+/** Flip two cards at a time to match the pairs of coworker faces. */
+export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
+  const { level, people } = props;
+  const pairs = memoryPairs(level);
+  const rng = new Rng(props.seed);
+  const faces = memoryFaces(level, people, rng);
+  const [s, set] = useSaved<MemoryState>(props, () => ({
+    started: !level.preview,
+    t: 0,
+    open: [],
+    matched: [],
+    helped: false,
+    peek: 0,
+    misses: 0,
+    order: shuffledOrder(pairs * 2, rng).map((i) => i % pairs),
+    moved: [],
+  }));
+  const card = (i: number): number => s.order[i] ?? 0;
+  const mismatch = s.open.length === 2;
+  useMemoryClock(props, s, set, pairs);
   const flip = (i: number): void => {
-    if (props.over || peek > 0 || mismatch || s.open.includes(i) || s.matched.includes(card(i)))
+    if (props.over || s.peek > 0 || mismatch || s.open.includes(i) || s.matched.includes(card(i)))
       return;
     const open = [...s.open, i];
     const [a, b] = open;
     if (a !== undefined && b !== undefined && card(a) === card(b)) {
       const matched = [...s.matched, card(a)];
-      set({ ...s, open: [], matched });
-      if (matched.length === 4) props.done(4);
+      set({ ...s, open: [], moved: [], matched });
+      if (matched.length === pairs) props.done(pairs);
     } else {
-      flipBack.current = 0;
-      set({ ...s, open });
+      set({ ...s, open, moved: [] });
     }
   };
+  if (!s.started && !props.over) {
+    return (
+      <Start
+        label={`Start (${String(pairs)} pairs)`}
+        onStart={() => {
+          set({ ...s, started: true, peek: level.preview ?? 0 });
+        }}
+      />
+    );
+  }
   return (
     <>
-      <p class="mg__count">Pairs {s.matched.length} of 4</p>
-      <div class="mg__cards">
-        {cards.map((face, i) => {
+      <p class="mg__count">
+        Pairs {s.matched.length} of {pairs}
+        {s.peek > 0 ? " · remember them" : s.moved.length > 0 ? " · two cards moved!" : ""}
+      </p>
+      <div
+        class={`mg__cards${pairs > 4 ? " is-many" : ""}`}
+        style={{ "--mg-columns": columnsFor(pairs * 2) }}
+      >
+        {s.order.map((face, i) => {
           const matched = s.matched.includes(face);
-          const up = props.over || peek > 0 || s.open.includes(i) || matched;
-          const person = faces[face];
+          const up = props.over || s.peek > 0 || s.open.includes(i) || matched;
           return (
             <Card
               key={i}
               face={face}
-              person={person}
-              state={`${up ? " is-up" : ""}${matched ? " is-matched" : ""}${mismatch && s.open.includes(i) ? " is-nope" : ""}`}
+              person={faces[face]}
+              size={pairs > 4 ? 40 : 56}
+              state={`${up ? " is-up" : ""}${matched ? " is-matched" : ""}${mismatch && s.open.includes(i) ? " is-nope" : ""}${s.moved.includes(i) ? " is-moved" : ""}`}
               up={up}
               onFlip={() => {
                 flip(i);
@@ -358,7 +431,7 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
   );
 }
 
-/** Seconds an obstacle is in sight before it reaches the cup. */
+/** Seconds an obstacle is in sight before it reaches the cup, unless a level sets its own. */
 const LOOK_AHEAD = 1.8;
 
 /** The middle of a hallway lane, as a CSS offset. */
@@ -370,6 +443,7 @@ function Hall(props: {
   readonly t: number;
   readonly lane: number;
   readonly spills: number;
+  readonly sight: number;
   readonly onStart: (() => void) | undefined;
 }): JSX.Element {
   const { t, spills } = props;
@@ -382,16 +456,18 @@ function Hall(props: {
         </div>
       ) : null}
       {props.obstacles
-        .filter((o) => o.at >= t && o.at - t <= LOOK_AHEAD)
-        .map((o) => (
-          <div
-            key={o.index}
-            class="mg__obstacle"
-            style={{ left: laneAt(o.lane), top: percent((1 - (o.at - t) / LOOK_AHEAD) * 0.85) }}
-          >
-            📦
-          </div>
-        ))}
+        .filter((o) => o.at >= t && o.at - t <= props.sight)
+        .flatMap((o) =>
+          o.lanes.map((lane) => (
+            <div
+              key={`${String(o.index)}-${String(lane)}`}
+              class="mg__obstacle"
+              style={{ left: laneAt(lane), top: percent((1 - (o.at - t) / props.sight) * 0.85) }}
+            >
+              📦
+            </div>
+          )),
+        )}
       <div class="mg__cup" style={{ left: laneAt(props.lane) }}>
         ☕
       </div>
@@ -426,7 +502,7 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
   useGameKeys(["ArrowLeft", "ArrowRight"], (k) => {
     steer(k === "ArrowLeft" ? -1 : 1);
   });
-  const spills = obstacles.filter((o) => s.lanes[o.index] === o.lane).length;
+  const spills = obstacles.filter((o) => o.lanes.includes(s.lanes[o.index] ?? -1)).length;
   return (
     <>
       <p class="mg__count">Spills {spills}</p>
@@ -435,6 +511,7 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
         t={s.t}
         lane={s.lane}
         spills={spills}
+        sight={level.sight ?? LOOK_AHEAD}
         onStart={
           s.started
             ? undefined

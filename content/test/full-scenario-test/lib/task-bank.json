@@ -509,7 +509,8 @@
             "copier-tray"
           ]
         },
-        "placeKey": "test-bench"
+        "placeKey": "test-bench",
+        "seconds": 25
       },
       "reward": {
         "ep": 3,

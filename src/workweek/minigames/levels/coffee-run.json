@@ -1,0 +1,354 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "shared-coffee-run",
+  "gameType": "coffee-run",
+  "puzzles": [
+    {
+      "id": "coffee-run-easy-01",
+      "difficulty": "easy",
+      "seconds": 20,
+      "sight": 2.2,
+      "obstacles": [0, 1, 0, 2, 0]
+    },
+    {
+      "id": "coffee-run-easy-02",
+      "difficulty": "easy",
+      "seconds": 18,
+      "sight": 2.2,
+      "obstacles": [2, 2, 2, 0, 0]
+    },
+    {
+      "id": "coffee-run-easy-03",
+      "difficulty": "easy",
+      "seconds": 20,
+      "sight": 2.1,
+      "obstacles": [2, 0, 0, 0, 2, 1]
+    },
+    {
+      "id": "coffee-run-easy-04",
+      "difficulty": "easy",
+      "seconds": 18,
+      "sight": 2.1,
+      "obstacles": [1, 0, 0, 0, 1, 0]
+    },
+    {
+      "id": "coffee-run-easy-05",
+      "difficulty": "easy",
+      "seconds": 19,
+      "sight": 2,
+      "obstacles": [0, 0, 1, 2, 1, 2, 2]
+    },
+    {
+      "id": "coffee-run-easy-06",
+      "difficulty": "easy",
+      "seconds": 18,
+      "sight": 2,
+      "obstacles": [1, 1, 0, 0, 1, 2, 2]
+    },
+    {
+      "id": "coffee-run-easy-07",
+      "difficulty": "easy",
+      "seconds": 19,
+      "sight": 1.9,
+      "obstacles": [2, 2, 2, 1, 2, 2, 2, 1]
+    },
+    {
+      "id": "coffee-run-easy-08",
+      "difficulty": "easy",
+      "seconds": 18,
+      "sight": 1.9,
+      "obstacles": [2, 1, 1, 2, 1, 2, 0, 2]
+    },
+    {
+      "id": "coffee-run-easy-09",
+      "difficulty": "easy",
+      "seconds": 19,
+      "sight": 1.8,
+      "obstacles": [0, 1, 0, 0, 2, 1, 0, 2, 0]
+    },
+    {
+      "id": "coffee-run-easy-10",
+      "difficulty": "easy",
+      "seconds": 18,
+      "sight": 1.8,
+      "obstacles": [1, 0, 0, 2, 1, 0, 2, 1, 0]
+    },
+    {
+      "id": "coffee-run-medium-01",
+      "difficulty": "medium",
+      "seconds": 20,
+      "sight": 1.8,
+      "obstacles": [1, 0, 2, 2, 2, [0, 2], 1, 2, 2, 0]
+    },
+    {
+      "id": "coffee-run-medium-02",
+      "difficulty": "medium",
+      "seconds": 19,
+      "sight": 1.8,
+      "obstacles": [1, 2, [1, 2], 0, 2, [0, 2], 2, 0, 1, 2]
+    },
+    {
+      "id": "coffee-run-medium-03",
+      "difficulty": "medium",
+      "seconds": 20,
+      "sight": 1.7,
+      "obstacles": [1, 1, 2, [0, 2], 1, 1, 0, 2, [0, 2], 2, 2]
+    },
+    {
+      "id": "coffee-run-medium-04",
+      "difficulty": "medium",
+      "seconds": 19,
+      "sight": 1.7,
+      "obstacles": [2, [1, 2], 0, 1, 1, 0, 2, 1, [0, 1], [1, 2], 1]
+    },
+    {
+      "id": "coffee-run-medium-05",
+      "difficulty": "medium",
+      "seconds": 20,
+      "sight": 1.7,
+      "obstacles": [0, [0, 1], 2, [1, 2], [1, 2], 0, 0, 2, 0, 1, 2, 2]
+    },
+    {
+      "id": "coffee-run-medium-06",
+      "difficulty": "medium",
+      "seconds": 19,
+      "sight": 1.6,
+      "obstacles": [2, 1, 2, 2, 1, [0, 2], 0, 0, 1, [0, 2], 1, [0, 2]]
+    },
+    {
+      "id": "coffee-run-medium-07",
+      "difficulty": "medium",
+      "seconds": 20,
+      "sight": 1.6,
+      "obstacles": [[1, 2], 2, 2, 2, 1, 0, 1, 2, [0, 1], 2, 0, [0, 1], 2]
+    },
+    {
+      "id": "coffee-run-medium-08",
+      "difficulty": "medium",
+      "seconds": 19,
+      "sight": 1.6,
+      "obstacles": [2, 1, 2, [0, 2], [1, 2], 0, 1, 1, [1, 2], [1, 2], 2, 2, 2]
+    },
+    {
+      "id": "coffee-run-medium-09",
+      "difficulty": "medium",
+      "seconds": 20,
+      "sight": 1.5,
+      "obstacles": [0, [0, 2], 0, 1, 2, [0, 2], 0, 1, 2, [1, 2], 0, [0, 2], 2, 0]
+    },
+    {
+      "id": "coffee-run-medium-10",
+      "difficulty": "medium",
+      "seconds": 19,
+      "sight": 1.5,
+      "obstacles": [1, [1, 2], 1, [1, 2], [0, 1], 1, 2, 0, [1, 2], 0, 0, 2, 2, [0, 2]]
+    },
+    {
+      "id": "coffee-run-hard-01",
+      "difficulty": "hard",
+      "seconds": 19,
+      "sight": 1.5,
+      "obstacles": [2, 1, [0, 2], 2, [0, 2], [1, 2], 2, 0, [0, 1], [1, 2], 0, 2, 1, 2, 1]
+    },
+    {
+      "id": "coffee-run-hard-02",
+      "difficulty": "hard",
+      "seconds": 19,
+      "sight": 1.4,
+      "obstacles": [1, 1, [1, 2], 2, [0, 2], 0, 2, 1, 2, [0, 1], 0, [0, 1], [1, 2], [0, 1], 2]
+    },
+    {
+      "id": "coffee-run-hard-03",
+      "difficulty": "hard",
+      "seconds": 19,
+      "sight": 1.4,
+      "obstacles": [1, 0, 2, [0, 1], 1, [0, 1], [1, 2], 0, [0, 2], 1, 1, 2, 2, [0, 1], 0, [0, 1]]
+    },
+    {
+      "id": "coffee-run-hard-04",
+      "difficulty": "hard",
+      "seconds": 19,
+      "sight": 1.4,
+      "obstacles": [
+        2,
+        1,
+        [1, 2],
+        2,
+        1,
+        [1, 2],
+        2,
+        2,
+        [0, 1],
+        [0, 2],
+        [0, 1],
+        2,
+        [0, 1],
+        1,
+        1,
+        [0, 2]
+      ]
+    },
+    {
+      "id": "coffee-run-hard-05",
+      "difficulty": "hard",
+      "seconds": 20,
+      "sight": 1.3,
+      "obstacles": [
+        [0, 1],
+        [0, 1],
+        0,
+        [1, 2],
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        [0, 2],
+        [0, 1],
+        [1, 2],
+        [1, 2],
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "coffee-run-hard-06",
+      "difficulty": "hard",
+      "seconds": 19,
+      "sight": 1.3,
+      "obstacles": [
+        1,
+        2,
+        [1, 2],
+        [0, 1],
+        [0, 2],
+        0,
+        1,
+        [1, 2],
+        0,
+        [0, 1],
+        [0, 2],
+        2,
+        [0, 1],
+        2,
+        1,
+        [0, 1],
+        2
+      ]
+    },
+    {
+      "id": "coffee-run-hard-07",
+      "difficulty": "hard",
+      "seconds": 19,
+      "sight": 1.3,
+      "obstacles": [
+        1,
+        [0, 2],
+        1,
+        1,
+        [0, 1],
+        [0, 2],
+        [0, 2],
+        0,
+        0,
+        1,
+        0,
+        [0, 1],
+        2,
+        2,
+        [1, 2],
+        0,
+        [1, 2],
+        [0, 1]
+      ]
+    },
+    {
+      "id": "coffee-run-hard-08",
+      "difficulty": "hard",
+      "seconds": 19,
+      "sight": 1.2,
+      "obstacles": [
+        0,
+        0,
+        0,
+        [0, 1],
+        2,
+        [1, 2],
+        [1, 2],
+        1,
+        [1, 2],
+        1,
+        [0, 1],
+        [0, 2],
+        1,
+        [0, 1],
+        2,
+        [0, 2],
+        [0, 2],
+        1,
+        2
+      ]
+    },
+    {
+      "id": "coffee-run-hard-09",
+      "difficulty": "hard",
+      "seconds": 19,
+      "sight": 1.2,
+      "obstacles": [
+        [0, 1],
+        1,
+        [1, 2],
+        0,
+        [0, 2],
+        [1, 2],
+        1,
+        [0, 1],
+        2,
+        0,
+        2,
+        1,
+        0,
+        [1, 2],
+        1,
+        [0, 1],
+        [1, 2],
+        1,
+        [0, 2],
+        [0, 2]
+      ]
+    },
+    {
+      "id": "coffee-run-hard-10",
+      "difficulty": "hard",
+      "seconds": 20,
+      "sight": 1.1,
+      "obstacles": [
+        2,
+        [0, 1],
+        [1, 2],
+        0,
+        [1, 2],
+        1,
+        [1, 2],
+        [0, 2],
+        1,
+        1,
+        1,
+        [0, 2],
+        [0, 1],
+        [0, 2],
+        1,
+        2,
+        1,
+        [0, 1],
+        [1, 2],
+        [0, 2],
+        0,
+        2
+      ]
+    }
+  ]
+}

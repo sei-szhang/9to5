@@ -1,27 +1,10 @@
 import "./minigames.css";
-import type { FunctionComponent, JSX } from "preact";
+import type { JSX } from "preact";
 import { useRef, useState } from "preact/hooks";
-import { rulesOf, type MinigameType, type TaskAttempt, type WorkWeekRun } from "../../workweek";
+import { rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
 import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
-import { CableConnect } from "./cables";
-import { CalendarTetris } from "./calendar";
-import { CopierJam, SpreadsheetSum, SpotTheTypo } from "./puzzles";
-import type { GameProps } from "./shared";
-import { CoffeeRun, InboxSort, MeetingMemory, StaplerTiming } from "./timed";
-
-/** The screen of each minigame. */
-export const VIEWS: { readonly [T in MinigameType]: FunctionComponent<GameProps<T>> } = {
-  "inbox-sort": InboxSort,
-  "cable-connect": CableConnect,
-  "stapler-timing": StaplerTiming,
-  "spreadsheet-sum": SpreadsheetSum,
-  "meeting-memory": MeetingMemory,
-  "copier-jam": CopierJam,
-  "coffee-run": CoffeeRun,
-  "spot-the-typo": SpotTheTypo,
-  "calendar-tetris": CalendarTetris,
-};
+import { Board } from "./Board";
 
 /** How a try went, in a banner. */
 export function GameResult({ quality }: { readonly quality: number }): JSX.Element {
@@ -62,7 +45,6 @@ export function Minigame({
   const q = attempt.quality;
   if (!active && !(played.current && attempt.status === "completed"))
     return q === undefined ? null : <GameResult quality={q} />;
-  const View = VIEWS[g.gameType] as unknown as FunctionComponent<GameProps<MinigameType>>;
   return (
     <div class={`mg${active ? "" : " is-over"}`} data-game={g.gameType}>
       {active ? (
@@ -81,8 +63,9 @@ export function Minigame({
       ) : q === undefined ? null : (
         <GameResult quality={q} />
       )}
-      <View
+      <Board
         key={attempt.id}
+        gameType={g.gameType}
         people={run.files.peopleBank.people}
         level={g.level}
         seed={g.seed}

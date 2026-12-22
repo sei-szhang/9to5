@@ -398,11 +398,17 @@ try {
   await page.keyboard.press("KeyM");
   const map = page.getByRole("dialog", { name: "Building map" });
   await map.waitFor({ timeout: TIMEOUT });
-  const stairsAt = await page.evaluate(() => {
-    const link = globalThis.__nineToFiveE2E.links().find((l) => l.kind === "stairs");
-    return link && globalThis.__nineToFiveMap(link.position);
-  });
-  if (!stairsAt) throw new Error("no stairs on the map");
+  // The map draws itself after it appears, so wait for it to place the stairs.
+  const stairsAt = await (
+    await page.waitForFunction(
+      () => {
+        const link = globalThis.__nineToFiveE2E.links().find((l) => l.kind === "stairs");
+        return link && globalThis.__nineToFiveMap?.(link.position);
+      },
+      null,
+      { timeout: TIMEOUT },
+    )
+  ).jsonValue();
   await page.mouse.click(stairsAt[0], stairsAt[1]);
   const go = map.getByRole("button", { name: "Go to Floor 2" });
   await go.waitFor({ timeout: TIMEOUT });

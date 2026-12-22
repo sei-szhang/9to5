@@ -81,9 +81,7 @@ describe("Social capital (round-3 item 37)", () => {
       const sys = m[0]?.content ?? "";
       prompts.push(sys);
       if (sys.includes("Reply with JSON only")) {
-        return Promise.resolve(
-          '{"competence":2,"warmth":1,"assertiveness":-1,"conventionality":0}',
-        );
+        return Promise.resolve('{"skill":2,"vibe":1,"power":-1,"rules":0}');
       }
       return Promise.resolve("Sounds good.");
     });
@@ -96,14 +94,14 @@ describe("Social capital (round-3 item 37)", () => {
     const scorer = prompts[1] ?? "";
     expect(scorer).toContain("Devon");
     expect(scorer).toContain("Leanings:");
-    // Devon's ranges bound the score (no assertiveness loss), then half counts (SCR-671).
+    // Devon's ranges bound the score (no power loss), then half counts (SCR-671).
     expect(g.run.social).toEqual({
-      competence: 1,
-      warmth: 1,
-      assertiveness: 0,
-      conventionality: 0,
+      skill: 1,
+      vibe: 1,
+      power: 0,
+      rules: 0,
     });
-    expect(chat.log.at(-1)?.text).toMatch(/noticed: Competence \+1, Warmth \+1\./);
+    expect(chat.log.at(-1)?.text).toMatch(/noticed: Skill \+1, Vibe \+1\./);
 
     // One blue circle over Devon's head for today's chat, no question circles (SCR-672).
     expect(coworkerBadges(g.run).get(DEVON)).toMatchObject({ chat: true, social: 0 });
@@ -133,7 +131,7 @@ describe("Social capital (round-3 item 37)", () => {
     expect(g.walkToCoworker(DEVON)).toBe(true);
     const chat = chatFor(g, (m) =>
       Promise.resolve(
-        (m[0]?.content ?? "").includes("Reply with JSON only") ? "competence: high" : "Hi.",
+        (m[0]?.content ?? "").includes("Reply with JSON only") ? "skill: high" : "Hi.",
       ),
     );
     await chat.say("Morning! Ready for standup?");

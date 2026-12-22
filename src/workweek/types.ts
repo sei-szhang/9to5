@@ -297,7 +297,7 @@ export type EndingCondition =
   | { readonly kind: "reputation" | "pp"; readonly min?: number; readonly max?: number }
   | {
       readonly kind: "social";
-      readonly axis: "competence" | "warmth" | "assertiveness" | "conventionality";
+      readonly axis: "skill" | "vibe" | "power" | "rules";
       readonly min?: number;
       readonly max?: number;
     };

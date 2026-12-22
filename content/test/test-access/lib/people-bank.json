@@ -6,35 +6,35 @@
     {
       "id": "driver",
       "label": "Driver",
-      "capital": "assertiveness"
+      "capital": "power"
     },
     {
       "id": "keeper",
       "label": "Keeper",
-      "capital": "conventionality"
+      "capital": "rules"
     },
     {
       "id": "auditor",
       "label": "Auditor",
       "capitals": [
-        "competence",
-        "conventionality"
+        "skill",
+        "rules"
       ]
     },
     {
       "id": "champion",
       "label": "Champion",
       "capitals": [
-        "warmth",
-        "assertiveness"
+        "vibe",
+        "power"
       ]
     },
     {
       "id": "diplomat",
       "label": "Diplomat",
       "capitals": [
-        "warmth",
-        "conventionality"
+        "vibe",
+        "rules"
       ]
     }
   ],

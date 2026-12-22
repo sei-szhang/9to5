@@ -31,7 +31,7 @@ describe("variant popup cards (SCR-540)", () => {
     const rated = {
       ...alice,
       difficulty: "hard" as const,
-      start: { reputation: 20, social: { warmth: -2 } },
+      start: { reputation: 20, social: { vibe: -2 } },
       objectives: [
         {
           day: "tue" as const,
@@ -47,10 +47,10 @@ describe("variant popup cards (SCR-540)", () => {
     };
     const [card] = variantCards({ ...pkg, variants: [rated] }, (name) => folder.files.get(name));
     expect(card?.difficulty).toBe("Hard");
-    expect(card?.start()).toMatchObject({ reputation: { value: 20 }, social: { warmth: -2 } });
-    expect(card?.start({ reputation: -30, social: { warmth: 5 } })).toMatchObject({
+    expect(card?.start()).toMatchObject({ reputation: { value: 20 }, social: { vibe: -2 } });
+    expect(card?.start({ reputation: -30, social: { vibe: 5 } })).toMatchObject({
       reputation: { value: 0 },
-      social: { warmth: 3 },
+      social: { vibe: 3 },
     });
     expect(card?.days).toEqual([
       {

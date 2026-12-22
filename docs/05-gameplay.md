@@ -162,8 +162,8 @@ needs scrolling.
   enters a walking coworker's cone, or comes within 2.5 m of a standing one.
 - **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
   Walkers give way to the player for up to 3 s and use stairs and elevators.
-- **Social capital:** four axes with their own colors: competence (clueless–capable), warmth
-  (cold–friendly), assertiveness (deferential–dominant), conventionality (rebel–corporate). One
+- **Social capital:** four axes with their own colors: skill (clueless–capable), vibe
+  (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per coworker per run, shown as
     gold circles. It asks a three-answer question; the chosen answer rolls

@@ -146,7 +146,7 @@ function StartTable(
             <th>Reputation</th>
             {SOCIAL_AXES.map((a) => (
               <th key={a} title={SOCIAL_AXIS_INFO[a].label}>
-                {SOCIAL_AXIS_INFO[a].short}
+                {SOCIAL_AXIS_INFO[a].label}
               </th>
             ))}
           </tr>

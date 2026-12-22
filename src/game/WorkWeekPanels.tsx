@@ -536,7 +536,7 @@ function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Ele
           {SOCIAL_AXES.map((a) => (
             <tr key={a}>
               <th scope="row" style={{ borderLeftColor: SOCIAL_AXIS_INFO[a].color }}>
-                {SOCIAL_AXIS_INFO[a].short}
+                {SOCIAL_AXIS_INFO[a].label}
               </th>
               {props.rolls.map((r, i) => (
                 <td key={i} class="num">

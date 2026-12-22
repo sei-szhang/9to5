@@ -1405,3 +1405,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: the popup at the start of a day is headed by the weekday alone, and the welcome popup's first-day section likewise.
 - Reason: human asked.
 - Impact on other modules / phases: none.
+
+## SCR-870: The social capitals are Skill, Vibe, Power and Rules
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; 05-gameplay.md §8; 09-ui-style-guide.md; the schemas of avatars, variants, people bank and endings.
+- Change: skill, vibe, power and rules replace competence, warmth, assertiveness and conventionality in the UI, the file formats, the schemas and the AI prompts. Files with the earlier names load unchanged in meaning; the visual avatar editor and the Create from AI packages write the new names.
+- Reason: human asked for the simpler words.
+- Impact on other modules / phases: data format change with no version bump; `upgradeAxisNames` renames on read. A schema checker outside the game rejects the earlier names.

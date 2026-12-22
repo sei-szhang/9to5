@@ -141,7 +141,7 @@ export const HOW_AM_I_DOING = "How am I doing so far?";
 
 /** What the scorer knows about the coworker beyond {@link NpcContext} (SCR-090). */
 export interface ScorerContext {
-  /** Typical delta per axis from the coworker's preset ranges, e.g. { competence: "0..+2" }. */
+  /** Typical delta per axis from the coworker's preset ranges, e.g. { skill: "0..+2" }. */
   readonly leanings?: Readonly<Partial<Record<SocialAxis, string>>> | undefined;
   /** The player's messages this coworker already scored (newest last, at most a few). */
   readonly earlier?: readonly string[] | undefined;
@@ -153,7 +153,7 @@ const MAX_EARLIER = 3;
 /** Longest earlier message quoted in the scoring prompt. */
 const EARLIER_CHARS = 80;
 
-/** Axis names with their poles, for the scorer: "competence (clueless -3..+3 capable)". */
+/** Axis names with their poles, for the scorer: "skill (clueless -3..+3 capable)". */
 const AXES_TEXT = SOCIAL_AXES.map((a) => {
   const i = SOCIAL_AXIS_INFO[a];
   const max = String(SOCIAL_DELTA_MAX);
@@ -165,9 +165,9 @@ const SCORER_RULES =
   "1) fit the coworker's manner and leanings (what impresses one person may annoy another); " +
   "2) a message that repeats the sentiment of an earlier one scores 0 on every axis; " +
   "3) no halo effect: score each axis on its own evidence, most messages move only one or two " +
-  "axes, flattery or politeness alone is not competence, and negatives are allowed; " +
+  "axes, flattery or politeness alone is not skill, and negatives are allowed; " +
   "4) 0 means not enough information. " +
-  'Reply with JSON only, exactly: {"competence":n,"warmth":n,"assertiveness":n,"conventionality":n} ' +
+  'Reply with JSON only, exactly: {"skill":n,"vibe":n,"power":n,"rules":n} ' +
   `with whole numbers n from -${String(SOCIAL_DELTA_MAX)} to ${String(SOCIAL_DELTA_MAX)}. ` +
   "Use the whole scale: a clear impression is worth more than a point or two.";
 

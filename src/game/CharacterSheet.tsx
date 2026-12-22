@@ -168,7 +168,7 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
               class="num"
               style={{ borderBottomColor: SOCIAL_AXIS_INFO[a].color }}
             >
-              {SOCIAL_AXIS_INFO[a].short}
+              {SOCIAL_AXIS_INFO[a].label}
             </th>
           ))}
         </tr>

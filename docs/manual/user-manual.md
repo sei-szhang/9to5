@@ -316,19 +316,19 @@ you click them or chat to them. Some greet you once a day.
 Each coworker has a type, shown in their dialog with its color or colors. The colors are those of
 your social capital bars, and they tell you where talking to that person can move you most.
 
-| Type       | Scales                         | How much they can move you |
-| ---------- | ------------------------------ | -------------------------- |
-| Expert     | Competence                     | A lot                      |
-| Host       | Warmth                         | A lot                      |
-| Driver     | Assertiveness                  | A lot                      |
-| Keeper     | Conventionality                | A lot                      |
-| Mentor     | Competence, warmth             | Medium, on both            |
-| Strategist | Competence, assertiveness      | Medium, on both            |
-| Auditor    | Competence, conventionality    | Medium, on both            |
-| Champion   | Warmth, assertiveness          | Medium, on both            |
-| Diplomat   | Warmth, conventionality        | Medium, on both            |
-| Captain    | Assertiveness, conventionality | Medium, on both            |
-| Regular    | None (grey)                    | A little, on all four      |
+| Type       | Scales       | How much they can move you |
+| ---------- | ------------ | -------------------------- |
+| Expert     | Skill        | A lot                      |
+| Host       | Vibe         | A lot                      |
+| Driver     | Power        | A lot                      |
+| Keeper     | Rules        | A lot                      |
+| Mentor     | Skill, vibe  | Medium, on both            |
+| Strategist | Skill, power | Medium, on both            |
+| Auditor    | Skill, rules | Medium, on both            |
+| Champion   | Vibe, power  | Medium, on both            |
+| Diplomat   | Vibe, rules  | Medium, on both            |
+| Captain    | Power, rules | Medium, on both            |
+| Regular    | None (grey)  | A little, on all four      |
 
 This goes for test questions and for AI chat. A scenario may give one person their own strengths, or
 use types of its own.
@@ -354,8 +354,8 @@ room, hears it. Replies need a language model; a thought bubble shows while one 
 
 ### Social capital
 
-Four scales, each from -100 to 100, shown as colored bars: competence, warmth, assertiveness and
-conventionality. One answer or message moves a scale by up to 10 points. There are two ways, counted
+Four scales, each from -100 to 100, shown as colored bars: skill, vibe, power and
+rules. One answer or message moves a scale by up to 10 points. There are two ways, counted
 separately:
 
 - **Test social interaction** in a coworker's dialog: pick one of three answers. In many scenarios it

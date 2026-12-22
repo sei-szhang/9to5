@@ -79,8 +79,8 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent hint pill above it ("Click — Use the computer"); unread mail chip |
 | Bottom right | Toasts |
 
-Stat bars are a thin gray track with a colored marker. Social capital colors: competence `#3B82C4`,
-warmth `#E07A3F`, assertiveness `#B5418A`, conventionality `#4E9A5B`. Chat line colors: you
+Stat bars are a thin gray track with a colored marker. Social capital colors: skill `#3B82C4`,
+vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
 `#ffe08a`, coworker `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
 
 ![Start menu](ui/start-menu.jpg)

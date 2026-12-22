@@ -10,7 +10,7 @@ import type { Rng } from "../core";
  * {@link AI_CHAT_AWARD_FACTOR} of its points. Pure: no DOM.
  */
 
-export const SOCIAL_AXES = ["competence", "warmth", "assertiveness", "conventionality"] as const;
+export const SOCIAL_AXES = ["skill", "vibe", "power", "rules"] as const;
 /** One of the four social capital axes. */
 export type SocialAxis = (typeof SOCIAL_AXES)[number];
 
@@ -42,48 +42,38 @@ export const AI_CHAT_AWARD_FACTOR = 0.5;
 /** Range used for a coworker the people bank gives no preset ranges. */
 export const DEFAULT_SOCIAL_RANGE: SocialRange = { min: -1, max: 1 };
 
-/** How each axis is shown: name, the poles, a short HUD label and its color. */
+/** How each axis is shown: name, the poles and its color (SCR-870). */
 export const SOCIAL_AXIS_INFO: Readonly<
   Record<
     SocialAxis,
     {
       readonly label: string;
-      readonly short: string;
-      readonly theme: string;
       readonly low: string;
       readonly high: string;
       readonly color: string;
     }
   >
 > = {
-  competence: {
-    label: "Competence",
-    short: "Skill",
-    theme: "skill",
+  skill: {
+    label: "Skill",
     low: "clueless",
     high: "capable",
     color: "#3B82C4",
   },
-  warmth: {
-    label: "Warmth",
-    short: "Vibe",
-    theme: "vibe",
+  vibe: {
+    label: "Vibe",
     low: "cold",
     high: "friendly",
     color: "#E07A3F",
   },
-  assertiveness: {
-    label: "Assertiveness",
-    short: "Power",
-    theme: "power",
+  power: {
+    label: "Power",
     low: "deferential",
     high: "dominant",
     color: "#B5418A",
   },
-  conventionality: {
-    label: "Conventionality",
-    short: "Rules",
-    theme: "rules",
+  rules: {
+    label: "Rules",
     low: "rebel",
     high: "corporate",
     color: "#4E9A5B",
@@ -92,7 +82,7 @@ export const SOCIAL_AXIS_INFO: Readonly<
 
 /** All axes at 0. */
 export function zeroScores(): Record<SocialAxis, number> {
-  return { competence: 0, warmth: 0, assertiveness: 0, conventionality: 0 };
+  return { skill: 0, vibe: 0, power: 0, rules: 0 };
 }
 
 /** `v` rounded and clamped to `lo`..`hi`. */

@@ -338,3 +338,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - Tabs are labelled with three letters so a week fits one row on a phone; the panel names the day in full.
 - The task list keeps its "Today's objectives" heading, which tells the objectives from the tasks under it. Only the daily popups changed.
+
+## D-920: How old capital names are read (SCR-870)
+
+- They are renamed on read, not accepted by the schemas, so the rest of the code knows one spelling.
+- Renamed: object keys, and the values of `capital`, `capitals` and `axis`. Free text and ids are left alone.

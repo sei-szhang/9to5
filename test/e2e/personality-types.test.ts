@@ -51,40 +51,40 @@ describe("Personality types", () => {
     expect(g.walkToCoworker("mira-at-office")).toBe(true);
     expect(entry(g, "mira-at-office")?.type).toEqual({
       label: "Auditor",
-      color: SOCIAL_AXIS_INFO.competence.color,
-      color2: SOCIAL_AXIS_INFO.conventionality.color,
+      color: SOCIAL_AXIS_INFO.skill.color,
+      color2: SOCIAL_AXIS_INFO.rules.color,
     });
   });
 
   it("gain most in their capitals: big for one, medium for two, small in all for neutral", () => {
     const g = new Playtest(preset("test-social-reputation"));
-    expect(g.run.socialLeanings("devon-at-office")).toEqual({ assertiveness: "+6..+9" });
+    expect(g.run.socialLeanings("devon-at-office")).toEqual({ power: "+6..+9" });
     expect(g.run.socialLeanings("mira-at-office")).toEqual({
-      competence: "+4..+6",
-      conventionality: "+4..+6",
+      skill: "+4..+6",
+      rules: "+4..+6",
     });
     expect(g.run.socialLeanings("sam-in-kitchen")).toEqual({
-      competence: "+1..+3",
-      warmth: "+1..+3",
-      assertiveness: "+1..+3",
-      conventionality: "+1..+3",
+      skill: "+1..+3",
+      vibe: "+1..+3",
+      power: "+1..+3",
+      rules: "+1..+3",
     });
     const offline = g.run.testSocial("mira-at-office", 0)?.scores;
-    expect(offline?.competence).toBeGreaterThanOrEqual(4);
-    expect(Math.abs(offline?.warmth ?? 9)).toBeLessThanOrEqual(1);
+    expect(offline?.skill).toBeGreaterThanOrEqual(4);
+    expect(Math.abs(offline?.vibe ?? 9)).toBeLessThanOrEqual(1);
     // The same keen AI score counts for more in a type's capitals than elsewhere.
-    const keen = { competence: 10, warmth: 10, assertiveness: -10, conventionality: 10 };
+    const keen = { skill: 10, vibe: 10, power: -10, rules: 10 };
     expect(g.run.awardSocial("devon-at-office", keen, "a")?.scores).toEqual({
-      competence: 1,
-      warmth: 1,
-      assertiveness: 0,
-      conventionality: 1,
+      skill: 1,
+      vibe: 1,
+      power: 0,
+      rules: 1,
     });
     expect(g.run.awardSocial("mira-at-office", keen, "b")?.scores).toEqual({
-      competence: 3,
-      warmth: 1,
-      assertiveness: -1,
-      conventionality: 3,
+      skill: 3,
+      vibe: 1,
+      power: -1,
+      rules: 3,
     });
   });
 

@@ -120,7 +120,7 @@ export interface ChatSocial {
   readonly canAward: (personId: string) => boolean;
   /** The player's messages this coworker already scored. */
   readonly earlier: (personId: string) => readonly string[];
-  /** Typical delta per axis, e.g. { warmth: "+1..+3" }, for the scorer. */
+  /** Typical delta per axis, e.g. { vibe: "+1..+3" }, for the scorer. */
   readonly leanings: (personId: string) => Readonly<Partial<Record<SocialAxis, string>>>;
   /** Applies a validated score; undefined when nothing was awarded. */
   readonly award: (personId: string, scores: SocialScores, text: string) => SocialAward | undefined;

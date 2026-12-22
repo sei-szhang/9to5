@@ -388,6 +388,21 @@ kbd,
   font-weight: 600;
   box-shadow: inset 0 -3px 0 var(--color-accent);
 }
+.ui-segmented label[data-tone] span::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--color-ok);
+}
+.ui-segmented label[data-tone="warn"] span::before {
+  background: var(--color-warn);
+}
+.ui-segmented label[data-tone="danger"] span::before {
+  background: var(--color-danger);
+}
 .ui-segmented input:focus-visible + span {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: -3px;

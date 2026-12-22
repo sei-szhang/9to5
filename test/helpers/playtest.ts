@@ -68,7 +68,7 @@ const ARRIVE_M = 0.6;
 
 /** A notification the Play screen would show. */
 export interface Notification {
-  readonly kind: "mail" | "reward";
+  readonly kind: "mail" | "reward" | "info";
   readonly text: string;
   readonly day: number;
   readonly minute: number;
@@ -329,6 +329,10 @@ export class Playtest {
   /** Exploration and doors, as the session's `syncDoors` does it. */
   private syncWorld(): void {
     const model = this.sim.model;
+    if (this.discovery.visitFloor(model.floorId) && model.floorId !== this.scene.spawn.floorId) {
+      const floor = this.scenario.world.spec.floors.find((f) => f.id === model.floorId);
+      this.notify("info", `New floor map discovered: ${floor?.name ?? model.floorId}.`);
+    }
     const open = this.sim.doors.metOn(model.floorId);
     this.discovery.discover(model.floorId, shownRooms(model, open, this.sim.currentRoom()?.id));
     encounterAccess(this.discovery, this.run.access, this.sim);

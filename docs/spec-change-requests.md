@@ -702,3 +702,27 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The softlock check reports an error, which stops saving and playing, only when the player is truly stuck: the start floor is closed, or they can never leave the start room, or only with a reward they may miss. A meeting room, pickup, recipient or coworker that stays out of reach is a warning. The Scenario Editor lists warnings after a save and still saves.
 - Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
 - Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
+
+## SCR-350: Floor maps are discovered by visiting
+- Date / milestone: 2026-12-22 / round 4
+- Status: implemented-pending-spec
+- Spec sections affected: Full map (SCR-022, SCR-230).
+- Change: The full map draws a floor only once the player has been on it; until then it reads "Undiscovered" and nothing on it can be picked. Room search still finds its rooms, listed as undiscovered and not clickable. The first visit to a floor after the start floor shows a notification and an event, "New floor map discovered".
+- Reason: Human request: exploring should reveal floors, and tapping rooms upstairs must not probe for locks.
+- Impact on other modules / phases: game (`discovery.ts`, `FloorMap.tsx`).
+
+## SCR-351: Floor status on the map
+- Date / milestone: 2026-12-22 / round 4
+- Status: implemented-pending-spec
+- Spec sections affected: Full map; SCR-204.
+- Change: Every floor is unlocked (green), unknown (yellow) or locked (red), shown as a dot on its floor button and in words under the map. It replaces the "(locked)" suffix. A floor is unlocked once visited, or when a lock on it opened and was announced; locked when the player has met its lock; otherwise unknown.
+- Reason: Human request.
+- Impact on other modules / phases: game (`access-map.ts`), ui (`Segmented` gains an optional tone).
+
+## SCR-352: A lock not yet met does not refuse from afar
+- Date / milestone: 2026-12-22 / round 4
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-201, SCR-230.
+- Change: "Go to <floor>" toward a floor whose lock the player has not met walks to the stairs or elevator, and the refusal is given there. A lock already met still refuses at once.
+- Reason: Human request: the map must not reveal whether a floor is locked before the player finds out.
+- Impact on other modules / phases: game (`session.ts`).

@@ -167,6 +167,14 @@ interface DoorBatch {
 const DOOR_PART_REACH_M = 2;
 
 const PIXEL_RATIO_CAP: Record<QualityPreset, number> = { low: 1, medium: 1.5, high: 2 };
+/** Low draws below the screen's resolution, so it differs even on a 1× screen. */
+const LOW_RESOLUTION_SCALE = 0.75;
+
+/** Device pixels drawn per CSS pixel for a quality preset on a screen. */
+export function renderPixelRatio(quality: QualityPreset, devicePixelRatio: number): number {
+  const ratio = Math.min(devicePixelRatio, PIXEL_RATIO_CAP[quality]);
+  return quality === "low" ? ratio * LOW_RESOLUTION_SCALE : ratio;
+}
 
 /** Creates the Three.js renderer bound to a canvas (doc 07 §8). */
 export function createRenderer(canvas: HTMLCanvasElement, options: RenderOptions): RenderHandle {
@@ -224,7 +232,8 @@ class ThreeRenderer implements RenderHandle {
     this.lowWalls = options.lowWalls;
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: options.quality !== "low",
+      // Fixed for the context's lifetime, so it can't follow a preset changed during a run.
+      antialias: true,
       powerPreference: "high-performance",
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -616,7 +625,7 @@ class ThreeRenderer implements RenderHandle {
 
   resize(width: number, height: number, pixelRatio: number): void {
     this.size = { width: Math.max(1, width), height: Math.max(1, height), ratio: pixelRatio };
-    this.renderer.setPixelRatio(Math.min(pixelRatio, PIXEL_RATIO_CAP[this.quality]));
+    this.renderer.setPixelRatio(renderPixelRatio(this.quality, pixelRatio));
     this.renderer.setSize(this.size.width, this.size.height, false);
     this.camera.aspect = this.size.width / this.size.height;
     this.camera.updateProjectionMatrix();

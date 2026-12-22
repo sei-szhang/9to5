@@ -32,6 +32,13 @@ export class FakeLlm implements LlmPort {
     return Promise.resolve(this.health);
   }
 
+  /** Returns the scripted health's models, or fails like it. */
+  listModels(): Promise<readonly string[]> {
+    return this.health.ok
+      ? Promise.resolve(this.health.models)
+      : Promise.reject(new LlmError(this.health.kind, this.health.message));
+  }
+
   /** Returns the next scripted reply. */
   complete(request: LlmRequest, signal?: AbortSignal): Promise<LlmResponse> {
     this.requests.push(request);

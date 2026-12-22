@@ -230,3 +230,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 | D-551 | 2026-12-22 | How do minigames work on a phone, and can a game be restarted by closing it? | Every control is a tap target (Cable Connect and Inbox Sort also take a drag or swipe); keyboard keys are optional. Progress is kept in the attempt, so closing and reopening continues the same round and timed games wait while closed, with the menu open or while Help asks to confirm. | Human: every minigame should play well on mobile. |
 | D-552 | 2026-12-22 | What does a bank level hold, and where do Meeting Memory faces come from? | A level holds only the game's data (no answers: cables, slide moves and calendar places are solved in code). Meeting Memory draws four people from the people bank, with symbols when there are fewer. A Spreadsheet Sum round has exactly one right pair, so Help can grey out the rest. | Less to author, and nothing to contradict. |
+
+## D-630: Fewer CI failure emails
+
+- Every unit test gets 60 s and test files do not override it. The only red runs on main in the last two days, and the latest on two pull requests, were scenario tests passing their 20 s or 30 s limit by a second or a few.
+- Floor building, the slow part of loading a scenario, skips walls and obstacles whose bounding box cannot be the nearest. Clearance and reach values are unchanged.
+- A run cancelled by a newer push no longer fails the "Lint, test, build" job.
+- Test shards also report failures as annotations, so the run page names the failing test.
+- Before pushing to a pull request branch, run `npm run ci` and `npm run smoke`, again after merging main.

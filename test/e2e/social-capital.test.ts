@@ -6,8 +6,6 @@ import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN, zeroScores } from "../../src/workw
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
-vi.setConfig({ testTimeout: 30_000 });
-
 const DEVON = "devon-at-office";
 
 /** A chat whose cone holds every coworker in the player's room, answered by `send`. */

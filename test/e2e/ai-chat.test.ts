@@ -8,8 +8,6 @@ import { HOW_AM_I_DOING, stampOf } from "../../src/game/llm-context";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
-vi.setConfig({ testTimeout: 30_000 });
-
 const FLOOR = "f1-floor";
 const ROOM = "f1-kitchen";
 

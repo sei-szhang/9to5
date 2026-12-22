@@ -4,8 +4,6 @@ import { FIRST_PERSON_CONFIG, inViewCone, planVector } from "../../src/game/firs
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
-vi.setConfig({ testTimeout: 30_000 });
-
 const FLOOR = "f1-floor";
 const ROOM = "f1-kitchen";
 

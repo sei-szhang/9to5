@@ -69,4 +69,4 @@ iPhone 13 and a Pixel 7 profile and fails when a panel leaves the screen or HUD 
 
 ## Timeouts
 
-The unit project (which includes `test/e2e/`) uses a 20 s test timeout and a 30 s hook timeout (`vitest.config.ts`, #112). Loading a whole scenario took up to 6 s on a busy CI runner, which flaked the old 5 s default.
+The unit project (which includes `test/e2e/`) uses a 60 s test and hook timeout (`vitest.config.ts`, #112, D-630). A CI shard runs with coverage on a shared runner, several times slower than a laptop, and 5 s, 20 s and 30 s each flaked there. Test files do not set their own timeouts: a generous limit costs no time unless a test hangs.

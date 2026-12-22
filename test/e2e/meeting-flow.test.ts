@@ -1,10 +1,9 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
 // Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
-vi.setConfig({ testTimeout: 30_000 });
 
 const MON = 0;
 const DIR = "content/preset/test-meetings/";

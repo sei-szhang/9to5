@@ -1,11 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { groupInteractions, interactionCount, placeName } from "../../src/game/interactions";
 import { RunStats, scorecardRows } from "../../src/game/run-stats";
 import { barFraction } from "../../src/game/StatBar";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
-
-vi.setConfig({ testTimeout: 30_000 });
 
 describe("Character sheet data (round-3 item 22, 30)", () => {
   it("lists two conversations newest first with place, count and stats, and survives a save", () => {

@@ -37,6 +37,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Click or tap the floor to walk there; click a computer, coworker, stairs or elevator to use it.",
       "WASD or the arrow keys move you; right-drag turns the camera; the mouse wheel zooms.",
       "Esc opens the Menu. M map, T tasks, C calendar, Enter chat, L log, G settings.",
+      "On the map, click or tap a room, door, stairs or person for details and to walk there.",
       "The eye button switches to first person, where A/D turn and the chat reaches whoever you face.",
     ],
     diagram: "controls",

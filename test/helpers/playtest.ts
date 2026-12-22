@@ -50,6 +50,7 @@ import {
   talkNotice,
   unlockNotice,
 } from "../../src/game/WorkWeekLayer";
+import { mapSources, type MapSources } from "../../src/game/map-info";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
 import {
   entranceSpot,
@@ -332,6 +333,20 @@ export class Playtest {
     this.discovery.discover(model.floorId, shownRooms(model, open, this.sim.currentRoom()?.id));
     encounterAccess(this.discovery, this.run.access, this.sim);
     this.checkMeetingRoom();
+  }
+
+  /** What the map's info popups read about a floor, as the Play screen's session does (SCR-230). */
+  mapSources(floorId: string): MapSources {
+    return mapSources({
+      spec: this.scenario.world.spec,
+      model: (id) => this.models.get(id),
+      floorId,
+      playerFloorId: this.floorId(),
+      discovery: this.discovery,
+      access: this.run.access,
+      markers: this.scene.markers,
+      person: (id) => this.scene.decor.coworkers.find((c) => c.id === id),
+    });
   }
 
   /** The padlocks the maps show on a floor: the locks the player came across (SCR-204). */

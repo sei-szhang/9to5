@@ -393,6 +393,36 @@ try {
   await shot("3h-walking-coworker");
   await page.keyboard.press("Escape");
 
+  await begin("map popup");
+  // A click on the stairs on the full-floor map opens its popup, and "Go to Floor 2" there takes
+  // the player upstairs (SCR-230).
+  // Opened from the minimap, as on a touch screen: a key pressed right after the Esc above can
+  // still be swallowed by the closing panel on a slow runner.
+  await page.locator(".play__minimap").click();
+  const map = page.getByRole("dialog", { name: "Building map" });
+  await map.waitFor({ timeout: TIMEOUT });
+  // The map draws itself after it appears, so wait for it to place the stairs.
+  const stairsAt = await (
+    await page.waitForFunction(
+      () => {
+        const link = globalThis.__nineToFiveE2E.links().find((l) => l.kind === "stairs");
+        return link && globalThis.__nineToFiveMap?.(link.position);
+      },
+      null,
+      { timeout: TIMEOUT },
+    )
+  ).jsonValue();
+  await page.mouse.click(stairsAt[0], stairsAt[1]);
+  const go = map.getByRole("button", { name: "Go to Floor 2" });
+  await go.waitFor({ timeout: TIMEOUT });
+  await shot("3j-map-popup");
+  const floorBefore = await page.evaluate(() => globalThis.__nineToFiveE2E.floorId());
+  await go.click();
+  await map.waitFor({ state: "detached", timeout: TIMEOUT });
+  await page.waitForFunction((f) => globalThis.__nineToFiveE2E.floorId() !== f, floorBefore, {
+    timeout: 120_000,
+  });
+
   await begin("scenario editor");
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });

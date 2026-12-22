@@ -679,6 +679,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: the game covered the whole screen on a phone.
 - Impact on other modules / phases: new windows and popups should use the existing dialog or window classes to get this layout.
 
+## SCR-320: Play table counts config and library files; Play, Record and Settings columns
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 01 FR-APP-02 (Play list); SCR-036 (scenario table).
+- Change: In the Play list the per-part check marks are replaced by three columns: **Blueprint** (present or missing), **Config** and **Library**, each shown as "have/possible" with a green check mark when complete. The possible files are one per config format (7, the Variants file included) and one per library format (9). The variant choice with the Play button, the scenario record (best PP, furthest day, EP bank) and the settings button each have their own column. On narrow screens each row is a block with labeled cells. The Scenario Inspector keeps its per-part columns.
+- Reason: Human feedback: fewer columns are easier to read.
+- Impact on other modules / phases: `app` only (`scenarios` summary gains `counts`; `ScenarioTable`, `PlayLobby`). No data format change.
+
 ## SCR-330: Unlocks need a fully right result
 - Date / milestone: 2026-12-22 / round 3, Access follow-up
 - Status: implemented-pending-spec
@@ -702,6 +710,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The softlock check reports an error, which stops saving and playing, only when the player is truly stuck: the start floor is closed, or they can never leave the start room, or only with a reward they may miss. A meeting room, pickup, recipient or coworker that stays out of reach is a warning. The Scenario Editor lists warnings after a save and still saves.
 - Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
 - Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
+
+## SCR-310: Runs are not saved
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek (clock and daily state, checkpoints), doc 03 §8 (saves), doc 11 §6a (saving and loading)
+- Change: A run lasts only while its scenario is on screen. The day-end checkpoint and the "Continue where you left off?" screen are gone, as is the Checkpoints row in Settings → Data; checkpoints stored earlier are removed. What stays between plays: the scenario's EP bank and each variant's best PP and furthest day, written when a day ends. Leaving mid-run keeps the finished days' results and drops everything after the last day end. Going back to an earlier morning (Saves tab) works within the run only.
+- Reason: Human feedback: a stored run can break when its scenario changes, and could collect EP or PP twice.
+- Impact on other modules / phases: run state no longer needs a text form (the save codec is removed), so new run state needs only `snapshot` and `restore`.
 
 ## SCR-340: Inventory tab with a pick-up and delivery log
 

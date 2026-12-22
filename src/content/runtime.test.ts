@@ -78,7 +78,6 @@ describe("room selectors (doc 13 §7)", () => {
     id,
     type: "conference",
     bookable: true,
-    restricted: false,
     areaM2: 20,
     markers: [],
     distanceM: 10,
@@ -88,20 +87,18 @@ describe("room selectors (doc 13 §7)", () => {
     room("r-b", { distanceM: 30 }),
     room("r-a", { distanceM: 5 }),
     room("r-c", { distanceM: 12, markers: ["trainingRoom"] }),
-    room("r-x", { restricted: true }),
     room("r-y", { distanceM: Infinity }),
     room("r-o", { type: "office", bookable: false, areaM2: 9 }),
   ];
 
-  it("matches every constraint and never restricted or unreachable rooms", () => {
+  it("matches every constraint and never unreachable rooms", () => {
     expect(matchesRoomSelector({ roomType: ["conference"], bookable: true, minAreaM2: 15 }, rooms[0]!)).toBe(true);
     expect(matchesRoomSelector({ roomType: ["office"] }, rooms[0]!)).toBe(false);
     expect(matchesRoomSelector({ bookable: false }, rooms[0]!)).toBe(false);
-    expect(matchesRoomSelector({ minAreaM2: 15 }, rooms[5]!)).toBe(false);
+    expect(matchesRoomSelector({ minAreaM2: 15 }, rooms[4]!)).toBe(false);
     expect(matchesRoomSelector({ marker: "trainingRoom" }, rooms[2]!)).toBe(true);
     expect(matchesRoomSelector({ marker: "trainingRoom" }, rooms[0]!)).toBe(false);
     expect(matchesRoomSelector({}, rooms[3]!)).toBe(false);
-    expect(matchesRoomSelector({}, rooms[4]!)).toBe(false);
   });
 
   it("picks near, far and seeded-random rooms independent of input order", () => {

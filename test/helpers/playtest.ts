@@ -8,7 +8,8 @@
  */
 import { EventBus, type CoreEvents, type Vec2 } from "../../src/core";
 import { STATION_USE_M } from "../../src/game/computer";
-import { Discovery, shownRooms } from "../../src/game/discovery";
+import { accessMarkers, encounterAccess } from "../../src/game/access-map";
+import { Discovery, shownRooms, type MapMarker } from "../../src/game/discovery";
 import { nextLeg } from "../../src/game/floor-map";
 import { FirstPersonView, type FirstPersonInput } from "../../src/game/first-person";
 import {
@@ -27,6 +28,7 @@ import {
 } from "../../src/sim";
 import { FloorModelCache } from "../../src/world";
 import {
+  accessNames,
   GreetingWatcher,
   WorkWeekRun,
   type CoworkerPose,
@@ -41,7 +43,7 @@ import { countAiReply, daySave, finishDay } from "../../src/game/day-end";
 import type { PlayProgress } from "../../src/game/PlayScreen";
 import { isLastDay, RunStats, scorecardRows, type ScoreRow } from "../../src/game/run-stats";
 import { applySave, type RunSave } from "../../src/game/Scorecard";
-import { revealNotice, rewardNotice, talkNotice } from "../../src/game/WorkWeekLayer";
+import { revealNotice, rewardNotice, talkNotice, unlockNotice } from "../../src/game/WorkWeekLayer";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
 import {
   entranceSpot,
@@ -99,6 +101,8 @@ export class Playtest {
   /** The scorecard counters and the NPC interaction log, as the Play screen keeps them. */
   readonly stats = new RunStats();
   readonly notifications: Notification[] = [];
+  /** Every short message of the simulation so far ("Can't go there.", a locked door's text). */
+  readonly notices: string[] = [];
   /** The Events tab's history: every notification, stamped with the game time. */
   readonly events = new EventLog(() => this.day * 1440 + this.minute);
   /** Every greeting so far, in order: who, on which day, and the line shown (SCR-170). */
@@ -112,7 +116,8 @@ export class Playtest {
   dayOver = false;
   private day = 0;
   private dayStartSeconds = 0;
-  private minute = DAY_START_MINUTE;
+  /** Minutes since midnight. */
+  minute = DAY_START_MINUTE;
 
   constructor(
     readonly scenario: Scenario,
@@ -126,15 +131,25 @@ export class Playtest {
     this.scene = scene;
     this.greetWatcher = new GreetingWatcher(scene.greeters);
     this.models = new FloorModelCache(scenario.world.spec);
+    const labels = new Map<string, string>();
+    for (const f of scenario.plan.floors)
+      for (const sp of f.spaces) labels.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
+    this.run = new WorkWeekRun(
+      scenario.files,
+      seed,
+      labels,
+      scenario.variant?.helpCooldownHours,
+      accessNames(scenario.plan),
+    );
     this.sim = createSimulation(scenario.world.spec, this.models, {
       seed,
       spawn: scene.spawn,
       events: new EventBus<CoreEvents>(),
+      access: this.run.access,
     });
-    const labels = new Map<string, string>();
-    for (const f of scenario.plan.floors)
-      for (const sp of f.spaces) labels.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
-    this.run = new WorkWeekRun(scenario.files, seed, labels, scenario.variant?.helpCooldownHours);
+    this.run.onUnlocked((u) => {
+      this.notify("reward", unlockNotice(u));
+    });
     this.run.onTalkDone((t) => {
       this.notify("reward", talkNotice(t));
     });
@@ -159,7 +174,7 @@ export class Playtest {
   step(n = 1): void {
     for (let i = 0; i < n && !this.dayOver; i += 1) {
       this.sim.step(this.queue.drain(this.sim.tick));
-      this.sim.notices.length = 0;
+      this.notices.push(...this.sim.notices.splice(0));
       this.stepWalkers();
       this.syncWorld();
       this.syncClock();
@@ -304,9 +319,15 @@ export class Playtest {
   /** Exploration and doors, as the session's `syncDoors` does it. */
   private syncWorld(): void {
     const model = this.sim.model;
-    const open = this.sim.doors.openOn(model.floorId);
+    const open = this.sim.doors.metOn(model.floorId);
     this.discovery.discover(model.floorId, shownRooms(model, open, this.sim.currentRoom()?.id));
+    encounterAccess(this.discovery, this.run.access, this.sim);
     this.checkMeetingRoom();
+  }
+
+  /** The padlocks the maps show on a floor: the locks the player came across (SCR-204). */
+  lockMarkers(floorId: string): MapMarker[] {
+    return accessMarkers(this.discovery, this.run.access, this.models.get(floorId));
   }
 
   // ---- Movement ---------------------------------------------------------------------------
@@ -333,7 +354,18 @@ export class Playtest {
    */
   walkTo(floorId: string, target: Vec2): boolean {
     for (let legs = 0; legs < 8 && this.floorId() !== floorId; legs += 1) {
-      const leg = nextLeg(this.scenario.world.spec, this.sim.model, this.position(), floorId);
+      const locked = this.run.access.message(floorId);
+      if (locked !== undefined) {
+        this.notices.push(locked);
+        return false;
+      }
+      const leg = nextLeg(
+        this.scenario.world.spec,
+        this.sim.model,
+        this.position(),
+        floorId,
+        (id) => !this.run.access.isLocked(id),
+      );
       if (!leg) return false;
       this.queue.push({
         t: "MoveTo",
@@ -341,8 +373,11 @@ export class Playtest {
         target: leg.position,
         interact: leg.connectorId,
       });
-      if (!this.stepUntil(() => this.sim.choice !== undefined || this.floorId() !== leg.floorId))
-        return false;
+      // The walk ends with a floor choice, on the other floor, or here (refused or no way).
+      const walking = (): boolean =>
+        this.sim.entities.path.has(this.sim.player) || this.sim.transition.phase !== "idle";
+      if (!this.stepUntil(() => this.sim.choice !== undefined || !walking())) return false;
+      if (this.sim.choice === undefined && this.floorId() !== leg.floorId) return false;
       if (this.sim.choice) {
         this.queue.push({
           t: "ChooseFloor",
@@ -351,7 +386,7 @@ export class Playtest {
           floorId: leg.floorId,
         });
         if (!this.stepUntil(() => this.floorId() === leg.floorId && this.idle())) return false;
-      } else if (!this.stepUntil(() => this.idle())) return false;
+      }
     }
     if (this.floorId() !== floorId) return false;
     this.queue.push({ t: "MoveTo", tick: this.sim.tick, target });
@@ -399,6 +434,22 @@ export class Playtest {
   /** Starts a click-to-walk toward `target` on the current floor without waiting to arrive. */
   startWalk(target: Vec2): void {
     this.queue.push({ t: "MoveTo", tick: this.sim.tick, target });
+  }
+
+  /** Uses stairs or an elevator within reach, as a click on its badge does, and waits it out. */
+  interact(connectorId: string): void {
+    this.queue.push({ t: "Interact", tick: this.sim.tick, connectorId });
+    this.step(2);
+    if (this.sim.choice === undefined) this.stepUntil(() => this.idle());
+  }
+
+  /** Answers the open floor choice, as the floor picker's buttons do. */
+  chooseFloor(floorId: string): void {
+    const connectorId = this.sim.choice?.connectorId;
+    if (connectorId === undefined) throw new Error("No floor choice is open.");
+    this.queue.push({ t: "ChooseFloor", tick: this.sim.tick, connectorId, floorId });
+    this.step(2);
+    this.stepUntil(() => this.idle());
   }
 
   /** Walks into a room on any floor (to its interior point). */

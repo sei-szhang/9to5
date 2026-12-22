@@ -87,7 +87,7 @@ function checkUniqueIds(spec: BuildingSpec, issues: Issues): void {
         visit(e.id);
       });
     }
-    for (const list of [floor.bookableAreas, floor.restrictedAreas, floor.texts]) {
+    for (const list of [floor.bookableAreas, floor.texts]) {
       list.forEach((e) => {
         visit(e.id);
       });
@@ -270,13 +270,11 @@ function checkMarkers(spec: BuildingSpec, options: InvariantOptions, issues: Iss
     place(`Marker ${key}`, extra.floorId, extra.position, false);
 }
 
-/** Without a nav grid: inside the image and not inside a restricted area or obstacle. */
+/** Without a nav grid: inside the image and not inside an obstacle. */
 function approximatelyWalkable(floor: FloorSpec | undefined, p: Vec2): boolean {
   if (!floor) return false;
   const inImage =
     p[0] >= 0 && p[1] >= 0 && p[0] < floor.source.widthPx && p[1] < floor.source.heightPx;
-  const blocked = [...floor.restrictedAreas, ...floor.obstacles].some((a) =>
-    polygonContains(a.polygon, p),
-  );
+  const blocked = floor.obstacles.some((a) => polygonContains(a.polygon, p));
   return inImage && !blocked;
 }

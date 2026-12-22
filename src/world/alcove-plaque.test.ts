@@ -44,7 +44,6 @@ function withAlcove() {
     label: "199",
     type: "office",
     bookable: false,
-    restricted: false,
     labelSource: "user",
   });
   return b;

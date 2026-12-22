@@ -30,7 +30,7 @@ function Spaces({
       {floor.spaces.map((s) => (
         <polygon
           key={s.id}
-          class={`fp-space fp-space--${s.kind}${s.restricted ? " fp-space--restricted" : ""}${highlight.has(s.id) ? " fp-hl" : ""}`}
+          class={`fp-space fp-space--${s.kind}${highlight.has(s.id) ? " fp-hl" : ""}`}
           points={pts(s.polygon)}
         >
           <title>{`${s.id}${s.label ? ` · ${s.label}` : ""}${s.name ? ` · ${s.name}` : ""}`}</title>

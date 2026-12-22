@@ -581,3 +581,43 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A meeting can be joined only while "starting" and only from inside its room. A join dialog opens when the meeting starts with the player there, or when they walk in during the window; "Not now" (or Esc) puts them outside the entrance door and walking in asks again. The meeting dialog cannot be closed, only abandoned (with a confirmation): it shows the authored opening lines, then the meeting's tasks (trivia or minigame) and reputation questions one at a time with a count. The clock is stopped meanwhile, then jumps to the scheduled end with the player outside the door. Each finished task pays at once; abandoning keeps what was earned and the meeting cannot be rejoined. No late-arrival PP ceiling. Meeting questions change Reputation. Schedule bank meetings gain optional `dialogue` and `promptIds`.
 - Reason: Human round 3 feedback items 28 and 29 and follow-up answers.
 - Impact on other modules / phases: Replaces the spec's join-in-time ceiling, commit-once awards and "meetings do not change Reputation". Meetings that name talk or fetch tasks are now reported as problems.
+
+## SCR-200: Remove secure doors and restricted areas (blueprint v2)
+- Date / milestone: 2026-12-22 / round 3, Access config
+- Status: implemented-pending-spec
+- Spec sections affected: docs/blueprint-spec (schema, README, authoring handoff); BuildingSpec; restricted-area rules and rendering.
+- Change: The blueprint has no `restricted` fields any more and its version is 2 (`9to5-blueprint.v2.schema.json`). BuildingSpec is schemaVersion 3; older building specs migrate by dropping the restricted flags. Nothing is drawn as restricted or refused for it. The version check in the Scenario Inspector flags a version 1 blueprint and says to remove every `restricted` field and set the version to 2.
+- Reason: Human feedback: the Access config replaces the idea of a secure door or area.
+- Impact on other modules / phases: plan, world, render, sim, game, editor, authoring prompt and all presets. A version 1 blueprint in a user scenario must be updated by hand or by an AI.
+
+## SCR-201: Access config
+- Date / milestone: 2026-12-22 / round 3, Access config
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/content-formats.md; scenario package and variants; navigation.
+- Change: A variant may name an `access` config file (`access.v1.schema.json`). It lists doors with an initial `open` or `closed` state and a `locked` or `unlocked` state, and floors that are accessible or not. Each lock may open at a weekday and time. Anything not listed is closed, unlocked and accessible. A locked door cannot be opened or walked through and an inaccessible floor cannot be chosen on stairs or in an elevator; both refuse with a message that says when it opens, if that is known. Walking coworkers ignore locks. The Calendar's teleport refuses while the meeting's floor or entrance door is locked.
+- Reason: Human feedback: doors and floors have an access state that changes over the week.
+- Impact on other modules / phases: workweek (`access.ts`, loader), sim (`SimAccess`), game, editor. A file without `access` plays as before.
+
+## SCR-202: Task reward `unlock`
+- Date / milestone: 2026-12-22 / round 3, Access config
+- Status: implemented-pending-spec
+- Spec sections affected: Task bank format; morning checkpoint.
+- Change: A task's reward may list door and floor ids in `unlock`. They open when the task's result is submitted, with a notice, and stay open for the rest of the run. The offer and the task list show what a task unlocks. Tasks done in a meeting unlock too. The checkpoint stores the unlocked ids in an optional field.
+- Reason: Human feedback: unlocks as rewards give a sense of progression.
+- Impact on other modules / phases: workweek run and snapshot; Inbox and task list. Older checkpoints load unchanged.
+
+## SCR-203: Softlock check
+- Date / milestone: 2026-12-22 / round 3, Access config
+- Status: implemented-pending-spec
+- Spec sections affected: Scenario validation.
+- Change: The scenario check reports a start room, meeting room, pickup, recipient or task giver that cannot be reached in time because of locks, including a lock whose only key lies behind itself. Because a joined or declined meeting puts the player in front of the room's entrance door, that door must also be open by the end of the meeting's joining window. Unknown door and floor ids are reported too, also in rewards.
+- Reason: A wrong Access config could make a run impossible to finish.
+- Impact on other modules / phases: `src/workweek/access-check.ts`, used by the loader and the Scenario Inspector.
+
+## SCR-204: Access state on the maps
+- Date / milestone: 2026-12-22 / round 3, Access config
+- Status: implemented-pending-spec
+- Spec sections affected: Minimap and full map.
+- Change: A locked door gets a padlock on the maps once the player has come near it, and loses it when it opens. The full map marks a floor "(locked)" once the player has met that lock. What was encountered is saved with the explored rooms.
+- Reason: Human feedback: access status is shown on the map as you encounter it.
+- Impact on other modules / phases: game (`access-map.ts`, discovery state gains an optional field).

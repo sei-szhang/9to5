@@ -133,6 +133,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     ...spotHandlers(props, recap, ww),
     greet: greet.say,
     recap,
+    access: ww.run?.access,
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud);
   return (
@@ -790,6 +791,8 @@ interface SessionSetters {
   readonly pickup: (id: string) => void;
   readonly enterRoom: (floorId: string, roomId: string) => void;
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
+  /** Locked doors and floors of the run (SCR-201). */
+  readonly access: WorkWeekRun["access"] | undefined;
 }
 
 /** The 3D canvas, the minimap canvas and the session they host. */
@@ -885,6 +888,7 @@ function useGameSession(
           seed: props.seed,
           start: props.start,
           scene: props.scene,
+          access: set.access,
           onSpot: set.openSpot,
           onGreet: set.greet,
           onPickup: set.pickup,
@@ -1164,16 +1168,24 @@ function FloorPicker({
             <Button
               key={o.floorId}
               variant="primary"
-              disabled={o.floorId === choice.currentFloorId}
+              disabled={o.floorId === choice.currentFloorId || o.locked !== undefined}
               onClick={() => {
                 onPick(o.floorId);
               }}
             >
               {o.direction === "up" ? "↑ " : o.direction === "down" ? "↓ " : ""}
               {o.name}
+              {o.locked !== undefined ? " (locked)" : ""}
             </Button>
           ))}
       </div>
+      {choice.options.map((o) =>
+        o.locked !== undefined ? (
+          <p key={o.floorId} class="play__floor-locked">
+            {o.locked}
+          </p>
+        ) : null,
+      )}
       <Button
         variant="ghost"
         onClick={() => {

@@ -10,7 +10,12 @@ describe("JSON version check (SCR-054)", () => {
     const text = JSON.stringify({ format: "9to5-setup", version: currentVersion("9to5-setup") });
     expect(check("cfg/setup.json", text)).toEqual([]);
     expect(check("a.scnr", '{"format":"9to5-scenario","version":3}')).toEqual([]);
-    expect(check("f.json", '{"format":"9to5-blueprint","version":1}')).toEqual([]);
+    expect(check("f.json", '{"format":"9to5-blueprint","version":2}')).toEqual([]);
+  });
+
+  it("says what to change in a version 1 blueprint (SCR-200)", () => {
+    const [message] = check("f.json", '{"format":"9to5-blueprint","version":1}');
+    expect(message).toContain('remove every "restricted" field');
   });
 
   it("flags an older version with the current one and how to fix it", () => {

@@ -12,7 +12,7 @@ import {
 import { WORLD_CONFIG, type WorldConfig } from "./config";
 import { CollisionGeometry } from "./collision-geometry";
 import { describeGeometry, planDoor, wallPieces, type GeometryDescription } from "./geometry";
-import { doorInfos, doorIntoRestricted, type DoorInfo } from "./doors";
+import { doorInfos, type DoorInfo } from "./doors";
 import { NavGrid } from "./nav-grid";
 import { directionToPlan, floorBounds, lengthToPlan, polygonToPlan, toPlan } from "./plan";
 import { toGameSpec } from "./scale";
@@ -24,7 +24,6 @@ export interface RoomInfo {
   readonly label: string | undefined;
   readonly name: string | undefined;
   readonly type: RoomType;
-  readonly restricted: boolean;
   readonly polygon: readonly Vec2[];
   /** A traversable point inside the room (for tests, NPC targets and "go to room"). */
   readonly interiorPoint: Vec2 | undefined;
@@ -92,12 +91,11 @@ export function buildFloorModel(
   const rooms = floor.rooms.map((r) => ({ spec: r, polygon: polygonToPlan(floor, r.polygon) }));
   rasterizeWalls(floor, grid, config);
   markOutside(grid);
-  rasterizeRestricted(floor, grid, rooms);
   rasterizeObstacles(floor, grid);
-  carveDoors(floor, grid, rooms, config);
+  carveDoors(floor, grid, config);
   markWalkable(grid);
   const roomIndex = indexRooms(grid, rooms);
-  const collision = collisionGeometry(floor, grid, rooms, config);
+  const collision = collisionGeometry(floor, grid, config);
   const { clearance, reach } = computeClearance(grid, collision);
   const connectors = connectorZones(spec, floor, grid, clearance, config);
   for (const zone of connectors) markConnector(grid, zone);
@@ -124,10 +122,6 @@ export function buildFloorModel(
     doors: doorInfos(
       floor,
       rooms.map((r) => ({ id: r.spec.id, polygon: r.polygon })),
-      [
-        ...rooms.filter((r) => r.spec.restricted).map((r) => r.polygon),
-        ...floor.restrictedAreas.map((a) => polygonToPlan(floor, a.polygon)),
-      ],
     ),
     geometry: describeGeometry(spec, floor, config),
     config,
@@ -207,18 +201,6 @@ interface PlanRoom {
   readonly polygon: Vec2[];
 }
 
-function rasterizeRestricted(floor: FloorSpec, grid: NavGrid, rooms: readonly PlanRoom[]): void {
-  const polygons = [
-    ...rooms.filter((r) => r.spec.restricted).map((r) => r.polygon),
-    ...floor.restrictedAreas.map((a) => polygonToPlan(floor, a.polygon)),
-  ];
-  for (const polygon of polygons) {
-    forCellsInPolygon(grid, polygon, (x, y) => {
-      grid.flags.add(x, y, CellFlag.RESTRICTED);
-    });
-  }
-}
-
 function rasterizeObstacles(floor: FloorSpec, grid: NavGrid): void {
   for (const o of floor.obstacles) {
     const polygon = polygonToPlan(floor, o.polygon);
@@ -231,22 +213,12 @@ function rasterizeObstacles(floor: FloorSpec, grid: NavGrid): void {
   }
 }
 
-function carveDoors(
-  floor: FloorSpec,
-  grid: NavGrid,
-  rooms: readonly PlanRoom[],
-  config: WorldConfig,
-): void {
-  const restricted = [
-    ...rooms.filter((r) => r.spec.restricted).map((r) => r.polygon),
-    ...floor.restrictedAreas.map((a) => polygonToPlan(floor, a.polygon)),
-  ];
+function carveDoors(floor: FloorSpec, grid: NavGrid, config: WorldConfig): void {
   const thickest = Math.max(
     config.minWallM,
     ...floor.walls.map((w) => lengthToPlan(floor, w.thicknessPx)),
   );
   for (const door of floor.doors) {
-    if (doorIntoRestricted(floor, door, restricted)) continue;
     const center = toPlan(floor, door.center);
     const dir = directionToPlan(floor, door.wallAngleRad);
     const halfWidth = lengthToPlan(floor, door.widthPx) / 2;
@@ -307,22 +279,16 @@ function computeClearance(
   return { clearance, reach };
 }
 
-/** Walls (split at open doors), obstacles, restricted areas and bars across outside doors. */
+/** Walls (split at open doors), obstacles and bars across outside doors. */
 function collisionGeometry(
   floor: FloorSpec,
   grid: NavGrid,
-  rooms: readonly PlanRoom[],
   config: WorldConfig,
 ): CollisionGeometry {
-  const restricted = [
-    ...rooms.filter((r) => r.spec.restricted).map((r) => r.polygon),
-    ...floor.restrictedAreas.map((a) => polygonToPlan(floor, a.polygon)),
-  ];
-  const doors = floor.doors.map((d) => planDoor(floor, d, restricted));
-  const pieces = wallPieces(floor, doors, config, false);
+  const doors = floor.doors.map((d) => planDoor(floor, d));
+  const pieces = wallPieces(floor, doors, config);
   const capsules = pieces.map((w) => ({ a: w.a, b: w.b, half: w.thickness / 2 }));
   for (const d of doors) {
-    if (d.closed) continue;
     const outward = [1, -1].find((s) => {
       const probe: Vec2 = [
         d.center[0] + d.normal[0] * s * 0.45,
@@ -340,10 +306,7 @@ function collisionGeometry(
       half: 0.05,
     });
   }
-  const solids = [
-    ...floor.obstacles.map((o) => ({ polygon: polygonToPlan(floor, o.polygon) })),
-    ...restricted.map((polygon) => ({ polygon })),
-  ];
+  const solids = floor.obstacles.map((o) => ({ polygon: polygonToPlan(floor, o.polygon) }));
   return new CollisionGeometry(capsules, solids);
 }
 
@@ -425,11 +388,8 @@ function roomInfo(
     label: room.label,
     name: room.name,
     type: room.type,
-    restricted: room.restricted,
     polygon,
-    interiorPoint: room.restricted
-      ? undefined
-      : interiorPoint(polygon, grid, clearance, config, traversable),
+    interiorPoint: interiorPoint(polygon, grid, clearance, config, traversable),
   };
 }
 

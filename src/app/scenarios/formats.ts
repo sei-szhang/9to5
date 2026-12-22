@@ -77,7 +77,8 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Tasks",
     group: "library",
     depends: ["9to5-dialogue-bank", "9to5-trivia-bank", "9to5-puzzle-bank"],
-    about: "the tasks that can be offered: type, difficulty, rewards and timing",
+    about:
+      "the tasks that can be offered: type, difficulty, rewards (EP, PP and, optionally, the doors and floors finishing it unlocks) and timing",
   },
   {
     format: "9to5-schedule-bank",
@@ -139,6 +140,14 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "which finish each room, wall and floor gets, and its windows (procedural and manual)",
   },
   {
+    format: "9to5-access",
+    label: "Access",
+    group: "config",
+    depends: [FLOOR, "9to5-task-bank", "9to5-setup", "9to5-player-schedule-setup"],
+    about:
+      "optional: which doors start open or closed and locked or unlocked, which floors start inaccessible, and when each unlocks (unlocksAt, a day and time) if a task reward does not unlock it first (reward.unlock in the task bank, a list of door and floor ids); a locked door starts closed, the start floor is accessible, and every meeting room, pickup, recipient and task-giving coworker must be reachable in time, so never put the way to open a lock behind that same lock",
+  },
+  {
     format: VARIANTS_FORMAT,
     label: "Variants",
     group: "config",
@@ -149,6 +158,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-player-schedule-setup",
       "9to5-gameplay-rules",
       "9to5-building-finishes",
+      "9to5-access",
     ],
     about:
       "the ways to play the scenario: who the player is, the intro popup text (background, level, role, goal), where the day starts and which configs it uses",

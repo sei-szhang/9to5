@@ -34,12 +34,12 @@ describe("object info menu (issue #11, SCR-020)", () => {
     });
   });
 
-  it("shows door state: open, closed into a restricted room, to outside", () => {
+  it("names the rooms a door joins, and doors to outside", () => {
     expect(at([800, 160])).toMatchObject({
       title: "Door",
-      lines: ["Between 1130 · Reception and IT-1 · IT", "Closed: restricted area"],
+      lines: ["Between 1130 · Reception and IT-1 · IT"],
     });
-    expect(at([210, 160])?.lines).toEqual(["Between North-west corridor and 1102", "Open"]);
+    expect(at([210, 160])?.lines).toEqual(["Between North-west corridor and 1102"]);
     expect(at([260, 600])?.title).toBe("Double door to outside");
     expect(at([450, 184])).toMatchObject({ title: "Opening" });
     expect(at([450, 184])?.lines).toHaveLength(1);

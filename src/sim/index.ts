@@ -7,7 +7,7 @@ import { defaultSystems } from "./systems";
 export { SIM_CONFIG, type SimConfig } from "./config";
 export { CommandQueue, type Command } from "./commands";
 export { circleOverlap, moveCircle, type MoveResult } from "./collision";
-export { DOOR_CONFIG, DoorStates, type DoorBlocker } from "./doors";
+export { DOOR_CONFIG, DoorStates, type DoorBlocker, type SimAccess } from "./doors";
 export { EntityStore, type EntityId } from "./ecs";
 export { connectorUse, type ConnectorUse, type FloorOption } from "./interaction";
 export { FixedStepLoop } from "./loop";

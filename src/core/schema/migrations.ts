@@ -10,14 +10,34 @@ export interface MigrationChain {
   readonly steps: Readonly<Record<number, MigrationStep>>;
 }
 
+/** `value` without the keys in `keys`; anything that is not an object is returned as it is. */
+function without(value: unknown, ...keys: readonly string[]): unknown {
+  if (typeof value !== "object" || value === null) return value;
+  return Object.fromEntries(Object.entries(value).filter(([k]) => !keys.includes(k)));
+}
+
+/** v2 → v3: rooms lose `restricted`, doors `secure`, floors `restrictedAreas`. */
+const dropRestricted: MigrationStep = (doc) => {
+  if (!Array.isArray(doc.floors)) return doc;
+  const floors = doc.floors.map((raw: unknown) => {
+    if (typeof raw !== "object" || raw === null) return raw;
+    const f = without(raw, "restrictedAreas") as Record<string, unknown>;
+    const strip = (list: unknown, key: string): unknown =>
+      Array.isArray(list) ? list.map((x) => without(x, key)) : list;
+    return { ...f, rooms: strip(f.rooms, "restricted"), doors: strip(f.doors, "secure") };
+  });
+  return { ...doc, floors };
+};
+
 /**
  * Building migrations. Version 1 is the first released version; v2 adds the optional
- * `worldScale` override (SCR-021), so 1 → 2 changes no data (absent = auto).
+ * `worldScale` override (SCR-021), so 1 → 2 changes no data (absent = auto). v3 drops secure doors
+ * and restricted rooms and areas: locks come from a scenario's Access config (SCR-200).
  */
 export const BUILDING_MIGRATIONS: MigrationChain = {
   kind: "building",
-  current: 2,
-  steps: { 1: (doc) => doc },
+  current: 3,
+  steps: { 1: (doc) => doc, 2: dropRestricted },
 };
 /** Import profile migrations. */
 export const PROFILE_MIGRATIONS: MigrationChain = { kind: "profile", current: 1, steps: {} };

@@ -41,6 +41,7 @@ export function OfferCard(props: {
   const { run, offer } = props;
   const t = offer.task;
   const can = run.canAccept(offer.id);
+  const unlocks = run.access.rewardNames(t.reward.unlock);
   const status =
     offer.status === "accepted"
       ? "Accepted"
@@ -65,6 +66,12 @@ export function OfferCard(props: {
         </dd>
         <dt>Due</dt>
         <dd>{formatDeadline(offer.deadline)}</dd>
+        {unlocks.length > 0 ? (
+          <>
+            <dt>Unlocks</dt>
+            <dd>{unlocks.join(", ")}</dd>
+          </>
+        ) : null}
       </dl>
       {status ? (
         <span class="ww-offer__status">{status}</span>
@@ -352,6 +359,7 @@ function TaskRow(props: {
 }): JSX.Element {
   const { run, attempt: a } = props;
   const t = a.offer.task;
+  const unlocks = run.access.rewardNames(t.reward.unlock);
   const desk = a.trivia !== undefined || a.sudoku !== undefined;
   const fallback = a.offer.source === "mail" ? "Inbox" : "A coworker";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
@@ -367,6 +375,11 @@ function TaskRow(props: {
           <strong>{t.title}</strong>
           <span class="ww-tasks__meta">From {from}</span>
           {a.status === "active" ? <span class="ww-tasks__meta">{objective(a, run)}</span> : null}
+          {unlocks.length > 0 ? (
+            <span class="ww-tasks__meta">
+              {a.status === "completed" ? "Unlocked" : "Unlocks"} {unlocks.join(", ")}
+            </span>
+          ) : null}
           {a.status === "active" && desk ? (
             <button
               type="button"

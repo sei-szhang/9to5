@@ -1,0 +1,155 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import { knownFloorAccess } from "../../src/game/access-map";
+import { Discovery } from "../../src/game/discovery";
+import { loadPackage, type Scenario } from "../../src/workweek";
+import { Playtest } from "../helpers/playtest";
+
+vi.setConfig({ testTimeout: 60_000 });
+
+const DIR = "content/preset/test-access/";
+const F1 = "f1-floor";
+const EAST = "f1-door-office-east";
+const STORAGE = "f1-door-storage";
+
+function scenario(): Scenario {
+  const load = loadPackage(
+    (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
+    "test-access.scnr",
+    {
+      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
+      now: "2000-01-01T00:00:00.000Z",
+      appVersion: "test",
+    },
+  );
+  expect(load.problems).toEqual([]);
+  if (!load.scenario) throw new Error("no scenario");
+  return load.scenario;
+}
+
+/** Locked doors and floors, played (SCR-201 to SCR-204). */
+describe("Test: Access preset", () => {
+  const s = scenario();
+  // A slow clock, so the walks of a test stay well before the 9:20 unlock.
+  const game = (): Playtest => new Playtest(s, { dayLengthMinutes: 60 });
+
+  it("refuses a locked door with a message, and opens it at its time", () => {
+    const g = game();
+    expect(g.walkToRoom(F1, "f1-office-east")).toBe(false);
+    expect(g.roomId()).toBe("f1-corridor");
+    expect(g.minute).toBeLessThan(9 * 60 + 20);
+    expect(g.notices).toEqual(["East office 102 is locked until Mon 9:20 AM."]);
+    expect(g.state().openDoors).not.toContain(EAST);
+    // Pushing on does not repeat the message or open the door.
+    g.walkToRoom(F1, "f1-office-east");
+    expect(g.notices).toHaveLength(1);
+
+    g.skipTo(0, 9 * 60 + 20);
+    expect(g.notifications.map((n) => n.text)).toContain("Now unlocked: East office 102.");
+    expect(g.walkToRoom(F1, "f1-office-east")).toBe(true);
+    expect(g.roomId()).toBe("f1-office-east");
+  });
+
+  it("unlocks floor 2 with the quiz, by stairs and elevator, until the end of the run", () => {
+    const g = game();
+    const stairs = g.models.get(F1).connectors.find((c) => c.kind === "stairs")!;
+    const lift = g.models.get(F1).connectors.find((c) => c.kind === "elevator")!;
+    const use = (zone: typeof stairs): void => {
+      expect(g.walkTo(F1, zone.position) || g.distanceTo(zone.position) < zone.radius).toBe(true);
+      g.interact(zone.connectorId);
+    };
+    use(stairs);
+    expect(g.floorId()).toBe(F1);
+    expect(g.sim.choice).toBeUndefined();
+    expect(g.notices).toEqual(["Floor 2 is locked. A task can unlock it."]);
+    use(lift);
+    expect(g.sim.choice).toBeUndefined();
+    expect(g.notices[1]).toBe(
+      "Floor 2 is locked. A task can unlock it. Floor 3 is locked until Tue 9:00 AM.",
+    );
+
+    g.accept("mon-trivia");
+    g.answerTrivia("mon-trivia");
+    expect(g.notifications.map((n) => n.text)).toContain("Task reward: you unlocked Floor 2.");
+    // The elevator now asks; floor 3 is still shown as locked and refuses.
+    g.interact(lift.connectorId);
+    expect(g.sim.choice?.options.map((o) => [o.floorId, o.locked !== undefined])).toEqual([
+      ["f2-floor", false],
+      ["f3-floor", true],
+    ]);
+    g.chooseFloor("f3-floor");
+    expect(g.floorId()).toBe(F1);
+    expect(g.notices.at(-1)).toBe("Floor 3 is locked until Tue 9:00 AM.");
+    expect(g.walkToRoom("f2-floor", "f2-hoteling")).toBe(true);
+
+    g.nextDay();
+    expect(g.walkToRoom("f2-floor", "f2-hoteling")).toBe(true);
+    expect(g.walkToRoom("f3-floor", "f3-lounge")).toBe(true);
+  });
+
+  it("unlocks the supply storage by delivering Devon's parcel", () => {
+    const g = game();
+    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    const offer = g.talkTo("devon-at-office")?.offer;
+    expect(offer?.task.reward.unlock).toEqual([STORAGE]);
+    g.accept(offer?.id ?? "");
+    expect(g.walkToPickup("west-parcel")).toBe(true);
+    expect(g.pickUp("west-parcel")).toHaveLength(1);
+    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    expect(g.run.turnIn("mira-at-office")).toHaveLength(1);
+    expect(g.run.access.isLocked(STORAGE)).toBe(false);
+    expect(g.walkToRoom(F1, "f1-storage")).toBe(true);
+  });
+
+  it("starts the conference room door open and closes it once the player came by and left", () => {
+    const g = game();
+    const conference = "f1-door-conference";
+    expect(g.state().openDoors).toEqual([conference]);
+    // An open door far away does not explore the room behind it.
+    expect(g.discovered(F1, "f1-conference")).toBe(false);
+    g.wait(1);
+    expect(g.state().openDoors).toEqual([conference]);
+    expect(g.walkToRoom(F1, "f1-conference")).toBe(true);
+    expect(g.discovered(F1, "f1-conference")).toBe(true);
+    expect(g.walkToRoom(F1, "f1-lobby")).toBe(true);
+    expect(g.state().openDoors).not.toContain(conference);
+    g.nextDay();
+    expect(g.state().openDoors).toContain(conference);
+  });
+
+  it("shows a lock on the map once the player came across it, with its live state", () => {
+    const g = game();
+    expect(g.lockMarkers(F1)).toEqual([]);
+    g.walkToRoom(F1, "f1-office-east");
+    expect(g.lockMarkers(F1).map((m) => [m.kind, m.label])).toEqual([
+      ["locked", "East office 102 is locked until Mon 9:20 AM."],
+    ]);
+    g.skipTo(0, 9 * 60 + 20);
+    expect(g.lockMarkers(F1).map((m) => [m.kind, m.label])).toEqual([
+      ["unlocked", "East office 102 is unlocked."],
+    ]);
+    const floor = (id: string): unknown => knownFloorAccess(g.discovery, g.run.access, id);
+    expect(floor("f3-floor")).toBeUndefined();
+    const lift = g.models.get(F1).connectors.find((c) => c.kind === "elevator")!;
+    g.walkTo(F1, lift.arrival);
+    expect(floor("f3-floor")).toEqual({
+      locked: true,
+      text: "Floor 3 is locked until Tue 9:00 AM.",
+    });
+    // What the player knows goes into the checkpoint.
+    const saved = new Discovery(g.discovery.toJSON());
+    expect(saved.hasEncountered(EAST)).toBe(true);
+    expect(saved.hasEncountered("f3-floor")).toBe(true);
+  });
+
+  it("does not hold back walking coworkers", () => {
+    const g = game();
+    let inside = false;
+    for (let i = 0; i < 19 && !inside; i += 1) {
+      g.wait(1);
+      inside = g.coworker("theo-mail-round").roomId === "f1-office-east";
+    }
+    expect(inside).toBe(true);
+    expect(g.run.access.isLocked(EAST)).toBe(true);
+  });
+});

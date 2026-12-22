@@ -1,5 +1,5 @@
 {
- "schemaVersion": 2,
+ "schemaVersion": 3,
  "id": "preset-loop-office",
  "name": "Loop office (3 floors)",
  "createdAt": "2026-12-15T00:00:00.000Z",
@@ -1239,7 +1239,6 @@
      "name": "Security office",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1267,7 +1266,6 @@
      "label": "1102",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1295,7 +1293,6 @@
      "label": "1103",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1324,7 +1321,6 @@
      "name": "Boardroom",
      "type": "conference",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1353,7 +1349,6 @@
      "name": "Print and copy",
      "type": "copy",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1381,7 +1376,6 @@
      "label": "1106",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1410,7 +1404,6 @@
      "name": "IT",
      "type": "it",
      "bookable": false,
-     "restricted": true,
      "labelSource": "user"
     },
     {
@@ -1439,7 +1432,6 @@
      "name": "Mail room",
      "type": "mail",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1468,7 +1460,6 @@
      "name": "Badge office",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1497,7 +1488,6 @@
      "name": "Bike room",
      "type": "storage",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1526,7 +1516,6 @@
      "name": "Waiting area",
      "type": "break",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1555,7 +1544,6 @@
      "name": "Main lobby",
      "type": "lobby",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1584,7 +1572,6 @@
      "name": "Cafe",
      "type": "kitchen",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1613,7 +1600,6 @@
      "name": "Vending",
      "type": "break",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1641,7 +1627,6 @@
      "label": "1124",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1669,7 +1654,6 @@
      "label": "1125",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1698,7 +1682,6 @@
      "name": "Reception",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1727,7 +1710,6 @@
      "name": "Huddle 1",
      "type": "conference",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1755,7 +1737,6 @@
      "label": "1132",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -1782,8 +1763,7 @@
      ],
      "name": "Stair A",
      "type": "stair",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0021",
@@ -1809,8 +1789,7 @@
      ],
      "name": "Restroom",
      "type": "restroom",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0022",
@@ -1836,8 +1815,7 @@
      ],
      "name": "Restroom",
      "type": "restroom",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0023",
@@ -1887,8 +1865,7 @@
      ],
      "name": "Elevator lobby",
      "type": "lobby",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0024",
@@ -1914,8 +1891,7 @@
      ],
      "name": "Elevator",
      "type": "elevator",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0025",
@@ -1941,8 +1917,7 @@
      ],
      "name": "Riser",
      "type": "utility",
-     "bookable": false,
-     "restricted": true
+     "bookable": false
     },
     {
      "id": "f1-room-0026",
@@ -1968,8 +1943,7 @@
      ],
      "name": "Storage",
      "type": "storage",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0027",
@@ -1995,8 +1969,7 @@
      ],
      "name": "Stair B",
      "type": "stair",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0028",
@@ -2034,8 +2007,7 @@
      ],
      "name": "North-west corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0029",
@@ -2073,8 +2045,7 @@
      ],
      "name": "North-east corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0030",
@@ -2112,8 +2083,7 @@
      ],
      "name": "South-east corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f1-room-0031",
@@ -2151,8 +2121,7 @@
      ],
      "name": "South-west corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     }
    ],
    "pois": [
@@ -2638,54 +2607,6 @@
      "caption": "HUDDLE 1",
      "captionTruncated": false,
      "roomId": "f1-room-0018"
-    }
-   ],
-   "restrictedAreas": [
-    {
-     "id": "f1-restricted-0001",
-     "origin": "manual",
-     "confidence": 1,
-     "polygon": [
-      [
-       744,
-       44
-      ],
-      [
-       856,
-       44
-      ],
-      [
-       856,
-       156
-      ],
-      [
-       744,
-       156
-      ]
-     ]
-    },
-    {
-     "id": "f1-restricted-0002",
-     "origin": "manual",
-     "confidence": 1,
-     "polygon": [
-      [
-       534,
-       212
-      ],
-      [
-       606,
-       212
-      ],
-      [
-       606,
-       316
-      ],
-      [
-       534,
-       316
-      ]
-     ]
     }
    ],
    "texts": []
@@ -3799,7 +3720,6 @@
      "label": "2101",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -3828,7 +3748,6 @@
      "name": "Training",
      "type": "conference",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -3856,7 +3775,6 @@
      "label": "2104",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -3884,7 +3802,6 @@
      "label": "2105",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -3913,7 +3830,6 @@
      "name": "Print room",
      "type": "copy",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -3942,7 +3858,6 @@
      "name": "Mail",
      "type": "mail",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -3970,7 +3885,6 @@
      "label": "2108",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -3999,7 +3913,6 @@
      "name": "Hoteling west",
      "type": "hoteling",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4028,7 +3941,6 @@
      "name": "Open office",
      "type": "open-work",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4056,7 +3968,6 @@
      "label": "2120",
      "type": "break",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4084,7 +3995,6 @@
      "label": "2121",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4112,7 +4022,6 @@
      "label": "2122",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4141,7 +4050,6 @@
      "name": "Kitchen",
      "type": "kitchen",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4170,7 +4078,6 @@
      "name": "Huddle 2",
      "type": "conference",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4198,7 +4105,6 @@
      "label": "2125",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4226,7 +4132,6 @@
      "label": "2126",
      "type": "storage",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -4253,8 +4158,7 @@
      ],
      "name": "Stair A",
      "type": "stair",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0018",
@@ -4280,8 +4184,7 @@
      ],
      "name": "Restroom",
      "type": "restroom",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0019",
@@ -4307,8 +4210,7 @@
      ],
      "name": "Restroom",
      "type": "restroom",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0020",
@@ -4358,8 +4260,7 @@
      ],
      "name": "Elevator lobby",
      "type": "lobby",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0021",
@@ -4385,8 +4286,7 @@
      ],
      "name": "Elevator",
      "type": "elevator",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0022",
@@ -4412,8 +4312,7 @@
      ],
      "name": "Riser",
      "type": "utility",
-     "bookable": false,
-     "restricted": true
+     "bookable": false
     },
     {
      "id": "f2-room-0023",
@@ -4439,8 +4338,7 @@
      ],
      "name": "Storage",
      "type": "storage",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0024",
@@ -4466,8 +4364,7 @@
      ],
      "name": "Stair B",
      "type": "stair",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0025",
@@ -4505,8 +4402,7 @@
      ],
      "name": "North-west corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0026",
@@ -4544,8 +4440,7 @@
      ],
      "name": "North-east corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0027",
@@ -4583,8 +4478,7 @@
      ],
      "name": "South-east corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f2-room-0028",
@@ -4622,8 +4516,7 @@
      ],
      "name": "South-west corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     }
    ],
    "pois": [
@@ -5101,31 +4994,6 @@
      "caption": "HUDDLE 2",
      "captionTruncated": false,
      "roomId": "f2-room-0014"
-    }
-   ],
-   "restrictedAreas": [
-    {
-     "id": "f2-restricted-0001",
-     "origin": "manual",
-     "confidence": 1,
-     "polygon": [
-      [
-       534,
-       212
-      ],
-      [
-       606,
-       212
-      ],
-      [
-       606,
-       316
-      ],
-      [
-       534,
-       316
-      ]
-     ]
     }
    ],
    "texts": []
@@ -6206,7 +6074,6 @@
      "name": "Manager",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6235,7 +6102,6 @@
      "name": "Assistant",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6263,7 +6129,6 @@
      "label": "3103",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6292,7 +6157,6 @@
      "name": "Conference C",
      "type": "conference",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6320,7 +6184,6 @@
      "label": "3106",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6348,7 +6211,6 @@
      "label": "3107",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6376,7 +6238,6 @@
      "label": "3108",
      "type": "storage",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6405,7 +6266,6 @@
      "name": "Open office",
      "type": "open-work",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6434,7 +6294,6 @@
      "name": "Hoteling east",
      "type": "hoteling",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6462,7 +6321,6 @@
      "label": "3120",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6491,7 +6349,6 @@
      "name": "Town hall",
      "type": "conference",
      "bookable": true,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6519,7 +6376,6 @@
      "label": "3123",
      "type": "copy",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6547,7 +6403,6 @@
      "label": "3124",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6576,7 +6431,6 @@
      "name": "Lounge",
      "type": "break",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6604,7 +6458,6 @@
      "label": "3127",
      "type": "office",
      "bookable": false,
-     "restricted": false,
      "labelSource": "user"
     },
     {
@@ -6631,8 +6484,7 @@
      ],
      "name": "Stair A",
      "type": "stair",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0017",
@@ -6658,8 +6510,7 @@
      ],
      "name": "Restroom",
      "type": "restroom",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0018",
@@ -6685,8 +6536,7 @@
      ],
      "name": "Restroom",
      "type": "restroom",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0019",
@@ -6736,8 +6586,7 @@
      ],
      "name": "Elevator lobby",
      "type": "lobby",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0020",
@@ -6763,8 +6612,7 @@
      ],
      "name": "Elevator",
      "type": "elevator",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0021",
@@ -6790,8 +6638,7 @@
      ],
      "name": "Riser",
      "type": "utility",
-     "bookable": false,
-     "restricted": true
+     "bookable": false
     },
     {
      "id": "f3-room-0022",
@@ -6817,8 +6664,7 @@
      ],
      "name": "Storage",
      "type": "storage",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0023",
@@ -6844,8 +6690,7 @@
      ],
      "name": "Stair B",
      "type": "stair",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0024",
@@ -6883,8 +6728,7 @@
      ],
      "name": "North-west corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0025",
@@ -6922,8 +6766,7 @@
      ],
      "name": "North-east corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0026",
@@ -6961,8 +6804,7 @@
      ],
      "name": "South-east corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     },
     {
      "id": "f3-room-0027",
@@ -7000,8 +6842,7 @@
      ],
      "name": "South-west corridor",
      "type": "corridor",
-     "bookable": false,
-     "restricted": false
+     "bookable": false
     }
    ],
    "pois": [
@@ -7444,31 +7285,6 @@
      "caption": "TOWN HALL",
      "captionTruncated": false,
      "roomId": "f3-room-0011"
-    }
-   ],
-   "restrictedAreas": [
-    {
-     "id": "f3-restricted-0001",
-     "origin": "manual",
-     "confidence": 1,
-     "polygon": [
-      [
-       534,
-       212
-      ],
-      [
-       606,
-       212
-      ],
-      [
-       606,
-       316
-      ],
-      [
-       534,
-       316
-      ]
-     ]
     }
    ],
    "texts": []

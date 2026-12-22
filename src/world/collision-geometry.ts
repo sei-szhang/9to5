@@ -7,14 +7,14 @@ interface Capsule {
   readonly half: number;
 }
 
-/** Solid polygon (obstacle, restricted room). */
+/** Solid polygon (an obstacle). */
 interface Solid {
   readonly polygon: readonly Vec2[];
 }
 
 /**
- * Exact blocking geometry of a floor: wall pieces (split at open doors), obstacles, restricted
- * areas and a bar across every outside door. Used for clearance and collision instead of the
+ * Exact blocking geometry of a floor: wall pieces (split at open doors), obstacles
+ * and a bar across every outside door. Used for clearance and collision instead of the
  * cell raster, which overstates walls by up to half a cell (SCR-016, D-035).
  */
 export class CollisionGeometry {

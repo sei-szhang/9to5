@@ -380,7 +380,6 @@ function buildFloor(source, level, floorId) {
         ...(extra.name ? { name: extra.name } : {}),
         type: extra.type,
         bookable: r.bookable,
-        restricted: r.restricted,
         ...(r.label ? { labelSource: "user" } : {}),
       },
     });
@@ -404,7 +403,6 @@ function buildFloor(source, level, floorId) {
           name: "Corridor",
           type: "corridor",
           bookable: false,
-          restricted: false,
         },
       });
     }
@@ -462,13 +460,6 @@ function buildFloor(source, level, floorId) {
     };
   });
 
-  const restrictedAreas = truth.restricted.map((r, i) => ({
-    id: `${floorId}-restricted-${pad(i + 1)}`,
-    origin: "manual",
-    confidence: 1,
-    polygon: rectPolygon(r.bbox),
-  }));
-
   const floor = {
     id: floorId,
     name: truth.floorName,
@@ -499,7 +490,6 @@ function buildFloor(source, level, floorId) {
     pois,
     obstacles,
     bookableAreas,
-    restrictedAreas,
     texts: [],
   };
   return { floor, truth, zoom, badgePois, roomMarkers };
@@ -594,7 +584,7 @@ export function buildPreset(def) {
   )[0];
   if (itRoom) markers.itRoom = itRoom;
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     id: def.id,
     name: def.name,
     createdAt: STAMP,

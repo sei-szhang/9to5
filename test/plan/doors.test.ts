@@ -83,11 +83,6 @@ describe("automatic doors (SCR-034)", () => {
     expect(s.doors.openOn("f1-floor").size).toBe(0);
   });
 
-  it("leave secure doors out: the archive stays shut", () => {
-    const model = new FloorModelCache(spec).get("f1-floor");
-    expect(model.geometry.doors.some((d) => d.door.id === "f1-door-105")).toBe(false);
-  });
-
   it("elevator doors are static: no animated door, always passable, one assembly each (SCR-037)", () => {
     const model = new FloorModelCache(spec).get("f1-floor");
     expect(model.geometry.doors.some((d) => d.door.id.includes("-lift-"))).toBe(false);

@@ -23,28 +23,17 @@ const blueprint = (id: string) => demo.floors.find((f) => f.id === id)!;
 const px = (floorId: string, p: Vec2): Vec2 => pixelToPlan(blueprint(floorId).transform, p);
 
 describe("FloorModel nav grid (doc 07 §10)", () => {
-  it("marks every non-restricted door center as DOOR and passable", () => {
+  it("marks every door center as DOOR and passable", () => {
     for (const [model, id] of [
       [f1, "f1"],
       [f2, "f2"],
     ] as const) {
-      const restrictedDoors = new Set(["f2-door-0001"]); // into SRV (201)
       for (const door of blueprint(id).doors) {
-        if (id === "f1" && door.center[0] > 512 && door.center[1] > 270) continue; // IT (106)
-        if (restrictedDoors.has(door.id)) continue;
         const flags = model.grid.flagsAt(px(id, door.center));
         expect(flags & CellFlag.DOOR, door.id).toBe(CellFlag.DOOR);
         expect(flags & BLOCKED_MASK, door.id).toBe(0);
       }
     }
-  });
-
-  it("keeps doors into restricted rooms closed and the rooms RESTRICTED", () => {
-    const it106 = f1.rooms.find((r) => r.label === "106")!;
-    expect(it106.restricted).toBe(true);
-    expect(f1.grid.flagsAt(px("f1", [590, 340])) & CellFlag.RESTRICTED).toBe(CellFlag.RESTRICTED);
-    expect(f1.grid.flagsAt(px("f1", [588, 280])) & CellFlag.DOOR).toBe(0);
-    expect(f2.grid.flagsAt(px("f2", [145.8, 275.7])) & CellFlag.DOOR).toBe(0);
   });
 
   it("marks outside the building as OUTSIDE, also beyond the entrance door", () => {
@@ -76,22 +65,16 @@ describe("FloorModel nav grid (doc 07 §10)", () => {
     }
   });
 
-  it("reaches every labeled non-restricted room from the connector arrival", () => {
+  it("reaches every labeled room from the connector arrival", () => {
     for (const model of [f1, f2]) {
       const nav = new Navigator(model);
       const start = model.connectors[0]!.arrival;
-      for (const room of model.rooms.filter((r) => !r.restricted)) {
+      for (const room of model.rooms) {
         expect(room.interiorPoint, room.id).toBeDefined();
         const path = nav.find(start, room.interiorPoint!);
         expect(path.ok, `${model.floorId} ${room.label ?? room.id}`).toBe(true);
       }
     }
-  });
-
-  it("cannot reach a restricted room interior", () => {
-    const nav = new Navigator(f1);
-    const result = nav.find(f1.connectors[0]!.arrival, px("f1", [590, 340]));
-    expect(result.ok).toBe(false);
   });
 
   it("moves a target inside a wall to the nearest standable point", () => {
@@ -144,11 +127,8 @@ describe("geometry description (doc 07 §10)", () => {
   it("has one lintel per door (none over openings), and leaves for each door", () => {
     const openings = blueprint("f2").doors.filter((d) => d.kind === "opening").length;
     expect(count("lintel")).toBe(7 - openings);
-    // 4 singles + 1 double are usable doors (SCR-031); the SRV door is secure and stays shut.
-    expect(g.doors.map((d) => d.kind)).toEqual(Array(5).fill("hinged"));
-    expect(count("door-closed")).toBe(1);
-    // The closed door into the restricted room gets a red frame: two posts and a head (#37).
-    expect(count("restricted-frame")).toBe(3);
+    // 5 singles + 1 double are usable doors (SCR-031).
+    expect(g.doors.map((d) => d.kind)).toEqual(Array(6).fill("hinged"));
   });
 
   it("splits walls at door gaps and has no zero-length or non-finite pieces", () => {
@@ -171,7 +151,6 @@ describe("geometry description (doc 07 §10)", () => {
       "206",
       "207",
     ]);
-    expect(g.plaques.find((p) => p.text === "201")?.closed).toBe(true);
     for (const slab of g.slabs) expect(slab.indices.length).toBeGreaterThanOrEqual(3);
   });
 });
@@ -230,7 +209,6 @@ describe("roomSpawn (human feedback 3, 5)", () => {
       const s = roomSpawn(demo, modelFor, new Rng(seed))!;
       const room = roomAt(cache.get(s.floorId), s.position)!;
       expect(["corridor", "lobby", "stair", "elevator", "utility"]).not.toContain(room.type);
-      expect(room.restricted).toBe(false);
     }
     const target = f2.rooms.find((r) => r.label === "206")!;
     const picked = roomSpawn(demo, modelFor, new Rng(1), { floorId: "f2", roomId: target.id })!;

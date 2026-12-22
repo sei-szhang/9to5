@@ -79,10 +79,26 @@ describe("migrations (doc 03 §7)", () => {
       ok: false,
       error: { code: "MIGRATION_NO_VERSION" },
     });
-    expect(migrate({ schemaVersion: 3 }, BUILDING_MIGRATIONS)).toMatchObject({
+    expect(migrate({ schemaVersion: 4 }, BUILDING_MIGRATIONS)).toMatchObject({
       ok: false,
       error: { code: "MIGRATION_TOO_NEW" },
     });
+  });
+
+  it("drops secure doors and restricted rooms from version 2 buildings (SCR-200)", () => {
+    const b = clone(makeBuilding());
+    const old = {
+      ...b,
+      schemaVersion: 2,
+      floors: b.floors.map((f) => ({
+        ...f,
+        restrictedAreas: [],
+        rooms: f.rooms.map((r) => ({ ...r, restricted: true })),
+        doors: f.doors.map((d) => ({ ...d, secure: true })),
+      })),
+    };
+    const back = parseBuilding(old);
+    expect(back.ok && back.value).toEqual(b);
   });
 
   it("applies steps in order and stamps the new version", () => {

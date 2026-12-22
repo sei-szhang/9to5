@@ -37,7 +37,6 @@ describe("generated loop office preset (SCR-014, #4)", () => {
     expect(new Set(areas.map((a) => a.statusAtCapture))).toEqual(new Set(["available", "booked"]));
     expect(areas.some((a) => a.captionTruncated && a.caption?.endsWith("…"))).toBe(true);
     expect(areas.every((a) => a.roomId !== undefined)).toBe(true);
-    expect(floors.every((f) => f.restrictedAreas.length > 0)).toBe(true);
     const labels = all((f) => f.rooms.flatMap((r) => (r.label ? [r.label] : [])));
     for (const pattern of LABEL_PATTERNS)
       expect(
@@ -50,7 +49,7 @@ describe("generated loop office preset (SCR-014, #4)", () => {
     const room = (ref: { floorId: string; roomId: string } | undefined) =>
       floors.find((f) => f.id === ref?.floorId)?.rooms.find((r) => r.id === ref?.roomId);
     expect(room(spec.markers.trainingRoom)?.name).toBe("Training");
-    expect(room(spec.markers.itRoom)?.restricted).toBe(true);
+    expect(room(spec.markers.itRoom)?.name).toBe("IT");
     const manager = spec.markers.extra.managerOffice;
     expect(manager && room({ floorId: manager.floorId, roomId: manager.roomId ?? "" })?.name).toBe(
       "Manager",
@@ -81,25 +80,15 @@ describe("generated loop office preset (SCR-014, #4)", () => {
       expect([...degree.values()]).toEqual([2, 2, 2, 2]);
     });
 
-    it(`${floor.id}: every connector arrival reaches every open room, never a restricted one`, () => {
+    it(`${floor.id}: every connector arrival reaches every room`, () => {
       const nav = new Navigator(model);
       expect(model.connectors).toHaveLength(3);
       for (const zone of model.connectors) {
         expect(nav.canStand(zone.arrival), zone.connectorId).toBe(true);
         for (const room of model.rooms) {
           const where = `${zone.connectorId} → ${room.label ?? room.name ?? room.id}`;
-          if (room.restricted) {
-            const n = room.polygon.length;
-            const mid: Vec2 = [
-              room.polygon.reduce((s, p) => s + p[0], 0) / n,
-              room.polygon.reduce((s, p) => s + p[1], 0) / n,
-            ];
-            const path = nav.find(zone.arrival, mid);
-            expect(path.ok && roomAt(model, path.value.target)?.id === room.id, where).toBe(false);
-          } else {
-            expect(room.interiorPoint, where).toBeDefined();
-            expect(nav.find(zone.arrival, room.interiorPoint!).ok, where).toBe(true);
-          }
+          expect(room.interiorPoint, where).toBeDefined();
+          expect(nav.find(zone.arrival, room.interiorPoint!).ok, where).toBe(true);
         }
       }
     });

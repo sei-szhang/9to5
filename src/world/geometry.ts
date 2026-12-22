@@ -10,7 +10,6 @@ import {
   type Vec2,
 } from "../core";
 import type { WorldConfig } from "./config";
-import { doorIntoRestricted } from "./doors";
 import { directionToPlan, lengthToPlan, polygonToPlan, toPlan } from "./plan";
 import { triangulate } from "./triangulate";
 
@@ -20,8 +19,6 @@ export type FloorMaterial = "base" | "office" | "conference" | "kitchen" | "rest
 /** Box batches drawn with instancing. */
 export type BoxKind =
   | "lintel"
-  | "door-closed"
-  | "restricted-frame"
   | "elevator-frame"
   | "elevator-panel"
   | "column"
@@ -91,9 +88,8 @@ export interface PlanMesh {
 }
 
 /**
- * A door that opens and closes by itself (SCR-031, SCR-034): ordinary hinged doors. Secure doors
- * stay closed and are static `door-closed` boxes; elevator doors are static open assemblies
- * (SCR-037).
+ * A door that opens and closes by itself (SCR-031, SCR-034): ordinary hinged doors. Elevator doors
+ * are static open assemblies (SCR-037).
  */
 export interface DynamicDoor {
   readonly door: PlanDoor;
@@ -124,7 +120,6 @@ export interface GeometryDescription {
     readonly subtext: string | undefined;
     readonly position: Vec3;
     readonly rotationY: number;
-    readonly closed: boolean;
   }[];
   readonly decals: readonly PlanMesh[];
 }
@@ -178,13 +173,9 @@ export function describeGeometry(
   floor: FloorSpec,
   config: WorldConfig,
 ): GeometryDescription {
-  const restrictedPolys = [
-    ...floor.rooms.filter((r) => r.restricted).map((r) => polygonToPlan(floor, r.polygon)),
-    ...floor.restrictedAreas.map((a) => polygonToPlan(floor, a.polygon)),
-  ];
-  const doors = floor.doors.map((d) => planDoor(floor, d, restrictedPolys));
+  const doors = floor.doors.map((d) => planDoor(floor, d));
   const rooms = floor.rooms.map((r) => ({ id: r.id, polygon: polygonToPlan(floor, r.polygon) }));
-  const walls = wallPieces(floor, doors, config, true, rooms);
+  const walls = wallPieces(floor, doors, config, rooms);
   return {
     slabs: floor.rooms.map((r, i) => ({
       material: MATERIAL_BY_TYPE[r.type] ?? "base",
@@ -202,29 +193,21 @@ export function describeGeometry(
       {
         kind: "elevator-frame",
         instances: doors
-          .filter((d) => d.elevatorId !== undefined && !d.closed)
+          .filter((d) => d.elevatorId !== undefined)
           .flatMap((d) => elevatorFrame(d, floor, config)),
       },
       {
         // Static elevator doors (SCR-037): panels parked open in the jambs, never animated.
         kind: "elevator-panel",
         instances: doors
-          .filter((d) => d.elevatorId !== undefined && !d.closed)
+          .filter((d) => d.elevatorId !== undefined)
           .flatMap((d) => elevatorPanels(d, config, 1)),
-      },
-      {
-        kind: "door-closed",
-        instances: doors.filter((d) => d.closed).flatMap((d) => leaves(d, config, 0)),
-      },
-      {
-        kind: "restricted-frame",
-        instances: doors.filter((d) => d.closed).flatMap((d) => restrictedFrame(d, config)),
       },
       ...obstacleBoxes(spec, floor, config),
     ],
     props: props(spec, floor, walls, rooms),
     doors: doors
-      .filter((d) => d.kind !== "opening" && !d.closed && d.elevatorId === undefined)
+      .filter((d) => d.kind !== "opening" && d.elevatorId === undefined)
       .map((d) => ({
         door: d,
         kind: "hinged" as const,
@@ -257,18 +240,12 @@ export interface PlanDoor {
   readonly swingSide: number;
   readonly hinge: "start" | "end" | undefined;
   readonly hostWallIds: readonly string[];
-  /** Secure: it stays shut (doc 07 §2, SCR-030). */
-  readonly closed: boolean;
   /** Elevator connector of the car this door opens into (SCR-030). */
   readonly elevatorId: string | undefined;
 }
 
-/** Converts a door to plan meters; `closed` when it leads into a restricted room. */
-export function planDoor(
-  floor: FloorSpec,
-  d: FloorSpec["doors"][number],
-  restricted: readonly (readonly Vec2[])[],
-): PlanDoor {
+/** Converts a door to plan meters. */
+export function planDoor(floor: FloorSpec, d: FloorSpec["doors"][number]): PlanDoor {
   const dir = directionToPlan(floor, d.wallAngleRad);
   const width = lengthToPlan(floor, d.widthPx);
   return {
@@ -282,7 +259,6 @@ export function planDoor(
     swingSide: d.swingSide,
     hinge: d.hinge,
     hostWallIds: d.hostWallIds,
-    closed: d.kind !== "opening" && doorIntoRestricted(floor, d, restricted),
     elevatorId: d.elevatorId,
   };
 }
@@ -298,15 +274,11 @@ function wallThickness(
   return Math.min(t, c.maxWallM);
 }
 
-/**
- * Splits every wall at the gaps of the doors it hosts (doc 07 §2). With `cutClosed` false,
- * closed doors leave no gap (collision: they are solid).
- */
+/** Splits every wall at the gaps of the doors it hosts (doc 07 §2). */
 export function wallPieces(
   floor: FloorSpec,
   doors: readonly PlanDoor[],
   config: WorldConfig,
-  cutClosed = true,
   rooms: readonly { id: string; polygon: readonly Vec2[] }[] = [],
 ): WallPiece[] {
   const pieces: WallPiece[] = [];
@@ -318,7 +290,6 @@ export function wallPieces(
     const u: Vec2 = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
     const thickness = wallThickness(floor, wall.thicknessPx, wall.kind === "exterior", config);
     const cuts = doors
-      .filter((d) => cutClosed || !d.closed)
       .filter(
         (d) => d.hostWallIds.includes(wall.id) || distanceToSegment(d.center, a, b) < thickness,
       )
@@ -463,36 +434,6 @@ function leaves(d: PlanDoor, config: WorldConfig, angle: number): BoxInstance[] 
       rotationY: rotationForDirection(leafDir),
     };
   });
-}
-
-/** Frame bar width and how far it stands proud of the closed leaf (issue #37). */
-const FRAME_BAR_M = 0.08;
-const FRAME_PROUD_M = 0.04;
-
-/**
- * A red frame (two posts and a head) around a closed door into a restricted area, so it reads
- * differently from an ordinary gray door (issue #37).
- */
-function restrictedFrame(d: PlanDoor, config: WorldConfig): BoxInstance[] {
-  if (d.kind === "opening") return [];
-  const rotationY = rotationForDirection(d.dir);
-  const depth = config.doorLeafThicknessM + 2 * FRAME_PROUD_M;
-  const h = config.doorLeafHeightM;
-  const post = (t: number): BoxInstance => ({
-    position: [d.center[0] + d.dir[0] * t, 0, d.center[1] + d.dir[1] * t],
-    size: [FRAME_BAR_M, h, depth],
-    rotationY,
-  });
-  const half = d.width / 2 - FRAME_BAR_M / 2;
-  return [
-    post(-half),
-    post(half),
-    {
-      position: [d.center[0], h - FRAME_BAR_M, d.center[1]],
-      size: [d.width, FRAME_BAR_M, depth],
-      rotationY,
-    },
-  ];
 }
 
 function obstacleBoxes(
@@ -740,14 +681,13 @@ function doorPlaque(
       const half = host.thickness / 2;
       return {
         text: room.label ?? "",
-        subtext: room.restricted ? "Closed Area" : room.name,
+        subtext: room.name,
         position: [
           door.center[0] + door.dir[0] * t + out_[0] * (half + 0.02),
           1.55,
           door.center[1] + door.dir[1] * t + out_[1] * (half + 0.02),
         ],
         rotationY: rotationFacing(out_),
-        closed: room.restricted,
       };
     }
   return undefined;
@@ -829,14 +769,13 @@ function alcovePlaque(
   if (!best) return undefined;
   return {
     text: room.label ?? "",
-    subtext: room.restricted ? "Closed Area" : room.name,
+    subtext: room.name,
     position: [
       best.pos[0] + best.normal[0] * (best.half + 0.02),
       1.55,
       best.pos[1] + best.normal[1] * (best.half + 0.02),
     ],
     rotationY: rotationFacing(best.normal),
-    closed: room.restricted,
   };
 }
 

@@ -242,6 +242,16 @@
               },
               "ppMax": {
                 "type": "integer"
+              },
+              "unlock": {
+                "type": "array",
+                "description": "Blueprint door (connection) and floor ids that finishing the task unlocks for the rest of the run (see 9to5-access).",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
               }
             },
             "required": [

@@ -8,7 +8,7 @@ import {
   type Blueprint,
 } from "../../src/plan";
 
-/** Revised blueprint v1 contract (docs/blueprint-spec/authoring-handoff.md). */
+/** Blueprint v2 contract (docs/blueprint-spec/authoring-handoff.md). */
 const TEXT = readFileSync("docs/blueprint-spec/schema-example.json", "utf8");
 const load = (): Blueprint => JSON.parse(TEXT) as Blueprint;
 const OPTS = { now: "2026-12-18T00:00:00.000Z", appVersion: "test" };
@@ -19,11 +19,6 @@ describe("regression cases from the schema example", () => {
   const plan = validateBlueprint(load()).plan!;
   const spec = compileBlueprint(plan, OPTS);
   const door = (floor: number, id: string) => spec.floors[floor]!.doors.find((d) => d.id === id)!;
-
-  it("storage doors are secure only because they connect restricted spaces", () => {
-    expect(door(0, "f1-door-105").secure).toBe(true);
-    expect(door(0, "f1-door-108").secure).toBeUndefined();
-  });
 
   it("car doors know their elevator; other doors are ordinary", () => {
     expect(door(0, "f1-lift-door").elevatorId).toBe("f1-connector-elevator");
@@ -136,7 +131,6 @@ describe("contract checks", () => {
         [22, 11],
         [19, 11],
       ],
-      restricted: false,
     });
     expect(codes(plan)).toEqual(
       expect.arrayContaining([
@@ -156,17 +150,5 @@ describe("contract checks", () => {
     const plan = load();
     plan.floors[0]!.connections.find((c) => c.id === "f1-lift-door")!.at = [12, 5];
     expect(codes(plan)).toContain("connection-ambiguous f1-lift-door,f1-restroom");
-  });
-
-  it("separates authorized reachability from gameplay access", () => {
-    const plan = load();
-    const f1 = plan.floors[0]!;
-    // The mail room can now only be entered through the restricted storage room.
-    const door = f1.connections.find((c) => c.id === "f1-door-106")!;
-    door.connects = ["f1-mail", "f1-storage"];
-    door.at = [6, 9.5];
-    const result = codes(plan);
-    expect(result).toContain("space-needs-badge f1-mail");
-    expect(result.some((c) => c.startsWith("space-unreachable"))).toBe(false);
   });
 });

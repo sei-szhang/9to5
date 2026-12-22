@@ -9,7 +9,6 @@ export const CellFlag = {
   WALKABLE: 1,
   WALL: 2,
   OBSTACLE: 4,
-  RESTRICTED: 8,
   OUTSIDE: 16,
   DOOR: 32,
   /** Inside a connector's interaction circle (doc 07 §1). Passable. */
@@ -17,8 +16,7 @@ export const CellFlag = {
 } as const;
 
 /** Flags that make a cell impassable (doc 08 §4). */
-export const BLOCKED_MASK =
-  CellFlag.WALL | CellFlag.OBSTACLE | CellFlag.RESTRICTED | CellFlag.OUTSIDE;
+export const BLOCKED_MASK = CellFlag.WALL | CellFlag.OBSTACLE | CellFlag.OUTSIDE;
 
 /** Cell index of (x, y). */
 export function cellIndex(shape: GridShape, x: number, y: number): number {

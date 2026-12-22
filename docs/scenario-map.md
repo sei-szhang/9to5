@@ -29,7 +29,7 @@ flowchart TD
     images[Images]
     people[People]
     trivia[Trivia]
-    puzzles[Puzzles]
+    puzzles[Minigames]
     social[Social]
   end
   blueprint[Blueprint]:::blueprint
@@ -75,7 +75,7 @@ The dotted arrow is for talk and fetch tasks, which name people, rooms and objec
 **Coworkers** sets. **Social** has no arrows: it only supplies the questions for the social test
 used without an AI.
 
-**Variants** (a Manifest element) picks the Manifest elements and a start room. In the editor, the **Go to** buttons next
+**Variants** (a Manifest element) picks the Manifest elements and a start room. In the editor, the **Dependencies** buttons next
 to **Validate JSON** open whatever the current element uses.
 
 ## Blueprint and package
@@ -112,7 +112,7 @@ to **Validate JSON** open whatever the current element uses.
 | Events | `lib/schedule-bank.json` | Email texts and meeting templates |
 | Tasks | `lib/task-bank.json` | Tasks and epics: type, difficulty, rewards, timing, unlocks, which tasks come first and where one is played |
 | Trivia | `lib/trivia-bank.json` | Multiple-choice questions |
-| Puzzles | `lib/sudoku-puzzles-bank.json` and one per minigame | Levels for Sudoku and each minigame |
+| Minigames | `lib/sudoku-puzzles-bank.json` and one per minigame | Levels for Sudoku and each minigame |
 
 ## Saving and outside editing
 

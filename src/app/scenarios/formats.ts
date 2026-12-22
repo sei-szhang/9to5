@@ -1,3 +1,4 @@
+import { GAME_TYPES, gameLabel } from "../../workweek";
 import { PACKAGE_FORMAT, VARIANTS_FORMAT } from "../../workweek";
 
 /** The section of the scenario an element sits in (SCR-054, SCR-400); `package` is the `.scnr`. */
@@ -98,10 +99,10 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-puzzle-bank",
-    label: "Puzzles",
+    label: "Minigames",
     group: "library",
     depends: [],
-    about: "the Sudoku boards",
+    about: "the minigame levels",
   },
   {
     format: "9to5-setup",
@@ -247,17 +248,46 @@ export function peekFormat(text: string | undefined): {
   }
 }
 
+/** The format of a bank of minigame puzzles. */
+export const PUZZLE_BANK = "9to5-puzzle-bank";
+
+/** The game a puzzle bank says it is for, when it can be read. */
+function gameOf(text: string | undefined): string | undefined {
+  try {
+    const game = (JSON.parse(text ?? "null") as { gameType?: unknown } | null)?.gameType;
+    return typeof game === "string" ? game : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The files with the puzzle banks among them put in the game's order, Sudoku first. */
+export function byGame(
+  names: readonly string[],
+  textOf: (name: string) => string | undefined,
+): string[] {
+  const rank = (n: string): number => {
+    const game = gameOf(textOf(n));
+    const i = game === undefined ? -1 : GAME_TYPES.indexOf(game);
+    return i < 0 ? GAME_TYPES.length : i;
+  };
+  return [...names].sort((a, b) => rank(a) - rank(b));
+}
+
 /**
- * Short tab names for files: the format's label, or the file's base name when the format is
- * unknown. Two files of one format (two layouts) keep their base names after the label.
+ * Short tab names for files: a puzzle bank's game, else the format's label, or the file's base name
+ * when the format is unknown. Two files of one name (two layouts) keep their base names after it.
  */
 export function tabLabels(
   names: readonly string[],
   formatOfFile: (name: string) => string | undefined,
+  textOf: (name: string) => string | undefined = () => undefined,
 ): Map<string, string> {
   const base = (n: string): string => (n.split("/").pop() ?? n).replace(/\.(json|scnr)$/, "");
   const label = (n: string): string => {
     const f = formatOfFile(n);
+    const game = f === PUZZLE_BANK ? gameOf(textOf(n)) : undefined;
+    if (game !== undefined) return gameLabel(game);
     return (f ? infoOf(f)?.label : undefined) ?? base(n);
   };
   const counts = new Map<string, number>();

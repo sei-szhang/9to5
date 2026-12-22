@@ -243,3 +243,28 @@
   grid-template-rows: repeat(var(--mg-rows), 10px);
   gap: 1px;
 }
+
+/* The Scenario Editor's Preview tab (SCR-651): a light card like the game window, in any theme. */
+.mg-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 34rem;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: #1c2330;
+}
+.mg-preview__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.mg-preview .ww-sudoku {
+  height: 20rem;
+}
+.mg-preview .ww-sudoku__cell {
+  font-size: 1.75rem;
+}
+.mg-preview__pick {
+  max-width: 20rem;
+}

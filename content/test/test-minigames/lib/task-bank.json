@@ -263,6 +263,26 @@
       }
     },
     {
+      "id": "game-sudoku",
+      "title": "Sudoku",
+      "description": "Solve a small Sudoku grid.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
       "id": "game-inbox-sort",
       "title": "Triage the inbox",
       "description": "File eight emails before they slip past.",
@@ -271,11 +291,10 @@
         "type": "minigame",
         "gameType": "inbox-sort",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "inbox-morning"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -292,11 +311,10 @@
         "type": "minigame",
         "gameType": "cable-connect",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "cables-rack"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -313,11 +331,10 @@
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "stapler-steady"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -334,11 +351,10 @@
         "type": "minigame",
         "gameType": "spreadsheet-sum",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "sum-budget"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -355,11 +371,10 @@
         "type": "minigame",
         "gameType": "meeting-memory",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "memory-team"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -376,11 +391,10 @@
         "type": "minigame",
         "gameType": "copier-jam",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "copier-tray"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -397,11 +411,10 @@
         "type": "minigame",
         "gameType": "coffee-run",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "coffee-hallway"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -418,11 +431,10 @@
         "type": "minigame",
         "gameType": "spot-the-typo",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "typo-memo"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -439,11 +451,10 @@
         "type": "minigame",
         "gameType": "calendar-tetris",
         "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "calendar-monday"
-          ]
-        }
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true
       },
       "reward": {
         "ep": 3,

@@ -1,3 +1,4 @@
+import { isKey } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
@@ -222,7 +223,9 @@ function MeetingDialogs(props: {
  * field is exempt).
  */
 function isTasksKey(e: KeyboardEvent): boolean {
-  if ((e.code !== "KeyT" && e.code !== "KeyC" && e.code !== "Escape") || e.repeat) return false;
+  if ((!isKey(e, "tasks") && !isKey(e, "calendar") && !isKey(e, "cancel")) || e.repeat) {
+    return false;
+  }
   if (e.ctrlKey || e.metaKey || e.altKey) return false;
   const t = e.target as HTMLElement | null;
   return t?.tagName !== "INPUT" && t?.tagName !== "TEXTAREA";
@@ -241,7 +244,7 @@ function useTasksHotkey(
       const s = state.current;
       // A meeting dialog cannot be closed or replaced by the task list or the calendar.
       if (s.blocked || isMeetingModal(s.modal)) return;
-      if (e.code === "Escape") {
+      if (isKey(e, "cancel")) {
         // Esc closes the task list and the calendar; other panels close themselves.
         if (s.modal?.t !== "tasks" && s.modal?.t !== "calendar") return;
         e.stopImmediatePropagation();
@@ -250,7 +253,7 @@ function useTasksHotkey(
       }
       e.preventDefault();
       e.stopImmediatePropagation();
-      s.setModal(s.modal ? undefined : { t: e.code === "KeyC" ? "calendar" : "tasks" });
+      s.setModal(s.modal ? undefined : { t: isKey(e, "calendar") ? "calendar" : "tasks" });
     };
     // Capture and registered at mount, so it runs before an open panel's own key trap.
     window.addEventListener("keydown", onKey, { capture: true });

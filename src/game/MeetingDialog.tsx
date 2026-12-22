@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { formatClock, minutesOf, type MeetingView, type WorkWeekRun } from "../workweek";
+import { isKey } from "./keybindings";
 import { choiceLetter, HelpButton, Quiz, signed, Sudoku } from "./WorkWeekPanels";
 import { releaseFocus, useRun } from "./ww-hooks";
 
@@ -28,7 +29,7 @@ export function JoinMeetingDialog(props: {
   decline.current = props.onDecline;
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.code !== "Escape" || e.repeat) return;
+      if (!isKey(e, "cancel") || e.repeat) return;
       e.stopImmediatePropagation();
       decline.current();
     };

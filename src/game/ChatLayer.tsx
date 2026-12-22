@@ -1,3 +1,4 @@
+import { isKey } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
@@ -205,7 +206,7 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
 function useEnterKey(latest: { current: ChatLayerProps }, open: () => void): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.code !== "Enter" && e.code !== "NumpadEnter") return;
+      if (!isKey(e, "confirm")) return;
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || latest.current.busy) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
@@ -267,7 +268,7 @@ function ChatInput(props: {
         onKeyDown={(e) => {
           // Keep movement, hotkeys and the settings key from seeing what is typed.
           e.stopPropagation();
-          if (e.code === "Escape") props.onClose();
+          if (isKey(e, "cancel")) props.onClose();
         }}
       />
     </form>

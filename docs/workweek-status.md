@@ -44,7 +44,7 @@ How to try it: Play → Full Scenario Test (formerly the Work Week Demo) → "Pl
 
 Meeting flow (SCR-210, D-270): join while "starting" from inside the room, the meeting dialog (opening lines, tasks, reputation questions), clock jump to the meeting's end. API on `WorkWeekRun`: `canJoin`, `joinMeeting`, `meetingView`, `answerMeetingPrompt`, `nextMeetingStep`, `leaveMeeting`.
 
-Access (SCR-200 to SCR-204, D-260 to D-262): locked doors and closed floors per variant, unlocked by time or by a task's `unlock` reward (`src/workweek/access.ts`, check in `access-check.ts`). This replaced secure doors and restricted areas; the blueprint is version 2.
+Access (SCR-200 to SCR-204, D-260 to D-262): locked doors and closed floors per variant, unlocked by time or by the `unlock` reward of a fully right task or a talk answer that pays off (SCR-330 to SCR-332, D-390) (`src/workweek/access.ts`, check in `access-check.ts`). This replaced secure doors and restricted areas; the blueprint is version 2.
 
 Task chains and epics (SCR-240 to SCR-242, D-300): `requires` and `epicId` on tasks, `epics` in the task bank; `WorkWeekRun.missingRequirements`, `epics`, `onEpicCompleted`; `groupTasks` for the table; timing and softlock checks in `access-check.ts`.
 | (no saved runs PR) | Day-end checkpoints and the continue prompt removed; quit confirmation on its own line | SCR-310, D-370 |

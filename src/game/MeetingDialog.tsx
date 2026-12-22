@@ -2,7 +2,7 @@ import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { formatClock, minutesOf, type MeetingView, type WorkWeekRun } from "../workweek";
 import { isKey } from "./keybindings";
-import { choiceLetter, HelpButton, Quiz, signed, Sudoku } from "./WorkWeekPanels";
+import { choiceLetter, HelpButton, Quiz, signed, Sudoku, UnlockLine } from "./WorkWeekPanels";
 import { releaseFocus, useRun } from "./ww-hooks";
 
 /**
@@ -90,6 +90,8 @@ function MeetingPrompt(props: {
 }): JSX.Element {
   const { run, meetingId, step } = props;
   const { prompt, odds, result } = step;
+  const chosen = prompt.choices.find((c) => c.id === result?.choiceId);
+  const access = result && run.access.resultText(chosen?.reward.unlock, result.won);
   return (
     <div class="ww-prompt">
       <p>
@@ -122,6 +124,12 @@ function MeetingPrompt(props: {
         <p class="ww-line" data-testid="prompt-result">
           {result.won ? "Paid off" : "Backfired"}: Reputation {signed(result.delta)} (
           {result.percent}% chance)
+          {access === undefined ? null : (
+            <span class="ww-unlock" data-testid="unlock-result">
+              {" "}
+              {access}
+            </span>
+          )}
         </p>
       ) : (
         <HelpButton
@@ -179,6 +187,7 @@ function MeetingStep(props: {
       {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
       {a.outcome === "solved" ? <p class="ww-line">Solved.</p> : null}
       {a.outcome === "failed" ? <p class="ww-line">Not solved.</p> : null}
+      <UnlockLine run={run} attempt={a} />
     </div>
   );
 }

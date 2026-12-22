@@ -671,6 +671,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: the game covered the whole screen on a phone.
 - Impact on other modules / phases: new windows and popups should use the existing dialog or window classes to get this layout.
 
+## SCR-330: Unlocks need a fully right result
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-202; task bank format.
+- Change: A task's `reward.unlock` opens its doors and floors only when the result is fully right: every quiz answer right, the puzzle solved, the talk or delivery done. A worse result still finishes the task and pays its EP, but the lock stays, for the rest of the run unless something else opens it. This replaces "any submitted result" of SCR-202. An epic still pays its own reward, unlocks included, when all its tasks are finished; the next task of a chain opens after any finished result. The task list says "Did not unlock", and a started epic says what is still locked and that later tasks may be out of reach.
+- Reason: Human feedback: a wrong answer should not unlock; a door that stays locked is fine.
+- Impact on other modules / phases: workweek run, game (offer card, task list). `EpicView` gains `stillLocked`. No format or save change.
+
+## SCR-331: Answers in talks and meetings can unlock
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: Dialogue bank format; work talks and meeting questions.
+- Change: The `reward` of a prompt choice may list `unlock` door and floor ids. They open when the choice's reward is rolled, so `percent` 100 makes it certain. The dialog of a talk, task or meeting shows the result: "Unlocks the door to Supply storage 108." or "The door to Supply storage 108 stays locked." Locks say whether a task or a talk can open them.
+- Reason: Human feedback: some choices unlock a door and the dialog shows it.
+- Impact on other modules / phases: workweek (access, run, softlock check), game dialogs, dialogue bank schema (optional field, no version bump).
+
+## SCR-332: Softlocks are warnings unless the player is stuck
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-203; scenario validation.
+- Change: The softlock check reports an error, which stops saving and playing, only when the player is truly stuck: the start floor is closed, or they can never leave the start room, or only with a reward they may miss. A meeting room, pickup, recipient or coworker that stays out of reach is a warning. The Scenario Editor lists warnings after a save and still saves.
+- Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
+- Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
+
 ## SCR-310: Runs are not saved
 
 - Date / milestone: 2026-12-22, playtest feedback

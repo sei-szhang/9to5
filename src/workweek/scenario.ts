@@ -45,7 +45,7 @@ export interface Scenario {
 
 /** Result of {@link loadScenario}. */
 export interface ScenarioLoad {
-  /** Present when there are no problems. */
+  /** Present when there are no problems (warnings do not count). */
   readonly scenario: Scenario | undefined;
   readonly problems: readonly ScenarioProblem[];
 }
@@ -124,7 +124,7 @@ export function loadScenario(
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
   // The softlock check follows ids across files, so it needs them all to be right.
   if (problems.length === 0)
-    problems.push(...checkAccess(files, plan, options.variant?.player.startRoom));
+    problems.push(...checkAccess(files, plan, options.variant?.player.startRoom).filter(isError));
   if (problems.length > 0) return { scenario: undefined, problems };
   const layout = resolveLayout(files, plan);
   problems.push(...layout.problems);
@@ -144,7 +144,7 @@ export function loadScenario(
  * variant the schemas pass, every id one file names exists in the file it points to, rooms exist in
  * the blueprint and every GLB is there. The world (footprints, reachability) is not built, so a
  * layout that merely does not fit is not a broken link. A blueprint that cannot be read at all is
- * reported when a variant needs it. `asset` reads a GLB by its path in the scenario folder.
+ * reported when a variant needs it. Warnings (SCR-332) are in the list too. `asset` reads a GLB by its path in the scenario folder.
  */
 export function checkReferences(
   packageFile: string,
@@ -306,6 +306,9 @@ function checkAssets(
   }
   return out;
 }
+
+/** True for a problem that stops saving and playing; false for a warning (SCR-332). */
+export const isError = (p: ScenarioProblem): boolean => p.severity !== "warning";
 
 /** One problem as a line: "file (id): message". */
 export function formatScenarioProblem(p: ScenarioProblem): string {

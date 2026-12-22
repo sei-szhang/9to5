@@ -301,7 +301,7 @@
               },
               "unlock": {
                 "type": "array",
-                "description": "Blueprint door (connection) and floor ids that finishing the task unlocks for the rest of the run (see 9to5-access).",
+                "description": "Blueprint door (connection) and floor ids the task unlocks for the rest of the run when its result is fully right: every quiz answer right, the puzzle solved, the talk or delivery done (see 9to5-access).",
                 "items": {
                   "type": "string",
                   "minLength": 1

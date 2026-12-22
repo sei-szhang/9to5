@@ -213,11 +213,14 @@
           "text": "Pick a reversible next step while we gather more data.",
           "reward": {
             "reputation": 5,
-            "percent": 60
+            "percent": 100,
+            "unlock": [
+              "f1-door-copy"
+            ]
           },
           "penalty": {
             "reputation": -3,
-            "percent": 40
+            "percent": 0
           }
         },
         {
@@ -257,11 +260,14 @@
           "text": "Ship the common path behind a reversible toggle.",
           "reward": {
             "reputation": 5,
-            "percent": 60
+            "percent": 100,
+            "unlock": [
+              "f1-door-copy"
+            ]
           },
           "penalty": {
             "reputation": -4,
-            "percent": 40
+            "percent": 0
           }
         },
         {

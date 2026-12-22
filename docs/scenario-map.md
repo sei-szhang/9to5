@@ -54,7 +54,7 @@ An arrow means "refers to ids in". If you rename or delete an id, fix everything
  player-schedule ---> blueprint (rooms), schedule-bank, task-bank
  gameplay-rules ----> task-bank, schedule-bank
  building-finishes -> blueprint (rooms), decoration-bank
- access            -> blueprint (doors, floors); task-bank rewards `unlock` them
+ access            -> blueprint (doors, floors); task-bank and dialogue-bank rewards `unlock` them
  variants ----------> blueprint (start room), and one setup / furnishings /
                       player-schedule / rules / finishes file each
 ```

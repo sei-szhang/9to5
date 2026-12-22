@@ -22,6 +22,11 @@
       "connectionId": "f1-door-conference",
       "state": "open",
       "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-copy",
+      "state": "closed",
+      "access": "locked"
     }
   ],
   "floors": [

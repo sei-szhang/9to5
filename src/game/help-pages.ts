@@ -25,6 +25,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Get tasks from your Inbox and coworkers, and finish them on time.",
       "Talk to coworkers to build Reputation (unlocks better work) and social capital.",
       "At 5 PM you see a scorecard, then a new day starts.",
+      "Some days have objectives: miss them and the run ends.",
     ],
     diagram: "flow",
   },
@@ -43,7 +44,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "tasks",
     title: "Tasks",
-    lead: "Quizzes, puzzles and errands, each with a deadline.",
+    lead: "Quizzes, minigames and errands, each with a deadline.",
     points: [
       "Press T for your tasks. Closing a task window does not abandon it.",
       "Stuck? Task Help Request gives a hint, then cools down.",

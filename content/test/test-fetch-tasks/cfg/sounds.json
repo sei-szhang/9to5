@@ -1,0 +1,15 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "test-fetch-tasks-sounds",
+  "buildingId": "fb-full-scenario-test",
+  "music": {
+    "default": "game-desk-bell-routine",
+    "floors": [
+      {
+        "floorId": "f1-floor",
+        "clipId": "game-desk-bell-routine"
+      }
+    ]
+  }
+}

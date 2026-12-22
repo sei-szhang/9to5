@@ -12,7 +12,7 @@
       "yawDeg": 0,
       "canStart": true,
       "atPct": [
-        50.0,
+        50,
         33.333333
       ],
       "paletteId": "warm"
@@ -25,7 +25,7 @@
       "yawDeg": 90,
       "canStart": true,
       "atPct": [
-        50.0,
+        50,
         33.333333
       ],
       "paletteId": "cool"
@@ -37,7 +37,7 @@
       "spaceId": "f1-team-room",
       "yawDeg": 180,
       "atPct": [
-        75.0,
+        75,
         33.333333
       ],
       "paletteId": "cool"
@@ -49,8 +49,8 @@
       "spaceId": "f1-kitchen",
       "yawDeg": 180,
       "atPct": [
-        25.0,
-        80.0
+        25,
+        80
       ],
       "paletteId": "cool"
     },
@@ -65,8 +65,8 @@
         11.8
       ],
       "atPct": [
-        75.0,
-        80.0
+        75,
+        80
       ]
     },
     {
@@ -76,8 +76,8 @@
       "spaceId": "f1-restroom",
       "yawDeg": 180,
       "atPct": [
-        50.0,
-        75.0
+        50,
+        75
       ],
       "paletteId": "warm"
     },
@@ -93,7 +93,7 @@
       ],
       "atPct": [
         12.5,
-        40.0
+        40
       ]
     },
     {
@@ -127,7 +127,7 @@
       "yawDeg": 90,
       "atPct": [
         87.5,
-        40.0
+        40
       ],
       "paletteId": "cool"
     },
@@ -139,7 +139,7 @@
       "yawDeg": 0,
       "scale": 0.9,
       "atPct": [
-        50.0,
+        50,
         51.666667
       ],
       "paletteId": "warm"
@@ -151,7 +151,7 @@
       "spaceId": "f1-conference",
       "yawDeg": 0,
       "atPct": [
-        50.0,
+        50,
         32.333333
       ],
       "paletteId": "warm"
@@ -163,8 +163,8 @@
       "spaceId": "f1-conference",
       "yawDeg": 180,
       "atPct": [
-        50.0,
-        71.0
+        50,
+        71
       ],
       "paletteId": "cool"
     },
@@ -176,51 +176,7 @@
       "yawDeg": 0,
       "at": [
         34.4,
-        5.0
-      ]
-    },
-    {
-      "id": "hoteling-desk",
-      "furnishingId": "desk-computer",
-      "floorId": "f2-floor",
-      "spaceId": "f2-hoteling",
-      "yawDeg": 0,
-      "atPct": [
-        50.0,
-        40.0
-      ]
-    },
-    {
-      "id": "conference-table-upstairs",
-      "furnishingId": "conference-table",
-      "floorId": "f2-floor",
-      "spaceId": "f2-conference",
-      "yawDeg": 0,
-      "atPct": [
-        50.0,
-        50.0
-      ]
-    },
-    {
-      "id": "upstairs-fridge",
-      "furnishingId": "refrigerator",
-      "floorId": "f2-floor",
-      "spaceId": "f2-break",
-      "yawDeg": 90,
-      "atPct": [
-        87.5,
-        40.0
-      ]
-    },
-    {
-      "id": "it-chair",
-      "furnishingId": "guest-chair",
-      "floorId": "f2-floor",
-      "spaceId": "f2-it",
-      "yawDeg": 180,
-      "atPct": [
-        50.0,
-        50.0
+        5
       ]
     },
     {
@@ -230,8 +186,8 @@
       "spaceId": "f1-office-west",
       "yawDeg": 0,
       "atPct": [
-        10.0,
-        20.0
+        10,
+        20
       ],
       "interactionAt": [
         1.9,

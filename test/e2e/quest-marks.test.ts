@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 import { coworkerBadges } from "../../src/game/WorkWeekLayer";
 import { itemMarks, loadPackage, roomMarkId, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
+import { testScenario } from "../helpers/test-scenario";
 
-const DIR = "content/test/test-npc-behaviours/";
+const DIR = "content/test/test-fetch-tasks/";
 const PICKUP = "west-parcel";
 const DEVON = "devon-at-office";
 const MIRA = "mira-at-office";
@@ -12,7 +13,7 @@ const MIRA = "mira-at-office";
 function scenario(): Scenario {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-npc-behaviours.scnr",
+    "test-fetch-tasks.scnr",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -57,11 +58,13 @@ describe("quest marks", () => {
   });
 
   it("every goal room of a scenario has a place for its mark", () => {
-    const g = new Playtest(s, { seed: 7 });
+    const g = new Playtest(testScenario("test-meetings"), { seed: 7 });
     const ids = new Set(g.scene.goalRooms.map((r) => r.id));
-    for (const day of s.files.playerSchedule.days)
+    for (const day of testScenario("test-meetings").files.playerSchedule.days)
       for (const c of day.meetingCandidates)
-        for (const r of s.files.setup.roomBindings.filter((b) => b.key === c.roomKey))
+        for (const r of testScenario("test-meetings").files.setup.roomBindings.filter(
+          (b) => b.key === c.roomKey,
+        ))
           expect(ids.has(roomMarkId(r.floorId, r.spaceId))).toBe(true);
     expect(ids.size).toBeGreaterThan(0);
   });

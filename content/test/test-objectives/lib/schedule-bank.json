@@ -1,7 +1,7 @@
 {
   "format": "9to5-schedule-bank",
   "version": 1,
-  "id": "fst-schedule-bank",
+  "id": "test-objectives-schedule-bank",
   "emails": [
     {
       "id": "welcome",
@@ -22,12 +22,6 @@
       "body": "Another puzzle is available for the rest of the day."
     },
     {
-      "id": "planning-invite",
-      "sender": "Office coordinator",
-      "subject": "Planning invitation",
-      "body": "See the linked calendar appointment for the time and room."
-    },
-    {
       "id": "midweek-note",
       "sender": "Office coordinator",
       "subject": "A medium puzzle",
@@ -46,52 +40,5 @@
       "body": "One more puzzle before the weekend."
     }
   ],
-  "meetings": [
-    {
-      "id": "sprint-planning",
-      "title": "Sprint Planning",
-      "taskIds": [
-        "meeting-purpose",
-        "meeting-delivery"
-      ],
-      "dialogue": [
-        {
-          "speaker": "Devon",
-          "text": "Welcome to planning. First the goal, then how we will deliver it."
-        }
-      ]
-    },
-    {
-      "id": "planning-check-in",
-      "title": "Planning check-in",
-      "taskIds": [
-        "meeting-delivery"
-      ]
-    },
-    {
-      "id": "team-stand-up",
-      "title": "Team stand-up",
-      "taskIds": [
-        "meeting-delivery"
-      ]
-    },
-    {
-      "id": "weekly-review",
-      "title": "Weekly review",
-      "taskIds": [
-        "meeting-purpose",
-        "sudoku-break",
-        "planning-medium"
-      ],
-      "dialogue": [
-        {
-          "speaker": "Mira",
-          "text": "Let's look back at the week before we plan the next one."
-        }
-      ],
-      "promptIds": [
-        "meeting-priorities"
-      ]
-    }
-  ]
+  "meetings": []
 }

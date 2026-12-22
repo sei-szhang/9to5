@@ -1,0 +1,65 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "id": "test-task-chains-tasks",
+  "tasks": [
+    {
+      "id": "setup-sign-in",
+      "title": "Sign in",
+      "description": "Answer one question so Devon can activate your badge.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "setup-parcel",
+      "title": "Collect your welcome parcel",
+      "description": "Pick up the parcel from the shelf in the west office and take it to Mira in the team room. Mira then opens the supply storage for you.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "west-parcel-source",
+        "recipientKey": "quality-contact",
+        "itemLabel": "Welcome parcel"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      },
+      "requires": [
+        "setup-sign-in"
+      ]
+    },
+    {
+      "id": "setup-stock",
+      "title": "Count the stock with Sam",
+      "description": "Sam is in the supply storage. Find them and confirm the count.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "stock-contact"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      },
+      "requires": [
+        "setup-parcel"
+      ]
+    }
+  ]
+}

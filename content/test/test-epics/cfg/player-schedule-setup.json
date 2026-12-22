@@ -1,13 +1,13 @@
 {
   "format": "9to5-player-schedule-setup",
   "version": 1,
-  "id": "fst-schedule",
+  "id": "test-epics-schedule",
   "days": [
     {
       "day": "mon",
       "emails": [
         {
-          "id": "mon-welcome",
+          "id": "mon-mail",
           "emailId": "welcome",
           "at": "09:00",
           "offers": [

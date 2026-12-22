@@ -16,9 +16,12 @@ import {
   type Unlocked,
 } from "../../src/workweek";
 
-const DIR = "content/test/test-access/";
+const DIR = "test/fixtures/scenarios/access/";
+/** The fixture has no blueprint or GLBs of its own: they are the Full Scenario Test's. */
+const SHARED = "content/test/full-scenario-test/";
 const PACKAGE = "test-access.scnr";
-const readFile = (n: string): unknown => JSON.parse(readFileSync(DIR + n, "utf8"));
+const readFile = (n: string): unknown =>
+  JSON.parse(readFileSync((n.startsWith("bp/") ? SHARED : DIR) + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;
 const FILES = loadScenarioFiles(readFile, loadListOf(pkg, pkg.variants[0]!)!).files!;
 const PLAN = validateBlueprint(readFile("bp/blueprint.json")).plan!;
@@ -174,7 +177,7 @@ describe("Access element checks (SCR-201)", () => {
   it("accepts the preset, and a variant without an access file", () => {
     expect(check(FILES)).toEqual([]);
     expect(check({ ...FILES, access: undefined })).toEqual([]);
-    const glb = (p: string): Uint8Array => new Uint8Array(readFileSync(DIR + p));
+    const glb = (p: string): Uint8Array => new Uint8Array(readFileSync(SHARED + p));
     expect(checkReferences(PACKAGE, readFile, glb)).toEqual([]);
   });
 

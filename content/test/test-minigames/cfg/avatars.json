@@ -17,22 +17,6 @@
         "hairColor": "#6b3e26",
         "face": "happy"
       }
-    },
-    {
-      "id": "bob",
-      "firstName": "Bob",
-      "person": {
-        "top": "long-shirt",
-        "bottom": "pants",
-        "bottomColor": "#8a8f98",
-        "height": "tall",
-        "size": "large",
-        "skinColor": "#8d5524",
-        "clothingColor": "#C2403A",
-        "hair": false,
-        "hairColor": "#000000",
-        "face": "sad"
-      }
     }
   ]
 }

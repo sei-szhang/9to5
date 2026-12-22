@@ -34,7 +34,7 @@ describe("avatars are separate from variants (SCR-620)", () => {
   });
 
   it("starts a run with the avatar's strengths and weaknesses", () => {
-    const run = (avatar: string) => new Playtest(play("preset/test-objectives", "nia", avatar)).run;
+    const run = (avatar: string) => new Playtest(play("preset/test-avatars", "nia", avatar)).run;
     expect(run("nia").reputation).toBe(25);
     expect(run("joy").reputation).toBe(29);
     expect(run("joy").social.vibe).toBe(5);
@@ -60,7 +60,7 @@ describe("avatars are separate from variants (SCR-620)", () => {
   });
 
   it("warns about an avatar that does", () => {
-    const f = folder("preset/test-objectives");
+    const f = folder("preset/test-avatars");
     const cast = structuredClone(f.files.get("cfg/avatars.json")) as {
       avatars: { id: string; adjust?: unknown }[];
     };
@@ -74,7 +74,7 @@ describe("avatars are separate from variants (SCR-620)", () => {
       "cfg/variants.json": doc,
     };
     const problems = checkReferences(
-      "test-objectives.scnr",
+      "test-avatars.scnr",
       (n) => changed[n] ?? f.files.get(n),
       (p) => f.assets.get(p),
     );

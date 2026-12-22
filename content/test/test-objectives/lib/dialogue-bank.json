@@ -19,21 +19,6 @@
       ]
     },
     {
-      "id": "driver-follow-up",
-      "personalityId": "driver",
-      "use": "follow-up",
-      "lines": [
-        {
-          "id": "line-1",
-          "text": "Fair. I’ll bring that option to the team."
-        },
-        {
-          "id": "line-2",
-          "text": "Thanks for walking me through your reasoning."
-        }
-      ]
-    },
-    {
       "id": "review-ambient",
       "personalityId": "auditor",
       "use": "ambient",
@@ -49,6 +34,21 @@
       ]
     },
     {
+      "id": "driver-follow-up",
+      "personalityId": "driver",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Fair. I’ll bring that option to the team."
+        },
+        {
+          "id": "line-2",
+          "text": "Thanks for walking me through your reasoning."
+        }
+      ]
+    },
+    {
       "id": "auditor-follow-up",
       "personalityId": "auditor",
       "use": "follow-up",
@@ -60,44 +60,6 @@
         {
           "id": "line-2",
           "text": "I’ll make a note of the tradeoff."
-        }
-      ]
-    },
-    {
-      "id": "driver-greeting",
-      "personalityId": "driver",
-      "use": "greeting",
-      "lines": [
-        {
-          "id": "line-1",
-          "text": "Morning! Let’s get things decided today."
-        },
-        {
-          "id": "line-2",
-          "text": "Hey there. Keeping things moving, as usual."
-        },
-        {
-          "id": "line-3",
-          "text": "Good to see you. Shout if anything stalls."
-        }
-      ]
-    },
-    {
-      "id": "keeper-greeting",
-      "personalityId": "keeper",
-      "use": "greeting",
-      "lines": [
-        {
-          "id": "line-1",
-          "text": "Good morning. The sign-in sheet is by the door."
-        },
-        {
-          "id": "line-2",
-          "text": "Hello. Same desk, same hour, as it should be."
-        },
-        {
-          "id": "line-3",
-          "text": "Morning. Tell me if anything is out of place."
         }
       ]
     }
@@ -169,10 +131,7 @@
           "text": "Offer a limited preview with an owner on call.",
           "reward": {
             "reputation": 5,
-            "percent": 65,
-            "unlock": [
-              "f3-door-library"
-            ]
+            "percent": 65
           },
           "penalty": {
             "reputation": -4,
@@ -281,138 +240,6 @@
         }
       ],
       "followUpPoolId": "auditor-follow-up"
-    },
-    {
-      "id": "meeting-priorities",
-      "personalityId": "driver",
-      "question": "The team has room for one more item. What do you suggest we commit to?",
-      "choices": [
-        {
-          "id": "bold",
-          "text": "Take the large item and split it as we go.",
-          "reward": {
-            "reputation": 8,
-            "percent": 40
-          },
-          "penalty": {
-            "reputation": -7,
-            "percent": 60
-          }
-        },
-        {
-          "id": "steady",
-          "text": "Take the medium item we have already discussed.",
-          "reward": {
-            "reputation": 5,
-            "percent": 65
-          },
-          "penalty": {
-            "reputation": -3,
-            "percent": 35
-          }
-        },
-        {
-          "id": "safe",
-          "text": "Keep the space free for surprises.",
-          "reward": {
-            "reputation": 2,
-            "percent": 90
-          },
-          "penalty": {
-            "reputation": -1,
-            "percent": 10
-          }
-        }
-      ],
-      "followUpPoolId": "driver-follow-up"
-    },
-    {
-      "id": "welcome-lunch",
-      "personalityId": "diplomat",
-      "question": "A new starter arrives on Monday. How should we welcome them?",
-      "choices": [
-        {
-          "id": "tour",
-          "text": "Give them a proper tour and lunch with the team.",
-          "reward": {
-            "reputation": 5,
-            "percent": 75
-          },
-          "penalty": {
-            "reputation": -8,
-            "percent": 25
-          }
-        },
-        {
-          "id": "checklist",
-          "text": "Send the checklist and let them settle in.",
-          "reward": {
-            "reputation": 3,
-            "percent": 80
-          },
-          "penalty": {
-            "reputation": -6,
-            "percent": 20
-          }
-        },
-        {
-          "id": "skip",
-          "text": "They will find their own way.",
-          "reward": {
-            "reputation": 8,
-            "percent": 30
-          },
-          "penalty": {
-            "reputation": -8,
-            "percent": 70
-          }
-        }
-      ],
-      "followUpPoolId": "driver-follow-up"
-    },
-    {
-      "id": "desk-move",
-      "personalityId": "diplomat",
-      "question": "Two people want the desk by the window. What do you suggest?",
-      "choices": [
-        {
-          "id": "share",
-          "text": "Let them take turns, week by week.",
-          "reward": {
-            "reputation": 5,
-            "percent": 75
-          },
-          "penalty": {
-            "reputation": -8,
-            "percent": 25
-          }
-        },
-        {
-          "id": "ask",
-          "text": "Ask both what they need it for.",
-          "reward": {
-            "reputation": 3,
-            "percent": 85
-          },
-          "penalty": {
-            "reputation": -6,
-            "percent": 15
-          }
-        },
-        {
-          "id": "first",
-          "text": "Whoever asked first gets it.",
-          "reward": {
-            "reputation": 7,
-            "percent": 35
-          },
-          "penalty": {
-            "reputation": -8,
-            "percent": 65
-          }
-        }
-      ],
-      "followUpPoolId": "driver-follow-up"
     }
   ]
 }

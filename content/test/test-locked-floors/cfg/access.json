@@ -1,0 +1,21 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "id": "test-locked-floors-access",
+  "buildingId": "fb-full-scenario-test",
+  "doors": [],
+  "floors": [
+    {
+      "floorId": "f2-floor",
+      "accessible": false
+    },
+    {
+      "floorId": "f3-floor",
+      "accessible": false,
+      "unlocksAt": {
+        "day": "mon",
+        "at": "09:30"
+      }
+    }
+  ]
+}

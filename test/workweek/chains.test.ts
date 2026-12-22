@@ -18,9 +18,12 @@ import {
   type TaskDefinition,
 } from "../../src/workweek";
 
-const DIR = "content/test/test-epics/";
+const DIR = "test/fixtures/scenarios/chains/";
+/** The fixture has no blueprint or GLBs of its own: they are the Full Scenario Test's. */
+const SHARED = "content/test/full-scenario-test/";
 const PACKAGE = "test-epics.scnr";
-const readFile = (n: string): unknown => JSON.parse(readFileSync(DIR + n, "utf8"));
+const readFile = (n: string): unknown =>
+  JSON.parse(readFileSync((n.startsWith("bp/") ? SHARED : DIR) + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;
 const FILES = loadScenarioFiles(readFile, loadListOf(pkg, pkg.variants[0]!)!).files!;
 const PLAN = validateBlueprint(readFile("bp/blueprint.json")).plan!;
@@ -151,6 +154,33 @@ describe("task chains (SCR-240)", () => {
       },
     };
     expect(check(upstairs).join()).toContain("f2-floor");
+  });
+});
+
+describe("a missed unlock (SCR-330)", () => {
+  it("lets the epic go on, and says what stays locked", () => {
+    // Here the sign-in quiz opens the storage room, not the parcel.
+    const tasks = FILES.taskBank.tasks.map((t) => {
+      const { ep, ppMin, ppMax } = t.reward;
+      const unlock = t.id === "setup-sign-in" ? { unlock: [STORAGE] } : {};
+      return { ...t, reward: { ep, ppMin, ppMax, ...unlock } };
+    });
+    const files = { ...FILES, taskBank: { ...FILES.taskBank, tasks } };
+    const play = (right: boolean): WorkWeekRun => {
+      const run = new WorkWeekRun(files, 7, new Map(), undefined, accessNames(PLAN));
+      run.advance(0, 540);
+      const offer = run.view("devon-at-office")!.offer!;
+      const a = run.accept(offer.id)!;
+      for (const q of a.trivia!.questions) {
+        const wrong = q.choices.find((c) => c.id !== q.correctChoiceId)!.id;
+        run.answer(a.id, q.id, right ? q.correctChoiceId : wrong);
+      }
+      return run;
+    };
+    const missed = play(false);
+    expect(missed.epics()[0]).toMatchObject({ done: 1, stillLocked: ["Supply storage 108"] });
+    expect(missed.canAccept("mon-parcel")).toBe(true);
+    expect(play(true).epics()[0]).toMatchObject({ done: 1, stillLocked: [] });
   });
 });
 

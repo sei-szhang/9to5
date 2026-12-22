@@ -1,0 +1,14 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "id": "test-locked-floors-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "The floors are locked",
+      "body": "One quiz question unlocks floor 2. Floor 3 opens on its own at 9:30."
+    }
+  ],
+  "meetings": []
+}

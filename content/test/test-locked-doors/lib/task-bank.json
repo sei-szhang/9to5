@@ -1,0 +1,27 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "id": "test-locked-doors-tasks",
+  "tasks": [
+    {
+      "id": "fetch-parcel",
+      "title": "Bring the parcel to Mira",
+      "description": "Pick up the parcel from the shelf in the west office and take it to Mira in the team room. Mira has the key to the supply storage.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "west-parcel-source",
+        "recipientKey": "quality-contact",
+        "itemLabel": "Parcel"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10,
+        "unlock": [
+          "f1-door-storage"
+        ]
+      }
+    }
+  ]
+}

@@ -4,41 +4,15 @@
   "id": "fst-coworkers",
   "personalities": [
     {
-      "id": "host",
-      "label": "Host",
-      "capital": "vibe"
-    },
-    {
       "id": "driver",
       "label": "Driver",
       "capital": "power"
-    },
-    {
-      "id": "keeper",
-      "label": "Keeper",
-      "capital": "rules"
     },
     {
       "id": "auditor",
       "label": "Auditor",
       "capitals": [
         "skill",
-        "rules"
-      ]
-    },
-    {
-      "id": "champion",
-      "label": "Champion",
-      "capitals": [
-        "vibe",
-        "power"
-      ]
-    },
-    {
-      "id": "diplomat",
-      "label": "Diplomat",
-      "capitals": [
-        "vibe",
         "rules"
       ]
     }
@@ -78,75 +52,6 @@
         "hair": false,
         "hairColor": "#000000",
         "face": "neutral"
-      }
-    },
-    {
-      "id": "sam",
-      "name": "Sam Ortiz",
-      "title": "Facilities coordinator",
-      "personalityId": "host",
-      "person": {
-        "top": "suit",
-        "bottom": "pants",
-        "bottomColor": "#5a2f2f",
-        "height": "medium",
-        "size": "medium",
-        "skinColor": "#8d5524",
-        "clothingColor": "#5B8C5A",
-        "hair": true,
-        "hairColor": "#d9b45a",
-        "face": "sad"
-      }
-    },
-    {
-      "id": "priya",
-      "name": "Priya Nair",
-      "title": "Office manager",
-      "personalityId": "diplomat",
-      "person": {
-        "top": "hoodie",
-        "bottom": "long-skirt",
-        "bottomColor": "#1f4d3a",
-        "height": "short",
-        "size": "small",
-        "skinColor": "#c68642",
-        "clothingColor": "#B5523B",
-        "hair": true,
-        "hairColor": "#1b1b1b",
-        "face": "happy"
-      }
-    },
-    {
-      "id": "theo",
-      "name": "Theo Brandt",
-      "title": "Mail clerk",
-      "personalityId": "keeper",
-      "person": {
-        "top": "sleeveless",
-        "bottom": "skirt",
-        "bottomColor": "#2b2f36",
-        "height": "tall",
-        "size": "medium",
-        "skinColor": "#f1c27d",
-        "clothingColor": "#3B6EA5",
-        "hair": false,
-        "face": "neutral"
-      }
-    },
-    {
-      "id": "lena",
-      "name": "Lena Fischer",
-      "title": "Program manager",
-      "personalityId": "champion",
-      "person": {
-        "top": "dress",
-        "height": "medium",
-        "size": "large",
-        "skinColor": "#e0ac69",
-        "clothingColor": "#7A4E9C",
-        "hair": true,
-        "hairColor": "#a0522d",
-        "face": "happy"
       }
     }
   ]

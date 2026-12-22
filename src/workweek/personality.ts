@@ -1,5 +1,5 @@
 import { SOCIAL_AXES, SOCIAL_AXIS_INFO, type SocialAxis, type SocialRanges } from "./social";
-import type { DialogueBank, DialoguePrompt, PeopleBank } from "./types";
+import type { CoworkerPlacement, DialogueBank, DialoguePrompt, PeopleBank } from "./types";
 
 /**
  * Personality types and what is tied to a person (SCR-670, SCR-750). A type stands for one social
@@ -105,4 +105,17 @@ export function workPromptsFor(
   person: Person | undefined,
 ): DialoguePrompt[] {
   return ownElseType(prompts, person);
+}
+
+/** The prompts that a coworker's day names (`promptId`); no other day may draw them (SCR-710). */
+export function pinnedPromptIds(placements: readonly CoworkerPlacement[]): ReadonlySet<string> {
+  return new Set(
+    placements.flatMap((c) =>
+      c.days.flatMap((d) =>
+        d.offer?.type === "conversation" && d.offer.promptId !== undefined
+          ? [d.offer.promptId]
+          : [],
+      ),
+    ),
+  );
 }

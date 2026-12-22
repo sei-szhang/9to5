@@ -1,4 +1,4 @@
-import { workPromptsFor } from "./personality";
+import { pinnedPromptIds, workPromptsFor } from "./personality";
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
 import { accessNames } from "./access";
@@ -196,17 +196,20 @@ function talksOf(files: ScenarioFiles): TalkOffer[] {
   const meetingPrompts = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
   const unlocks = (prompts: readonly DialoguePrompt[]): string[] =>
     prompts.flatMap((p) => p.choices.flatMap((c) => c.reward.unlock ?? []));
+  const pinned = pinnedPromptIds(files.setup.coworkerPlacements);
   const out: TalkOffer[] = [];
   for (const c of files.setup.coworkerPlacements) {
     const person = files.peopleBank.people.find((p) => p.id === c.personId);
-    const unlock = unlocks(
-      workPromptsFor(
-        files.dialogueBank.prompts.filter((p) => !meetingPrompts.has(p.id)),
-        person,
-      ),
-    );
+    const drawn = workPromptsFor(
+      files.dialogueBank.prompts.filter((p) => !meetingPrompts.has(p.id)),
+      person,
+    ).filter((p) => !pinned.has(p.id));
     for (const d of c.days) {
       if (d.offer?.type !== "conversation") continue;
+      const named = d.offer.promptId;
+      const unlock = unlocks(
+        named === undefined ? drawn : files.dialogueBank.prompts.filter((p) => p.id === named),
+      );
       const at: Need = {
         file: files.setup.files.setup,
         id: `${c.id}/${d.day}`,

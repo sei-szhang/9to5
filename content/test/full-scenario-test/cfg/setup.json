@@ -185,7 +185,8 @@
           "day": "mon",
           "offer": {
             "type": "conversation",
-            "ep": 1
+            "ep": 1,
+            "promptId": "priya-welcome"
           }
         },
         {

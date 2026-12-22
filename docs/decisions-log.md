@@ -295,6 +295,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Deleting an avatar removes it as the default of any variant; the last avatar cannot be deleted.
 - The editor writes the file with two-space indentation, so hand formatting such as one-line objects is not kept.
 
+## D-780: Settings preview details
+
+- Closing the dialog without saving goes back to the saved settings. All display settings preview (quality and camera turn speed too), not only the three the human named.
+- Data was not in the human's order, so it comes last. The first tab opens, which in the main menu is now Graphics and display.
+
 ## D-800: Details of the eleven types (SCR-750)
 
 - "Affinity" covers the offline questions and the scored AI chat. Work talk's Reputation odds are unchanged.

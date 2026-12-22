@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defaultSettings } from "../../core";
-import { restoreTab } from "./SettingsScreen";
+import { orderTabs, restoreTab } from "./SettingsScreen";
 
 describe("restoreTab (Restore defaults)", () => {
   const changed = () => {
@@ -31,5 +31,23 @@ describe("restoreTab (Restore defaults)", () => {
     const draft = changed();
     restoreTab(draft, "game");
     expect(draft.game.dayLengthMinutes).toBe(20);
+  });
+});
+
+describe("orderTabs", () => {
+  it("shows Saves, Controls, Graphics, Language model, Game, Log", () => {
+    const tabs = ["llm", "graphics", "game", "saves", "controls", "log"].map((id) => ({
+      id,
+      label: id,
+      content: null,
+    }));
+    expect(orderTabs(tabs).map((t) => t.id)).toEqual([
+      "saves",
+      "controls",
+      "graphics",
+      "llm",
+      "game",
+      "log",
+    ]);
   });
 });

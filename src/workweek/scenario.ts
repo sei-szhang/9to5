@@ -7,10 +7,10 @@ import { glbJson, glbVariants } from "./glb";
 import { loadScenarioFiles, type FileReader } from "./load";
 import {
   dirOf,
-  manifestOf,
+  loadListOf,
   pickVariant,
   readPackage,
-  type LoadManifest,
+  type LoadList,
   type PlayerIdentity,
   type VariantIntro,
 } from "./package";
@@ -102,16 +102,16 @@ export interface LoadOptions {
 }
 
 /**
- * Loads a variant's files (named by `manifest`), validates the floor plan, the schemas, the
+ * Loads a variant's files (named by the file list), validates the floor plan, the schemas, the
  * cross-file rules and the world (footprints, approaches, reachability), and returns the playable
  * scenario or every problem found.
  */
 export function loadScenario(
   reader: FileReader,
-  manifest: LoadManifest,
+  list: LoadList,
   options: LoadOptions,
 ): ScenarioLoad {
-  const loaded = loadScenarioFiles(reader, manifest);
+  const loaded = loadScenarioFiles(reader, list);
   const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
   const planFile = loaded.files?.setup.files.blueprint ?? "blueprint";
   const planProblems: ScenarioProblem[] = (check?.problems ?? [])
@@ -170,9 +170,9 @@ export function checkReferences(
     }
   };
   for (const v of pkg.variants) {
-    const manifest = manifestOf(pkg, v);
-    if (!manifest) continue;
-    const loaded = loadScenarioFiles(reader, manifest);
+    const list = loadListOf(pkg, v);
+    if (!list) continue;
+    const loaded = loadScenarioFiles(reader, list);
     add(loaded.problems, v.id);
     const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
     if (!loaded.files) continue;
@@ -189,7 +189,7 @@ export function checkReferences(
       );
       continue;
     }
-    const bankDir = dirOf(manifest.paths.furnishingBank);
+    const bankDir = dirOf(list.paths.furnishingBank);
     const links = checkScenario(loaded.files, indexPlan(check.plan));
     add(
       [
@@ -256,15 +256,15 @@ export function loadPackage(
   const read = readPackage(packageFile, reader(packageFile), reader);
   if (!read.pkg) return { scenario: undefined, problems: read.problems };
   const v = pickVariant(read.pkg, options.variantId);
-  const manifest = v ? manifestOf(read.pkg, v) : undefined;
-  if (!v || !manifest) {
+  const list = v ? loadListOf(read.pkg, v) : undefined;
+  if (!v || !list) {
     return {
       scenario: undefined,
       problems: [{ file: packageFile, id: undefined, message: "The package has no variants." }],
     };
   }
-  const bankDir = dirOf(manifest.paths.furnishingBank);
-  return loadScenario(reader, manifest, {
+  const bankDir = dirOf(list.paths.furnishingBank);
+  return loadScenario(reader, list, {
     ...options,
     asset: (p) => options.asset(bankDir + p),
     variant: {

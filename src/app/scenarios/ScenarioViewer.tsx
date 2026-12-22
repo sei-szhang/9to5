@@ -23,19 +23,19 @@ import { makeZip, type ZipEntry } from "./zip";
 import type { ScenarioFolder } from "./bundled";
 import { newBlueprintText } from "./template";
 
-type TabId = "config" | "blueprint" | "library" | "ai";
+type TabId = "manifest" | "blueprint" | "library" | "ai";
 type Texts = ReadonlyMap<string, string>;
 
 const TOP_LABEL: Readonly<Record<TabId, string>> = {
-  config: "Config",
+  manifest: "Manifest",
   blueprint: "Blueprint",
   library: "Library",
   ai: "Create from AI",
 };
 
 /**
- * Scenario Editor: one scenario as a whole, in four tabs (SCR-045, SCR-054). **Config** holds the
- * variant configs (`cfg/`); **Blueprint** the building (edit/view, or Create from AI); **Library**
+ * Scenario Editor: one scenario as a whole, in four tabs (SCR-045, SCR-054). **Manifest** holds the
+ * variant elements (`cfg/`); **Blueprint** the building (edit/view, or Create from AI); **Library**
  * one sub-tab per bank; **Create from AI** the spec for a whole scenario. The `.scnr` package shows
  * in a box above the section buttons, so it stays visible on every sub-tab, with only its
  * author-style fields editable. Presets are read-only. For the rest the header Save and Discard
@@ -51,7 +51,7 @@ export function ScenarioViewer(props: {
   const readOnly = row.source === "preset";
   const d = useDraft(props);
   const [tab, setTab] = useState<TabId>("blueprint");
-  /** The sub-tab picked in Config and in Library, kept here so "Go to" can set it. */
+  /** The sub-tab picked in Manifest and in Library, kept here so "Go to" can set it. */
   const [picked, setPicked] = useState<Picked>({});
   const dirtyAll = d.dirtyIn(d.allNames);
   useLeaveGuard(services, row.name, dirtyAll.length > 0);
@@ -74,7 +74,7 @@ export function ScenarioViewer(props: {
       <BrokenLinks problems={d.refProblems} />
       <ScnrBox row={row} d={d} readOnly={readOnly} />
       <Tabs
-        items={(["blueprint", "config", "library", "ai"] as const).map((id) => ({
+        items={(["blueprint", "manifest", "library", "ai"] as const).map((id) => ({
           id,
           label: TOP_LABEL[id],
           dirty: id !== "ai" && d.tabDirty(id),
@@ -110,7 +110,7 @@ export function ScenarioViewer(props: {
             setTab("blueprint");
             return;
           }
-          const group = d.groups.config.includes(name) ? "config" : "library";
+          const group = d.groups.manifest.includes(name) ? "manifest" : "library";
           setPicked((p) => ({ ...p, [group]: name }));
           setTab(group);
         }}
@@ -381,6 +381,7 @@ function TabBody(props: {
     epoch: d.epoch,
     readOnly,
     labels: d.labels,
+    formatOf: d.formatOfName,
     problems: d.versionProblems,
     links: (name: string) => linksOf(d, name),
     onGo: props.onGo,
@@ -394,8 +395,12 @@ function TabBody(props: {
   };
   return (
     <>
-      {tab === "config" ? (
-        <FileTabs {...shared} {...pickOf(props, "config")} empty="This scenario has no configs." />
+      {tab === "manifest" ? (
+        <FileTabs
+          {...shared}
+          {...pickOf(props, "manifest")}
+          empty="This scenario has no Manifest elements."
+        />
       ) : null}
       {tab === "blueprint" ? (
         <FloorSpecTab
@@ -418,7 +423,7 @@ function TabBody(props: {
         <FileTabs
           {...shared}
           {...pickOf(props, "library")}
-          empty="This scenario has no banks."
+          empty="This scenario has no Library elements."
           assets={{
             files: d.assets,
             unsaved: new Set(d.unsavedAssets),
@@ -434,15 +439,14 @@ function TabBody(props: {
 }
 
 interface Picked {
-  readonly config?: string;
+  readonly manifest?: string;
   readonly library?: string;
 }
 
 /** The scenario's files that `name` uses, in the order of {@link USES}, for its "Go to" buttons. */
 function linksOf(d: Draft, name: string): readonly { name: string; label: string }[] {
-  const formatOfFile = (n: string): string | undefined =>
-    peekFormat(d.baseline.get(n) ?? d.texts.get(n)).format;
-  const all = [...d.groups.blueprint, ...d.groups.config, ...d.groups.library];
+  const formatOfFile = d.formatOfName;
+  const all = [...d.groups.blueprint, ...d.groups.manifest, ...d.groups.library];
   return (USES[formatOfFile(name) ?? ""] ?? []).flatMap((format) =>
     all
       .filter((n) => formatOfFile(n) === format)
@@ -453,7 +457,7 @@ function linksOf(d: Draft, name: string): readonly { name: string; label: string
   );
 }
 
-/** The files and picked sub-tab of Config or Library; the key keeps their state apart. */
+/** The files and picked sub-tab of Manifest or Library; the key keeps their state apart. */
 function pickOf(
   props: {
     readonly d: Draft;
@@ -506,7 +510,7 @@ function useGroups(
   const floorFile = row.source === "saved" ? "blueprint.json" : layout.blueprint;
   const groups = {
     // The .scnr is not a sub-tab: it shows in the box above the section buttons.
-    config: row.source === "saved" ? [] : layout.setup.filter((n) => !isPackageFile(n)),
+    manifest: row.source === "saved" ? [] : layout.setup.filter((n) => !isPackageFile(n)),
     blueprint: floorFile ? [floorFile] : [],
     library: layout.library,
   } as const;
@@ -514,24 +518,36 @@ function useGroups(
   /** The files a section's Save covers: its own and the `.scnr` shown above it. */
   const scopeOf = (id: keyof typeof groups): readonly string[] =>
     row.source === "saved" ? groups[id] : [...groups[id], metaFile];
+  /** From the saved text, so a typo in "format" is reported; a blank tab has its slot's. */
+  const formatOfName = (n: string): string | undefined =>
+    peekFormat(baseline.get(n) ?? texts.get(n)).format ?? layout.blanks.get(n);
   const labels = useMemo(
     () =>
       tabLabels(
-        [...new Set([...groups.config, ...groups.library, ...groups.blueprint])],
-        (n) => peekFormat(baseline.get(n) ?? texts.get(n)).format,
+        [...new Set([...groups.manifest, ...groups.library, ...groups.blueprint])],
+        formatOfName,
       ),
-    [baseline, groups.config.join("|"), groups.library.join("|")],
+    [baseline, groups.manifest.join("|"), groups.library.join("|")],
   );
   const versionProblems = useMemo(() => checkVersions(texts), [texts]);
   const allNames = [
     ...new Set([
-      ...groups.config,
+      ...groups.manifest,
       ...groups.blueprint,
       ...groups.library,
       ...(row.source === "saved" ? [] : [metaFile]),
     ]),
   ];
-  return { groups, floorFile, metaFile, scopeOf, labels, versionProblems, allNames };
+  return {
+    groups,
+    floorFile,
+    metaFile,
+    scopeOf,
+    labels,
+    formatOfName,
+    versionProblems,
+    allNames,
+  };
 }
 
 /**
@@ -559,7 +575,7 @@ function useDraft(props: {
     setTexts(m);
   });
   const g = useGroups(row, folder, baseline, texts);
-  const { groups, floorFile, metaFile, scopeOf, labels, versionProblems, allNames } = g;
+  const { groups, floorFile, metaFile, scopeOf, versionProblems, allNames } = g;
   const state: DraftState = {
     services,
     row,
@@ -578,7 +594,7 @@ function useDraft(props: {
   const tabDirty = (id: keyof typeof groups): boolean =>
     dirtyIn([...groups[id], ...(id === "library" ? gl.unsaved : [])]).length > 0;
   const change = (name: string, text: string): void => {
-    setTexts((m) => new Map(m).set(name, text));
+    setTexts((m) => edited(m, baseline, name, text));
   };
   const { discard, save, refresh } = useDraftActions({
     state,
@@ -600,7 +616,8 @@ function useDraft(props: {
       ...scopeOf(id),
       ...(id === "library" ? gl.unsaved : []),
     ],
-    labels,
+    labels: g.labels,
+    formatOfName: g.formatOfName,
     versionProblems,
     floorFile,
     allNames: [...allNames, ...gl.unsaved],
@@ -718,6 +735,13 @@ function useSavedPlan(
       if (text !== undefined) onLoaded(new Map([["blueprint.json", text]]));
     });
   }, [row.id]);
+}
+
+/** `texts` with one file edited. A new file left blank is no file: it stays out (SCR-471). */
+function edited(texts: Texts, baseline: Texts, name: string, text: string): Texts {
+  const next = new Map(texts).set(name, text);
+  if (text.trim() === "" && !baseline.has(name)) next.delete(name);
+  return next;
 }
 
 /** `texts` with the named files put back to their baseline (removed when they had none). */
@@ -846,6 +870,7 @@ interface FilesProps {
   readonly baseline: Texts;
   readonly epoch: number;
   readonly readOnly: boolean;
+  readonly formatOf: (name: string) => string | undefined;
   readonly labels: ReadonlyMap<string, string>;
   readonly problems: readonly VersionProblem[];
   readonly links: (name: string) => readonly { name: string; label: string }[];
@@ -884,27 +909,12 @@ function HeaderTools(props: {
       <button
         type="button"
         class="ui-button"
-        title="How the files of a scenario fit together"
+        title="How the sections and elements of a scenario fit together"
         onClick={() => {
           void services.modals.open<boolean>({
             title: "How a scenario fits together",
             dismissResult: false,
-            render: (close) => (
-              <>
-                <MapHelp />
-                <p class="scn-actions">
-                  <button
-                    type="button"
-                    class="ui-button ui-button--primary"
-                    onClick={() => {
-                      close(true);
-                    }}
-                  >
-                    Close
-                  </button>
-                </p>
-              </>
-            ),
+            render: () => <MapHelp />,
           });
         }}
       >
@@ -928,11 +938,7 @@ function FileTabs(
   },
 ): JSX.Element {
   const { assets } = props;
-  const bank = assets
-    ? props.files.find(
-        (n) => peekFormat(props.baseline.get(n) ?? props.texts.get(n)).format === FURNISHING_BANK,
-      )
-    : undefined;
+  const bank = assets ? props.files.find((n) => props.formatOf(n) === FURNISHING_BANK) : undefined;
   const assetsId = assets ? (bank ?? ASSETS_TAB) : undefined;
   const plain = props.files.filter((n) => n !== bank);
   const ids = [...(assetsId === undefined ? [] : [assetsId]), ...plain];
@@ -968,7 +974,7 @@ function FileTabs(
   );
 }
 
-/** One file of the Library or Config: Edit and Create from AI, and GLB for the Assets sub-tab. */
+/** One element of the Library or Manifest: Edit and Create from AI, and GLB for the Assets sub-tab. */
 function FileBody(
   props: FilesProps & { readonly current: string; readonly glb: AssetsProps | undefined },
 ): JSX.Element {
@@ -978,8 +984,7 @@ function FileBody(
   const sub = hasFile ? picked : "glb";
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
-  // From the saved text, so a typo in "format" is reported rather than changing the schema.
-  const format = peekFormat(props.baseline.get(current) ?? text).format;
+  const format = props.formatOf(current);
   const items: { id: FileSub; label: string; dirty: boolean }[] = [
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
     ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
@@ -1021,9 +1026,9 @@ function FileBody(
         <SchemaView format={format ?? ""} text={text} />
       ) : (
         <AiPane
-          scope={{ kind: "file", name: current }}
+          scope={{ kind: "file", name: current, ...(format ? { format } : {}) }}
           files={props.texts}
-          what={`${props.labels.get(current) ?? current} file`}
+          what={`${props.labels.get(current) ?? current} element`}
         />
       )}
     </>

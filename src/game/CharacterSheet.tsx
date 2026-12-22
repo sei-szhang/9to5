@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { resolveLook, type PersonLookInput } from "../core";
-import { Button } from "../ui";
+import { CloseButton } from "../ui";
 import {
   formatStamp,
   signed,
@@ -12,6 +12,7 @@ import {
 } from "../workweek";
 import { Avatar } from "./Avatar";
 import { InteractionLog } from "./InteractionLog";
+import { InventoryTab, type PlaceOf } from "./InventoryTab";
 import { scorecardRows, type RunStats } from "./run-stats";
 import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
@@ -40,14 +41,17 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
 }
 
 /**
- * The character sheet (round-3 item 22): tabs Reputation (identity, attributes, EP, PP,
- * Reputation), Stats (scorecard so far, AI usage) and NPC interactions; the Task Help Request
+ * The character sheet (round-3 item 22): tabs Identity (attributes, EP, PP, Reputation, social
+ * capital), Stats (scorecard so far, AI usage), Inventory (SCR-340) and NPC interactions; the Task
+ * Help Request
  * cooldown sits top right.
  */
 export function CharacterSheet(props: {
   readonly player: PlayerCard;
   readonly run: WorkWeekRun | undefined;
   readonly stats: RunStats;
+  /** Names a floor and room, for the inventory log. */
+  readonly placeOf: PlaceOf;
   readonly onClose: () => void;
 }): JSX.Element {
   const { player, run, stats } = props;
@@ -60,7 +64,7 @@ export function CharacterSheet(props: {
         aria-modal="true"
         aria-label="Character sheet"
       >
-        <header class="charsheet__head">
+        <header class="charsheet__head dialog-head">
           <Avatar look={player.person} size={72} label={`Avatar of ${player.name}`} />
           <div class="charsheet__who">
             <h2 data-testid="sheet-name">{player.name}</h2>
@@ -70,6 +74,7 @@ export function CharacterSheet(props: {
             remainingMin={run?.help.minutesLeft ?? 0}
             totalMin={run?.helpCooldownMinutes ?? HELP_BAR_MINUTES}
           />
+          <CloseButton onClose={props.onClose} autoFocus />
         </header>
         <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
           {SHEET_TABS.map((t) => (
@@ -90,18 +95,14 @@ export function CharacterSheet(props: {
         </div>
         {tab === "identity" ? <IdentityTab player={player} run={run} /> : null}
         {tab === "stats" ? <StatsTable stats={stats} run={run} /> : null}
+        {tab === "inventory" ? <InventoryTab run={run} placeOf={props.placeOf} /> : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
-        <div class="play__pause-actions">
-          <Button variant="primary" onClick={props.onClose} autoFocus>
-            Close <kbd>Esc</kbd>
-          </Button>
-        </div>
       </div>
     </div>
   );
 }
 
-/** The Reputation tab: person attributes, EP, PP, the Reputation bar and social capital. */
+/** The Identity tab: person attributes, EP, PP, the Reputation bar and social capital. */
 function IdentityTab(props: {
   readonly player: PlayerCard;
   readonly run: WorkWeekRun | undefined;
@@ -129,9 +130,11 @@ function IdentityTab(props: {
             </span>
           </p>
           <StatBar label="Reputation" value={run.reputation} min={rep.min} max={rep.max} />
-          <h3>Social capital</h3>
-          <SocialBars values={run.social} variant="full" />
-          <SocialAwards run={run} />
+          <div class="charsheet__social" data-testid="sheet-social">
+            <h3>Social capital</h3>
+            <SocialBars values={run.social} variant="full" />
+            <SocialAwards run={run} />
+          </div>
         </section>
       ) : null}
     </>
@@ -188,10 +191,11 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
   );
 }
 
-type SheetTab = "identity" | "stats" | "npc";
+type SheetTab = "identity" | "stats" | "inventory" | "npc";
 const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
-  { id: "identity", label: "Reputation" },
+  { id: "identity", label: "Identity" },
   { id: "stats", label: "Stats" },
+  { id: "inventory", label: "Inventory" },
   { id: "npc", label: "NPC interactions" },
 ];
 

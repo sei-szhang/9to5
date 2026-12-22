@@ -14,7 +14,6 @@ import {
   loadProgress,
   randomVariant,
   rowBadge,
-  SOURCE_FILTERS,
   type SourceFilter,
   type ScenarioBadge,
   type BestScore,
@@ -22,6 +21,7 @@ import {
   saveProgress,
   ScenarioTable,
   ScenarioToolbar,
+  SourceFilterButtons,
   useScenarios,
   type ScenarioSummary,
 } from "../scenarios";
@@ -52,10 +52,10 @@ export function PlayLobby({
   return (
     <div class="screen play-lobby">
       <p class="screen__lead">
-        Pick a scenario to play. Config and Library count the files it has out of all it could have,
-        with a green ✓ when it has them all; a scenario with only a blueprint is still playable.
-        Play runs the 9-to-5 clock and starts a new day at 5 PM. Presets are read-only. Your own
-        scenarios go in <code>content/user/&lt;name&gt;/</code>, one folder each.
+        Pick a scenario to play. Manifest and Library count the elements it has out of all it could
+        have, with a green ✓ when it has them all; a scenario with only a blueprint is still
+        playable. Play runs the 9-to-5 clock and starts a new day at 5 PM. Presets are read-only.
+        Your own scenarios go in <code>content/user/&lt;name&gt;/</code>, one folder each.
       </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
         <button
@@ -85,7 +85,7 @@ export function PlayLobby({
           {note}
         </p>
       ) : null}
-      <FilterButtons
+      <SourceFilterButtons
         filter={filter}
         onChange={(f) => {
           setFilter(f);
@@ -146,30 +146,6 @@ function BadgeIcon(props: {
   );
 }
 
-/** The All / Preset / User quick filters. */
-function FilterButtons(props: {
-  readonly filter: SourceFilter;
-  readonly onChange: (f: SourceFilter) => void;
-}): JSX.Element {
-  return (
-    <div class="scn-filters" role="group" aria-label="Show scenarios">
-      {SOURCE_FILTERS.map((f) => (
-        <button
-          key={f.id}
-          type="button"
-          class={`ui-button${props.filter === f.id ? " ui-button--primary" : ""}`}
-          aria-pressed={props.filter === f.id}
-          onClick={() => {
-            props.onChange(f.id);
-          }}
-        >
-          {f.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 /** The date part of an ISO time, as written. */
 const dayOf = (iso: string): string => iso.slice(0, 10);
 
@@ -208,16 +184,13 @@ function RowCells(props: {
     void modals.open({
       title: `${row.name} settings`,
       dismissResult: false,
-      render: (close) => (
+      render: () => (
         <ScenarioSettings
           variants={variants}
           progress={progress}
           onChange={(next) => {
             void saveProgress(storage, row.id, next);
             setProgress(next);
-          }}
-          onClose={() => {
-            close(true);
           }}
         />
       ),
@@ -293,7 +266,6 @@ function ScenarioSettings(props: {
   readonly variants: ScenarioSummary["variants"];
   readonly progress: ScenarioProgress;
   readonly onChange: (next: ScenarioProgress) => void;
-  readonly onClose: () => void;
 }): JSX.Element {
   const [progress, setProgress] = useState(props.progress);
   const [tab, setTab] = useState("skills");
@@ -325,11 +297,6 @@ function ScenarioSettings(props: {
           },
         ]}
       />
-      <p>
-        <button type="button" class="ui-button" onClick={props.onClose}>
-          Close
-        </button>
-      </p>
     </div>
   );
 }

@@ -161,6 +161,15 @@
   gap: var(--space-2);
   flex-wrap: wrap;
 }
+/* A gray line parts the portrait header from the rest of the dialog (SCR-441). */
+.ww-person {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid rgb(128 128 128 / 0.35);
+}
+.ww-person + .ww-social {
+  margin-top: 0;
+  border-top: 0;
+}
 .ww-person__swatch {
   width: 16px;
   height: 16px;
@@ -343,7 +352,7 @@
   flex: 1;
 }
 
-/* Chat window: Chat and Events tabs over a scrolling history, the input at the bottom; sits just
+/* Chat window: Chat, Notifications and Updates tabs over a scrolling history, the input at the bottom; sits just
    above the start menu's Menu button (WW1.1 round 2, items 4, 10-12). */
 .chatwin {
   position: absolute;
@@ -419,14 +428,15 @@
   color: #ff9fb0;
   font-style: italic;
 }
-.chat__line--event-mail {
-  color: #bfe6ff;
+.chat__line--notifications,
+.chatwin__tab--notifications,
+.chatwin__tab--notifications.is-on {
+  color: #8ecbff;
 }
-.chat__line--event-reward {
-  color: #b9f6ca;
-}
-.chat__line--event-info {
-  color: #fff;
+.chat__line--updates,
+.chatwin__tab--updates,
+.chatwin__tab--updates.is-on {
+  color: #a8f0ac;
 }
 .chat__action {
   margin-left: 0.4em;
@@ -765,4 +775,34 @@
 .ww-cal .computer__bar .computer__button.is-on {
   background: #fff;
   color: #1b1f27;
+}
+
+/* The People directory (P). */
+.ww-people__search {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid #b9bfc9;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #1b1f27;
+  font: inherit;
+}
+.ww-people,
+.ww-people__actions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ww-people__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.15);
+  font-size: var(--text-sm);
+}
+.ww-people__sub {
+  opacity: 0.7;
 }

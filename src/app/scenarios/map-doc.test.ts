@@ -30,11 +30,13 @@ describe("the scenario map page (SCR-100)", () => {
     }
   });
 
-  it("draws the same links between Config and Library tabs as the Go to buttons", () => {
+  it("draws the same tabs and links as the Go to buttons", () => {
     const diagram = /```mermaid\n([\s\S]*?)```/.exec(doc)?.[1] ?? "";
     const nodes = new Map<string, string>();
-    for (const [, id, label, config] of diagram.matchAll(/^ {2}(\w+)\[(\w+)\](:::config)?$/gm)) {
-      const group = config ? "config" : "library";
+    for (const [, id, label, kind] of diagram.matchAll(
+      /^ +(\w+)\[(\w+)\](?::::(manifest|blueprint))?$/gm,
+    )) {
+      const group = kind ?? "library";
       const format = FORMATS.find((f) => f.group === group && f.label === label)?.format;
       if (id !== undefined && format !== undefined) nodes.set(id, format);
     }
@@ -42,6 +44,8 @@ describe("the scenario map page (SCR-100)", () => {
       ([, a, b]) => `${nodes.get(a ?? "") ?? a} -> ${nodes.get(b ?? "") ?? b}`,
     );
     const shown = new Set(nodes.values());
+    const tabs = FORMATS.filter((f) => f.group !== "package").map((f) => f.format);
+    expect([...shown].sort(), "every tab has a box").toEqual(tabs.sort());
     const want = [...shown].flatMap((f) =>
       (USES[f] ?? []).filter((d) => shown.has(d)).map((d) => `${f} -> ${d}`),
     );

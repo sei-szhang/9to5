@@ -1,2 +1,6 @@
 flowchart LR
-  a[Not started] --> b[Starting<br/>first 15 min<br/>join now] --> c[Started<br/>too late] --> d[Done]
+  a[Not started]:::a --> b[Starting<br/>join now]:::d --> c[Started<br/>too late]:::b --> d[Done]:::c
+  classDef a fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d2b4e
+  classDef b fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#4a2400
+  classDef c fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#2e0a3d
+  classDef d fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#0f2e12

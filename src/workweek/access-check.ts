@@ -510,7 +510,7 @@ function checkUnlockRewards(
   );
 }
 
-/** Reference and shape checks of the access config against the blueprint (SCR-201). */
+/** Reference and shape checks of the Access element against the blueprint (SCR-201). */
 export function checkAccessConfig(files: ScenarioFiles, plan: Blueprint): ScenarioProblem[] {
   const doors = new Map(plan.floors.flatMap((f) => f.connections.map((c) => [c.id, c.kind])));
   const floors = new Set(plan.floors.map((f) => f.id));
@@ -520,7 +520,7 @@ export function checkAccessConfig(files: ScenarioFiles, plan: Blueprint): Scenar
   if (!config || file === undefined) return out;
   const add = (id: string, message: string): void => void out.push({ file, id, message });
   if (config.buildingId !== plan.building.id)
-    add(config.buildingId, "The access config's building id differs from the plan's.");
+    add(config.buildingId, "The Access element's building id differs from the plan's.");
   const seen = new Set<string>();
   const once = (id: string): void => {
     if (seen.has(id)) add(id, "Listed more than once.");

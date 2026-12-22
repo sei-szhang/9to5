@@ -843,6 +843,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: interactable items should have a floor indicator and show up on the map.
 - Impact on other modules / phases: No data format change.
 
+## SCR-430: People directory (P)
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: Play screen menu and controls; adds to the start menu of SCR-041.
+- Change: A People entry in the game menu, hotkey P, opens a searchable list of every coworker in the scenario: name, title, their own room, where they are now (floor and room, "walking" while moving) and what there is to do with them (hand in, task talk, task offer, meeting invitation, work talk, chat).
+- Reason: Human feedback: a quick searchable directory of all people.
+- Impact on other modules / phases: No data format change.
+
 ## SCR-311: The EP bank counts each day once
 
 - Date / milestone: 2026-12-22, playtest feedback
@@ -859,6 +867,141 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A see-through wall (in front of the camera) keeps its window openings, with a nearly solid frame and light glass, so a window is seen from the back as well as the front. Lowered walls (Low walls) still have none.
 - Reason: Human feedback: a window must show on the other side of its wall.
 - Impact on other modules / phases: `render` only (`meshes.ts` `WallMesh`, `windows.ts`, `renderer.ts`). No data format change.
+
+## SCR-370: Close buttons at the top right of every popup
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 08 §8 (play mode overlays), doc 02 modal host (FR-EXT-06)
+- Change: Every popup and window that can be closed has an × at its top right, including app dialogs and notices. Bottom "Close" buttons are gone; in the floor picker, "Stay here" is the ×. Esc and Tab still close as before.
+- Reason: Human feedback.
+- Impact on other modules / phases: new popups use `CloseButton` inside a `.dialog-head` (`src/ui`); the phone smoke test checks the position.
+
+## SCR-371: The log is a tab of the Settings dialog
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-041 (start menu entries and hotkeys), SCR-046
+- Change: The Menu has no Log entry and the L hotkey is gone. The Settings dialog opened during play has a Log tab with the level filter, Copy and Export.
+- Reason: Human feedback: the Log menu item was not used.
+- Impact on other modules / phases: none. The L key is free.
+
+## SCR-372: Readable, smaller notices on phones
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: FR-APP-04 (notices), SCR-251 (phone layout)
+- Change: Mail and reward notices keep dark text in dark mode, as does the AI Chat. On phones, notices are smaller and mail and reward text is cut after two lines (the full text is in the Events tab); while a window is open, other notices move to the bottom.
+- Reason: Human feedback: grey text on a white popup was hard to read and it was too big.
+- Impact on other modules / phases: none.
+
+## SCR-400: The Config section is now the Manifest
+
+- Date / milestone: 2026-12-22, Increment 1 polish
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md ("Words we use"), docs/scenario-map.md; screen wording of the Scenario Editor, Scenario Inspector and Play (SCR-054, SCR-320).
+- Change: A scenario has three sections, Blueprint, Manifest and Library, and each section holds elements. "Config" is renamed Manifest wherever it means that section. The `cfg/` folder, format ids and the `config` key of a `.scnr` variant are unchanged, so existing scenarios load as before. Other meanings of "config" (build, app settings) are unchanged. Earlier entries in the logs keep the old word.
+- Reason: Human: "Config" was overloaded.
+- Impact on other modules / phases: `app/scenarios` group and tab ids are `manifest`; `workweek`'s `LoadManifest`/`manifestOf` are `LoadList`/`loadListOf`, so "manifest" has one meaning.
+
+## SCR-340: Inventory tab with a pick-up and delivery log
+
+- Date / milestone: 2026-12-22, Work Week playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-055 (character sheet), SCR-190 (fetch tasks).
+- Change: The character sheet has an Inventory tab: what is carried now, and a log of every pick-up, delivery and drop (abandoned or expired task) with the game time, the item, the task, the room and, for a delivery to a person, their name. The "Carrying" line under the HUD stats is gone. The log lasts for the run.
+- Reason: Human feedback: fetch tasks need a record of what was picked up and delivered, when and where.
+- Impact on other modules / phases: `WorkWeekRun.inventory`; `RunSnapshot` gains an optional `inventory`.
+
+## SCR-341: Player block in one row of three columns
+
+- Date / milestone: 2026-12-22, Work Week playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-055, SCR-090 (HUD), SCR-251 (phone layout).
+- Change: The top-left stats are one box with three columns: EP, PP and Reputation; Skill and Vibe; Power and Rules. The avatar frame has the same height as that box. Phones use the same layout with narrower bars that keep their names and drop their numbers.
+- Reason: Human feedback.
+- Impact on other modules / phases: HUD only.
+
+## SCR-342: Character sheet in the Menu, key H
+
+- Date / milestone: 2026-12-22, Work Week playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-041 (Menu and hotkeys), SCR-055.
+- Change: The Menu has a Character sheet entry with the hotkey H. H opens and closes the sheet; the avatar still opens it.
+- Reason: Human feedback.
+- Impact on other modules / phases: Controls list and Help! pages name H.
+
+## SCR-350: Floor maps are discovered by visiting
+- Date / milestone: 2026-12-22 / round 4
+- Status: implemented-pending-spec
+- Spec sections affected: Full map (SCR-022, SCR-230).
+- Change: The full map draws a floor only once the player has been on it; until then it reads "Undiscovered" and nothing on it can be picked. Room search still finds its rooms, listed as undiscovered and not clickable. The first visit to a floor after the start floor shows a notification and an event, "New floor map discovered".
+- Reason: Human request: exploring should reveal floors, and tapping rooms upstairs must not probe for locks.
+- Impact on other modules / phases: game (`discovery.ts`, `FloorMap.tsx`).
+
+## SCR-351: Floor status on the map
+- Date / milestone: 2026-12-22 / round 4
+- Status: implemented-pending-spec
+- Spec sections affected: Full map; SCR-204.
+- Change: Every floor is unlocked (green), unknown (yellow) or locked (red), shown as a dot on its floor button and in words under the map. It replaces the "(locked)" suffix. A floor is unlocked once visited, or when a lock on it opened and was announced; locked when the player has met its lock; otherwise unknown.
+- Reason: Human request.
+- Impact on other modules / phases: game (`access-map.ts`), ui (`Segmented` gains an optional tone).
+
+## SCR-352: A lock not yet met does not refuse from afar
+- Date / milestone: 2026-12-22 / round 4
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-201, SCR-230.
+- Change: "Go to <floor>" toward a floor whose lock the player has not met walks to the stairs or elevator, and the refusal is given there. A lock already met still refuses at once.
+- Reason: Human request: the map must not reveal whether a floor is locked before the player finds out.
+- Impact on other modules / phases: game (`session.ts`).
+
+## SCR-410: Short Help! pages and Inspector source filters
+- Date / milestone: 2026-12-22, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: Help! app (SCR-120); Scenario Inspector (SCR-054).
+- Change: The Help! pages are rewritten to about half the text, so each fits its window without scrolling on desktop and phone. The Help window is taller than the computer's desktop, its page is white in either theme, and its diagrams are colored; upright phones leave the diagrams out. The Scenario Inspector has the Play menu's All / Preset / User filters (its own choice: it does not change what Just Play picks from). The welcome popup's short sections are no longer centered, which looked like an indent.
+- Reason: Human feedback.
+- Impact on other modules / phases: game, app. No data format change.
+
+## SCR-460: Exclamation mark over usable items
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (markers); replaces the "USE" floor label of SCR-421.
+- Change: Every usable item (the player's computer and the items object bindings name) has a yellow exclamation mark above it instead of a floor label. It stays under the ceiling, is hidden by walls in front of it and with the contents of an unopened room, and a click on it counts as a click on the item. The map symbol of SCR-421 and the stair and elevator floor labels are unchanged.
+- Reason: Human feedback: items should have an exclamation mark overhead instead of a floor marker.
+- Impact on other modules / phases: Rendering only.
+
+## SCR-470: The Scenario Inspector table matches the Play table
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-036 and SCR-320 (scenario table).
+- Change: The Inspector's per-part check marks are replaced by **Blueprint**, **Manifest** and **Library** columns, as in the Play list. The counted group formerly headed Config is headed Manifest in both.
+- Reason: Human feedback.
+- Impact on other modules / phases: `app` only.
+
+## SCR-471: Missing manifest and library elements have empty editor tabs
+- Date / milestone: 2026-12-22, human playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (Scenario Editor).
+- Change: The editor has a tab for every manifest and library format. One the scenario has no file for opens an empty editor; left blank, nothing is written. Saving content puts the file at its usual path and names it in the `.scnr` (banks, variants file) or in every variant that has no config of that kind. A scenario with no library yet keeps saved banks unnamed, and says so, until all required banks and the variants file exist. Saves still refuse broken links.
+- Reason: Human feedback: add a missing element in the editor.
+- Impact on other modules / phases: `app` only. No data format change.
+
+## SCR-440: Notifications and Updates tabs replace Events
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek UI (chat window); changes the tabs of SCR-043.
+- Change: The chat window has the tabs Chat, Notifications (blue text) and Updates (green text). Notifications lists what asks for attention: mail, meeting invitations and a meeting starting. Updates lists what happened: rewards, Reputation changes, finished tasks and epics, newly opened tasks, unlocks and other notices.
+- Reason: Human feedback: the Events tab was too coarse.
+- Impact on other modules / phases: No data format change.
+
+## SCR-441: Identity tab and dialog separators
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek UI (character sheet, coworker dialog).
+- Change: The character sheet's Reputation tab is renamed Identity. Social capital (heading, four bars and the text below) sits in its own box, spaced from the Reputation bar. The coworker dialog has a gray line under the portrait header.
+- Reason: Human feedback.
+- Impact on other modules / phases: UI only.
 
 ## SCR-450: Walking coworkers change floors
 - Date / milestone: 2026-12-22 / Work Week (round 4 feedback)

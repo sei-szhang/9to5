@@ -1,4 +1,6 @@
-import { isKey } from "./keybindings";
+import { PeoplePanel } from "./PeoplePanel";
+import type { PeopleSource } from "./people";
+import { isKey, type KeyAction } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
@@ -26,16 +28,18 @@ import { CoworkerPanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import type { ComputerApp } from "./ComputerScreen";
 import { CalendarPanel, InviteCard, type TeleportFn } from "./Calendar";
-import type { NotifyAction } from "./events";
+import type { EventKind, NotifyAction } from "./events";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
 import "./workweek.css";
+import { CloseButton } from "../ui";
 
 /** An open Work Week panel. */
 export type WorkWeekModal =
   | { readonly t: "coworker"; readonly id: string }
   | { readonly t: "task"; readonly id: string }
   | { readonly t: "tasks" }
+  | { readonly t: "people" }
   | { readonly t: "calendar"; readonly meetingId?: string }
   | { readonly t: "meeting-join"; readonly id: string }
   | { readonly t: "meeting"; readonly id: string };
@@ -53,7 +57,7 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 };
 
 /** What the Work Week layer tells the player through the shared notification stack. */
-export type WorkWeekNotify = (kind: "mail" | "reward", text: string, action?: NotifyAction) => void;
+export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyAction) => void;
 
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
 export function rewardNotice(a: TaskAttempt): string {
@@ -163,6 +167,8 @@ export function workWeekApps(run: WorkWeekRun | undefined): ComputerApp[] {
  */
 export function WorkWeekLayer(props: {
   readonly run: WorkWeekRun;
+  /** For the People directory. */
+  readonly directory: PeopleSource;
   readonly hud: HudState | undefined;
   readonly setBadges: (badges: ReadonlyMap<string, CoworkerBadge | undefined>) => void;
   readonly modal: WorkWeekModal | undefined;
@@ -231,18 +237,34 @@ export function WorkWeekLayer(props: {
             onDecline={props.onDeclineMeeting}
             onLeave={props.onLeaveMeeting}
           />
-          {modal?.t === "tasks" ? (
-            <TaskListPanel
-              run={run}
-              onClose={close}
-              onOpen={(id) => {
-                setModal({ t: "task", id });
-              }}
-            />
-          ) : null}
+          <ListPanels run={run} modal={modal} setModal={setModal} directory={props.directory} />
         </div>
       </PausedContext.Provider>
     </>
+  );
+}
+
+/** The task list and the People directory. */
+function ListPanels(props: {
+  readonly run: WorkWeekRun;
+  readonly modal: WorkWeekModal | undefined;
+  readonly setModal: (m: WorkWeekModal | undefined) => void;
+  readonly directory: PeopleSource;
+}): JSX.Element | null {
+  const { run, modal, setModal } = props;
+  const close = (): void => {
+    setModal(undefined);
+  };
+  if (modal?.t === "people") return <PeoplePanel run={run} {...props.directory} onClose={close} />;
+  if (modal?.t !== "tasks") return null;
+  return (
+    <TaskListPanel
+      run={run}
+      onClose={close}
+      onOpen={(id) => {
+        setModal({ t: "task", id });
+      }}
+    />
   );
 }
 
@@ -281,11 +303,14 @@ function MeetingDialogs(props: {
 }
 
 /**
- * T opens the task list and C the calendar; either closes any open Work Week panel (typing in a
- * field is exempt).
+ * T opens the task list, C the calendar and P the People directory; each closes any open Work Week
+ * panel (typing in a field is exempt).
  */
 function isTasksKey(e: KeyboardEvent): boolean {
-  if ((!isKey(e, "tasks") && !isKey(e, "calendar") && !isKey(e, "cancel")) || e.repeat) {
+  if (
+    e.repeat ||
+    !["tasks", "calendar", "people", "cancel"].some((a) => isKey(e, a as KeyAction))
+  ) {
     return false;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return false;
@@ -307,15 +332,16 @@ function useTasksHotkey(
       // A meeting dialog cannot be closed or replaced by the task list or the calendar.
       if (s.blocked || isMeetingModal(s.modal)) return;
       if (isKey(e, "cancel")) {
-        // Esc closes the task list and the calendar; other panels close themselves.
-        if (s.modal?.t !== "tasks" && s.modal?.t !== "calendar") return;
+        // Esc closes the task list, calendar and directory; other panels close themselves.
+        if (!["tasks", "calendar", "people"].includes(s.modal?.t ?? "")) return;
         e.stopImmediatePropagation();
         s.setModal(undefined);
         return;
       }
       e.preventDefault();
       e.stopImmediatePropagation();
-      s.setModal(s.modal ? undefined : { t: isKey(e, "calendar") ? "calendar" : "tasks" });
+      const t = isKey(e, "calendar") ? "calendar" : isKey(e, "people") ? "people" : "tasks";
+      s.setModal(s.modal ? undefined : { t });
     };
     // Capture and registered at mount, so it runs before an open panel's own key trap.
     window.addEventListener("keydown", onKey, { capture: true });
@@ -356,9 +382,7 @@ function TaskListPanel(props: {
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
           <span>Tasks</span>
-          <button type="button" class="computer__button" onClick={props.onClose}>
-            Close
-          </button>
+          <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
           <PendingInvitations run={props.run} />

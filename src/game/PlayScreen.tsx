@@ -1,4 +1,4 @@
-import type { NotifyAction } from "./events";
+import type { EventKind, NotifyAction } from "./events";
 import { countAiReply, finishDay, type DayEndInfo, type EpBanking } from "./day-end";
 import { codeOf, isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { BuildingSpec } from "../core";
 import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
-import { Button, Tabs, type TabSpec } from "../ui";
+import { Button, Tabs, type TabSpec, CloseButton } from "../ui";
 import "./play.css";
 import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
@@ -48,12 +48,13 @@ import {
 import { ChatLayer } from "./ChatLayer";
 import { useUiScale, type UiScale } from "./ui-scale";
 import { EventLog } from "./events";
-import { LogWindow, type LogPort } from "./LogWindow";
+import { LogPanel, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
 import { runSocial, type ChatPerson } from "./chat";
 import { AvatarHud } from "./AvatarHud";
+import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
-import { recordInteraction } from "./interactions";
+import { placeName, recordInteraction } from "./interactions";
 import "./compact.css";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
@@ -86,7 +87,7 @@ export interface PlayScreenProps {
    * after its own. Saved settings come back as props.
    */
   readonly renderSettings?: (extraTabs: readonly TabSpec[]) => ComponentChildren;
-  /** The app log shown by the Log window (key L); without it the Log entry is greyed out. */
+  /** The app log shown on the Settings dialog's Log tab; without it there is no Log tab. */
   readonly log?: LogPort | undefined;
   /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */
   readonly menuEntries?: readonly StartMenuEntry[] | undefined;
@@ -94,8 +95,7 @@ export interface PlayScreenProps {
   readonly progress?: PlayProgress | undefined;
   readonly onQuit: () => void;
   /** Mail and reward notifications, with the other notifications (bottom right). */
-  readonly onNotify?:
-    ((kind: "mail" | "reward", text: string, action?: NotifyAction) => void) | undefined;
+  readonly onNotify?: ((kind: EventKind, text: string, action?: NotifyAction) => void) | undefined;
   readonly onNotice: (text: string) => void;
 }
 
@@ -116,7 +116,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const { props, events } = useEventfulProps(rawProps, hud);
   const o = useOverlayState(props.scenario !== undefined);
-  const { paused, setPaused, logOpen, setLogOpen, chatOpen, menu, setMenu } = o;
+  const { paused, setPaused, chatOpen, menu, setMenu } = o;
   useApplyGraphics(props.graphics, session);
   const uiScale = useUiScale(props.graphics.uiScale);
   const ww = usePlayWorkWeek(props, session, paused || o.sheetOpen || o.introOpen);
@@ -157,7 +157,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         session={session}
         ww={ww}
         recap={recap}
-        blocked={paused || o.bigMap || logOpen || menu !== undefined || hud?.choice !== undefined}
+        blocked={paused || o.bigMap || menu !== undefined || hud?.choice !== undefined}
         openSignal={chatOpen}
         greetSink={greet.sink}
         events={events}
@@ -172,6 +172,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         recap={recap}
         ai={() => aiContext(props.scenario, ww.run, events)}
         notify={props.onNotify}
+        directory={peopleSource(props)}
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       <PickerAndStats hud={hud} paused={paused} session={session} />
@@ -183,8 +184,6 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         session={session}
         paused={paused}
         setPaused={setPaused}
-        logOpen={logOpen}
-        setLogOpen={setLogOpen}
         overlays={o}
       />
     </div>
@@ -233,7 +232,7 @@ function usePlayInput(
   ww: PlayWorkWeek,
   hud: HudState | undefined,
 ): readonly StartMenuEntry[] {
-  const { paused, setPaused, logOpen, setLogOpen, setChatOpen, menu, setMenu } = o;
+  const { paused, setPaused, setChatOpen, menu, setMenu } = o;
   const { bigMap, setBigMap } = o;
   usePlayKeys(
     session,
@@ -242,7 +241,6 @@ function usePlayInput(
       bigMap,
       // A meeting dialog cannot be closed either.
       dayEnd: recap.dayEnd !== undefined || isMeetingModal(ww.modal),
-      log: logOpen,
       sheet: o.sheetOpen,
       paused,
       other: ww.computer || ww.modal !== undefined,
@@ -251,7 +249,6 @@ function usePlayInput(
       setMenu,
       setPaused,
       setBigMap,
-      setLogOpen,
       setSheetOpen: o.setSheetOpen,
       toggleStart: () => {
         o.setStartOpen((s) => !s);
@@ -260,9 +257,8 @@ function usePlayInput(
   );
   return useStartEntries({
     ww,
-    log: props.log,
     extra: props.menuEntries,
-    set: { setMenu, setBigMap, setChatOpen, setLogOpen, setPaused },
+    set: { setMenu, setBigMap, setChatOpen, setPaused, setSheetOpen: o.setSheetOpen },
     blocked:
       paused ||
       recap.dayEnd !== undefined ||
@@ -275,7 +271,6 @@ function usePlayInput(
 /** Which dialogs are open: Settings, Log, chat input, object menu and full-floor map. */
 function useOverlayState(intro: boolean) {
   const [paused, setPaused] = useState(false);
-  const [logOpen, setLogOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(0);
   const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
@@ -302,8 +297,6 @@ function useOverlayState(intro: boolean) {
     closeAll,
     paused,
     setPaused,
-    logOpen,
-    setLogOpen,
     chatOpen,
     setChatOpen,
     menu,
@@ -324,26 +317,17 @@ function Dialogs(p: {
   readonly session: { current: GameSession | undefined };
   readonly paused: boolean;
   readonly setPaused: (on: boolean) => void;
-  readonly logOpen: boolean;
-  readonly setLogOpen: (open: boolean) => void;
   /** The character sheet and the intro popup are among these. */
   readonly overlays: ReturnType<typeof useOverlayState>;
 }): JSX.Element {
   return (
     <>
-      {p.logOpen && p.props.log ? (
-        <LogWindow
-          log={p.props.log}
-          onClose={() => {
-            p.setLogOpen(false);
-          }}
-        />
-      ) : null}
       {p.overlays.sheetOpen && p.recap.dayEnd === undefined ? (
         <CharacterSheet
           player={playerCard(p.props.scenario)}
           run={p.ww.run}
           stats={p.recap.stats}
+          placeOf={(floorId, roomId) => placeName(p.props.scenario, floorId, roomId)}
           onClose={() => {
             p.overlays.setSheetOpen(false);
           }}
@@ -368,19 +352,18 @@ function Dialogs(p: {
 /** What the start menu's entries need from the Play screen. */
 interface StartEntryDeps {
   readonly ww: PlayWorkWeek;
-  readonly log: LogPort | undefined;
   readonly extra: readonly StartMenuEntry[] | undefined;
   readonly blocked: boolean;
   readonly set: {
     readonly setMenu: (m: ObjectMenu | undefined) => void;
     readonly setBigMap: (update: (m: boolean) => boolean) => void;
     readonly setChatOpen: (update: (n: number) => number) => void;
-    readonly setLogOpen: (update: (o: boolean) => boolean) => void;
     readonly setPaused: (on: boolean) => void;
+    readonly setSheetOpen: (update: (o: boolean) => boolean) => void;
   };
 }
 
-/** The start menu's lines (Map, Tasks, Chat, Log, Settings, then the extras) and their hotkeys. */
+/** The start menu's lines (Map, Tasks, Calendar, Character sheet, Chat, Settings, extras) and their hotkeys. */
 function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   const { ww, set } = d;
   const entries: readonly StartMenuEntry[] = [
@@ -413,21 +396,30 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       },
     },
     {
+      id: "people",
+      label: "People",
+      key: "P",
+      enabled: ww.run !== undefined,
+      run: () => {
+        ww.setModal({ t: "people" });
+      },
+    },
+    {
+      id: "sheet",
+      label: "Character sheet",
+      key: "H",
+      code: codeOf("sheet"),
+      run: () => {
+        ww.setModal(undefined);
+        set.setSheetOpen((s) => !s);
+      },
+    },
+    {
       id: "chat",
       label: "Chat",
       key: "Enter",
       run: () => {
         set.setChatOpen((n) => n + 1);
-      },
-    },
-    {
-      id: "log",
-      label: "Log",
-      key: "L",
-      code: codeOf("log"),
-      enabled: d.log !== undefined,
-      run: () => {
-        set.setLogOpen((o) => !o);
       },
     },
     {
@@ -545,7 +537,7 @@ function PlayChat(props: {
   /** Counts up each time the start menu's Chat line is chosen. */
   readonly openSignal: number;
   readonly greetSink: { current: ((id: string, text: string) => void) | undefined };
-  /** The notification history for the Events tab (also the source of time stamps). */
+  /** The notification history for the Notifications and Updates tabs (also the source of time stamps). */
   readonly events: EventLog;
 }): JSX.Element {
   const { ww, recap } = props;
@@ -632,6 +624,7 @@ function SettingsFor(p: {
         p.setPaused(false);
       }}
       onQuit={p.props.onQuit}
+      log={p.props.log}
     />
   );
 }
@@ -662,7 +655,6 @@ function PickerAndStats(props: {
 interface OpenOverlays {
   readonly menu: boolean;
   readonly bigMap: boolean;
-  readonly log: boolean;
   /** The character sheet. */
   readonly sheet: boolean;
   /** The Settings dialog. */
@@ -678,14 +670,13 @@ interface PlayKeySetters {
   readonly setMenu: (menu: ObjectMenu | undefined) => void;
   readonly setPaused: (update: (p: boolean) => boolean) => void;
   readonly setBigMap: (update: (m: boolean) => boolean) => void;
-  readonly setLogOpen: (open: boolean) => void;
   readonly setSheetOpen: (open: boolean) => void;
   /** Opens the start menu, or closes it. */
   readonly toggleStart: () => void;
 }
 
 /**
- * Esc closes the active dialog: the full-floor map, the Log, the Settings dialog, the object
+ * Esc closes the active dialog: the full-floor map, the Settings dialog, the object
  * menu, or the floor picker; with none open it opens (or closes) the start menu (D-103). Tab toggles the full-floor map
  * (issue #23). M and L come from the start menu's entries.
  */
@@ -703,7 +694,6 @@ function usePlayKeys(
         if (isTyping(e)) return;
         if (current.current.bigMap) set.setBigMap(() => false);
         else if (current.current.sheet) set.setSheetOpen(false);
-        else if (current.current.log) set.setLogOpen(false);
         else if (current.current.paused) set.setPaused(() => false);
         else if (current.current.menu) set.setMenu(undefined);
         else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
@@ -724,7 +714,9 @@ function usePlayKeys(
 
 function isTyping(e: KeyboardEvent): boolean {
   const t = e.target as HTMLElement | null;
-  return t?.tagName === "INPUT" || t?.tagName === "TEXTAREA";
+  // A radio (the map's floor buttons) is not typing: Esc still closes the map.
+  if (t instanceof HTMLInputElement) return t.type !== "radio";
+  return t?.tagName === "TEXTAREA";
 }
 
 /** Applies saved display settings to the running session whenever they change. */
@@ -883,6 +875,9 @@ function useGameSession(
           dayLengthMinutes: props.dayLengthMinutes,
           onHud: set.setHud,
           onNotice: props.onNotice,
+          onFloorDiscovered: (name) => {
+            props.onNotify?.("info", `New floor map discovered: ${name}.`);
+          },
           onObjectMenu: set.setMenu,
           onComputer: () => {
             set.setComputer(true);
@@ -1108,7 +1103,10 @@ function ObjectMenuPopup(props: {
       aria-label={info.title}
       style={{ left: `${String(left)}px`, top: `${String(top)}px` }}
     >
-      <h2 class="play__menu-title">{info.title}</h2>
+      <div class="dialog-head">
+        <h2 class="play__menu-title">{info.title}</h2>
+        <CloseButton onClose={props.onClose} />
+      </div>
       <ul class="play__menu-lines">
         {info.lines.map((line) => (
           <li key={line}>{line}</li>
@@ -1127,9 +1125,6 @@ function ObjectMenuPopup(props: {
             {a.label}
           </Button>
         ))}
-        <Button variant="ghost" onClick={props.onClose}>
-          Close <kbd>Esc</kbd>
-        </Button>
       </div>
     </div>
   );
@@ -1145,7 +1140,15 @@ function FloorPicker({
   const title = choice.kind === "elevator" ? "Which floor?" : `${choice.name}: up or down?`;
   return (
     <div class="play__dialog" role="dialog" aria-modal="true" aria-label={title}>
-      <h2>{title}</h2>
+      <div class="dialog-head">
+        <h2>{title}</h2>
+        <CloseButton
+          label="Stay here"
+          onClose={() => {
+            onPick(undefined);
+          }}
+        />
+      </div>
       <div class="play__floors">
         {[...choice.options]
           .sort((a, b) => b.level - a.level)
@@ -1171,14 +1174,6 @@ function FloorPicker({
           </p>
         ) : null,
       )}
-      <Button
-        variant="ghost"
-        onClick={() => {
-          onPick(undefined);
-        }}
-      >
-        Stay here <kbd>Esc</kbd>
-      </Button>
     </div>
   );
 }
@@ -1270,17 +1265,18 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["M, Tab, or click the minimap", "Open or close the floor map"],
   ["T", "Open or close the task list (Esc also closes it)"],
   ["C", "Open or close the calendar (Esc also closes it)"],
+  ["P", "Open or close the People directory (Esc also closes it)"],
+  ["H, or click your avatar", "Open the character sheet (H or Esc closes it)"],
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
-  ["L", "Open or close the log"],
   [
     "Menu button (bottom left)",
-    "Map (M), Tasks (T), Calendar (C), Chat (Enter), Log (L) and Settings (G); Esc opens it",
+    "Map (M), Tasks (T), Calendar (C), People (P), Character sheet (H), Chat (Enter) and Settings (G); Esc opens it",
   ],
-  ["G", "Open Settings"],
+  ["G", "Open Settings (its Log tab has the game log)"],
   ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],
 ];
 
-/** The Settings dialog: settings tabs, then Saves and Controls (the start menu's Settings line, or key G). */
+/** The Settings dialog: settings tabs, then Saves, Controls and Log (the start menu's Settings line, or key G). */
 function SettingsDialog(props: {
   readonly name: string;
   readonly renderSettings: PlayScreenProps["renderSettings"];
@@ -1291,6 +1287,7 @@ function SettingsDialog(props: {
   readonly onLoad: (save: RunSave | undefined) => void;
   readonly onClose: () => void;
   readonly onQuit: () => void;
+  readonly log: LogPort | undefined;
 }): JSX.Element {
   const [tab, setTab] = useState("saves");
   const extra: readonly TabSpec[] = [
@@ -1313,6 +1310,7 @@ function SettingsDialog(props: {
         </dl>
       ),
     },
+    ...(props.log ? [{ id: "log", label: "Log", content: <LogPanel log={props.log} /> }] : []),
   ];
   return (
     <div class="play__scrim">
@@ -1322,8 +1320,13 @@ function SettingsDialog(props: {
         aria-modal="true"
         aria-label="Settings"
       >
-        <h2>Settings</h2>
-        <p class="play__dialog-sub">{props.name}</p>
+        <div class="dialog-head">
+          <div>
+            <h2>Settings</h2>
+            <p class="dialog-head__sub">{props.name}</p>
+          </div>
+          <CloseButton onClose={props.onClose} autoFocus />
+        </div>
         <div class="play__pause-body">
           {props.renderSettings ? (
             props.renderSettings(extra)
@@ -1332,9 +1335,6 @@ function SettingsDialog(props: {
           )}
         </div>
         <div class="play__pause-actions">
-          <Button variant="primary" onClick={props.onClose} autoFocus>
-            Close <kbd>Esc</kbd>
-          </Button>
           <QuitButton ep={props.ep} pp={props.pp} onQuit={props.onQuit} />
         </div>
       </div>
@@ -1400,6 +1400,14 @@ function usePlayWorkWeek(
   return { run, modal, setModal, computer, setComputer, openSpot };
 }
 
+/** The scenario's people and floor names, for the People directory. */
+function peopleSource(props: PlayScreenProps): PeopleSource {
+  return {
+    people: props.scene?.decor.coworkers ?? [],
+    floorName: (id) => props.spec.floors.find((f) => f.id === id)?.name ?? id,
+  };
+}
+
 /** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */
 function DayAndComputer(props: {
   readonly hud: HudState | undefined;
@@ -1410,22 +1418,22 @@ function DayAndComputer(props: {
   readonly session: { current: GameSession | undefined };
   /** While a scorecard is up the task-list key does nothing. */
   readonly recap: Recap;
-  /** The assistant's game state, read at each send. */
-  readonly ai: () => AiContext;
+  readonly ai: () => AiContext; // The assistant's game state, read at each send.
   readonly notify: WorkWeekNotify | undefined;
+  readonly directory: PeopleSource;
 }): JSX.Element {
   const { run, setModal } = props.ww;
-  // "Details" on a notification is used later: read the screen as it is then.
+  // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);
   latest.current = props;
   const [history, setHistory] = useState<AiLine[]>([]);
-  const apps: ComputerApp[] = [...workWeekApps(run), helpApp()];
   return (
     <>
       {props.hud?.clock ? <DayClock clock={props.hud.clock} /> : null}
       {run ? (
         <WorkWeekLayer
           run={run}
+          directory={props.directory}
           hud={props.hud}
           modal={props.ww.modal}
           setModal={setModal}
@@ -1463,7 +1471,7 @@ function DayAndComputer(props: {
             if (msg === undefined) {
               setModal(undefined);
               const m = run.meeting(id);
-              if (m) props.notify?.("mail", `Teleported to the door of ${m.title}.`);
+              if (m) props.notify?.("info", `Teleported to the door of ${m.title}.`);
             }
             return msg;
           }}
@@ -1472,7 +1480,7 @@ function DayAndComputer(props: {
       {props.computer ? (
         <ComputerScreen
           chat={props.chat}
-          apps={apps}
+          apps={[...workWeekApps(run), helpApp()]}
           history={history}
           onHistory={setHistory}
           context={props.ai}

@@ -214,7 +214,7 @@ export interface BuildingFinishes {
   }[];
 }
 
-/** One door of an access config. */
+/** One door of an Access element. */
 export interface DoorAccess {
   /** A door or double-door connection of the blueprint. */
   readonly connectionId: string;
@@ -226,7 +226,7 @@ export interface DoorAccess {
   readonly unlocksAt?: DayTime;
 }
 
-/** One floor of an access config. */
+/** One floor of an Access element. */
 export interface FloorAccess {
   readonly floorId: string;
   /** False: stairs and elevators refuse to go there until it unlocks. */

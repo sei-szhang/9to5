@@ -56,7 +56,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
 const SECTIONS =
   "A scenario has three sections, and each section holds elements (JSON files): Blueprint (the building, in bp/), Library (shared content, in lib/) and Manifest (how a variant uses it, in cfg/).";
 
-const SECTION_NAMES = { blueprint: "Blueprint", library: "Library", config: "Manifest" } as const;
+const SECTION_NAMES = { blueprint: "Blueprint", library: "Library", manifest: "Manifest" } as const;
 const sectionOf = (info: FormatInfo): string =>
   info.group === "package" ? "" : `, ${SECTION_NAMES[info.group]}`;
 

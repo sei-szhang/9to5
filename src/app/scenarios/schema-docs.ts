@@ -1,5 +1,5 @@
+import { moduleSchemaName } from "../../workweek";
 import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v2.schema.json?raw";
-import sudokuSchema from "../../../docs/workweek/schemas/sudoku-puzzles-bank.v1.schema.json";
 import { bundledSchemas } from "../../workweek";
 import { currentVersion } from "./versions";
 
@@ -24,17 +24,15 @@ export function schemaDoc(format: string): SchemaDoc | undefined {
 }
 
 /**
- * Every schema a file must match: its format's, and for a Sudoku puzzle bank also the Sudoku
- * schema (the scenario loader checks both).
+ * Every schema a file must match: its format's, and for a puzzle bank also its game's schema
+ * (the scenario loader checks both).
  */
 export function schemaDocsFor(format: string, doc: unknown): readonly SchemaDoc[] {
   const main = schemaDoc(format);
   if (!main) return [];
   const game = (doc as { gameType?: unknown } | null)?.gameType;
-  if (format !== "9to5-puzzle-bank" || typeof game !== "string" || !game.startsWith("sudoku-"))
-    return [main];
-  return [
-    main,
-    { name: "sudoku-puzzles-bank.v1.schema.json", text: JSON.stringify(sudokuSchema, null, 2) },
-  ];
+  if (format !== "9to5-puzzle-bank" || typeof game !== "string") return [main];
+  const name = moduleSchemaName(game);
+  const extra = name === undefined ? undefined : schemaDoc(`9to5-${name}`);
+  return extra ? [main, extra] : [main];
 }

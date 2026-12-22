@@ -1,0 +1,245 @@
+/* Minigames (SCR-500). Sized for touch: every control is at least 44 px. */
+.mg {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 0;
+}
+.mg__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mg__head p,
+.mg__count,
+.mg__target {
+  margin: 0;
+}
+.mg__target,
+.mg__result {
+  font-size: 1.4rem;
+}
+.mg .computer__button.mg__big {
+  min-width: 8rem;
+  min-height: 3.5rem;
+  font-size: 1.15rem;
+  touch-action: manipulation;
+  user-select: none;
+}
+.mg .computer__button.is-picked {
+  outline: 4px solid #1d4ed8;
+}
+.mg__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.mg__belt,
+.mg__bar,
+.mg__hall {
+  position: relative;
+  width: min(100%, 32rem);
+  overflow: hidden;
+  border: 2px solid #333;
+  background: #e9ebef;
+  touch-action: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+.mg__belt {
+  height: 7rem;
+}
+.mg__email {
+  position: absolute;
+  top: 1rem;
+  width: 58%;
+  padding: var(--space-3);
+  border: 1px solid #8a919e;
+  background: #fff;
+  color: #111;
+}
+.mg__timer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: #1d4ed8;
+}
+.mg__bar {
+  height: 3.5rem;
+}
+.mg__zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #66bb6a;
+}
+.mg__marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  margin-left: -3px;
+  background: #111;
+}
+.mg__hall {
+  height: min(20rem, 40dvh);
+  width: min(100%, 18rem);
+}
+.mg__obstacle,
+.mg__cup {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  line-height: 1;
+}
+.mg__cup {
+  bottom: 0.25rem;
+}
+.mg__hall .mg__big {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mg__cards,
+.mg__sheet {
+  display: grid;
+  gap: var(--space-2);
+  width: min(100%, 28rem);
+}
+.mg__cards {
+  grid-template-columns: repeat(4, 1fr);
+}
+.mg__sheet {
+  grid-template-columns: repeat(3, 1fr);
+}
+.mg .mg__sheet .computer__button.mg__big {
+  min-width: 0;
+}
+.mg__card {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background: #37474f;
+  color: #fff;
+  font: inherit;
+  font-size: 2rem;
+  cursor: pointer;
+}
+.mg__card.is-up {
+  background: #fff;
+}
+.mg__card svg {
+  max-width: 100%;
+}
+
+.mg__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--mg-columns), 1fr);
+  grid-template-rows: repeat(var(--mg-rows), 1fr);
+  gap: 3px;
+  width: min(100%, 22rem, 52dvh);
+  aspect-ratio: var(--mg-columns) / var(--mg-rows);
+  flex-shrink: 0;
+  user-select: none;
+}
+.mg__cables {
+  touch-action: none;
+}
+.mg__cell {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #8a919e;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mg__cell.is-cable,
+.mg__cell.is-block {
+  background: color-mix(in srgb, var(--mg-color) 45%, #fff);
+}
+.mg__cell.is-port,
+.mg__cell.is-port.is-cable {
+  background: var(--mg-color);
+  color: #fff;
+}
+.mg__cell.is-gap {
+  background: #c5cad3;
+}
+.mg__cell.is-busy {
+  background: #9aa1ad;
+  cursor: default;
+}
+
+.mg__memo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: min(100%, 36rem);
+  margin: 0;
+}
+.mg__word {
+  min-height: 2.75rem;
+  padding: 0 6px;
+  border: 1px solid #c5cad3;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  cursor: pointer;
+}
+.mg__word.is-hint {
+  background: #fff3b0;
+}
+.mg__word.is-right {
+  background: #2e7d32;
+  color: #fff;
+}
+.mg__word.is-wrong {
+  background: #b71c1c;
+  color: #fff;
+}
+
+.mg__calendar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-3);
+  align-self: stretch;
+}
+.mg__blocks {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 24rem;
+}
+.computer__button.mg__block {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+}
+.mg__shape {
+  display: grid;
+  grid-template-columns: repeat(var(--mg-columns), 10px);
+  grid-template-rows: repeat(var(--mg-rows), 10px);
+  gap: 1px;
+}

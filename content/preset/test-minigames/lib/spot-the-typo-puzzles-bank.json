@@ -1,0 +1,18 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "fst-spot-the-typo",
+  "gameType": "spot-the-typo",
+  "puzzles": [
+    {
+      "id": "typo-memo",
+      "difficulty": "easy",
+      "memo": "Team, the quaterly review moved to Thursday. Please bring your notes and recieve the updated agenda at the door. Snacks will be provded after the meeting.",
+      "typos": [
+        "quaterly",
+        "recieve",
+        "provded"
+      ]
+    }
+  ]
+}

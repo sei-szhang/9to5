@@ -1,0 +1,20 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "fst-coffee-run",
+  "gameType": "coffee-run",
+  "puzzles": [
+    {
+      "id": "coffee-hallway",
+      "difficulty": "easy",
+      "seconds": 15,
+      "obstacles": [
+        1,
+        0,
+        2,
+        1,
+        0
+      ]
+    }
+  ]
+}

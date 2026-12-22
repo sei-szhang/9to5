@@ -1090,3 +1090,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: One award may move each axis by up to 10 points (was 3), in preset ranges and in LLM scoring. Three awards per coworker per run is unchanged. The coworkers of Test: Social & reputation and Test: Objectives have clearly different ranges on each axis.
 - Reason: Human request that social capital from coworkers be noticeable and distinct.
 - Impact on other modules / phases: Existing files stay valid. The limit is one constant (`SOCIAL_DELTA_MAX`) and the bounds of the people bank schema.
+
+## SCR-500: Nine more minigames
+- Date / milestone: 2026-12-22
+- Status: implemented-pending-spec
+- Spec sections affected: Work Week minigames (docs/workweek/minigames.md), content formats (`9to5-puzzle-bank`), task list.
+- Change: minigame tasks may use `gameType` `inbox-sort`, `cable-connect`, `stapler-timing`, `spreadsheet-sum`, `meeting-memory`, `copier-jam`, `coffee-run`, `spot-the-typo` or `calendar-tetris`. Each has a level schema, `docs/workweek/schemas/<gameType>-puzzles-bank.v1.schema.json`, and every level must be winnable. A partly right result (sorting, sums, typos, cables, stapler, memory, coffee) earns PP in proportion and counts as done, not solved. Tasks show their type as "Minigame · <name>". A scenario may have one puzzle bank per game.
+- Reason: human request ("start implementing all remaining minigames"; all playable on mobile, the type shown as a subtype).
+- Impact on other modules / phases: scenario check, Scenario Editor (more bank tabs), Create from AI schemas. Replaces the older roadmap games in docs/workweek/minigames.md.

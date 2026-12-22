@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9to5 stapler-timing-puzzles-bank version 1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "9to5-puzzle-bank"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "gameType": {
+      "const": "stapler-timing"
+    },
+    "puzzles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "difficulty": {
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ]
+          },
+          "zoneWidth": {
+            "type": "number",
+            "minimum": 0.08,
+            "maximum": 0.4
+          },
+          "sweepSeconds": {
+            "type": "number",
+            "minimum": 0.6,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "id",
+          "difficulty",
+          "zoneWidth",
+          "sweepSeconds"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "gameType",
+    "puzzles"
+  ],
+  "additionalProperties": false
+}

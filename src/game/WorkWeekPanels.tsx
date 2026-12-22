@@ -18,6 +18,8 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { Avatar } from "./Avatar";
+import { Minigame } from "./minigames/Minigame";
+import { HelpButton } from "./HelpButton";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
 import { CloseButton } from "../ui";
 
@@ -43,6 +45,8 @@ export function UnlockLine(props: {
   );
 }
 
+export { HelpButton };
+
 /** A modal panel in the computer's style. */
 function Panel(props: {
   readonly title: string;
@@ -51,7 +55,7 @@ function Panel(props: {
   readonly actions?: JSX.Element | null;
   /** Look of the window: a person talking, or a task. */
   readonly theme: "person" | "task";
-  /** Fills the window (Sudoku). */
+  /** Fills the window (minigames). */
   readonly full?: boolean;
 }): JSX.Element {
   useModalKeys(props.onClose);
@@ -490,80 +494,16 @@ export function TaskPanel(props: {
       title={a.offer.task.title}
       onClose={props.onClose}
       actions={abandon}
-      full={!!a.sudoku}
+      full={!!a.sudoku || !!a.game}
       theme="task"
     >
       <p class="ww-tasks__meta">{attemptStatus(a)}</p>
       {a.trivia ? <Quiz run={run} attempt={a} /> : null}
       {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
+      {a.game ? <Minigame run={run} attempt={a} /> : null}
       <UnlockLine run={run} attempt={a} />
     </Panel>
   );
-}
-
-/** Contextual Help button: a confirm dialog states the cost and the effect; one shared cooldown. */
-export function HelpButton(props: {
-  readonly run: WorkWeekRun;
-  readonly active: boolean;
-  readonly effect: string;
-  readonly onConfirm: () => void;
-}): JSX.Element {
-  const { run } = props;
-  useRun(run);
-  const [asking, setAsking] = useState(false);
-  const h = run.help;
-  const cool = `${(run.helpCooldownMinutes / 60).toFixed(run.helpCooldownMinutes % 60 === 0 ? 0 : 1)} h`;
-  if (asking && h.ready) {
-    return (
-      <div class="ww-help__confirm" role="alertdialog" aria-label="Confirm help">
-        <p>
-          <strong>Use help?</strong> {props.effect} Cost: help is unavailable for {cool} of game
-          time afterwards.
-        </p>
-        <button
-          type="button"
-          class="computer__button ww-offer__accept"
-          data-testid="help-confirm"
-          onClick={() => {
-            setAsking(false);
-            props.onConfirm();
-          }}
-        >
-          Use help
-        </button>{" "}
-        <button
-          type="button"
-          class="computer__button"
-          onClick={() => {
-            setAsking(false);
-          }}
-        >
-          Cancel
-        </button>
-      </div>
-    );
-  }
-  return (
-    <button
-      type="button"
-      class="computer__button ww-help"
-      data-testid="help-button"
-      disabled={!props.active || !h.ready}
-      title={h.ready ? props.effect : `Help is ready in ${hoursLeft(h.minutesLeft)}`}
-      onClick={() => {
-        setAsking(true);
-      }}
-    >
-      {h.ready ? "Help" : `Help (ready in ${hoursLeft(h.minutesLeft)})`}
-    </button>
-  );
-}
-
-/** "1 h 05 min" for a number of minutes. */
-function hoursLeft(minutes: number): string {
-  const h = Math.floor(minutes / 60);
-  const m = Math.ceil(minutes % 60);
-  return h > 0 ? `${String(h)} h ${String(m).padStart(2, "0")} min` : `${String(m)} min`;
 }
 
 /** The questions of a trivia attempt, with the Help button. */

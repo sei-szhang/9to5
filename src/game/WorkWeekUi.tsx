@@ -29,6 +29,9 @@ import {
   type Offer,
   type TaskAttempt,
   type WorkWeekRun,
+  isMinigameType,
+  rulesOf,
+  typeLabel,
 } from "../workweek";
 
 import { useRun } from "./ww-hooks";
@@ -215,7 +218,8 @@ function objective(a: TaskAttempt, run: WorkWeekRun): string {
     if (a.carrying) return `You have the ${act.itemLabel}. ${target}`;
     return `Find the ${act.itemLabel} (${run.pickupLabel(act.pickupKey) ?? "pickup"}). ${target}`;
   }
-  return act.type === "trivia" ? "Answer the question." : "Solve the Sudoku.";
+  if (act.type === "trivia") return "Answer the question.";
+  return isMinigameType(act.gameType) ? rulesOf(act.gameType).instruction : "Solve the Sudoku.";
 }
 
 const STATUS_OPTIONS: readonly [StatusFilter, string][] = [
@@ -395,7 +399,7 @@ function UpcomingRow(props: { readonly item: EpicTask }): JSX.Element {
           </span>
         </div>
       </th>
-      <td>{TYPE_LABELS[t.activity.type]}</td>
+      <td>{typeLabel(t.activity)}</td>
       <td>
         <span class="ww-tasks__diff">{t.difficulty}</span>
       </td>
@@ -479,7 +483,7 @@ function TaskRow(props: {
   const { run, attempt: a } = props;
   const t = a.offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
-  const desk = a.trivia !== undefined || a.sudoku !== undefined;
+  const desk = a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined;
   const fallback = a.offer.source === "mail" ? "Inbox" : "A coworker";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
   const pp = rewardText(a).split(" · PP ")[1] ?? "";
@@ -519,7 +523,7 @@ function TaskRow(props: {
       </th>
       <td>
         <span class="ww-label" style={color(TYPE_COLORS[t.activity.type])}>
-          {TYPE_LABELS[t.activity.type]}
+          {typeLabel(t.activity)}
         </span>
       </td>
       <td>

@@ -11,13 +11,22 @@ describe("scenario file layout (SCR-045)", () => {
     const layout = layoutFiles(summarizeFolder(folder), folder.files);
     expect(layout.blueprint).toBe("bp/blueprint.json");
     expect(layout.library).toEqual([
+      "lib/cable-connect-puzzles-bank.json",
+      "lib/calendar-tetris-puzzles-bank.json",
+      "lib/coffee-run-puzzles-bank.json",
+      "lib/copier-jam-puzzles-bank.json",
       "lib/decoration-bank.json",
       "lib/dialogue-bank.json",
       "lib/furnishing-bank.json",
       "lib/image-bank.json",
+      "lib/inbox-sort-puzzles-bank.json",
+      "lib/meeting-memory-puzzles-bank.json",
       "lib/people-bank.json",
       "lib/schedule-bank.json",
       "lib/social-question-bank.json",
+      "lib/spot-the-typo-puzzles-bank.json",
+      "lib/spreadsheet-sum-puzzles-bank.json",
+      "lib/stapler-timing-puzzles-bank.json",
       "lib/sudoku-puzzles-bank.json",
       "lib/task-bank.json",
       "lib/trivia-bank.json",

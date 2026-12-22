@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { basePp, loadPackage, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
+import {
+  basePp,
+  loadPackage,
+  WorkWeekRun,
+  type ScenarioFiles,
+  type SudokuPuzzle,
+} from "../../src/workweek";
 
 const DIR = "content/preset/full-scenario-test/";
 let cached: ScenarioFiles | undefined;
@@ -83,7 +89,8 @@ describe("Work Week 1.1 run", () => {
     run.advance(MON, 540);
     const a = run.accept("mon-puzzle");
     expect(a?.sudoku?.puzzleId).toBe("sudoku-a");
-    const solution = f.puzzleBanks[0]?.puzzles.find((p) => p.id === "sudoku-a")?.solution ?? [];
+    const levelA = f.puzzleBanks[0]?.puzzles.find((p) => p.id === "sudoku-a") as SudokuPuzzle;
+    const solution = levelA.solution;
     const wrong = solution.map((row, r) => (r === 0 ? [...row].reverse() : row));
     run.setBoard("mon-puzzle", wrong);
     expect(run.attempts.get("mon-puzzle")?.sudoku?.board).toEqual(wrong);
@@ -92,7 +99,8 @@ describe("Work Week 1.1 run", () => {
     run.advance(MON, 690);
     const b = run.accept("mon-puzzle-two");
     expect(b?.sudoku?.puzzleId).toBe("sudoku-b");
-    const solB = f.puzzleBanks[0]?.puzzles.find((p) => p.id === "sudoku-b")?.solution ?? [];
+    const levelB = f.puzzleBanks[0]?.puzzles.find((p) => p.id === "sudoku-b") as SudokuPuzzle;
+    const solB = levelB.solution;
     run.setBoard("mon-puzzle-two", solB);
     expect(run.submitSudoku("mon-puzzle-two")).toBe("solved");
     // A third attempt abandoned without submitting.

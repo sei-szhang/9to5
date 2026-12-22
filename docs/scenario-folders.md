@@ -186,7 +186,7 @@ corridor, lobby 22 m. Floors 2 and 3 are reached by the stairs or lift at x 25 t
 **Finishes**: the default preset has white walls (`#FFFFFF`) and gray floors (`#8C8C8C`). Five
 rooms use slightly different presets (conference blue, warm kitchen, stone lobby, a darker floor in
 the IT room); the restroom and the second-floor conference room have their windows off.
-`proceduralWindows` is on (the renderer ignores it until the windows work lands).
+`proceduralWindows` is on (SCR-180): each room with an exterior wall gets one window per exterior side, except the two opted-out rooms. Four manual `windows` cover every `side` and each optional field: the west office's north wall (offset 3 m, 2.4 m wide, 1.2 m high, sill 0.8 m), the conference room's south wall and west wall (offset 2 m) and the copy room's east wall. A manual window replaces the procedural one on that side. Windows are glass and frame only: no collision, no effect on navigation, hidden with their wall when the wall fades or lowers, shown in first person. The Scenario Inspector reports a manual window on an interior wall, over a door or past the end of its wall.
 
 **Content**: every difficulty (easy, medium, hard) has a trivia question, a Sudoku and a task; a
 task offer or schedule email deadline falls on each weekday; a conversation offer carries a

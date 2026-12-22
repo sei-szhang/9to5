@@ -16,6 +16,7 @@ import {
   resolveWorldScale,
   toGameSpec,
   type SpawnPoint,
+  placeWindows,
 } from "../world";
 import { rotateLocal, type Furnishing } from "./furnish";
 import type { CoworkerPlacement, ScenarioFiles, ScenarioProblem } from "./types";
@@ -213,6 +214,7 @@ function checkWorld(
     ...placed.map((f) => f.floorId),
     ...coworkers0.map((c) => c.placement.floorId),
     ...files.setup.roomBindings.map((r) => r.floorId),
+    ...(files.finishes?.windows ?? []).map((w) => w.floorId),
   ]);
   const startFloors = new Set(placed.filter(isStartCandidate).map((f) => f.floorId));
   const floors = spec.floors.map((f) => f.id).filter((id) => busy.has(id));
@@ -258,6 +260,7 @@ function checkFloor(
   let navigator: Navigator | undefined;
   const nav = (): Navigator => (navigator ??= new Navigator(models.get(floorId)));
   const layoutFile = files.setup.files.furnishingLayout;
+  problems.push(...windowProblems(models.get(floorId), files));
   const furnishings = placed.filter((f) => f.floorId === floorId);
   for (const f of furnishings) {
     if (!f.approach || !REACHED_KINDS.has(f.def.kind)) continue;
@@ -300,6 +303,20 @@ function checkFloor(
     }
   }
   return { problems, coworkers: new Map(coworkers.map((c) => [c.placement.id, c])), starts };
+}
+
+/** Manual windows of the floor that cannot be placed: interior wall, door overlap, no such wall. */
+function windowProblems(model: FloorModel, files: ScenarioFiles): ScenarioProblem[] {
+  const fin = files.finishes;
+  if (!fin?.windows?.some((w) => w.floorId === model.floorId)) return [];
+  const { problems } = placeWindows(
+    model.floorId,
+    model.geometry.walls,
+    model.rooms,
+    { procedural: false, optOut: new Set(), manual: fin.windows },
+    model.wallHeightM,
+  );
+  return problems.map((p) => ({ file: "building-finishes.json", id: p.id, message: p.message }));
 }
 
 /** A walker can stand at home and walk from there to each of their rooms (SCR-110). */

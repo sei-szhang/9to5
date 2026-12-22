@@ -29,6 +29,69 @@
     "proceduralWindows": {
       "type": "boolean"
     },
+    "windows": {
+      "description": "Windows set by hand on one side of a room's exterior wall (SCR-180). A side with one gets no procedural window.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "floorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "spaceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "side": {
+            "description": "Which wall of the room: north is the top of the plan (smaller y).",
+            "enum": [
+              "north",
+              "south",
+              "east",
+              "west"
+            ]
+          },
+          "offsetM": {
+            "description": "Meters along that side from the room's west edge (north and south sides) or north edge (east and west). Left out: centered on the longest wall piece.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "widthM": {
+            "description": "Default 1.2.",
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 6
+          },
+          "heightM": {
+            "description": "Default 0.9.",
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 3
+          },
+          "sillM": {
+            "description": "Height of the bottom edge above the floor. Default 1.0.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2.5
+          }
+        },
+        "required": [
+          "id",
+          "floorId",
+          "spaceId",
+          "side"
+        ],
+        "additionalProperties": false
+      }
+    },
     "roomOverrides": {
       "type": "array",
       "items": {

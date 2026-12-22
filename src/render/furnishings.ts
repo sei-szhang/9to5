@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { PersonLookInput, Vec2 } from "../core";
+import type { WindowConfig } from "../world";
 import { Character } from "./character";
 import { drawBadge, type CoworkerBadge } from "./badge";
 import { drawSpeech } from "./speech";
@@ -52,6 +53,8 @@ export interface SurfaceFinishes {
   readonly defaultFloor: string | undefined;
   readonly defaultWall: string | undefined;
   readonly rooms: ReadonlyMap<string, { readonly floor?: string; readonly wall?: string }>;
+  /** Windows to draw on the floor (SCR-180); none when unset. */
+  readonly windows?: WindowConfig;
 }
 
 /** Furnishings, coworkers, finishes and GLB files of a Work Week scenario. */

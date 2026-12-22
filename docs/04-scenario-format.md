@@ -317,7 +317,29 @@ A coworker placement may add `walk`; without it the coworker stays at `at` all d
 
 ## Personality types
 
-A personality has an `id` and a `label`, and a `color` or a `capital` (or both). `capital` names one social capital (`competence`, `warmth`, `assertiveness`, `conventionality`): the type is then shown in that bar's color and `color` is not used. It may carry `socialCapital` ranges, in the same shape as a person's; they apply to every person of the type, and a person's own ranges replace them axis by axis.
+A personality has an `id`, a `label` and what it stands for:
+
+- `capital`: one social capital (`competence`, `warmth`, `assertiveness`, `conventionality`); or
+- `capitals`: a list instead, two for a pair (in any order) or none for a neutral type; or
+- `color` only: a type that stands for no capital and changes nothing by itself.
+
+With `capital` or `capitals` the type is shown in those bars' colors (a pair in both, a neutral one in grey) and `color` is not used. It may carry `socialCapital` ranges, in the same shape as a person's; they apply to every person of the type, and a person's own ranges replace them axis by axis. Without `socialCapital` the type takes default ranges, the same for all three awards: +6..+9 on a single capital, +4..+6 on both of a pair, +1..+3 on all four for a neutral type. An axis with no range uses -1..1.
+
+The test scenarios use eleven types (a convention, not a rule of the format):
+
+| Type       | Capitals                        |
+| ---------- | ------------------------------- |
+| Expert     | competence                      |
+| Host       | warmth                          |
+| Driver     | assertiveness                   |
+| Keeper     | conventionality                 |
+| Mentor     | competence, warmth              |
+| Strategist | competence, assertiveness       |
+| Auditor    | competence, conventionality     |
+| Champion   | warmth, assertiveness           |
+| Diplomat   | warmth, conventionality         |
+| Captain    | assertiveness, conventionality  |
+| Regular    | none                            |
 
 Greetings, work talks and the AI chat manner follow the personality unless the person has their own:
 
@@ -398,7 +420,7 @@ Besides the Full Scenario Test, `content/test/test-minigames/` ("Test: Minigames
 
 1. Start from a copy of the Full Scenario Test or **Create scenario**. Load the blueprint by itself and check the architecture and IDs.
 2. Author the furnishing bank and fixed layout. Walk from each starting office to every interactive approach and test doors. Iterate on furnishing layout independently of the work schedule. Assign color presets with the separate building finishes file. Keep physical decor in the furnishing layout. Use plans, dimensions and stable placement IDs to describe wanted changes.
-3. Add fictional people and personality types (a capital and ranges, or a color and a label). Use one distinct work stance per personality and author plausible tradeoffs with both positive and negative Reputation choices. Add ambient and follow-up lines in their own role-specific pools. Avoid a universal “correct” Reputation response.
+3. Add fictional people and personality types (a label with `capital` or `capitals`). Use one distinct work stance per personality and author plausible tradeoffs with both positive and negative Reputation choices. Add ambient and follow-up lines in their own role-specific pools. Avoid a universal “correct” Reputation response.
 4. Author clearly tagged trivia and use prebuilt puzzle banks. Five plausible choices with one clear answer, an explanation, and a source when applicable make factual questions reviewable. Fit question subject and wording to the task context. For minigames, use the supplied fixtures or offline banks and generators (doc 05 §7).
 5. Create reusable tasks first, then wire them to weekday Inbox or coworker offers with visible deadlines. Put actual times, room bindings, allowed meeting candidates and task availability in setup files. Chain tasks with `requires` and group them with `epicId` and an entry in `epics`; offer each step on the same day as, or after, the step before it. Offer meetings with an email (`meetingCandidateId`) or a coworker day (`meetingOffer`); only accepted meetings reach the calendar, and meetings may overlap.
 6. Validate before sharing it. Test with fixed selections first, then add banks large enough for seeded variety. Load different seeds to verify diversity while the fixed layout stays consistent.

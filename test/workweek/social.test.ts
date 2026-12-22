@@ -158,12 +158,12 @@ describe("Social capital in a run", () => {
   it("scores one AI chat per coworker per day at part of its points, ignoring neutral ones", () => {
     const run = new WorkWeekRun(files(), 7);
     const s = { competence: 3, warmth: 0, assertiveness: 4, conventionality: -2 };
-    const half = { competence: 2, warmth: 0, assertiveness: 2, conventionality: -1 };
+    const half = { competence: 1, warmth: 0, assertiveness: 2, conventionality: -1 };
     expect(AI_CHAT_AWARD_FACTOR).toBe(0.5);
     expect(run.awardSocial(DEVON, zeroScores(), "hm")).toBeUndefined();
     expect(run.chatScoredToday(DEVON)).toBe(false);
-    // Devon is a typed personality with their own ranges: the score is held within them first.
-    expect(run.awardSocial(DEVON, s, "a")?.scores).toEqual({ ...half, conventionality: -1 });
+    // Devon is a Driver: each axis is held within the type's ranges (-1..1 where it has none).
+    expect(run.awardSocial(DEVON, s, "a")?.scores).toEqual(half);
     expect(run.awardSocial(DEVON, s, "b")).toBeUndefined();
     expect(run.socialCount(DEVON)).toBe(0);
     for (const day of [1, 2, 3, 4]) {
@@ -191,9 +191,8 @@ describe("Social capital in a run", () => {
 
   it("gives the scorer the people bank's leanings", () => {
     const run = new WorkWeekRun(files(), 7);
-    expect(run.socialLeanings(DEVON)).toMatchObject({ assertiveness: "0..+3" });
-    // Sam gives only two axes of their own; the rest comes from the personality's ranges.
-    expect(run.socialLeanings("sam-in-kitchen")).toMatchObject({ competence: "-2..-1" });
+    expect(run.socialLeanings(DEVON)).toMatchObject({ assertiveness: "+6..+9" });
+    expect(run.socialLeanings("sam-in-kitchen")).toEqual({ warmth: "+6..+9" });
   });
 });
 
@@ -253,12 +252,13 @@ describe("People bank social capital schema", () => {
   it("accepts the Full Scenario Test and rejects bad ranges", () => {
     expect(checkDocument("people.json", bank, "9to5-people-bank")).toEqual([]);
     const bad = structuredClone(bank);
-    const sc = bad.people[0]?.socialCapital;
+    const at = bank.people.findIndex((p) => p.socialCapital);
+    const sc = bad.people[at]?.socialCapital;
     if (!sc?.competence) throw new Error("fixture has no competence ranges");
     sc.competence[0] = { min: -11, max: 1 };
     expect(checkDocument("people.json", bad, "9to5-people-bank").length).toBeGreaterThan(0);
     const two = structuredClone(bank);
-    two.people[0]?.socialCapital?.competence?.pop();
+    two.people[at]?.socialCapital?.competence?.pop();
     expect(checkDocument("people.json", two, "9to5-people-bank").length).toBeGreaterThan(0);
   });
 });

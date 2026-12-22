@@ -54,9 +54,17 @@ describe("Create from AI stays in step with the schemas", () => {
     },
   );
 
+  it("the best practices name only fields the schemas have", () => {
+    const guide = text(whole, "BEST-PRACTICES.md");
+    const schemas = paths(whole, "schema/").map((p) => text(whole, p));
+    const fields = [...guide.matchAll(/`(\w+)`/g)].map((m) => m[1] ?? "");
+    expect(fields.length).toBeGreaterThan(5);
+    expect(fields.filter((f) => !schemas.some((s) => s.includes(`"${f}"`)))).toEqual([]);
+  });
+
   it("keeps the prompts short", () => {
     for (const f of FORMATS) expect(packOf(f.format).instructions.length).toBeLessThan(2800);
-    expect(whole.instructions.length).toBeLessThan(6000);
+    expect(whole.instructions.length).toBeLessThan(6300);
   });
 
   it("asks before writing", () => {

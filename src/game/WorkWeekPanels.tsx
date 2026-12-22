@@ -8,6 +8,7 @@ import {
   type Board,
   type CoworkerView,
   rangeText,
+  swatchBackground,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
@@ -107,7 +108,10 @@ function PersonHeader({ view }: { readonly view: CoworkerView }): JSX.Element {
         <strong class="ww-person__name">{view.name}</strong>
         <span>{view.title}</span>
         <span class="ww-person__kind">
-          <span class="ww-person__swatch" style={{ background: view.personality.color }} />
+          <span
+            class="ww-person__swatch"
+            style={{ background: swatchBackground(view.personality) }}
+          />
           {view.personality.label}
         </span>
       </div>

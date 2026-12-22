@@ -1326,3 +1326,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   and zoomed, and a room clicked twice opens the new **Test** tab, which now holds Test in Play.
 - Reason: human asked for it; many floor buttons ran over the problem list.
 - Impact on other modules / phases: none; editor only, no data format changes.
+
+## SCR-750: Eleven personality types: pairs and a neutral one
+
+- Date / milestone: 2026-12-22 / personality types, round 2.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Personality types"); 05-gameplay.md §8.
+- Change: a personality may name a pair of social capitals or none (`capitals`, beside the single `capital`). A pair shows both colors, a neutral type grey. A type without ranges takes defaults (single +6..+9, pair +4..+6 on both, neutral +1..+3 on all four). A scored AI chat with such a type is now held to -1..1 on the axes the type has no range for, so it gains most in its own capitals. The bundled test scenarios use eleven types; Delivery focused, Risk aware and New starter are gone, with their dialogue reassigned. Scenarios with older types load and play as before.
+- Reason: human asked for it and approved the names, gains and colors.
+- Impact on other modules / phases: `workweek`, `game` and `render` (two-color swatches). Additive format change.

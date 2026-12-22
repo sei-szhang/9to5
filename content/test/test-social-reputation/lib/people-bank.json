@@ -4,151 +4,22 @@
   "id": "fst-coworkers",
   "personalities": [
     {
-      "id": "delivery-focused",
+      "id": "driver",
       "label": "Driver",
-      "capital": "assertiveness",
-      "socialCapital": {
-        "assertiveness": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ],
-        "competence": [
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          }
-        ]
-      }
+      "capital": "assertiveness"
     },
     {
-      "id": "risk-aware",
-      "label": "Expert",
-      "capital": "competence",
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          }
-        ],
-        "warmth": [
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          }
-        ]
-      }
+      "id": "auditor",
+      "label": "Auditor",
+      "capitals": [
+        "competence",
+        "conventionality"
+      ]
     },
     {
-      "id": "host",
-      "label": "Host",
-      "capital": "warmth",
-      "socialCapital": {
-        "warmth": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ],
-        "conventionality": [
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          },
-          {
-            "min": 2,
-            "max": 3
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -2,
-            "max": -1
-          }
-        ]
-      }
+      "id": "regular",
+      "label": "Regular",
+      "capitals": []
     }
   ],
   "people": [
@@ -156,7 +27,7 @@
       "id": "devon",
       "name": "Devon Hale",
       "title": "Delivery lead",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "person": {
         "height": "tall",
         "size": "large",
@@ -165,71 +36,13 @@
         "hair": true,
         "hairColor": "#2b1b12",
         "face": "happy"
-      },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 6,
-            "max": 10
-          },
-          {
-            "min": 6,
-            "max": 10
-          },
-          {
-            "min": 6,
-            "max": 10
-          }
-        ],
-        "warmth": [
-          {
-            "min": -3,
-            "max": 0
-          },
-          {
-            "min": -3,
-            "max": 0
-          },
-          {
-            "min": -3,
-            "max": 0
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": 3,
-            "max": 6
-          },
-          {
-            "min": 3,
-            "max": 6
-          },
-          {
-            "min": 3,
-            "max": 6
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -9,
-            "max": -6
-          },
-          {
-            "min": -9,
-            "max": -6
-          },
-          {
-            "min": -9,
-            "max": -6
-          }
-        ]
       }
     },
     {
       "id": "mira",
       "name": "Mira Chen",
       "title": "Quality engineer",
-      "personalityId": "risk-aware",
+      "personalityId": "auditor",
       "person": {
         "height": "short",
         "size": "small",
@@ -238,71 +51,13 @@
         "hair": false,
         "hairColor": "#000000",
         "face": "neutral"
-      },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 2,
-            "max": 4
-          },
-          {
-            "min": 2,
-            "max": 4
-          },
-          {
-            "min": 2,
-            "max": 4
-          }
-        ],
-        "warmth": [
-          {
-            "min": -9,
-            "max": -6
-          },
-          {
-            "min": -9,
-            "max": -6
-          },
-          {
-            "min": -9,
-            "max": -6
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": -6,
-            "max": -3
-          },
-          {
-            "min": -6,
-            "max": -3
-          },
-          {
-            "min": -6,
-            "max": -3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": 6,
-            "max": 10
-          },
-          {
-            "min": 6,
-            "max": 10
-          },
-          {
-            "min": 6,
-            "max": 10
-          }
-        ]
       }
     },
     {
       "id": "sam",
       "name": "Sam Ortiz",
       "title": "Facilities coordinator",
-      "personalityId": "host",
+      "personalityId": "regular",
       "person": {
         "height": "medium",
         "size": "medium",

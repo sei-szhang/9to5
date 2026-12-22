@@ -309,3 +309,12 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Closing the dialog without saving goes back to the saved settings. All display settings preview (quality and camera turn speed too), not only the three the human named.
 - Data was not in the human's order, so it comes last. The first tab opens, which in the main menu is now Graphics and display.
 | D-790 | 2026-12-22 | Details of SCR-740. | (1) A clicked room flashes until another is clicked; the second click needs no timing. (2) Lobbies, corridors and open areas are clickable too, as they can be start rooms. (3) A test filter that is exactly a space id shows only that space. (4) Zoom limits: down to 3 m wide, out to twice the floor. |
+
+
+## D-800: Details of the eleven types (SCR-750)
+
+- "Affinity" covers the offline questions and the scored AI chat. Work talk's Reputation odds are unchanged.
+- A pair's colors follow the order of the bars, whichever order the file gives.
+- Speech bubbles and the figure's accent use a pair's first color; the swatches show both.
+- In test scenarios people take the type's ranges. One person in the Full Scenario Test keeps ranges of their own, to sample that field. Its five new coworkers are chat only, on floor 2.
+- Test scenarios list only the types they use; the Full Scenario Test lists all eleven.

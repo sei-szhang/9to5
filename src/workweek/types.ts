@@ -332,6 +332,8 @@ export interface PeopleBank {
     readonly color?: string | undefined;
     /** The social capital this type stands for (SCR-670). */
     readonly capital?: SocialAxis | undefined;
+    /** Instead of `capital`: two for a pair type, none for a neutral one (SCR-750). */
+    readonly capitals?: readonly SocialAxis[] | undefined;
     /** Preset ranges for everyone of this type; a person's own axis wins. */
     readonly socialCapital?: Partial<SocialRanges> | undefined;
   }[];

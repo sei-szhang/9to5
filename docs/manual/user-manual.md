@@ -311,9 +311,25 @@ you click them or chat to them. Some greet you once a day.
 
 ### Personality types
 
-Each coworker has a type, shown in their dialog with a color. A color that matches one of your
-social capital bars means that type cares about that scale, and how far your answers and chats can
-move it may depend on the type.
+Each coworker has a type, shown in their dialog with its color or colors. The colors are those of
+your social capital bars, and they tell you where talking to that person can move you most.
+
+| Type       | Scales                         | How much they can move you |
+| ---------- | ------------------------------ | -------------------------- |
+| Expert     | Competence                     | A lot                      |
+| Host       | Warmth                         | A lot                      |
+| Driver     | Assertiveness                  | A lot                      |
+| Keeper     | Conventionality                | A lot                      |
+| Mentor     | Competence, warmth             | Medium, on both            |
+| Strategist | Competence, assertiveness      | Medium, on both            |
+| Auditor    | Competence, conventionality    | Medium, on both            |
+| Champion   | Warmth, assertiveness          | Medium, on both            |
+| Diplomat   | Warmth, conventionality        | Medium, on both            |
+| Captain    | Assertiveness, conventionality | Medium, on both            |
+| Regular    | None (grey)                    | A little, on all four      |
+
+This goes for test questions and for AI chat. A scenario may give one person their own strengths, or
+use types of its own.
 
 ### Finding people
 
@@ -502,6 +518,9 @@ tab.
 ![Download the spec, give it to an AI, paste the answer, validate, fix, save](diagrams/ai.svg)
 
 For a new building, show the AI your floor plan. Do not share plans you are not allowed to.
+
+The zip for the whole scenario also has **best practices** for a scenario that is good to play. The AI
+shows you a short design first. Approve it before it writes the files.
 
 ## Scenario folders
 

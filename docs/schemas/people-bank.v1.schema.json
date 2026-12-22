@@ -30,7 +30,7 @@
           "color": {
             "type": "string",
             "pattern": "^#[0-9a-fA-F]{6}$",
-            "description": "Shown with the label. Not used when capital is given; required without it."
+            "description": "Shown with the label. Not used when capital or capitals is given; required without them."
           },
           "capital": {
             "enum": [
@@ -39,11 +39,11 @@
               "assertiveness",
               "conventionality"
             ],
-            "description": "The social capital this type stands for. Its bar color is the type's color."
+            "description": "The one social capital this type stands for; short for capitals with one entry. Its bar color is the type's color."
           },
           "socialCapital": {
             "type": "object",
-            "description": "Preset ranges for everyone of this type. A person's own ranges win, axis by axis.",
+            "description": "Preset ranges for everyone of this type. A person's own ranges win, axis by axis. Without it, a type with capital or capitals takes default ranges.",
             "properties": {
               "competence": {
                 "$ref": "#/$defs/socialRanges"
@@ -59,6 +59,20 @@
               }
             },
             "additionalProperties": false
+          },
+          "capitals": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "competence",
+                "warmth",
+                "assertiveness",
+                "conventionality"
+              ]
+            },
+            "maxItems": 2,
+            "uniqueItems": true,
+            "description": "The social capitals this type stands for, instead of capital: two for a pair (in any order, shown in both colors), none for a neutral type (grey)."
           }
         },
         "required": [

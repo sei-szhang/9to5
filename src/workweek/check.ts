@@ -313,11 +313,17 @@ function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
       });
     }
   for (const p of f.peopleBank.personalities)
-    if (p.color === undefined && p.capital === undefined) {
+    if (p.color === undefined && p.capital === undefined && p.capitals === undefined) {
       out.push({
         file: f.setup.files.peopleBank,
         id: p.id,
-        message: "A personality needs a color or a capital.",
+        message: "A personality needs a color, a capital or capitals.",
+      });
+    } else if (p.capital !== undefined && p.capitals !== undefined) {
+      out.push({
+        file: f.setup.files.peopleBank,
+        id: p.id,
+        message: "Give capital or capitals, not both.",
       });
     }
   for (const p of [...f.peopleBank.personalities, ...f.peopleBank.people])

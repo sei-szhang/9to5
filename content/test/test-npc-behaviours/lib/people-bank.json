@@ -4,14 +4,56 @@
   "id": "fst-coworkers",
   "personalities": [
     {
-      "id": "delivery-focused",
-      "label": "Delivery focused",
-      "color": "#C46A39"
+      "id": "host",
+      "label": "Host",
+      "capital": "warmth"
     },
     {
-      "id": "risk-aware",
-      "label": "Risk aware",
-      "color": "#4C78B8"
+      "id": "driver",
+      "label": "Driver",
+      "capital": "assertiveness"
+    },
+    {
+      "id": "keeper",
+      "label": "Keeper",
+      "capital": "conventionality"
+    },
+    {
+      "id": "auditor",
+      "label": "Auditor",
+      "capitals": [
+        "competence",
+        "conventionality"
+      ]
+    },
+    {
+      "id": "champion",
+      "label": "Champion",
+      "capitals": [
+        "warmth",
+        "assertiveness"
+      ]
+    },
+    {
+      "id": "diplomat",
+      "label": "Diplomat",
+      "capitals": [
+        "warmth",
+        "conventionality"
+      ]
+    },
+    {
+      "id": "captain",
+      "label": "Captain",
+      "capitals": [
+        "assertiveness",
+        "conventionality"
+      ]
+    },
+    {
+      "id": "regular",
+      "label": "Regular",
+      "capitals": []
     }
   ],
   "people": [
@@ -19,7 +61,7 @@
       "id": "devon",
       "name": "Devon Hale",
       "title": "Delivery lead",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "person": {
         "height": "tall",
         "size": "large",
@@ -28,71 +70,13 @@
         "hair": true,
         "hairColor": "#2b1b12",
         "face": "happy"
-      },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "warmth": [
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 2
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 1
-          }
-        ]
       }
     },
     {
       "id": "mira",
       "name": "Mira Chen",
       "title": "Quality engineer",
-      "personalityId": "risk-aware",
+      "personalityId": "auditor",
       "person": {
         "height": "short",
         "size": "small",
@@ -101,71 +85,13 @@
         "hair": false,
         "hairColor": "#000000",
         "face": "neutral"
-      },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "warmth": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 1
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          }
-        ],
-        "conventionality": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 2
-          }
-        ]
       }
     },
     {
       "id": "sam",
       "name": "Sam Ortiz",
       "title": "Facilities coordinator",
-      "personalityId": "risk-aware",
+      "personalityId": "host",
       "person": {
         "height": "medium",
         "size": "medium",
@@ -174,43 +100,13 @@
         "hair": true,
         "hairColor": "#d9b45a",
         "face": "sad"
-      },
-      "socialCapital": {
-        "warmth": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 2
-          }
-        ]
       }
     },
     {
       "id": "priya",
       "name": "Priya Nair",
       "title": "Office manager",
-      "personalityId": "delivery-focused",
+      "personalityId": "diplomat",
       "person": {
         "height": "short",
         "size": "small",
@@ -225,7 +121,7 @@
       "id": "theo",
       "name": "Theo Brandt",
       "title": "Mail clerk",
-      "personalityId": "risk-aware",
+      "personalityId": "keeper",
       "person": {
         "height": "tall",
         "size": "medium",
@@ -239,7 +135,7 @@
       "id": "lena",
       "name": "Lena Fischer",
       "title": "Program manager",
-      "personalityId": "delivery-focused",
+      "personalityId": "champion",
       "person": {
         "height": "medium",
         "size": "large",
@@ -254,7 +150,7 @@
       "id": "omar",
       "name": "Omar Haddad",
       "title": "Systems analyst",
-      "personalityId": "risk-aware",
+      "personalityId": "regular",
       "person": {
         "height": "medium",
         "size": "medium",
@@ -269,7 +165,7 @@
       "id": "nia",
       "name": "Nia Okafor",
       "title": "IT technician",
-      "personalityId": "delivery-focused",
+      "personalityId": "captain",
       "person": {
         "height": "tall",
         "size": "small",

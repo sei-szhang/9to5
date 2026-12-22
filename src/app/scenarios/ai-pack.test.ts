@@ -83,6 +83,7 @@ describe("Create from AI packs (SCR-054)", () => {
     expect(all).toContain("schema/scenario.v3.schema.json");
     expect(all).toContain("example/scenario.example.json");
     expect(all).toContain("INSTRUCTIONS.md");
+    expect(all).toContain("BEST-PRACTICES.md");
   });
 
   it("has no pack for a file of an unknown format", () => {

@@ -1,3 +1,4 @@
+import { isKey } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { CoworkerBadge } from "../render";
@@ -150,7 +151,7 @@ export function WorkWeekLayer(props: {
 
 /** T opens the task list, and closes any open Work Week panel (typing in a field is exempt). */
 function isTasksKey(e: KeyboardEvent): boolean {
-  if ((e.code !== "KeyT" && e.code !== "Escape") || e.repeat) return false;
+  if ((!isKey(e, "tasks") && !isKey(e, "cancel")) || e.repeat) return false;
   if (e.ctrlKey || e.metaKey || e.altKey) return false;
   const t = e.target as HTMLElement | null;
   return t?.tagName !== "INPUT" && t?.tagName !== "TEXTAREA";
@@ -168,7 +169,7 @@ function useTasksHotkey(
       if (!isTasksKey(e)) return;
       const s = state.current;
       if (s.blocked) return;
-      if (e.code === "Escape") {
+      if (isKey(e, "cancel")) {
         // Esc closes the task list; other panels close themselves.
         if (s.modal?.t !== "tasks") return;
         e.stopImmediatePropagation();

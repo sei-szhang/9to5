@@ -1,3 +1,4 @@
+import { isKey } from "./keybindings";
 import { createContext, type JSX } from "preact";
 import { useContext, useEffect, useReducer, useRef, useState } from "preact/hooks";
 import {
@@ -54,7 +55,7 @@ export function useModalKeys(onClose: () => void): void {
     const onKey = (e: KeyboardEvent): void => {
       if (paused.current) return;
       e.stopImmediatePropagation();
-      if (e.code === "Escape") close.current();
+      if (isKey(e, "cancel")) close.current();
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => {

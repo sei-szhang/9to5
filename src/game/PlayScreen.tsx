@@ -1,3 +1,4 @@
+import { codeOf, isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { BuildingSpec } from "../core";
@@ -383,7 +384,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       id: "map",
       label: "Map",
       key: "M",
-      code: "KeyM",
+      code: codeOf("map"),
       run: () => {
         set.setMenu(undefined);
         set.setBigMap((m) => !m);
@@ -410,7 +411,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       id: "log",
       label: "Log",
       key: "L",
-      code: "KeyL",
+      code: codeOf("log"),
       enabled: d.log !== undefined,
       run: () => {
         set.setLogOpen((o) => !o);
@@ -420,7 +421,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       id: "settings",
       label: "Settings",
       key: "G",
-      code: "KeyG",
+      code: codeOf("settings"),
       run: () => {
         set.setPaused(true);
       },
@@ -702,7 +703,7 @@ function usePlayKeys(
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (current.current.dayEnd) return;
-      if (e.code === "Escape") {
+      if (isKey(e, "cancel")) {
         if (isTyping(e)) return;
         if (current.current.bigMap) set.setBigMap(() => false);
         else if (current.current.sheet) set.setSheetOpen(false);
@@ -711,7 +712,7 @@ function usePlayKeys(
         else if (current.current.menu) set.setMenu(undefined);
         else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
         else if (!current.current.other) set.toggleStart();
-      } else if (e.code === "Tab") {
+      } else if (isKey(e, "mapAlt")) {
         e.preventDefault();
         if (e.repeat) return;
         set.setMenu(undefined);

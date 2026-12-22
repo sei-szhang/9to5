@@ -1,3 +1,4 @@
+import { isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { LlmMessage } from "../core";
@@ -52,7 +53,7 @@ export function ComputerScreen(props: {
     // Capture every key while the computer is open, so typing never moves the player.
     const onKey = (e: KeyboardEvent): void => {
       e.stopImmediatePropagation();
-      if (e.code === "Escape") onClose.current();
+      if (isKey(e, "cancel")) onClose.current();
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => {

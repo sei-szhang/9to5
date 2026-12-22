@@ -1,3 +1,4 @@
+import { isKey } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect } from "preact/hooks";
 import { Button } from "../ui";
@@ -10,7 +11,7 @@ export function IntroPopup(props: {
 }): JSX.Element {
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.code === "Escape" || e.code === "Enter") {
+      if (isKey(e, "cancel") || isKey(e, "confirm")) {
         e.stopImmediatePropagation();
         e.preventDefault();
         props.onClose();

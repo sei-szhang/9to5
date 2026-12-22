@@ -281,6 +281,10 @@
                       }
                     ]
                   },
+                  "repeatable": {
+                    "type": "boolean",
+                    "description": "A finished attempt can be played again until its deadline; each play pays and counts again."
+                  },
                   "placeKey": {
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",

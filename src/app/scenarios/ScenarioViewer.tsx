@@ -9,7 +9,8 @@ import { navGuard } from "../leave-guard";
 import { isPackageFile } from "../../workweek";
 import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { AiPane } from "./AiPane";
-import { peekFormat, tabLabels, USES } from "./formats";
+import { byGame, peekFormat, PUZZLE_BANK, tabLabels, USES } from "./formats";
+import { PuzzlePreviewTab } from "./PuzzlePreviewTab";
 import { checkVersions, type VersionProblem } from "./versions";
 import { FileActions, JsonFile } from "./JsonFile";
 import { SchemaView } from "./SchemaView";
@@ -451,14 +452,18 @@ interface Picked {
 function linksOf(d: Draft, name: string): readonly { name: string; label: string }[] {
   const formatOfFile = d.formatOfName;
   const all = [...d.groups.blueprint, ...d.groups.manifest, ...d.groups.library];
-  return (USES[formatOfFile(name) ?? ""] ?? []).flatMap((format) =>
-    all
-      .filter((n) => formatOfFile(n) === format)
-      .map((n) => ({
-        name: n,
-        label: n === d.floorFile ? "Blueprint" : (d.labels.get(n) ?? n),
-      })),
-  );
+  return (USES[formatOfFile(name) ?? ""] ?? []).flatMap((format) => {
+    const files = all.filter((n) => formatOfFile(n) === format);
+    // The banks of the games are one element, so one button.
+    if (format === PUZZLE_BANK) {
+      const first = byGame(files, (n) => d.texts.get(n))[0];
+      return first === undefined ? [] : [{ name: first, label: "Minigames" }];
+    }
+    return files.map((n) => ({
+      name: n,
+      label: n === d.floorFile ? "Blueprint" : (d.labels.get(n) ?? n),
+    }));
+  });
 }
 
 /** The files and picked sub-tab of Manifest or Library; the key keeps their state apart. */
@@ -530,6 +535,7 @@ function useGroups(
       tabLabels(
         [...new Set([...groups.manifest, ...groups.library, ...groups.blueprint])],
         formatOfName,
+        (n) => baseline.get(n) ?? texts.get(n),
       ),
     [baseline, groups.manifest.join("|"), groups.library.join("|")],
   );
@@ -935,9 +941,13 @@ const FURNISHING_BANK = "9to5-furnishing-bank";
 const IMAGE_BANK = "9to5-image-bank";
 const PICTURE_LAYOUT = "9to5-picture-layout";
 
+/** The Library sub-tab that holds every puzzle bank, one tab per game below it (SCR-652). */
+const GAMES_TAB = "minigames:";
+
 /**
  * A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. In the
- * Library the furnishing bank and the GLB models share one **Assets** sub-tab, with a GLB view.
+ * Library the furnishing bank and the GLB models share one **Assets** sub-tab, with a GLB view, and
+ * the puzzle banks share one **Minigames** sub-tab.
  */
 function FileTabs(
   props: FilesProps & {
@@ -948,8 +958,12 @@ function FileTabs(
   const { assets } = props;
   const bank = assets ? props.files.find((n) => props.formatOf(n) === FURNISHING_BANK) : undefined;
   const assetsId = assets ? (bank ?? ASSETS_TAB) : undefined;
-  const plain = props.files.filter((n) => n !== bank);
-  const ids = [...(assetsId === undefined ? [] : [assetsId]), ...plain];
+  const games = byGame(
+    props.files.filter((n) => props.formatOf(n) === PUZZLE_BANK),
+    (n) => props.texts.get(n),
+  );
+  const plain = props.files.filter((n) => n !== bank && !games.includes(n));
+  const ids = [...(assetsId === undefined ? [] : [assetsId]), ...plain, ...games];
   const current = ids.find((n) => n === props.picked) ?? ids[0];
   if (current === undefined) return <p class="muted">{props.empty}</p>;
   const fileTab = (n: string, label: string) => ({
@@ -958,13 +972,22 @@ function FileTabs(
     dirty: props.texts.get(n) !== props.baseline.get(n),
     missing: !props.texts.has(n),
   });
+  const inGames = games.includes(current);
+  const gameTabs = games.map((n) => fileTab(n, props.labels.get(n) ?? n));
+  const top = [...ids.filter((n) => !games.includes(n)), ...(games.length > 0 ? [GAMES_TAB] : [])];
   return (
     <div class="scn-nested">
       <Tabs
         nested
-        active={current}
-        onPick={props.onPick}
-        items={ids.map((n) => {
+        active={inGames ? GAMES_TAB : current}
+        onPick={(id) => {
+          props.onPick(id === GAMES_TAB ? (games[0] ?? id) : id);
+        }}
+        items={top.map((n) => {
+          if (n === GAMES_TAB) {
+            const dirty = gameTabs.some((t) => t.dirty);
+            return { id: n, label: "Minigames", dirty };
+          }
           if (n !== assetsId) return fileTab(n, props.labels.get(n) ?? n);
           const unsaved = (assets?.unsaved.size ?? 0) > 0;
           if (n === ASSETS_TAB) return { id: n, label: "Assets", dirty: unsaved };
@@ -972,6 +995,7 @@ function FileTabs(
           return { ...tab, dirty: tab.dirty || unsaved };
         })}
       />
+      {inGames ? <Tabs nested active={current} onPick={props.onPick} items={gameTabs} /> : null}
       <FileBody
         key={current === assetsId ? "assets" : "file"}
         {...props}
@@ -1019,7 +1043,7 @@ function subTabs(
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
     ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
     ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
-    ...(format === IMAGE_BANK || format === PICTURE_LAYOUT
+    ...(format === IMAGE_BANK || format === PICTURE_LAYOUT || (format === PUZZLE_BANK && hasFile)
       ? [{ id: "preview" as const, label: "Preview", dirty: false }]
       : []),
     ...(hasFile ? [{ id: "ai" as const, label: "Create from AI", dirty: false }] : []),
@@ -1033,11 +1057,12 @@ function FileBody(
   const { current, glb } = props;
   const hasFile = current !== ASSETS_TAB;
   const [picked, setSub] = useState<FileSub>("edit");
-  const sub = hasFile ? picked : "glb";
   const text = props.texts.get(current);
   const dirty = text !== props.baseline.get(current);
   const format = props.formatOf(current);
   const items = subTabs(format, hasFile, dirty, glb);
+  // The tab picked on another file may not exist on this one.
+  const sub = !hasFile ? "glb" : items.some((i) => i.id === picked) ? picked : "edit";
   return (
     <>
       <Tabs nested active={sub} onPick={setSub} items={items} />
@@ -1048,6 +1073,8 @@ function FileBody(
           readOnly={props.readOnly}
           onAdd={glb.onAdd}
         />
+      ) : sub === "preview" && format === PUZZLE_BANK ? (
+        <PuzzlePreviewTab key={current} name={current} text={text} texts={props.texts} />
       ) : sub === "preview" ? (
         <PicturePreview {...props} current={current} />
       ) : sub === "edit" ? (
@@ -1084,15 +1111,15 @@ function FileBody(
   );
 }
 
-/** Buttons that open the Edit tab of each file the current one uses. */
+/** "Dependencies:" and a button that opens the Edit tab of each file the current one uses. */
 function GoTo(props: {
   readonly links: readonly { name: string; label: string }[];
   readonly onGo: (name: string) => void;
 }): JSX.Element | null {
   if (props.links.length === 0) return null;
   return (
-    <span class="scn-actions" role="group" aria-label="Go to">
-      <span class="muted">Go to:</span>
+    <span class="scn-actions" role="group" aria-label="Dependencies">
+      <span class="muted">Dependencies:</span>
       {props.links.map((l) => (
         <button
           key={l.name}

@@ -41,8 +41,8 @@ export function AiPane(props: {
           it to any AI together with your source material.
         </li>
         <li>
-          <strong>Copy AI instructions</strong> and paste them into the same chat. Ask it to return
-          only the JSON.
+          <strong>Copy AI instructions</strong> and paste them into the same chat. The AI asks what
+          you want if it is not clear, then returns the JSON.
         </li>
         <li>
           Paste the answer into the editor and press Validate JSON. If 9to5 lists problems, give the

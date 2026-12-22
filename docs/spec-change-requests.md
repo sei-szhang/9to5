@@ -800,6 +800,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: the entry point showed only once it had been clicked.
 - Impact on other modules / phases: `render` only (`connector-labels.ts`). No data format change.
 
+## SCR-380: Create from AI prompts rewritten
+- Date / milestone: 2026-12-22, human feedback (Create from AI instructions).
+- Status: implemented-pending-spec
+- Spec sections affected: none in the spec package; amends SCR-054 (Create from AI) and docs/blueprint-spec/authoring-handoff.md ("AI instructions").
+- Change: Every Copy AI instructions prompt is short and asks the AI to check first what is not clear (extend or start new, what experience, floor plans for a new building). Prompts name no versions or file formats beyond the format id; the schema and example in the zip carry those. They keep only the rules a schema cannot check, and ask the AI to bring an older file up to date (a blueprint with the old format id still gets the blueprint pack). Sections are called Blueprint, Library and Manifest, and hold elements. The package pack includes every element, other packs also include the elements they name, and the whole-scenario zip no longer carries the two guide documents.
+- Reason: Human feedback: the blueprint prompt still said version 1, and the prompts were long and repeated what the JSON already says.
+- Impact on other modules / phases: `app` only. No data format change.
+
 ## SCR-290: Meetings reach the calendar only when accepted
 
 - Date / milestone: 2026-12-22, round-4 feedback items 6, 10, 12

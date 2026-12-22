@@ -1,0 +1,22 @@
+{
+  "format": "9to5-scenario",
+  "version": 3,
+  "name": "Test: Locked doors",
+  "description": "Locked doors next to your desk. The east office door unlocks by itself at 9:20; Devon's parcel errand unlocks the supply storage; the right answer in Sam's work talk unlocks the copy room. The conference room door stands open, and Theo walks through locked doors: only you are held back. Ground floor of the Full Scenario Test building.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test blueprint).",
+  "created": "2026-12-22",
+  "modified": "2026-12-22T22:00:00.000Z",
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json"
+  },
+  "variants": "cfg/variants.json",
+  "avatars": "cfg/avatars.json"
+}

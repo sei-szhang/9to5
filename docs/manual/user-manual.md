@@ -69,18 +69,28 @@ avatar you play.
 
 ### Test scenarios that show one feature each
 
-| Test scenario                     | What to try there                                       |
-| --------------------------------- | ------------------------------------------------------- |
-| Full Scenario Test                | Most features, on several floors, with variants.        |
-| Test: Minigames                   | Every minigame: a coworker each, or all by mail.        |
-| Test: Social & reputation         | Work talks, social capital and personality types.       |
-| Test: Meetings                    | Invitations and meetings from 9:10.                     |
-| Test: Access                      | Locked doors and floors, and the ways to open them.     |
-| Test: Epics                       | A chain of tasks.                                       |
-| Test: NPC behaviours              | Coworkers who walk around, change floors and greet you. |
-| Test: Objectives                  | Daily objectives, and stronger and weaker avatars.      |
-| Test: Places, going home, endings | Tasks at a place, leaving early and an ending.          |
-| Blueprint Schema                  | A building only, for walking around.                    |
+| Test scenario              | What to try there                                  |
+| -------------------------- | -------------------------------------------------- |
+| Full Scenario Test         | Most features, on several floors, with variants.   |
+| Test: Minigames            | Every minigame: a coworker each, or all by mail.   |
+| Test: Locked doors         | Locked doors and the ways to open them.            |
+| Test: Locked floors        | Locked floors, stairs and the elevator.            |
+| Test: Tasks at a place     | Tasks done at the copier, a shelf and a desk.      |
+| Test: Going home early     | Ending the day before 17:00.                       |
+| Test: Endings              | The text shown when the week ends.                 |
+| Test: Task chains          | Tasks that open one after another.                 |
+| Test: Epics                | Tasks grouped under one reward.                    |
+| Test: Fetch tasks          | Carrying an item, and the marks overhead.          |
+| Test: Meetings             | Invitations and meetings from 9:10.                |
+| Test: NPC walking          | Coworkers who walk around.                         |
+| Test: NPC floor changes    | Coworkers who take the stairs and elevator.        |
+| Test: NPC greetings        | Coworkers who greet you.                           |
+| Test: Objectives           | Daily objectives, limits and the midday check-in.  |
+| Test: Variants and avatars | Starting values and avatar strengths.              |
+| Test: Social capital       | Work talks and the four social capitals.           |
+| Test: Reputation           | Risky answers, and what Reputation opens.          |
+| Test: Personality types    | One coworker of each type, and the People filters. |
+| Blueprint Schema           | A building only, for walking around.               |
 
 ## The screen
 

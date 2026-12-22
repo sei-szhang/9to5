@@ -36,14 +36,24 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
       "preset/blueprint-schema",
       "preset/full-scenario-test",
       "preset/launch-week",
-      "preset/test-access",
-      "preset/test-day-features",
+      "preset/test-avatars",
+      "preset/test-endings",
       "preset/test-epics",
+      "preset/test-fetch-tasks",
+      "preset/test-going-home",
+      "preset/test-locked-doors",
+      "preset/test-locked-floors",
       "preset/test-meetings",
       "preset/test-minigames",
-      "preset/test-npc-behaviours",
+      "preset/test-npc-floors",
+      "preset/test-npc-greetings",
+      "preset/test-npc-walking",
       "preset/test-objectives",
-      "preset/test-social-reputation",
+      "preset/test-personality-types",
+      "preset/test-reputation",
+      "preset/test-social-capital",
+      "preset/test-task-chains",
+      "preset/test-task-places",
     ]);
   });
 
@@ -108,7 +118,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per scenario, each with a valid <folder>.scnr", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(11);
+    expect(folders.length).toBe(21);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeScenario({ id: f.id, source: "preset", files: f.files });

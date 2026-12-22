@@ -1,0 +1,23 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "fst-copier-jam",
+  "gameType": "copier-jam",
+  "puzzles": [
+    {
+      "id": "copier-tray",
+      "difficulty": "easy",
+      "tiles": [
+        1,
+        2,
+        3,
+        0,
+        4,
+        6,
+        7,
+        5,
+        8
+      ]
+    }
+  ]
+}

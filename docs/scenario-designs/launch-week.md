@@ -315,7 +315,7 @@ Task Help Request is ready every 2 hours.
 
 ## Features it relies on
 
-Three features were added to the game for this design. You can try them in the scenario “Test: Places, going home, endings”.
+Three features were added to the game for this design. You can try them in the scenarios “Test: Tasks at a place”, “Test: Going home early” and “Test: Endings”.
 
 | Feature                    | How this scenario uses it                                                                                                             |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |

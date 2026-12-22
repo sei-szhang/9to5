@@ -1,29 +1,13 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Vec2 } from "../../src/core";
 import { floorStatus } from "../../src/game/access-map";
 import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "../../src/game/map-info";
-import { loadPackage, type Scenario } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
+import { testScenario } from "../helpers/test-scenario";
 
-const DIR = "content/test/test-access/";
 const F1 = "f1-floor";
 const F2 = "f2-floor";
-
-function accessScenario(): Scenario {
-  const load = loadPackage(
-    (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-access.scnr",
-    {
-      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
-      now: "2000-01-01T00:00:00.000Z",
-      appVersion: "test",
-    },
-  );
-  if (!load.scenario) throw new Error("no scenario");
-  return load.scenario;
-}
 
 /** Taps a plan point of a floor's map, as the full-floor map does, and returns the popup. */
 function tap(g: Playtest, floorId: string, point: Vec2): MapInfo | undefined {
@@ -78,7 +62,7 @@ describe("map info popups", () => {
   });
 
   it("shows a locked door's state once the player has met it", () => {
-    const g = new Playtest(accessScenario(), { dayLengthMinutes: 60 });
+    const g = new Playtest(testScenario("test-locked-doors"), { dayLengthMinutes: 60 });
     const door = g.models.get(F1).doors.find((d) => d.id === "f1-door-office-east")!;
     const locked = "East office 102 is locked until Mon 9:20 AM.";
     expect(tap(g, F1, door.position)!.lines).not.toContain(locked);
@@ -89,7 +73,7 @@ describe("map info popups", () => {
   });
 
   it("switches floors with a Go to floor command, disabled while the floor is locked", () => {
-    const g = new Playtest(accessScenario(), { dayLengthMinutes: 60 });
+    const g = new Playtest(testScenario("test-locked-floors"), { dayLengthMinutes: 60 });
     const stairs = g.models.get(F1).connectors.find((c) => c.kind === "stairs")!;
     const toFloor2 = () => tap(g, F1, stairs.position)!.commands.find((c) => c.floorId === F2)!;
     // Not met yet, so nothing gives the lock away.
@@ -110,7 +94,7 @@ describe("map info popups", () => {
   });
 
   it("shows a floor's map and status only as the player learns of it", () => {
-    const g = new Playtest(accessScenario(), { dayLengthMinutes: 60 });
+    const g = new Playtest(testScenario("test-locked-floors"), { dayLengthMinutes: 60 });
     const status = () => [F1, F2, "f3-floor"].map((f) => floorStatus(g.discovery, g.run.access, f));
     g.walkToRoom(F1, "f1-corridor");
     expect(status()).toEqual(["unlocked", "unknown", "unknown"]);

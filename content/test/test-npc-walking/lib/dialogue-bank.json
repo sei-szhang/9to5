@@ -1,0 +1,98 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "id": "fst-dialogue",
+  "linePools": [
+    {
+      "id": "office-ambient",
+      "personalityId": "driver",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning. I’m clearing my queue."
+        },
+        {
+          "id": "line-2",
+          "text": "The break room has fresh supplies."
+        }
+      ]
+    },
+    {
+      "id": "review-ambient",
+      "personalityId": "auditor",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I’m going over the notes."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll be here if you need a second look."
+        }
+      ]
+    },
+    {
+      "id": "driver-follow-up",
+      "personalityId": "driver",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Fair. I’ll bring that option to the team."
+        },
+        {
+          "id": "line-2",
+          "text": "Thanks for walking me through your reasoning."
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "release-choice",
+      "personalityId": "driver",
+      "question": "We can share a small change today or wait for a coordinated update. What would you propose?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "Ship the small change today and tell everyone the limits.",
+          "reward": {
+            "reputation": 9,
+            "percent": 40
+          },
+          "penalty": {
+            "reputation": -8,
+            "percent": 60
+          }
+        },
+        {
+          "id": "steady",
+          "text": "Share it with the team first and release after their check.",
+          "reward": {
+            "reputation": 5,
+            "percent": 60
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 40
+          }
+        },
+        {
+          "id": "safe",
+          "text": "Wait and bundle it with the coordinated update.",
+          "reward": {
+            "reputation": 2,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "driver-follow-up"
+    }
+  ]
+}

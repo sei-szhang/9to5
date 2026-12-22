@@ -25,17 +25,6 @@
       "floorId": "f1-floor",
       "spaceId": "f1-restroom",
       "windows": false
-    },
-    {
-      "floorId": "f2-floor",
-      "spaceId": "f2-it",
-      "presetId": "server-dark"
-    },
-    {
-      "floorId": "f2-floor",
-      "spaceId": "f2-conference",
-      "presetId": "conference-blue",
-      "windows": false
     }
   ]
 }

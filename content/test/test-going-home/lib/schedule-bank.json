@@ -1,0 +1,14 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "id": "test-going-home-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "One job, then home",
+      "body": "Check the supply shelf in the break room. After that you can leave from your computer."
+    }
+  ],
+  "meetings": []
+}

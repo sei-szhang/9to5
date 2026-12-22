@@ -1,7 +1,7 @@
 {
   "format": "9to5-player-schedule-setup",
   "version": 1,
-  "id": "fst-schedule",
+  "id": "test-objectives-schedule",
   "days": [
     {
       "day": "mon",
@@ -53,16 +53,8 @@
           ]
         }
       ],
-      "meetingsToSelect": 1,
-      "meetingCandidates": [
-        {
-          "id": "mon-stand-up",
-          "meetingId": "team-stand-up",
-          "start": "11:00",
-          "end": "11:30",
-          "roomKey": "upstairs-conference"
-        }
-      ]
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
     },
     {
       "day": "tue",
@@ -103,37 +95,9 @@
     },
     {
       "day": "wed",
-      "emails": [
-        {
-          "id": "wed-invite-a",
-          "emailId": "planning-invite",
-          "at": "09:00",
-          "meetingCandidateId": "wed-planning"
-        },
-        {
-          "id": "wed-invite-b",
-          "emailId": "planning-invite",
-          "at": "09:00",
-          "meetingCandidateId": "wed-check-in"
-        }
-      ],
-      "meetingsToSelect": 1,
-      "meetingCandidates": [
-        {
-          "id": "wed-planning",
-          "meetingId": "sprint-planning",
-          "start": "14:00",
-          "end": "14:45",
-          "roomKey": "meeting-room"
-        },
-        {
-          "id": "wed-check-in",
-          "meetingId": "planning-check-in",
-          "start": "15:00",
-          "end": "15:30",
-          "roomKey": "meeting-room"
-        }
-      ]
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
     },
     {
       "day": "thu",
@@ -154,17 +118,8 @@
           ]
         }
       ],
-      "meetingsToSelect": 1,
-      "meetingCandidates": [
-        {
-          "id": "thu-review",
-          "meetingId": "weekly-review",
-          "start": "10:00",
-          "end": "10:45",
-          "roomKey": "meeting-room",
-          "appearsAt": "09:30"
-        }
-      ]
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
     },
     {
       "day": "fri",

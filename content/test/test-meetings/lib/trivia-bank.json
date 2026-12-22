@@ -142,38 +142,6 @@
       "correctChoiceId": "d",
       "explanation": "The Sprint Backlog combines why the Sprint is valuable, what was selected, and a plan for delivering it.",
       "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
-    },
-    {
-      "id": "review-retro-difference",
-      "categoryId": "agile",
-      "subcategoryId": "sprint-planning",
-      "difficulty": "hard",
-      "question": "Which statement best separates the Sprint Review from the Sprint Retrospective?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "The Review inspects the Increment and adapts the Product Backlog; the Retrospective inspects how the team worked"
-        },
-        {
-          "id": "b",
-          "text": "The Review is for the Developers only; the Retrospective is for stakeholders"
-        },
-        {
-          "id": "c",
-          "text": "The Review plans the next Sprint; the Retrospective ends it"
-        },
-        {
-          "id": "d",
-          "text": "The Review measures individual output; the Retrospective sets salaries"
-        },
-        {
-          "id": "e",
-          "text": "They are the same event held at different times"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "The Sprint Review is about the product Increment and what comes next; the Retrospective is about the team's own process, people, tools and Definition of Done.",
-      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-review"
     }
   ]
 }

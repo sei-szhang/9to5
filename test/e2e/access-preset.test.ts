@@ -1,35 +1,19 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { knownFloorAccess } from "../../src/game/access-map";
 import { Discovery } from "../../src/game/discovery";
-import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
+import { testScenario } from "../helpers/test-scenario";
 
-const DIR = "content/test/test-access/";
 const F1 = "f1-floor";
 const EAST = "f1-door-office-east";
 const STORAGE = "f1-door-storage";
 
-function scenario(): Scenario {
-  const load = loadPackage(
-    (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-access.scnr",
-    {
-      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
-      now: "2000-01-01T00:00:00.000Z",
-      appVersion: "test",
-    },
-  );
-  expect(load.problems).toEqual([]);
-  if (!load.scenario) throw new Error("no scenario");
-  return load.scenario;
-}
-
 /** Locked doors and floors, played (SCR-201 to SCR-204). */
-describe("Test: Access preset", () => {
-  const s = scenario();
+describe("Test: Locked doors and Test: Locked floors", () => {
+  const doors = testScenario("test-locked-doors");
+  const floors = testScenario("test-locked-floors");
   // A slow clock, so the walks of a test stay well before the 9:20 unlock.
-  const game = (): Playtest => new Playtest(s, { dayLengthMinutes: 60 });
+  const game = (s = doors): Playtest => new Playtest(s, { dayLengthMinutes: 60 });
 
   it("refuses a locked door with a message, and opens it at its time", () => {
     const g = game();
@@ -49,7 +33,7 @@ describe("Test: Access preset", () => {
   });
 
   it("unlocks floor 2 with the quiz, by stairs and elevator, until the end of the run", () => {
-    const g = game();
+    const g = game(floors);
     const stairs = g.models.get(F1).connectors.find((c) => c.kind === "stairs")!;
     const lift = g.models.get(F1).connectors.find((c) => c.kind === "elevator")!;
     const use = (zone: typeof stairs): void => {
@@ -63,7 +47,7 @@ describe("Test: Access preset", () => {
     use(lift);
     expect(g.sim.choice).toBeUndefined();
     expect(g.notices[1]).toBe(
-      "Floor 2 is locked. A task can unlock it. Floor 3 is locked until Tue 9:00 AM.",
+      "Floor 2 is locked. A task can unlock it. Floor 3 is locked until Mon 9:30 AM.",
     );
 
     g.accept("mon-trivia");
@@ -77,16 +61,15 @@ describe("Test: Access preset", () => {
     ]);
     g.chooseFloor("f3-floor");
     expect(g.floorId()).toBe(F1);
-    expect(g.notices.at(-1)).toBe("Floor 3 is locked until Tue 9:00 AM.");
+    expect(g.notices.at(-1)).toBe("Floor 3 is locked until Mon 9:30 AM.");
     expect(g.walkToRoom("f2-floor", "f2-hoteling")).toBe(true);
 
-    g.nextDay();
-    expect(g.walkToRoom("f2-floor", "f2-hoteling")).toBe(true);
+    g.skipTo(0, 9 * 60 + 30);
     expect(g.walkToRoom("f3-floor", "f3-lounge")).toBe(true);
   });
 
   it("keeps floor 2 locked after a wrong quiz answer, for the rest of the run", () => {
-    const g = game();
+    const g = game(floors);
     g.accept("mon-trivia");
     g.answerTrivia("mon-trivia", false);
     expect(g.run.attempts.get("mon-trivia")?.status).toBe("completed");
@@ -151,17 +134,21 @@ describe("Test: Access preset", () => {
     expect(g.lockMarkers(F1).map((m) => [m.kind, m.label])).toEqual([
       ["unlocked", "East office 102 is unlocked."],
     ]);
+    expect(new Discovery(g.discovery.toJSON()).hasEncountered(EAST)).toBe(true);
+  });
+
+  it("shows a locked floor once the player came across it, and saves what is known", () => {
+    const g = game(floors);
     const floor = (id: string): unknown => knownFloorAccess(g.discovery, g.run.access, id);
     expect(floor("f3-floor")).toBeUndefined();
     const lift = g.models.get(F1).connectors.find((c) => c.kind === "elevator")!;
     g.walkTo(F1, lift.arrival);
     expect(floor("f3-floor")).toEqual({
       locked: true,
-      text: "Floor 3 is locked until Tue 9:00 AM.",
+      text: "Floor 3 is locked until Mon 9:30 AM.",
     });
     // What the player knows goes into the checkpoint.
     const saved = new Discovery(g.discovery.toJSON());
-    expect(saved.hasEncountered(EAST)).toBe(true);
     expect(saved.hasEncountered("f3-floor")).toBe(true);
   });
 

@@ -4,12 +4,12 @@ import type { Vec2 } from "../../src/core";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
-const DIR = "content/test/test-npc-behaviours/";
+const DIR = "content/test/test-npc-floors/";
 
 function scenario(): Scenario {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-npc-behaviours.scnr",
+    "test-npc-floors.scnr",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -21,7 +21,7 @@ function scenario(): Scenario {
   return load.scenario;
 }
 
-/** Walking coworkers who change floors (SCR-450), in "Test: NPC behaviours". */
+/** Walking coworkers who change floors (SCR-450), in "Test: NPC floor changes". */
 describe("NPC walking between floors", () => {
   const s = scenario();
   const dist = (a: Vec2, b: Vec2): number => Math.hypot(a[0] - b[0], a[1] - b[1]);

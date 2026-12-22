@@ -228,7 +228,7 @@ try {
 
   // The People directory, beside coworkers already seen, so their types show.
   page = await open();
-  await start(page, "Test: Social & reputation", "Alice");
+  await start(page, "Test: Social capital", "Alice");
   await page.keyboard.press("KeyP");
   const people = page.getByRole("dialog", { name: "People" });
   await shot(page, "people", { of: people.locator(".computer__screen"), height: 420, width: 700 });

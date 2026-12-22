@@ -4,13 +4,13 @@ import { loadPackage, type Scenario } from "../../src/workweek";
 import { demoScenario } from "../helpers/demo-scenario";
 import { Playtest } from "../helpers/playtest";
 
-const DIR = "content/test/test-npc-behaviours/";
+const DIR = "content/test/test-fetch-tasks/";
 const PICKUP = "west-parcel";
 
 function scenario(): Scenario {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-npc-behaviours.scnr",
+    "test-fetch-tasks.scnr",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",

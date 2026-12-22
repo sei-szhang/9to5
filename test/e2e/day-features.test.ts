@@ -1,25 +1,11 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { itemMarks, loadPackage, type Scenario } from "../../src/workweek";
+import { itemMarks } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
+import { testScenario } from "../helpers/test-scenario";
 
-const DIR = "content/test/test-day-features/";
-
-function load(): Scenario {
-  const loaded = loadPackage(
-    (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-day-features.scnr",
-    {
-      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
-      now: "2000-01-01T00:00:00.000Z",
-      appVersion: "test",
-    },
-  );
-  if (!loaded.scenario) throw new Error(JSON.stringify(loaded.problems));
-  return loaded.scenario;
-}
-
-const scenario = load();
+const places = testScenario("test-task-places");
+const home = testScenario("test-going-home");
+const endings = testScenario("test-endings");
 
 /** Accepts today's mail task, plays it where it is done and returns to the computer. */
 function doTask(g: Playtest, offerId: string, place: string): void {
@@ -36,32 +22,24 @@ function doTask(g: Playtest, offerId: string, place: string): void {
   g.walkToComputer();
 }
 
-const WEEK = [
-  ["mon-unjam-copier", "west-copier"],
-  ["tue-shelf-check", "break-shelf"],
-  ["wed-desk-review", "team-desk"],
-  ["thu-copier-again", "west-copier"],
-  ["fri-last-shelf", "break-shelf"],
-] as const;
-
-/** Talks to Devon on Monday with `choice`, then does every day's task and goes home. */
+/** Talks to Devon on Monday with `choice`, then goes home every day. */
 function playWeek(choice: "bold" | "safe" | undefined): Playtest {
-  const g = new Playtest(scenario);
+  const g = new Playtest(endings);
   if (choice) {
     g.walkToCoworker("devon-by-desk");
     expect(g.run.answerPrompt("devon-by-desk", choice)).toBeDefined();
   }
-  for (const [day, [offer, place]] of WEEK.entries()) {
-    doTask(g, offer, place);
+  for (let day = 0; day < 5; day += 1) {
+    g.walkToComputer();
     expect(g.goHome()).toBe(true);
     if (day < 4) g.nextDay();
   }
   return g;
 }
 
-describe("Test: Places, going home, endings (SCR-570 to 572)", () => {
+describe("Test: Tasks at a place, Going home early and Endings (SCR-570 to 572)", () => {
   it("marks a task's place and says where it is", () => {
-    const g = new Playtest(scenario);
+    const g = new Playtest(places);
     expect(itemMarks(g.run).has("west-copier")).toBe(false);
     const a = g.accept("mon-unjam-copier");
     expect(a && g.run.placeToGo(a)).toMatch(/^at the copier/);
@@ -70,20 +48,26 @@ describe("Test: Places, going home, endings (SCR-570 to 572)", () => {
     expect(itemMarks(g.run).has("west-copier")).toBe(false);
   });
 
+  it("does all three tasks where they are, from the first morning", () => {
+    const g = new Playtest(places);
+    doTask(g, "mon-unjam-copier", "west-copier");
+    doTask(g, "mon-shelf-check", "break-shelf");
+    doTask(g, "mon-desk-review", "team-desk");
+  });
+
   it("offers going home only once the day's work is done, and lists what is left", () => {
-    const g = new Playtest(scenario);
+    const g = new Playtest(home);
     g.walkToComputer();
     expect(g.run.goHome()?.ready).toBe(false);
     expect(g.run.goHome()?.waiting).not.toHaveLength(0);
     expect(g.goHome()).toBe(false);
-    doTask(g, "mon-unjam-copier", "west-copier");
+    doTask(g, "mon-shelf-check", "break-shelf");
     expect(g.run.goHome()).toMatchObject({ ready: true, waiting: [] });
     expect(g.goHome()).toBe(true);
     expect(g.dayOver).toBe(true);
     expect(g.run.dayReport(0)?.passed).toBe(true);
     expect(g.saves.map((s) => s.day)).toEqual([1]);
   });
-
   it("ends the week with a text picked by Monday's answer", () => {
     expect(playWeek("bold").run.ending()?.title).toBe("The one who ships");
     const careful = playWeek("safe").run.ending();
@@ -93,7 +77,7 @@ describe("Test: Places, going home, endings (SCR-570 to 572)", () => {
   });
 
   it("forgets a day's answers when the day is tried again", () => {
-    const g = new Playtest(scenario);
+    const g = new Playtest(endings);
     const start = g.run.snapshot();
     g.walkToCoworker("devon-by-desk");
     g.run.answerPrompt("devon-by-desk", "bold");

@@ -1,0 +1,98 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "launch-week-calendar-tetris",
+  "gameType": "calendar-tetris",
+  "puzzles": [
+    {
+      "id": "launch-day",
+      "difficulty": "easy",
+      "rows": 4,
+      "columns": 4,
+      "busy": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "blocks": [
+        {
+          "label": "Cake",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "label": "Sound check",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "label": "Stage",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "label": "Balloons",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

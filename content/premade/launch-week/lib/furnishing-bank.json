@@ -1,0 +1,389 @@
+{
+  "format": "9to5-furnishing-bank",
+  "version": 2,
+  "id": "launch-week-furnishings",
+  "definitions": [
+    {
+      "id": "wobbert",
+      "label": "Wobbert",
+      "kind": "pickup",
+      "sizeM": [
+        0.84,
+        0.929
+      ],
+      "solid": true,
+      "assetPath": "assets/wobbert.glb",
+      "interactionOffsetM": [
+        0,
+        1.06
+      ]
+    },
+    {
+      "id": "workbench",
+      "label": "Workbench",
+      "kind": "furniture",
+      "sizeM": [
+        2.2,
+        0.9
+      ],
+      "solid": true,
+      "assetPath": "assets/workbench.glb",
+      "interactionOffsetM": [
+        0,
+        1.05
+      ]
+    },
+    {
+      "id": "toy-shelf",
+      "label": "Toy shelf",
+      "kind": "pickup",
+      "sizeM": [
+        1.5,
+        0.45
+      ],
+      "solid": true,
+      "assetPath": "assets/toy-shelf.glb",
+      "interactionOffsetM": [
+        0,
+        0.82
+      ]
+    },
+    {
+      "id": "copier",
+      "label": "Copier",
+      "kind": "furniture",
+      "sizeM": [
+        1.58,
+        0.7
+      ],
+      "solid": true,
+      "assetPath": "assets/copier.glb",
+      "interactionOffsetM": [
+        0,
+        0.95
+      ]
+    },
+    {
+      "id": "glass-case",
+      "label": "Glass case",
+      "kind": "pickup",
+      "sizeM": [
+        1.04,
+        1.04
+      ],
+      "solid": true,
+      "assetPath": "assets/glass-case.glb",
+      "interactionOffsetM": [
+        0,
+        1.12
+      ]
+    },
+    {
+      "id": "stage",
+      "label": "Stage",
+      "kind": "furniture",
+      "sizeM": [
+        4.2,
+        1.95
+      ],
+      "solid": true,
+      "assetPath": "assets/stage.glb",
+      "interactionOffsetM": [
+        0,
+        1.57
+      ]
+    },
+    {
+      "id": "drawing-table",
+      "label": "Drawing table",
+      "kind": "furniture",
+      "sizeM": [
+        1.6,
+        0.885
+      ],
+      "solid": true,
+      "assetPath": "assets/drawing-table.glb",
+      "interactionOffsetM": [
+        0,
+        1.04
+      ]
+    },
+    {
+      "id": "sofa",
+      "label": "Sofa",
+      "kind": "furniture",
+      "sizeM": [
+        1.91,
+        0.86
+      ],
+      "solid": true,
+      "assetPath": "assets/sofa.glb",
+      "interactionOffsetM": [
+        0,
+        1.03
+      ]
+    },
+    {
+      "id": "bunting",
+      "label": "Bunting",
+      "kind": "decor",
+      "sizeM": [
+        3.4,
+        0.19
+      ],
+      "solid": false,
+      "assetPath": "assets/bunting.glb"
+    },
+    {
+      "id": "play-mat",
+      "label": "Play mat",
+      "kind": "decor",
+      "sizeM": [
+        2.4,
+        2.4
+      ],
+      "solid": false,
+      "assetPath": "assets/play-mat.glb"
+    },
+    {
+      "id": "reception-desk",
+      "label": "Reception desk",
+      "kind": "furniture",
+      "sizeM": [
+        2.5,
+        0.74
+      ],
+      "solid": true,
+      "assetPath": "assets/reception-desk.glb",
+      "interactionOffsetM": [
+        0,
+        0.97
+      ]
+    },
+    {
+      "id": "parcel-shelf",
+      "label": "Parcel shelf",
+      "kind": "pickup",
+      "sizeM": [
+        1.6,
+        0.5
+      ],
+      "solid": true,
+      "assetPath": "assets/parcel-shelf.glb",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "toy-crates",
+      "label": "Toy crates",
+      "kind": "pickup",
+      "sizeM": [
+        1.4,
+        0.7
+      ],
+      "solid": true,
+      "assetPath": "assets/toy-crates.glb",
+      "interactionOffsetM": [
+        0,
+        0.95
+      ]
+    },
+    {
+      "id": "plinth-drum",
+      "label": "Toy drum",
+      "kind": "decor",
+      "sizeM": [
+        0.72,
+        0.72
+      ],
+      "solid": true,
+      "assetPath": "assets/plinth-drum.glb",
+      "interactionOffsetM": [
+        0,
+        0.96
+      ]
+    },
+    {
+      "id": "bookcase",
+      "label": "Bookcase",
+      "kind": "pickup",
+      "sizeM": [
+        1.2,
+        0.38
+      ],
+      "solid": true,
+      "assetPath": "assets/bookcase.glb",
+      "interactionOffsetM": [
+        0,
+        0.79
+      ]
+    },
+    {
+      "id": "cake-table",
+      "label": "Cake table",
+      "kind": "furniture",
+      "sizeM": [
+        1.2,
+        1.182
+      ],
+      "solid": true,
+      "assetPath": "assets/cake-table.glb",
+      "interactionOffsetM": [
+        0,
+        1.19
+      ]
+    },
+    {
+      "id": "wall-cabinet",
+      "label": "Cabinet",
+      "kind": "pickup",
+      "sizeM": [
+        1.46,
+        0.62
+      ],
+      "solid": true,
+      "assetPath": "assets/wall-cabinet.glb",
+      "interactionOffsetM": [
+        0,
+        0.91
+      ]
+    },
+    {
+      "id": "bench",
+      "label": "Garden bench",
+      "kind": "furniture",
+      "sizeM": [
+        1.6,
+        0.55
+      ],
+      "solid": true,
+      "assetPath": "assets/bench.glb",
+      "interactionOffsetM": [
+        0,
+        0.88
+      ]
+    },
+    {
+      "id": "planter",
+      "label": "Flower box",
+      "kind": "decor",
+      "sizeM": [
+        1.2,
+        0.45
+      ],
+      "solid": true,
+      "assetPath": "assets/planter.glb",
+      "interactionOffsetM": [
+        0,
+        0.82
+      ]
+    },
+    {
+      "id": "desk-computer",
+      "label": "Desk with computer",
+      "kind": "workstation",
+      "sizeM": [
+        1.5,
+        0.8
+      ],
+      "solid": true,
+      "assetPath": "assets/desk-computer.glb",
+      "interactionOffsetM": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "guest-chair",
+      "label": "Chair",
+      "kind": "seat",
+      "sizeM": [
+        0.54,
+        0.54
+      ],
+      "solid": true,
+      "assetPath": "assets/chair.glb"
+    },
+    {
+      "id": "water-fountain",
+      "label": "Water fountain",
+      "kind": "furniture",
+      "sizeM": [
+        0.58,
+        0.54
+      ],
+      "solid": true,
+      "assetPath": "assets/water-fountain.glb",
+      "interactionOffsetM": [
+        0,
+        0.9
+      ]
+    },
+    {
+      "id": "restroom-fixture",
+      "label": "Toilet",
+      "kind": "furniture",
+      "sizeM": [
+        0.5,
+        0.76
+      ],
+      "solid": true,
+      "assetPath": "assets/toilet.glb",
+      "interactionOffsetM": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "plant",
+      "label": "Potted plant",
+      "kind": "decor",
+      "sizeM": [
+        0.45,
+        0.45
+      ],
+      "solid": true,
+      "color": "#4F7F4A",
+      "modelKey": "plant"
+    },
+    {
+      "id": "desk",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Desk",
+      "assetPath": "assets/desk.glb",
+      "sizeM": [
+        1.5,
+        0.8
+      ]
+    },
+    {
+      "id": "refrigerator",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Refrigerator",
+      "assetPath": "assets/refrigerator.glb",
+      "sizeM": [
+        0.67,
+        0.74
+      ],
+      "interactionOffsetM": [
+        0,
+        0.95
+      ]
+    },
+    {
+      "id": "conference-table",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Conference room table",
+      "assetPath": "assets/conference-table.glb",
+      "sizeM": [
+        2.8,
+        1.1
+      ]
+    }
+  ]
+}

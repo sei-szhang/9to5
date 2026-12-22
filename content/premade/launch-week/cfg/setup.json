@@ -1,0 +1,688 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "launch-week-setup",
+  "buildingId": "fb-topple-and-co",
+  "coworkerPlacements": [
+    {
+      "id": "nell-at-work",
+      "personId": "nell",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "at": [
+        19.4,
+        0.75
+      ],
+      "ambientPoolId": "nell-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "morning-post",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "nell-visitors"
+          }
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "nell-goodbye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bea-at-work",
+      "personId": "bea",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "at": [
+        10.2,
+        2.2
+      ],
+      "ambientPoolId": "bea-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "tea-run",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "placemat",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "bea-morale"
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "bea-goodbye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "otto-at-work",
+      "personId": "otto",
+      "floorId": "f1-floor",
+      "spaceId": "f1-workshop",
+      "at": [
+        4.6,
+        16.2
+      ],
+      "ambientPoolId": "otto-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "name-that-tool",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "test-bench",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "make-2",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "make-4",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gus-at-work",
+      "personId": "gus",
+      "floorId": "f1-floor",
+      "spaceId": "f1-mail",
+      "at": [
+        21.4,
+        16
+      ],
+      "ambientPoolId": "gus-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "gus-stockroom"
+          }
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "gus-goodbye"
+          }
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "route",
+          "rooms": [
+            "f1-kitchen",
+            "f1-loading",
+            "f1-lobby",
+            {
+              "floorId": "f2-floor",
+              "spaceId": "f2-studio"
+            },
+            {
+              "floorId": "f2-floor",
+              "spaceId": "f2-care"
+            },
+            {
+              "floorId": "f3-floor",
+              "spaceId": "f3-sitting"
+            },
+            {
+              "floorId": "f1-floor",
+              "spaceId": "f1-mail"
+            }
+          ]
+        },
+        "when": {
+          "type": "scheduled",
+          "times": [
+            "09:20",
+            "10:10",
+            "11:00",
+            "12:30",
+            "13:20",
+            "14:20",
+            "15:30"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ines-at-work",
+      "personId": "ines",
+      "floorId": "f2-floor",
+      "spaceId": "f2-studio",
+      "at": [
+        5.6,
+        2.9
+      ],
+      "ambientPoolId": "ines-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "dream-2",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          },
+          "meetingOffer": {
+            "meetingCandidateId": "wed-huddle"
+          }
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "dream-4",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "marcus-at-work",
+      "personId": "marcus",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "at": [
+        20.2,
+        2.5
+      ],
+      "ambientPoolId": "marcus-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "sell-2",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          },
+          "meetingOffer": {
+            "meetingCandidateId": "wed-rehearsal"
+          }
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "sell-4",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dot-at-work",
+      "personId": "dot",
+      "floorId": "f2-floor",
+      "spaceId": "f2-print",
+      "at": [
+        12.4,
+        2.2
+      ],
+      "ambientPoolId": "dot-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "surprise-card",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            },
+            "reputation": {
+              "min": 45
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "dot-goodbye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hana-at-work",
+      "personId": "hana",
+      "floorId": "f2-floor",
+      "spaceId": "f2-playroom",
+      "at": [
+        11.6,
+        16.4
+      ],
+      "ambientPoolId": "hana-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "count-wobbles",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "hana-goodbye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "winifred-at-work",
+      "personId": "winifred",
+      "floorId": "f3-floor",
+      "spaceId": "f3-winifred",
+      "at": [
+        17,
+        2
+      ],
+      "ambientPoolId": "winifred-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "first-wobbert",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "winifred-goodbye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "felix-at-work",
+      "personId": "felix",
+      "floorId": "f1-floor",
+      "spaceId": "f1-accounts",
+      "at": [
+        15.6,
+        9
+      ],
+      "ambientPoolId": "felix-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "sol-at-work",
+      "personId": "sol",
+      "floorId": "f1-floor",
+      "spaceId": "f1-loading",
+      "at": [
+        2.8,
+        9
+      ],
+      "ambientPoolId": "sol-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "random",
+          "rooms": [
+            "f1-loading",
+            "f1-corridor-south",
+            "f1-corridor-north"
+          ]
+        },
+        "when": {
+          "type": "random",
+          "everyMinutes": {
+            "min": 20,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "rosa-at-work",
+      "personId": "rosa",
+      "floorId": "f2-floor",
+      "spaceId": "f2-care",
+      "at": [
+        22.8,
+        8
+      ],
+      "ambientPoolId": "rosa-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "rosa-goodbye"
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [
+    {
+      "key": "kitchen",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "entranceConnectionId": "f1-door-kitchen"
+    },
+    {
+      "key": "toybox",
+      "floorId": "f2-floor",
+      "spaceId": "f2-toybox",
+      "entranceConnectionId": "f2-door-toybox"
+    },
+    {
+      "key": "studio",
+      "floorId": "f2-floor",
+      "spaceId": "f2-studio",
+      "entranceConnectionId": "f2-door-studio"
+    },
+    {
+      "key": "sales",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "entranceConnectionId": "f2-door-sales"
+    },
+    {
+      "key": "winifreds-office",
+      "floorId": "f3-floor",
+      "spaceId": "f3-winifred",
+      "entranceConnectionId": "f3-door-winifred"
+    },
+    {
+      "key": "showroom",
+      "floorId": "f3-floor",
+      "spaceId": "f3-showroom",
+      "entranceConnectionId": "f3-door-showroom"
+    }
+  ],
+  "personBindings": [
+    {
+      "key": "nell",
+      "coworkerId": "nell-at-work"
+    },
+    {
+      "key": "bea",
+      "coworkerId": "bea-at-work"
+    },
+    {
+      "key": "otto",
+      "coworkerId": "otto-at-work"
+    },
+    {
+      "key": "ines",
+      "coworkerId": "ines-at-work"
+    },
+    {
+      "key": "winifred",
+      "coworkerId": "winifred-at-work"
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "post-shelf",
+      "placementId": "post-shelf"
+    },
+    {
+      "key": "key-shelf",
+      "placementId": "key-shelf"
+    },
+    {
+      "key": "sample",
+      "placementId": "workshop-wobbert"
+    },
+    {
+      "key": "button-crate",
+      "placementId": "button-crate"
+    },
+    {
+      "key": "glass-case",
+      "placementId": "first-wobbert-case"
+    },
+    {
+      "key": "swatch-shelf",
+      "placementId": "swatch-shelf"
+    },
+    {
+      "key": "card-cabinet",
+      "placementId": "card-cabinet"
+    },
+    {
+      "key": "ottos-bench",
+      "placementId": "ottos-bench"
+    },
+    {
+      "key": "print-copier",
+      "placementId": "print-copier"
+    },
+    {
+      "key": "studio-table",
+      "placementId": "studio-table"
+    },
+    {
+      "key": "marcus-desk",
+      "placementId": "marcus-desk"
+    }
+  ]
+}

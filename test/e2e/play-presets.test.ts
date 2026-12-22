@@ -44,11 +44,11 @@ describe("focused test presets (round-3c)", () => {
     }
   });
 
-  it("lists content/test/ under Test; Premade and User are empty for now", () => {
+  it("lists content/test/ under Test and content/premade/ under Premade; User starts empty", () => {
     const rows = bundledFolders().map(summarizeFolder);
     expect(filterRows(rows, "user")).toHaveLength(0);
-    expect(filterRows(rows, "premade")).toHaveLength(0);
-    expect(filterRows(rows, "test")).toHaveLength(rows.length);
+    expect(filterRows(rows, "premade").map((r) => r.id)).toEqual(["preset/launch-week"]);
+    expect(filterRows(rows, "test")).toHaveLength(rows.length - 1);
     expect(pickJustPlay(filterRows(rows, "user"))).toBeUndefined();
     const ids = new Set<string>();
     for (let i = 0; i < 40; i += 1) {

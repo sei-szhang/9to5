@@ -799,3 +799,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Every stair and elevator stop has a permanent round label on the floor ("STAIRS" or "ELEVATOR", dark disc with white ring), turned to read upright from the camera. It sits on the entry badge, or in front of the steps when they would cover it. The blue nearby ring goes around the label, and clicking the label uses the connector.
 - Reason: Human feedback: the entry point showed only once it had been clicked.
 - Impact on other modules / phases: `render` only (`connector-labels.ts`). No data format change.
+
+## SCR-370: Close buttons at the top right of every popup
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 08 §8 (play mode overlays), doc 02 modal host (FR-EXT-06)
+- Change: Every popup and window that can be closed has an × at its top right, including app dialogs and notices. Bottom "Close" buttons are gone; in the floor picker, "Stay here" is the ×. Esc and Tab still close as before.
+- Reason: Human feedback.
+- Impact on other modules / phases: new popups use `CloseButton` inside a `.dialog-head` (`src/ui`); the phone smoke test checks the position.
+
+## SCR-371: The log is a tab of the Settings dialog
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-041 (start menu entries and hotkeys), SCR-046
+- Change: The Menu has no Log entry and the L hotkey is gone. The Settings dialog opened during play has a Log tab with the level filter, Copy and Export.
+- Reason: Human feedback: the Log menu item was not used.
+- Impact on other modules / phases: none. The L key is free.
+
+## SCR-372: Readable, smaller notices on phones
+
+- Date / milestone: 2026-12-22, playtest feedback
+- Status: implemented-pending-spec
+- Spec sections affected: FR-APP-04 (notices), SCR-251 (phone layout)
+- Change: Mail and reward notices keep dark text in dark mode, as does the AI Chat. On phones, notices are smaller and mail and reward text is cut after two lines (the full text is in the Events tab); while a window is open, other notices move to the bottom.
+- Reason: Human feedback: grey text on a white popup was hard to read and it was too big.
+- Impact on other modules / phases: none.

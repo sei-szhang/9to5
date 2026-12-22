@@ -1,6 +1,22 @@
 import type { PersonLookInput, Rng } from "../../core";
 import type { Answers, Cell, Levels, MinigameType, Placement } from "./types";
 
+/** The longest a game lasts, and the limit of a level that sets none (SCR-810). */
+export const GAME_SECONDS = 30;
+/** Share of the time limit within which speed costs nothing. */
+const FULL_SPEED = 0.5;
+/** Score a stapler press that misses takes off. */
+const MISS_COST = 0.1;
+
+/**
+ * The score that scales PP (SCR-810): how right the answer is, less for slowness. Full marks in the
+ * first half of the time limit, then falling evenly to half of them at its end.
+ */
+export function gameScore(quality: number, used: number): number {
+  const late = Math.max(0, Math.min(1, used) - FULL_SPEED);
+  return Math.round(quality * (1 - late) * 100) / 100;
+}
+
 /** Side of the Cable Connect grid, unless a level sets its own. */
 export const CABLE_SIZE = 5;
 /** Presses a Stapler Timing game allows, unless a level sets its own. */
@@ -8,7 +24,7 @@ export const STAPLER_PRESSES = 6;
 /** Hits that win Stapler Timing, unless a level sets its own. */
 export const STAPLER_HITS = 3;
 /** Seconds a Stapler Timing game lasts, unless a level or task sets fewer. */
-export const STAPLER_SECONDS = 30;
+export const STAPLER_SECONDS = GAME_SECONDS;
 /** Wrong words Spot the Typo scores: typos marked after that many count for nothing. */
 export const TYPO_MISSES = 3;
 /** Emails Inbox Sort's help files for the player. */
@@ -462,6 +478,8 @@ export interface GameRules<T extends MinigameType> {
   readonly solve: (level: Levels[T]) => Answers[T];
   /** How well an answer did, 0 to 1. */
   readonly score: (level: Levels[T], answer: Answers[T], helped: boolean) => number;
+  /** For a game with tries to waste: the share of the score its misses leave. */
+  readonly care?: (level: Levels[T], answer: Answers[T], helped: boolean) => number;
 }
 
 /** The rules of every minigame besides Sudoku. */
@@ -505,6 +523,10 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
       const { hits } = staplerTargets(l);
       const good = staplerPresses(l, helped, a).filter((p) => p.hit).length;
       return Math.min(hits, good) / hits;
+    },
+    care: (l, a, helped) => {
+      const misses = staplerPresses(l, helped, a).filter((p) => !p.hit).length;
+      return Math.max(0, 1 - misses * MISS_COST);
     },
   },
   "spreadsheet-sum": {

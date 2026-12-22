@@ -380,6 +380,18 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Beyond the tops and bottoms the human named, hoodie, sleeveless, dress and long skirt were added. A dress covers the bottom.
 - A missing first name in a greeting is added in front ("Juno! ..."), which reads well before any line.
 
+
+## D-860: Scoring details (SCR-810)
+
+- The existing PP formula stays: `ppMin + score × (ppMax − ppMin)`.
+- Sudoku, Copier Jam and Calendar Tetris stay all or nothing, so their score is speed alone.
+- A replay abandoned leaves the task finished as before, so that objectives and chains keep it.
+
+## D-930: Closing a game stops its clock (SCR-880)
+
+- The time does not run while the window is closed, and nothing is refilled. The board is hidden
+  while closed. If closed time should count, the clock would have to follow the game's day clock.
+
 ## D-901: Details of thought bubbles (SCR-854)
 
 - A mark counts in both directions, so each line is written about the level, not the direction.

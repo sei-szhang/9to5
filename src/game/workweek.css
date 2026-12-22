@@ -275,8 +275,27 @@
 }
 .ww-panel--full .ww-panel__body {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-height: 0;
+  /* The games lay themselves out by the room they have. */
+  container: mgwindow / size;
+}
+.ww-panel--full .ww-panel__body:has(.mg, .ww-sudoku) > .ww-tasks__meta {
+  display: none;
+}
+/*
+ * On a screen with room for both, the game window stays clear of the corners: the player and the
+ * minimap at the top, the clock at the bottom, the side controls (SCR-880).
+ */
+@media (min-width: 60rem) and (min-height: 34rem) {
+  .computer .computer__screen.ww-panel--full {
+    width: min(48rem, calc((100% - 29rem) / var(--ui-scale, 1)));
+    height: min(40rem, calc((100% - 12rem) / var(--ui-scale, 1)));
+  }
+  .computer:has(.ww-panel--full) {
+    background: rgb(0 0 0 / 0.25);
+  }
 }
 .ww-sudoku {
   display: flex;

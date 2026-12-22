@@ -348,7 +348,7 @@ function useMemoryClock(
       }
     }
     set({ ...s, t, open, order, moved, misses });
-    if (t >= level.seconds && pairs > s.matched.length) props.done(s.matched.length);
+    if (t >= level.seconds && pairs > s.matched.length) props.done(s.matched.length, 1);
   });
 }
 
@@ -383,7 +383,7 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
     if (a !== undefined && b !== undefined && card(a) === card(b)) {
       const matched = [...s.matched, card(a)];
       set({ ...s, open: [], moved: [], matched });
-      if (matched.length === pairs) props.done(pairs);
+      if (matched.length === pairs) props.done(pairs, s.t / level.seconds);
     } else {
       set({ ...s, open, moved: [] });
     }

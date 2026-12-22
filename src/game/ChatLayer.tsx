@@ -46,6 +46,30 @@ export interface ChatLayerProps {
   readonly greetSink?: { current: ((personId: string, text: string) => void) | undefined };
   /** Filled with this screen's chat log, so a reloaded day can put it back (SCR-781). */
   readonly logSink?: { current: ChatController | undefined };
+  /** Filled with a function that shows the player's thought (SCR-854). */
+  readonly thoughtSink?: { current: ((text: string) => void) | undefined };
+}
+
+/** Shows the player's thoughts; one that comes while a dialog is open waits for it to close. */
+function useThoughtSink(chat: ChatController, latest: { current: ChatLayerProps }): void {
+  const waiting = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const sink = latest.current.thoughtSink;
+    if (sink)
+      sink.current = (text) => {
+        if (latest.current.busy) waiting.current = text;
+        else chat.muse(text);
+      };
+    return () => {
+      if (sink) sink.current = undefined;
+    };
+  }, [chat, latest]);
+  const busy = latest.current.busy;
+  useEffect(() => {
+    if (busy || waiting.current === undefined) return;
+    chat.muse(waiting.current);
+    waiting.current = undefined;
+  }, [busy, chat]);
 }
 
 type Tab = "chat" | "events" | EventTab;
@@ -74,6 +98,7 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
   latest.current = props;
   const chat = useChatController(latest);
   if (props.logSink) props.logSink.current = chat;
+  useThoughtSink(chat, latest);
   useEffect(() => {
     const sink = latest.current.greetSink;
     if (sink)

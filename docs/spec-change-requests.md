@@ -678,3 +678,27 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: In the Play list the per-part check marks are replaced by three columns: **Blueprint** (present or missing), **Config** and **Library**, each shown as "have/possible" with a green check mark when complete. The possible files are one per config format (7, the Variants file included) and one per library format (9). The variant choice with the Play button, the scenario record (best PP, furthest day, EP bank) and the settings button each have their own column. On narrow screens each row is a block with labeled cells. The Scenario Inspector keeps its per-part columns.
 - Reason: Human feedback: fewer columns are easier to read.
 - Impact on other modules / phases: `app` only (`scenarios` summary gains `counts`; `ScenarioTable`, `PlayLobby`). No data format change.
+
+## SCR-330: Unlocks need a fully right result
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-202; task bank format.
+- Change: A task's `reward.unlock` opens its doors and floors only when the result is fully right: every quiz answer right, the puzzle solved, the talk or delivery done. A worse result still finishes the task and pays its EP, but the lock stays, for the rest of the run unless something else opens it. This replaces "any submitted result" of SCR-202. An epic still pays its own reward, unlocks included, when all its tasks are finished; the next task of a chain opens after any finished result. The task list says "Did not unlock", and a started epic says what is still locked and that later tasks may be out of reach.
+- Reason: Human feedback: a wrong answer should not unlock; a door that stays locked is fine.
+- Impact on other modules / phases: workweek run, game (offer card, task list). `EpicView` gains `stillLocked`. No format or save change.
+
+## SCR-331: Answers in talks and meetings can unlock
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: Dialogue bank format; work talks and meeting questions.
+- Change: The `reward` of a prompt choice may list `unlock` door and floor ids. They open when the choice's reward is rolled, so `percent` 100 makes it certain. The dialog of a talk, task or meeting shows the result: "Unlocks the door to Supply storage 108." or "The door to Supply storage 108 stays locked." Locks say whether a task or a talk can open them.
+- Reason: Human feedback: some choices unlock a door and the dialog shows it.
+- Impact on other modules / phases: workweek (access, run, softlock check), game dialogs, dialogue bank schema (optional field, no version bump).
+
+## SCR-332: Softlocks are warnings unless the player is stuck
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-203; scenario validation.
+- Change: The softlock check reports an error, which stops saving and playing, only when the player is truly stuck: the start floor is closed, or they can never leave the start room, or only with a reward they may miss. A meeting room, pickup, recipient or coworker that stays out of reach is a warning. The Scenario Editor lists warnings after a save and still saves.
+- Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
+- Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.

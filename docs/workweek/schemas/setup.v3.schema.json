@@ -68,6 +68,26 @@
                     "fri"
                   ]
                 },
+                "meetingOffer": {
+                  "description": "A meeting candidate of this day that the coworker invites the player to, beside any offer. Accepting puts it on the calendar.",
+                  "type": "object",
+                  "properties": {
+                    "meetingCandidateId": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "reputation": {
+                      "type": "object",
+                      "properties": {
+                        "min": { "type": "integer", "minimum": 0, "maximum": 100 },
+                        "max": { "type": "integer", "minimum": 0, "maximum": 100 }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["meetingCandidateId"],
+                  "additionalProperties": false
+                },
                 "offer": {
                   "oneOf": [
                     {

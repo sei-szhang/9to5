@@ -60,8 +60,7 @@
           "meetingId": "team-stand-up",
           "start": "11:00",
           "end": "11:30",
-          "roomKey": "upstairs-conference",
-          "appearsAt": "10:00"
+          "roomKey": "upstairs-conference"
         }
       ]
     },
@@ -162,7 +161,8 @@
           "meetingId": "weekly-review",
           "start": "10:00",
           "end": "10:45",
-          "roomKey": "meeting-room"
+          "roomKey": "meeting-room",
+          "appearsAt": "09:30"
         }
       ]
     },

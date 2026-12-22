@@ -25,10 +25,9 @@
         {
           "id": "mon-huddle",
           "meetingId": "pop-up-huddle",
-          "start": "09:40",
-          "end": "10:00",
-          "roomKey": "team-room",
-          "appearsAt": "09:05"
+          "start": "09:20",
+          "end": "09:45",
+          "roomKey": "team-room"
         }
       ]
     },
@@ -54,10 +53,9 @@
         {
           "id": "tue-huddle",
           "meetingId": "pop-up-huddle",
-          "start": "09:40",
-          "end": "10:00",
-          "roomKey": "team-room",
-          "appearsAt": "09:05"
+          "start": "09:20",
+          "end": "09:45",
+          "roomKey": "team-room"
         }
       ]
     },
@@ -83,10 +81,9 @@
         {
           "id": "wed-huddle",
           "meetingId": "pop-up-huddle",
-          "start": "09:40",
-          "end": "10:00",
-          "roomKey": "team-room",
-          "appearsAt": "09:05"
+          "start": "09:20",
+          "end": "09:45",
+          "roomKey": "team-room"
         }
       ]
     },
@@ -112,10 +109,9 @@
         {
           "id": "thu-huddle",
           "meetingId": "pop-up-huddle",
-          "start": "09:40",
-          "end": "10:00",
-          "roomKey": "team-room",
-          "appearsAt": "09:05"
+          "start": "09:20",
+          "end": "09:45",
+          "roomKey": "team-room"
         }
       ]
     },
@@ -141,10 +137,9 @@
         {
           "id": "fri-huddle",
           "meetingId": "pop-up-huddle",
-          "start": "09:40",
-          "end": "10:00",
-          "roomKey": "team-room",
-          "appearsAt": "09:05"
+          "start": "09:20",
+          "end": "09:45",
+          "roomKey": "team-room"
         }
       ]
     }

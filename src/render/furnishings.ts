@@ -175,6 +175,8 @@ interface PersonView {
   mark: THREE.Sprite;
   visual: CoworkerVisual;
   bubble: THREE.Sprite | undefined;
+  /** A wall is between them and the first-person eye: no labels (SCR-630). */
+  unseen: boolean;
 }
 
 /** Draws a scenario's furnishings and coworkers on the loaded floor (SCR-033). */
@@ -273,7 +275,7 @@ export class FurnishingLayer {
     mark.userData.pick = "label";
     mark.userData.anchor = c.position;
     mark.visible = false;
-    this.people.set(c.id, { character, badge, mark, visual: c, bubble: undefined });
+    this.people.set(c.id, { character, badge, mark, visual: c, bubble: undefined, unseen: false });
     this.group.add(character.root, badge, mark);
     this.paintBadge(c.id);
     this.paintSpeech(c.id);
@@ -313,9 +315,9 @@ export class FurnishingLayer {
       this.elevation + 2.35 + 0.45 + h / 2,
       p.visual.position[1],
     );
-    bubble.visible = !this.hidden.has(p.visual.roomId);
     p.bubble = bubble;
     this.group.add(bubble);
+    this.showPerson(p);
   }
 
   /** Sets what each coworker's badge shows (undefined hides it). */
@@ -361,10 +363,29 @@ export class FurnishingLayer {
     // A walker who left the floor (or the scene) is not drawn here.
     const shown = p.visual.floorId === this.floorId && !this.hidden.has(p.visual.roomId);
     p.character.root.visible = shown;
-    p.badge.visible = shown;
+    const labels = shown && !p.unseen;
+    p.badge.visible = labels;
     const hasMark = this.badges.get(p.visual.id)?.mark !== undefined;
-    p.mark.visible = shown && hasMark && !this.speech.has(p.visual.id);
-    if (p.bubble) p.bubble.visible = shown;
+    p.mark.visible = labels && hasMark && !this.speech.has(p.visual.id);
+    if (p.bubble) p.bubble.visible = labels;
+  }
+
+  /**
+   * Shows the labels of only the coworkers that `sees` finds at their plan position; without it
+   * (third person) every coworker's labels show (SCR-630).
+   */
+  setSight(sees: ((x: number, z: number) => boolean) | undefined): void {
+    for (const p of this.people.values()) {
+      const unseen = p.character.root.visible && sees !== undefined && !sees(...p.visual.position);
+      if (unseen === p.unseen) continue;
+      p.unseen = unseen;
+      this.showPerson(p);
+    }
+  }
+
+  /** Ids of the coworkers whose label is shown. */
+  labelled(): string[] {
+    return [...this.people].filter(([, p]) => p.badge.visible).map(([id]) => id);
   }
 
   /**

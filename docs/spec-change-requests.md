@@ -1133,3 +1133,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: `content/preset/` is split into `content/test/` and `content/premade/`, next to `content/user/`. The folder a shipped scenario is in decides its filter, and the `.scnr` field `collection` is removed (a file that has it is now reported as having an unknown field; no shipped scenario had it). A premade scenario is a folder under `content/premade/`.
 - Reason: Human asked that the files under content/ match the app's filters.
 - Impact on other modules / phases: Scenario ids stay `preset/<name>` in both folders, so links and stored progress are unchanged (D-650).
+
+## SCR-630: First person hides the labels of coworkers out of sight
+
+- Date / milestone: 2026-12-22 / bug report.
+- Status: implemented-pending-spec.
+- Spec sections affected: gameplay-design.md ("First person").
+- Change: in first person a coworker's name label, availability badge, social capital circles, quest mark and speech bubble show only while a sight line from the eye reaches their head or body. Walls, lintels, shut doors and columns block it; open doors and windows do not; furniture does not count. The whole label shows or hides (it is never cut in half by a wall), and a hidden label cannot be clicked. Third person is unchanged.
+- Reason: human reported labels showing through walls.
+- Impact on other modules / phases: `render` only (`sight.ts`). No data format change.

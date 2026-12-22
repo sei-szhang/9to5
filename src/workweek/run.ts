@@ -417,7 +417,7 @@ export class WorkWeekRun {
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: AccessState;
   private readonly tasks: ReadonlyMap<string, TaskDefinition>;
-  /** The week's meetings, resolved at run start from the Schedule config (SCR-140). */
+  /** The week's meetings, resolved at run start from the Schedule element (SCR-140). */
   readonly meetings: readonly Meeting[];
   private readonly meetingStates = new Map<string, MeetingState>();
   /** Questions authored for meetings: work talks do not use them. */

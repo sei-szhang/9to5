@@ -5,7 +5,7 @@ rules. Pure and DOM-free. Area: **Simulation**.
 
 - **Public API** (`index.ts`): `loadPackage(reader, "<name>.scnr", { variantId, asset, now,
 appVersion })` reads the `.scnr` package (`package.ts`, SCR-050) and loads one variant;
-  `loadScenario(reader, manifest, options)` loads the files a manifest names. Both give
+  `loadScenario(reader, list, options)` loads the files a file list names. Both give
   `{ scenario?, problems }`; a `Scenario` holds the schema-checked files, the floor plan, the
   playable `ScenarioWorld` (spec with footprints, furnishings and coworkers in game meters,
   eligible start computers) and resolved `Finishes`. Also the content types (`types.ts`),

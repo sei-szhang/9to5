@@ -35,7 +35,7 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 ## Playing
 
 Main menu → **Play** lists the scenarios in a table that shows whether each has a blueprint and
-how many of the possible config and library files (the Scenario Inspector shows each part): the presets in `content/preset/` and your own folders in
+how many of the possible Manifest and Library elements it has (the Scenario Inspector shows each one): the presets in `content/preset/` and your own folders in
 `content/user/` (git-ignored), one folder per scenario with a `<name>.scnr` package that lists its
 files and variants (`docs/scenario-folders.md`). **Play** runs the 9-to-5 clock. In Chrome or
 Edge, **Connect content/user folder** lets Refresh, Save, Create, Import and Delete work on

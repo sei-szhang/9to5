@@ -52,10 +52,10 @@ export function PlayLobby({
   return (
     <div class="screen play-lobby">
       <p class="screen__lead">
-        Pick a scenario to play. Config and Library count the files it has out of all it could have,
-        with a green ✓ when it has them all; a scenario with only a blueprint is still playable.
-        Play runs the 9-to-5 clock and starts a new day at 5 PM. Presets are read-only. Your own
-        scenarios go in <code>content/user/&lt;name&gt;/</code>, one folder each.
+        Pick a scenario to play. Manifest and Library count the elements it has out of all it could
+        have, with a green ✓ when it has them all; a scenario with only a blueprint is still
+        playable. Play runs the 9-to-5 clock and starts a new day at 5 PM. Presets are read-only.
+        Your own scenarios go in <code>content/user/&lt;name&gt;/</code>, one folder each.
       </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
         <button

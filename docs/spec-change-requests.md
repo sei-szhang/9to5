@@ -859,3 +859,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A see-through wall (in front of the camera) keeps its window openings, with a nearly solid frame and light glass, so a window is seen from the back as well as the front. Lowered walls (Low walls) still have none.
 - Reason: Human feedback: a window must show on the other side of its wall.
 - Impact on other modules / phases: `render` only (`meshes.ts` `WallMesh`, `windows.ts`, `renderer.ts`). No data format change.
+
+## SCR-400: The Config section is now the Manifest
+
+- Date / milestone: 2026-12-22, Increment 1 polish
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md ("Words we use"), docs/scenario-map.md; screen wording of the Scenario Editor, Scenario Inspector and Play (SCR-054, SCR-320).
+- Change: A scenario has three sections, Blueprint, Manifest and Library, and each section holds elements. "Config" is renamed Manifest wherever it means that section. The `cfg/` folder, format ids and the `config` key of a `.scnr` variant are unchanged, so existing scenarios load as before. Other meanings of "config" (build, app settings) are unchanged. Earlier entries in the logs keep the old word.
+- Reason: Human: "Config" was overloaded.
+- Impact on other modules / phases: `app/scenarios` group and tab ids are `manifest`; `workweek`'s `LoadManifest`/`manifestOf` are `LoadList`/`loadListOf`, so "manifest" has one meaning.

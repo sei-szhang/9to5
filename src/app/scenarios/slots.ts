@@ -1,5 +1,4 @@
 import { packageSchema } from "../../workweek";
-import { parseJson } from "./bundled";
 
 /** Where a file the editor adds goes, by format, and what names it in the scenario (SCR-471). */
 export interface Slot {
@@ -37,8 +36,14 @@ const PUZZLE_GAME = "sudoku-4x4";
 
 type Json = Record<string, unknown>;
 const asObject = (text: string | undefined): Json | undefined => {
-  const doc = text === undefined ? undefined : parseJson(text);
-  return typeof doc === "object" && doc !== null && !Array.isArray(doc) ? (doc as Json) : undefined;
+  try {
+    const doc = JSON.parse(text ?? "null") as unknown;
+    return typeof doc === "object" && doc !== null && !Array.isArray(doc)
+      ? (doc as Json)
+      : undefined;
+  } catch {
+    return undefined;
+  }
 };
 const pretty = (doc: Json): string => JSON.stringify(doc, null, 2);
 

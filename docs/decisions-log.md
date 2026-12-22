@@ -344,3 +344,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - A coworker without a voice of their own gets one picked from their id, so it stays the same.
 - Menu music also plays on the Play list, Manual, Settings and About: a browser allows sound only after a click, and the first click leaves the menu. It stops in a run and in the Scenario Editor.
 - Walking coworkers' doors, footsteps and typing make no sound. Room sounds and special themes for meetings, minigames and day end are left for later.
+
+## D-910: The inspector and editor are not scaled on phones
+
+- SCR-861 covers the screens used to play. The Scenario Inspector and Editor keep their size: their
+  drag and zoom maps and JSON editor work in screen pixels and are meant for a desktop.

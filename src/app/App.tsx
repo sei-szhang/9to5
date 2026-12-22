@@ -1,5 +1,6 @@
 import { useMemo } from "preact/hooks";
 import type { JSX } from "preact";
+import { useUiScale } from "../game";
 import { ModalHost, StatusArea } from "../ui";
 import { ScenarioStorage } from "./scenarios";
 import { AboutScreen } from "./about/AboutScreen";
@@ -45,8 +46,11 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
   const parent = PARENT[route] ?? "menu";
   // Play mode is fullscreen, with its own pause menu instead of the header.
   const fullscreen = route === "play" && param !== undefined;
+  // Phones show everything smaller, by the UI scale setting (SCR-861). The inspector and the
+  // editor keep their size: their maps and editors are for a desktop.
+  const uiScale = useUiScale(services.settings.shown.value.ui.scale);
   return (
-    <div class="app">
+    <div class={route === "plans" ? "app" : "app app--scaled"} style={{ "--ui-scale": uiScale }}>
       {route === "menu" || fullscreen ? null : (
         <header class="app-header">
           <a

@@ -49,3 +49,4 @@ export { PuzzlePreview } from "./minigames/Preview";
 export { attachPlayer } from "./sound/hooks";
 export type { SoundPlan } from "./sound/plan";
 export { SoundPlayer } from "./sound/player";
+export { useUiScale } from "./ui-scale";

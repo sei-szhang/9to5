@@ -15,6 +15,7 @@ import {
   folderById,
   loadBrowserFolders,
   openFolder,
+  packageOf,
   restoreUserFolder,
   type OpenedFolder,
 } from "../scenarios";
@@ -30,6 +31,8 @@ type LoadState =
   | {
       readonly t: "ready";
       readonly spec: BuildingSpec;
+      /** The scenario's name, shown in Settings and the start popup. */
+      readonly title?: string;
       readonly scenario?: Scenario;
       readonly scene?: SessionScene;
       readonly progress?: ReturnType<typeof runProgress>;
@@ -70,7 +73,9 @@ async function loadState(
       "play",
       `Playing scenario ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
     );
-    return withProgress(services, buildingId, opened, seed);
+    const state = withProgress(services, buildingId, opened, seed);
+    const title = packageOf(folder)?.name;
+    return state.t === "ready" && title !== undefined ? { ...state, title } : state;
   }
   try {
     const spec = await loadPlayable(services.storage, buildingId);
@@ -131,6 +136,7 @@ export function PlayRoute(props: {
   return (
     <PlayScreen
       spec={state.spec}
+      title={state.title}
       graphics={{ ...look.graphics, uiScale: look.ui.scale } satisfies PlayGraphics}
       volumes={look.audio}
       seed={seed}

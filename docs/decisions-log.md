@@ -338,6 +338,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - The clearance map bounds each distance search by the neighbouring cell's result, and wall distances are computed without temporary points. Output is bit-identical on the presets and a six-floor test building; a floor builds about 2.5 times faster.
 
+## D-910: The inspector and editor are not scaled on phones
+
+- SCR-861 covers the screens used to play. The Scenario Inspector and Editor keep their size: their
+  drag and zoom maps and JSON editor work in screen pixels and are meant for a desktop.
+
 ## D-890: How the size columns are counted
 - Config Size counts lines of each JSON file as the editor shows it (two-space indent), so a scenario counts the same as a local file, in the browser cache and as a copy.
 - File Size adds the bytes of every file in the folder, including kinds the game does not read, but not hidden files such as `.progress.json`.

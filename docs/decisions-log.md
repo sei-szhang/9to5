@@ -337,3 +337,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-820: Faster floor building (SCR-770)
 
 - The clearance map bounds each distance search by the neighbouring cell's result, and wall distances are computed without temporary points. Output is bit-identical on the presets and a six-floor test building; a floor builds about 2.5 times faster.
+
+## D-910: The inspector and editor are not scaled on phones
+
+- SCR-861 covers the screens used to play. The Scenario Inspector and Editor keep their size: their
+  drag and zoom maps and JSON editor work in screen pixels and are meant for a desktop.

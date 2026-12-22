@@ -205,3 +205,7 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - A link to a scenario without `?variant=` still plays the first variant.
 - "Random variant" shows no character details, so the pick stays a surprise.
 - Difficulty is the variant's "This level" text and its Help request cooldown.
+
+## D-580: Where the objective settings live
+- All of it is in the variants file, per variant, because the human asked for objectives per variant. `bonus`, `limits` and `checkIn` are per day; `carryOver` is per variant.
+- A variant's `start` overrides the gameplay rules' starting Reputation; social capital otherwise starts at 0.

@@ -43,6 +43,7 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "access/floors[]/unlocksAt/day = tue": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = thu": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = fri": FLOOR_DAYS,
+  "variants/variants[]/difficulty = medium": "Two variants cannot show all three ratings.",
   "scenario/collection": LIST_MARK,
   "scenario/collection = premade": LIST_MARK,
   "scenario/collection = test": LIST_MARK,
@@ -195,9 +196,13 @@ function coverage(): { missing: string[]; offered: Set<string> } {
       one.visit(schema, "", doc);
       for (const k of one.used) cov.used.add(k);
     }
+    // A bonus goal is a goal with an EP reward, so the goals' samples cover its kinds.
+    const asGoal = (k: string): string =>
+      k.replace("/bonus[]/", "/goals[]/").replace(/oneOf\d+\/ep$/, "ep");
+    const used = new Set([...cov.used].map(asGoal));
     for (const k of cov.offered) {
       offered.add(k);
-      if (!cov.used.has(k) && !(k in EXEMPT)) missing.push(k);
+      if (!used.has(asGoal(k)) && !(k in EXEMPT)) missing.push(k);
     }
   }
   return { missing: missing.sort(), offered };

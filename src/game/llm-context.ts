@@ -1,7 +1,6 @@
 import type { LlmMessage } from "../core";
 import {
   formatClock,
-  SOCIAL_AWARD_CAP,
   SOCIAL_DELTA_MAX,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
@@ -148,8 +147,9 @@ export interface ScorerContext {
   readonly earlier?: readonly string[] | undefined;
 }
 
-/** Earlier scored messages put in the prompt; older ones are already capped out anyway. */
-const MAX_EARLIER = SOCIAL_AWARD_CAP;
+/** Earlier scored messages put in the prompt. */
+/** Newest earlier messages quoted, to keep the prompt small. */
+const MAX_EARLIER = 3;
 /** Longest earlier message quoted in the scoring prompt. */
 const EARLIER_CHARS = 80;
 

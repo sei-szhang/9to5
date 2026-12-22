@@ -57,6 +57,16 @@ export function PeoplePanel(props: {
                 <div>
                   <strong>{p.name}</strong>
                   <div class="ww-people__sub">{p.title}</div>
+                  <div class="ww-people__sub ww-person__kind" data-testid="people-type">
+                    {p.type ? (
+                      <>
+                        <span class="ww-person__swatch" style={{ background: p.type.color }} />
+                        {p.type.label}
+                      </>
+                    ) : (
+                      "Type: unknown"
+                    )}
+                  </div>
                 </div>
                 <div>
                   <div>Room: {p.room ?? "none"}</div>

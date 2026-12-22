@@ -32,6 +32,7 @@ import {
   accessNames,
   checkInNotice,
   GreetingWatcher,
+  inSameRoom,
   WorkWeekRun,
   type CoworkerPose,
   type CoworkerView,
@@ -294,6 +295,7 @@ export class Playtest {
     const room = this.sim.currentRoom()?.id;
     if (room !== undefined) this.run.enterRoom(p.floorId, room);
     const player = { floorId: p.floorId, roomId: room, position: p.pos };
+    this.run.see(inSameRoom(player, this.scene.walkers.poses().values()));
     for (const id of this.greetWatcher.update(
       this.day,
       player,

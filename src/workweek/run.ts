@@ -19,6 +19,8 @@ import {
 import {
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
+  boundScores,
+  scaleChatScores,
   addScores,
   dampenHalo,
   leaningsOf,
@@ -33,6 +35,13 @@ import {
   type SocialRanges,
   type SocialScores,
 } from "./social";
+import {
+  greetingPoolsFor,
+  personalityLook,
+  socialPreset,
+  workPromptsFor,
+  type PersonalityLook,
+} from "./personality";
 import {
   DEFAULT_JOIN_MINUTES,
   meetingStatus,
@@ -332,6 +341,8 @@ export interface RunSnapshot {
   /** Social capital totals and awards (SCR-090); absent in older saves. */
   readonly social?: Record<SocialAxis, number>;
   readonly socialAwards?: SocialAward[];
+  /** Person ids the player has seen (SCR-670); absent in older saves. */
+  readonly seen?: Set<string>;
   /** Meeting answers, teleports and attendance, and the meetings already announced (SCR-140). */
   readonly meetingStates?: Map<string, MeetingState>;
   /** The answer picked for each reputation question (SCR-572). */
@@ -461,6 +472,8 @@ export class WorkWeekRun {
   now = weekMinute(0, "09:00");
   /** Social capital totals, -100..100 per axis (SCR-090). */
   social: Record<SocialAxis, number> = zeroScores();
+  /** Person ids the player has shared a room with. */
+  private readonly seen = new Set<string>();
   /** Every social capital award of the run, oldest first. */
   readonly socialAwards: SocialAward[] = [];
   private readonly delivered = new Set<string>();
@@ -934,6 +947,7 @@ export class WorkWeekRun {
       aiMessages: this.aiMessages,
       social: this.social,
       socialAwards: this.socialAwards,
+      seen: this.seen,
       meetingStates: this.meetingStates,
       choices: this.choices,
       lowReputation: this.lowReputation,
@@ -971,6 +985,7 @@ export class WorkWeekRun {
     this.aiMessages = s.aiMessages;
     this.social = s.social ?? zeroScores();
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
+    reset(this.seen, s.seen ?? new Set<string>());
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
     refill(this.choices, s.choices ?? new Map<string, string>());
     refill(this.lowReputation, s.lowReputation ?? new Map<number, number>());
@@ -2034,27 +2049,22 @@ export class WorkWeekRun {
     const entry = c.days[day % WEEKDAYS.length]?.offer;
     if (entry?.type !== "conversation" || this.talked.has(key) || !this.gateOpen(entry.reputation))
       return undefined;
-    const personality = this.personalityOf(c);
     const frozen = this.prompts.get(key);
     const all = this.files.dialogueBank.prompts;
     if (frozen !== undefined && !this.retired.has(frozen)) {
       const p = all.find((x) => x.id === frozen);
       if (p) return { prompt: p, ep: entry.ep };
     }
-    const open = all.filter(
-      (p) =>
-        p.personalityId === personality &&
-        !this.retired.has(p.id) &&
-        !this.meetingPromptIds.has(p.id),
+    // Meeting questions are not work talk, so they do not count as a person's own.
+    const mine = workPromptsFor(
+      all.filter((p) => !this.meetingPromptIds.has(p.id)),
+      this.personOf(c).person,
     );
+    const open = mine.filter((p) => !this.retired.has(p.id));
     const pick = sample(open, 1, this.rng(`prompt:${key}:${frozen ?? ""}`))[0];
     if (!pick) return undefined;
     this.prompts.set(key, pick.id);
     return { prompt: pick, ep: entry.ep };
-  }
-
-  private personalityOf(c: CoworkerPlacement): string | undefined {
-    return this.files.peopleBank.people.find((p) => p.id === c.personId)?.personalityId;
   }
 
   /** The availability badge: task offer, work conversation, or ambient chat. */
@@ -2199,7 +2209,7 @@ export class WorkWeekRun {
   } {
     const person = this.files.peopleBank.people.find((p) => p.id === c.personId);
     const p = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
-    return { person, personality: { label: p?.label ?? "", color: p?.color ?? "#888888" } };
+    return { person, personality: personalityLook(p) };
   }
 
   /** The coworker's next ambient line, from a stream of its own (it changes no other draw). */
@@ -2209,16 +2219,14 @@ export class WorkWeekRun {
   }
 
   /**
-   * The coworker's greeting for today, drawn by personality on a stream of the run seed and the
+   * The coworker's greeting for today, drawn from their own pools or their personality's on a stream of the run seed and the
    * day (no LLM, SCR-170); undefined when they do not greet or have no greeting pool.
    */
   greetingLine(coworkerId: string): DialogueLine | undefined {
     const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
     if (!c?.greets) return undefined;
     const { person } = this.personOf(c);
-    const pools = this.files.dialogueBank.linePools.filter(
-      (p) => p.use === "greeting" && p.personalityId === person?.personalityId,
-    );
+    const pools = greetingPoolsFor(this.files.dialogueBank, person);
     const lines = pools.flatMap((p) => p.lines);
     const { day } = this.today();
     return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
@@ -2275,31 +2283,69 @@ export class WorkWeekRun {
     return true;
   }
 
-  // --- Social capital (round-3 item 37, SCR-090) ---
+  // --- People the player has seen (SCR-670) ---
 
-  /** Awards coworker `coworkerId` has given this run (0..3: the circles over their head). */
-  socialCount(coworkerId: string): number {
-    return this.socialAwards.filter((a) => a.coworkerId === coworkerId).length;
+  /** Notes coworkers the player shares a room with; their personality type is then known. */
+  see(coworkerIds: Iterable<string>): void {
+    let added = false;
+    for (const id of coworkerIds) {
+      const c = this.files.setup.coworkerPlacements.find((x) => x.id === id);
+      if (!c || this.seen.has(c.personId)) continue;
+      this.seen.add(c.personId);
+      added = true;
+    }
+    if (added) this.changed();
   }
 
-  /** True while the coworker can still award social capital this run. */
+  /** The coworker's personality type, or undefined while the player has not seen them. */
+  knownPersonality(coworkerId: string): PersonalityLook | undefined {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    return c && this.seen.has(c.personId) ? this.personOf(c).personality : undefined;
+  }
+
+  // --- Social capital (round-3 item 37, SCR-090) ---
+
+  /**
+   * "Test social interaction" awards coworker `coworkerId` has given this run (0..3: the circles
+   * over their head). AI chat awards do not count here (SCR-671).
+   */
+  socialCount(coworkerId: string): number {
+    return this.socialAwards.filter((a) => a.coworkerId === coworkerId && a.source === "test")
+      .length;
+  }
+
+  /** True once today's chat with this coworker has been scored. */
+  chatScoredToday(coworkerId: string): boolean {
+    const { day } = this.today();
+    return this.socialAwards.some(
+      (a) => a.coworkerId === coworkerId && a.source === "llm" && a.day === day,
+    );
+  }
+
+  /** True while an AI chat with this coworker can still be scored today. */
   canAwardSocial(coworkerId: string): boolean {
-    return this.socialCount(coworkerId) < SOCIAL_AWARD_CAP;
+    return !this.chatScoredToday(coworkerId);
+  }
+
+  /** The person and personality behind a coworker, for their social capital ranges. */
+  private socialOf(coworkerId: string): {
+    preset: Partial<SocialRanges>;
+    typed: boolean;
+  } {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
+    const type = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
+    return { preset: socialPreset(person, type), typed: type?.socialCapital !== undefined };
   }
 
   /** The coworker's three preset ranges per axis (defaults where the people bank gives none). */
   socialRanges(coworkerId: string): SocialRanges {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
-    const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
-    return presetRanges(person?.socialCapital);
+    return presetRanges(this.socialOf(coworkerId).preset);
   }
 
   /** What the coworker tends to reward per axis, for the LLM scorer ({@link leaningsOf}). */
   socialLeanings(coworkerId: string): Partial<Record<SocialAxis, string>> {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
-    return leaningsOf(
-      this.files.peopleBank.people.find((p) => p.id === c?.personId)?.socialCapital,
-    );
+    return leaningsOf(this.socialOf(coworkerId).preset);
   }
 
   /** The player's messages that earned this coworker's earlier LLM awards (anti-spam context). */
@@ -2360,14 +2406,17 @@ export class WorkWeekRun {
   }
 
   /**
-   * Applies an LLM score of the player's message `text` (already validated). The anti-halo guard
-   * runs here; an all-zero score is "not enough to judge" and uses no award. Undefined when the
-   * coworker is capped or the score was neutral.
+   * Applies an LLM score of the player's message `text` (already validated): the anti-halo guard,
+   * then the type's ranges, then the AI chat share of the points. An all-zero score is "not enough
+   * to judge" and leaves today's chat open. Undefined when today's chat with this coworker was
+   * already scored or the score was neutral.
    */
   awardSocial(coworkerId: string, scores: SocialScores, text: string): SocialAward | undefined {
     if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
     if (!this.canAwardSocial(coworkerId)) return undefined;
-    const s = dampenHalo(scores);
+    const { preset, typed } = this.socialOf(coworkerId);
+    const fair = dampenHalo(scores);
+    const s = scaleChatScores(typed ? boundScores(fair, preset) : fair);
     if (SOCIAL_AXES.every((a) => s[a] === 0)) return undefined;
     return this.recordSocial({
       coworkerId,

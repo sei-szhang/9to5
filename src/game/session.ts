@@ -54,7 +54,7 @@ import {
 } from "./first-person";
 import type { MapMarker } from "./discovery";
 import { mapMarkers, mapSources, type MapCommand, type MapSources } from "./map-info";
-import { GreetingWatcher, type AccessState } from "../workweek";
+import { GreetingWatcher, inSameRoom, type AccessState } from "../workweek";
 import { encounterAccess, floorStatus, knownFloorAccess, type FloorStatus } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, shownRooms, type DiscoveryState } from "./discovery";
@@ -271,6 +271,8 @@ export interface SessionOptions {
   readonly onFloorDiscovered?: (floorName: string) => void;
   /** A coworker who greets says hello to the player (once a day each, SCR-170). */
   readonly onGreet?: (coworkerId: string) => void;
+  /** Coworkers in the player's room: seeing one reveals their personality type (SCR-670). */
+  readonly onSee?: (coworkerIds: readonly string[]) => void;
   /** The player uses a spot (talks to a coworker) within reach. */
   readonly onSpot?: (id: string) => void;
   /** The player uses a pickup (a shelf or parcel a fetch task names) within reach (SCR-190). */
@@ -657,6 +659,15 @@ export class GameSession {
     });
   }
 
+  private checkSightings(): void {
+    const walkers = this.options.scene?.walkers;
+    if (!walkers || !this.options.onSee || this.dayOver) return;
+    const t = this.sim.playerTransform();
+    const player = { floorId: t.floorId, roomId: this.sim.currentRoom()?.id, position: t.pos };
+    const ids = inSameRoom(player, walkers.poses().values());
+    if (ids.length > 0) this.options.onSee(ids);
+  }
+
   private greetings: GreetingWatcher | undefined;
 
   /** Coworkers who greet say hello when the player enters their cone or comes close (SCR-170). */
@@ -734,6 +745,7 @@ export class GameSession {
       if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
       this.stepWalkers(steps / this.sim.config.tickHz);
       this.checkGreetings();
+      this.checkSightings();
       this.checkRoom();
     }
     this.syncFloor();

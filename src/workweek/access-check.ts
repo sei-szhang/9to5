@@ -1,3 +1,4 @@
+import { workPromptsFor } from "./personality";
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
 import { accessNames } from "./access";
@@ -193,14 +194,17 @@ interface TalkOffer {
 /** Every question of the week that may unlock something: work talks and meeting questions. */
 function talksOf(files: ScenarioFiles): TalkOffer[] {
   const meetingPrompts = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
-  const unlocks = (use: (p: DialoguePrompt) => boolean): string[] =>
-    files.dialogueBank.prompts
-      .filter(use)
-      .flatMap((p) => p.choices.flatMap((c) => c.reward.unlock ?? []));
+  const unlocks = (prompts: readonly DialoguePrompt[]): string[] =>
+    prompts.flatMap((p) => p.choices.flatMap((c) => c.reward.unlock ?? []));
   const out: TalkOffer[] = [];
   for (const c of files.setup.coworkerPlacements) {
-    const personality = files.peopleBank.people.find((p) => p.id === c.personId)?.personalityId;
-    const unlock = unlocks((p) => p.personalityId === personality && !meetingPrompts.has(p.id));
+    const person = files.peopleBank.people.find((p) => p.id === c.personId);
+    const unlock = unlocks(
+      workPromptsFor(
+        files.dialogueBank.prompts.filter((p) => !meetingPrompts.has(p.id)),
+        person,
+      ),
+    );
     for (const d of c.days) {
       if (d.offer?.type !== "conversation") continue;
       const at: Need = {
@@ -215,7 +219,9 @@ function talksOf(files: ScenarioFiles): TalkOffer[] {
   }
   for (const { need, candidate } of meetingsOf(files)) {
     const meeting = files.scheduleBank.meetings.find((m) => m.id === candidate.meetingId);
-    const unlock = unlocks((p) => meeting?.promptIds?.includes(p.id) === true);
+    const unlock = unlocks(
+      files.dialogueBank.prompts.filter((p) => meeting?.promptIds?.includes(p.id) === true),
+    );
     out.push({ from: need.by - files.rules.meeting.joinCutoffMinutes, at: need, unlock });
   }
   return out.filter((t) => t.unlock.length > 0);

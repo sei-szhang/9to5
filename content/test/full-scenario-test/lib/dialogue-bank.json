@@ -100,6 +100,21 @@
           "text": "Morning. Let me know if you spot a risk."
         }
       ]
+    },
+    {
+      "id": "theo-greeting",
+      "personId": "theo",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "morning",
+          "text": "Morning. Nothing for you in the post yet."
+        },
+        {
+          "id": "checked",
+          "text": "Hello. I have checked the pigeonholes twice."
+        }
+      ]
     }
   ],
   "prompts": [
@@ -321,6 +336,50 @@
           "penalty": {
             "reputation": -1,
             "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "delivery-follow-up"
+    },
+    {
+      "id": "priya-welcome",
+      "personId": "priya",
+      "question": "We have a new starter on Monday. How should we welcome them?",
+      "choices": [
+        {
+          "id": "tour",
+          "text": "Give them a proper tour and lunch with the team.",
+          "reward": {
+            "reputation": 5,
+            "percent": 75
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 25
+          }
+        },
+        {
+          "id": "checklist",
+          "text": "Send the checklist and let them settle in.",
+          "reward": {
+            "reputation": 3,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 20
+          }
+        },
+        {
+          "id": "skip",
+          "text": "They will find their own way.",
+          "reward": {
+            "reputation": 8,
+            "percent": 30
+          },
+          "penalty": {
+            "reputation": -6,
+            "percent": 70
           }
         }
       ],

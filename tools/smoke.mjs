@@ -269,7 +269,7 @@ try {
   }
   await page
     .getByTestId("social-count")
-    .getByText("No more this run")
+    .getByText("No more questions this run")
     .waitFor({ timeout: TIMEOUT });
   if (!(await test.isDisabled())) throw new Error("Test social interaction still enabled after 3");
   const rolls = await page.getByTestId("social-rolls").locator("tbody tr").count();

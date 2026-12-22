@@ -73,7 +73,7 @@ describe("Social capital (round-3 item 37)", () => {
     expect(g2.run.testSocial(DEVON, 0)).toBeUndefined();
   });
 
-  it("scores a chat message with a stubbed LLM, skips repeats and stops at three", async () => {
+  it("scores a chat message with a stubbed LLM, once a day at half points and skips repeats", async () => {
     const g = new Playtest(demoScenario());
     expect(g.walkToCoworker(DEVON)).toBe(true);
     const prompts: string[] = [];
@@ -96,32 +96,31 @@ describe("Social capital (round-3 item 37)", () => {
     const scorer = prompts[1] ?? "";
     expect(scorer).toContain("Devon");
     expect(scorer).toContain("Leanings:");
+    // Devon's ranges bound the score (no assertiveness loss), then half counts (SCR-671).
     expect(g.run.social).toEqual({
-      competence: 2,
+      competence: 1,
       warmth: 1,
-      assertiveness: -1,
+      assertiveness: 0,
       conventionality: 0,
     });
-    expect(chat.log.at(-1)?.text).toMatch(/noticed: Competence \+2, Warmth \+1, Assertiveness -1/);
+    expect(chat.log.at(-1)?.text).toMatch(/noticed: Competence \+1, Warmth \+1\./);
 
-    // The same sentiment again: Devon replies, but no scoring call and no award.
-    await chat.say("I finished the deployment checklist ahead of schedule!");
+    // Today's chat has counted: Devon still replies, but the scorer is not asked.
+    await chat.say("Could you review my test plan before lunch?");
     expect(send).toHaveBeenCalledTimes(3);
     expect(g.run.aiMessages).toBe(3);
-    expect(g.run.socialCount(DEVON)).toBe(1);
 
-    await chat.say("Could you review my test plan before lunch?");
-    expect(prompts.at(-1)).toContain("Already scored from the player");
+    // The offline questions stay beside the chat, counted apart.
+    expect(g.run.testSocial(DEVON, 0)?.source).toBe("test");
+    expect(coworkerBadges(g.run).get(DEVON)?.social).toBe(1);
+
+    // Next day a repeat is still not scored, a new message is.
+    g.run.advance(1, 540);
+    await chat.say("I finished the deployment checklist ahead of schedule!");
+    expect(send).toHaveBeenCalledTimes(4);
     await chat.say("I disagree with skipping the security review.");
-    expect(g.run.socialCount(DEVON)).toBe(3);
-    expect(coworkerBadges(g.run).get(DEVON)?.social).toBe(3);
-
-    // Capped: the reply still comes, the scorer is not asked.
-    const calls = send.mock.calls.length;
-    await chat.say("Want to grab coffee later?");
-    expect(send.mock.calls.length).toBe(calls + 1);
-    expect(g.run.socialCount(DEVON)).toBe(3);
-    expect(g.run.social.competence).toBe(6);
+    expect(prompts.at(-1)).toContain("Already scored from the player");
+    expect(g.run.socialAwards.filter((a) => a.source === "llm")).toHaveLength(2);
   });
 
   it("awards nothing when the scorer's reply is not valid JSON", async () => {

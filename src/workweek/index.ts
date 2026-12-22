@@ -91,3 +91,4 @@ export {
   type StartValues,
 } from "./objective-schema";
 export * from "./marks";
+export * from "./personality";

@@ -6,12 +6,203 @@
     {
       "id": "delivery-focused",
       "label": "Delivery focused",
-      "color": "#C46A39"
+      "capital": "assertiveness",
+      "socialCapital": {
+        "assertiveness": [
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          }
+        ],
+        "competence": [
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "conventionality": [
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          }
+        ]
+      }
     },
     {
       "id": "risk-aware",
       "label": "Risk aware",
-      "color": "#4C78B8"
+      "capital": "conventionality",
+      "socialCapital": {
+        "conventionality": [
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          }
+        ],
+        "warmth": [
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "competence": [
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "host",
+      "label": "Host",
+      "capital": "warmth",
+      "socialCapital": {
+        "warmth": [
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          }
+        ],
+        "conventionality": [
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "assertiveness": [
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "expert",
+      "label": "Expert",
+      "capital": "competence",
+      "socialCapital": {
+        "competence": [
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          }
+        ],
+        "assertiveness": [
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "warmth": [
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "new-starter",
+      "label": "New starter",
+      "color": "#8A8A8A"
     }
   ],
   "people": [
@@ -86,7 +277,8 @@
             "max": 1
           }
         ]
-      }
+      },
+      "manner": "Brisk and upbeat, talks in next steps"
     },
     {
       "id": "mira",
@@ -210,7 +402,7 @@
       "id": "priya",
       "name": "Priya Nair",
       "title": "Office manager",
-      "personalityId": "delivery-focused",
+      "personalityId": "host",
       "person": {
         "height": "short",
         "size": "small",
@@ -225,7 +417,7 @@
       "id": "theo",
       "name": "Theo Brandt",
       "title": "Mail clerk",
-      "personalityId": "risk-aware",
+      "personalityId": "expert",
       "person": {
         "height": "tall",
         "size": "medium",
@@ -233,7 +425,8 @@
         "clothingColor": "#3B6EA5",
         "hair": false,
         "face": "neutral"
-      }
+      },
+      "manner": "Precise and dry, quotes parcel numbers"
     },
     {
       "id": "lena",

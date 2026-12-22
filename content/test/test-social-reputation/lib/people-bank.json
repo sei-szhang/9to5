@@ -5,13 +5,150 @@
   "personalities": [
     {
       "id": "delivery-focused",
-      "label": "Delivery focused",
-      "color": "#C46A39"
+      "label": "Driver",
+      "capital": "assertiveness",
+      "socialCapital": {
+        "assertiveness": [
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          }
+        ],
+        "competence": [
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "conventionality": [
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          }
+        ]
+      }
     },
     {
       "id": "risk-aware",
-      "label": "Risk aware",
-      "color": "#4C78B8"
+      "label": "Expert",
+      "capital": "competence",
+      "socialCapital": {
+        "competence": [
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          }
+        ],
+        "assertiveness": [
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "warmth": [
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "host",
+      "label": "Host",
+      "capital": "warmth",
+      "socialCapital": {
+        "warmth": [
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          },
+          {
+            "min": 6,
+            "max": 9
+          }
+        ],
+        "conventionality": [
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          },
+          {
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "assertiveness": [
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -2,
+            "max": -1
+          }
+        ]
+      }
     }
   ],
   "people": [
@@ -165,7 +302,7 @@
       "id": "sam",
       "name": "Sam Ortiz",
       "title": "Facilities coordinator",
-      "personalityId": "risk-aware",
+      "personalityId": "host",
       "person": {
         "height": "medium",
         "size": "medium",
@@ -175,64 +312,7 @@
         "hairColor": "#d9b45a",
         "face": "sad"
       },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": -6,
-            "max": -3
-          },
-          {
-            "min": -6,
-            "max": -3
-          },
-          {
-            "min": -6,
-            "max": -3
-          }
-        ],
-        "warmth": [
-          {
-            "min": 6,
-            "max": 10
-          },
-          {
-            "min": 6,
-            "max": 10
-          },
-          {
-            "min": 6,
-            "max": 10
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": -2,
-            "max": 1
-          },
-          {
-            "min": -2,
-            "max": 1
-          },
-          {
-            "min": -2,
-            "max": 1
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -1,
-            "max": 2
-          },
-          {
-            "min": -1,
-            "max": 2
-          },
-          {
-            "min": -1,
-            "max": 2
-          }
-        ]
-      }
+      "manner": "Warm and chatty, always offers tea"
     }
   ]
 }

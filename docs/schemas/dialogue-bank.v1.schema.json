@@ -55,11 +55,15 @@
               "additionalProperties": false
             },
             "minItems": 1
+          },
+          "personId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "One person in the people bank, instead of a personality. Exactly one of personalityId and personId."
           }
         },
         "required": [
           "id",
-          "personalityId",
           "use",
           "lines"
         ],
@@ -164,11 +168,15 @@
           "followUpPoolId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "personId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "One person in the people bank, instead of a personality. Exactly one of personalityId and personId."
           }
         },
         "required": [
           "id",
-          "personalityId",
           "question",
           "choices",
           "followUpPoolId"

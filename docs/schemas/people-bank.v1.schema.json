@@ -29,13 +29,41 @@
           },
           "color": {
             "type": "string",
-            "pattern": "^#[0-9a-fA-F]{6}$"
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Shown with the label. Not used when capital is given; required without it."
+          },
+          "capital": {
+            "enum": [
+              "competence",
+              "warmth",
+              "assertiveness",
+              "conventionality"
+            ],
+            "description": "The social capital this type stands for. Its bar color is the type's color."
+          },
+          "socialCapital": {
+            "type": "object",
+            "description": "Preset ranges for everyone of this type. A person's own ranges win, axis by axis.",
+            "properties": {
+              "competence": {
+                "$ref": "#/$defs/socialRanges"
+              },
+              "warmth": {
+                "$ref": "#/$defs/socialRanges"
+              },
+              "assertiveness": {
+                "$ref": "#/$defs/socialRanges"
+              },
+              "conventionality": {
+                "$ref": "#/$defs/socialRanges"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
           "id",
-          "label",
-          "color"
+          "label"
         ],
         "additionalProperties": false
       },
@@ -125,6 +153,12 @@
               }
             },
             "additionalProperties": false
+          },
+          "manner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "description": "How this person speaks in AI chat. Without it, the personality's label is used."
           }
         },
         "required": [

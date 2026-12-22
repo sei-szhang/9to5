@@ -2,11 +2,12 @@ import type { Rng } from "../core";
 
 /**
  * Social capital (round-3 item 37, SCR-090): four axes the player builds up in a run by talking
- * to coworkers. Each runs from -100 to +100 and starts at 0. An award moves every axis by up to {@link SOCIAL_DELTA_MAX} points;
- * a coworker awards at most {@link SOCIAL_AWARD_CAP} times per run. With an LLM the award comes
- * from a scoring prompt on the player's last chat message; without one, the
- * coworker asks a question from the social question bank and the chosen answer rolls from one of
- * the coworker's three preset ranges per axis ("Test social interaction", SCR-160). Pure: no DOM.
+ * to coworkers. Each runs from -100 to +100 and starts at 0. An award moves every axis by up to
+ * {@link SOCIAL_DELTA_MAX} points. There are two sources. "Test social interaction" (SCR-160):
+ * the coworker asks a question from the social question bank and the chosen answer rolls from one
+ * of their three preset ranges per axis, at most {@link SOCIAL_AWARD_CAP} times per run. With an
+ * LLM connected, one scored chat per coworker per day counts as well (SCR-671), at
+ * {@link AI_CHAT_AWARD_FACTOR} of its points. Pure: no DOM.
  */
 
 export const SOCIAL_AXES = ["competence", "warmth", "assertiveness", "conventionality"] as const;
@@ -31,8 +32,13 @@ export const SOCIAL_MIN = -100;
 export const SOCIAL_MAX = 100;
 /** Largest delta of one award on one axis. */
 export const SOCIAL_DELTA_MAX = 10;
-/** Awards a coworker gives per run (Shen's answer: per run, not per day). */
+/** "Test social interaction" awards a coworker gives per run (per run, not per day). */
 export const SOCIAL_AWARD_CAP = 3;
+/**
+ * Share of a scored AI chat's points that counts (SCR-671): about half an offline question, so
+ * players without an AI model are not left behind. Change this one value to retune it.
+ */
+export const AI_CHAT_AWARD_FACTOR = 0.5;
 /** Range used for a coworker the people bank gives no preset ranges. */
 export const DEFAULT_SOCIAL_RANGE: SocialRange = { min: -1, max: 1 };
 
@@ -224,6 +230,29 @@ export function dampenHalo(s: SocialScores): SocialScores {
   if (!SOCIAL_AXES.every((a) => s[a] > 0)) return s;
   const lowest = SOCIAL_AXES.reduce((m, a) => (s[a] < s[m] ? a : m), SOCIAL_AXES[0]);
   return { ...s, [lowest]: 0 };
+}
+
+/**
+ * The scorer's points held within a type's ranges: no gain above an axis's highest preset and no
+ * loss below its lowest. An axis scored 0 stays 0, and one without ranges is left as it is.
+ */
+export function boundScores(s: SocialScores, preset: Partial<SocialRanges>): SocialScores {
+  const out = zeroScores();
+  for (const a of SOCIAL_AXES) {
+    const rs = preset[a];
+    out[a] = rs?.length
+      ? clampInt(s[a], Math.min(0, ...rs.map((r) => r.min)), Math.max(0, ...rs.map((r) => r.max)))
+      : s[a];
+  }
+  return out;
+}
+
+/** An AI chat's points scaled by {@link AI_CHAT_AWARD_FACTOR}, halves rounded away from zero. */
+export function scaleChatScores(s: SocialScores): SocialScores {
+  const out = zeroScores();
+  for (const a of SOCIAL_AXES)
+    out[a] = Math.sign(s[a]) * Math.round(Math.abs(s[a]) * AI_CHAT_AWARD_FACTOR);
+  return out;
 }
 
 /** One award, as the run keeps it. */

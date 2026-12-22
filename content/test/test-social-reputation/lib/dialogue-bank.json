@@ -240,6 +240,94 @@
         }
       ],
       "followUpPoolId": "quality-follow-up"
+    },
+    {
+      "id": "kitchen-rota",
+      "personalityId": "host",
+      "question": "The kitchen rota is empty again. What do we do?",
+      "choices": [
+        {
+          "id": "fill",
+          "text": "Put my name down for this week.",
+          "reward": {
+            "reputation": 5,
+            "percent": 75
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 25
+          }
+        },
+        {
+          "id": "ask",
+          "text": "Ask around at lunch.",
+          "reward": {
+            "reputation": 3,
+            "percent": 85
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 15
+          }
+        },
+        {
+          "id": "ignore",
+          "text": "Someone else will sort it.",
+          "reward": {
+            "reputation": 8,
+            "percent": 30
+          },
+          "penalty": {
+            "reputation": -6,
+            "percent": 70
+          }
+        }
+      ],
+      "followUpPoolId": "quality-follow-up"
+    },
+    {
+      "id": "birthday-cake",
+      "personalityId": "host",
+      "question": "It is a colleague's birthday. Cake at three?",
+      "choices": [
+        {
+          "id": "join",
+          "text": "Yes, I will gather the team.",
+          "reward": {
+            "reputation": 5,
+            "percent": 75
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 25
+          }
+        },
+        {
+          "id": "card",
+          "text": "A card is enough this time.",
+          "reward": {
+            "reputation": 3,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 20
+          }
+        },
+        {
+          "id": "work",
+          "text": "We have too much to do.",
+          "reward": {
+            "reputation": 7,
+            "percent": 35
+          },
+          "penalty": {
+            "reputation": -6,
+            "percent": 65
+          }
+        }
+      ],
+      "followUpPoolId": "quality-follow-up"
     }
   ]
 }

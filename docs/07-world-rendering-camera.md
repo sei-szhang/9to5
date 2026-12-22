@@ -92,7 +92,7 @@ start computer, coworkers, teal diamond usable item, purple calendar meeting roo
 with text, red padlock for a locked door the player came near (green once open). Clicking a room,
 door, stair, elevator, person or item opens a popup with what and where it is, who is in an explored
 room, any lock state met, and **Go here** / **Go to <floor>** (walking there across floors, one
-connector at a time; input cancels).
+connector at a time; input cancels). A compact legend under the map names the symbols.
 
 ## 9. Performance
 

@@ -42,28 +42,32 @@
     display: none;
   }
 
-  /* Top left: a small avatar, points and reputation; social capital as four thin bars. */
+  /* Top left: the same three columns, narrow; social capital keeps its names, not numbers. */
   .avatarhud {
+    --hud-h: 3.25rem;
     top: var(--space-2);
     left: var(--space-2);
-    max-width: calc(100% - 9rem);
-  }
-  .avatarhud__avatar svg {
-    width: 40px;
-    height: 40px;
+    gap: var(--space-1);
   }
   .avatarhud__stats {
-    min-width: 0;
-    width: 8rem;
+    gap: 6px;
+    padding: 2px var(--space-1);
     font-size: var(--text-xs);
+  }
+  .avatarhud__main {
+    gap: 0;
+    min-width: 4.25rem;
   }
   .avatarhud__pts {
     gap: var(--space-2);
+    white-space: nowrap;
   }
   .avatarhud .socialbars--hud {
-    grid-template-columns: repeat(4, 1fr);
+    grid-auto-columns: 2.5rem;
+    column-gap: 6px;
+    row-gap: 2px;
   }
-  .avatarhud .socialbars--hud :is(.statbar__label, .statbar__value, .statbar__poles) {
+  .avatarhud .socialbars--hud :is(.statbar__value, .statbar__poles) {
     display: none;
   }
 
@@ -243,5 +247,12 @@
   .app:has(.play :is(.computer, .play__scrim, .play__map-scrim, [aria-modal="true"])) .ui-toasts {
     top: auto;
     bottom: var(--space-2);
+  }
+}
+
+/* A narrow upright phone has no room to enlarge the player block beside the minimap. */
+@media (max-width: 30rem) {
+  .play .avatarhud {
+    zoom: min(var(--ui-scale, 1), 1);
   }
 }

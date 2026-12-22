@@ -77,6 +77,28 @@ describe("Fetch tasks", () => {
     expect(g.notifications.at(-1)?.text).toContain("Task complete");
   });
 
+  it("the inventory log says what was picked up and delivered, when and where (SCR-340)", () => {
+    const g = new Playtest(s);
+    acceptParcel(g);
+    g.walkToPickup(PICKUP);
+    g.pickUp(PICKUP);
+    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    g.run.turnIn("mira-at-office");
+    expect(g.run.inventory.map((e) => [e.action, e.item, e.floorId, e.spaceId, e.to])).toEqual([
+      ["picked-up", "Parcel", "f1-floor", "f1-office-west", undefined],
+      [
+        "delivered",
+        "Parcel",
+        expect.any(String),
+        expect.any(String),
+        expect.stringMatching(/Mira/),
+      ],
+    ]);
+    expect(g.run.inventory[1]?.minute).toBeGreaterThanOrEqual(
+      g.run.inventory[0]?.minute ?? Infinity,
+    );
+  });
+
   it("abandoning while carrying drops the item and a new pickup is needed", () => {
     const g = new Playtest(s);
     const id = acceptParcel(g);
@@ -86,6 +108,7 @@ describe("Fetch tasks", () => {
     g.run.abandon(id);
     expect(g.run.carried()).toEqual([]);
     expect(g.tasks("abandoned").map((a) => a.id)).toEqual([id]);
+    expect(g.run.inventory.map((e) => e.action)).toEqual(["picked-up", "dropped"]);
     expect(g.walkToCoworker("mira-at-office")).toBe(true);
     expect(g.run.turnIn("mira-at-office")).toEqual([]);
     expect(g.run.ep).toBe(0);
@@ -98,6 +121,7 @@ describe("Fetch tasks", () => {
     g.pickUp(PICKUP);
     g.skipTo(0, 17 * 60);
     expect(g.tasks("expired").map((a) => a.id)).toEqual([id]);
+    expect(g.run.inventory.map((e) => e.action)).toEqual(["picked-up", "dropped"]);
     expect(g.run.carried()).toEqual([]);
   });
 
@@ -111,6 +135,7 @@ describe("Fetch tasks", () => {
     expect(g.run.carried()).toEqual([]);
     g.run.restore(snap);
     expect(g.run.carried().map((a) => a.id)).toEqual([id]);
+    expect(g.run.inventory.map((e) => e.action)).toEqual(["picked-up"]);
   });
 });
 

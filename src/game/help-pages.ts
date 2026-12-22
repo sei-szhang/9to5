@@ -36,7 +36,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "Click or tap the floor to walk there; click a computer, coworker, stairs or elevator to use it.",
       "WASD or the arrow keys move you; right-drag turns the camera; the mouse wheel zooms.",
-      "Esc opens the Menu. M map, T tasks, C calendar, Enter chat, G settings.",
+      "Esc opens the Menu. M map, T tasks, C calendar, H character sheet, Enter chat, G settings.",
       "On the map, click or tap a room, door, stairs or person for details and to walk there.",
       "Items you can use, like a supply shelf or your computer, have a USE label on the floor in front of them and a symbol on the maps.",
       "The eye button switches to first person, where A/D turn and the chat reaches whoever you face.",
@@ -52,6 +52,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Accepted tasks stay active until you finish them, abandon them or their deadline passes.",
       "Stuck? Task Help Request lets you ask for a hint; it then needs a cooldown before you can ask again.",
       "Closing a task window does not abandon it. Reopen it from the task list.",
+      "For errands, the character sheet (H) has an Inventory tab: what you carry, and when and where you picked up and delivered each item.",
       "Some tasks form an epic: finish one to open the next. The task list shows the epic with your progress, and finishing all of it can pay a reward. A step that is not open yet says what to do, and so do the people it involves.",
     ],
     diagram: "tasks",

@@ -102,6 +102,7 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await check("hud");
       await open("KeyT", "Tasks");
       await open("KeyC", "Calendar");
+      await open("KeyH", "Character sheet", "sheet");
       await page.getByRole("button", { name: "Menu", exact: true }).click();
       await page.getByRole("menuitem", { name: /^Chat/ }).click();
       await page.getByRole("region", { name: "Chat window" }).waitFor({ timeout });

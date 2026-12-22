@@ -7,8 +7,9 @@ import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
 /**
- * Top-left player block (round-3 item 22): the avatar (click for the character sheet), EP and PP
- * as numbers, a Reputation bar and the four social capital bars under it (SCR-090).
+ * Top-left player block (round-3 item 22): the avatar (click for the character sheet) beside one
+ * box of the same height with three columns (SCR-341): EP, PP and Reputation; Skill and Vibe;
+ * Power and Rules.
  */
 export function AvatarHud(props: {
   readonly player: PlayerCard;
@@ -36,29 +37,22 @@ export function AvatarHud(props: {
         data-testid="avatar-button"
         onClick={props.onOpenSheet}
       >
-        <Avatar look={player.person} size={56} label={player.name} />
+        <Avatar look={player.person} size={64} label={player.name} />
       </button>
       {run && rep ? (
         <div class="avatarhud__stats">
-          <p class="avatarhud__pts">
-            <span>
-              EP <strong data-testid="hud-ep">{String(run.ep)}</strong>
-            </span>
-            <span>
-              PP <strong data-testid="hud-pp">{String(run.pp)}</strong>
-            </span>
-          </p>
-          <StatBar label="Rep" value={run.reputation} min={rep.min} max={rep.max} />
-          <SocialBars values={run.social} variant="hud" />
-          {run.carried().length > 0 ? (
-            <p class="avatarhud__carry" data-testid="hud-carrying">
-              Carrying:{" "}
-              {run
-                .carried()
-                .map((a) => run.itemLabel(a) ?? "item")
-                .join(", ")}
+          <div class="avatarhud__main">
+            <p class="avatarhud__pts">
+              <span>
+                EP <strong data-testid="hud-ep">{String(run.ep)}</strong>
+              </span>
+              <span>
+                PP <strong data-testid="hud-pp">{String(run.pp)}</strong>
+              </span>
             </p>
-          ) : null}
+            <StatBar label="Rep" value={run.reputation} min={rep.min} max={rep.max} />
+          </div>
+          <SocialBars values={run.social} variant="hud" />
         </div>
       ) : null}
     </div>

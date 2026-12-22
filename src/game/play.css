@@ -805,35 +805,53 @@
 
 /* Avatar HUD and character sheet (round-3 item 22). */
 .avatarhud {
+  /* The avatar frame and the stats box share this height (SCR-341). */
+  --hud-h: 4.25rem;
   position: absolute;
   top: var(--space-4);
   left: var(--space-4);
   display: flex;
   gap: var(--space-2);
   align-items: flex-start;
-  max-width: 14rem;
 }
 .avatarhud__avatar {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--hud-h);
+  height: var(--hud-h);
   padding: 0;
   border: 2px solid var(--color-line-strong);
   border-radius: var(--radius-md);
-  background: transparent;
+  overflow: hidden;
+  background: #2b3340;
   cursor: pointer;
   line-height: 0;
+}
+.avatarhud__avatar svg {
+  width: 100%;
+  height: 100%;
 }
 .avatarhud__avatar:hover,
 .avatarhud__avatar:focus-visible {
   border-color: var(--color-accent);
 }
 .avatarhud__stats {
-  display: grid;
-  gap: var(--space-1);
-  min-width: 7rem;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  height: var(--hud-h);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   background: rgb(0 0 0 / 0.45);
   color: #fff;
   font-size: var(--text-sm);
+  line-height: 1.2;
+}
+.avatarhud__main {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 6rem;
 }
 .avatarhud__pts,
 .charsheet__pts {
@@ -1011,7 +1029,12 @@
   display: grid;
   gap: var(--space-1);
 }
+/* Two columns: Skill over Vibe, then Power over Rules. */
 .socialbars--hud {
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: 4.5rem;
+  column-gap: var(--space-3);
   font-size: 0.85em;
 }
 .socialbars--full {
@@ -1087,8 +1110,22 @@
   z-index: 30;
 }
 
-.avatarhud__carry {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: #ffd27a;
+/* Inventory tab of the character sheet (SCR-340). */
+.inventory h3 {
+  margin: 0 0 var(--space-1);
+}
+.inventory__carried {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-4);
+}
+.inventory__scroll {
+  max-height: 16rem;
+  overflow: auto;
+}
+.inventory td {
+  vertical-align: top;
+}
+.inventory__task {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
 }

@@ -50,6 +50,15 @@ export function AvatarHud(props: {
           </p>
           <StatBar label="Rep" value={run.reputation} min={rep.min} max={rep.max} />
           <SocialBars values={run.social} variant="hud" />
+          {run.carried().length > 0 ? (
+            <p class="avatarhud__carry" data-testid="hud-carrying">
+              Carrying:{" "}
+              {run
+                .carried()
+                .map((a) => run.itemLabel(a) ?? "item")
+                .join(", ")}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>

@@ -549,3 +549,20 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A coworker placement may set `greets: true`. Once per game day each greeter says hello to the player: a coworker who is walking greets when the player is inside their frontal cone (35° half angle, 4 m, same room), one who stands still (including a walker between walks) greets when the player is within 2.5 m in the same room. The line is drawn from a dialogue-bank line pool with `use: "greeting"` and the coworker's personality, on a stream of the run seed, coworker and day, with no LLM. It shows as a speech bubble over their head and a line in the chat. A greeting does not count as a conversation (no EP, no NPC interaction entry, no social capital). Loader check: a greeter's personality must have a greeting pool with lines.
 - Reason: Human feedback round 3 item 35.
 - Impact on other modules / phases: `workweek` (`greeting.ts`, `WorkWeekRun.greetingLine`, types, checks), `game` (session checks greetings each frame after the walkers move and calls `onGreet`; `ChatController.greet`), headless playtest (`greetings`). Schema: optional field and one more enum value (no version bump). The Full Scenario Test and "Test: NPC behaviours" have Devon (stands still) and Theo (walks) greeting, with greeting pools for both personalities.
+
+
+## SCR-190: Fetch tasks (pick up, carry, turn in)
+- Date / milestone: 2026-12-21, issue #94.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek/gameplay-design.md ("Tasks", fetch), `task-bank.v1.schema.json` (fetch `recipientKey`), docs/workweek/content-formats.md (object and room bindings).
+- Change: A fetch task now runs the whole loop. The task's `pickupKey` names an object binding (a placement); using that furnishing within reach (a click, 1.8 m) puts the item in the player's hands for every active fetch attempt bound to it, tracked per attempt (a second use gives nothing more). The item shows on the HUD under the social bars ("Carrying: ..."). `recipientKey` may name a person binding (hand it over with a button in that coworker's panel) or a room binding (turning in happens on entering that room). Handing over finishes the task with full quality and pays EP and PP as for any task. Abandoning the task or its expiry drops the item. A fetch task can only be picked up while it is active and before its deadline. The carried flag lives on the attempt, so checkpoints keep it. The task list says where to find the item and whom to take it to.
+- Reason: Fetch tasks could be accepted but never finished (issue #94).
+- Impact on other modules / phases: `workweek` (`WorkWeekRun.pickUp/carried/turnIn/enterRoom/itemLabel`, loader check accepts a room key as recipient), `game` (session pickups and room-change hook, pickup list in the scene, coworker panel, HUD), headless playtest (`walkToPickup`, `pickUp`; stepping reports the room to the run). Content: "Test: NPC behaviours" gains a parcel shelf in the start room and Devon's Monday offer (parcel to Mira); the Full Scenario Test keeps its notebook task (Mira, Tuesday, Reputation 45 or less). No schema change.
+
+## SCR-191: "Updated" compares timestamps
+- Date / milestone: 2026-12-21, round-3 follow-up to SCR-150.
+- Status: implemented-pending-spec
+- Spec sections affected: docs/scenario-folders.md (`.scnr` `modified`).
+- Change: `modified` in a `.scnr` is written as a full ISO timestamp (the editor does this on save; threads that change a preset set the current time). The lobby shows "Updated" when `modified` is later than `lastPlayed`, so a change made after a run started shows even on the same day. A date-only `modified` still loads and counts as midnight UTC.
+- Reason: Same-day changes to a preset never showed as Updated.
+- Impact on other modules / phases: `app/scenarios` (`badges.ts`, editor save). Every preset's `modified` was bumped.

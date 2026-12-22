@@ -20,9 +20,15 @@ describe("New and Updated badges", () => {
   it("updated after the last play is updated; same day or earlier is not", () => {
     const played = "2026-12-21T10:00:00.000Z";
     expect(scenarioBadge("2026-12-22", played)).toBe("updated");
-    expect(scenarioBadge("2026-12-21", played)).toBeUndefined();
+    expect(scenarioBadge("2026-12-21", played)).toBeUndefined(); // midnight, before the run
     expect(scenarioBadge("2026-12-01", played)).toBeUndefined();
     expect(scenarioBadge(undefined, played)).toBeUndefined();
+  });
+  it("a same-day change after the last run shows as updated", () => {
+    const played = "2026-12-21T10:00:00.000Z";
+    expect(scenarioBadge("2026-12-21T10:00:01.000Z", played)).toBe("updated");
+    expect(scenarioBadge("2026-12-21T09:59:59.000Z", played)).toBeUndefined();
+    expect(scenarioBadge("2026-12-21T10:00:00.000Z", played)).toBeUndefined();
   });
   it("floor plans saved in the browser carry no badge", () => {
     expect(rowBadge(row("b", "saved"), undefined)).toBeUndefined();

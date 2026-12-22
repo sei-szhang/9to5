@@ -26,18 +26,27 @@ export function filterRows(
 /** A scenario never played is "new"; one updated after it was last played is "updated". */
 export type ScenarioBadge = "new" | "updated";
 
+/** A `.scnr` date or ISO timestamp as milliseconds; a date-only value counts as midnight UTC. */
+function stamp(value: string): number {
+  return Date.parse(value);
+}
+
 /**
- * The badge of a scenario. `updated` is the `.scnr` `modified` date (`YYYY-MM-DD`, set when a
- * preset is changed or a scenario is saved in the editor); `lastPlayed` is the ISO time its last
- * run started. A scenario changed on the same day it was played does not count as updated.
+ * The badge of a scenario. `updated` is the `.scnr` `modified` timestamp (a full ISO time, set when
+ * a preset is changed or a scenario is saved in the editor; an old date-only value counts as
+ * midnight UTC); `lastPlayed` is the ISO time its last run started. A change made after the last
+ * run started shows "updated", even on the same day.
  */
 export function scenarioBadge(
   updated: string | undefined,
   lastPlayed: string | undefined,
 ): ScenarioBadge | undefined {
   if (!lastPlayed) return "new";
-  if (updated && updated > lastPlayed.slice(0, 10)) return "updated";
-  return undefined;
+  if (!updated) return undefined;
+  const u = stamp(updated);
+  const p = stamp(lastPlayed);
+  if (Number.isNaN(u) || Number.isNaN(p)) return undefined;
+  return u > p ? "updated" : undefined;
 }
 
 /** The badge of a lobby row (floor plans saved in this browser carry none). */

@@ -303,3 +303,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
   from talk to talk, so the last answer is not always the safe one.
 - The playtest harness can use furniture that has no approach point of its own when the player is
   within reach, as a click in the game does.
+
+## D-780: Settings preview details
+
+- Closing the dialog without saving goes back to the saved settings. All display settings preview (quality and camera turn speed too), not only the three the human named.
+- Data was not in the human's order, so it comes last. The first tab opens, which in the main menu is now Graphics and display.

@@ -1306,3 +1306,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a Meeting Memory level takes an optional `people` list of four faces: a coworker (`personId`) or a person made up for the level (`name`, optional looks). The checker reports an unknown person and two faces with the same name. Without the list four coworkers are drawn as before.
 - Reason: a scenario can use the game to introduce the people of a new floor, or visitors who are not coworkers.
 - Impact on other modules / phases: `workweek` (rules, checks), the minigame view; the puzzle bank schema gains an optional field. Sample: `memory-visitors` in the Full Scenario Test.
+
+## SCR-730: Settings previews, order and the Data tab
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §2.
+- Change: the running game shows a draft's display settings at once (still stored only by Save settings). Tab order is Saves, Controls, Graphics and display, Language model, Game, Log, Data. Data is in the main menu's Settings only. The in-game dialog keeps its top in one place across tabs.
+- Reason: human asked.
+- Impact on other modules / phases: none on data formats.

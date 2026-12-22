@@ -28,6 +28,14 @@
 .play .play__dialog > * {
   max-width: 100%;
 }
+/* Long option rows (UI scale) wrap instead of making a narrow dialog scroll sideways. */
+.play .play__dialog .ui-segmented {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.play .play__scrim--top .play__dialog {
+  max-height: calc((100dvh - var(--dialog-top)) / var(--ui-scale, 1) - 0.5rem);
+}
 
 @media (max-width: 40rem), (max-height: 30rem) {
   /* Tap targets of at least 40 px on screen. */
@@ -143,6 +151,9 @@
   }
 
   /* Dialogs and windows use the whole screen. */
+  .play__scrim--top {
+    --dialog-top: 0.5rem;
+  }
   .play .play__dialog {
     box-sizing: border-box;
     width: calc(100vw / var(--ui-scale, 1) - 1rem);

@@ -126,10 +126,12 @@ export function PlayRoute(props: {
     );
   }
   const settings = services.settings.settings.value;
+  // Display settings follow the Settings dialog's draft, so a change shows before it is saved.
+  const look = services.settings.shown.value;
   return (
     <PlayScreen
       spec={state.spec}
-      graphics={{ ...settings.graphics, uiScale: settings.ui.scale } satisfies PlayGraphics}
+      graphics={{ ...look.graphics, uiScale: look.ui.scale } satisfies PlayGraphics}
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}
       scene={state.scene}

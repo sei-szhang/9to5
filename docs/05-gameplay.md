@@ -99,21 +99,23 @@ with the reason and, if known, when it opens. Walking coworkers ignore locks.
 
 Each under 30 seconds, playable by touch, mouse and keyboard, opened in the computer window with a
 one-line instruction. Levels are banked JSON (schema `schemas/<game>-puzzles-bank.v1.schema.json`);
-every level must be winnable. A partly right result earns PP in proportion and counts as done, not
-solved. Timed games wait while the Help confirm is open.
+every level must be winnable. Every step shows what happened (a mark, a flash or a short movement; reduced-motion
+settings cut the movement), and a game that ends while its window is open keeps its board up under the result. A partly right result earns PP in proportion and counts as done, not
+solved. Timed games wait while the Help confirm is open, and show the time left in one
+shared timer bar at the bottom of the game, the seconds written inside it.
 
 | `gameType` | Play | Quality | Help |
 |---|---|---|---|
 | `sudoku-4x4` (also `sudoku-6x6`) | Fill the grid; not checked until Submit, then locked. 4×4 has 2×2 boxes and 4–6 blanks. | solved or not | fills cells |
 | `inbox-sort` | File each email Urgent or Later before it reaches the end of the belt | share right | files the next 6 |
-| `cable-connect` | 5×5 grid, join three color pairs without crossing | share of cables | lays two |
-| `stapler-timing` | Press while the sweeping marker is in the green zone; 6 presses, 3 hits win, 30 s | hits / 3 | zone ×2.5 (max 80 %) |
+| `cable-connect` | 5×5 grid, join three color pairs without crossing (drawn as cables), then **Submit** | share of cables | lays two |
+| `stapler-timing` | Press while the sweeping marker is in the green zone; 6 presses, 3 hits win, 30 s. An arrow under the bar marks where each press landed | hits / 3 | zone ×2.5 (max 80 %) |
 | `spreadsheet-sum` | Each round, pick the two cells that add to the target (exactly one pair) | share of rounds | greys wrong cells |
-| `meeting-memory` | Flip two cards, match four coworker pairs within the time | pairs / 4 | shows all for 2 s |
-| `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last | solved or not | all but last two moves |
-| `coffee-run` | Three lanes; dodge obstacles carrying coffee | 1 − hits / obstacles | one obstacle left |
-| `spot-the-typo` | Click the three typos in a memo; three misses end it | typos found | highlights two |
-| `calendar-tetris` | Fit every meeting block into the day grid | all placed or not | places all but one |
+| `meeting-memory` | Flip two cards, match four coworker pairs within the time; a face-up card shows the first name | pairs / 4 | shows all for 2 s |
+| `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last; sheets slide, and those that can move are outlined | solved or not | all but last two moves |
+| `coffee-run` | Three lanes; dodge 5–20 obstacles carrying coffee | 1 − hits / obstacles | one obstacle left |
+| `spot-the-typo` | Mark up to three words in a memo, then **Submit**; a tap on a marked word unmarks it | typos found | highlights two |
+| `calendar-tetris` | Drag every meeting block into the day grid (or pick it and tap where it starts); a placed one can be dragged or tapped back | all placed or not | places all but one |
 
 ## 8. Coworkers
 

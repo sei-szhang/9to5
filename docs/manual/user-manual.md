@@ -67,18 +67,18 @@ avatar you play.
 
 ### Test scenarios that show one feature each
 
-| Test scenario                     | What to try there                                          |
-| --------------------------------- | ---------------------------------------------------------- |
-| Full Scenario Test                | Most features, on three floors, in two variants.           |
-| Test: Minigames                   | All the minigames by mail, to **Play** and **Play again**. |
-| Test: Social & reputation         | Work talks, social capital and personality types.          |
-| Test: Meetings                    | Invitations and meetings from 9:10.                        |
-| Test: Access                      | Locked doors and floors, and the ways to open them.        |
-| Test: Epics                       | A chain of three tasks.                                    |
-| Test: NPC behaviours              | Coworkers who walk around, change floors and greet you.    |
-| Test: Objectives                  | Daily objectives, and stronger and weaker avatars.         |
-| Test: Places, going home, endings | Tasks at a place, leaving early and an ending.             |
-| Blueprint Schema                  | A building only, for walking around.                       |
+| Test scenario                     | What to try there                                       |
+| --------------------------------- | ------------------------------------------------------- |
+| Full Scenario Test                | Most features, on three floors, in two variants.        |
+| Test: Minigames                   | All ten minigames: a coworker each, or all by mail.     |
+| Test: Social & reputation         | Work talks, social capital and personality types.       |
+| Test: Meetings                    | Invitations and meetings from 9:10.                     |
+| Test: Access                      | Locked doors and floors, and the ways to open them.     |
+| Test: Epics                       | A chain of three tasks.                                 |
+| Test: NPC behaviours              | Coworkers who walk around, change floors and greet you. |
+| Test: Objectives                  | Daily objectives, and stronger and weaker avatars.      |
+| Test: Places, going home, endings | Tasks at a place, leaving early and an ending.          |
+| Blueprint Schema                  | A building only, for walking around.                    |
 
 ## The screen
 
@@ -247,20 +247,21 @@ Each takes under half a minute and works by touch or mouse. Closing the window k
 A partly right result counts as done and pays part of the PP, but it does not open a lock.
 
 Some minigame offers can be replayed. They say **Play** and open at once, and when you finish,
-**Play again** draws a new puzzle until the deadline or 5 PM. Every play pays.
+**Play again** draws a new puzzle until the deadline or 5 PM. Every play pays. A timed game shows
+the time left in a bar at its bottom.
 
-| Game            | What you do                                                          | Help                           |
-| --------------- | -------------------------------------------------------------------- | ------------------------------ |
-| Sudoku          | Fill the grid. It is checked when you submit.                        | Fills most of the board        |
-| Inbox Sort      | Swipe, tap or use ← → to file each email as Urgent or Later in time. | Files the next six emails      |
-| Cable Connect   | Drag or tap to join each pair of ports without crossing.             | Lays two of the three cables   |
-| Stapler Timing  | Press **Staple!** or Space in the green zone. Three hits win.        | Widens the green zone          |
-| Spreadsheet Sum | Pick the two cells that add up to the target.                        | Greys out the wrong cells      |
-| Meeting Memory  | Flip two cards at a time to match pairs of coworkers.                | Shows every card for 2 seconds |
-| Copier Jam      | Tap sheets to slide them into order, 1 to 8.                         | Makes all but the last moves   |
-| Spot the Typo   | Tap the three typos in a memo. Three wrong taps end it.              | Highlights two typos           |
-| Coffee Run      | Change lane with ◀ ▶ or ← → to dodge what is in the hallway.         | Clears all but one obstacle    |
-| Calendar Tetris | Pick a meeting, then tap where it starts, until all fit.             | Places all but one meeting     |
+| Game            | What you do                                                               | Help                           |
+| --------------- | ------------------------------------------------------------------------- | ------------------------------ |
+| Sudoku          | Fill the grid. It is checked when you submit.                             | Fills most of the board        |
+| Inbox Sort      | Swipe, tap or use ← → to file each email as Urgent or Later in time.      | Files the next six emails      |
+| Cable Connect   | Drag or tap to join each pair of ports without crossing, then **Submit**. | Lays two of the three cables   |
+| Stapler Timing  | Press **Staple!** or Space in the green zone. Three hits win.             | Widens the green zone          |
+| Spreadsheet Sum | Pick the two cells that add up to the target.                             | Greys out the wrong cells      |
+| Meeting Memory  | Flip two cards at a time to match pairs of coworkers.                     | Shows every card for 2 seconds |
+| Copier Jam      | Tap sheets to slide them into order, 1 to 8.                              | Makes all but the last moves   |
+| Spot the Typo   | Mark the three typos in a memo, then **Submit**.                          | Highlights two typos           |
+| Coffee Run      | Change lane with ◀ ▶ or ← → to dodge what is in the hallway.              | Clears all but one obstacle    |
+| Calendar Tetris | Drag each meeting onto the day, or pick it and tap where it starts.       | Places all but one meeting     |
 
 Cable Connect, Spreadsheet Sum, Inbox Sort, Stapler Timing, Meeting Memory, Spot the Typo and
 Coffee Run can be partly right. Sudoku, Copier Jam and Calendar Tetris are all or nothing.

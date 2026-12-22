@@ -16,194 +16,153 @@
   ],
   "people": [
     {
-      "id": "devon",
-      "name": "Devon Hale",
-      "title": "Delivery lead",
+      "id": "sam",
+      "name": "Sam Sudoku",
+      "title": "Sudoku",
       "personalityId": "delivery-focused",
       "person": {
         "height": "tall",
-        "size": "large",
+        "size": "medium",
         "skinColor": "#c68642",
         "clothingColor": "#C46A39",
         "hair": true,
-        "hairColor": "#2b1b12",
+        "hairColor": "#000000",
         "face": "happy"
-      },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "warmth": [
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 2
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 1
-          }
-        ]
       }
     },
     {
-      "id": "mira",
-      "name": "Mira Chen",
-      "title": "Quality engineer",
+      "id": "ivy",
+      "name": "Ivy Inbox",
+      "title": "Inbox Sort",
       "personalityId": "risk-aware",
       "person": {
         "height": "short",
-        "size": "small",
+        "size": "medium",
         "skinColor": "#f1c9a5",
         "clothingColor": "#4C78B8",
-        "hair": false,
-        "hairColor": "#000000",
+        "hair": true,
+        "hairColor": "#d9b45a",
         "face": "neutral"
-      },
-      "socialCapital": {
-        "competence": [
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": 1,
-            "max": 3
-          }
-        ],
-        "warmth": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 1
-          }
-        ],
-        "assertiveness": [
-          {
-            "min": -2,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 0
-          },
-          {
-            "min": -1,
-            "max": 1
-          }
-        ],
-        "conventionality": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 2
-          }
-        ]
       }
     },
     {
-      "id": "sam",
-      "name": "Sam Ortiz",
-      "title": "Facilities coordinator",
-      "personalityId": "risk-aware",
+      "id": "cal",
+      "name": "Cal Cables",
+      "title": "Cable Connect",
+      "personalityId": "delivery-focused",
       "person": {
         "height": "medium",
-        "size": "medium",
+        "size": "small",
         "skinColor": "#8d5524",
         "clothingColor": "#5B8C5A",
         "hair": true,
-        "hairColor": "#d9b45a",
+        "hairColor": "#6b3e26",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "stan",
+      "name": "Stan Stapler",
+      "title": "Stapler Timing",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#8C5B9E",
+        "hair": false,
+        "hairColor": "#2b1b12",
         "face": "sad"
-      },
-      "socialCapital": {
-        "warmth": [
-          {
-            "min": 1,
-            "max": 3
-          },
-          {
-            "min": 1,
-            "max": 2
-          },
-          {
-            "min": 0,
-            "max": 3
-          }
-        ],
-        "conventionality": [
-          {
-            "min": -1,
-            "max": 1
-          },
-          {
-            "min": 0,
-            "max": 1
-          },
-          {
-            "min": -1,
-            "max": 2
-          }
-        ]
+      }
+    },
+    {
+      "id": "shay",
+      "name": "Shay Sheets",
+      "title": "Spreadsheet Sum",
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "short",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#B84C5F",
+        "hair": true,
+        "hairColor": "#000000",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "mel",
+      "name": "Mel Memory",
+      "title": "Meeting Memory",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#3F8F8A",
+        "hair": true,
+        "hairColor": "#d9b45a",
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "kit",
+      "name": "Kit Copier",
+      "title": "Copier Jam",
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#A67C2E",
+        "hair": true,
+        "hairColor": "#6b3e26",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "cody",
+      "name": "Cody Coffee",
+      "title": "Coffee Run",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#6B6FB5",
+        "hair": true,
+        "hairColor": "#2b1b12",
+        "face": "sad"
+      }
+    },
+    {
+      "id": "tess",
+      "name": "Tess Typo",
+      "title": "Spot the Typo",
+      "personalityId": "delivery-focused",
+      "person": {
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#c68642",
+        "clothingColor": "#C2577A",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "cam",
+      "name": "Cam Calendar",
+      "title": "Calendar Tetris",
+      "personalityId": "risk-aware",
+      "person": {
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#557A95",
+        "hair": true,
+        "hairColor": "#d9b45a",
+        "face": "neutral"
       }
     }
   ]

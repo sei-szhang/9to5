@@ -142,56 +142,67 @@ describe("minigames (SCR-500)", () => {
   });
 });
 
-describe("starting a task in the coworker's dialog (SCR-641)", () => {
-  it.each([
-    ["devon-at-office", "minigame"],
-    ["mira-at-office", "trivia"],
-  ])("%s: an accepted %s task can be started until it is finished", (coworker, type) => {
-    const g = new Playtest(testMinigames());
+const GAME_TYPES = ["sudoku-4x4", ...MINIGAME_TYPES];
+
+/** The one coworker of Test: Minigames who hands out this game. */
+function coworkerFor(scenario: Scenario, gameType: string): string {
+  const game = gameType === "sudoku-4x4" ? "sudoku" : gameType;
+  const found = scenario.files.setup.coworkerPlacements.find((c) => c.id.endsWith(`-${game}`));
+  if (!found) throw new Error(`no coworker for ${gameType}`);
+  return found.id;
+}
+
+/** Wins the attempt, Sudoku from its bank's solution. */
+function win(g: Playtest, scenario: Scenario, id: string): string | undefined {
+  const sudoku = g.run.attempts.get(id)?.sudoku;
+  if (!sudoku) return g.playGame(id);
+  const level = scenario.files.puzzleBanks
+    .flatMap((b) => b.puzzles as readonly SudokuPuzzle[])
+    .find((p) => p.id === sudoku.puzzleId);
+  g.run.setBoard(id, level?.solution ?? []);
+  return g.run.submitSudoku(id);
+}
+
+describe("Test: Minigames", () => {
+  const scenario = testMinigames();
+
+  it("has one coworker per game, all in the room where the player starts", () => {
+    const { coworkerPlacements } = scenario.files.setup;
+    expect(coworkerPlacements).toHaveLength(GAME_TYPES.length);
+    expect(new Set(coworkerPlacements.map((c) => c.spaceId))).toEqual(new Set(["f1-office-west"]));
+  });
+
+  it.each(GAME_TYPES)("%s: offered right away, started from the dialog, played again", (type) => {
+    const g = new Playtest(scenario);
+    g.skipTo(0, 9 * 60 + 5);
+    const coworker = coworkerFor(scenario, type);
     expect(g.walkToCoworker(coworker)).toBe(true);
     const offer = g.talkTo(coworker)?.offer;
-    expect(offer?.task.activity.type).toBe(type);
-    expect(g.run.startableFrom(coworker)).toEqual([]);
+    expect(offer?.task.activity).toMatchObject({ gameType: type, repeatable: true });
     const a = g.run.accept(offer?.id ?? "");
+    expect(g.run.startableFrom(coworker)).toEqual([a]);
+    expect(win(g, scenario, a?.id ?? "")).toBe("solved");
+    expect(g.run.replay(a?.id ?? "")).toBeDefined();
+    expect(win(g, scenario, a?.id ?? "")).toBe("solved");
+  });
+
+  it("also mails all ten games on Monday", () => {
+    const g = new Playtest(scenario);
+    g.skipTo(0, 9 * 60 + 5);
+    for (const type of GAME_TYPES) {
+      const a = g.accept(`offer-${type === "sudoku-4x4" ? "sudoku" : type}`);
+      expect(a?.offer.task.activity, type).toMatchObject({ gameType: type, repeatable: true });
+      expect(win(g, scenario, a?.id ?? ""), type).toBe("solved");
+    }
+  });
+
+  it("drops an abandoned task from the dialog", () => {
+    const g = new Playtest(scenario);
+    const coworker = coworkerFor(scenario, "copier-jam");
+    g.walkToCoworker(coworker);
+    const a = g.run.accept(g.talkTo(coworker)?.offer?.id ?? "");
     expect(g.run.startableFrom(coworker)).toEqual([a]);
     g.run.abandon(a?.id ?? "");
     expect(g.run.startableFrom(coworker)).toEqual([]);
-  });
-});
-
-describe("Test: Minigames", () => {
-  it("offers all ten games on Monday morning, each repeatable and winnable", () => {
-    const dir = "content/test/test-minigames/";
-    const load = loadPackage(
-      (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
-      "test-minigames.scnr",
-      {
-        asset: (p) => new Uint8Array(readFileSync(dir + p)),
-        now: "2000-01-01T00:00:00.000Z",
-        appVersion: "test",
-      },
-    );
-    if (!load.scenario) throw new Error(JSON.stringify(load.problems));
-    const g = new Playtest(load.scenario);
-    g.skipTo(0, 9 * 60 + 5);
-    const sudoku = g.accept("offer-sudoku");
-    const solveSudoku = (): string | undefined => {
-      const id = sudoku?.id ?? "";
-      const played = g.run.attempts.get(id)?.sudoku;
-      const level = load.scenario?.files.puzzleBanks
-        .flatMap((b) => b.puzzles as readonly SudokuPuzzle[])
-        .find((p) => p.id === played?.puzzleId);
-      g.run.setBoard(id, level?.solution ?? []);
-      return g.run.submitSudoku(id);
-    };
-    expect(solveSudoku()).toBe("solved");
-    expect(g.run.replay(sudoku?.id ?? "")).toBeDefined();
-    expect(solveSudoku()).toBe("solved");
-    for (const type of MINIGAME_TYPES) {
-      const a = g.accept(`offer-${type}`);
-      expect(g.playGame(a?.id ?? ""), type).toBe("solved");
-      expect(g.run.replay(a?.id ?? ""), type).toBeDefined();
-      expect(g.playGame(a?.id ?? ""), type).toBe("solved");
-    }
   });
 });

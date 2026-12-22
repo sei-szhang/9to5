@@ -283,12 +283,17 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - A person with their own greeting pools or work prompts uses only those, so two people of one type can sound different. Once their own prompts are all answered they have no more work talk.
 - A scored chat that comes out neutral does not use up the day.
 
+=======
+## D-740: The easy Coffee Run level (SCR-692)
+
+- 14 obstacles in 20 s (was 5 in 15 s), in lanes that often put the next box where a dodge leads.
+- "Solve button" in the Cable Connect feedback was read as a Submit button, as asked for Spot the Typo.
+
 <<<<<<< HEAD
 ## D-780: Settings preview details
 
 - Closing the dialog without saving goes back to the saved settings. All display settings preview (quality and camera turn speed too), not only the three the human named.
 - Data was not in the human's order, so it comes last. The first tab opens, which in the main menu is now Graphics and display.
-=======
 ## D-750: Choices in the visual avatar editor (SCR-700, SCR-701)
 
 - "Initial values" are shown as what each variant starts this avatar with. They are edited through the avatar's adjustments; a variant's own `start` stays in the variants file.

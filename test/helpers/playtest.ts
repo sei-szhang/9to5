@@ -45,6 +45,7 @@ import { isLastDay, RunStats, scorecardRows, type ScoreRow } from "../../src/gam
 import { applySave, type RunSave } from "../../src/game/Scorecard";
 import {
   epicNotice,
+  openedNotice,
   revealNotice,
   rewardNotice,
   talkNotice,
@@ -159,6 +160,9 @@ export class Playtest {
     });
     this.run.onTalkDone((t) => {
       this.notify("reward", talkNotice(t));
+    });
+    this.run.onTaskOpened((t) => {
+      this.notify("reward", openedNotice(t, this.run.whereToGet(t)));
     });
     this.run.onEpicCompleted((e) => {
       this.notify("reward", epicNotice(e));

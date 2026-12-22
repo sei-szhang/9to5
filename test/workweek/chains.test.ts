@@ -70,6 +70,22 @@ describe("task chains (SCR-240)", () => {
     expect(run.canAccept("mon-stock")).toBe(true);
   });
 
+  it("says where to get the next task, also from a coworker who offers it", () => {
+    const run = newRun();
+    run.advance(0, 540);
+    const task = (id: string): TaskDefinition => FILES.taskBank.tasks.find((t) => t.id === id)!;
+    expect(run.whereToGet(task("setup-sign-in"))).toBe("Ask Devon Hale for it");
+    expect(run.whereToGet(task("setup-stock"))).toBe("Accept it in your Inbox, at your computer");
+    expect(run.whereToGet(task("sudoku-hard"))).toBe("It is not offered again this week");
+    // A coworker who offers a chained task says what comes first instead of staying silent.
+    const files = withTask(FILES, "setup-sign-in", { requires: ["setup-parcel"] });
+    const waiting = new WorkWeekRun(files, 7);
+    waiting.advance(0, 540);
+    expect(waiting.chainHints("devon-at-office")).toEqual([
+      '"Sign in" comes after "Collect your welcome parcel". Finish that first.',
+    ]);
+  });
+
   it("finds circles in requires", () => {
     const looped = withTask(FILES, "setup-sign-in", { requires: ["setup-stock"] });
     expect(requireCycles(looped.taskBank.tasks)).toEqual([

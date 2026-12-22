@@ -702,3 +702,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The softlock check reports an error, which stops saving and playing, only when the player is truly stuck: the start floor is closed, or they can never leave the start room, or only with a reward they may miss. A meeting room, pickup, recipient or coworker that stays out of reach is a warning. The Scenario Editor lists warnings after a save and still saves.
 - Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
 - Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
+
+## SCR-360: Next-step hints for chained tasks
+- Date / milestone: 2026-12-22 / round 3c follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: Task list; coworker dialog; notifications (SCR-240 to SCR-242).
+- Change: A task of an epic that is not accepted yet says where to get it (Inbox, a coworker and room, a later day or mail time, a meeting) instead of "Not accepted yet". A coworker involved in a chained task says what must be finished first, or where to accept it. A notification says when finishing a task makes another available.
+- Reason: Human feedback: it was not clear why "Count the stock with Sam" could not be accepted after the parcel; it was waiting in the Inbox.
+- Impact on other modules / phases: workweek (`whereToGet`, `chainHints`, `onTaskOpened`), game.

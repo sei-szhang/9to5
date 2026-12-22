@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import { ChatController, runSocial, type ChatPerson } from "../../src/game/chat";
-import { decodeSave, encodeSave } from "../../src/game/save-codec";
 import { barFraction } from "../../src/game/StatBar";
 import { coworkerBadges } from "../../src/game/WorkWeekLayer";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN, zeroScores } from "../../src/workweek";
@@ -68,17 +67,10 @@ describe("Social capital (round-3 item 37)", () => {
         (total[axis] + 100) / 200,
       );
     }
-    // The day checkpoint (as saved to storage) keeps the totals and the cap.
-    const save = decodeSave(
-      encodeSave({
-        day: 1,
-        run: g.run.snapshot(),
-        stats: g.stats.snapshot(),
-        discovery: undefined,
-      }),
-    );
+    // Going back to a morning of the run keeps the totals and the cap.
+    const save = structuredClone(g.run.snapshot());
     const g2 = new Playtest(demoScenario());
-    if (save?.run) g2.run.restore(save.run);
+    g2.run.restore(save);
     expect(g2.run.social).toEqual(total);
     expect(g2.run.testSocial(DEVON, 0)).toBeUndefined();
   });

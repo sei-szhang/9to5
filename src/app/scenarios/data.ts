@@ -1,7 +1,6 @@
 import type { StoragePort } from "../../core";
 import { BROWSER_FOLDERS_KEY, loadBrowserFolders } from "./browser";
 import {
-  clearCheckpoint,
   emptyProgress,
   parseProgress,
   PROGRESS_PREFIX,
@@ -14,13 +13,12 @@ import {
  * Files on disk (a connected `content/user/` folder and its `.progress.json` files) are never
  * touched; the Scenario Inspector manages those.
  */
-export type DataCategory = "scenarios" | "progress" | "checkpoints" | "settings" | "folder";
+export type DataCategory = "scenarios" | "progress" | "settings" | "folder";
 
 /** The categories in the order the Data tab shows them. */
 export const DATA_CATEGORIES: readonly DataCategory[] = [
   "scenarios",
   "progress",
-  "checkpoints",
   "settings",
   "folder",
 ];
@@ -32,7 +30,6 @@ export const DATA_LABELS: Readonly<Record<DataCategory, { label: string; what: s
     label: "EP and PP progress",
     what: "EP banks and best PP of browser-stored scenarios",
   },
-  checkpoints: { label: "Checkpoints", what: "Day-end checkpoints a run can continue from" },
   settings: { label: "Settings", what: "Language model, graphics and game settings" },
   folder: { label: "Folder access", what: "The remembered content/user folder (the files stay)" },
 };
@@ -90,18 +87,12 @@ export async function describeData(
   }
   const progress = await allProgress(storage);
   const scored = [...progress.values()].filter((p) => p.ep > 0 || Object.keys(p.best).length > 0);
-  const checkpoints = [...progress.values()].filter((p) => p.checkpoint !== undefined);
   return [
     { id: "scenarios", count: scenarios, summary: plural(scenarios, "scenario") },
     {
       id: "progress",
       count: scored.length,
       summary: plural(scored.length, "scenario") + " with scores",
-    },
-    {
-      id: "checkpoints",
-      count: checkpoints.length,
-      summary: plural(checkpoints.length, "checkpoint"),
     },
     {
       id: "settings",
@@ -127,15 +118,12 @@ export async function resetData(
     await storage.deleteImage(BROWSER_FOLDERS_KEY);
     await loadBrowserFolders(storage);
   }
-  if (has("progress") || has("checkpoints")) {
+  if (has("progress")) {
     for (const [id, p] of await allProgress(storage)) {
-      let next = p;
-      if (has("progress")) next = resetScores(next);
-      if (has("checkpoints")) next = clearCheckpoint(next);
+      const next = JSON.stringify(resetScores(p));
       const key = `${PROGRESS_PREFIX}${id}`;
-      if (JSON.stringify(next) === JSON.stringify(emptyProgress())) await storage.deleteImage(key);
-      else
-        await storage.putImage(key, new Blob([JSON.stringify(next)], { type: "application/json" }));
+      if (next === JSON.stringify(emptyProgress())) await storage.deleteImage(key);
+      else await storage.putImage(key, new Blob([next], { type: "application/json" }));
     }
   }
   if (has("settings")) await actions.resetSettings();

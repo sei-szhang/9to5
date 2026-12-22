@@ -20,8 +20,6 @@ export interface DayEndInfo {
   readonly day: number;
   readonly ep: number;
   readonly pp: number;
-  /** The next morning; undefined after the last day. */
-  readonly save: RunSave | undefined;
 }
 
 /** The save that resumes the morning after `endedDay`. */
@@ -36,18 +34,19 @@ export function daySave(
 
 /**
  * What happens when a day ends, before the scorecard shows (round-3b 12): the day's Reputation is
- * noted, the next morning is saved (not after the last day) and EP, PP and that save are reported.
+ * noted, the next morning is kept for the run on screen (not after the last day) and EP and PP are
+ * reported.
  */
 export function finishDay(
   day: number,
   run: WorkWeekRun | undefined,
   stats: RunStats,
-  save: (endedDay: number) => RunSave,
+  save: (endedDay: number) => unknown,
   report: ((info: DayEndInfo) => void) | undefined,
 ): void {
   stats.endDay(run?.reputation);
-  const next = isLastDay(day) ? undefined : save(day);
-  if (run) report?.({ day, ep: run.ep, pp: run.pp, save: next });
+  if (!isLastDay(day)) save(day);
+  if (run) report?.({ day, ep: run.ep, pp: run.pp });
 }
 
 /** Counts one AI reply on the run and on today's scorecard column. */

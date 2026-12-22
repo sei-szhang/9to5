@@ -150,6 +150,22 @@
                 "day": "thu",
                 "at": "16:00"
               }
+            },
+            {
+              "id": "thu-bench-quiz",
+              "taskId": "bench-quiz",
+              "deadline": {
+                "day": "thu",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "thu-bench-puzzle",
+              "taskId": "bench-puzzle",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
             }
           ]
         }

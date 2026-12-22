@@ -19,6 +19,17 @@ const SLOTS: readonly (readonly [keyof ScenarioPaths, string])[] = [
   ["rules", "9to5-gameplay-rules"],
 ];
 
+/** The files a variant may leave out; a slot it does not name stays undefined. */
+const OPTIONAL_SLOTS: typeof SLOTS = [
+  ["finishes", "9to5-building-finishes"],
+  ["access", "9to5-access"],
+  ["endings", "9to5-endings"],
+  ["decorationBank", "9to5-decoration-bank"],
+  ["socialQuestionBank", "9to5-social-question-bank"],
+  ["imageBank", "9to5-image-bank"],
+  ["pictures", "9to5-picture-layout"],
+];
+
 /** Result of {@link loadScenarioFiles}: the files when every schema check passed. */
 export interface LoadedFiles {
   readonly files: ScenarioFiles | undefined;
@@ -72,28 +83,10 @@ export function loadScenarioFiles(reader: FileReader, list: LoadList): LoadedFil
     }
     return bank;
   });
-  const finishes =
-    paths.finishes !== undefined
-      ? read(reader, paths.finishes, "9to5-building-finishes", problems)
-      : undefined;
-  const access =
-    paths.access !== undefined ? read(reader, paths.access, "9to5-access", problems) : undefined;
-  const decorationBank =
-    paths.decorationBank !== undefined
-      ? read(reader, paths.decorationBank, "9to5-decoration-bank", problems)
-      : undefined;
-  const socialQuestionBank =
-    paths.socialQuestionBank !== undefined
-      ? read(reader, paths.socialQuestionBank, "9to5-social-question-bank", problems)
-      : undefined;
-  const imageBank =
-    paths.imageBank !== undefined
-      ? read(reader, paths.imageBank, "9to5-image-bank", problems)
-      : undefined;
-  const pictures =
-    paths.pictures !== undefined
-      ? read(reader, paths.pictures, "9to5-picture-layout", problems)
-      : undefined;
+  for (const [slot, format] of OPTIONAL_SLOTS) {
+    const file = paths[slot];
+    if (file !== undefined) docs[slot] = read(reader, file, format, problems);
+  }
   const blueprint = reader(paths.blueprint);
   if (blueprint === undefined) {
     problems.push({ file: paths.blueprint, id: undefined, message: "The file is missing." });
@@ -102,25 +95,9 @@ export function loadScenarioFiles(reader: FileReader, list: LoadList): LoadedFil
   const setup: Setup = { ...setupDoc, files: paths, puzzleBanks: list.puzzleBanks };
   return {
     files: {
-      ...(docs as Omit<
-        ScenarioFiles,
-        | "setup"
-        | "puzzleBanks"
-        | "finishes"
-        | "access"
-        | "decorationBank"
-        | "socialQuestionBank"
-        | "imageBank"
-        | "pictures"
-      >),
+      ...(docs as Omit<ScenarioFiles, "setup" | "puzzleBanks">),
       setup,
       puzzleBanks: puzzleBanks as unknown as ScenarioFiles["puzzleBanks"],
-      finishes: finishes as ScenarioFiles["finishes"],
-      access: access as ScenarioFiles["access"],
-      decorationBank: decorationBank as ScenarioFiles["decorationBank"],
-      socialQuestionBank: socialQuestionBank as ScenarioFiles["socialQuestionBank"],
-      imageBank: imageBank as ScenarioFiles["imageBank"],
-      pictures: pictures as ScenarioFiles["pictures"],
     },
     blueprint,
     problems,

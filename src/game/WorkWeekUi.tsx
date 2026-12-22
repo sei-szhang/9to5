@@ -55,6 +55,7 @@ export function OfferCard(props: {
   const t = offer.task;
   const can = run.canAccept(offer.id);
   const unlocks = run.access.rewardNames(t.reward.unlock);
+  const place = run.placeText(t);
   const waitingFor = run.missingRequirements(t);
   const epic = run.files.taskBank.epics?.find((e) => e.id === t.epicId);
   const status =
@@ -84,6 +85,12 @@ export function OfferCard(props: {
         </dd>
         <dt>Due</dt>
         <dd>{formatDeadline(offer.deadline)}</dd>
+        {place ? (
+          <>
+            <dt>Where</dt>
+            <dd>{place}</dd>
+          </>
+        ) : null}
         {unlocks.length > 0 ? (
           <>
             <dt>Unlocks</dt>

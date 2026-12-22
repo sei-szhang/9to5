@@ -70,6 +70,11 @@ const day = z
         at: z.string().regex(/^(09|1[0-6]):[0-5]\d$/, "must be a time from 09:00 to 16:59"),
       })
       .optional(),
+    /**
+     * Going home early (SCR-571): once the day's objectives are met and `tasks` are finished, the
+     * computer offers to end the day.
+     */
+    goHome: z.strictObject({ tasks: z.array(id).min(1).optional() }).optional(),
   })
   .refine((d) => d.goals.length + d.bonus.length + d.limits.length > 0, {
     error: "A day needs a goal, a bonus goal or a limit; leave the day out otherwise.",

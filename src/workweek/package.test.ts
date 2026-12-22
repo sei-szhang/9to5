@@ -34,7 +34,7 @@ describe("the .scnr package (SCR-050)", () => {
     expect(files).toContain("bp/blueprint.json");
     expect(files.filter((f) => f.startsWith("lib/")).length).toBe(19);
     expect(files).toContain("cfg/variants.json");
-    expect(files.filter((f) => f.startsWith("cfg/")).length).toBe(8);
+    expect(files.filter((f) => f.startsWith("cfg/")).length).toBe(9);
     for (const f of files) expect(() => readFileSync(DIR + f), f).not.toThrow();
   });
 

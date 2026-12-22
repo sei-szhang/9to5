@@ -159,6 +159,13 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "which doors and floors start locked and when they open",
   },
   {
+    format: "9to5-endings",
+    label: "Endings",
+    group: "manifest",
+    depends: ["9to5-task-bank", "9to5-dialogue-bank", "9to5-schedule-bank"],
+    about: "how a finished week ends",
+  },
+  {
     format: VARIANTS_FORMAT,
     label: "Variants",
     group: "manifest",
@@ -171,6 +178,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-building-finishes",
       "9to5-picture-layout",
       "9to5-access",
+      "9to5-endings",
     ],
     about:
       "the ways to play: who the player is, the intro text, the start room and the manifest elements used",
@@ -197,6 +205,7 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-building-finishes": [FLOOR, "9to5-decoration-bank"],
   "9to5-picture-layout": [FLOOR, "9to5-image-bank"],
   "9to5-access": [FLOOR],
+  "9to5-endings": ["9to5-task-bank", "9to5-dialogue-bank"],
   [VARIANTS_FORMAT]: [
     FLOOR,
     "9to5-setup",
@@ -206,6 +215,7 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "9to5-building-finishes",
     "9to5-picture-layout",
     "9to5-access",
+    "9to5-endings",
   ],
 };
 

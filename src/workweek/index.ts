@@ -36,6 +36,7 @@ export * from "./social";
 export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";
+export { endingOf, type Ending } from "./endings";
 export { glbJson, glbVariants } from "./glb";
 export * from "./images";
 export {
@@ -43,6 +44,7 @@ export {
   hashString,
   WorkWeekRun,
   type BadgeKind,
+  type GoHome,
   type EpicTask,
   type EpicView,
   type Earning,

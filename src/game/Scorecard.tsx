@@ -104,6 +104,7 @@ export function Scorecard(props: {
               ? "Your week, day by day. Your results are recorded."
               : "Your day so far. It is recorded; ending the run or leaving drops the rest of the run."}
         </p>
+        {last && !failed ? <EndingText run={props.run} /> : null}
         {props.banking ? (
           <p class="scorecard__banked" role="status">
             {bankingText(props.banking, weekdayName(day))}
@@ -142,6 +143,21 @@ export function Scorecard(props: {
         </div>
       </div>
     </div>
+  );
+}
+
+/** How the week ends, after a passed last day (SCR-572). */
+function EndingText(props: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
+  const ending = props.run?.ending();
+  if (!ending) return null;
+  return (
+    <section class="scorecard__ending" aria-label="Ending">
+      <h3>{ending.title}</h3>
+      {ending.text === undefined ? null : <p>{ending.text}</p>}
+      {ending.lines.map((l, i) => (
+        <p key={i}>{l}</p>
+      ))}
+    </section>
   );
 }
 

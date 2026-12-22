@@ -22,6 +22,7 @@ describe("the scenario map page (SCR-100)", () => {
       "/schedule-bank.json",
       "/trivia-bank.json",
       "/access.json",
+      "/endings.json",
       "/social-question-bank.json",
       "/sudoku-puzzles-bank.json",
       ".scnr",

@@ -1,0 +1,56 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "day-features-setup",
+  "buildingId": "fb-full-scenario-test",
+  "coworkerPlacements": [
+    {
+      "id": "devon-by-desk",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2.0,
+        4.6
+      ],
+      "ambientPoolId": "delivery-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": [
+    {
+      "key": "copier",
+      "placementId": "west-copier"
+    },
+    {
+      "key": "shelf",
+      "placementId": "break-shelf"
+    },
+    {
+      "key": "team-desk",
+      "placementId": "team-desk"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { checkEndings } from "./endings";
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
 import { isMinigameType, rulesOf, type Levels, type MinigameType } from "./minigames";
@@ -412,6 +413,14 @@ export function puzzlePool(f: ScenarioFiles, t: TaskDefinition): readonly string
     .map((p) => p.id);
 }
 
+/** A task played at a place names an object binding of the setup (SCR-570). */
+function checkPlace(file: string, t: TaskDefinition, objects: ReadonlySet<string>, out: Out): void {
+  const a = t.activity;
+  if (a.type !== "trivia" && a.type !== "minigame") return;
+  if (a.placeKey !== undefined && !objects.has(a.placeKey))
+    out.push({ file, id: t.id, message: `Unknown place key "${a.placeKey}".` });
+}
+
 function checkTask(f: ScenarioFiles, t: TaskDefinition, out: Out): void {
   const file = f.setup.files.taskBank;
   const a = t.activity;
@@ -430,6 +439,7 @@ function checkTask(f: ScenarioFiles, t: TaskDefinition, out: Out): void {
       out.push({ file, id: t.id, message: `Unknown recipient key "${a.recipientKey}".` });
     }
   }
+  checkPlace(file, t, objects, out);
   if (a.type === "trivia") {
     const known = new Set(f.triviaBank.questions.map((q) => q.id));
     poolCheck(
@@ -846,5 +856,6 @@ export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProble
   checkLayout(f, plan, out);
   checkFinishes(f, plan, out);
   checkPictures(f, plan, out);
+  out.push(...checkEndings(f));
   return out;
 }

@@ -472,6 +472,49 @@
         "ppMin": 0,
         "ppMax": 8
       }
+    },
+    {
+      "id": "bench-quiz",
+      "title": "Check the plan at the bench",
+      "description": "Answer one question at the desk in the team office.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        },
+        "placeKey": "test-bench"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "bench-puzzle",
+      "title": "Unjam the bench printer",
+      "description": "Fix the jam at the desk in the team office.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "copier-tray"
+          ]
+        },
+        "placeKey": "test-bench"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
     }
   ]
 }

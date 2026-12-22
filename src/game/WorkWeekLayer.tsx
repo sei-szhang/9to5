@@ -30,6 +30,7 @@ import { socialSummary } from "./chat";
 import type { HudState } from "./session";
 import { CoworkerPanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
+import { GoHomeApp } from "./GoHome";
 import type { ComputerApp } from "./ComputerScreen";
 import { CalendarPanel, InviteCard, type TeleportFn } from "./Calendar";
 import type { EventKind, NotifyAction } from "./events";
@@ -41,7 +42,7 @@ import { CloseButton } from "../ui";
 /** An open Work Week panel. */
 export type WorkWeekModal =
   | { readonly t: "coworker"; readonly id: string }
-  | { readonly t: "task"; readonly id: string }
+  | { readonly t: "task"; readonly id: string; readonly atPlace?: boolean }
   | { readonly t: "tasks" }
   | { readonly t: "people" }
   | { readonly t: "picture"; readonly id: string }
@@ -158,8 +159,13 @@ export function roomLabels(scenario: Scenario): Map<string, string> {
 }
 
 /** Inbox, Tasks and AI Chat on the start computer (WW1.1-02). */
-export function workWeekApps(run: WorkWeekRun | undefined): ComputerApp[] {
+export function workWeekApps(
+  run: WorkWeekRun | undefined,
+  /** The player chose to end the day early (SCR-571); the clock then moves to 17:00. */
+  onGoHome: () => void,
+): ComputerApp[] {
   if (!run) return [];
+  const home = run.goHome();
   return [
     {
       id: "inbox",
@@ -168,6 +174,17 @@ export function workWeekApps(run: WorkWeekRun | undefined): ComputerApp[] {
       badge: run.unread(),
       render: () => <InboxApp run={run} />,
     },
+    ...(home
+      ? [
+          {
+            id: "go-home",
+            label: "Go home",
+            icon: "⌂",
+            badge: home.ready ? 1 : 0,
+            render: () => <GoHomeApp run={run} onGoHome={onGoHome} />,
+          },
+        ]
+      : []),
   ];
 }
 
@@ -233,7 +250,12 @@ export function WorkWeekLayer(props: {
             />
           ) : null}
           {modal?.t === "task" ? (
-            <TaskPanel run={run} attemptId={modal.id} onClose={close} />
+            <TaskPanel
+              run={run}
+              attemptId={modal.id}
+              atPlace={modal.atPlace === true}
+              onClose={close}
+            />
           ) : null}
           {modal?.t === "picture" ? (
             <PicturePanel run={run} pictureId={modal.id} images={props.images} onClose={close} />
@@ -441,6 +463,9 @@ function useNotifications(
 ): void {
   const send = useRef(notify);
   send.current = notify;
+  // Says once a day that going home early is now possible (SCR-571).
+  const told = useRef<number | undefined>(undefined);
+  const canLeave = run.goHome()?.ready === true;
   const show = useRef(showMeeting);
   show.current = showMeeting;
   const day = hud?.clock?.day;
@@ -451,6 +476,11 @@ function useNotifications(
     if (fresh.length === 0) return;
     send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
   }, [day, minute]);
+  useEffect(() => {
+    if (!canLeave || day === undefined || told.current === day) return;
+    told.current = day;
+    send.current("info", "You're done for today. You can go home early from your computer.");
+  }, [canLeave, day]);
   useEffect(() => {
     const offs = [
       run.onCheckIn((report) => {

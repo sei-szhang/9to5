@@ -31,6 +31,7 @@ export const SLOTS: Readonly<Record<string, Slot>> = {
   "9to5-building-finishes": config("finishes", "building-finishes"),
   "9to5-picture-layout": config("pictures", "pictures"),
   "9to5-access": config("access", "access"),
+  "9to5-endings": config("endings", "endings"),
 };
 
 /** The game of a new puzzle bank that does not say. */

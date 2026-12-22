@@ -1,0 +1,239 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "id": "fst-dialogue",
+  "linePools": [
+    {
+      "id": "delivery-ambient",
+      "personalityId": "delivery-focused",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning. I’m clearing the handoff queue."
+        },
+        {
+          "id": "line-2",
+          "text": "The break room has fresh supplies."
+        }
+      ]
+    },
+    {
+      "id": "delivery-follow-up",
+      "personalityId": "delivery-focused",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Fair. I’ll bring that option to the team."
+        },
+        {
+          "id": "line-2",
+          "text": "Thanks for walking me through your reasoning."
+        }
+      ]
+    },
+    {
+      "id": "quality-ambient",
+      "personalityId": "risk-aware",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I’m reviewing the handoff notes."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll be here if you need a second look."
+        }
+      ]
+    },
+    {
+      "id": "quality-follow-up",
+      "personalityId": "risk-aware",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "That gives me something concrete to weigh."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll make a note of the tradeoff."
+        }
+      ]
+    },
+    {
+      "id": "delivery-greeting",
+      "personalityId": "delivery-focused",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning! Handoffs are moving today."
+        },
+        {
+          "id": "line-2",
+          "text": "Hey there. Keeping the queue short, as usual."
+        },
+        {
+          "id": "line-3",
+          "text": "Good to see you. Shout if anything slips."
+        }
+      ]
+    },
+    {
+      "id": "risk-greeting",
+      "personalityId": "risk-aware",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hello. Mind the checklist today."
+        },
+        {
+          "id": "line-2",
+          "text": "Oh, hi. I was just double-checking something."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning. Let me know if you spot a risk."
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "release-choice",
+      "personalityId": "delivery-focused",
+      "question": "We can share a small change today or wait for a coordinated update. What would you propose?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "Ship the small change today and tell everyone the limits.",
+          "reward": {
+            "reputation": 9,
+            "percent": 40
+          },
+          "penalty": {
+            "reputation": -8,
+            "percent": 60
+          }
+        },
+        {
+          "id": "steady",
+          "text": "Share it with the team first and release after their check.",
+          "reward": {
+            "reputation": 5,
+            "percent": 60
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 40
+          }
+        },
+        {
+          "id": "safe",
+          "text": "Wait and bundle it with the coordinated update.",
+          "reward": {
+            "reputation": 2,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "delivery-follow-up"
+    },
+    {
+      "id": "sample-choice",
+      "personalityId": "risk-aware",
+      "question": "Two small samples point in different directions. How would you move forward?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "Back one direction now and say so openly.",
+          "reward": {
+            "reputation": 8,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -7,
+            "percent": 55
+          }
+        },
+        {
+          "id": "steady",
+          "text": "Pick a reversible next step while we gather more data.",
+          "reward": {
+            "reputation": 5,
+            "percent": 60
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 40
+          }
+        },
+        {
+          "id": "safe",
+          "text": "Gather a larger sample before recommending a direction.",
+          "reward": {
+            "reputation": 2,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "quality-follow-up"
+    },
+    {
+      "id": "review-choice",
+      "personalityId": "risk-aware",
+      "question": "The written checklist covers the common cases. A rare case remains unreviewed. What would you suggest?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "Change the default now and watch the rare case live.",
+          "reward": {
+            "reputation": 9,
+            "percent": 40
+          },
+          "penalty": {
+            "reputation": -8,
+            "percent": 60
+          }
+        },
+        {
+          "id": "steady",
+          "text": "Ship the common path behind a reversible toggle.",
+          "reward": {
+            "reputation": 5,
+            "percent": 60
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 40
+          }
+        },
+        {
+          "id": "safe",
+          "text": "Review the rare case before changing the default.",
+          "reward": {
+            "reputation": 3,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 20
+          }
+        }
+      ],
+      "followUpPoolId": "quality-follow-up"
+    }
+  ]
+}

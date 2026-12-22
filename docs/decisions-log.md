@@ -318,3 +318,7 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Speech bubbles and the figure's accent use a pair's first color; the swatches show both.
 - In test scenarios people take the type's ranges. One person in the Full Scenario Test keeps ranges of their own, to sample that field. Its five new coworkers are chat only, on floor 2.
 - Test scenarios list only the types they use; the Full Scenario Test lists all eleven.
+
+## D-770: Minigames as a dependency of Manifest elements
+
+- No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.

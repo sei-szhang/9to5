@@ -1,0 +1,84 @@
+import type { WorkWeekRun } from "../workweek";
+
+/**
+ * The People directory (P): everyone placed in the scenario, where they sit, where they are now and
+ * what they have for the player. Pure, so the panel and the headless tests share it. It names a
+ * floor and room only: whether that floor is locked is never part of it.
+ */
+
+/** A coworker as the session draws them; floor and room are live for walkers. */
+export interface DirectoryPerson {
+  readonly id: string;
+  readonly name: string;
+  readonly title?: string;
+  readonly floorId: string;
+  readonly roomId: string;
+  readonly moving?: boolean;
+}
+
+/** Where the directory reads its people from. */
+export interface PeopleSource {
+  readonly people: readonly DirectoryPerson[];
+  readonly floorName: (floorId: string) => string;
+}
+
+/** One row of the directory. */
+export interface DirectoryEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly title: string;
+  /** Room number (or name) of their own desk. */
+  readonly room: string | undefined;
+  /** Floor, and the room when the plan labels it. */
+  readonly location: string;
+  readonly walking: boolean;
+  /** What there is to do with them now; always at least "Chat". */
+  readonly actions: readonly string[];
+}
+
+function actionsFor(run: WorkWeekRun, id: string): string[] {
+  const v = run.view(id);
+  if (!v) return ["Chat"];
+  return [
+    ...v.turnInTasks.map((a) => `Hand in: ${a.offer.task.title}`),
+    ...v.talkTasks.map((a) => `Task talk: ${a.offer.task.title}`),
+    ...(v.offer ? [`Offers a task: ${v.offer.task.title}`] : []),
+    ...(v.meetingOffer ? [`Meeting invitation: ${v.meetingOffer.meeting.title}`] : []),
+    ...(v.prompt ? ["Work talk"] : []),
+    "Chat",
+  ];
+}
+
+/** Everyone's entry, sorted by name. */
+export function directory(
+  run: WorkWeekRun,
+  people: readonly DirectoryPerson[],
+  floorName: (floorId: string) => string,
+): DirectoryEntry[] {
+  return people
+    .map((p) => {
+      const here = run.roomLabel(p.floorId, p.roomId);
+      return {
+        id: p.id,
+        name: p.name,
+        title: p.title ?? "",
+        room: run.roomOf(p.id),
+        location: here ? `${floorName(p.floorId)}, ${here}` : floorName(p.floorId),
+        walking: p.moving === true,
+        actions: actionsFor(run, p.id),
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The entries whose text holds every word of `query`, ignoring case. */
+export function searchDirectory(
+  entries: readonly DirectoryEntry[],
+  query: string,
+): DirectoryEntry[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return entries.filter((e) => {
+    const text = [e.name, e.title, e.room ?? "", e.location, ...e.actions].join(" ").toLowerCase();
+    return words.every((w) => text.includes(w));
+  });
+}

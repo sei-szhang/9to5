@@ -52,6 +52,7 @@ import { LogWindow, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
 import { runSocial, type ChatPerson } from "./chat";
 import { AvatarHud } from "./AvatarHud";
+import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { recordInteraction } from "./interactions";
 import "./compact.css";
@@ -172,6 +173,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         recap={recap}
         ai={() => aiContext(props.scenario, ww.run, events)}
         notify={props.onNotify}
+        directory={peopleSource(props)}
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       <PickerAndStats hud={hud} paused={paused} session={session} />
@@ -410,6 +412,15 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "calendar" });
+      },
+    },
+    {
+      id: "people",
+      label: "People",
+      key: "P",
+      enabled: ww.run !== undefined,
+      run: () => {
+        ww.setModal({ t: "people" });
       },
     },
     {
@@ -1264,11 +1275,12 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["M, Tab, or click the minimap", "Open or close the floor map"],
   ["T", "Open or close the task list (Esc also closes it)"],
   ["C", "Open or close the calendar (Esc also closes it)"],
+  ["P", "Open or close the People directory (Esc also closes it)"],
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
   ["L", "Open or close the log"],
   [
     "Menu button (bottom left)",
-    "Map (M), Tasks (T), Calendar (C), Chat (Enter), Log (L) and Settings (G); Esc opens it",
+    "Map (M), Tasks (T), Calendar (C), People (P), Chat (Enter), Log (L) and Settings (G); Esc opens it",
   ],
   ["G", "Open Settings"],
   ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],
@@ -1394,6 +1406,14 @@ function usePlayWorkWeek(
   return { run, modal, setModal, computer, setComputer, openSpot };
 }
 
+/** The scenario's people and floor names, for the People directory. */
+function peopleSource(props: PlayScreenProps): PeopleSource {
+  return {
+    people: props.scene?.decor.coworkers ?? [],
+    floorName: (id) => props.spec.floors.find((f) => f.id === id)?.name ?? id,
+  };
+}
+
 /** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */
 function DayAndComputer(props: {
   readonly hud: HudState | undefined;
@@ -1404,22 +1424,22 @@ function DayAndComputer(props: {
   readonly session: { current: GameSession | undefined };
   /** While a scorecard is up the task-list key does nothing. */
   readonly recap: Recap;
-  /** The assistant's game state, read at each send. */
-  readonly ai: () => AiContext;
+  readonly ai: () => AiContext; // The assistant's game state, read at each send.
   readonly notify: WorkWeekNotify | undefined;
+  readonly directory: PeopleSource;
 }): JSX.Element {
   const { run, setModal } = props.ww;
-  // "Details" on a notification is used later: read the screen as it is then.
+  // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);
   latest.current = props;
   const [history, setHistory] = useState<AiLine[]>([]);
-  const apps: ComputerApp[] = [...workWeekApps(run), helpApp()];
   return (
     <>
       {props.hud?.clock ? <DayClock clock={props.hud.clock} /> : null}
       {run ? (
         <WorkWeekLayer
           run={run}
+          directory={props.directory}
           hud={props.hud}
           modal={props.ww.modal}
           setModal={setModal}
@@ -1466,7 +1486,7 @@ function DayAndComputer(props: {
       {props.computer ? (
         <ComputerScreen
           chat={props.chat}
-          apps={apps}
+          apps={[...workWeekApps(run), helpApp()]}
           history={history}
           onHistory={setHistory}
           context={props.ai}

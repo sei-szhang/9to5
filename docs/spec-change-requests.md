@@ -842,3 +842,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The player's computer and every item an object binding names (for example the supply shelf) have a permanent "USE" label on the floor in front of them, styled like the stair and elevator labels; a click on it counts as a click on the item. The label hides with the contents of an unopened room. Bound items also get their own map symbol (teal diamond) once their room is explored, with an info popup, and room popups list them.
 - Reason: Human feedback: interactable items should have a floor indicator and show up on the map.
 - Impact on other modules / phases: No data format change.
+
+## SCR-430: People directory (P)
+- Date / milestone: 2026-12-22 / human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: Play screen menu and controls; adds to the start menu of SCR-041.
+- Change: A People entry in the game menu, hotkey P, opens a searchable list of every coworker in the scenario: name, title, their own room, where they are now (floor and room, "walking" while moving) and what there is to do with them (hand in, task talk, task offer, meeting invitation, work talk, chat).
+- Reason: Human feedback: a quick searchable directory of all people.
+- Impact on other modules / phases: No data format change.

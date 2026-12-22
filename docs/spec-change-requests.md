@@ -1142,3 +1142,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: variants file version 2. A new `avatars` list holds who the player is (`id`, `name`, `person`, optional `adjust` of starting Reputation and social capital, -30 to 30, added to the variant's values and kept within the scales). A variant holds `title`, `startRoom`, an optional default `avatar` and everything else it had. The start popup picks an avatar and a variant independently, each optionally at random. `?avatar=<id>` joins `?variant=`; without it the variant's default avatar is used. `{player}` in scenario texts shows the avatar's name. Version 1 files still load: each player becomes an avatar and stays its variant's default.
 - Reason: human asked for it, so that picking an avatar for a variant is a matter of strategy.
 - Impact on other modules / phases: `workweek` (package, load, checks), `app` (popup, router). Records and EP stay per variant.
+
+## SCR-630: First person hides the labels of coworkers out of sight
+
+- Date / milestone: 2026-12-22 / bug report.
+- Status: implemented-pending-spec.
+- Spec sections affected: gameplay-design.md ("First person").
+- Change: in first person a coworker's name label, availability badge, social capital circles, quest mark and speech bubble show only while a sight line from the eye reaches their head or body. Walls, lintels, shut doors and columns block it; open doors and windows do not; furniture does not count. The whole label shows or hides (it is never cut in half by a wall), and a hidden label cannot be clicked. Third person is unchanged.
+- Reason: human reported labels showing through walls.
+- Impact on other modules / phases: `render` only (`sight.ts`). No data format change.

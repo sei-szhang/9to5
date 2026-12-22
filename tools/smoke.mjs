@@ -359,7 +359,12 @@ try {
   }
   await page.waitForTimeout(600);
   await shot("3i2-windows-first-person");
+  // Every coworker is behind a wall from here: no label shows through it (SCR-630).
+  const through = await page.evaluate(() => globalThis.__nineToFiveE2E.labelledCoworkers());
+  if (through.length > 0)
+    throw new Error(`first person shows labels through walls: ${through.join(", ")}`);
   await page.getByRole("button", { name: "Third-person view" }).click();
+  await page.waitForFunction(() => globalThis.__nineToFiveE2E.labelledCoworkers().length > 0);
 
   await begin("walking coworker");
   // Lena walks her route at fixed times, the first at 09:05 (SCR-110): once she is on her way,

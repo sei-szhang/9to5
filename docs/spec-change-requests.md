@@ -1034,3 +1034,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Every build of main (push or manual run) also produces one artifact, `build-report-<commit>`, with the unit test results, a CycloneDX SBOM and CodeQL static analysis results, plus a summary of all three on the run page. Pull request builds are unchanged.
 - Reason: Human request.
 - Impact on other modules / phases: CI only. CodeQL alerts appear under the repository's Security tab.
+
+## SCR-540: Variant popup before a run
+- Date / milestone: 2026-12-22 / game design feedback
+- Status: implemented-pending-spec
+- Spec sections affected: doc 01 FR-APP-02 (lobby); replaces the variant list in each lobby row (SCR-050).
+- Change: Play and Just Play open a popup before a scenario with variants starts. The choices (each variant and "Random variant") are on the left; the chosen variant's avatar, name, title, start room, record, intro texts and difficulty are on the right (stacked on phones). Just Play picks the scenario and opens its popup on "Random variant". The row's Record column shows the best PP and furthest day of any variant; each variant's own record is in the popup. Links with `?variant=` start directly.
+- Reason: Human asked that players know what they are getting into before they choose.
+- Impact on other modules / phases: `app/play` only; `game` now exports `Avatar`. No data format change.

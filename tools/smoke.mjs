@@ -84,7 +84,14 @@ try {
 
   await begin("full scenario test");
   const row = page.locator("tr", { hasText: "Full Scenario Test" }).first();
+  // Play asks which variant first (SCR-540).
   await row.getByRole("link", { name: "Play" }).click();
+  const picker = page.getByRole("dialog", { name: "Full Scenario Test" });
+  await picker.getByRole("radio", { name: /Bob/ }).check();
+  await picker.getByText("Coordinator").first().waitFor({ timeout: TIMEOUT });
+  await picker.getByRole("radio", { name: /Alice/ }).check();
+  await shot("2b-variant-popup");
+  await picker.getByRole("button", { name: "Start as Alice" }).click();
   await page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
   // The 9to5 clock appears once the first HUD frame has been drawn.
   await page

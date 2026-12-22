@@ -1,0 +1,101 @@
+/* The variant popup (SCR-540): picker left, the chosen variant right; stacked on phones. */
+.ui-modal:has(.variants) {
+  width: min(48rem, 100%);
+}
+.variants {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.variants__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.variants__option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.variants__option:has(input:checked) {
+  border-color: currentcolor;
+  background: var(--color-accent-soft);
+}
+.variants__option input {
+  grid-row: span 2;
+}
+.variants__name {
+  font-weight: 600;
+}
+.variants__sub {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+.variants__detail {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-height: 18rem;
+}
+.variants__detail :is(h3, h4, p) {
+  margin: 0;
+}
+.variants__detail h4 {
+  margin-top: var(--space-2);
+}
+.variants__who {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+.variants__who .avatar,
+.variants__mystery {
+  flex: none;
+}
+.variants__mystery {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-md);
+  background: #2b3340;
+  color: #fff;
+  font-size: 3rem;
+}
+/* The Start button stays in view while a long description scrolls. */
+.variants__actions {
+  position: sticky;
+  bottom: calc(-1 * var(--dialog-pad, 0px));
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3) 0 var(--dialog-pad, 0px);
+  margin-bottom: calc(-1 * var(--dialog-pad, 0px));
+  background: var(--color-surface);
+}
+@media (max-width: 40rem) {
+  .variants {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .variants__detail {
+    min-height: 0;
+  }
+}
+/* On a phone the choices stay small, so the details are on the first screen. */
+@media (max-width: 40rem) {
+  .variants__list {
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  }
+  .variants__list .variants__sub {
+    display: none;
+  }
+}

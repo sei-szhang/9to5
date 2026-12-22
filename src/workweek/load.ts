@@ -1,5 +1,5 @@
 import { checkDocument } from "./schemas";
-import type { LoadManifest } from "./package";
+import type { LoadList } from "./package";
 import type { ScenarioFiles, ScenarioPaths, ScenarioProblem, Setup } from "./types";
 
 /** Reads a file by its path in the scenario folder; undefined when it is missing. */
@@ -50,13 +50,13 @@ function read(
 }
 
 /**
- * Loads a variant's setup and every file its manifest names (from the `.scnr` package), plus the
- * optional building finishes, access config and decoration bank, checking each against its JSON schema
+ * Loads a variant's setup and every file its list names (from the `.scnr` package), plus the
+ * optional building finishes, Access element and decoration bank, checking each against its JSON schema
  * (docs/workweek/content-formats.md). Problems name files by their path in the folder.
  */
-export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): LoadedFiles {
+export function loadScenarioFiles(reader: FileReader, list: LoadList): LoadedFiles {
   const problems: ScenarioProblem[] = [];
-  const { paths } = manifest;
+  const { paths } = list;
   const setupDoc = read(reader, paths.setup, "9to5-setup", problems) as
     Omit<Setup, "files" | "puzzleBanks"> | undefined;
   const docs: Record<string, unknown> = {};
@@ -64,7 +64,7 @@ export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): L
     const file = paths[slot];
     if (file !== undefined) docs[slot] = read(reader, file, format, problems);
   }
-  const puzzleBanks = manifest.puzzleBanks.map((p) => {
+  const puzzleBanks = list.puzzleBanks.map((p) => {
     const extra = PUZZLE_SCHEMAS[p.gameType];
     if (!extra) {
       problems.push({ file: p.file, id: p.gameType, message: "Unknown game module." });
@@ -96,7 +96,7 @@ export function loadScenarioFiles(reader: FileReader, manifest: LoadManifest): L
     problems.push({ file: paths.blueprint, id: undefined, message: "The file is missing." });
   }
   if (!setupDoc || problems.length > 0) return { files: undefined, blueprint, problems };
-  const setup: Setup = { ...setupDoc, files: paths, puzzleBanks: manifest.puzzleBanks };
+  const setup: Setup = { ...setupDoc, files: paths, puzzleBanks: list.puzzleBanks };
   return {
     files: {
       ...(docs as Omit<

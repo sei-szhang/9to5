@@ -12,7 +12,7 @@ Bundled into `9to5.html` at build time (only the presets):
 
 | Preset folder           | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |
-| `full-scenario-test/`   | "Full Scenario Test": the synthetic scenario with blueprint, library, configs, GLBs and two variants (Alice, Bob) |
+| `full-scenario-test/`   | "Full Scenario Test": the synthetic scenario with Blueprint, Library, Manifest, GLBs and two variants (Alice, Bob) |
 | `blueprint-schema/`    | "Blueprint Schema": the blueprint schema example (blueprint only; uses every kind and type the schema allows; copy of `docs/blueprint-spec/schema-example.json`) |
 
 A **scenario** is one folder. It holds:
@@ -21,7 +21,7 @@ A **scenario** is one folder. It holds:
   scenario, including `cfg/variants.json`. Every scenario has one; `docs/scenario-folders.md` describes it.
 - The blueprint (`9to5-blueprint`) in `bp/blueprint.json`. A folder with only the `.scnr` and a blueprint is playable.
 - `lib/`: the banks and `lib/assets/*.glb`, shared by every variant.
-- `cfg/`: each variant's configs (setup v3, furnishing layout, player schedule, rules, finishes).
+- `cfg/`: the Manifest, each variant's elements (setup v3, furnishing layout, player schedule, rules, finishes).
 
 The Play screen and the Scenario Inspector show which of these elements each scenario has (this is
 worked out from the files the `.scnr` names):

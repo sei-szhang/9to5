@@ -2,6 +2,21 @@
 
 This page is for people and for any AI asked to write or package a 9to5 scenario (SCR-050). For a diagram of how the files depend on each other see `docs/scenario-map.md` (the Scenario Editor shows it behind its Help button).
 
+## Words we use
+
+A scenario has three **sections**, and each section holds **elements** (one JSON file each, plus the
+GLB models that the Assets element names). Use these words in the app, the docs and AI prompts.
+
+| Section       | Folder | Holds                                                |
+| ------------- | ------ | ---------------------------------------------------- |
+| **Blueprint** | `bp/`  | The building                                         |
+| **Manifest**  | `cfg/` | How each variant uses the Library                    |
+| **Library**   | `lib/` | Content shared by every variant                      |
+
+The `.scnr` package sits above the sections and lists their files. "Manifest" was called "Config"
+before SCR-400. The folder name `cfg/` and the `config` key of a variant keep their old names, so
+existing scenarios load unchanged.
+
 ## Layout
 
 ```
@@ -17,13 +32,13 @@ folder looks like this:
 content/user/my-office/
   my-office.scnr           the package: metadata and the path of every file of the scenario
   bp/blueprint.json        the blueprint (the building), in bp/ next to cfg/ and lib/
-  lib/                     the library: banks shared by every variant
+  lib/                     the Library: banks shared by every variant
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
     social-question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  sudoku-puzzles-bank.json
     assets/*.glb           furnishing models (the furnishing bank names them as assets/<file>.glb)
-  cfg/                     configs: how a variant uses the library
-    variants.json            the variants (who plays, where, with which configs)
+  cfg/                     the Manifest: how a variant uses the Library
+    variants.json            the variants (who plays, where, with which elements)
     setup.json  furnishings.json  player-schedule-setup.json
     gameplay-rules.json  building-finishes.json  access.json
 ```
@@ -60,8 +75,8 @@ Paths are relative to the folder, lower-case, `/` between folders, ending in `.j
 `scheduleBank` (required), `decorationBank` (optional, used by building finishes), `socialQuestionBank` (optional, SCR-160: the questions of the offline social test; without it one built-in question is used) and
 `puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`).
 
-**`variants`**: each variant uses the same blueprint and library with its own configs and its own
-player. Variant ids are unique, lower-case words with dashes.
+**`variants`**: each variant uses the same Blueprint and Library with its own Manifest elements and
+its own player. Variant ids are unique, lower-case words with dashes.
 
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
@@ -80,8 +95,8 @@ player. Variant ids are unique, lower-case words with dashes.
 **The variants file** (`cfg/variants.json`, format `9to5-variants`, version 1; JSON Schema
 `docs/workweek/schemas/variants.v1.schema.json`, also generated from `src/workweek/package.ts`) holds
 `{ "format", "version", "id" (optional), "variants": [...] }`. The Scenario Editor shows it as the
-Variants tab under Config. Each variant uses the same blueprint and library with its own configs
-and its own player. Variant ids are unique, lower-case words with dashes.
+Variants tab under Manifest. Each variant uses the same Blueprint and Library with its own
+Manifest elements and its own player. Variant ids are unique, lower-case words with dashes.
 
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
@@ -161,7 +176,7 @@ are flagged by the editor's version check; convert them by hand or with Create f
 
 ## The Full Scenario Test and its coverage
 
-`content/preset/full-scenario-test/` is the baseline for testing every schema and config (round 3,
+`content/preset/full-scenario-test/` is the baseline for testing every schema and element (round 3,
 14a). When a feature changes or adds a schema field or enum value, put a sample of it in this
 scenario in the same change. `test/presets/full-scenario-coverage.test.ts` walks each schema
 against the scenario's files and fails for any property, enum value or `const` the schemas offer
@@ -200,7 +215,7 @@ Check a package outside the game with `python docs/workweek/tools/check_example.
 
 1. Make one folder named in lower-case words with dashes (`my-office`).
 2. Write the blueprint by `docs/blueprint-spec/authoring-handoff.md` as `bp/blueprint.json`, the banks
-   into `lib/` and the configs into `cfg/` by `docs/workweek/authoring-guide.md`. The setup is
+   into `lib/` and the Manifest elements into `cfg/` by `docs/workweek/authoring-guide.md`. The setup is
    version 3: leave out `files` and `puzzleBanks` (they are in the `.scnr`), and building finishes
    need no `decorationBank` field.
 3. Write `my-office.scnr` as above, with at least one variant. Do not copy counts or element lists
@@ -227,15 +242,15 @@ Check a package outside the game with `python docs/workweek/tools/check_example.
   there) and the folder is copied into your scenarios, with the `.scnr` renamed to match its new
   folder. Browsers without File System Access import a `.zip` of a scenario folder instead.
   **Inspect** opens it in the **Scenario Editor** (SCR-054):
-  - Tabs: **Blueprint**, **Config** (`cfg/`), **Library** (`lib/`) and **Create from AI**. Sub-tabs
+  - Tabs: **Blueprint**, **Manifest** (`cfg/`), **Library** (`lib/`) and **Create from AI**. Sub-tabs
     use short names from each file's format (Furnishings, Decor, People, Dialogue, Tasks, Schedule,
     Trivia, Puzzles; Coworkers, Furnishings, Schedule, Rules, Finishes, and Variants); the file name is in bold inside.
   - The `.scnr` shows in a box above the section buttons on every tab. Name, description, author and
     source are editable.
-  - Each file has Validate JSON, search, and its own Save and Discard. The section button reads
-    "Save Config", "Save Blueprint" or "Save Library". Leaving with unsaved edits asks first.
-  - **Create from AI**: every file, and the whole scenario, has **Download spec** (a zip with the
-    schema, an example, the current JSON and the files it depends on) and **Copy AI instructions**.
+  - Each element has Validate JSON, search, and its own Save and Discard. The section button reads
+    "Save Manifest", "Save Blueprint" or "Save Library". Leaving with unsaved edits asks first.
+  - **Create from AI**: every element, and the whole scenario, has **Download spec** (a zip with the
+    schema, an example, the current JSON and the elements it depends on) and **Copy AI instructions**.
   - A version check lists files whose `format` or `version` does not match the current schemas;
     fix them by hand or give them to an AI with the zip.
 - **Delete** removes a user scenario's whole folder (or its copy in this browser).

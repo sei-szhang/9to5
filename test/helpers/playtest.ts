@@ -43,13 +43,7 @@ import { countAiReply, daySave, finishDay } from "../../src/game/day-end";
 import type { PlayProgress } from "../../src/game/PlayScreen";
 import { isLastDay, RunStats, scorecardRows, type ScoreRow } from "../../src/game/run-stats";
 import { applySave, type RunSave } from "../../src/game/Scorecard";
-import {
-  epicNotice,
-  revealNotice,
-  rewardNotice,
-  talkNotice,
-  unlockNotice,
-} from "../../src/game/WorkWeekLayer";
+import { epicNotice, rewardNotice, talkNotice, unlockNotice } from "../../src/game/WorkWeekLayer";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
 import {
   entranceSpot,
@@ -167,11 +161,8 @@ export class Playtest {
     });
     this.run.onMeetingStatus(({ meeting: m, status }) => {
       const e = this.run.calendar(m.day).find((x) => x.meeting.id === m.id);
-      if (status !== "starting" || !e || e.state.rsvp === "declined") return;
+      if (status !== "starting" || !e) return;
       this.notify("mail", startingNotice(m.title, e.room ?? m.spaceId));
-    });
-    this.run.onMeetingRevealed((m) => {
-      this.notify("mail", revealNotice(m));
     });
     this.syncWorld();
     this.deliver();

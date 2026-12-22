@@ -1,3 +1,4 @@
+import type { NotifyAction } from "./events";
 import { countAiReply, finishDay, type DayEndInfo } from "./day-end";
 import { codeOf, isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
@@ -93,7 +94,8 @@ export interface PlayScreenProps {
   readonly progress?: PlayProgress | undefined;
   readonly onQuit: () => void;
   /** Mail and reward notifications, with the other notifications (bottom right). */
-  readonly onNotify?: ((kind: "mail" | "reward", text: string) => void) | undefined;
+  readonly onNotify?:
+    ((kind: "mail" | "reward", text: string, action?: NotifyAction) => void) | undefined;
   readonly onNotice: (text: string) => void;
 }
 
@@ -218,9 +220,9 @@ function useEventfulProps(
   latest.current = raw;
   const props: PlayScreenProps = {
     ...raw,
-    onNotify: (kind, text) => {
-      events.add(kind, text);
-      latest.current.onNotify?.(kind, text);
+    onNotify: (kind, text, action) => {
+      events.add(kind, text, action);
+      latest.current.onNotify?.(kind, text, action);
     },
     onNotice: (text) => {
       events.add("info", text);
@@ -1435,6 +1437,9 @@ function DayAndComputer(props: {
   readonly notify: WorkWeekNotify | undefined;
 }): JSX.Element {
   const { run, setModal } = props.ww;
+  // "Details" on a notification is used later: read the screen as it is then.
+  const latest = useRef(props);
+  latest.current = props;
   const [history, setHistory] = useState<AiLine[]>([]);
   const apps: ComputerApp[] = [...workWeekApps(run), helpApp()];
   return (
@@ -1450,8 +1455,15 @@ function DayAndComputer(props: {
           keysBusy={
             props.computer || props.recap.dayEnd !== undefined || props.hud?.choice !== undefined
           }
-          notify={(kind, text) => {
-            props.notify?.(kind, text);
+          notify={(kind, text, action) => {
+            props.notify?.(kind, text, action);
+          }}
+          onShowMeeting={(meetingId) => {
+            // A meeting or the day's scorecard cannot be left for the calendar.
+            const now = latest.current;
+            if (isMeetingModal(now.ww.modal) || now.recap.dayEnd !== undefined) return;
+            now.ww.setComputer(false);
+            now.ww.setModal({ t: "calendar", meetingId });
           }}
           llmOn={props.chat?.available === true}
           setBadges={(b) => {

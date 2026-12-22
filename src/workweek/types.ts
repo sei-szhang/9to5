@@ -72,7 +72,15 @@ export interface CoworkerPlacement {
   /** Where they stand when idle, and where a walker starts each day. */
   readonly at: Pt;
   readonly ambientPoolId: string;
-  readonly days: readonly { readonly day: Weekday; readonly offer?: CoworkerOffer }[];
+  readonly days: readonly {
+    readonly day: Weekday;
+    readonly offer?: CoworkerOffer;
+    /** A meeting of that day they offer, beside any other offer (SCR-290). */
+    readonly meetingOffer?: {
+      readonly meetingCandidateId: string;
+      readonly reputation?: ReputationGate;
+    };
+  }[];
   /** Walks around the floor; omitted = stays at `at` all day (SCR-110). */
   readonly walk?: CoworkerWalk;
   /** Greets the player once a day (SCR-170); needs a greeting pool for their personality. */
@@ -450,8 +458,8 @@ export interface MeetingCandidate {
   readonly end: string;
   readonly roomKey: string;
   /**
-   * For a meeting with no invitation: "HH:MM" on its day when it appears on the calendar
-   * unannounced (before its start). Absent: on the calendar from the start of the run.
+   * For a meeting no email or coworker offers: "HH:MM" on its day when the game sends its
+   * invitation (before its start). Absent: 09:00.
    */
   readonly appearsAt?: string;
 }

@@ -8,6 +8,8 @@ export interface Toast {
   readonly id: number;
   readonly kind: ToastKind;
   readonly text: string;
+  /** A button on the toast; using it also dismisses the toast. */
+  readonly action?: { readonly label: string; readonly run: () => void } | undefined;
 }
 
 /** A long-running task shown in the status bar. */
@@ -57,9 +59,9 @@ export class StatusStore {
   }
 
   /** Shows a toast that dismisses itself; errors stay longer. */
-  notify(kind: ToastKind, text: string): number {
+  notify(kind: ToastKind, text: string, action?: Toast["action"]): number {
     const id = this.nextId++;
-    this.toastList.value = [...this.toastList.value, { id, kind, text }];
+    this.toastList.value = [...this.toastList.value, { id, kind, text, action }];
     const ms = kind === "error" ? this.durations.errorToastMs : this.durations.toastMs;
     this.timers.setTimeout(() => {
       this.dismiss(id);

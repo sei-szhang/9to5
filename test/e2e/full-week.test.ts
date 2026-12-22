@@ -170,6 +170,7 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
     startDay(g, THU);
     const meeting = g.run.meeting("thu-review");
     g.skipTo(THU, 10 * 60);
+    expect(g.run.respondToInvitation("thu-review", true)).toBe(true);
     expect(g.walkToRoom(meeting?.floorId ?? "", meeting?.spaceId ?? "")).toBe(true);
     expect(g.joinMeeting()).toBe(true);
     do g.finishMeetingStep("thu-review");

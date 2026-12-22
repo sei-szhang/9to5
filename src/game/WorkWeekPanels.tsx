@@ -1,3 +1,4 @@
+import { InviteCard } from "./Calendar";
 import type { ComponentChildren, JSX } from "preact";
 import { useContext, useEffect, useRef, useState } from "preact/hooks";
 import {
@@ -17,7 +18,12 @@ import {
 } from "../workweek";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
 
-const BADGE_TEXT = { ambient: "Chat", conversation: "Work talk", task: "Task offer" } as const;
+const BADGE_TEXT = {
+  ambient: "Chat",
+  conversation: "Work talk",
+  task: "Task offer",
+  meeting: "Meeting invite",
+} as const;
 
 /** A modal panel in the computer's style. */
 function Panel(props: {
@@ -118,6 +124,13 @@ export function CoworkerPanel(props: {
         </p>
       ) : null}
       {view.offer ? <OfferCard run={run} offer={view.offer} /> : null}
+      {view.meetingOffer ? (
+        <InviteCard
+          run={run}
+          entry={view.meetingOffer}
+          onRespond={(accept) => run.respondToMeetingOffer(coworkerId, accept)}
+        />
+      ) : null}
       <SocialPanel
         run={run}
         coworkerId={coworkerId}

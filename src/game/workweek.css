@@ -180,6 +180,9 @@
 .ww-badge--task {
   background: #8a5a14;
 }
+.ww-badge--meeting {
+  background: #5e35b1;
+}
 .ww-line {
   font-style: italic;
 }
@@ -403,6 +406,16 @@
 .chat__line--event-info {
   color: #fff;
 }
+.chat__action {
+  margin-left: 0.4em;
+  padding: 0 0.4em;
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 
 .ww-choice__letter {
   display: inline-block;
@@ -585,7 +598,7 @@
 }
 .ww-cal__strip {
   position: relative;
-  height: 2.25rem;
+  height: calc(2.25rem * var(--ww-cal-lanes, 1));
   border-radius: var(--radius-md);
   background: rgb(0 0 0 / 0.25);
 }

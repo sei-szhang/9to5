@@ -28,6 +28,8 @@ function inRoom(minute: number): Playtest {
   const g = new Playtest(meetingsPreset(), { seed: 1 });
   const m = g.run.meeting("mon-sync");
   if (!m) throw new Error("no mon-sync");
+  g.skipTo(MON, Math.min(minute, 9 * 60 + 2));
+  expect(g.run.respondToInvitation("mon-sync", true)).toBe(true);
   g.skipTo(MON, minute);
   expect(g.walkToRoom(m.floorId, m.spaceId)).toBe(true);
   return g;
@@ -103,7 +105,8 @@ describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
     const g = new Playtest(meetingsPreset(), { seed: 1 });
     const m = g.run.meeting("mon-huddle");
     if (!m) throw new Error("no huddle");
-    g.skipTo(MON, 9 * 60 + 41);
+    g.skipTo(MON, 9 * 60 + 21);
+    expect(g.run.respondToMeetingOffer("devon-at-office", true)).toBe(true);
     expect(g.teleportToMeeting(m.id)).toBeUndefined();
     expect(g.walkToRoom(m.floorId, m.spaceId)).toBe(true);
     expect(g.joinMeeting()).toBe(true);

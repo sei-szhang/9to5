@@ -108,7 +108,7 @@ export const FORMATS: readonly FormatInfo[] = [
     group: "config",
     depends: [FLOOR, "9to5-people-bank", "9to5-dialogue-bank", "9to5-task-bank"],
     about:
-      "where coworkers stand or walk (random rooms or a route, at random or scheduled times) and which dialogue and tasks they are bound to",
+      "where coworkers stand or walk (random rooms or a route, at random or scheduled times) and which dialogue and tasks they are bound to; a day may also have a meetingOffer (a meeting candidate of that day, optionally Reputation-gated) they invite the player to",
   },
   {
     format: "9to5-furnishing-layout",
@@ -123,7 +123,7 @@ export const FORMATS: readonly FormatInfo[] = [
     group: "config",
     depends: [FLOOR, "9to5-schedule-bank", "9to5-task-bank"],
     about:
-      "which emails arrive when and the meeting candidates of each day: meetingsToSelect of them are drawn with the run seed (no overlaps, all ending by 16:30, in a room key from the Coworkers config); a meeting is announced either by an email with meetingCandidateId (an invitation) or, without one, is on the calendar from the start or appears unannounced at appearsAt",
+      "which emails arrive when and the meeting candidates of each day: meetingsToSelect of them are drawn with the run seed (they may overlap, all end by 16:30, in a room key from the Coworkers config); a meeting reaches the calendar only when the player accepts it, from an email with meetingCandidateId or from a coworker whose day in the Coworkers config has a meetingOffer; if neither offers it, the game sends an Inbox invitation at appearsAt (default 09:00)",
   },
   {
     format: "9to5-gameplay-rules",

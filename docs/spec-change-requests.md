@@ -670,3 +670,21 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: In a window at most 640 px wide or 480 px high the HUD takes a compact form (small avatar and minimap, camera buttons two by two, social capital as four unlabeled bars, Menu and clock in one row), the chat window starts closed, dialogs and windows use the screen and scroll inside, controls are at least 40 px, and mail and reward toasts wait while a window is open. Dialogs never exceed the window on any screen size. The scenario table shows one card per scenario on upright phones.
 - Reason: Human feedback: the game covered the whole screen on a phone.
 - Impact on other modules / phases: new windows and popups should use the existing dialog or window classes to get this layout.
+
+## SCR-290: Meetings reach the calendar only when accepted
+
+- Date / milestone: 2026-12-22, round-4 feedback items 6, 10, 12
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek gameplay-design "Meetings", content-formats "Validation beyond JSON Schema"; setup v3 schema; replaces the unannounced calendar entries of SCR-140
+- Change: A meeting is on the calendar only after the player accepts it, from an Inbox invitation or from a coworker (new optional `meetingOffer` on a coworker day), until it stops being "starting". The invitation then leaves the Inbox or coworker. The calendar shows when and from whom it was accepted and, after attending, the EP and PP earned; its only buttons are Delete (permanent) and Teleport. Only accepted meetings can be joined. The "starting" notification has a Details button that opens the calendar on that meeting.
+- Reason: Human playtest feedback.
+- Impact: A candidate that nothing offers now sends a game-written Inbox invitation at `appearsAt` (default 09:00), so older scenarios keep working.
+
+## SCR-291: Meetings may overlap
+
+- Date / milestone: 2026-12-22, round-4 feedback item 11
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek content-formats "Deterministic selection and availability"
+- Change: The daily draw no longer avoids overlaps and validation only rejects a count larger than the pool. Overlapping meetings can all be accepted; the player attends one at a time. Clicking a time on the calendar lists every meeting under it.
+- Reason: Human playtest feedback.
+- Impact: Scenarios whose pools overlap may now draw overlapping meetings for the same seed.

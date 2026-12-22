@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { MeetingCard } from "./Calendar";
+import { InviteCard } from "./Calendar";
 import {
   arrangeTasks,
   groupTasks,
@@ -139,7 +139,7 @@ export function InboxApp({ run }: { readonly run: WorkWeekRun }): JSX.Element {
               return o ? <OfferCard key={id} run={run} offer={o} /> : null;
             })}
             {msg.meetingId !== undefined ? (
-              <InviteCard run={run} meetingId={msg.meetingId} />
+              <MailInvite run={run} meetingId={msg.meetingId} />
             ) : null}
           </>
         ) : (
@@ -150,13 +150,20 @@ export function InboxApp({ run }: { readonly run: WorkWeekRun }): JSX.Element {
   );
 }
 
-/** The meeting an invitation points to, with Accept and Decline (round 3 item 27, #103). */
-function InviteCard(props: {
+/** The meeting an invitation points to, with Accept and Decline until it can no longer be taken. */
+function MailInvite(props: {
   readonly run: WorkWeekRun;
   readonly meetingId: string;
 }): JSX.Element | null {
-  const entry = props.run.calendar().find((e) => e.meeting.id === props.meetingId);
-  return entry ? <MeetingCard run={props.run} entry={entry} /> : null;
+  const { run, meetingId } = props;
+  const entry = run.meetingEntry(meetingId);
+  return entry ? (
+    <InviteCard
+      run={run}
+      entry={entry}
+      onRespond={(accept) => run.respondToInvitation(meetingId, accept)}
+    />
+  ) : null;
 }
 
 /** "Active", "Solved", "Submitted, not solved", "Abandoned", "Expired" or "Done". */

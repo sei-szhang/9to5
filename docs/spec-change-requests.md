@@ -1336,6 +1336,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked for it and approved the names, gains and colors.
 - Impact on other modules / phases: `workweek`, `game` and `render` (two-color swatches). Additive format change.
 
+## SCR-800: Social answers that depend on what they say
+
+- Date / milestone: 2026-12-22 / feedback on Launch Week.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Social questions"); 05-gameplay.md §8 (social capital).
+- Change: an answer of a social question takes an optional `result` (`good`, `okay`, `poor`) and `reply`, and a question an optional `personId` or `personalityId`. The result picks the coworker's first, second or third range; types without ranges of their own have defaults for the three. Without results the ranges are mapped by chance, as before.
+- Reason: human found that every answer paid about the same, so there was no reason to read.
+- Impact on other modules / phases: `workweek` (social, personality, run, checks), the coworker dialog; the social question bank schema gains optional fields. Launch Week has 36 new questions. Sample: Mira and the Keeper type in the Full Scenario Test.
+
 ## SCR-720: Section colors, Dependencies order and folder status
 
 - Date / milestone: 2026-12-22 / testing feedback.

@@ -4,13 +4,13 @@
   "id": "fst-dialogue",
   "linePools": [
     {
-      "id": "delivery-ambient",
-      "personalityId": "delivery-focused",
+      "id": "office-ambient",
+      "personalityId": "driver",
       "use": "ambient",
       "lines": [
         {
           "id": "line-1",
-          "text": "Morning. I’m clearing the handoff queue."
+          "text": "Morning. I’m clearing my queue."
         },
         {
           "id": "line-2",
@@ -19,8 +19,8 @@
       ]
     },
     {
-      "id": "delivery-follow-up",
-      "personalityId": "delivery-focused",
+      "id": "driver-follow-up",
+      "personalityId": "driver",
       "use": "follow-up",
       "lines": [
         {
@@ -34,13 +34,13 @@
       ]
     },
     {
-      "id": "quality-ambient",
-      "personalityId": "risk-aware",
+      "id": "review-ambient",
+      "personalityId": "auditor",
       "use": "ambient",
       "lines": [
         {
           "id": "line-1",
-          "text": "I’m reviewing the handoff notes."
+          "text": "I’m going over the notes."
         },
         {
           "id": "line-2",
@@ -49,8 +49,8 @@
       ]
     },
     {
-      "id": "quality-follow-up",
-      "personalityId": "risk-aware",
+      "id": "auditor-follow-up",
+      "personalityId": "auditor",
       "use": "follow-up",
       "lines": [
         {
@@ -64,40 +64,40 @@
       ]
     },
     {
-      "id": "delivery-greeting",
-      "personalityId": "delivery-focused",
+      "id": "driver-greeting",
+      "personalityId": "driver",
       "use": "greeting",
       "lines": [
         {
           "id": "line-1",
-          "text": "Morning! Handoffs are moving today."
+          "text": "Morning! Let’s get things decided today."
         },
         {
           "id": "line-2",
-          "text": "Hey there. Keeping the queue short, as usual."
+          "text": "Hey there. Keeping things moving, as usual."
         },
         {
           "id": "line-3",
-          "text": "Good to see you. Shout if anything slips."
+          "text": "Good to see you. Shout if anything stalls."
         }
       ]
     },
     {
-      "id": "risk-greeting",
-      "personalityId": "risk-aware",
+      "id": "keeper-greeting",
+      "personalityId": "keeper",
       "use": "greeting",
       "lines": [
         {
           "id": "line-1",
-          "text": "Hello. Mind the checklist today."
+          "text": "Good morning. The sign-in sheet is by the door."
         },
         {
           "id": "line-2",
-          "text": "Oh, hi. I was just double-checking something."
+          "text": "Hello. Same desk, same hour, as it should be."
         },
         {
           "id": "line-3",
-          "text": "Morning. Let me know if you spot a risk."
+          "text": "Morning. Tell me if anything is out of place."
         }
       ]
     },
@@ -120,7 +120,7 @@
   "prompts": [
     {
       "id": "release-choice",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "question": "We can share a small change today or wait for a coordinated update. What would you propose?",
       "choices": [
         {
@@ -160,11 +160,11 @@
           }
         }
       ],
-      "followUpPoolId": "delivery-follow-up"
+      "followUpPoolId": "driver-follow-up"
     },
     {
       "id": "handoff-choice",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "question": "A partner wants early access before the full review. How would you handle the handoff?",
       "choices": [
         {
@@ -207,11 +207,11 @@
           }
         }
       ],
-      "followUpPoolId": "delivery-follow-up"
+      "followUpPoolId": "driver-follow-up"
     },
     {
       "id": "sample-choice",
-      "personalityId": "risk-aware",
+      "personalityId": "auditor",
       "question": "Two small samples point in different directions. How would you move forward?",
       "choices": [
         {
@@ -251,11 +251,11 @@
           }
         }
       ],
-      "followUpPoolId": "quality-follow-up"
+      "followUpPoolId": "auditor-follow-up"
     },
     {
       "id": "review-choice",
-      "personalityId": "risk-aware",
+      "personalityId": "auditor",
       "question": "The written checklist covers the common cases. A rare case remains unreviewed. What would you suggest?",
       "choices": [
         {
@@ -295,11 +295,11 @@
           }
         }
       ],
-      "followUpPoolId": "quality-follow-up"
+      "followUpPoolId": "auditor-follow-up"
     },
     {
       "id": "meeting-priorities",
-      "personalityId": "delivery-focused",
+      "personalityId": "driver",
       "question": "The team has room for one more item. What do you suggest we commit to?",
       "choices": [
         {
@@ -339,7 +339,7 @@
           }
         }
       ],
-      "followUpPoolId": "delivery-follow-up"
+      "followUpPoolId": "driver-follow-up"
     },
     {
       "id": "priya-welcome",
@@ -383,7 +383,7 @@
           }
         }
       ],
-      "followUpPoolId": "delivery-follow-up"
+      "followUpPoolId": "driver-follow-up"
     }
   ]
 }

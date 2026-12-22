@@ -198,11 +198,6 @@ try {
   await esc(page);
   await esc(page);
 
-  await page.keyboard.press("KeyP");
-  const people = page.getByRole("dialog", { name: "People" });
-  await shot(page, "people", { of: people.locator(".computer__screen"), height: 420, width: 700 });
-  await people.getByRole("button", { name: "Close" }).click();
-
   await page.locator(".play__minimap").click();
   const map = page.getByRole("dialog", { name: "Building map" });
   await map.waitFor();
@@ -229,6 +224,14 @@ try {
   const sheet = page.getByRole("dialog", { name: "Character sheet" });
   await sheet.getByRole("tab", { name: "Identity" }).click();
   await shot(page, "character-sheet", { of: page.locator(".charsheet"), width: 600 });
+  await page.context().close();
+
+  // The People directory, beside coworkers already seen, so their types show.
+  page = await open();
+  await start(page, "Test: Social & reputation", "Alice");
+  await page.keyboard.press("KeyP");
+  const people = page.getByRole("dialog", { name: "People" });
+  await shot(page, "people", { of: people.locator(".computer__screen"), height: 420, width: 700 });
   await page.context().close();
 
   // Tasks and a minigame.

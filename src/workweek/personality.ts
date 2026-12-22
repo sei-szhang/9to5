@@ -2,9 +2,9 @@ import { SOCIAL_AXES, SOCIAL_AXIS_INFO, type SocialAxis, type SocialRanges } fro
 import type { DialogueBank, DialoguePrompt, PeopleBank } from "./types";
 
 /**
- * Personality types and what is tied to a person (SCR-670). A personality may name one social
- * capital and carry the point ranges; greetings, work talks and the AI chat manner come from the
- * personality unless the person has their own. Pure.
+ * Personality types and what is tied to a person (SCR-670, SCR-750). A type stands for one social
+ * capital, a pair of them or none, and may carry the point ranges; greetings, work talks and the AI
+ * chat manner come from the personality unless the person has their own. Pure.
  */
 
 /** One person of the people bank. */
@@ -12,18 +12,56 @@ export type Person = PeopleBank["people"][number];
 /** One personality type of the people bank. */
 export type Personality = PeopleBank["personalities"][number];
 
-/** How a personality is shown: its label, and the color of its capital's bar when it has one. */
+/** How a personality is shown: its label and the colors of its capitals' bars. */
 export interface PersonalityLook {
   readonly label: string;
   readonly color: string;
+  /** A pair type's second color. */
+  readonly color2?: string;
 }
 
-/** The label and color to draw for a type; grey and unnamed when unknown. */
+/** Grey of a neutral type, and of a type that says nothing about its color. */
+export const NEUTRAL_COLOR = "#888888";
+
+/**
+ * The capitals a type stands for, in the order of the bars: one, two or none (neutral). Undefined
+ * for a type from before capitals, which has its own color.
+ */
+export function capitalsOf(p: Personality | undefined): readonly SocialAxis[] | undefined {
+  const named = p?.capital !== undefined ? [p.capital] : p?.capitals;
+  return named && SOCIAL_AXES.filter((a) => named.includes(a));
+}
+
+/** The label and colors to draw for a type; grey and unnamed when unknown. */
 export function personalityLook(p: Personality | undefined): PersonalityLook {
-  return {
-    label: p?.label ?? "",
-    color: (p?.capital ? SOCIAL_AXIS_INFO[p.capital].color : p?.color) ?? "#888888",
-  };
+  const label = p?.label ?? "";
+  const capitals = capitalsOf(p);
+  if (!capitals) return { label, color: p?.color ?? NEUTRAL_COLOR };
+  const [first, second] = capitals.map((a) => SOCIAL_AXIS_INFO[a].color);
+  return { label, color: first ?? NEUTRAL_COLOR, ...(second ? { color2: second } : {}) };
+}
+
+/** A CSS background for a type's swatch: split in two for a pair. */
+export function swatchBackground(look: PersonalityLook): string {
+  return look.color2 ? `linear-gradient(90deg, ${look.color} 50%, ${look.color2} 50%)` : look.color;
+}
+
+/** Default range per capital of a single type, a pair type and (on all four) a neutral type. */
+export const TYPE_RANGES = {
+  single: { min: 6, max: 9 },
+  pair: { min: 4, max: 6 },
+  neutral: { min: 1, max: 3 },
+} as const;
+
+/** A type's ranges: the ones it carries, else the defaults for its capitals. */
+export function typeRanges(p: Personality | undefined): Partial<SocialRanges> | undefined {
+  if (p?.socialCapital) return p.socialCapital;
+  const capitals = capitalsOf(p);
+  if (!capitals) return undefined;
+  const kind = capitals.length === 0 ? "neutral" : capitals.length === 1 ? "single" : "pair";
+  const range = TYPE_RANGES[kind];
+  const axes = capitals.length === 0 ? SOCIAL_AXES : capitals;
+  return Object.fromEntries(axes.map((a) => [a, [range, range, range]]));
 }
 
 /** The person's preset ranges per axis: their own where given, else their personality's. */
@@ -32,8 +70,9 @@ export function socialPreset(
   personality: Personality | undefined,
 ): Partial<SocialRanges> {
   const out: Partial<Record<SocialAxis, SocialRanges[SocialAxis]>> = {};
+  const type = typeRanges(personality);
   for (const a of SOCIAL_AXES) {
-    const rs = person?.socialCapital?.[a] ?? personality?.socialCapital?.[a];
+    const rs = person?.socialCapital?.[a] ?? type?.[a];
     if (rs) out[a] = rs;
   }
   return out;

@@ -294,3 +294,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - An id is applied when the box is left, and only when it is well formed and free.
 - Deleting an avatar removes it as the default of any variant; the last avatar cannot be deleted.
 - The editor writes the file with two-space indentation, so hand formatting such as one-line objects is not kept.
+
+## D-800: Details of the eleven types (SCR-750)
+
+- "Affinity" covers the offline questions and the scored AI chat. Work talk's Reputation odds are unchanged.
+- A pair's colors follow the order of the bars, whichever order the file gives.
+- Speech bubbles and the figure's accent use a pair's first color; the swatches show both.
+- In test scenarios people take the type's ranges. One person in the Full Scenario Test keeps ranges of their own, to sample that field. Its five new coworkers are chat only, on floor 2.
+- Test scenarios list only the types they use; the Full Scenario Test lists all eleven.

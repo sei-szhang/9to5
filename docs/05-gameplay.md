@@ -121,9 +121,10 @@ shared timer bar at the bottom of the game, the seconds written inside it.
 
 - A coworker is a person from the people bank at an authored placement. Over their head: name and
   title, and a quest mark (§10). Clicking (within 1.8 m) opens their dialog with a portrait header.
-- **Personality type:** the person's personality, shown with its label and color. One may name a
-  social capital: its color is then that bar's color, and its ranges apply to everyone of the type
-  who gives none of their own. The People directory lists everyone and shows "Type: unknown" until
+- **Personality type:** the person's personality, shown with its label and color. A type stands for
+  one social capital, a pair or none (neutral): it shows those bars' colors (grey for none) and its
+  ranges apply to everyone of the type who gives none of their own (doc 04). They decide how much an
+  offline question or an AI chat can gain. The People directory lists everyone and shows "Type: unknown" until
   the player has been in the same room as that person (kept for the run, and in day save points).
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
@@ -156,8 +157,8 @@ shared timer bar at the bottom of the game, the seconds written inside it.
   - **AI chat**, with an LLM: one scored chat per coworker per day. A second call scores the
     player's last message as that coworker would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
-    0; for a type with ranges, no axis then gains more than its highest or loses more than its
-    lowest preset; then half counts (`AI_CHAT_AWARD_FACTOR`, halves rounded away from zero). An
+    0; for a type that stands for capitals or has ranges, no axis then gains more than its highest or
+    loses more than its lowest preset (-1..1 where it has none); then half counts (`AI_CHAT_AWARD_FACTOR`, halves rounded away from zero). An
     all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
 
 ## 9. Daily objectives, going home, endings

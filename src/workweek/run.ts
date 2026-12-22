@@ -39,6 +39,7 @@ import {
   greetingPoolsFor,
   personalityLook,
   socialPreset,
+  typeRanges,
   workPromptsFor,
   type PersonalityLook,
 } from "./personality";
@@ -2335,7 +2336,7 @@ export class WorkWeekRun {
     const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
     const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
     const type = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
-    return { preset: socialPreset(person, type), typed: type?.socialCapital !== undefined };
+    return { preset: socialPreset(person, type), typed: typeRanges(type) !== undefined };
   }
 
   /** The coworker's three preset ranges per axis (defaults where the people bank gives none). */
@@ -2416,7 +2417,8 @@ export class WorkWeekRun {
     if (!this.canAwardSocial(coworkerId)) return undefined;
     const { preset, typed } = this.socialOf(coworkerId);
     const fair = dampenHalo(scores);
-    const s = scaleChatScores(typed ? boundScores(fair, preset) : fair);
+    // A type holds every axis to its ranges, so it gains most where its capitals are (SCR-750).
+    const s = scaleChatScores(typed ? boundScores(fair, presetRanges(preset)) : fair);
     if (SOCIAL_AXES.every((a) => s[a] === 0)) return undefined;
     return this.recordSocial({
       coworkerId,

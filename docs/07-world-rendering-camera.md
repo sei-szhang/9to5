@@ -44,7 +44,7 @@ Low-poly figures from primitives, about 1.75 m, scaled by `height` (short 0.88, 
 `size`, tinted skin, clothing and hair, with a small face decal; idle breathing and a distance-driven
 walk cycle. The player has an accent ring; coworkers a personality-color ring and a name and title
 label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan
-`#4FD8FF`, dark outline), gold social-award circles, the chat-cone triangle.
+`#4FD8FF`, dark outline), gold social-question circles, the blue AI chat circle, the chat-cone triangle.
 
 ## 5. Camera
 

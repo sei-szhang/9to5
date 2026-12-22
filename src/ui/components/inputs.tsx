@@ -149,6 +149,7 @@ export function RangeInput(props: RangeInputProps): JSX.Element {
         value={props.value}
         disabled={props.disabled}
         aria-describedby={props.describedBy}
+        aria-valuetext={props.format?.(props.value)}
         onInput={(e) => {
           const value = Number(e.currentTarget.value);
           if (Number.isFinite(value))

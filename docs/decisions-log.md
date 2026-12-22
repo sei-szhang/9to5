@@ -318,3 +318,8 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Speech bubbles and the figure's accent use a pair's first color; the swatches show both.
 - In test scenarios people take the type's ranges. One person in the Full Scenario Test keeps ranges of their own, to sample that field. Its five new coworkers are chat only, on floor 2.
 - Test scenarios list only the types they use; the Full Scenario Test lists all eleven.
+
+## D-840: Day tabs and the objectives heading (SCR-790, SCR-792)
+
+- Tabs are labelled with three letters so a week fits one row on a phone; the panel names the day in full.
+- The task list keeps its "Today's objectives" heading, which tells the objectives from the tasks under it. Only the daily popups changed.

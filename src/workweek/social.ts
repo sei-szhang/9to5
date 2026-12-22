@@ -354,3 +354,22 @@ export function askSocialQuestion(
   const question = sequence[Math.max(0, index) % sequence.length] ?? DEFAULT_SOCIAL_QUESTION;
   return { question, rangeOf: shuffled([0, 1, 2], mapping) };
 }
+
+/** All awards added up per coworker, the most recently awarded first (SCR-791). */
+export function awardTotals(
+  awards: readonly SocialAward[],
+): readonly { readonly coworkerId: string; readonly scores: SocialScores }[] {
+  const totals = new Map<string, SocialScores>();
+  for (const { coworkerId, scores } of awards) {
+    const before = totals.get(coworkerId);
+    // Re-inserted, so the map's order is by each coworker's latest award.
+    totals.delete(coworkerId);
+    totals.set(
+      coworkerId,
+      before
+        ? (Object.fromEntries(SOCIAL_AXES.map((a) => [a, before[a] + scores[a]])) as SocialScores)
+        : scores,
+    );
+  }
+  return [...totals].map(([coworkerId, scores]) => ({ coworkerId, scores })).reverse();
+}

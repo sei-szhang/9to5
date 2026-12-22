@@ -160,13 +160,16 @@ shared timer bar at the bottom of the game, the seconds written inside it.
     0; for a type that stands for capitals or has ranges, no axis then gains more than its highest or
     loses more than its lowest preset (-1..1 where it has none); then half counts (`AI_CHAT_AWARD_FACTOR`, halves rounded away from zero). An
     all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
+  - The coworker's dialog lists the results with a row per social capital and a column per
+    interaction. The character sheet has one row per coworker, all their awards added up, the most
+    recently talked to first.
 
 ## 9. Daily objectives, going home, endings
 
 - A variant may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
-  surplus. Objectives show in a popup at the start of a day and atop the task list, with a line
+  surplus. Objectives show in a popup headed by the weekday at the start of a day and atop the task list, with a line
   between them and the tasks; the scorecard
   shows each with value and target. A day not passed ends the run: retry it from its morning or end.
 - **Go home:** when the objectives are met (and `goHome.tasks` finished) the computer's app lists

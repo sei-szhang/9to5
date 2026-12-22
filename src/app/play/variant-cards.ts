@@ -4,7 +4,6 @@ import {
   goalText,
   limitText,
   SOCIAL_AXES,
-  SOCIAL_AXIS_INFO,
   startWith,
   variantLabel,
   withPlayerName,
@@ -14,6 +13,7 @@ import {
   type ScenarioFiles,
   type ScenarioPackage,
   type ScenarioVariant,
+  type SocialAxis,
 } from "../../workweek";
 
 /** What the variant popup shows about one variant (SCR-540). */
@@ -34,14 +34,22 @@ export interface VariantCard {
   /** "Easy", "Medium" or "Hard", when the author rates the variant. */
   readonly difficulty: string | undefined;
   /**
-   * What the run starts with, for an avatar's adjustments (none: the variant alone):
-   * Reputation, then every social capital axis that is not zero.
+   * What the run starts with, for an avatar's adjustments (none: the variant alone), drawn as
+   * bars (SCR-790).
    */
-  readonly start: (adjust?: AvatarAdjust) => readonly string[];
+  readonly start: (adjust?: AvatarAdjust) => StartValues;
   /** What each day asks for, in file order; empty when the variant asks for nothing. */
   readonly days: readonly DayCard[];
   /** How a strong day lowers the next PP goal. */
   readonly carryOver: string | undefined;
+}
+
+/** The values a run starts with. */
+export interface StartValues {
+  /** Reputation with its scale; undefined when the rules name none. */
+  readonly reputation:
+    { readonly value: number; readonly min: number; readonly max: number } | undefined;
+  readonly social: Readonly<Record<SocialAxis, number>>;
 }
 
 /** A card with the chosen avatar's name where its texts say `{player}`. */
@@ -83,21 +91,20 @@ function reputationOf(rules: unknown) {
     : undefined;
 }
 
-/** The starting Reputation (the variant's, else the rules') and the non-zero social capital. */
-function startOf(v: ScenarioVariant, rules: unknown, by?: AvatarAdjust): readonly string[] {
+/** The starting Reputation (the variant's, else the rules') and social capital. */
+function startOf(v: ScenarioVariant, rules: unknown, by?: AvatarAdjust): StartValues {
   const scale = reputationOf(rules);
   const start = scale ? startWith(v.start, by, scale) : v.start;
-  const reputation = start?.reputation ?? scale?.start;
-  const social = SOCIAL_AXES.flatMap((axis) => {
-    const value = start?.social?.[axis] ?? 0;
-    const info = SOCIAL_AXIS_INFO[axis];
-    if (value === 0) return [];
-    return [`${info.label} ${signed(value)} (${value > 0 ? info.high : info.low})`];
-  });
-  return [...(reputation === undefined ? [] : [`Reputation ${String(reputation)}`]), ...social];
+  const value = start?.reputation ?? scale?.start;
+  const social = Object.fromEntries(
+    SOCIAL_AXES.map((axis) => [axis, start?.social?.[axis] ?? 0]),
+  ) as Record<SocialAxis, number>;
+  return {
+    reputation:
+      value === undefined ? undefined : { value, min: scale?.min ?? 0, max: scale?.max ?? 100 },
+    social,
+  };
 }
-
-const signed = (value: number): string => (value > 0 ? `+${String(value)}` : String(value));
 
 /** What the popup shows about one avatar (SCR-620). */
 export interface AvatarCard {

@@ -3,7 +3,7 @@ import { useState } from "preact/hooks";
 import { resolveLook, type PersonLookInput } from "../core";
 import { CloseButton } from "../ui";
 import {
-  formatStamp,
+  awardTotals,
   signed,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
@@ -141,11 +141,14 @@ function IdentityTab(props: {
   );
 }
 
-/** Every social capital award of the run, newest first: who, when, how, and the deltas. */
+/**
+ * Social capital gained from each coworker (SCR-791): one row each, every award of the run added
+ * up, the most recently talked to first.
+ */
 export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element {
   const { run } = props;
-  const awards = [...run.socialAwards].reverse();
-  if (awards.length === 0) {
+  const rows = awardTotals(run.socialAwards);
+  if (rows.length === 0) {
     return (
       <p class="charsheet__empty" data-testid="social-awards-empty">
         No social capital yet. Use Test social interaction in a coworker's dialog, up to{" "}
@@ -158,7 +161,6 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
       <thead>
         <tr>
           <th scope="col">Who</th>
-          <th scope="col">When</th>
           {SOCIAL_AXES.map((a) => (
             <th
               key={a}
@@ -172,13 +174,9 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
         </tr>
       </thead>
       <tbody>
-        {awards.map((w, i) => (
-          <tr key={`${w.coworkerId}-${String(i)}`}>
-            <td>
-              {run.view(w.coworkerId)?.name ?? w.coworkerId}
-              {w.source === "test" ? " (test)" : ""}
-            </td>
-            <td>{formatStamp(w.minute)}</td>
+        {rows.map((w) => (
+          <tr key={w.coworkerId}>
+            <td>{run.view(w.coworkerId)?.name ?? w.coworkerId}</td>
             {SOCIAL_AXES.map((a) => (
               <td key={a} class="num">
                 {signed(w.scores[a])}

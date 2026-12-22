@@ -502,39 +502,41 @@ function SocialPanel(props: {
   );
 }
 
-/** Each roll with this coworker: the result per axis and the range it came from. */
+/**
+ * Each roll with this coworker (SCR-791): one row per social capital, one column per interaction,
+ * with the result and the range it came from.
+ */
 function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Element {
   return (
-    <table class="social-awards ww-social__rolls" data-testid="social-rolls">
-      <thead>
-        <tr>
-          <th scope="col">#</th>
-          {SOCIAL_AXES.map((a) => (
-            <th
-              key={a}
-              scope="col"
-              class="num"
-              style={{ borderBottomColor: SOCIAL_AXIS_INFO[a].color }}
-            >
-              {SOCIAL_AXIS_INFO[a].short}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {props.rolls.map((r, i) => (
-          <tr key={i}>
-            <td>{String(i + 1)}</td>
-            {SOCIAL_AXES.map((a) => (
-              <td key={a} class="num">
-                <strong>{signed(r.scores[a])}</strong>
-                {r.ranges ? ` (${rangeText(r.ranges[a])})` : ""}
-              </td>
+    <div class="ww-social__scroll">
+      <table class="social-awards ww-social__rolls" data-testid="social-rolls">
+        <thead>
+          <tr>
+            <th scope="col">Capital</th>
+            {props.rolls.map((_, i) => (
+              <th key={i} scope="col" class="num">
+                #{String(i + 1)}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {SOCIAL_AXES.map((a) => (
+            <tr key={a}>
+              <th scope="row" style={{ borderLeftColor: SOCIAL_AXIS_INFO[a].color }}>
+                {SOCIAL_AXIS_INFO[a].short}
+              </th>
+              {props.rolls.map((r, i) => (
+                <td key={i} class="num">
+                  <strong>{signed(r.scores[a])}</strong>
+                  {r.ranges ? ` (${rangeText(r.ranges[a])})` : ""}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

@@ -1335,3 +1335,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a personality may name a pair of social capitals or none (`capitals`, beside the single `capital`). A pair shows both colors, a neutral type grey. A type without ranges takes defaults (single +6..+9, pair +4..+6 on both, neutral +1..+3 on all four). A scored AI chat with such a type is now held to -1..1 on the axes the type has no range for, so it gains most in its own capitals. The bundled test scenarios use eleven types; Delivery focused, Risk aware and New starter are gone, with their dialogue reassigned. Scenarios with older types load and play as before.
 - Reason: human asked for it and approved the names, gains and colors.
 - Impact on other modules / phases: `workweek`, `game` and `render` (two-color swatches). Additive format change.
+
+## SCR-790: Start popup shows bars and a tab per day
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §3.
+- Change: the starting Reputation and social capitals are bars, all four capitals shown, zeros included. Daily objectives are one tab per day, the first day open.
+- Reason: human asked.
+- Impact on other modules / phases: none on data formats.
+
+## SCR-791: Social interaction results layout
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §8.
+- Change: in a coworker's dialog the social capitals are rows and the interactions columns. In the character sheet the capitals stay columns, with one row per coworker adding up every award; the "When" column and the "(test)" mark are gone.
+- Reason: human asked. "(test)" marked an award from the Test social interaction button and read like part of the coworker's name.
+- Impact on other modules / phases: `workweek` gains `awardTotals`; awards are stored as before.
+
+## SCR-792: Daily popup headed by the weekday
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §9.
+- Change: the popup at the start of a day is headed by the weekday alone, and the welcome popup's first-day section likewise.
+- Reason: human asked.
+- Impact on other modules / phases: none.

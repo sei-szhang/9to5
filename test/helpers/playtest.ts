@@ -80,7 +80,7 @@ export interface PlaytestOptions {
   readonly seed?: number;
   /** Real minutes per workday; only sets how fast `wait` moves the game clock. Default 8. */
   readonly dayLengthMinutes?: number;
-  /** Where day ends are kept, as Play's progress storage (scores and the morning checkpoint). */
+  /** Where day ends are kept, as Play's progress storage (scores). */
   readonly progress?: PlayProgress;
 }
 
@@ -244,7 +244,7 @@ export class Playtest {
     this.beginDay(this.day + 1);
   }
 
-  /** Continues from a morning save, as "Continue from … morning" does after a page reload. */
+  /** Goes back to a morning of this run, as the Saves tab does. */
   resume(save: RunSave): void {
     applySave(save, this.run, this.stats);
     if (save.discovery) this.discovery.restore(save.discovery);

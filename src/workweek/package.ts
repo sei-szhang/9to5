@@ -4,6 +4,7 @@ import { BOTTOMS, FACES, HEIGHTS, SIZES, TOPS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
 import type { StartValues } from "./objective-schema";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
+import { REPUTATION_MARKS, SOCIAL_MARKS } from "./thoughts";
 import type { ScenarioPaths, ScenarioProblem } from "./types";
 
 /**
@@ -96,6 +97,21 @@ const adjustments = z.strictObject({
 /** The longest first or last name. */
 export const NAME_PART_MAX = 30;
 
+const lines = z.array(z.string().min(1).max(120)).min(1).max(10);
+const byMark = (marks: readonly number[]) =>
+  z.strictObject(Object.fromEntries(marks.map((m) => [String(m), lines.optional()]))).optional();
+
+/** Thought bubbles (SCR-854). */
+const thoughts = z.strictObject({
+  /** After leaving a minigame midway. */
+  break: lines.optional(),
+  reputation: byMark(REPUTATION_MARKS),
+  skill: byMark(SOCIAL_MARKS),
+  vibe: byMark(SOCIAL_MARKS),
+  power: byMark(SOCIAL_MARKS),
+  rules: byMark(SOCIAL_MARKS),
+});
+
 /** Everything about an avatar but its name. */
 const avatarBody = {
   /** Looks: height, size, skin, clothing, hair, hair color and face (SCR-052). */
@@ -115,6 +131,8 @@ const avatar = z.strictObject({
   /** `{last}` in texts. */
   lastName: z.string().max(NAME_PART_MAX).optional(),
   ...avatarBody,
+  /** This avatar's own thoughts; each takes the place of everyone's for that mark. */
+  thoughts: thoughts.optional(),
 });
 
 /** An avatar as files before version 2 wrote it: one `name` (SCR-851). */
@@ -209,6 +227,11 @@ export const avatarsSchema = z.strictObject({
   version: z.literal(AVATARS_VERSION),
   id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
   avatars: avatarList,
+  thoughts: thoughts
+    .describe(
+      "What the player thinks in a bubble on reaching a Reputation or social capital mark (more intense toward the ends; write {first}, {last}, {player} or {title}), and after leaving a minigame.",
+    )
+    .optional(),
 });
 
 /** Version 1 of the avatars file (SCR-700): one `name` per avatar. It still loads. */
@@ -232,6 +255,25 @@ export const variantsSchema = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
   variants: z.array(variant).min(1),
 });
+
+/** The elements the variants file names, written into its schema (SCR-841). */
+export const variantsMeta = {
+  "x-uses": [
+    "9to5-blueprint",
+    // Daily objectives name tasks and epics.
+    "9to5-task-bank",
+    "9to5-avatars",
+    "9to5-setup",
+    "9to5-furnishing-layout",
+    "9to5-player-schedule-setup",
+    "9to5-gameplay-rules",
+    "9to5-building-finishes",
+    "9to5-picture-layout",
+    "9to5-sound-layout",
+    "9to5-access",
+    "9to5-endings",
+  ],
+};
 
 /** A version 2 file held the avatars beside the variants (SCR-620). */
 const variantsV2Schema = z.strictObject({
@@ -327,6 +369,8 @@ export interface ScenarioPackage extends Omit<PackageFile, "variants" | "avatars
   readonly avatarsFile: string | undefined;
   readonly avatars: readonly ScenarioAvatar[];
   readonly variants: readonly ScenarioVariant[];
+  /** Everyone's thoughts, from the avatars file. */
+  readonly thoughts: z.infer<typeof thoughts> | undefined;
 }
 /** One avatar: who the player is. */
 export type ScenarioAvatar = z.infer<typeof avatar> & {
@@ -419,12 +463,17 @@ export function readVariants(file: string, doc: unknown): VariantsRead {
 export function readAvatars(
   file: string,
   doc: unknown,
-): { readonly avatars: readonly ScenarioAvatar[]; readonly problems: ScenarioProblem[] } {
+): {
+  readonly avatars: readonly ScenarioAvatar[];
+  readonly thoughts?: z.infer<typeof thoughts> | undefined;
+  readonly problems: ScenarioProblem[];
+} {
   const old = upgradeAvatars(doc);
   if (old) return { avatars: old.avatars.map(withName), problems: [] };
   const parsed = avatarsSchema.safeParse(doc);
   if (!parsed.success) return { avatars: [], problems: issuesOf(file, parsed.error.issues) };
-  return { avatars: parsed.data.avatars.map(withName), problems: [] };
+  const { avatars, thoughts: forAll } = parsed.data;
+  return { avatars: avatars.map(withName), thoughts: forAll, problems: [] };
 }
 
 /** The variants and avatars a package names, from whichever files hold them. */
@@ -445,12 +494,14 @@ function readCast(
   const r = readVariants(variantsFile, doc);
   const problems = [...r.problems];
   let avatars = r.avatars ?? [];
+  let forAll: ScenarioPackage["thoughts"];
   if (avatarsFile !== undefined) {
     const list = read(avatarsFile);
     if (list === undefined) problems.push(missing(avatarsFile, "avatars"));
     else {
       const a = readAvatars(avatarsFile, list);
       avatars = a.avatars;
+      forAll = a.thoughts;
       problems.push(...a.problems);
     }
     if (r.avatars !== undefined)
@@ -476,7 +527,7 @@ function readCast(
           id: v.id,
           message: `Unknown avatar "${v.avatar}".`,
         });
-  return { avatars, variants: r.variants, problems };
+  return { avatars, thoughts: forAll, variants: r.variants, problems };
 }
 
 /**
@@ -500,8 +551,15 @@ export function readPackage(file: string, doc: unknown, read: PathReader): Packa
   if (rest.library && variantsFile === undefined) {
     problems.push({ file, id: undefined, message: "A library needs a variants file." });
   }
-  const { avatars, variants } = cast;
-  const pkg: ScenarioPackage = { ...rest, variantsFile, avatarsFile, avatars, variants };
+  const { avatars, variants, thoughts: forAll } = cast;
+  const pkg: ScenarioPackage = {
+    ...rest,
+    variantsFile,
+    avatarsFile,
+    avatars,
+    variants,
+    thoughts: forAll,
+  };
   return { pkg: problems.length === 0 ? pkg : undefined, problems };
 }
 

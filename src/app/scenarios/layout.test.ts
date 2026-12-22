@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { layoutFiles } from "./analyze";
 import { bundledFolder, summarizeFolder } from "./bundled";
-import { folderName, freeName } from "./store";
+import { folderName, freeName } from "./names";
 
 describe("scenario file layout (SCR-045)", () => {
   it("puts the demo's banks in the Library and how they are used in Setup", () => {
@@ -56,8 +56,11 @@ describe("scenario file layout (SCR-045)", () => {
       ...(files.get("cfg/variants.json") as object),
       version: 2,
       // Version 2 of the variants file wrote one `name` per avatar.
-      avatars: (avatars as { firstName: string; lastName?: string }[]).map(
-        ({ firstName, lastName: _l, ...a }) => ({ ...a, name: firstName }),
+      avatars: (avatars as { firstName: string; lastName?: string; thoughts?: object }[]).map(
+        ({ firstName, lastName: _l, thoughts: _t, ...a }) => ({
+          ...a,
+          name: firstName,
+        }),
       ),
     });
     files.delete("cfg/avatars.json");

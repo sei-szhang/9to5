@@ -129,6 +129,20 @@
   display: block;
   white-space: nowrap;
 }
+.scn-table__num,
+.scn-table td[data-label="Location"],
+.scn-table td.scn-table__el {
+  white-space: nowrap;
+}
+@media (min-width: 70rem) {
+  .scn-table__actions .scn-actions {
+    flex-wrap: nowrap;
+  }
+}
+.scn-table td.scn-ep {
+  color: var(--color-ink);
+  font-weight: 700;
+}
 /* Narrow screens (phones): each Play lobby row becomes a block, each cell labeled. */
 @media (max-width: 56rem) {
   .scn-table--lobby,

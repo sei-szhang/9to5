@@ -8,7 +8,6 @@ import {
   userDirOf,
   writeScenarioFiles,
 } from "./user-folder";
-import { scenarioInTree, withPackageName } from "./store";
 import { makeZip, readZip } from "./zip";
 import { enc, FakeDir } from "../../../test/helpers/fake-dir";
 
@@ -77,22 +76,6 @@ describe("the content/user folder (SCR-050)", () => {
 });
 
 describe("importing a .scnr (SCR-050)", () => {
-  it("finds the scenario folder in a tree and renames the .scnr to its new folder", () => {
-    const texts = new Map([
-      ["office/office.scnr", "{}"],
-      ["office/lib/people-bank.json", "{}"],
-      ["other.json", "{}"],
-    ]);
-    const found = scenarioInTree(texts, new Map([["office/lib/assets/a.glb", new Uint8Array()]]));
-    expect(found?.name).toBe("office");
-    expect([...(found?.texts.keys() ?? [])]).toEqual(["office.scnr", "lib/people-bank.json"]);
-    expect([...(found?.assets.keys() ?? [])]).toEqual(["lib/assets/a.glb"]);
-    expect(scenarioInTree(texts, new Map(), "nope.scnr")).toBeUndefined();
-    expect([...withPackageName(found?.texts ?? new Map(), "office-2").keys()]).toContain(
-      "office-2.scnr",
-    );
-  });
-
   it("reads back a zip made by Export zip", async () => {
     const zip = makeZip([
       { path: "mine/mine.scnr", data: enc("{}") },

@@ -1,6 +1,6 @@
 import "./minigames.css";
 import type { JSX } from "preact";
-import { useRef, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
 import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
@@ -41,6 +41,13 @@ export function Minigame({
   useRun(run);
   const [asking, setAsking] = useState(false);
   const played = useRef(false);
+  // Closing the window in the middle of a game is tiring (SCR-854).
+  useEffect(
+    () => () => {
+      if (attempt.status === "active" && attempt.game) run.think("break");
+    },
+    [run, attempt],
+  );
   const g = attempt.game;
   if (!g) return null;
   const rules = rulesOf(g.gameType);

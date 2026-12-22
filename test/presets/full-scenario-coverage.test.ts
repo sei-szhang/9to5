@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { REPUTATION_MARKS, SOCIAL_MARKS } from "../../src/workweek";
 
 /**
  * Coverage ratchet for the Full Scenario Test (round 3, 14a): every property and every enum or
@@ -24,7 +25,18 @@ const FLOOR_DAYS =
   "Two floors besides the start floor cannot show five days; the doors sample every unlock day.";
 
 /** Schema keys that need no sample, each with the reason. */
+const OWN_THOUGHTS =
+  "An avatar's own thoughts have the shape of everyone's, sampled in full there.";
+const marks = (topic: string, list: readonly number[]) =>
+  [topic, ...list.map((m) => `${topic}/${String(m)}`)].map(
+    (k) => [`avatars/avatars[]/thoughts/${k}`, OWN_THOUGHTS] as const,
+  );
+
 const EXEMPT: Readonly<Record<string, string>> = {
+  ...Object.fromEntries([
+    ...marks("reputation", REPUTATION_MARKS),
+    ...["skill", "vibe", "power", "rules"].flatMap((t) => marks(t, SOCIAL_MARKS)),
+  ]),
   "people-bank/personalities[]/color":
     "Only types from before capitals have a color of their own; the types here take theirs from their capitals.",
   "blueprint/building/scale/method = cad": ONE_SCALE,

@@ -3,6 +3,7 @@
   "title": "9to5 setup version 3",
   "description": "How a variant sets up the scenario: coworker placements and bindings. The file list lives in the .scnr package (docs/04-scenario-format.md, SCR-050).",
   "type": "object",
+  "x-uses": ["9to5-blueprint", "9to5-people-bank", "9to5-dialogue-bank", "9to5-task-bank", "9to5-furnishing-layout"],
   "properties": {
     "format": {
       "const": "9to5-setup"

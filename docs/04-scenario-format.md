@@ -98,6 +98,17 @@ ending) says `{player}`, the chosen avatar's full name is shown; `{first}` and `
 A version 1 avatars file (one `name` per avatar, `avatars.v1.schema.json`) still loads: the first word
 is the first name and the rest the last name. The visual editor writes version 2 on its first change.
 
+**Thoughts.** A version 2 avatars file may hold `thoughts` for everyone, and each avatar its own. A
+thought is a cloud over the player's head and a line in the chat. `reputation` has lines at 0, 25, 40,
+60, 75 and 100; `skill`, `vibe`, `power` and `rules` at -100, -75, -50, -25, -10, 10, 25, 50, 75 and
+100; `break` is said after closing a minigame midway. Each is a list of up to 10 lines of up to 120
+characters, one of which is picked. An avatar's own lines take the place of everyone's for that mark.
+`{first}`, `{last}`, `{player}` and `{title}` (the variant's job) are filled in. A value sets off a
+thought when it reaches or passes a mark in either direction; when several do at once, the most extreme
+one is said, and one that comes while a dialog is open waits for it to close. A mark without lines is
+silent; without `break` lines the player thinks "Whew, I need a break." The visual editor keeps
+thoughts but does not edit them.
+
 Older variants files still load. Version 2 held `avatars` beside `variants`; version 1 variants each
 hold a `player` (name, title, start room, looks), and each player becomes an avatar that stays its
 variant's default. Such a scenario has no `avatars` field in its `.scnr`, and its **Avatars** tab offers
@@ -237,6 +248,14 @@ A file the package names
 that is missing, a wrong path, a duplicate variant id or a start room with no start computer are
 reported when the scenario loads (Scenario Inspector, Play). Play uses the variant picked in the
 lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&avatar=joy`; `avatar` may be left out).
+
+## Which element uses which
+
+A schema's top-level `x-uses` lists the formats whose ids or keys that file names. It is the one
+source of the editor's **Dependencies** buttons and the arrows of the Help map; scenario files do
+not repeat it (an AI reads a scenario's actual links from its config files). Add to it when a schema
+gains a field that names something in another element. The variants schema is generated, so its list
+is `variantsMeta` in `src/workweek/package.ts`.
 
 ## Files and what they own
 
@@ -469,7 +488,7 @@ Check a package with the Scenario Inspector, which lists every problem.
 
 ## Test scenarios
 
-Besides the Full Scenario Test, `content/test/test-minigames/` ("Test: Minigames") and `content/test/test-social-reputation/` ("Test: Social & reputation") reuse its blueprint (an identical copy in `bp/`, checked by `test/e2e/play-presets.test.ts`) with their own `cfg/setup.json`. In Test: Social & reputation three coworkers stand next to Alice's start desk. In Test: Minigames ten coworkers stand in the start room, one per game, each offering that game as a repeatable task every day; Monday's mail offers all ten as well. `content/test/test-npc-behaviours/` ("Test: NPC behaviours") does the same for walking coworkers: Devon stays put, Priya walks to random rooms, Theo walks a route and Lena walks a route at fixed times, all starting in or beside the west office. `content/test/test-meetings/` ("Test: Meetings") keeps the Full Scenario Test coworkers and has, every day, an Inbox invitation to a 9:10 meeting in conference room 104 and an unannounced 9:40 meeting in team room 103 that appears at 9:05. Be in the room while one is starting to join it: the morning sync has opening lines, two quizzes and a reputation question, the huddle a Sudoku and a quiz. `content/test/test-access/` ("Test: Access") has a door that unlocks at 09:20, a storage door and floor 2 that open as task rewards, a copy room that an answer in Sam's work talk opens, a room whose door starts open, and floor 3 closed until Tuesday. `content/test/test-epics/` ("Test: Epics") has a three-task epic by the start desk: a sign-in quiz, a parcel errand that unlocks the supply storage and a stock count inside it; finishing all opens floor 2. `content/test/test-objectives/` ("Test: Objectives") has the Full Scenario Test content and two variants with daily objectives: Nia starts at Reputation 25 and builds up, Vic starts at 75 with high social capital and limits to keep. `content/test/test-day-features/` ("Test: Places, going home, endings") has one short task a day, each at a place, going home early every day and an ending picked by Devon's Monday question. A change to a built-in scenario sets `modified` in its `.scnr` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
+Besides the Full Scenario Test, `content/test/` holds one small "Test: …" scenario per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning. They use the Full Scenario Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one coworker, work-talk prompt, task and quiz question, so a scenario that uses none of one keeps a single quiet one. A change to a built-in scenario sets `modified` in its `.scnr` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
 
 ## How to write a scenario
 

@@ -1,3 +1,4 @@
+import { signal } from "@preact/signals";
 import type { ScenarioSummary } from "./analyze";
 
 /**
@@ -6,12 +7,18 @@ import type { ScenarioSummary } from "./analyze";
 
 /**
  * The quick filters (SCR-510): every scenario, the built-in test scenarios, the built-in premade
- * ones made to be played, or your own (including browser-saved).
+ * ones made to be played, or your own (on disk or in this browser).
  */
 export type SourceFilter = "all" | "test" | "premade" | "user";
 
 /** New players see only the scenarios made for them. */
 export const DEFAULT_FILTER: SourceFilter = "premade";
+
+/**
+ * The filter picked last, shared by the Play lobby and the Scenario Inspector so that moving
+ * between them, or back from a scenario, keeps it.
+ */
+export const scenarioFilter = signal<SourceFilter>(DEFAULT_FILTER);
 
 /** The filter buttons, in order. */
 export const SOURCE_FILTERS: readonly { readonly id: SourceFilter; readonly label: string }[] = [
@@ -28,7 +35,7 @@ export function filterRows(
 ): readonly ScenarioSummary[] {
   if (filter === "all") return rows;
   return rows.filter((r) => {
-    if (r.source !== "preset") return filter === "user";
+    if (r.source === "user") return filter === "user";
     return filter === (r.premade ? "premade" : "test");
   });
 }
@@ -40,7 +47,7 @@ export const EMPTY_TEXT: Readonly<Record<SourceFilter, string>> = {
   premade:
     "No premade scenarios yet: the first one is on the way. Meanwhile, Test shows small " +
     "scenarios that try out the game's features, and All shows everything.",
-  user: "You have no scenarios of your own yet. Create or import one in the Scenario Inspector.",
+  user: "You have no scenarios of your own yet. Create one, or copy a built-in one, in the Scenario Inspector.",
 };
 
 /** A scenario never played is "new"; one updated after it was last played is "updated". */
@@ -69,10 +76,10 @@ export function scenarioBadge(
   return u > p ? "updated" : undefined;
 }
 
-/** The badge of a lobby row (floor plans saved in this browser carry none). */
+/** The badge of a lobby row. */
 export function rowBadge(
   row: ScenarioSummary,
   lastPlayed: string | undefined,
 ): ScenarioBadge | undefined {
-  return row.source === "saved" ? undefined : scenarioBadge(row.meta.modified, lastPlayed);
+  return scenarioBadge(row.meta.modified, lastPlayed);
 }

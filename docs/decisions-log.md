@@ -319,6 +319,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - In test scenarios people take the type's ranges. One person in the Full Scenario Test keeps ranges of their own, to sample that field. Its five new coworkers are chat only, on floor 2.
 - Test scenarios list only the types they use; the Full Scenario Test lists all eleven.
 
+## D-770: Minigames as a dependency of Manifest elements
+
+- No Manifest file names a minigame; it names tasks, and tasks play minigames. So those elements list Trivia and Minigames next to Tasks (`dependenciesOf` in `scenarios/formats.ts`). The map diagram keeps only direct links and says this in its text.
+
 ## D-810: How the shared levels are made and graded (SCR-760)
 
 - `tools/make-minigame-levels.mjs` (`npm run levels`) writes them, deterministically; the email and

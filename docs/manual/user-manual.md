@@ -453,8 +453,8 @@ It lists every scenario and whether its parts are there.
 - **Import scenario** copies one in: pick its `.scnr` file (or a .zip in browsers that cannot
   open folders).
 - **Delete** removes one of your own; it asks twice.
-- **Connect content/user folder** (Chrome and Edge) keeps your scenarios in that folder on disk.
-  Without it they are kept in the browser.
+- The top right corner says where your scenarios are saved. **Connect content/user folder** there
+  (Chrome and Edge) keeps them in that folder on disk. Without it they are kept in the browser.
 - **Refresh** reads the files again.
 
 ![Presets are built in; your scenarios live in a connected folder or in the browser](diagrams/storage.svg)
@@ -478,7 +478,9 @@ It lists every scenario and whether its parts are there.
 
 ### Editing a file
 
-- **Edit** is the JSON itself, with search. The **Dependencies:** buttons open the files it names.
+- **Edit** is the JSON itself, with search. The **Dependencies:** buttons open what it
+  uses, in tab order and in the color of the section they open: light blue for the Blueprint, light
+  green for the Manifest, light orange for the Library. **↗** marks one in another section.
 - **Schema** shows what the file must look like. **Validate JSON** lists each problem with its line
   and what was expected.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.

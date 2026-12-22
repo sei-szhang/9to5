@@ -23,8 +23,17 @@ images or web fonts, emoji only as small notice icons.
 | accent / on-accent / soft | `#6e44a6` / `#ffffff` / `#efe7f8` | `#b896e0` / `#1a1220` / `#2c2338` |
 | ok / warn / danger | `#2a7a4b` / `#8a5a00` / `#b8102b` | `#6cc68f` / `#e3b55b` / `#ff7a8c` |
 | focus | `#1f6feb` | `#58a6ff` |
+| Blueprint section (light blue) | `#cfe6fb` | `#1c3b57` |
+| Manifest section (light green) | `#d5efd2` | `#23432a` |
+| Library section (light orange) | `#ffe0bd` | `#55381b` |
 
 Themes follow the OS. Each status color has a soft background.
+
+**Section colors** are used wherever a scenario section shows: its editor tab, the **Dependencies**
+buttons (colored by the section they open), the scenario table headings, the map's headings and
+diagrams. Ink on top, never color alone: each place names the section, and a Dependencies button
+that leaves the current section ends with `↗`. Use the tokens `--color-blueprint`,
+`--color-manifest` and `--color-library`.
 
 - **Fonts:** headings `Bahnschrift, "DIN Alternate", "Segoe UI", system-ui`; body `system-ui`;
   code `ui-monospace, "Cascadia Mono", Consolas`.

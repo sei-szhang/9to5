@@ -183,6 +183,8 @@ export function CoworkerPanel(props: {
   readonly run: WorkWeekRun;
   readonly coworkerId: string;
   readonly onClose: () => void;
+  /** Opens a task's window, from the "Start now" button. */
+  readonly onStart: (attemptId: string) => void;
   /** An LLM is connected: social capital comes from chat, not the Test button (SCR-090). */
   readonly llmOn?: boolean;
 }): JSX.Element | null {
@@ -236,7 +238,8 @@ export function CoworkerPanel(props: {
           {view.gateHint}
         </p>
       ) : null}
-      {view.offer ? <OfferCard run={run} offer={view.offer} /> : null}
+      {view.offer ? <OfferCard run={run} offer={view.offer} onPlay={props.onStart} /> : null}
+      <StartableTasks run={run} coworkerId={coworkerId} onStart={props.onStart} />
       {view.meetingOffer ? (
         <InviteCard
           run={run}
@@ -316,7 +319,8 @@ function WorkTalkPrompt(props: {
         <strong>Work talk:</strong> {view.prompt.question}
       </p>
       <p class="ww-tasks__meta" data-testid="talk-reward">
-        Answering earns {view.conversationEp ?? 0} EP.
+        Answering earns {view.conversationEp ?? 0} EP. Bars show the chance to gain or lose
+        Reputation.
       </p>
       {view.prompt.choices.map((c, i) => {
         const win = view.promptOdds[c.id] ?? c.reward.percent;
@@ -331,14 +335,7 @@ function WorkTalkPrompt(props: {
             }}
           >
             <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
-            <span class="ww-odds">
-              <span class="ww-odds__win">
-                {signed(c.reward.reputation)}R ({win}%)
-              </span>
-              <span class="ww-odds__lose">
-                {signed(c.penalty.reputation)}R ({100 - win}%)
-              </span>
-            </span>
+            <OddsBar gain={c.reward.reputation} loss={c.penalty.reputation} win={win} />
           </button>
         );
       })}
@@ -349,6 +346,73 @@ function WorkTalkPrompt(props: {
         onConfirm={() => run.helpPrompt(coworkerId)}
       />
     </div>
+  );
+}
+
+/** One answer's stakes at a glance: what it can gain and lose, and how likely each is. */
+function OddsBar(props: {
+  readonly gain: number;
+  readonly loss: number;
+  readonly win: number;
+}): JSX.Element {
+  const { gain, loss, win } = props;
+  const lose = 100 - win;
+  return (
+    <span class="ww-odds">
+      <span class="visually-hidden">
+        Reputation {signed(gain)} ({win}% chance) or {signed(loss)} ({lose}% chance)
+      </span>
+      <b class="ww-odds__amt ww-odds__win" aria-hidden="true">
+        ▲ {signed(gain)}
+      </b>
+      <span class="ww-odds__bar" aria-hidden="true">
+        <span class="ww-odds__chance--win" style={{ width: `${String(win)}%` }}>
+          {win}%
+        </span>
+        <span class="ww-odds__chance--lose">{lose}%</span>
+      </span>
+      <b class="ww-odds__amt ww-odds__lose" aria-hidden="true">
+        {signed(loss)} ▼
+      </b>
+    </span>
+  );
+}
+
+/**
+ * Tasks this coworker gave that can be played right here (SCR-641): a quiz or a minigame starts
+ * from the dialog; one played at an object says where to go instead.
+ */
+function StartableTasks(props: {
+  readonly run: WorkWeekRun;
+  readonly coworkerId: string;
+  readonly onStart: (attemptId: string) => void;
+}): JSX.Element {
+  const { run } = props;
+  return (
+    <>
+      {run.startableFrom(props.coworkerId).map((a) => {
+        const goTo = run.placeToGo(a);
+        return (
+          <div key={a.id} class="ww-offer" data-testid="accepted-task">
+            <strong>Accepted: {a.offer.task.title}</strong>
+            {goTo === undefined ? (
+              <button
+                type="button"
+                class="computer__button ww-offer__accept"
+                data-testid="start-task"
+                onClick={() => {
+                  props.onStart(a.id);
+                }}
+              >
+                Start now
+              </button>
+            ) : (
+              <p class="ww-place">This task is done {goTo}. Go there and use it (marked "?").</p>
+            )}
+          </div>
+        );
+      })}
+    </>
   );
 }
 

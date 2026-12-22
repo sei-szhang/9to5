@@ -250,6 +250,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - Scenarios in `content/test/` and `content/premade/` both have the id `preset/<name>`. Links and stored progress survive the move, and a later move from test to premade. A name is used in only one of the two folders (checked by a test).
 
+## D-690: "Start now" covers tasks from that coworker only
+
+- The button shows for tasks the coworker offered, for as long as they are active, also when the dialog is opened again. Mail tasks start from the task list as before. Meeting tasks already run inside the meeting.
+
 ## D-660: What the spec 2.0 rewrite leaves out
 
 - The Python fixture checker (`check_example.py`) is removed: it no longer matched the formats, and the app's checks and tests cover the same rules.

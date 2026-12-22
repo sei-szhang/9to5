@@ -243,14 +243,12 @@ export function WorkWeekLayer(props: {
       </div>
       <PausedContext.Provider value={props.paused}>
         <div class={props.paused ? "ww-inert" : undefined}>
-          {modal?.t === "coworker" ? (
-            <CoworkerPanel
-              run={run}
-              coworkerId={modal.id}
-              onClose={close}
-              llmOn={props.llmOn === true}
-            />
-          ) : null}
+          <CoworkerDialog
+            run={run}
+            modal={modal}
+            setModal={setModal}
+            llmOn={props.llmOn === true}
+          />
           {modal?.t === "task" ? (
             <TaskPanel
               run={run}
@@ -282,6 +280,30 @@ export function WorkWeekLayer(props: {
         </div>
       </PausedContext.Provider>
     </>
+  );
+}
+
+/** The coworker dialog; its "Start now" swaps to the task's window (SCR-641). */
+function CoworkerDialog(props: {
+  readonly run: WorkWeekRun;
+  readonly modal: WorkWeekModal | undefined;
+  readonly setModal: (m: WorkWeekModal | undefined) => void;
+  readonly llmOn: boolean;
+}): JSX.Element | null {
+  const { run, modal, setModal } = props;
+  if (modal?.t !== "coworker") return null;
+  return (
+    <CoworkerPanel
+      run={run}
+      coworkerId={modal.id}
+      llmOn={props.llmOn}
+      onClose={() => {
+        setModal(undefined);
+      }}
+      onStart={(id) => {
+        setModal({ t: "task", id });
+      }}
+    />
   );
 }
 

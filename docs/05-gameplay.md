@@ -126,12 +126,16 @@ solved. Timed games wait while the Help confirm is open.
   retired for the run once answered (another coworker's unused copy is redrawn once). Three
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. One seeded roll applies one. The conversation pays its
-  EP, shows a follow-up line and may unlock (§6).
+  EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
+  chance: gain at the left ("▲"), loss at the right ("▼", striped part).
+- **Starting from the dialog:** while a quiz or minigame task this coworker gave is active, their
+  dialog lists it with **Start now**, which opens it. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. The nearest coworker within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
   bubble shows while waiting and further lines to them are refused. With no one in front: "No one
   in front of you. Face someone nearby and try again." With no LLM: "No one, not even AI, hears
-  you...". A flashing triangle shows the cone while typing.
+  you...". A flashing triangle shows the cone while typing, wherever the player
+  is.
 - **Greetings** (`greets`): once a day, without an LLM, a bubble and chat line when the player
   enters a walking coworker's cone, or comes within 2.5 m of a standing one.
 - **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
@@ -150,7 +154,8 @@ solved. Timed games wait while the Help confirm is open.
 - A variant may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
-  surplus. Objectives show in a popup at the start of a day and atop the task list; the scorecard
+  surplus. Objectives show in a popup at the start of a day and atop the task list, with a line
+  between them and the tasks; the scorecard
   shows each with value and target. A day not passed ends the run: retry it from its morning or end.
 - **Go home:** when the objectives are met (and `goHome.tasks` finished) the computer's app lists
   what would be missed and ends the day at 17:00 as usual.

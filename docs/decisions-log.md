@@ -209,5 +209,12 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-580: Where the objective settings live
 - All of it is in the variants file, per variant, because the human asked for objectives per variant. `bonus`, `limits` and `checkIn` are per day; `carryOver` is per variant.
 - A variant's `start` overrides the gameplay rules' starting Reputation; social capital otherwise starts at 0.
+
+## D-610: Quest mark details (SCR-560)
+
+- A work talk counts as something new, so it shows "!".
+- New mail does not change the computer's "@"; the inbox line already says when mail is unread.
+- A coworker's mark sits above their label and hides while their speech bubble is up.
+- Marks hide with a room's contents, so a goal in an unexplored room shows once the room is seen.
 | D-551 | 2026-12-22 | How do minigames work on a phone, and can a game be restarted by closing it? | Every control is a tap target (Cable Connect and Inbox Sort also take a drag or swipe); keyboard keys are optional. Progress is kept in the attempt, so closing and reopening continues the same round and timed games wait while closed, with the menu open or while Help asks to confirm. | Human: every minigame should play well on mobile. |
 | D-552 | 2026-12-22 | What does a bank level hold, and where do Meeting Memory faces come from? | A level holds only the game's data (no answers: cables, slide moves and calendar places are solved in code). Meeting Memory draws four people from the people bank, with symbols when there are fewer. A Spreadsheet Sum round has exactly one right pair, so Help can grey out the rest. | Less to author, and nothing to contradict. |

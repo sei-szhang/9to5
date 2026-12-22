@@ -1041,7 +1041,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Spec sections affected: doc 01 FR-APP-02 (lobby); replaces the variant list in each lobby row (SCR-050).
 - Change: Play and Just Play open a popup before a scenario with variants starts. The choices (each variant and "Random variant") are on the left; the chosen variant's avatar, name, title, start room, record, intro texts and difficulty are on the right (stacked on phones). Just Play picks the scenario and opens its popup on "Random variant". The row's Record column shows the best PP and furthest day of any variant; each variant's own record is in the popup. Links with `?variant=` start directly.
 - Reason: Human asked that players know what they are getting into before they choose.
-- Impact on other modules / phases: `app/play` only; `game` now exports `Avatar`. No data format change.
+- Impact on other modules / phases: `app/play` only; `game` now exports `Avatar`. No data format change. The popup also shows the variant's difficulty rating, starting values and daily objectives (SCR-530).
 
 ## SCR-530: Daily objectives and starting values per variant
 - Date / milestone: 2026-12-22 / playtest feedback
@@ -1050,6 +1050,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A variant may say its difficulty, its starting Reputation and social capital, and what each day asks for: goals (PP, a task, an epic, Reputation, social capital), how many of them must be met, bonus goals that pay EP, day-long limits, a midday check-in, and how extra PP carries over to the next day. A day that is not passed ends the run.
 - Reason: Human request, to gate progress, add difficulty and give variants different identities.
 - Impact on other modules / phases: All fields are optional, so existing scenarios load and play unchanged. The variant picker reads them. Delivered in steps: the format and starting values first, then the rules and screens.
+
+## SCR-560: Quest marks overhead
+- Date / milestone: 2026-12-22 / game design feedback
+- Status: implemented-pending-spec
+- Spec sections affected: replaces the constant exclamation mark over usable items (SCR-460).
+- Change: Overhead marks work like a quest system, over coworkers, items and rooms. "!" means something new: a coworker offers a task, a meeting or a work talk. "?" means a goal of the player's is done there: a talk or delivery target, an item still to be fetched, the room a carried item goes to, or the room of a meeting that can be joined now. "?" wins over "!". No mark means nothing to do there. The start computer always shows its own mark, "@".
+- Reason: Human request.
+- Impact on other modules / phases: `render` (marks), `workweek/marks.ts` (rules), `game` (wiring). No data format change.
 
 ## SCR-500: Nine more minigames
 - Date / milestone: 2026-12-22

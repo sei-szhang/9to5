@@ -55,7 +55,7 @@ representing real people (all characters are fictional).
 | FR-PLY-01 | A table of scenarios: name and description, source, floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, record (best PP, furthest day, EP bank), settings (reset scores). On narrow screens each row is a card. |
 | FR-PLY-02 | Filters **All**, **Test**, **Premade** (default), **User**. The folder decides: `content/test/`, `content/premade/` or the player's own `content/user/`. |
 | FR-PLY-03 | **New** marks a scenario never played; **Updated** marks one whose `modified` is later than the last play. |
-| FR-PLY-04 | **Play** opens a variant popup (each variant and "Random variant"; avatar, name, title, start room, record, intro, difficulty, starting values, objectives). **Just Play** picks a random scenario with variants from the filtered list and opens its popup on "Random variant". A `?variant=` link starts directly. A blueprint-only scenario starts directly and is walkable. |
+| FR-PLY-04 | **Play** opens a start popup with an avatar picker and a variant picker, each with a random choice (title, start room, record, intro, difficulty, starting values of the pair, objectives). **Just Play** picks a random scenario with variants from the filtered list and opens its popup on "Random variant". A `?variant=` link starts directly. A blueprint-only scenario starts directly and is walkable. |
 | FR-PLY-05 | **Connect content/user folder** (File System Access) or browser storage, with a status line saying which is used. **Refresh** and **Change folder**. |
 
 ### 4.3 Building (BLD)
@@ -85,7 +85,7 @@ representing real people (all characters are fictional).
 | FR-WW-01 | Five days, 09:00 to 17:00, real-time length set by the player (1–60 minutes a day, default 6). Each day starts at the variant's computer. |
 | FR-WW-02 | Work arrives as Inbox mail, coworker offers and meetings. Tasks: talk, fetch, trivia, minigame; with deadlines, EP, PP range, difficulty, chains, epics, places and unlock rewards. |
 | FR-WW-03 | Ten minigames, each under 30 seconds and playable by touch and keyboard. |
-| FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, coworker chat, greetings and walking coworkers. |
+| FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, coworker chat, personality types, greetings and walking coworkers. |
 | FR-WW-05 | Locked doors and floors (access rules), with a softlock check. |
 | FR-WW-06 | Daily objectives that gate the next day, bonus goals, limits, carry-over, going home early and endings. |
 | FR-WW-07 | A day scorecard. Runs are not saved; EP bank, best PP and furthest day are. |

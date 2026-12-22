@@ -13,7 +13,9 @@ describe("the user manual", () => {
 
   it("includes every Help! page, the controls and the scenario map", () => {
     const names = [...source.matchAll(/^<!-- (\S+) -->/gm)].map((m) => m[1]).sort();
-    const want = [...HELP_PAGES.map((p) => `help:${p.id}`), "controls", "scenario-map"].sort();
+    // The chapters on the screen and on coworkers say in full what those two pages say in short.
+    const pages = HELP_PAGES.filter((p) => p.id !== "screen" && p.id !== "talk");
+    const want = [...pages.map((p) => `help:${p.id}`), "controls", "scenario-map"].sort();
     expect(names).toEqual(want);
   });
 
@@ -25,6 +27,13 @@ describe("the user manual", () => {
       expect(existsSync(`docs/manual/diagrams/${name}.svg`), name).toBe(true);
     const drawn = readdirSync("docs/manual/diagrams").filter((f) => f.endsWith(".mmd"));
     expect([...used].sort()).toEqual(drawn.map((f) => f.replace(".mmd", "")).sort());
+  });
+
+  it("shows every screenshot, and names none that is missing", () => {
+    const used = [...source.matchAll(/^!\[[^\]]+\]\(screenshots\/([\w-]+\.webp)\)$/gm)].map(
+      (m) => m[1] ?? "",
+    );
+    expect([...used].sort()).toEqual(readdirSync("docs/manual/screenshots").sort());
   });
 
   it("finds shared text by search", () => {

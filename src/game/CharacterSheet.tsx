@@ -148,8 +148,8 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
   if (awards.length === 0) {
     return (
       <p class="charsheet__empty" data-testid="social-awards-empty">
-        No social capital yet. Chat with coworkers (or use Test social interaction in their dialog
-        when no AI is connected); each coworker counts up to {SOCIAL_AWARD_CAP} times.
+        No social capital yet. Use Test social interaction in a coworker's dialog, up to{" "}
+        {SOCIAL_AWARD_CAP} times each. With an AI model, one chat a day with them also counts.
       </p>
     );
   }

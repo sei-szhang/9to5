@@ -75,6 +75,8 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "The Day view has a line at the current time. The Week view shows everything you know of so far; more can still come.",
       "A meeting is Not started, then Starting for its first 15 minutes, then Started, then Done. While it is starting you can teleport to the room's door once.",
       "Meeting rooms have a purple calendar symbol on the maps.",
+      "To join, be in the room while the meeting is starting: walk in, or teleport to the door and step inside. No one can join later. Saying Not now puts you outside the door; walking back in asks again.",
+      "A meeting runs its tasks one after another and cannot be closed, only abandoned. The clock stops while you are in it, then moves to the meeting's end. You keep the rewards of the tasks you finished.",
     ],
     diagram: "calendar",
   },

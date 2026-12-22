@@ -53,6 +53,12 @@
       "taskIds": [
         "meeting-purpose",
         "meeting-delivery"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Devon",
+          "text": "Welcome to planning. First the goal, then how we will deliver it."
+        }
       ]
     },
     {
@@ -74,7 +80,17 @@
       "title": "Weekly review",
       "taskIds": [
         "meeting-purpose",
+        "sudoku-break",
         "planning-medium"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mira",
+          "text": "Let's look back at the week before we plan the next one."
+        }
+      ],
+      "promptIds": [
+        "meeting-priorities"
       ]
     }
   ]

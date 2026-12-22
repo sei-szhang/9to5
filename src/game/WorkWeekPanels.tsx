@@ -329,7 +329,7 @@ export function TaskPanel(props: {
 }
 
 /** Contextual Help button: a confirm dialog states the cost and the effect; one shared cooldown. */
-function HelpButton(props: {
+export function HelpButton(props: {
   readonly run: WorkWeekRun;
   readonly active: boolean;
   readonly effect: string;
@@ -392,7 +392,8 @@ function hoursLeft(minutes: number): string {
   return h > 0 ? `${String(h)} h ${String(m).padStart(2, "0")} min` : `${String(m)} min`;
 }
 
-function Quiz({
+/** The questions of a trivia attempt, with the Help button. */
+export function Quiz({
   run,
   attempt,
 }: {
@@ -473,7 +474,8 @@ function useDigitKeys(): { current: (v: number) => void } {
   return putRef;
 }
 
-function Sudoku({
+/** The grid of a Sudoku attempt, with Help and the number pad. */
+export function Sudoku({
   run,
   attempt,
 }: {
@@ -599,7 +601,7 @@ function SudokuPad(props: {
 }
 
 /** A signed number with a real minus sign. */
-function signed(n: number): string {
+export function signed(n: number): string {
   return n >= 0 ? `+${String(n)}` : `\u2212${String(-n)}`;
 }
 

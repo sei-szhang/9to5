@@ -17,13 +17,33 @@
       "taskIds": [
         "meeting-purpose",
         "meeting-delivery"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Devon",
+          "text": "Morning. Let's agree what today is for and who needs help."
+        },
+        {
+          "speaker": "Mira",
+          "text": "I have two quick questions before we start the work."
+        }
+      ],
+      "promptIds": [
+        "meeting-priorities"
       ]
     },
     {
       "id": "pop-up-huddle",
       "title": "Pop-up huddle",
       "taskIds": [
+        "sudoku-break",
         "meeting-delivery"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mira",
+          "text": "Short huddle: one puzzle to warm up, then the delivery plan."
+        }
       ]
     }
   ]

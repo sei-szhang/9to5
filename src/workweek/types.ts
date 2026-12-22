@@ -362,6 +362,10 @@ export interface ScheduleBank {
     readonly id: string;
     readonly title: string;
     readonly taskIds: readonly string[];
+    /** Authored opening dialogue shown when the meeting starts (SCR-210). */
+    readonly dialogue?: readonly { readonly speaker: string; readonly text: string }[];
+    /** Reputation questions (dialogue bank prompt ids) asked after the tasks (SCR-210). */
+    readonly promptIds?: readonly string[];
   }[];
 }
 

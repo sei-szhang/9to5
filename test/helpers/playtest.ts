@@ -39,7 +39,14 @@ import { recordInteraction } from "../../src/game/interactions";
 import { RunStats } from "../../src/game/run-stats";
 import { revealNotice, rewardNotice, talkNotice } from "../../src/game/WorkWeekLayer";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
-import { entranceSpot, type CalendarEntry } from "../../src/workweek";
+import {
+  entranceSpot,
+  MeetingRoomWatcher,
+  minutesOf,
+  startingNotice,
+  type CalendarEntry,
+  type RoomEntrance,
+} from "../../src/workweek";
 
 /** Ticks one `walk` may take before it gives up (about 3 game minutes at 30 Hz). */
 const MAX_WALK_TICKS = 30 * 180;
@@ -123,6 +130,11 @@ export class Playtest {
     });
     this.run.onCompleted((a) => {
       this.notify("reward", rewardNotice(a));
+    });
+    this.run.onMeetingStatus(({ meeting: m, status }) => {
+      const e = this.run.calendar(m.day).find((x) => x.meeting.id === m.id);
+      if (status !== "starting" || !e || e.state.rsvp === "declined") return;
+      this.notify("mail", startingNotice(m.title, e.room ?? m.spaceId));
     });
     this.run.onMeetingRevealed((m) => {
       this.notify("mail", revealNotice(m));
@@ -224,6 +236,7 @@ export class Playtest {
     const fresh = this.run.advance(this.day, this.minute);
     if (fresh.length > 0)
       this.notify("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
+    this.checkMeetingRoom();
   }
 
   private notify(kind: Notification["kind"], text: string): void {
@@ -236,6 +249,7 @@ export class Playtest {
     const model = this.sim.model;
     const open = this.sim.doors.openOn(model.floorId);
     this.discovery.discover(model.floorId, shownRooms(model, open, this.sim.currentRoom()?.id));
+    this.checkMeetingRoom();
   }
 
   // ---- Movement ---------------------------------------------------------------------------
@@ -481,6 +495,46 @@ export class Playtest {
       },
       meetingId,
     );
+  }
+
+  /** The meeting the Play screen would be offering to join (SCR-210), until answered. */
+  joinPrompt: string | undefined;
+  private readonly roomWatcher = new MeetingRoomWatcher();
+
+  private checkMeetingRoom(): void {
+    const room = this.sim.currentRoom()?.id;
+    const id = this.roomWatcher.update(this.run.calendar(), this.sim.model.floorId, room);
+    if (id !== undefined) this.joinPrompt = id;
+  }
+
+  /** "Join meeting" on the join dialog. */
+  joinMeeting(): boolean {
+    const id = this.joinPrompt;
+    this.joinPrompt = undefined;
+    return id !== undefined && this.run.joinMeeting(id);
+  }
+
+  /** "Not now": the player is put outside the meeting room's door. */
+  declineMeeting(): void {
+    const m = this.run.meeting(this.joinPrompt ?? "");
+    this.joinPrompt = undefined;
+    if (m) this.stepOut(m);
+  }
+
+  /** Finishes or abandons the meeting: out of the room, and the clock at its end. */
+  leaveMeeting(meetingId: string): void {
+    const m = this.run.leaveMeeting(meetingId);
+    if (!m) return;
+    this.stepOut(m);
+    this.skipTo(m.day, minutesOf(m.end));
+  }
+
+  private stepOut(entrance: RoomEntrance): void {
+    const spot = entranceSpot(this.models.get(entrance.floorId), entrance);
+    if (!spot) return;
+    this.sim.respawn(spot);
+    this.queue.drain(Number.MAX_SAFE_INTEGER);
+    this.syncWorld();
   }
 
   /** The player's current room id, if any. */

@@ -19,10 +19,11 @@ import {
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
-import type { Scenario, WorkWeekRun } from "../workweek";
+import { minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
 import {
   useWorkWeekRun,
   WorkWeekLayer,
+  isMeetingModal,
   workWeekApps,
   type WorkWeekModal,
   type WorkWeekNotify,
@@ -243,7 +244,8 @@ function usePlayInput(
     {
       menu: menu !== undefined,
       bigMap,
-      dayEnd: recap.dayEnd !== undefined,
+      // A meeting dialog cannot be closed either.
+      dayEnd: recap.dayEnd !== undefined || isMeetingModal(ww.modal),
       log: logOpen,
       sheet: o.sheetOpen,
       paused,
@@ -265,7 +267,12 @@ function usePlayInput(
     log: props.log,
     extra: props.menuEntries,
     set: { setMenu, setBigMap, setChatOpen, setLogOpen, setPaused },
-    blocked: paused || recap.dayEnd !== undefined || hud?.choice !== undefined || ww.computer,
+    blocked:
+      paused ||
+      recap.dayEnd !== undefined ||
+      hud?.choice !== undefined ||
+      ww.computer ||
+      isMeetingModal(ww.modal),
   });
 }
 
@@ -681,7 +688,7 @@ interface OpenOverlays {
   readonly sheet: boolean;
   /** The Settings dialog. */
   readonly paused: boolean;
-  /** The end-of-day scorecard is up: Esc and Tab do nothing. */
+  /** The end-of-day scorecard or a meeting dialog is up: Esc and Tab do nothing. */
   readonly dayEnd: boolean;
   /** The computer or a Work Week panel is open (it handles its own Esc). */
   readonly other: boolean;
@@ -1440,6 +1447,17 @@ function DayAndComputer(props: {
           setBadges={(b) => {
             props.session.current?.setCoworkerBadges(b);
           }}
+          spot={() => props.session.current?.chatSpot()}
+          onDeclineMeeting={(id) => {
+            stepOut(run.meeting(id), props.session.current);
+            setModal(undefined);
+          }}
+          onLeaveMeeting={(id) => {
+            const m = run.leaveMeeting(id);
+            stepOut(m, props.session.current);
+            if (m) props.session.current?.advanceClockTo(minutesOf(m.end));
+            setModal(undefined);
+          }}
           onTeleport={(id) => {
             const msg = teleportToMeeting(run, props.session.current, id);
             if (msg === undefined) {
@@ -1465,6 +1483,12 @@ function DayAndComputer(props: {
       ) : null}
     </>
   );
+}
+
+/** Puts the player just outside the meeting room's door. */
+function stepOut(m: Meeting | undefined, session: GameSession | undefined): void {
+  const spot = m ? session?.entranceSpot(m) : undefined;
+  if (spot) session?.teleportTo(spot);
 }
 
 /** Computer screen state; the simulation holds while it or the pause menu is open (#40). */

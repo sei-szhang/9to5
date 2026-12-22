@@ -25,6 +25,8 @@ import {
   createSimulation,
   clockLabelSeconds,
   dayTime,
+  DAY_GAME_MINUTES,
+  DAY_START_MINUTE,
   FixedStepLoop,
   type FloorChoice,
   type Simulation,
@@ -1038,6 +1040,20 @@ export class GameSession {
     this.marker = undefined;
     this.walkedFrom = undefined;
     this.countRoom();
+  }
+
+  /**
+   * Jumps the clock forward to `minute` of today (the end of a meeting, SCR-210). Due mail and
+   * deadlines follow when the HUD reports the new time.
+   */
+  advanceClockTo(minute: number): void {
+    const len = this.options.dayLengthMinutes;
+    const now = this.clock()?.minute;
+    if (len === undefined || now === undefined || minute <= now) return;
+    // Half a game second past the minute, so rounding never lands just before it.
+    const into = ((minute - DAY_START_MINUTE + 1 / 120) / DAY_GAME_MINUTES) * len * 60;
+    this.dayStartSeconds = this.sim.gameSeconds - into;
+    this.options.onHud(this.hud(undefined));
   }
 
   /** The workday being played (0 = Monday). */

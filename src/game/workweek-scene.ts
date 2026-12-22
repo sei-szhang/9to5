@@ -141,19 +141,34 @@ function startMarker(start: PlacedFurnishing): MapMarker {
   };
 }
 
+/** A map symbol on every item a fetch task can use, shown once its room is explored. */
+export function itemMarkers(scenario: Scenario): MapMarker[] {
+  return boundFurnishings(scenario).map((f) => ({
+    id: f.id,
+    floorId: f.floorId,
+    roomId: f.spaceId,
+    position: f.position,
+    kind: "item",
+    label: f.def.label,
+  }));
+}
+
+/** The placements an object binding names (SCR-190). */
+function boundFurnishings(scenario: Scenario): PlacedFurnishing[] {
+  const bound = new Set(scenario.files.setup.objectBindings.map((b) => b.placementId));
+  return scenario.world.furnishings.filter((f) => bound.has(f.id));
+}
+
 /** One spot per placement an object binding names (SCR-190). */
 function pickupSpots(scenario: Scenario): Spot[] {
-  const bound = new Set(scenario.files.setup.objectBindings.map((b) => b.placementId));
-  return scenario.world.furnishings
-    .filter((f) => bound.has(f.id))
-    .map((f) => ({
-      id: f.id,
-      floorId: f.floorId,
-      roomId: f.spaceId,
-      position: f.position,
-      approach: f.approach ?? f.position,
-      label: `Search the ${f.def.label.toLowerCase()}`,
-    }));
+  return boundFurnishings(scenario).map((f) => ({
+    id: f.id,
+    floorId: f.floorId,
+    roomId: f.spaceId,
+    position: f.position,
+    approach: f.approach ?? f.position,
+    label: `Search the ${f.def.label.toLowerCase()}`,
+  }));
 }
 
 /**
@@ -213,7 +228,7 @@ export function sessionScene(
       label: `Talk to ${name}`,
     });
   }
-  markers.push(...meetingRoomMarkers(scenario));
+  markers.push(...itemMarkers(scenario), ...meetingRoomMarkers(scenario));
   return {
     decor: {
       finishes: scenario.finishes,

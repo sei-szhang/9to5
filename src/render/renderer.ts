@@ -21,7 +21,7 @@ import {
   yawAfterDrag,
 } from "./camera-math";
 import { Character, type CharacterPose } from "./character";
-import { ConnectorLabels } from "./connector-labels";
+import { ConnectorLabels, UseLabels, type Usable } from "./connector-labels";
 import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
 import { boxBatch, boxMatrix, planGeometry, unitBox, WallMesh } from "./meshes";
 import { PALETTE } from "./palette";
@@ -116,6 +116,8 @@ export interface RenderHandle {
   setHiddenRooms(hidden: ReadonlySet<string>): void;
   /** Work Week furnishings, coworkers and finishes (SCR-033); call before the first floor loads. */
   setDecor(decor: SceneDecor): void;
+  /** The items that get a "USE" floor label; call before the first floor loads. */
+  setUsables(items: readonly Usable[]): void;
   /** How many windows the loaded floor draws (SCR-180). */
   windowCount(): number;
   /** What each coworker's badge shows (undefined hides it). */
@@ -139,8 +141,8 @@ export interface RenderHandle {
   setCameraLock(locked: boolean): void;
   /**
    * First-person view at head height (SCR-049), or undefined for the third-person camera. The
-   * player's own body and speech bubble are hidden, and no wall is cut away (none stands between
-   * the eye and the player).
+   * player's own body and speech bubble are hidden, the rooms get ceilings and every wall stands
+   * at full height, also with Low walls on.
    */
   setFirstPerson(view: FirstPersonCamera | undefined): void;
   resize(width: number, height: number, pixelRatio: number): void;
@@ -199,6 +201,9 @@ class ThreeRenderer implements RenderHandle {
   private walls: WallMesh | undefined;
   private windows: WindowMeshes | undefined;
   private connectorLabels: ConnectorLabels | undefined;
+  private useLabels: UseLabels | undefined;
+  private usables: readonly Usable[] = [];
+  private ceiling: THREE.Mesh | undefined;
   private readonly outdoors = outdoorGround();
   private doorBatches: DoorBatch[] = [];
   /** Current open amount (0..1) and target per usable door id. */
@@ -260,6 +265,10 @@ class ThreeRenderer implements RenderHandle {
     return this.windows?.count ?? 0;
   }
 
+  setUsables(items: readonly Usable[]): void {
+    this.usables = items;
+  }
+
   loadFloor(model: FloorModel): void {
     this.disposeFloor();
     this.elevation = model.elevationM;
@@ -294,9 +303,9 @@ class ThreeRenderer implements RenderHandle {
       placed,
     );
     this.walls.mesh.userData.pick = "wall";
-    this.walls.setMode(this.lowWalls ? "cut" : "fade");
+    this.walls.setMode(this.fullWalls() ? "fade" : "cut");
     group.add(this.walls.mesh, this.walls.ghost);
-    this.cuts = new Float32Array(g.walls.length).fill(this.lowWalls ? 1 : 0);
+    this.cuts = new Float32Array(g.walls.length).fill(this.fullWalls() ? 0 : 1);
     this.walls.setCuts(this.cuts);
     const colors: Record<string, string> = {
       lintel: PALETTE.wall,
@@ -315,7 +324,7 @@ class ThreeRenderer implements RenderHandle {
         mesh.userData.pick = "box";
         mesh.userData.doorPart = DOOR_PARTS.has(batch.kind);
         // Lintels drop with the walls in cutaway view; hide them instead of cutting.
-        if (batch.kind === "lintel") mesh.visible = !this.lowWalls;
+        if (batch.kind === "lintel") mesh.visible = this.fullWalls();
         group.add(mesh);
       }
     }
@@ -324,12 +333,7 @@ class ThreeRenderer implements RenderHandle {
       this.windows.setCuts(this.cuts);
       group.add(this.windows.group);
     }
-    this.connectorLabels = new ConnectorLabels(
-      model.connectors,
-      this.elevation,
-      g.boxes.filter((b) => b.kind.startsWith("stair")).flatMap((b) => b.instances),
-    );
-    group.add(this.connectorLabels.group);
+    this.addFloorLabels(group, model);
     this.addDoors(group, g.doors, model.config);
     this.addRoomOverlays(group, g.slabs);
     this.addProps(group, g.props);
@@ -339,6 +343,26 @@ class ThreeRenderer implements RenderHandle {
     this.furnish.show(model.floorId, this.elevation);
     this.outdoors.position.y = this.elevation - 0.05;
     this.follow.ready = false;
+  }
+
+  /** The stair, elevator and "USE" floor labels, and the ceiling first person sees. */
+  private addFloorLabels(group: THREE.Group, model: FloorModel): void {
+    const g = model.geometry;
+    this.connectorLabels = new ConnectorLabels(
+      model.connectors,
+      this.elevation,
+      g.boxes.filter((b) => b.kind.startsWith("stair")).flatMap((b) => b.instances),
+    );
+    group.add(this.connectorLabels.group);
+    this.useLabels = new UseLabels(
+      this.usables.filter((u) => u.floorId === model.floorId),
+      this.elevation,
+    );
+    this.useLabels.setHidden(this.hiddenRooms);
+    group.add(this.useLabels.group);
+    this.ceiling = ceilingPlane(g.slabs, this.elevation + model.wallHeightM);
+    this.ceiling.visible = Boolean(this.firstPerson);
+    group.add(this.ceiling);
   }
 
   update(frame: FrameInput): void {
@@ -365,6 +389,7 @@ class ThreeRenderer implements RenderHandle {
       this.updateCutaway([x, z], frame.dt);
     }
     this.connectorLabels?.face(this.viewDirection());
+    this.useLabels?.face(this.viewDirection());
     this.animateDoors(frame.dt);
     this.updateChatCone(frame.dt);
     this.furnish.update(frame.dt);
@@ -443,9 +468,18 @@ class ThreeRenderer implements RenderHandle {
 
   setLowWalls(on: boolean): void {
     this.lowWalls = on;
-    this.walls?.setMode(on ? "cut" : "fade");
+    this.showWalls();
+  }
+
+  /** First person always has full walls under its ceiling, also with Low walls on. */
+  private fullWalls(): boolean {
+    return !this.lowWalls || Boolean(this.firstPerson);
+  }
+
+  private showWalls(): void {
+    this.walls?.setMode(this.fullWalls() ? "fade" : "cut");
     const lintels = this.floorGroup.getObjectByName("boxes:lintel");
-    if (lintels) lintels.visible = !on;
+    if (lintels) lintels.visible = this.fullWalls();
   }
 
   setOpenDoors(open: ReadonlySet<string>): void {
@@ -553,6 +587,7 @@ class ThreeRenderer implements RenderHandle {
   setHiddenRooms(hidden: ReadonlySet<string>): void {
     this.hiddenRooms = hidden;
     this.furnish.setHidden(hidden);
+    this.useLabels?.setHidden(hidden);
     for (const [id, overlay] of this.roomOverlays) overlay.visible = hidden.has(id);
     const m = new THREE.Matrix4();
     const zero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -596,6 +631,8 @@ class ThreeRenderer implements RenderHandle {
     // At eye height a window looks out: give it a sky and ground to the horizon (SCR-270).
     this.renderer.setClearColor(view ? PALETTE.sky : PALETTE.background);
     this.outdoors.visible = Boolean(view);
+    if (this.ceiling) this.ceiling.visible = Boolean(view);
+    this.showWalls();
     if (this.playerBubble) this.playerBubble.visible = !view;
     this.camera.fov = view ? view.fovDeg : CAMERA_CONFIG.fovDeg;
     this.camera.near = view ? FIRST_PERSON_NEAR_M : THIRD_PERSON_NEAR_M;
@@ -719,10 +756,10 @@ class ThreeRenderer implements RenderHandle {
 
   private updateCutaway(player: Vec2, dt: number): void {
     if (!this.walls) return;
-    const targets = this.lowWalls
-      ? new Uint8Array(this.cuts.length).fill(1)
-      : this.firstPerson
-        ? new Uint8Array(this.cuts.length)
+    const targets = this.firstPerson
+      ? new Uint8Array(this.cuts.length)
+      : this.lowWalls
+        ? new Uint8Array(this.cuts.length).fill(1)
         : cutTargets(this.walls.pieces, player, [this.camera.position.x, this.camera.position.z]);
     if (animateCuts(this.cuts, targets, dt, CUTAWAY_CONFIG.animateS)) {
       this.walls.setCuts(this.cuts);
@@ -867,6 +904,9 @@ class ThreeRenderer implements RenderHandle {
     this.windows = undefined;
     this.connectorLabels?.dispose();
     this.connectorLabels = undefined;
+    this.useLabels?.dispose();
+    this.useLabels = undefined;
+    this.ceiling = undefined;
     this.doorBatches = [];
     this.propRooms = [];
     this.roomOverlays = new Map();
@@ -927,6 +967,17 @@ function placeRing(mesh: THREE.Mesh, at: Vec2 | undefined, y: number): void {
 }
 
 /** A dark slab under the whole building footprint, slightly below the room slabs. */
+/** A ceiling over every room at wall height, shown in first person only. */
+function ceilingPlane(slabs: FloorModel["geometry"]["slabs"], y: number): THREE.Mesh {
+  const mesh = new THREE.Mesh(
+    planGeometry(slabs, y),
+    // Unlit: a ceiling faces away from the sun and would otherwise come out near black.
+    new THREE.MeshBasicMaterial({ color: PALETTE.ceiling, side: THREE.DoubleSide }),
+  );
+  mesh.name = "ceiling";
+  return mesh;
+}
+
 function groundPlane(model: FloorModel, elevation: number): THREE.Mesh {
   const g = model.grid;
   const w = g.width * g.cellM;

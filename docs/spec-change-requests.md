@@ -807,3 +807,21 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Every Copy AI instructions prompt is short and asks the AI to check first what is not clear (extend or start new, what experience, floor plans for a new building). Prompts name no versions or file formats beyond the format id; the schema and example in the zip carry those. They keep only the rules a schema cannot check, and ask the AI to bring an older file up to date (a blueprint with the old format id still gets the blueprint pack). Sections are called Blueprint, Library and Manifest, and hold elements. The package pack includes every element, other packs also include the elements they name, and the whole-scenario zip no longer carries the two guide documents.
 - Reason: Human feedback: the blueprint prompt still said version 1, and the prompts were long and repeated what the JSON already says.
 - Impact on other modules / phases: `app` only. No data format change.
+
+## SCR-290: Meetings reach the calendar only when accepted
+
+- Date / milestone: 2026-12-22, round-4 feedback items 6, 10, 12
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek gameplay-design "Meetings", content-formats "Validation beyond JSON Schema"; setup v3 schema; replaces the unannounced calendar entries of SCR-140
+- Change: A meeting is on the calendar only after the player accepts it, from an Inbox invitation or from a coworker (new optional `meetingOffer` on a coworker day), until it stops being "starting". The invitation then leaves the Inbox or coworker. The calendar shows when and from whom it was accepted and, after attending, the EP and PP earned; its only buttons are Delete (permanent) and Teleport. Only accepted meetings can be joined. The "starting" notification has a Details button that opens the calendar on that meeting.
+- Reason: Human playtest feedback.
+- Impact: A candidate that nothing offers now sends a game-written Inbox invitation at `appearsAt` (default 09:00), so older scenarios keep working.
+
+## SCR-291: Meetings may overlap
+
+- Date / milestone: 2026-12-22, round-4 feedback item 11
+- Status: implemented-pending-spec
+- Spec sections affected: docs/workweek content-formats "Deterministic selection and availability"
+- Change: The daily draw no longer avoids overlaps and validation only rejects a count larger than the pool. Overlapping meetings can all be accepted; the player attends one at a time. Clicking a time on the calendar lists every meeting under it.
+- Reason: Human playtest feedback.
+- Impact: Scenarios whose pools overlap may now draw overlapping meetings for the same seed.

@@ -11,9 +11,6 @@ const cand = (id: string, start: string, end: string): MeetingCandidate => ({
   roomKey: "room",
 });
 
-const overlap = (list: readonly MeetingCandidate[]): boolean =>
-  list.some((a, i) => list.some((b, j) => i < j && a.start < b.end && b.start < a.end));
-
 describe("meeting selection (#102)", () => {
   const pool = [
     cand("a", "09:00", "10:00"),
@@ -23,14 +20,14 @@ describe("meeting selection (#102)", () => {
     cand("e", "14:30", "15:30"),
   ];
 
-  it("picks the declared count with no overlaps, in time order", () => {
+  it("picks the declared count in time order, overlapping or not (SCR-291)", () => {
     for (let seed = 1; seed <= 40; seed += 1) {
       const picked = selectCandidates(pool, 3, new Rng(seed));
       expect(picked).toHaveLength(3);
-      expect(overlap(picked)).toBe(false);
       const starts = picked.map((c) => c.start);
       expect([...starts].sort()).toEqual(starts);
     }
+    expect(selectCandidates(pool.slice(0, 2), 2, new Rng(1)).map((c) => c.id)).toEqual(["a", "b"]);
   });
 
   it("is the same for the same seed and varies across seeds", () => {
@@ -54,21 +51,8 @@ describe("meeting selection (#102)", () => {
       );
   });
 
-  it("backtracks when a greedy choice would block the count", () => {
-    // Only a+c (back-to-back, allowed) gives two; b overlaps both.
-    const tight = [
-      cand("a", "09:00", "10:00"),
-      cand("b", "09:30", "10:30"),
-      cand("c", "10:00", "11:00"),
-    ];
-    for (let seed = 1; seed <= 20; seed += 1)
-      expect(selectCandidates(tight, 2, new Rng(seed)).map((c) => c.id)).toEqual(["a", "c"]);
-  });
-
-  it("returns nothing for an impossible pool or a zero count", () => {
-    expect(
-      selectCandidates([cand("a", "09:00", "10:00"), cand("b", "09:30", "10:30")], 2, new Rng(1)),
-    ).toEqual([]);
+  it("returns nothing for too large a count or a zero count", () => {
+    expect(selectCandidates(pool.slice(0, 1), 2, new Rng(1))).toEqual([]);
     expect(selectCandidates(pool, 0, new Rng(1))).toEqual([]);
   });
 });

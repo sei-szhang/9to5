@@ -462,6 +462,17 @@ try {
   await mine.getByRole("button", { name: /Delete/ }).click();
 } catch (e) {
   await shot(`failed-${step.replace(/[^a-z0-9]+/gi, "-")}`).catch(() => undefined);
+  const where = await page
+    .evaluate(() => {
+      const doc = globalThis.document;
+      const a = doc.activeElement;
+      const dialogs = [...doc.querySelectorAll('[role="dialog"]')].map((d) =>
+        d.getAttribute("aria-label"),
+      );
+      return `focus=${a ? `${a.tagName}.${String(a.className)} "${(a.textContent ?? "").slice(0, 40)}"` : "none"} dialogs=${JSON.stringify(dialogs)}`;
+    })
+    .catch(() => "page unavailable");
+  console.log(`state at failure: ${where}`);
   errors.push(
     `step "${step}": ${e instanceof Error ? e.message.split("\n").slice(0, 4).join(" | ") : String(e)}`,
   );

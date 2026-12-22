@@ -735,3 +735,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A task of an epic that is not accepted yet says where to get it (Inbox, a coworker and room, a later day or mail time, a meeting) instead of "Not accepted yet". A coworker involved in a chained task says what must be finished first, or where to accept it. A notification says when finishing a task makes another available.
 - Reason: Human feedback: it was not clear why "Count the stock with Sam" could not be accepted after the parcel; it was waiting in the Inbox.
 - Impact on other modules / phases: workweek (`whereToGet`, `chainHints`, `onTaskOpened`), game.
+
+## SCR-270: Windows are see-through openings
+- Date / milestone: 2026-12-22, human feedback (windows).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md ("Procedural exterior windows"); amends SCR-180.
+- Change: A window is now a real opening in the drawn wall with a frame and a faint pane, not glass painted on a solid wall. Visual only: collision, navigation, picking and shadows treat the wall as solid. The opening shows while the frame does (a faded or lowered wall has neither). In first person there is a sky and ground to the horizon, so there is something to see outside.
+- Reason: Human feedback: windows must be actual windows that show the other side.
+- Impact on other modules / phases: `render` only (`meshes.ts` `wallSegments`, `WallMesh`, `windows.ts`, `renderer.ts`, `palette.ts`). No data format change.
+
+## SCR-271: Floor labels at stair and elevator entry points
+- Date / milestone: 2026-12-22, human feedback (stair and elevator entry).
+- Status: implemented-pending-spec
+- Spec sections affected: docs/07-world-rendering-camera.md (connectors and props).
+- Change: Every stair and elevator stop has a permanent round label on the floor ("STAIRS" or "ELEVATOR", dark disc with white ring), turned to read upright from the camera. It sits on the entry badge, or in front of the steps when they would cover it. The blue nearby ring goes around the label, and clicking the label uses the connector.
+- Reason: Human feedback: the entry point showed only once it had been clicked.
+- Impact on other modules / phases: `render` only (`connector-labels.ts`). No data format change.

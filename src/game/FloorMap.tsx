@@ -71,6 +71,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
     <div class="play__map-scrim">
       <div class="play__map" role="dialog" aria-modal="true" aria-label="Building map">
         <MapHeader
+          building={spec.name}
           floors={floorTabs(spec, session)}
           floorId={floorId}
           query={query}
@@ -319,6 +320,7 @@ function walkTo(session: GameSession, target: RoomHit): void {
 }
 
 function MapHeader(props: {
+  readonly building: string;
   readonly floors: ReturnType<typeof floorTabs>;
   readonly floorId: string;
   readonly query: string;
@@ -329,7 +331,10 @@ function MapHeader(props: {
 }): JSX.Element {
   return (
     <header class="play__map-head">
-      <h2>Map</h2>
+      <div>
+        <h2>Map</h2>
+        <p class="dialog-head__sub">{props.building}</p>
+      </div>
       <FloorSwitcher floors={props.floors} floorId={props.floorId} onFloor={props.onFloor} />
       <input
         class="play__map-search"

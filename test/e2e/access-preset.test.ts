@@ -87,6 +87,31 @@ describe("Test: Access preset", () => {
     expect(g.walkToRoom("f3-floor", "f3-lounge")).toBe(true);
   });
 
+  it("keeps floor 2 locked after a wrong quiz answer, for the rest of the run", () => {
+    const g = game();
+    g.accept("mon-trivia");
+    g.answerTrivia("mon-trivia", false);
+    expect(g.run.attempts.get("mon-trivia")?.status).toBe("completed");
+    expect(g.run.access.resultText(["f2-floor"], false)).toBe("Floor 2 stays locked.");
+    expect(g.walkToRoom("f2-floor", "f2-hoteling")).toBe(false);
+    g.nextDay();
+    expect(g.walkToRoom("f2-floor", "f2-hoteling")).toBe(false);
+  });
+
+  it("unlocks the copy room with the right answer in Sam's work talk", () => {
+    const g = game();
+    expect(g.walkToRoom(F1, "f1-copy")).toBe(false);
+    expect(g.notices).toEqual(["Copy room 110 is locked. A talk can unlock it."]);
+    expect(g.walkToCoworker("sam-in-kitchen")).toBe(true);
+    const prompt = g.talkTo("sam-in-kitchen")?.prompt;
+    const reply = g.run.answerPrompt("sam-in-kitchen", prompt?.choices[1]?.id ?? "");
+    expect(reply?.access).toBe("Unlocks the door to Copy room 110.");
+    expect(g.notifications.map((n) => n.text)).toContain(
+      "Talk reward: you unlocked Copy room 110.",
+    );
+    expect(g.walkToRoom(F1, "f1-copy")).toBe(true);
+  });
+
   it("unlocks the supply storage by delivering Devon's parcel", () => {
     const g = game();
     expect(g.walkToCoworker("devon-at-office")).toBe(true);

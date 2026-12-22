@@ -4,7 +4,7 @@ import type { AccessConfig, DayTime, ScenarioFiles } from "./types";
 
 /**
  * Access (SCR-201, SCR-202): which doors and floors a variant starts with locked, and how they
- * open during the run (at a day and time, or as a task reward). An unlock lasts for the whole run.
+ * open during the run (at a day and time, or as the reward of a task or a talk). An unlock lasts for the whole run.
  * Only the player is held back; walking coworkers have keys.
  */
 
@@ -20,7 +20,7 @@ export interface Unlocked {
   readonly ids: readonly string[];
   /** Their names ("Supply storage 108", "Floor 3"), for the notice. */
   readonly names: readonly string[];
-  readonly by: "time" | "task";
+  readonly by: "time" | "task" | "talk";
 }
 
 /** Access of one door or floor, for the map. */
@@ -50,12 +50,14 @@ export class AccessState {
   private readonly locks = new Map<string, Lock>();
   private readonly open = new Set<string>();
   private readonly byTask: ReadonlySet<string>;
+  private readonly byTalk: ReadonlySet<string>;
   private version = 0;
 
   constructor(
     private readonly config: AccessConfig | undefined,
     bank: Pick<ScenarioFiles["taskBank"], "tasks" | "epics">,
     private readonly names: ReadonlyMap<string, string> = new Map(),
+    prompts: ScenarioFiles["dialogueBank"]["prompts"] = [],
   ) {
     for (const d of config?.doors ?? [])
       if (d.access === "locked")
@@ -66,6 +68,7 @@ export class AccessState {
     this.byTask = new Set(
       [...bank.tasks, ...(bank.epics ?? [])].flatMap((t) => t.reward?.unlock ?? []),
     );
+    this.byTalk = new Set(prompts.flatMap((p) => p.choices.flatMap((c) => c.reward.unlock ?? [])));
   }
 
   /** Changes whenever something unlocks (or a save is restored). */
@@ -104,12 +107,28 @@ export class AccessState {
     const lock = this.locks.get(id);
     if (!lock || this.open.has(id)) return undefined;
     const until = lock.at ? ` until ${formatDeadline(lock.at)}` : "";
-    const how = !this.byTask.has(id)
-      ? ""
-      : lock.at
-        ? " A task can unlock it sooner."
-        : " A task can unlock it.";
+    const by = [
+      ...(this.byTask.has(id) ? ["task"] : []),
+      ...(this.byTalk.has(id) ? ["talk"] : []),
+    ].join(" or ");
+    const how = by === "" ? "" : ` A ${by} can unlock it${lock.at ? " sooner" : ""}.`;
     return `${this.nameOf(id)} is locked${until}.${how}`;
+  }
+
+  /**
+   * What a finished task or answer did to the locks its reward names, for the dialog (SCR-331):
+   * "Unlocks the door to Supply storage 108.", or which of them stay locked after a bad result.
+   */
+  resultText(ids: readonly string[] | undefined, good: boolean): string | undefined {
+    const named = (ids ?? []).flatMap((id) => {
+      const lock = this.locks.get(id);
+      if (!lock || (!good && this.open.has(id))) return [];
+      return [lock.kind === "door" ? `the door to ${this.nameOf(id)}` : this.nameOf(id)];
+    });
+    const what = named.join(" and ");
+    if (what === "") return undefined;
+    if (good) return `Unlocks ${what}.`;
+    return `${what.charAt(0).toUpperCase()}${what.slice(1)} ${named.length > 1 ? "stay" : "stays"} locked.`;
   }
 
   /** Doors that stand open at the start of a day. */
@@ -128,9 +147,9 @@ export class AccessState {
     );
   }
 
-  /** Unlocks the doors and floors a task reward names; undefined when none was locked. */
-  unlock(ids: readonly string[]): Unlocked | undefined {
-    return this.apply(ids, "task");
+  /** Unlocks the doors and floors a reward names; undefined when none was locked. */
+  unlock(ids: readonly string[], by: "task" | "talk" = "task"): Unlocked | undefined {
+    return this.apply(ids, by);
   }
 
   /** Puts the unlocks of a save back. */

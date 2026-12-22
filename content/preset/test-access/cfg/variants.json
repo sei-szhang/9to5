@@ -27,7 +27,7 @@
         "background": "Northwind Logistics has changed its locks. Your badge does not open everything yet, and nobody quite knows which doors it does open.",
         "level": "A test of locked doors and floors, all within a short walk of your desk.",
         "role": "You are Alice, an Analyst who sits in the west office on the first floor.",
-        "goal": "Try the locked east office next door before and after 9:20. Finish the quiz from your Inbox to unlock floor 2 and Devon's parcel errand to unlock the supply storage. Floor 3 opens on Tuesday morning."
+        "goal": "Try the locked east office next door before and after 9:20. Answer the quiz from your Inbox right to unlock floor 2, finish Devon's parcel errand to unlock the supply storage, and find the answer in Sam's work talk that unlocks the copy room. Floor 3 opens on Tuesday morning."
       },
       "config": {
         "setup": "cfg/setup.json",

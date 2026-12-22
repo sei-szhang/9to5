@@ -6,7 +6,7 @@ import type { ScenarioSummary } from "./analyze";
 import { loadBrowserFolders } from "./browser";
 import type { ScenarioFolder } from "./bundled";
 import { applyRefresh, missingOnDisk, refreshConflicts, type Refreshed } from "./refresh";
-import { referenceProblems } from "./references";
+import { referenceCheck } from "./references";
 import { saveFolder, savedNote, textsOfFolder } from "./store";
 import { refreshUserFolder } from "./user-folder";
 import { folderById } from "./useScenarios";
@@ -34,6 +34,8 @@ export type SaveOutcome =
       readonly note: string;
       readonly changed: ReadonlyMap<string, string>;
       readonly assetNames: readonly string[];
+      /** Not broken, but worth a look (SCR-332). */
+      readonly warnings: readonly string[];
     };
 
 /** The dirty files' texts, or a message naming the first one that is not valid JSON. */
@@ -95,14 +97,14 @@ export async function saveDraft(
   if (s.row.source === "saved") {
     const note = await saveBrowserPlan(s.services, changed.get("blueprint.json") ?? "");
     return note.startsWith("Saved")
-      ? { saved: true, note, changed, assetNames }
+      ? { saved: true, note, changed, assetNames, warnings: [] }
       : { saved: false, note, problems: [] };
   }
   const meta = s.texts.get(s.metaFile);
   if (meta !== undefined) changed.set(s.metaFile, withModified(meta));
   const bins = new Map(assetNames.map((n) => [n, s.added.get(n) ?? new Uint8Array()] as const));
   const keptAssets = [...s.added].filter(([k]) => s.savedAdded.has(k));
-  const problems = referenceProblems(
+  const { problems, warnings } = referenceCheck(
     new Map([...s.baseline, ...changed]),
     new Map([...(s.folder?.assets ?? []), ...keptAssets, ...bins]),
   );
@@ -117,7 +119,7 @@ export async function saveDraft(
     };
   }
   const where = await saveFolder(s.services.storage, s.row.id, changed, bins);
-  return { saved: true, note: savedNote(where, s.row.id), changed, assetNames };
+  return { saved: true, note: savedNote(where, s.row.id), changed, assetNames, warnings };
 }
 
 /** The choice a person makes when a refresh finds the same files changed in two places. */

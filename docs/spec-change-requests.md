@@ -622,6 +622,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: Human feedback: access status is shown on the map as you encounter it.
 - Impact on other modules / phases: game (`access-map.ts`, discovery state gains an optional field).
 
+## SCR-230: Map info popups instead of tooltips
+- Date / milestone: 2026-12-22 / round 3c
+- Status: implemented-pending-spec
+- Spec sections affected: Full map and minimap (SCR-022: click a room to walk there).
+- Change: A click or tap on a point of interest of the full map (room, door, stairs or elevator, coworker, computer, meeting room) opens an info popup and no longer walks at once. The popup shows what it is, where it is, who is in an explored room, and the lock state the player has met. Its commands walk there: "Go here", or "Go to <floor>" (stairs and elevators offer one per floor they serve; disabled for a floor known to be locked). A coworker's popup follows them as they walk. A click outside every point of interest closes the popup and no longer walks there. The maps have no hover tooltips. A click on the minimap still opens the full map, and a click on a room in the search results still walks there.
+- Reason: Human feedback: the map is getting crowded, and touch screens have no hover.
+- Impact on other modules / phases: game (`map-info.ts`, `MapPopup.tsx`, `FloorMap.tsx`, `session.ts`).
+
 ## SCR-240: Task chains
 - Date / milestone: 2026-12-22 / round 3c, task chains and epics
 - Status: implemented-pending-spec
@@ -670,6 +678,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: In a window at most 640 px wide or 480 px high the HUD takes a compact form (small avatar and minimap, camera buttons two by two, social capital as four unlabeled bars, Menu and clock in one row), the chat window starts closed, dialogs and windows use the screen and scroll inside, controls are at least 40 px, and mail and reward toasts wait while a window is open. Dialogs never exceed the window on any screen size. The scenario table shows one card per scenario on upright phones.
 - Reason: Human feedback: the game covered the whole screen on a phone.
 - Impact on other modules / phases: new windows and popups should use the existing dialog or window classes to get this layout.
+
+## SCR-330: Unlocks need a fully right result
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-202; task bank format.
+- Change: A task's `reward.unlock` opens its doors and floors only when the result is fully right: every quiz answer right, the puzzle solved, the talk or delivery done. A worse result still finishes the task and pays its EP, but the lock stays, for the rest of the run unless something else opens it. This replaces "any submitted result" of SCR-202. An epic still pays its own reward, unlocks included, when all its tasks are finished; the next task of a chain opens after any finished result. The task list says "Did not unlock", and a started epic says what is still locked and that later tasks may be out of reach.
+- Reason: Human feedback: a wrong answer should not unlock; a door that stays locked is fine.
+- Impact on other modules / phases: workweek run, game (offer card, task list). `EpicView` gains `stillLocked`. No format or save change.
+
+## SCR-331: Answers in talks and meetings can unlock
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: Dialogue bank format; work talks and meeting questions.
+- Change: The `reward` of a prompt choice may list `unlock` door and floor ids. They open when the choice's reward is rolled, so `percent` 100 makes it certain. The dialog of a talk, task or meeting shows the result: "Unlocks the door to Supply storage 108." or "The door to Supply storage 108 stays locked." Locks say whether a task or a talk can open them.
+- Reason: Human feedback: some choices unlock a door and the dialog shows it.
+- Impact on other modules / phases: workweek (access, run, softlock check), game dialogs, dialogue bank schema (optional field, no version bump).
+
+## SCR-332: Softlocks are warnings unless the player is stuck
+- Date / milestone: 2026-12-22 / round 3, Access follow-up
+- Status: implemented-pending-spec
+- Spec sections affected: SCR-203; scenario validation.
+- Change: The softlock check reports an error, which stops saving and playing, only when the player is truly stuck: the start floor is closed, or they can never leave the start room, or only with a reward they may miss. A meeting room, pickup, recipient or coworker that stays out of reach is a warning. The Scenario Editor lists warnings after a save and still saves.
+- Reason: Human feedback: closing off a meeting or coworker is up to the scenario designer, as long as the player is not truly stuck.
+- Impact on other modules / phases: `ScenarioProblem` gains an optional `severity`; the loader ignores warnings, `checkReferences` returns them.
 
 ## SCR-270: Windows are see-through openings
 - Date / milestone: 2026-12-22, human feedback (windows).

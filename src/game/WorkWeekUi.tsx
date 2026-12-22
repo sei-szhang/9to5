@@ -35,6 +35,12 @@ export { PausedContext, useModalKeys, useRun } from "./ww-hooks";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
+/** What a task's `unlock` reward asks for, where a task can be finished badly (SCR-330). */
+const UNLOCK_NEEDS: Partial<Record<TaskAttempt["offer"]["task"]["activity"]["type"], string>> = {
+  trivia: " (only with every answer right)",
+  minigame: " (only when solved)",
+};
+
 /** Title, objective, difficulty, exact EP, PP range and deadline, with Accept (WW1.1-02). */
 export function OfferCard(props: {
   readonly run: WorkWeekRun;
@@ -77,7 +83,10 @@ export function OfferCard(props: {
         {unlocks.length > 0 ? (
           <>
             <dt>Unlocks</dt>
-            <dd>{unlocks.join(", ")}</dd>
+            <dd>
+              {unlocks.join(", ")}
+              {UNLOCK_NEEDS[t.activity.type]}
+            </dd>
           </>
         ) : null}
       </dl>
@@ -311,7 +320,7 @@ export function TasksList(props: {
 
 /** The epic's heading row: name, description, progress and what finishing it pays. */
 function EpicHeader(props: { readonly run: WorkWeekRun; readonly view: EpicView }): JSX.Element {
-  const { epic, tasks, done } = props.view;
+  const { epic, tasks, done, stillLocked } = props.view;
   const reward = epic.reward;
   const unlocks = props.run.access.rewardNames(reward?.unlock);
   const complete = done === tasks.length;
@@ -329,6 +338,12 @@ function EpicHeader(props: { readonly run: WorkWeekRun; readonly view: EpicView 
             <span class="ww-tasks__meta">
               {complete ? "Epic reward earned" : "Epic reward"}: EP {reward.ep} · PP {reward.pp}
               {unlocks.length > 0 ? ` · unlocks ${unlocks.join(", ")}` : ""}
+            </span>
+          ) : null}
+          {stillLocked.length > 0 && !complete ? (
+            <span class="ww-tasks__meta" data-testid="epic-locked">
+              Still locked after a missed unlock: {stillLocked.join(", ")}. Later tasks may be out
+              of reach.
             </span>
           ) : null}
         </div>
@@ -451,7 +466,12 @@ function TaskRow(props: {
           {a.status === "active" ? <span class="ww-tasks__meta">{objective(a, run)}</span> : null}
           {unlocks.length > 0 ? (
             <span class="ww-tasks__meta">
-              {a.status === "completed" ? "Unlocked" : "Unlocks"} {unlocks.join(", ")}
+              {a.status !== "completed"
+                ? "Unlocks"
+                : a.quality === 1
+                  ? "Unlocked"
+                  : "Did not unlock"}{" "}
+              {unlocks.join(", ")}
             </span>
           ) : null}
           {a.status === "active" && desk ? (

@@ -37,6 +37,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Click or tap the floor to walk there; click a computer, coworker, stairs or elevator to use it.",
       "WASD or the arrow keys move you; right-drag turns the camera; the mouse wheel zooms.",
       "Esc opens the Menu. M map, T tasks, C calendar, Enter chat, L log, G settings.",
+      "On the map, click or tap a room, door, stairs or person for details and to walk there.",
       "The eye button switches to first person, where A/D turn and the chat reaches whoever you face.",
     ],
     diagram: "controls",
@@ -84,10 +85,11 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "access",
     title: "Locked doors and floors",
-    lead: "Some doors and floors start locked. They open at a set time, or when you finish the right task.",
+    lead: "Some doors and floors start locked. They open at a set time, or when you do a task well or give the right answer in a talk.",
     points: [
-      "Walk up to a locked door, or try the stairs or elevator, to see when it opens and whether a task can open it.",
-      "A task that opens something says so under Unlocks, next to its EP and PP.",
+      "Walk up to a locked door, or try the stairs or elevator, to see when it opens and whether a task or talk can open it.",
+      "A task that opens something says so under Unlocks, next to its EP and PP. A quiz needs every answer right and a puzzle must be solved; otherwise the door stays locked.",
+      "In a work talk or meeting, some answers open a door when they pay off. The dialog says what opened or stayed locked.",
       "What you unlock stays unlocked for the rest of the run.",
       "The maps show a red padlock on a locked door you came across and a green one once it is unlocked. Locked floors are named on the floor buttons.",
     ],

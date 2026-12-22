@@ -1137,7 +1137,16 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 ## SCR-610: Design spec 2.0
 - Date / milestone: 2026-12-22 / design spec update
 - Status: implemented
-- Spec sections affected: all of docs/. SCR entries up to SCR-600 marked "implemented-pending-spec" are folded in.
+- Spec sections affected: all of docs/. SCR entries marked "implemented-pending-spec", up to SCR-600 and SCR-630, are folded in.
 - Change: the spec is rewritten from the code. Work Week documents are merged into docs 01 to 10, schemas move to `docs/schemas/`, a UI style guide is added, and the changelog names commit IDs. No data format or behavior changes.
 - Reason: Human asked for the spec to match the app and still be enough to build it.
 - Impact on other modules / phases: `workweek` reads the schemas from their new path.
+
+## SCR-630: First person hides the labels of coworkers out of sight
+
+- Date / milestone: 2026-12-22 / bug report.
+- Status: implemented-pending-spec.
+- Spec sections affected: gameplay-design.md ("First person").
+- Change: in first person a coworker's name label, availability badge, social capital circles, quest mark and speech bubble show only while a sight line from the eye reaches their head or body. Walls, lintels, shut doors and columns block it; open doors and windows do not; furniture does not count. The whole label shows or hides (it is never cut in half by a wall), and a hidden label cannot be clicked. Third person is unchanged.
+- Reason: human reported labels showing through walls.
+- Impact on other modules / phases: `render` only (`sight.ts`). No data format change.

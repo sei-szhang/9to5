@@ -57,6 +57,11 @@ First person: eye at 1.6 m × the height scale, FOV 70°, ceilings at wall heigh
 height. Right-drag looks up to 60° up or down and turns the body; pitch eases level while moving
 (time constant 0.9 s). The own body is hidden. Windows show sky and ground.
 
+In first person a coworker's labels (name, availability badge, social capital circles, quest mark,
+speech bubble) show only while a sight line from the eye reaches their head or body. Walls,
+lintels, shut doors and columns block it; open doors, windows and furniture do not. The whole set
+shows or hides together, and a hidden label cannot be clicked (`render/sight.ts`).
+
 ## 6. Windows and pictures
 
 With `proceduralWindows`, each room (not corridor, stair or elevator) gets, on each side with an

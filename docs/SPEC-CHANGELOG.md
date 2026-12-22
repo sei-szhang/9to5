@@ -31,6 +31,7 @@ exists now.
   `f02cbbf`, `8caaf0c`).
 - Coworkers walk, change floors, greet and have appearances (`d705eda`, `c63c497`, `d9899b3`,
   `f5b1c02`).
+- First person hides the labels of coworkers out of sight (`3d7786f`).
 
 ### World and screens
 - First-person view, windows, stairs, wall and floor pictures (`26900a0`, `eb9f3c1`, `c4f02aa`,
@@ -201,6 +202,7 @@ exists now.
 | 3063c8a | 2026-12-22 | #209 | Add AI showcase page for the demo |  |
 | 23f211f | 2026-12-22 | #208 | Update the manual, help and docs for this wave |  |
 | 27a2858 | 2026-12-22 | #210 | Split content/preset into content/test and content/premade to match the list filters | SCR-600, D-650 |
+| 3d7786f | 2026-12-22 | #211 | First person: hide coworker labels behind walls | SCR-630 |
 
 ## 1.2 (2026-12-15, commit `64c5935`, #25)
 

@@ -17,6 +17,13 @@ export interface FormatInfo {
 }
 
 const FLOOR = "9to5-blueprint";
+const TASK_BANK = "9to5-task-bank";
+
+/** The format of a bank of minigame puzzles. */
+export const PUZZLE_BANK = "9to5-puzzle-bank";
+
+/** The banks a task plays from. A Manifest element that names tasks depends on them too. */
+const TASK_PLAYS = ["9to5-trivia-bank", PUZZLE_BANK];
 
 /** Every JSON format a scenario uses, in the order an AI should write them. */
 export const FORMATS: readonly FormatInfo[] = [
@@ -194,8 +201,8 @@ export const FORMATS: readonly FormatInfo[] = [
 ];
 
 /**
- * The formats whose ids or keys each format names, for the editor's "Go to" buttons and the help
- * diagram. Narrower than {@link FormatInfo.depends}, which is what an AI needs to read.
+ * The formats whose ids or keys each format names, for the help diagram and, through
+ * {@link dependenciesOf}, the editor's "Dependencies" buttons. Narrower than {@link FormatInfo.depends}, which is what an AI needs to read.
  */
 export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-dialogue-bank": [FLOOR, "9to5-people-bank"],
@@ -216,6 +223,8 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-endings": ["9to5-task-bank", "9to5-dialogue-bank"],
   [VARIANTS_FORMAT]: [
     FLOOR,
+    // Daily objectives name tasks and epics.
+    TASK_BANK,
     AVATARS_FORMAT,
     "9to5-setup",
     "9to5-furnishing-layout",
@@ -227,6 +236,16 @@ export const USES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "9to5-endings",
   ],
 };
+
+/**
+ * The formats behind an element's "Dependencies" buttons: the ones it names and, for a Manifest
+ * element that names tasks, the banks those tasks play (trivia and minigames).
+ */
+export function dependenciesOf(format: string): readonly string[] {
+  const named = USES[format] ?? [];
+  if (infoOf(format)?.group !== "manifest" || !named.includes(TASK_BANK)) return named;
+  return [...new Set([...named, ...TASK_PLAYS])];
+}
 
 /** The info of a format, or undefined for an unknown one. */
 export function infoOf(format: string): FormatInfo | undefined {
@@ -255,9 +274,6 @@ export function peekFormat(text: string | undefined): {
     return { format: undefined, version: undefined, parsed: false };
   }
 }
-
-/** The format of a bank of minigame puzzles. */
-export const PUZZLE_BANK = "9to5-puzzle-bank";
 
 /** The game a puzzle bank says it is for, when it can be read. */
 function gameOf(text: string | undefined): string | undefined {

@@ -106,7 +106,15 @@ function paragraphBlock(lines: readonly string[], at: number, key: number): Bloc
 function headingBlock(line: string, at: number, key: number): Block {
   const level = line.indexOf(" ");
   const Tag = `h${String(Math.min(level + 1, 5))}` as "h2" | "h3" | "h4" | "h5";
-  return [<Tag key={key}>{inline(line.slice(level + 1))}</Tag>, at + 1];
+  const text = line.slice(level + 1);
+  // A heading that names a scenario section can take that section's color.
+  const section = /^(Blueprint|Manifest|Library)\b/.exec(text)?.[1]?.toLowerCase();
+  return [
+    <Tag key={key} data-section={section}>
+      {inline(text)}
+    </Tag>,
+    at + 1,
+  ];
 }
 
 /** A block the page's owner draws: a mermaid block, an image or a directive. */

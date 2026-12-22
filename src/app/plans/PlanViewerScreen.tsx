@@ -8,7 +8,7 @@ import { createScenario, deleteScenario } from "../scenarios/store";
 import { DEFAULT_FILTER, EMPTY_TEXT, filterRows, type SourceFilter } from "../scenarios/badges";
 import { SourceFilterButtons } from "../scenarios/SourceFilterButtons";
 import { ScenarioTable } from "../scenarios/ScenarioTable";
-import { ScenarioToolbar } from "../scenarios/ScenarioToolbar";
+import { ScenarioToolbar, useStorageNews } from "../scenarios/ScenarioToolbar";
 import { ScenarioViewer } from "../scenarios/ScenarioViewer";
 import { useScenarios } from "../scenarios/useScenarios";
 import "./plans.css";
@@ -30,6 +30,7 @@ export function PlanViewerScreen(props: {
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
+  useStorageNews(setNote, bump);
   const row = rows.find((r) => r.id === buildingId);
   if (buildingId !== undefined) {
     return (

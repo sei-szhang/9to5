@@ -1,6 +1,7 @@
 import { useMemo } from "preact/hooks";
 import type { JSX } from "preact";
 import { ModalHost, StatusArea } from "../ui";
+import { ScenarioStorage } from "./scenarios";
 import { AboutScreen } from "./about/AboutScreen";
 import type { AppServices } from "./composition-root";
 import { DiagnosticsScreen } from "./diagnostics/DiagnosticsScreen";
@@ -56,6 +57,9 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
           <h1 class="app-header__title">
             {route === "plans" && param !== undefined ? "Scenario Editor" : TITLES[route]}
           </h1>
+          {(route === "play" || route === "plans") && param === undefined ? (
+            <ScenarioStorage />
+          ) : null}
         </header>
       )}
       <main class="app-main" id="main">

@@ -42,11 +42,11 @@ export function ScenarioTable(props: {
             <th scope="col">Scenario</th>
             <th scope="col">Source</th>
             <th scope="col">Floors</th>
-            <th scope="col" class="scn-table__el">
+            <th scope="col" class="scn-table__el scn-section--blueprint">
               Blueprint
             </th>
             {COUNTED.map((c) => (
-              <th key={c.id} scope="col" class="scn-table__el">
+              <th key={c.id} scope="col" class={`scn-table__el scn-section--${c.id}`}>
                 {c.label}
               </th>
             ))}

@@ -13,6 +13,62 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
     },
+    "epics": {
+      "type": "array",
+      "description": "Groups of chained tasks shown under one heading in the task list.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reward": {
+            "type": "object",
+            "description": "Paid once, when every task of the epic is finished.",
+            "properties": {
+              "ep": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pp": {
+                "type": "integer"
+              },
+              "unlock": {
+                "type": "array",
+                "description": "Blueprint door and floor ids that finishing the epic unlocks.",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "ep",
+              "pp"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
     "tasks": {
       "type": "array",
       "items": {
@@ -260,6 +316,21 @@
               "ppMax"
             ],
             "additionalProperties": false
+          },
+          "requires": {
+            "type": "array",
+            "description": "Ids of tasks that must be finished (any submitted result) before this one can be accepted. No cycles.",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "epicId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "The epic (epics[].id) this task belongs to."
           }
         },
         "required": [

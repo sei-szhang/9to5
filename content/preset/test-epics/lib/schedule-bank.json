@@ -1,0 +1,66 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "id": "fst-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Your first morning",
+      "body": "Start with Devon at the next desk. The two errands below open one after the other."
+    },
+    {
+      "id": "puzzle-note",
+      "sender": "Office coordinator",
+      "subject": "A short puzzle break",
+      "body": "A new puzzle task is available this morning."
+    },
+    {
+      "id": "follow-up",
+      "sender": "Office coordinator",
+      "subject": "A second puzzle",
+      "body": "Another puzzle is available for the rest of the day."
+    },
+    {
+      "id": "planning-invite",
+      "sender": "Office coordinator",
+      "subject": "Planning invitation",
+      "body": "See the linked calendar appointment for the time and room."
+    },
+    {
+      "id": "midweek-note",
+      "sender": "Office coordinator",
+      "subject": "A medium puzzle",
+      "body": "A medium puzzle is available today."
+    },
+    {
+      "id": "thursday-note",
+      "sender": "Office coordinator",
+      "subject": "Thursday puzzle",
+      "body": "A puzzle is available until the end of the day."
+    },
+    {
+      "id": "friday-note",
+      "sender": "Office coordinator",
+      "subject": "Friday wrap-up",
+      "body": "One more puzzle before the weekend."
+    }
+  ],
+  "meetings": [
+    {
+      "id": "sprint-planning",
+      "title": "Sprint Planning",
+      "taskIds": [
+        "meeting-purpose",
+        "meeting-delivery"
+      ]
+    },
+    {
+      "id": "planning-check-in",
+      "title": "Planning check-in",
+      "taskIds": [
+        "meeting-delivery"
+      ]
+    }
+  ]
+}

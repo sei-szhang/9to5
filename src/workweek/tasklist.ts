@@ -1,5 +1,5 @@
 import { deadlineMinute } from "./time";
-import type { TaskAttempt } from "./run";
+import type { EpicTask, EpicView, TaskAttempt } from "./run";
 import type { Difficulty, TaskActivity, TaskDefinition } from "./types";
 
 /** Status filter of the task list. */
@@ -145,4 +145,63 @@ export function arrangeTasks(
     .map((a, i) => ({ a, i }))
     .sort((x, y) => sign * cmp(key(x.a), key(y.a)) || x.i - y.i)
     .map((x) => x.a);
+}
+
+/** A row block of the task table: a task on its own, or an epic with its tasks under it. */
+export type TaskGroup =
+  | { readonly kind: "task"; readonly attempt: TaskAttempt }
+  | {
+      readonly kind: "epic";
+      readonly view: EpicView;
+      /** The epic's accepted tasks that pass the filters, in table order. */
+      readonly attempts: readonly TaskAttempt[];
+      /** Its tasks not accepted yet that pass the filters, in chain order. */
+      readonly upcoming: readonly EpicTask[];
+    };
+
+/** Whether a task not accepted yet passes the filters: it counts as open, never as finished. */
+function upcomingMatches(t: EpicTask, f: TaskFilters): boolean {
+  const text = f.text.trim().toLowerCase();
+  return (
+    (f.status === "all" || f.status === "open") &&
+    (f.type === "all" || t.task.activity.type === f.type) &&
+    (f.difficulty === "all" || t.task.difficulty === f.difficulty) &&
+    (text === "" || t.task.title.toLowerCase().includes(text))
+  );
+}
+
+/**
+ * Nests the filtered and sorted `shown` attempts under their epics (SCR-242). An epic stands where
+ * its first shown task would; one with only upcoming tasks to show comes last.
+ */
+export function groupTasks(
+  all: readonly TaskAttempt[],
+  shown: readonly TaskAttempt[],
+  epics: readonly EpicView[],
+  filters: TaskFilters,
+): TaskGroup[] {
+  const upcoming = (v: EpicView): EpicTask[] =>
+    v.tasks.filter(
+      (t) =>
+        (t.state === "open" || t.state === "locked") &&
+        // An abandoned or expired attempt already has a row of its own.
+        !all.some((a) => a.offer.task.id === t.task.id) &&
+        upcomingMatches(t, filters),
+    );
+  const out: TaskGroup[] = [];
+  const placed = new Set<string>();
+  const add = (view: EpicView): void => {
+    placed.add(view.epic.id);
+    const attempts = shown.filter((a) => a.offer.task.epicId === view.epic.id);
+    const rest = upcoming(view);
+    if (attempts.length + rest.length > 0)
+      out.push({ kind: "epic", view, attempts, upcoming: rest });
+  };
+  for (const attempt of shown) {
+    const view = epics.find((v) => v.epic.id === attempt.offer.task.epicId);
+    if (!view) out.push({ kind: "task", attempt });
+    else if (!placed.has(view.epic.id)) add(view);
+  }
+  for (const view of epics) if (!placed.has(view.epic.id)) add(view);
+  return out;
 }

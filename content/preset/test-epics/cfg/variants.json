@@ -1,0 +1,42 @@
+{
+  "format": "9to5-variants",
+  "version": 1,
+  "id": "test-epics-variants",
+  "variants": [
+    {
+      "id": "alice",
+      "helpCooldownHours": 2,
+      "player": {
+        "name": "Alice",
+        "title": "Analyst",
+        "startRoom": {
+          "floorId": "f1-floor",
+          "spaceId": "f1-office-west"
+        },
+        "person": {
+          "height": "short",
+          "size": "small",
+          "skinColor": "#f1c9a5",
+          "clothingColor": "#7A4FA3",
+          "hair": true,
+          "hairColor": "#6b3e26",
+          "face": "happy"
+        }
+      },
+      "intro": {
+        "background": "It is your first day at Northwind Logistics and your badge does almost nothing yet.",
+        "level": "A test of task chains and epics, all within a short walk of your desk.",
+        "role": "You are Alice, an Analyst who sits in the west office on the first floor.",
+        "goal": "Sign in with Devon, then take the errands in your Inbox in order. Watch the epic in your task list (T)."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json"
+      }
+    }
+  ]
+}

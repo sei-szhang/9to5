@@ -1,0 +1,35 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "id": "fst-finishes",
+  "presets": [
+    {
+      "id": "office-neutral",
+      "label": "Neutral office",
+      "floorColor": "#8C8C8C",
+      "wallColor": "#FFFFFF"
+    },
+    {
+      "id": "conference-blue",
+      "label": "Cool conference",
+      "floorColor": "#8A8F96",
+      "wallColor": "#EAF1F8"
+    },
+    {
+      "id": "kitchen-warm",
+      "label": "Warm kitchen",
+      "wallColor": "#FBF1E2"
+    },
+    {
+      "id": "lobby-stone",
+      "label": "Stone lobby",
+      "floorColor": "#9A9A94"
+    },
+    {
+      "id": "server-dark",
+      "label": "Dark floor",
+      "floorColor": "#6E7378",
+      "wallColor": "#F4F4F4"
+    }
+  ]
+}

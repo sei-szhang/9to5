@@ -374,6 +374,10 @@ export interface TaskDefinition {
   readonly description: string;
   readonly difficulty: Difficulty;
   readonly activity: TaskActivity;
+  /** Ids of tasks that must be finished before this one can be accepted (SCR-240). */
+  readonly requires?: readonly string[];
+  /** The epic this task belongs to (SCR-240). */
+  readonly epicId?: string;
   readonly reward: {
     readonly ep: number;
     readonly ppMin: number;
@@ -383,9 +387,22 @@ export interface TaskDefinition {
   };
 }
 
+/** A group of related tasks, with an optional reward for finishing all of them (SCR-240). */
+export interface EpicDefinition {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly reward?: {
+    readonly ep: number;
+    readonly pp: number;
+    readonly unlock?: readonly string[];
+  };
+}
+
 /** `9to5-task-bank`. */
 export interface TaskBank {
   readonly format: "9to5-task-bank";
+  readonly epics?: readonly EpicDefinition[];
   readonly tasks: readonly TaskDefinition[];
 }
 

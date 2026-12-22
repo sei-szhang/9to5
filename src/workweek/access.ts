@@ -54,7 +54,7 @@ export class AccessState {
 
   constructor(
     private readonly config: AccessConfig | undefined,
-    tasks: ScenarioFiles["taskBank"]["tasks"],
+    bank: Pick<ScenarioFiles["taskBank"], "tasks" | "epics">,
     private readonly names: ReadonlyMap<string, string> = new Map(),
   ) {
     for (const d of config?.doors ?? [])
@@ -63,7 +63,9 @@ export class AccessState {
     for (const f of config?.floors ?? [])
       if (!f.accessible)
         this.locks.set(f.floorId, { id: f.floorId, kind: "floor", at: f.unlocksAt });
-    this.byTask = new Set(tasks.flatMap((t) => t.reward.unlock ?? []));
+    this.byTask = new Set(
+      [...bank.tasks, ...(bank.epics ?? [])].flatMap((t) => t.reward?.unlock ?? []),
+    );
   }
 
   /** Changes whenever something unlocks (or a save is restored). */

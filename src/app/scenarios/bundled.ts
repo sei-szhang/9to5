@@ -41,6 +41,8 @@ export interface ScenarioFolder {
    * the problem list names them, so they can be fixed and saved there.
    */
   readonly raw?: ReadonlyMap<string, string>;
+  /** Bytes of every file in the folder, of any kind, as stored. */
+  readonly bytes?: number;
 }
 
 /** `preset/<name>`, the path inside that folder, and whether it is in `content/premade/`. */
@@ -76,8 +78,14 @@ export function bundledFolders(): ScenarioFolder[] {
   if (cache) return cache;
   const files = new Map<string, Map<string, unknown>>();
   const premade = new Set<string>();
+  const bytes = new Map<string, number>();
+  const count = (id: string, n: number): void => {
+    bytes.set(id, (bytes.get(id) ?? 0) + n);
+  };
+  const enc = new TextEncoder();
   for (const [path, text] of Object.entries(TEXT_FILES)) {
     const { id, rel, premade: isPremade } = split(path);
+    count(id, enc.encode(text).length);
     if (isPremade) premade.add(id);
     const doc = parseJson(text);
     if (doc === undefined) continue;
@@ -89,7 +97,9 @@ export function bundledFolders(): ScenarioFolder[] {
   for (const [path, url] of Object.entries(GLB_FILES)) {
     const { id, rel } = split(path);
     const folder = assets.get(id) ?? new Map<string, Uint8Array>();
-    folder.set(rel, decodeDataUrl(url));
+    const data = decodeDataUrl(url);
+    folder.set(rel, data);
+    count(id, data.length);
     assets.set(id, folder);
   }
   cache = [...files]
@@ -99,6 +109,7 @@ export function bundledFolders(): ScenarioFolder[] {
       premade: premade.has(id),
       files: docs,
       assets: assets.get(id) ?? new Map(),
+      bytes: bytes.get(id) ?? 0,
     }));
   return cache;
 }
@@ -115,15 +126,29 @@ export function sourceOf(id: string): ScenarioSource | undefined {
   return undefined;
 }
 
+const linesOf = (text: string): number => text.trimEnd().split("\n").length;
+
+/**
+ * Lines of every JSON file as the editor shows it, so the same scenario counts the same wherever
+ * it is kept.
+ */
+function jsonLines(folder: ScenarioFolder): number {
+  let n = 0;
+  for (const doc of folder.files.values()) n += linesOf(JSON.stringify(doc, null, 2));
+  for (const text of folder.raw?.values() ?? []) n += linesOf(text);
+  return n;
+}
+
 /** Summary row of a folder. */
 export function summarizeFolder(folder: ScenarioFolder): ScenarioSummary {
-  return summarizeScenario({
+  const summary = summarizeScenario({
     id: folder.id,
     source: sourceOf(folder.id) ?? "user",
     premade: folder.premade,
     files: folder.files,
     raw: folder.raw ?? new Map(),
   });
+  return { ...summary, size: { lines: jsonLines(folder), bytes: folder.bytes ?? 0 } };
 }
 
 /** All bundled rows (the presets). */

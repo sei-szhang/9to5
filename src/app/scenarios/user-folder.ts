@@ -12,7 +12,11 @@ import { parseJson, type ScenarioFolder } from "./bundled";
 export interface FileEntry {
   readonly kind: "file";
   readonly name: string;
-  getFile(): Promise<{ text(): Promise<string>; arrayBuffer(): Promise<ArrayBuffer> }>;
+  getFile(): Promise<{
+    readonly size: number;
+    text(): Promise<string>;
+    arrayBuffer(): Promise<ArrayBuffer>;
+  }>;
   createWritable(): Promise<{
     write(data: string | Uint8Array): Promise<void>;
     close(): Promise<void>;
@@ -53,11 +57,13 @@ const BINARY_FILE = /\.(glb|svg|png|jpe?g)$/i;
 export interface FolderTree {
   readonly texts: Map<string, string>;
   readonly binaries: Map<string, Uint8Array>;
+  /** Bytes of every file read or counted. */
+  bytes: number;
 }
 
 /** Reads every scenario file under `dir` (paths relative to it, `/` separated). */
 export async function readTree(dir: DirEntry, prefix = "", depth = 0): Promise<FolderTree> {
-  const tree: FolderTree = { texts: new Map(), binaries: new Map() };
+  const tree: FolderTree = { texts: new Map(), binaries: new Map(), bytes: 0 };
   for await (const [name, entry] of dir.entries()) {
     if (SKIP.test(name)) continue;
     const path = `${prefix}${name}`;
@@ -66,10 +72,16 @@ export async function readTree(dir: DirEntry, prefix = "", depth = 0): Promise<F
       const sub = await readTree(entry, `${path}/`, depth + 1);
       for (const [k, v] of sub.texts) tree.texts.set(k, v);
       for (const [k, v] of sub.binaries) tree.binaries.set(k, v);
-    } else if (TEXT_FILE.test(name)) {
-      tree.texts.set(path, await (await entry.getFile()).text());
+      tree.bytes += sub.bytes;
+      continue;
+    }
+    // Every file counts toward the size; only the kinds the game uses are read.
+    const file = await entry.getFile();
+    tree.bytes += file.size;
+    if (TEXT_FILE.test(name)) {
+      tree.texts.set(path, await file.text());
     } else if (BINARY_FILE.test(name)) {
-      tree.binaries.set(path, new Uint8Array(await (await entry.getFile()).arrayBuffer()));
+      tree.binaries.set(path, new Uint8Array(await file.arrayBuffer()));
     }
   }
   return tree;
@@ -84,7 +96,7 @@ export function folderOfTree(id: string, tree: FolderTree): ScenarioFolder {
     if (doc !== undefined) files.set(path, doc);
     else raw.set(path, text);
   }
-  return { id, files, assets: tree.binaries, raw };
+  return { id, files, assets: tree.binaries, raw, bytes: tree.bytes };
 }
 
 /** Every scenario folder directly inside `root` (`content/user/`), as `user/<name>`. */

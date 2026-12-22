@@ -9,7 +9,6 @@ import {
   viewableCheck,
   type TestPick,
 } from "../plans/BlueprintPanel";
-import { loadSpecText } from "../plans/spec-store";
 import { hrefFor, playHref } from "../router";
 import { navGuard } from "../leave-guard";
 import { AVATARS_FORMAT, isPackageFile } from "../../workweek";
@@ -22,7 +21,7 @@ import { checkVersions, type VersionProblem } from "./versions";
 import { JsonFile } from "./JsonFile";
 import { SchemaView } from "./SchemaView";
 import { metaFileOf, newMeta } from "./meta";
-import { copyScenario, textsOfFolder } from "./store";
+import { textsOfFolder } from "./store";
 import { refreshDraft, saveDraft, type DraftState } from "./draft-ops";
 import { AssetsTab } from "./AssetsTab";
 import { ImageBankPreview, PictureLayoutPreview } from "./ImagesTab";
@@ -68,17 +67,10 @@ export function ScenarioViewer(props: {
   const scope = tab === "ai" ? [] : d.scopeOf(tab);
   return (
     <section class="scn-viewer">
-      <ViewerHeader
-        row={row}
-        d={d}
-        readOnly={readOnly}
-        services={services}
-        onSaved={props.onSaved}
-        dirty={dirtyAll}
-      />
+      <ViewerHeader row={row} d={d} readOnly={readOnly} services={services} dirty={dirtyAll} />
       <p class="muted" aria-live="polite">
         {readOnly
-          ? "Built-in scenarios are read-only; copy one to your scenarios to edit it. "
+          ? "Built-in scenarios are read-only; press Copy in the list to get one you can edit. "
           : ""}
         {d.note}
       </p>
@@ -327,7 +319,6 @@ function ViewerHeader(props: {
   readonly d: Draft;
   readonly readOnly: boolean;
   readonly services: AppServices;
-  readonly onSaved: (() => void) | undefined;
   readonly dirty: readonly string[];
 }): JSX.Element {
   const { row, d, readOnly, services } = props;
@@ -345,20 +336,7 @@ function ViewerHeader(props: {
         <a class="ui-button ui-button--primary" href={playHref(row.id)}>
           Play
         </a>
-        {readOnly ? (
-          <button
-            type="button"
-            class="ui-button"
-            onClick={() => {
-              void copyScenario(services.storage, row, d.texts).then((id) => {
-                location.hash = hrefFor("plans", id);
-                props.onSaved?.();
-              });
-            }}
-          >
-            Copy to my scenarios
-          </button>
-        ) : (
+        {readOnly ? null : (
           <ScopeButtons
             label="scenario"
             dirty={dirtyAll.length}
@@ -572,17 +550,16 @@ function useGroups(
   texts: Texts,
 ) {
   const layout = useMemo(() => layoutFiles(row, folder?.files ?? new Map()), [row, folder]);
-  const floorFile = row.source === "saved" ? "blueprint.json" : layout.blueprint;
+  const floorFile = layout.blueprint;
   const groups = {
     // The .scnr is not a sub-tab: it shows in the box above the section buttons.
-    manifest: row.source === "saved" ? [] : layout.setup.filter((n) => !isPackageFile(n)),
+    manifest: layout.setup.filter((n) => !isPackageFile(n)),
     blueprint: floorFile ? [floorFile] : [],
     library: layout.library,
   } as const;
   const metaFile = metaFileOf(row.id);
   /** The files a section's Save covers: its own and the `.scnr` shown above it. */
-  const scopeOf = (id: keyof typeof groups): readonly string[] =>
-    row.source === "saved" ? groups[id] : [...groups[id], metaFile];
+  const scopeOf = (id: keyof typeof groups): readonly string[] => [...groups[id], metaFile];
   /** From the saved text, so a typo in "format" is reported; a blank tab has its slot's. */
   const formatOfName = (n: string): string | undefined =>
     peekFormat(baseline.get(n) ?? texts.get(n)).format ?? layout.blanks.get(n);
@@ -597,12 +574,7 @@ function useGroups(
   );
   const versionProblems = useMemo(() => checkVersions(texts), [texts]);
   const allNames = [
-    ...new Set([
-      ...groups.manifest,
-      ...groups.blueprint,
-      ...groups.library,
-      ...(row.source === "saved" ? [] : [metaFile]),
-    ]),
+    ...new Set([...groups.manifest, ...groups.blueprint, ...groups.library, metaFile]),
   ];
   return {
     groups,
@@ -636,10 +608,6 @@ function useDraft(props: {
   const [note, setNote] = useState("");
   const [refProblems, setRefProblems] = useState<readonly string[]>([]);
   const gl = useAssetDraft(folder);
-  useSavedPlan(services, row, folder === undefined, (m) => {
-    setBaseline(m);
-    setTexts(m);
-  });
   const g = useGroups(row, folder, baseline, texts);
   const { groups, floorFile, metaFile, scopeOf, versionProblems, allNames } = g;
   const state: DraftState = {
@@ -787,21 +755,6 @@ function useAssetDraft(folder: ScenarioFolder | undefined) {
       setAdded((m) => new Map([...m].filter(([k]) => !names.includes(k))));
     },
   };
-}
-
-/** A plan saved in this browser has no folder: its text comes from storage. */
-function useSavedPlan(
-  services: AppServices,
-  row: ScenarioSummary,
-  noFolder: boolean,
-  onLoaded: (texts: Texts) => void,
-): void {
-  useEffect(() => {
-    if (!noFolder || row.source !== "saved") return;
-    void loadSpecText(services.storage, row.id).then((text) => {
-      if (text !== undefined) onLoaded(new Map([["blueprint.json", text]]));
-    });
-  }, [row.id]);
 }
 
 /** `texts` with one file edited. A new file left blank is no file: it stays out (SCR-471). */

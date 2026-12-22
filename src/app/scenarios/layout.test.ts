@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { layoutFiles } from "./analyze";
 import { bundledFolder, summarizeFolder } from "./bundled";
-import { folderName, freeName } from "./store";
+import { folderName, freeName } from "./names";
 
 describe("scenario file layout (SCR-045)", () => {
   it("puts the demo's banks in the Library and how they are used in Setup", () => {

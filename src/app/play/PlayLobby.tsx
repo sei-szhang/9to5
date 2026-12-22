@@ -8,7 +8,6 @@ import { pickJustPlay } from "./just-play";
 import { avatarCards, variantCards } from "./variant-cards";
 import { RANDOM, VariantSelect } from "./VariantSelect";
 import {
-  DEFAULT_FILTER,
   EMPTY_TEXT,
   emptyProgress,
   filterRows,
@@ -16,10 +15,9 @@ import {
   packageOf,
   resetEp,
   resetPp,
-  isEditable,
   loadProgress,
   rowBadge,
-  type SourceFilter,
+  scenarioFilter,
   type ScenarioBadge,
   type ScenarioProgress,
   saveProgress,
@@ -32,8 +30,8 @@ import {
 } from "../scenarios";
 
 /**
- * Play lobby: a table of the scenarios under `content/` (test, premade and user) and the
- * floor plans saved in this browser. Shipped ones are read-only (FR-APP-02, SCR-014, SCR-036, SCR-042).
+ * Play lobby: a table of the scenarios under `content/` (test, premade and user) and the ones
+ * kept in this browser. Shipped ones are read-only (FR-APP-02, SCR-014, SCR-036, SCR-042).
  */
 export function PlayLobby({
   storage,
@@ -44,7 +42,7 @@ export function PlayLobby({
 }): JSX.Element {
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
-  const [filter, setFilter] = useState<SourceFilter>(DEFAULT_FILTER);
+  const filter = scenarioFilter.value;
   const all = useScenarios(storage, version);
   const rows = filterRows(all, filter);
   const played = useLastPlayed(storage, all);
@@ -92,7 +90,7 @@ export function PlayLobby({
       <SourceFilterButtons
         filter={filter}
         onChange={(f) => {
-          setFilter(f);
+          scenarioFilter.value = f;
           setNote("");
         }}
       />
@@ -217,8 +215,8 @@ const dayOf = (iso: string): string => iso.slice(0, 10);
 
 /**
  * A row's Play cell (Play button; a scenario with variants asks which first), Record cell (best
- * PP, furthest day, EP bank) and Settings cell (round-3 15 and 23, SCR-320). Deleting and editing
- * belong to the Scenario Editor.
+ * PP, furthest day), EP cell (the bank) and Settings cell (round-3 15 and 23, SCR-320). Deleting
+ * and editing belong to the Scenario Inspector.
  */
 function RowCells(props: {
   readonly row: ScenarioSummary;
@@ -267,15 +265,13 @@ function RowCells(props: {
           <a class="ui-button ui-button--primary" href={playHref(row.id)} onClick={play}>
             Play
           </a>
-          {isEditable(row) ? (
-            <a class="ui-button" href={hrefFor("plans", row.id)} aria-label={`Edit ${row.name}`}>
-              Edit
-            </a>
-          ) : null}
         </span>
       </td>
       <td class="scn-record" data-label="Record">
         {variants.length > 0 ? <Record variants={variants} progress={progress} /> : "–"}
+      </td>
+      <td class="scn-ep" data-label="EP">
+        {variants.length > 0 ? String(progress.ep) : "–"}
       </td>
       <SettingsCell row={row} onOpen={openSettings} />
     </>
@@ -305,7 +301,9 @@ function SettingsCell(props: {
   );
 }
 
-/** The best PP and furthest day of any variant, and the scenario's EP bank. */
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
+
+/** The best PP and furthest day of any variant. */
 function Record(props: {
   readonly variants: ScenarioSummary["variants"];
   readonly progress: ScenarioProgress;
@@ -316,8 +314,7 @@ function Record(props: {
   return (
     <>
       <span>{best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"}</span>
-      {day > 0 ? <span>Furthest day {String(day)}</span> : null}
-      <span>EP bank {String(props.progress.ep)}</span>
+      {day > 0 ? <span>Furthest {WEEKDAYS[Math.min(day, WEEKDAYS.length) - 1]}</span> : null}
     </>
   );
 }

@@ -1353,3 +1353,11 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Blueprint, Manifest and Library have their own color (light blue, light green, light orange) on tabs, Dependencies buttons, table headings and the scenario map. Dependencies buttons follow tab order and mark another section with `↗`. Manifest elements that name tasks also list Trivia and Minigames; Variants also lists Tasks. The saved-folder status moved to the right of the header of Play and the Scenario Inspector.
 - Reason: human asked for it in testing.
 - Impact on other modules / phases: none on data formats. A test fails when a Manifest schema gains an id field whose element is not listed.
+
+## SCR-840: One kind of user scenario, Copy instead of Import
+- Date / milestone: 2026-12-22, feedback wave.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md FR-PLY-01, FR-SCN-03; 06-screens-and-editor.md §3, §4, §5.
+- Change: Play and the Scenario Inspector no longer list floor plans saved on their own in the browser; the ones already there become user scenarios once (skipped when a scenario holds the same plan). Play rows have no Edit button. Import and "Copy to my scenarios" are gone; the Inspector has **Copy** on every row. New columns: Location, EP (Play), Config Size and File Size (Inspector). Record shows the furthest weekday. Play and the Inspector share one filter.
+- Reason: human asked for it in testing.
+- Impact on other modules / phases: none on file formats. Without folder access there is no way to bring an exported zip back in.

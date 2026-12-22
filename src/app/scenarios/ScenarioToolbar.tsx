@@ -65,7 +65,7 @@ export function ScenarioStorage(): JSX.Element {
             void connectUserFolder().then((ok) => {
               if (ok)
                 done(
-                  "Connected content/user. Save, Create, Import and Delete now change files there.",
+                  "Connected content/user. Save, Create, Copy and Delete now change files there.",
                 );
             });
           }}

@@ -30,6 +30,7 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
   (SCR-711).
 - Launch Week, the first premade scenario; inbox mails keep their line breaks (D-760).
 - Social questions can belong to a person or type, and their answers say how they land (SCR-800).
+- One kind of user scenario wherever it is kept; Copy replaces Import and "Copy to my scenarios"; Location, EP and size columns (SCR-840, D-890).
 
 ## 2.0 (2026-12-22)
 

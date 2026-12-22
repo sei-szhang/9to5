@@ -46,7 +46,9 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
   **Premade**. Premade scenarios are stories for players, test scenarios try out one feature, and
   user scenarios are your own.
 - **Blueprint**, **Manifest** and **Library** show how many parts the scenario has.
-- **Record** shows the best PP and furthest day of any variant, and the scenario's EP bank.
+- **Source** says Test, Premade or User. **Location** says where one of yours is kept: a **Local
+  file** in your folder, or the **Browser cache**.
+- **Record** shows the best PP and furthest day of any variant. **EP** is the scenario's EP bank.
 - **New** marks a scenario you never played. **Updated** marks one that changed since you did.
 - **⚙** opens the scenario's settings: **Skills** (nothing to buy yet) and **Reset**, which clears
   the EP bank or the best PP, after asking.
@@ -449,8 +451,8 @@ It lists every scenario and whether its parts are there.
   how many parts each scenario has.
 - **Inspect** opens a scenario in the Scenario Editor.
 - **Create scenario** makes a new one with a small building.
-- **Import scenario** copies one in: pick its `.scnr` file (or a .zip in browsers that cannot
-  open folders).
+- **Copy** makes your own copy of any scenario, under a new name, and shows the **User** list.
+- **Config Size** counts the lines of its JSON files. **File Size** is the size of all its files.
 - **Delete** removes one of your own; it asks twice.
 - The top right corner says where your scenarios are saved. **Connect content/user folder** there
   (Chrome and Edge) keeps them in that folder on disk. Without it they are kept in the browser.
@@ -490,7 +492,8 @@ It lists every scenario and whether its parts are there.
 - The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**; Images also
   has **Add image** (SVG, PNG or JPEG).
 - The box above the tabs edits the scenario's name, description and author.
-- **Export zip** downloads the scenario. Presets are read-only: use **Copy to my scenarios**.
+- **Export zip** downloads the scenario. Presets are read-only: use **Copy** in the
+  Scenario Inspector.
 - Assets has a **GLB** preview of 3D models.
 
 ### Looking over and testing the building

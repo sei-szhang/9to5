@@ -1,6 +1,6 @@
 import type { FunctionComponent, JSX } from "preact";
 import { useRef } from "preact/hooks";
-import type { MinigameType } from "../../workweek";
+import { GAME_SECONDS, type MinigameType } from "../../workweek";
 import { CableConnect } from "./cables";
 import { CalendarTetris } from "./calendar";
 import { Clock, type ClockState } from "./Clock";
@@ -39,7 +39,9 @@ export function Board(
   props: Omit<GameProps<MinigameType>, "timeUp"> & { readonly gameType: MinigameType },
 ): JSX.Element {
   const View = VIEWS[props.gameType] as unknown as FunctionComponent<GameProps<MinigameType>>;
-  const seconds = OWN_CLOCK.includes(props.gameType) ? undefined : props.level.seconds;
+  const seconds = OWN_CLOCK.includes(props.gameType)
+    ? undefined
+    : (props.level.seconds ?? GAME_SECONDS);
   const kept = useRef<Kept>(seconds === undefined ? {} : ((props.saved as Kept | undefined) ?? {}));
   if (seconds === undefined) return <View {...props} timeUp={false} />;
   const keep = (next: Kept): void => {
@@ -56,10 +58,13 @@ export function Board(
       stopped={props.waiting}
       over={props.over}
     >
-      {(timeUp) => (
+      {(timeUp, used) => (
         <View
           {...props}
           timeUp={timeUp}
+          done={(answer) => {
+            props.done(answer, used);
+          }}
           saved={kept.current.board}
           save={(board) => {
             keep({ ...kept.current, board });

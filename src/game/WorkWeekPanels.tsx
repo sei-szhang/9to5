@@ -20,7 +20,7 @@ import {
 } from "../workweek";
 import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
-import { Minigame } from "./minigames/Minigame";
+import { GameResult, Minigame } from "./minigames/Minigame";
 import { HelpButton } from "./HelpButton";
 import { weekdayName } from "./Scorecard";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
@@ -410,7 +410,7 @@ function StartableTasks(props: {
                   props.onStart(a.id);
                 }}
               >
-                Start now
+                {run.underway(a.id) ? "Resume" : "Start now"}
               </button>
             ) : (
               <p class="ww-place">This task is done {goTo}. Go there and use it (marked "?").</p>
@@ -819,6 +819,9 @@ export function Sudoku({
   );
   return (
     <div class="ww-sudoku-wrap">
+      {!active && attempt.quality !== undefined ? (
+        <GameResult quality={attempt.quality} score={attempt.score} />
+      ) : null}
       <HelpButton
         run={run}
         active={active}

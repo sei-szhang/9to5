@@ -68,7 +68,7 @@ export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyActi
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
 export function rewardNotice(a: TaskAttempt): string {
   const { title, reward } = a.offer.task;
-  const pp = basePp(reward, a.quality ?? 0);
+  const pp = basePp(reward, a.score ?? a.quality ?? 0);
   const earned = `${String(reward.ep)} EP, ${String(pp)} PP`;
   if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
   return `Task complete: ${title}. Rewards: ${earned}.`;

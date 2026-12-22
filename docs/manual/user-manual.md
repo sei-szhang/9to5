@@ -245,7 +245,9 @@ its deadline, drops it. An item you still need to fetch has a **?** above it, an
 
 Each takes under half a minute and works by touch or mouse. Each comes in easy, medium and hard,
 with 10 levels of each. Press **Start** when you are ready: when the time runs out, what you have is
-handed in. Closing the window keeps your progress and stops the clock.
+handed in. Solving it in the first half of the time pays full PP; slower pays less, down to half,
+and in Stapler Timing each miss costs a little. Closing the window keeps your progress and stops
+the clock; **Resume** takes you back. **Abandon** ends the game for good.
 A partly right result counts as done and pays part of the PP, but it does not open a lock.
 
 Some minigame offers can be replayed. They say **Play** and open at once, and when you finish,

@@ -1610,3 +1610,25 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: portraits and the editor's 3D figure have a white background; the Reputation and social sliders of Visualize are drawn like the game's bars, in their colors.
 - Reason: human asked; dark skin was hard to see.
 - Impact on other modules / phases: none on data formats.
+
+## SCR-810: Every minigame scores time or accuracy
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §7.
+- Change: PP scales with quality × speed × care (full speed marks in the first half of the time
+  limit, down to half at its end; Stapler Timing −10 % a miss). Every game has a time limit, 30 s
+  where a level sets none. Solved and unlocks still depend on quality alone. An abandoned game
+  cannot be replayed.
+- Reason: human asked; no game should pay in full after waiting at will.
+- Impact on other modules / phases: none on data formats.
+
+## SCR-880: Smaller game window and Resume
+
+- Date / milestone: 2026-12-22 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §7.
+- Change: on screens of at least 960 × 544 the game window leaves the corner elements visible; a
+  game started and closed offers **Resume**, with the same board and time left.
+- Reason: human asked.
+- Impact on other modules / phases: none.

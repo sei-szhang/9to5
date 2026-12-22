@@ -97,6 +97,16 @@ export function OfferCard(props: {
   );
 }
 
+/** Why an offer cannot be accepted, or undefined when it can. */
+function offerStatus(run: WorkWeekRun, offer: Offer, can: boolean): string | undefined {
+  if (run.attempts.get(offer.id)?.status === "abandoned") return "Abandoned";
+  if (offer.status === "accepted") return "Accepted";
+  if (offer.status === "expired") return "Expired";
+  if (can) return undefined;
+  const waitingFor = run.missingRequirements(offer.task);
+  return waitingFor.length > 0 ? `Requires ${waitingFor.join(", ")}` : "Not available now";
+}
+
 /**
  * The foot of an offer: Accept, or why it cannot be taken. A repeatable minigame says Play, opens
  * its window at once and offers Play again when finished (SCR-650).
@@ -117,22 +127,12 @@ function OfferAction(props: Parameters<typeof OfferCard>[0]): JSX.Element {
           onPlay(offer.id);
         }}
       >
-        {again ? "Play again" : "Open"}
+        {again ? "Play again" : run.underway(offer.id) ? "Resume" : "Open"}
       </button>
     );
   }
   const can = run.canAccept(offer.id);
-  const waitingFor = run.missingRequirements(t);
-  const status =
-    offer.status === "accepted"
-      ? "Accepted"
-      : offer.status === "expired"
-        ? "Expired"
-        : can
-          ? undefined
-          : waitingFor.length > 0
-            ? `Requires ${waitingFor.join(", ")}`
-            : "Not available now";
+  const status = offerStatus(run, offer, can);
   if (status) return <span class="ww-offer__status">{status}</span>;
   return (
     <button
@@ -249,13 +249,14 @@ export function attemptStatus(a: TaskAttempt): string {
   if (a.status === "active") return "Active";
   if (a.status === "abandoned") return "Abandoned";
   if (a.status === "expired") return "Expired";
-  if (a.outcome === "solved") return "Solved";
+  const score = a.score === undefined ? "" : ` · score ${String(Math.round(a.score * 100))}%`;
+  if (a.outcome === "solved") return `Solved${score}`;
   if (a.outcome === "failed") return "Submitted, not solved";
   if (a.trivia) {
     const right = a.trivia.questions.filter((q) => a.trivia?.answers[q.id] === q.correctChoiceId);
     return `Answered (${String(right.length)} of ${String(a.trivia.questions.length)} right)`;
   }
-  return "Done";
+  return `Done${score}`;
 }
 
 /** The name of the coworker a person binding points at (else the key itself). */

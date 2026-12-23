@@ -66,6 +66,7 @@ exists when it works, and a `shot("n-name")`.
 
 The last part (`tools/smoke-mobile.mjs`) repeats the Play HUD, Task board, Calendar, Chat and UI scale 130% on an
 iPhone 13 and a Pixel 7 profile and fails when a panel leaves the screen or HUD blocks overlap. Add a new panel's selector to `PANELS` there.
+`tools/smoke-speed.mjs` then checks that the game speed setting changes how fast the clock runs.
 
 ## Timeouts
 

@@ -527,3 +527,10 @@ Faces are geometry, so no canvas texture is made per person. There are no knees 
 Pushes to `main` shared one concurrency group, so quick merges cancelled the waiting run of the
 commit before. Each non-PR run now has a group per commit. Runs can then finish out of order, so the
 Pages job deploys only while its commit is still the head of `main`, and waits in a queue.
+
+## D-1280: The smoke test checks the game speed in the built game
+
+The game speed setting had no effect: the session wrapped `FixedStepLoop.frame` to keep the
+interpolation alpha, and the wrapper dropped the speed. The loop's unit tests called the loop
+directly and passed. The wrapper is gone, and `tools/smoke-speed.mjs` reads the clock's rate at
+Very fast and at Normal in the built game.

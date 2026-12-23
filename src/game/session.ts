@@ -910,7 +910,8 @@ export class GameSession {
     } else {
       this.continueHold(now);
       const t0 = performance.now();
-      const { steps } = this.loop.frame(now, this.speed);
+      const { steps, alpha } = this.loop.frame(now, this.speed);
+      this.alpha = alpha;
       if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
       this.stepWalkers(steps / this.sim.config.tickHz);
       this.checkGreetings();
@@ -945,7 +946,7 @@ export class GameSession {
         const p = snaps.previous.find((x) => x.id === c.id) ?? c;
         return { id: c.id, previous: p, current: c, pose: c.anim };
       }),
-      alpha: blocked ? 1 : this.loopAlpha(),
+      alpha: blocked ? 1 : this.alpha,
       dt,
       followId: this.sim.player,
       highlight: near?.spot,
@@ -1356,10 +1357,6 @@ export class GameSession {
     this.nightStart = performance.now() - NIGHT_FADE_MS - NIGHT_DARK_MS;
   }
   private alpha = 0;
-
-  private loopAlpha(): number {
-    return this.alpha;
-  }
 
   private frameDt(now: number): number {
     const dt = this.lastFrame === undefined ? 0 : Math.min((now - this.lastFrame) / 1000, 0.1);
@@ -1858,12 +1855,6 @@ export class GameSession {
     on(this.options.minimap, "click", () => {
       this.options.onOpenMap?.();
     });
-    const origFrame = this.loop.frame.bind(this.loop);
-    this.loop.frame = (now: number) => {
-      const r = origFrame(now);
-      this.alpha = r.alpha;
-      return r;
-    };
   }
 }
 

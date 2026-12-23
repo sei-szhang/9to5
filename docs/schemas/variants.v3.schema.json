@@ -24,6 +24,11 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
+          "requires": {
+            "description": "The id of a variant listed before this one. This variant is locked until that one's week has been finished, with any ending and without auto play. Never on the first variant.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
           "helpCooldownHours": {
             "default": 2,
             "type": "number",

@@ -2,7 +2,7 @@ import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { Avatar, ObjectiveBar, SocialBars, StatBar } from "../../game";
 import { PERK_TIERS, type OfferedPerk } from "../../workweek";
-import { randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
+import { isUnlocked, randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
 import { namedCard, type AvatarCard, type StartValues, type VariantCard } from "./variant-cards";
 import "./variant-select.css";
 
@@ -39,26 +39,14 @@ export function VariantSelect(props: {
   const card = cards.find((c) => c.id === choice);
   const offered = props.perksOf?.(card?.id ?? cards[0]?.id ?? "") ?? [];
   const avatar = avatars.find((a) => a.id === who);
+  const open = (c: VariantCard): boolean => isUnlocked(progress, c.requires);
+  const locked = card !== undefined && !open(card);
   const start = (): void => {
-    const id = card?.id ?? randomVariant(cards.map((c) => c.id));
+    if (locked) return;
+    const id = card?.id ?? randomVariant(cards.filter(open).map((c) => c.id));
     const as = avatar?.id ?? randomVariant(avatars.map((a) => a.id));
     if (id !== undefined && as !== undefined) props.onStart(id, as);
   };
-  const option = (id: string, name: string, sub: string): JSX.Element => (
-    <label class="variants__option" key={id}>
-      <input
-        type="radio"
-        name="variant"
-        value={id}
-        checked={choice === id}
-        onChange={() => {
-          setChoice(id);
-        }}
-      />
-      <span class="variants__name">{name}</span>
-      {sub ? <span class="variants__sub">{sub}</span> : null}
-    </label>
-  );
   return (
     <div class="variants">
       <div class="variants__top">
@@ -73,11 +61,7 @@ export function VariantSelect(props: {
         <Equipped offered={offered} progress={progress} />
       </div>
       <hr class="variants__divider" />
-      <fieldset class="variants__list">
-        <legend class="visually-hidden">Variant</legend>
-        {cards.map((c) => option(c.id, c.title, c.difficulty ?? ""))}
-        {option(RANDOM, "Random variant", "Surprise me")}
-      </fieldset>
+      <Variants cards={cards} choice={choice} open={open} onChoose={setChoice} />
       <section class="variants__detail" aria-live="polite" data-testid="variant-detail">
         {card ? (
           <Detail
@@ -85,18 +69,61 @@ export function VariantSelect(props: {
             start={startFor(card, avatar, avatars)}
             avatar={avatar}
             best={progress.best[card.id]}
+            needs={locked ? cards.find((c) => c.id === card.requires)?.title : undefined}
           />
         ) : (
           <Unknown avatar={avatar} />
         )}
       </section>
       <div class="variants__actions">
-        <button type="button" class="ui-button ui-button--primary" onClick={start}>
-          {avatar ? `Start as ${avatar.name}` : "Start as a random avatar"}
+        <button
+          type="button"
+          class="ui-button ui-button--primary"
+          disabled={locked}
+          onClick={start}
+        >
+          {locked ? "Locked" : startText(avatar)}
         </button>
       </div>
     </div>
   );
+}
+
+/** The variants and "Random variant"; a locked one carries a lock (SCR-1511). */
+function Variants(props: {
+  readonly cards: readonly VariantCard[];
+  readonly choice: string;
+  readonly open: (card: VariantCard) => boolean;
+  readonly onChoose: (id: string) => void;
+}): JSX.Element {
+  const option = (id: string, name: string, sub: string): JSX.Element => (
+    <label class="variants__option" key={id}>
+      <input
+        type="radio"
+        name="variant"
+        value={id}
+        checked={props.choice === id}
+        onChange={() => {
+          props.onChoose(id);
+        }}
+      />
+      <span class="variants__name">{name}</span>
+      {sub ? <span class="variants__sub">{sub}</span> : null}
+    </label>
+  );
+  return (
+    <fieldset class="variants__list">
+      <legend class="visually-hidden">Variant</legend>
+      {props.cards.map((c) =>
+        option(c.id, props.open(c) ? c.title : `🔒 ${c.title}`, c.difficulty ?? ""),
+      )}
+      {option(RANDOM, "Random variant", "Surprise me")}
+    </fieldset>
+  );
+}
+
+function startText(avatar: AvatarCard | undefined): string {
+  return avatar ? `Start as ${avatar.name}` : "Start as a random avatar";
 }
 
 /**
@@ -203,12 +230,19 @@ function Detail(props: {
   readonly start: StartValues | undefined;
   readonly avatar: AvatarCard | undefined;
   readonly best: BestScore | undefined;
+  /** The title of the variant still to be beaten, when this one is locked (SCR-1511). */
+  readonly needs: string | undefined;
 }): JSX.Element {
-  const { card, best } = props;
+  const { card, best, needs } = props;
   return (
     <>
       <header>
         <h3>{card.title}</h3>
+        {needs === undefined ? null : (
+          <p class="variants__locked">
+            <strong>🔒 Locked.</strong> First finish the week as {needs}, without auto play.
+          </p>
+        )}
         {card.difficulty ? (
           <p>
             Difficulty: <strong>{card.difficulty}</strong>

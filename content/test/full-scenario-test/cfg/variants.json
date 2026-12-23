@@ -90,6 +90,7 @@
     },
     {
       "id": "bob",
+      "requires": "alice",
       "helpCooldownHours": 5,
       "minReputation": 5,
       "title": "Coordinator",

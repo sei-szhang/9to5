@@ -65,6 +65,7 @@ Decision records:
 | --- | --- |
 | [Software engineering best practices](engineering/software-engineering-best-practices.md) | Practices and uses of AI in this project, for presentations |
 | [Playtest harness](engineering/playtest-harness.md) | Scripted play and the smoke test |
+| [Measuring difficulty](engineering/difficulty.md) | How hard a variant is (`npm run difficulty`) |
 
 ## Data file formats
 

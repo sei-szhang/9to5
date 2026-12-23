@@ -3,9 +3,9 @@
 One design per premade scenario, written and approved before the scenario is built. A design says
 what the player does, meets and learns; the files in `content/premade/<name>/` carry it out.
 
-| Design                        | Scenario folder                | Status          |
-| ----------------------------- | ------------------------------ | --------------- |
-| [Launch Week](launch-week.md) | `content/premade/launch-week/` | Approved, built |
+| Design                        | Scenario folder                | Status                                                   |
+| ----------------------------- | ------------------------------ | -------------------------------------------------------- |
+| [Launch Week](launch-week.md) | `content/premade/launch-week/` | Approved, built; a second variant is approved, not built |
 
 ## How a scenario gets made
 
@@ -19,6 +19,10 @@ what the player does, meets and learns; the files in `content/premade/<name>/` c
 
 5. **Learn.** Add what you learned to [best-practices.md](best-practices.md). Create from AI hands that
    page to the AI that writes the next scenario.
+
+**One design per scenario, with all its variants.** A new variant, also one that is only proposed, is
+a section of its scenario's design, marked proposed until the human approves it. It does not get a
+file of its own.
 
 Keep a design in step with the scenario: when one changes, change the other. Leave out what the files
 already say and what changes with every edit, such as how many people, tasks, questions or points there

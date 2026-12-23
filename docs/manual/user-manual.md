@@ -264,6 +264,11 @@ up to 5 PM.
 Some variants end a passed Friday with a short text about your week. It depends on what you did,
 such as answers you chose, tasks you finished and your scores.
 
+Some endings multiply the week's EP, PP or both. Playing the week again for a better ending adds
+only the difference to your EP bank. An ending reached with auto play counts for nothing.
+
+Some variants are locked (🔒) until you have finished the week of an earlier one without auto play.
+
 ### The scorecard
 
 The **scorecard** shows the day beside the earlier ones: EP, PP, tasks and more, your social

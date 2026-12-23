@@ -105,6 +105,21 @@ describe("the .scnr package (SCR-050)", () => {
     expect(readPackage("a.scnr", doc(), withHours(0)).problems.length).toBeGreaterThan(0);
   });
 
+  it("lets a variant require only one listed before it (SCR-1511)", () => {
+    const file = read("cfg/variants.json") as { variants: { requires?: string }[] };
+    const problems = (at: number, requires: string): string[] => {
+      const v = structuredClone(file);
+      delete v.variants[1]!.requires;
+      v.variants[at]!.requires = requires;
+      const r = (p: string) => (p === "cfg/variants.json" ? v : read(p));
+      return readPackage("a.scnr", doc(), r).problems.map((p) => p.message);
+    };
+    expect(problems(1, "alice")).toEqual([]);
+    expect(problems(0, "bob").join()).toMatch(/listed before/);
+    expect(problems(1, "bob").join()).toMatch(/listed before/);
+    expect(problems(1, "nobody").join()).toMatch(/listed before/);
+  });
+
   it("is named after its folder", () => {
     expect(packageName("preset/full-scenario-test")).toBe("full-scenario-test.scnr");
   });

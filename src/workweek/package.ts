@@ -217,6 +217,14 @@ const intro = z.strictObject({
 
 const variant = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes"),
+  /** A variant that must be beaten before this one can be started (SCR-1511). */
+  requires: z
+    .string()
+    .regex(ID, "must be lower-case words with dashes")
+    .optional()
+    .describe(
+      "The id of a variant listed before this one. This variant is locked until that one's week has been finished, with any ending and without auto play. Never on the first variant.",
+    ),
   /** Task Help Request cooldown in in-game hours, 1 to 8 (difficulty); help is ready again every morning. */
   helpCooldownHours: z
     .number()
@@ -564,7 +572,21 @@ function readCast(
           id: v.id,
           message: `Unknown avatar "${v.avatar}".`,
         });
+  problems.push(...requiresProblems(variantsFile, r.variants));
   return { avatars, thoughts: forAll, variants: r.variants, problems };
+}
+
+/** A variant may require only one listed before it, so the first is never locked (SCR-1511). */
+function requiresProblems(
+  file: string,
+  variants: readonly { readonly id: string; readonly requires?: string | undefined }[],
+): ScenarioProblem[] {
+  return variants.flatMap((v, i) => {
+    if (v.requires === undefined || variants.slice(0, i).some((x) => x.id === v.requires))
+      return [];
+    const message = `"requires" must name a variant listed before this one, not "${v.requires}".`;
+    return [{ file, id: v.id, message }];
+  });
 }
 
 /**

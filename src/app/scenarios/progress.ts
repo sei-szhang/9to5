@@ -43,6 +43,8 @@ export interface ScenarioProgress {
   readonly banked?: BankedDays;
   /** Ids of the collectibles ever found, in any run (SCR-1071). */
   readonly found?: readonly string[];
+  /** Variants whose week has been finished without auto play, by id (SCR-1511). */
+  readonly beaten?: readonly string[];
   /** The perks bought and equipped (SCR-1291). */
   readonly perks?: PerkRecord | undefined;
   /** When a run of the scenario last started (ISO time); absent when it was never played. */
@@ -106,6 +108,7 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
     const banked = parseBanked(d.banked);
     const found = Array.isArray(d.found) ? d.found.filter((x) => typeof x === "string") : [];
     const perks = parsePerks(d.perks);
+    const beaten = Array.isArray(d.beaten) ? d.beaten.filter((x) => typeof x === "string") : [];
     return {
       version: 1,
       ...(perks ? { perks } : {}),
@@ -113,6 +116,7 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
       best,
       ...(banked ? { banked } : {}),
       ...(found.length > 0 ? { found } : {}),
+      ...(beaten.length > 0 ? { beaten } : {}),
       ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
     };
   } catch {
@@ -190,18 +194,58 @@ export function recordBonus(
   bonus: number,
   cap?: number,
 ): ScenarioProgress {
-  const before = bonusOn(p, variant);
-  const added = Math.min(bonus - before, room(p, cap));
+  return recordExtra(p, variant, BONUS_KEY, bonus, cap);
+}
+
+/**
+ * The extra EP an ending's multiplier gives a finished week: banks the part above the most this
+ * variant's endings have given before (SCR-1510).
+ */
+export function recordEnding(
+  p: ScenarioProgress,
+  variant: string,
+  extra: number,
+  cap?: number,
+): ScenarioProgress {
+  return recordExtra(p, variant, ENDING_KEY, extra, cap);
+}
+
+/** EP that is not a day's, kept beside the days under its own key. */
+function recordExtra(
+  p: ScenarioProgress,
+  variant: string,
+  key: string,
+  amount: number,
+  cap: number | undefined,
+): ScenarioProgress {
+  const before = p.banked?.[variant]?.[key] ?? 0;
+  const added = Math.min(amount - before, room(p, cap));
   if (added <= 0) return p;
-  const banked = { ...p.banked?.[variant], [BONUS_KEY]: before + added };
+  const banked = { ...p.banked?.[variant], [key]: before + added };
   return { ...p, ep: p.ep + added, banked: { ...p.banked, [variant]: banked } };
 }
 
 const BONUS_KEY = "bonus";
+const ENDING_KEY = "ending";
 
 /** The finish bonus already banked for a variant. */
 export function bonusOn(p: ScenarioProgress, variant: string): number {
   return p.banked?.[variant]?.[BONUS_KEY] ?? 0;
+}
+
+/** The ending multiplier's EP already banked for a variant. */
+export function endingOn(p: ScenarioProgress, variant: string): number {
+  return p.banked?.[variant]?.[ENDING_KEY] ?? 0;
+}
+
+/** A variant's week was finished without auto play: variants that require it open (SCR-1511). */
+export function recordBeaten(p: ScenarioProgress, variant: string): ScenarioProgress {
+  return p.beaten?.includes(variant) ? p : { ...p, beaten: [...(p.beaten ?? []), variant] };
+}
+
+/** Whether a variant that requires `requires` can be started. */
+export function isUnlocked(p: ScenarioProgress, requires: string | undefined): boolean {
+  return requires === undefined || (p.beaten?.includes(requires) ?? false);
 }
 
 /** The ids of the perks owned. */
@@ -287,7 +331,7 @@ export function resetFound(p: ScenarioProgress): ScenarioProgress {
 
 /** The scenario's EP, every variant's best PP and furthest day and what was found, back to nothing. */
 export function resetScores(p: ScenarioProgress): ScenarioProgress {
-  const { perks: _dropped, ...rest } = resetFound(resetEp(p));
+  const { perks: _dropped, beaten: _beaten, ...rest } = resetFound(resetEp(p));
   return { ...rest, best: {} };
 }
 

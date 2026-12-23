@@ -5,6 +5,8 @@
   "headlines": [
     {
       "id": "shipper",
+      "epMultiplier": 2,
+      "ppMultiplier": 1.5,
       "title": "The one who ships",
       "text": "You told Devon to share the small change today. By Friday the whole floor says it that way.",
       "when": [
@@ -17,6 +19,8 @@
     },
     {
       "id": "planner",
+      "epMultiplier": 1.5,
+      "ppMultiplier": 1.2,
       "title": "The careful one",
       "text": "You told Devon to wait for the coordinated update, and nothing broke all week.",
       "when": [
@@ -29,6 +33,7 @@
     },
     {
       "id": "steady",
+      "epMultiplier": 1.2,
       "title": "Steady as she goes",
       "text": "You found the middle road with Devon.",
       "when": [

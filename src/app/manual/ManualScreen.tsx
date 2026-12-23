@@ -1,6 +1,7 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { CONTROLS, HELP_DIAGRAMS, HELP_PAGES } from "../../game";
+import { CONTROLS, HELP_DIAGRAMS, HELP_PAGES, Points } from "../../game";
+import { ZoomImage } from "../../ui";
 import { hrefFor } from "../router";
 import { MapHelp } from "../scenarios/MapHelp";
 import { CHAPTERS, type Chapter } from "./chapters";
@@ -20,7 +21,7 @@ const IMAGES = new Map(
 function figure(src: string | undefined, alt: string): JSX.Element {
   return (
     <figure class="manual__figure">
-      <img src={src} alt={alt} />
+      {src === undefined ? <img alt={alt} /> : <ZoomImage src={src} alt={alt} />}
     </figure>
   );
 }
@@ -35,11 +36,11 @@ function helpPage(id: string): ComponentChildren {
       <p>{page.lead}</p>
       {/* The chapter shows a screenshot itself, so GitHub readers see it too. */}
       {diagram.shot ? null : figure(diagram.src, diagram.alt)}
-      <ul>
+      <Points numbered={page.numbered}>
         {page.points.map((p) => (
           <li key={p}>{p}</li>
         ))}
-      </ul>
+      </Points>
     </>
   );
 }

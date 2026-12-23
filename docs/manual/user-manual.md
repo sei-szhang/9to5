@@ -23,6 +23,9 @@ a good score.
 9to5 is one HTML file that runs in your browser, preferably Chrome or Edge. Nothing is sent
 anywhere unless you connect a language model in Settings.
 
+Click or tap a picture or diagram to see it larger, then tap or pinch to look closer. **×** or
+**Esc** goes back.
+
 ## Quick start
 
 1. Open `9to5.html`. Click, tap or press a key on the welcome screen, then choose **Play**.

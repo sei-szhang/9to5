@@ -583,3 +583,10 @@ WebAssembly check stays.
   `history/`. The other folders keep their names. Entries written before this use the old paths.
 - `test/docs/doc-links.test.ts` fails on a broken link or a document the master page misses.
 
+
+## D-1430: The welcome pictures are stored renders
+
+The human picked the "team photo" of four mock-ups. The two pictures in `src/app/welcome/` (wide and
+upright screens) are game renders of the Launch Week lobby with the people posed, names and marks
+hidden and the rug's lettering removed. They were made with a throwaway patch to the renderer, so no
+tool retakes them; they stay as they are when figures or the lobby change.

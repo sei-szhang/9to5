@@ -4,6 +4,10 @@ The non-play screens. Their look is in doc 09; the Play screen's HUD and windows
 
 ## 1. Main menu, About, Manual
 
+Opening the game at the main menu first shows a welcome screen: the name over a picture of the Launch
+Week team. Any click, tap or key goes on, which also lets the music start. A link to any other screen
+skips it, and it does not return during the visit (SCR-1380).
+
 The menu lists Play, Scenario Inspector, Manual, Settings and About, each with a one-line
 description, and the repository link with a QR code drawn in the page. About: version, build hash
 and time, capability list, diagnostics, log. The Manual: `manual/user-manual.md` by chapter with

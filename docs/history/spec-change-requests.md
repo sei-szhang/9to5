@@ -2686,3 +2686,25 @@ paused is not started again.
 - Reason: human request. A browser blocks sound until the first click or key, so this makes the music
   start the same way every time.
 - Impact on other modules / phases: the app shell only; browser scripts that open the menu go past it.
+
+## SCR-1420: PP Record with its details in a tooltip
+
+- Date: 2026-12-23
+- Spec sections affected: doc 01 (FR-PLY-01), doc 03, doc 06
+- Change: the Play table's Record column is **PP Record**: one bold number and an info button listing
+  the furthest day, the date, the character and the variant, all of the variant holding the best PP
+  (the furthest day used to be the highest of any variant). `best.<variant>.character` is new and
+  optional in the progress file.
+- Reason: human request.
+- Impact on other modules / phases: older progress files still load; their tooltip has no
+  "Character" line.
+
+## SCR-1421: Leave Work, in every scenario
+
+- Date: 2026-12-23
+- Spec sections affected: doc 05 §3 and §9
+- Change: the "Go home" app is **Leave Work**, alone in the desktop's third row, shown in every
+  scenario and grayed with a short reason while it cannot be used. The `goHome` key of the variants
+  file keeps its name.
+- Reason: human request.
+- Impact on other modules / phases: none for data.

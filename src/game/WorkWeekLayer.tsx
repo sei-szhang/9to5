@@ -33,7 +33,7 @@ import { CoworkerPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./Work
 import { ObjectPanel } from "./ObjectPanel";
 import { MinigameLooks, minigameLooks } from "./minigames/looks";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
-import { GoHomeApp } from "./GoHome";
+import { LeaveWorkApp } from "./LeaveWork";
 import type { ComputerApp } from "./ComputerScreen";
 import { CalendarPanel, type TeleportFn } from "./Calendar";
 import type { EventKind, NotifyAction } from "./events";
@@ -172,16 +172,35 @@ export function roomLabels(scenario: Scenario): Map<string, string> {
   return out;
 }
 
-/** Inbox, Tasks and AI Chat on the start computer (WW1.1-02). */
+/** Why the day cannot be left early; undefined when it can (SCR-1421). */
+export function leaveBlocked(run: WorkWeekRun | undefined): string | undefined {
+  const leave = run?.goHome();
+  if (leave?.ready) return undefined;
+  if (!leave) return "You can't leave early today.";
+  const [first, ...more] = leave.waiting;
+  if (first === undefined) return "The workday is over.";
+  return `First: ${first}${more.length > 0 ? ` (+${String(more.length)} more)` : ""}`;
+}
+
+/** Inbox on the start computer (WW1.1-02), and Leave Work, which every scenario has. */
 export function workWeekApps(
   run: WorkWeekRun | undefined,
   /** The player chose to end the day early (SCR-571); the clock then moves to 17:00. */
-  onGoHome: () => void,
+  onLeaveWork: () => void,
   /** A repeatable minigame picked in the Inbox: close the computer and open it (SCR-650). */
   onPlay: (attemptId: string) => void,
 ): ComputerApp[] {
-  if (!run) return [];
-  const home = run.goHome();
+  const blocked = leaveBlocked(run);
+  const leaveWork: ComputerApp = {
+    id: "leave-work",
+    label: "Leave Work",
+    icon: "⌂",
+    last: true,
+    blocked,
+    badge: blocked === undefined ? 1 : 0,
+    ...(run ? { render: () => <LeaveWorkApp run={run} onLeaveWork={onLeaveWork} /> } : {}),
+  };
+  if (!run) return [leaveWork];
   return [
     {
       id: "inbox",
@@ -190,17 +209,7 @@ export function workWeekApps(
       badge: run.unread(),
       render: () => <InboxApp run={run} onPlay={onPlay} />,
     },
-    ...(home
-      ? [
-          {
-            id: "go-home",
-            label: "Go home",
-            icon: "⌂",
-            badge: home.ready ? 1 : 0,
-            render: () => <GoHomeApp run={run} onGoHome={onGoHome} />,
-          },
-        ]
-      : []),
+    leaveWork,
   ];
 }
 
@@ -518,7 +527,7 @@ function useNotifications(
 ): void {
   const send = useRef(notify);
   send.current = notify;
-  // Says once a day that going home early is now possible (SCR-571).
+  // Says once a day that leaving work early is now possible (SCR-571).
   const told = useRef<number | undefined>(undefined);
   const canLeave = run.goHome()?.ready === true;
   const show = useRef(showMeeting);
@@ -538,7 +547,7 @@ function useNotifications(
     // A reload moves the run before the clock: say nothing while they are on different days.
     if (Math.floor(run.now / 1440) !== day) return;
     told.current = day;
-    send.current("info", "You're done for today. You can go home early from your computer.");
+    send.current("info", "You're done for today. You can leave work early from your computer.");
   }, [canLeave, day]);
   useEffect(() => {
     const offs = [

@@ -2,7 +2,7 @@
   "format": "9to5-scenario",
   "version": 3,
   "name": "Test: Perks",
-  "description": "The first morning's mail has one quick question worth a lot of EP. Answer it, go home, then buy perks in the Perks column and equip one per tier. Ground floor of the Full Scenario Test building.",
+  "description": "The first morning's mail has one quick question worth a lot of EP. Answer it, leave work, then buy perks in the Perks column and equip one per tier. Ground floor of the Full Scenario Test building.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test blueprint).",
   "created": "2026-12-23",

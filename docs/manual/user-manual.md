@@ -25,7 +25,7 @@ anywhere unless you connect a language model in Settings.
 
 ## Quick start
 
-1. Open `9to5.html` and choose **Play**.
+1. Open `9to5.html`. Click, tap or press a key on the welcome screen, then choose **Play**.
 2. The list opens on **Premade**. Press **Play** on **Launch Week**, a gentle first week at a small
    toy company, choose an avatar and a variant in the popup and press **Start as …**. The **Test**
    button lists the scenarios that try out features.
@@ -134,9 +134,9 @@ The menus and game windows are light or dark as your device is.
 Menus play music, with a small player at the bottom right: previous, play or pause, next, repeat,
 shuffle and mute. In a run a scenario may set music for each floor. Doors, lifts, mail, rewards and
 other events have sound effects, so do apps, window tabs, collectibles, items you pick up and the
-minigames, and coworkers greet you in wordless voices. A browser starts sound
-at your first click, tap or key. **Settings → Audio** mutes everything or sets the volume of music,
-effects and voices.
+minigames, and coworkers greet you in wordless voices. A browser starts sound at your first click,
+tap or key, such as the one on the welcome screen; until then the player shows **Play**. **Settings
+→ Audio** mutes everything or sets the volume of music, effects and voices.
 
 ### Character sheet
 
@@ -372,7 +372,8 @@ can pay a reward.
 | **Social capital** | How you come across, on four scales                            | No                             |
 
 The EP bank counts each day of a variant once: playing Monday again adds only what you earn above
-your best Monday.
+your best Monday. Finishing Friday banks a bonus on top, usually 20 % of the run's EP, again only
+above your best for that variant.
 
 ## Coworkers
 
@@ -462,8 +463,8 @@ reaches a mark, or after you close a minigame midway. A thought changes nothing.
 - Only accepted meetings are on your calendar. An entry shows the room, time, length, tasks,
   possible rewards and who invited you; after you attend, what you earned.
 - Meetings may overlap, but you attend one at a time. Click a time to list everything then.
-- **Delete** removes a meeting for good. **Teleport** takes you to the room's door, once, while the
-  meeting is Starting.
+- **Delete** (hold for 1 second) removes a meeting for good. **Teleport** takes you to the room's
+  door, once, while the meeting is Starting.
 - To join, be in the room in its first 15 minutes. **Not now** puts you outside; walk in again to
   be asked again. Nobody joins later.
 - A meeting cannot be closed, only abandoned. You keep the rewards of tasks you finished.
@@ -530,8 +531,9 @@ change as you pick them, and closing without saving puts them back. **Restore de
 ### Connecting a language model
 
 The model is optional. 9to5 talks to any server with an OpenAI-compatible API, including one on
-your own computer. It is used for chat with coworkers, social scoring and AI Chat. The key is kept
-in this browser.
+your own computer. It is used for chat with coworkers, social scoring and AI Chat. The key stays
+on your device and goes only to your server. It is remembered after closing or reloading only if you
+tick **Remember key on this device**, which saves it unencrypted in this browser.
 
 ## The Scenario Inspector
 
@@ -564,6 +566,7 @@ It lists every scenario and whether its parts are there.
 **Manifest**, **Avatars** opens in **Visualize**, a form that edits the whole file without JSON.
 
 - Pick an avatar, or use **Add avatar**, **Duplicate** or **Delete**.
+- Choose a **Gender** and a greeting **Voice**, or a random one, and hear it with **Play voice**.
 - Give a first name and, if you like, a last name. The figure turns as you change its height, size,
   clothes, colors, hair and face. Drag it to turn it.
 - The sliders add strengths and weaknesses to **Reputation** and social capital. The table below
@@ -572,6 +575,13 @@ It lists every scenario and whether its parts are there.
 - **Save** keeps your changes. An older scenario first offers to move its avatars into their own
   file.
 
+### Editing coworkers
+
+**Library**, **People** opens in **Visualize** too. It works like the avatar editor, with a job
+title, personality and manner of speaking, and no strengths or weaknesses. You can add, duplicate
+and delete people. A changed id is updated in every file that names the person, and someone a file
+still names cannot be deleted.
+
 ### Editing a file
 
 - **Edit** is the JSON itself, with search. The **Dependencies:** buttons open what it
@@ -579,6 +589,7 @@ It lists every scenario and whether its parts are there.
   green for the Manifest, light orange for the Library. **↗** marks one in another section.
 - **Schema** shows what the file must look like. **Validate JSON** lists each problem with its line
   and what was expected.
+- A tab with an eye icon has a preview or a visual editor.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
 - The Library's **Minigames** tab has a tab for every game, with the built-in levels and the
   scenario's own. **Preview** there plays them with **Help** and **Restart**; nothing is scored.

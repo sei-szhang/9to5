@@ -508,3 +508,9 @@ Bonus goals and a day's main tasks (those required before going home) count as o
 day's PP goal asks for more than they pay, auto play takes only as many other tasks as needed. On
 an "any N of these" day it works on the N easiest goals. A variant with no objectives has nothing
 to aim at, so auto play still does all of its work.
+
+## D-1190: One mesh per moving part
+
+A person is six meshes (torso, head, two arms, two legs) with vertex colors instead of one mesh per
+primitive. A crowd costs fewer draw calls than before and more triangles (about 4,000 a person).
+Faces are geometry, so no canvas texture is made per person. There are no knees or elbows.

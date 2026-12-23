@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 import { smokeMobile } from "./smoke-mobile.mjs";
+import { smokeSpeed } from "./smoke-speed.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const PAGE_URL = pathToFileURL(join(ROOT, "dist/9to5.html")).href;
@@ -726,6 +727,7 @@ try {
   );
 }
 await smokeMobile(browser, PAGE_URL, OUT, errors, TIMEOUT);
+await smokeSpeed(browser, PAGE_URL, errors, TIMEOUT);
 await browser.close();
 
 if (errors.length > 0) {

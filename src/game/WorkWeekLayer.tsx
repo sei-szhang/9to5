@@ -40,7 +40,6 @@ import type { EventKind, NotifyAction } from "./events";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
 import "./workweek.css";
-import { MailIcon } from "./MailIcon";
 import { CloseButton } from "../ui";
 
 /** An open Work Week panel. */
@@ -497,10 +496,7 @@ export function TaskListPanel(props: {
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
           <span>Tasks</span>
-          <span class="computer__bar-end">
-            <MailIcon unread={props.run.unread()} />
-            <CloseButton onClose={props.onClose} />
-          </span>
+          <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
           <TasksList run={props.run} onOpen={props.onOpen} />

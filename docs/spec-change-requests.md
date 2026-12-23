@@ -2451,3 +2451,24 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   and manner, with Gender, Greeting and Play voice.
 - Reason: human asked for a preview.
 - Impact on other modules / phases: `app`.
+
+## SCR-1220: Mail icon and tracker button left of the avatar
+
+Asked by human, 2026-12-23. The mail icon moves from the right of the stat bars to the left of the
+avatar, and the tracker's show/hide button moves from the camera buttons to under it, on every
+screen size. On phones the player block grows to the height of the two 24 px targets (50 px on
+screen). The camera buttons are two by two there again. The Tasks window no longer shows a mail icon
+(asked by human the same day).
+
+## SCR-1221: Auto play banner over the clock; no click hint while auto play runs
+
+Asked by human, 2026-12-23. The auto play and hint banner is centered over the clock bar on every
+screen size (on wide screens it stood right of center). While auto play runs, the bar that says
+what to click is not shown; with a hint, the banner stands above it. The Auto play and Hint buttons
+are the same height.
+
+## SCR-1222: One-line status bar; N/A for no collectibles
+
+Asked by human, 2026-12-23. The status bar stays one line high; spare height under a short screen
+such as the main menu is left blank. The Play table's Collectibles cell says "N/A" for a scenario
+without collectibles.

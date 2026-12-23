@@ -2,7 +2,8 @@ import type { Vec2 } from "../core";
 import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
-export type MarkerKind = "computer" | "item" | "person" | "meeting" | "locked" | "unlocked";
+export type MarkerKind =
+  "computer" | "item" | "person" | "meeting" | "goal" | "locked" | "unlocked";
 
 /** An interactable thing that can show up on the maps once its room has been explored. */
 export interface MapMarker {
@@ -16,6 +17,8 @@ export interface MapMarker {
   readonly label: string;
   /** Shown before its room is explored (meeting rooms, SCR-140). */
   readonly always?: boolean;
+  /** A goal of an active task or meeting is done here (SCR-1040): drawn as a "?". */
+  readonly goal?: boolean;
 }
 
 /** Serializable form of {@link Discovery}, small enough to put into a save. */
@@ -153,7 +156,9 @@ export function drawMarkers(
     const r = hot ? size * 1.5 : size;
     ctx.lineWidth = hot ? 2 : 1.25;
     ctx.strokeStyle = hot ? "#f2c94c" : "#ffffff";
-    if (m.kind === "computer") {
+    if (m.goal === true) {
+      drawGoal(ctx, q, r * 1.5);
+    } else if (m.kind === "computer") {
       ctx.fillStyle = "#e07a00";
       ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
       ctx.strokeRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
@@ -192,6 +197,53 @@ export function drawMarkers(
       ctx.fillRect(q[0] - r * 0.45, q[1] + r * 0.05, r * 0.9, r * 0.4);
     }
   }
+}
+
+/** The task goal symbol: a yellow disc with a dark "?". */
+function drawGoal(ctx: CanvasRenderingContext2D, q: Vec2, r: number): void {
+  ctx.fillStyle = GOAL_FILL;
+  ctx.beginPath();
+  ctx.arc(q[0], q[1], r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = GOAL_INK;
+  ctx.font = `800 ${String(Math.round(r * 1.6))}px sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("?", q[0], q[1] + r * 0.1);
+}
+
+const GOAL_FILL = "#f2c94c";
+const GOAL_INK = "#1c1f24";
+
+/** Whether task goals wait on floors above or below `floorId` (SCR-1040). */
+export function goalDirections(
+  floors: readonly { readonly id: string; readonly level: number }[],
+  floorId: string,
+  goals: readonly MapMarker[],
+): { readonly up: boolean; readonly down: boolean } {
+  const level = (id: string): number => floors.find((f) => f.id === id)?.level ?? 0;
+  const here = level(floorId);
+  return {
+    up: goals.some((g) => level(g.floorId) > here),
+    down: goals.some((g) => level(g.floorId) < here),
+  };
+}
+
+/** A corner badge on the minimap: a "?" with an arrow toward each floor direction with a goal. */
+export function drawOffFloorGoals(
+  ctx: CanvasRenderingContext2D,
+  directions: { readonly up: boolean; readonly down: boolean },
+): void {
+  const { up, down } = directions;
+  if (!up && !down) return;
+  ctx.lineWidth = 1.25;
+  ctx.strokeStyle = "#ffffff";
+  drawGoal(ctx, [11, 11], 7);
+  ctx.fillStyle = GOAL_FILL;
+  ctx.font = "800 11px sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText(`${up ? "▲" : ""}${down ? "▼" : ""}`, 21, 12);
 }
 
 function drawDiamond(ctx: CanvasRenderingContext2D, q: Vec2, r: number): void {

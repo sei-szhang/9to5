@@ -397,6 +397,13 @@ export function CalendarPanel(props: {
       <div class="computer__screen computer__screen--task ww-panel ww-cal">
         <CalendarBar view={view} setView={setView} onClose={props.onClose} />
         <div class="ww-panel__body">
+          {run.invitations().map((e) => (
+            <p key={e.meeting.id} class="ww-cal__invite">
+              <strong aria-hidden="true">! </strong>
+              Invitation in your Inbox: {e.meeting.title} ({DAY_NAMES[e.meeting.day]}{" "}
+              {e.meeting.start})
+            </p>
+          ))}
           {view === "day" ? <DayTabs day={day} today={today} setDay={setDay} /> : null}
           <div class="ww-cal__grid">
             <span />

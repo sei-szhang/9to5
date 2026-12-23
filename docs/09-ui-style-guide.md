@@ -76,7 +76,8 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Place | Element |
 |---|---|
 | Top left | 68 px avatar tile (`#2b3340`), then a 68 px stat box (black 45 %, white): EP, PP, Reputation bar; Skill and Vibe; Power and Rules |
-| Top right | 200 px column: dark place block (`#23272d`; floor large and bold, room in `#cfc3e3`), 28 px icon buttons (first person, reset, lock, hide), 200 px minimap |
+| Top right | 200 px column: dark place block (`#23272d`; floor large and bold, room in `#cfc3e3`), 28 px icon buttons (first person, reset, lock, hide minimap, hide tracker), 200 px minimap |
+| Under the player block | Tracker, 14 rem wide, dark and translucent: the day's objectives as small bars, then open epics (★, bold) with their tasks (◇) indented under them, one line per name. Hidden by its button beside the minimap's; scrolls when long. On phones 9.5 rem |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
 | Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent hint pill above it ("Click — Use the computer"); unread mail chip |
 | Bottom right | Toasts, stacked above the clock and never up to the minimap; the oldest drop out of view |
@@ -118,7 +119,7 @@ size. It covers text, dialogs and notices, on the Play screen and on the menu, P
 Settings screens. The Scenario Inspector and Editor keep their size. The main menu is not shrunk.
 
 At ≤ 640 px wide or ≤ 480 px high: one closer set of text sizes (about 11 px at the smallest, small
-headings), tight padding, small avatar and minimap, camera buttons two by two, unlabeled social
+headings), tight padding, small avatar and minimap, camera buttons three to a row, unlabeled social
 bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between
 the popup lines, controls ≥ 32 px. Toasts sit under the stat box, beside the minimap, and mail and
 reward toasts wait while a window is open. Tables of scenarios become cards. iOS is kept from

@@ -6,6 +6,7 @@ import calendarSvg from "./diagrams/calendar.svg";
 import flowSvg from "./diagrams/flow.svg";
 import pointsSvg from "./diagrams/points.svg";
 import tasksSvg from "./diagrams/tasks.svg";
+import exploreShot from "../../docs/manual/screenshots/object.webp";
 import marksShot from "../../docs/manual/screenshots/marks.webp";
 import screenShot from "../../docs/manual/screenshots/screen.webp";
 import talkShot from "../../docs/manual/screenshots/coworker.webp";
@@ -26,6 +27,7 @@ export const HELP_DIAGRAMS: Readonly<
   points: { src: pointsSvg, alt: "A task pays a fixed EP and a PP that depends on quality" },
   calendar: { src: calendarSvg, alt: "A meeting: not started, starting, started, done" },
   access: { src: accessSvg, alt: "A locked door unlocks at a set time or by a task" },
+  explore: { src: exploreShot, alt: "An object offering a minigame", shot: true },
 };
 
 /** The Help! app: a short manual with Back and Next (round 3b item 7). */

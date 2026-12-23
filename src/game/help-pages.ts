@@ -1,6 +1,6 @@
 /** The picture each Help! page shows: a diagram or an in-game screenshot (see HelpApp). */
 export type HelpDiagram =
-  "flow" | "screen" | "marks" | "tasks" | "talk" | "points" | "calendar" | "access";
+  "flow" | "screen" | "marks" | "tasks" | "talk" | "points" | "calendar" | "access" | "explore";
 
 /** One page of the Help! manual. */
 export interface HelpPage {
@@ -36,9 +36,9 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "The screen",
     lead: "What is where during a run.",
     points: [
-      "1 your character (H). 2 scores and social capital.",
-      "3 map and camera buttons. Click the small map to enlarge.",
-      "4 chat and notices. 5 Menu. 6 day and time.",
+      "1 your character (H). 2 scores. 3 today's goals and tasks.",
+      "4 map and camera buttons. Click the small map to enlarge.",
+      "5 chat and notices. 6 Menu. 7 day and time.",
     ],
     diagram: "screen",
   },
@@ -47,7 +47,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Controls",
     lead: "Click or tap to walk and to use things.",
     points: [
-      "Keys: Esc Menu, M map, T tasks, C calendar, P people, H character, G settings.",
+      "Keys: Esc Menu, M map, T tasks, C calendar, P people, H me, G settings.",
       "WASD moves, right-drag turns, wheel zooms. Eye button: first person.",
       "On the map, click a room or person to go there.",
       "Overhead: ! new, ? finishes a task, @ your computer.",
@@ -60,8 +60,8 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Quizzes, minigames and errands, each with a deadline.",
     points: [
       "Press T for your tasks. A coworker who gave one offers Start now.",
-      "Stuck? Task Help Request gives a hint, then cools down.",
-      "Errand items show in your Inventory (H).",
+      "Stuck? Use help, or Hint on the task list. Both cool down.",
+      "Auto play on the task list plays for you, but earns no EP.",
       "Epics are task chains: finish one step to open the next.",
     ],
     diagram: "tasks",
@@ -103,13 +103,24 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "access",
     title: "Locked doors and floors",
-    lead: "Some open at a set time, others after a good task or talk answer.",
+    lead: "Some open at a set time, on accepting a task, or after a good answer.",
     points: [
       "Walk up to a locked door, stairs or elevator to see how it opens.",
       "Unlocks on a task shows what it opens. Every answer must be right.",
-      "Red padlock on the map: locked. Green: unlocked for the rest of the run.",
+      "Red border or padlock: locked. Green: unlocked for the run.",
     ],
     diagram: "access",
+  },
+  {
+    id: "explore",
+    title: "Exploring",
+    lead: "Look around: it pays.",
+    points: [
+      "Each new room pays EP. The map shows how much of a floor is left.",
+      "Sparkling things are collectibles: see Me, then Inventory.",
+      "Some objects offer a minigame: EP once a day, then practice.",
+    ],
+    diagram: "explore",
   },
 ];
 

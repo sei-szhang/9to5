@@ -429,18 +429,6 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 On a window between the phone layout and about 1200 px wide, the clock bar covered the "unread" line
 beside the Menu button. The clock now starts no further left than 23rem and narrows when it must;
 wider windows are unchanged. Found while retaking the manual's screenshots.
-| D-1030 | 2026-12-23 | Color names (SCR-983). | A color is named from its hue, saturation and lightness; skin and natural hair tones have their own words. A value that is not a hex color is shown as written. |
-| D-1031 | 2026-12-23 | A random avatar's objective bars (SCR-981). | Where the avatars start differently, Reputation and social bars in the picker show only the target and "?" for the value. |
-| D-1080 | 2026-12-23 | What counts as a new meeting, and what the tracker leaves out (SCR-1030, SCR-1031). | New means an invitation not yet answered or looked at; the calendar holds only accepted meetings, so it also names the waiting invitations. The Menu button carries the mark too, as the menu is usually closed. Bonus goals stay in the task list to keep the tracker short. Whether the tracker is hidden lasts for the play session, as for the minimap. |
-
-## D-1030: Color names
-
-A color is named from its hue, saturation and lightness; skin and natural hair tones have their own words. A value that is not a hex color is shown as written.
-
-## D-1031: A random avatar's objective bars
-
-Where the avatars start differently, Reputation and social bars in the picker show only the target and "?" for the value.
-
 ## D-1030: Color names
 
 A color is named from its hue, saturation and lightness; skin and natural hair tones have their own words. A value that is not a hex color is shown as written.

@@ -1186,7 +1186,7 @@
 .help__shot img {
   display: block;
   max-width: 100%;
-  max-height: 190px;
+  max-height: 140px;
 }
 /* Larger: the picture takes the width of the window and the page scrolls. */
 .help__shot--large {
@@ -1196,9 +1196,35 @@
   width: 100%;
   max-height: none;
 }
+/* A short screen (a phone held sideways): the picture stands beside the points. */
 @media (max-height: 500px) {
-  .help__shot:not(.help__shot--large) img {
-    max-height: 66px;
+  .help {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0.2rem 0.5rem;
+    line-height: 1.25;
+  }
+  .help__nav .ui-button {
+    min-height: 1.75rem;
+    padding-block: 0;
+  }
+  .help h3 {
+    font-size: 1rem;
+  }
+  .help__lead,
+  .help__points {
+    font-size: 0.85rem;
+  }
+  .help > * {
+    grid-column: 1 / -1;
+  }
+  .help > .help__diagram,
+  .help > .help__shot:not(.help__shot--large) {
+    grid-column: 1;
+    align-self: center;
+  }
+  .help > .help__shot:not(.help__shot--large) ~ .help__points,
+  .help > .help__diagram ~ .help__points {
+    grid-column: 2;
   }
 }
 .help__points {

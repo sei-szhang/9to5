@@ -5,7 +5,14 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
-## Since 2.0
+## 2.1 (2026-12-23)
+
+The design documents are tidied and brought in line with the code on `main`: game speed in place of
+a day length, phone layout and light or dark mode, the computer's apps, the character sheet and
+sound in [05](05-gameplay.md), [04](04-scenario-format.md) grouped by section, a "Where to look"
+table, and no stale parts. The page that only said it had moved (`ai-showcase.md`) is gone.
+
+### Changes since 2.0
 
 - Auto play and hints on the task list (`f8c5efb`, `7a5e2f4`; SCR-1020 to 1022, #258, #267).
 - Task goals on the maps and silhouettes of unvisited floors (`3bd2149`; SCR-1040, SCR-1041, D-1090,
@@ -101,6 +108,95 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - Launch Week has ten objects with a minigame, harder as the week goes on (`3aa5c16`; SCR-1064, #268).
 - Launch Week hides a set of pocket toys, and its minigames carry the company logo and their own words
   (SCR-1065, SCR-1066).
+
+### Commits after 2.0
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 30983d7 | 2026-12-22 | #214 | Design spec 2.0: rewrite from the code, UI style guide, commit IDs | SCR-610, D-660 |
+| 939359d | 2026-12-22 | #216 | Minigames: easy testing and puzzle previews in the editor | SCR-650, SCR-651, SCR-652 |
+| a79f6a1 | 2026-12-22 | #213 | Sample a PNG picture in the Full Scenario Test | D-710, D-711 |
+| 64dbcc5 | 2026-12-22 | #215 | Showcase: add key wins and the design review |  |
+| 5e8d748 | 2026-12-22 | #217 | NPC task start, odds bars, inventory boxes, chat triangle fix | SCR-640, SCR-641, SCR-642, D-690 |
+| dc5efd8 | 2026-12-22 | #212 | Split avatars from variants | SCR-620, D-670 |
+| 03e0b11 | 2026-12-22 | #219 | Personality types and one scored AI chat a day | SCR-670, SCR-671, D-720 |
+| ca28c6e | 2026-12-22 | #220 | A circle over the head for today's AI chat | SCR-672 |
+| c1e0137 | 2026-12-22 | #221 | Manual and Help: recent features and in-game screenshots |  |
+| bb2c18d | 2026-12-22 | #224 | Visual avatar editor; avatars in their own file | SCR-700, SCR-701, D-750 |
+| 071abcc | 2026-12-22 | #222 | Polish the minigames | SCR-690, SCR-691, SCR-692, SCR-693, D-740 |
+| 41bb80d | 2026-12-22 | #226 | CI: move actions off the deprecated Node 20 runtime |  |
+| aba6101 | 2026-12-22 | #223 | Launch Week design in docs, talks tied to a day, chosen faces in Meeting Memory | SCR-710, SCR-711 |
+| dfd63ee | 2026-12-22 | #225 | Settings: live preview, fixed top, tab order, no Data in game | SCR-730, D-780 |
+| 49b9821 | 2026-12-22 | #227 | Blueprint editor: View and Test tabs, floor dropdown, pan and zoom | SCR-740, D-790 |
+| 7f06bcc | 2026-12-22 | #229 | Launch Week, the first premade scenario | D-760 |
+| c62b861 | 2026-12-22 | #230 | Eleven personality types: pairs and a neutral one | SCR-750, D-800 |
+| be7af59 | 2026-12-22 | #231 | Best practices for scenario design, in the Create from AI package |  |
+| 5de5163 | 2026-12-22 | #228 | Color-code scenario sections, order Dependencies like the tabs, folder status top right | SCR-720, D-770 |
+| 66ebb0f | 2026-12-22 | #232 | Social answers that depend on what they say; new Launch Week questions | SCR-800 |
+| 3515a7e | 2026-12-22 |  | Start popup bars and day tabs, social results layout, weekday popup heading | SCR-790, SCR-791, SCR-792, D-840 |
+| d4a2851 | 2026-12-22 |  | Merge main |  |
+| bc3af31 | 2026-12-22 | #233 | Shared minigame levels: 30 per game | SCR-760, SCR-761, D-810 |
+| 0dea377 | 2026-12-22 |  | Merge main |  |
+| 5420533 | 2026-12-22 |  | Doors open only when someone heads through them | SCR-830 |
+| 24ffe99 | 2026-12-22 |  | Merge main |  |
+| 7f67087 | 2026-12-22 | #237 | Launch Week: hidden rooms behind doors, hallway pictures, shared levels | SCR-890 |
+| a45154e | 2026-12-22 | #234 | Fast maps on tall buildings: load every floor at start, floor dropdown | SCR-770, SCR-771, D-820 |
+| 9420a90 | 2026-12-22 |  | Merge main |  |
+| 2b1211e | 2026-12-22 | #241 | Day popup holds the game, facing arrows, scenario name, phone scale | SCR-860, SCR-861, SCR-862, SCR-863, D-910 |
+| 2b2d107 | 2026-12-22 |  | Social capitals are Skill, Vibe, Power and Rules everywhere; old files still load | SCR-870, D-920 |
+| e58d2d8 | 2026-12-22 |  | Fix lint in axis-names |  |
+| c3083d1 | 2026-12-22 | #244 | Compact legend under the Blueprint View and the full map | SCR-864 |
+| b851025 | 2026-12-22 |  | People capital filters, tester title, Stats tab last, AI chat scored across the coworker's range | SCR-871, SCR-872, SCR-873, D-921 |
+| cbe7939 | 2026-12-22 |  | Merge the doors branch (#238, SCR-830) |  |
+| edcbd89 | 2026-12-22 |  | Merge main |  |
+| b2e2bb6 | 2026-12-22 | #236 | Inbox marks, no invites in Tasks, Events tab, reload restores the chat window | SCR-780, SCR-781, SCR-782, D-830 |
+| d803bcf | 2026-12-22 |  | Merge main |  |
+| 925c9a2 | 2026-12-22 |  | Merge pull request #235 from sei-szhang/claude/project-thread-xcv9e5 |  |
+| 6f3c997 | 2026-12-22 | #239 | Music, sound effects and a menu music player | SCR-820, SCR-821, D-870, D-871 |
+| 664f8d6 | 2026-12-22 | #243 | Avatar first and last name, clothes for avatars and coworkers, white portraits, bar-colored sliders | SCR-850, SCR-851, SCR-852, SCR-853, D-900 |
+| 8f79356 | 2026-12-22 | #242 | Minigames: score by time and care, no replay after Abandon, Resume, smaller window | SCR-810, SCR-880, D-860, D-930 |
+| 17cabbe | 2026-12-22 | #240 | One kind of user scenario, move to folder, Copy, new list columns, x-uses | SCR-840, SCR-841, SCR-842, D-890 |
+| 4852257 | 2026-12-22 | #245 | Thought bubbles at Reputation and social capital marks and after leaving a minigame | SCR-854, D-901 |
+| 7cc0c17 | 2026-12-22 | #246 | One small test scenario per feature | SCR-900, D-950 |
+| b40c1fb | 2026-12-22 | #247 | Launch Week: music, outfits, themed thoughts | SCR-920 |
+| a0213e1 | 2026-12-22 | #248 | Music player on every menu screen, closer greeting voices, Play first | SCR-910, D-960 |
+| 959c389 | 2026-12-22 | #250 | Launch Week plays "Wind-up Waltz"; sounds can say who made them | SCR-930, D-980 |
+| af7e044 | 2026-12-22 | #249 | Add the MIT license and acceptable-use rules | SCR-940, D-990 |
+| 41b763e | 2026-12-22 | #251 | Turn the AI showcase into Software Engineering Best Practices |  |
+| d5b465c | 2026-12-22 | #252 | Manual, Help and docs: refresh for the latest features, retake screenshots | D-1000 |
+| 1620d75 | 2026-12-22 | #253 | Scenario Inspector and editor feedback: less text, hold buttons, levels per game, dark mode | SCR-990, SCR-991, SCR-992, SCR-993, D-1040, D-1041 |
+| 9d7c906 | 2026-12-22 | #254 | Keep popups between the stats and the clock; tighter phone layout; 100 % default | SCR-960, SCR-961, D-1010 |
+| 01b9b84 | 2026-12-22 | #256 | 3D world feedback: door and stairs state, walking path, window doors, wandering coworkers | SCR-970, SCR-971, SCR-972, SCR-973, SCR-974, SCR-975, SCR-976, D-1020 |
+| f8c5efb | 2026-12-22 | #258 | Text bubbles fit their text; add the auto play planner | SCR-1020, SCR-1021 |
+| 842b939 | 2026-12-22 | #261 | Every room of Launch Week has a purpose | SCR-1060 |
+| b58a75a | 2026-12-22 | #255 | Less text on Settings, character and day screens | SCR-980, SCR-981, SCR-982, SCR-983, SCR-984, SCR-985, D-1030, D-1031 |
+| 3bd2149 | 2026-12-23 | #259 | Show task goals on the maps | SCR-1040, SCR-1041, D-1090 |
+| 829c846 | 2026-12-23 | #260 | Show objectives and open tasks on screen | SCR-1030, SCR-1031, D-1030, D-1031, D-1080 |
+| 6876f83 | 2026-12-23 | #264 | Fit every minigame in the game window on phones | SCR-962 |
+| 37bcdcd | 2026-12-23 | #265 | Objects in rooms offer minigames: built-in models, EP once a day, practice | SCR-1050, SCR-1051, SCR-1052, D-1100 |
+| 1b52795 | 2026-12-23 | #262 | Player arrow and target take the leading social capital's color | SCR-977 |
+| 559fc40 | 2026-12-23 | #266 | Hints, changing rooms and insights in Launch Week | SCR-1061, SCR-1062, SCR-1063 |
+| 7a5e2f4 | 2026-12-23 | #267 | Auto play and hints | SCR-1022 |
+| 3aa5c16 | 2026-12-23 | #268 | Ten objects with minigames in Launch Week | SCR-1064 |
+| d928002 | 2026-12-23 | #263 | Menu apps on the computer, desktop logo, click sounds, song progress | SCR-1000, SCR-1001, SCR-1002, SCR-1003, SCR-1004, D-1050 |
+| 58de9fc | 2026-12-23 | #257 | Keep new players at the desk until they accept a task | SCR-1010, D-1060 |
+| f3e5274 | 2026-12-23 | #269 | Add collectibles, a visual inventory and a discovery bar | SCR-1070, SCR-1071, SCR-1072, D-1120 |
+| 5eafeb6 | 2026-12-23 | #270 | Scenario words and logo in minigames | SCR-1053, SCR-1054 |
+| 0e06a29 | 2026-12-23 | #271 | Pocket toys and minigame looks in Launch Week | SCR-1065, SCR-1066 |
+| b75c399 | 2026-12-23 | #272 | Manual, Help, README and design docs: refresh after the feature wave | D-1130 |
+| 7b2c0d8 | 2026-12-23 | #273 | Auto play works only for the objectives and asks before its first start | SCR-1100, D-1150 |
+| 799f1d3 | 2026-12-23 | #274 | Docs: index every brief written for other AIs and credit them |  |
+| dbea4c1 | 2026-12-23 | #276 | Add a brief for more NPC greeting voices |  |
+| 7ee5701 | 2026-12-23 | #275 | Add collectible, pickup and minigame sounds | SCR-1120, SCR-1121 |
+| c80b23a | 2026-12-23 | #278 | Bigger-headed, more detailed people | SCR-1140, D-1190 |
+| 8912c19 | 2026-12-23 | #279 | List music and sounds apart in the audio preview, with length and size | SCR-1122 |
+| f508c63 | 2026-12-23 | #281 | Ask before Back leaves a run, show only a slice through window doors, say what accepting opens | SCR-1130, SCR-1131, SCR-1132 |
+| f98b313 | 2026-12-23 | #280 | Tighten the phone layout, make map floors a dropdown | SCR-1090, SCR-1091, SCR-1092 |
+| a8dc148 | 2026-12-23 | #277 | Add a game speed setting and coworker greetings | SCR-1110, SCR-1111, D-1160 |
+| 50681e5 | 2026-12-23 | #283 | CI: give every commit on main its own run, so quick merges cancel none | D-1230 |
+| 9c47900 | 2026-12-23 | #282 | Add two menu tracks made by Claude: Paper Trail and Window Seat | SCR-1170 |
+| dfef06d | 2026-12-23 | #284 | Game windows follow light or dark mode | SCR-1093 |
+| e7d3baa | 2026-12-23 | #285 | Rearrange the phone game screen; collectibles tab; social results only | SCR-1190, SCR-1191, SCR-1192, SCR-1193 |
 
 ## 2.0 (2026-12-22)
 

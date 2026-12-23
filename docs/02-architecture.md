@@ -50,7 +50,7 @@ Each is a folder under `src/` with an `index.ts`; others import only from that f
 | `render` | Three.js scene, camera, cutaway, picking, characters, marks, minimap | `core`, `world` |
 | `ui` | Design-system components, theme, status and modal stores | `core` (types) |
 | `platform` | IndexedDB storage, files, LLM client, code sandbox, capability probe | `core` |
-| `game` | Play screen: session, input, HUD, computer, dialogs, maps, minigames | all above except `plan`, `platform` |
+| `game` | Play screen: session, input, HUD, computer, dialogs, maps, minigames, auto play, sound | all above except `plan`, `platform` |
 | `app` | Shell, routing, screens (menu, lobby, inspector, editor, settings, manual, about), composition root | everything |
 
 `core`, `plan`, `world`, `sim` and `workweek` are DOM-free: inject a port instead of using
@@ -67,7 +67,7 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 | `LlmPort` | `testConnection`, `listModels`, `complete(request, signal)` against `/v1`-style chat completions |
 | `ClockPort` | Monotonic time |
 | `FilePort` | Save a download, open a file |
-| `CodeRunnerPort` | Runs code in a sandboxed worker with a time limit (diagnostics only) |
+| `CodeRunnerPort` | Runs code in a sandboxed worker with a time limit (no screen uses it) |
 
 ## 5. Runtime
 
@@ -88,8 +88,8 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 
 ## 6. Delivery
 
-`npm run build` makes `dist/9to5.html` with all code, CSS, GLB assets and built-in scenarios
-(`content/test/`, `content/premade/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
+`npm run build` makes `dist/9to5.html` with all code, CSS, GLB assets, sounds and built-in
+scenarios (`content/test/`, `content/premade/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
 hot-reload server (it ignores `content/user/`). Workers are classic scripts from blob URLs.
 
 ## 7. Cross-cutting

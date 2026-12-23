@@ -19,6 +19,9 @@ commands, state is identical.
 | Collider radius | 0.28 m |
 | Arrival tolerance | 0.15 m |
 
+Speeds are at normal game speed. The **Game speed** setting scales the simulation's time (doc 05 §1),
+so walking, pauses, doors and floor changes all move together.
+
 Collision pushes the circle out of the exact geometry, X then Y, with sub-steps of 5 cm, a corner
 nudge and a sidestep along wall ends. The circle never overlaps geometry by more than 2 cm and its
 center never enters a blocked cell.

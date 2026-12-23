@@ -1,3 +1,4 @@
+import { labelSpot } from "./connector-spot";
 import {
   BLOCKED_MASK,
   CellFlag,
@@ -43,6 +44,8 @@ export interface ConnectorZone {
   readonly kind: "stairs" | "elevator";
   readonly name: string;
   readonly position: Vec2;
+  /** Where the floor icon is drawn ({@link labelSpot}); within `radius` of it counts as here. */
+  readonly spot: Vec2;
   readonly radius: number;
   /** Where a player arriving on this floor is placed. */
   readonly arrival: Vec2;
@@ -100,6 +103,10 @@ export function buildFloorModel(
   const connectors = connectorZones(spec, floor, grid, clearance, config);
   for (const zone of connectors) markConnector(grid, zone);
   const traversable = (p: Vec2): boolean => isTraversable(grid, reach, p, config.agentRadiusM);
+  const geometry = describeGeometry(spec, floor, config);
+  const steps = geometry.boxes
+    .filter((b) => b.kind === "stair" || b.kind === "stair-down")
+    .flatMap((b) => b.instances);
   return {
     floorId: floor.id,
     name: floor.name,
@@ -118,12 +125,12 @@ export function buildFloorModel(
       position: toPlan(floor, p.position),
       roomId: p.roomId,
     })),
-    connectors,
+    connectors: connectors.map((z) => ({ ...z, spot: labelSpot(z, steps) })),
     doors: doorInfos(
       floor,
       rooms.map((r) => ({ id: r.spec.id, polygon: r.polygon })),
     ),
-    geometry: describeGeometry(spec, floor, config),
+    geometry,
     config,
   };
 }
@@ -343,6 +350,7 @@ function connectorZones(
         kind: c.kind,
         name: c.name,
         position,
+        spot: position,
         radius: config.connectorRadiusM,
         arrival,
         arrivalFacing: Math.atan2(arrival[1] - position[1], arrival[0] - position[0]),

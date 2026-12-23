@@ -116,6 +116,12 @@ with how and when each opens; the points per day; the ending.
 - **Dress everyone differently.** `top`, `bottom` and their colors tell people apart from across the
   room. Let the clothes fit the job, and give the avatars outfits nobody else has.
 
+## Doors and movement
+
+- Let a few people who stay in one room `wander`, so the building feels alive. Leave some still.
+- Paint doors by area or purpose, and use a `window-door` where a glimpse of the room should draw
+  the player in, such as a locked room worth earning. Keep secrets behind solid doors.
+
 ## Thoughts and music
 
 - **Write thoughts in the world of the scenario.** In a toy company a bad day is a loose spring, not a

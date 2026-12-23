@@ -6,7 +6,7 @@
     {
       "id": "shelf-check",
       "title": "Check the supply shelf",
-      "description": "Answer the question taped to the supply shelf in the break room.",
+      "description": "Answer the question taped to the supply shelf in your office.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -19,7 +19,7 @@
         "placeKey": "shelf"
       },
       "reward": {
-        "ep": 400,
+        "ep": 1150,
         "ppMin": 0,
         "ppMax": 8
       }

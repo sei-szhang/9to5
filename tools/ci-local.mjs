@@ -2,6 +2,7 @@
 import { spawnSync } from "node:child_process";
 
 const JOBS = [
+  ["audit", "npm run audit"],
   ["lint", "npm run lint"],
   ["format", "npm run format:check"],
   ["typecheck", "npm run typecheck"],

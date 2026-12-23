@@ -76,7 +76,7 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Place | Element |
 |---|---|
 | Top left | 68 px avatar tile (`#2b3340`), then a 68 px stat box (black 45 %, white): EP, PP, Reputation bar; Skill and Vibe; Power and Rules; then a mail icon with a red dot while mail is unread |
-| Top right | 200 px column: dark room block (`#23272d`, room in `#cfc3e3`), 28 px icon buttons (first person, reset, lock, hide minimap, hide tracker), 200 px minimap with the floor name centered at the top inside its frame |
+| Top right | 200 px column: 28 px icon buttons at the very top (first person, reset, lock, hide minimap), then the 200 px minimap with the floor name centered at the top inside its frame and the room name (`#cfc3e3` on dark) at the bottom; with the minimap hidden the room name stays under the buttons |
 | Under the player block | Tracker, 14 rem wide, dark and translucent: the day's objectives as small bars, then open epics (★, bold) with their tasks (◇) indented under them, one line per name. Hidden by its button beside the minimap's; scrolls when long. On phones 9.5 rem |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
 | Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent hint pill above it ("Click — Use the computer") |

@@ -26,7 +26,7 @@
     {
       "id": "deliver-notebook",
       "title": "Deliver the handoff notebook",
-      "description": "Collect a notebook from the break room shelf and take it to Mira.",
+      "description": "Collect a notebook from the supply shelf in your office and take it to Mira.",
       "difficulty": "easy",
       "activity": {
         "type": "fetch",

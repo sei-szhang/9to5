@@ -58,16 +58,18 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 | Social capital | Four axes −100…+100, starting 0 or the variant's `start.social`, plus the avatar's adjustment | No |
 
 **EP bank:** at each day end only the EP above the most ever banked for that variant's same day is
-added. The results show earned, already banked and added. EP is spent on [perks](#perks).
+added. The results show earned, already banked and added. EP is spent on [perks](#perks). Where
+perks are on, the pool (spent and unspent together) holds at most the price of every offered perk;
+EP past that counts in the run but is not banked, and the day's results say the pool is full.
 
 ### Perks
 
-A variant's Perks element (doc 04) turns perks on and lists them. A perk is bought with banked EP
-for the whole scenario, refunded in full between runs, and equipped one per tier in the start popup;
-the choice is remembered and fixed for the run. The character sheet's **Perks** tab shows the tree
-with the run's perks lit. Finishing Friday banks a bonus, 20 % of the run's EP unless the scenario
-says otherwise, counted only above the variant's best bonus. With perks off, a run has all of the
-listed perks or none, as the scenario says; none is the default.
+A variant's Perks element (doc 04) turns perks on and lists them. Perks are bought with banked EP
+for the whole scenario, refunded at the full price paid, and equipped one per tier, all on the
+Customize screen (doc 06); a run uses what was equipped when it started. The character sheet's
+**Perks** tab shows the tree with the run's perks bordered. Finishing Friday banks a bonus, 20 % of
+the run's EP unless the scenario says otherwise, counted only above the variant's best bonus. With
+perks off, a run has all of the listed perks or none, as the scenario says; none is the default.
 
 | Theme | Perk | Tier | Effect |
 |---|---|---|---|
@@ -81,6 +83,7 @@ listed perks or none, as the scenario says; none is the default.
 | Knowledge | Early Word | 2 | The People directory lists what each coworker offers today |
 | Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found |
 | Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
+| Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the computer from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
 | Focus | Grace Period | 1 | Task offers get 2 more game hours, never past 17:00 |
 | Focus | Two in the Tank | 1 | Two Help charges, refilling one at a time; both full each morning |
 | Focus | Extra Seconds | 2 | 5 more seconds on a minigame's countdown, drawn in their own color; speed is scored on the original time, so finishing in the bonus counts as using all of it. Inbox Sort shares them over its emails; Coffee Run, a walk of fixed length, has none |
@@ -131,7 +134,7 @@ The Inbox opens with no mail selected, so the newest stays unread until picked. 
 shown as before; mail from earlier days is grayed in the list, and mail that still has a button to
 press (an offer to take or play, an unanswered invitation) has a **"!"** beside it.
 
-A mail icon sits left of the player's avatar, over the button that hides the tracker, with a dot
+A mail icon (a computer with Remote Work) sits left of the player's avatar, over the button that hides the tracker, with a dot
 while mail is unread. It only tells: mail is read at the start computer.
 
 ## 4. Tasks
@@ -293,7 +296,8 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per coworker per run, shown as
-    gold circles. It asks a three-answer question; the chosen answer rolls
+    gold circles. It asks a three-answer question, laid out as a quiz question is, with the pick
+    staying marked; the chosen answer rolls
     from the coworker's good, okay or poor range, as its `result` says (by chance on the run seed
     when the answers name none), and the coworker's reply to it shows.
   - **AI chat**, with an LLM: one scored chat per coworker per day. A second call scores the

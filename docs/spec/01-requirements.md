@@ -129,7 +129,7 @@ scenarios and contributions, not license terms.
 | NFR-PERF-02 | A floor change, including a first build, takes under 1.5 s. |
 | NFR-OFFL-01 | No network requests except to the configured LLM endpoint. No CDNs, web fonts or analytics. |
 | NFR-SEC-01 | Imported files are untrusted: validated against schemas, text never inserted as HTML, SVG only drawn as an image and refused if it has scripts, handlers or outside links. A CSP is set on the built file. |
-| NFR-SEC-02 | The API key stays in browser storage, never exported or logged. |
+| NFR-SEC-02 | The API key stays on the player's device, is sent only to their endpoint and is never exported or logged. It is stored only if they choose to have it remembered. |
 | NFR-DET-01 | Simulation and run are deterministic for a given content, seed and input. |
 | NFR-MAINT-01 | Module boundaries enforced in CI; strict TypeScript; lint and format clean; short TSDoc on exports. |
 | NFR-UX-01 | One design system (doc 09), keyboard accessible, visible focus, light and dark themes, reduced-motion support. |

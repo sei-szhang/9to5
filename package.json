@@ -17,6 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "audit": "npm audit --omit=dev --audit-level=high",
     "boundaries": "depcruise src --config .dependency-cruiser.cjs",
     "paths": "node tools/check-paths.mjs",
     "test": "vitest run --project unit",

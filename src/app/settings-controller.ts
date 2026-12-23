@@ -1,5 +1,11 @@
 import { computed, signal, type ReadonlySignal } from "@preact/signals";
-import { defaultSettings, type Logger, type Settings, type StoragePort } from "../core";
+import {
+  defaultSettings,
+  settingsToStore,
+  type Logger,
+  type Settings,
+  type StoragePort,
+} from "../core";
 
 /** Holds the saved settings and keeps the API key out of the log (NFR-SEC-02). */
 export class SettingsController {
@@ -34,9 +40,12 @@ export class SettingsController {
     this.logger.info("settings", "Settings loaded.");
   }
 
-  /** Validates, persists and applies new settings. */
+  /**
+   * Validates, persists and applies new settings. The running page always has the API key; storage
+   * gets it only when it is to be remembered.
+   */
   async save(next: Settings): Promise<void> {
-    await this.storage.saveSettings(next);
+    await this.storage.saveSettings(settingsToStore(next));
     this.apply(structuredClone(next));
     this.logger.info("settings", "Settings saved.");
   }

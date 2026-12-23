@@ -17,7 +17,7 @@
     {
       "id": "meet-devon",
       "title": "Check in with Devon",
-      "description": "Find Devon in the team office and confirm receipt of the handoff.",
+      "description": "Talk to Devon next to your desk and confirm receipt of the handoff.",
       "difficulty": "easy",
       "activity": {
         "type": "talk",

@@ -14,7 +14,9 @@ import {
   type Scenario,
 } from "../../src/workweek";
 import {
+  buyAllPerks,
   buyPerk,
+  canBuyAll,
   capEp,
   emptyProgress,
   ownedPerks,
@@ -104,6 +106,23 @@ describe("Test: Perks", () => {
     expect(activePerks({ ...off, all: "enabled" }, new Set(), [])).toHaveLength(
       Object.keys(PERKS).length,
     );
+  });
+
+  it("Test: Perks pays enough for every perk in one task", () => {
+    const reward = scenario.files.taskBank.tasks[0]!.reward;
+    expect(reward.ep).toBe(epCap(scenario.files.perks));
+  });
+
+  it("buys every perk at once only when the EP covers them all", () => {
+    const offered = offeredPerks(scenario.files.perks);
+    const cap = epCap(scenario.files.perks)!;
+    const short = { ...emptyProgress(), ep: cap - 1 };
+    expect(canBuyAll(short, offered)).toBe(false);
+    expect(buyAllPerks(short, offered)).toBe(short);
+    const all = buyAllPerks({ ...emptyProgress(), ep: cap }, offered);
+    expect(all.ep).toBe(0);
+    expect(ownedPerks(all).size).toBe(offered.length);
+    expect(canBuyAll(all, offered)).toBe(false);
   });
 
   it("stops the pool at the price of every perk, refunds included", () => {

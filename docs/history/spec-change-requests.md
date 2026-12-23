@@ -2622,3 +2622,77 @@ paused is not started again.
   is now as it was that morning. A day save keeps the held doors and the Help cooldown.
 - Reason: human bug report.
 - Impact on other modules / phases: `RunSave.doors`, `RunSnapshot.helpFullAt`.
+
+## SCR-1360: Limits on scenario files
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 02 §8, doc 04 (files of a scenario)
+- Change: A model must hold all of its data and is at most 2 MB, and the game loads models without
+  network access. PNG and JPEG pictures are at most 4096 pixels a side. A JSON file is at most 2 MB.
+- Reason: human request (security review).
+- Impact on other modules / phases: every shipped file is within the limits. A scenario of yours over
+  a limit now lists the problem and does not play.
+
+## SCR-1361: Remember key on this device
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 01 (NFR-SEC-02), doc 03 §5
+- Change: `llm.rememberKey`, off by default. Off, the API key is kept only while the page is open. A
+  key stored before this change stays stored, with the box ticked.
+- Reason: human request.
+- Impact on other modules / phases: none; the settings version is unchanged.
+
+## SCR-1410: Social questions look like quiz questions
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (social capital).
+- Change: a social question is laid out like a quiz question (bold question, lettered full-width
+  choices). After answering, the question stays with the pick marked and the reply under it. Neither
+  answer is marked right or wrong, and no ranges are shown.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1411: Test scenarios ask for as little walking as possible
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Test scenarios").
+- Change: in the "Test: …" scenarios the people, objects and rewards a feature needs are in the
+  starting room, unless leaving it is the feature (locked doors and floors, floor changes, walking
+  coworkers, meetings). Both variants of Test: Objectives start in the west office.
+- Reason: human asked.
+- Impact on other modules / phases: shipped content only.
+
+## SCR-1412: View buttons at the very top, room name in the minimap frame
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (camera), 09-ui-style-guide.md (HUD).
+- Change: the top right buttons sit at the top edge. The room name moves from above them to the
+  bottom of the minimap frame; with the minimap hidden it stays under the buttons.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1400: Perk screen with icons, an EP cap and equipping on Customize only
+
+- Date / milestone: 2026-12-23, feedback
+- Status: implemented-pending-spec (docs/spec/05 and 06 updated)
+- Spec sections affected: 05 Perks and EP bank, 06 main menu and start popup
+- Change: The tree shows large icons with names; descriptions on pointing or pressing. Buy and
+  refund are + and − buttons, "+ All" and "- All"; equipping is a checkbox. The start popup only
+  shows the three equipped perks. A help page explains perks. The EP pool, spent and unspent, is
+  capped at the price of every offered perk. Perk names are title case; the locked tooltip reads
+  "Unlocks with perk: X". Test: Perks pays the cap with its one task.
+- Reason: Human feedback: too wordy, and EP is a closed system.
+- Impact on other modules / phases: none on data formats. A saved pool above the cap is brought
+  down when shown or added to.
+
+## SCR-1401: Remote Work perk
+
+- Date / milestone: 2026-12-23, feedback
+- Status: implemented-pending-spec (docs/spec/05 updated)
+- Spec sections affected: 05 Perks, perks schema
+- Change: A tier 3 Knowledge perk, `remote-work`: the mail icon opens the computer from anywhere.
+- Reason: Human asked for it.
+- Impact on other modules / phases: one more perk id; auto play unchanged.

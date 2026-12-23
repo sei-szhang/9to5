@@ -127,7 +127,7 @@
       "title": "Veteran",
       "startRoom": {
         "floorId": "f1-floor",
-        "spaceId": "f1-office-east"
+        "spaceId": "f1-office-west"
       },
       "avatar": "vic",
       "intro": {

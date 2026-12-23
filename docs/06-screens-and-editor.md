@@ -72,7 +72,7 @@ variant: "Scenario Tester" shows under "You".
   the section colors (doc 09). Every manifest and library
   format has a sub-tab, also when the scenario has no file for it (saving content then creates the
   file and names it). Sub-tab names: Variants, Coworkers, Furnishings, Schedule, Rules, Finishes,
-  Access, Pictures, Endings; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
+  Access, Pictures, Endings, Collectibles; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
   Minigames.
 - **Minigames** has a sub-tab per game, Sudoku first, in every scenario. A game with a puzzle bank
   of the scenario's own opens that file, with the built-in levels listed read-only under its text.

@@ -187,10 +187,17 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "which doors and floors start locked and when they open",
   },
   {
+    format: "9to5-collectibles",
+    label: "Collectibles",
+    group: "manifest",
+    depends: [FLOOR, "9to5-image-bank"],
+    about: "things hidden in the building to find",
+  },
+  {
     format: "9to5-endings",
     label: "Endings",
     group: "manifest",
-    depends: ["9to5-task-bank", "9to5-dialogue-bank", "9to5-schedule-bank"],
+    depends: ["9to5-task-bank", "9to5-dialogue-bank", "9to5-schedule-bank", "9to5-collectibles"],
     about: "how a finished week ends",
   },
   {
@@ -216,6 +223,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-sound-layout",
       "9to5-access",
       "9to5-endings",
+      "9to5-collectibles",
     ],
     about: "the ways to play: job, intro, start room, elements",
   },

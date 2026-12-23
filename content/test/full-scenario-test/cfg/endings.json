@@ -88,12 +88,37 @@
       ]
     },
     {
+      "id": "finder",
+      "title": "Lost and found",
+      "text": "You turned up everything anyone had lost.",
+      "when": [
+        {
+          "kind": "collection",
+          "setId": "old-toy"
+        },
+        {
+          "kind": "collection",
+          "setId": "lost-things"
+        }
+      ]
+    },
+    {
       "id": "default",
       "title": "A week at the office",
       "text": "Five days, and the plants are still alive."
     }
   ],
   "lines": [
+    {
+      "id": "toy-mended",
+      "text": "The broken toy on the front desk works again.",
+      "when": [
+        {
+          "kind": "collection",
+          "setId": "old-toy"
+        }
+      ]
+    },
     {
       "id": "line-choice",
       "text": "You said you would ship the small change today, and people remembered.",

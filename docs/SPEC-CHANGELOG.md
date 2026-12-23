@@ -7,6 +7,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
+- Collectibles with a visual inventory and records across runs, and EP and a map bar for exploring
+  floors (SCR-1070 to 1072, D-1120).
 - MIT license, and project rules on violence, real people and real building data (SCR-940, D-990).
 - Music and sound effects: an audio bank and a sound layout, volume settings, and audio prompts in
   Create from AI (SCR-820, D-870).

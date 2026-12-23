@@ -31,6 +31,8 @@ export interface ScenarioProgress {
   readonly best: Readonly<Record<string, BestScore>>;
   /** The most EP banked for each day (1 = Monday) of each variant, over all runs (SCR-311). */
   readonly banked?: BankedDays;
+  /** Ids of the collectibles ever found, in any run (SCR-1071). */
+  readonly found?: readonly string[];
   /** When a run of the scenario last started (ISO time); absent when it was never played. */
   readonly lastPlayed?: string;
 }
@@ -71,11 +73,13 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
     if (d?.version !== 1) return emptyProgress();
     const best = parseBest(d.best);
     const banked = parseBanked(d.banked);
+    const found = Array.isArray(d.found) ? d.found.filter((x) => typeof x === "string") : [];
     return {
       version: 1,
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
       best,
       ...(banked ? { banked } : {}),
+      ...(found.length > 0 ? { found } : {}),
       ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
     };
   } catch {
@@ -121,9 +125,20 @@ export function recordDay(
   };
 }
 
-/** The scenario's EP and every variant's best PP and furthest day back to nothing. */
+/** A collectible was found for the first time. */
+export function recordFound(p: ScenarioProgress, id: string): ScenarioProgress {
+  return p.found?.includes(id) ? p : { ...p, found: [...(p.found ?? []), id] };
+}
+
+/** Forgets every collectible found. */
+export function resetFound(p: ScenarioProgress): ScenarioProgress {
+  const { found: _dropped, ...rest } = p;
+  return rest;
+}
+
+/** The scenario's EP, every variant's best PP and furthest day and what was found, back to nothing. */
 export function resetScores(p: ScenarioProgress): ScenarioProgress {
-  return { ...resetEp(p), best: {} };
+  return { ...resetFound(resetEp(p)), best: {} };
 }
 
 /** The EP bank back to zero, so every day can be banked again; best PP and days stay. */

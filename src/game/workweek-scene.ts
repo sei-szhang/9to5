@@ -1,5 +1,6 @@
 import { Rng, type Vec2 } from "../core";
 import type {
+  CollectibleVisual,
   CoworkerVisual,
   FurnishingVisual,
   PictureVisual,
@@ -18,6 +19,8 @@ import {
   floorPictures,
   roomMarkId,
   personalityLook,
+  collectiblesOf,
+  collectibleSpot,
 } from "../workweek";
 import type { ComputerStation } from "./computer";
 import type { MapMarker } from "./discovery";
@@ -47,6 +50,8 @@ export interface SessionScene {
   readonly pickups: readonly Spot[];
   /** Pictures with a popup: walk up and use to read one (SCR-550). */
   readonly readables: readonly Spot[];
+  /** Things to find (SCR-1070): their pictures in the world and the spots to pick them up. */
+  readonly collectibles: readonly (CollectibleVisual & Spot)[];
   /** Rooms a task or meeting can end in: each carries a "?" while it is the player's goal. */
   readonly goalRooms: readonly Usable[];
   /** Every coworker's live pose and the walkers' movement (SCR-110). */
@@ -188,6 +193,33 @@ function readableSpots(scenario: Scenario): Spot[] {
 
 const imageLabel = (files: Scenario["files"], id: string): string =>
   files.imageBank?.images.find((i) => i.id === id)?.label ?? "the picture";
+
+/** One thing to find per collectible whose picture and spot exist; placed when first asked for. */
+function collectibleSpots(scenario: Scenario): (CollectibleVisual & Spot)[] {
+  const { files, world } = scenario;
+  return collectiblesOf(files.collectibles).flatMap((c) => {
+    const url = scenario.images.get(c.imageId);
+    if (url === undefined) return [];
+    let at: readonly [number, number] | undefined;
+    const placed = () =>
+      (at ??= collectibleSpot(world.spec, world.models.get(c.floorId), c) ?? [0, 0]);
+    return [
+      {
+        id: c.id,
+        floorId: c.floorId,
+        roomId: c.spaceId,
+        url,
+        get position() {
+          return placed();
+        },
+        get approach() {
+          return placed();
+        },
+        label: "Pick up",
+      },
+    ];
+  });
+}
 
 /** A map symbol on every picture with a popup. */
 function pictureMarkers(scenario: Scenario, spots: readonly Spot[]): MapMarker[] {
@@ -335,6 +367,7 @@ export function sessionScene(
     spots,
     pickups: pickupSpots(scenario),
     readables,
+    collectibles: collectibleSpots(scenario),
     goalRooms: goalRooms(scenario),
     walkers,
     greeters: greeterIds(scenario),

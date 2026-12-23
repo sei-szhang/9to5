@@ -108,8 +108,35 @@ export interface PlayScreenProps {
   readonly onNotice: (text: string) => void;
 }
 
+/** What the 3D view and the maps ask the run. */
+function runViews(
+  run: WorkWeekRun | undefined,
+): Pick<SessionSetters, "access" | "collected" | "explored"> {
+  return {
+    access: run?.access,
+    collected: (id) => run?.collected(id) === true,
+    explored: (floorId) => run?.exploredOn(floorId),
+  };
+}
+
+/** Brings earlier finds into the run and keeps new ones. */
+function useCollectibleRecord(
+  run: WorkWeekRun | undefined,
+  progress: PlayProgress | undefined,
+): void {
+  useEffect(() => {
+    if (!run || !progress) return undefined;
+    run.loadRecord(progress.found);
+    return run.onFound(progress.onFound);
+  }, [run]);
+}
+
 /** What the app keeps of a scenario's runs. */
 export interface PlayProgress {
+  /** The collectibles earlier runs found (SCR-1071). */
+  readonly found: readonly string[];
+  /** One was found for the first time: kept at once, whatever becomes of the run. */
+  readonly onFound: (id: string) => void;
   /** A day ended (its scorecard is up): records it and says what reached the EP bank. */
   readonly onDayEnd: (info: DayEndInfo) => Promise<EpBanking>;
 }
@@ -142,7 +169,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     ...spotHandlers(props, recap, ww, sounds),
     greet: greet.say,
     recap,
-    access: ww.run?.access,
+    ...runViews(ww.run),
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud);
   return (
@@ -344,6 +371,7 @@ function Dialogs(p: {
         <CharacterSheet
           player={playerCard(p.props.scenario)}
           run={p.ww.run}
+          images={p.ww.images}
           stats={p.recap.stats}
           placeOf={(floorId, roomId) => placeName(p.props.scenario, floorId, roomId)}
           onClose={() => {
@@ -856,6 +884,9 @@ interface SessionSetters {
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: WorkWeekRun["access"] | undefined;
+  /** True once a collectible is out of the world. */
+  readonly collected: (id: string) => boolean;
+  readonly explored: (floorId: string) => ReturnType<WorkWeekRun["exploredOn"]>;
 }
 
 /** The 3D canvas, the minimap canvas and the session they host. */
@@ -931,6 +962,11 @@ function fetchHandlers(
   const { run } = ww;
   return {
     pickup: (id) => {
+      const find = run?.takeCollectible(id);
+      if (find) {
+        ww.setModal({ t: "collectible", id, first: find.first });
+        return;
+      }
       // A picture with a popup is looked at, not picked up (SCR-550).
       if (run?.viewPicture(id)) {
         ww.setModal({ t: "picture", id });
@@ -979,6 +1015,8 @@ function useGameSession(
           start: props.start,
           scene: props.scene,
           access: set.access,
+          collected: set.collected,
+          explored: set.explored,
           onSpot: set.openSpot,
           onGreet: set.greet,
           onSound: set.sound,
@@ -1503,6 +1541,7 @@ function usePlayWorkWeek(
   ready: boolean,
 ): PlayWorkWeek {
   const run = useWorkWeekRun(props.scenario, props.seed);
+  useCollectibleRecord(run, props.progress);
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
   const [computer, setComputer] = usePausingComputer(
     session,
@@ -1591,6 +1630,7 @@ function DayAndComputer(props: {
           llmOn={props.chat?.available === true}
           setBadges={(badges, marks) => {
             props.session.current?.setMarks(badges, marks);
+            props.session.current?.syncCollected();
           }}
           spot={() => props.session.current?.chatSpot()}
           onDeclineMeeting={(id) => {

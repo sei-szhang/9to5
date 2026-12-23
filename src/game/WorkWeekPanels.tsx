@@ -1,3 +1,4 @@
+import { CountBar } from "./CountBar";
 import { InviteCard } from "./Calendar";
 import type { ComponentChildren, JSX } from "preact";
 import { useContext, useLayoutEffect, useRef, useState } from "preact/hooks";
@@ -95,6 +96,32 @@ export function PicturePanel(props: {
       <div class="ww-picture" data-testid="picture-panel">
         {url === undefined ? null : <img class="ww-picture__image" src={url} alt={view.title} />}
         <p class="ww-picture__text">{view.text}</p>
+      </div>
+    </Panel>
+  );
+}
+
+/** A collectible just picked up (SCR-1071): a first-ever find stands out from a refind. */
+export function CollectiblePanel(props: {
+  readonly run: WorkWeekRun;
+  readonly id: string;
+  readonly first: boolean;
+  readonly images: ReadonlyMap<string, string> | undefined;
+  readonly onClose: () => void;
+}): JSX.Element | null {
+  const find = props.run.findOf(props.id, props.first);
+  if (!find) return null;
+  const url = props.images?.get(find.item.imageId);
+  return (
+    <Panel title={find.item.name} onClose={props.onClose} theme="task">
+      <div
+        class={`collect-find${find.first ? " collect-find--first" : ""}`}
+        data-testid="find-panel"
+      >
+        <p class="collect-find__tag">{find.first ? "✨ New find!" : "Found again"}</p>
+        {url === undefined ? null : <img class="collect-find__image" src={url} alt="" />}
+        <p class="collect-find__text">{find.item.flavor}</p>
+        <CountBar label={find.set} value={find.got} total={find.total} />
       </div>
     </Panel>
   );

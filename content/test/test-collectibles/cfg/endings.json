@@ -1,0 +1,64 @@
+{
+  "format": "9to5-endings",
+  "version": 1,
+  "id": "test-collectibles",
+  "headlines": [
+    {
+      "id": "shipper",
+      "title": "The one who ships",
+      "text": "You told Devon to share the small change today. By Friday the whole floor says it that way.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "release-choice",
+          "choiceId": "bold"
+        }
+      ]
+    },
+    {
+      "id": "planner",
+      "title": "The careful one",
+      "text": "You told Devon to wait for the coordinated update, and nothing broke all week.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "release-choice",
+          "choiceId": "safe"
+        }
+      ]
+    },
+    {
+      "id": "steady",
+      "title": "Steady as she goes",
+      "text": "You found the middle road with Devon.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "release-choice",
+          "choiceId": "steady"
+        }
+      ]
+    },
+    {
+      "id": "default",
+      "title": "A week done",
+      "text": "You got through the week without saying much."
+    }
+  ],
+  "lines": [
+    {
+      "id": "toy-mended",
+      "text": "The broken toy on the front desk works again.",
+      "when": [
+        {
+          "kind": "collection",
+          "setId": "old-toy"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "See you on Monday."
+    }
+  ]
+}

@@ -104,7 +104,7 @@ describe("Test: Meetings preset", () => {
     do g.finishMeetingStep("mon-sync");
     while (g.run.nextMeetingStep("mon-sync"));
     g.leaveMeeting("mon-sync");
-    expect(g.calendar(MON)[0]?.result).toEqual({ ep: g.run.ep, pp: g.run.pp });
+    expect(g.calendar(MON)[0]?.result).toEqual({ ep: g.run.ep - g.run.discoveryEp, pp: g.run.pp });
     // The overlapping huddle is still starting at 9:30.
     expect(g.run.statusOf("mon-huddle")).toBe("starting");
   });

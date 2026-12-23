@@ -156,6 +156,7 @@ export class Playtest {
       scenario.variant?.helpCooldownHours,
       accessNames(scenario.plan),
       scenario.variant,
+      scenario.rooms,
     );
     this.sim = createSimulation(scenario.world.spec, this.models, {
       seed,
@@ -599,6 +600,16 @@ export class Playtest {
   }
 
   /** Uses a task's place as a click would: only within reach. Returns what opens there. */
+  /** Walks to a collectible and picks it up; undefined when it cannot be reached or is gone. */
+  takeCollectible(id: string): ReturnType<WorkWeekRun["takeCollectible"]> {
+    const spot = this.scene.collectibles.find((c) => c.id === id);
+    if (!spot || this.run.collected(id)) return undefined;
+    this.walkTo(spot.floorId, spot.approach);
+    const p = this.sim.playerTransform();
+    const d = Math.hypot(p.pos[0] - spot.position[0], p.pos[1] - spot.position[1]);
+    return d <= SPOT_USE_M ? this.run.takeCollectible(id) : undefined;
+  }
+
   useObject(id: string): ReturnType<WorkWeekRun["useObject"]> | undefined {
     const s = this.pickupSpot(id);
     if (!this.canUsePickup(s)) return undefined;

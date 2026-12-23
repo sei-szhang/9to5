@@ -453,6 +453,29 @@ function shutOut(files: ScenarioFiles, s: Situation): ScenarioProblem[] {
 }
 
 /**
+ * The spaces of each floor the player can ever be in, with the best results (SCR-1075): a room
+ * behind a lock that never opens, or with no door at all, does not count toward exploring a floor.
+ */
+export function reachableRooms(
+  files: ScenarioFiles,
+  plan: Blueprint,
+  startRoom?: RoomRef,
+): Map<string, string[]> {
+  const graph = graphOf(plan);
+  const seen = new Set<string>();
+  for (const s of startsOf(files, startRoom)) {
+    const { opens } = timeline(files, files.access, graph, node(s));
+    for (const [room] of arrivals(graph, node(s), (id) => opens.get(id) ?? 0)) seen.add(room);
+  }
+  return new Map(
+    plan.floors.map((f) => [
+      f.id,
+      f.spaces.map((s) => s.id).filter((id) => seen.has(node({ floorId: f.id, spaceId: id }))),
+    ]),
+  );
+}
+
+/**
  * The softlock check (SCR-203, SCR-332). An error where the player would be truly stuck in the
  * start room. A warning for every meeting room, pickup, recipient and coworker that the locks keep
  * out of reach whatever the player does: that may be meant, so the author decides. Places the

@@ -5,7 +5,8 @@ export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
 export * from "./package";
 export * from "./thoughts";
 export * from "./access";
-export { checkAccess, type RoomRef } from "./access-check";
+export { checkAccess, reachableRooms, type RoomRef } from "./access-check";
+export { collectiblesOf, collectibleSpot, completeSets } from "./collectibles";
 export { checkScenario, indexPlan, puzzlePool, requireCycles, triviaPool } from "./check";
 export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from "./furnish";
 export {
@@ -46,6 +47,10 @@ export {
   basePp,
   hashString,
   WorkWeekRun,
+  DISCOVERY_EP,
+  type CollectibleFind,
+  type CollectibleSlot,
+  type Discovered,
   type BadgeKind,
   type GoHome,
   type EpicTask,

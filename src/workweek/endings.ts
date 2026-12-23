@@ -14,6 +14,8 @@ export interface EndingFacts {
   /** The answer picked for each reputation question, by prompt id. */
   readonly choices: ReadonlyMap<string, string>;
   readonly finished: ReadonlySet<string>;
+  /** Collectible sets the player has all of, over all runs. */
+  readonly collections: ReadonlySet<string>;
   readonly epicTasks: (epicId: string) => readonly string[];
   readonly reputation: number;
   readonly social: Readonly<Record<SocialAxis, number>>;
@@ -36,6 +38,8 @@ function holds(c: EndingCondition, f: EndingFacts): boolean {
       return f.choices.get(c.promptId) === c.choiceId;
     case "task":
       return f.finished.has(c.taskId);
+    case "collection":
+      return f.collections.has(c.setId);
     case "epic": {
       const ids = f.epicTasks(c.epicId);
       return ids.length > 0 && ids.every((id) => f.finished.has(id));
@@ -66,6 +70,7 @@ export function endingOf(config: EndingsConfig, facts: EndingFacts): Ending | un
 interface Names {
   readonly tasks: ReadonlySet<string>;
   readonly epics: ReadonlySet<string>;
+  readonly sets: ReadonlySet<string>;
   readonly prompts: ReadonlyMap<string, DialoguePrompt>;
 }
 
@@ -73,6 +78,8 @@ interface Names {
 function unknownName(c: EndingCondition, names: Names): string | undefined {
   if (c.kind === "task" && !names.tasks.has(c.taskId)) return `Unknown task "${c.taskId}".`;
   if (c.kind === "epic" && !names.epics.has(c.epicId)) return `Unknown epic "${c.epicId}".`;
+  if (c.kind === "collection" && !names.sets.has(c.setId))
+    return `Unknown collectible set "${c.setId}".`;
   if (c.kind !== "choice") return undefined;
   const p = names.prompts.get(c.promptId);
   if (!p) return `Unknown prompt "${c.promptId}".`;
@@ -93,6 +100,7 @@ export function checkEndings(files: ScenarioFiles): ScenarioProblem[] {
   const names: Names = {
     tasks: new Set(files.taskBank.tasks.map((t) => t.id)),
     epics: new Set((files.taskBank.epics ?? []).map((e) => e.id)),
+    sets: new Set((files.collectibles?.sets ?? []).map((s) => s.id)),
     prompts: new Map(files.dialogueBank.prompts.map((p) => [p.id, p])),
   };
   const seen = new Set<string>();

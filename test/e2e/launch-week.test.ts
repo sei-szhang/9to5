@@ -25,7 +25,7 @@ describe("Launch Week, played from Monday to Friday", () => {
     expect(bot.week()).toEqual(ALL_DAYS);
     expect(bot.trouble).toEqual([]);
     expect(Math.max(...bot.finished)).toBeLessThan(FIVE_PM);
-    expect([bot.g.run.ep, bot.g.run.pp]).toEqual([218, 427]);
+    expect([bot.g.run.ep - bot.g.run.discoveryEp, bot.g.run.pp]).toEqual([218, 427]);
     expect(bot.g.run.ending()?.lines).toHaveLength(5);
   });
 

@@ -1,6 +1,7 @@
 import { BUILTIN_CLIPS } from "./audio";
 import { greetingPoolsFor } from "./personality";
 import { checkEndings } from "./endings";
+import { collectiblesOf } from "./collectibles";
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
 import {
@@ -953,6 +954,45 @@ function checkPictures(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   }
 }
 
+/** Collectibles (SCR-1070): unique ids, rooms of the plan, pictures of the image bank. */
+function checkCollectibles(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+  const images = new Set((f.imageBank?.images ?? []).map((i) => i.id));
+  const items = f.taskBank.tasks.flatMap((t) =>
+    t.activity.type === "fetch" && t.activity.itemImageId !== undefined
+      ? [{ id: t.id, image: t.activity.itemImageId }]
+      : [],
+  );
+  for (const i of items)
+    if (!images.has(i.image))
+      out.push({
+        file: f.setup.files.taskBank,
+        id: i.id,
+        message: `Unknown image "${i.image}".`,
+      });
+  const file = f.setup.files.collectibles;
+  const config = f.collectibles;
+  if (!config || file === undefined) return;
+  duplicates(
+    file,
+    config.sets.map((s) => s.id),
+    "collectible set",
+    out,
+  );
+  duplicates(
+    file,
+    collectiblesOf(config).map((i) => i.id),
+    "collectible",
+    out,
+  );
+  for (const c of collectiblesOf(config)) {
+    space(plan, file, c.id, c.floorId, c.spaceId, out);
+    if (!images.has(c.imageId))
+      out.push({ file, id: c.id, message: `Unknown image "${c.imageId}".` });
+    if (c.at && c.atPct)
+      out.push({ file, id: c.id, message: 'Give only one of "at" and "atPct".' });
+  }
+}
+
 type ClipCheck = (id: string, kind: AudioClip["kind"]) => void;
 
 function checkMusic(layout: SoundLayout, plan: PlanIndex, file: string, clip: ClipCheck, out: Out) {
@@ -1040,6 +1080,7 @@ export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProble
   checkFinishes(f, plan, out);
   checkPictures(f, plan, out);
   checkSounds(f, plan, out);
+  checkCollectibles(f, plan, out);
   out.push(...checkEndings(f));
   return out;
 }

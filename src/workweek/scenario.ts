@@ -2,7 +2,7 @@ import { checkImages, imageUrl, type FolderAsset } from "./images";
 import { checkAudio, clipBytes } from "./audio";
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import type { WindowConfig } from "../world";
-import { checkAccess } from "./access-check";
+import { checkAccess, reachableRooms } from "./access-check";
 import { checkScenario, indexPlan } from "./check";
 import { resolveLayout } from "./furnish";
 import { glbJson, glbVariants } from "./glb";
@@ -51,6 +51,8 @@ export interface Scenario {
   readonly finishes: Finishes;
   /** The image bank's pictures as data URLs, by image id (SCR-550). */
   readonly images: ReadonlyMap<string, string>;
+  /** The rooms of each floor the player can ever be in, for the discovery bar (SCR-1075). */
+  readonly rooms: ReadonlyMap<string, readonly string[]>;
   /** The audio clips whose files are there, by clip id (SCR-820). */
   readonly audio: ReadonlyMap<string, Uint8Array>;
   /** The variant played (SCR-050): its id and the player's identity. */
@@ -158,14 +160,14 @@ export function loadScenario(
   const plan = check?.plan;
   if (!loaded.files || !plan || problems.length > 0) return { scenario: undefined, problems };
   const played = options.variant;
+  const startRoom = played?.player.startRoom;
   const files = played ? withPlayerName(loaded.files, played.player) : loaded.files;
   problems.push(...checkScenario(files, indexPlan(plan)), ...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.variant));
   problems.push(...checkImages(files, folderAssetOf(options)));
   problems.push(...checkAudio(files, folderAssetOf(options)));
   // The softlock check follows ids across files, so it needs them all to be right.
-  if (problems.length === 0)
-    problems.push(...checkAccess(files, plan, options.variant?.player.startRoom).filter(isError));
+  if (problems.length === 0) problems.push(...checkAccess(files, plan, startRoom).filter(isError));
   if (problems.length > 0) return { scenario: undefined, problems };
   const layout = resolveLayout(files, plan);
   problems.push(...layout.problems);
@@ -180,6 +182,7 @@ export function loadScenario(
       world,
       finishes: resolveFinishes(files),
       images: imageUrls(files, folderAssetOf(options)),
+      rooms: reachableRooms(files, plan, startRoom),
       audio: clipBytes(files, folderAssetOf(options)),
       ...playedWith(files, played),
     },

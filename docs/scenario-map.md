@@ -25,6 +25,7 @@ flowchart TD
     pictures[Pictures]:::manifest
     sounds[Sounds]:::manifest
     rules[Rules]:::manifest
+    collectibles[Collectibles]:::manifest
     endings[Endings]:::manifest
   end
   subgraph library [Library]
@@ -58,6 +59,10 @@ flowchart TD
   variants --> endings
   endings --> tasks
   endings --> dialogue
+  endings --> collectibles
+  variants --> collectibles
+  collectibles --> images
+  collectibles --> blueprint
   variants --> blueprint
   variants --> tasks
   coworkers --> people
@@ -81,6 +86,7 @@ flowchart TD
   tasks --> puzzles
   tasks -.-> coworkers
   tasks --> blueprint
+  tasks --> images
   classDef blueprint fill:#cfe6fb,stroke:#1d5f99
   classDef manifest fill:#d5efd2,stroke:#2e7d32
   classDef library fill:#ffe0bd,stroke:#a85a00
@@ -119,6 +125,7 @@ goes to another section.
 | Pictures | `cfg/pictures.json` (optional) | Which pictures hang on walls and lie on floors (**Preview** sub-tab) |
 | Sounds | `cfg/sounds.json` (optional) | Which music plays on each floor and which sound each event makes |
 | Endings | `cfg/endings.json` (optional) | The text a finished week ends with |
+| Collectibles | `cfg/collectibles.json` (optional) | Things hidden in the building, in sets, with a hint and a few words each |
 
 ## Library
 

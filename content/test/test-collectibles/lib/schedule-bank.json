@@ -1,0 +1,14 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "id": "test-endings-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Talk to Devon",
+      "body": "Devon has a question for you. The supply shelf in the break room could use a check too."
+    }
+  ],
+  "meetings": []
+}

@@ -37,6 +37,7 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
       "preset/full-scenario-test",
       "preset/launch-week",
       "preset/test-avatars",
+      "preset/test-collectibles",
       "preset/test-endings",
       "preset/test-epics",
       "preset/test-fetch-tasks",
@@ -118,7 +119,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per scenario, each with a valid <folder>.scnr", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(21);
+    expect(folders.length).toBe(22);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeScenario({ id: f.id, source: "preset", files: f.files });
@@ -189,14 +190,14 @@ describe("opening a scenario folder", () => {
   it("counts Manifest and Library files out of all possible ones (SCR-320)", () => {
     const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
     expect(demo?.counts).toEqual({
-      manifest: { have: 11, total: 11, missing: [] },
+      manifest: { have: 12, total: 12, missing: [] },
       library: { have: 11, total: 11, missing: [] },
     });
     const files = new Map(bundledFolder(DEMO_ID)?.files);
     files.delete("lib/task-bank.json");
     files.delete("cfg/access.json");
     const s = summarizeScenario({ id: DEMO_ID, source: "user", files });
-    expect(s.counts.manifest).toEqual({ have: 10, total: 11, missing: ["Access"] });
+    expect(s.counts.manifest).toEqual({ have: 11, total: 12, missing: ["Access"] });
     expect(s.counts.library).toEqual({ have: 10, total: 11, missing: ["Tasks"] });
   });
 });

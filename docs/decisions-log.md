@@ -462,3 +462,9 @@ preview keeps the light look it has in play.
 iOS zooms into a focused field with small text and stays zoomed, and enlarges some text blocks by
 itself. The app sets `text-size-adjust: 100%` and, on iOS only, a viewport `maximum-scale=1`, which
 iOS ignores for pinch zoom. Checked in Chromium's iPhone profile only; no WebKit in CI.
+
+## D-1120: Choices made for collectibles and discovery
+
+- One element holds both what there is to find and where, so a set is written in one place.
+- The amounts are built in (1 EP a room, 5 EP a floor), so every scenario has them without config.
+- Reachable rooms come from the softlock check's graph, so a room that never opens is not counted.

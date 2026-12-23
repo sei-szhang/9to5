@@ -73,7 +73,11 @@ export const ELEMENTS: readonly {
     label: "Schedule",
     formats: ["9to5-schedule-bank", "9to5-player-schedule-setup"],
   },
-  { id: "rules", label: "Rules", formats: ["9to5-gameplay-rules", "9to5-access", "9to5-endings"] },
+  {
+    id: "rules",
+    label: "Rules",
+    formats: ["9to5-gameplay-rules", "9to5-access", "9to5-endings", "9to5-collectibles"],
+  },
   {
     id: "quizzes",
     label: "Quizzes & minigames",
@@ -126,6 +130,8 @@ export interface ScenarioSummary {
   readonly hasSetup: boolean;
   /** The variants of the `.scnr` (id and job title), in file order. */
   readonly variants: readonly { readonly id: string; readonly name: string }[];
+  /** Ids of the things to find in any variant (SCR-1071). */
+  readonly collectibles: readonly string[];
   /** The avatars of the `.scnr` (id and name), in file order. */
   readonly avatars: readonly { readonly id: string; readonly name: string }[];
   readonly elements: Readonly<Record<ElementId, ElementState>>;
@@ -178,7 +184,8 @@ type CfgKey =
   | "pictures"
   | "sounds"
   | "access"
-  | "endings";
+  | "endings"
+  | "collectibles";
 
 /** Which Library and Manifest entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
@@ -193,7 +200,7 @@ const ELEMENT_FILES: Readonly<
   dialogue: [["dialogueBank", "socialQuestionBank"], []],
   tasks: [["taskBank"], []],
   schedule: [["scheduleBank"], ["playerSchedule"]],
-  rules: [[], ["rules", "access", "endings"]],
+  rules: [[], ["rules", "access", "endings", "collectibles"]],
   quizzes: [["triviaBank", "puzzleBanks"], []],
   audio: [["audioBank"], ["sounds"]],
 };
@@ -241,6 +248,7 @@ const CFG_KEY: Readonly<Record<string, CfgKey>> = {
   "9to5-sound-layout": "sounds",
   "9to5-access": "access",
   "9to5-endings": "endings",
+  "9to5-collectibles": "collectibles",
 };
 
 /** The files the package names for one format. */
@@ -334,6 +342,20 @@ function packageInfo(
   return { pkg: read?.pkg, meta: metaRead.meta, problems };
 }
 
+/** The ids of everything to find, read leniently: a broken file counts for nothing. */
+function collectibleIds(
+  pkg: ScenarioPackage | undefined,
+  files: ReadonlyMap<string, unknown>,
+): string[] {
+  const paths = pkg?.variants.flatMap((v) => v.config.collectibles ?? []) ?? [];
+  const ids = paths.flatMap((path) => {
+    const doc = files.get(path) as { sets?: { items?: { id?: unknown }[] }[] } | undefined;
+    const sets = Array.isArray(doc?.sets) ? doc.sets : [];
+    return sets.flatMap((s) => (Array.isArray(s.items) ? s.items.map((i) => i.id) : []));
+  });
+  return [...new Set(ids.filter((id) => typeof id === "string"))];
+}
+
 /**
  * Works out which elements a scenario folder has. With a valid `.scnr` the package names each
  * element's files, so a named file that is not there counts as missing; without one, an element
@@ -374,6 +396,7 @@ export function summarizeScenario(args: {
     hasSetup: (pkg?.variants.length ?? 0) > 0,
     variants: pkg?.variants.map((v) => ({ id: v.id, name: variantLabel(v) })) ?? [],
     avatars: pkg?.avatars.map((a) => ({ id: a.id, name: a.name })) ?? [],
+    collectibles: collectibleIds(pkg, files),
     elements,
     counts: {
       manifest: countGroup("manifest", pkg, files),

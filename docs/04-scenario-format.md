@@ -47,7 +47,7 @@ content/user/my-office/
     variants.json            the variants (where and how a run plays, with which elements)
     avatars.json             the avatars (who the player can be)
     setup.json  furnishings.json  player-schedule-setup.json
-    gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json
+    gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json  collectibles.json
     sounds.json
 ```
 
@@ -241,13 +241,23 @@ that object. A variant's `config.endings` names a `9to5-endings` file:
 `headlines` (`id`, `title`, `text?`, `when?`; the first match is shown, the last has no `when`) and
 `lines` (`id`, `text`, `when?`; every match is shown). `when` lists conditions that must all hold:
 `choice` (`promptId`, `choiceId`), `task` (`taskId`), `epic` (`epicId`), `reputation` or `pp`
-(`min?`, `max?`; PP of the whole week) and `social` (`axis`, `min?`, `max?`). The ending shows on the
+(`min?`, `max?`; PP of the whole week), `social` (`axis`, `min?`, `max?`) and `collection` (`setId`: every
+item of the set found, in this run or an earlier one). The ending shows on the
 last day's scorecard when that day is passed.
 
 A file the package names
 that is missing, a wrong path, a duplicate variant id or a start room with no start computer are
 reported when the scenario loads (Scenario Inspector, Play). Play uses the variant picked in the
 lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&avatar=joy`; `avatar` may be left out).
+
+### Collectibles
+
+A variant's `config.collectibles` names a `9to5-collectibles` file: `sets` (`id`, `name`, `items`).
+Each item has `id`, `name`, `hint` (shown until it is found), `flavor` (shown after), `imageId` (an
+image bank picture), `floorId`, `spaceId` and `at` (plan meters) or `atPct` (percent of the room's
+box; the middle when both are left out). It must lie in its room where the player can get close
+enough to pick it up (doc 05 §12). A `fetch` activity may name `itemImageId`, the inventory picture
+of its item.
 
 ## Which element uses which
 
@@ -282,7 +292,8 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt, optional `credit` (who made it) | None |
 | sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
-| endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts |
+| endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
+| collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan

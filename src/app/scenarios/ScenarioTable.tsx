@@ -38,6 +38,8 @@ export function ScenarioTable(props: {
   readonly selectedId?: string | undefined;
   /** A small mark shown beside the scenario name (the New and Updated icons). */
   readonly badge?: (row: ScenarioSummary) => JSX.Element | null;
+  /** Ids of the collectibles found per scenario, for the lobby's Collectibles column. */
+  readonly found?: ReadonlyMap<string, readonly string[] | undefined> | undefined;
   readonly caption?: string;
 }): JSX.Element {
   const { lobby } = props;
@@ -61,6 +63,7 @@ export function ScenarioTable(props: {
                 {c.label}
               </th>
             ))}
+            {lobby ? <th scope="col">Collectibles</th> : null}
             <LastHeads lobby={lobby !== undefined} />
           </tr>
         </thead>
@@ -83,6 +86,7 @@ export function ScenarioTable(props: {
               {COUNTED.map((c) => (
                 <CountCell key={c.id} row={row} group={c.id} label={c.label} />
               ))}
+              {lobby ? <FoundCell row={row} found={props.found?.get(row.id)} /> : null}
               {lobby ? (
                 lobby(row)
               ) : (
@@ -101,6 +105,22 @@ export function ScenarioTable(props: {
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** Collectibles found over all runs, of those there are; blank for a scenario without any. */
+function FoundCell(props: {
+  readonly row: ScenarioSummary;
+  readonly found: readonly string[] | undefined;
+}): JSX.Element {
+  const all = props.row.collectibles;
+  const got = all.filter((id) => props.found?.includes(id)).length;
+  return (
+    <td class="scn-table__num scn-found" data-label="Collectibles">
+      {all.length === 0
+        ? ""
+        : `${got === all.length ? "✓ " : ""}${String(got)} / ${String(all.length)}`}
+    </td>
   );
 }
 

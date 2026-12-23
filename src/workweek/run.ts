@@ -8,7 +8,7 @@ import {
   type VariantRules,
 } from "./objectives";
 import { onDay, Rng, type PersonLookInput } from "../core";
-import { AccessState, type Unlocked } from "./access";
+import { AccessState, type Unlocked, firstOffers } from "./access";
 import { puzzlePool, triviaPool } from "./check";
 import {
   boostedProbability,
@@ -608,7 +608,13 @@ export class WorkWeekRun {
     this.reputation = variantRules.start?.reputation ?? files.rules.reputation.start;
     this.social = { ...this.social, ...variantRules.start?.social } as Record<SocialAxis, number>;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
-    this.access = new AccessState(files.access, files.taskBank, names, files.dialogueBank.prompts);
+    this.access = new AccessState(
+      files.access,
+      files.taskBank,
+      names,
+      files.dialogueBank.prompts,
+      firstOffers(files),
+    );
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
@@ -1803,6 +1809,7 @@ export class WorkWeekRun {
       ...puzzle,
     };
     this.attempts.set(offerId, attempt);
+    this.announce(this.access.accepted(offer.task.id));
     this.changed();
     return attempt;
   }

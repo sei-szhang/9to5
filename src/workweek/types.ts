@@ -293,6 +293,8 @@ export interface DoorAccess {
   readonly access: "locked" | "unlocked";
   /** When a locked door unlocks by itself. */
   readonly unlocksAt?: DayTime;
+  /** A task whose acceptance unlocks the door at once (SCR-1010). */
+  readonly unlocksOnAccept?: string;
 }
 
 /** One floor of an Access element. */

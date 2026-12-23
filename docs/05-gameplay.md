@@ -100,7 +100,9 @@ cells (small boards: all but one). Minigames: §7. Work talk: raises each answer
 Objectives are in §9. **Access:** doors may start locked and floors closed. A lock can open at a
 weekday and time, from a task's `reward.unlock` when the result is fully right (all answers right,
 puzzle solved, talk or delivery done), or from a talk or meeting answer's `unlock` when that answer
-pays off. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
+pays off. A door with `unlocksOnAccept` also opens as soon as that task is accepted, or at the
+deadline of the task's first offer if it never was; while it waits for a task offered by mail, the
+computer's mark pulses. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
 with the reason and, if known, when it opens. Walking coworkers ignore locks.
 
 ## 7. Minigames

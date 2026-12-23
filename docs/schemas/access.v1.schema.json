@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 access version 1",
   "type": "object",
-  "x-uses": ["9to5-blueprint"],
+  "x-uses": ["9to5-blueprint", "9to5-task-bank"],
   "properties": {
     "format": {
       "const": "9to5-access"
@@ -45,7 +45,7 @@
           },
           "unlocksAt": {
             "type": "object",
-            "description": "When a locked door unlocks by itself. Without it only a task reward unlocks it.",
+            "description": "When a locked door unlocks by itself. Without it only a task reward or unlocksOnAccept unlocks it.",
             "properties": {
               "day": {
                 "enum": [
@@ -66,6 +66,11 @@
               "at"
             ],
             "additionalProperties": false
+          },
+          "unlocksOnAccept": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Id of a task offered by mail or by a coworker. Accepting it unlocks the door at once. The door also opens at the deadline of the task's first offer, so nobody stays shut in."
           }
         },
         "required": [

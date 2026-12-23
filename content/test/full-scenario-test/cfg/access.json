@@ -6,6 +6,7 @@
   "doors": [
     {
       "connectionId": "f2-door-utility",
+      "unlocksOnAccept": "sudoku-second",
       "state": "closed",
       "access": "locked",
       "unlocksAt": {

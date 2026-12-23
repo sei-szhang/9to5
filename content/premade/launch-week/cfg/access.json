@@ -5,6 +5,12 @@
   "buildingId": "fb-topple-and-co",
   "doors": [
     {
+      "connectionId": "f1-door-desk",
+      "state": "closed",
+      "access": "locked",
+      "unlocksOnAccept": "hello-nell"
+    },
+    {
       "connectionId": "f1-door-workshop",
       "state": "closed",
       "access": "locked",

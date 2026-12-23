@@ -3,7 +3,7 @@ import type { PeopleSource } from "./people";
 import { isKey, type KeyAction } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
-import type { CoworkerBadge } from "../render";
+import { COMPUTER_CALL, type CoworkerBadge } from "../render";
 import {
   accessNames,
   checkInNotice,
@@ -111,7 +111,7 @@ export function socialAwardNotice(run: WorkWeekRun, award: SocialAward): string 
 /** The text of the notification when doors or floors unlock, by time or as a reward. */
 export function unlockNotice(u: Unlocked): string {
   const what = u.names.join(" and ");
-  if (u.by === "time") return `Now unlocked: ${what}.`;
+  if (u.by === "time" || u.by === "accept") return `Now unlocked: ${what}.`;
   return `${u.by === "task" ? "Task" : "Talk"} reward: you unlocked ${what}.`;
 }
 
@@ -604,6 +604,8 @@ function useBadges(
   const last = useRef("");
   const badges = coworkerBadges(run);
   const marks = itemMarks(run);
+  // The computer calls while a door waits for a task from its Inbox (SCR-1010).
+  if (run.access.awaitsMail()) marks.set(COMPUTER_CALL, "!");
   if (hint !== undefined) {
     const badge = badges.get(hint);
     if (badge) badges.set(hint, { ...badge, mark: badge.mark ?? "?" });

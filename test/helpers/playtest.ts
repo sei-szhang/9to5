@@ -4,7 +4,7 @@
  * It drives the real `Simulation` (movement, collision, doors, stairs, elevators), the real
  * `WorkWeekRun` (mail, offers, tasks, coworkers) and the real `Discovery`, with the same reach
  * rules and notifications as the Play screen. It never touches the DOM or WebGL. Everything is
- * deterministic for a seed. See docs/playtest-harness.md for how to add a scenario test.
+ * deterministic for a seed. See docs/engineering/playtest-harness.md for how to add a scenario test.
  */
 import { findLevel, rulesOf, type SudokuPuzzle } from "../../src/workweek";
 import { EventBus, type CoreEvents, type Vec2 } from "../../src/core";

@@ -2,7 +2,7 @@
 
 A record of every change to behavior, data formats or module boundaries, oldest first. Since spec
 2.0 the spec documents are updated with the change itself; entries marked "implemented-pending-spec"
-up to 2026-12-23 are folded into spec 2.1. See `docs/SPEC-CHANGELOG.md`.
+up to 2026-12-23 are folded into spec 2.1. See [the changelog](spec-changelog.md).
 
 **Spec v1.2 (2026-12-15)** folds in SCR-001 to SCR-014 and SCR-016 to SCR-021. SCR-015 stays proposed (Phase 2, needs design). See `docs/SPEC-CHANGELOG.md`.
 

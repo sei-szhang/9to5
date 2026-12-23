@@ -63,7 +63,7 @@ function read(
 /**
  * Loads a variant's setup and every file its list names (from the `.scnr` package), plus the
  * optional building finishes, Access element and decoration bank, checking each against its JSON schema
- * (docs/04-scenario-format.md). Problems name files by their path in the folder.
+ * (docs/spec/04-scenario-format.md). Problems name files by their path in the folder.
  */
 export function loadScenarioFiles(reader: FileReader, list: LoadList): LoadedFiles {
   const problems: ScenarioProblem[] = [];

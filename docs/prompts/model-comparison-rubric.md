@@ -15,7 +15,7 @@ Use this to compare implementations produced by different AI models from the sam
 | ---------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----------------------- |
 | **Correctness: rules** | Full-week scripted play and the feature test scenarios                                                 | Tests + manual run                                | 25 %                    |
 | **Correctness: world** | Schema example walk; collision property test                                                           | Tests + manual run                                | 10 %                    |
-| **UI fidelity**        | Side by side with `docs/ui/`                                                                           | Review                                            | 5 %                     |
+| **UI fidelity**        | Side by side with `docs/spec/ui/`                                                                      | Review                                            | 5 %                     |
 | **Architecture**       | dependency-cruiser violations; spec module structure followed; ports used; ADRs written for deviations | CI job, review                                    | 15 %                    |
 | **Code quality**       | Lint warnings; average and max cyclomatic complexity; duplication; largest functions/files             | ESLint; SciTools Understand or SonarQube; `jscpd` | 10 %                    |
 | **Tests**              | Count; coverage by module; requirement IDs referenced; optional mutation score (Stryker) on `workweek` | Vitest coverage; grep                             | 10 %                    |

@@ -1,5 +1,5 @@
 /**
- * Auto play and hints (docs/autoplay.md): one planner that reads a run and says what to do next.
+ * Auto play and hints (docs/spec/autoplay.md): one planner that reads a run and says what to do next.
  * Auto play does the step; a hint only says it. It needs nothing from the scenario's author and
  * never looks at the outcome of a roll that has not happened yet. Pure: no DOM, no movement.
  */

@@ -108,7 +108,7 @@ const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /** 17:00: no offer can be accepted or activity started at or after it. */
 const DAY_END = minutesOf("17:00");
 
-/** An offer from Inbox or a coworker (docs/05-gameplay.md, "Offers"). */
+/** An offer from Inbox or a coworker (docs/spec/05-gameplay.md, "Offers"). */
 export interface Offer {
   readonly id: string;
   readonly task: TaskDefinition;
@@ -425,7 +425,7 @@ export interface RunSnapshot {
 }
 
 /**
- * Base PP of a submitted result (docs/05-gameplay.md, "Rewards"): PP min plus quality
+ * Base PP of a submitted result (docs/spec/05-gameplay.md, "Rewards"): PP min plus quality
  * times the range, to the nearest integer with exact halves rounded up. May be negative.
  */
 export function basePp(

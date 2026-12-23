@@ -3,7 +3,7 @@ import { minutesOf, weekMinute } from "./time";
 import { WEEKDAYS, type MeetingCandidate, type ScenarioFiles, type TaskDefinition } from "./types";
 
 /**
- * Meetings (round 3 item 27, issues #102 and #103; docs/05-gameplay.md "Meetings").
+ * Meetings (round 3 item 27, issues #102 and #103; docs/spec/05-gameplay.md "Meetings").
  * The week's meetings are resolved once at run start from the Schedule element's per-day candidates
  * and counts, with the run seed. Pure: no DOM, no clock of its own.
  */

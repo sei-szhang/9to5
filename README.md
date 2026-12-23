@@ -1,7 +1,7 @@
 # Nine to Five (9to5)
 
 A browser game that plays a five-day work week in an office building described by data files an AI
-can write. Spec: [`docs/`](docs/SPEC-README.md). How to play: the [user manual](docs/manual/user-manual.md).
+can write. All documentation: [`docs/README.md`](docs/README.md). How to play: the [user manual](docs/manual/user-manual.md).
 
 It ships as one self-contained file, `dist/9to5.html`, that runs from `file://` in Chrome with no
 network and no server.
@@ -89,7 +89,7 @@ turns it on under Settings → Pages → Source: **GitHub Actions**, then adds t
 
 ## Documentation
 
-Start at [`docs/SPEC-README.md`](docs/SPEC-README.md).
+Start at [`docs/README.md`](docs/README.md).
 
 ## AI credits
 

@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import type { ModalStore } from "../../ui";
-import scenarioMap from "../../../docs/scenario-map.md?raw";
+import scenarioMap from "../../../docs/spec/scenario-map.md?raw";
 import { Markdown } from "../manual/Markdown";
 import diagram from "./diagrams/scenario-map.svg";
 
@@ -18,7 +18,7 @@ function mapDiagram(): JSX.Element {
 }
 
 /**
- * The scenario map page (docs/scenario-map.md), for the Help buttons of the Scenario Inspector and
+ * The scenario map page (docs/spec/scenario-map.md), for the Help buttons of the Scenario Inspector and
  * the Scenario Editor, and the user manual.
  */
 export function MapHelp(): JSX.Element {

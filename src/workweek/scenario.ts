@@ -30,7 +30,7 @@ import { mergeThoughts, type Thoughts } from "./thoughts";
 import type { DialogueBank, ScenarioFiles, ScenarioProblem } from "./types";
 import { buildScenarioWorld, windowConfig, type ScenarioWorld } from "./world";
 
-/** Surface colors of one floor's rooms (docs/04-scenario-format.md, "Building finishes"). */
+/** Surface colors of one floor's rooms (docs/spec/04-scenario-format.md, "Building finishes"). */
 export interface Finishes {
   readonly defaultFloor: string | undefined;
   readonly defaultWall: string | undefined;

@@ -11,13 +11,17 @@ contents, search, previous/next; comments such as `<!-- help:tasks -->`, `<!-- c
 `<!-- scenario-map -->` pull in the in-game Help! pages, the controls table and the scenario map so
 text is written once. Diagrams are Mermaid sources committed as SVG.
 
+Every screen but a run plays the built-in tracks, with a small player bottom right: previous, play or
+pause, next, repeat, shuffle and mute, the title and maker, and a line that fills as the song plays
+(no times, no dragging).
+
 ## 2. Settings
 
 Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
 saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
 **Display** (quality with a line describing each preset, low walls, camera turn speed,
-performance stats, UI scale), **LLM API** (endpoint, key masked, model dropdown from
+performance stats, UI scale), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (game speed slider with
 five steps from Very slow to Very fast, default Normal; also usable in a run), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc
@@ -34,12 +38,8 @@ avatar's adjustments). The variant's texts read Background, Your goal, Who you a
 is pictured beside "Random variant"; "?" stands only for both left to chance.
 Starting Reputation and all four social capitals are drawn as the bars of the character sheet.
 Daily objectives have one tab per day, the first day open, as bars from the avatar's start.
+The character sheet and the windows of a run are in doc 05.
 
-The **character sheet** (H) has Identity, Inventory, Collectibles (where the
-scenario has some), Encounters and Stats. Identity gives height,
-size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"); the face is in the picture.
-The **Controls** tab lists movement and one key per window, a few words each. The meeting popup at a
-door lists When, Tasks and Rewards on their own lines.
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
 <avatar>**. The record column shows the best
 PP and furthest weekday (Mon to Fri) of any variant; **EP** has its own column, a bold number.
@@ -113,10 +113,12 @@ variant: "Scenario Tester" shows under "You".
     (only with no errors).
   - **Test**: the filterable list of rooms and **Test in Play** from the picked one.
 - **Assets** adds **GLB**: list, rotating preview, size and palettes, **Add GLB** (valid GLBs only,
-  lower-case name). **Images** and **Pictures** have a Preview and **Add image**. **Audio** has a Preview (every clip, Play,
-**Choose file**, **Add audio files** by name, **Make the sound list**); its Create from AI gives a
-prompt per file, not a schema. Sound settings are an **Audio** tab in Settings,
-after Display. Its Preview also plays the built-in sounds. Every screen but a run plays the built-in tracks, with a small player bottom right (previous, play or pause, next, repeat, shuffle, mute; title and maker, and a line that fills as the song plays, with no times and no dragging). On the Audio element's Preview the music waits and the player is grayed out; leaving the tab resumes it, unless it was paused. In the preview lists Play comes first in each row.
+  lower-case name). **Images** and **Pictures** have a Preview and **Add image**.
+- **Audio** has a Preview that lists music and sounds apart, the scenario's and the built-in ones,
+  each with Play first in its row and its length and size; **Choose file**, **Add audio files** by
+  name and **Make the sound list**. Its Create from AI gives a prompt per file, not a schema. While
+  the Preview is open the menu music waits and its player is grayed out; leaving the tab resumes it,
+  unless it was paused.
 - **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**
   (no cost) and **Restart**. It lists the scenario's own levels, then the built-in ones. It plays the
   edited text, saved or not, and lists the problems instead
@@ -132,14 +134,3 @@ a short prompt that asks the AI to check what is unclear first (extend or new, w
 plans for a new building), states only rules a schema cannot check, and asks it to bring older files
 up to date. Prompts name the format id, not versions. Source: `src/app/scenarios/ai-prompts.ts`; a
 test fails when packs or prompts drift from the schemas.
-
-## The computer and the Menu's windows
-
-The start computer's desktop shows its own apps (Inbox, Go home, Help!, AI Chat; AI Chat without an
-LLM is grayed out and says "No LLM API"), then a line, then the Menu's windows as apps: Map, Tasks,
-Calendar, People and Me. They are the same windows as the Menu's, with the same names, and the clock
-stays held. × and Esc leave an app for the desktop, and the desktop for the game; no app has a Back
-button. "Go here" on the map and Teleport in the calendar close the computer. Behind the desktop is
-the scenario's picture (`desktopImageId` of its picture layout), faint, or a plain "9to5" mark.
-Opening an app sounds like a mouse double click. Opening a Menu window and clicking a tab or switch
-in one sounds like a soft keyboard key. Both follow the sound effects volume.

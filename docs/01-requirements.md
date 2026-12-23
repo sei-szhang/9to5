@@ -50,6 +50,8 @@ scenarios and contributions, not license terms.
 | FR-APP-04 | Leaving a screen with unsaved edits asks first. |
 | FR-APP-05 | About shows version, build hash and build time, browser capabilities, diagnostics and the log. |
 | FR-APP-06 | The Manual shows `docs/manual/user-manual.md`, one chapter at a time, with contents, search and previous/next. |
+| FR-APP-07 | Music and sound effects, with mute and a volume per kind. Built-in tracks play outside a run, with a small player; a scenario may bring its own. |
+| FR-APP-08 | Leaving a run through the browser's back or by closing the tab asks first, where the browser allows it. |
 
 ### 4.2 Play lobby (PLY)
 
@@ -85,13 +87,15 @@ scenarios and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-WW-01 | Five days, 09:00 to 17:00, real-time length set by the player (1–60 minutes a day, default 6). Each day starts at the variant's computer. |
+| FR-WW-01 | Five days, 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the variant's computer. |
 | FR-WW-02 | Work arrives as Inbox mail, coworker offers and meetings. Tasks: talk, fetch, trivia, minigame; with deadlines, EP, PP range, difficulty, chains, epics, places and unlock rewards. |
 | FR-WW-03 | Ten minigames, each under 30 seconds and playable by touch and keyboard. |
 | FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, coworker chat, personality types, greetings and walking coworkers. |
 | FR-WW-05 | Locked doors and floors (access rules), with a softlock check. |
 | FR-WW-06 | Daily objectives that gate the next day, bonus goals, limits, carry-over, going home early and endings. |
 | FR-WW-07 | A day scorecard. Runs are not saved; EP bank, best PP and furthest day are. |
+| FR-WW-08 | Auto play walks and does the work toward the day's objectives, and a hint names the next step. Neither needs anything from the scenario's author. EP and PP of a run that used auto play are not recorded. |
+| FR-WW-09 | Optional things to find: collectibles kept in a record across runs, objects that offer a minigame, and EP for exploring rooms. |
 | FR-MTG-01 | Meetings are drawn per day from authored candidates with the run seed, and may overlap. |
 | FR-MTG-02 | Only accepted meetings are on the Calendar (Day and Week views). One teleport per meeting while it is starting. |
 | FR-MTG-03 | Join from inside the room during the first 15 minutes. No late joining. |
@@ -106,8 +110,8 @@ scenarios and contributions, not license terms.
 | FR-SCN-03 | Scenario Inspector: list with config and file size, create, copy, delete. Scenario Editor: edit, validate, schema view, save, discard, export zip. |
 | FR-SCN-04 | **Create from AI** on every element and on the whole scenario: a downloadable spec zip and copyable instructions. |
 | FR-SCN-05 | Saving refuses a scenario with any broken reference. |
-| FR-SCN-07 | Built-in scenarios have the id `preset/<name>` in either `content/test/` or `content/premade/`; a name is used in only one of them. |
 | FR-SCN-06 | The bundled **Full Scenario Test** samples every property and enum value of every schema; a test enforces it. |
+| FR-SCN-07 | Built-in scenarios have the id `preset/<name>` in either `content/test/` or `content/premade/`; a name is used in only one of them. |
 
 ### 4.7 LLM (LLM)
 

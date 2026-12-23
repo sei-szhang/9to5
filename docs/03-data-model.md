@@ -60,6 +60,9 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 | `game.speed` | `normal` | very-slow, slow, normal, fast, very-fast |
 | `game.seed` | unset (random) | integer ≥ 0 |
 | `ui.scale` | `100` | auto, 80, 90, 100, 115, 130 |
+| `audio.muted` | false | |
+| `audio.music`, `effects`, `voices` | 0.5, 0.8, 0.8 | volume 0–1 |
+| `audio.menu.muted`, `repeat`, `shuffle` | false | the music player outside a run |
 
 ## 5. Run state (in memory)
 
@@ -67,7 +70,7 @@ The run holds: seed, day and minute, computer id, delivered and consumed mail an
 attempts with their drawn questions or levels and progress, carried items and inventory log,
 Reputation, social capital and awards per coworker, people seen, prompts frozen and answered, meetings with
 accepted/attended state, unlocked doors and floors, EP and PP per day, help cooldown, AI message
-count, NPC interaction log, explored rooms and encountered locks. A snapshot is taken each morning
+count, NPC interaction log, collectibles picked up, explored rooms and encountered locks. A snapshot is taken each morning
 so the Saves tab can return to it. Nothing of a run survives leaving the scenario.
 
 ## 6. What is stored

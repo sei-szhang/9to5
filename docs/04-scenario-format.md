@@ -6,6 +6,12 @@ ranges; this document gives the meaning and the cross-file rules. The building f
 [`blueprint-spec/`](blueprint-spec/README.md). For a diagram of how the files depend on each other
 see [`scenario-map.md`](scenario-map.md) (the Scenario Editor shows it behind its Help button).
 
+**Contents:** [Words](#words-we-use) · [Layout](#layout) · [Package](#the-scnr-file) ·
+[Manifest elements](#manifest-elements) · [Library elements](#library-elements) ·
+[Rules across files](#rules-across-files) · [Writing a scenario](#how-to-write-a-scenario) ·
+[For an AI](#for-an-ai-writing-a-scenario) · [Coverage](#the-full-scenario-test-and-its-coverage) ·
+[Test scenarios](#test-scenarios)
+
 ## Words we use
 
 A scenario has three **sections**, and each section holds **elements** (one JSON file each, plus the
@@ -215,6 +221,15 @@ The Full Scenario Test's package and its variants file, shortened:
 }
 ```
 
+A file the package names
+that is missing, a wrong path, a duplicate variant id or a start room with no start computer are
+reported when the scenario loads (Scenario Inspector, Play). Play uses the variant picked in the
+lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&avatar=joy`; `avatar` may be left out).
+
+## Manifest elements
+
+What `cfg/` files can do, beyond what their schemas say.
+
 ### Daily objectives
 
 `objectives` lists at most one entry per weekday; a day left out asks for nothing. A day that is
@@ -245,11 +260,6 @@ that object. A variant's `config.endings` names a `9to5-endings` file:
 item of the set found, in this run or an earlier one). The ending shows on the
 last day's scorecard when that day is passed.
 
-A file the package names
-that is missing, a wrong path, a duplicate variant id or a start room with no start computer are
-reported when the scenario loads (Scenario Inspector, Play). Play uses the variant picked in the
-lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&avatar=joy`; `avatar` may be left out).
-
 ### Objects with games
 
 The setup's optional `objectTasks` gives placed furnishings a minigame (doc 05 §7). Each names a
@@ -278,47 +288,6 @@ The setup's optional `minigameText` gives games the scenario's own words: entrie
 `title` (up to 40 characters) and `line` (up to 100). `"minigameLogo": true` shows the picture
 layout's `desktopImageId` behind the games too.
 
-## Which element uses which
-
-A schema's top-level `x-uses` lists the formats whose ids or keys that file names. It is the one
-source of the editor's **Dependencies** buttons and the arrows of the Help map; scenario files do
-not repeat it (an AI reads a scenario's actual links from its config files). Add to it when a schema
-gains a field that names something in another element. The variants schema is generated, so its list
-is `variantsMeta` in `src/workweek/package.ts`.
-
-## Files and what they own
-
-| File | Owns | Resolves to |
-|---|---|---|
-| `bp/blueprint.json` | Building geometry, spaces, connections, start points | `blueprint-spec/` |
-| setup.json (version 3) | coworker placements and weekday offers, room/person/object aliases | Blueprint, furnishing layout, gameplay banks and player schedule |
-| furnishing-bank.json | Reusable furnishing types, metric footprints, collision and interaction metadata, and optional GLB paths | Bundled assets relative to the bank, or existing built-in visuals |
-| furnishings.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
-| decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
-| building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
-| access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
-| social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the coworker says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
-| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
-| dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices, optional `insight` | Personality or person IDs, follow-up pool IDs, and picture IDs |
-| trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
-| sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
-| task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
-| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
-| player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
-| gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
-| image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
-| pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}`, optional `days` | Image ids, blueprint rooms |
-| audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt, optional `credit` (who made it) | None |
-| sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
-| `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
-| endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
-| collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
-
-A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
-windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
-meters. `desktopImageId` (optional) names the image shown faintly behind the computer's desktop,
-such as the company's logo.
-
 ### Things of one day, hints and insights
 
 Three small options give players a reason to look around again (SCR-1061 to 1063):
@@ -333,7 +302,7 @@ Three small options give players a reason to look around again (SCR-1061 to 1063
   who has looked at that picture (it needs a `popup`). Until then the dialog says that a look around
   could give a better answer.
 
-## Music and sound
+### Music and sound
 
 `cfg/sounds.json` (`9to5-sound-layout`) says what plays; `lib/audio-bank.json`
 (`9to5-audio-bank`) holds the clips. Both are optional. A file that is there must be the kind
@@ -354,7 +323,7 @@ or a layout.
   person. A greeting plays when the player opens a coworker.
 - `mood` (layout) and each clip's `mood` go into the prompts an audio AI gets.
 
-## Building finishes
+### Building finishes
 
 The optional [finishes file](schemas/building-finishes.v1.schema.json) is named by a variant's `config.finishes`; without it the renderer's default colors apply. The decoration bank holds floor and wall color presets. The appearance file’s `buildingId` must equal the blueprint’s building ID. Its optional decoration-bank basename resolves relative to the appearance file. A default or room preset requires that bank. Reject duplicate or unknown floor/space overrides and unresolved preset IDs when validating an explicitly supplied appearance file.
 
@@ -373,19 +342,7 @@ paint. A blueprint connection of kind `window-door` is a single door with a wind
 locks and is named by Access like any door, and a little of the room behind it shows through the
 window while the door is shut or locked.
 
-## References and coordinates
-
-- Setup file references are JSON basenames, resolved relative to the setup. Packaged files are loaded as data. IDs for new content use lowercase kebab case. IDs from blueprint v1 are opaque and case-sensitive. Duplicate display labels are allowed.
-- A concrete space reference uses the setup building ID, floor ID and space ID. The same floor ID scopes entrance connection references. Layout and setup building IDs must equal the selected plan building ID. Preserve IDs during compile and rendering, including original IDs where runtime IDs differ. 
-- Blueprint coordinates use meters, x right and y down. Convert placement centers and explicit approaches with the same plan-to-world transform used by the associated space. [Furnishing placement](#furnishing-placement) defines the room-relative option and asset alignment.
-- The furnishing layout places every object explicitly, including plants. The separate appearance file applies color presets to surfaces.
-- Keep instance IDs when moving or rotating an item. The floor plan continues to describe built geometry. Game content remains in the respective banks and setup.
-- A task can use a logical room, coworker or pickup key independently of the building. These aliases are resolved once against setup. Unknown targets are errors, with no silent substitute room.
-- A task may list `requires` (task ids finished first; no cycles, not on meeting tasks) and an `epicId`. Epics are declared in the task bank (`epics`: id, name, description, optional `reward` with `ep`, `pp`, `unlock`), paid once when all their tasks are finished. A finished task only makes the next offer available: each step still needs a mail or coworker offer that comes late enough.
-- All weekday arrays contain five unique entries, Monday through Friday. A coworker's omitted daily offer is ambient only. Exactly one offer may exist for a single coworker and day. The authored schedule allows zero or more fixed-time email records and a meeting candidate pool with an explicit draw count.
-- All content IDs are unique within their collection. Question choice IDs and line IDs are local to their parent. Meeting candidate and email/offer occurrence IDs in the player schedule are unique across the week. Coworker offer IDs are derived deterministically from coworker instance ID and weekday. Meeting task instance IDs use occurrence ID plus task index. Reusing a task template produces a distinct attempt for each offer.
-
-## Furnishing placement
+### Furnishing placement
 
 Schemas: [furnishing bank v2](schemas/furnishing-bank.v2.schema.json) and [furnishing layout v2](schemas/furnishing-layout.v2.schema.json).
 
@@ -399,7 +356,7 @@ Schemas: [furnishing bank v2](schemas/furnishing-bank.v2.schema.json) and [furni
 
 **Fit.** The percentages select a point. Validate the entire rotated, scaled footprint against the actual room polygon, solid neighbors, and accessible door clearance in the app. A percentage point can lie outside an irregular room. Diagnose the offending placement if it cannot fit. Placement code does not silently move or resize it.
 
-## Walking coworkers
+### Walking coworkers
 
 A coworker placement may add `walk`; without it the coworker stays at `at` all day.
 
@@ -418,7 +375,7 @@ A coworker placement may add `walk`; without it the coworker stays at `at` all d
 - Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
 - A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.
 
-## Wandering coworkers
+### Wandering coworkers
 
 A coworker without a `walk` may add `"wander": true`. Instead of standing at `at` all day they stroll
 now and then (every 4 to 14 real seconds, at 0.8 m/s) to another free spot in their own room, never
@@ -426,7 +383,19 @@ leaving it. They start the day at `at`, which must be free floor, do not block t
 the player and stop when clicked, like a walker. A coworker a task sends the player to may wander,
 since they stay in their room. `wander` and `walk` together are an error.
 
-## Social questions
+### Greeting coworkers
+
+A coworker placement may add `"greets": true`. Once per game day that coworker says hello to the player, with no LLM: a bubble over their head and a line in the chat.
+
+- A coworker who is walking greets when the player enters their frontal cone (35° either side, 4 m, same room). One who stands still (or is between walks) greets when the player is within 2.5 m in the same room.
+- The line is drawn from the dialogue bank line pools with `"use": "greeting"` for the person, or else for their personality (all such pools are merged). Each greeter needs at least one of them with lines.
+- Every greeting says the player's first name. A line that does not hold it (write `{first}` to place it) starts with it, as "Juno! Good shoes today."
+- A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
+- Coworkers also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` are used (dated lines are hints for the player). `{first}`, `{last}` and `{player}` then name the coworker greeted, and a line without their first name starts with it.
+
+## Library elements
+
+### Social questions
 
 A coworker asks their own questions when they have any, else their type's, else the ones that name
 nobody. Give each at least three, since a coworker asks three per run.
@@ -443,7 +412,7 @@ worst, and a poor one may be negative. A type without `socialCapital` then takes
 
 Without results the three ranges are mapped to the answers at random on the run seed.
 
-## Personality types
+### Personality types
 
 A personality has an `id`, a `label` and what it stands for:
 
@@ -479,21 +448,66 @@ Greetings, work talks and the AI chat manner follow the personality unless the p
 - `manner` on a person (people bank, up to 240 characters) replaces the personality label in chat prompts.
 - A greeting pool or work prompt in the dialogue bank names exactly one of `personalityId` and `personId`. A person who has greeting pools of their own uses only those; the same goes for work prompts. Meeting questions do not count.
 
-## Greeting coworkers
+## Rules across files
 
-A coworker placement may add `"greets": true`. Once per game day that coworker says hello to the player, with no LLM: a bubble over their head and a line in the chat.
+### Which element uses which
 
-- A coworker who is walking greets when the player enters their frontal cone (35° either side, 4 m, same room). One who stands still (or is between walks) greets when the player is within 2.5 m in the same room.
-- The line is drawn from the dialogue bank line pools with `"use": "greeting"` for the person, or else for their personality (all such pools are merged). Each greeter needs at least one of them with lines.
-- Every greeting says the player's first name. A line that does not hold it (write `{first}` to place it) starts with it, as "Juno! Good shoes today."
-- A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
-- Coworkers also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` are used (dated lines are hints for the player). `{first}`, `{last}` and `{player}` then name the coworker greeted, and a line without their first name starts with it.
+A schema's top-level `x-uses` lists the formats whose ids or keys that file names. It is the one
+source of the editor's **Dependencies** buttons and the arrows of the Help map; scenario files do
+not repeat it (an AI reads a scenario's actual links from its config files). Add to it when a schema
+gains a field that names something in another element. The variants schema is generated, so its list
+is `variantsMeta` in `src/workweek/package.ts`.
 
-## Validation beyond JSON Schema
+### Files and what they own
+
+| File | Owns | Resolves to |
+|---|---|---|
+| `bp/blueprint.json` | Building geometry, spaces, connections, start points | `blueprint-spec/` |
+| setup.json (version 3) | coworker placements and weekday offers, room/person/object aliases | Blueprint, furnishing layout, gameplay banks and player schedule |
+| furnishing-bank.json | Reusable furnishing types, metric footprints, collision and interaction metadata, and optional GLB paths | Bundled assets relative to the bank, or existing built-in visuals |
+| furnishings.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
+| decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
+| building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
+| access.json | Optional. Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
+| social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the coworker says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
+| dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices, optional `insight` | Personality or person IDs, follow-up pool IDs, and picture IDs |
+| trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
+| sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
+| task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
+| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
+| player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
+| gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
+| image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
+| pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}`, optional `days` | Image ids, blueprint rooms |
+| audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt, optional `credit` (who made it) | None |
+| sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
+| `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
+| endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
+| collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
+
+A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
+windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
+meters. `desktopImageId` (optional) names the image shown faintly behind the computer's desktop,
+such as the company's logo.
+
+### References and coordinates
+
+- Packaged files are loaded as data. IDs for new content use lowercase kebab case. Blueprint IDs are opaque and case-sensitive. Duplicate display labels are allowed.
+- A concrete space reference uses the setup building ID, floor ID and space ID. The same floor ID scopes entrance connection references. Layout and setup building IDs must equal the selected plan building ID. Preserve IDs during compile and rendering, including original IDs where runtime IDs differ. 
+- Blueprint coordinates use meters, x right and y down. Convert placement centers and explicit approaches with the same plan-to-world transform used by the associated space. [Furnishing placement](#furnishing-placement) defines the room-relative option and asset alignment.
+- The furnishing layout places every object explicitly, including plants. The separate appearance file applies color presets to surfaces.
+- Keep instance IDs when moving or rotating an item. The floor plan continues to describe built geometry. Game content remains in the respective banks and setup.
+- A task can use a logical room, coworker or pickup key independently of the building. These aliases are resolved once against setup. Unknown targets are errors, with no silent substitute room.
+- A task may list `requires` (task ids finished first; no cycles, not on meeting tasks) and an `epicId`. Epics are declared in the task bank (`epics`: id, name, description, optional `reward` with `ep`, `pp`, `unlock`), paid once when all their tasks are finished. A finished task only makes the next offer available: each step still needs a mail or coworker offer that comes late enough.
+- All weekday arrays contain five unique entries, Monday through Friday. A coworker's omitted daily offer is ambient only. Exactly one offer may exist for a single coworker and day. The authored schedule allows zero or more fixed-time email records and a meeting candidate pool with an explicit draw count.
+- All content IDs are unique within their collection. Question choice IDs and line IDs are local to their parent. Meeting candidate and email/offer occurrence IDs in the player schedule are unique across the week. Coworker offer IDs are derived deterministically from coworker instance ID and weekday. Meeting task instance IDs use occurrence ID plus task index. Reusing a task template produces a distinct attempt for each offer.
+
+### Validation beyond JSON Schema
 
 Reject missing or incompatible files, duplicate IDs and weekdays, unresolved references, unknown game modules, invalid reward/reputation ranges, invalid question answer keys, invalid Sudoku solution grids or givens that disagree with the reference solution, empty or too-small task pools, and deadlines that are not strictly later than the offer time or are after 17:00. For a coworker slot use 09:00 as the earliest possible appearance. For meeting candidates enforce valid durations, earliest workday start, and latest end at 16:30. An invitation references a same-day candidate and must arrive before that candidate starts. A coworker day may offer a same-day candidate with `meetingOffer`. A candidate that neither an email nor a coworker offers gets an Inbox invitation written by the game at `appearsAt` (from 09:00, before its start; default 09:00). A meeting is on the calendar only once accepted.
 
-Require at least one accessible author-marked workstation with a standable approach. Require all active coworkers, pickup points, refill and restroom approaches, and meeting entrances to be reachable from each candidate start under the game's actual navigation rules and collision footprints. Validate furnishing footprints and approaches against plan geometry and other solids. Validate that an entrance connection touches its referenced room and has a walkable approach. Gaps, restricted rooms, and unmapped IDs need diagnostics naming the file and affected ID. 
+Require at least one accessible author-marked workstation with a standable approach. Require all active coworkers, pickup points and meeting entrances to be reachable from each candidate start under the game's actual navigation rules and collision footprints. Validate furnishing footprints and approaches against plan geometry and other solids. Validate that an entrance connection touches its referenced room and has a walkable approach. Gaps and unmapped IDs need diagnostics naming the file and affected ID. 
 
 **Access.** Anything not listed is closed, unlocked and accessible. The softlock check reports an
 **error** only when the player is truly stuck (start floor closed, or the start room can never be
@@ -503,13 +517,34 @@ joining window. Problems name the file and the id. Saving refuses any broken ref
 `.scnr` names that is missing, a failed schema, an unknown id or room, a missing start room, an
 invalid GLB).
 
-## Deterministic selection and availability
+### Deterministic selection and availability
 
 - Initialize a seeded run from a stable ordered candidate list. Derive random streams or persisted draws scoped by logical event, such as an offer ID. Unrelated ambient interactions must not change calendar or task selections.
 - Fixed selectors preserve authored order. Draw selectors filter by the listed game type or trivia taxonomy and optional difficulty, then sample the declared count without replacement within that task. Across tasks, prefer unseen items when possible and allow reuse when the bank is too small; explicit selections override that preference. If a task pool cannot supply its count before applying any cross-task preference, fail setup validation. Persist the selected task data/IDs by instance and restore the same results on reload or reopen.
 - Pick one eligible authored computer at run start. Reuse its approach and instance all week. The blueprint start list is for blueprint-only play.
 - Each day draw the specified count of meeting candidates, which may overlap. Sort eligible candidates by ID, seed-shuffle, and take the first ones. Reject a count larger than the pool. Save selected IDs for the week. An invitation to an unselected occurrence is suppressed. Calendar is a view of the selected occurrences.
 - Resolve timed Inbox offers and coworker schedules from authored entries. Runtime randomizes eligible puzzle, question and conversation content and the candidate meetings. It keeps email times, furniture, finishes and coworker positions fixed. It does not generate new levels or resample a previously shown offer. See doc 05 §8 for the answered-prompt exception.
+
+## How to write a scenario
+
+1. Start from a copy of the Full Scenario Test or **Create scenario**. Load the blueprint by itself and check the architecture and IDs.
+2. Author the furnishing bank and fixed layout. Walk from each starting office to every interactive approach and test doors. Iterate on furnishing layout independently of the work schedule. Assign color presets with the separate building finishes file. Keep physical decor in the furnishing layout. Use plans, dimensions and stable placement IDs to describe wanted changes.
+3. Add fictional people and personality types (a label with `capital` or `capitals`). Use one distinct work stance per personality and author plausible tradeoffs with both positive and negative Reputation choices. Add ambient and follow-up lines in their own role-specific pools. Avoid a universal “correct” Reputation response.
+4. Author clearly tagged trivia and use prebuilt puzzle banks. Five plausible choices with one clear answer, an explanation, and a source when applicable make factual questions reviewable. Fit question subject and wording to the task context. Minigames need no authoring: name a game and a difficulty (doc 05 §7).
+5. Create reusable tasks first, then wire them to weekday Inbox or coworker offers with visible deadlines. Put times and allowed meeting candidates in the player schedule, and room bindings and coworker offers in the setup. Chain tasks with `requires` and group them with `epicId` and an entry in `epics`; offer each step on the same day as, or after, the step before it. Offer meetings with an email (`meetingCandidateId`) or a coworker day (`meetingOffer`); only accepted meetings reach the calendar, and meetings may overlap.
+6. Validate before sharing it. Test with fixed selections first, then add banks large enough for seeded variety. Load different seeds to verify diversity while the fixed layout stays consistent.
+7. Keep authorship and runtime separate. An AI can propose or generate bank data offline during authoring. A reviewer approves accuracy, fairness, level solutions and tone. Player Chat and Help are runtime features. They have no role in authoring puzzle or trivia banks.
+
+## For an AI writing a scenario
+
+1. Make one folder named in lower-case words with dashes (`my-office`).
+2. Write the blueprint by `blueprint-spec/authoring-handoff.md` as `bp/blueprint.json`, the banks
+   into `lib/` and the Manifest elements into `cfg/` by "How to write a scenario" above. The setup is
+   version 3: leave out `files` and `puzzleBanks` (they are in the `.scnr`), and building finishes
+   need no `decorationBank` field.
+3. Write `my-office.scnr` as above, with at least one variant. Do not copy counts or element lists
+   into it.
+4. Return the folder as separate files with their paths, or as a .zip of the folder.
 
 ## The Full Scenario Test and its coverage
 
@@ -549,24 +584,3 @@ Check a package with the Scenario Inspector, which lists every problem.
 ## Test scenarios
 
 Besides the Full Scenario Test, `content/test/` holds one small "Test: …" scenario per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning. They use the Full Scenario Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one coworker, work-talk prompt, task and quiz question, so a scenario that uses none of one keeps a single quiet one. A change to a built-in scenario sets `modified` in its `.scnr` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
-
-## How to write a scenario
-
-1. Start from a copy of the Full Scenario Test or **Create scenario**. Load the blueprint by itself and check the architecture and IDs.
-2. Author the furnishing bank and fixed layout. Walk from each starting office to every interactive approach and test doors. Iterate on furnishing layout independently of the work schedule. Assign color presets with the separate building finishes file. Keep physical decor in the furnishing layout. Use plans, dimensions and stable placement IDs to describe wanted changes.
-3. Add fictional people and personality types (a label with `capital` or `capitals`). Use one distinct work stance per personality and author plausible tradeoffs with both positive and negative Reputation choices. Add ambient and follow-up lines in their own role-specific pools. Avoid a universal “correct” Reputation response.
-4. Author clearly tagged trivia and use prebuilt puzzle banks. Five plausible choices with one clear answer, an explanation, and a source when applicable make factual questions reviewable. Fit question subject and wording to the task context. For minigames, use the supplied fixtures or offline banks and generators (doc 05 §7).
-5. Create reusable tasks first, then wire them to weekday Inbox or coworker offers with visible deadlines. Put actual times, room bindings, allowed meeting candidates and task availability in setup files. Chain tasks with `requires` and group them with `epicId` and an entry in `epics`; offer each step on the same day as, or after, the step before it. Offer meetings with an email (`meetingCandidateId`) or a coworker day (`meetingOffer`); only accepted meetings reach the calendar, and meetings may overlap.
-6. Validate before sharing it. Test with fixed selections first, then add banks large enough for seeded variety. Load different seeds to verify diversity while the fixed layout stays consistent.
-7. Keep authorship and runtime separate. An AI can propose or generate bank data offline during authoring. A reviewer approves accuracy, fairness, level solutions and tone. Player Chat and Ask for help are runtime features. They have no role in authoring puzzle or trivia banks.
-
-## For an AI writing a scenario
-
-1. Make one folder named in lower-case words with dashes (`my-office`).
-2. Write the blueprint by `blueprint-spec/authoring-handoff.md` as `bp/blueprint.json`, the banks
-   into `lib/` and the Manifest elements into `cfg/` by "How to write a scenario" above. The setup is
-   version 3: leave out `files` and `puzzleBanks` (they are in the `.scnr`), and building finishes
-   need no `decorationBank` field.
-3. Write `my-office.scnr` as above, with at least one variant. Do not copy counts or element lists
-   into it.
-4. Return the folder as separate files with their paths, or as a .zip of the folder.

@@ -2,6 +2,14 @@
 
 What happens in a run. The files that configure it are in doc 04; the screens are in docs 06 and 09.
 
+**Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The computer](#3-the-computer) ·
+[4 Tasks](#4-tasks) · [5 Help](#5-help) · [6 Access and places](#6-objectives-access-and-places) ·
+[7 Minigames](#7-minigames) · [8 Coworkers](#8-coworkers) ·
+[9 Objectives and endings](#9-daily-objectives-going-home-endings) ·
+[10 Marks and notices](#10-marks-and-notices) · [11 Meetings](#11-meetings) ·
+[12 Collectibles](#12-collectibles-and-discovery) · [13 Auto play and hints](#13-auto-play-and-hints) ·
+[14 Character sheet](#14-character-sheet) · [15 Music and sound](#15-music-and-sound)
+
 ## 1. A run
 
 - The player picks a scenario, an avatar and a variant. The avatar is who they are (name, looks and
@@ -53,11 +61,20 @@ added. The results show earned, already banked and added. There is nothing to sp
 
 ## 3. The computer
 
-Click the computer (within 1.8 m). Apps: **Inbox** (mail, task offers, meeting invitations),
-**Tasks** (the task list), **AI Chat**, **Help!** (short paged manual that fits its window), and
-**Go home** when allowed (§9). AI Chat needs an LLM; it gets only the day and time, the player,
-the place, active tasks and deadlines, EP, PP, Reputation, time left and the last five events, has a
-"How am I doing?" button, stamps each line with in-game time and cannot change the game.
+Click the computer (within 1.8 m). Its desktop shows its own apps, then a line, then the Menu's
+windows as apps:
+
+- **Inbox** (mail, task offers, meeting invitations), **Go home** when allowed (§9), **Help!** (short
+  paged manual that fits its window) and **AI Chat**. AI Chat needs an LLM; without one it is grayed
+  out and says "No LLM API". It gets only the day and time, the player, the place, active tasks and
+  deadlines, EP, PP, Reputation, time left and the last five events, has a "How am I doing?" button,
+  stamps each line with in-game time and cannot change the game.
+- **Map**, **Tasks**, **Calendar**, **People** and **Me**: the same windows as the Menu's, with the
+  same names. The clock stays stopped.
+
+× and Esc leave an app for the desktop, and the desktop for the game; no app has a Back button. "Go
+here" on the map and Teleport in the Calendar close the computer. Behind the desktop is the
+scenario's picture (`desktopImageId` of its picture layout), faint, or a plain "9to5" mark.
 
 The Inbox opens with no mail selected, so the newest stays unread until picked. Read or unread is
 shown as before; mail from earlier days is grayed in the list, and mail that still has a button to
@@ -307,8 +324,34 @@ what is above its best. The full map shows a bar per floor and shades the rooms 
 rooms counted are those the player can ever reach: a room with no door, or behind a lock that never
 opens, does not count. Nothing needs configuring.
 
-## Auto play and hints
+## 13. Auto play and hints
 
-The task list offers both (docs/autoplay.md). Auto play walks and does each step toward the day's
+The task list offers both ([how the planner decides](autoplay.md)). Auto play walks and does each step toward the day's
 objectives, leaving other work alone, until the player moves or clicks; the day results still wait for the player. Its first start in a run asks to confirm,
 because EP and PP from that run are not recorded. A hint says the next step, marks the place and shares the help cooldown.
+
+## 14. Character sheet
+
+**Me** (H, or the app on the computer) shows the help cooldown (§5) as a bar at the top right and has
+these tabs:
+
+- **Identity:** height, size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"; the
+  face is in the picture), then EP, PP, Reputation and social capital, with a row of awards per
+  coworker (§8).
+- **Inventory:** what is carried now and the pick-up, delivery and drop log.
+- **Collectibles:** only where the scenario has some (§12).
+- **Encounters:** the log of dealings with coworkers.
+- **Stats:** the scorecard so far, including AI messages.
+
+## 15. Music and sound
+
+- **Music** plays per floor where the scenario's sound layout names a track (doc 04). Outside a run
+  the built-in tracks play.
+- **Events** of a run (doors, stairs, mail, finished tasks, points, meetings) each have a sound, the
+  scenario's own or a built-in one. A coworker greets with a short wordless voice when opened.
+- **The interface** has fixed sounds that a scenario does not name: opening an app (a double click),
+  a tab or switch in a window (a soft key), finding a collectible (one for a first find, another for
+  a repeat), picking up a task item (with a notice, by hand or by auto play) and the moves and
+  results in minigames.
+
+Volumes and mute are in Settings; the interface sounds follow the effects volume.

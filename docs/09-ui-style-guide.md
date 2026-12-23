@@ -8,7 +8,7 @@ Enough to rebuild an interface that looks like 9to5. Exact values are in `src/ui
 
 Two looks. **Menus and editors** read like an office directory on plan paper: white, thin rules,
 purple accent, plenty of space. **In play**, dark translucent panels float over a bright low-poly
-office, with white windows for anything you read or answer. Friendly, flat, no gradients, no
+office, with solid windows for anything you read or answer. Friendly, flat, no gradients, no
 images or web fonts, emoji only as small notice icons.
 
 ## 2. Tokens
@@ -97,12 +97,13 @@ vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
 
 ## 5. Windows in play
 
-Anything read or answered is a **white** window with a colored title bar and 10 px frame (radius
-12), at most 720 × 480 px: computer `#1f4e79` bar (frame `#1b2f45`), coworker brown `#5a3a1e` with a
+Anything read or answered is a window with a colored title bar and 10 px frame (radius 12), at most
+720 × 480 px. Its body follows the light or dark theme (§2), with task labels lightened in dark mode;
+title bars and minigame pieces keep their own colors. Bars: computer `#1f4e79` bar (frame `#1b2f45`), coworker brown `#5a3a1e` with a
 serif face, task and minigame green `#1e4a2b`. Meeting, task list and calendar follow the same
 pattern. Desktop apps are 52 px rounded purple icons (`#7e57c2`) with labels. Availability badges:
 chat `#3d4652`, work talk `#2e6b57`, task `#8a5a14`, meeting `#5e35b1`, each with icon and text.
-Offers are pale cards (`#f1f3f6`). Work talk odds sit on a white
+Offers are cards on the sunken color. Work talk odds sit on a white
 strip in each answer: green `#1f7a3d` gain, red-striped loss, percent inside each part, "▲ +N" and
 "−N ▼" at the ends. In the character sheet, Social capital, "Carrying now" and "Log" are each a
 bordered box. Minigame pieces use `#1d4ed8` for player entries.
@@ -124,8 +125,8 @@ headings), tight padding, small avatar and minimap, camera buttons three to a ro
 bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between
 the popup lines, controls ≥ 24 px with little room around the text (close buttons 26 px),
 each task a block of its own on upright phones so that nothing is cut off, the clock bar 14 rem wide
-and clear of the right edge. Toasts sit under the stat box, beside the minimap, and mail and
-reward toasts wait while a window is open. Tables of scenarios become cards. iOS is kept from
+and clear of the right edge. Toasts sit at the bottom right above the clock, small (two lines at most for mail and rewards),
+and mail and reward toasts wait while a window is open. Tables of scenarios become cards. iOS is kept from
 enlarging text or zooming into a focused field. Nothing may overflow the window
 (`tools/smoke-mobile.mjs` checks this).
 

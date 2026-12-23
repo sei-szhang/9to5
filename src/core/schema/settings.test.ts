@@ -14,7 +14,7 @@ describe("Settings schema (doc 03 §5)", () => {
         cameraRotationSpeed: 1,
         perfStats: false,
       },
-      game: { dayLengthMinutes: 6 },
+      game: { speed: "normal" },
       audio: {
         muted: false,
         music: 0.5,

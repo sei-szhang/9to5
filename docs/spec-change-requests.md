@@ -2280,6 +2280,26 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human request.
 - Impact on other modules / phases: a week played by auto play ends with fewer points.
 
+## SCR-1110: A game speed setting replaces the day length
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 03-data-model.md (settings), 05-gameplay.md, 06-screens-and-editor.md.
+- Change: `game.dayLengthMinutes` (1–60) is replaced by `game.speed` (five steps, ×0.6 to ×1.4,
+  default normal). The factor scales the whole world's time, not only the clock, and can be changed
+  in a run. A stored day length is dropped, so those players start at normal.
+- Reason: human request; a faster clock without faster walking could make a scenario impossible.
+- Impact on other modules / phases: none on scenarios.
+
+## SCR-1111: Coworkers greet each other
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (greeting coworkers), 05-gameplay.md.
+- Change: bubble-only hellos between coworkers, from the greeting pools, by first name.
+- Reason: human request.
+- Impact on other modules / phases: none on data formats.
+
 ## SCR-1122: The audio preview lists music and sounds apart
 
 - Date / milestone: 2026-12-23 / testing feedback.
@@ -2310,6 +2330,17 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   pale hair and clothes show on the white. The look fields are unchanged.
 - Reason: human request; the human picked this option from three mock-ups.
 - Impact on other modules / phases: none on scenarios or saved data.
+
+## SCR-1170: Two menu tracks by Claude
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (music and sound), 06-screens-and-editor.md.
+- Change: the menu playlist gains "Paper Trail" and "Window Seat", credited to Claude, under the
+  ids `game-paper-trail` and `game-window-seat`. They follow the main menu music brief and are
+  synthesized by `tools/make-music.mjs`. SCR-821 had all music coming from other AIs.
+- Reason: human request.
+- Impact on other modules / phases: the built file grows by about 2.5 MB.
 
 ## SCR-1130: Leaving a run asks first
 

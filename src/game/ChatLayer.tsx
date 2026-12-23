@@ -43,7 +43,10 @@ export interface ChatLayerProps {
   /** Counts up each time something else (the start menu) asks to open the chat. */
   readonly openSignal?: number;
   /** Filled with a function that shows a coworker's greeting (bubble and chat line, SCR-170). */
-  readonly greetSink?: { current: ((personId: string, text: string) => void) | undefined };
+  readonly greetSink?: {
+    /** `overheard`: said to another coworker, so it gets a bubble and no chat line. */
+    current: ((personId: string, text: string, overheard?: boolean) => void) | undefined;
+  };
   /** Filled with this screen's chat log, so a reloaded day can put it back (SCR-781). */
   readonly logSink?: { current: ChatController | undefined };
   /** Filled with a function that shows the player's thought (SCR-854). */
@@ -102,8 +105,9 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
   useEffect(() => {
     const sink = latest.current.greetSink;
     if (sink)
-      sink.current = (id, text) => {
-        chat.greet(id, text);
+      sink.current = (id, text, overheard) => {
+        if (overheard) chat.mutter(id, text);
+        else chat.greet(id, text);
       };
     return () => {
       if (sink) sink.current = undefined;

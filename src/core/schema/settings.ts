@@ -11,6 +11,22 @@ export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
 /** Play-screen UI scale choices: automatic, or a fixed percentage (SCR-250). */
 export const UI_SCALES = ["auto", "80", "90", "100", "115", "130"] as const;
 
+/**
+ * How fast a run plays (SCR-1110): the clock and everything that moves in the world run at this
+ * factor of normal speed, so what fits into a game hour is the same at every setting.
+ */
+export const GAME_SPEEDS = ["very-slow", "slow", "normal", "fast", "very-fast"] as const;
+/** One step of the game speed slider. */
+export type GameSpeed = (typeof GAME_SPEEDS)[number];
+/** What each speed multiplies the world's time by. */
+export const GAME_SPEED_FACTORS: Readonly<Record<GameSpeed, number>> = {
+  "very-slow": 0.6,
+  slow: 0.8,
+  normal: 1,
+  fast: 1.2,
+  "very-fast": 1.4,
+};
+
 /** Endpoint is empty (not configured) or an http(s) URL. */
 const endpointSchema = z
   .string()
@@ -50,7 +66,7 @@ export const settingsSchema = z.object({
     .prefault({}),
   game: z
     .object({
-      dayLengthMinutes: z.number().min(1).max(60).default(6),
+      speed: z.enum(GAME_SPEEDS).default("normal"),
       seed: z.number().int().nonnegative().optional(),
     })
     .prefault({}),

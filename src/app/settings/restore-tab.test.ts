@@ -8,7 +8,7 @@ describe("restoreTab (Restore defaults)", () => {
     s.llm.endpoint = "http://example.test";
     s.graphics.quality = "low";
     s.ui.scale = "115";
-    s.game.dayLengthMinutes = 20;
+    s.game.speed = "fast";
     return s;
   };
 
@@ -16,10 +16,10 @@ describe("restoreTab (Restore defaults)", () => {
     const llm = restoreTab(changed(), "llm");
     expect(llm.llm).toEqual(defaultSettings().llm);
     expect(llm.graphics.quality).toBe("low");
-    expect(llm.game.dayLengthMinutes).toBe(20);
+    expect(llm.game.speed).toBe("fast");
 
     const game = restoreTab(changed(), "game");
-    expect(game.game.dayLengthMinutes).toBe(6);
+    expect(game.game.speed).toBe("normal");
     expect(game.llm.endpoint).toBe("http://example.test");
 
     const gfx = restoreTab(changed(), "graphics");
@@ -30,7 +30,7 @@ describe("restoreTab (Restore defaults)", () => {
   it("does not change the draft it is given", () => {
     const draft = changed();
     restoreTab(draft, "game");
-    expect(draft.game.dayLengthMinutes).toBe(20);
+    expect(draft.game.speed).toBe("fast");
   });
 });
 

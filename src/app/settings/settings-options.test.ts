@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { renderPixelRatio } from "../../render/renderer";
-import { DAY_LENGTH_STOPS, DEFAULT_DAY_MINUTES, dayLengthStop } from "../play/day-length";
+import { GAME_SPEED_FACTORS, GAME_SPEEDS, parseSettings } from "../../core";
 import { modelOptions } from "./ModelField";
 
 describe("settings options", () => {
-  it("puts the default day length in the middle of the slider", () => {
-    expect(DAY_LENGTH_STOPS[(DAY_LENGTH_STOPS.length - 1) / 2]).toBe(DEFAULT_DAY_MINUTES);
-    expect(DAY_LENGTH_STOPS[dayLengthStop(22)]).toBe(20);
+  it("offers five speeds around normal, 20% apart", () => {
+    expect(GAME_SPEEDS.map((v) => GAME_SPEED_FACTORS[v])).toEqual([0.6, 0.8, 1, 1.2, 1.4]);
+  });
+
+  it("starts a player with the old day length setting at normal speed", () => {
+    const loaded = parseSettings({ game: { dayLengthMinutes: 20, seed: 4 } });
+    expect(loaded.ok && loaded.value.game).toEqual({ speed: "normal", seed: 4 });
   });
 
   it("keeps the chosen model in the dropdown when the list does not have it", () => {

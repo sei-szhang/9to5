@@ -95,6 +95,8 @@ export interface PlayScreenProps {
   readonly start?: SessionOptions["start"];
   /** Real minutes per workday for the 9to5 clock; undefined = no clock. */
   readonly dayLengthMinutes?: number | undefined;
+  /** Game speed (SCR-1110): 1 is normal. */
+  readonly speed?: number | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;
   /** Work Week furnishings, coworkers and start computer (SCR-033). */
@@ -166,8 +168,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { props, events } = useEventfulProps(rawProps, hud);
   const o = useOverlayState(props.scenario !== undefined);
   const { paused, setPaused, chatOpen, menu, setMenu } = o;
-  useApplyGraphics(props.graphics, session);
-  const uiScale = useUiScale(props.graphics.uiScale);
+  const uiScale = useApplySettings(props, session);
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const sounds = useSounds(props.scenario, ww.run, props.volumes);
@@ -179,6 +180,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     setLoading,
     ...spotHandlers(props, recap, ww, sounds),
     greet: greet.say,
+    peerGreet: greet.overhear,
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
@@ -407,7 +409,15 @@ function useAssistedSession(
   hud: HudState | undefined,
   set: Pick<
     SessionSetters,
-    "setHud" | "setLoading" | "openSpot" | "see" | "pickup" | "enterRoom" | "sound" | "greet"
+    | "setHud"
+    | "setLoading"
+    | "openSpot"
+    | "see"
+    | "pickup"
+    | "enterRoom"
+    | "sound"
+    | "greet"
+    | "peerGreet"
   >,
 ): Assistance {
   const { session } = refs;
@@ -416,6 +426,7 @@ function useAssistedSession(
     scene: props.scene,
     run: ww.run,
     seed: props.seed,
+    speed: props.speed ?? 1,
     session,
     screen: {
       ...assistScreen(o, ww, recap, hud, props.held === true),
@@ -1012,6 +1023,7 @@ interface SessionSetters {
   readonly openMap: () => void;
   readonly openSpot: (id: string) => void;
   readonly greet: (id: string) => void;
+  readonly peerGreet: (id: string, text: string) => void;
   readonly sound: (sound: SessionSound) => void;
   readonly see: (ids: readonly string[]) => void;
   readonly pickup: (id: string) => void;
@@ -1045,12 +1057,18 @@ function useViewRefs(): {
 function useGreeting(run: WorkWeekRun | undefined): {
   /** What the chat fills: greetings and the run's thoughts (SCR-854) are drawn there. */
   readonly sinks: {
-    readonly greetSink: { current: ((id: string, text: string) => void) | undefined };
+    readonly greetSink: {
+      current: ((id: string, text: string, overheard?: boolean) => void) | undefined;
+    };
     readonly thoughtSink: { current: ((text: string) => void) | undefined };
   };
   readonly say: (id: string) => void;
+  /** One coworker greets another: a bubble only. */
+  readonly overhear: (id: string, text: string) => void;
 } {
-  const sink = useRef<((id: string, text: string) => void) | undefined>(undefined);
+  const sink = useRef<((id: string, text: string, overheard?: boolean) => void) | undefined>(
+    undefined,
+  );
   const latest = useRef(run);
   latest.current = run;
   const thoughts = useRef<((text: string) => void) | undefined>(undefined);
@@ -1066,6 +1084,9 @@ function useGreeting(run: WorkWeekRun | undefined): {
     say: (id) => {
       const line = latest.current?.greetingLine(id);
       if (line) sink.current?.(id, line.text);
+    },
+    overhear: (id, text) => {
+      sink.current?.(id, text, true);
     },
   };
 }
@@ -1184,7 +1205,7 @@ function useGameSession(
           playerColor: set.playerColor,
           onSpot: set.openSpot,
           onManual: set.manual,
-          onGreet: set.greet,
+          ...greetingHooks(set),
           onSound: set.sound,
           onSee: set.see,
           onPickup: set.pickup,
@@ -1192,6 +1213,7 @@ function useGameSession(
           stats: set.recap.stats,
           onDayEnd: set.recap.onDayEnd,
           dayLengthMinutes: props.dayLengthMinutes,
+          speed: props.speed,
           onHud: set.setHud,
           onNotice: props.onNotice,
           onFloorDiscovered: (name) => {
@@ -1227,6 +1249,26 @@ function useGameSession(
       cleanup?.();
     };
   }, [props.spec]);
+}
+
+/** The hellos the session reports: to the player, and between coworkers. */
+function greetingHooks(set: SessionSetters) {
+  return { onGreet: set.greet, onPeerGreet: set.peerGreet };
+}
+
+/**
+ * Display settings and the game speed reach a running session at once (SCR-1110); returns the
+ * interface scale.
+ */
+function useApplySettings(
+  props: PlayScreenProps,
+  session: { current: GameSession | undefined },
+): string | number {
+  useApplyGraphics(props.graphics, session);
+  useEffect(() => {
+    session.current?.setSpeed(props.speed ?? 1);
+  }, [props.speed]);
+  return useUiScale(props.graphics.uiScale);
 }
 
 /** Floor and room name sit on top of the minimap as one corner block (D-057). */

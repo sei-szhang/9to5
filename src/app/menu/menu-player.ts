@@ -18,6 +18,11 @@ export interface PlayerState {
   readonly on: boolean;
   /** True while something else is being listened to: the music waits and its keys are off. */
   readonly held: boolean;
+  /**
+   * True when the music should be heard but is not: the browser blocks sound until the first click
+   * or key, or something outside the game paused it (SCR-1320).
+   */
+  readonly silent: boolean;
 }
 
 /** The part of an audio element the player uses, so tests can pass their own. */
@@ -31,6 +36,10 @@ export interface AudioElement {
   readonly duration?: number;
   onended: ((ev: Event) => unknown) | null;
   onerror?: unknown;
+  onplaying?: unknown;
+  onpause?: unknown;
+  readonly paused?: boolean;
+  readonly ended?: boolean;
   play(): Promise<void>;
   pause(): void;
 }
@@ -48,7 +57,12 @@ export interface MenuSound {
  * order. It plays on every screen but a run; a browser lets it start at the first click, tap or key.
  */
 export class MenuPlayer {
-  private readonly current = signal<PlayerState>({ index: 0, on: true, held: false });
+  private readonly current = signal<PlayerState>({
+    index: 0,
+    on: true,
+    held: false,
+    silent: false,
+  });
   private element: AudioElement | undefined;
   private active = false;
   private sound: MenuSound = { volume: 0.5, muted: false, repeat: false, shuffle: false };
@@ -95,8 +109,10 @@ export class MenuPlayer {
     this.sync();
   }
 
+  /** The Play or Pause key. A silent player shows Play, so there it starts the music. */
   toggle(): void {
-    this.current.value = { ...this.current.value, on: !this.current.value.on };
+    const { on, silent } = this.current.peek();
+    this.current.value = { ...this.current.peek(), on: silent || !on, silent: false };
     this.sync();
   }
 
@@ -147,7 +163,33 @@ export class MenuPlayer {
     if (element !== this.element || !this.active || !on || held) return;
     this.failures += 1;
     if (this.failures < TRACKS.length) this.skip(1);
-    else this.element = undefined; // the next click tries again
+    else {
+      this.element = undefined; // the next click tries again
+      this.hush(true);
+    }
+  }
+
+  /** Notes whether the element that should be heard is. */
+  private hush(silent: boolean): void {
+    if (this.current.peek().silent !== silent)
+      this.current.value = { ...this.current.peek(), silent };
+  }
+
+  private wanted(): boolean {
+    const { on, held } = this.current.peek();
+    return this.active && on && !held;
+  }
+
+  /** Follows what the element really does: it can be refused, or paused from outside the game. */
+  private follow(element: AudioElement): void {
+    element.onplaying = () => {
+      if (element === this.element) this.hush(false);
+    };
+    element.onpause = () => {
+      // A track that ends pauses too, just before the next one starts.
+      if (element === this.element && element.paused !== false && !element.ended && this.wanted())
+        this.hush(true);
+    };
   }
 
   /** Starts or stops the element to match what is wanted. */
@@ -164,6 +206,7 @@ export class MenuPlayer {
       element.onended = () => {
         this.skip(1);
       };
+      this.follow(element);
       element.onerror = () => {
         this.failed(element);
       };
@@ -179,9 +222,14 @@ export class MenuPlayer {
       void element.play().then(
         () => {
           this.failures = 0;
+          this.hush(false);
           this.ahead();
         },
-        () => undefined,
+        () => {
+          // Not for a play() that a later pause or track change cut off.
+          if (element === this.element && element.paused !== false && this.wanted())
+            this.hush(true);
+        },
       );
     else element.pause();
   }
@@ -221,7 +269,7 @@ export function useMenuMusic(services: AppServices, route: Route, param: string 
   useEffect(() => {
     // The first click, tap or key lets the browser play; the player's own buttons act by themselves.
     const start = (e: Event): void => {
-      if (e.target instanceof Element && e.target.closest("[data-menu-player]")) return;
+      if (e.target instanceof Element && e.target.closest("[data-menu-player] button")) return;
       menuPlayer.sync();
     };
     const events = ["click", "keydown", "touchend"] as const;

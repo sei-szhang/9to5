@@ -1,0 +1,7 @@
+{
+  "format": "9to5-perks",
+  "version": 1,
+  "id": "test-perks",
+  "enabled": true,
+  "finishBonus": 0.2
+}

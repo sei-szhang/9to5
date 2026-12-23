@@ -83,7 +83,8 @@
         "pictures": "cfg/pictures.json",
         "sounds": "cfg/sounds.json",
         "endings": "cfg/endings.json",
-        "collectibles": "cfg/collectibles.json"
+        "collectibles": "cfg/collectibles.json",
+        "perks": "cfg/perks.json"
       }
     },
     {
@@ -184,7 +185,8 @@
         "pictures": "cfg/pictures.json",
         "sounds": "cfg/sounds.json",
         "endings": "cfg/endings.json",
-        "collectibles": "cfg/collectibles.json"
+        "collectibles": "cfg/collectibles.json",
+        "perks": "cfg/perks-bob.json"
       }
     }
   ]

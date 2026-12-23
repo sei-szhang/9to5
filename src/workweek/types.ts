@@ -1,3 +1,4 @@
+import type { PerksConfig } from "./perks";
 import type { PictureSpec } from "../world";
 /**
  * Work Week content as the game reads it (docs/04-scenario-format.md). The JSON schemas in
@@ -124,6 +125,7 @@ export interface ScenarioPaths {
   readonly socialQuestionBank?: string;
   readonly endings?: string;
   readonly collectibles?: string;
+  readonly perks?: string;
 }
 
 /**
@@ -705,6 +707,8 @@ export interface ScenarioFiles {
   readonly endings?: EndingsConfig | undefined;
   /** Things hidden in the building (SCR-1070). */
   readonly collectibles?: CollectiblesConfig | undefined;
+  /** Perks to buy with EP (SCR-1290). */
+  readonly perks?: PerksConfig | undefined;
   readonly decorationBank: DecorationBank | undefined;
   readonly imageBank: ImageBank | undefined;
   readonly pictures: PictureLayout | undefined;

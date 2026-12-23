@@ -68,6 +68,8 @@ export function truncateBubble(text: string, max = BUBBLE_MAX_CHARS): string {
 export interface ChatCone {
   readonly floorId: string;
   readonly origin: Vec2;
+  /** Projecting voice (SCR-1300): it also reaches people in other rooms. */
+  readonly throughWalls?: boolean;
   /** True when a plan point lies in the cone. */
   readonly contains: (p: Vec2) => boolean;
 }
@@ -81,10 +83,12 @@ export function nearestInCone(
   roomId: string | undefined,
   people: readonly ChatPerson[],
 ): ChatPerson | undefined {
-  if (roomId === undefined) return undefined;
+  const around = cone.throughWalls === true;
+  if (roomId === undefined && !around) return undefined;
   let best: { p: ChatPerson; d: number } | undefined;
   for (const p of people) {
-    if (p.floorId !== cone.floorId || p.roomId !== roomId || !cone.contains(p.position)) continue;
+    if (p.floorId !== cone.floorId || (!around && p.roomId !== roomId)) continue;
+    if (!cone.contains(p.position)) continue;
     const d = Math.hypot(p.position[0] - cone.origin[0], p.position[1] - cone.origin[1]);
     if (!best || d < best.d) best = { p, d };
   }

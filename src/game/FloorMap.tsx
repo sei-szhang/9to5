@@ -9,6 +9,7 @@ import {
   type MinimapTransform,
 } from "../render";
 import { MapLegend, type MapSymbol } from "../ui";
+import { mapLegend } from "./perks-in-play";
 import { AppWindow } from "./AppWindow";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
 import { CountBar } from "./CountBar";
@@ -132,7 +133,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
         </div>
         <FloorStatusNote session={session} floorId={floorId} />
         <Explored session={session} floorId={floorId} />
-        <MapLegend symbols={MAP_SYMBOLS} />
+        <MapLegend {...mapLegend(MAP_SYMBOLS, session.perks)} />
       </div>
     </AppWindow>
   );

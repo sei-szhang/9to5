@@ -541,6 +541,10 @@
               "collectibles": {
                 "type": "string",
                 "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"
+              },
+              "perks": {
+                "type": "string",
+                "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"
               }
             },
             "required": [
@@ -579,6 +583,7 @@
     "9to5-sound-layout",
     "9to5-access",
     "9to5-endings",
-    "9to5-collectibles"
+    "9to5-collectibles",
+    "9to5-perks"
   ]
 }

@@ -1,10 +1,12 @@
 // Browser smoke test of the web version (SCR-1280): serves dist/web under /9to5/, as GitHub Pages
 // does, and checks that songs are downloaded only when wanted, that a missing one does not stop
-// anything, and that an exported scenario still has its music. Run after `npm run build:web`.
+// anything, and that an exported scenario still has its music. The browser blocks sound before a
+// click, as a desktop browser does, and the single file is checked for that too (SCR-1320). Run
+// after `npm run build` and `npm run build:web`.
 import { createReadStream, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 
 const WEB = join(fileURLToPath(new URL("..", import.meta.url)), "dist/web");
@@ -34,7 +36,10 @@ const browser = await chromium.launch({
     : process.env.CI
       ? { channel: "chrome" }
       : {}),
+  // Playwright would let every page play at once, which hides what a person sees.
+  ignoreDefaultArgs: ["--autoplay-policy=no-user-gesture-required"],
   args: [
+    "--autoplay-policy=document-user-activation-required",
     "--use-gl=angle",
     "--use-angle=swiftshader",
     "--enable-unsafe-swiftshader",
@@ -77,11 +82,58 @@ async function until(done) {
   return done();
 }
 
+/** The menu player as it looks: the middle key's name and the progress line. */
+const shown = async (page) => ({
+  key: await page
+    .locator("[data-menu-player] button", { has: page.locator("path") })
+    .nth(1)
+    .getAttribute("aria-label"),
+  at: Number(
+    await page.getByRole("progressbar", { name: "Song progress" }).getAttribute("aria-valuenow"),
+  ),
+});
+
+/** With sound blocked: Play is shown, and each way of starting works; Pause then stays. */
+async function blocked(address, name) {
+  const key = (page) => page.getByRole("button", { name: /^(Play|Pause) music$/ });
+  for (const how of ["a click", "a key press", "the Play key"]) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(address);
+    // No query before the game has tried to play: Playwright's queries count as a user's gesture,
+    // which would let it.
+    await page.waitForTimeout(3000);
+    check(
+      await until(async () => (await shown(page)).key === "Play music"),
+      `${name}: blocked music shows Play`,
+    );
+    if (how === "a click") await page.getByRole("heading", { level: 1 }).click();
+    else if (how === "a key press") await page.keyboard.press("Tab");
+    else await key(page).click();
+    check(
+      await until(async () => {
+        const now = await shown(page);
+        return now.key === "Pause music" && now.at > 0;
+      }),
+      `${name}: ${how} starts it, and the bar moves`,
+    );
+    await key(page).click();
+    await page.getByRole("heading", { level: 1 }).click();
+    await page.waitForTimeout(500);
+    check((await shown(page)).key === "Play music", `${name}: paused music stays paused`);
+    await context.close();
+  }
+}
+
 try {
+  await blocked(pathToFileURL(join(WEB, "../9to5.html")).href, "single file");
+  await blocked(url, "web");
+
   const menu = await open();
-  await menu.page.getByRole("heading", { level: 1 }).waitFor({ timeout: TIMEOUT });
   // The first song may load in the background so that it starts at once, but no other does.
+  // Wait before looking at the page: Playwright's looks count as a click and let the music start.
   await menu.page.waitForTimeout(1500);
+  await menu.page.getByRole("heading", { level: 1 }).waitFor({ timeout: TIMEOUT });
   check(
     menu.songs.every((name) => name === "clock-in.mp3"),
     "the menu shows having asked for no more than the first song",

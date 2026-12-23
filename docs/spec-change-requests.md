@@ -2505,6 +2505,43 @@ silent in a run. Copying or exporting a shipped scenario downloads its songs fir
 message rather than leave them out. `media-src` allows the page's own site in this build only. The
 single file (local build and CI artifact) is unchanged and needs no network.
 
+## SCR-1290: Perks bought with EP, set by a Perks element
+
+- Date / milestone: 2026-12-23 / perk tree.
+- Status: implemented.
+- Spec sections affected: 03-data-model.md, 04-scenario-format.md, 05-gameplay.md, schemas.
+- Change: a variant may name `config.perks` (`9to5-perks`). Perks are bought with banked EP,
+  equipped one per tier and change the run's rules. The first eight need no new controls in the
+  building; movement, map and coworker perks follow. A scenario without the element plays as
+  before. Progress keeps the perks owned and equipped, and the Data wipe removes them.
+- Reason: human request (design settled in the perk tree design doc).
+- Impact on other modules / phases: package and variant schemas, editor element list, Play.
+
+## SCR-1291: Perks column, tree popup and finish bonus; scenario settings dialog removed
+
+- Date / milestone: 2026-12-23 / perk tree.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md, 06-screens-and-editor.md.
+- Change: the Play table's Settings column becomes Perks. The dialog with Skills and Reset is gone;
+  EP, PP, collectibles and perks are wiped only in Settings > Data. The start popup equips perks and
+  the character sheet shows them. A finished week banks 20 % of its EP on top.
+- Reason: human request.
+- Impact on other modules / phases: progress of a scenario on disk is wiped by deleting its
+  `.progress.json`.
+
+## SCR-1300: The other twelve perks
+
+- Date / milestone: 2026-12-23 / perk tree.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md, 06-screens-and-editor.md, 08-simulation-movement.md,
+  schemas.
+- Change: all twenty perks exist. Teleports from the map, a Walk there button in the People
+  directory, a map star for unfound collectibles, bonus minigame time, faster walking, doors that
+  stay open and chat through walls. Locked buttons name the perk that unlocks them. Launch Week
+  sells every perk. A best PP is kept with the names of the run's perks.
+- Reason: human request.
+- Impact on other modules / phases: progress (`best.perks`), Launch Week variant config.
+
 ## SCR-1310: Coworkers edited visually, with ids that carry their references
 
 - Date / milestone: 2026-12-23 / feedback wave.
@@ -2539,6 +2576,13 @@ single file (local build and CI artifact) is unchanged and needs no network.
 - Reason: human request.
 - Impact on other modules / phases: the voices' NOTICE, credits and schema descriptions.
 
+## SCR-1320: The menu player shows what is really playing
+
+Asked by human, 2026-12-23. When the browser blocks sound until the first click or key press, the
+menu player shows Play instead of Pause, and the music starts at that click or key, or at the Play
+key itself. It also shows Play when something outside the game pauses the music. Music the person
+paused is not started again.
+
 ## SCR-1340: Unused importer and content-pack code removed
 - Date / milestone: 2026-12-23
 - Status: implemented-pending-spec
@@ -2547,6 +2591,16 @@ single file (local build and CI artifact) is unchanged and needs no network.
   content packs, and new databases have no store for either. Nothing the player sees changes.
 - Reason: human request.
 - Impact on other modules / phases: none; no screen used them.
+
+## SCR-1350: The confirming hold takes 1 second
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none; supersedes the 2 seconds of SCR-991.
+- Change: every hold-to-confirm button (deleting a scenario or a meeting, resetting stored data, EP or
+  PP) acts after 1 second.
+- Reason: human request.
+- Impact on other modules / phases: only `HoldButton`.
 
 ## SCR-1341: Saved-game format and the wasm permission removed
 - Date / milestone: 2026-12-23

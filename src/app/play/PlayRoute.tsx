@@ -16,15 +16,23 @@ import {
   type PlayGraphics,
   type SessionScene,
 } from "../../game";
-import type { Scenario } from "../../workweek";
+import {
+  activePerks,
+  finishBonusOf,
+  lockedPerks,
+  offeredPerks,
+  type Scenario,
+} from "../../workweek";
 import {
   folderById,
   loadProgress,
   loadBrowserFolders,
   openFolder,
+  ownedPerks,
   packageOf,
   restoreUserFolder,
   type OpenedFolder,
+  type ScenarioProgress,
 } from "../scenarios";
 import type { AppServices } from "../composition-root";
 import { navGuard } from "../leave-guard";
@@ -81,8 +89,14 @@ async function loadState(
       "play",
       `Playing scenario ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
     );
-    const { found } = await loadProgress(services.storage, buildingId);
-    const state = withProgress(services, buildingId, opened, seed, found);
+    const progress = await loadProgress(services.storage, buildingId);
+    const state = withProgress(
+      services,
+      buildingId,
+      withPerks(opened, progress),
+      seed,
+      progress.found,
+    );
     const title = packageOf(folder)?.name;
     return state.t === "ready" && title !== undefined ? { ...state, title } : state;
   }
@@ -95,7 +109,30 @@ async function loadState(
   }
 }
 
+/** The opened scenario with the perks this run has, from what is owned and equipped (SCR-1291). */
+function withPerks(opened: OpenedFolder, progress: ScenarioProgress): OpenedFolder {
+  if (opened.kind !== "scenario" || !opened.scenario.variant) return opened;
+  const config = opened.scenario.files.perks;
+  const perks = activePerks(config, ownedPerks(progress), progress.perks?.equipped ?? []);
+  const variant = {
+    ...opened.scenario.variant,
+    perks,
+    lockedPerks: lockedPerks(config, perks),
+    finishBonus: finishBonusOf(config),
+  };
+  return { ...opened, scenario: { ...opened.scenario, variant } };
+}
+
 /** The opened scenario as a load state that records the run's EP and PP. */
+/** The names of the run's perks, as the scenario calls them. */
+function perkNames(opened: OpenedFolder): string[] {
+  if (opened.kind !== "scenario") return [];
+  const has: readonly string[] = opened.scenario.variant?.perks ?? [];
+  return offeredPerks(opened.scenario.files.perks)
+    .filter((p) => has.includes(p.id))
+    .map((p) => p.name);
+}
+
 function withProgress(
   services: AppServices,
   id: string,
@@ -109,7 +146,8 @@ function withProgress(
   const warn = (text: string): void => {
     services.status.notify("warning", text);
   };
-  return { ...state, progress: runProgress(services.storage, warn, { id, variant }, found) };
+  const perks = perkNames(opened);
+  return { ...state, progress: runProgress(services.storage, warn, { id, variant, perks }, found) };
 }
 
 /**

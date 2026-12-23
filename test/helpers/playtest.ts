@@ -60,7 +60,19 @@ import {
   unlockNotice,
   coworkerBadges,
 } from "../../src/game/WorkWeekLayer";
-import { goalIds, goalMarkers, mapSources, type MapSources } from "../../src/game/map-info";
+import {
+  goalIds,
+  goalMarkers,
+  mapSources,
+  type MapCommand,
+  type MapSources,
+} from "../../src/game/map-info";
+import {
+  applyPerks,
+  talkReachM,
+  treasureMarkers,
+  useTeleportCommand,
+} from "../../src/game/perks-in-play";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
 import {
   entranceSpot,
@@ -172,6 +184,8 @@ export class Playtest {
       events: new EventBus<CoreEvents>(),
       access: this.run.access,
     });
+    const world = { sim: this.sim, discovery: this.discovery, access: this.run.access };
+    applyPerks({ ...world, spec: scenario.world.spec }, this.run);
     this.run.onCheckIn((report) => {
       this.notify("info", checkInNotice(report));
     });
@@ -398,11 +412,36 @@ export class Playtest {
       playerFloorId: this.floorId(),
       discovery: this.discovery,
       access: this.run.access,
-      markers: this.scene.markers,
+      markers: [...this.scene.markers, ...treasureMarkers(this.run, this.lying())],
+      perks: this.run,
       day: this.day,
       goals: this.taskGoals(),
       person: (id) => this.scene.decor.coworkers.find((c) => c.id === id),
     });
+  }
+
+  private lying(): readonly Spot[] {
+    return this.scene.collectibles.filter((c) => !this.run.collected(c.id));
+  }
+
+  /** Presses a map popup's Teleport button; false when it does nothing. */
+  teleportBy(command: MapCommand): boolean {
+    const { teleport } = command;
+    if (!teleport || command.disabled) return false;
+    const spot = useTeleportCommand(
+      { ...command, teleport },
+      {
+        perks: this.run,
+        models: this.models,
+        radius: this.sim.config.playerRadius,
+        start: this.scene.spawn,
+        facing: 0,
+      },
+    );
+    if (!spot) return false;
+    this.sim.respawn(spot);
+    this.syncWorld();
+    return true;
   }
 
   /** The padlocks the maps show on a floor: the locks the player came across (SCR-204). */
@@ -575,7 +614,8 @@ export class Playtest {
   /** True when the player is within talking reach of the coworker (on the same floor). */
   canTalkTo(id: string): boolean {
     const s = this.spot(id);
-    return s.floorId === this.floorId() && this.distanceTo(s.position) <= SPOT_USE_M;
+    const reach = talkReachM(this.run, SPOT_USE_M);
+    return s.floorId === this.floorId() && this.distanceTo(s.position) <= reach;
   }
 
   /**

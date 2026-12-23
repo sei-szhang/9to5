@@ -16,6 +16,8 @@ export interface ClockState {
  */
 export function Clock(props: {
   readonly seconds: number;
+  /** Extra seconds past the limit (SCR-1300); `used` still counts against the limit. */
+  readonly bonus?: number;
   readonly initial: ClockState | undefined;
   readonly save: (state: ClockState) => void;
   /** True while the clock waits: the Help confirm is open, or the game is over. */
@@ -34,11 +36,13 @@ export function Clock(props: {
     props.save(next);
     setClock(next);
   };
-  useTicker(clock.started && !props.stopped && !props.over && clock.t < props.seconds, (dt) => {
-    update({ started: true, t: Math.min(props.seconds, latest.current.t + dt) });
+  const bonus = props.bonus ?? 0;
+  const end = props.seconds + bonus;
+  useTicker(clock.started && !props.stopped && !props.over && clock.t < end, (dt) => {
+    update({ started: true, t: Math.min(end, latest.current.t + dt) });
   });
   // A board that was running when it was closed carries on; one already over time ends at once.
-  const timeUp = clock.t >= props.seconds;
+  const timeUp = clock.t >= end;
   useEffect(() => {
     if (props.initial?.started) update({ ...latest.current });
   }, []);
@@ -52,13 +56,13 @@ export function Clock(props: {
           update({ started: true, t: 0 });
         }}
       >
-        Start ({props.seconds} s)
+        Start ({props.seconds} s{bonus > 0 ? ` + ${String(bonus)} s` : ""})
       </button>
     );
   return (
     <>
-      {props.children(timeUp, clock.t / props.seconds)}
-      <TimerBar left={props.seconds - clock.t} total={props.seconds} label="left" />
+      {props.children(timeUp, Math.min(1, clock.t / props.seconds))}
+      <TimerBar left={props.seconds - clock.t} total={props.seconds} bonus={bonus} label="left" />
     </>
   );
 }

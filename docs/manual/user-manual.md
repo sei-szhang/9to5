@@ -52,8 +52,8 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
   where each is kept: a **Local file** in your folder, or the **Browser cache**.
 - **Record** shows the best PP and furthest day of any variant. **EP** is the scenario's EP bank.
 - **New** marks a scenario you never played. **Updated** marks one that changed since you did.
-- **⚙** opens the scenario's settings: **Skills** (nothing to buy yet) and **Reset**, which clears
-  the EP bank or the best PP, after asking.
+- **Perks** shows **Customize** where EP buys perks: buy them there, then equip one of each tier
+  when you start a run. **Settings > Data** wipes EP, perks and PP.
 - **Edit** appears on your own scenarios and opens the Scenario Editor.
 - **Random play** picks a scenario from the list for you and opens its popup with both on **Random**.
 
@@ -541,7 +541,7 @@ It lists every scenario and whether its parts are there.
 - **Create scenario** makes a new one with a small building.
 - **Copy** makes your own copy of any scenario, under a new name, and shows the **User** list.
 - **Config Size** counts the lines of its JSON files. **File Size** is the size of all its files.
-- **Delete** removes one of your own; hold the button for 2 seconds.
+- **Delete** removes one of your own; hold the button for 1 second.
 - **Open to Play** shows the same scenarios in **Play**, and **Help** shows which file uses which.
 - When you connect a folder while scenarios are kept in the browser, the game offers to move them
   into it. **Move to folder** moves one at a time.

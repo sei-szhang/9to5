@@ -28,12 +28,12 @@ const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = 
 /**
  * Table of scenarios (human feedback 13, 14): Blueprint, Manifest and Library (SCR-320, SCR-470).
  * The Scenario Inspector ends a row in the two sizes and one actions cell; with `lobby` (the Play
- * lobby) it ends in Play, Record, EP and Settings cells.
+ * lobby) it ends in Play, Record, EP and Perks cells.
  */
 export function ScenarioTable(props: {
   readonly rows: readonly ScenarioSummary[];
   readonly actions?: (row: ScenarioSummary) => JSX.Element | null;
-  /** Renders a row's last four cells: Play, Record, EP and Settings. */
+  /** Renders a row's last four cells: Play, Record, EP and Perks. */
   readonly lobby?: (row: ScenarioSummary) => JSX.Element;
   readonly selectedId?: string | undefined;
   /** A small mark shown beside the scenario name (the New and Updated icons). */
@@ -132,7 +132,7 @@ function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
         <th scope="col">Play</th>
         <th scope="col">Record</th>
         <th scope="col">EP</th>
-        <th scope="col">Settings</th>
+        <th scope="col">Perks</th>
       </>
     );
   return (

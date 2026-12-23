@@ -33,8 +33,7 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
       const s = scene.spots.find((x) => x.id === step.coworkerId);
       return s && spotTarget(s);
     }
-    case "object":
-    case "game": {
+    case "object": {
       const s = scene.pickups.find((x) => x.id === step.placementId);
       return s && spotTarget(s);
     }

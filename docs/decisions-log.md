@@ -502,6 +502,13 @@ from scrolling, Help! pictures are shorter, and on a short screen (a phone held 
 stands beside the points; such a screen may still scroll by a few pixels on the three screenshot
 pages. The style guide's screenshots in `docs/ui/` were retaken too.
 
+## D-1150: What counts as work for an objective
+
+Bonus goals and a day's main tasks (those required before going home) count as objectives. When a
+day's PP goal asks for more than they pay, auto play takes only as many other tasks as needed. On
+an "any N of these" day it works on the N easiest goals. A variant with no objectives has nothing
+to aim at, so auto play still does all of its work.
+
 ## D-1160: When coworkers greet each other
 
 A greeting starts when one comes into sight of another, not while they merely stay in sight, so

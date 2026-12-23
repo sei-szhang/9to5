@@ -86,7 +86,7 @@ function useWeekPlan(scenario: Scenario | undefined, seed: number) {
 
 function markOf(step: PlanStep): string | undefined {
   if (step.kind === "coworker") return step.coworkerId;
-  if (step.kind === "object" || step.kind === "game") return step.placementId;
+  if (step.kind === "object") return step.placementId;
   if (step.kind === "room") return roomMarkId(step.room.floorId, step.room.spaceId);
   return undefined;
 }

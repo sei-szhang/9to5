@@ -332,7 +332,8 @@ text. It shows rewards, deadlines and what a task unlocks. Reopen or abandon a t
 
 - **Hint** says what to do next and marks the place. It costs a help.
 - **Auto play** plays for you until you move or click. You still close each day's results. A run
-  that used it earns no EP and sets no records.
+  that used it is not recorded: neither its EP nor its PP. The first start in a run asks you to
+  confirm.
 
 ### Help
 

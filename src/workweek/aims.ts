@@ -1,0 +1,100 @@
+/**
+ * What the objectives still ask for, so that auto play and hints leave out work that gets the
+ * player no closer to them (docs/autoplay.md, SCR-1100). Pure.
+ */
+import { objectiveDay, type GoalStatus } from "./objectives";
+import type { Goal } from "./objective-schema";
+import type { WorkWeekRun } from "./run";
+import type { SocialAxis } from "./social";
+import { WEEKDAYS } from "./types";
+
+/** What the objectives still ask for, from today on. */
+export interface Aims {
+  /** The variant sets no objectives: there is nothing to aim at, so all work counts. */
+  readonly everything: boolean;
+  /** Tasks a goal or a day's main tasks need, from today on, with what they require. */
+  readonly tasks: ReadonlySet<string>;
+  /** PP a 0-based weekday's goals still ask for; 0 when none. */
+  readonly pp: (day: number) => number;
+  /** A Reputation goal is still open. */
+  readonly reputation: boolean;
+  /** Social capital still missing, by axis. */
+  readonly social: Partial<Record<SocialAxis, number>>;
+}
+
+/** How much work a goal takes, to choose among a day's "any N of these": routine work first. */
+function cost(g: Goal, s: GoalStatus): number {
+  if (g.kind === "pp") return 0;
+  if (g.kind === "task" || g.kind === "epic") return 1;
+  return 2 + (s.meter.target - s.meter.value) / 100;
+}
+
+/** The open goals of a day worth working on: as many as it still needs, and every bonus goal. */
+function chosen(run: WorkWeekRun, day: number): [Goal, GoalStatus][] {
+  const entry = objectiveDay(run.variantRules, day);
+  const report = run.dayReport(day);
+  if (!entry || !report) return [];
+  const open = (goals: readonly Goal[], states: readonly GoalStatus[]) =>
+    goals.flatMap((g, i) => {
+      const s = states[i];
+      return s && !s.met ? [[g, s] as [Goal, GoalStatus]] : [];
+    });
+  const goals = open(entry.goals, report.goals)
+    .sort((a, b) => cost(...a) - cost(...b))
+    .slice(0, Math.max(0, report.need - report.met));
+  return [...goals, ...open(entry.bonus, report.bonus)];
+}
+
+/** Adds the tasks that the tasks in `ids` require, and theirs. */
+function withRequired(run: WorkWeekRun, ids: Set<string>): Set<string> {
+  // A set grows while it is walked, so what a required task requires is reached too.
+  for (const id of ids)
+    for (const r of run.files.taskBank.tasks.find((t) => t.id === id)?.requires ?? []) ids.add(r);
+  return ids;
+}
+
+/** What is added up while the days are gone through. */
+interface Asked {
+  readonly tasks: Set<string>;
+  readonly pp: Map<number, number>;
+  readonly social: Partial<Record<SocialAxis, number>>;
+  reputation: boolean;
+}
+
+/** Notes what one open goal of `day` asks for. */
+function note(run: WorkWeekRun, asked: Asked, day: number, [g, s]: [Goal, GoalStatus]): void {
+  const missing = s.meter.target - s.meter.value;
+  switch (g.kind) {
+    case "task":
+      asked.tasks.add(g.taskId);
+      break;
+    case "epic":
+      for (const t of run.files.taskBank.tasks) if (t.epicId === g.epicId) asked.tasks.add(t.id);
+      break;
+    case "pp":
+      asked.pp.set(day, Math.max(asked.pp.get(day) ?? 0, missing));
+      break;
+    case "reputation":
+      asked.reputation = true;
+      break;
+    case "social":
+      asked.social[g.axis] = Math.max(asked.social[g.axis] ?? 0, missing);
+  }
+}
+
+/** What the run's objectives still ask for, from today to Friday. */
+export function aimsOf(run: WorkWeekRun): Aims {
+  const asked: Asked = { tasks: new Set(), pp: new Map(), social: {}, reputation: false };
+  for (let day = Math.floor(run.now / 1440); day < WEEKDAYS.length; day += 1) {
+    const main = objectiveDay(run.variantRules, day)?.goHome?.tasks ?? [];
+    for (const id of main) asked.tasks.add(id);
+    for (const open of chosen(run, day)) note(run, asked, day, open);
+  }
+  return {
+    everything: (run.variantRules.objectives?.length ?? 0) === 0,
+    tasks: withRequired(run, asked.tasks),
+    pp: (day) => asked.pp.get(day) ?? 0,
+    reputation: asked.reputation,
+    social: asked.social,
+  };
+}

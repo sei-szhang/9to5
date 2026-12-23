@@ -10,20 +10,30 @@ scenario's files (when mail and meetings are due, when doors unlock), the rooms 
 reach with the locks as they are, and where the coworkers stand. It does not read the outcome of a
 roll that has not happened, and a hint says where to go, not the answer.
 
-## What "optimal" means
+## What it aims for
 
-First, pass every day's objectives and break no limit. Then collect every point on offer: EP and PP.
-It is a good greedy player, not a proof: it does not try every possible week.
+The day's objectives and nothing else (`src/workweek/aims.ts`): pass each day, meet its bonus
+goals, and break no limit. It is not a collector of points. Work counts when:
+
+- a goal or bonus goal from today on names it: a task, a task of a named epic, or what either
+  requires;
+- it is one of a day's main tasks (`goHome.tasks`);
+- today's PP goal asks for more than that work can pay (then only as much extra as needed);
+- it raises Reputation or social capital while a goal still asks for more of it (of an "any N"
+  day, only the N easiest goals are worked on);
+- it opens a lock that keeps the player from such work.
+
+Collectibles, the games of objects, errands, newsletters and optional meetings that do none of this
+are left alone. A variant with no objectives has nothing to aim at, so all of its work counts. It is
+a good greedy player, not a proof: it does not try every possible week.
 
 ## How it picks a step
 
 1. The meeting that is on, or starts within 30 game minutes.
 2. Anything due today: finishing accepted tasks, accepting mail and invitations at the computer,
-   coworkers' offers, work talks, and social chats while an objective still asks for that capital.
-   Equally urgent steps go nearest first.
-3. Otherwise play an object's rewarded game of the day (SCR-1050), if one is still unplayed. It is
-   optional EP, and practice games are never played.
-4. Otherwise wait for the next mail, meeting or unlocking door, or go home.
+   coworkers' offers, work talks and social chats. Equally urgent steps go to named work before
+   extra PP, then nearest first.
+3. Otherwise wait for the next mail, meeting or unlocking door, or go home.
 
 Overlapping meetings: the one worth more points. Replaying a repeatable minigame is left out, since
 it could be done without end.
@@ -45,10 +55,10 @@ state every time, so acting on your own, or a roll going the other way, needs no
 
 ## Auto play
 
-`src/game/autopilot.ts` walks to the step and does it. It passes every dialog except the end of the
+Its button is on the task list; the first start of a run asks to confirm. `src/game/autopilot.ts` walks to the step and does it. It passes every dialog except the end of the
 day, which the player closes. Moving or clicking stops it, as with auto walk, and it resumes from
-the task menu. While it runs, the character has a thought now and then. A run that used it earns no
-EP or records.
+the task menu. While it runs, the character has a thought now and then. Nothing of a run
+that used it is recorded, neither EP nor PP; PP still counts inside the run, for the objectives.
 
 ## Hints
 

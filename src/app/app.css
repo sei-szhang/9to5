@@ -120,11 +120,6 @@ a.ui-button {
   font-weight: 300;
   color: var(--color-accent);
 }
-.lobby__tagline {
-  margin-top: var(--space-3);
-  color: var(--color-ink-muted);
-  font-size: var(--text-lg);
-}
 
 /* The board: dark signage panel with plaque-like rows, in both color schemes. */
 .directory {
@@ -349,10 +344,6 @@ a.ui-button {
   }
   .lobby__wordmark {
     font-size: 2rem;
-  }
-  .lobby__tagline {
-    margin-top: var(--space-1);
-    font-size: var(--text-sm);
   }
   .lobby .directory {
     padding: var(--space-1);

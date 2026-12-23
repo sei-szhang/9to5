@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { pickJustPlay } from "../../src/app/play/just-play";
+import { pickRandomPlay } from "../../src/app/play/random-play";
 import { bundledFolders, filterRows, summarizeFolder } from "../../src/app/scenarios";
 import { loadPackage } from "../../src/workweek";
 
@@ -67,10 +67,10 @@ describe("focused test presets (round-3c)", () => {
     expect(filterRows(rows, "user")).toHaveLength(0);
     expect(filterRows(rows, "premade").map((r) => r.id)).toEqual(["preset/launch-week"]);
     expect(filterRows(rows, "test")).toHaveLength(rows.length - 1);
-    expect(pickJustPlay(filterRows(rows, "user"))).toBeUndefined();
+    expect(pickRandomPlay(filterRows(rows, "user"))).toBeUndefined();
     const ids = new Set<string>();
     for (let i = 0; i < 40; i += 1) {
-      const pick = pickJustPlay(filterRows(rows, "test"), () => i / 40);
+      const pick = pickRandomPlay(filterRows(rows, "test"), () => i / 40);
       expect(pick?.row.source).toBe("preset");
       ids.add(pick?.row.id ?? "");
     }

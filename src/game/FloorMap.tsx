@@ -8,7 +8,7 @@ import {
   toMinimap,
   type MinimapTransform,
 } from "../render";
-import { Segmented, MapLegend, type MapSymbol } from "../ui";
+import { MapLegend, type MapSymbol } from "../ui";
 import { AppWindow } from "./AppWindow";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
 import { CountBar } from "./CountBar";
@@ -205,7 +205,7 @@ function Explored(props: {
   if (!seen) return null;
   return (
     <div class="play__map-explored" data-testid="explored">
-      <CountBar label="Explored (shaded: not yet)" value={seen.seen} total={seen.total} />
+      <CountBar label="Explored" value={seen.seen} total={seen.total} />
     </div>
   );
 }
@@ -406,30 +406,13 @@ function MapHeader(props: {
   );
 }
 
-/** The most floors shown as buttons; a taller building gets a dropdown (SCR-771). */
-const MAX_FLOOR_BUTTONS = 4;
-
+/** A dropdown of the floors, however many there are (SCR-1091). */
 function FloorSwitcher(props: {
   readonly floors: ReturnType<typeof floorTabs>;
   readonly floorId: string;
   readonly onFloor: (floorId: string) => void;
 }): JSX.Element | null {
   if (props.floors.length < 2) return null;
-  if (props.floors.length <= MAX_FLOOR_BUTTONS)
-    return (
-      <Segmented
-        name="map-floor"
-        legend="Floor"
-        value={props.floorId}
-        options={props.floors.map((f) => ({
-          value: f.id,
-          label: f.name,
-          tone: f.tone,
-          ...(f.goal ? { mark: "Task goal" } : {}),
-        }))}
-        onChange={props.onFloor}
-      />
-    );
   return (
     <select
       class="ui-input play__map-floors"

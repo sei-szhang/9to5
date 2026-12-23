@@ -1,3 +1,4 @@
+import { discoveryNotice } from "../../src/game/WorkWeekLayer";
 import { describe, expect, it } from "vitest";
 import { itemMarks, DISCOVERY_EP } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
@@ -45,6 +46,13 @@ describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
     expect(newOnes).toEqual(["windup-key"]);
     finishWeek(g);
     expect(g.run.ending()?.lines).toContain("The broken toy on the front desk works again.");
+  });
+
+  it("names the room in the notice of a new one", () => {
+    expect(discoveryNotice({ kind: "room", floorId: "f1", ep: 1, room: "Kitchen" })).toBe(
+      "Found Kitchen: +1 EP.",
+    );
+    expect(discoveryNotice({ kind: "floor", floorId: "f1", ep: 3 })).toBe("Floor explored: +3 EP.");
   });
 
   it("pays a little for each new room and a bonus for the whole floor, once", () => {

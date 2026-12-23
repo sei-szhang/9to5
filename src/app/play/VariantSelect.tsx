@@ -23,7 +23,7 @@ export function VariantSelect(props: {
 }): JSX.Element {
   const { cards, avatars, progress } = props;
   const [choice, setChoice] = useState(props.initial);
-  // Just Play opens with both left to chance.
+  // Random play opens with both left to chance.
   const [who, setWho] = useState(
     () => cards.find((c) => c.id === props.initial)?.avatarId ?? RANDOM,
   );

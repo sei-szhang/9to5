@@ -39,7 +39,7 @@ The **character sheet** (H) has Identity, Inventory, Encounters and Stats. Ident
 size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"); the face is in the picture.
 The **Controls** tab lists movement and one key per window, a few words each. The meeting popup at a
 door lists When, Tasks and Rewards on their own lines.
-Each picker has a Random choice; Just Play opens with both on Random. The button reads **Start as
+Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
 <avatar>**. The record column shows the best
 PP and furthest weekday (Mon to Fri) of any variant; **EP** has its own column, a bold number.
 **Source** is Test, Premade or User. While the list shows a user scenario, a **Storage** column says

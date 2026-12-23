@@ -20,6 +20,8 @@ export interface DirectoryPerson {
 export interface PeopleSource {
   readonly people: readonly DirectoryPerson[];
   readonly floorName: (floorId: string) => string;
+  /** Walks to a coworker (People greeter, SCR-1300). */
+  readonly walkTo?: (id: string) => void;
 }
 
 /** One row of the directory. */
@@ -47,6 +49,7 @@ function actionsFor(run: WorkWeekRun, id: string): string[] {
     ...(v.offer ? [`Offers a task: ${v.offer.task.title}`] : []),
     ...(v.meetingOffer ? [`Meeting invitation: ${v.meetingOffer.meeting.title}`] : []),
     ...(v.prompt ? ["Work talk"] : []),
+    ...(run.hasPerk("early-word") ? run.todaysOffers(id).map((o) => `Today: ${o}`) : []),
     "Chat",
   ];
 }

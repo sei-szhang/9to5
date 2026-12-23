@@ -386,6 +386,8 @@ export interface Earning {
 export interface RunSnapshot {
   readonly inventory?: InventoryEntry[];
   readonly entered?: Set<string>;
+  readonly teleportReady?: Map<PerkId, number>;
+  readonly windUntil?: number;
   readonly picked?: Set<string>;
   readonly inbox: InboxMessage[];
   readonly offers: Map<string, Offer>;
@@ -507,6 +509,12 @@ function chainOrder(tasks: readonly TaskDefinition[]): TaskDefinition[] {
   for (const t of tasks) visit(t);
   return [...out];
 }
+
+/** Perk tuning (SCR-1300): the walking perks, and how long a teleport takes to recharge. */
+const BRISK_PACE = 1.1;
+const WIND_PACE = 1.25;
+const WIND_MINUTES = 30;
+const TELEPORT_COOLDOWN_MINUTES = 120;
 
 /** EP for the first time a room is entered, and for having entered every room of a floor (SCR-1075). */
 export const DISCOVERY_EP = { room: 1, floor: 5 } as const;
@@ -1082,6 +1090,10 @@ export class WorkWeekRun {
 
   /** Week minute at which every help charge is full again; 0 when none has been used. */
   private helpFullAt = 0;
+  /** When each teleport perk is ready again, in week minutes. */
+  private readonly teleportReady = new Map<PerkId, number>();
+  /** Second wind lasts until this week minute. */
+  private windUntil = 0;
   /** Times help was used in this run. */
   helpUses = 0;
 
@@ -1091,6 +1103,51 @@ export class WorkWeekRun {
   /** True when the run has this perk (SCR-1290). */
   hasPerk(id: PerkId): boolean {
     return this.variantRules.perks?.includes(id) ?? false;
+  }
+
+  /** The tooltip of a button that needs a perk this run could have had and does not. */
+  perkLock(id: PerkId): string | undefined {
+    const name = this.variantRules.lockedPerks?.[id];
+    return name === undefined ? undefined : `Unlocks with ${name} perk`;
+  }
+
+  /** How much faster the player walks: Brisk walk, and Second wind after a task. */
+  walkPace(): number {
+    const brisk = this.hasPerk("brisk-walk") ? BRISK_PACE : 1;
+    return brisk * (this.now < this.windUntil ? WIND_PACE : 1);
+  }
+
+  /** Game minutes until a teleport perk can be used again; 0 when it is ready. */
+  teleportWait(id: PerkId): number {
+    return Math.max(0, (this.teleportReady.get(id) ?? 0) - this.now);
+  }
+
+  /** Starts a teleport's cooldown; false when the run lacks the perk or it is recharging. */
+  useTeleport(id: PerkId): boolean {
+    if (!this.hasPerk(id) || this.teleportWait(id) > 0) return false;
+    const share = this.hasPerk("quick-recharge") ? 0.5 : 1;
+    this.teleportReady.set(id, this.now + TELEPORT_COOLDOWN_MINUTES * share);
+    this.changed();
+    return true;
+  }
+
+  /** Whether the player has been in a room this run. */
+  hasEntered(floorId: string, spaceId: string): boolean {
+    return this.entered.has(`${floorId}/${spaceId}`);
+  }
+
+  /** What a coworker has for the player today, whether or not it is on offer yet (Early word). */
+  todaysOffers(coworkerId: string): string[] {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const today = c?.days[this.today().day % WEEKDAYS.length];
+    if (!today) return [];
+    const { offer, meetingOffer } = today;
+    const out: string[] = [];
+    if (offer?.type === "task") out.push(`task "${this.tasks.get(offer.taskId)?.title ?? ""}"`);
+    if (offer?.type === "conversation") out.push("work talk");
+    const meeting = meetingOffer && this.meeting(meetingOffer.meetingCandidateId);
+    if (meeting) out.push(`meeting "${meeting.title}"`);
+    return out;
   }
 
   /** Help charges the player can hold. */
@@ -1369,6 +1426,8 @@ export class WorkWeekRun {
       choices: this.choices,
       lowReputation: this.lowReputation,
       helpByDay: this.helpByDay,
+      teleportReady: this.teleportReady,
+      windUntil: this.windUntil,
       checkedIn: this.checkedIn,
       seenPictures: this.seenPictures,
       unlocked: new Set(this.access.unlocked),
@@ -1411,6 +1470,7 @@ export class WorkWeekRun {
     refill(this.choices, s.choices ?? new Map<string, string>());
     refill(this.lowReputation, s.lowReputation ?? new Map<number, number>());
     refill(this.helpByDay, s.helpByDay ?? new Map<number, number>());
+    this.restorePerks(s);
     reset(this.checkedIn, s.checkedIn ?? new Set<number>());
     reset(this.seenPictures, s.seenPictures ?? new Set<string>());
     this.access.restore(s.unlocked ?? []);
@@ -1418,6 +1478,13 @@ export class WorkWeekRun {
     this.lastStatus.clear();
     this.syncMeetings(false);
     this.changed();
+  }
+
+  /** Puts back the teleport cooldowns and Second wind. */
+  private restorePerks(s: RunSnapshot): void {
+    this.teleportReady.clear();
+    for (const [id, at] of s.teleportReady ?? []) this.teleportReady.set(id, at);
+    this.windUntil = s.windUntil ?? 0;
   }
 
   /** Puts back the rooms entered and collectibles picked up; the player's room is found again. */
@@ -1446,6 +1513,12 @@ export class WorkWeekRun {
     return delta < 0 && this.hasPerk("thick-skin") ? -Math.ceil(-delta / 2) : delta;
   }
 
+  private newDayPerks(): void {
+    this.helpFullAt = 0;
+    this.windUntil = 0;
+    this.teleportReady.clear();
+  }
+
   private rng(event: string): Rng {
     return new Rng(hashString(`${String(this.seed)}:${event}`));
   }
@@ -1462,8 +1535,8 @@ export class WorkWeekRun {
   advance(day: number, minute: number): InboxMessage[] {
     const target = weekMinute(day, minute);
     if (target < this.now) return [];
-    // Help is ready again at the start of every day.
-    if (Math.floor(target / 1440) > Math.floor(this.now / 1440)) this.helpFullAt = 0;
+    // Help and the teleports are ready again at the start of every day.
+    if (Math.floor(target / 1440) > Math.floor(this.now / 1440)) this.newDayPerks();
     this.now = target;
     const fresh = this.deliver(day, minute);
     this.expire();
@@ -2294,6 +2367,7 @@ export class WorkWeekRun {
       this.finishObjectGame(a);
       return;
     }
+    if (this.hasPerk("second-wind")) this.windUntil = this.now + WIND_MINUTES;
     // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
     const reward = a.offer.task.reward;
     this.earnings.push({

@@ -295,7 +295,7 @@ A variant's `config.perks` names a `9to5-perks` file (`cfg/perks.json`): `enable
 `"disabled"`, the default), `finishBonus` (share of a finished week's EP banked on top, 0.2 when
 left out) and `perks` (entries of `id`, and optionally `name` and `costEp`; every perk when left
 out). Without the file a variant has no perks. A scenario can rename and reprice a perk; what it
-does is built in (doc 05 §2).
+does is built in (doc 05 §2). The ids are in `docs/schemas/perks.v1.schema.json`.
 
 ### Things of one day, hints and insights
 

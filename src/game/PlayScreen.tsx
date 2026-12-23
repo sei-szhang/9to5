@@ -125,9 +125,10 @@ export interface PlayScreenProps {
 /** What the session reads from the run: its locks, the player's color, finds and explored rooms. */
 function runHandlers(
   run: WorkWeekRun | undefined,
-): Pick<SessionSetters, "access" | "playerColor" | "collected" | "explored"> {
+): Pick<SessionSetters, "access" | "perks" | "playerColor" | "collected" | "explored"> {
   return {
     access: run?.access,
+    perks: run,
     playerColor: () => leadColor(run?.capitalLead),
     collected: (id) => run?.collected(id) === true,
     explored: (floorId) => run?.exploredOn(floorId),
@@ -1033,6 +1034,7 @@ interface SessionSetters {
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: WorkWeekRun["access"] | undefined;
+  readonly perks: WorkWeekRun | undefined;
   /** True once a collectible is out of the world. */
   readonly collected: (id: string) => boolean;
   readonly explored: (floorId: string) => ReturnType<WorkWeekRun["exploredOn"]>;
@@ -1213,10 +1215,7 @@ function useGameSession(
           seed: props.seed,
           start: props.start,
           scene: props.scene,
-          access: set.access,
-          collected: set.collected,
-          explored: set.explored,
-          playerColor: set.playerColor,
+          ...runHooks(set),
           onSpot: set.openSpot,
           onManual: set.manual,
           ...greetingHooks(set),
@@ -1263,6 +1262,12 @@ function useGameSession(
       cleanup?.();
     };
   }, [props.spec]);
+}
+
+/** What the session reads from the run. */
+function runHooks(set: SessionSetters) {
+  const { access, perks, collected, explored, playerColor } = set;
+  return { access, perks, collected, explored, playerColor };
 }
 
 /** The hellos the session reports: to the player, and between coworkers. */
@@ -1911,7 +1916,14 @@ function DayAndComputer(props: {
   readonly hintMark: string | undefined;
 }): JSX.Element {
   const { run, setModal } = props.ww;
-  const directory = peopleSource(props.screen);
+  const directory: PeopleSource = {
+    ...peopleSource(props.screen),
+    walkTo: (id) => {
+      props.ww.setComputer(false);
+      props.ww.setModal(undefined);
+      props.session.current?.walkToCoworker(id);
+    },
+  };
   const notify = props.screen.onNotify;
   // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);

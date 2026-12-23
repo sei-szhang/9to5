@@ -20,6 +20,8 @@ export interface VariantRules {
   readonly thoughts?: Thoughts | undefined;
   /** The perks the run has (SCR-1290). */
   readonly perks?: readonly PerkId[] | undefined;
+  /** The names of the perks on offer that the run does not have, for the locked buttons. */
+  readonly lockedPerks?: Readonly<Partial<Record<PerkId, string>>> | undefined;
   /** Share of a finished week's EP banked on top (SCR-1291). */
   readonly finishBonus?: number | undefined;
 }

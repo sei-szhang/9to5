@@ -686,7 +686,7 @@ try {
   // Delete the scenario again so the run leaves nothing behind.
   await page.getByRole("button", { name: "User", exact: true }).click();
   const mine = page.locator("tr", { hasText: "Smoke Edit" }).first();
-  // Delete is held for two seconds (SCR-991): a click must leave the scenario there.
+  // Delete is held for one second (SCR-991, SCR-1350): a click must leave the scenario there.
   const del = mine.getByRole("button", { name: /Delete/ });
   await del.click();
   await page.waitForTimeout(300);

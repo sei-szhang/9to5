@@ -122,8 +122,8 @@ export function MiniPlayer(props: {
         />
         <Key
           disabled={state.held}
-          icon={state.on ? "pause" : "play"}
-          label={state.on ? "Pause music" : "Play music"}
+          icon={state.on && !state.silent ? "pause" : "play"}
+          label={state.on && !state.silent ? "Pause music" : "Play music"}
           onClick={() => {
             menuPlayer.toggle();
           }}

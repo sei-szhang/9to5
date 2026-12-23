@@ -7,6 +7,8 @@ export interface GameProps<T extends MinigameType> {
   readonly level: Levels[T];
   readonly seed: number;
   readonly helped: boolean;
+  /** Extra seconds past the level's time limit (SCR-1300); speed is scored on the limit. */
+  readonly bonus?: number;
   /** True while the player is deciding about Help: timed games wait. */
   readonly waiting: boolean;
   /** True once the game has ended: the board stays up to look at and takes no more input. */

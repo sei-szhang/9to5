@@ -2031,12 +2031,12 @@ function StartComputer(
   );
 }
 
-/** The computer, a start popup, the scorecard or a floor choice has the keys. */
 /** What holds the Work Week layer back: busy keys, or a start popup that holds the day. */
 function held(p: Parameters<typeof keysBusy>[0]): { keysBusy: boolean; holdDay: boolean } {
   return { keysBusy: keysBusy(p), holdDay: p.popupOpen };
 }
 
+/** The computer, a start popup, the scorecard or a floor choice has the keys. */
 function keysBusy(p: {
   readonly computer: boolean;
   readonly popupOpen: boolean;

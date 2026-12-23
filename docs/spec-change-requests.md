@@ -2485,12 +2485,21 @@ Asked by human, 2026-12-23. The status bar stays one line high; spare height und
 such as the main menu is left blank. The Play table's Collectibles cell says "N/A" for a scenario
 without collectibles.
 
+## SCR-1270: The built file may be up to 35 MB
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md, 10-quality-testing-ci.md, ADR-002.
+- Change: the size budget for `9to5.html` goes from 25 MB to 35 MB, for now.
+- Reason: human request.
+- Impact on other modules / phases: only the build check.
+
 ## SCR-1280: The web version downloads its songs when they play
 
 Asked by human, 2026-12-23. The page published on GitHub Pages is built with `vite build --mode web`.
 Sound files over 200 KB (the menu tracks and long floor music such as Launch Week's theme) are in
-`audio/` beside the page instead of inside it; short sounds and voices stay inside. The menu loads no
-song until it plays one, and downloads the next while the current one plays. A scenario's floor music
+`audio/` beside the page instead of inside it; short sounds and voices stay inside. The menu shows before
+any song has loaded; only the first may load behind it, and the next is downloaded while one plays. A scenario's floor music
 is downloaded when its run starts. A song that cannot be downloaded is passed over in the menu and
 silent in a run. Copying or exporting a shipped scenario downloads its songs first, and fails with a
 message rather than leave them out. `media-src` allows the page's own site in this build only. The

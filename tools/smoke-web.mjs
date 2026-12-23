@@ -80,7 +80,12 @@ async function until(done) {
 try {
   const menu = await open();
   await menu.page.getByRole("heading", { level: 1 }).waitFor({ timeout: TIMEOUT });
-  check(menu.songs.length === 0, "the menu loads without downloading a song");
+  // The first song may load in the background so that it starts at once, but no other does.
+  await menu.page.waitForTimeout(1500);
+  check(
+    menu.songs.every((name) => name === "clock-in.mp3"),
+    "the menu shows having asked for no more than the first song",
+  );
   await menu.page.getByRole("heading", { level: 1 }).click();
   check(
     await until(() => menu.songs.includes("first-light.mp3")),

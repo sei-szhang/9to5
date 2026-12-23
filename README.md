@@ -64,7 +64,7 @@ The built-in scenarios use fictional people and synthetic buildings only.
 | `test`, `test:coverage`, `test:perf`          | Vitest; coverage thresholds per doc 10 §2                                               |
 | `content:validate`                            | Reference validator on the legacy sample content pack (test fixture `test/fixtures/`)   |
 | `spikes`                                      | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
-| `size-budget`                                 | Fails if `dist/9to5.html` exceeds 25 MB                                                 |
+| `size-budget`                                 | Fails if `dist/9to5.html` exceeds 35 MB                                                 |
 | `loc`                                         | `cloc` report, app and tests separately (needs `cloc` installed)                        |
 | `sloc`                                        | Built-in SLOC count by area and module, no blank lines or comments (no `cloc` needed)   |
 | `ci`                                          | The CI jobs, locally, in order                                                          |

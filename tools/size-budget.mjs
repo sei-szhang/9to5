@@ -1,7 +1,7 @@
-// Fails the build when a file exceeds its size budget (doc 02 §7). Usage: size-budget.mjs <file> <25MB>
+// Fails the build when a file exceeds its size budget (doc 02 §7). Usage: size-budget.mjs <file> <35MB>
 import { statSync } from "node:fs";
 
-const [file, budgetText = "25MB"] = process.argv.slice(2);
+const [file, budgetText = "35MB"] = process.argv.slice(2);
 const match = /^(\d+(?:\.\d+)?)\s*(KB|MB)$/i.exec(budgetText);
 if (!file || !match) {
   console.error("usage: size-budget.mjs <file> <N(KB|MB)>");

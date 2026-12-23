@@ -1,4 +1,4 @@
-import type { BuildingSpec, FloorSpec, ImportProfile } from "../../src/core";
+import type { BuildingSpec, FloorSpec } from "../../src/core";
 
 /** A rectangular room polygon with positive signed area. */
 export function rect(x0: number, y0: number, x1: number, y1: number): [number, number][] {
@@ -174,33 +174,6 @@ export function makeBuilding(): BuildingSpec {
       trainingRoom: { floorId: "f2", roomId: "f2-room-0002" },
       extra: { trainingRoom: { floorId: "f2", roomId: "f2-room-0002", note: "free-form" } },
     },
-  };
-}
-
-/** A minimal valid import profile. */
-export function makeProfile(): ImportProfile {
-  const rule = { samples: [[0, 0, 0]] as [number, number, number][], maxDeltaE: 14 };
-  return {
-    schemaVersion: 1,
-    id: "default",
-    name: "Zoom Workplace (default)",
-    layers: {
-      ink: { ...rule, maxLightness: 42 },
-      badgePurple: rule,
-      badgeGreen: rule,
-      overlayGreen: rule,
-      overlayRaspberry: rule,
-      restricted: rule,
-      baseGray: rule,
-      white: rule,
-    },
-    icons: [{ kind: "printer", size: 24, bits: "A".repeat(96), source: "default" }],
-    doorWidthM: 0.9144,
-    ocr: {
-      whitelist: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-",
-      labelPatterns: ["^\\d{3,4}[A-Z]?$"],
-    },
-    overrides: { s1InkMaxLightness: 42 },
   };
 }
 

@@ -4,9 +4,7 @@
 export const IDB_STORES = {
   settings: "settings",
   buildings: "buildings",
-  profiles: "profiles",
   images: "images",
-  packs: "packs",
   saves: "saves",
 } as const;
 

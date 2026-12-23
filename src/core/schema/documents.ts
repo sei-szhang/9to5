@@ -2,14 +2,7 @@ import type { z } from "zod";
 import { domainError, err, ok, type DomainError, type Result } from "../result";
 import { buildingSchema, type BuildingSpec } from "./building";
 import { checkBuildingInvariants, type BuildingIssue, type InvariantOptions } from "./invariants";
-import {
-  BUILDING_MIGRATIONS,
-  PROFILE_MIGRATIONS,
-  SAVE_MIGRATIONS,
-  migrate,
-  type MigrationChain,
-} from "./migrations";
-import { profileSchema, type ImportProfile } from "./profile";
+import { BUILDING_MIGRATIONS, SAVE_MIGRATIONS, migrate, type MigrationChain } from "./migrations";
 import { saveGameSchema, type SaveGame } from "./save-game";
 
 /** Why a persisted document could not be loaded, with every problem found. */
@@ -61,11 +54,6 @@ export function parseBuilding(
     });
   }
   return ok(parsed.value);
-}
-
-/** Loads an import profile. */
-export function parseProfile(data: unknown): Result<ImportProfile, LoadFailure> {
-  return parseDocument(data, PROFILE_MIGRATIONS, profileSchema);
 }
 
 /** Loads a saved game. */

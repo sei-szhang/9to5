@@ -62,7 +62,6 @@ The built-in scenarios use fictional people and synthetic buildings only.
 | `lint`, `format`, `format:check`, `typecheck` | ESLint (strict type-checked), Prettier, `tsc --noEmit`                                  |
 | `boundaries`                                  | dependency-cruiser module rules (doc 02 §3)                                             |
 | `test`, `test:coverage`, `test:perf`          | Vitest; coverage thresholds per doc 10 §2                                               |
-| `content:validate`                            | Reference validator on the legacy sample content pack (test fixture `test/fixtures/`)   |
 | `spikes`                                      | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
 | `size-budget`                                 | Fails if `dist/9to5.html` exceeds 35 MB                                                 |
 | `loc`                                         | `cloc` report, app and tests separately (needs `cloc` installed)                        |

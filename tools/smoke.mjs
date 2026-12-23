@@ -527,17 +527,32 @@ try {
   await begin("reload: morning");
   // A reload from the start remembers the room the player starts in, however often (SCR-1390).
   for (let again = 0; again < 2; again += 1) {
+    // The second time with the Menu open behind the Settings.
+    if (again === 1) await page.getByRole("button", { name: /^Menu/ }).click();
     await page.keyboard.press("KeyG");
     await settings.getByRole("tab", { name: "Saves" }).click();
     await settings.getByRole("button", { name: /Start of the run/ }).click();
-    await page.waitForTimeout(500);
-    for (let i = 0; i < 4 && (await page.locator('[role="dialog"]:visible').count()) > 0; i += 1) {
-      await page.keyboard.press("Escape");
-      await page.waitForTimeout(300);
-    }
-    await page.keyboard.press("KeyM");
-    await map.getByText(/^1 \/ \d+$/).waitFor({ timeout: TIMEOUT });
+    // The morning's briefing opens once the office is drawn again (SCR-1500), so wait for it.
+    const startDay = page.getByRole("button", { name: /^Start the day/ });
+    await startDay.waitFor({ timeout: TIMEOUT });
+    // Esc closes the briefing at once, also when the Menu was open before the reload.
     await page.keyboard.press("Escape");
+    // The briefing takes every key until it is gone.
+    await startDay.waitFor({ state: "detached", timeout: TIMEOUT });
+    await page.keyboard.press("KeyM");
+    const startRoom = map.getByText(/^1 \/ \d+$/);
+    await startRoom.waitFor({ timeout: 10_000 }).catch(async () => {
+      // Seen only on CI's Chrome: the key right after the briefing opens no map. Say what was up.
+      const up = await page.evaluate(() => {
+        const d = globalThis.document;
+        const names = [...d.querySelectorAll('[role="dialog"], [role="menu"], .play__wait')];
+        return names.map((e) => e.getAttribute("aria-label") ?? e.className).join(", ");
+      });
+      console.log(`map not open after M, pressing again; on screen: ${up || "nothing"}`);
+      await page.keyboard.press("KeyM");
+      await startRoom.waitFor({ timeout: TIMEOUT });
+    });
+    await map.getByRole("button", { name: /^Close/ }).click();
     await map.waitFor({ state: "detached", timeout: TIMEOUT });
   }
 

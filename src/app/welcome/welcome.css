@@ -4,7 +4,6 @@
   --wall: #9c6a63;
   --floor: #bc9367;
   --accent: #ffd36b;
-  --accent-ink: #2a1a10;
   /* Height of the picture: the full width, unless the people would then reach the title. */
   --title-room: 230px;
   --picture: min(100vw * 764 / 1600, (100dvh - var(--title-room)) * 2);
@@ -60,13 +59,14 @@
 .welcome h1 span {
   color: var(--accent);
 }
+/* Plain text: the whole screen is the thing to click. It stays a button for keyboards and screen
+   readers. */
 .welcome__start {
   font: 600 var(--text-lg) var(--font-body);
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-2);
   border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: none;
+  color: inherit;
   cursor: pointer;
 }
 .welcome__tap {
@@ -101,7 +101,6 @@
     --wall: #64443f;
     --floor: #785e42;
     --accent: #f0b94a;
-    --accent-ink: #1a1008;
   }
   .welcome__team {
     filter: brightness(0.64);

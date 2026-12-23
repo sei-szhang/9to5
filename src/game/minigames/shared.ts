@@ -1,3 +1,4 @@
+import { createContext } from "preact";
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Levels, MinigameType, PeopleBank } from "../../workweek";
 import { PausedContext } from "../ww-hooks";
@@ -83,4 +84,15 @@ export function useGameKeys(keys: readonly string[], onKey: (key: string) => voi
       window.removeEventListener("keydown", listen, { capture: true });
     };
   }, []);
+}
+
+/** Where a board says that Help would change nothing, so its button is off. */
+export const HelpUseless = createContext<(useless: boolean) => void>(() => undefined);
+
+/** Says so for as long as `useless`. */
+export function useHelpUseless(useless: boolean): void {
+  const tell = useContext(HelpUseless);
+  useEffect(() => {
+    tell(useless);
+  }, [useless]);
 }

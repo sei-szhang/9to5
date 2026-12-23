@@ -1,5 +1,6 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import { useCloseLock } from "../close-lock";
 import { useGameSound } from "../sound/context";
 import { TimerBar } from "./TimerBar";
 import { useTicker } from "./shared";
@@ -38,6 +39,7 @@ export function Clock(props: {
   };
   const bonus = props.bonus ?? 0;
   const end = props.seconds + bonus;
+  useCloseLock(clock.started && !props.over);
   useTicker(clock.started && !props.stopped && !props.over && clock.t < end, (dt) => {
     update({ started: true, t: Math.min(end, latest.current.t + dt) });
   });

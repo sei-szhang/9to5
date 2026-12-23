@@ -138,6 +138,7 @@
     {
       "id": "release-choice",
       "personalityId": "driver",
+      "seconds": 45,
       "question": "We can share a small change today or wait for a coordinated update. What would you propose?",
       "choices": [
         {

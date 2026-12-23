@@ -630,6 +630,11 @@
 .ww-help {
   margin: 4px 0;
 }
+.ww-helps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
 .ww-help__confirm {
   margin: 4px 0;
   padding: 6px 8px;

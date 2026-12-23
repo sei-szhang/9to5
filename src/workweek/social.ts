@@ -280,6 +280,8 @@ export interface SocialQuestion {
   readonly personalityId?: string;
   readonly question: string;
   readonly answers: readonly SocialAnswer[];
+  /** Seconds to answer; left out, by how much there is to read. */
+  readonly seconds?: number;
 }
 
 /** `9to5-social-question-bank` (SCR-160). */

@@ -261,6 +261,11 @@
               "penalty"
             ],
             "additionalProperties": false
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 120
           }
         },
         "required": [

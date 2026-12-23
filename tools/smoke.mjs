@@ -327,12 +327,13 @@ try {
     await page.getByTestId("social-question").waitFor({ timeout: TIMEOUT });
     if (i === 0) await shot("3f1-social-question");
     await page.getByTestId(`social-answer-${String(i)}`).click();
+    await page.getByTestId("question-continue").click();
   }
   await page
     .getByTestId("social-count")
     .getByText("No more questions this run")
     .waitFor({ timeout: TIMEOUT });
-  if (!(await test.isDisabled())) throw new Error("Test social interaction still enabled after 3");
+  if ((await test.count()) !== 0) throw new Error("Test social interaction still shown after 3");
   // One column per interaction, after the capital's name.
   const rolls = (await page.getByTestId("social-rolls").locator("thead th").count()) - 1;
   if (rolls !== 3) throw new Error(`expected 3 social rolls, saw ${String(rolls)}`);

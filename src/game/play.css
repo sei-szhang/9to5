@@ -461,6 +461,10 @@
   background: none;
   color: inherit;
 }
+/* A timed question lies over the window it was asked from. */
+.computer.ww-question {
+  z-index: 31;
+}
 .computer {
   position: absolute;
   inset: 0;
@@ -1182,6 +1186,13 @@
 .helpcd__shade {
   height: 100%;
   background: #555;
+}
+/* One charge: its bar with its time beside it, so that two stay compact. */
+.helpcd__charge {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
 }
 .helpcd__text {
   color: var(--color-ink-muted);

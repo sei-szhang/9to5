@@ -1,10 +1,12 @@
 import type { JSX } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useMemo, useRef } from "preact/hooks";
 import { cableSize, drawCable, isCable, type Cell, type Levels, solveCables } from "../../workweek";
 import { useGameSound } from "../sound/context";
-import { useSaved, useTimeUp, type GameProps } from "./shared";
+import { useHelpUseless, useSaved, useTimeUp, type GameProps } from "./shared";
 
 const at = (c: Cell, d: Cell): boolean => c[0] === d[0] && c[1] === d[1];
+const same = (a: readonly Cell[], b: readonly Cell[]): boolean =>
+  JSON.stringify(a) === JSON.stringify(b);
 
 const CABLE_COLORS = ["#c62828", "#1565c0", "#2e7d32", "#6a1b9a", "#e65100", "#00838f"];
 const PORT_NAMES = ["A", "B", "C", "D", "E", "F"];
@@ -31,7 +33,6 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
   };
   useEffect(() => {
     if (!props.helped || s.helped) return;
-    const solution = solveCables(props.level) ?? [];
     const laid = solution.slice(0, -1);
     const paths = s.paths.map(
       (p, i) => laid[i] ?? (p.some((c) => laid.flat().some((d) => at(c, d))) ? [] : p),
@@ -53,6 +54,9 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
     update(next.paths, next.pair);
   };
   const joined = pairs.map((pair, i) => isCable(s.paths[i] ?? [], pair, props.level));
+  // Help lays every cable of the solution but the last.
+  const solution = useMemo(() => solveCables(props.level) ?? [], [props.level]);
+  useHelpUseless(solution.slice(0, -1).every((p, i) => same(p, s.paths[i] ?? [])));
   const submit = (): void => {
     latest.current = { ...latest.current, sent: true };
     set(latest.current);

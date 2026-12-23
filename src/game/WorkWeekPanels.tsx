@@ -17,12 +17,13 @@ import {
   type SocialAward,
   type TaskAttempt,
   type WorkWeekRun,
-  type DialoguePrompt,
-  type AskedSocialQuestion,
 } from "../workweek";
 import { Character } from "./Character";
 import { Clock, TimeUp } from "./minigames/Clock";
 import { GameResult, Minigame } from "./minigames/Minigame";
+import { askQuestion } from "./ask";
+import { useCloseLocked } from "./close-lock";
+import { signed } from "./words";
 import { useGameSound } from "./sound/context";
 import { GameWords, useBacking } from "./minigames/looks";
 import { HelpButton } from "./HelpButton";
@@ -67,6 +68,7 @@ export function Panel(props: {
   readonly full?: boolean;
 }): JSX.Element {
   useModalKeys(props.onClose);
+  const locked = useCloseLocked();
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label={props.title}>
       <div
@@ -76,7 +78,7 @@ export function Panel(props: {
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.actions}
-            <CloseButton onClose={props.onClose} />
+            {locked ? null : <CloseButton onClose={props.onClose} />}
           </span>
         </div>
         <div class="ww-panel__body">{props.children}</div>
@@ -235,8 +237,6 @@ export function ColleaguePanel(props: {
   const { run, colleagueId } = props;
   useRun(run);
   const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(colleagueId));
-  const [reply, setReply] = useState<ReturnType<WorkWeekRun["answerPrompt"]>>();
-  const [talkEp, setTalkEp] = useState(0);
   const view = run.view(colleagueId);
   if (!view) return null;
   return (
@@ -249,32 +249,21 @@ export function ColleaguePanel(props: {
           {hint}
         </p>
       ))}
-      {view.prompt && !reply ? (
-        <WorkTalkPrompt
-          run={run}
-          view={view}
-          onAnswer={(r) => {
-            setTalkEp(view.conversationEp ?? 0);
-            setReply(r);
-          }}
-        />
-      ) : null}
-      {reply ? (
-        <p class="ww-line">
-          “{reply.line?.text ?? "Thanks."}”{" "}
-          <span class="ww-delta" data-testid="prompt-result">
-            {reply.won ? "Paid off" : "Backfired"}: Reputation {signed(reply.delta)} (
-            {reply.percent}% chance)
-          </span>{" "}
-          <span class="ww-delta" data-testid="talk-ep">
-            +{talkEp} EP
-          </span>
-        </p>
-      ) : null}
-      {reply?.access ? (
-        <p class="ww-unlock" data-testid="unlock-result">
-          {reply.access}
-        </p>
+      {view.prompt ? (
+        <div class="ww-offer">
+          <strong>Work talk</strong>{" "}
+          <span class="ww-tasks__meta">{view.conversationEp ?? 0} EP</span>{" "}
+          <button
+            type="button"
+            class="computer__button ww-offer__accept"
+            data-testid="talk-start"
+            onClick={() => {
+              askQuestion({ kind: "talk", colleagueId });
+            }}
+          >
+            Start
+          </button>
+        </div>
       ) : null}
       <BelowMinimumLine run={run} action="Close this to see the day results." />
       {view.gate ? <ReputationBar run={run} gate={view.gate} /> : null}
@@ -350,105 +339,6 @@ function PersonTasks(props: {
   );
 }
 
-/** A work talk: the question, three answers with both outcomes, and the Help button. */
-function WorkTalkPrompt(props: {
-  readonly run: WorkWeekRun;
-  readonly view: ColleagueView;
-  readonly onAnswer: (r: ReturnType<WorkWeekRun["answerPrompt"]>) => void;
-}): JSX.Element | null {
-  const { run, view } = props;
-  if (!view.prompt) return null;
-  const colleagueId = view.placement.id;
-  return (
-    <div class="ww-prompt">
-      <p>
-        <strong>Work talk:</strong> {view.prompt.question}
-      </p>
-      <p class="ww-tasks__meta" data-testid="talk-reward">
-        Answering earns {view.conversationEp ?? 0} EP. Bars show the chance to gain or lose
-        Reputation.
-      </p>
-      {view.prompt.choices.map((c, i) => {
-        const win = view.promptOdds[c.id] ?? c.reward.percent;
-        return (
-          <button
-            key={c.id}
-            type="button"
-            class="computer__button ww-choice"
-            data-testid={`prompt-choice-${c.id}`}
-            onClick={() => {
-              props.onAnswer(run.answerPrompt(colleagueId, c.id));
-            }}
-          >
-            <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
-            <NoticedNote choice={c} />
-            <OddsBar gain={c.reward.reputation} loss={c.penalty.reputation} win={win} />
-          </button>
-        );
-      })}
-      <InsightHint prompt={view.prompt} />
-      <HelpButton
-        run={run}
-        active={!view.promptHelped}
-        effect="Raises the chance of the good outcome of every answer by a random amount."
-        onConfirm={() => run.helpPrompt(colleagueId)}
-      />
-    </div>
-  );
-}
-
-/** Marks an answer the player found out by looking around (SCR-1063). */
-export function NoticedNote(props: {
-  readonly choice: DialoguePrompt["choices"][number];
-}): JSX.Element | null {
-  if (props.choice.pictureId === undefined) return null;
-  return (
-    <span class="ww-noticed" data-testid="noticed">
-      👁 You noticed this
-    </span>
-  );
-}
-
-/** Says that looking around would give another answer, until it has (SCR-1063). */
-export function InsightHint({ prompt }: { readonly prompt: DialoguePrompt }): JSX.Element | null {
-  const { insight, choices } = prompt;
-  if (!insight || choices.some((c) => c.id === insight.id)) return null;
-  return (
-    <p class="ww-gatehint" data-testid="insight-hint">
-      👁 A look around the building could give you a better answer.
-    </p>
-  );
-}
-
-/** One answer's stakes at a glance: what it can gain and lose, and how likely each is. */
-function OddsBar(props: {
-  readonly gain: number;
-  readonly loss: number;
-  readonly win: number;
-}): JSX.Element {
-  const { gain, loss, win } = props;
-  const lose = 100 - win;
-  return (
-    <span class="ww-odds">
-      <span class="visually-hidden">
-        Reputation {signed(gain)} ({win}% chance) or {signed(loss)} ({lose}% chance)
-      </span>
-      <b class="ww-odds__amt ww-odds__win" aria-hidden="true">
-        ▲ {signed(gain)}
-      </b>
-      <span class="ww-odds__bar" aria-hidden="true">
-        <span class="ww-odds__chance--win" style={{ width: `${String(win)}%` }}>
-          {win}%
-        </span>
-        <span class="ww-odds__chance--lose">{lose}%</span>
-      </span>
-      <b class="ww-odds__amt ww-odds__lose" aria-hidden="true">
-        {signed(loss)} ▼
-      </b>
-    </span>
-  );
-}
-
 /**
  * Tasks this colleague gave that can be played right here (SCR-641): a quiz or a minigame starts
  * from the dialog; one played at an object says where to go instead.
@@ -472,7 +362,8 @@ function StartableTasks(props: {
                 class="computer__button ww-offer__accept"
                 data-testid="start-task"
                 onClick={() => {
-                  props.onStart(a.id);
+                  if (a.trivia) askQuestion({ kind: "trivia", attemptId: a.id });
+                  else props.onStart(a.id);
                 }}
               >
                 {run.underway(a.id) ? "Resume" : "Start now"}
@@ -503,15 +394,6 @@ function SocialPanel(props: {
   const cap = run.socialCap;
   const left = cap - count;
   const rolls = run.socialAwards.filter((a) => a.colleagueId === colleagueId);
-  const [asking, setAsking] = useState(false);
-  // The question just answered stays on screen with the pick marked, as a quiz question does.
-  const [answered, setAnswered] = useState<{
-    readonly question: AskedSocialQuestion["question"];
-    readonly pick: string;
-  }>();
-  const asked = run.socialQuestion(colleagueId);
-  const live = asking ? asked?.question : undefined;
-  const shown = live ?? answered?.question;
   return (
     <section class="ww-social" aria-label="Social capital" data-testid="social-panel">
       <p class="ww-social__head">
@@ -528,39 +410,18 @@ function SocialPanel(props: {
         </span>
       </p>
       {props.llmOn ? <ChatHint run={run} colleagueId={colleagueId} name={props.name} /> : null}
-      {shown ? (
-        <div data-testid={live ? "social-question" : "social-answered"}>
-          <ChoiceQuestion
-            question={shown.question}
-            choices={shown.answers.map((a, i) => ({
-              id: a.id,
-              text: a.text,
-              mark: !live && a.id === answered?.pick ? "is-chosen" : "",
-              disabled: !live,
-              testId: `social-answer-${String(i)}`,
-              onPick: () => {
-                run.testSocial(colleagueId, i);
-                setAnswered({ question: shown, pick: a.id });
-                setAsking(false);
-              },
-            }))}
-          />
-        </div>
-      ) : null}
-      {live ? null : <SocialReply text={run.socialReply(colleagueId)} />}
-      {live ? null : (
+      {left > 0 ? (
         <button
           type="button"
           class="computer__button"
           data-testid="social-test"
-          disabled={left <= 0}
           onClick={() => {
-            setAsking(true);
+            askQuestion({ kind: "social", colleagueId });
           }}
         >
           Test social interaction
         </button>
-      )}
+      ) : null}
       {rolls.length > 0 ? <SocialRolls rolls={rolls} /> : null}
     </section>
   );
@@ -582,16 +443,6 @@ function ChatHint(props: {
       {counted
         ? `Today's chat with ${props.name} has counted.`
         : `Chat with ${props.name} (Enter): one chat a day can also count.`}
-    </p>
-  );
-}
-
-/** What the colleague said to the latest answer, when the question gives that answer a reply. */
-function SocialReply(props: { readonly text: string | undefined }): JSX.Element | null {
-  if (props.text === undefined) return null;
-  return (
-    <p class="ww-social__reply" data-testid="social-reply">
-      “{props.text}”
     </p>
   );
 }
@@ -678,7 +529,7 @@ export function TaskPanel(props: {
         </p>
       ) : (
         <>
-          {a.trivia ? <Quiz run={run} attempt={a} /> : null}
+          {a.trivia ? <Quiz attempt={a} /> : null}
           {a.sudoku ? <Sudoku key={a.plays ?? 0} run={run} attempt={a} /> : null}
           {a.game ? <Minigame key={a.plays ?? 0} run={run} attempt={a} /> : null}
         </>
@@ -695,97 +546,22 @@ export function TaskPanel(props: {
   );
 }
 
-/** The questions of a trivia attempt, with the Help button. */
-export function Quiz({
-  run,
-  attempt,
-}: {
-  readonly run: WorkWeekRun;
-  readonly attempt: TaskAttempt;
-}): JSX.Element {
-  const trivia = attempt.trivia;
-  if (!trivia) return <></>;
+/** A quiz task's way in: its questions are asked one at a time, each against a clock. */
+export function Quiz({ attempt }: { readonly attempt: TaskAttempt }): JSX.Element | null {
+  if (!attempt.trivia || attempt.status !== "active") return null;
   return (
-    <div class="ww-quiz">
-      <HelpButton
-        run={run}
-        active={attempt.status === "active"}
-        effect="Grays out some of the wrong answers."
-        onConfirm={() => {
-          run.helpTrivia(attempt.id);
+    <p>
+      <button
+        type="button"
+        class="computer__button ww-offer__accept"
+        data-testid="quiz-start"
+        onClick={() => {
+          askQuestion({ kind: "trivia", attemptId: attempt.id });
         }}
-      />
-      {trivia.questions.map((q) => {
-        const given = trivia.answers[q.id];
-        return (
-          <ChoiceQuestion
-            key={q.id}
-            question={q.question}
-            choices={q.choices.map((c) => {
-              // Help leaves a wrong answer in place, grayed out (SCR-1003).
-              const out = trivia.eliminated[q.id]?.includes(c.id) === true;
-              const mark =
-                given === undefined
-                  ? ""
-                  : c.id === q.correctChoiceId
-                    ? "is-right"
-                    : c.id === given
-                      ? "is-wrong"
-                      : "";
-              return {
-                id: c.id,
-                text: c.text,
-                mark: out ? `${mark} is-out` : mark,
-                disabled: out || given !== undefined || attempt.status !== "active",
-                onPick: () => run.answer(attempt.id, q.id, c.id),
-              };
-            })}
-          >
-            {given !== undefined ? (
-              <p class="ww-line">
-                {given === q.correctChoiceId ? "Correct. " : "Not quite. "}
-                {q.explanation}
-              </p>
-            ) : null}
-          </ChoiceQuestion>
-        );
-      })}
-    </div>
-  );
-}
-
-/** One multiple-choice question: quiz tasks and social questions look the same. */
-function ChoiceQuestion(props: {
-  readonly question: string;
-  readonly choices: readonly {
-    readonly id: string;
-    readonly text: string;
-    readonly mark: string;
-    readonly disabled: boolean;
-    readonly testId?: string;
-    readonly onPick: () => void;
-  }[];
-  readonly children?: ComponentChildren;
-}): JSX.Element {
-  return (
-    <div class="ww-quiz__q">
-      <p>
-        <strong>{props.question}</strong>
-      </p>
-      {props.choices.map((c, i) => (
-        <button
-          key={c.id}
-          type="button"
-          class={`computer__button ww-choice ${c.mark}`}
-          data-testid={c.testId}
-          disabled={c.disabled}
-          onClick={c.onPick}
-        >
-          <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
-        </button>
-      ))}
-      {props.children}
-    </div>
+      >
+        Start
+      </button>
+    </p>
   );
 }
 
@@ -1045,14 +821,4 @@ export function SudokuPad(props: {
       </button>
     </div>
   );
-}
-
-/** A signed number with a real minus sign. */
-export function signed(n: number): string {
-  return n >= 0 ? `+${String(n)}` : `\u2212${String(-n)}`;
-}
-
-/** "A", "B", "C"… for the nth answer of a multiple-choice question. */
-export function choiceLetter(index: number): string {
-  return String.fromCharCode(65 + (index % 26));
 }

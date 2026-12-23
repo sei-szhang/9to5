@@ -451,6 +451,8 @@ export interface ReputationOutcome {
 
 /** A work conversation prompt: exactly three lettered choices that each risk Reputation. */
 export interface DialoguePrompt {
+  /** Seconds to answer; left out, by how much there is to read. */
+  readonly seconds?: number;
   readonly id: string;
   /** Exactly one of `personalityId` (everyone of that type) and `personId` (one person). */
   readonly personalityId?: string;
@@ -494,6 +496,8 @@ export interface DialogueBank {
 
 /** A five-choice question. */
 export interface TriviaQuestion {
+  /** Seconds to answer; left out, by how much there is to read. */
+  readonly seconds?: number;
   readonly id: string;
   readonly categoryId: string;
   readonly subcategoryId?: string;

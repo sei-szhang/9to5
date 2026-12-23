@@ -3,6 +3,7 @@ import { Minigame } from "./minigames/Minigame";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { formatClock, minutesOf, type MeetingView, type WorkWeekRun } from "../workweek";
 import { isKey } from "./keybindings";
+import { rewardText } from "./Calendar";
 import {
   choiceLetter,
   HelpButton,
@@ -58,16 +59,18 @@ export function JoinMeetingDialog(props: {
           <span>{m.title}</span>
         </div>
         <div class="ww-panel__body">
-          <p>
-            {m.title} is starting ({formatClock(minutesOf(m.start))} to{" "}
-            {formatClock(minutesOf(m.end))}). It has {entry.taskCount} meeting{" "}
-            {entry.taskCount === 1 ? "task" : "tasks"} and pays up to {m.reward.ep} EP and{" "}
-            {m.reward.ppMax} PP.
-          </p>
-          <p class="computer__note">
-            The clock stops while you are in the meeting and then moves to its end. "Not now" puts
-            you outside the door; you can walk back in while it is still starting.
-          </p>
+          <dl class="ww-offer__facts">
+            <dt>When</dt>
+            <dd>
+              {formatClock(minutesOf(m.start))}–{formatClock(minutesOf(m.end))}
+            </dd>
+            <dt>Tasks</dt>
+            <dd>
+              {entry.taskCount} meeting {entry.taskCount === 1 ? "task" : "tasks"}
+            </dd>
+            <dt>Rewards</dt>
+            <dd>{rewardText(entry)}</dd>
+          </dl>
           <div class="ww-cal__actions">
             <button
               type="button"

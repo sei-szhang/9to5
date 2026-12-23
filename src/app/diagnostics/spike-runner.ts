@@ -3,7 +3,6 @@ import type { AppServices } from "../composition-root";
 import type { SpikeId, SpikeResult } from "./spike-types";
 import { runSp2 } from "./spikes/sp2-storage";
 import { runSp4 } from "./spikes/sp4-webgl";
-import { runSp5 } from "./spikes/sp5-sandbox";
 
 /** Options for a spike run. */
 export interface SpikeRunOptions {
@@ -65,14 +64,6 @@ export class SpikeRunner {
         return runSp2(options.reset ?? false);
       case "sp4":
         return runSp4();
-      case "sp5":
-        return this.services.packs.refresh().then(async () => {
-          const first = this.services.packs.packs.value[0];
-          return runSp5(
-            this.services.codeRunner,
-            first && (await this.services.packs.get(first.id)),
-          );
-        });
     }
   }
 }

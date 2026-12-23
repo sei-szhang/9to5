@@ -528,6 +528,10 @@
   font-weight: 700;
   white-space: nowrap;
 }
+.is-right .ww-noticed,
+.is-wrong .ww-noticed {
+  color: inherit;
+}
 .ww-choice__letter {
   display: inline-block;
   min-width: 1.4em;

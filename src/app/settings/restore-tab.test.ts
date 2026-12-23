@@ -7,7 +7,7 @@ describe("restoreTab (Restore defaults)", () => {
     const s = defaultSettings();
     s.llm.endpoint = "http://example.test";
     s.graphics.quality = "low";
-    s.ui.units = "metric";
+    s.ui.scale = "115";
     s.game.dayLengthMinutes = 20;
     return s;
   };
@@ -24,7 +24,7 @@ describe("restoreTab (Restore defaults)", () => {
 
     const gfx = restoreTab(changed(), "graphics");
     expect(gfx.graphics).toEqual(defaultSettings().graphics);
-    expect(gfx.ui.units).toBe(defaultSettings().ui.units);
+    expect(gfx.ui.scale).toBe(defaultSettings().ui.scale);
   });
 
   it("does not change the draft it is given", () => {
@@ -35,7 +35,7 @@ describe("restoreTab (Restore defaults)", () => {
 });
 
 describe("orderTabs", () => {
-  it("shows Saves, Controls, Graphics, Language model, Game, Log", () => {
+  it("shows Saves, Controls, Display, LLM API, Game, Log", () => {
     const tabs = ["llm", "graphics", "game", "saves", "controls", "log"].map((id) => ({
       id,
       label: id,

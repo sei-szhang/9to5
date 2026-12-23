@@ -463,3 +463,8 @@ preview keeps the light look it has in play.
 iOS zooms into a focused field with small text and stays zoomed, and enlarges some text blocks by
 itself. The app sets `text-size-adjust: 100%` and, on iOS only, a viewport `maximum-scale=1`, which
 iOS ignores for pinch zoom. Checked in Chromium's iPhone profile only; no WebKit in CI.
+
+## D-1090: What counts as a task goal on the maps
+
+The maps take the ids that carry a "?" overhead, so the two always agree. That includes the room of a
+meeting that can be joined now. A mail or coworker offer ("!") is not a goal.

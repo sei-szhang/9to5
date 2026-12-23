@@ -197,7 +197,7 @@ Create from AI instructions and the best practices against the schemas.
 | [Scenario design best practices](scenario-designs/best-practices.md) | Any AI, or a person | Ships in the package. No scenario in the repository was written from it yet |
 | [Blueprint spec and authoring handoff](blueprint-spec/README.md) | Any AI that reads floor plans | Replaced the image importer |
 | [Sound file prompts](../src/app/scenarios/sound-list.ts) | Any audio AI | Built into the Audio element |
-| [Main menu music brief](prompts/main-menu-music.md) | Any audio AI | Clock In and First Light by **ChatGPT**; Desk Bell Routine and Before the First Cup by **Gemini**; Paper Trail and Window Seat by **Claude** |
+| [Main menu music brief](prompts/main-menu-music.md) | Any audio AI | Clock In, First Light, Coffee Before the Elevator and The Door Ajar by **ChatGPT**; Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four by **Gemini**; Paper Trail and Window Seat by **Claude** |
 | [Launch Week music brief](prompts/launch-week-music.md) | Any audio AI | Wind-up Waltz by **Gemini** |
 | [Implementation kickoff](prompts/implementation-kickoff.md) and [comparison rubric](prompts/model-comparison-rubric.md) | A model that rebuilds the game | Not run against the current specification |
 

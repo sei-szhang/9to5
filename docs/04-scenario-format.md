@@ -310,8 +310,10 @@ its name says, else it is a problem. A clip whose file is not there is passed ov
 scenario can list its sounds before they are made.
 
 **Built-in clips** ship with the game, and a layout names them like its own: the music
-`game-clock-in` and `game-first-light` (ChatGPT), `game-desk-bell-routine` and
-`game-before-the-first-cup` (Gemini), `game-paper-trail` and `game-window-seat` (Claude); the effects `game-<cue>` (plus `game-door-2`); and the
+`game-clock-in`, `game-first-light`,
+`game-coffee-before-the-elevator` and `game-the-door-ajar` (ChatGPT), `game-desk-bell-routine`,
+`game-before-the-first-cup`, `game-ink-and-morning-light` and `game-arrival-at-desk-four`
+(Gemini), `game-paper-trail` and `game-window-seat` (Claude); the effects `game-<cue>` (plus `game-door-2`); and the
 greetings below. A bank clip with the same id wins. An event or coworker with no file of the
 scenario's own gets the built-in sound, so only music needs files or a layout.
 

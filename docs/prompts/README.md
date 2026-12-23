@@ -19,10 +19,10 @@ They are written for the human first; the best practices page is what the next A
 
 Kept as they were sent. The tracks in the repository are compressed further than the briefs ask.
 
-| Brief                                     | Made by                    | Tracks in the game                                                                                                                                                     |
-| ----------------------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Main menu theme](main-menu-music.md)     | ChatGPT, Gemini and Claude | Clock In and First Light (ChatGPT); Desk Bell Routine and Before the First Cup (Gemini); Paper Trail and Window Seat (Claude, [from code](../../tools/make-music.mjs)) |
-| [Launch Week theme](launch-week-music.md) | Gemini                     | Wind-up Waltz. The optional floor versions in the brief are not used                                                                                                   |
+| Brief                                     | Made by                    | Tracks in the game                                                                                                                                                                                                                                             |
+| ----------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Main menu theme](main-menu-music.md)     | ChatGPT, Gemini and Claude | Clock In, First Light, Coffee Before the Elevator and The Door Ajar (ChatGPT); Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four (Gemini); Paper Trail and Window Seat (Claude, [from code](../../tools/make-music.mjs)) |
+| [Launch Week theme](launch-week-music.md) | Gemini                     | Wind-up Waltz. The optional floor versions in the brief are not used                                                                                                                                                                                           |
 
 ## Voice briefs
 

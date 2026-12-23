@@ -2435,6 +2435,18 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked for it; the clips are from the free plan (non-commercial, credit required).
 - Impact on other modules / phases: `game`, `workweek`.
 
+## SCR-1250: Four more menu tracks, menu music at 80 kbps
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (music and sound).
+- Change: the menu playlist gains "Coffee Before the Elevator" and "The Door Ajar" (ChatGPT), "Ink
+  and Morning Light" and "Arrival at Desk Four" (Gemini), ten tracks in all. Every menu track is now
+  stored at 80 kbps stereo, down from 96, and the silence at the ends of the two new Gemini tracks
+  is trimmed.
+- Reason: human request. At 96 kbps ten tracks would take the built file past its 25 MB budget.
+- Impact on other modules / phases: the built file grows by about 4.4 MB.
+
 ## SCR-1220: Mail icon and tracker button left of the avatar
 
 Asked by human, 2026-12-23. The mail icon moves from the right of the stat bars to the left of the

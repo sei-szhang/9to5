@@ -27,7 +27,7 @@ import { useGameSound } from "./sound/context";
 import { GameWords, useBacking } from "./minigames/looks";
 import { HelpButton } from "./HelpButton";
 import { weekdayName } from "./Scorecard";
-import { BelowMinimumLine } from "./MeetingDialog";
+import { BelowMinimumLine } from "./BelowMinimumLine";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
 import { CloseButton } from "../ui";
 

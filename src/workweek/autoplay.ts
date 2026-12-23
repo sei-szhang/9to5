@@ -30,7 +30,7 @@ export type PlanStep =
       readonly action:
         | { readonly type: "accept"; readonly offerId: string }
         | { readonly type: "invite"; readonly meetingId: string }
-        | { readonly type: "go-home" };
+        | { readonly type: "leave-work" };
     }
   /** Next to a coworker. */
   | {
@@ -499,8 +499,8 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   );
   if (all[0]) return all[0].step;
   const next = nextEvent(run, ctx);
-  const home: PlanStep = { kind: "computer", action: { type: "go-home" } };
-  // Going home ends the day, so only once nothing else is on its way.
+  const home: PlanStep = { kind: "computer", action: { type: "leave-work" } };
+  // Leaving work ends the day, so only once nothing else is on its way.
   if (next.until === DAY_END && run.goHome()?.ready && open(home)) return home;
   return { kind: "wait", ...next };
 }
@@ -621,7 +621,7 @@ function coworkerName(run: WorkWeekRun, id: string): string {
 function computerText(run: WorkWeekRun, a: Of<"computer">["action"]): string {
   if (a.type === "accept") return `Accept "${offerTitle(run, a.offerId)}" in your Inbox.`;
   if (a.type === "invite") return `Accept the invitation to ${meetingName(run, a.meetingId)}.`;
-  return "Go home at your computer: today's work is done.";
+  return "Leave Work at your computer: today's work is done.";
 }
 
 function coworkerText(run: WorkWeekRun, id: string, a: Of<"coworker">["action"]): string {

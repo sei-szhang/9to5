@@ -243,7 +243,7 @@ not passed ends the run.
 | `bonus`   | Optional goals (same kinds) that pay `ep` when met. Missing one never fails the day. |
 | `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` uses; 0 forbids Help). |
 | `checkIn` | `{ "at": "HH:MM" }`: a notice at that time if the day is not on track. |
-| `goHome`  | Going home early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the computer offers to end the day. `tasks` may be left out. |
+| `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the computer offers to end the day. `tasks` may be left out. |
 
 ### Minimum Reputation
 

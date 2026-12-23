@@ -49,7 +49,7 @@ function rehearseDay(
       const start = startOf(run, step);
       if (start !== undefined) to(start);
       if (!performStep(run, step)) skip.add(stepKey(step));
-      if (step.kind === "computer" && step.action.type === "go-home") return;
+      if (step.kind === "computer" && step.action.type === "leave-work") return;
       if (step.kind === "meeting-step") leaveWhenDone(run, step.meetingId, to);
       else to(minute + STEP_MINUTES);
     }

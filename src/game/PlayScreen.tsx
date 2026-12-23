@@ -1836,8 +1836,8 @@ function peopleSource(props: PlayScreenProps): PeopleSource {
 
 /** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */
 /**
- * The start computer's apps: its own (Inbox, "Go home", which ends the day and closes the computer
- * (SCR-571), and Help!), then the Menu's windows (SCR-1000).
+ * The start computer's apps: its own (Inbox and Help!), then the Menu's windows (SCR-1000), then
+ * "Leave Work", which ends the day and closes the computer (SCR-571).
  */
 function computerApps(props: {
   readonly ww: PlayWorkWeek;
@@ -1853,7 +1853,7 @@ function computerApps(props: {
     setComputer(false);
     setModal({ t: "task", id });
   };
-  const goHome = (): void => {
+  const leaveWork = (): void => {
     if (!run?.leaveForToday()) return;
     setComputer(false);
     props.session.current?.advanceClockTo(minutesOf("17:00"));
@@ -1862,7 +1862,7 @@ function computerApps(props: {
     setComputer(false);
   };
   return [
-    ...workWeekApps(run, goHome, play),
+    ...workWeekApps(run, leaveWork, play),
     helpApp(),
     ...menuApps({
       run,

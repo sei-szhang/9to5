@@ -394,12 +394,17 @@ function useOverlayState(intro: boolean) {
     setPaused(false);
     setSheetOpen(false);
   };
+  const popupOpen = introOpen || briefDay !== undefined;
+  // The Menu left open behind a popup would take the popup's Esc.
+  useEffect(() => {
+    if (popupOpen) setStartOpen(false);
+  }, [popupOpen]);
   return {
     tracker: { shown, setShown },
     introOpen,
     setIntroOpen,
     /** A start-of-run or start-of-day popup is up: the clock waits. */
-    popupOpen: introOpen || briefDay !== undefined,
+    popupOpen,
     briefDay,
     setBriefDay,
     sheetOpen,

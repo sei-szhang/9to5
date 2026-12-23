@@ -45,7 +45,7 @@ const PROPERTIES = ["--notice-right", "--notice-bottom", "--notice-width"] as co
  * Measures the Play screen's bottom row and tells the toast stack (outside the Play screen) where
  * to stand, again whenever the window, the row or the notices change.
  */
-export function useNoticePlacement(uiScale: number): void {
+export function useNoticePlacement(scales: string): void {
   useLayoutEffect(() => {
     const play = document.querySelector(".play");
     const toasts = document.querySelector<HTMLElement>(".ui-toasts");
@@ -92,5 +92,5 @@ export function useNoticePlacement(uiScale: number): void {
       window.removeEventListener("resize", place);
       for (const name of PROPERTIES) toasts.style.removeProperty(name);
     };
-  }, [uiScale]);
+  }, [scales]);
 }

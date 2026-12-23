@@ -2,8 +2,9 @@
 .play {
   /* The clock's place, also for what stands centered over it (SCR-1221). Centered, but clear of
      the chat window at the bottom left. */
-  --clock-left: max(calc(50% - 240px), 23rem);
-  --clock-width: min(480px, calc(100% - 23rem - var(--space-4)));
+  /* Clear of the Menu button and the chat window, whose scale may differ from the clock's. */
+  --clock-left: max(calc(50% - 240px), calc(23rem * var(--ui-bl, 1) / var(--ui-bc, 1)));
+  --clock-width: min(480px, calc(100% - var(--clock-left) - var(--space-4)));
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -151,6 +152,7 @@
   pointer-events: none;
 }
 .play__clock-time {
+  white-space: nowrap;
   min-width: 9ch;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -920,7 +922,7 @@
 }
 /* A tablet's chat window stands right of the joystick (SCR-1192). */
 .play:has(.play__joystick) .chatwin {
-  left: calc(128px + 2 * var(--space-4));
+  left: calc(128px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-4));
 }
 .play__joystick-knob {
   width: 56px;

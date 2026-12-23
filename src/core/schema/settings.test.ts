@@ -29,7 +29,16 @@ describe("Settings schema (doc 03 §5)", () => {
         voices: 0.8,
         menu: { muted: false, repeat: false, shuffle: false },
       },
-      ui: { scale: "100" },
+      ui: {
+        scale: "100",
+        areas: {
+          topLeft: "auto",
+          topRight: "auto",
+          bottomLeft: "auto",
+          bottomCenter: "auto",
+          bottomRight: "auto",
+        },
+      },
     });
   });
 

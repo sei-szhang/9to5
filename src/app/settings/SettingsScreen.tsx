@@ -3,7 +3,6 @@ import type { JSX } from "preact";
 import {
   defaultSettings,
   parseSettings,
-  UI_SCALES,
   GAME_SPEEDS,
   GAME_SPEED_FACTORS,
   type GameSpeed,
@@ -37,6 +36,7 @@ import {
   type DataEntry,
 } from "../scenarios";
 import { ModelField } from "./ModelField";
+import { UiSection } from "./UiSection";
 
 /** Props for {@link SettingsScreen}. */
 export interface SettingsScreenProps {
@@ -44,7 +44,7 @@ export interface SettingsScreenProps {
 }
 
 /** The tabs in the order shown, in the main menu and in game; each place has only some of them. */
-const TAB_ORDER = ["saves", "controls", "graphics", "audio", "llm", "game", "log", "data"];
+const TAB_ORDER = ["saves", "controls", "graphics", "ui", "audio", "llm", "game", "log", "data"];
 
 /** `tabs` in {@link TAB_ORDER}. */
 export function orderTabs(tabs: readonly TabSpec[]): readonly TabSpec[] {
@@ -62,11 +62,20 @@ function sectionTabs({
   draft,
   update,
   error,
+  inRun,
 }: SectionProps & {
   readonly services: AppServices;
   readonly error: string | undefined;
+  readonly inRun: boolean;
 }): TabSpec[] {
+  const ui = {
+    id: "ui",
+    label: "UI",
+    content: <UiSection services={services} draft={draft} update={update} />,
+  };
   return [
+    // The sizes are best judged over the game, so the main menu's Settings have no UI tab.
+    ...(inRun ? [ui] : []),
     {
       id: "llm",
       label: "LLM API",
@@ -128,12 +137,13 @@ export function SettingsForm(props: {
   const extra = props.extraTabs ?? [];
   const data = { id: "data", label: "Data", content: <DataSection services={services} /> };
   const tabs = orderTabs([
-    ...sectionTabs({ services, draft, update, error }),
+    ...sectionTabs({ services, draft, update, error, inRun }),
     ...(inRun ? [] : [data]),
     ...extra,
   ]);
   const [tab, setTab] = useState(() => tabs[0]?.id ?? "graphics");
-  const onSettingsTab = tab === "graphics" || tab === "audio" || tab === "llm" || tab === "game";
+  const onSettingsTab =
+    tab === "graphics" || tab === "ui" || tab === "audio" || tab === "llm" || tab === "game";
   return (
     <form
       class={props.className ?? ""}
@@ -383,7 +393,6 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
           update((s) => (s.graphics.perfStats = v));
         }}
       />
-      <UiScaleField draft={draft} update={update} />
     </Section>
   );
 }
@@ -432,32 +441,14 @@ function confirmRestore(services: AppServices, tabLabel: string): Promise<boolea
   });
 }
 
-function UiScaleField({ draft, update }: SectionProps): JSX.Element {
-  return (
-    <div class="ui-field">
-      <span class="ui-field__label">UI scale</span>
-      <Segmented
-        name="ui-scale"
-        legend="UI scale"
-        value={draft.ui.scale}
-        options={UI_SCALES.map((v) => ({ value: v, label: v === "auto" ? "Auto" : `${v}%` }))}
-        onChange={(v) => {
-          update((s) => (s.ui.scale = v));
-        }}
-      />
-    </div>
-  );
-}
-
 /** Restores the defaults of the settings the tab shows; the change stays a draft until saved. */
 export function restoreTab(draft: Settings, tab: string): Settings {
   const defaults = defaultSettings();
   const next = structuredClone(draft);
   if (tab === "llm") next.llm = defaults.llm;
-  else if (tab === "graphics") {
-    next.graphics = defaults.graphics;
-    next.ui = defaults.ui;
-  } else if (tab === "audio") next.audio = defaults.audio;
+  else if (tab === "graphics") next.graphics = defaults.graphics;
+  else if (tab === "ui") next.ui = defaults.ui;
+  else if (tab === "audio") next.audio = defaults.audio;
   else if (tab === "game") next.game = defaults.game;
   return next;
 }

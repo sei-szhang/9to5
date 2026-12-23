@@ -10,7 +10,10 @@
   box-sizing: border-box;
   width: 14rem;
   /* Ends above the chat window at the bottom left. */
-  max-height: max(6rem, calc(100dvh / var(--ui-scale, 1) - var(--tracker-top) - 18.5rem));
+  max-height: max(
+    6rem,
+    calc((100dvh - 18.5rem * var(--ui-bl, 1)) / var(--ui-scale, 1) - var(--tracker-top))
+  );
   overflow: auto;
   padding: var(--space-2);
   border: 0;
@@ -55,7 +58,10 @@
 }
 /* The first-person joystick sits bottom left. */
 .play:has(.play__joystick) .tracker {
-  max-height: max(4rem, calc((100dvh - 200px) / var(--ui-scale, 1) - var(--tracker-top)));
+  max-height: max(
+    4rem,
+    calc((100dvh - 200px * var(--ui-joystick, 1)) / var(--ui-scale, 1) - var(--tracker-top))
+  );
 }
 
 @media (max-width: 40rem), (max-height: 30rem) {
@@ -69,10 +75,5 @@
     max-height: max(4rem, calc(34dvh / var(--ui-scale, 1)));
     gap: 2px;
     padding: var(--space-1);
-  }
-}
-@media (max-width: 30rem) {
-  .play .tracker {
-    zoom: min(var(--ui-scale, 1), 1);
   }
 }

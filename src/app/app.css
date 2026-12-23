@@ -500,3 +500,59 @@ a.ui-button {
     padding-bottom: 0;
   }
 }
+
+/* Settings → UI: a name, a slider with a mark under each step, and "Auto" (SCR-1462). */
+.scale-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-4);
+}
+.scale-row > .ui-field__label {
+  grid-column: 1 / -1;
+}
+.scale-row__slider input {
+  width: 100%;
+  margin: 0;
+}
+/* The outer labels sit under the ends of the track, the others evenly between. */
+.scale-row__ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+.scale-row__ticks span {
+  width: 2.5rem;
+  text-align: center;
+}
+.scale-row__ticks span::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 4px;
+  margin: 0 auto;
+  background: var(--color-ink-muted);
+}
+.scale-row__ticks span:first-child {
+  text-align: left;
+}
+.scale-row__ticks span:first-child::before {
+  margin-left: 0.5rem;
+}
+.scale-row__ticks span:last-child {
+  text-align: right;
+}
+.scale-row__ticks span:last-child::before {
+  margin-right: 0.5rem;
+}
+.scale-row__ticks .is-chosen {
+  font-weight: 700;
+  color: inherit;
+}
+.scale-row__auto {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+}

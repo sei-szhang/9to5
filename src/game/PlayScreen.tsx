@@ -49,7 +49,7 @@ import {
   type RunSaves,
 } from "./Scorecard";
 import { ChatLayer } from "./ChatLayer";
-import { useUiScale, type UiScale } from "./ui-scale";
+import { useUiScaleStyle, type UiSettings } from "./ui-scale";
 import { EventLog } from "./events";
 import type { RunLogs } from "./day-end";
 import { LogPanel, type LogPort } from "./LogWindow";
@@ -80,7 +80,7 @@ export interface PlayGraphics {
   readonly cameraRotationSpeed: number;
   readonly perfStats: boolean;
   /** Size of the HUD and windows (SCR-250). */
-  readonly uiScale: UiScale;
+  readonly ui: UiSettings;
 }
 
 /** Props for {@link PlayScreen}. */
@@ -170,7 +170,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { props, events } = useEventfulProps(rawProps, hud);
   const o = useOverlayState(props.scenario !== undefined);
   const { paused, setPaused, chatOpen, menu, setMenu } = o;
-  const uiScale = useApplySettings(props, session);
+  const uiStyle = useApplySettings(props, session);
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const sounds = useSounds(props.scenario, ww.run, props.volumes);
@@ -186,7 +186,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
     <PlayContexts assist={assist} player={sounds.player}>
-      <div class="play" style={{ "--ui-scale": uiScale }}>
+      <div class="play" style={uiStyle}>
         <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
         {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
         <Corner hud={hud} minimap={minimap} session={session} />
@@ -1283,14 +1283,14 @@ function greetingHooks(set: SessionSetters) {
 function useApplySettings(
   props: PlayScreenProps,
   session: { current: GameSession | undefined },
-): string | number {
+): Record<string, number> {
   useApplyGraphics(props.graphics, session);
   useEffect(() => {
     session.current?.setSpeed(props.speed ?? 1);
   }, [props.speed]);
-  const uiScale = useUiScale(props.graphics.uiScale);
-  useNoticePlacement(uiScale);
-  return uiScale;
+  const style = useUiScaleStyle(props.graphics.ui);
+  useNoticePlacement(Object.values(style).join());
+  return style;
 }
 
 /** The corner block: the view buttons at the very top, then the minimap with its labels. */
@@ -1633,8 +1633,11 @@ function Joystick(props: { readonly session: { current: GameSession | undefined 
   const move = (e: PointerEvent): void => {
     const c = center.current;
     if (!c) return;
-    let dx = e.clientX - c[0];
-    let dy = e.clientY - c[1];
+    // The UI scale zooms the joystick: screen pixels are not its own.
+    const el = e.currentTarget as HTMLElement;
+    const k = el.clientWidth / Math.max(el.getBoundingClientRect().width, 1);
+    let dx = (e.clientX - c[0]) * k;
+    let dy = (e.clientY - c[1]) * k;
     const len = Math.hypot(dx, dy);
     if (len > JOYSTICK_RADIUS_PX) {
       dx = (dx / len) * JOYSTICK_RADIUS_PX;

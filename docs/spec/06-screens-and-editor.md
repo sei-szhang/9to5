@@ -25,7 +25,7 @@ Edits are a draft until **Save settings**; **Discard changes** and a confirmed *
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
 saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
 **Display** (quality with a line describing each preset, low walls, camera turn speed,
-performance stats, UI scale), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
+performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (game speed slider with
 five steps from Very slow to Very fast, default Normal; also usable in a run), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc

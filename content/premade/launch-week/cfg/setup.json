@@ -294,7 +294,6 @@
     },
     {
       "id": "marcus-at-work",
-      "wander": true,
       "personId": "marcus",
       "floorId": "f2-floor",
       "spaceId": "f2-sales",
@@ -347,11 +346,11 @@
             }
           }
         }
-      ]
+      ],
+      "wander": true
     },
     {
       "id": "dot-at-work",
-      "wander": true,
       "personId": "dot",
       "floorId": "f2-floor",
       "spaceId": "f2-print",
@@ -393,11 +392,11 @@
             "promptId": "dot-goodbye"
           }
         }
-      ]
+      ],
+      "wander": true
     },
     {
       "id": "hana-at-work",
-      "wander": true,
       "personId": "hana",
       "floorId": "f2-floor",
       "spaceId": "f2-playroom",
@@ -436,7 +435,8 @@
             "promptId": "hana-goodbye"
           }
         }
-      ]
+      ],
+      "wander": true
     },
     {
       "id": "winifred-at-work",
@@ -482,7 +482,6 @@
     },
     {
       "id": "felix-at-work",
-      "wander": true,
       "personId": "felix",
       "floorId": "f1-floor",
       "spaceId": "f1-accounts",
@@ -524,7 +523,8 @@
             }
           }
         }
-      ]
+      ],
+      "wander": true
     },
     {
       "id": "sol-at-work",
@@ -582,7 +582,6 @@
     },
     {
       "id": "rosa-at-work",
-      "wander": true,
       "personId": "rosa",
       "floorId": "f2-floor",
       "spaceId": "f2-care",
@@ -621,7 +620,8 @@
             "promptId": "rosa-goodbye"
           }
         }
-      ]
+      ],
+      "wander": true
     }
   ],
   "roomBindings": [
@@ -700,6 +700,328 @@
     {
       "key": "marcus",
       "coworkerId": "marcus-at-work"
+    }
+  ],
+  "objectTasks": [
+    {
+      "placementId": "big-stan",
+      "name": "Big Stan, the box stapler",
+      "lines": [
+        "I have closed ten thousand boxes. Two of them on purpose.",
+        "One press. Green zone. No crying.",
+        "Sol says I am loud. I say Sol is early."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "old-hum",
+      "name": "Old Hum, the switch cabinet",
+      "lines": [
+        "I run the lights, the elevator and the hand dryer. One of them badly.",
+        "Why am I in the restroom? It was the only room with a free wall. In 1974.",
+        "Red goes to red. After that it is all jazz."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "clara",
+      "name": "Clara, the adding machine",
+      "lines": [
+        "Installed in 1974. Wrong once, in 1975. It was a Tuesday.",
+        "You may use your fingers. I will not look.",
+        "Felix checks my sums. I check his ties."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "grandpa-copy",
+      "name": "Grandpa Copy, the retired copier",
+      "lines": [
+        "They sent me down here for eating paper. I was hungry.",
+        "There is a sheet stuck in me from the spring of 1998. We are close now.",
+        "The new one upstairs jams too. I taught it everything it knows."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam"
+      },
+      "days": [
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "quadra",
+      "name": "Quadra, the puzzle board",
+      "lines": [
+        "Sixteen squares, and one of us is going to win.",
+        "Someone once solved me with a marker. We do not speak of it.",
+        "Shh. This is a reading nook. Puzzle quietly."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4"
+      },
+      "days": [
+        {
+          "day": "wed",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "fitz",
+      "name": "Fitz, the packing plan",
+      "lines": [
+        "Everything fits. That is not a promise, it is a threat.",
+        "Hana says to fill the gaps with paper. I prefer good planning.",
+        "I once got nine ducks and a rocking horse into one van. Ask Sol."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris"
+      },
+      "days": [
+        {
+          "day": "wed",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "letty",
+      "name": "Letty, the mail trays",
+      "lines": [
+        "Mind your fingers. I get a lot of dragons.",
+        "Urgent, not urgent, or drawn in crayon. Those are always urgent.",
+        "A girl of four posted me a sandwich. I kept it as long as I could."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort"
+      },
+      "days": [
+        {
+          "day": "wed",
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "the-twins",
+      "name": "The Twins, a memory board",
+      "lines": [
+        "We never forget a face. We do forget where we put it.",
+        "Two of us are the same. No, not those two.",
+        "The bear always wins. The bear does not blink."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory"
+      },
+      "days": [
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "theodora",
+      "name": "Theodora, the tea machine",
+      "lines": [
+        "They bought me for coffee. Winifred filled me with tea in 1988, and here we are.",
+        "Winifred likes her tea hot and her corridors straight.",
+        "Spill nothing, and I will tell nobody how close it was."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run"
+      },
+      "days": [
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "miss-tipp",
+      "name": "Miss Tipp, the typewriter",
+      "lines": [
+        "I typed the first leaflet. I have regretted one coma ever since.",
+        "Every letter in its place. Mostly. The E is moody.",
+        "Do not blame me. Blame the fingers."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo"
+      },
+      "days": [
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
     }
   ],
   "objectBindings": [

@@ -75,7 +75,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
   screenshots are refreshed (D-1000).
 - Every room of Launch Week has a purpose at least once in the week (`842b939`; SCR-1060, #261).
 - Pictures, decorations and lines can be there on some days only, and a work talk can have a better
-  answer for a player who has read a picture. Launch Week uses all three (SCR-1061 to 1063).
+  answer for a player who has read a picture. Launch Week uses all three (`559fc40`; SCR-1061 to 1063, #266).
+- Launch Week has ten objects with a minigame, harder as the week goes on (SCR-1064).
 
 ## 2.0 (2026-12-22)
 

@@ -2316,6 +2316,116 @@
       "days": [
         "fri"
       ]
+    },
+    {
+      "id": "big-stan",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-floor",
+      "spaceId": "f1-loading",
+      "yawDeg": 0,
+      "at": [
+        1.1,
+        5.51
+      ]
+    },
+    {
+      "id": "old-hum",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f1-floor",
+      "spaceId": "f1-restroom",
+      "yawDeg": 0,
+      "at": [
+        25.2,
+        5.41
+      ]
+    },
+    {
+      "id": "clara",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f1-floor",
+      "spaceId": "f1-accounts",
+      "yawDeg": 180,
+      "at": [
+        17.0,
+        11.55
+      ]
+    },
+    {
+      "id": "grandpa-copy",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-stockroom",
+      "yawDeg": 90,
+      "at": [
+        17.43,
+        17.6
+      ]
+    },
+    {
+      "id": "quadra",
+      "furnishingId": "game-sudoku",
+      "floorId": "f2-floor",
+      "spaceId": "f2-nook",
+      "yawDeg": 0,
+      "at": [
+        22.2,
+        14.39
+      ]
+    },
+    {
+      "id": "fitz",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f2-floor",
+      "spaceId": "f2-packaging",
+      "yawDeg": 180,
+      "at": [
+        13.8,
+        11.61
+      ]
+    },
+    {
+      "id": "letty",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f2-floor",
+      "spaceId": "f2-care",
+      "yawDeg": 270,
+      "at": [
+        21.45,
+        12.8
+      ]
+    },
+    {
+      "id": "the-twins",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f3-floor",
+      "spaceId": "f3-library",
+      "yawDeg": 0,
+      "at": [
+        3.4,
+        5.39
+      ]
+    },
+    {
+      "id": "theodora",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f3-floor",
+      "spaceId": "f3-sitting",
+      "yawDeg": 270,
+      "at": [
+        21.45,
+        11.8
+      ]
+    },
+    {
+      "id": "miss-tipp",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f3-floor",
+      "spaceId": "f3-archive",
+      "yawDeg": 180,
+      "at": [
+        18.0,
+        11.55
+      ]
     }
   ]
 }

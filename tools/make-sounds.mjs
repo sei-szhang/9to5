@@ -1,4 +1,4 @@
-// Makes the built-in sound effects and wordless greetings (SCR-821) from code, so they can be
+// Makes the built-in sound effects (SCR-821) from code, so they can be
 // tuned and made again. Needs ffmpeg for the MP3s. Usage: node tools/make-sounds.mjs
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -155,34 +155,6 @@ function keyClick() {
   });
   return out;
 }
-
-/** Vowel shapes: the two lowest resonances of a mouth, in hertz. */
-const HEY = [
-  [560, 1800],
-  [330, 2250],
-];
-
-/** A wordless voice: a buzzing pitch through two moving resonances. */
-function voice(length, pitch, bend, shape, breath = 0) {
-  const out = buffer(length + 0.05);
-  const low = bandpass(5);
-  const high = bandpass(8);
-  const noise = noiseSource(Math.round(pitch));
-  let phase = 0;
-  add(out, 0.005, length, (t) => {
-    const k = t / length;
-    phase = (phase + (pitch * bend(k) * (1 + 0.012 * sine(5.5, t))) / RATE) % 1;
-    const buzz = (1 - 2 * phase) * Math.min(1, t / 0.04) + breath * noise() * Math.exp(-t / 0.05);
-    const [a, b] = shape;
-    const at = (i) => a[i] + (b[i] - a[i]) * k;
-    const mouth = low(buzz, at(0)) * 1.6 + high(buzz, at(1)) * 0.7;
-    return mouth * Math.min(1, (length - t) / 0.08);
-  });
-  return out;
-}
-
-/** "Hey": opens with breath and lifts. The three voices differ only a little in pitch. */
-const hey = (pitch) => voice(0.36, pitch, (k) => 1.05 + 0.2 * k, HEY, 1.2);
 
 const C5 = 523.25;
 const up = (semitones) => C5 * 2 ** (semitones / 12);
@@ -405,9 +377,6 @@ const SOUNDS = {
     ]),
     0.45,
   ],
-  "hello-low": [hey(148), 0.4],
-  "hello-mid": [hey(165), 0.4],
-  "hello-high": [hey(184), 0.4],
 };
 
 /** 16-bit PCM scaled to `peak`, with the last 10 ms faded out. */

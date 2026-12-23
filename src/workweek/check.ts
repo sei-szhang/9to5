@@ -1,4 +1,4 @@
-import { BUILTIN_CLIPS, voiceSuits } from "./audio";
+import { BUILTIN_CLIPS, RETIRED_VOICES, voiceSuits } from "./audio";
 import { greetingPoolsFor } from "./personality";
 import { checkEndings } from "./endings";
 import { collectiblesOf } from "./collectibles";
@@ -1128,7 +1128,7 @@ function checkSounds(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   // A bank clip with a built-in id takes its place.
   const kinds = new Map([...BUILTIN_CLIPS, ...clips].map((c) => [c.id, c.kind]));
   const clip: ClipCheck = (id, kind) => {
-    const found = kinds.get(id);
+    const found = kinds.get(id) ?? (RETIRED_VOICES.includes(id) ? "voice" : undefined);
     if (found === undefined) out.push({ file, id, message: `Unknown clip "${id}".` });
     else if (found !== kind)
       out.push({ file, id, message: `"${id}" is a ${found} clip; a ${kind} clip goes here.` });
@@ -1155,6 +1155,7 @@ function checkPersonVoices(f: ScenarioFiles, out: Out): void {
   for (const p of f.peopleBank.people) {
     const { voice, gender } = p.person ?? {};
     if (voice === undefined || voice === RANDOM_VOICE) continue;
+    if (RETIRED_VOICES.includes(voice) && !clips.has(voice)) continue;
     const clip = clips.get(voice);
     if (clip?.kind !== "voice")
       out.push({ file, id: p.id, message: `"${voice}" is not a voice clip.` });

@@ -614,3 +614,14 @@
 .scn-table--lobby .scn-found:empty {
   display: none;
 }
+
+/* The mark of a tab whose element has a previewer (SCR-1311). */
+.scn-previews {
+  width: 1.1em;
+  height: 0.7em;
+  margin-left: 0.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  vertical-align: 0.02em;
+}

@@ -72,14 +72,10 @@ export function soundPlan(
   // Voices of the scenario's own are shared out, one to keep, among coworkers who name none.
   const shared = (layout?.greetings?.voices ?? []).filter((id) => own.has(id));
   const people = new Map((layout?.greetings?.people ?? []).map((p) => [p.personId, p.clipId]));
-  const wordless = builtins((c) => c.kind === "voice" && c.gender === "neutral");
   const voiceFor = (who: Speaker, random: () => number): string | undefined => {
     const { voice, gender, personId } = who;
-    if (voice !== undefined && voice !== RANDOM_VOICE) {
-      if (there(voice)) return voice;
-      // A built-in voice whose file was removed (SCR-1212): one wordless voice, kept.
-      return wordless[seedFromString(personId ?? voice) % wordless.length];
-    }
+    // A voice that is gone, retired or with its file removed, counts as a random one.
+    if (voice !== undefined && voice !== RANDOM_VOICE && there(voice)) return voice;
     if (voice === undefined && personId !== undefined) {
       const kept = has(people.get(personId)) ?? shared[seedFromString(personId) % shared.length];
       if (kept !== undefined) return kept;
@@ -87,8 +83,8 @@ export function soundPlan(
     const suited = builtins((c) => c.kind === "voice" && voiceSuits(c.gender, gender)).filter(
       there,
     );
-    const pool = suited.length > 0 ? suited : wordless;
-    return pool[Math.floor(random() * pool.length)];
+    // Without the voices' folder (SCR-1212) there is none, and a greeting is text only.
+    return suited[Math.floor(random() * suited.length)];
   };
   return {
     clips: { get: (id) => own.get(id) ?? builtinBytes(id) },

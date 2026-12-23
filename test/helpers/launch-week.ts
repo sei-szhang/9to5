@@ -66,6 +66,13 @@ const FETCH: Readonly<Record<string, readonly [string, string]>> = {
   "star-of-the-show": ["workshop-wobbert", "f3-showroom"],
   "make-2": ["button-crate", "otto"],
   "dream-3": ["swatch-shelf", "ines"],
+  "two-minutes-ahead": ["loading-shelf", "felix"],
+  "good-pen": ["restroom-cabinet", "felix"],
+  "draw-a-dragon": ["dragon-shelf", "rosa"],
+  "the-first-box": ["box-shelf", "marcus"],
+  "borrow-a-bear": ["bear-shelf", "ines"],
+  "the-old-ledger": ["ledger-shelf", "felix"],
+  "party-cake": ["party-cake", "f3-terrace"],
 };
 const PLACED: Readonly<Record<string, string>> = {
   "test-bench": "ottos-bench",
@@ -119,6 +126,12 @@ export class LaunchWeekBot {
       offer?.task.id === task && !!this.g.accept(offer.id),
       `${person} offers ${task}`,
     );
+  }
+
+  /** Accepts an errand from a coworker and runs it at once. */
+  private errand(person: string, task: string): void {
+    this.ask(person, task);
+    this.play(task);
   }
 
   private reach(person: string): boolean {
@@ -238,6 +251,7 @@ export class LaunchWeekBot {
     if (extras) {
       this.ask("otto", "name-that-tool");
       this.play("name-that-tool");
+      this.errand("sol", "two-minutes-ahead");
     }
     return this.endDay();
   }
@@ -253,6 +267,7 @@ export class LaunchWeekBot {
     if (this.plan.chats) for (const p of ["otto", "felix"]) this.chat(p);
     if (!extras && this.plan.wrong?.includes("test-bench")) this.until(720);
     this.play("keys-for-otto");
+    if (extras) this.errand("felix", "good-pen");
     if (this.plan.paths?.length) {
       this.until(750);
       const steps = this.plan.paths.map((p) => `${p}-1`);
@@ -291,6 +306,7 @@ export class LaunchWeekBot {
       this.play("placemat");
       this.invite("wed-paint");
       this.meet("wed-paint");
+      this.errand("rosa", "draw-a-dragon");
     }
     return this.endDay();
   }
@@ -298,7 +314,7 @@ export class LaunchWeekBot {
   thursday(): boolean {
     const { extras } = this.plan;
     const steps = (this.plan.paths ?? []).map((p) => `${p}-3`);
-    this.mail("copier-jam", ...steps, ...(extras ? ["times-thu"] : []));
+    this.mail("copier-jam", ...steps, ...(extras ? ["times-thu", "borrow-a-bear"] : []));
     this.invite("thu-decision");
     if (extras) {
       this.play("times-thu");
@@ -316,16 +332,23 @@ export class LaunchWeekBot {
     if (extras) {
       this.ask("dot", "surprise-card");
       this.play("surprise-card");
+      this.errand("marcus", "the-first-box");
     }
     return this.endDay();
   }
 
   friday(): boolean {
     const { extras } = this.plan;
-    this.mail("launch-day-plan", "star-of-the-show", ...(extras ? ["times-fri"] : []));
+    this.mail(
+      "launch-day-plan",
+      "star-of-the-show",
+      ...(extras ? ["times-fri", "party-cake"] : []),
+    );
     this.invite("fri-launch");
     this.play("launch-day-plan");
-    if (extras) this.play("times-fri");
+    if (extras) {
+      this.play("times-fri");
+    }
     for (const [path, person] of [
       ["make", "otto"],
       ["dream", "ines"],
@@ -335,10 +358,17 @@ export class LaunchWeekBot {
         this.ask(person, `${path}-4`);
         this.play(`${path}-4`);
       }
-    if (extras) for (const p of ["hana", "dot", "rosa"]) this.talk(p);
+    if (extras) {
+      for (const p of ["hana", "dot", "rosa"]) this.talk(p);
+      this.play("borrow-a-bear");
+      this.errand("felix", "the-old-ledger");
+    }
     this.play("star-of-the-show");
     this.meet("fri-launch");
-    if (extras) for (const p of ["winifred", "gus", "bea", "nell"]) this.talk(p);
+    if (extras) {
+      this.play("party-cake");
+      for (const p of ["winifred", "gus", "bea", "nell"]) this.talk(p);
+    }
     return this.endDay();
   }
 }

@@ -8,7 +8,8 @@ import {
   toMinimap,
   type MinimapTransform,
 } from "../render";
-import { Segmented, CloseButton, MapLegend, type MapSymbol } from "../ui";
+import { Segmented, MapLegend, type MapSymbol } from "../ui";
+import { AppWindow } from "./AppWindow";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
 import { drawMarkers } from "./discovery";
 import {
@@ -29,6 +30,8 @@ export interface FloorMapProps {
   readonly spec: BuildingSpec;
   readonly session: GameSession;
   readonly onClose: () => void;
+  /** A command or search hit sent the player walking; the map's close when left out. */
+  readonly onWalk?: () => void;
 }
 
 /** What the legend under the map explains. */
@@ -82,15 +85,16 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   const canvas = useRef<HTMLCanvasElement>(null);
   const shown = session.floorDiscovered(floorId);
   const transform = useMapCanvas(canvas, session, model, highlight, symbolRef, shown);
+  const onWalk = props.onWalk ?? props.onClose;
   const go = (target: RoomHit): void => {
     walkTo(session, target);
-    props.onClose();
+    onWalk();
   };
   useTestHook(canvas, transform);
 
   return (
-    <div class="play__map-scrim">
-      <div class="play__map" role="dialog" aria-modal="true" aria-label="Building map">
+    <AppWindow title="Map" label="Building map" class="app-window--map" onClose={props.onClose}>
+      <div class="play__map">
         <MapHeader
           building={spec.name}
           floors={floorTabs(spec, session)}
@@ -102,7 +106,6 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
             const first = hits.find((h) => session.floorDiscovered(h.floorId));
             if (first) go(first);
           }}
-          onClose={props.onClose}
         />
         <div class="play__map-body">
           <MapFrame
@@ -112,7 +115,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
             transform={transform}
             picking={picking}
             onHover={setHover}
-            onClose={props.onClose}
+            onWalk={onWalk}
           />
           {query.trim() ? (
             <SearchResults
@@ -129,7 +132,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
         <FloorStatusNote session={session} floorId={floorId} />
         <MapLegend symbols={MAP_SYMBOLS} />
       </div>
-    </div>
+    </AppWindow>
   );
 }
 
@@ -141,7 +144,7 @@ function MapFrame(props: {
   readonly transform: { current: MinimapTransform | undefined };
   readonly picking: ReturnType<typeof usePicking>;
   readonly onHover: (roomId: string | undefined) => void;
-  readonly onClose: () => void;
+  readonly onWalk: () => void;
 }): JSX.Element {
   const { model, canvas, transform, picking } = props;
   const planAt = (e: MouseEvent): Vec2 | undefined => planPoint(e, canvas, transform.current);
@@ -184,7 +187,7 @@ function MapFrame(props: {
         session={props.session}
         info={info?.poi.floorId === model.floorId ? info : undefined}
         transform={transform}
-        onMapClose={props.onClose}
+        onWalk={props.onWalk}
         onClose={picking.unpick}
       />
     </div>
@@ -254,7 +257,7 @@ function Popup(props: {
   readonly session: GameSession;
   readonly info: MapInfo | undefined;
   readonly transform: { current: MinimapTransform | undefined };
-  readonly onMapClose: () => void;
+  readonly onWalk: () => void;
   readonly onClose: () => void;
 }): JSX.Element | null {
   const { info } = props;
@@ -266,7 +269,7 @@ function Popup(props: {
       anchor={() => anchorOf(props.transform.current, info.position)}
       onCommand={(c) => {
         props.session.runMapCommand(c);
-        props.onMapClose();
+        props.onWalk();
       }}
       onClose={props.onClose}
     />
@@ -348,14 +351,10 @@ function MapHeader(props: {
   readonly onFloor: (floorId: string) => void;
   readonly onQuery: (query: string) => void;
   readonly onEnter: () => void;
-  readonly onClose: () => void;
 }): JSX.Element {
   return (
     <header class="play__map-head">
-      <div>
-        <h2>Map</h2>
-        <p class="dialog-head__sub">{props.building}</p>
-      </div>
+      <p class="dialog-head__sub">{props.building}</p>
       <FloorSwitcher floors={props.floors} floorId={props.floorId} onFloor={props.onFloor} />
       <input
         class="play__map-search"
@@ -370,7 +369,6 @@ function MapHeader(props: {
           if (e.key === "Enter") props.onEnter();
         }}
       />
-      <CloseButton onClose={props.onClose} />
     </header>
   );
 }

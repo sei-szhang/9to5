@@ -142,6 +142,20 @@ try {
   await shot("3-help-screen");
   await computer.getByTestId("help-app").getByRole("button", { name: "Back" }).click();
   await helpTitle.getByText("Objective and flow").waitFor({ timeout: TIMEOUT });
+  // Esc and × leave an app for the desktop, where the Menu's windows are apps too (SCR-1000).
+  await page.keyboard.press("Escape");
+  await computer.getByRole("button", { name: "Map", exact: true }).waitFor({ timeout: TIMEOUT });
+  await computer.getByTestId("desktop-logo").waitFor({ timeout: TIMEOUT });
+  await shot("3-desktop");
+  const apps = { Map: "Building map", Me: "Character sheet", Tasks: "Tasks", People: "People" };
+  for (const [name, dialog] of Object.entries({ ...apps, Calendar: "Calendar" })) {
+    await computer.getByRole("button", { name, exact: true }).click();
+    const win = page.getByRole("dialog", { name: dialog });
+    await win.waitFor({ timeout: TIMEOUT });
+    await shot(`3-app-${name.toLowerCase()}`);
+    await win.getByRole("button", { name: "Close", exact: true }).click();
+    await computer.waitFor({ timeout: TIMEOUT });
+  }
   await page.keyboard.press("Escape");
   await computer.waitFor({ state: "detached", timeout: TIMEOUT });
 

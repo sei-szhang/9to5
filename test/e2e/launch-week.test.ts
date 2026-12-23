@@ -200,3 +200,27 @@ describe("Launch Week's rooms (SCR-1060)", () => {
     expect(rooms.map((r) => r.id).filter((id) => !reasons.has(id))).toEqual([]);
   });
 });
+
+describe("Launch Week's object games (SCR-1064)", () => {
+  it("offers each minigame once, within reach, harder as the week goes on, for a small EP", () => {
+    const { setup, taskBank } = launchWeek().files;
+    const objects = setup.objectTasks ?? [];
+    const games = objects.map((o) => o.activity.gameType);
+    expect(new Set(games).size).toBe(games.length);
+    const level = ["easy", "medium", "hard"];
+    const least = Math.min(...taskBank.tasks.map((t) => t.reward.ep));
+    for (const o of objects) {
+      const g = new Playtest(launchWeek(), { seed: 7 });
+      g.skipTo(4, 13 * 60);
+      const spot = g.scene.pickups.find((p) => p.id === o.placementId)!;
+      expect(g.run.objectOffer(o.placementId), o.name).toMatchObject({ fresh: true });
+      const steps = o.days.map((d) => level.indexOf(d.difficulty));
+      expect(
+        [...steps].sort((a, b) => a - b),
+        o.name,
+      ).toEqual(steps);
+      for (const d of o.days) expect(d.ep, o.name).toBeLessThanOrEqual(least);
+      expect(g.walkTo(spot.floorId, spot.approach), o.name).toBe(true);
+    }
+  });
+});

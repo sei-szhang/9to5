@@ -1958,10 +1958,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human feedback on iPhone.
 - Impact on other modules / phases: stored settings keep their value.
 
+## SCR-977: The player's color follows the leading social capital
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md.
+- Change: the player's arrow, target ring and dotted path start in the neutral color and take the color of the highest social capital from the first change on; ties stay with the earlier one.
+- Reason: human asked for it.
+- Impact on other modules / phases: the run snapshot keeps the leader; `render`, `game`, `workweek`.
+
 ## SCR-1060: Every room of Launch Week has a purpose
 
 - Date / milestone: 2026-12-23 / feedback wave.
-- Status: implemented; the minigame objects of its design follow when that feature is merged.
+- Status: implemented.
 - Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
 - Change: extra errands start or end in the rooms that had no part in the week, and eight of them hold something small to read. A test checks that every room has a reason to visit it.
 - Reason: human asked; empty rooms make exploring feel pointless.
@@ -2002,6 +2011,55 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human request.
 - Impact on other modules / phases: none.
 
+## SCR-1022: Auto play and hints
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (help, records); docs/autoplay.md.
+- Change: the task list offers Auto play and Hint. Auto play walks the week and passes every
+  dialog except the day results; moving or clicking stops it. A run that used it earns no EP and
+  sets no records. A hint says the next step, marks the place and costs a help. While auto play
+  runs the character thinks built-in lines.
+- Reason: human asked.
+- Impact on other modules / phases: the run keeps an `autoplayed` flag in its snapshot. No
+  scenario format changes.
+
+## SCR-1061: Lines of one day
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), dialogue bank schema.
+- Change: a line of a line pool may have `days`. It is said on these days only, before the pool's other lines. Launch Week uses it for greetings that hint at something to see.
+- Reason: human approved overheard hints that turn out to be true.
+- Impact on other modules / phases: none; lines without `days` work as before.
+
+## SCR-1062: Pictures and decorations of one day
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), picture layout and furnishing layout schemas.
+- Change: a picture or a furnishing that is not solid may have `days`. It is drawn, marked, mapped and readable on these days only. Two pictures may share a spot on different days.
+- Reason: human approved rooms that change during the week.
+- Impact on other modules / phases: the renderer and the maps are told the day. Solid furnishings stay all week, so paths never change.
+
+## SCR-1063: Insights in work talks
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), doc 05 §8, dialogue bank schema.
+- Change: a prompt may have an `insight`, a fourth answer for a player who has looked at a picture. Until then the dialog says that a look around could give a better answer. It works in meetings too.
+- Reason: human approved knowledge that pays off.
+- Impact on other modules / phases: the pictures a player has read are kept in save points; older saves have none. The dialogue bank now also uses the pictures.
+
+## SCR-1064: Objects with minigames in Launch Week
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
+- Change: ten objects, one per minigame, stand in rooms off the main story. They get harder during the week and pay 1 to 3 EP once a day.
+- Reason: human asked for a variety of practice games throughout the building.
+- Impact on other modules / phases: none.
+
 ## SCR-1040: Task goals on the maps
 - Date / milestone: 2026-12-23, human feedback.
 - Status: implemented-pending-spec
@@ -2033,6 +2091,51 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   cards are sized by the height. On a small upright phone board cells may be smaller than 32 px.
 - Reason: every minigame must play without scrolling on a phone.
 - Impact on other modules / phases: styles only.
+
+## SCR-1000: The Menu's windows are apps on the computer
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md (computer), 08-simulation-movement.md (keys).
+- Change: under a line on the computer's desktop are Map, Tasks, Calendar, People and Me, the same windows as the Menu's, so each can be read while the clock is held. The Menu's "Character" is now "Me", and Map and Me have the frame of the others. No app has a Back button: × and Esc leave an app for the desktop, and the desktop for the game. "Go here" on the map and Teleport in the calendar close the computer. AI Chat without an LLM says "No LLM API" under its name.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1001: A company picture behind the desktop
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (picture layout).
+- Change: the picture layout takes an optional `desktopImageId`, an image of the image bank shown faintly behind the computer's desktop. Without one the desktop shows a plain "9to5" mark. Launch Week and the Full Scenario Test set it.
+- Reason: human asked.
+- Impact on other modules / phases: picture layout schema gains an optional field; old files load unchanged.
+
+## SCR-1002: Sounds of the computer and the windows
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: opening a computer app sounds like a mouse double click; opening a Menu window and clicking a tab or switch in a window sounds like a soft keyboard key. Both follow the sound effects volume and are not set by a scenario's sound layout.
+- Reason: human asked.
+- Impact on other modules / phases: none; no data format changes.
+
+## SCR-1003: Trivia help grays answers out
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md.
+- Change: the wrong answers removed by Task Help stay in place, grayed out, and cannot be picked.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1004: Song progress on the music player
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: a line between the track's name and the player's buttons fills from left to right as the song plays. It has no times and cannot be dragged.
+- Reason: human asked.
+- Impact on other modules / phases: `app` only.
 
 ## SCR-1053: A scenario's own words in minigames
 

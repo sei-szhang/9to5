@@ -1,7 +1,6 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { colorName, hairName, resolveLook, skinName, type PersonLookInput } from "../core";
-import { CloseButton } from "../ui";
 import {
   awardTotals,
   signed,
@@ -10,6 +9,7 @@ import {
   SOCIAL_AXIS_INFO,
   type WorkWeekRun,
 } from "../workweek";
+import { AppWindow } from "./AppWindow";
 import { Avatar } from "./Avatar";
 import { InteractionLog } from "./InteractionLog";
 import { InventoryTab, type PlaceOf } from "./InventoryTab";
@@ -71,14 +71,9 @@ export function CharacterSheet(props: {
   const { player, run, stats } = props;
   const [tab, setTab] = useState<SheetTab>("identity");
   return (
-    <div class="play__scrim">
-      <div
-        class="play__dialog play__dialog--pause charsheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Character sheet"
-      >
-        <header class="charsheet__head dialog-head">
+    <AppWindow title="Me" label="Character sheet" class="charsheet" onClose={props.onClose}>
+      <div class="ww-panel__body charsheet__body">
+        <header class="charsheet__head">
           <Avatar look={player.person} size={72} label={`Avatar of ${player.name}`} />
           <div class="charsheet__who">
             <h2 data-testid="sheet-name">{player.name}</h2>
@@ -88,7 +83,6 @@ export function CharacterSheet(props: {
             remainingMin={run?.help.minutesLeft ?? 0}
             totalMin={run?.helpCooldownMinutes ?? HELP_BAR_MINUTES}
           />
-          <CloseButton onClose={props.onClose} autoFocus />
         </header>
         <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
           {SHEET_TABS.map((t) => (
@@ -112,7 +106,7 @@ export function CharacterSheet(props: {
         {tab === "inventory" ? <InventoryTab run={run} placeOf={props.placeOf} /> : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
       </div>
-    </div>
+    </AppWindow>
   );
 }
 

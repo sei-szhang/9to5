@@ -126,6 +126,36 @@ function tune(seconds, notes) {
   return out;
 }
 
+/** A mouse button going down and coming back, twice: a double click. */
+function doubleClick() {
+  const out = buffer(0.3);
+  [
+    [0.005, 1, 41],
+    [0.06, 0.55, 42],
+    [0.135, 1, 43],
+    [0.19, 0.55, 44],
+  ].forEach(([at, gain, seed]) => {
+    const click = { from: 3400, q: 2.5, gain, seed, env: (t) => pluck(t, 0.0005, 0.004) };
+    hiss(out, at, 0.03, click);
+    add(out, at, 0.03, (t) => 0.25 * gain * sine(1250, t) * pluck(t, 0.0005, 0.005));
+  });
+  return out;
+}
+
+/** A creamy keyboard key: a low, rounded thock with little click to it. */
+function keyClick() {
+  const out = buffer(0.14);
+  add(out, 0.004, 0.12, (t) => sine(210 - 500 * t, t) * pluck(t, 0.003, 0.022));
+  hiss(out, 0.004, 0.06, {
+    from: 950,
+    q: 1.1,
+    gain: 1.1,
+    seed: 51,
+    env: (t) => pluck(t, 0.002, 0.011),
+  });
+  return out;
+}
+
 /** Vowel shapes: the two lowest resonances of a mouth, in hertz. */
 const HEY = [
   [560, 1800],
@@ -159,6 +189,8 @@ const up = (semitones) => C5 * 2 ** (semitones / 12);
 
 /** Name to [sound, peak]. */
 const SOUNDS = {
+  "app-open": [doubleClick(), 0.35],
+  "ui-key": [keyClick(), 0.25],
   door: [door(1, 1), 0.5],
   "door-2": [door(1.18, 5), 0.45],
   "door-locked": [locked(), 0.5],

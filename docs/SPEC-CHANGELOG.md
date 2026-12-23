@@ -10,6 +10,9 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - A scenario can give minigames a title and a line of its own (SCR-1053).
 - A tracker on screen shows the day's objectives and open tasks; the menu counts open tasks and
   marks a new meeting invitation (SCR-1030, SCR-1031, D-1080).
+- The Menu's windows are apps on the computer, with a company picture behind the desktop, click
+  sounds, grayed-out trivia answers and song progress on the music player (SCR-1000 to 1004,
+  D-1050).
 - Less text on Settings, character and day screens: objective bars, plain-word character sheet, a
   Display and an LLM API tab, no units setting, no sandbox check (SCR-980 to 985, D-1030, D-1031).
 - Objects in rooms offer minigames: a little EP once a day and free practice, with a built-in model
@@ -74,7 +77,10 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - The music player shows on every menu screen (`a0213e1`; SCR-910, D-960, #248).
 - The play screen's clock stays clear of the mail line in a narrow window; the manual and its
   screenshots are refreshed (D-1000).
-- Every room of Launch Week has a purpose at least once in the week (SCR-1060).
+- Every room of Launch Week has a purpose at least once in the week (`842b939`; SCR-1060, #261).
+- Pictures, decorations and lines can be there on some days only, and a work talk can have a better
+  answer for a player who has read a picture. Launch Week uses all three (`559fc40`; SCR-1061 to 1063, #266).
+- Launch Week has ten objects with a minigame, harder as the week goes on (SCR-1064).
 
 ## 2.0 (2026-12-22)
 

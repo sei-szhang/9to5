@@ -6,9 +6,17 @@ const FILES = import.meta.glob<string>("./builtin/*.mp3", {
   query: "?inline",
 });
 
+/** The interface's own sounds: not clips a sound layout can name (SCR-1002). */
+const UI_SOUNDS = ["app-open", "ui-key"] as const;
+/** One of them. */
+export type UiSound = (typeof UI_SOUNDS)[number];
+
 /** The data URL of each built-in clip, by id (SCR-821). Each file is in the build once. */
 export const BUILTIN_URLS: ReadonlyMap<string, string> = new Map(
-  BUILTIN_CLIPS.flatMap((c) => {
+  [
+    ...BUILTIN_CLIPS,
+    ...UI_SOUNDS.map((name) => ({ id: `game-${name}`, file: `sfx-${name}.mp3` })),
+  ].flatMap((c) => {
     const url = FILES[`./builtin/${c.file}`];
     return url === undefined ? [] : [[c.id, url] as const];
   }),

@@ -16,6 +16,7 @@ const PANELS = [
   ".play__map",
   ".computer__screen",
   ".play__map-popup",
+  ".play__assist",
 ];
 /** HUD blocks that must not overlap each other. */
 const HUD = [

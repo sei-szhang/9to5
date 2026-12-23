@@ -18,6 +18,7 @@ import {
   type SocialAward,
   type TaskAttempt,
   type WorkWeekRun,
+  type DialoguePrompt,
 } from "../workweek";
 import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
@@ -343,10 +344,12 @@ function WorkTalkPrompt(props: {
             }}
           >
             <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
+            <NoticedNote choice={c} />
             <OddsBar gain={c.reward.reputation} loss={c.penalty.reputation} win={win} />
           </button>
         );
       })}
+      <InsightHint prompt={view.prompt} />
       <HelpButton
         run={run}
         active={!view.promptHelped}
@@ -354,6 +357,29 @@ function WorkTalkPrompt(props: {
         onConfirm={() => run.helpPrompt(coworkerId)}
       />
     </div>
+  );
+}
+
+/** Marks an answer the player found out by looking around (SCR-1063). */
+export function NoticedNote(props: {
+  readonly choice: DialoguePrompt["choices"][number];
+}): JSX.Element | null {
+  if (props.choice.pictureId === undefined) return null;
+  return (
+    <span class="ww-noticed" data-testid="noticed">
+      👁 You noticed this
+    </span>
+  );
+}
+
+/** Says that looking around would give another answer, until it has (SCR-1063). */
+export function InsightHint({ prompt }: { readonly prompt: DialoguePrompt }): JSX.Element | null {
+  const { insight, choices } = prompt;
+  if (!insight || choices.some((c) => c.id === insight.id)) return null;
+  return (
+    <p class="ww-gatehint" data-testid="insight-hint">
+      👁 A look around the building could give you a better answer.
+    </p>
   );
 }
 
@@ -632,7 +658,7 @@ export function Quiz({
       <HelpButton
         run={run}
         active={attempt.status === "active"}
-        effect="Hides some of the wrong answers."
+        effect="Grays out some of the wrong answers."
         onConfirm={() => {
           run.helpTrivia(attempt.id);
         }}
@@ -645,7 +671,8 @@ export function Quiz({
               <strong>{q.question}</strong>
             </p>
             {q.choices.map((c, i) => {
-              if (trivia.eliminated[q.id]?.includes(c.id)) return null;
+              // Help leaves a wrong answer in place, grayed out (SCR-1003).
+              const out = trivia.eliminated[q.id]?.includes(c.id) === true;
               const mark =
                 given === undefined
                   ? ""
@@ -658,8 +685,8 @@ export function Quiz({
                 <button
                   key={c.id}
                   type="button"
-                  class={`computer__button ww-choice${mark}`}
-                  disabled={given !== undefined || attempt.status !== "active"}
+                  class={`computer__button ww-choice${mark}${out ? " is-out" : ""}`}
+                  disabled={out || given !== undefined || attempt.status !== "active"}
                   onClick={() => run.answer(attempt.id, q.id, c.id)}
                 >
                   <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}

@@ -91,7 +91,7 @@ Expiry and abandonment pay nothing.
 Every task panel has **Help**, with a confirm dialog naming the effect and cost. It starts one
 cooldown shared by all tasks: the variant's `helpCooldownHours` (1–8, default 2), ready again each
 morning. The character sheet shows a bar for it. Help never changes grading. Trivia: hides about
-half the wrong answers of the first open question. Sudoku: fills about 75 % of the empty or wrong
+half the wrong answers of the first open question (they stay, grayed out). Sudoku: fills about 75 % of the empty or wrong
 cells (small boards: all but one). Minigames: §7. Work talk: raises each answer's reward chance by
 5 to 25 points (cap 95 %) once for that prompt.
 
@@ -184,7 +184,8 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - **Work talk:** the prompt the day names (`promptId`), else one drawn from the person's own prompts, or their personality's, that no day names; fixed for that coworker and day,
   retired for the run once answered (another coworker's unused copy is redrawn once). Three
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
-  (summing to 100), shown before choosing. One seeded roll applies one. The conversation pays its
+  (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
+  the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
   EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
 - **Starting from the dialog:** while a quiz or minigame task this coworker gave is active, their
@@ -267,3 +268,9 @@ and after closing a minigame midway. The lines come from the avatars file
 - The meeting dialog cannot be closed, only **Abandon** (confirmed; keeps what was earned; no
   rejoin). It shows opening lines, then the tasks and reputation questions one at a time, each
   paying at once. Then the clock jumps to the scheduled end and the player stands outside the door.
+
+## Auto play and hints
+
+The task list offers both (docs/autoplay.md). Auto play walks and does each step until the player
+moves or clicks; the day results still wait for the player. A run that used it earns no EP and sets
+no records. A hint says the next step, marks the place and shares the help cooldown.

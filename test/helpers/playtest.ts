@@ -388,6 +388,7 @@ export class Playtest {
       discovery: this.discovery,
       access: this.run.access,
       markers: this.scene.markers,
+      day: this.day,
       goals: this.taskGoals(),
       person: (id) => this.scene.decor.coworkers.find((c) => c.id === id),
     });

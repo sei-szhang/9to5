@@ -7,7 +7,7 @@ import {
   type DayReport,
   type VariantRules,
 } from "./objectives";
-import { Rng, type PersonLookInput } from "../core";
+import { onDay, Rng, type PersonLookInput } from "../core";
 import { AccessState, type Unlocked } from "./access";
 import { puzzlePool, triviaPool } from "./check";
 import {
@@ -36,6 +36,9 @@ import {
   type SocialRanges,
   type SocialScores,
   type SocialRange,
+  nextLead,
+  NO_LEAD,
+  type CapitalLead,
 } from "./social";
 import {
   AUTOPLAY_THOUGHTS,
@@ -391,8 +394,10 @@ export interface RunSnapshot {
   readonly objectGames?: Map<string, TaskAttempt>;
   readonly earnings: Earning[];
   readonly aiMessages: number;
+  readonly autoplayed?: boolean;
   /** Social capital totals and awards (SCR-090); absent in older saves. */
   readonly social?: Record<SocialAxis, number>;
+  readonly capitalLead?: CapitalLead;
   readonly socialAwards?: SocialAward[];
   /** Person ids the player has seen (SCR-670); absent in older saves. */
   readonly seen?: Set<string>;
@@ -404,6 +409,8 @@ export interface RunSnapshot {
   readonly lowReputation?: Map<number, number>;
   readonly helpByDay?: Map<number, number>;
   readonly checkedIn?: Set<number>;
+  /** Pictures looked at (SCR-1063); absent in older saves. */
+  readonly seenPictures?: Set<string>;
   /** Doors and floors unlocked so far (SCR-202); absent in older saves. */
   readonly unlocked?: Set<string>;
 }
@@ -470,6 +477,12 @@ export interface CoworkerView {
   readonly turnInTasks: readonly TaskAttempt[];
 }
 
+/** What of `lines` can be said on `day`: the lines of that day, else those of every day (SCR-1061). */
+function linesToday(lines: readonly DialogueLine[], day: number): readonly DialogueLine[] {
+  const today = lines.filter((l) => l.days && onDay(l.days, day));
+  return today.length > 0 ? today : lines.filter((l) => !l.days);
+}
+
 /** The tasks of one epic, each after the tasks of the epic it requires; else in bank order. */
 function chainOrder(tasks: readonly TaskDefinition[]): TaskDefinition[] {
   const byId = new Map(tasks.map((t) => [t.id, t]));
@@ -524,12 +537,16 @@ export class WorkWeekRun {
   /** The room the player entered last, for the inventory log. */
   private playerRoom: { floorId: string; spaceId: string } | undefined;
   reputation: number;
+  /** Auto play had the wheel at some point: the run earns no EP and sets no records. */
+  autoplayed = false;
   /** LLM replies received in chat (local chat and AI Chat); the end-of-day scorecard reads it. */
   aiMessages = 0;
   /** Week minute of the last {@link advance}. */
   now = weekMinute(0, "09:00");
   /** Social capital totals, -100..100 per axis (SCR-090). */
   social: Record<SocialAxis, number> = zeroScores();
+  /** The leading social capital, which colors the player's arrow and target (SCR-977). */
+  capitalLead: CapitalLead = NO_LEAD;
   /** Person ids the player has shared a room with. */
   private readonly seen = new Set<string>();
   /** Every social capital award of the run, oldest first. */
@@ -1149,7 +1166,9 @@ export class WorkWeekRun {
       earnings: this.earnings,
       inventory: this.inventory,
       aiMessages: this.aiMessages,
+      autoplayed: this.autoplayed,
       social: this.social,
+      capitalLead: this.capitalLead,
       socialAwards: this.socialAwards,
       seen: this.seen,
       meetingStates: this.meetingStates,
@@ -1157,6 +1176,7 @@ export class WorkWeekRun {
       lowReputation: this.lowReputation,
       helpByDay: this.helpByDay,
       checkedIn: this.checkedIn,
+      seenPictures: this.seenPictures,
       unlocked: new Set(this.access.unlocked),
     });
   }
@@ -1188,7 +1208,9 @@ export class WorkWeekRun {
     this.reputation = s.reputation;
     this.now = s.now;
     this.aiMessages = s.aiMessages;
+    this.autoplayed = s.autoplayed ?? false;
     this.social = s.social ?? zeroScores();
+    this.capitalLead = s.capitalLead ?? NO_LEAD;
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
     reset(this.seen, s.seen ?? new Set<string>());
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
@@ -1196,6 +1218,7 @@ export class WorkWeekRun {
     refill(this.lowReputation, s.lowReputation ?? new Map<number, number>());
     refill(this.helpByDay, s.helpByDay ?? new Map<number, number>());
     reset(this.checkedIn, s.checkedIn ?? new Set<number>());
+    reset(this.seenPictures, s.seenPictures ?? new Set<string>());
     this.access.restore(s.unlocked ?? []);
     this.access.advance(this.now);
     this.lastStatus.clear();
@@ -1595,7 +1618,15 @@ export class WorkWeekRun {
 
   private meetingPrompt(m: Meeting, step: number): DialoguePrompt | undefined {
     const id = m.promptIds[step - m.taskIds.length];
-    return this.files.dialogueBank.prompts.find((p) => p.id === id);
+    const prompt = this.files.dialogueBank.prompts.find((p) => p.id === id);
+    return prompt && this.withInsight(prompt);
+  }
+
+  /** A prompt with its insight among the answers once its picture has been looked at (SCR-1063). */
+  private withInsight(prompt: DialoguePrompt): DialoguePrompt {
+    const { insight } = prompt;
+    if (!insight || !this.seenPictures.has(insight.pictureId)) return prompt;
+    return { ...prompt, choices: [...prompt.choices, insight] };
   }
 
   /** Answers the current reputation question, rolled on the run seed like a work talk. */
@@ -2109,7 +2140,7 @@ export class WorkWeekRun {
 
   // --- Pictures (SCR-550) ---
 
-  /** Ids of the pictures the player has looked at in this run. */
+  /** Ids of the pictures the player has looked at in this run; kept in save points (SCR-1063). */
   private readonly seenPictures = new Set<string>();
 
   /** True once picture `id` has been looked at. */
@@ -2117,10 +2148,10 @@ export class WorkWeekRun {
     return this.seenPictures.has(id);
   }
 
-  /** What a picture's popup shows, or undefined when it has none. */
+  /** What a picture's popup shows, or undefined when it has none or is not there today. */
   picture(id: string): { title: string; text: string; imageId: string } | undefined {
     const p = this.files.pictures?.pictures.find((x) => x.id === id);
-    if (!p?.popup) return undefined;
+    if (!p?.popup || !onDay(p.days, this.today().day)) return undefined;
     const label = this.files.imageBank?.images.find((i) => i.id === p.imageId)?.label ?? "Picture";
     return { title: p.popup.title ?? label, text: p.popup.text, imageId: p.imageId };
   }
@@ -2299,12 +2330,12 @@ export class WorkWeekRun {
     const all = this.files.dialogueBank.prompts;
     if (entry.promptId !== undefined) {
       const named = all.find((p) => p.id === entry.promptId && !this.retired.has(p.id));
-      return named && { prompt: named, ep: entry.ep };
+      return named && { prompt: this.withInsight(named), ep: entry.ep };
     }
     const frozen = this.prompts.get(key);
     if (frozen !== undefined && !this.retired.has(frozen)) {
       const p = all.find((x) => x.id === frozen);
-      if (p) return { prompt: p, ep: entry.ep };
+      if (p) return { prompt: this.withInsight(p), ep: entry.ep };
     }
     // Meeting questions are not work talk, so they do not count as a person's own.
     const mine = workPromptsFor(
@@ -2315,7 +2346,7 @@ export class WorkWeekRun {
     const pick = sample(open, 1, this.rng(`prompt:${key}:${frozen ?? ""}`))[0];
     if (!pick) return undefined;
     this.prompts.set(key, pick.id);
-    return { prompt: pick, ep: entry.ep };
+    return { prompt: this.withInsight(pick), ep: entry.ep };
   }
 
   /** The availability badge: task offer, work conversation, or ambient chat. */
@@ -2478,8 +2509,11 @@ export class WorkWeekRun {
     if (!c?.greets) return undefined;
     const { person } = this.personOf(c);
     const pools = greetingPoolsFor(this.files.dialogueBank, person);
-    const lines = pools.flatMap((p) => p.lines);
     const { day } = this.today();
+    const lines = linesToday(
+      pools.flatMap((p) => p.lines),
+      day,
+    );
     return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
   }
 
@@ -2487,7 +2521,12 @@ export class WorkWeekRun {
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === c.ambientPoolId);
     const n = this.ambientCount.get(c.id) ?? 0;
     this.ambientCount.set(c.id, n + 1);
-    return pool ? sample(pool.lines, 1, this.rng(`ambient:${c.id}:${String(n)}`))[0] : undefined;
+    return this.lineOf(pool?.lines, `ambient:${c.id}:${String(n)}`);
+  }
+
+  /** One of a pool's lines for today, drawn on the stream `event`. */
+  private lineOf(lines: readonly DialogueLine[] = [], event: string): DialogueLine | undefined {
+    return sample(linesToday(lines, this.today().day), 1, this.rng(event))[0];
   }
 
   /**
@@ -2514,7 +2553,7 @@ export class WorkWeekRun {
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
     this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
-    const line = pool ? sample(pool.lines, 1, this.rng(`follow:${key}`))[0] : undefined;
+    const line = this.lineOf(pool?.lines, `follow:${key}`);
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners)
       fn({ coworkerId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
@@ -2632,6 +2671,7 @@ export class WorkWeekRun {
     const before = this.social;
     this.social = addScores(this.social, award.scores);
     this.socialAwards.push(award);
+    this.capitalLead = nextLead(this.capitalLead, before, this.social, this.socialAwards.length);
     this.changed();
     for (const fn of this.socialListeners) fn(award);
     const passed = strongest(

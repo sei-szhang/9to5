@@ -573,6 +573,7 @@ and `'wasm-unsafe-eval'` in the content security policy, which only the importer
 needed. `fixtures/suite-v2` stays because the software engineering page credits it. `fixtures/truth`
 stays because the test buildings are generated from it, now edited by hand. The About page's
 WebAssembly check stays.
+| D-1410 | 2026-12-23 | Security fixes (human request; SCR-1360, SCR-1361). | The limits sit well above the largest shipped files (model 196 KB, JSON 72 KB). The audit covers shipped packages at high severity and above, as the GitLab job did, so that a notice about a build tool does not turn every pull request red. A stored key is kept rather than dropped. |
 
 ## D-1420: How the docs folder is arranged
 
@@ -583,3 +584,4 @@ WebAssembly check stays.
   `history/`. The other folders keep their names. Entries written before this use the old paths.
 - `test/docs/doc-links.test.ts` fails on a broken link or a document the master page misses.
 
+| D-1380 | 2026-12-23 | Measuring difficulty (asked by human: does less idle time mean harder?). | `npm run difficulty` plays auto play in the headless game with three assumed player skills and counts each day's game minutes and pass rate (docs/engineering/difficulty.md). | Auto play alone plays perfectly, and idle time alone misses days that fail on Reputation or social goals. |

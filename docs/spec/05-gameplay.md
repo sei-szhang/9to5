@@ -293,7 +293,8 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per coworker per run, shown as
-    gold circles. It asks a three-answer question; the chosen answer rolls
+    gold circles. It asks a three-answer question, laid out as a quiz question is, with the pick
+    staying marked; the chosen answer rolls
     from the coworker's good, okay or poor range, as its `result` says (by chance on the run seed
     when the answers name none), and the coworker's reply to it shows.
   - **AI chat**, with an LLM: one scored chat per coworker per day. A second call scores the

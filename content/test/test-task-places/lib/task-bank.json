@@ -28,7 +28,7 @@
     {
       "id": "shelf-check",
       "title": "Check the supply shelf",
-      "description": "Answer the question taped to the supply shelf in the break room.",
+      "description": "Answer the question taped to the supply shelf in your office.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -49,7 +49,7 @@
     {
       "id": "desk-review",
       "title": "Review the plan",
-      "description": "Answer the question left on the desk in the team office.",
+      "description": "Answer the question left on the second desk in your office.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",

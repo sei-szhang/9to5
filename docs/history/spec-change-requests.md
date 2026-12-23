@@ -2622,3 +2622,65 @@ paused is not started again.
   is now as it was that morning. A day save keeps the held doors and the Help cooldown.
 - Reason: human bug report.
 - Impact on other modules / phases: `RunSave.doors`, `RunSnapshot.helpFullAt`.
+
+## SCR-1360: Limits on scenario files
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 02 §8, doc 04 (files of a scenario)
+- Change: A model must hold all of its data and is at most 2 MB, and the game loads models without
+  network access. PNG and JPEG pictures are at most 4096 pixels a side. A JSON file is at most 2 MB.
+- Reason: human request (security review).
+- Impact on other modules / phases: every shipped file is within the limits. A scenario of yours over
+  a limit now lists the problem and does not play.
+
+## SCR-1361: Remember key on this device
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 01 (NFR-SEC-02), doc 03 §5
+- Change: `llm.rememberKey`, off by default. Off, the API key is kept only while the page is open. A
+  key stored before this change stays stored, with the box ticked.
+- Reason: human request.
+- Impact on other modules / phases: none; the settings version is unchanged.
+
+## SCR-1410: Social questions look like quiz questions
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (social capital).
+- Change: a social question is laid out like a quiz question (bold question, lettered full-width
+  choices). After answering, the question stays with the pick marked and the reply under it. Neither
+  answer is marked right or wrong, and no ranges are shown.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1411: Test scenarios ask for as little walking as possible
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Test scenarios").
+- Change: in the "Test: …" scenarios the people, objects and rewards a feature needs are in the
+  starting room, unless leaving it is the feature (locked doors and floors, floor changes, walking
+  coworkers, meetings). Both variants of Test: Objectives start in the west office.
+- Reason: human asked.
+- Impact on other modules / phases: shipped content only.
+
+## SCR-1412: View buttons at the very top, room name in the minimap frame
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (camera), 09-ui-style-guide.md (HUD).
+- Change: the top right buttons sit at the top edge. The room name moves from above them to the
+  bottom of the minimap frame; with the minimap hidden it stays under the buttons.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1330: Auto play also works on a social goal beside a Reputation goal
+
+- Date / milestone: 2026-12-23 / difficulty measuring.
+- Status: implemented.
+- Spec sections affected: spec/autoplay.md.
+- Change: on an "any N" day, when a goal being worked on is Reputation, the easiest social goal left
+  is worked on too.
+- Reason: Reputation comes from a few rolled answers. When they ran out short of the target, auto play
+  chatted with nobody and failed Launch Week's Thursday in some runs.
+- Impact on other modules / phases: auto play and hints only.

@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { offlineGltfLoader } from "../../render";
 
 /** Lights and a camera for a model pivot; returns what the preview needs to draw. */
 function makeStage(): {
@@ -77,7 +77,7 @@ export function GlbPreview(props: {
       props.bytes.byteOffset,
       props.bytes.byteOffset + props.bytes.byteLength,
     ) as ArrayBuffer;
-    new GLTFLoader().parse(
+    offlineGltfLoader().parse(
       copy,
       "",
       (gltf) => {

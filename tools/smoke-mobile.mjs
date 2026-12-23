@@ -10,24 +10,16 @@ const PANELS = [
   ".play__clock",
   ".play__start",
   ".play__start-list",
-  ".ww-hud",
   ".chatwin",
   ".play__dialog",
   ".play__map",
   ".computer__screen",
   ".play__map-popup",
   ".play__assist",
+  ".mailicon",
 ];
 /** HUD blocks that must not overlap each other. */
-const HUD = [
-  ".avatarhud",
-  ".tracker",
-  ".play__corner",
-  ".play__clock",
-  ".play__start",
-  ".ww-hud",
-  ".chatwin",
-];
+const HUD = [".avatarhud", ".tracker", ".play__corner", ".play__clock", ".play__start", ".chatwin"];
 
 async function checkLayout(page, what, errors) {
   const problems = await page.evaluate(

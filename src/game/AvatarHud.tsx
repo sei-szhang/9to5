@@ -3,6 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
 import { Avatar } from "./Avatar";
 import type { PlayerCard } from "./CharacterSheet";
+import { MailIcon } from "./MailIcon";
 import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
@@ -55,6 +56,7 @@ export function AvatarHud(props: {
           <SocialBars values={run.social} variant="hud" />
         </div>
       ) : null}
+      {run ? <MailIcon unread={run.unread()} /> : null}
     </div>
   );
 }

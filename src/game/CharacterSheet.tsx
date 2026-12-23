@@ -12,7 +12,7 @@ import {
 import { AppWindow } from "./AppWindow";
 import { Avatar } from "./Avatar";
 import { InteractionLog } from "./InteractionLog";
-import { InventoryTab, type PlaceOf } from "./InventoryTab";
+import { CollectiblesTab, InventoryTab, type PlaceOf } from "./InventoryTab";
 import { scorecardRows, type RunStats } from "./run-stats";
 import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
@@ -57,8 +57,8 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
 
 /**
  * The character sheet (round-3 item 22): tabs Identity (attributes, EP, PP, Reputation, social
- * capital), Inventory (SCR-340), Encounters and Stats (scorecard so far, AI usage); the
- * Task Help Request cooldown sits top right.
+ * capital), Inventory (SCR-340), Collectibles (SCR-1191, only where the scenario has some),
+ * Encounters and Stats (scorecard so far, AI usage); the Task Help Request cooldown sits top right.
  */
 export function CharacterSheet(props: {
   readonly player: PlayerCard;
@@ -72,6 +72,8 @@ export function CharacterSheet(props: {
 }): JSX.Element {
   const { player, run, stats } = props;
   const [tab, setTab] = useState<SheetTab>("identity");
+  const collects = (run?.collections().length ?? 0) > 0;
+  const tabs = SHEET_TABS.filter((t) => t.id !== "collectibles" || collects);
   return (
     <AppWindow title="Me" label="Character sheet" class="charsheet" onClose={props.onClose}>
       <div class="ww-panel__body charsheet__body">
@@ -87,7 +89,7 @@ export function CharacterSheet(props: {
           />
         </header>
         <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
-          {SHEET_TABS.map((t) => (
+          {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
@@ -108,6 +110,7 @@ export function CharacterSheet(props: {
         {tab === "inventory" ? (
           <InventoryTab run={run} images={props.images} placeOf={props.placeOf} />
         ) : null}
+        {tab === "collectibles" ? <CollectiblesTab run={run} images={props.images} /> : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
       </div>
     </AppWindow>
@@ -201,10 +204,11 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
   );
 }
 
-type SheetTab = "identity" | "stats" | "inventory" | "npc";
+type SheetTab = "identity" | "stats" | "inventory" | "collectibles" | "npc";
 const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
   { id: "identity", label: "Identity" },
   { id: "inventory", label: "Inventory" },
+  { id: "collectibles", label: "Collectibles" },
   { id: "npc", label: "Encounters" },
   { id: "stats", label: "Stats" },
 ];

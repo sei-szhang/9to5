@@ -137,11 +137,6 @@ export function signed(n: number): string {
   return n > 0 ? `+${String(n)}` : String(n);
 }
 
-/** "-1..+2" for a range. */
-export function rangeText(r: SocialRange): string {
-  return r.min === r.max ? signed(r.min) : `${signed(r.min)}..${signed(r.max)}`;
-}
-
 /**
  * The scorer's reply as deltas, or undefined when it is not a JSON object with exactly the four
  * axes as whole numbers within {@link SOCIAL_DELTA_MAX}. A reply wrapped in a code fence or with text around the object is

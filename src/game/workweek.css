@@ -1,20 +1,31 @@
 /* Work Week panels and HUD (SCR-033). Panels reuse the computer screen's frame. */
-/* The mail line sits right of the Menu button, below the chat window (round 3, item 10). */
-.ww-hud {
-  position: absolute;
-  bottom: var(--space-4);
-  left: 6.5rem;
-  z-index: 1;
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-}
-.ww-hud__line {
-  padding: var(--space-1) var(--space-3);
+/* Mail, beside the player's bars and in the task list's title bar (SCR-1190). */
+.mailicon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-md);
-  background: rgb(20 24 30 / 0.78);
-  color: #fff;
-  font-size: var(--text-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.mailicon__dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5362b;
+}
+.computer__bar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
 }
 .ww-toast {
   position: absolute;

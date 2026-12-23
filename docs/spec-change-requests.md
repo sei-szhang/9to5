@@ -2373,3 +2373,35 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   the door."
 - Reason: human asked for it (Launch Week, "Say hello to Nell").
 - Impact on other modules / phases: `workweek`, `game`.
+
+## SCR-1190: Mail icon instead of the mail line
+
+- Spec sections affected: 05-gameplay.md §3, 09-ui-style-guide.md.
+- Change: an envelope with a dot while mail is unread, right of the player's bars and in the task
+  list's title bar, replaces the "unread" line at the bottom. It does not open the mail.
+- Reason: human asked for it (the line sat in an odd place on an iPhone).
+- Impact on other modules / phases: `game`.
+
+## SCR-1191: Collectibles have their own tab
+
+- Spec sections affected: 05-gameplay.md, 06-screens-and-editor.md.
+- Change: the character sheet's Collectibles tab holds the sets; Inventory keeps what is carried and
+  the log. The tab is left out where a scenario has no collectibles.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game`.
+
+## SCR-1192: Phone notices at the bottom right; floor on the minimap; joystick bottom left
+
+- Spec sections affected: 07-world-rendering-camera.md §8, 09-ui-style-guide.md.
+- Change: phones show notices bottom right above the clock, not at the top. The block over the minimap
+  names only the room; the floor is inside the minimap's frame. The joystick sits above Menu.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game`.
+
+## SCR-1193: Social capital shows results only
+
+- Spec sections affected: 05-gameplay.md.
+- Change: the coworker dialog no longer prints the range behind a social capital result. Ranges
+  still decide the result.
+- Reason: human asked for it ("adds too much text").
+- Impact on other modules / phases: `game`, `workweek`.

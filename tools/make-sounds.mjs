@@ -187,10 +187,172 @@ const hey = (pitch) => voice(0.36, pitch, (k) => 1.05 + 0.2 * k, HEY, 1.2);
 const C5 = 523.25;
 const up = (semitones) => C5 * 2 ** (semitones / 12);
 
+// What the hands do in a minigame (SCR-1120): short, soft and low, since they repeat.
+
+/** A rounded tap: a falling low tone with a breath of noise. */
+function tap(freq, fall, noiseAt, seed) {
+  const out = buffer(0.12);
+  add(out, 0.003, 0.1, (t) => sine(freq * (1 - 2 * t), t) * pluck(t, 0.002, fall));
+  hiss(out, 0.003, 0.04, {
+    from: noiseAt,
+    q: 1.2,
+    gain: 0.8,
+    seed,
+    env: (t) => pluck(t, 0.001, 0.007),
+  });
+  return out;
+}
+
+/** Air or paper moving: noise that sweeps from one pitch to another. */
+function sweep(length, from, to, seed, q = 1.2) {
+  const out = buffer(length + 0.02);
+  hiss(out, 0.005, length, { from, to, q, gain: 1, seed, env: (t) => swell(t, length) });
+  return out;
+}
+
+/** Two quick pencil strokes. */
+function scribble() {
+  const out = buffer(0.2);
+  [
+    [0.005, 2600, 3400, 61],
+    [0.08, 3200, 2200, 62],
+  ].forEach(([at, from, to, seed]) => {
+    hiss(out, at, 0.07, { from, to, q: 1.8, gain: 1, seed, env: (t) => swell(t, 0.07) });
+  });
+  return out;
+}
+
+/** A block dropping into its slot: a tap, then a small bright note. */
+function snap() {
+  const out = buffer(0.25);
+  knock(out, 0.005, 240, 0.8, 63);
+  note(out, 0.045, up(7), 0.25, 0.05);
+  return out;
+}
+
+/** A plug seating: two clicks, then a rising pair of notes. */
+function plug() {
+  const out = buffer(0.45);
+  knock(out, 0.005, 300, 0.6, 64);
+  knock(out, 0.05, 420, 0.5, 65);
+  note(out, 0.08, up(4), 0.35, 0.07);
+  note(out, 0.14, up(9), 0.35, 0.08);
+  return out;
+}
+
+/** A stapler: the press, the crunch and the spring back. */
+function staple() {
+  const out = buffer(0.25);
+  knock(out, 0.005, 180, 1, 66);
+  hiss(out, 0.02, 0.05, {
+    from: 2400,
+    q: 1.5,
+    gain: 1.6,
+    seed: 67,
+    env: (t) => pluck(t, 0.001, 0.012),
+  });
+  knock(out, 0.085, 330, 0.35, 68);
+  return out;
+}
+
+/** Something lifted off a shelf and tucked under the arm. */
+function pickup() {
+  const out = buffer(0.55);
+  hiss(out, 0.005, 0.12, {
+    from: 800,
+    to: 2000,
+    q: 1.2,
+    gain: 0.9,
+    seed: 70,
+    env: (t) => swell(t, 0.12),
+  });
+  knock(out, 0.1, 210, 0.5, 71);
+  note(out, 0.13, up(0), 0.4, 0.07);
+  note(out, 0.21, up(7), 0.4, 0.11);
+  return out;
+}
+
+/** A dull, low bump: that did not go. */
+function thud() {
+  const out = buffer(0.18);
+  add(out, 0.003, 0.16, (t) => sine(120 - 250 * t, t) * pluck(t, 0.004, 0.035));
+  return out;
+}
+
+/** A small splash: a plop, then drops. */
+function splash() {
+  const out = buffer(0.45);
+  add(out, 0.005, 0.1, (t) => 0.6 * sine(260 + 3000 * t, t) * pluck(t, 0.004, 0.025));
+  hiss(out, 0.03, 0.3, {
+    from: 1900,
+    to: 700,
+    q: 1,
+    gain: 1.2,
+    seed: 69,
+    env: (t) => pluck(t, 0.01, 0.07),
+  });
+  for (const [at, f] of [
+    [0.19, 900],
+    [0.27, 1150],
+  ])
+    add(out, at, 0.05, (t) => 0.2 * sine(f + 4000 * t, t) * pluck(t, 0.003, 0.012));
+  return out;
+}
+
 /** Name to [sound, peak]. */
 const SOUNDS = {
   "app-open": [doubleClick(), 0.35],
   "ui-key": [keyClick(), 0.25],
+  // A first find is a rising sparkle; one found before is a short pocketing pop.
+  "collect-new": [
+    tune(
+      1.4,
+      [0, 4, 7, 11, 12, 16]
+        .map((s, i) => [i * 0.075, up(s + 12), 0.35, 0.12 + i * 0.02])
+        .concat([[0, up(0), 0.4, 0.3]]),
+    ),
+    0.4,
+  ],
+  "collect-again": [
+    tune(0.45, [
+      [0, up(12), 0.4, 0.05],
+      [0.07, up(19), 0.35, 0.08],
+    ]),
+    0.3,
+  ],
+  // A task item taken in hand: a rustle, then two warm notes.
+  pickup: [pickup(), 0.4],
+  start: [
+    tune(0.45, [
+      [0, up(-5), 0.5, 0.06],
+      [0.08, up(2), 0.5, 0.09],
+    ]),
+    0.25,
+  ],
+  tap: [tap(230, 0.02, 1100, 52), 0.25],
+  tick: [tap(520, 0.008, 2200, 53), 0.14],
+  flip: [sweep(0.09, 1200, 3200, 54), 0.2],
+  swish: [sweep(0.2, 600, 2100, 55), 0.22],
+  scribble: [scribble(), 0.16],
+  snap: [snap(), 0.35],
+  plug: [plug(), 0.35],
+  staple: [staple(), 0.45],
+  thud: [thud(), 0.3],
+  good: [
+    tune(0.5, [
+      [0, up(7), 0.5, 0.06],
+      [0.08, up(14), 0.5, 0.1],
+    ]),
+    0.28,
+  ],
+  bad: [
+    tune(0.55, [
+      [0, up(-12), 0.5, 0.07],
+      [0.11, up(-13), 0.5, 0.1],
+    ]),
+    0.28,
+  ],
+  splash: [splash(), 0.3],
   door: [door(1, 1), 0.5],
   "door-2": [door(1.18, 5), 0.45],
   "door-locked": [locked(), 0.5],

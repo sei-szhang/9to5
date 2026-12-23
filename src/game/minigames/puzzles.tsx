@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { memoWords, slide, solveSlide, sumChoices, tilesSolved, typoIndices } from "../../workweek";
+import { useGameSound } from "../sound/context";
 import { useSaved, useTimeUp, type GameProps } from "./shared";
 
 /** Milliseconds a finished round of Spreadsheet Sum stays up before the next. */
@@ -11,6 +12,7 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
   const { rounds, pick: count = 2 } = props.level;
   const [s, set] = useSaved(props, () => ({ picks: [] as number[][], sel: [] as number[] }));
   const [flash, setFlash] = useState(false);
+  const play = useGameSound();
   useEffect(() => {
     if (!flash) return;
     const timer = setTimeout(() => {
@@ -41,12 +43,17 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
     if (answered || props.over) return;
     const sel = s.sel.includes(i) ? s.sel.filter((j) => j !== i) : [...s.sel, i];
     if (sel.length < count) {
+      // Each number picked sounds a little higher than the one before.
+      play("tap", s.sel.includes(i) ? 0.8 : 1 + (sel.length - 1) * 0.12);
       set({ ...s, sel });
       return;
     }
     const picks = [...s.picks, sel];
     set({ picks, sel: [] });
-    if (picks.length === rounds.length) props.done(picks);
+    // The last round ends the game, which has a sound of its own.
+    const last = picks.length === rounds.length;
+    play(last ? "tap" : good && right.includes(i) ? "good" : "bad", last ? 1.25 : 1);
+    if (last) props.done(picks);
     else setFlash(true);
   };
   const values = chosen.map((i) => String(round.cells[i] ?? 0));
@@ -89,6 +96,7 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
   const [s, set] = useSaved(props, () => ({ moves: [] as number[], helped: false }));
   // The sheet last tapped that could not move, and how many such taps there were.
   const [stuck, setStuck] = useState({ sheet: 0, times: 0 });
+  const play = useGameSound();
   const tiles = s.moves.reduce((t, m) => slide(t, m), [...level.tiles]);
   const finish = (moves: number[], helped: boolean): void => {
     set({ moves, helped });
@@ -129,9 +137,12 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
               onClick={() => {
                 if (props.over) return;
                 if (!can) {
+                  play("thud");
                   setStuck({ sheet: v, times: stuck.times + 1 });
                   return;
                 }
+                // A sheet that lands in its place sounds higher.
+                play("swish", slide(tiles, i).indexOf(v) === v - 1 ? 1.35 : 1);
                 setStuck({ sheet: 0, times: stuck.times });
                 finish([...s.moves, i], s.helped);
               }}
@@ -161,6 +172,7 @@ export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
   const { level } = props;
   const [s, set] = useSaved(props, () => ({ marks: [] as number[], sent: false }));
   const typos = typoIndices(level);
+  const play = useGameSound();
   const hinted = props.helped ? typos.slice(0, -1) : [];
   const shown = s.sent || props.over;
   const submit = (): void => {
@@ -175,6 +187,9 @@ export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
       : s.marks.length < typos.length
         ? [...s.marks, i]
         : s.marks;
+    if (marks.length > s.marks.length) play("scribble");
+    else if (marks.length < s.marks.length) play("tap", 0.8);
+    else play("thud");
     set({ ...s, marks });
   };
   const state = (i: number): string => {

@@ -9,7 +9,12 @@ export { CommandQueue, type Command } from "./commands";
 export { circleOverlap, moveCircle, type MoveResult } from "./collision";
 export { DOOR_CONFIG, DoorStates, routeCrosses, type DoorBlocker, type SimAccess } from "./doors";
 export { EntityStore, type EntityId } from "./ecs";
-export { connectorUse, type ConnectorUse, type FloorOption } from "./interaction";
+export {
+  connectorDistance,
+  connectorUse,
+  type ConnectorUse,
+  type FloorOption,
+} from "./interaction";
 export { FixedStepLoop } from "./loop";
 export { defaultSystems } from "./systems";
 export {

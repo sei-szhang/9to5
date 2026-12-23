@@ -530,7 +530,7 @@
         },
         {
           "id": "f1-door-101",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             6,
             5

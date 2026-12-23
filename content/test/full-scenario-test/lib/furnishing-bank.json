@@ -129,6 +129,21 @@
         2.8,
         1.1
       ]
+    },
+    {
+      "id": "game-copier-jam",
+      "label": "Jammed copier",
+      "kind": "furniture",
+      "sizeM": [
+        0.76,
+        0.8
+      ],
+      "solid": true,
+      "modelKey": "game-copier-jam",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
     }
   ]
 }

@@ -154,6 +154,19 @@ in a column beside the board. The time bar stays at the bottom when a window has
 and the coworker's dialog and the offer say **Resume**. **Abandon** ends it for good; abandoning a
 replay keeps what was earned before and offers no further replay.
 
+**Objects with games** (`objectTasks` in the setup, doc 04). A named object in a room offers one
+minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N EP)** and
+**Practice**.
+
+- **Play** is today's rewarded game: one per object per day, at the day's difficulty. A finished
+  game pays its EP (in full, like a task) and never PP or social capital. Closing keeps it
+  (**Resume**); **Abandon** or 17:00 uses it up. It is not a task: it never appears in the Inbox,
+  the task list, objectives or going home.
+- **Practice** is always there, as often as wanted, with a new level each time, at today's
+  difficulty (else the last earlier one, else the first). It pays nothing, and Help in it is free
+  and starts no cooldown.
+- **Marks:** "!" while today's game is not started, "?" while it is under way, none otherwise.
+
 ## 8. Coworkers
 
 - A coworker is a person from the people bank at an authored placement. Over their head: name and

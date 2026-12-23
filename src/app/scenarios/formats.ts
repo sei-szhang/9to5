@@ -135,7 +135,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-task-bank",
       "9to5-furnishing-layout",
     ],
-    about: "where coworkers stand or walk, and what they offer",
+    about: "where coworkers stand or walk, what they offer, and which objects have games",
   },
   {
     format: "9to5-furnishing-layout",

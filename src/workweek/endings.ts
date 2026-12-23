@@ -28,6 +28,9 @@ export interface Ending {
   readonly title: string;
   readonly text: string | undefined;
   readonly lines: readonly string[];
+  /** What the week's EP and PP are multiplied by; 1 when the headline names none. */
+  readonly epMultiplier: number;
+  readonly ppMultiplier: number;
 }
 
 function holds(c: EndingCondition, f: EndingFacts): boolean {
@@ -62,6 +65,8 @@ export function endingOf(config: EndingsConfig, facts: EndingFacts): Ending | un
   return {
     title: headline.title,
     text: headline.text,
+    epMultiplier: headline.epMultiplier ?? 1,
+    ppMultiplier: headline.ppMultiplier ?? 1,
     lines: config.lines.filter((l) => all(l.when)).map((l) => l.text),
   };
 }

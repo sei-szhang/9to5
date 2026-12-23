@@ -252,6 +252,11 @@ scale cannot fall below. The moment Reputation is below it, on any day and from 
 is lost (doc 05); at the number is still fine. An avatar whose starting Reputation, after its
 adjustment, is below it is an error. A perk that raises the start does not count.
 
+### Locked variants
+
+A variant may set `requires`, the id of a variant listed before it (so never the first). It is
+locked until that variant's week has been finished (doc 05 §9).
+
 ### Places and endings
 
 A `minigame` activity names a `gameType` and picks its level with `selection` (`draw` 1, optionally
@@ -265,7 +270,8 @@ that object. A variant's `config.endings` names a `9to5-endings` file:
 `choice` (`promptId`, `choiceId`), `task` (`taskId`), `epic` (`epicId`), `reputation` or `pp`
 (`min?`, `max?`; PP of the whole week), `social` (`axis`, `min?`, `max?`) and `collection` (`setId`: every
 item of the set found, in this run or an earlier one). The ending shows on the
-last day's scorecard when that day is passed.
+last day's scorecard when that day is passed. A headline may set `epMultiplier` and `ppMultiplier`
+(1 to 3, 1 when left out), which apply to the week reaching it (doc 05 §9).
 
 ### Objects with games
 

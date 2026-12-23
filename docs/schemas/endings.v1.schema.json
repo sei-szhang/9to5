@@ -37,6 +37,18 @@
           },
           "when": {
             "$ref": "#/$defs/when"
+          },
+          "epMultiplier": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "The week's EP is multiplied by this when the week ends this way; 1 when left out."
+          },
+          "ppMultiplier": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "The week's PP is multiplied by this when the week ends this way; 1 when left out."
           }
         },
         "required": [

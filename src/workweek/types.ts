@@ -389,6 +389,9 @@ export interface EndingsConfig {
     readonly title: string;
     readonly text?: string;
     readonly when?: readonly EndingCondition[];
+    /** The week's EP and PP are multiplied by these when this ending is reached (SCR-1510). */
+    readonly epMultiplier?: number;
+    readonly ppMultiplier?: number;
   }[];
   /** Every one whose conditions hold is added, in order. */
   readonly lines: readonly {

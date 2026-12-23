@@ -340,6 +340,16 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - **Endings:** on passing the last day, the first matching headline and every matching line show on
   the scorecard. Conditions: a reputation answer chosen (whatever the roll), a task, an epic,
   Reputation, week PP, social capital.
+- **Ending multipliers:** the shown headline may multiply the week. The extra EP, the week's EP
+  times (multiplier − 1), is banked on top of the days; a variant keeps the most extra any ending
+  has given, so a later week adds only the difference. The finish bonus is not multiplied. The
+  variant's best PP is the week's PP times its multiplier. The scorecard says both. Ending
+  conditions are judged on PP before multiplying.
+- **Beaten variants:** passing the last day, with any ending or none, marks the variant beaten.
+  A run auto play had a hand in does not. A variant with `requires` shows a lock in the start popup,
+  says which variant to finish and cannot be started; "Random variant" picks only open ones, and an
+  address naming a locked variant does not open. Resetting a scenario's scores forgets what was
+  beaten.
 
 ## 10. Marks and notices
 

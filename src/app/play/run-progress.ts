@@ -4,9 +4,12 @@ import {
   bankedOn,
   bonusOn,
   capEp,
+  endingOn,
   markPlayed,
+  recordBeaten,
   recordBonus,
   recordDay,
+  recordEnding,
   recordFound,
   updateProgress,
   type ScenarioProgress,
@@ -49,22 +52,30 @@ export function runProgress(
     onFound: (item) => {
       write((p) => recordFound(p, item));
     },
-    onDayEnd: ({ day, dayEp, pp, bonus = 0 }) => {
+    onDayEnd: ({ day, dayEp, pp, bonus = 0, finished }) => {
       const at = new Date().toISOString();
       let before = 0;
       let added = 0;
       let extra = 0;
+      let ending = 0;
       let full = false;
       write((p) => {
         const had = capEp(p, cap);
         before = bankedOn(had, variant, day + 1);
-        const earned = { variant, pp, day: day + 1, dayEp, at, perks, cap, ...who };
+        const best = Math.round(pp * (finished?.ppMultiplier ?? 1));
+        const earned = { variant, pp: best, day: day + 1, dayEp, at, perks, cap, ...who };
         const banked = recordDay(had, earned);
-        const done = recordBonus(banked, variant, bonus, cap);
+        const withBonus = recordBonus(banked, variant, bonus, cap);
+        const endingEp = finished?.endingEp ?? 0;
+        const done = recordEnding(withBonus, variant, endingEp, cap);
         added = banked.ep - had.ep;
-        extra = done.ep - banked.ep;
-        full = added < dayEp - before || extra < bonus - bonusOn(had, variant);
-        return done;
+        extra = withBonus.ep - banked.ep;
+        ending = done.ep - withBonus.ep;
+        full =
+          added < dayEp - before ||
+          extra < bonus - bonusOn(had, variant) ||
+          ending < endingEp - endingOn(had, variant);
+        return finished ? recordBeaten(done, variant) : done;
       });
       return queue.then((): EpBanking => ({
         day,
@@ -72,6 +83,7 @@ export function runProgress(
         before,
         added,
         ...(extra > 0 ? { bonus: extra } : {}),
+        ...(ending > 0 ? { ending } : {}),
         ...(full ? { full } : {}),
       }));
     },

@@ -26,6 +26,7 @@ import {
 } from "../../workweek";
 import {
   folderById,
+  isUnlocked,
   loadProgress,
   loadBrowserFolders,
   openFolder,
@@ -91,6 +92,8 @@ async function loadState(
       `Playing scenario ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
     );
     const progress = await loadProgress(services.storage, buildingId);
+    const locked = lockedText(opened, progress);
+    if (locked !== undefined) return { t: "failed", message: locked };
     const state = withProgress(
       services,
       buildingId,
@@ -108,6 +111,14 @@ async function loadState(
   } catch (error) {
     return { t: "failed", message: error instanceof Error ? error.message : String(error) };
   }
+}
+
+/** Why an address that names a locked variant cannot be played (SCR-1511). */
+function lockedText(opened: OpenedFolder, progress: ScenarioProgress): string | undefined {
+  if (opened.kind !== "scenario") return undefined;
+  const requires = opened.scenario.variant?.requires;
+  if (isUnlocked(progress, requires)) return undefined;
+  return "This variant is still locked. Finish the week it requires first, without auto play.";
 }
 
 /** The opened scenario with the perks this run has, from what is owned and equipped (SCR-1291). */

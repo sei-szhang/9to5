@@ -11,6 +11,10 @@ import {
   resetScores,
   saveProgress,
   updateProgress,
+  endingOn,
+  isUnlocked,
+  recordBeaten,
+  recordEnding,
 } from "./progress";
 
 const AT = "2026-12-21T10:00:00.000Z";
@@ -86,5 +90,23 @@ describe("scenario progress", () => {
   it("picks a random variant from the list", () => {
     expect(randomVariant(["a", "b", "c"], () => 0.99)).toBe("c");
     expect(randomVariant([], () => 0.5)).toBeUndefined();
+  });
+});
+
+describe("endings and unlocking (SCR-1510, SCR-1511)", () => {
+  it("pays only the difference for an ending that multiplies more", () => {
+    let p = recordEnding(emptyProgress(), "a", 50);
+    p = recordEnding(p, "a", 20);
+    p = recordEnding(p, "a", 100);
+    expect(p.ep).toBe(100);
+    expect(endingOn(p, "a")).toBe(100);
+  });
+
+  it("keeps what was beaten in the file and forgets it on a score reset", () => {
+    const p = recordBeaten(recordBeaten(emptyProgress(), "a"), "a");
+    expect(parseProgress(JSON.stringify(p)).beaten).toEqual(["a"]);
+    expect(isUnlocked(p, "a")).toBe(true);
+    expect(isUnlocked(resetScores(p), "a")).toBe(false);
+    expect(isUnlocked(emptyProgress(), undefined)).toBe(true);
   });
 });

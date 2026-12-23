@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
+import { runProgress } from "../../src/app/play/run-progress";
+import { isUnlocked, loadProgress } from "../../src/app/scenarios/progress";
 import { leaveBlocked, workWeekApps } from "../../src/game/WorkWeekLayer";
+import { MemoryStorage } from "../../src/platform/storage-memory";
 import { itemMarks } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { testScenario } from "../helpers/test-scenario";
@@ -94,5 +97,46 @@ describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572
     expect(g.run.ending()?.title).toBe("The one who ships");
     g.run.restore(start);
     expect(g.run.ending()?.title).toBe("A week done");
+  });
+});
+
+describe("ending multipliers and variant unlocks (SCR-1510, SCR-1511)", () => {
+  /** A week of the Analyst, told to Devon boldly, with day ends banked as Play does. */
+  async function bank(storage: MemoryStorage, auto = false): Promise<Playtest> {
+    const progress = runProgress(storage, vi.fn(), { id: "endings", variant: "alice" });
+    const g = new Playtest(endings, { progress });
+    g.run.autoplayed = auto;
+    g.walkToCoworker("devon-by-desk");
+    g.run.answerPrompt("devon-by-desk", "bold");
+    for (let day = 0; day < 5; day += 1) {
+      g.walkToComputer();
+      expect(g.leaveWork()).toBe(true);
+      if (day < 4) g.nextDay();
+    }
+    await progress.settled();
+    return g;
+  }
+
+  it("multiplies the week's EP and PP once, and marks the variant beaten", async () => {
+    const storage = new MemoryStorage();
+    const g = await bank(storage);
+    const ep = g.run.earnings.reduce((sum, e) => sum + e.ep, 0);
+    expect(ep).toBeGreaterThan(0);
+    const first = await loadProgress(storage, "endings");
+    expect(first.ep).toBe(ep * 2);
+    expect(first.best.alice?.pp).toBe(Math.round(g.run.pp * 1.5));
+    expect(first.beaten).toEqual(["alice"]);
+    expect(isUnlocked(first, "alice")).toBe(true);
+
+    await bank(storage);
+    expect((await loadProgress(storage, "endings")).ep).toBe(first.ep);
+  });
+
+  it("leaves a week auto play had a hand in unbeaten", async () => {
+    const storage = new MemoryStorage();
+    await bank(storage, true);
+    const p = await loadProgress(storage, "endings");
+    expect(p.beaten).toBeUndefined();
+    expect(p.ep).toBe(0);
   });
 });

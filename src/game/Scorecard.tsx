@@ -3,7 +3,7 @@ import { SocialBars } from "./SocialBars";
 import { useMemo, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { Button } from "../ui";
-import type { DayReport, WorkWeekRun } from "../workweek";
+import type { DayReport, WorkWeekRun, Ending } from "../workweek";
 import { ObjectiveList } from "./Objectives";
 import type { DiscoveryState } from "./discovery";
 import {
@@ -224,7 +224,23 @@ function EndingText(props: { readonly run: WorkWeekRun | undefined }): JSX.Eleme
       {ending.lines.map((l, i) => (
         <p key={i}>{l}</p>
       ))}
+      {props.run?.autoplayed ? null : <Multipliers ending={ending} pp={props.run?.pp ?? 0} />}
     </section>
+  );
+}
+
+/** What the ending multiplies, when it does (SCR-1510). */
+function Multipliers(props: { readonly ending: Ending; readonly pp: number }): JSX.Element | null {
+  const { epMultiplier: ep, ppMultiplier } = props.ending;
+  if (ep === 1 && ppMultiplier === 1) return null;
+  const week = Math.round(props.pp * ppMultiplier);
+  return (
+    <p class="scorecard__multipliers">
+      <strong>
+        This ending: EP ×{String(ep)}, PP ×{String(ppMultiplier)}.
+      </strong>
+      {ppMultiplier === 1 ? null : ` Your week's PP counts as ${String(week)}.`}
+    </p>
   );
 }
 

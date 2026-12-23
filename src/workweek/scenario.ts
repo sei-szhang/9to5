@@ -74,6 +74,8 @@ export interface PlayedVariant extends VariantRules {
   /** Help cooldown in in-game hours (1 to 8). */
   readonly helpCooldownHours?: number;
   readonly intro?: VariantIntro | undefined;
+  /** The variant to beat before this one can be started (SCR-1511). */
+  readonly requires?: string | undefined;
 }
 
 /** Result of {@link loadScenario}. */
@@ -443,6 +445,7 @@ export function loadPackage(
       player: playerOf(v, who),
       helpCooldownHours: v.helpCooldownHours,
       intro: v.intro,
+      requires: v.requires,
       start: v.start,
       objectives: v.objectives,
       minReputation: v.minReputation,

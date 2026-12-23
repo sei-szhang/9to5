@@ -541,7 +541,7 @@ It lists every scenario and whether its parts are there.
 - **Create scenario** makes a new one with a small building.
 - **Copy** makes your own copy of any scenario, under a new name, and shows the **User** list.
 - **Config Size** counts the lines of its JSON files. **File Size** is the size of all its files.
-- **Delete** removes one of your own; hold the button for 2 seconds.
+- **Delete** removes one of your own; hold the button for 1 second.
 - **Open to Play** shows the same scenarios in **Play**, and **Help** shows which file uses which.
 - When you connect a folder while scenarios are kept in the browser, the game offers to move them
   into it. **Move to folder** moves one at a time.

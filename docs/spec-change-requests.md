@@ -2538,3 +2538,13 @@ single file (local build and CI artifact) is unchanged and needs no network.
   `random`. Without the ElevenLabs folder a greeting is text only, unless the scenario has voice clips.
 - Reason: human request.
 - Impact on other modules / phases: the voices' NOTICE, credits and schema descriptions.
+
+## SCR-1350: The confirming hold takes 1 second
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none; supersedes the 2 seconds of SCR-991.
+- Change: every hold-to-confirm button (deleting a scenario or a meeting, resetting stored data, EP or
+  PP) acts after 1 second.
+- Reason: human request.
+- Impact on other modules / phases: only `HoldButton`.

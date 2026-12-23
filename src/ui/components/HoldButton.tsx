@@ -2,14 +2,14 @@ import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 
 /** How long a {@link HoldButton} has to be held. */
-export const HOLD_MS = 2000;
+export const HOLD_MS = 1000;
 
 /** How long "Keep holding" stays up after a button was let go too soon. */
 const HINT_MS = 1500;
 
 const isHoldKey = (key: string): boolean => key === "Enter" || key === " ";
 
-/** The two seconds: how far the hold is, and whether the last one was let go too soon. */
+/** The hold: how far it is, and whether the last one was let go too soon. */
 function useHold(onHold: () => void, disabled: boolean) {
   const [progress, setProgress] = useState(0);
   const [early, setEarly] = useState(false);
@@ -63,7 +63,7 @@ function useHold(onHold: () => void, disabled: boolean) {
 }
 
 /**
- * A button for what cannot be undone: it acts only after being held for two seconds, by pointer,
+ * A button for what cannot be undone: it acts only after being held for one second, by pointer,
  * touch, Space or Enter, while a bar fills it from left to right. Letting go earlier does nothing.
  */
 export function HoldButton(props: {
@@ -80,8 +80,8 @@ export function HoldButton(props: {
       class={`ui-hold ${props.class ?? "ui-button"}`}
       disabled={props.disabled}
       aria-label={props["aria-label"]}
-      aria-description="Hold for 2 seconds"
-      title="Hold for 2 seconds"
+      aria-description="Hold for 1 second"
+      title="Hold for 1 second"
       data-holding={progress > 0 ? "true" : undefined}
       onPointerDown={(e) => {
         if (e.button === 0) start();

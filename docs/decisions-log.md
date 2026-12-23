@@ -515,3 +515,9 @@ A greeting starts when one comes into sight of another, not while they merely st
 neighbors do not chatter. One bubble per encounter (no reply), the same two at most once per game
 hour. Coworkers without `greets` take part too, since that flag is about greeting the player. An old
 stored day length is not mapped to a speed: it meant something else (clock only).
+
+## D-1190: One mesh per moving part
+
+A person is six meshes (torso, head, two arms, two legs) with vertex colors instead of one mesh per
+primitive. A crowd costs fewer draw calls than before and more triangles (about 4,000 a person).
+Faces are geometry, so no canvas texture is made per person. There are no knees or elbows.

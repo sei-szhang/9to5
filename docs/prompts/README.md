@@ -24,6 +24,12 @@ Kept as they were sent. The tracks in the repository are compressed further than
 | [Main menu theme](main-menu-music.md)     | ChatGPT and Gemini | Clock In and First Light (ChatGPT); Desk Bell Routine and Before the First Cup (Gemini) |
 | [Launch Week theme](launch-week-music.md) | Gemini             | Wind-up Waltz. The optional floor versions in the brief are not used                    |
 
+## Voice briefs
+
+| Brief                                 | For                                       | Voices in the game |
+| ------------------------------------- | ----------------------------------------- | ------------------ |
+| [Greeting voices](greeting-voices.md) | Nine more built-in wordless NPC greetings | None yet           |
+
 ## For an AI that builds the game
 
 | Document                                              | Use                                                                                               |

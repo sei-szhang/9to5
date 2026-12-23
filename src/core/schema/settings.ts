@@ -73,7 +73,7 @@ export const settingsSchema = z.object({
     .prefault({}),
   ui: z
     .object({
-      scale: z.enum(UI_SCALES).default("auto"),
+      scale: z.enum(UI_SCALES).default("100"),
     })
     .prefault({}),
 });

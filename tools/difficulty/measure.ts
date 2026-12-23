@@ -1,4 +1,4 @@
-/** Plays a scenario many times and prints where the time goes (docs/engineering/difficulty.md). */
+/** Plays a scenario many times and prints where the time goes (docs/engineering/simulated-playtesting.md). */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";

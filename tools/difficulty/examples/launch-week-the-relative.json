@@ -1,0 +1,63 @@
+{
+  "minReputation": 17,
+  "objectives": [
+    {
+      "day": "mon",
+      "goals": [{ "kind": "pp", "min": 35 }],
+      "bonus": [{ "kind": "pp", "min": 25, "ep": 3 }],
+      "checkIn": { "at": "14:00" },
+      "goHome": { "tasks": ["house-rules", "hello-nell", "morning-post", "launch-mail"] }
+    },
+    {
+      "day": "tue",
+      "goals": [
+        { "kind": "epic", "epicId": "where-toys-come-from" },
+        { "kind": "pp", "min": 45 }
+      ],
+      "bonus": [{ "kind": "pp", "min": 25, "ep": 3 }],
+      "checkIn": { "at": "14:00" },
+      "goHome": { "tasks": ["keys-for-otto", "test-bench", "sample-quiz"] }
+    },
+    {
+      "day": "wed",
+      "goals": [
+        { "kind": "pp", "min": 55 },
+        { "kind": "reputation", "min": 26 }
+      ],
+      "bonus": [{ "kind": "task", "taskId": "placemat", "ep": 3 }],
+      "checkIn": { "at": "14:00" },
+      "goHome": { "tasks": ["whos-who", "sample-upstairs"] }
+    },
+    {
+      "day": "thu",
+      "goals": [
+        { "kind": "pp", "min": 60 },
+        { "kind": "reputation", "min": 32 },
+        { "kind": "social", "axis": "vibe", "min": 20 },
+        { "kind": "social", "axis": "skill", "min": 0 },
+        { "kind": "social", "axis": "power", "min": 35 },
+        { "kind": "social", "axis": "rules", "min": 15 }
+      ],
+      "pick": 3,
+      "bonus": [{ "kind": "task", "taskId": "surprise-card", "ep": 4 }],
+      "checkIn": { "at": "14:00" },
+      "goHome": { "tasks": ["copier-jam", "count-wobbles", "first-wobbert", "decision-quiz"] }
+    },
+    {
+      "day": "fri",
+      "goals": [
+        { "kind": "task", "taskId": "launch-day-plan" },
+        { "kind": "task", "taskId": "star-of-the-show" },
+        { "kind": "task", "taskId": "cut-the-ribbon" },
+        { "kind": "task", "taskId": "childrens-questions" },
+        { "kind": "pp", "min": 45 }
+      ],
+      "bonus": [{ "kind": "reputation", "min": 50, "ep": 5 }],
+      "checkIn": { "at": "12:30" },
+      "goHome": { "tasks": ["childrens-questions"] }
+    }
+  ],
+  "start": { "reputation": 25, "social": { "power": 20, "skill": -20 } },
+  "carryOver": { "percent": 1, "max": 1 },
+  "helpCooldownHours": 5
+}

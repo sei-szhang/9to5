@@ -460,14 +460,16 @@ is only new settings, a welcome text and, later, a few lines of dialog that doub
 | Thursday  | Three of six: 60 PP, Reputation 32, Vibe 20, Skill 0, Power 35, Rules 15 | the surprise card   |
 | Friday    | The launch tasks and 45 PP                                               | Reputation 50       |
 
-**Measured** with `npm run difficulty` ([how to read it](../engineering/difficulty.md)), over every avatar.
+**Measured** with `npm run difficulty` ([how to read it](../engineering/simulated-playtesting.md)), over every avatar.
 Idle is game minutes with nothing to do in the whole week, out of 2400.
 
 | Player   | New Hire: idle / week passed first time | The Relative | The Relative, 10 more Reputation |
 | -------- | --------------------------------------- | ------------ | -------------------------------- |
-| perfect  | 1835 / 100 %                            | 1580 / 100 % | 1585 / 100 %                     |
-| average  | 1615 / 100 %                            | 1170 / 65 %  | 1185 / 89 %                      |
-| careless | 1310 / 78 %                             | 580 / 6 %    | 650 / 8 %                        |
+| perfect  | 1835 / 100 %                            | 1580 / 99 %  | 1585 / 100 %                     |
+| average  | 1615 / 100 %                            | 1170 / 68 %  | 1185 / 89 %                      |
+| careless | 1310 / 78 %                             | 570 / 5 %    | 650 / 8 %                        |
+
+The first two columns were measured on 2026-12-23 after the perks; the last one just before them.
 
 **The minimum** was measured apart, at 10, 14 and 17, with 10 runs per avatar. At 10 and 14 an
 average player never fell below it. At 17 the perfect player still never does, an average Milo (who
@@ -484,7 +486,8 @@ like this:
 - **With perks:** a clear, earned relief. An average player usually gets through; a careless one
   still does not.
 - **Uneven avatars:** Milo, who starts with the least Reputation, has the hardest Wednesday. Settle
-  that in test play.
+  that in test play: with Milo even perfect play misses that Wednesday about 1 week in 25, so its
+  Reputation target needs settling when the variant is built.
 
 ## The ending
 

@@ -73,7 +73,9 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - The music player shows on every menu screen (`a0213e1`; SCR-910, D-960, #248).
 - The play screen's clock stays clear of the mail line in a narrow window; the manual and its
   screenshots are refreshed (D-1000).
-- Every room of Launch Week has a purpose at least once in the week (SCR-1060).
+- Every room of Launch Week has a purpose at least once in the week (`842b939`; SCR-1060, #261).
+- Pictures, decorations and lines can be there on some days only, and a work talk can have a better
+  answer for a player who has read a picture. Launch Week uses all three (SCR-1061 to 1063).
 
 ## 2.0 (2026-12-22)
 

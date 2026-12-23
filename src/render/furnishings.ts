@@ -2,7 +2,7 @@ import type { FloorModel } from "../world";
 import type { PictureVisual } from "./pictures";
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { PersonLookInput, Vec2 } from "../core";
+import { onDay, type PersonLookInput, type Vec2, type WeekdayKey } from "../core";
 import type { WindowConfig } from "../world";
 import { Character } from "./character";
 import { drawBadge, type CoworkerBadge } from "./badge";
@@ -29,6 +29,8 @@ export interface FurnishingVisual {
   /** Furnishing kind, for the built-in shape. */
   readonly kind: string;
   readonly color?: string;
+  /** The days it is there; every day when unset (SCR-1062). */
+  readonly days?: readonly WeekdayKey[];
 }
 
 /** A coworker as the renderer sees it. */
@@ -195,6 +197,7 @@ export class FurnishingLayer {
   private decor: SceneDecor | undefined;
   private floorId = "";
   private elevation = 0;
+  private day = 0;
   private items: { object: THREE.Object3D; roomId: string; own: boolean }[] = [];
   /** Height of each placed furnishing on the shown floor (m above the floor). */
   private tops = new Map<string, number>();
@@ -225,6 +228,13 @@ export class FurnishingLayer {
     return this.decor?.pictures?.(model) ?? [];
   }
 
+  /** Shows the furnishings of `day` (0 = Monday). */
+  setDay(day: number): void {
+    if (day === this.day) return;
+    this.day = day;
+    this.show(this.floorId, this.elevation);
+  }
+
   /** Shows the furnishings and coworkers of `floorId`. */
   show(floorId: string, elevation: number): void {
     this.clear();
@@ -233,7 +243,7 @@ export class FurnishingLayer {
     const decor = this.decor;
     if (!decor) return;
     for (const f of decor.furnishings) {
-      if (f.floorId !== floorId) continue;
+      if (f.floorId !== floorId || !onDay(f.days, this.day)) continue;
       const template = f.asset !== undefined ? this.templates.get(f.asset) : undefined;
       if (f.asset !== undefined && !template) continue; // still parsing
       const object = template ? instantiate(template, f.paletteId) : builtIn(f);

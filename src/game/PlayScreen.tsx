@@ -22,7 +22,7 @@ import {
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
-import { minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
+import { leadColor, minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
 import {
   useWorkWeekRun,
   WorkWeekLayer,
@@ -145,7 +145,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     ...spotHandlers(props, recap, ww, sounds),
     greet: greet.say,
     recap,
-    access: ww.run?.access,
+    ...runHandlers(ww.run),
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud);
   return (
@@ -878,6 +878,13 @@ interface SessionSetters {
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: WorkWeekRun["access"] | undefined;
+  /** The color of the player's arrow and target (SCR-977). */
+  readonly playerColor: () => string;
+}
+
+/** What the session reads from the run: its locks and the player's color. */
+function runHandlers(run: WorkWeekRun | undefined): Pick<SessionSetters, "access" | "playerColor"> {
+  return { access: run?.access, playerColor: () => leadColor(run?.capitalLead) };
 }
 
 /** The 3D canvas, the minimap canvas and the session they host. */
@@ -1005,6 +1012,7 @@ function useGameSession(
           start: props.start,
           scene: props.scene,
           access: set.access,
+          playerColor: set.playerColor,
           onSpot: set.openSpot,
           onGreet: set.greet,
           onSound: set.sound,

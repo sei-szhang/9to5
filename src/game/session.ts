@@ -62,7 +62,7 @@ import {
   type MapCommand,
   type MapSources,
 } from "./map-info";
-import { GreetingWatcher, inSameRoom, type AccessState } from "../workweek";
+import { GreetingWatcher, inSameRoom, NEUTRAL_COLOR, type AccessState } from "../workweek";
 import {
   connectorStates,
   doorFrames,
@@ -332,6 +332,8 @@ export interface SessionOptions {
   readonly onDayEnd?: (day: number) => void;
   /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-039). */
   readonly stats?: RunStats;
+  /** The color of the player's arrow and target; neutral grey when unset (SCR-977). */
+  readonly playerColor?: () => string;
 }
 
 /** An open object info menu and the screen point (client pixels) it was opened at. */
@@ -882,6 +884,7 @@ export class GameSession {
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
     if (near) this.discovery.encounter([landingKey(this.sim.model.floorId, near.connectorId)]);
     this.syncLocks();
+    this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
     const dt = this.frameDt(now);
     this.updateFirstPerson(blocked ? 0 : dt);
     if (this.chatAim) {

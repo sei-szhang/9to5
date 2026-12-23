@@ -365,3 +365,35 @@ export function awardTotals(
   }
   return [...totals].map(([coworkerId, scores]) => ({ coworkerId, scores })).reverse();
 }
+
+/** Which capital leads, and when each last moved: what colors the player's arrow (SCR-977). */
+export interface CapitalLead {
+  /** The leading capital; undefined while none is above 0 or nothing has changed yet. */
+  readonly top: SocialAxis | undefined;
+  /** For each capital, the number of the change that brought it to its score (0: from the start). */
+  readonly reached: Readonly<Record<SocialAxis, number>>;
+}
+
+/** No change yet, so no leader. */
+export const NO_LEAD: CapitalLead = { top: undefined, reached: zeroScores() };
+
+/**
+ * The lead after change number `change` took the scores from `before` to `after`. The leader
+ * stays while nothing is above it; among others level at the top, the one that got there first.
+ */
+export function nextLead(
+  lead: CapitalLead,
+  before: Readonly<Record<SocialAxis, number>>,
+  after: Readonly<Record<SocialAxis, number>>,
+  change: number,
+): CapitalLead {
+  const moved = SOCIAL_AXES.filter((a) => before[a] !== after[a]);
+  if (moved.length === 0) return lead;
+  const reached = { ...lead.reached };
+  for (const a of moved) reached[a] = change;
+  const max = Math.max(...SOCIAL_AXES.map((a) => after[a]));
+  if (max <= 0) return { top: undefined, reached };
+  if (lead.top !== undefined && after[lead.top] === max) return { top: lead.top, reached };
+  const [top] = SOCIAL_AXES.filter((a) => after[a] === max).sort((a, b) => reached[a] - reached[b]);
+  return { top, reached };
+}

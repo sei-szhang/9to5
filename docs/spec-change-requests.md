@@ -1958,6 +1958,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human feedback on iPhone.
 - Impact on other modules / phases: stored settings keep their value.
 
+## SCR-977: The player's color follows the leading social capital
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md.
+- Change: the player's arrow, target ring and dotted path start in the neutral color and take the color of the highest social capital from the first change on; ties stay with the earlier one.
+- Reason: human asked for it.
+- Impact on other modules / phases: the run snapshot keeps the leader; `render`, `game`, `workweek`.
+
 ## SCR-1060: Every room of Launch Week has a purpose
 
 - Date / milestone: 2026-12-23 / feedback wave.

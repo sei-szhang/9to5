@@ -70,8 +70,31 @@
   opacity: 0.5;
   cursor: default;
 }
-.play__minimap[hidden] {
+.play__minimap[hidden],
+.play__minimap-frame:has(.play__minimap[hidden]) {
   display: none;
+}
+.play__minimap-frame {
+  position: relative;
+}
+/* The floor, centered at the top inside the minimap's frame (SCR-1192). */
+.play__floor {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: rgb(35 39 45 / 0.82);
+  color: #fff;
+  font-family: var(--font-sign);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  pointer-events: none;
 }
 .play__place {
   display: flex;
@@ -85,10 +108,6 @@
   background: #23272d;
   color: #fff;
   font-family: var(--font-sign);
-}
-.play__floor {
-  font-size: var(--text-lg);
-  font-weight: 700;
 }
 .play__room {
   color: #cfc3e3;
@@ -821,14 +840,14 @@
 .logwin__line--error .logwin__level {
   color: #b91c1c;
 }
-/* First-person joystick on touch screens (SCR-049): translucent, on the left. */
+/* First-person joystick on touch screens (SCR-049): translucent, bottom left. */
 .play__joystick {
   position: fixed;
   left: var(--space-4);
-  top: 50%;
+  /* Bottom left, just above the Menu button (SCR-1192). */
+  bottom: calc(var(--space-4) + 2.75rem + var(--space-2));
   width: 128px;
   height: 128px;
-  margin-top: -64px;
   display: grid;
   place-items: center;
   border: 2px solid rgb(255 255 255 / 0.55);
@@ -836,6 +855,10 @@
   background: rgb(20 24 30 / 0.22);
   touch-action: none;
   z-index: 5;
+}
+/* A tablet's chat window stands right of the joystick (SCR-1192). */
+.play:has(.play__joystick) .chatwin {
+  left: calc(128px + 2 * var(--space-4));
 }
 .play__joystick-knob {
   width: 56px;
@@ -1036,6 +1059,7 @@
 }
 .charsheet__tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
   border-bottom: 1px solid var(--color-line);
 }

@@ -63,6 +63,9 @@ The Inbox opens with no mail selected, so the newest stays unread until picked. 
 shown as before; mail from earlier days is grayed in the list, and mail that still has a button to
 press (an offer to take or play, an unanswered invitation) has a **"!"** beside it.
 
+A mail icon sits right of the player's bars and in the task list's title bar, with a dot while mail
+is unread. It only tells: mail is read at the start computer.
+
 ## 4. Tasks
 
 An **offer** comes from a scheduled email or from a coworker's entry for the day. It names a task in
@@ -230,7 +233,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
     0; each axis is then held within the lowest to the highest range of that coworker's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
   - The coworker's dialog lists the results with a row per social capital and a column per
-    interaction, a scored chat headed "Chat" with its day. The character sheet has one row per coworker, all their awards added up, the most
+    interaction, a scored chat headed "Chat" with its day. Only the results are shown, never the range they came from. The character sheet has one row per coworker, all their awards added up, the most
     recently talked to first.
   - The People directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
     people whose type stands for that capital; neutral types and people not met yet are left out.
@@ -293,7 +296,7 @@ its room as a small picture with sparkles: no overhead mark, no map or minimap s
 and using it picks it up, and it is gone until the next run, when every item lies in its place again.
 A found item is recorded at once in the scenario's records, across runs, variants and avatars, even
 if the run is abandoned. The popup marks a first-ever find apart from a refind. The character
-sheet's Inventory shows each set with a bar and one place per item: a hint until it is found, then
+sheet's Collectibles tab (only where the scenario has collectibles) shows each set with a bar and one place per item: a hint until it is found, then
 its picture and flavor text ("Found before" when not picked up in this run). The Play lobby's
 Collectibles column counts found of total. Resetting a scenario's collectibles (its Settings, or
 Settings > Data for browser progress) clears the record.

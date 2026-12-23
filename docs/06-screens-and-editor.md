@@ -35,7 +35,8 @@ is pictured beside "Random variant"; "?" stands only for both left to chance.
 Starting Reputation and all four social capitals are drawn as the bars of the character sheet.
 Daily objectives have one tab per day, the first day open, as bars from the avatar's start.
 
-The **character sheet** (H) has Identity, Inventory, Encounters and Stats. Identity gives height,
+The **character sheet** (H) has Identity, Inventory, Collectibles (where the
+scenario has some), Encounters and Stats. Identity gives height,
 size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"); the face is in the picture.
 The **Controls** tab lists movement and one key per window, a few words each. The meeting popup at a
 door lists When, Tasks and Rewards on their own lines.

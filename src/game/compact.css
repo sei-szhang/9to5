@@ -7,7 +7,6 @@
     .tracker,
     .play__corner,
     .chatwin,
-    .ww-hud,
     .ww-toast,
     .play__clock,
     .play__start,
@@ -205,10 +204,10 @@
     font-size: var(--text-xs);
   }
   .play__floor {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
   }
 
-  /* Bottom: Menu and clock in one row, the mail line above them, then the chat window. */
+  /* Bottom: Menu and clock in one row, then the chat window. */
   .play__start {
     z-index: 6;
     bottom: var(--space-2);
@@ -230,11 +229,9 @@
   .play__clock-bar {
     height: 5px;
   }
-  .ww-hud {
-    left: auto;
-    right: var(--space-2);
-    bottom: 3rem;
-    justify-items: end;
+  .mailicon {
+    width: 1.625rem;
+    height: 1.625rem;
   }
   .chatwin {
     left: var(--space-2);
@@ -242,8 +239,9 @@
     width: min(26rem, calc(100% - 2 * var(--space-2)));
     height: min(12rem, 35%);
   }
+  /* Above the joystick's height, which also clears a notice at the bottom right. */
   .play__hint {
-    bottom: 6rem;
+    bottom: calc(112px + 1.75rem + 3 * var(--space-2));
     width: max-content;
     max-width: 90%;
     text-align: center;
@@ -253,9 +251,14 @@
   }
   .play__joystick {
     left: var(--space-2);
+    bottom: calc(var(--space-2) + 1.75rem + var(--space-2));
     width: 112px;
     height: 112px;
-    margin-top: -56px;
+  }
+  /* In first person the chat window and the hint keep clear of the joystick. */
+  .play:has(.play__joystick) .chatwin {
+    left: calc(112px + 2 * var(--space-2));
+    width: min(26rem, calc(100% - 112px - 3 * var(--space-2)));
   }
 
   /* Dialogs and windows use the whole width. */
@@ -278,6 +281,11 @@
     width: calc(100% - var(--space-2));
     height: 100%;
     border-width: 4px;
+  }
+  /* All the character sheet's tabs on one row. */
+  .play .charsheet__tab {
+    padding: 0 var(--space-1);
+    font-size: var(--text-sm);
   }
   .computer__bar {
     gap: var(--space-2);
@@ -397,15 +405,13 @@
   }
 }
 
-/* Toasts sit at the top on phones, clear of the clock, chat and Menu. */
+/* Phones keep notices at the bottom right too, above the clock (SCR-1192). */
 @media (max-width: 40rem), (max-height: 30rem) {
   .app:has(.play) .ui-toasts {
-    top: calc(var(--popup-top) / var(--ui-scale, 1));
-    bottom: auto;
-    right: calc(7rem + 2 * var(--space-2));
-    width: calc(100vw / var(--ui-scale, 1) - 7rem - 3 * var(--space-2));
+    bottom: calc(var(--popup-bottom) / var(--ui-scale, 1));
+    right: var(--space-2);
+    width: min(16rem, calc(100vw / var(--ui-scale, 1) - 112px - 4 * var(--space-2)));
     max-height: calc(30dvh / var(--ui-scale, 1));
-    justify-content: flex-start;
     gap: var(--space-1);
   }
   /* Small notices (SCR-372): the full text of mail and rewards is in the Events tab. */
@@ -422,19 +428,12 @@
     -webkit-line-clamp: 2;
   }
 }
-/* An open window has its Close button where the toasts are; mail and rewards wait (they are also
-   in the HUD mail line and the chat window tabs). */
+/* An open window keeps mail and rewards out of its way (they are also behind the mail icon and in
+   the chat window tabs). */
 @media (max-width: 40rem), (max-height: 30rem) {
   .app:has(.play :is(.computer, .play__scrim, [aria-modal="true"]))
     :is(.ui-toast--mail, .ui-toast--reward) {
     display: none;
-  }
-  /* Other notices move to the bottom then, clear of the window's close button. */
-  .app:has(.play :is(.computer, .play__scrim, [aria-modal="true"])) .ui-toasts {
-    top: auto;
-    bottom: var(--space-2);
-    right: var(--space-2);
-    width: calc(100vw / var(--ui-scale, 1) - 2 * var(--space-2));
   }
 }
 

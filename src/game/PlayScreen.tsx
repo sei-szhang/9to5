@@ -1271,7 +1271,7 @@ function useApplySettings(
   return useUiScale(props.graphics.uiScale);
 }
 
-/** Floor and room name sit on top of the minimap as one corner block (D-057). */
+/** The corner block: the room name over the minimap, which names its floor (D-057, SCR-1192). */
 function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
@@ -1297,7 +1297,7 @@ function Corner(props: {
   return (
     <div class="play__corner">
       {firstPerson && ready && TOUCH_SCREEN ? <Joystick session={props.session} /> : null}
-      {props.hud ? <Place hud={props.hud} /> : null}
+      {props.hud?.roomLabel ? <Place room={props.hud.roomLabel} /> : null}
       <div class="play__icons">
         <IconButton
           label={firstPerson ? "Third-person view" : "First-person view"}
@@ -1335,14 +1335,32 @@ function Corner(props: {
         />
         <TrackerToggle {...props.tracker} />
       </div>
+      <Minimap canvas={props.minimap} shown={showMap} floor={props.hud?.floorName} />
+    </div>
+  );
+}
+
+/** The minimap, its floor named at the top inside the frame (SCR-1192). */
+function Minimap(props: {
+  readonly canvas: { current: HTMLCanvasElement | null };
+  readonly shown: boolean;
+  readonly floor: string | undefined;
+}): JSX.Element {
+  return (
+    <div class="play__minimap-frame">
       <canvas
-        ref={props.minimap}
+        ref={props.canvas}
         class="play__minimap"
         width={MINIMAP_PX}
         height={MINIMAP_PX}
-        hidden={!showMap}
+        hidden={!props.shown}
         aria-label="Minimap. Click to open the floor map."
       />
+      {props.floor !== undefined ? (
+        <span class="play__floor" aria-live="polite">
+          {props.floor}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -1432,11 +1450,10 @@ function Popups(props: {
   );
 }
 
-function Place({ hud }: { readonly hud: HudState }): JSX.Element {
+function Place({ room }: { readonly room: string }): JSX.Element {
   return (
     <div class="play__place" aria-live="polite">
-      <span class="play__floor">{hud.floorName}</span>
-      {hud.roomLabel ? <span class="play__room">{hud.roomLabel}</span> : null}
+      <span class="play__room">{room}</span>
     </div>
   );
 }
@@ -1560,7 +1577,7 @@ const TOUCH_SCREEN =
 const JOYSTICK_RADIUS_PX = 48;
 
 /**
- * Translucent joystick on the left for moving in first person on touch screens (SCR-049): up
+ * Translucent joystick bottom left for moving in first person on touch screens (SCR-049): up
  * and down walk forward and back, sideways turns (as W/S and A/D do).
  */
 function Joystick(props: { readonly session: { current: GameSession | undefined } }): JSX.Element {

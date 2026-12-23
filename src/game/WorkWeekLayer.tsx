@@ -40,6 +40,7 @@ import type { EventKind, NotifyAction } from "./events";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
 import "./workweek.css";
+import { MailIcon } from "./MailIcon";
 import { CloseButton } from "../ui";
 
 /** An open Work Week panel. */
@@ -206,7 +207,7 @@ export function workWeekApps(
 
 /**
  * The Work Week layer of the Play screen: moves the run's time with the clock, raises a
- * notification for new mail, keeps the coworker badges current, shows the top-left inbox line and
+ * notification for new mail, keeps the coworker badges current and shows
  * the coworker, task and task-list panels (the task list opens from the start menu or T) (the clock is paused while one is open).
  */
 export function WorkWeekLayer(props: {
@@ -252,7 +253,6 @@ export function WorkWeekLayer(props: {
   };
   return (
     <>
-      <UnreadLine unread={run.unread()} />
       <MinigameLooks.Provider value={minigameLooks(run, props.images)}>
         <PausedContext.Provider value={props.paused}>
           <div class={props.paused ? "ww-inert" : undefined}>
@@ -298,16 +298,6 @@ export function WorkWeekLayer(props: {
         </PausedContext.Provider>
       </MinigameLooks.Provider>
     </>
-  );
-}
-
-function UnreadLine({ unread }: { readonly unread: number }): JSX.Element {
-  return (
-    <div class="ww-hud">
-      <span class="ww-hud__line">
-        {unread > 0 ? `✉ ${String(unread)} unread · check your computer` : "✉ Inbox read"}
-      </span>
-    </div>
   );
 }
 
@@ -507,7 +497,10 @@ export function TaskListPanel(props: {
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
           <span>Tasks</span>
-          <CloseButton onClose={props.onClose} />
+          <span class="computer__bar-end">
+            <MailIcon unread={props.run.unread()} />
+            <CloseButton onClose={props.onClose} />
+          </span>
         </div>
         <div class="ww-panel__body">
           <TasksList run={props.run} onOpen={props.onOpen} />

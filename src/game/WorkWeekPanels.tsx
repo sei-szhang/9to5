@@ -9,7 +9,6 @@ import {
   setCell,
   type Board,
   type CoworkerView,
-  rangeText,
   swatchBackground,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
@@ -481,7 +480,7 @@ function StartableTasks(props: {
 /**
  * Social capital with this coworker (SCR-090): the award counter (up to three circles), and
  * without an LLM the "Test social interaction" button, which asks a question from the social
- * question bank (SCR-160); the chosen answer rolls the award and the table shows its range.
+ * question bank (SCR-160); the chosen answer rolls the award and the table shows the result (SCR-1193).
  */
 function SocialPanel(props: {
   readonly run: WorkWeekRun;
@@ -573,7 +572,7 @@ function SocialReply(props: { readonly text: string | undefined }): JSX.Element 
 
 /**
  * Each roll with this coworker (SCR-791): one row per social capital, one column per interaction,
- * with the result and the range it came from.
+ * with the result only (SCR-1193).
  */
 function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Element {
   // Tests are numbered; a scored chat says so, with its day (SCR-874).
@@ -603,7 +602,6 @@ function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Ele
               {props.rolls.map((r, i) => (
                 <td key={i} class="num">
                   <strong>{signed(r.scores[a])}</strong>
-                  {r.ranges ? ` (${rangeText(r.ranges[a])})` : ""}
                 </td>
               ))}
             </tr>

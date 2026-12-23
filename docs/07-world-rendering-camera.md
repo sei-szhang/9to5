@@ -112,7 +112,8 @@ instead. Faded walls take no clicks.
 ## 8. Maps
 
 **Minimap:** 200 px canvas, north-up, room fills by type, walls, doors, connectors, player arrow,
-view cone and symbols; a dark block above shows floor and room. When a task goal waits on another
+view cone and symbols; the floor is named at the top inside its frame and a dark block above shows
+the room. When a task goal waits on another
 floor, a corner badge shows "?" with ▲ (above) and/or ▼ (below). Click opens the full map.
 
 **Full map** (M or Tab): one floor, a floor dropdown however many floors there are (it says

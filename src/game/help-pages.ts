@@ -117,7 +117,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Look around: it pays.",
     points: [
       "Each new room pays EP. The map shows how much of a floor is left.",
-      "Sparkling things are collectibles: see Me, then Inventory.",
+      "Sparkling things are collectibles: see Me, then Collectibles.",
       "Some objects offer a minigame: EP once a day, then practice.",
     ],
     diagram: "explore",

@@ -24,8 +24,7 @@ function where(e: InventoryEntry, placeOf: PlaceOf): string {
 }
 
 /**
- * The character sheet's Inventory tab: what is carried now, the collectibles (SCR-1071) and the
- * log of the run (SCR-340).
+ * The character sheet's Inventory tab: what is carried now and the log of the run (SCR-340).
  */
 export function InventoryTab(props: {
   readonly run: WorkWeekRun | undefined;
@@ -36,22 +35,6 @@ export function InventoryTab(props: {
   return (
     <section class="inventory" aria-label="Inventory">
       <Carried run={run} images={images} />
-      {(run?.collections() ?? []).map((set) => (
-        <div class="charsheet__box" key={set.id} data-testid="collection">
-          <h3>
-            <CountBar
-              label={set.name}
-              value={set.slots.filter((s) => s.found).length}
-              total={set.slots.length}
-            />
-          </h3>
-          <ul class="inventory__grid">
-            {set.slots.map((slot) => (
-              <Slot key={slot.item.id} slot={slot} images={images} />
-            ))}
-          </ul>
-        </div>
-      ))}
       <Log run={run} placeOf={placeOf} />
     </section>
   );
@@ -84,6 +67,34 @@ function Carried(props: {
         </ul>
       )}
     </div>
+  );
+}
+
+/** The character sheet's Collectibles tab (SCR-1071, SCR-1191): each set and its places. */
+export function CollectiblesTab(props: {
+  readonly run: WorkWeekRun | undefined;
+  readonly images: Images;
+}): JSX.Element {
+  const { run, images } = props;
+  return (
+    <section class="inventory" aria-label="Collectibles">
+      {(run?.collections() ?? []).map((set) => (
+        <div class="charsheet__box" key={set.id} data-testid="collection">
+          <h3>
+            <CountBar
+              label={set.name}
+              value={set.slots.filter((s) => s.found).length}
+              total={set.slots.length}
+            />
+          </h3>
+          <ul class="inventory__grid">
+            {set.slots.map((slot) => (
+              <Slot key={slot.item.id} slot={slot} images={images} />
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   );
 }
 

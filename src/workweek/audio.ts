@@ -67,12 +67,16 @@ export interface BuiltinClip {
   /** The file in src/game/sound/builtin. */
   readonly file: string;
   /** The AI that made a music track. */
-  readonly credit?: "ChatGPT" | "Gemini";
+  readonly credit?: "ChatGPT" | "Gemini" | "Claude";
   /** The event an effect plays for when the scenario has no sound of its own. */
   readonly cue?: SoundCue;
 }
 
-const track = (name: string, label: string, credit: "ChatGPT" | "Gemini"): BuiltinClip => ({
+const track = (
+  name: string,
+  label: string,
+  credit: NonNullable<BuiltinClip["credit"]>,
+): BuiltinClip => ({
   id: `game-${name}`,
   label,
   kind: "music",
@@ -99,6 +103,8 @@ export const BUILTIN_CLIPS: readonly BuiltinClip[] = [
   track("first-light", "First Light", "ChatGPT"),
   track("desk-bell-routine", "Desk Bell Routine", "Gemini"),
   track("before-the-first-cup", "Before the First Cup", "Gemini"),
+  track("paper-trail", "Paper Trail", "Claude"),
+  track("window-seat", "Window Seat", "Claude"),
   effect("door", "Door opens", "door"),
   effect("door-2", "Door opens, higher", "door"),
   effect("door-locked", "Locked door", "door-locked"),

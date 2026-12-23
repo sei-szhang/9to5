@@ -9,15 +9,16 @@ import {
   viewableCheck,
   type TestPick,
 } from "../plans/BlueprintPanel";
-import { hrefFor, playHref } from "../router";
+import { playHref } from "../router";
 import { navGuard } from "../leave-guard";
-import { AVATARS_FORMAT, gameLabel, isPackageFile, SHARED_BANKS } from "../../workweek";
+import { gameLabel, isPackageFile, SHARED_BANKS } from "../../workweek";
 import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { AiPane } from "./AiPane";
 import { byGame, dependenciesOf, peekFormat, peekGame, PUZZLE_BANK, tabLabels } from "./formats";
 import { AvatarEditor } from "./visual/AvatarEditor";
 import { PeopleViewer } from "./visual/PeopleViewer";
 import { BuiltInPreviewTab, PuzzlePreviewTab } from "./PuzzlePreviewTab";
+import { previewersOf, type Previewer } from "./previewers";
 import { checkVersions, type VersionProblem } from "./versions";
 import { JsonFile } from "./JsonFile";
 import { SchemaView } from "./SchemaView";
@@ -86,6 +87,7 @@ export function ScenarioViewer(props: {
           section: id === "ai" ? undefined : id,
           dirty: id !== "ai" && d.tabDirty(id),
           missing: id === "blueprint" && d.floorFile === undefined,
+          previewer: id === "blueprint" ? previewersOf("9to5-blueprint") : undefined,
         }))}
         active={tab}
         onPick={setTab}
@@ -316,6 +318,12 @@ function ScnrBox(props: {
 
 type Draft = ReturnType<typeof useDraft>;
 
+/** Where a scenario comes from, in the words of the list's filters. */
+function kindOf(row: ScenarioSummary): string {
+  if (row.source === "user") return "User scenario";
+  return row.premade ? "Premade scenario" : "Test scenario";
+}
+
 function ViewerHeader(props: {
   readonly row: ScenarioSummary;
   readonly d: Draft;
@@ -327,13 +335,15 @@ function ViewerHeader(props: {
   const dirtyAll = props.dirty;
   return (
     <header class="scn-viewer__head">
-      <a class="ui-button ui-button--small" href={hrefFor("plans")}>
-        ‹ All scenarios
-      </a>
-      <h2 class="scn-detail__title">
-        {row.name}
-        {dirtyAll.length > 0 ? " *" : ""}
-      </h2>
+      <div>
+        <h2 class="scn-detail__title">
+          {row.name}
+          {dirtyAll.length > 0 ? " *" : ""}
+        </h2>
+        <span class="muted" data-testid="scenario-kind">
+          {kindOf(row)}
+        </span>
+      </div>
       <span class="scn-actions">
         <a class="ui-button ui-button--primary" href={playHref(row.id)}>
           Play
@@ -805,6 +815,23 @@ function ScopeButtons(props: {
   );
 }
 
+/** What a marked tab says on hover, and to a screen reader as its description. */
+function previewHint(previewers: readonly Previewer[] | undefined): string | undefined {
+  return previewers?.length
+    ? `Has a previewer: ${previewers.map((p) => p.label).join(", ")}`
+    : undefined;
+}
+
+/** An eye beside a tab's name. */
+function PreviewerIcon() {
+  return (
+    <svg class="scn-previews" viewBox="0 0 16 10" aria-hidden="true">
+      <path d="M1 5c2-3 4.3-4 7-4s5 1 7 4c-2 3-4.3 4-7 4S3 8 1 5z" />
+      <circle cx="8" cy="5" r="1.8" />
+    </svg>
+  );
+}
+
 function Tabs<T extends string>(props: {
   readonly items: readonly {
     readonly id: T;
@@ -815,6 +842,8 @@ function Tabs<T extends string>(props: {
     readonly missing?: boolean;
     readonly disabled?: boolean;
     readonly hint?: string | undefined;
+    /** Marks a tab whose element has more than text to show. */
+    readonly previewer?: readonly Previewer[] | undefined;
   }[];
   readonly active: T;
   readonly onPick: (id: T) => void;
@@ -829,7 +858,7 @@ function Tabs<T extends string>(props: {
           role="tab"
           aria-selected={props.active === t.id}
           disabled={t.disabled === true}
-          title={t.hint}
+          title={t.hint ?? previewHint(t.previewer)}
           class={`fp-tab${props.active === t.id ? " fp-tab--active" : ""}${t.missing ? " fp-tab--missing" : ""}${t.section ? ` scn-section--${t.section}` : ""}`}
           onClick={() => {
             props.onPick(t.id);
@@ -838,6 +867,7 @@ function Tabs<T extends string>(props: {
           {t.label}
           {t.dirty ? " *" : ""}
           {t.missing ? " –" : ""}
+          {t.previewer?.length ? <PreviewerIcon /> : null}
         </button>
       ))}
     </div>
@@ -946,7 +976,6 @@ function HeaderTools(props: {
 const ASSETS_TAB = "assets:";
 const FURNISHING_BANK = "9to5-furnishing-bank";
 const IMAGE_BANK = "9to5-image-bank";
-const PICTURE_LAYOUT = "9to5-picture-layout";
 const AUDIO_BANK = "9to5-audio-bank";
 
 /** The Library sub-tab that holds every puzzle bank, one tab per game below it (SCR-652). */
@@ -1003,13 +1032,20 @@ function FileTabs(
     label,
     dirty: props.texts.get(n) !== props.baseline.get(n),
     missing: !props.texts.has(n),
+    previewer: previewersOf(props.formatOf(n)),
   });
   const inGames = inner.includes(current);
   const gameTabs = inner.map((n) => {
     const built = builtInGame(n);
     return built === undefined
       ? fileTab(n, props.labels.get(n) ?? n)
-      : { id: n, label: gameLabel(built), dirty: false, missing: false };
+      : {
+          id: n,
+          label: gameLabel(built),
+          dirty: false,
+          missing: false,
+          previewer: previewersOf(PUZZLE_BANK),
+        };
   });
   const top = [...ids.filter((n) => !inner.includes(n)), ...(inner.length > 0 ? [GAMES_TAB] : [])];
   return (
@@ -1023,23 +1059,24 @@ function FileTabs(
         items={top.map((n) => {
           if (n === GAMES_TAB) {
             const dirty = gameTabs.some((t) => t.dirty);
-            return { id: n, label: "Minigames", dirty };
+            return { id: n, label: "Minigames", dirty, previewer: previewersOf(PUZZLE_BANK) };
           }
           if (n !== assetsId) return fileTab(n, props.labels.get(n) ?? n);
           const unsaved = (assets?.unsaved.size ?? 0) > 0;
-          if (n === ASSETS_TAB) return { id: n, label: "Assets", dirty: unsaved };
-          const tab = fileTab(n, "Assets");
+          const previewer = previewersOf(FURNISHING_BANK);
+          if (n === ASSETS_TAB) return { id: n, label: "Assets", dirty: unsaved, previewer };
+          const tab = { ...fileTab(n, "Assets"), previewer };
           return { ...tab, dirty: tab.dirty || unsaved };
         })}
       />
       {inGames ? <Tabs nested active={current} onPick={props.onPick} items={gameTabs} /> : null}
       <FileBody
-        // Avatars start afresh, so they open in their visual editor whatever was open before.
+        // An element with a visual editor starts afresh, so it opens in it whatever was open before.
         key={
           current === assetsId
             ? "assets"
-            : props.formatOf(current) === AVATARS_FORMAT
-              ? "avatars"
+            : previewersOf(props.formatOf(current)).some((p) => p.id === "visual")
+              ? current
               : "file"
         }
         {...props}
@@ -1166,20 +1203,17 @@ function subTabs(
   dirty: boolean,
   glb: AssetsProps | undefined,
 ): { id: FileSub; label: string; dirty: boolean }[] {
+  // The Assets tab has its models even without a furnishing bank.
+  const found = previewersOf(glb ? FURNISHING_BANK : format);
+  const tabs = (id: FileSub, changed: boolean) =>
+    found.flatMap((p) => (p.id === id ? [{ id, label: p.label, dirty: changed }] : []));
   return [
     // The first sub-tab is the one shown: an element with a complete visual editor opens in it.
-    ...(format === AVATARS_FORMAT || format === PEOPLE_BANK
-      ? [{ id: "visual" as const, label: "Visualize", dirty }]
-      : []),
+    ...tabs("visual", dirty),
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
     ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
-    ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
-    ...(format === IMAGE_BANK ||
-    format === PICTURE_LAYOUT ||
-    format === AUDIO_BANK ||
-    (format === PUZZLE_BANK && hasFile)
-      ? [{ id: "preview" as const, label: "Preview", dirty: false }]
-      : []),
+    ...tabs("glb", (glb?.unsaved.size ?? 0) > 0),
+    ...tabs("preview", false),
     // Minigame levels are built in, so no AI is asked to write them (SCR-760).
     ...(hasFile && format !== PUZZLE_BANK
       ? [{ id: "ai" as const, label: "Create from AI", dirty: false }]
@@ -1401,9 +1435,9 @@ function FloorSpecTab(props: {
           { id: "edit" as const, label: "Edit", dirty },
           { id: "schema" as const, label: "Schema", dirty: false },
           ...(isSpec
-            ? (["view", "test"] as const).map((id) => ({
-                id,
-                label: id === "view" ? "View" : "Test",
+            ? previewersOf("9to5-blueprint").map((p) => ({
+                id: p.id as "view" | "test",
+                label: p.label,
                 dirty: false,
                 disabled: !viewable,
                 hint: viewable ? undefined : "Fix the JSON in Edit to see the map",

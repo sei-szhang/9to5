@@ -62,8 +62,9 @@ export function VoiceFields(props: {
 }): JSX.Element {
   const { person, disabled } = props;
   const gender = person.gender ?? "neutral";
-  const voice = person.voice ?? RANDOM_VOICE;
   const all = voicesOf(props.sources);
+  // A voice that is gone plays as a random one, so it shows as that.
+  const voice = all.find((v) => v.id === person.voice)?.id ?? RANDOM_VOICE;
   return (
     <>
       <h4>Voice</h4>

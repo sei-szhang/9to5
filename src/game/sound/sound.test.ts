@@ -39,7 +39,8 @@ describe("the sound plan (SCR-820)", () => {
     const bare = soundPlan(undefined, new Map());
     expect(bare.musicOf("f1")).toBeUndefined();
     expect(bare.effects("door")).toEqual(["game-door", "game-door-2"]);
-    expect(bare.voiceOf("bo", () => 0)).toMatch(/^game-hello-/);
+    // Without the voices' folder a greeting is text only (SCR-1312).
+    expect(bare.voiceOf("bo", () => 0) !== undefined).toBe(HAS_ELEVENLABS);
   });
 
   it("shares out the scenario's own voices, or uses the one a coworker is given", () => {
@@ -67,11 +68,20 @@ describe("the sound plan (SCR-820)", () => {
     expect(all("f").size).toBe(4);
     expect([...all("m")].every((v) => v?.endsWith("-m"))).toBe(true);
     expect(all("m").size).toBe(4);
-    expect(all("n").size).toBe(11);
+    expect(all("n").size).toBe(8);
     expect([...all("set")]).toEqual(["game-hello-rough-m"]);
     expect(voiced.playerVoice(() => 0)).toBe("game-hello-soft-f");
     // Furnishings are opened too, and have no voice.
     expect(voiced.voiceOf("desk", () => 0)).toBeUndefined();
+  });
+
+  it.runIf(HAS_ELEVENLABS)("takes a retired voice as a random one of the gender (SCR-1312)", () => {
+    const coworkers = new Map([
+      ["old", { gender: "male" as const, voice: "game-hello-low", personId: "old" }],
+    ]);
+    const voiced = soundPlan(undefined, new Map(), { coworkers });
+    expect(voiced.voiceOf("old", () => 0)).toBe("game-hello-rough-m");
+    expect(voiced.voiceOf("old", () => 0.99)).toBe("game-hello-profound-m");
   });
 
   it("does not repeat a cue at once, and needs no audio device to keep track", () => {

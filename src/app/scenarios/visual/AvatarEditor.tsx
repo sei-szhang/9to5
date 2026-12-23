@@ -1,6 +1,5 @@
 import type { JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
-import { BOTTOMS, FACES, HEIGHTS, resolveLook, SIZES, TOPS, type PersonLook } from "../../../core";
 import { Avatar } from "../../../game";
 import {
   ADJUST_MAX,
@@ -35,12 +34,8 @@ import {
 } from "./avatar-doc";
 import { AvatarPreview } from "./AvatarPreview";
 import { VoiceFields, type VoiceSources } from "./VoiceFields";
-import { ChoiceField, ColorField, OffsetField } from "./fields";
-
-const SKIN = ["#f9dcc4", "#f1c9a5", "#e0b896", "#c68642", "#8d5524", "#5a3825"];
-const CLOTHING = ["#5b6470", "#2f6fb2", "#2e8b57", "#c2403a", "#7a4fa3", "#d89a2b"];
-const BOTTOM_COLORS = ["#2b2f36", "#33527a", "#7a6a55", "#8a8f98", "#5a2f2f", "#1f4d3a"];
-const HAIR = ["#000000", "#3b2a20", "#6b3e26", "#a5682a", "#d9b380", "#9a9a9a"];
+import { OffsetField } from "./fields";
+import { IdField, LooksFields, PersonList } from "./person-fields";
 
 /** What the visual editor needs of the scenario's draft. */
 export interface AvatarEditorProps {
@@ -177,156 +172,6 @@ function StartTable(
   );
 }
 
-/** The id box: applied when left, and only when it is a free, well-formed id. */
-function IdField(props: {
-  readonly id: string;
-  readonly disabled: boolean;
-  readonly problemOf: (id: string) => string | undefined;
-  readonly onRename: (id: string) => void;
-}): JSX.Element {
-  const [problem, setProblem] = useState<string>();
-  return (
-    <label class="vis-field">
-      <span class="vis-field__label">Id</span>
-      <input
-        type="text"
-        value={props.id}
-        disabled={props.disabled}
-        onChange={(e) => {
-          const next = e.currentTarget.value.trim();
-          const why = next === props.id ? undefined : props.problemOf(next);
-          setProblem(why);
-          if (why !== undefined) e.currentTarget.value = props.id;
-          else if (next !== props.id) props.onRename(next);
-        }}
-      />
-      {problem ? <span class="scn-detail__missing">{problem}</span> : null}
-    </label>
-  );
-}
-
-/** What an avatar wears (SCR-850). */
-function ClothesFields(props: {
-  readonly look: PersonLook;
-  readonly disabled: boolean;
-  readonly set: (key: string, value: unknown) => void;
-}): JSX.Element {
-  const { look, disabled, set } = props;
-  return (
-    <>
-      <ChoiceField
-        label="Top"
-        options={TOPS}
-        value={look.top}
-        disabled={disabled}
-        onChange={(v) => {
-          set("top", v);
-        }}
-      />
-      <ColorField
-        label="Top color"
-        value={look.clothingColor}
-        swatches={CLOTHING}
-        disabled={disabled}
-        onChange={(v) => {
-          set("clothingColor", v);
-        }}
-      />
-      <ChoiceField
-        label="Bottom"
-        options={BOTTOMS}
-        value={look.bottom}
-        disabled={disabled || look.top === "dress"}
-        onChange={(v) => {
-          set("bottom", v);
-        }}
-      />
-      <ColorField
-        label="Bottom color"
-        value={look.bottomColor}
-        swatches={BOTTOM_COLORS}
-        disabled={disabled || look.top === "dress"}
-        onChange={(v) => {
-          set("bottomColor", v);
-        }}
-      />
-    </>
-  );
-}
-
-/** The looks of one avatar. */
-function LooksFields(props: {
-  readonly avatar: AvatarEntry;
-  readonly disabled: boolean;
-  readonly onChange: (next: AvatarEntry) => void;
-}): JSX.Element {
-  const { avatar, disabled } = props;
-  const look = resolveLook(avatar.person);
-  const set = (key: string, value: unknown): void => {
-    props.onChange(withLook(avatar, key, value));
-  };
-  return (
-    <>
-      <h4>Looks</h4>
-      <ChoiceField
-        label="Height"
-        options={HEIGHTS}
-        value={look.height}
-        disabled={disabled}
-        onChange={(v) => {
-          set("height", v);
-        }}
-      />
-      <ChoiceField
-        label="Size"
-        options={SIZES}
-        value={look.size}
-        disabled={disabled}
-        onChange={(v) => {
-          set("size", v);
-        }}
-      />
-      <ColorField
-        label="Skin"
-        value={look.skinColor}
-        swatches={SKIN}
-        disabled={disabled}
-        onChange={(v) => {
-          set("skinColor", v);
-        }}
-      />
-      <ClothesFields look={look} disabled={disabled} set={set} />
-      <ChoiceField
-        label="Hair"
-        options={["yes", "no"]}
-        value={look.hair ? "yes" : "no"}
-        disabled={disabled}
-        onChange={(v) => {
-          set("hair", v === "yes");
-        }}
-      />
-      <ColorField
-        label="Hair color"
-        value={look.hairColor}
-        swatches={HAIR}
-        disabled={disabled || !look.hair}
-        onChange={(v) => {
-          set("hairColor", v);
-        }}
-      />
-      <ChoiceField
-        label="Face"
-        options={FACES}
-        value={look.face}
-        disabled={disabled}
-        onChange={(v) => {
-          set("face", v);
-        }}
-      />
-    </>
-  );
-}
-
 /** What one avatar adds to the starting values. */
 function AdjustFields(props: {
   readonly avatar: AvatarEntry;
@@ -417,71 +262,14 @@ function AvatarForm(props: {
           props.onChange(withSound(avatar, sound));
         }}
       />
-      <LooksFields avatar={avatar} disabled={disabled} onChange={props.onChange} />
+      <LooksFields
+        person={avatar.person}
+        disabled={disabled}
+        set={(key, value) => {
+          props.onChange(withLook(avatar, key, value));
+        }}
+      />
       <AdjustFields avatar={avatar} disabled={disabled} onChange={props.onChange} />
-    </div>
-  );
-}
-
-/** The list of avatars with Add, Duplicate and Delete. */
-function AvatarList(props: {
-  readonly doc: AvatarsDoc;
-  readonly index: number;
-  readonly readOnly: boolean;
-  readonly onPick: (index: number) => void;
-  readonly onAdd: (from?: AvatarEntry) => void;
-  readonly onRemove: () => void;
-}): JSX.Element {
-  const { doc, index } = props;
-  return (
-    <div class="vis-list">
-      <div class="vis-choices" role="group" aria-label="Avatars">
-        {doc.avatars.map((a, i) => (
-          <button
-            key={i}
-            type="button"
-            class={`ui-button vis-person${i === index ? " vis-choice--on" : ""}`}
-            aria-pressed={i === index}
-            onClick={() => {
-              props.onPick(i);
-            }}
-          >
-            <Avatar look={a.person} size={28} label="" />
-            {avatarTitle(a)}
-          </button>
-        ))}
-      </div>
-      {props.readOnly ? null : (
-        <div class="vis-choices">
-          <button
-            type="button"
-            class="ui-button ui-button--small"
-            onClick={() => {
-              props.onAdd();
-            }}
-          >
-            Add avatar
-          </button>
-          <button
-            type="button"
-            class="ui-button ui-button--small"
-            onClick={() => {
-              props.onAdd(doc.avatars[index]);
-            }}
-          >
-            Duplicate
-          </button>
-          <button
-            type="button"
-            class="ui-button ui-button--small"
-            disabled={doc.avatars.length < 2}
-            title={doc.avatars.length < 2 ? "A scenario needs at least one avatar" : undefined}
-            onClick={props.onRemove}
-          >
-            Delete
-          </button>
-        </div>
-      )}
     </div>
   );
 }
@@ -526,13 +314,16 @@ export function AvatarEditor(props: AvatarEditorProps): JSX.Element {
     <div class="scn-pane">
       <EditorActions {...props} />
       {invalid}
-      <AvatarList
-        doc={doc}
+      <PersonList
+        label="Avatars"
+        addLabel="Add avatar"
+        entries={doc.avatars.map((a) => ({ look: a.person, title: avatarTitle(a) }))}
         index={index}
         readOnly={props.readOnly}
+        keep={doc.avatars.length < 2 ? "A scenario needs at least one avatar." : undefined}
         onPick={setPicked}
         onAdd={(from) => {
-          write(addAvatar(doc, from));
+          write(addAvatar(doc, from === undefined ? undefined : doc.avatars[from]));
           setPicked(doc.avatars.length);
         }}
         onRemove={() => {

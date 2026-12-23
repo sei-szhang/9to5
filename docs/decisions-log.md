@@ -556,3 +556,4 @@ module, its pack catalog, validator tool and CI step; the code sandbox, code-run
 that only packs used; content-pack and import-profile storage; the importer's thresholds, profile
 and `.9to5.json` export schemas. Browsers that already have the old `profiles` and `packs` stores
 keep them, empty and unread. Unused code outside that list stays until the human decides.
+| D-1410 | 2026-12-23 | Security fixes (human request; SCR-1360, SCR-1361). | The limits sit well above the largest shipped files (model 196 KB, JSON 72 KB). The audit covers shipped packages at high severity and above, as the GitLab job did, so that a notice about a build tool does not turn every pull request red. A stored key is kept rather than dropped. |

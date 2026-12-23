@@ -228,7 +228,7 @@ function LlmSection(
       <Field
         id="llm-key"
         label="API key"
-        hint="Stored only in this browser. Never exported or logged."
+        hint="Stays on this device and is sent only to your endpoint. Never exported or logged."
       >
         <SecretInput
           id="llm-key"
@@ -239,6 +239,19 @@ function LlmSection(
           }}
         />
       </Field>
+      <Switch
+        id="llm-remember-key"
+        label="Remember key on this device"
+        checked={draft.llm.rememberKey}
+        onChange={(v) => {
+          update((s) => (s.llm.rememberKey = v));
+        }}
+      />
+      <p class="muted">
+        {draft.llm.rememberKey
+          ? "Saved unencrypted in this browser. Other web pages or local files opened in it may be able to read it."
+          : "Not saved: you type it again after closing or reloading the game."}
+      </p>
       <ModelField services={services} draft={draft} update={update} />
       <TimeoutAndTest services={services} draft={draft} update={update} />
     </Section>

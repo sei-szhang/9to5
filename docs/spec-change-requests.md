@@ -2571,3 +2571,22 @@ single file (local build and CI artifact) is unchanged and needs no network.
   content packs, and new databases have no store for either. Nothing the player sees changes.
 - Reason: human request.
 - Impact on other modules / phases: none; no screen used them.
+
+## SCR-1360: Limits on scenario files
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 02 §8, doc 04 (files of a scenario)
+- Change: A model must hold all of its data and is at most 2 MB, and the game loads models without
+  network access. PNG and JPEG pictures are at most 4096 pixels a side. A JSON file is at most 2 MB.
+- Reason: human request (security review).
+- Impact on other modules / phases: every shipped file is within the limits. A scenario of yours over
+  a limit now lists the problem and does not play.
+
+## SCR-1361: Remember key on this device
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 01 (NFR-SEC-02), doc 03 §5
+- Change: `llm.rememberKey`, off by default. Off, the API key is kept only while the page is open. A
+  key stored before this change stays stored, with the box ticked.
+- Reason: human request.
+- Impact on other modules / phases: none; the settings version is unchanged.

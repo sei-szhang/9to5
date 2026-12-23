@@ -43,6 +43,8 @@ export const settingsSchema = z.object({
       endpoint: endpointSchema.default(""),
       model: z.string().trim().default(""),
       apiKey: z.string().default(""),
+      /** On stores the key with the settings; off keeps it only until the page closes (SCR-1361). */
+      rememberKey: z.boolean().default(false),
       timeoutMs: z
         .number()
         .int()
@@ -104,7 +106,7 @@ export function defaultSettings(): Settings {
 
 /** Validates untrusted settings data, filling defaults for missing fields (FR-BLD-03). */
 export function parseSettings(data: unknown): Result<Settings> {
-  const parsed = settingsSchema.safeParse(data ?? {});
+  const parsed = settingsSchema.safeParse(keepingStoredKey(data ?? {}));
   if (parsed.success) {
     return ok(parsed.data);
   }
@@ -113,6 +115,20 @@ export function parseSettings(data: unknown): Result<Settings> {
   return err(
     domainError("SETTINGS_INVALID", `${where || "settings"}: ${issue?.message ?? "invalid"}`),
   );
+}
+
+/** A key saved before the choice existed stays saved: it counts as remembered. */
+function keepingStoredKey(data: unknown): unknown {
+  const llm = (data as { llm?: { apiKey?: unknown; rememberKey?: unknown } } | null)?.llm;
+  if (!llm || llm.rememberKey !== undefined) return data;
+  if (typeof llm.apiKey !== "string" || llm.apiKey === "") return data;
+  return { ...(data as object), llm: { ...llm, rememberKey: true } };
+}
+
+/** The settings as they are written to storage: a key that is not to be remembered is left out. */
+export function settingsToStore(settings: Settings): Settings {
+  if (settings.llm.rememberKey) return settings;
+  return { ...settings, llm: { ...settings.llm, apiKey: "" } };
 }
 
 /** True when an LLM endpoint is configured. */

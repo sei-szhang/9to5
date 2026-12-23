@@ -30,7 +30,7 @@ GitHub Actions on pull requests and pushes to `main`; `npm run ci` runs the same
 
 | Job | Checks |
 |---|---|
-| Lint and checks | lint, format, typecheck, boundaries, case-safe file names, generated presets |
+| Lint and checks | dependency audit (`npm audit`, shipped packages, high and above), lint, format, typecheck, boundaries, case-safe file names, generated presets |
 | Tests (3 shards) | unit and scripted-play tests with coverage, merged report, lines of code |
 | Build and smoke | single file, 35 MB budget, smoke test, screenshots and `9to5.html` artifacts |
 | Gate "Lint, test, build" | all of the above green |

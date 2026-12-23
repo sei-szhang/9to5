@@ -5,7 +5,7 @@ import type { WindowConfig } from "../world";
 import { checkAccess, explorableRooms } from "./access-check";
 import { checkScenario, indexPlan } from "./check";
 import { resolveLayout } from "./furnish";
-import { glbJson, glbVariants } from "./glb";
+import { glbProblem, glbVariants } from "./glb";
 import { loadScenarioFiles, type FileReader } from "./load";
 import { checkObjectives, goalNames, goalText, type VariantRules } from "./objectives";
 import type { StartValues } from "./objective-schema";
@@ -427,11 +427,12 @@ function checkAssets(
   for (const d of files.furnishingBank.definitions) {
     if (d.assetPath === undefined) continue;
     const bytes = asset(d.assetPath);
-    if (!bytes || glbJson(bytes) === undefined) {
+    const problem = bytes ? glbProblem(bytes) : "is missing";
+    if (!bytes || problem !== undefined) {
       out.push({
         file: files.setup.files.furnishingBank,
         id: d.id,
-        message: `The asset "${d.assetPath}" is missing or not a GLB.`,
+        message: `The asset "${d.assetPath}" ${problem ?? "is missing"}.`,
       });
     } else variants.set(d.id, glbVariants(bytes));
   }

@@ -115,7 +115,7 @@ describe("cross-reference check (SCR-103)", () => {
     expect(brokenLinks(texts, s.folder?.assets ?? new Map()).join("\n")).toMatch(
       /lib\/people-bank\.json.*missing/,
     );
-    expect(brokenLinks(s.texts, new Map()).join("\n")).toMatch(/not a GLB/);
+    expect(brokenLinks(s.texts, new Map()).join("\n")).toMatch(/\.glb" is missing/);
   });
 
   it("reports a room the blueprint lacks", () => {

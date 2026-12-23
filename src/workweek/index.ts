@@ -44,7 +44,7 @@ export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";
 export { endingOf, type Ending } from "./endings";
-export { glbJson, glbVariants } from "./glb";
+export { glbJson, glbProblem, MAX_GLB_BYTES, glbVariants } from "./glb";
 export * from "./images";
 export * from "./audio";
 export {

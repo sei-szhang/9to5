@@ -32,6 +32,9 @@ jobs:
           node-version: 26 # matches the owner's laptop and the node:26 GitLab image (D-031)
           cache: npm
       - run: npm ci --no-audit --no-fund
+      # Known vulnerabilities in the packages the game ships with.
+      - name: Dependency audit
+        run: npm run audit
       - name: Lint
         run: npm run lint
       - name: Format

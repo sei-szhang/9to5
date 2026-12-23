@@ -1,5 +1,6 @@
 import { checkReferences, formatScenarioProblem, isError, isPackageFile } from "../../workweek";
 import { parseJson } from "./bundled";
+import { jsonSizeProblems } from "./limits";
 
 /** What the check of a whole scenario found, one line each. */
 export interface ReferenceCheck {
@@ -26,7 +27,7 @@ export function referenceCheck(
     const doc = parseJson(text);
     if (doc !== undefined) docs.set(name, doc);
   }
-  const found = checkReferences(
+  const links = checkReferences(
     pkg,
     (name) => {
       const doc = docs.get(name);
@@ -34,6 +35,7 @@ export function referenceCheck(
     },
     (path) => assets.get(path),
   );
+  const found = [...jsonSizeProblems(docs), ...links];
   return {
     problems: found.filter(isError).map(formatScenarioProblem),
     warnings: found.filter((p) => !isError(p)).map(formatScenarioProblem),

@@ -294,6 +294,6 @@ opens, does not count. Nothing needs configuring.
 
 ## Auto play and hints
 
-The task list offers both (docs/autoplay.md). Auto play walks and does each step until the player
-moves or clicks; the day results still wait for the player. A run that used it earns no EP and sets
-no records. A hint says the next step, marks the place and shares the help cooldown.
+The task list offers both (docs/autoplay.md). Auto play walks and does each step toward the day's
+objectives, leaving other work alone, until the player moves or clicks; the day results still wait for the player. Its first start in a run asks to confirm,
+because EP and PP from that run are not recorded. A hint says the next step, marks the place and shares the help cooldown.

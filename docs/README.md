@@ -102,6 +102,7 @@ Records of how the project got here. They are not part of the specification.
 | --- | --- |
 | [Specification changelog](history/spec-changelog.md) | What changed in each version, with commits |
 | [Spec change requests](history/spec-change-requests.md) | Every change to behavior, data formats or module boundaries |
+| [New log entries](history/entries/README.md) | Where a new change request or decision goes, one file each |
 | [Decisions log](history/decisions-log.md) | Small decisions where the spec was silent or unclear |
 
 ## Conventions

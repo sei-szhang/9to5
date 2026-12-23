@@ -87,7 +87,7 @@ worlds and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-WW-01 | Five days, 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the scenario's computer. |
+| FR-WW-01 | One to five days from Monday (the world's `days`, five by default), 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the scenario's computer. |
 | FR-WW-02 | Work arrives as Inbox mail, colleague offers and meetings. Tasks: talk, fetch, trivia, minigame; with deadlines, EP, PP range, difficulty, chains, epics, places and unlock rewards. |
 | FR-WW-03 | Ten minigames, each under 30 seconds and playable by touch and keyboard. |
 | FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, colleague chat, personality types, greetings and walking colleagues. |

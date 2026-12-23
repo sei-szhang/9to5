@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of task chains.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Sign in with Devon, then take the errands in your Inbox in order."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Sign in with Devon, then follow your Inbox."
       },
       "config": {
         "setup": "cfg/setup.json",

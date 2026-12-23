@@ -19,6 +19,7 @@ import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
+  dayCount,
   type AudioClip,
   type SoundLayout,
   type ColleaguePlacement,
@@ -96,9 +97,17 @@ function space(
   return poly;
 }
 
-function weekdays(file: string, id: string, days: readonly { day: Weekday }[], out: Out): void {
-  if (days.map((d) => d.day).join() !== WEEKDAYS.join()) {
-    out.push({ file, id, message: "Weekdays must be Monday through Friday, once each, in order." });
+function weekdays(
+  file: string,
+  id: string,
+  days: readonly { day: Weekday }[],
+  count: number,
+  out: Out,
+): void {
+  const wanted = WEEKDAYS.slice(0, count).join();
+  if (days.map((d) => d.day).join() !== wanted) {
+    const which = count === 1 ? "Monday only" : `the world's ${String(count)} days from Monday`;
+    out.push({ file, id, message: `Days must be ${which} (${wanted}), once each, in order.` });
   }
 }
 
@@ -109,10 +118,19 @@ function gate(file: string, id: string, g: ReputationGate | undefined, out: Out)
 }
 
 /** A deadline must be strictly after `from` (week minute) and no later than 17:00. */
-function deadline(file: string, id: string, d: DayTime, from: number, out: Out): void {
+function deadline(
+  file: string,
+  id: string,
+  d: DayTime,
+  from: number,
+  count: number,
+  out: Out,
+): void {
   const at = minutesOf(d.at);
   if (Number.isNaN(at) || at > minutesOf(DAY_END)) {
     out.push({ file, id, message: `Deadline ${d.day} ${d.at} is not a time by 17:00.` });
+  } else if (WEEKDAYS.indexOf(d.day) >= count) {
+    out.push({ file, id, message: `Deadline ${d.day} ${d.at} is after the world's last day.` });
   } else if (deadlineMinute(d) <= from) {
     out.push({ file, id, message: `Deadline ${d.day} ${d.at} is not after the offer time.` });
   }
@@ -150,7 +168,7 @@ function checkSetup(f: WorldFiles, plan: PlanIndex, out: Out): void {
     if (poly && !polygonContains(poly, c.at)) {
       out.push({ file, id: c.id, message: "The colleague stands outside their space." });
     }
-    weekdays(file, c.id, c.days, out);
+    weekdays(file, c.id, c.days, dayCount(f), out);
     if (c.greets) checkGreeter(f, c, out);
     if (c.walk || c.wander) checkWalk(file, plan, c, s.personBindings, out);
     for (const d of c.days) {
@@ -161,7 +179,14 @@ function checkSetup(f: WorldFiles, plan: PlanIndex, out: Out): void {
       if (o.type !== "task") continue;
       if (!tasks.has(o.taskId))
         out.push({ file, id: c.id, message: `Unknown task "${o.taskId}".` });
-      deadline(file, `${c.id}/${d.day}`, o.deadline, weekMinute(d.day, DAY_START), out);
+      deadline(
+        file,
+        `${c.id}/${d.day}`,
+        o.deadline,
+        weekMinute(d.day, DAY_START),
+        dayCount(f),
+        out,
+      );
     }
   }
   checkNamedPrompts(f, out);
@@ -763,7 +788,7 @@ function checkMeetingOffer(
 function checkSchedule(f: WorldFiles, out: Out): void {
   const file = f.setup.files.playerSchedule;
   const days = f.playerSchedule.days;
-  weekdays(file, "days", days, out);
+  weekdays(file, "days", days, dayCount(f), out);
   const emails = new Set(f.scheduleBank.emails.map((e) => e.id));
   const tasks = new Set(f.taskBank.tasks.map((t) => t.id));
   const ids: string[] = [];
@@ -779,7 +804,7 @@ function checkSchedule(f: WorldFiles, out: Out): void {
       for (const o of e.offers ?? []) {
         if (!tasks.has(o.taskId))
           out.push({ file, id: o.id, message: `Unknown task "${o.taskId}".` });
-        deadline(file, o.id, o.deadline, weekMinute(d.day, e.at), out);
+        deadline(file, o.id, o.deadline, weekMinute(d.day, e.at), dayCount(f), out);
       }
       inviteCheck(file, e, d.meetingCandidates, out);
     }

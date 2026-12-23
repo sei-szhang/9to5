@@ -160,7 +160,7 @@
         ],
         "additionalProperties": false
       },
-      "minItems": 5,
+      "minItems": 1,
       "maxItems": 5
     }
   },

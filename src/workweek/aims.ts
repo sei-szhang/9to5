@@ -6,7 +6,6 @@ import { objectiveDay, type GoalStatus } from "./objectives";
 import type { Goal } from "./objective-schema";
 import type { WorkWeekRun } from "./run";
 import type { SocialAxis } from "./social";
-import { WEEKDAYS } from "./types";
 
 /** What the objectives still ask for, from today on. */
 export interface Aims {
@@ -87,10 +86,10 @@ function note(run: WorkWeekRun, asked: Asked, day: number, [g, s]: [Goal, GoalSt
   }
 }
 
-/** What the run's objectives still ask for, from today to Friday. */
+/** What the run's objectives still ask for, from today to the last day. */
 export function aimsOf(run: WorkWeekRun): Aims {
   const asked: Asked = { tasks: new Set(), pp: new Map(), social: {}, reputation: false };
-  for (let day = Math.floor(run.now / 1440); day < WEEKDAYS.length; day += 1) {
+  for (let day = Math.floor(run.now / 1440); day < run.dayCount; day += 1) {
     const main = objectiveDay(run.scenarioRules, day)?.goHome?.tasks ?? [];
     for (const id of main) asked.tasks.add(id);
     for (const open of chosen(run, day)) note(run, asked, day, open);

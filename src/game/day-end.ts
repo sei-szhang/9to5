@@ -126,10 +126,11 @@ export function finishDay(
   stats.endDay(run?.reputation);
   const objectives = run?.closeDay(day);
   const lost = run?.belowMinimum === true;
-  if (!isLastDay(day) && !lost && objectives?.passed !== false) save(day);
+  const last = isLastDay(day, run?.dayCount);
+  if (!last && !lost && objectives?.passed !== false) save(day);
   // A run auto play had a hand in is not recorded.
   if (!run || run.autoplayed) return undefined;
-  const passed = isLastDay(day) && !lost && objectives?.passed !== false;
+  const passed = last && !lost && objectives?.passed !== false;
   return bankDay(day, run, report, passed ? finishedWeek(run) : undefined);
 }
 
@@ -151,7 +152,8 @@ function bankDay(
   finished: FinishedWeek | undefined,
 ): Promise<EpBanking> | undefined {
   const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
-  const share = isLastDay(day) && !run.belowMinimum ? (run.scenarioRules.finishBonus ?? 0) : 0;
+  const share =
+    isLastDay(day, run.dayCount) && !run.belowMinimum ? (run.scenarioRules.finishBonus ?? 0) : 0;
   const forfeit = run.belowMinimum && !BELOW_MINIMUM_BANKS_EP;
   const banked = report?.({
     day,

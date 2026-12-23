@@ -325,15 +325,16 @@ function CalendarBar(props: {
   );
 }
 
-/** Monday to Friday tabs of the Day view. */
+/** One tab for each day of the Day view. */
 function DayTabs(props: {
   readonly day: number;
   readonly today: number;
+  readonly days: number;
   readonly setDay: (d: number) => void;
 }): JSX.Element {
   return (
     <div class="ww-cal__days" role="tablist" aria-label="Day">
-      {DAY_NAMES.map((n, i) => (
+      {DAY_NAMES.slice(0, props.days).map((n, i) => (
         <button
           key={n}
           type="button"
@@ -383,7 +384,7 @@ export function CalendarPanel(props: {
   // Like the task list, the calendar has no key trap of its own: C and Esc close it through the
   // Work Week layer's hotkey (WorkWeekLayer `useTasksHotkey`). With a trap that swallows every key,
   // the first key press right after closing was lost on CI's Chrome (G did not open Settings).
-  const today = Math.min(4, Math.floor(run.now / 1440));
+  const today = Math.min(run.dayCount - 1, Math.floor(run.now / 1440));
   const nowMinute = run.now % 1440;
   const all = run.calendar();
   const focused = all.find((e) => e.meeting.id === props.focus)?.meeting;
@@ -404,11 +405,13 @@ export function CalendarPanel(props: {
               {e.meeting.start})
             </p>
           ))}
-          {view === "day" ? <DayTabs day={day} today={today} setDay={setDay} /> : null}
+          {view === "day" ? (
+            <DayTabs day={day} today={today} days={run.dayCount} setDay={setDay} />
+          ) : null}
           <div class="ww-cal__grid">
             <span />
             <HourScale />
-            {(view === "day" ? [day] : [0, 1, 2, 3, 4]).map((d) => (
+            {(view === "day" ? [day] : [0, 1, 2, 3, 4].slice(0, run.dayCount)).map((d) => (
               <div key={d} class="ww-cal__row">
                 <span class={`ww-cal__label${d === today ? " is-today" : ""}`}>
                   {DAY_NAMES[d]?.slice(0, 3)}

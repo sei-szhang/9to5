@@ -1,9 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { runProgress } from "../../src/app/play/run-progress";
 import { isUnlocked, loadProgress } from "../../src/app/worlds/progress";
 import { leaveBlocked, workWeekApps } from "../../src/game/WorkWeekLayer";
 import { MemoryStorage } from "../../src/platform/storage-memory";
-import { itemMarks } from "../../src/workweek";
+import { itemMarks, loadPackage } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
 
@@ -26,17 +27,17 @@ function doTask(g: Playtest, offerId: string, place: string): void {
   g.walkToComputer();
 }
 
-/** Talks to Devon on Monday with `choice`, then goes home every day. */
+/** Talks to Devon on Monday with `choice`, then goes home: that day ends the run. */
 function playWeek(choice: "bold" | "safe" | undefined): Playtest {
   const g = new Playtest(endings);
   if (choice) {
     g.walkToColleague("devon-by-desk");
     expect(g.run.answerPrompt("devon-by-desk", choice)).toBeDefined();
   }
-  for (let day = 0; day < 5; day += 1) {
+  for (let day = 0; day < g.run.dayCount; day += 1) {
     g.walkToComputer();
     expect(g.leaveWork()).toBe(true);
-    if (day < 4) g.nextDay();
+    if (day < g.run.dayCount - 1) g.nextDay();
   }
   return g;
 }
@@ -72,7 +73,8 @@ describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572
     expect(g.leaveWork()).toBe(true);
     expect(g.dayOver).toBe(true);
     expect(g.run.dayReport(0)?.passed).toBe(true);
-    expect(g.saves.map((s) => s.day)).toEqual([1]);
+    // Monday is this world's only day, so no next morning is kept.
+    expect(g.saves).toEqual([]);
   });
   it("shows Leave Work, grayed with the reason, on a day that does not offer it", () => {
     const apps = workWeekApps(new Playtest(places).run, vi.fn(), vi.fn());
@@ -85,8 +87,8 @@ describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572
     expect(playWeek("bold").run.ending()?.title).toBe("The one who ships");
     const careful = playWeek("safe").run.ending();
     expect(careful?.title).toBe("The careful one");
-    expect(careful?.lines.at(-1)).toBe("See you on Monday.");
-    expect(playWeek(undefined).run.ending()?.title).toBe("A week done");
+    expect(careful?.lines.at(-1)).toBe("See you tomorrow.");
+    expect(playWeek(undefined).run.ending()?.title).toBe("A day done");
   });
 
   it("forgets a day's answers when the day is tried again", () => {
@@ -96,22 +98,22 @@ describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572
     g.run.answerPrompt("devon-by-desk", "bold");
     expect(g.run.ending()?.title).toBe("The one who ships");
     g.run.restore(start);
-    expect(g.run.ending()?.title).toBe("A week done");
+    expect(g.run.ending()?.title).toBe("A day done");
   });
 });
 
 describe("ending multipliers and scenario unlocks (SCR-1510, SCR-1511)", () => {
-  /** A week of the Analyst, told to Devon boldly, with day ends banked as Play does. */
+  /** The Analyst's run, told to Devon boldly, with day ends banked as Play does. */
   async function bank(storage: MemoryStorage, auto = false): Promise<Playtest> {
     const progress = runProgress(storage, vi.fn(), { id: "endings", scenario: "alice" });
     const g = new Playtest(endings, { progress });
     g.run.autoplayed = auto;
     g.walkToColleague("devon-by-desk");
     g.run.answerPrompt("devon-by-desk", "bold");
-    for (let day = 0; day < 5; day += 1) {
+    for (let day = 0; day < g.run.dayCount; day += 1) {
       g.walkToComputer();
       expect(g.leaveWork()).toBe(true);
-      if (day < 4) g.nextDay();
+      if (day < g.run.dayCount - 1) g.nextDay();
     }
     await progress.settled();
     return g;
@@ -138,5 +140,32 @@ describe("ending multipliers and scenario unlocks (SCR-1510, SCR-1511)", () => {
     const p = await loadProgress(storage, "endings");
     expect(p.beaten).toBeUndefined();
     expect(p.ep).toBe(0);
+  });
+});
+
+describe("a world's days (SCR-1585)", () => {
+  it("ends the run on its last day, and offers no next morning", () => {
+    const g = new Playtest(endings);
+    expect(g.run.dayCount).toBe(1);
+    g.walkToComputer();
+    expect(g.leaveWork()).toBe(true);
+    expect(g.saves).toEqual([]);
+  });
+
+  it("refuses day lists and deadlines past the last day", () => {
+    const read = (n: string): unknown =>
+      JSON.parse(readFileSync(`content/test/test-endings/${n}`, "utf8"));
+    const load = loadPackage(
+      (n) => (n === "test-endings.world" ? { ...(read(n) as object), days: 2 } : read(n)),
+      "test-endings.world",
+      {
+        asset: (p) => new Uint8Array(readFileSync(`content/test/test-endings/${p}`)),
+        now: "2000-01-01T00:00:00.000Z",
+        appVersion: "test",
+      },
+    );
+    expect(load.problems.map((p) => p.message)).toContain(
+      "Days must be the world's 2 days from Monday (mon,tue), once each, in order.",
+    );
   });
 });

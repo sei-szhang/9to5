@@ -21,18 +21,6 @@
             "type": "conversation",
             "ep": 2
           }
-        },
-        {
-          "day": "tue"
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ]
     }

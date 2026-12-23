@@ -20,30 +20,6 @@
           "meetingOffer": {
             "meetingCandidateId": "mon-huddle"
           }
-        },
-        {
-          "day": "tue",
-          "meetingOffer": {
-            "meetingCandidateId": "tue-huddle"
-          }
-        },
-        {
-          "day": "wed",
-          "meetingOffer": {
-            "meetingCandidateId": "wed-huddle"
-          }
-        },
-        {
-          "day": "thu",
-          "meetingOffer": {
-            "meetingCandidateId": "thu-huddle"
-          }
-        },
-        {
-          "day": "fri",
-          "meetingOffer": {
-            "meetingCandidateId": "fri-huddle"
-          }
         }
       ]
     },
@@ -60,18 +36,6 @@
       "days": [
         {
           "day": "mon"
-        },
-        {
-          "day": "tue"
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ]
     }

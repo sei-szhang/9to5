@@ -400,6 +400,15 @@ export const packageSchema = z.strictObject({
   source: text.optional(),
   created: date.optional(),
   modified: date.optional(),
+  days: z
+    .number()
+    .int()
+    .min(1)
+    .max(5)
+    .optional()
+    .describe(
+      "How many days this world is played, from Monday: 1 is Monday only, 5 (also when left out) is Monday to Friday. The last one ends the run. Every list of days in the Manifest holds exactly these days.",
+    ),
   blueprint: path,
   library: library.optional(),
   /** Path of the scenarios file (`cfg/scenarios.json`); needed with a library. */
@@ -730,6 +739,8 @@ export function packageFiles(pkg: WorldPackage): string[] {
 /** The file paths one scenario loads with, for {@link loadWorldFiles}. */
 export interface LoadList {
   readonly paths: WorldPaths;
+  /** The package's `days`. */
+  readonly days?: number | undefined;
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
 }
 
@@ -761,7 +772,7 @@ export function loadListOf(pkg: WorldPackage, v: WorldScenario): LoadList | unde
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
   };
-  return { paths, puzzleBanks: lib.puzzleBanks };
+  return { paths, puzzleBanks: lib.puzzleBanks, ...(pkg.days ? { days: pkg.days } : {}) };
 }
 
 /** The folder part of a path (`lib/furnishing-bank.json` → `lib/`; top level → ""). */

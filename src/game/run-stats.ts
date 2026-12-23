@@ -3,8 +3,8 @@ import type { WorkWeekRun } from "../workweek";
 /** Days in the run: Monday to Friday (docs/spec/05-gameplay.md). */
 export const RUN_DAYS = 5;
 
-/** True for Friday: its day end ends the run. */
-export const isLastDay = (day: number): boolean => day >= RUN_DAYS - 1;
+/** True for the run's last day (Friday unless the world is shorter): its day end ends the run. */
+export const isLastDay = (day: number, days: number = RUN_DAYS): boolean => day >= days - 1;
 
 /** What the session counts for one day (the run counts tasks, mail, EP and PP). */
 interface DayTally {
@@ -139,7 +139,7 @@ export function scorecardRows(
   lastDay: number,
   run: WorkWeekRun | undefined,
 ): ScoreRow[] {
-  const days = Array.from({ length: RUN_DAYS }, (_, d) => d);
+  const days = Array.from({ length: run?.dayCount ?? RUN_DAYS }, (_, d) => d);
   const played = (d: number): boolean => d <= lastDay;
   const row = (
     id: string,

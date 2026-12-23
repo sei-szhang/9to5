@@ -55,7 +55,14 @@ import {
   type FirstPersonInput,
 } from "./first-person";
 import type { MapMarker } from "./discovery";
-import { mapMarkers, mapSources, type MapCommand, type MapSources } from "./map-info";
+import {
+  goalIds,
+  goalMarkers,
+  mapMarkers,
+  mapSources,
+  type MapCommand,
+  type MapSources,
+} from "./map-info";
 import { GreetingWatcher, inSameRoom, type AccessState } from "../workweek";
 import {
   connectorStates,
@@ -69,7 +76,14 @@ import {
   type FloorStatus,
 } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
-import { Discovery, drawMarkers, shownRooms, type DiscoveryState } from "./discovery";
+import {
+  Discovery,
+  drawMarkers,
+  drawOffFloorGoals,
+  goalDirections,
+  shownRooms,
+  type DiscoveryState,
+} from "./discovery";
 import type { CoworkerBadge, FirstPersonCamera } from "../render";
 import type { RunStats } from "./run-stats";
 import { entranceSpot, type RoomEntrance } from "../workweek";
@@ -631,7 +645,17 @@ export class GameSession {
   discoveredMarkers(floorId: string): readonly MapMarker[] {
     const markers = this.options.scene?.markers ?? [];
     const model = this.models.get(floorId);
-    return mapMarkers(this.discovery, this.options.access, markers, model, this.day);
+    const goals = this.taskGoals();
+    return mapMarkers(this.discovery, this.options.access, markers, model, this.day, goals);
+  }
+
+  /** The ids marked "?" overhead, as last sent by {@link setMarks}. */
+  private goals: readonly string[] = [];
+
+  /** Where the goals of active tasks and meetings are now, on every floor (SCR-1040). */
+  taskGoals(): readonly MapMarker[] {
+    const scene = this.options.scene;
+    return scene ? goalMarkers(this.goals, scene.markers, scene.goalRooms) : [];
   }
 
   /** What the map's info popups read about `floorId` (SCR-230). */
@@ -646,6 +670,7 @@ export class GameSession {
       access: this.options.access,
       markers: scene?.markers ?? [],
       day: this.day,
+      goals: this.taskGoals(),
       person: (id) => scene?.decor.coworkers.find((c) => c.id === id),
     });
   }
@@ -1066,6 +1091,7 @@ export class GameSession {
     badges: ReadonlyMap<string, CoworkerBadge | undefined>,
     marks: ReadonlyMap<string, OverheadMark>,
   ): void {
+    this.goals = goalIds(badges, marks);
     this.renderer.setCoworkerBadges(badges);
     this.renderer.setUseMarks(marks);
   }
@@ -1330,6 +1356,8 @@ export class GameSession {
     const mt = this.minimapT;
     drawMarkers(ctx, this.discoveredMarkers(this.sim.model.floorId), (p) => toMinimap(mt, p), 4);
     drawMinimapPlayer(ctx, this.minimapT, t.pos, t.facing, this.renderer.viewDirection());
+    const here = this.sim.model.floorId;
+    drawOffFloorGoals(ctx, goalDirections(this.spec.floors, here, this.taskGoals()));
   }
 
   private countFps(now: number): void {

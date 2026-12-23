@@ -1,7 +1,15 @@
 import { useEffect, useState } from "preact/hooks";
 import type { JSX } from "preact";
 import type { CapabilityReport, CapabilityState, CapabilityStatus, LogEntry } from "../../core";
-import { Button, KeyValue, Section, StatusPill, Table, type PillTone } from "../../ui";
+import {
+  Button,
+  KeyValue,
+  Section,
+  StatusPill,
+  Table,
+  type PillTone,
+  logoUrl as logo,
+} from "../../ui";
 import type { AppServices } from "../composition-root";
 import { downloadText } from "../download";
 import { hrefFor } from "../router";
@@ -64,6 +72,7 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
   return (
     <div class="screen screen--narrow">
       <Section title="Nine to Five">
+        <img src={logo} alt="Nine to Five logo" width="64" height="64" />
         <p>{ABOUT}</p>
         <ManualLink />
         <KeyValue

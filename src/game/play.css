@@ -538,14 +538,6 @@
   pointer-events: none;
   transform: translateX(-50%);
 }
-.computer__logo--plain {
-  width: auto;
-  color: var(--color-heading);
-  font-family: var(--font-sign);
-  font-size: 6rem;
-  font-weight: 800;
-  opacity: 0.12;
-}
 .computer__divider {
   width: 100%;
   margin: 0;

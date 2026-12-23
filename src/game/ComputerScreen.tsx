@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { LlmMessage } from "../core";
 import { askAssistant, type AiContext, type AiLine } from "./ai-chat";
 import { HOW_AM_I_DOING, stampOf } from "./llm-context";
-import { CloseButton } from "../ui";
+import { CloseButton, logoUrl as gameLogo } from "../ui";
 
 export type { AiContext, AiLine };
 
@@ -158,13 +158,13 @@ function Desktop(props: {
   const menu = props.apps.filter((a) => a.menu === true);
   return (
     <div class="computer__wallpaper">
-      {props.logo === undefined ? (
-        <span class="computer__logo computer__logo--plain" aria-hidden="true">
-          9to5
-        </span>
-      ) : (
-        <img class="computer__logo" src={props.logo} alt="" data-testid="desktop-logo" />
-      )}
+      {/* A scenario without its own picture shows the game's logo. */}
+      <img
+        class="computer__logo"
+        src={props.logo ?? gameLogo}
+        alt=""
+        data-testid={props.logo === undefined ? "desktop-game-logo" : "desktop-logo"}
+      />
       <div class="computer__desktop">
         {props.apps.filter((a) => a.menu !== true).map(tile)}
         <button

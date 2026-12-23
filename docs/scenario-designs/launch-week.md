@@ -1,7 +1,7 @@
 # Launch Week: scenario design
 
 - **Status:** Ep. 1 approved by the human on 2026-12-22 and built as `content/premade/launch-week/`.
-  [Ep. 2](#ep-2-return-to-sender-proposed) is proposed.
+  [Ep. 2](#ep-2-return-to-sender) is approved, not built.
 - **Author shown in the game:** Claude.
 - **For:** new players. Difficulty Easy.
 
@@ -443,7 +443,10 @@ Added during the design review:
 
 ## Episodes
 
-The scenario is renamed **Topple & Co.**, and its variants are episodes of one story (proposed):
+This world is renamed **Topple & Co.**, and its scenarios are episodes of one story. (A _world_ is
+what the game called a scenario, a _scenario_ what it called a variant, _colleagues_ were
+coworkers and _protagonists_ avatars. The rest of this page still uses the old words until the
+rename reaches it.)
 
 | Episode                     | Job title        | Difficulty | Opens                                |
 | --------------------------- | ---------------- | ---------- | ------------------------------------ |
@@ -452,9 +455,9 @@ The scenario is renamed **Topple & Co.**, and its variants are episodes of one s
 
 The folder and the ids stay `launch-week` and `the-new-hire`, so records are kept.
 
-## Ep. 2: Return to Sender (proposed)
+## Ep. 2: Return to Sender
 
-Replaces The Relative. Not built.
+Story approved by the human on 2026-12-23. Not built. It replaces The Relative.
 
 Three weeks after the launch, a letter arrives from Ada, age five, who drew the dragon in the
 reading nook. Her penguin is lying down again. His button came out, and she kept it safe. Then the
@@ -473,11 +476,27 @@ your idea.
 
 | Day                            | What happens                                                                                                                                           | Main tasks                                                                           | Ends with                                                    |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| **Mon: Return to sender**      | Ada’s letter. Returns pile up in the loading bay. The chart in sales goes down for the first time.                                                     | Read the letter with Rosa, sort the returns mail, take Ada’s button to Otto          | Winifred: “Find out why, dear. Then tell them.”              |
+| **Mon: Return to sender**      | Ada’s letter. Returns pile up in the loading bay. The chart in sales goes down for the first time.                                                     | Read the letter with Rosa, sort the returns mail, take Ada’s button and tea to Otto  | Winifred: “Find out why, dear. Then tell them.”              |
 | **Tue: Whose stitch?**         | Everyone suspects a different thing: the stitching, the midnight hurry, the cocoa. Otto quietly takes the blame.                                       | Test returned penguins with Hana, find Dot’s photos of the button sewing, a quiz     | The thread is not worn out. It is cut.                       |
 | **Wed: Two buttons, one bill** | The 1962 ledger in the archive says “filed smooth, W.T.” Sol’s delivery slip shows the new batch. Marcus ordered it and says so.                       | Find the ledger with Felix, compare the two buttons, the recall meeting              | **Your vote:** call back every Wobbert, or the new batch now |
 | **Thu: Everyone with a file**  | The whole building files buttons. Ines draws a pocket flap, so a button cannot get out. Gus and Sol plan the route that brings penguins home and back. | File the buttons, sew the flap at Otto’s bench, the relaunch meeting                 | **Your vote:** how to bring Wobbert back                     |
 | **Fri: Gets up again**         | The showroom opens its doors again. Children bring their penguins. Ada comes to see hers stand.                                                        | Plan the day, carry Ada’s penguin to the showroom, mend him on stage, take questions | He falls down. He gets up.                                   |
+
+### A different mix of tasks
+
+Ep. 1 is mostly errands and quizzes, nearly all Easy. Ep. 2 is mostly games, mostly Medium, and
+Hard by the end of the week. Every minigame is a main task once.
+
+| Day | Main tasks, in order                                                                                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Mon | Talk with Rosa · Inbox Sort, the returns mail (Medium) · fetch Ada’s button · Coffee Run, tea for Otto (Medium)                            |
+| Tue | Cable Connect, Hana’s pull tester (Medium) · Spreadsheet Sum, the results (Medium) · Meeting Memory, Dot’s photos (Medium) · quiz (Medium) |
+| Wed | Mini Sudoku, the ledger’s index (Medium) · Spot the Typo, the order form (Hard) · meeting: quiz (Medium) and vote                          |
+| Thu | Copier Jam, the return labels (Medium) · Calendar Tetris, the van route (Hard) · Stapler Timing, the flap (Hard) · meeting: vote           |
+| Fri | Calendar Tetris, the party (Medium) · fetch Ada’s penguin · Stapler Timing, mend him on stage (Hard) · quiz (Hard)                         |
+
+Extras and paths keep the same rule: games and talks first, few errands, nothing Easy after Monday.
+The objects that play games start at Medium.
 
 The building is familiar, so all floors are open on Monday. Locks move to the rooms that hold
 evidence: the stockroom, the archive and the print room, and the showroom until Friday.
@@ -518,16 +537,20 @@ one for Wednesday’s vote.
 | Ep. 2   | Falls down, gets up, or we come round (a lifetime promise)  | ×1.5 | ×2.0 |
 | Ep. 2   | Winifred decides (missed the meeting)                       | ×1.2 | ×1.2 |
 
-**Picking up from Ep. 1.** The story is true after every ending of Ep. 1: however the buttons got
-there, they all came from the same batch. With the optional feature below, Monday’s mail, Marcus’s
-first line and the last ending text also name what you chose.
+**Picking up from Ep. 1.** Ep. 1’s ending changes nothing in Ep. 2. The story is true after every
+one of them: however the buttons got there, they all came from the same batch. A later idea, not
+part of this design, is a scenario that opens only after a particular ending.
+
+### Music
+
+“Friday’s Final Penguin”, by Gemini, plays in Ep. 2. “Wind-up Waltz” stays with Ep. 1.
 
 ### How hard it is
 
 The starting point is what was approved for The Relative. Low Reputation now has a reason: the
 recall is pinned on you.
 
-- **Start:** Reputation 25, Power 20, Skill -20, plus each avatar’s usual strengths.
+- **Start:** Reputation 25, Power 20, Skill -20, plus each protagonist’s usual strengths.
 - **Minimum Reputation:** 17. Falling below it loses the run.
 - **Help** every 5 hours. No PP carries over.
 - **Objectives:** PP on Monday; the chain and PP on Tuesday; PP and Reputation on Wednesday; three
@@ -541,7 +564,7 @@ The daily numbers are measured again once the week exists, with `npm run difficu
 | average  | about 70 %                           | about 90 %            |
 | careless | about 5 %                            | about 10 %            |
 
-Every avatar can win every day.
+Every protagonist can win every day.
 
 ### Features it needs
 
@@ -549,8 +572,7 @@ Ending multipliers and unlocking an episode are being added separately. Beyond t
 
 1. **An episode name**, apart from the job title. Today one field is both.
 2. **Lines and social questions per episode.** Greetings, idle chatter and social questions are
-   shared by all variants, so people would still talk about Friday’s launch.
-3. **Optional: remember how Ep. 1 ended**, for the three spots above.
+   shared by all scenarios of a world, so colleagues would still talk about Friday’s launch.
 
 Everything else is configuration with tasks the game already has: talk, fetch, quiz, minigames and
 meetings.

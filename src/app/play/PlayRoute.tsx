@@ -147,7 +147,9 @@ function withProgress(
     services.status.notify("warning", text);
   };
   const perks = perkNames(opened);
-  return { ...state, progress: runProgress(services.storage, warn, { id, variant, perks }, found) };
+  const character = opened.kind === "scenario" ? opened.scenario.variant?.player.name : undefined;
+  const run = { id, variant, perks, character };
+  return { ...state, progress: runProgress(services.storage, warn, run, found) };
 }
 
 /**

@@ -676,8 +676,8 @@ export class Playtest {
     return this.run.useObject(id);
   }
 
-  /** "Go home now" on the computer: the clock moves to 17:00 and the day ends (SCR-571). */
-  goHome(): boolean {
+  /** "Leave now" in the computer's Leave Work app: the clock moves to 17:00 and the day ends (SCR-571). */
+  leaveWork(): boolean {
     if (!this.canUseComputer() || !this.run.leaveForToday()) return false;
     const len = this.dayLengthMinutes * 60;
     this.dayStartSeconds = this.sim.gameSeconds - len;

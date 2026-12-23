@@ -1,6 +1,6 @@
 /**
  * How well a measured player plays. Auto play picks every step; these say how often that step
- * goes wrong. The numbers are assumptions, not measured from people (docs/engineering/difficulty.md).
+ * goes wrong. The numbers are assumptions, not measured from people (docs/engineering/simulated-playtesting.md).
  */
 import { Rng, seedFromString } from "../../src/core";
 import type { WorkWeekRun } from "../../src/workweek";

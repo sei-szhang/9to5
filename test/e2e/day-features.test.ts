@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { leaveBlocked, workWeekApps } from "../../src/game/WorkWeekLayer";
 import { itemMarks } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { testScenario } from "../helpers/test-scenario";
@@ -31,13 +32,13 @@ function playWeek(choice: "bold" | "safe" | undefined): Playtest {
   }
   for (let day = 0; day < 5; day += 1) {
     g.walkToComputer();
-    expect(g.goHome()).toBe(true);
+    expect(g.leaveWork()).toBe(true);
     if (day < 4) g.nextDay();
   }
   return g;
 }
 
-describe("Test: Tasks at a place, Going home early and Endings (SCR-570 to 572)", () => {
+describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572)", () => {
   it("marks a task's place and says where it is", () => {
     const g = new Playtest(places);
     expect(itemMarks(g.run).has("west-copier")).toBe(false);
@@ -55,18 +56,27 @@ describe("Test: Tasks at a place, Going home early and Endings (SCR-570 to 572)"
     doTask(g, "mon-desk-review", "team-desk");
   });
 
-  it("offers going home only once the day's work is done, and lists what is left", () => {
+  it("offers leaving work only once the day's work is done, and lists what is left", () => {
     const g = new Playtest(home);
     g.walkToComputer();
     expect(g.run.goHome()?.ready).toBe(false);
     expect(g.run.goHome()?.waiting).not.toHaveLength(0);
-    expect(g.goHome()).toBe(false);
+    expect(g.leaveWork()).toBe(false);
+    expect(leaveBlocked(g.run)).toMatch(/^First: /);
     doTask(g, "mon-shelf-check", "break-shelf");
     expect(g.run.goHome()).toMatchObject({ ready: true, waiting: [] });
-    expect(g.goHome()).toBe(true);
+    expect(leaveBlocked(g.run)).toBeUndefined();
+    expect(g.leaveWork()).toBe(true);
     expect(g.dayOver).toBe(true);
     expect(g.run.dayReport(0)?.passed).toBe(true);
     expect(g.saves.map((s) => s.day)).toEqual([1]);
+  });
+  it("shows Leave Work, grayed with the reason, on a day that does not offer it", () => {
+    const apps = workWeekApps(new Playtest(places).run, vi.fn(), vi.fn());
+    expect(apps.find((a) => a.id === "leave-work")).toMatchObject({
+      last: true,
+      blocked: "You can't leave early today.",
+    });
   });
   it("ends the week with a text picked by Monday's answer", () => {
     expect(playWeek("bold").run.ending()?.title).toBe("The one who ships");

@@ -59,7 +59,7 @@ import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { placeName, recordInteraction } from "./interactions";
 import { Tracker } from "./Tracker";
-import { openTaskCount } from "./tracker";
+import { openTaskCount } from "./tracker-model";
 import { useNewMeetings } from "./new-meetings";
 import "./compact.css";
 import { useSounds } from "./sound/hooks";

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { newMeetingIds } from "../../src/game/new-meetings";
-import { openTaskCount, trackerGoals, trackerTasks } from "../../src/game/tracker";
+import { openTaskCount, trackerGoals, trackerTasks } from "../../src/game/tracker-model";
 import { loadPackage, type Scenario } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 

@@ -70,17 +70,18 @@ function leaveWhenDone(run: WorkWeekRun, meetingId: string, to: (minute: number)
   if (m) to(minutesOf(m.end));
 }
 
-/** Plays a fresh run to the end of the week, moving without walking. */
-function rehearse(
+/** Plays a fresh run to the end of the week, moving without walking; yields between days. */
+function* rehearse(
   run: WorkWeekRun,
   hold: ReadonlyMap<string, number>,
   reachable: (run: WorkWeekRun) => ReadonlySet<string>,
-): Rehearsal {
+): Generator<undefined, Rehearsal> {
   const passes: boolean[] = [];
   for (let day = 0; day < WEEKDAYS.length; day += 1) {
     rehearseDay(run, day, { hold, passes }, reachable);
     run.advance(day, minutesOf("17:00"));
     passes.push(run.closeDay(day)?.passed ?? true);
+    yield;
   }
   const finished = new Map<string, { day: number; last: number }>();
   for (const a of run.attempts.values()) {
@@ -103,7 +104,7 @@ export function reachability(scenario: Scenario): (run: WorkWeekRun) => Readonly
 }
 
 /**
- * Works out the plan for a week of `scenario` played with `seed`, one rehearsal per `next()` so a
+ * Works out the plan for a week of `scenario` played with `seed`, one rehearsed day per `next()` so a
  * caller can spread the work out.
  */
 export function* planWeek(scenario: Scenario, seed: number): Generator<undefined, WeekPlan> {
@@ -119,21 +120,19 @@ export function* planWeek(scenario: Scenario, seed: number): Generator<undefined
       scenario.variant,
     );
   let hold = new Map<string, number>();
-  let best = rehearse(freshRun(), hold, reachable);
+  let best = yield* rehearse(freshRun(), hold, reachable);
   for (let day = 1; day < WEEKDAYS.length; day += 1) {
     if (best.passes[day]) continue;
     const movable = [...best.finished].filter(([, f]) => f.day < day && f.last >= day);
     // First one task at a time, then more of them together.
     let together = new Map(hold);
     for (const [id] of movable.slice(0, MAX_TRIALS)) {
-      yield;
       const one = new Map(hold).set(id, day);
-      let trial = rehearse(freshRun(), one, reachable);
+      let trial = yield* rehearse(freshRun(), one, reachable);
       let kept = one;
       if (passed(trial) <= passed(best)) {
         together = new Map(together).set(id, day);
-        yield;
-        trial = rehearse(freshRun(), together, reachable);
+        trial = yield* rehearse(freshRun(), together, reachable);
         kept = together;
       }
       if (passed(trial) <= passed(best) || trial.points < best.points) continue;

@@ -1970,7 +1970,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 ## SCR-1060: Every room of Launch Week has a purpose
 
 - Date / milestone: 2026-12-23 / feedback wave.
-- Status: implemented; the minigame objects of its design follow when that feature is merged.
+- Status: implemented.
 - Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
 - Change: extra errands start or end in the rooms that had no part in the week, and eight of them hold something small to read. A test checks that every room has a reason to visit it.
 - Reason: human asked; empty rooms make exploring feel pointless.
@@ -2011,6 +2011,19 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human request.
 - Impact on other modules / phases: none.
 
+## SCR-1022: Auto play and hints
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (help, records); docs/autoplay.md.
+- Change: the task list offers Auto play and Hint. Auto play walks the week and passes every
+  dialog except the day results; moving or clicking stops it. A run that used it earns no EP and
+  sets no records. A hint says the next step, marks the place and costs a help. While auto play
+  runs the character thinks built-in lines.
+- Reason: human asked.
+- Impact on other modules / phases: the run keeps an `autoplayed` flag in its snapshot. No
+  scenario format changes.
+
 ## SCR-1061: Lines of one day
 
 - Date / milestone: 2026-12-23 / feedback wave.
@@ -2037,6 +2050,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a prompt may have an `insight`, a fourth answer for a player who has looked at a picture. Until then the dialog says that a look around could give a better answer. It works in meetings too.
 - Reason: human approved knowledge that pays off.
 - Impact on other modules / phases: the pictures a player has read are kept in save points; older saves have none. The dialogue bank now also uses the pictures.
+
+## SCR-1064: Objects with minigames in Launch Week
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
+- Change: ten objects, one per minigame, stand in rooms off the main story. They get harder during the week and pay 1 to 3 EP once a day.
+- Reason: human asked for a variety of practice games throughout the building.
+- Impact on other modules / phases: none.
 
 ## SCR-1040: Task goals on the maps
 - Date / milestone: 2026-12-23, human feedback.

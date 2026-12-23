@@ -282,3 +282,9 @@ floor 5 EP more; the start room pays nothing. EP counts as other EP does: a repe
 what is above its best. The full map shows a bar per floor and shades the rooms still to visit. The
 rooms counted are those the player can ever reach: a room with no door, or behind a lock that never
 opens, does not count. Nothing needs configuring.
+
+## Auto play and hints
+
+The task list offers both (docs/autoplay.md). Auto play walks and does each step until the player
+moves or clicks; the day results still wait for the player. A run that used it earns no EP and sets
+no records. A hint says the next step, marks the place and shares the help cooldown.

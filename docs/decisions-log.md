@@ -491,3 +491,4 @@ whatever the result, as tasks do; practice help is free; practice gives no notif
 - One element holds both what there is to find and where, so a set is written in one place.
 - The amounts are built in (1 EP a room, 5 EP a floor), so every scenario has them without config.
 - Reachable rooms come from the softlock check's graph, so a room that never opens is not counted.
+- Auto play and hints leave collectibles to the player. One picked up by hand after auto play ran is still recorded, though the run earns no EP.

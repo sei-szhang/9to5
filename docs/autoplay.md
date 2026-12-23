@@ -21,7 +21,9 @@ It is a good greedy player, not a proof: it does not try every possible week.
 2. Anything due today: finishing accepted tasks, accepting mail and invitations at the computer,
    coworkers' offers, work talks, and social chats while an objective still asks for that capital.
    Equally urgent steps go nearest first.
-3. Otherwise wait for the next mail, meeting or unlocking door, or go home.
+3. Otherwise play an object's rewarded game of the day (SCR-1050), if one is still unplayed. It is
+   optional EP, and practice games are never played.
+4. Otherwise wait for the next mail, meeting or unlocking door, or go home.
 
 Overlapping meetings: the one worth more points. Replaying a repeatable minigame is left out, since
 it could be done without end.

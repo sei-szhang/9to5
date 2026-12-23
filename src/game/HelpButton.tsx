@@ -8,6 +8,8 @@ export function HelpButton(props: {
   readonly run: WorkWeekRun;
   readonly active: boolean;
   readonly effect: string;
+  /** What the button says ("Help" when left out). */
+  readonly label?: string;
   readonly onConfirm: () => void;
   /** Practice: help costs nothing and waits for no cooldown (SCR-1050). */
   readonly free?: boolean;
@@ -22,6 +24,7 @@ export function HelpButton(props: {
     props.onAsking?.(open);
   };
   const h = props.free ? { ready: true, minutesLeft: 0 } : run.help;
+  const label = props.label ?? "Help";
   const cool = `${(run.helpCooldownMinutes / 60).toFixed(run.helpCooldownMinutes % 60 === 0 ? 0 : 1)} h`;
   if (asking && h.ready) {
     return (
@@ -64,7 +67,7 @@ export function HelpButton(props: {
         setAsking(true);
       }}
     >
-      {h.ready ? "Help" : `Help (ready in ${hoursLeft(h.minutesLeft)})`}
+      {h.ready ? label : `${label} (ready in ${hoursLeft(h.minutesLeft)})`}
     </button>
   );
 }

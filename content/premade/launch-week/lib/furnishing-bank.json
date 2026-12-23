@@ -384,6 +384,156 @@
         2.8,
         1.1
       ]
+    },
+    {
+      "id": "game-stapler-timing",
+      "label": "Big Stan, the box stapler",
+      "kind": "furniture",
+      "sizeM": [
+        0.68,
+        0.68
+      ],
+      "solid": true,
+      "modelKey": "game-stapler-timing",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-cable-connect",
+      "label": "Old Hum, the switch cabinet",
+      "kind": "furniture",
+      "sizeM": [
+        0.75,
+        0.48
+      ],
+      "solid": true,
+      "modelKey": "game-cable-connect",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-spreadsheet-sum",
+      "label": "Clara, the adding machine",
+      "kind": "furniture",
+      "sizeM": [
+        0.7,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-spreadsheet-sum",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-copier-jam",
+      "label": "Grandpa Copy, the retired copier",
+      "kind": "furniture",
+      "sizeM": [
+        0.76,
+        0.8
+      ],
+      "solid": true,
+      "modelKey": "game-copier-jam",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-sudoku",
+      "label": "Quadra, the puzzle board",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-sudoku",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-calendar-tetris",
+      "label": "Fitz, the packing plan",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-calendar-tetris",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-inbox-sort",
+      "label": "Letty, the mail trays",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-inbox-sort",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-meeting-memory",
+      "label": "The Twins, a memory board",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-meeting-memory",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-coffee-run",
+      "label": "Theodora, the tea machine",
+      "kind": "furniture",
+      "sizeM": [
+        0.8,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-coffee-run",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-spot-the-typo",
+      "label": "Miss Tipp, the typewriter",
+      "kind": "furniture",
+      "sizeM": [
+        0.75,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-spot-the-typo",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
     }
   ]
 }

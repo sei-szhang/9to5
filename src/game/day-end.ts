@@ -86,7 +86,8 @@ export function finishDay(
   stats.endDay(run?.reputation);
   const objectives = run?.closeDay(day);
   if (!isLastDay(day) && objectives?.passed !== false) save(day);
-  if (!run) return undefined;
+  // A run auto play had a hand in is not recorded.
+  if (!run || run.autoplayed) return undefined;
   const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
   return report?.({ day, dayEp, pp: run.pp });
 }

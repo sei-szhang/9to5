@@ -336,7 +336,7 @@ ElevenLabs voices are not under the MIT license ([NOTICE](../src/game/sound/buil
   each; `greetings.people[]` fixes one for such a person. A person's own `voice` comes first.
 - A coworker is heard when they greet the player, greet another coworker in the player's room, or
   are clicked. The player's avatar is heard when a chat message is sent and when picked in the
-  start popup.
+  start popup. The Scenario Editor's Visualize view (avatars and people) sets gender and voice and plays it.
 - `mood` (layout) and each clip's `mood` go into the prompts an audio AI gets.
 
 ### Building finishes

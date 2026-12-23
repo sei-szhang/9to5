@@ -1,28 +1,14 @@
 import type { JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
-import {
-  BOTTOMS,
-  FACES,
-  GENDERS,
-  HEIGHTS,
-  RANDOM_VOICE,
-  resolveLook,
-  SIZES,
-  TOPS,
-  type Gender,
-  type PersonLook,
-} from "../../../core";
-import { Avatar, BUILTIN_URLS } from "../../../game";
+import { BOTTOMS, FACES, HEIGHTS, resolveLook, SIZES, TOPS, type PersonLook } from "../../../core";
+import { Avatar } from "../../../game";
 import {
   ADJUST_MAX,
-  BUILTIN_CLIPS,
   NAME_PART_MAX,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   splitAvatars,
   startWith,
-  voiceSuits,
-  type AudioClip,
   type StartValues,
   type VariantsRead,
 } from "../../../workweek";
@@ -43,10 +29,12 @@ import {
   withAvatar,
   withLastName,
   withLook,
+  withSound,
   type AvatarEntry,
   type AvatarsDoc,
 } from "./avatar-doc";
 import { AvatarPreview } from "./AvatarPreview";
+import { VoiceFields, type VoiceSources } from "./VoiceFields";
 import { ChoiceField, ColorField, OffsetField } from "./fields";
 
 const SKIN = ["#f9dcc4", "#f1c9a5", "#e0b896", "#c68642", "#8d5524", "#5a3825"];
@@ -60,6 +48,7 @@ export interface AvatarEditorProps {
   readonly texts: ReadonlyMap<string, string>;
   readonly metaFile: string;
   readonly readOnly: boolean;
+  readonly images?: VoiceSources["images"];
   readonly formatOf: (name: string) => string | undefined;
   readonly dirtyIn: (names: readonly string[]) => string[];
   readonly onChange: (name: string, text: string) => void;
@@ -383,7 +372,7 @@ function AvatarForm(props: {
   readonly problemOf: (id: string) => string | undefined;
   readonly onChange: (next: AvatarEntry) => void;
   readonly onRename: (id: string) => void;
-  readonly ownVoices: readonly Voice[];
+  readonly sources: VoiceSources;
 }): JSX.Element {
   const { avatar, disabled } = props;
   return (
@@ -419,98 +408,18 @@ function AvatarForm(props: {
         problemOf={props.problemOf}
         onRename={props.onRename}
       />
-      <LooksFields avatar={avatar} disabled={disabled} onChange={props.onChange} />
       <VoiceFields
-        avatar={avatar}
+        key={avatar.id}
+        sources={props.sources}
+        person={avatar.person ?? {}}
         disabled={disabled}
-        own={props.ownVoices}
-        onChange={props.onChange}
-      />
-      <AdjustFields avatar={avatar} disabled={disabled} onChange={props.onChange} />
-    </div>
-  );
-}
-
-/** A voice an avatar can be given. */
-interface Voice {
-  readonly id: string;
-  readonly label: string;
-  readonly gender?: Gender | undefined;
-}
-
-/** The voice clips of the scenario's own audio bank. */
-function ownVoices(props: AvatarEditorProps): readonly Voice[] {
-  const name = [...props.texts.keys()].find((n) => props.formatOf(n) === "9to5-audio-bank");
-  const bank = name === undefined ? undefined : parseObject(props.texts.get(name));
-  const clips = Array.isArray(bank?.clips) ? (bank.clips as Partial<AudioClip>[]) : [];
-  return clips.flatMap((c) =>
-    c.kind === "voice" && c.id !== undefined ? [{ id: c.id, label: c.label ?? c.id }] : [],
-  );
-}
-
-/** Gender and greeting voice (SCR-1210): the voices offered are the gender's. */
-function VoiceFields(props: {
-  readonly avatar: AvatarEntry;
-  readonly disabled: boolean;
-  readonly own: readonly Voice[];
-  readonly onChange: (next: AvatarEntry) => void;
-}): JSX.Element {
-  const { avatar, disabled } = props;
-  const gender = avatar.person?.gender ?? "neutral";
-  const voice = avatar.person?.voice ?? RANDOM_VOICE;
-  const builtIn = BUILTIN_CLIPS.filter((c) => c.kind === "voice" && BUILTIN_URLS.has(c.id));
-  const offered: readonly Voice[] = [...builtIn, ...props.own].filter((v) =>
-    voiceSuits(v.gender, gender),
-  );
-  const url = BUILTIN_URLS.get(voice);
-  return (
-    <>
-      <h4>Voice</h4>
-      <ChoiceField
-        label="Gender"
-        options={GENDERS}
-        value={gender}
-        disabled={disabled}
-        onChange={(next) => {
-          const kept = [...builtIn, ...props.own].find((v) => v.id === voice);
-          const changed = withLook(avatar, "gender", next);
-          props.onChange(
-            kept && !voiceSuits(kept.gender, next)
-              ? withLook(changed, "voice", RANDOM_VOICE)
-              : changed,
-          );
+        onChange={(sound) => {
+          props.onChange(withSound(avatar, sound));
         }}
       />
-      <label class="vis-field">
-        <span class="vis-field__label">Greeting</span>
-        <select
-          aria-label="Greeting"
-          value={voice}
-          disabled={disabled}
-          onChange={(e) => {
-            props.onChange(withLook(avatar, "voice", e.currentTarget.value));
-          }}
-        >
-          <option value={RANDOM_VOICE}>Random</option>
-          {offered.map((v) => (
-            <option key={v.id} value={v.id}>
-              {v.label}
-            </option>
-          ))}
-        </select>
-        {url === undefined ? null : (
-          <button
-            type="button"
-            class="ui-button ui-button--small"
-            onClick={() => {
-              void new Audio(url).play();
-            }}
-          >
-            Play
-          </button>
-        )}
-      </label>
-    </>
+      <LooksFields avatar={avatar} disabled={disabled} onChange={props.onChange} />
+      <AdjustFields avatar={avatar} disabled={disabled} onChange={props.onChange} />
+    </div>
   );
 }
 
@@ -641,7 +550,7 @@ export function AvatarEditor(props: AvatarEditorProps): JSX.Element {
         </div>
         <div>
           <AvatarForm
-            ownVoices={ownVoices(props)}
+            sources={props}
             avatar={avatar}
             disabled={props.readOnly}
             problemOf={(id) => idProblem(doc, index, id)}

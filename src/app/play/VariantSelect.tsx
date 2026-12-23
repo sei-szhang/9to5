@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { Avatar, ObjectiveBar, SocialBars, StatBar } from "../../game";
 import { randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
 import { namedCard, type AvatarCard, type StartValues, type VariantCard } from "./variant-cards";
@@ -29,6 +29,10 @@ export function VariantSelect(props: {
   const [who, setWho] = useState(
     () => cards.find((c) => c.id === props.initial)?.avatarId ?? RANDOM,
   );
+  // The avatar already picked greets as the popup opens (SCR-1240).
+  useEffect(() => {
+    if (who !== RANDOM) props.onHear?.(who);
+  }, []);
   const card = cards.find((c) => c.id === choice);
   const avatar = avatars.find((a) => a.id === who);
   const start = (): void => {

@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
-import { Avatar, SocialBars, StatBar } from "../../game";
+import { Avatar, ObjectiveBar, SocialBars, StatBar } from "../../game";
 import { randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
 import { namedCard, type AvatarCard, type StartValues, type VariantCard } from "./variant-cards";
 import "./variant-select.css";
@@ -63,10 +63,11 @@ export function VariantSelect(props: {
           <Detail
             card={namedCard(card, avatar ?? { name: "your avatar", firstName: "your avatar" })}
             start={startFor(card, avatar, avatars)}
+            avatar={avatar}
             best={progress.best[card.id]}
           />
         ) : (
-          <Unknown />
+          <Unknown avatar={avatar} />
         )}
       </section>
       <div class="variants__actions">
@@ -123,6 +124,7 @@ function Detail(props: {
   readonly card: VariantCard;
   /** The starting values of the chosen combination; undefined while they are not known. */
   readonly start: StartValues | undefined;
+  readonly avatar: AvatarCard | undefined;
   readonly best: BestScore | undefined;
 }): JSX.Element {
   const { card, best } = props;
@@ -140,17 +142,16 @@ function Detail(props: {
           {best ? `Best ${String(best.pp)} PP, furthest day ${String(best.day)}` : "Not played yet"}
         </p>
       </header>
+      <Block heading="Background" text={card.background} />
+      <Block heading="Your goal" text={card.goal} />
       <Block heading="Who you are" text={card.role} />
       <Start values={props.start} />
-      <Objectives key={card.id} days={card.days} carryOver={card.carryOver} />
-      <Block heading="Your goal" text={card.goal} />
-      <Block heading="Background" text={card.background} />
-      <h4>This level</h4>
-      {card.level ? <p>{card.level}</p> : null}
-      <p>
-        Help requests are ready again after {String(card.helpHours)} game{" "}
-        {card.helpHours === 1 ? "hour" : "hours"}.
-      </p>
+      <Objectives
+        key={card.id}
+        days={card.days(props.avatar?.adjust)}
+        unknownStart={props.start === undefined}
+        carryOver={card.carryOver}
+      />
     </>
   );
 }
@@ -192,7 +193,9 @@ function Start(props: { readonly values: StartValues | undefined }) {
  * nothing for a variant without objectives.
  */
 function Objectives(props: {
-  readonly days: VariantCard["days"];
+  readonly days: ReturnType<VariantCard["days"]>;
+  /** The avatar is left to chance and the avatars start differently. */
+  readonly unknownStart: boolean;
   readonly carryOver: string | undefined;
 }): JSX.Element | null {
   const [index, setIndex] = useState(0);
@@ -201,7 +204,6 @@ function Objectives(props: {
   return (
     <>
       <h4>Daily objectives</h4>
-      <p class="muted">Meet a day's objectives to reach the next day.</p>
       <div class="variants__tabs" role="tablist" aria-label="Days">
         {props.days.map((day, i) => (
           <button
@@ -220,20 +222,17 @@ function Objectives(props: {
         ))}
       </div>
       <div role="tabpanel" aria-label={d.day}>
-        <dl class="variants__days">
-          <dt>
-            {d.day}
-            {d.pick ? <span class="muted"> · {d.pick}</span> : null}
-          </dt>
-          {[...d.goals, ...d.limits].map((line) => (
-            <dd key={line}>{line}</dd>
+        <div class="variants__days">
+          {d.pick ? <p class="muted">{d.pick}</p> : null}
+          {[...d.goals, ...d.limits, ...d.bonus].map((g, i) => (
+            <ObjectiveBar
+              key={`${String(i)} ${g.text}`}
+              meter={g.meter}
+              ep={g.ep}
+              unknown={props.unknownStart && g.meter.standing}
+            />
           ))}
-          {d.bonus.map((line) => (
-            <dd key={line} class="muted">
-              Bonus: {line}
-            </dd>
-          ))}
-        </dl>
+        </div>
       </div>
       {props.carryOver ? <p class="muted">{props.carryOver}</p> : null}
     </>
@@ -249,13 +248,21 @@ function Block(props: { readonly heading: string; readonly text: string | undefi
   ) : null;
 }
 
-/** The right side while Random is chosen: nothing is given away. */
-function Unknown(): JSX.Element {
+/**
+ * The right side while Random variant is chosen: nothing is given away. A chosen avatar is still
+ * shown; "?" stands only for both left to chance.
+ */
+function Unknown(props: { readonly avatar: AvatarCard | undefined }): JSX.Element {
+  const { avatar } = props;
   return (
     <header class="variants__who">
-      <span class="variants__mystery" aria-hidden="true">
-        ?
-      </span>
+      {avatar ? (
+        <Avatar look={avatar.look} size={112} label={`${avatar.name}, chosen avatar`} />
+      ) : (
+        <span class="variants__mystery" aria-hidden="true">
+          ?
+        </span>
+      )}
       <div>
         <h3>Random variant</h3>
         <p>One of the variants is picked when you start.</p>

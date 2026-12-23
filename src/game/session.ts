@@ -1382,6 +1382,15 @@ export class GameSession {
     }
   }
 
+  /** Whether a walk is under way, stairs and elevators included. */
+  get walking(): boolean {
+    return (
+      this.route !== undefined ||
+      this.sim.entities.path.has(this.sim.player) ||
+      this.sim.transition.phase !== "idle"
+    );
+  }
+
   /** A floor's model, for the full-floor map (issue #23). */
   floorModel(floorId: string): FloorModel {
     return this.models.get(floorId);

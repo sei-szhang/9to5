@@ -69,13 +69,13 @@ function sectionTabs({
   return [
     {
       id: "llm",
-      label: "Language model",
+      label: "LLM API",
       flagged: error !== undefined,
       content: <LlmSection services={services} draft={draft} update={update} error={error} />,
     },
     {
       id: "graphics",
-      label: "Graphics and display",
+      label: "Display",
       content: <GraphicsSection draft={draft} update={update} />,
     },
     { id: "audio", label: "Audio", content: <AudioSection draft={draft} update={update} /> },
@@ -198,7 +198,7 @@ function LlmSection(
   const endpointError = props.error?.startsWith("llm.endpoint") ? props.error : undefined;
   return (
     <Section
-      title="Language model"
+      title="LLM API"
       description="Optional. Used for workstation Chat and in-task help; the game never depends on it."
     >
       <Switch
@@ -317,7 +317,7 @@ const QUALITY_HINTS: Readonly<Record<Settings["graphics"]["quality"], string>> =
 
 function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
   return (
-    <Section title="Graphics and display">
+    <Section title="Display">
       <div class="ui-field">
         <span class="ui-field__label" id="quality-label">
           Graphics quality
@@ -372,21 +372,6 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
         }}
       />
       <UiScaleField draft={draft} update={update} />
-      <div class="ui-field">
-        <span class="ui-field__label">Units</span>
-        <Segmented
-          name="units"
-          legend="Units"
-          value={draft.ui.units}
-          options={[
-            { value: "imperial", label: "Feet and inches" },
-            { value: "metric", label: "Meters" },
-          ]}
-          onChange={(v) => {
-            update((s) => (s.ui.units = v));
-          }}
-        />
-      </div>
     </Section>
   );
 }

@@ -444,3 +444,15 @@ wider windows are unchanged. Found while retaking the manual's screenshots.
 - A wanderer's strolls are drawn from the run seed and run on real time, not the game clock.
 - Window doors are single doors only; double doors have no window kind.
 - Launch Week: five room doors have windows, several doors are painted, and five coworkers wander.
+
+## D-1040: Which buttons are held
+
+Buttons that asked for a second click in place became hold buttons (SCR-991). Panels that explain
+what will be lost and offer two choices stay as they are: quitting a run, abandoning a meeting,
+using Help, restoring default settings and leaving unsaved edits.
+
+## D-1041: The editor on a dark screen
+
+The JSON views, tabs, fields and the map viewer take their colors from the theme. The scenario map
+diagram is drawn for a light page, so on a dark screen it is inverted with its hues kept. A game
+preview keeps the light look it has in play.

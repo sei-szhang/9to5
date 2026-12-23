@@ -2,6 +2,7 @@
 import "./theme.css";
 
 export { Button, type ButtonProps, type ButtonVariant } from "./components/Button";
+export { HoldButton, HOLD_MS } from "./components/HoldButton";
 export { Section, type SectionProps } from "./components/Section";
 export { Tabs, type TabSpec, type TabsProps } from "./components/Tabs";
 export { Field, describedBy, type FieldProps } from "./components/Field";

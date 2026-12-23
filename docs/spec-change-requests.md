@@ -1781,3 +1781,45 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: A coworker placement may set `wander` to stroll about their own room.
 - Reason: human asked for it.
 - Impact on other modules / phases: Optional field; older files are unchanged.
+
+## SCR-990: Less text on Play and the Scenario Inspector
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §3 and §4.
+- Change: neither screen has an introduction above its table; what the Inspector's said is in the
+  scenario map (the Help popup), which the Inspector now opens too. The Inspector gains **Open to
+  Play**. Its Blueprint column shows the building's name. **Location** is renamed **Storage** and
+  shows, on both screens, only while the list has a user scenario.
+- Reason: human asked for it.
+- Impact on other modules / phases: `app` only.
+
+## SCR-991: Hold to delete or reset
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (calendar), 06-screens-and-editor.md, 09-ui-style-guide.md.
+- Change: deleting a scenario or a meeting and resetting stored data, EP or PP take a 2 second hold,
+  with a bar filling the button, instead of a second click.
+- Reason: human asked for it.
+- Impact on other modules / phases: a shared `HoldButton` in `ui`.
+
+## SCR-992: Built-in levels in each game's tab
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §5; replaces the **Built in** tab of SCR-760.
+- Change: Library → Minigames has a tab for every game. The built-in levels are read and played there;
+  the **Built in** tab is gone. The levels stay shared by all scenarios and in the game.
+- Reason: human asked why there was a separate tab.
+- Impact on other modules / phases: `app` only. No data format changes.
+
+## SCR-993: Meeting Memory always starts with Start
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §7.
+- Change: every level shows **Start** before the cards, not only those with a first look, and the
+  clock runs from Start rather than from the first flip.
+- Reason: human saw that only some levels had it.
+- Impact on other modules / phases: none.

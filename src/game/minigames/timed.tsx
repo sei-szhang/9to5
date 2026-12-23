@@ -322,12 +322,11 @@ function useMemoryClock(
 ): void {
   const { level } = props;
   const mismatch = s.open.length === 2;
-  const running = s.t > 0 || s.open.length > 0 || s.peek > 0 || (s.started && !!level.preview);
   const flipBack = useRef(0);
   useEffect(() => {
     if (!mismatch) flipBack.current = 0;
   }, [mismatch]);
-  useTicker(running && !props.waiting && !props.over, (dt) => {
+  useTicker(s.started && !props.waiting && !props.over, (dt) => {
     if (s.peek > 0) {
       set({ ...s, peek: Math.max(0, s.peek - dt) });
       return;
@@ -362,7 +361,7 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
   const rng = new Rng(props.seed);
   const faces = memoryFaces(level, people, rng);
   const [s, set] = useSaved<MemoryState>(props, () => ({
-    started: !level.preview,
+    started: false,
     t: 0,
     open: [],
     matched: [],

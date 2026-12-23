@@ -1290,7 +1290,7 @@ function useApplySettings(
   return useUiScale(props.graphics.uiScale);
 }
 
-/** The corner block: the room name over the minimap, which names its floor (D-057, SCR-1192). */
+/** The corner block: the view buttons at the very top, then the minimap with its labels. */
 function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
@@ -1315,7 +1315,6 @@ function Corner(props: {
   return (
     <div class="play__corner">
       {firstPerson && ready && TOUCH_SCREEN ? <Joystick session={props.session} /> : null}
-      {props.hud?.roomLabel ? <Place room={props.hud.roomLabel} /> : null}
       <div class="play__icons">
         <IconButton
           label={firstPerson ? "Third-person view" : "First-person view"}
@@ -1352,16 +1351,22 @@ function Corner(props: {
           path={showMap ? "M3 5h18v14H3zM8 5v14M16 5v14" : "M3 5h18v14H3zM4 4l16 16"}
         />
       </div>
-      <Minimap canvas={props.minimap} shown={showMap} floor={props.hud?.floorName} />
+      <Minimap
+        canvas={props.minimap}
+        shown={showMap}
+        floor={props.hud?.floorName}
+        room={props.hud?.roomLabel}
+      />
     </div>
   );
 }
 
-/** The minimap, its floor named at the top inside the frame (SCR-1192). */
+/** The minimap, its floor named at the top inside the frame and the room at the bottom. */
 function Minimap(props: {
   readonly canvas: { current: HTMLCanvasElement | null };
   readonly shown: boolean;
   readonly floor: string | undefined;
+  readonly room: string | undefined;
 }): JSX.Element {
   return (
     <div class="play__minimap-frame">
@@ -1376,6 +1381,11 @@ function Minimap(props: {
       {props.floor !== undefined ? (
         <span class="play__floor" aria-live="polite">
           {props.floor}
+        </span>
+      ) : null}
+      {props.room ? (
+        <span class="play__room" aria-live="polite">
+          {props.room}
         </span>
       ) : null}
     </div>
@@ -1464,14 +1474,6 @@ function Popups(props: {
         props.setMenu(undefined);
       }}
     />
-  );
-}
-
-function Place({ room }: { readonly room: string }): JSX.Element {
-  return (
-    <div class="play__place" aria-live="polite">
-      <span class="play__room">{room}</span>
-    </div>
   );
 }
 

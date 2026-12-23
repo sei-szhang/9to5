@@ -83,7 +83,7 @@ label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow 
 
 Third person: perspective, vertical FOV 30°, yaw 45° (right-drag 0.008 rad per pixel times the
 rotation speed setting; a reset button eases back), pitch 55°, distance 12–34 m starting fully
-zoomed out (wheel or pinch), critically damped follow (0.15 s). Buttons beside the minimap: first
+zoomed out (wheel or pinch), critically damped follow (0.15 s). Buttons above the minimap: first
 person, reset, lock behind the player, hide minimap.
 
 First person: eye at 1.6 m × the height scale, FOV 70°, ceilings at wall height and every wall full

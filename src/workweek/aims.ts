@@ -39,9 +39,14 @@ function chosen(run: WorkWeekRun, day: number): [Goal, GoalStatus][] {
       const s = states[i];
       return s && !s.met ? [[g, s] as [Goal, GoalStatus]] : [];
     });
-  const goals = open(entry.goals, report.goals)
-    .sort((a, b) => cost(...a) - cost(...b))
-    .slice(0, Math.max(0, report.need - report.met));
+  const sorted = open(entry.goals, report.goals).sort((a, b) => cost(...a) - cost(...b));
+  const goals = sorted.slice(0, Math.max(0, report.need - report.met));
+  // Reputation comes from a few rolled answers that may run out or go wrong, so a day that leaves a
+  // choice gets a social goal worked on as well (D-1380).
+  if (goals.some(([g]) => g.kind === "reputation")) {
+    const backup = sorted.slice(goals.length).find(([g]) => g.kind === "social");
+    if (backup) goals.push(backup);
+  }
   return [...goals, ...open(entry.bonus, report.bonus)];
 }
 

@@ -18,6 +18,7 @@ import {
   type TaskAttempt,
   type WorkWeekRun,
   type DialoguePrompt,
+  type AskedSocialQuestion,
 } from "../workweek";
 import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
@@ -283,6 +284,7 @@ export function CoworkerPanel(props: {
         />
       ) : null}
       <SocialPanel
+        key={coworkerId}
         run={run}
         coworkerId={coworkerId}
         name={view.name}
@@ -493,7 +495,14 @@ function SocialPanel(props: {
   const left = cap - count;
   const rolls = run.socialAwards.filter((a) => a.coworkerId === coworkerId);
   const [asking, setAsking] = useState(false);
+  // The question just answered stays on screen with the pick marked, as a quiz question does.
+  const [answered, setAnswered] = useState<{
+    readonly question: AskedSocialQuestion["question"];
+    readonly pick: string;
+  }>();
   const asked = run.socialQuestion(coworkerId);
+  const live = asking ? asked?.question : undefined;
+  const shown = live ?? answered?.question;
   return (
     <section class="ww-social" aria-label="Social capital" data-testid="social-panel">
       <p class="ww-social__head">
@@ -509,37 +518,28 @@ function SocialPanel(props: {
             : "No more questions this run"}
         </span>
       </p>
-      {props.llmOn ? (
-        <p class="ww-social__hint" data-testid="social-chat-hint">
-          <span
-            class={`ww-social__dot ww-social__dot--chat${run.chatScoredToday(coworkerId) ? " is-on" : ""}`}
-            data-testid="social-chat-dot"
-          />{" "}
-          {run.chatScoredToday(coworkerId)
-            ? `Today's chat with ${props.name} has counted.`
-            : `Chat with ${props.name} (Enter): one chat a day can also count.`}
-        </p>
-      ) : null}
-      {asking ? null : <SocialReply text={run.socialReply(coworkerId)} />}
-      {asked && asking ? (
-        <div class="ww-social__question" data-testid="social-question">
-          <p>{asked.question.question}</p>
-          {asked.question.answers.map((ans, i) => (
-            <button
-              key={ans.id}
-              type="button"
-              class="computer__button"
-              data-testid={`social-answer-${String(i)}`}
-              onClick={() => {
+      {props.llmOn ? <ChatHint run={run} coworkerId={coworkerId} name={props.name} /> : null}
+      {shown ? (
+        <div data-testid={live ? "social-question" : "social-answered"}>
+          <ChoiceQuestion
+            question={shown.question}
+            choices={shown.answers.map((a, i) => ({
+              id: a.id,
+              text: a.text,
+              mark: !live && a.id === answered?.pick ? "is-chosen" : "",
+              disabled: !live,
+              testId: `social-answer-${String(i)}`,
+              onPick: () => {
                 run.testSocial(coworkerId, i);
+                setAnswered({ question: shown, pick: a.id });
                 setAsking(false);
-              }}
-            >
-              {`${"ABC"[i] ?? ""}. ${ans.text}`}
-            </button>
-          ))}
+              },
+            }))}
+          />
         </div>
-      ) : (
+      ) : null}
+      {live ? null : <SocialReply text={run.socialReply(coworkerId)} />}
+      {live ? null : (
         <button
           type="button"
           class="computer__button"
@@ -554,6 +554,26 @@ function SocialPanel(props: {
       )}
       {rolls.length > 0 ? <SocialRolls rolls={rolls} /> : null}
     </section>
+  );
+}
+
+/** With an LLM, whether today's chat with this coworker has counted. */
+function ChatHint(props: {
+  readonly run: WorkWeekRun;
+  readonly coworkerId: string;
+  readonly name: string;
+}): JSX.Element {
+  const counted = props.run.chatScoredToday(props.coworkerId);
+  return (
+    <p class="ww-social__hint" data-testid="social-chat-hint">
+      <span
+        class={`ww-social__dot ww-social__dot--chat${counted ? " is-on" : ""}`}
+        data-testid="social-chat-dot"
+      />{" "}
+      {counted
+        ? `Today's chat with ${props.name} has counted.`
+        : `Chat with ${props.name} (Enter): one chat a day can also count.`}
+    </p>
   );
 }
 
@@ -689,42 +709,73 @@ export function Quiz({
       {trivia.questions.map((q) => {
         const given = trivia.answers[q.id];
         return (
-          <div key={q.id} class="ww-quiz__q">
-            <p>
-              <strong>{q.question}</strong>
-            </p>
-            {q.choices.map((c, i) => {
+          <ChoiceQuestion
+            key={q.id}
+            question={q.question}
+            choices={q.choices.map((c) => {
               // Help leaves a wrong answer in place, grayed out (SCR-1003).
               const out = trivia.eliminated[q.id]?.includes(c.id) === true;
               const mark =
                 given === undefined
                   ? ""
                   : c.id === q.correctChoiceId
-                    ? " is-right"
+                    ? "is-right"
                     : c.id === given
-                      ? " is-wrong"
+                      ? "is-wrong"
                       : "";
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  class={`computer__button ww-choice${mark}${out ? " is-out" : ""}`}
-                  disabled={out || given !== undefined || attempt.status !== "active"}
-                  onClick={() => run.answer(attempt.id, q.id, c.id)}
-                >
-                  <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
-                </button>
-              );
+              return {
+                id: c.id,
+                text: c.text,
+                mark: out ? `${mark} is-out` : mark,
+                disabled: out || given !== undefined || attempt.status !== "active",
+                onPick: () => run.answer(attempt.id, q.id, c.id),
+              };
             })}
+          >
             {given !== undefined ? (
               <p class="ww-line">
                 {given === q.correctChoiceId ? "Correct. " : "Not quite. "}
                 {q.explanation}
               </p>
             ) : null}
-          </div>
+          </ChoiceQuestion>
         );
       })}
+    </div>
+  );
+}
+
+/** One multiple-choice question: quiz tasks and social questions look the same. */
+function ChoiceQuestion(props: {
+  readonly question: string;
+  readonly choices: readonly {
+    readonly id: string;
+    readonly text: string;
+    readonly mark: string;
+    readonly disabled: boolean;
+    readonly testId?: string;
+    readonly onPick: () => void;
+  }[];
+  readonly children?: ComponentChildren;
+}): JSX.Element {
+  return (
+    <div class="ww-quiz__q">
+      <p>
+        <strong>{props.question}</strong>
+      </p>
+      {props.choices.map((c, i) => (
+        <button
+          key={c.id}
+          type="button"
+          class={`computer__button ww-choice ${c.mark}`}
+          data-testid={c.testId}
+          disabled={c.disabled}
+          onClick={c.onPick}
+        >
+          <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
+        </button>
+      ))}
+      {props.children}
     </div>
   );
 }

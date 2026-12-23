@@ -1,3 +1,4 @@
+import { fetchSong, isSongUrl, songSize } from "../../game";
 import { summarizeScenario, type ScenarioSource, type ScenarioSummary } from "./analyze";
 
 /**
@@ -37,6 +38,11 @@ export interface ScenarioFolder {
   /** GLBs by path in the folder (`lib/assets/chair.glb`). */
   readonly assets: ReadonlyMap<string, Uint8Array>;
   /**
+   * Web build only (SCR-1280): sound files of a shipped scenario that are beside the page instead
+   * of in `assets`, as URLs by path in the folder. {@link withSongs} downloads them.
+   */
+  readonly songs?: ReadonlyMap<string, string>;
+  /**
    * Files that are not valid JSON, as their raw text (SCR-131): the editor loads them as text and
    * the problem list names them, so they can be fixed and saved there.
    */
@@ -71,6 +77,8 @@ export function parseJson(text: string): unknown {
   }
 }
 
+const songsOf = (songs: ReadonlyMap<string, string> | undefined) => (songs ? { songs } : {});
+
 let cache: ScenarioFolder[] | undefined;
 
 /** The shipped scenario folders (`content/test/` and `content/premade/`), by id. */
@@ -94,8 +102,14 @@ export function bundledFolders(): ScenarioFolder[] {
     files.set(id, folder);
   }
   const assets = new Map<string, Map<string, Uint8Array>>();
+  const songs = new Map<string, Map<string, string>>();
   for (const [path, url] of Object.entries(GLB_FILES)) {
     const { id, rel } = split(path);
+    if (isSongUrl(url)) {
+      songs.set(id, (songs.get(id) ?? new Map<string, string>()).set(rel, url));
+      count(id, songSize(url));
+      continue;
+    }
     const folder = assets.get(id) ?? new Map<string, Uint8Array>();
     const data = decodeDataUrl(url);
     folder.set(rel, data);
@@ -109,9 +123,28 @@ export function bundledFolders(): ScenarioFolder[] {
       premade: premade.has(id),
       files: docs,
       assets: assets.get(id) ?? new Map(),
+      ...songsOf(songs.get(id)),
       bytes: bytes.get(id) ?? 0,
     }));
   return cache;
+}
+
+/**
+ * The folder with every file in `assets`, for copying, exporting and the editor. Throws when a
+ * song cannot be downloaded, so that no copy is made without its music.
+ */
+export async function withSongs(folder: ScenarioFolder): Promise<ScenarioFolder> {
+  const { songs, ...rest } = folder;
+  if (!songs) return folder;
+  const assets = new Map(folder.assets);
+  await Promise.all(
+    [...songs].map(async ([path, url]) => {
+      const bytes = await fetchSong(url);
+      if (!bytes) throw new Error("Its music could not be downloaded. Check your connection.");
+      assets.set(path, bytes);
+    }),
+  );
+  return { ...rest, assets };
 }
 
 /** One bundled scenario folder by id, or undefined. */

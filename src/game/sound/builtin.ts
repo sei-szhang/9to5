@@ -1,4 +1,5 @@
 import { BUILTIN_CLIPS } from "../../workweek";
+import { isSongUrl } from "./songs";
 
 const FILES = import.meta.glob<string>("./builtin/**/*.mp3", {
   eager: true,
@@ -33,7 +34,10 @@ export const UI_SOUNDS = [
 /** One of them. */
 export type UiSound = (typeof UI_SOUNDS)[number];
 
-/** The data URL of each built-in clip, by id (SCR-821). Each file is in the build once. */
+/**
+ * The data URL of each built-in clip, by id (SCR-821). Each file is in the build once. In the web
+ * build a music track is a path to its file instead (SCR-1280).
+ */
 export const BUILTIN_URLS: ReadonlyMap<string, string> = new Map(
   [
     ...BUILTIN_CLIPS,
@@ -46,10 +50,10 @@ export const BUILTIN_URLS: ReadonlyMap<string, string> = new Map(
 
 const decoded = new Map<string, Uint8Array>();
 
-/** A built-in clip's bytes, decoded when first asked for. */
+/** A built-in clip's bytes, decoded when first asked for; undefined for a song still to download. */
 export function builtinBytes(id: string): Uint8Array | undefined {
   const url = BUILTIN_URLS.get(id);
-  if (url === undefined) return undefined;
+  if (url === undefined || isSongUrl(url)) return undefined;
   let bytes = decoded.get(id);
   if (!bytes) {
     bytes = Uint8Array.from(atob(url.slice(url.indexOf(",") + 1)), (c) => c.charCodeAt(0));

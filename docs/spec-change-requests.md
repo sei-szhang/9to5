@@ -2494,6 +2494,17 @@ without collectibles.
 - Reason: human request.
 - Impact on other modules / phases: only the build check.
 
+## SCR-1280: The web version downloads its songs when they play
+
+Asked by human, 2026-12-23. The page published on GitHub Pages is built with `vite build --mode web`.
+Sound files over 200 KB (the menu tracks and long floor music such as Launch Week's theme) are in
+`audio/` beside the page instead of inside it; short sounds and voices stay inside. The menu shows before
+any song has loaded; only the first may load behind it, and the next is downloaded while one plays. A scenario's floor music
+is downloaded when its run starts. A song that cannot be downloaded is passed over in the menu and
+silent in a run. Copying or exporting a shipped scenario downloads its songs first, and fails with a
+message rather than leave them out. `media-src` allows the page's own site in this build only. The
+single file (local build and CI artifact) is unchanged and needs no network.
+
 ## SCR-1290: Perks bought with EP, set by a Perks element
 
 - Date / milestone: 2026-12-23 / perk tree.

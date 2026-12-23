@@ -30,7 +30,7 @@ import { AudioBankPreview, SoundAiPane } from "./SoundTabs";
 import { ScenarioHelpButton } from "./MapHelp";
 import { folderById } from "./useScenarios";
 import { makeZip, type ZipEntry } from "./zip";
-import type { ScenarioFolder } from "./bundled";
+import { withSongs, type ScenarioFolder } from "./bundled";
 import { newBlueprintText } from "./template";
 
 type TabId = "manifest" | "blueprint" | "library" | "ai";
@@ -601,7 +601,7 @@ function useDraft(props: {
   readonly onSaved?: (() => void) | undefined;
 }) {
   const { row, services } = props;
-  const folder = folderById(row.id);
+  const folder = useWithSongs(folderById(row.id));
   const [baseline, setBaseline] = useState<Texts>(() =>
     folder ? textsOfFolder(folder) : new Map(),
   );
@@ -640,7 +640,12 @@ function useDraft(props: {
     onSaved: props.onSaved,
   });
   const exportZip = (): void => {
-    setNote(exportScenarioZip(row, texts, folder));
+    const zip = async (): Promise<void> => {
+      setNote(exportScenarioZip(row, texts, folder && (await withSongs(folder))));
+    };
+    void zip().catch((error: unknown) => {
+      setNote(`Not exported: ${error instanceof Error ? error.message : String(error)}`);
+    });
   };
   return {
     baseline,
@@ -670,6 +675,22 @@ function useDraft(props: {
     refresh,
     exportZip,
   };
+}
+
+/** A shipped folder with its songs once they are here, for previews (web build, SCR-1280). */
+function useWithSongs(folder: ScenarioFolder | undefined): ScenarioFolder | undefined {
+  const [full, setFull] = useState<{ from: ScenarioFolder; to: ScenarioFolder }>();
+  useEffect(() => {
+    if (!folder?.songs) return;
+    // Offline, the editor shows the sounds as missing.
+    void withSongs(folder).then(
+      (to) => {
+        setFull({ from: folder, to });
+      },
+      () => undefined,
+    );
+  }, [folder]);
+  return full && full.from === folder ? full.to : folder;
 }
 
 /** The setters and facts the draft's save, discard and refresh need. */

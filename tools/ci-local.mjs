@@ -8,7 +8,6 @@ const JOBS = [
   ["boundaries", "npm run boundaries"],
   ["paths", "npm run paths"],
   ["unit_golden", "npm run test:coverage"],
-  ["content", "npm run content:validate"],
   ["build", "npm run build"],
   ["size_budget", "npm run size-budget"],
   ["build_web", "npm run build:web"],

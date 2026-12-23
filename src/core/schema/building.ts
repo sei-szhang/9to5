@@ -202,7 +202,7 @@ export const connectorSchema = z.strictObject({
 const placedOnFloor = z.strictObject({ floorId: idSchema, position: vec2Schema });
 const roomRef = z.strictObject({ floorId: idSchema, roomId: idSchema });
 
-/** Gameplay anchors (`GameplayMarkers`). `extra` is open for content packs (doc 13 §5). */
+/** Gameplay anchors (`GameplayMarkers`). `extra` is open for free-form data. */
 export const markersSchema = z.strictObject({
   spawn: placedOnFloor.optional(),
   startDesks: z.array(

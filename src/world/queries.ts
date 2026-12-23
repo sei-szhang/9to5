@@ -11,7 +11,7 @@ export function roomAt(model: FloorModel, p: Vec2): RoomInfo | undefined {
   return n > 0 ? model.rooms[n - 1] : undefined;
 }
 
-/** Rooms matching a predicate (content packs build selectors on top, doc 13). */
+/** Rooms matching a predicate. */
 export function roomsWhere(model: FloorModel, selector: (room: RoomInfo) => boolean): RoomInfo[] {
   return model.rooms.filter(selector);
 }

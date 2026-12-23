@@ -17,7 +17,7 @@ a good score.
 | **Play**               | Pick a scenario, an avatar and a variant, and start.         |
 | **Scenario Inspector** | Look inside a scenario, check it, edit it or make a new one. |
 | **Manual**             | This manual.                                                 |
-| **Settings**           | LLM API, display, sound, day length and stored data.         |
+| **Settings**           | LLM API, display, sound, game speed and stored data.         |
 | **About**              | Version, what your browser can do, diagnostics and the log.  |
 
 9to5 is one HTML file that runs in your browser, preferably Chrome or Edge. Nothing is sent
@@ -102,16 +102,18 @@ avatar you play.
 ![The screen during a run, with its seven parts numbered](screenshots/screen.webp)
 
 1. **Avatar** (top left): click it, or press **H**, for your character sheet.
-2. **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars.
+2. **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars and a mail
+   icon. A red dot on it means unread mail, which you read at your computer.
 3. **Tracker** (under them): today's objectives as bars, and your open epics and tasks. Click it for
    the task list. A button beside the minimap's hides it.
-4. **Minimap** (top right, under the floor and room name): click it for the full map. Above it are
+4. **Minimap** (top right, under the room name, with the floor named inside it): click it for the
+   full map. Above it are
    the **camera buttons**: first person, reset the camera, lock the camera behind you, the minimap
    and the tracker.
 5. **Chat window** (above the Menu): four tabs. **Chat** is what was said, **Notifications** (blue)
    is what asks for you, such as mail and meetings, **Updates** (green) is what happened, such as
    rewards and unlocks, and **Events** lists those two together. Notices also pop up at the bottom
-   right (at the top on a phone).
+   right.
 6. **Menu** (bottom left): Map, **Tasks (n)** with your open tasks, Calendar, People, Me (your
    character sheet), Chat and Settings. A **!** on Calendar and Menu means a new meeting invitation.
 7. **Clock** (bottom): the day, the time and how much of the workday has passed.
@@ -121,13 +123,17 @@ The arrow under you is white until your social capital changes, then takes the c
 Every popup and window closes with the **×** at its top right, or **Esc**.
 
 On a phone or a small window the screen is more compact and the chat window starts closed; open it
-from the Menu. You can change the size of buttons and windows with **UI scale** in Settings.
+from the Menu. A first-person joystick sits above the Menu button. You can change the size of
+buttons and windows with **UI scale** in Settings.
+
+The menus and game windows are light or dark as your device is.
 
 ### Sound
 
 Menus play music, with a small player at the bottom right: previous, play or pause, next, repeat,
 shuffle and mute. In a run a scenario may set music for each floor. Doors, lifts, mail, rewards and
-other events have sound effects, and coworkers greet you in wordless voices. A browser starts sound
+other events have sound effects, so do apps, window tabs, collectibles, items you pick up and the
+minigames, and coworkers greet you in wordless voices. A browser starts sound
 at your first click, tap or key. **Settings → Audio** mutes everything or sets the volume of music,
 effects and voices.
 
@@ -135,10 +141,10 @@ effects and voices.
 
 ![The character sheet's Identity tab](screenshots/character-sheet.webp)
 
-Its window is called **Me**. It has four tabs. **Identity** shows your looks, your Reputation and
-your social capital. **Inventory** lists what you carry now, your collectibles, and a log of
-pick-ups, deliveries and drops. **Encounters** is who you have dealt with. **Stats** has your
-numbers. When **Task Help Request** is ready again shows at the top.
+Its window is called **Me**. **Identity** shows your looks, your Reputation and your social
+capital. **Inventory** lists what you carry now and a log of pick-ups, deliveries and drops.
+**Collectibles**, where a scenario has any, shows what you have found. **Encounters** is who you have
+dealt with. **Stats** has your numbers. When **Task Help Request** is ready again shows at the top.
 
 ### Marks overhead
 
@@ -167,8 +173,8 @@ sideways with Q and E. On a touch screen a joystick appears on the left. Right-d
 
 Click stairs, an elevator or its round icon to change floor; an elevator asks which floor. Every
 floor loads when the run starts. A door opens only when you head through it, and what is inside a
-room stays hidden until you have opened it, unless the door has a window. Walls between you and the
-camera turn see-through. When you click to walk, a ring marks where you are going and a dotted line
+room stays hidden until you have opened it. A door with a window shows you a slice of the room.
+Walls between you and the camera turn see-through. When you click to walk, a ring marks where you are going and a dotted line
 shows the way.
 
 ### Pictures
@@ -186,12 +192,12 @@ other floors.
 ![The full map with the popup of the stairs: Go to floor, or Go here](screenshots/map.webp)
 
 A floor you have not visited shows only its outline and task goals, though the search still lists
-its rooms. A bar shows how much of each floor you have explored. Each floor button has a dot, with words under the map: green for
-unlocked, yellow for unknown, red for locked. A lock you have not met yet is only found out when you
-walk to the stairs or elevator.
+its rooms. A bar shows how much of the floor you have explored. Choose a floor from the list at the
+top: it says **(unknown)** or **(locked)** after a floor's name where that applies, with a **?** for
+a task goal, and a line says the floor's status. A lock you have not met yet is only found out when
+you walk to the stairs or elevator.
 
-A key under the map names every symbol. A building with many floors has a floor list in place of
-the floor buttons.
+A key under the map names every symbol.
 
 | On the map      | Meaning                                                     |
 | --------------- | ----------------------------------------------------------- |
@@ -209,8 +215,8 @@ the floor buttons.
 ![An object's dialog with Play and Practice](screenshots/object.webp)
 
 - **Rooms:** 1 EP for each room you first enter in a run, and 5 more for a whole floor.
-- **Collectibles:** they have no mark and are not on the maps. **Me → Inventory** shows a hint for
-  each you have not found. Finds are kept across runs.
+- **Collectibles:** they have no mark and are not on the maps. **Me → Collectibles** shows a hint
+  for each you have not found. Finds are kept across runs.
 - **Objects with games:** **Play** pays EP once a day; **Practice** is free. A **!** means today's
   game waits.
 
@@ -218,9 +224,10 @@ the floor buttons.
 
 <!-- help:objective -->
 
-A week is five workdays, 9:00 to 5:00. How long a day takes in real time is the **Work week
-length** setting (6 minutes a day unless you change it). The clock stops while you are in a
-meeting and at the end-of-day scorecard.
+A week is five workdays, 9:00 to 5:00. A day takes 6 real minutes at normal **Game speed**. The
+setting has five steps, from Very slow to Very fast, and speeds up or slows down everything that
+moves along with the clock, while minigame timers stay the same. The clock stops while you are at
+your computer, in a window or a meeting, and at the end-of-day scorecard.
 
 ![Morning at your desk, tasks and meetings, 5 PM scorecard, next day, Friday ends the week](diagrams/week.svg)
 
@@ -267,7 +274,8 @@ you can play the week again.
 ### Where tasks come from
 
 - **Inbox**: open it on your computer and pick a message. Some mail carries a task offer; a **!**
-  marks one that still has something to do, and mail from earlier days is grayed.
+  marks one that still has something to do, and mail from earlier days is grayed. An offer that
+  unlocks a door when you accept it says so.
 - **Coworkers**: click one to see what they offer today.
 - **Meetings**: their tasks happen inside the meeting.
 
@@ -331,8 +339,9 @@ text. It shows rewards, deadlines and what a task unlocks. Reopen or abandon a t
 ### Auto play and hints
 
 - **Hint** says what to do next and marks the place. It costs a help.
-- **Auto play** plays for you until you move or click. You still close each day's results. A run
-  that used it is not recorded: neither its EP nor its PP. The first start in a run asks you to
+- **Auto play** works toward the day's objectives until you move or click, and leaves other work
+  alone. A variant without objectives gets all its work done. You still close each day's results. A
+  run that used it is not recorded: neither its EP nor its PP. The first start in a run asks you to
   confirm.
 
 ### Help
@@ -367,7 +376,8 @@ your best Monday.
 
 Click a coworker to open their dialog. Depending on the day it holds a **work talk**, a **task
 offer**, a **meeting invite** or a delivery to hand over. Some coworkers walk around, and may take the stairs or elevator to other floors. They stop when
-you click them or chat to them. Some greet you once a day. Others stroll about their room.
+you click them or chat to them. Some greet you once a day, and they greet each other when one comes
+to see another. Others stroll about their room.
 
 Listen to those greetings: they can point to something worth seeing. If a work talk says that a look
 around could give you a better answer, there is a picture in the building that gives it away. Read it,
@@ -488,7 +498,8 @@ an app for the desktop, and the desktop for the game.
 
 ## Saving and leaving
 
-Runs are **not saved**. A run lasts while its scenario is on screen. The **Saves** tab in the
+Runs are **not saved**. A run lasts while its scenario is on screen, and going back or closing the
+tab asks first where the browser allows it. The **Saves** tab in the
 in-game Settings lets you go back to an earlier morning of the same run, with the chat window as it
 was then.
 
@@ -510,7 +521,7 @@ change as you pick them, and closing without saving puts them back. **Restore de
 | **Display**             | Quality, low walls, camera turn speed, performance stats, UI scale                   |
 | **Audio**               | Mute all sound; music, effects and voice volumes                                     |
 | **LLM API**             | Server address, key, model (**Get models** lists them), timeout, **Test connection** |
-| **Game**                | Work week length (applies to the next run)                                           |
+| **Game**                | Game speed                                                                           |
 | **Log** (in a run)      | Filter the game log, copy it or export it                                            |
 | **Data** (main menu)    | What this browser keeps for 9to5, with a reset per kind or for everything            |
 
@@ -569,7 +580,8 @@ It lists every scenario and whether its parts are there.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
 - The Library's **Minigames** tab has a tab for every game, with the built-in levels and the
   scenario's own. **Preview** there plays them with **Help** and **Restart**; nothing is scored.
-- The Library's **Audio** element has a **Preview** that plays each clip, and a **Create from AI** with
+- The Library's **Audio** element has a **Preview** that lists music and sounds apart, with each
+  clip's length and size, and plays it, and a **Create from AI** with
   one prompt per sound file for any audio AI. The Manifest's **Sounds** says where each one plays.
 - Every element has a tab, even one the scenario has no file for. It opens empty; if you save
   content there, the file is created and added to the scenario.

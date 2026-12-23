@@ -12,6 +12,22 @@ export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
 export const UI_SCALES = ["auto", "80", "90", "100", "115", "130"] as const;
 
 /**
+ * Parts of the Play screen with a UI scale of their own (SCR-1462). "auto" follows the master
+ * scale; a percentage multiplies it.
+ */
+export const UI_AREAS = [
+  "topLeft",
+  "topRight",
+  "bottomLeft",
+  "bottomCenter",
+  "bottomRight",
+] as const;
+/** One of {@link UI_AREAS}. */
+export type UiArea = (typeof UI_AREAS)[number];
+
+const areaScale = z.enum(UI_SCALES).default("auto");
+
+/**
  * How fast a run plays (SCR-1110): the clock and everything that moves in the world run at this
  * factor of normal speed, so what fits into a game hour is the same at every setting.
  */
@@ -91,7 +107,17 @@ export const settingsSchema = z.object({
     .prefault({}),
   ui: z
     .object({
+      /** The master scale (SCR-250). */
       scale: z.enum(UI_SCALES).default("100"),
+      areas: z
+        .object({
+          topLeft: areaScale,
+          topRight: areaScale,
+          bottomLeft: areaScale,
+          bottomCenter: areaScale,
+          bottomRight: areaScale,
+        })
+        .prefault({}),
     })
     .prefault({}),
 });

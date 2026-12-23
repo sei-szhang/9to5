@@ -264,7 +264,7 @@ export function PlayRoute(props: {
     <PlayScreen
       spec={state.spec}
       title={state.title}
-      graphics={{ ...look.graphics, uiScale: look.ui.scale } satisfies PlayGraphics}
+      graphics={{ ...look.graphics, ui: look.ui } satisfies PlayGraphics}
       volumes={look.audio}
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}

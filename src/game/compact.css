@@ -1,13 +1,32 @@
 /* UI scale and phone layout of the Play screen (SCR-250, SCR-251). */
 
-/* The HUD and the windows scale with the setting; the 3D view does not. */
+/*
+ * The HUD and the windows scale with the setting; the 3D view does not. Each area of the screen
+ * takes its own scale as --ui-scale, which its zoom and its own lengths read (SCR-1462); dialogs,
+ * menus and minigames keep the master.
+ */
+.play :is(.avatarhud, .tracker) {
+  --ui-scale: var(--ui-tl, 1);
+}
+.play .play__corner {
+  --ui-scale: var(--ui-tr, 1);
+}
+.play :is(.play__start, .chatwin) {
+  --ui-scale: var(--ui-bl, 1);
+}
+.play :is(.play__clock, .play__hint, .play__assist) {
+  --ui-scale: var(--ui-bc, 1);
+}
+.app:has(.play) .ui-toasts {
+  --ui-scale: var(--ui-br, 1);
+  zoom: var(--ui-scale);
+}
 .play
   :is(
     .avatarhud,
     .tracker,
     .play__corner,
     .chatwin,
-    .ww-toast,
     .play__clock,
     .play__start,
     .play__hint,
@@ -16,6 +35,14 @@
   ) {
   zoom: var(--ui-scale, 1);
 }
+/* The launcher is a menu: the master's size, whatever its button's is. */
+.play .play__start-list {
+  --ui-scale: var(--ui-master, 1);
+  zoom: calc(var(--ui-master, 1) / var(--ui-bl, 1));
+}
+.play .play__joystick {
+  zoom: var(--ui-joystick, 1);
+}
 
 /*
  * Popup bounds (SCR-960): every dialog, window, map and menu starts right below the player's HUD
@@ -23,8 +50,8 @@
  * in screen pixels, on .app so that the shell's modals and notices share them.
  */
 .app:has(.play) {
-  --popup-top: calc(var(--space-4) + 4.25rem * var(--ui-scale, 1) + var(--space-2));
-  --popup-bottom: calc(var(--space-4) + 2.75rem * var(--ui-scale, 1) + var(--space-2));
+  --popup-top: calc(var(--space-4) + 4.25rem * var(--ui-tl, 1) + var(--space-2));
+  --popup-bottom: calc(var(--space-4) + 2.75rem * var(--ui-bc, 1) + var(--space-2));
 }
 .play .play__dialog {
   box-sizing: border-box;
@@ -99,9 +126,10 @@
 
 @media (max-width: 40rem), (max-height: 30rem) {
   .play {
-    --clock-left: 5.5rem;
+    /* Right of the Menu button, whose scale may differ from the clock's. */
+    --clock-left: calc(5.5rem * var(--ui-bl, 1) / var(--ui-bc, 1));
     /* Stops well short of the right edge and the phone's rounded corner (SCR-1090). */
-    --clock-width: min(14rem, calc(100% - 5.5rem - var(--space-7)));
+    --clock-width: min(14rem, calc(100% - var(--clock-left) - var(--space-4)));
   }
 
   /* Also the object menu and the loading screen (SCR-861); the menu's place is in screen pixels. */
@@ -113,8 +141,8 @@
   }
 
   .app:has(.play) {
-    --popup-top: calc(2 * var(--space-2) + max(3.25rem * var(--ui-scale, 1), 50px));
-    --popup-bottom: calc(2 * var(--space-2) + 1.75rem * var(--ui-scale, 1));
+    --popup-top: calc(2 * var(--space-2) + max(3.25rem * var(--ui-tl, 1), 50px));
+    --popup-bottom: calc(2 * var(--space-2) + 1.75rem * var(--ui-bc, 1));
   }
 
   /* Tap targets of at least 24 px on screen, with little room around the text (SCR-1090). */
@@ -256,7 +284,10 @@
   }
   /* Above the joystick's height, which also clears a notice at the bottom right. */
   .play__hint {
-    bottom: calc(112px + 1.75rem + 3 * var(--space-2));
+    bottom: calc(
+      (112px * var(--ui-joystick, 1) + (1.75rem + 3 * var(--space-2)) * var(--ui-bl, 1)) /
+        var(--ui-scale, 1)
+    );
     width: max-content;
     max-width: 90%;
     text-align: center;
@@ -272,8 +303,11 @@
   }
   /* In first person the chat window and the hint keep clear of the joystick. */
   .play:has(.play__joystick) .chatwin {
-    left: calc(112px + 2 * var(--space-2));
-    width: min(26rem, calc(100% - 112px - 3 * var(--space-2)));
+    left: calc(112px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-2));
+    width: min(
+      26rem,
+      calc(100% - 112px * var(--ui-joystick, 1) / var(--ui-scale, 1) - 3 * var(--space-2))
+    );
   }
 
   /* Dialogs and windows use the whole width. */
@@ -443,7 +477,7 @@
 /* An upright phone shortens the clock bar to leave the corner to notices, which are slim there. */
 @media (max-width: 40rem) and (orientation: portrait) {
   .play {
-    --clock-width: min(12rem, calc(100% - 5.5rem - var(--space-7)));
+    --clock-width: min(12rem, calc(100% - var(--clock-left) - var(--space-4)));
   }
   .app:has(.play) .ui-toast {
     gap: var(--space-1);
@@ -466,12 +500,5 @@
   .app:has(.play :is(.computer, .play__scrim, [aria-modal="true"]))
     :is(.ui-toast--mail, .ui-toast--reward) {
     display: none;
-  }
-}
-
-/* A narrow upright phone has no room to enlarge the player block beside the minimap. */
-@media (max-width: 30rem) {
-  .play .avatarhud {
-    zoom: min(var(--ui-scale, 1), 1);
   }
 }

@@ -130,6 +130,14 @@ wide or 480 px high) every setting is shown at 80 % of that, so 100 % there is 0
 size. It covers text, dialogs and notices, on the Play screen and on the menu, Play list, Manual and
 Settings screens. The Scenario Inspector and Editor keep their size. The main menu is not shrunk.
 
+In a run, Settings → UI holds that **Master UI Scale** and a scale for the top left, top right,
+bottom left, center bottom and bottom right of the Play screen. An area's scale multiplies the
+master's; "Auto" follows the master. Dialogs, menus and minigames follow the master only. The top
+two blocks are held to what fits side by side.
+
+Notices start in the bottom right corner, level with the Menu button, and stack upward. Where the
+clock bar and the auto play or hint banner leave too little of that corner, they stand above them.
+
 At ≤ 640 px wide or ≤ 480 px high: one closer set of text sizes (about 11 px at the smallest, small
 headings), tight padding, small avatar and minimap, camera buttons three to a row, unlabeled social
 bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between

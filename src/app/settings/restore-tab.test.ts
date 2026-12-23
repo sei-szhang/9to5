@@ -24,7 +24,8 @@ describe("restoreTab (Restore defaults)", () => {
 
     const gfx = restoreTab(changed(), "graphics");
     expect(gfx.graphics).toEqual(defaultSettings().graphics);
-    expect(gfx.ui.scale).toBe(defaultSettings().ui.scale);
+    expect(gfx.ui.scale).toBe("115");
+    expect(restoreTab(changed(), "ui").ui).toEqual(defaultSettings().ui);
   });
 
   it("does not change the draft it is given", () => {

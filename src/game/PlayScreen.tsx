@@ -22,7 +22,7 @@ import {
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
-import { minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
+import { leadColor, minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
 import {
   useWorkWeekRun,
   WorkWeekLayer,
@@ -381,7 +381,7 @@ function useAssistedSession(
     setComputer: ww.setComputer,
     openMap: o.openMap,
     recap,
-    access: ww.run?.access,
+    ...runHandlers(ww.run),
     manual: () => {
       stop.current();
     },
@@ -955,6 +955,13 @@ interface SessionSetters {
   readonly access: WorkWeekRun["access"] | undefined;
   /** The player moved or clicked themselves. */
   readonly manual: () => void;
+  /** The color of the player's arrow and target (SCR-977). */
+  readonly playerColor: () => string;
+}
+
+/** What the session reads from the run: its locks and the player's color. */
+function runHandlers(run: WorkWeekRun | undefined): Pick<SessionSetters, "access" | "playerColor"> {
+  return { access: run?.access, playerColor: () => leadColor(run?.capitalLead) };
 }
 
 /** The 3D canvas, the minimap canvas and the session they host. */
@@ -1082,6 +1089,7 @@ function useGameSession(
           start: props.start,
           scene: props.scene,
           access: set.access,
+          playerColor: set.playerColor,
           onSpot: set.openSpot,
           onManual: set.manual,
           onGreet: set.greet,

@@ -585,6 +585,11 @@ try {
     .getByRole("group", { name: "Dependencies" })
     .getByRole("button", { name: "People" })
     .click();
+  // People open in their visual view too (SCR-1241).
+  await page.getByTestId("avatar-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  await page.getByRole("button", { name: "▶ Play voice" }).click();
+  await shot("5a4-people-view");
+  await page.getByRole("tab", { name: "Edit" }).click();
   await page.getByText("lib/people-bank.json").first().waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Assets" }).click();
 

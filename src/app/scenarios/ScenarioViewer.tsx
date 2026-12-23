@@ -16,6 +16,7 @@ import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { AiPane } from "./AiPane";
 import { byGame, dependenciesOf, peekFormat, peekGame, PUZZLE_BANK, tabLabels } from "./formats";
 import { AvatarEditor } from "./visual/AvatarEditor";
+import { PeopleViewer } from "./visual/PeopleViewer";
 import { BuiltInPreviewTab, PuzzlePreviewTab } from "./PuzzlePreviewTab";
 import { checkVersions, type VersionProblem } from "./versions";
 import { JsonFile } from "./JsonFile";
@@ -1156,6 +1157,8 @@ function EditPane(
   );
 }
 
+const PEOPLE_BANK = "9to5-people-bank";
+
 /** The sub-tabs of one element: what can be done with its file and its binaries. */
 function subTabs(
   format: string | undefined,
@@ -1165,7 +1168,9 @@ function subTabs(
 ): { id: FileSub; label: string; dirty: boolean }[] {
   return [
     // The first sub-tab is the one shown: an element with a complete visual editor opens in it.
-    ...(format === AVATARS_FORMAT ? [{ id: "visual" as const, label: "Visualize", dirty }] : []),
+    ...(format === AVATARS_FORMAT || format === PEOPLE_BANK
+      ? [{ id: "visual" as const, label: "Visualize", dirty }]
+      : []),
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
     ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
     ...(glb ? [{ id: "glb" as const, label: "GLB", dirty: glb.unsaved.size > 0 }] : []),
@@ -1226,6 +1231,8 @@ function SubBody(
           readOnly={props.readOnly}
           onAdd={glb.onAdd}
         />
+      ) : sub === "visual" && format === PEOPLE_BANK ? (
+        <PeopleViewer key={current} {...props} file={current} />
       ) : sub === "visual" ? (
         <AvatarEditor key={current} {...props} file={current} />
       ) : sub === "preview" && built !== undefined ? (

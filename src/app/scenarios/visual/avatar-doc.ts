@@ -1,3 +1,4 @@
+import type { PersonSound } from "../../../core";
 /**
  * The edits of the visual avatar editor (SCR-700) as pure functions on the JSON documents, so the
  * fields it does not show are kept and a value put back to its default is left out again.
@@ -114,6 +115,12 @@ export function retargetVariants(
 /** One look set; `person` is created when the avatar had none. */
 export function withLook(a: AvatarEntry, key: string, value: unknown): AvatarEntry {
   return { ...a, person: { ...a.person, [key]: value } };
+}
+
+/** Gender and voice set; a missing one keeps what was there. */
+export function withSound(a: AvatarEntry, sound: PersonSound): AvatarEntry {
+  const set = Object.fromEntries(Object.entries(sound).filter(([, v]) => v !== undefined));
+  return { ...a, person: { ...a.person, ...set } };
 }
 
 /** The adjustment of Reputation or one social axis; 0 leaves it out. */

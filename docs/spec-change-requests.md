@@ -2434,3 +2434,20 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   those voices fall back to the wordless ones.
 - Reason: human asked for it; the clips are from the free plan (non-commercial, credit required).
 - Impact on other modules / phases: `game`, `workweek`.
+
+## SCR-1240: Voices easy to hear and set
+
+- Spec sections affected: 04-scenario-format.md, 06-screens-and-editor.md.
+- Change: the start popup plays the preselected avatar as it opens; the avatar editor shows Voice
+  above Looks with a Play voice button, which also plays a random voice. These previews use an audio
+  element, as the Sounds tab does.
+- Reason: human could not find the fields or hear the avatar.
+- Impact on other modules / phases: `app`.
+
+## SCR-1241: Visualize view for People
+
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: Library → People opens in a view of each coworker's figure, portrait, title, personality
+  and manner, with Gender, Greeting and Play voice.
+- Reason: human asked for a preview.
+- Impact on other modules / phases: `app`.

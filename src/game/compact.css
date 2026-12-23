@@ -287,6 +287,21 @@
   }
 }
 
+/* A sideways phone: a game window keeps its title bar and margins thin, so that the game fits
+   between the popup lines without scrolling (SCR-962). */
+@media (max-height: 30rem) {
+  .play .ww-panel--full {
+    border-width: 2px;
+  }
+  .play .ww-panel--full .computer__bar {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .play .ww-panel--full .ww-panel__body {
+    padding: var(--space-1) var(--space-2);
+  }
+}
+
 /* Upright phones: the Sudoku pad goes under the board. */
 @media (max-width: 40rem) and (orientation: portrait) {
   .ww-sudoku {

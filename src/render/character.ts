@@ -13,6 +13,38 @@ export interface CharacterPose {
   readonly phase: number;
 }
 
+/** A white edge under the facing arrow, reaching a little past both sides of its outline. */
+function arrowRim(): THREE.Mesh {
+  const shape = new THREE.Shape();
+  shape.moveTo(0.67, 0);
+  shape.lineTo(-0.405, 0.448);
+  shape.lineTo(-0.19, 0);
+  shape.lineTo(-0.405, -0.448);
+  shape.closePath();
+  const hole = new THREE.Path();
+  hole.moveTo(0.4, 0);
+  hole.lineTo(-0.235, 0.263);
+  hole.lineTo(-0.065, 0);
+  hole.lineTo(-0.235, -0.263);
+  hole.closePath();
+  shape.holes.push(hole);
+  const rim = new THREE.Mesh(
+    new THREE.ShapeGeometry(shape),
+    new THREE.MeshBasicMaterial({
+      color: "#FFFFFF",
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: ARROW_OPACITY,
+      depthWrite: false,
+    }),
+  );
+  rim.name = "arrow-rim";
+  rim.rotation.x = -Math.PI / 2;
+  rim.position.y = 0.017;
+  rim.renderOrder = -1;
+  return rim;
+}
+
 /** The arrow lets what is under it show through. */
 export const ARROW_OPACITY = 0.75;
 
@@ -91,6 +123,16 @@ export class Character {
       o.castShadow = true;
     });
     this.root.add(facingArrow(accentColor));
+  }
+
+  /**
+   * Repaints the arrow under them, with a white rim around it so that even the neutral grey shows
+   * on a grey floor (SCR-977).
+   */
+  setAccent(color: string): void {
+    if (!this.root.getObjectByName("arrow-rim")) this.root.add(arrowRim());
+    const arrow = this.root.getObjectByName("facing-arrow") as THREE.Mesh | undefined;
+    (arrow?.material as THREE.MeshBasicMaterial | undefined)?.color.set(color);
   }
 
   /** Places the character and plays its animation (walk phase comes from distance walked). */

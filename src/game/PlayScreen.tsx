@@ -23,7 +23,7 @@ import {
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
-import { minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
+import { leadColor, minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
 import {
   useWorkWeekRun,
   WorkWeekLayer,
@@ -147,7 +147,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     ...spotHandlers(props, recap, ww, sounds),
     greet: greet.say,
     recap,
-    access: ww.run?.access,
+    ...runHandlers(ww.run),
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
@@ -891,6 +891,13 @@ interface SessionSetters {
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: WorkWeekRun["access"] | undefined;
+  /** The color of the player's arrow and target (SCR-977). */
+  readonly playerColor: () => string;
+}
+
+/** What the session reads from the run: its locks and the player's color. */
+function runHandlers(run: WorkWeekRun | undefined): Pick<SessionSetters, "access" | "playerColor"> {
+  return { access: run?.access, playerColor: () => leadColor(run?.capitalLead) };
 }
 
 /** The 3D canvas, the minimap canvas and the session they host. */
@@ -976,6 +983,7 @@ function fetchHandlers(
       if (what !== "") notify(`You picked up: ${what}.`);
       // A task played at this object opens here (SCR-570).
       if (used?.task) ww.setModal({ t: "task", id: used.task.id, atPlace: true });
+      else if (run?.objectTask(id)) ww.setModal({ t: "object", id });
       else if (what === "") notify("There is nothing here for your tasks.");
     },
     enterRoom: (floorId, roomId) => {
@@ -1017,6 +1025,7 @@ function useGameSession(
           start: props.start,
           scene: props.scene,
           access: set.access,
+          playerColor: set.playerColor,
           onSpot: set.openSpot,
           onGreet: set.greet,
           onSound: set.sound,
@@ -1539,6 +1548,8 @@ interface PlayWorkWeek {
   readonly setComputer: (open: boolean) => void;
   /** The image bank's pictures by id, for a picture's popup (SCR-550). */
   readonly images: ReadonlyMap<string, string> | undefined;
+  /** The model shown in an object's dialog (SCR-1052). */
+  readonly objectModel: SessionScene["objectModel"];
   /** Opens a coworker's panel. */
   readonly openSpot: (id: string) => void;
 }
@@ -1561,12 +1572,16 @@ function usePlayWorkWeek(
     setModal({ t: "coworker", id });
   };
   const images = props.scenario?.images;
-  return { run, modal, setModal, computer, setComputer, images, openSpot };
+  const objectModel = props.scene?.objectModel;
+  return { run, modal, setModal, computer, setComputer, images, objectModel, openSpot };
 }
 
 /** What the Work Week layer needs of the open panel. */
-function layerModal(ww: PlayWorkWeek): Pick<PlayWorkWeek, "modal" | "setModal" | "images"> {
-  return { modal: ww.modal, setModal: ww.setModal, images: ww.images };
+function layerModal(
+  ww: PlayWorkWeek,
+): Pick<PlayWorkWeek, "modal" | "setModal" | "images" | "objectModel"> {
+  const { modal, setModal, images, objectModel } = ww;
+  return { modal, setModal, images, objectModel };
 }
 
 /** The scenario's people and floor names, for the People directory. */

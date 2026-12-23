@@ -14,6 +14,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
   D-1050).
 - Less text on Settings, character and day screens: objective bars, plain-word character sheet, a
   Display and an LLM API tab, no units setting, no sandbox check (SCR-980 to 985, D-1030, D-1031).
+- Objects in rooms offer minigames: a little EP once a day and free practice, with a built-in model
+  per game (SCR-1050 to 1052, D-1100).
 - MIT license, and project rules on violence, real people and real building data (SCR-940, D-990).
 - Music and sound effects: an audio bank and a sound layout, volume settings, and audio prompts in
   Create from AI (SCR-820, D-870).

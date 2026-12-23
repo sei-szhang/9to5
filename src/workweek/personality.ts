@@ -1,6 +1,7 @@
 import {
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
+  type CapitalLead,
   type SocialAxis,
   type SocialQuestion,
   type SocialRanges,
@@ -168,4 +169,9 @@ export function pinnedPromptIds(placements: readonly CoworkerPlacement[]): Reado
       ),
     ),
   );
+}
+
+/** The player's color: the leading capital's, or a neutral type's grey (SCR-977). */
+export function leadColor(lead: CapitalLead | undefined): string {
+  return lead?.top ? SOCIAL_AXIS_INFO[lead.top].color : NEUTRAL_COLOR;
 }

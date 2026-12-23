@@ -3,6 +3,7 @@ import type { ComponentChildren, JSX } from "preact";
 import { useContext, useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
   boxShape,
+  isPractice,
   isFilled,
   setCell,
   type Board,
@@ -51,7 +52,7 @@ export function UnlockLine(props: {
 export { HelpButton };
 
 /** A modal panel in the computer's style. */
-function Panel(props: {
+export function Panel(props: {
   readonly title: string;
   readonly onClose: () => void;
   readonly children: ComponentChildren;
@@ -826,6 +827,7 @@ export function Sudoku({
       <HelpButton
         run={run}
         active={active}
+        free={isPractice(attempt)}
         effect="Fills in most of the board."
         onAsking={setAsking}
         onConfirm={() => {

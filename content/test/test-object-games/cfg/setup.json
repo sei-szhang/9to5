@@ -1,0 +1,423 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "test-object-games-setup",
+  "buildingId": "fb-full-scenario-test",
+  "coworkerPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": [],
+  "objectTasks": [
+    {
+      "placementId": "obj-sudoku",
+      "name": "Whiteboard Grid",
+      "lines": [
+        "Someone left me half solved. In marker. Permanent marker.",
+        "Four numbers. Four boxes. No excuses."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-inbox-sort",
+      "name": "The Paper Mountain",
+      "lines": [
+        "Urgent on the left, later on the right, never is not a tray."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-cable-connect",
+      "name": "Patch Panel 7",
+      "lines": [
+        "Somebody unplugged me \"to check something\"."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-stapler-timing",
+      "name": "Big Red",
+      "lines": [
+        "I have stapled things you would not believe."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-spreadsheet-sum",
+      "name": "Sum Old Calculator",
+      "lines": [
+        "I can count to eight digits. Can you?"
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-meeting-memory",
+      "name": "The Face Board",
+      "lines": [
+        "Everyone on me has asked you to remember their name."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-copier-jam",
+      "name": "Old Chompy",
+      "lines": [
+        "Paper jam in tray 2. There is no tray 2.",
+        "Feed me. Gently."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-coffee-run",
+      "name": "Sir Drips-a-Lot",
+      "lines": [
+        "Three cups, one hallway, no lids."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-spot-the-typo",
+      "name": "The Last Typewriter",
+      "lines": [
+        "I never had spell check, and it shows."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    },
+    {
+      "placementId": "obj-calendar-tetris",
+      "name": "The Wall Planner",
+      "lines": [
+        "Tuesday is full. Tuesday has always been full."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    }
+  ]
+}

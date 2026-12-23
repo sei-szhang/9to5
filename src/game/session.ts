@@ -62,7 +62,7 @@ import {
   type MapCommand,
   type MapSources,
 } from "./map-info";
-import { GreetingWatcher, inSameRoom, type AccessState } from "../workweek";
+import { GreetingWatcher, inSameRoom, NEUTRAL_COLOR, type AccessState } from "../workweek";
 import {
   connectorStates,
   doorFrames,
@@ -332,6 +332,8 @@ export interface SessionOptions {
   readonly onDayEnd?: (day: number) => void;
   /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-039). */
   readonly stats?: RunStats;
+  /** The color of the player's arrow and target; neutral grey when unset (SCR-977). */
+  readonly playerColor?: () => string;
 }
 
 /** An open object info menu and the screen point (client pixels) it was opened at. */
@@ -529,6 +531,15 @@ export class GameSession {
         if (!px) return undefined;
         const r = canvas.getBoundingClientRect();
         return [r.left + px[0], r.top + px[1]];
+      },
+      /** An item or object with a game: where to stand and its client pixel (SCR-1052). */
+      pickup: (id: string) => {
+        const spot = this.options.scene?.pickups.find((p) => p.id === id);
+        const px = spot && this.renderer.screenOf(spot.position, 0.8);
+        if (!spot) return undefined;
+        const r = canvas.getBoundingClientRect();
+        const screen: Vec2 | undefined = px ? [r.left + px[0], r.top + px[1]] : undefined;
+        return { approach: spot.approach, label: spot.label, screen };
       },
       /** Client pixel of the start computer, or undefined when it is off screen. */
       stationScreen: (): Vec2 | undefined => {
@@ -873,6 +884,7 @@ export class GameSession {
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
     if (near) this.discovery.encounter([landingKey(this.sim.model.floorId, near.connectorId)]);
     this.syncLocks();
+    this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
     const dt = this.frameDt(now);
     this.updateFirstPerson(blocked ? 0 : dt);
     if (this.chatAim) {

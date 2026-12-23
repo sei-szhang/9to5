@@ -186,7 +186,7 @@
 
   /* Top right: a small minimap with the camera buttons two by two. */
   .play__corner {
-    top: var(--space-2);
+    top: 2px;
     right: var(--space-2);
     width: 7rem;
   }
@@ -207,12 +207,14 @@
   .play__corner {
     gap: var(--space-1);
   }
-  .play__place {
-    padding: var(--space-1) var(--space-2);
-    font-size: var(--text-xs);
-  }
   .play__floor {
     font-size: var(--text-xs);
+  }
+  /* Small enough that a long room name leaves most of the small map in sight. */
+  .play__room {
+    padding: 0 var(--space-1);
+    font-size: 0.625rem;
+    line-height: 1.2;
   }
 
   /* Bottom: Menu and clock in one row, then the chat window. */

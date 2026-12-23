@@ -529,8 +529,9 @@ change as you pick them, and closing without saving puts them back. **Restore de
 ### Connecting a language model
 
 The model is optional. 9to5 talks to any server with an OpenAI-compatible API, including one on
-your own computer. It is used for chat with coworkers, social scoring and AI Chat. The key is kept
-in this browser.
+your own computer. It is used for chat with coworkers, social scoring and AI Chat. The key stays
+on your device and goes only to your server. It is remembered after closing or reloading only if you
+tick **Remember key on this device**, which saves it unencrypted in this browser.
 
 ## The Scenario Inspector
 

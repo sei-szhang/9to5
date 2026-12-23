@@ -166,8 +166,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { props, events } = useEventfulProps(rawProps, hud);
   const o = useOverlayState(props.scenario !== undefined);
   const { paused, setPaused, chatOpen, menu, setMenu } = o;
-  useApplySettings(props, session);
-  const uiScale = useUiScale(props.graphics.uiScale);
+  const uiScale = useApplySettings(props, session);
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const sounds = useSounds(props.scenario, ww.run, props.volumes);
@@ -1249,15 +1248,19 @@ function greetingHooks(set: SessionSetters) {
   return { onGreet: set.greet, onPeerGreet: set.peerGreet };
 }
 
-/** Display settings and the game speed reach a running session at once (SCR-1110). */
+/**
+ * Display settings and the game speed reach a running session at once (SCR-1110); returns the
+ * interface scale.
+ */
 function useApplySettings(
   props: PlayScreenProps,
   session: { current: GameSession | undefined },
-): void {
+): string | number {
   useApplyGraphics(props.graphics, session);
   useEffect(() => {
     session.current?.setSpeed(props.speed ?? 1);
   }, [props.speed]);
+  return useUiScale(props.graphics.uiScale);
 }
 
 /** Floor and room name sit on top of the minimap as one corner block (D-057). */

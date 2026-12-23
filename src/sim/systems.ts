@@ -107,7 +107,8 @@ function movementSystem(sim: Simulation, dt: number): void {
   const anim = e.animation.get(id);
   if (!motion || !intent || !t || !anim) return;
   const c = sim.config;
-  const speed = intent.hurry ? c.hurrySpeed : c.walkSpeed;
+  const pace = id === sim.player ? sim.pace() : 1;
+  const speed = (intent.hurry ? c.hurrySpeed : c.walkSpeed) * pace;
   const desired = desiredVelocity(sim, intent.moveDir, speed);
   const dv: Vec2 = [desired[0] - motion.vel[0], desired[1] - motion.vel[1]];
   const dvLen = Math.hypot(dv[0], dv[1]);

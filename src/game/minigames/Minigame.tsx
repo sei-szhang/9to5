@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { isPractice, rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
 import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
+import { bonusSeconds } from "../perks-in-play";
 import { Board } from "./Board";
 import { GameWords, useBacking } from "./looks";
 
@@ -90,6 +91,7 @@ export function Minigame({
         seed={g.seed}
         helped={g.helped}
         waiting={asking}
+        bonus={bonusSeconds(run)}
         over={!active}
         saved={g.progress}
         save={(p) => {

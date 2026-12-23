@@ -7,15 +7,45 @@
   "finishBonus": 0.2,
   "perks": [
     {
+      "id": "brisk-walk"
+    },
+    {
+      "id": "second-wind"
+    },
+    {
+      "id": "back-to-work"
+    },
+    {
+      "id": "room-hop"
+    },
+    {
+      "id": "express-pass"
+    },
+    {
+      "id": "insiders-map"
+    },
+    {
       "id": "process-of-elimination",
       "name": "Process of elimination",
       "costEp": 25
+    },
+    {
+      "id": "early-word"
+    },
+    {
+      "id": "treasure-sense"
+    },
+    {
+      "id": "hold-the-door"
     },
     {
       "id": "grace-period"
     },
     {
       "id": "two-in-the-tank"
+    },
+    {
+      "id": "extra-seconds"
     },
     {
       "id": "quick-recharge"
@@ -25,6 +55,12 @@
     },
     {
       "id": "first-impression"
+    },
+    {
+      "id": "projecting-voice"
+    },
+    {
+      "id": "people-greeter"
     },
     {
       "id": "thick-skin"

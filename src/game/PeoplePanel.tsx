@@ -8,7 +8,7 @@ import {
   type SocialAxis,
   type WorkWeekRun,
 } from "../workweek";
-import { CloseButton } from "../ui";
+import { Button, CloseButton } from "../ui";
 import { isKey } from "./keybindings";
 import { directory, filterByCapital, searchDirectory, type DirectoryPerson } from "./people";
 import { isCompactScreen } from "./ui-scale";
@@ -56,11 +56,38 @@ function CapitalFilters(props: {
   );
 }
 
+/** People greeter's button: walks to the person, or says what unlocks it (SCR-1300). */
+function WalkThere(props: {
+  readonly run: WorkWeekRun;
+  readonly id: string;
+  readonly walkTo: ((id: string) => void) | undefined;
+  readonly onClose: () => void;
+}): JSX.Element | null {
+  const { walkTo } = props;
+  const lock = props.run.perkLock("people-greeter");
+  if (!walkTo || (!props.run.hasPerk("people-greeter") && lock === undefined)) return null;
+  return (
+    <span title={lock}>
+      <Button
+        variant="secondary"
+        disabled={lock !== undefined}
+        onClick={() => {
+          props.onClose();
+          walkTo(props.id);
+        }}
+      >
+        Walk there
+      </Button>
+    </span>
+  );
+}
+
 /** The People directory (P): a searchable list of everyone in the scenario. */
 export function PeoplePanel(props: {
   readonly run: WorkWeekRun;
   readonly people: readonly DirectoryPerson[];
   readonly floorName: (floorId: string) => string;
+  readonly walkTo?: (id: string) => void;
   readonly onClose: () => void;
 }): JSX.Element {
   useRun(props.run);
@@ -121,6 +148,12 @@ export function PeoplePanel(props: {
                     <li key={a}>{a}</li>
                   ))}
                 </ul>
+                <WalkThere
+                  run={props.run}
+                  id={p.id}
+                  walkTo={props.walkTo}
+                  onClose={props.onClose}
+                />
               </li>
             ))}
           </ul>

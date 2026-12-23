@@ -213,7 +213,8 @@
         "pictures": "cfg/pictures.json",
         "endings": "cfg/endings.json",
         "sounds": "cfg/sounds.json",
-        "collectibles": "cfg/collectibles.json"
+        "collectibles": "cfg/collectibles.json",
+        "perks": "cfg/perks.json"
       }
     }
   ]

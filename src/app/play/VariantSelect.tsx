@@ -162,6 +162,12 @@ function Avatars(props: {
   );
 }
 
+/** "Best 40 PP, furthest day 3", and the perks it was scored with. */
+function bestText({ pp, day, perks }: BestScore): string {
+  const text = `Best ${String(pp)} PP, furthest day ${String(day)}`;
+  return perks ? `${text}, with ${perks.join(", ")}` : text;
+}
+
 function Detail(props: {
   readonly card: VariantCard;
   /** The starting values of the chosen combination; undefined while they are not known. */
@@ -180,9 +186,7 @@ function Detail(props: {
           </p>
         ) : null}
         {card.startsIn ? <p class="muted">Starts in {card.startsIn}</p> : null}
-        <p class="muted">
-          {best ? `Best ${String(best.pp)} PP, furthest day ${String(best.day)}` : "Not played yet"}
-        </p>
+        <p class="muted">{best ? bestText(best) : "Not played yet"}</p>
       </header>
       <Block heading="Background" text={card.background} />
       <Block heading="Your goal" text={card.goal} />

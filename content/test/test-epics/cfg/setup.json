@@ -44,10 +44,10 @@
       "id": "mira-at-office",
       "personId": "mira",
       "floorId": "f1-floor",
-      "spaceId": "f1-team-room",
+      "spaceId": "f1-office-west",
       "at": [
-        21.5,
-        3.5
+        6,
+        4.6
       ],
       "ambientPoolId": "review-ambient",
       "days": [
@@ -72,10 +72,10 @@
       "id": "sam-in-kitchen",
       "personId": "sam",
       "floorId": "f1-floor",
-      "spaceId": "f1-kitchen",
+      "spaceId": "f1-office-west",
       "at": [
-        12,
-        11
+        6.8,
+        2.2
       ],
       "ambientPoolId": "review-ambient",
       "days": [

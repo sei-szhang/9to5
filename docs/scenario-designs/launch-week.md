@@ -440,9 +440,9 @@ Added during the design review:
 - **Personality types:** each type raises one capital and has its color, and the directory reveals it on first sight. Each person can have their own greetings, work talks and manner of speaking.
 - **AI chat:** the offline questions stay available when a model is connected, plus one scored chat per person per day. The chat scores within the range of the person’s questions.
 
-## Second variant: The Relative (proposed)
+## Second variant: The Relative (approved, not built)
 
-**Not approved and not built.** A harder week for a player who knows the first one, or has perks.
+**Approved by the human on 2026-12-23. To be built after perks, the docs and the human’s test play.** A harder week for a player who knows the first one, or has perks.
 You are distantly related to Winifred, and everyone assumes that is how you got the job. It works
 with every avatar. The building, people, mail, doors, meetings, tasks and games stay the same, so it
 is only new settings, a welcome text and, later, a few lines of dialog that doubt you.

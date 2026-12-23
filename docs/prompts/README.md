@@ -1,0 +1,39 @@
+# Documents that brief other AIs
+
+Everything written in this project for another AI to read, and where it lives. Files the app or its
+tests read stay next to the code that uses them; this page is the one list of all of them.
+
+## For an AI that adds content to the game
+
+| Document                                                                                                      | Brief for                                                               | Where the player gets it                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [Create from AI instructions](../../src/app/scenarios/ai-prompts.ts)                                          | Writing one element of a scenario, or a whole one                       | Scenario Editor, **Create from AI**. [The package](../../src/app/scenarios/ai-pack.ts) adds the schemas, examples and current files |
+| [Best practices for scenario design](../scenario-designs/best-practices.md)                                   | Designing a scenario that is good to play                               | `BEST-PRACTICES.md` in the whole-scenario package                                                                                   |
+| [Blueprint spec](../blueprint-spec/README.md) and [authoring handoff](../blueprint-spec/authoring-handoff.md) | Turning floor plans into a building file                                | Create from AI on the Blueprint tab packs the schema and example                                                                    |
+| [Sound file prompts](../../src/app/scenarios/sound-list.ts)                                                   | Making the music, effects and greetings of a scenario with any audio AI | Audio element, **Create from AI**: one prompt per file, with technical requirements                                                 |
+
+[Scenario designs](../scenario-designs/README.md) are the approved design of each premade scenario.
+They are written for the human first; the best practices page is what the next AI gets.
+
+## Music briefs
+
+Kept as they were sent. The tracks in the repository are compressed further than the briefs ask.
+
+| Brief                                     | Made by            | Tracks in the game                                                                      |
+| ----------------------------------------- | ------------------ | --------------------------------------------------------------------------------------- |
+| [Main menu theme](main-menu-music.md)     | ChatGPT and Gemini | Clock In and First Light (ChatGPT); Desk Bell Routine and Before the First Cup (Gemini) |
+| [Launch Week theme](launch-week-music.md) | Gemini             | Wind-up Waltz. The optional floor versions in the brief are not used                    |
+
+## For an AI that builds the game
+
+| Document                                              | Use                                                                                               |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Implementation kickoff](implementation-kickoff.md)   | Given with the whole `docs/` folder to a model that is to build 9to5 again from the specification |
+| [Model comparison rubric](model-comparison-rubric.md) | Scores what different models build from the same kickoff                                          |
+
+Neither has been run against the current specification.
+
+## Keeping this in order
+
+- A new brief that the app or tests do not read goes in this folder. Add every new one to this page.
+- Never put real floor plans, or anything that describes a real building, in a brief.

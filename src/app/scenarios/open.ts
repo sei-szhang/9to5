@@ -11,6 +11,7 @@ import {
   type ScenarioPackage,
 } from "../../workweek";
 import type { ScenarioFolder } from "./bundled";
+import { songClips } from "./song-clips";
 
 /** What a scenario folder opens as: a full scenario, a lone blueprint, or problems. */
 export type OpenedFolder =
@@ -92,7 +93,9 @@ export function openFolder(
         .filter(([k]) => k.startsWith(bankDir) && /\.glb$/i.test(k))
         .map(([k, v]) => [k.slice(bankDir.length), v] as const),
     );
-    return { kind: "scenario", scenario: load.scenario, assets };
+    const songs = songClips(folder, load.scenario);
+    const scenario = songs ? { ...load.scenario, songs } : load.scenario;
+    return { kind: "scenario", scenario, assets };
   }
   const planDoc = files.get(pkg.blueprint);
   if (planDoc === undefined) {

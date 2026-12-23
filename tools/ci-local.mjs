@@ -11,6 +11,7 @@ const JOBS = [
   ["content", "npm run content:validate"],
   ["build", "npm run build"],
   ["size_budget", "npm run size-budget"],
+  ["build_web", "npm run build:web"],
 ];
 
 const results = [];

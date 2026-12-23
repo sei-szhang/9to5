@@ -1,5 +1,6 @@
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { basename } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
@@ -34,6 +35,41 @@ function buildDate(): string {
   return `${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC`;
 }
 
+const MEDIA_SRC = "media-src data: blob:";
+
+/** In the web build, a sound file larger than this is downloaded when it plays (SCR-1280). */
+const SONG_BYTES = 200_000;
+
+/**
+ * The web build (`--mode web`, published on GitHub Pages): long sounds are files in `audio/`
+ * beside the page, imported as `./audio/<name>#<bytes>` instead of a data URL. Names do not change
+ * with the content, so a page left open across a publish still finds its songs.
+ */
+function songsBesideThePage(): Plugin {
+  const taken = new Map<string, string>();
+  return {
+    name: "nine-to-five:songs",
+    enforce: "pre",
+    load(id) {
+      const [file = "", query] = id.split("?");
+      if (query !== "inline" || !/\.(mp3|ogg|wav|m4a)$/i.test(file)) return undefined;
+      const bytes = readFileSync(file);
+      if (bytes.length <= SONG_BYTES) return undefined;
+      const scenario = /\/content\/(?:test|premade)\/([^/]+)\//.exec(file)?.[1];
+      const name = `audio/${scenario ? `${scenario}-` : ""}${basename(file)}`;
+      if ((taken.get(name) ?? file) !== file) this.error(`Two songs would be named ${name}.`);
+      taken.set(name, file);
+      this.emitFile({ type: "asset", fileName: name, source: bytes });
+      return `export default ${JSON.stringify(`./${name}#${String(bytes.length)}`)};`;
+    },
+    // The page may then play files from its own site, and from nowhere else.
+    transformIndexHtml: {
+      order: "post",
+      handler: (html) => html.replace(MEDIA_SRC, "media-src 'self' data: blob:"),
+    },
+  };
+}
+
 /**
  * Content Security Policy for the built file (doc 02 §8). `connect-src` allows any http(s)
  * origin because the LLM endpoint is configured at run time in Settings, after the policy is
@@ -46,7 +82,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   // The built-in tracks are data URLs, and the editor previews a sound from a blob (SCR-821).
-  "media-src data: blob:",
+  MEDIA_SRC,
   "connect-src 'self' data: blob: http: https:",
   "font-src 'none'",
   "object-src 'none'",
@@ -81,7 +117,7 @@ function renameHtml(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: "./",
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
@@ -93,17 +129,18 @@ export default defineConfig({
   worker: { format: "iife" },
   build: {
     target: "es2022",
-    outDir: "dist",
+    outDir: mode === "web" ? "dist/web" : "dist",
     emptyOutDir: true,
     assetsInlineLimit: Number.MAX_SAFE_INTEGER,
     chunkSizeWarningLimit: 30_000,
     reportCompressedSize: false,
   },
   plugins: [
+    mode === "web" && songsBesideThePage(),
     contentSecurityPolicy(),
     viteSingleFile({ removeViteModuleLoader: true }),
     renameHtml(),
   ],
   // Saving into content/user/ (a connected folder) must not hot-reload the page and lose edits.
   server: { port: 5173, watch: { ignored: ["**/content/user/**"] } },
-});
+}));

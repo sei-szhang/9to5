@@ -57,6 +57,8 @@ export interface Scenario {
   readonly rooms: ReadonlyMap<string, readonly string[]>;
   /** The audio clips whose files are there, by clip id (SCR-820). */
   readonly audio: ReadonlyMap<string, Uint8Array>;
+  /** Web build only: clips that are files beside the page, by clip id (SCR-1280). */
+  readonly songs?: ReadonlyMap<string, string>;
   /** The variant played (SCR-050): its id and the player's identity. */
   readonly variant?: PlayedVariant;
 }

@@ -2,6 +2,7 @@ import { Rng } from "../../core";
 import type { SoundCue } from "../../workweek";
 import type { UiSound } from "./builtin";
 import type { SoundPlan } from "./plan";
+import { fetchSong } from "./songs";
 
 /** How loud each kind of sound is, 0 to 1, and the switch for all of them. */
 export interface Volumes {
@@ -84,6 +85,8 @@ export class SoundPlayer {
         this.buses.set(bus, gain);
       }
       this.setVolumes(this.volumes);
+      // The web build downloads the music now, so changing floors does not wait for it.
+      for (const url of new Set(this.plan.songs)) void fetchSong(url);
       this.startMusic();
     }
     if (this.ctx.state === "suspended") void this.ctx.resume();
@@ -170,6 +173,9 @@ export class SoundPlayer {
     this.fadeOut();
     if (id === undefined) return;
     void this.buffer(id).then((buffer) => {
+      // A download that failed is tried again at the next change of floor.
+      if (!buffer && this.wanted === id && this.plan.songOf(id) !== undefined)
+        this.wanted = undefined;
       const bus = this.buses.get("music");
       if (!buffer || !bus || this.ctx !== ctx || this.wanted !== id || this.music?.id === id)
         return;
@@ -198,17 +204,25 @@ export class SoundPlayer {
     old.source.stop(ctx.currentTime + FADE_S);
   }
 
-  /** A decoded clip; undefined when the browser cannot play the file. */
+  /** A decoded clip; undefined when it cannot be downloaded or the browser cannot play it. */
   private buffer(id: string): Promise<AudioBuffer | undefined> {
     let found = this.buffers.get(id);
     if (!found) {
-      const bytes = this.plan.clips.get(id);
       const ctx = this.ctx;
+      const bytes = this.plan.clips.get(id);
+      const song = bytes ? undefined : this.plan.songOf(id);
       // decodeAudioData takes the buffer away, so it gets a copy.
-      found =
-        bytes && ctx
-          ? ctx.decodeAudioData(bytes.slice().buffer).catch(() => undefined)
+      const decode = (data: Uint8Array | undefined): Promise<AudioBuffer | undefined> =>
+        data && ctx
+          ? ctx.decodeAudioData(data.slice().buffer).catch(() => undefined)
           : Promise.resolve(undefined);
+      found =
+        song === undefined || !ctx
+          ? decode(bytes)
+          : fetchSong(song).then((data) => {
+              if (!data) this.buffers.delete(id);
+              return decode(data);
+            });
       this.buffers.set(id, found);
     }
     return found;

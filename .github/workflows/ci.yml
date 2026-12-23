@@ -163,6 +163,12 @@ jobs:
           echo "Built \`9to5.html\`: $(du -h dist/9to5.html | cut -f1), commit ${GITHUB_SHA::10}" >> "$GITHUB_STEP_SUMMARY"
       - name: Browser smoke test
         run: npm run smoke
+      # The page published on GitHub Pages, whose songs are files beside it (SCR-1280).
+      - name: Build and test the web version
+        shell: bash
+        run: |
+          npm run build:web
+          npm run smoke:web
       - name: Upload smoke screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -184,7 +190,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p _site
-          cp dist/9to5.html _site/index.html
+          cp dist/web/9to5.html _site/index.html
+          cp -r dist/web/audio _site/audio
           cp dist/9to5.html dist/9to5.html.sha256 _site/
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'

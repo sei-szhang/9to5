@@ -8,6 +8,7 @@ import {
   type SocialAxis,
   type WorkWeekRun,
 } from "../workweek";
+import { CloseButton } from "../ui";
 import { isKey } from "./keybindings";
 import { directory, filterByCapital, searchDirectory, type DirectoryPerson } from "./people";
 import { isCompactScreen } from "./ui-scale";
@@ -78,9 +79,7 @@ export function PeoplePanel(props: {
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
           <span>People</span>
-          <button type="button" class="computer__button" onClick={props.onClose}>
-            Close
-          </button>
+          <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
           <input

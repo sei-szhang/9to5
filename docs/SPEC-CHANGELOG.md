@@ -9,6 +9,9 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 - A tracker on screen shows the day's objectives and open tasks; the menu counts open tasks and
   marks a new meeting invitation (SCR-1030, SCR-1031, D-1080).
+- The Menu's windows are apps on the computer, with a company picture behind the desktop, click
+  sounds, grayed-out trivia answers and song progress on the music player (SCR-1000 to 1004,
+  D-1050).
 - Less text on Settings, character and day screens: objective bars, plain-word character sheet, a
   Display and an LLM API tab, no units setting, no sandbox check (SCR-980 to 985, D-1030, D-1031).
 - Objects in rooms offer minigames: a little EP once a day and free practice, with a built-in model

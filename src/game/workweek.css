@@ -522,6 +522,11 @@
   cursor: pointer;
 }
 
+.computer__button.ww-choice.is-out {
+  color: #6b7280;
+  text-decoration: line-through;
+  opacity: 0.55;
+}
 .ww-noticed {
   color: #1f6b3a;
   font-size: 0.85em;

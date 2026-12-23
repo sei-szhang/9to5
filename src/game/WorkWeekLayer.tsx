@@ -474,7 +474,8 @@ function useJoinPrompt(
   }, [hud, modal, busy]);
 }
 
-function TaskListPanel(props: {
+/** The Tasks window, of the Menu and of the computer's Tasks app. */
+export function TaskListPanel(props: {
   readonly run: WorkWeekRun;
   readonly onClose: () => void;
   readonly onOpen: (id: string) => void;

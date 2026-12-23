@@ -56,7 +56,17 @@ import {
 import type { MapMarker } from "./discovery";
 import { mapMarkers, mapSources, type MapCommand, type MapSources } from "./map-info";
 import { GreetingWatcher, inSameRoom, type AccessState } from "../workweek";
-import { encounterAccess, floorStatus, knownFloorAccess, type FloorStatus } from "./access-map";
+import {
+  connectorStates,
+  doorFrames,
+  encounterAccess,
+  floorStatus,
+  knownFloorAccess,
+  landingKey,
+  lookThroughWindows,
+  windowedRooms,
+  type FloorStatus,
+} from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, shownRooms, type DiscoveryState } from "./discovery";
 import type { CoworkerBadge, FirstPersonCamera } from "../render";
@@ -350,6 +360,10 @@ export function nightOpacity(t: number): number {
   return Math.max(0, 1 - (t - NIGHT_FADE_MS - NIGHT_DARK_MS) / NIGHT_FADE_MS);
 }
 
+/** Radius of the ring shown around the stairs icon in reach, and of the icon itself (m). */
+const CONNECTOR_RING_M = 1.1;
+const CONNECTOR_ICON_M = 0.85;
+
 /**
  * Play mode: composes sim, renderer, input, minimap and HUD for one building (doc 08 §8).
  * Pauses while hidden or while a menu is open, and resumes without a time jump.
@@ -380,7 +394,6 @@ export class GameSession {
   private fpsSince = 0;
   private fps = 0;
   private tickMs = 0;
-  private marker: Vec2 | undefined;
   private holding = false;
   private lastHoldMs = 0;
   private cursorPlan: Vec2 | undefined;
@@ -774,11 +787,38 @@ export class GameSession {
       model.floorId,
       shownRooms(model, this.sim.doors.metOn(model.floorId), room),
     );
+    const seen = windowedRooms(model);
     this.renderer.setHiddenRooms(
       new Set(
-        model.geometry.slabs.filter((s) => s.enclosed && !shown.has(s.roomId)).map((s) => s.roomId),
+        model.geometry.slabs
+          .filter((s) => s.enclosed && !shown.has(s.roomId) && !seen.has(s.roomId))
+          .map((s) => s.roomId),
       ),
     );
+  }
+
+  /** Shows the locks and the stairs the player knows about on their doors and icons. */
+  private syncLocks(): void {
+    const { access } = this.options;
+    const model = this.sim.model;
+    const key = `${String(this.floorLoads)}#${String(this.discovery.revision)}#${String(access?.revision ?? 0)}`;
+    if (key === this.lockKey) return;
+    this.lockKey = key;
+    this.renderer.setDoorFrames(doorFrames(this.discovery, access, model));
+    this.renderer.setConnectorStates(connectorStates(this.discovery, access, this.spec, model));
+  }
+
+  private lockKey = "";
+
+  /** Where a walk under way ends and the path still ahead, for the target ring and dotted line. */
+  private walkAhead(): { marker: Vec2 | undefined; route: readonly Vec2[] } {
+    const path = this.sim.entities.path.get(this.sim.player);
+    if (!path) return { marker: undefined, route: [] };
+    const ahead = path.waypoints.slice(path.index);
+    return {
+      marker: ahead[ahead.length - 1],
+      route: [this.sim.playerTransform().pos, ...ahead],
+    };
   }
 
   private frame(now: number): void {
@@ -801,11 +841,13 @@ export class GameSession {
     this.syncFloor();
     this.syncDoors();
     if (this.options.access) encounterAccess(this.discovery, this.options.access, this.sim);
+    lookThroughWindows(this.discovery, this.sim);
     this.countWalk();
     for (const n of this.sim.notices.splice(0)) this.options.onNotice(n);
     const snaps = this.sim.snapshots();
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
-    if (this.marker && !this.sim.entities.path.has(this.sim.player)) this.marker = undefined;
+    if (near) this.discovery.encounter([landingKey(this.sim.model.floorId, near.connectorId)]);
+    this.syncLocks();
     const dt = this.frameDt(now);
     this.updateFirstPerson(blocked ? 0 : dt);
     if (this.chatAim) {
@@ -825,8 +867,8 @@ export class GameSession {
       alpha: blocked ? 1 : this.loopAlpha(),
       dt,
       followId: this.sim.player,
-      highlight: near?.position,
-      marker: this.marker,
+      highlight: near?.spot,
+      ...this.walkAhead(),
     });
     // WASD stays camera-relative while the camera turns (SCR-019).
     if (!blocked) this.pushMoveDir();
@@ -1148,7 +1190,6 @@ export class GameSession {
   private beginDay(day: number): void {
     this.sim.respawn(this.spawn);
     this.route = undefined;
-    this.marker = undefined;
     this.walkedFrom = undefined;
     this.countedRoom = "";
     this.day = day;
@@ -1170,7 +1211,6 @@ export class GameSession {
   teleportTo(spot: SpawnPoint): void {
     this.sim.respawn(spot);
     this.route = undefined;
-    this.marker = undefined;
     this.walkedFrom = undefined;
     this.countRoom();
   }
@@ -1310,7 +1350,6 @@ export class GameSession {
     this.lastDir = dir;
     this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir, hurry: true });
     if (dir[0] !== 0 || dir[1] !== 0) {
-      this.marker = undefined;
       this.route = undefined;
     }
   }
@@ -1378,7 +1417,6 @@ export class GameSession {
       target: leg.position,
       interact: leg.connectorId,
     });
-    this.marker = undefined;
   }
 
   /** Answers the route's floor choice, and starts the next leg after each arrival. */
@@ -1426,7 +1464,6 @@ export class GameSession {
         target: info.position,
         interact: info.connectorId,
       });
-      this.marker = undefined;
     } else {
       this.moveTo(info.position, false);
     }
@@ -1503,19 +1540,29 @@ export class GameSession {
     return false;
   }
 
+  /**
+   * The stairs or elevator a click at `target` means: on its floor icon (or, while it is ringed,
+   * on the ring around it) or on its badge.
+   */
+  private connectorAt(target: Vec2): ConnectorZone | undefined {
+    const here = this.sim.nearbyConnector();
+    const { connectors } = this.sim.model;
+    const within = (p: Vec2, r: number): boolean =>
+      Math.hypot(p[0] - target[0], p[1] - target[1]) <= r;
+    return (
+      connectors.find((z) => within(z.spot, z === here ? CONNECTOR_RING_M : CONNECTOR_ICON_M)) ??
+      connectors.find((z) => within(z.position, 0.8))
+    );
+  }
+
   /** Click-to-move; a click near a connector walks there and uses it (doc 08 §3). */
   private moveTo(target: Vec2, allowInteract: boolean): void {
-    const zone = allowInteract
-      ? this.sim.model.connectors.find(
-          (z) => Math.hypot(z.position[0] - target[0], z.position[1] - target[1]) <= 0.8,
-        )
-      : undefined;
+    const zone = allowInteract ? this.connectorAt(target) : undefined;
     this.queue.push(
       zone
-        ? { t: "MoveTo", tick: this.sim.tick, target: zone.position, interact: zone.connectorId }
+        ? { t: "MoveTo", tick: this.sim.tick, target: zone.spot, interact: zone.connectorId }
         : { t: "MoveTo", tick: this.sim.tick, target },
     );
-    this.marker = zone ? undefined : target;
   }
 
   private continueHold(now: number): void {

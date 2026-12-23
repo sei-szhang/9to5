@@ -5,6 +5,48 @@
   "buildingId": "fb-topple-and-co",
   "defaultPresetId": "floor-one",
   "proceduralWindows": true,
+  "doorColors": [
+    {
+      "connectionId": "f1-door-desk",
+      "color": "#3E6FA8"
+    },
+    {
+      "connectionId": "f1-door-kitchen",
+      "color": "#C0503A"
+    },
+    {
+      "connectionId": "f1-door-workshop",
+      "color": "#4E7D4A"
+    },
+    {
+      "connectionId": "f2-door-studio",
+      "color": "#D9A21B"
+    },
+    {
+      "connectionId": "f2-door-toybox",
+      "color": "#C0503A"
+    },
+    {
+      "connectionId": "f2-door-care",
+      "color": "#3E6FA8"
+    },
+    {
+      "connectionId": "f2-door-playroom",
+      "color": "#D9A21B"
+    },
+    {
+      "connectionId": "f3-door-winifred",
+      "color": "#2F5D50"
+    },
+    {
+      "connectionId": "f3-door-library",
+      "color": "#2F5D50"
+    },
+    {
+      "connectionId": "f3-door-showroom",
+      "color": "#8C6A2F"
+    }
+  ],
   "roomOverrides": [
     {
       "floorId": "f1-floor",

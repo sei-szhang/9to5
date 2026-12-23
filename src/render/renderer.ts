@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { Vec2 } from "../core";
 import {
+  glazedParts,
   hingedLeaves,
   placeWindows,
   type DynamicDoor,
@@ -23,7 +24,9 @@ import {
 import { shapeChatCone, type ChatConeShape } from "./chat-cone";
 export type { ChatConeShape } from "./chat-cone";
 import { Character, type CharacterPose } from "./character";
-import { ConnectorLabels } from "./connector-labels";
+import { ConnectorLabels, type ConnectorState } from "./connector-labels";
+import { DoorFrames, type DoorFrameState } from "./door-frames";
+import { PathDots } from "./path-dots";
 import { UseMarks, type OverheadMark, type Usable } from "./use-marks";
 import { animateCuts, CUTAWAY_CONFIG, cutTargets } from "./cutaway";
 import { boxBatch, boxMatrix, planGeometry, unitBox, WallMesh } from "./meshes";
@@ -35,11 +38,11 @@ import {
   type PickResult,
   type SceneHit,
 } from "./picking";
-import { WindowMeshes } from "./windows";
+import { WindowMeshes, WINDOW_COLORS } from "./windows";
 import { PictureMeshes } from "./pictures";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
-import { FurnishingLayer, type SceneDecor } from "./furnishings";
+import { FurnishingLayer, type SceneDecor, type SurfaceFinishes } from "./furnishings";
 import { seesFigure } from "./sight";
 import type { CoworkerBadge } from "./badge";
 import { drawSpeech } from "./speech";
@@ -72,8 +75,10 @@ export interface FrameInput {
   readonly followId: number;
   /** Highlighted interactable position, if any. */
   readonly highlight: Vec2 | undefined;
-  /** Click-to-move marker, if any. */
+  /** Where a walk under way ends, if any. */
   readonly marker: Vec2 | undefined;
+  /** The path still ahead of that walk, from the player on; drawn as a dotted line. */
+  readonly route?: readonly Vec2[];
 }
 
 /** Where the first-person camera looks (SCR-049). */
@@ -109,6 +114,10 @@ export interface RenderHandle {
   setLowWalls(on: boolean): void;
   /** Which usable doors of the loaded floor are open; doors swing or slide to match (SCR-031). */
   setOpenDoors(open: ReadonlySet<string>): void;
+  /** Colored frames around doors, by door id (SCR-971). */
+  setDoorFrames(frames: ReadonlyMap<string, DoorFrameState>): void;
+  /** Ring colors of the stairs and elevator icons, by connector id (SCR-972). */
+  setConnectorStates(states: ReadonlyMap<string, ConnectorState>): void;
   /** Closed rooms whose contents are hidden: props are hidden and the floor is shaded (SCR-031). */
   setHiddenRooms(hidden: ReadonlySet<string>): void;
   /** Work Week furnishings, coworkers and finishes (SCR-033); call before the first floor loads. */
@@ -200,6 +209,8 @@ class ThreeRenderer implements RenderHandle {
   private playerXZ: Vec2 = [0, 0];
   private readonly highlightRing: THREE.Mesh;
   private readonly marker: THREE.Mesh;
+  private readonly pathDots = new PathDots(PALETTE.accent);
+  private doorFrames: DoorFrames | undefined;
   private floorGroup = new THREE.Group();
   private readonly furnish = new FurnishingLayer();
   private walls: WallMesh | undefined;
@@ -262,7 +273,7 @@ class ThreeRenderer implements RenderHandle {
     );
     this.highlightRing = ring(0.9, 1.1, PALETTE.accent);
     this.marker = ring(0.18, 0.28, PALETTE.accent);
-    this.scene.add(this.highlightRing, this.marker, this.outdoors);
+    this.scene.add(this.highlightRing, this.marker, this.pathDots.mesh, this.outdoors);
     this.setQuality(options.quality);
   }
 
@@ -351,7 +362,8 @@ class ThreeRenderer implements RenderHandle {
     }
     this.addPictures(group, model);
     this.addFloorLabels(group, model);
-    this.addDoors(group, g.doors, model.config);
+    this.addDoors(group, g.doors, model.config, finishes);
+    this.addDoorFrames(group, g.doors, model.config);
     this.addRoomOverlays(group, g.slabs);
     this.addProps(group, g.props);
     for (const p of plaqueMeshes(g.plaques, this.elevation)) group.add(p);
@@ -372,11 +384,7 @@ class ThreeRenderer implements RenderHandle {
   /** The stair and elevator floor labels, the marks over usable items and the ceiling first person sees. */
   private addFloorLabels(group: THREE.Group, model: FloorModel): void {
     const g = model.geometry;
-    this.connectorLabels = new ConnectorLabels(
-      model.connectors,
-      this.elevation,
-      g.boxes.filter((b) => b.kind.startsWith("stair")).flatMap((b) => b.instances),
-    );
+    this.connectorLabels = new ConnectorLabels(model.connectors, this.elevation);
     group.add(this.connectorLabels.group);
     this.useMarks = new UseMarks(
       this.usables.filter((u) => u.floorId === model.floorId),
@@ -423,6 +431,7 @@ class ThreeRenderer implements RenderHandle {
     const highlight = this.connectorLabels?.ringAt(frame.highlight) ?? frame.highlight;
     placeRing(this.highlightRing, highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
+    this.pathDots.show(frame.route ?? [], this.elevation + 0.019);
     this.renderer.render(this.scene, this.camera);
     this.frameMs = performance.now() - start;
   }
@@ -527,8 +536,17 @@ class ThreeRenderer implements RenderHandle {
     this.walls?.setMode(this.fullWalls() ? "fade" : "cut");
     this.windows?.setCuts(this.cuts, this.fullWalls());
     this.pictures?.setCuts(this.cuts, this.fullWalls());
+    this.doorFrames?.setHeight(this.fullWalls() ? undefined : CUTAWAY_CONFIG.cutHeightM);
     const lintels = this.floorGroup.getObjectByName("boxes:lintel");
     if (lintels) lintels.visible = this.fullWalls();
+  }
+
+  setDoorFrames(frames: ReadonlyMap<string, DoorFrameState>): void {
+    this.doorFrames?.set(frames);
+  }
+
+  setConnectorStates(states: ReadonlyMap<string, ConnectorState>): void {
+    this.connectorLabels?.setStates(states);
   }
 
   setOpenDoors(open: ReadonlySet<string>): void {
@@ -706,6 +724,7 @@ class ThreeRenderer implements RenderHandle {
 
   dispose(): void {
     this.disposeFloor();
+    this.pathDots.dispose();
     this.furnish.dispose();
     this.player.dispose();
     this.renderer.dispose();
@@ -799,13 +818,31 @@ class ThreeRenderer implements RenderHandle {
     }
   }
 
+  /** The empty holder of the colored borders; the session says which doors get one. */
+  private addDoorFrames(
+    group: THREE.Group,
+    doors: readonly DynamicDoor[],
+    config: WorldConfig,
+  ): void {
+    const lowered = this.fullWalls() ? undefined : CUTAWAY_CONFIG.cutHeightM;
+    this.doorFrames = new DoorFrames(doors, this.elevation, config.lintelBottomM, lowered);
+    group.add(this.doorFrames.group);
+  }
+
   /** Hinged leaves of the automatic doors, all shut at first (SCR-031). */
-  private addDoors(group: THREE.Group, doors: readonly DynamicDoor[], config: WorldConfig): void {
+  private addDoors(
+    group: THREE.Group,
+    doors: readonly DynamicDoor[],
+    config: WorldConfig,
+    finishes: SurfaceFinishes | undefined,
+  ): void {
     this.doorOpen = new Map(doors.map((d) => [d.door.id, { now: 0, target: 0 }]));
+    const colorOf = (d: DynamicDoor): string =>
+      finishes?.doors?.get(d.door.id) ?? finishes?.defaultDoor ?? PALETTE.door;
     const make = (
-      kind: "door-leaf",
+      kind: "door-leaf" | "door-glass",
       list: readonly DynamicDoor[],
-      color: string,
+      material: THREE.Material,
       shape: DoorBatch["shape"],
     ): void => {
       if (list.length === 0) return;
@@ -815,15 +852,20 @@ class ThreeRenderer implements RenderHandle {
         offsets.push(count);
         count += shape(d, 0).length;
       }
-      const mesh = new THREE.InstancedMesh(
-        unitBox(),
-        new THREE.MeshLambertMaterial({ color }),
-        Math.max(1, count),
-      );
+      const mesh = new THREE.InstancedMesh(unitBox(), material, Math.max(1, count));
       mesh.name = `boxes:${kind}`;
-      mesh.userData.pick = "box";
-      mesh.userData.doorPart = true;
-      mesh.castShadow = true;
+      // Glass is not picked or sight-blocking: a click or a look goes through it into the room.
+      if (kind === "door-leaf") {
+        mesh.userData.pick = "box";
+        mesh.userData.doorPart = true;
+        mesh.castShadow = true;
+        const color = new THREE.Color();
+        list.forEach((d, i) => {
+          color.set(colorOf(d));
+          for (let k = offsets[i] ?? 0; k < (offsets[i + 1] ?? count); k += 1)
+            mesh.setColorAt(k, color);
+        });
+      }
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       const batch: DoorBatch = { mesh, doors: list, offsets, shape };
       list.forEach((_, i) => {
@@ -832,7 +874,20 @@ class ThreeRenderer implements RenderHandle {
       this.doorBatches.push(batch);
       group.add(mesh);
     };
-    make("door-leaf", doors, PALETTE.door, (d, o) => hingedLeaves(d.door, config, o));
+    make("door-leaf", doors, new THREE.MeshLambertMaterial(), (d, o) =>
+      d.door.glazed ? glazedParts(d.door, config, o).frame : hingedLeaves(d.door, config, o),
+    );
+    make(
+      "door-glass",
+      doors.filter((d) => d.door.glazed),
+      new THREE.MeshLambertMaterial({
+        color: WINDOW_COLORS.glass,
+        transparent: true,
+        opacity: 0.28,
+        depthWrite: false,
+      }),
+      (d, o) => glazedParts(d.door, config, o).glass,
+    );
   }
 
   private placeDoor(batch: DoorBatch, i: number, open: number): void {
@@ -940,6 +995,8 @@ class ThreeRenderer implements RenderHandle {
     this.windows = undefined;
     this.connectorLabels?.dispose();
     this.connectorLabels = undefined;
+    this.doorFrames?.dispose();
+    this.doorFrames = undefined;
     this.useMarks?.dispose();
     this.useMarks = undefined;
     this.ceiling = undefined;

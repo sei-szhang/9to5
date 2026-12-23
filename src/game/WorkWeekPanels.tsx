@@ -24,6 +24,7 @@ import {
 import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
 import { GameResult, Minigame } from "./minigames/Minigame";
+import { useGameSound } from "./sound/context";
 import { GameWords, useBacking } from "./minigames/looks";
 import { HelpButton } from "./HelpButton";
 import { weekdayName } from "./Scorecard";
@@ -844,12 +845,16 @@ export function Sudoku({
   const [asking, setAsking] = useState(false);
   const putRef = useDigitKeys();
   const backing = useBacking();
+  const play = useGameSound();
   if (!s) return <></>;
   const active = attempt.status === "active";
   const n = board.length;
   const put = (v: number): void => {
     if (!sel || !active) return;
     const next = setCell(s.givens, board, sel[0], sel[1], v);
+    // Pencil for a digit, a lower tap for erasing; nothing on a given.
+    if (next[sel[0]]?.[sel[1]] !== board[sel[0]]?.[sel[1]])
+      play(v === 0 ? "tap" : "scribble", v === 0 ? 0.8 : 1);
     setBoard(next);
     run.setBoard(attempt.id, next);
   };
@@ -861,7 +866,10 @@ export function Sudoku({
         givens={s.givens}
         selected={sel}
         active={active}
-        onSelect={setSel}
+        onSelect={(cell) => {
+          play("tick");
+          setSel(cell);
+        }}
       />
       <SudokuPad
         size={n}

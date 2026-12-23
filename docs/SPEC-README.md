@@ -37,7 +37,7 @@ This package is meant to be enough to build the whole application again.
 | [adr/](adr) | Architecture decision records |
 | [modules/](modules/README.md) | Where the code of each module is |
 | [playtest-harness.md](playtest-harness.md) | Scripted play and smoke tests |
-| [prompts/](prompts/implementation-kickoff.md) | Kickoff prompt and a rubric to compare implementations |
+| [prompts/](prompts/README.md) | Every document that briefs another AI: Create from AI, scenario design, sound and music, rebuilding the app |
 | [ui/](ui) | Screenshots for the style guide |
 
 ## Project records and future work

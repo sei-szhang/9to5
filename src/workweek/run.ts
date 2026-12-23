@@ -607,6 +607,7 @@ export class WorkWeekRun {
   private readonly ambientCount = new Map<string, number>();
   private readonly listeners = new Set<() => void>();
   private readonly completedListeners = new Set<(a: TaskAttempt) => void>();
+  private readonly pickedListeners = new Set<(got: readonly TaskAttempt[]) => void>();
   private readonly talkListeners = new Set<(t: TalkDone) => void>();
   private readonly meetingAnswerListeners = new Set<(change: number) => void>();
   private readonly meetingDoneListeners = new Set<(d: MeetingDone) => void>();
@@ -704,6 +705,12 @@ export class WorkWeekRun {
   onCompleted(fn: (a: TaskAttempt) => void): () => void {
     this.completedListeners.add(fn);
     return () => this.completedListeners.delete(fn);
+  }
+
+  /** Calls `fn` when task items are picked up, by hand or by auto play (SCR-1121). */
+  onPickedUp(fn: (got: readonly TaskAttempt[]) => void): () => void {
+    this.pickedListeners.add(fn);
+    return () => this.pickedListeners.delete(fn);
   }
 
   /** Calls `fn` when a room or a whole floor is explored for the first time (SCR-1075). */
@@ -2373,7 +2380,10 @@ export class WorkWeekRun {
       a.carrying = true;
       this.logItem("picked-up", a);
     }
-    if (got.length > 0) this.changed();
+    if (got.length > 0) {
+      this.changed();
+      for (const fn of this.pickedListeners) fn(got);
+    }
     return got;
   }
 

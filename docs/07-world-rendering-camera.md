@@ -43,9 +43,14 @@ around, it hides too.
 ## 4. Characters and marks
 
 Low-poly figures from primitives, about 1.75 m, scaled by `height` (short 0.88, tall 1.12) and
-`size`, tinted skin and hair, with a small face decal. Clothes follow `top` (sleeve length; a suit
-has a shirt front and tie, a hoodie a hood, a dress a skirt) and `bottom` (trousers, shorts, or a short
-or long flared skirt over bare legs), each in its own color. Idle breathing and a distance-driven
+`size`, tinted skin and hair. The head is large (radius 0.215 m, center 1.5 m) on short legs (hips
+at 0.7 m), so faces and hair read from the default camera. The face is modelled: eyes, brows, ears
+and a mouth that follows `face`, with pink cheeks when happy; hair has a fringe. Hands and shoes end
+the limbs. Clothes follow `top` (sleeve length; a t-shirt has a neckline, a long shirt a collar, a
+suit a shirt front and tie, a hoodie a hood and drawstrings, a dress a skirt) and `bottom`
+(trousers, shorts, or a short or long flared skirt over bare legs), each in its own color. Torso,
+head and each limb are one mesh each with vertex colors, six draw calls a person.
+Idle breathing and a distance-driven
 walk cycle. Every figure stands on a flat navigation arrow that points where it faces: the player's
 in the accent color, a coworker's in the personality color. Coworkers also have a name and title
 label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan

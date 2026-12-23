@@ -34,7 +34,8 @@
     "smoke": "node tools/smoke.mjs",
     "smoke:web": "node tools/smoke-web.mjs",
     "spikes": "node tools/spikes/run-spikes.mjs",
-    "ci": "node tools/ci-local.mjs"
+    "ci": "node tools/ci-local.mjs",
+    "icons": "node tools/make-icons.mjs"
   },
   "dependencies": {
     "@preact/signals": "^2.12.0",

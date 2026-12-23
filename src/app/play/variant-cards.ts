@@ -49,7 +49,14 @@ export interface VariantCard {
 export interface StartValues {
   /** Reputation with its scale; undefined when the rules name none. */
   readonly reputation:
-    { readonly value: number; readonly min: number; readonly max: number } | undefined;
+    | {
+        readonly value: number;
+        readonly min: number;
+        readonly max: number;
+        /** Below this the run fails (SCR-1450). */
+        readonly minimum: number;
+      }
+    | undefined;
   readonly social: Readonly<Record<SocialAxis, number>>;
 }
 
@@ -93,6 +100,7 @@ function daysOf(
         lowestReputation: () => reputation,
         helpOn: () => 0,
         reputationRange: start.reputation,
+        minimumReputation: v.minReputation,
       },
       ["mon", "tue", "wed", "thu", "fri"].indexOf(d.day),
     );
@@ -124,7 +132,14 @@ function startOf(v: ScenarioVariant, rules: unknown, by?: AvatarAdjust): StartVa
   ) as Record<SocialAxis, number>;
   return {
     reputation:
-      value === undefined ? undefined : { value, min: scale?.min ?? 0, max: scale?.max ?? 100 },
+      value === undefined
+        ? undefined
+        : {
+            value,
+            min: scale?.min ?? 0,
+            max: scale?.max ?? 100,
+            minimum: v.minReputation ?? 0,
+          },
     social,
   };
 }

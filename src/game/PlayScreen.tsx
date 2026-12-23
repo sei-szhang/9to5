@@ -1981,6 +1981,12 @@ function DayAndComputer(props: {
             props.session.current?.syncCollected();
           }}
           spot={() => props.session.current?.chatSpot()}
+          dayOver={props.recap.dayEnd !== undefined}
+          onBelowMinimum={() => {
+            props.ww.setComputer(false);
+            setModal(undefined);
+            props.session.current?.endDayNow();
+          }}
           onDeclineMeeting={(id) => {
             stepOut(run.meeting(id), props.session.current);
             setModal(undefined);

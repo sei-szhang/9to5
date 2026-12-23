@@ -152,8 +152,9 @@ export function bestChoice(
   run: WorkWeekRun,
   prompt: DialoguePrompt,
   odds: Readonly<Record<string, number>>,
-): { choiceId: string; breaksLimit: boolean } | undefined {
+): { choiceId: string; breaksLimit: boolean; risk: number } | undefined {
   const { day } = today(run);
+  const minimum = run.minReputation;
   const floor = Math.max(
     -Infinity,
     ...(run.variantRules.objectives?.find((d) => d.day === WEEKDAYS[day])?.limits ?? []).flatMap(
@@ -164,13 +165,19 @@ export function bestChoice(
     const p = (odds[c.id] ?? c.reward.percent) / 100;
     const worst = p < 1 ? c.penalty.reputation : c.reward.reputation;
     const opens = (c.reward.unlock ?? []).some((id) => run.access.isLocked(id));
+    // The chance this answer drops Reputation below the variant's minimum (SCR-1450).
+    const fails = (change: number): boolean => run.reputation + run.softened(change) < minimum;
+    const risk = (fails(c.reward.reputation) ? p : 0) + (fails(c.penalty.reputation) ? 1 - p : 0);
     return {
       choiceId: c.id,
+      risk,
       breaksLimit: run.reputation + Math.min(0, worst) < floor,
       value: p * c.reward.reputation + (1 - p) * c.penalty.reputation + (opens ? 100 * p : 0),
     };
   });
-  scored.sort((a, b) => Number(a.breaksLimit) - Number(b.breaksLimit) || b.value - a.value);
+  scored.sort(
+    (a, b) => a.risk - b.risk || Number(a.breaksLimit) - Number(b.breaksLimit) || b.value - a.value,
+  );
   return scored[0];
 }
 
@@ -405,7 +412,7 @@ function talkChoice(
   );
   if (!(goals.everything || goals.reputation || (goals.stuck && unlocks))) return undefined;
   const best = bestChoice(run, prompt, odds);
-  return best && !best.breaksLimit ? best.choiceId : undefined;
+  return best && !best.breaksLimit && best.risk === 0 ? best.choiceId : undefined;
 }
 
 /** What the coworkers have for the player today. */
@@ -470,6 +477,7 @@ function unlockTimes(run: WorkWeekRun, day: number): number[] {
 
 /** The best thing to do now. */
 export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
+  if (run.belowMinimum) return { kind: "day-over" };
   const open = (s: PlanStep): boolean => !ctx.skip?.has(stepKey(s));
   const meeting = meetingStep(run, ctx);
   if (meeting && open(meeting)) return meeting;

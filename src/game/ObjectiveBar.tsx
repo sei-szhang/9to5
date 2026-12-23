@@ -51,6 +51,13 @@ export function ObjectiveBar(props: {
           style={{ left: percent(Math.min(here, zero)), width: percent(Math.abs(here - zero)) }}
         />
         <span class="objbar__target" style={{ left: percent(at(meter.target)) }} />
+        {meter.minimum === undefined ? null : (
+          <span
+            class="statbar__min"
+            title={`Minimum ${String(meter.minimum)}`}
+            style={{ left: percent(at(meter.minimum)) }}
+          />
+        )}
       </span>
     </div>
   );

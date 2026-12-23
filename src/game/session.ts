@@ -1344,6 +1344,15 @@ export class GameSession {
     return false;
   }
 
+  /** Ends the day at once: the run is lost (SCR-1450). Holds like 17:00 does. */
+  endDayNow(): void {
+    if (this.dayOver || !this.options.onDayEnd) return;
+    this.nightStart = undefined;
+    this.nightFade = 0;
+    this.dayOver = true;
+    this.options.onDayEnd(this.day);
+  }
+
   private startNight(now: number): void {
     this.nightStart = now;
     this.nightRespawned = false;

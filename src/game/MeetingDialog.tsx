@@ -1,3 +1,4 @@
+import { BelowMinimumLine } from "./BelowMinimumLine";
 import type { JSX } from "preact";
 import { Minigame } from "./minigames/Minigame";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -266,18 +267,19 @@ export function MeetingDialog(props: {
               ))
             : null}
           <MeetingStep run={run} meetingId={meetingId} step={step} />
-          {v.stepDone ? (
+          <BelowMinimumLine run={run} action="Press See day results." />
+          {v.stepDone || run.belowMinimum ? (
             <div class="ww-cal__actions">
               <button
                 type="button"
                 class="computer__button ww-offer__accept"
                 data-testid="meeting-next"
                 onClick={() => {
-                  if (last) props.onLeave();
+                  if (last || run.belowMinimum) props.onLeave();
                   else run.nextMeetingStep(meetingId);
                 }}
               >
-                {last ? "Finish meeting" : "Next"}
+                {run.belowMinimum ? "See day results" : last ? "Finish meeting" : "Next"}
               </button>
             </div>
           ) : null}

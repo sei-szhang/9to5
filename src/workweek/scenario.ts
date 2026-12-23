@@ -27,7 +27,7 @@ import {
 } from "./package";
 import { greetByName } from "./greeting";
 import { mergeThoughts, type Thoughts } from "./thoughts";
-import type { ScenarioFiles, ScenarioProblem } from "./types";
+import type { DialogueBank, ScenarioFiles, ScenarioProblem } from "./types";
 import { buildScenarioWorld, windowConfig, type ScenarioWorld } from "./world";
 
 /** Surface colors of one floor's rooms (docs/04-scenario-format.md, "Building finishes"). */
@@ -46,6 +46,8 @@ export interface Finishes {
 /** A loaded, validated Work Week scenario. */
 export interface Scenario {
   readonly files: ScenarioFiles;
+  /** The dialogue bank before any name is filled in, for coworkers greeting each other. */
+  readonly peerBank: DialogueBank;
   readonly plan: Blueprint;
   readonly world: ScenarioWorld;
   readonly finishes: Finishes;
@@ -178,6 +180,7 @@ export function loadScenario(
   return {
     scenario: {
       files: greeting(files, played),
+      peerBank: loaded.files.dialogueBank,
       plan,
       world,
       finishes: resolveFinishes(files),

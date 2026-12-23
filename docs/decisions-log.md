@@ -501,3 +501,10 @@ Help! gained an "Exploring" page for collectibles, discovery and objects with ga
 from scrolling, Help! pictures are shorter, and on a short screen (a phone held sideways) the picture
 stands beside the points; such a screen may still scroll by a few pixels on the three screenshot
 pages. The style guide's screenshots in `docs/ui/` were retaken too.
+
+## D-1160: When coworkers greet each other
+
+A greeting starts when one comes into sight of another, not while they merely stay in sight, so
+neighbors do not chatter. One bubble per encounter (no reply), the same two at most once per game
+hour. Coworkers without `greets` take part too, since that flag is about greeting the player. An old
+stored day length is not mapped to a speed: it meant something else (clock only).

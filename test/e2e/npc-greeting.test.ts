@@ -83,3 +83,31 @@ describe("NPC greetings", () => {
     expect(g.greetings.filter((x) => x.id === THEO).map((x) => x.day)).toEqual([0, 1]);
   });
 });
+
+describe("coworkers greeting each other (SCR-1111)", () => {
+  it("says the other one's first name, never twice in a row, and the player hears no chat", () => {
+    const g = new Playtest(demoScenario());
+    g.skipTo(0, 9 * 60 + 1);
+    g.step(30 * 120);
+    expect(g.peerGreetings.length).toBeGreaterThan(0);
+    const people = g.scene.peers.people;
+    for (const x of g.peerGreetings) {
+      expect(x.from).not.toBe(x.to);
+      const first = people.get(x.to)?.name.split(" ")[0] ?? "?";
+      expect(x.text).toContain(first);
+      expect(x.text).not.toContain("{");
+    }
+    // Not again while the bubble is up, and the same two wait much longer.
+    const last = new Map<string, number>();
+    for (const x of g.peerGreetings) {
+      for (const [key, gap] of [
+        [x.from, 6],
+        [[x.from, x.to].sort().join("+"), 45],
+      ] as const) {
+        const before = last.get(key);
+        if (before !== undefined) expect(x.at - before).toBeGreaterThanOrEqual(gap - 1e-9);
+        last.set(key, x.at);
+      }
+    }
+  });
+});

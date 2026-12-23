@@ -257,6 +257,14 @@ export class ChatController {
     if (!this.thinking.has(personId)) this.bubble(personId, text);
   }
 
+  /**
+   * A coworker says something to another one (SCR-1111): a bubble only, never the chat log, and
+   * not over a bubble that is already up.
+   */
+  mutter(personId: string, text: string): void {
+    if (!this.thinking.has(personId) && !this.timers.has(personId)) this.bubble(personId, text);
+  }
+
   /** The player has a thought: a cloud over their head and a line in the chat (SCR-854). */
   muse(text: string): void {
     this.add("system", "", `You think: "${text}"`);

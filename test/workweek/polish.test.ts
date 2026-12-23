@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { dayLengthFor } from "../../src/app/play/day-length";
+import { defaultSettings } from "../../src/core";
 import { CAMERA_CONFIG } from "../../src/render";
 import { chatIntro } from "../../src/game/ComputerScreen";
 import { rewardNotice, roomLabels } from "../../src/game/WorkWeekLayer";
@@ -37,10 +37,9 @@ function scenario(): Scenario {
 }
 
 describe("playtest polish (SCR-034)", () => {
-  it("the day-length setting decides a run, and the rules have no day length", () => {
+  it("the game speed is a setting, and the rules have no day length", () => {
     const sc = scenario();
-    expect(dayLengthFor(1)).toBe(1);
-    expect(dayLengthFor(undefined)).toBeGreaterThan(0);
+    expect(defaultSettings().game.speed).toBe("normal");
     expect(sc.files.rules.clock).not.toHaveProperty("realMinutesPerDay");
   });
 

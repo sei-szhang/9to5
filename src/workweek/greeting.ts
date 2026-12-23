@@ -1,4 +1,6 @@
-import type { Vec2 } from "../core";
+import { Rng, seedFromString, type Vec2 } from "../core";
+import { withPlayerName } from "./package";
+import { greetingPoolsFor, type Person } from "./personality";
 import type { DialogueBank } from "./types";
 
 /**
@@ -80,6 +82,9 @@ export function inSameRoom(player: GreetPlayer, poses: Iterable<GreeterPose>): s
   return out;
 }
 
+const withName = (text: string, firstName: string): string =>
+  text.includes(firstName) ? text : `${firstName}! ${text}`;
+
 /**
  * Every greeting says the player's first name (SCR-852): a line that does not already hold it
  * starts with it.
@@ -92,12 +97,103 @@ export function greetByName(bank: DialogueBank, firstName: string): DialogueBank
         ? pool
         : {
             ...pool,
-            lines: pool.lines.map((line) =>
-              line.text.includes(firstName)
-                ? line
-                : { ...line, text: `${firstName}! ${line.text}` },
-            ),
+            lines: pool.lines.map((line) => ({
+              ...line,
+              text: withName(line.text, firstName),
+            })),
           },
     ),
   };
+}
+
+/** Coworkers greeting each other (SCR-1111). Times are simulated seconds. */
+export const PEER_GREETING = {
+  /** How long a greeting keeps both of them from starting another: its bubble's time. */
+  busyS: 6,
+  /** The same two do not greet again for this long: one game hour at a 6-minute day. */
+  pairCooldownS: 45,
+} as const;
+
+/** What coworkers need to greet each other. */
+export interface PeerVoices {
+  /** The dialogue bank as written, `{first}` and the other names not filled in. */
+  readonly bank: DialogueBank;
+  /** Who each coworker is, by placement id. */
+  readonly people: ReadonlyMap<string, Person>;
+  readonly seed: number;
+}
+
+/** One coworker's hello to another. */
+export interface PeerGreeting {
+  readonly from: string;
+  readonly to: string;
+  readonly text: string;
+}
+
+/**
+ * A coworker who is not in a greeting and comes to see another one says hello to them, by first
+ * name. "Sees" is the rule for greeting the player ({@link inGreetingRange}).
+ */
+export class PeerGreetings {
+  private day = -1;
+  private readonly inSight = new Set<string>();
+  private readonly busyUntil = new Map<string, number>();
+  private readonly pairAgain = new Map<string, number>();
+  private said = 0;
+
+  constructor(private readonly voices: PeerVoices) {}
+
+  /** `id` is greeting someone else (the player) from `now` on. */
+  hold(id: string, now: number): void {
+    this.busyUntil.set(id, now + PEER_GREETING.busyS);
+  }
+
+  update(day: number, now: number, poses: readonly GreeterPose[]): PeerGreeting[] {
+    if (day !== this.day) {
+      this.day = day;
+      this.inSight.clear();
+      this.busyUntil.clear();
+      this.pairAgain.clear();
+    }
+    const out: PeerGreeting[] = [];
+    for (const from of poses)
+      for (const to of poses) {
+        if (from === to) continue;
+        const key = `${from.id}>${to.id}`;
+        if (!inGreetingRange(from, to)) {
+          this.inSight.delete(key);
+          continue;
+        }
+        // Only coming into sight starts a greeting: neighbors do not keep saying hello.
+        if (this.inSight.has(key)) continue;
+        this.inSight.add(key);
+        const pair = [from.id, to.id].sort().join("+");
+        if (now < (this.pairAgain.get(pair) ?? 0)) continue;
+        if (now < (this.busyUntil.get(from.id) ?? 0)) continue;
+        const text = this.line(from.id, to.id);
+        if (text === undefined) continue;
+        // The one greeted is taken up with it too, so two bubbles never answer each other.
+        this.hold(from.id, now);
+        this.hold(to.id, now);
+        this.pairAgain.set(pair, now + PEER_GREETING.pairCooldownS);
+        out.push({ from: from.id, to: to.id, text });
+      }
+    return out;
+  }
+
+  /** A line of `from`'s greeting pools, to `to`. Lines of one day are hints for the player. */
+  private line(from: string, to: string): string | undefined {
+    const target = this.voices.people.get(to);
+    const lines = greetingPoolsFor(this.voices.bank, this.voices.people.get(from))
+      .flatMap((p) => p.lines)
+      .filter((l) => !l.days);
+    if (!target || lines.length === 0) return undefined;
+    this.said += 1;
+    const rng = new Rng(seedFromString([this.voices.seed, "peer", from, this.said].join("/")));
+    const line = lines[rng.int(0, lines.length - 1)];
+    if (!line) return undefined;
+    const [firstName = target.name, ...rest] = target.name.split(" ");
+    const who = { name: target.name, firstName, lastName: rest.join(" ") };
+    return withName(withPlayerName(line.text, who), firstName);
+  }
 }

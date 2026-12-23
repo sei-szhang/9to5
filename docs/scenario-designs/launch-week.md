@@ -1,6 +1,7 @@
 # Launch Week: scenario design
 
-- **Status:** approved by the human on 2026-12-22 and built as `content/premade/launch-week/`.
+- **Status:** Ep. 1 approved by the human on 2026-12-22 and built as `content/premade/launch-week/`.
+  [Ep. 2](#ep-2-return-to-sender-proposed) is proposed.
 - **Author shown in the game:** Claude.
 - **For:** new players. Difficulty Easy.
 
@@ -440,56 +441,121 @@ Added during the design review:
 - **Personality types:** each type raises one capital and has its color, and the directory reveals it on first sight. Each person can have their own greetings, work talks and manner of speaking.
 - **AI chat:** the offline questions stay available when a model is connected, plus one scored chat per person per day. The chat scores within the range of the person’s questions.
 
-## Second variant: The Relative (approved, not built)
+## Episodes
 
-**Approved by the human on 2026-12-23. To be built after perks, the docs and the human’s test play.** A harder week for a player who knows the first one, or has perks.
-You are distantly related to Winifred, and everyone assumes that is how you got the job. It works
-with every avatar. The building, people, mail, doors, meetings, tasks and games stay the same, so it
-is only new settings, a welcome text and, later, a few lines of dialog that doubt you.
+The scenario is renamed **Topple & Co.**, and its variants are episodes of one story (proposed):
 
-- **Start:** Reputation 25, Power 20, Skill -20, with each avatar’s usual strengths on top.
-- **Difficulty:** Hard. Help is ready every 5 hours. No PP carries over.
-- **Minimum Reputation:** 17 (proposed). Falling below it loses the run.
-- **Also, not measured:** Help at most once a day.
+| Episode                     | Job title        | Difficulty | Opens                                |
+| --------------------------- | ---------------- | ---------- | ------------------------------------ |
+| **Ep. 1: Launch Week**      | Launch Assistant | Easy       | From the start                       |
+| **Ep. 2: Return to Sender** | Recall Lead      | Hard       | After Ep. 1 is won without auto play |
 
-| Day       | To pass the day                                                          | Bonus               |
-| --------- | ------------------------------------------------------------------------ | ------------------- |
-| Monday    | 35 PP                                                                    | as for The New Hire |
-| Tuesday   | The chain “Where toys come from” and 45 PP                               | as for The New Hire |
-| Wednesday | 55 PP and Reputation 26                                                  | the placemat puzzle |
-| Thursday  | Three of six: 60 PP, Reputation 32, Vibe 20, Skill 0, Power 35, Rules 15 | the surprise card   |
-| Friday    | The launch tasks and 45 PP                                               | Reputation 50       |
+The folder and the ids stay `launch-week` and `the-new-hire`, so records are kept.
 
-**Measured** with `npm run difficulty` ([how to read it](../engineering/simulated-playtesting.md)), over every avatar.
-Idle is game minutes with nothing to do in the whole week, out of 2400.
+## Ep. 2: Return to Sender (proposed)
 
-| Player   | New Hire: idle / week passed first time | The Relative | The Relative, 10 more Reputation |
-| -------- | --------------------------------------- | ------------ | -------------------------------- |
-| perfect  | 1835 / 100 %                            | 1580 / 99 %  | 1585 / 100 %                     |
-| average  | 1615 / 100 %                            | 1170 / 68 %  | 1185 / 89 %                      |
-| careless | 1310 / 78 %                             | 570 / 5 %    | 650 / 8 %                        |
+Replaces The Relative. Not built.
 
-The first two columns were measured on 2026-12-23 after the perks; the last one just before them.
+Three weeks after the launch, a letter arrives from Ada, age five, who drew the dragon in the
+reading nook. Her penguin is lying down again. His button came out, and she kept it safe. Then the
+boxes start coming back. A loose button is no toy for a small child, so Topple & Co. calls him
+home. Nobody has been hurt, and the week is about keeping it that way.
 
-**The minimum** was measured apart, at 10, 14 and 17, with 10 runs per avatar. At 10 and 14 an
-average player never fell below it. At 17 the perfect player still never does, an average Milo (who
-starts at 20) loses 1 run in 10, and a careless player about 1 in 10 with three of the four
-avatars. The share of weeks passed at the first try stays about the same, because those runs were
-mostly failing a day already. Simulated players pick talk answers either well or at random, so a
-person who likes the bold answer will feel it more.
+The buttons were your week’s big idea, so people look at you. You are now **Recall Lead**, and you
+have until Friday to find the cause, fix it and put Wobbert back on the shelf.
 
-The last column stands in for perks (it is what First impression gives). The variant should feel
-like this:
+**What really happened.** Winifred’s old crate held only a handful of 1962 buttons. For two
+thousand penguins, a new batch was ordered in a hurry. Winifred filed every button smooth in 1962,
+and the new ones have a sharp rim that saws through the thread. It was not Otto’s stitch, and not
+your idea.
 
-- **Without perks:** winnable by every avatar on every day, but an average player has to retry a day
-  or two, mostly Wednesday and Friday. Extras stop being extra: the PP goals need some of them.
-- **With perks:** a clear, earned relief. An average player usually gets through; a careless one
-  still does not.
-- **Uneven avatars:** Milo, who starts with the least Reputation, has the hardest Wednesday. Settle
-  that in test play: with Milo even perfect play misses that Wednesday about 1 week in 25, so its
-  Reputation target needs settling when the variant is built.
+### The week
 
-## The ending
+| Day                            | What happens                                                                                                                                           | Main tasks                                                                           | Ends with                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| **Mon: Return to sender**      | Ada’s letter. Returns pile up in the loading bay. The chart in sales goes down for the first time.                                                     | Read the letter with Rosa, sort the returns mail, take Ada’s button to Otto          | Winifred: “Find out why, dear. Then tell them.”              |
+| **Tue: Whose stitch?**         | Everyone suspects a different thing: the stitching, the midnight hurry, the cocoa. Otto quietly takes the blame.                                       | Test returned penguins with Hana, find Dot’s photos of the button sewing, a quiz     | The thread is not worn out. It is cut.                       |
+| **Wed: Two buttons, one bill** | The 1962 ledger in the archive says “filed smooth, W.T.” Sol’s delivery slip shows the new batch. Marcus ordered it and says so.                       | Find the ledger with Felix, compare the two buttons, the recall meeting              | **Your vote:** call back every Wobbert, or the new batch now |
+| **Thu: Everyone with a file**  | The whole building files buttons. Ines draws a pocket flap, so a button cannot get out. Gus and Sol plan the route that brings penguins home and back. | File the buttons, sew the flap at Otto’s bench, the relaunch meeting                 | **Your vote:** how to bring Wobbert back                     |
+| **Fri: Gets up again**         | The showroom opens its doors again. Children bring their penguins. Ada comes to see hers stand.                                                        | Plan the day, carry Ada’s penguin to the showroom, mend him on stage, take questions | He falls down. He gets up.                                   |
+
+The building is familiar, so all floors are open on Monday. Locks move to the rooms that hold
+evidence: the stockroom, the archive and the print room, and the showroom until Friday.
+
+Three optional paths, each three steps: **Mend it** with Otto, **Redraw it** (the box and the
+bedtime story) with Ines, and **Win them back** (the shop owners) with Marcus.
+
+### Who does what
+
+| Who          | In Ep. 2                                                                             | A line that carries over                                         |
+| ------------ | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| **Nell**     | Takes the calls, and remembers who bought which penguin by their shoes               | “Good shoes. You will need them this week.”                      |
+| **Bea**      | Feeds the mending line. The counter now reads “Days since last penguin came back: 0” | “This is a two-cake problem.”                                    |
+| **Otto**     | Thinks his stitch failed, until the thread shows a clean cut                         | “I measured twice. I should have measured the button.”           |
+| **Gus**      | Puts the returns on his round, same minute every day                                 | “I have never lost a parcel. Now I have two hundred found ones.” |
+| **Ines**     | Designs the flap and a new box                                                       | “Apricot stays. Everything else is on the table.”                |
+| **Marcus**   | Calls it a sequel, then owns up to the rushed order and helps win the shops back     | “I said never say problem. Problem. There. I said it.”           |
+| **Dot**      | Her dated photos show which night got which buttons                                  | “Friday, 11:52 PM. You are holding the wrong button. Filed.”     |
+| **Hana**     | Tests until she can say what broke, and passes the fix                               | “I drop things for a living. I should have tugged one.”          |
+| **Winifred** | Has recalled a toy once before and tells nobody until Wednesday                      | “In 1962 I filed them on the bus.”                               |
+| **Felix**    | Finds the old ledger and the new invoice side by side                                | “Same price. Worse button.”                                      |
+| **Sol**      | Is, for once, late: the van is full of penguins                                      | “Two minutes behind. Do not tell anyone.”                        |
+| **Rosa**     | Answers every child by hand, and reads Ada’s letters to you                          | “Ada asks if he is scared. What shall we say?”                   |
+
+### Endings and multipliers
+
+The ending’s headline comes from Thursday’s vote. Every ending keeps a line per finished path, and
+one for Wednesday’s vote.
+
+| Episode | Ending                                                      | EP   | PP   |
+| ------- | ----------------------------------------------------------- | ---- | ---- |
+| Ep. 1   | The penguin who gets up (sew them all)                      | ×1.0 | ×1.2 |
+| Ep. 1   | Some assembly, and one button, required (button in the box) | ×1.1 | ×1.1 |
+| Ep. 1   | An honest penguin (letter)                                  | ×1.2 | ×1.0 |
+| Ep. 1   | Winifred’s way (missed the meeting)                         | ×1.0 | ×1.0 |
+| Ep. 2   | Come and get your button (a mending party)                  | ×2.0 | ×1.5 |
+| Ep. 2   | Now with a pocket (show the new design)                     | ×1.7 | ×1.7 |
+| Ep. 2   | Falls down, gets up, or we come round (a lifetime promise)  | ×1.5 | ×2.0 |
+| Ep. 2   | Winifred decides (missed the meeting)                       | ×1.2 | ×1.2 |
+
+**Picking up from Ep. 1.** The story is true after every ending of Ep. 1: however the buttons got
+there, they all came from the same batch. With the optional feature below, Monday’s mail, Marcus’s
+first line and the last ending text also name what you chose.
+
+### How hard it is
+
+The starting point is what was approved for The Relative. Low Reputation now has a reason: the
+recall is pinned on you.
+
+- **Start:** Reputation 25, Power 20, Skill -20, plus each avatar’s usual strengths.
+- **Minimum Reputation:** 17. Falling below it loses the run.
+- **Help** every 5 hours. No PP carries over.
+- **Objectives:** PP on Monday; the chain and PP on Tuesday; PP and Reputation on Wednesday; three
+  of six on Thursday; the Friday tasks and PP.
+
+The daily numbers are measured again once the week exists, with `npm run difficulty`. The targets:
+
+| Player   | Passes the week first time, no perks | With First impression |
+| -------- | ------------------------------------ | --------------------- |
+| perfect  | at least 99 %                        | 100 %                 |
+| average  | about 70 %                           | about 90 %            |
+| careless | about 5 %                            | about 10 %            |
+
+Every avatar can win every day.
+
+### Features it needs
+
+Ending multipliers and unlocking an episode are being added separately. Beyond those:
+
+1. **An episode name**, apart from the job title. Today one field is both.
+2. **Lines and social questions per episode.** Greetings, idle chatter and social questions are
+   shared by all variants, so people would still talk about Friday’s launch.
+3. **Optional: remember how Ep. 1 ended**, for the three spots above.
+
+Everything else is configuration with tasks the game already has: talk, fetch, quiz, minigames and
+meetings.
+
+## The ending of Ep. 1
 
 The ending text is put together from three parts:
 

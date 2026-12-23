@@ -1,4 +1,4 @@
-# Nine to Five (9to5)
+# <img src="src/ui/brand/logo.svg" alt="" width="32" height="32"> Nine to Five (9to5)
 
 A browser game that plays a five-day work week in an office building described by data files an AI
 can write. All documentation: [`docs/README.md`](docs/README.md). How to play: the [user manual](docs/manual/user-manual.md).

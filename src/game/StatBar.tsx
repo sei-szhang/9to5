@@ -12,6 +12,8 @@ export interface StatBarProps {
   readonly showValue?: boolean;
   /** Fill from 0 (the middle of a -100..100 bar) to the value instead of from the left end. */
   readonly fromZero?: boolean;
+  /** A mark for a value the bar must not fall below (SCR-1450). */
+  readonly minimum?: number | undefined;
   /** Poles under the bar, e.g. ["cold", "friendly"]. */
   readonly poles?: readonly [string, string];
 }
@@ -42,6 +44,11 @@ export function StatBar(props: StatBarProps): JSX.Element {
       aria-valuemin={props.min}
       aria-valuemax={props.max}
       aria-valuenow={props.value}
+      aria-valuetext={
+        props.minimum === undefined
+          ? undefined
+          : `${String(Math.round(props.value))}, minimum ${String(props.minimum)}`
+      }
       style={props.color ? { "--statbar-color": props.color } : undefined}
     >
       <span class="statbar__label">{props.label}</span>
@@ -51,6 +58,15 @@ export function StatBar(props: StatBarProps): JSX.Element {
       <span class="statbar__track">
         <span class="statbar__fill" style={fill} />
         <span class="statbar__marker" style={{ left: pct }} />
+        {props.minimum === undefined ? null : (
+          <span
+            class="statbar__min"
+            title={`Minimum ${String(props.minimum)}`}
+            style={{
+              left: `${String(Math.round(barFraction(props.minimum, props.min, props.max) * 1000) / 10)}%`,
+            }}
+          />
+        )}
       </span>
       {props.poles ? (
         <span class="statbar__poles">

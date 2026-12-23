@@ -119,6 +119,12 @@ a.ui-button {
   letter-spacing: -0.01em;
   line-height: 1;
 }
+.lobby__logo {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.25em;
+  vertical-align: -0.12em;
+}
 .lobby__to {
   font-weight: 300;
   color: var(--color-accent);

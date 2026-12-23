@@ -6,6 +6,7 @@
     {
       "id": "alice",
       "helpCooldownHours": 2,
+      "minReputation": 5,
       "title": "Analyst",
       "startRoom": {
         "floorId": "f1-floor",
@@ -90,6 +91,7 @@
     {
       "id": "bob",
       "helpCooldownHours": 5,
+      "minReputation": 5,
       "title": "Coordinator",
       "startRoom": {
         "floorId": "f1-floor",

@@ -15,6 +15,8 @@ import type { ScenarioFiles, ScenarioProblem } from "./types";
 export interface VariantRules {
   readonly start?: StartValues | undefined;
   readonly objectives?: readonly ObjectiveDay[] | undefined;
+  /** Reputation below this loses the run (SCR-1450). */
+  readonly minReputation?: number | undefined;
   readonly carryOver?: CarryOver | undefined;
   /** What the player thinks, when the avatars file says (SCR-854). */
   readonly thoughts?: Thoughts | undefined;
@@ -85,6 +87,7 @@ export function checkObjectives(
       add(`${where}: Reputation ${String(value)} is outside ${String(min)} to ${String(max)}.`);
   };
   if (rules.start?.reputation !== undefined) reputation("start", rules.start.reputation);
+  if (rules.minReputation !== undefined) reputation("minReputation", rules.minReputation);
   for (const d of rules.objectives ?? []) {
     for (const g of [...d.goals, ...d.bonus]) {
       if (g.kind === "task" && names.task(g.taskId) === undefined)
@@ -118,6 +121,8 @@ export interface Meter {
   readonly max: number;
   /** A limit kept by staying at or under the target. */
   readonly atMost: boolean;
+  /** The lowest Reputation allowed, on the Reputation bars (SCR-1450). */
+  readonly minimum?: number | undefined;
   /** Reputation or social capital: the value depends on what the run starts with. */
   readonly standing: boolean;
 }
@@ -137,6 +142,8 @@ export interface ObjectiveState {
   readonly lowestReputation: (day: number) => number;
   /** How often Help was used on a day. */
   readonly helpOn: (day: number) => number;
+  /** The variant's minimum Reputation; 0 without it. */
+  readonly minimumReputation?: number | undefined;
   /** The rules' Reputation scale; 0 to 100 without it. */
   readonly reputationRange?: { readonly min: number; readonly max: number } | undefined;
 }
@@ -188,7 +195,8 @@ function counting(label: string, value: number, target: number, atMost = false):
 /** A bar on the Reputation scale. */
 function onReputation(label: string, value: number, target: number, state: ObjectiveState): Meter {
   const { min, max } = state.reputationRange ?? { min: 0, max: 100 };
-  return { label, value, target, min, max, atMost: false, standing: true };
+  const minimum = state.minimumReputation ?? 0;
+  return { label, value, target, min, max, minimum, atMost: false, standing: true };
 }
 
 function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number): GoalStatus {

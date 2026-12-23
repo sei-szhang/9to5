@@ -55,10 +55,17 @@ export interface EpBanking {
   readonly bonus?: number | undefined;
   /** The pool is at its limit, so some of the EP did not go in (SCR-1400). */
   readonly full?: boolean | undefined;
+  /** EP of the day that was not banked because Reputation fell below the minimum (SCR-1450). */
+  readonly forfeited?: number | undefined;
 }
+
+/** Whether a day lost to the minimum Reputation still adds its EP to the bank (SCR-1450). */
+export const BELOW_MINIMUM_BANKS_EP = false as boolean;
 
 /** The sentence about the EP bank in the day results. */
 export function bankingText(b: EpBanking, dayName: string): string {
+  if (b.forfeited !== undefined)
+    return `The ${String(b.forfeited)} EP you earned on ${dayName} is not added to your bank.`;
   const week = b.bonus
     ? ` Week finished: a ${String(b.bonus)} EP bonus was added to your bank.`
     : "";
@@ -94,7 +101,7 @@ export function daySave(
  * What happens when a day ends, before the scorecard shows (round-3b 12): the day's Reputation is
  * noted, its objectives are closed (bonus EP paid, SCR-531), the next morning is kept for the run
  * on screen (not after the last day, or a day not passed) and the day's EP and the run's PP are
- * reported.
+ * reported. A day that fell below the minimum Reputation banks no EP (SCR-1450).
  */
 export function finishDay(
   day: number,
@@ -105,12 +112,29 @@ export function finishDay(
 ): Promise<EpBanking> | undefined {
   stats.endDay(run?.reputation);
   const objectives = run?.closeDay(day);
-  if (!isLastDay(day) && objectives?.passed !== false) save(day);
+  const lost = run?.belowMinimum === true;
+  if (!isLastDay(day) && !lost && objectives?.passed !== false) save(day);
   // A run auto play had a hand in is not recorded.
   if (!run || run.autoplayed) return undefined;
+  return bankDay(day, run, report);
+}
+
+/** Reports the day's EP and the run's PP; a day lost to the minimum banks no EP (SCR-1450). */
+function bankDay(
+  day: number,
+  run: WorkWeekRun,
+  report: ((info: DayEndInfo) => Promise<EpBanking>) | undefined,
+): Promise<EpBanking> | undefined {
   const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
-  const share = isLastDay(day) ? (run.variantRules.finishBonus ?? 0) : 0;
-  return report?.({ day, dayEp, pp: run.pp, bonus: Math.round(run.ep * share) });
+  const share = isLastDay(day) && !run.belowMinimum ? (run.variantRules.finishBonus ?? 0) : 0;
+  const forfeit = run.belowMinimum && !BELOW_MINIMUM_BANKS_EP;
+  const banked = report?.({
+    day,
+    dayEp: forfeit ? 0 : dayEp,
+    pp: run.pp,
+    bonus: Math.round(run.ep * share),
+  });
+  return forfeit ? banked?.then((b) => ({ ...b, forfeited: dayEp })) : banked;
 }
 
 /** Counts one AI reply on the run and on today's scorecard column. */

@@ -417,6 +417,7 @@ export interface RunSnapshot {
   readonly choices?: Map<string, string>;
   /** For day objectives (SCR-531): lowest Reputation and Help uses by day, days checked in. */
   readonly lowReputation?: Map<number, number>;
+  readonly lost?: boolean;
   readonly helpByDay?: Map<number, number>;
   readonly checkedIn?: Set<number>;
   /** Pictures looked at (SCR-1063); absent in older saves. */
@@ -637,6 +638,8 @@ export class WorkWeekRun {
   private readonly pinnedPrompts: ReadonlySet<string>;
   private readonly lastStatus = new Map<string, MeetingStatus>();
   private readonly lowReputation = new Map<number, number>();
+  /** Set once Reputation has fallen below the variant's minimum: the run is lost (SCR-1450). */
+  private lost = false;
   private readonly helpByDay = new Map<number, number>();
   /** The answer picked for each reputation question, by prompt id, for the endings (SCR-572). */
   private readonly choices = new Map<string, string>();
@@ -1045,7 +1048,7 @@ export class WorkWeekRun {
   /** Where the player stands on a 0-based weekday's objectives; undefined when it has none. */
   dayReport(day: number): DayReport | undefined {
     const bank = this.files.taskBank;
-    return dayReport(
+    const report = dayReport(
       this.variantRules,
       {
         names: goalNames(this.files),
@@ -1058,9 +1061,12 @@ export class WorkWeekRun {
           Math.min(this.lowReputation.get(d) ?? this.reputation, this.reputation),
         helpOn: (d) => this.helpByDay.get(d) ?? 0,
         reputationRange: this.files.rules.reputation,
+        minimumReputation: this.minReputation,
       },
       day,
     );
+    // The day Reputation fell below the minimum is not passed, whatever its goals say (SCR-1450).
+    return report && this.lost && day === this.today().day ? { ...report, passed: false } : report;
   }
 
   /**
@@ -1426,6 +1432,7 @@ export class WorkWeekRun {
       meetingStates: this.meetingStates,
       choices: this.choices,
       lowReputation: this.lowReputation,
+      lost: this.lost,
       helpByDay: this.helpByDay,
       helpFullAt: this.helpFullAt,
       teleportReady: this.teleportReady,
@@ -1482,12 +1489,13 @@ export class WorkWeekRun {
     this.changed();
   }
 
-  /** Puts back the Help and teleport cooldowns and Second Wind. */
+  /** Puts back the Help and teleport cooldowns, Second Wind and whether the run is lost. */
   private restorePerks(s: RunSnapshot): void {
     this.helpFullAt = s.helpFullAt ?? 0;
     this.teleportReady.clear();
     for (const [id, at] of s.teleportReady ?? []) this.teleportReady.set(id, at);
     this.windUntil = s.windUntil ?? 0;
+    this.lost = s.lost ?? false;
   }
 
   /** Puts back the rooms entered and collectibles picked up; the player's room is found again. */
@@ -1507,12 +1515,23 @@ export class WorkWeekRun {
     this.reputation = Math.max(r.min, Math.min(r.max, before + delta));
     const { day } = this.today();
     this.lowReputation.set(day, Math.min(this.lowReputation.get(day) ?? before, this.reputation));
+    if (this.reputation < this.minReputation) this.lost = true;
     const mark = markPassed(REPUTATION_MARKS, before, this.reputation);
     if (mark !== undefined) this.think({ topic: "reputation", mark });
   }
 
+  /** The Reputation the run must not fall below; 0 unless the variant says (SCR-1450). */
+  get minReputation(): number {
+    return this.variantRules.minReputation ?? 0;
+  }
+
+  /** True once Reputation has been below {@link minReputation}: the run is over. */
+  get belowMinimum(): boolean {
+    return this.lost;
+  }
+
   /** A Reputation change as it lands: Thick Skin halves a loss (SCR-1290). */
-  private softened(delta: number): number {
+  softened(delta: number): number {
     return delta < 0 && this.hasPerk("thick-skin") ? -Math.ceil(-delta / 2) : delta;
   }
 
@@ -1925,7 +1944,7 @@ export class WorkWeekRun {
   answerMeetingPrompt(id: string, choiceId: string): PromptResult | undefined {
     const v = this.meetingView(id);
     const flow = this.meetingStates.get(id)?.flow;
-    if (v?.step.kind !== "prompt" || v.stepDone || !flow) return undefined;
+    if (this.lost || v?.step.kind !== "prompt" || v.stepDone || !flow) return undefined;
     const choice = v.step.prompt.choices.find((c) => c.id === choiceId);
     if (!choice) return undefined;
     const percent = v.step.odds[choiceId] ?? choice.reward.percent;
@@ -2855,7 +2874,7 @@ export class WorkWeekRun {
    */
   answerPrompt(coworkerId: string, choiceId: string): TalkReply | undefined {
     const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
-    if (!c || this.today().minute >= DAY_END) return undefined;
+    if (!c || this.talkingIsOver()) return undefined;
     const conv = this.conversation(c);
     const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
     if (!conv || !choice) return undefined;
@@ -2883,6 +2902,11 @@ export class WorkWeekRun {
     this.announce(unlocked);
     const access = this.access.resultText(ids, won);
     return { line, delta, won, percent, ...(access ? { access } : {}) };
+  }
+
+  /** No work talk is answered after 17:00, or once the run is lost (SCR-1450). */
+  private talkingIsOver(): boolean {
+    return this.lost || this.today().minute >= DAY_END;
   }
 
   /** Confirms a talk task's objective with its coworker (separate from the daily slot). */

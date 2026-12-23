@@ -258,6 +258,10 @@ export function checkReferences(
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
         ...checkImages(loaded.files, asset),
         ...checkAudio(loaded.files, asset),
+        ...checkMinimum(pkg, v, loaded.files).map((p) => ({
+          ...p,
+          file: pkg.variantsFile ?? packageFile,
+        })),
         ...checkAvatarStarts(pkg, v, loaded.files).map((p) => ({
           ...p,
           file: pkg.variantsFile ?? packageFile,
@@ -313,7 +317,28 @@ function checkRoomExists(file: string, v: ScenarioVariant, plan: Blueprint): Sce
 
 /** The starting values and objectives of the variant played, when there is one. */
 function checkPlayed(files: ScenarioFiles, v: PlayedVariant | undefined): ScenarioProblem[] {
-  return v ? checkObjectives(files, v.id, v) : [];
+  if (!v) return [];
+  const below = startsBelow(files, v, v.avatarId ?? v.id, v.adjust);
+  return [...checkObjectives(files, v.id, v), ...(below ? [below] : [])];
+}
+
+/** The error of an avatar that would start below the variant's minimum Reputation (SCR-1450). */
+function startsBelow(
+  files: ScenarioFiles,
+  v: { readonly id: string; readonly start?: StartValues | undefined } & Pick<
+    VariantRules,
+    "minReputation"
+  >,
+  avatarId: string,
+  adjust: Parameters<typeof startWith>[1],
+): ScenarioProblem | undefined {
+  const min = v.minReputation;
+  if (min === undefined) return undefined;
+  const rules = files.rules.reputation;
+  const starts = startWith(v.start, adjust, rules)?.reputation ?? rules.start;
+  if (starts >= min) return undefined;
+  const message = `Avatar "${avatarId}" starts with Reputation ${String(starts)}, below the minimum of ${String(min)}.`;
+  return { file: "variants", id: v.id, message };
 }
 
 /**
@@ -350,6 +375,15 @@ function checkAvatarStarts(
     }
   }
   return out;
+}
+
+/** An error for each avatar that would start below the variant's minimum Reputation. */
+function checkMinimum(
+  pkg: ScenarioPackage,
+  v: ScenarioVariant,
+  files: ScenarioFiles,
+): ScenarioProblem[] {
+  return pkg.avatars.flatMap((a) => startsBelow(files, v, a.id, a.adjust) ?? []);
 }
 
 /** A variant's start room must hold a start computer (SCR-050). */
@@ -411,6 +445,7 @@ export function loadPackage(
       intro: v.intro,
       start: v.start,
       objectives: v.objectives,
+      minReputation: v.minReputation,
       carryOver: v.carryOver,
       thoughts: mergeThoughts(read.pkg.thoughts, who.thoughts),
     },

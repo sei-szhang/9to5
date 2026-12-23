@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { SocialBars } from "./SocialBars";
 import { useMemo, useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
 import { Button } from "../ui";
 import type { DayReport, WorkWeekRun } from "../workweek";
 import { ObjectiveList } from "./Objectives";
@@ -15,6 +16,7 @@ import {
 } from "./day-end";
 export type { RunSave } from "./day-end";
 import { InteractionLog } from "./InteractionLog";
+import { interactionCount } from "./interactions";
 import { isLastDay, RUN_DAYS, RunStats, scorecardRows, type ScoreRow } from "./run-stats";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
@@ -73,10 +75,11 @@ export function applySave(save: RunSave, run: WorkWeekRun | undefined, stats: Ru
 }
 
 /**
- * The end-of-day scorecard (human feedback 26): one row per metric, a column per weekday and a
- * total, EP and PP highlighted. The day is saved on its own (round-3b 12): Monday–Thursday offer
- * the next day, Friday offers a new week, and "End run" goes back to the menu with the EP and PP
- * banked so far. The run is not saved (SCR-310).
+ * The end-of-day scorecard (human feedback 26): the day with Success or Failure, then its
+ * objectives; Stats, Social capital and Encounters fold away (SCR-1451). The day is saved on its
+ * own (round-3b 12): Monday–Thursday offer the next day, Friday offers a new week, and "End run"
+ * goes back to the menu with the EP and PP banked so far. A run below its minimum Reputation can
+ * only play the day or the run again (SCR-1450). The run is not saved (SCR-310).
  */
 export function Scorecard(props: {
   readonly day: number;
@@ -90,72 +93,123 @@ export function Scorecard(props: {
   readonly onRestart: () => void;
   readonly onEndRun: () => void;
 }): JSX.Element {
-  const { day } = props;
-  const last = isLastDay(day);
-  const rows = scorecardRows(props.stats, day, props.run);
-  const objectives = props.run?.dayReport(day);
-  const failed = objectives?.passed === false;
-  const title = failed
-    ? `Run over: ${weekdayName(day)} not passed`
-    : last
-      ? "The week is over"
-      : `End of ${weekdayName(day)}`;
+  const { day, run } = props;
+  const rows = scorecardRows(props.stats, day, run);
+  const objectives = run?.dayReport(day);
+  const lost = run?.belowMinimum === true;
+  const failed = lost || objectives?.passed === false;
+  const result = failed ? "Failure" : "Success";
+  const title = `End of ${weekdayName(day)}`;
+  const log = props.stats.interactionLog();
   return (
     <div class="play__scrim">
       <div
         class="play__dialog play__dialog--pause scorecard"
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-label={`${title}: ${result}`}
       >
-        <h2>{title}</h2>
-        <p class="play__dialog-sub">
-          {failed
-            ? `${failureText(objectives)} ${last ? "The week is not passed" : `You can't start ${weekdayName(day + 1)}`}. Try ${weekdayName(day)} again, or end the run.`
-            : last
-              ? "Your week, day by day. Your results are recorded."
-              : "Your day so far. It is recorded; ending the run or leaving drops the rest of the run."}
-        </p>
-        {last && !failed ? <EndingText run={props.run} /> : null}
+        <h2 class="scorecard__title">
+          {title}
+          <span class={`scorecard__result scorecard__result--${failed ? "fail" : "ok"}`}>
+            {result}
+          </span>
+        </h2>
+        <p class="play__dialog-sub">{summaryText(day, run, objectives)}</p>
+        {isLastDay(day) && !failed ? <EndingText run={run} /> : null}
         {props.banking ? (
           <p class="scorecard__banked" role="status">
             {bankingText(props.banking, weekdayName(day))}
           </p>
         ) : null}
-        <AutoPlayNote run={props.run} />
+        <AutoPlayNote run={run} />
         <DayObjectives report={objectives} />
-        <ScoreTable day={day} rows={rows} />
-        {props.run ? (
-          <section class="scorecard__social" aria-label="Social capital">
-            <h3>Social capital</h3>
-            <SocialBars
-              values={props.run.social}
-              change={props.run.socialOnDay(day)}
-              variant="full"
-            />
-          </section>
+        <Fold title="Stats">
+          <ScoreTable day={day} rows={rows} />
+        </Fold>
+        {run ? (
+          <Fold title="Social capital">
+            <SocialBars values={run.social} change={run.socialOnDay(day)} variant="full" />
+          </Fold>
         ) : null}
-        <InteractionLog log={props.stats.interactionLog()} />
-        <div class="play__pause-actions">
-          {failed ? (
-            <Button variant="primary" onClick={props.onRetry} autoFocus>
-              Try {weekdayName(day)} again
-            </Button>
-          ) : last ? (
-            <Button variant="primary" onClick={props.onRestart} autoFocus>
-              Play the week again
-            </Button>
-          ) : (
-            <Button variant="primary" onClick={props.onNextDay} autoFocus>
-              Start {weekdayName(day + 1)}
-            </Button>
-          )}
-          <Button variant="secondary" onClick={props.onEndRun}>
-            End run
-          </Button>
-        </div>
+        <Fold title="Encounters" count={interactionCount(log)}>
+          <InteractionLog log={log} bare />
+        </Fold>
+        {resultActions(props, failed, lost)}
       </div>
     </div>
+  );
+}
+
+/** The line under the title: why a day failed, or what happens now. */
+function summaryText(
+  day: number,
+  run: WorkWeekRun | undefined,
+  report: DayReport | undefined,
+): string {
+  const name = weekdayName(day);
+  if (run?.belowMinimum) {
+    const min = String(run.minReputation);
+    return `Your Reputation fell below the minimum of ${min}. Try ${name} again or restart the run.`;
+  }
+  if (report && !report.passed) {
+    const then = isLastDay(day)
+      ? "The week is not passed"
+      : `You can't start ${weekdayName(day + 1)}`;
+    return `${failureText(report)} ${then}. Try ${name} again, or end the run.`;
+  }
+  return isLastDay(day)
+    ? "The week is over. Your results are recorded."
+    : "Your day so far. It is recorded; ending the run or leaving drops the rest of the run.";
+}
+
+/** The buttons under the results. A lost run offers only the day or the run again. */
+function resultActions(
+  props: Parameters<typeof Scorecard>[0],
+  failed: boolean,
+  lost: boolean,
+): JSX.Element {
+  const { day } = props;
+  const [label, go] = failed
+    ? [`Try ${weekdayName(day)} again`, props.onRetry]
+    : isLastDay(day)
+      ? ["Play the week again", props.onRestart]
+      : [`Start ${weekdayName(day + 1)}`, props.onNextDay];
+  return (
+    <div class="play__pause-actions">
+      <Button variant="primary" onClick={go} autoFocus>
+        {label}
+      </Button>
+      {lost ? (
+        // On Monday, trying the day again already is the whole run.
+        day > 0 ? (
+          <Button variant="secondary" onClick={props.onRestart}>
+            Restart the run
+          </Button>
+        ) : null
+      ) : (
+        <Button variant="secondary" onClick={props.onEndRun}>
+          End run
+        </Button>
+      )}
+    </div>
+  );
+}
+
+/** A section of the results, closed until asked for (SCR-1451). */
+function Fold(props: {
+  readonly title: string;
+  readonly count?: string;
+  readonly children: ComponentChildren;
+}): JSX.Element {
+  return (
+    <details class="scorecard__fold">
+      <summary>
+        {props.title}
+        {props.count === undefined ? null : <span class="ilog__total">{props.count}</span>}
+      </summary>
+      <div class="scorecard__fold-body">{props.children}</div>
+    </details>
   );
 }
 
@@ -299,7 +353,7 @@ function ScoreTable(props: {
     <table class="scorecard__table">
       <thead>
         <tr>
-          <th scope="col">Metric</th>
+          <th scope="col">Stats</th>
           {DAY_LABELS.map((d, i) => (
             <th
               key={d}

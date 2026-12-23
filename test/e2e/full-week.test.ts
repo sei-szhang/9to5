@@ -107,7 +107,7 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
     expect(row(monday, "completed").values[MON]).toBe(2);
     expect(row(monday, "people").values[MON]).toBe(2);
     expect(row(monday, "reputation").values[MON]).toBe(g.run.reputation);
-    expect(scorecardText(g, MON)).toContain("Start  Tuesday");
+    expect(scorecardText(g, MON)).toContain("Start Tuesday");
     await expectSaved(MON);
 
     // Tuesday: the fetch task, and one AI reply.

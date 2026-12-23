@@ -258,6 +258,7 @@ function Start(props: { readonly values: StartValues | undefined }) {
     <div class="variants__start" data-testid="variant-start">
       <h4>You start with</h4>
       {reputation ? <StatBar label="Reputation" {...reputation} /> : null}
+      {reputation ? <p class="muted">The run fails below {String(reputation.minimum)}.</p> : null}
       <SocialBars values={social} variant="full" />
     </div>
   );

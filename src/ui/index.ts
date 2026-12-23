@@ -27,3 +27,5 @@ export { ModalHost } from "./components/ModalHost";
 export { StatusStore, type Toast, type ToastKind, type TaskHandle } from "./status-store";
 export { ModalStore, type ModalSpec } from "./modal-store";
 export { MapLegend, type MapSymbol } from "./components/MapLegend";
+/** The game's logo (doc 09 §8), as an image address. */
+export { default as logoUrl } from "./brand/logo.svg";

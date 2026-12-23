@@ -11,9 +11,6 @@ export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
 /** Play-screen UI scale choices: automatic, or a fixed percentage (SCR-250). */
 export const UI_SCALES = ["auto", "80", "90", "100", "115", "130"] as const;
 
-/** Display unit systems; internal units are always meters (doc 03 §1). */
-export const UNIT_SYSTEMS = ["imperial", "metric"] as const;
-
 /** Endpoint is empty (not configured) or an http(s) URL. */
 const endpointSchema = z
   .string()
@@ -76,7 +73,6 @@ export const settingsSchema = z.object({
     .prefault({}),
   ui: z
     .object({
-      units: z.enum(UNIT_SYSTEMS).default("imperial"),
       scale: z.enum(UI_SCALES).default("auto"),
     })
     .prefault({}),

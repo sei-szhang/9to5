@@ -1718,3 +1718,65 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   every Create from AI prompt carries the first two.
 - Reason: human asked.
 - Impact on other modules / phases: `app` prompt text only. No data format changes.
+
+## SCR-980: The clock stands at 9:00:00 behind the first popup
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §9.
+- Change: a run whose start popup is up begins paused, so no game time passes before it.
+- Reason: human feedback.
+- Impact on other modules / phases: `game` only.
+
+## SCR-981: Objectives are bars
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §9, 06-screens-and-editor.md §3.
+- Change: the day-start popups, task list, scorecard and character picker draw each goal, limit and
+  bonus goal as one bar with a mark at the target and `value / target`.
+- Reason: human asked for visuals in place of text.
+- Impact on other modules / phases: `workweek` goal statuses also carry the numbers of the bar. No
+  data format changes.
+
+## SCR-982: The day is a subtitle of the start popups
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §9.
+- Change: both start popups are headed by the scenario's name with the weekday large and centered
+  under it (the later days' popup was headed by the weekday alone, SCR-792).
+- Reason: human feedback.
+- Impact on other modules / phases: `game` only.
+
+## SCR-983: Character sheet and picker
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §3, 04-scenario-format.md (`intro`).
+- Change: the character sheet names colors in words, capitalizes values, drops the face line and
+  says "Dress" for a dress; "NPC interactions" is now "Encounters". The picker orders Background,
+  Your goal, Who you are and no longer shows "This level" (the `intro.level` text and the help
+  cooldown). A chosen avatar is pictured beside "Random variant".
+- Reason: human feedback.
+- Impact on other modules / phases: `core` gains color names. `intro.level` is still accepted.
+
+## SCR-984: Settings tabs; no units setting
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 03-data-model.md §5, 06-screens-and-editor.md §2.
+- Change: "Graphics and display" is "Display", "Language model" is "LLM API", `ui.units` is removed
+  (nothing read it; a stored value is ignored), and the Controls tab is one short line per control.
+- Reason: human feedback.
+- Impact on other modules / phases: settings schema only.
+
+## SCR-985: The code sandbox check is removed
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md §7.
+- Change: Diagnostics no longer has Check 3 (spike SP-5). The sandboxed code runner stays; the
+  content validator uses it.
+- Reason: human asked.
+- Impact on other modules / phases: `app` diagnostics and `tools/spikes`.

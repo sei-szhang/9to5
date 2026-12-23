@@ -842,6 +842,7 @@ export class WorkWeekRun {
         lowestReputation: (d) =>
           Math.min(this.lowReputation.get(d) ?? this.reputation, this.reputation),
         helpOn: (d) => this.helpByDay.get(d) ?? 0,
+        reputationRange: this.files.rules.reputation,
       },
       day,
     );

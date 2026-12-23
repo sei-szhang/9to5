@@ -92,6 +92,7 @@ try {
   await picker.locator("label", { hasText: "Joy" }).click();
   // The starting values are bars (SCR-790).
   await picker
+    .getByTestId("variant-start")
     .locator('[role="meter"][aria-label="Reputation"][aria-valuenow="39"]')
     .waitFor({ timeout: TIMEOUT });
   await picker.getByRole("radio", { name: /Analyst/ }).check();
@@ -155,7 +156,7 @@ try {
   await settings.getByRole("tab", { name: "Log" }).click();
   await settings.getByLabel("Log lines").waitFor({ timeout: TIMEOUT });
   await shot("3b-log");
-  for (const tab of ["Language model", "Graphics and display", "Game", "Saves", "Controls"]) {
+  for (const tab of ["LLM API", "Display", "Game", "Saves", "Controls"]) {
     await settings.getByRole("tab", { name: tab }).waitFor({ timeout: TIMEOUT });
   }
   await settings.getByRole("tab", { name: "Saves" }).click();
@@ -166,7 +167,7 @@ try {
   await shot("3d-settings-game");
   step = "settings: order, fixed top, preview";
   const names = await settings.getByRole("tab").allInnerTexts();
-  const want = "Saves,Controls,Graphics and display,Audio,Language model,Game,Log";
+  const want = "Saves,Controls,Display,Audio,LLM API,Game,Log";
   if (names.join() !== want) throw new Error(`Settings tabs are ${names.join()}`);
   const tops = new Set();
   for (const name of names) {
@@ -174,7 +175,7 @@ try {
     tops.add(Math.round((await settings.boundingBox()).y));
   }
   if (tops.size !== 1) throw new Error(`Settings top moves: ${[...tops].join()}`);
-  await settings.getByRole("tab", { name: "Graphics and display" }).click();
+  await settings.getByRole("tab", { name: "Display" }).click();
   const stats = page.getByLabel("Performance overlay");
   await settings.getByText("Show performance stats").click();
   await stats.waitFor({ timeout: TIMEOUT });
@@ -319,7 +320,7 @@ try {
   await page.getByTestId("avatar-button").click();
   const sheet = page.getByRole("dialog", { name: "Character sheet" });
   await sheet.waitFor({ timeout: TIMEOUT });
-  await sheet.getByRole("tab", { name: "NPC interactions" }).click();
+  await sheet.getByRole("tab", { name: "Encounters" }).click();
   await sheet.getByText("1 conversation", { exact: true }).waitFor({ timeout: TIMEOUT });
   await sheet.getByText("Devon", { exact: false }).first().waitFor({ timeout: TIMEOUT });
   await shot("3g-character-sheet");

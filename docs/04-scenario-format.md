@@ -133,7 +133,7 @@ Variant fields:
 | `title`                 | Job title; also what the variant is called in lists                         |
 | `avatar`                | Optional id of the avatar picked when none is chosen; else the first        |
 | `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
-| `intro`                 | Optional text of the variant popup shown before a run (SCR-120): `background` (the story), `level` (what this level is), `role` (who you are; defaults to the avatar name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
+| `intro`                 | Optional text of the variant popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the avatar name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
 | `difficulty`            | Optional author's rating: `easy`, `medium` or `hard`. |
 | `start`                 | Optional starting values: `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives, see "Daily objectives" below. |

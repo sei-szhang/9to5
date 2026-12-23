@@ -1,8 +1,7 @@
 import {
   dayName,
+  dayReport,
   goalNames,
-  goalText,
-  limitText,
   SOCIAL_AXES,
   startWith,
   variantLabel,
@@ -11,6 +10,7 @@ import {
   type AvatarAdjust,
   type ScenarioAvatar,
   type GoalNames,
+  type GoalStatus,
   type ScenarioFiles,
   type ScenarioPackage,
   type ScenarioVariant,
@@ -28,10 +28,7 @@ export interface VariantCard {
   readonly startsIn: string | undefined;
   readonly role: string | undefined;
   readonly background: string | undefined;
-  readonly level: string | undefined;
   readonly goal: string | undefined;
-  /** Game hours between Help requests (difficulty). */
-  readonly helpHours: number;
   /** "Easy", "Medium" or "Hard", when the author rates the variant. */
   readonly difficulty: string | undefined;
   /**
@@ -39,8 +36,11 @@ export interface VariantCard {
    * bars (SCR-790).
    */
   readonly start: (adjust?: AvatarAdjust) => StartValues;
-  /** What each day asks for, in file order; empty when the variant asks for nothing. */
-  readonly days: readonly DayCard[];
+  /**
+   * What each day asks for, in file order, from where an avatar's start stands; empty when the
+   * variant asks for nothing.
+   */
+  readonly days: (adjust?: AvatarAdjust) => readonly DayCard[];
   /** How a strong day lowers the next PP goal. */
   readonly carryOver: string | undefined;
 }
@@ -55,30 +55,52 @@ export interface StartValues {
 
 /** A card with the chosen avatar's name where its texts say `{player}`. */
 export function namedCard(card: VariantCard, who: PlayerNames): VariantCard {
-  return { ...withPlayerName({ ...card, start: undefined }, who), start: card.start };
+  return {
+    ...withPlayerName({ ...card, start: undefined, days: undefined }, who),
+    start: card.start,
+    days: (by) => withPlayerName({ list: card.days(by) }, who).list,
+  };
 }
 
-/** One day's objectives as lines of text. */
+/** One day's objectives, as the run would report them before anything happened. */
 export interface DayCard {
   readonly day: string;
   /** "Meet 2 of these" when the day lets the player choose. */
   readonly pick: string | undefined;
-  readonly goals: readonly string[];
-  readonly limits: readonly string[];
-  readonly bonus: readonly string[];
+  readonly goals: readonly GoalStatus[];
+  readonly limits: readonly GoalStatus[];
+  readonly bonus: readonly GoalStatus[];
 }
 
-function daysOf(v: ScenarioVariant, names: GoalNames): readonly DayCard[] {
-  return (v.objectives ?? []).map((d) => ({
-    day: dayName(d.day),
-    pick:
-      d.pick !== undefined && d.pick < d.goals.length
-        ? `Meet ${String(d.pick)} of these`
-        : undefined,
-    goals: d.goals.map((g) => goalText(g, names)),
-    limits: d.limits.map(limitText),
-    bonus: d.bonus.map((g) => `${goalText(g, names)} (+${String(g.ep)} EP)`),
-  }));
+function daysOf(
+  v: ScenarioVariant,
+  start: StartValues,
+  names: GoalNames,
+  bank: unknown,
+): readonly DayCard[] {
+  const tasks = (bank as ScenarioFiles["taskBank"] | undefined)?.tasks ?? [];
+  const reputation = start.reputation?.value ?? 0;
+  return (v.objectives ?? []).flatMap((d) => {
+    const report = dayReport(
+      v,
+      {
+        names,
+        reputation,
+        social: start.social,
+        ppOn: () => 0,
+        finished: new Set(),
+        epicTasks: (id) => tasks.filter((t) => t.epicId === id).map((t) => t.id),
+        lowestReputation: () => reputation,
+        helpOn: () => 0,
+        reputationRange: start.reputation,
+      },
+      ["mon", "tue", "wed", "thu", "fri"].indexOf(d.day),
+    );
+    if (!report) return [];
+    const { goals, limits, bonus, need } = report;
+    const pick = need < goals.length ? `Meet ${String(need)} of these` : undefined;
+    return [{ day: dayName(d.day), pick, goals, limits, bonus }];
+  });
 }
 
 /** The rules' Reputation start and scale, when the file gives them. */
@@ -168,12 +190,10 @@ export function variantCards(
     startsIn: v.startRoom ? roomName(blueprint, v.startRoom) : undefined,
     role: v.intro?.role,
     background: v.intro?.background,
-    level: v.intro?.level,
     goal: v.intro?.goal,
-    helpHours: v.helpCooldownHours,
     difficulty: v.difficulty && v.difficulty.charAt(0).toUpperCase() + v.difficulty.slice(1),
     start: (by) => startOf(v, read(v.config.rules), by),
-    days: daysOf(v, names),
+    days: (by) => daysOf(v, startOf(v, read(v.config.rules), by), names, bank),
     carryOver: carry(v),
   }));
 }

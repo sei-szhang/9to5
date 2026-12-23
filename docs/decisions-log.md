@@ -436,3 +436,5 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 On a window between the phone layout and about 1200 px wide, the clock bar covered the "unread" line
 beside the Menu button. The clock now starts no further left than 23rem and narrows when it must;
 wider windows are unchanged. Found while retaking the manual's screenshots.
+| D-1030 | 2026-12-23 | Color names (SCR-983). | A color is named from its hue, saturation and lightness; skin and natural hair tones have their own words. A value that is not a hex color is shown as written. |
+| D-1031 | 2026-12-23 | A random avatar's objective bars (SCR-981). | Where the avatars start differently, Reputation and social bars in the picker show only the target and "?" for the value. |

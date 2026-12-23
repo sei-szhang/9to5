@@ -6,7 +6,8 @@ describe("UI scale (SCR-250)", () => {
   it("defaults to auto, also for settings saved before the option existed", () => {
     expect(defaultSettings().ui.scale).toBe("auto");
     const old = parseSettings({ ui: { units: "metric" } });
-    expect(old.ok && old.value.ui).toEqual({ units: "metric", scale: "auto" });
+    // The old units setting is dropped (SCR-984).
+    expect(old.ok && old.value.ui).toEqual({ scale: "auto" });
   });
 
   it("follows the window when automatic and the setting when fixed", () => {

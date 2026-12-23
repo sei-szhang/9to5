@@ -10,11 +10,9 @@ export const SOURCE_LABEL: Readonly<Record<ScenarioSource, string>> = {
 
 const STORAGE_LABEL = { disk: "Local file", browser: "Browser cache" } as const;
 
-/** 950 B, 12 KB, 3.4 MB. */
-export function formatBytes(n: number): string {
-  if (n < 1000) return `${String(n)} B`;
-  if (n < 999_500) return `${String(Math.round(n / 1000))} KB`;
-  return `${(n / 1_000_000).toFixed(1)} MB`;
+/** A size for a column headed "(KB)": 1, 12, 3,400. Anything there at all is at least 1. */
+export function formatKB(bytes: number): string {
+  return (bytes > 0 ? Math.max(1, Math.round(bytes / 1000)) : 0).toLocaleString("en-US");
 }
 
 /** A built-in scenario made to be played is not labelled as a test. */
@@ -54,7 +52,7 @@ export function ScenarioTable(props: {
             <th scope="col">Scenario</th>
             <th scope="col">Source</th>
             {storage ? <th scope="col">Storage</th> : null}
-            <th scope="col">Floors</th>
+            <NumHead>Floors</NumHead>
             <th scope="col" class="scn-table__el scn-section--blueprint">
               Blueprint
             </th>
@@ -63,7 +61,7 @@ export function ScenarioTable(props: {
                 {c.label}
               </th>
             ))}
-            {lobby ? <th scope="col">Collectibles</th> : null}
+            {lobby ? <NumHead>Collectibles</NumHead> : null}
             <LastHeads lobby={lobby !== undefined} />
           </tr>
         </thead>
@@ -81,7 +79,9 @@ export function ScenarioTable(props: {
               {storage ? (
                 <td data-label="Storage">{row.location ? STORAGE_LABEL[row.location] : "–"}</td>
               ) : null}
-              <td data-label="Floors">{row.floors ?? "–"}</td>
+              <td class="scn-num" data-label="Floors">
+                {row.floors ?? "–"}
+              </td>
               <BlueprintCell row={row} named={lobby === undefined} />
               {COUNTED.map((c) => (
                 <CountCell key={c.id} row={row} group={c.id} label={c.label} />
@@ -91,11 +91,11 @@ export function ScenarioTable(props: {
                 lobby(row)
               ) : (
                 <>
-                  <td class="scn-table__num" data-label="Config Size">
-                    {row.size ? `${row.size.lines.toLocaleString()} lines` : "–"}
+                  <td class="scn-table__num scn-num" data-label="Config Size (Lines)">
+                    {row.size ? row.size.lines.toLocaleString("en-US") : "–"}
                   </td>
-                  <td class="scn-table__num" data-label="File Size">
-                    {row.size ? formatBytes(row.size.bytes) : "–"}
+                  <td class="scn-table__num scn-num" data-label="File Size (KB)">
+                    {row.size ? formatKB(row.size.bytes) : "–"}
                   </td>
                   <td class="scn-table__actions">{props.actions?.(row)}</td>
                 </>
@@ -108,6 +108,15 @@ export function ScenarioTable(props: {
   );
 }
 
+/** The heading of a column of numbers. */
+function NumHead(props: { readonly children: string; readonly title?: string }): JSX.Element {
+  return (
+    <th scope="col" class="scn-num" title={props.title}>
+      {props.children}
+    </th>
+  );
+}
+
 /** Collectibles found over all runs, of those there are; N/A for a scenario without any. */
 function FoundCell(props: {
   readonly row: ScenarioSummary;
@@ -116,7 +125,7 @@ function FoundCell(props: {
   const all = props.row.collectibles;
   const got = all.filter((id) => props.found?.includes(id)).length;
   return (
-    <td class="scn-table__num scn-found" data-label="Collectibles">
+    <td class="scn-table__num scn-num scn-found" data-label="Collectibles">
       {all.length === 0
         ? "N/A"
         : `${got === all.length ? "✓ " : ""}${String(got)} / ${String(all.length)}`}
@@ -130,18 +139,22 @@ function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
     return (
       <>
         <th scope="col">Play</th>
-        <th scope="col">PP Record</th>
-        <th scope="col">EP</th>
+        <th scope="col" class="scn-num">
+          PP Record
+        </th>
+        <th scope="col" class="scn-num">
+          EP
+        </th>
         <th scope="col">Perks</th>
       </>
     );
   return (
     <>
-      <th scope="col" title="Lines in all the JSON files">
-        Config Size
+      <th scope="col" class="scn-num" title="Lines in all the JSON files">
+        Config Size (Lines)
       </th>
-      <th scope="col" title="Size of every file in the scenario">
-        File Size
+      <th scope="col" class="scn-num" title="Size of every file in the scenario">
+        File Size (KB)
       </th>
       <th scope="col">
         <span class="visually-hidden">Actions</span>

@@ -77,8 +77,6 @@ import {
   floorStatus,
   knownFloorAccess,
   landingKey,
-  lookThroughWindows,
-  windowedRooms,
   type FloorStatus,
 } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
@@ -871,12 +869,9 @@ export class GameSession {
       model.floorId,
       shownRooms(model, this.sim.doors.metOn(model.floorId), room),
     );
-    const seen = windowedRooms(model);
     this.renderer.setHiddenRooms(
       new Set(
-        model.geometry.slabs
-          .filter((s) => s.enclosed && !shown.has(s.roomId) && !seen.has(s.roomId))
-          .map((s) => s.roomId),
+        model.geometry.slabs.filter((s) => s.enclosed && !shown.has(s.roomId)).map((s) => s.roomId),
       ),
     );
   }
@@ -926,7 +921,6 @@ export class GameSession {
     this.syncFloor();
     this.syncDoors();
     if (this.options.access) encounterAccess(this.discovery, this.options.access, this.sim);
-    lookThroughWindows(this.discovery, this.sim);
     this.countWalk();
     for (const n of this.sim.notices.splice(0)) this.options.onNotice(n);
     const snaps = this.sim.snapshots();

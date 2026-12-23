@@ -27,6 +27,7 @@ import {
   type OpenedFolder,
 } from "../scenarios";
 import type { AppServices } from "../composition-root";
+import { navGuard } from "../leave-guard";
 import { hrefFor, playAvatarOf, playStartOf, playVariantOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 import { runProgress } from "./run-progress";
@@ -111,6 +112,69 @@ function withProgress(
   return { ...state, progress: runProgress(services.storage, warn, { id, variant }, found) };
 }
 
+/**
+ * A run is not saved, so Back (and a phone's back gesture) asks before leaving it, and closing or
+ * reloading the tab gets the browser's own question (SCR-1130). True while the question is up.
+ */
+function useRunLeaveGuard(services: AppServices, running: boolean): boolean {
+  const [asking, setAsking] = useState(false);
+  useEffect(() => {
+    if (!running) return;
+    navGuard.set({
+      dirty: () => true,
+      keepHistory: true,
+      confirm: () => {
+        setAsking(true);
+        return services.modals
+          .open<boolean>({
+            title: "Leave this run?",
+            dismissResult: false,
+            render: (close) => (
+              <>
+                <p>
+                  This run is not saved. EP and PP are banked when a day ends, so leaving now drops
+                  what you earned since.
+                </p>
+                <div class="ui-modal__actions">
+                  <button
+                    type="button"
+                    class="ui-button ui-button--danger"
+                    onClick={() => {
+                      close(true);
+                    }}
+                  >
+                    Leave anyway
+                  </button>
+                  <button
+                    type="button"
+                    class="ui-button ui-button--ghost"
+                    onClick={() => {
+                      close(false);
+                    }}
+                  >
+                    Stay
+                  </button>
+                </div>
+              </>
+            ),
+          })
+          .finally(() => {
+            setAsking(false);
+          });
+      },
+    });
+    const warn = (event: BeforeUnloadEvent): void => {
+      event.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => {
+      navGuard.set(undefined);
+      window.removeEventListener("beforeunload", warn);
+    };
+  }, [running]);
+  return asking;
+}
+
 /** Loads a building by id and starts Play mode (FR-APP-02). */
 export function PlayRoute(props: {
   readonly services: AppServices;
@@ -123,6 +187,7 @@ export function PlayRoute(props: {
     setState({ t: "loading" });
     void loadState(services, buildingId, seed).then(setState);
   }, [buildingId]);
+  const asking = useRunLeaveGuard(services, state.t === "ready" && state.scenario !== undefined);
 
   if (state.t === "loading")
     return (
@@ -164,7 +229,10 @@ export function PlayRoute(props: {
       )}
       renderSettings={settingsRenderer(services)}
       log={services.logger}
+      held={asking}
       onQuit={() => {
+        // Quit has asked already.
+        navGuard.set(undefined);
         location.hash = hrefFor("play");
       }}
       onNotify={(kind, text, action) => {

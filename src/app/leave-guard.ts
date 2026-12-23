@@ -3,12 +3,16 @@ export interface LeaveGuard {
   readonly dirty: () => boolean;
   /** Asks the person; resolves true to leave. */
   readonly confirm: () => Promise<boolean>;
+  /** Leave the browser's history as it was, so that Back asks again however often (SCR-1130). */
+  readonly keepHistory?: boolean;
 }
 
 /** What the guard needs from the browser: put the old hash back, and go to a new one. */
 export interface NavigationIo {
-  readonly restore: (hash: string) => void;
+  /** `push` adds a new entry instead of rewriting the one the person went to. */
+  readonly restore: (hash: string, push: boolean) => void;
   readonly go: (hash: string) => void;
+  readonly back: () => void;
 }
 
 /**
@@ -41,7 +45,8 @@ export class NavGuard {
       this.last = next;
       return true;
     }
-    io.restore(this.last);
+    const push = guard.keepHistory === true;
+    io.restore(this.last, push);
     if (!this.asking) {
       this.asking = true;
       void guard
@@ -49,7 +54,9 @@ export class NavGuard {
         .then((leave) => {
           if (!leave) return;
           this.guard = undefined;
-          io.go(next);
+          // After a push the page asked for is one entry back.
+          if (push) io.back();
+          else io.go(next);
         })
         .finally(() => {
           this.asking = false;

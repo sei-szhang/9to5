@@ -1,10 +1,18 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { builtinBytes } from "../../game";
-import { AUDIO_FILE, audioFileProblem, BUILTIN_CLIPS, dirOf, type AudioClip } from "../../workweek";
+import { builtinBytes, UI_SOUNDS } from "../../game";
+import {
+  AUDIO_FILE,
+  audioFileProblem,
+  BUILTIN_CLIPS,
+  dirOf,
+  type AudioClip,
+  type ClipKind,
+} from "../../workweek";
 import { downloadBytes, downloadText } from "../download";
 import { menuPlayer } from "../menu/menu-player";
 import { soundPrompts, withSoundList } from "./sound-list";
+import { formatBytes } from "./ScenarioTable";
 import { makeZip } from "./zip";
 
 interface Props {
@@ -62,10 +70,14 @@ function ListButton(props: Props & { readonly has: boolean }): JSX.Element {
   );
 }
 
-function start(name: string, bytes: Uint8Array, ended: () => void): () => void {
+function audioOf(name: string, bytes: Uint8Array): { audio: HTMLAudioElement; url: string } {
   const type = /\.mp3$/i.test(name) ? "audio/mpeg" : /\.m4a$/i.test(name) ? "audio/mp4" : "";
   const url = URL.createObjectURL(new Blob([bytes.slice()], type ? { type } : {}));
-  const audio = new Audio(url);
+  return { audio: new Audio(url), url };
+}
+
+function start(name: string, bytes: Uint8Array, ended: () => void): () => void {
+  const { audio, url } = audioOf(name, bytes);
   audio.onended = () => {
     URL.revokeObjectURL(url);
     ended();
@@ -188,6 +200,84 @@ function FilePicker(props: {
   );
 }
 
+/** 0.4 s, 12.3 s, 1:32. */
+export function formatLength(seconds: number): string {
+  if (seconds < 59.95) return `${seconds.toFixed(1)} s`;
+  const whole = Math.round(seconds);
+  return `${String(Math.floor(whole / 60))}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+/** How long a clip plays, read from its file; undefined until known. */
+function useLength(file: string, bytes: Uint8Array | undefined): number | undefined {
+  const [length, setLength] = useState<number>();
+  useEffect(() => {
+    setLength(undefined);
+    if (!bytes) return undefined;
+    const { audio, url } = audioOf(file, bytes);
+    audio.preload = "metadata";
+    audio.onloadedmetadata = () => {
+      if (Number.isFinite(audio.duration)) setLength(audio.duration);
+    };
+    return () => {
+      audio.onloadedmetadata = null;
+      URL.revokeObjectURL(url);
+    };
+  }, [file, bytes]);
+  return length;
+}
+
+/** One sound of a list: Play, what it is, how long and how large, and what else the row offers. */
+function ClipRow(props: {
+  readonly id: string;
+  readonly label: string;
+  readonly file: string;
+  readonly about: string;
+  readonly bytes: Uint8Array | undefined;
+  readonly preview: ReturnType<typeof usePreviewPlayer>;
+  readonly children?: JSX.Element;
+}): JSX.Element {
+  const { bytes, preview } = props;
+  const length = useLength(props.file, bytes);
+  const on = preview.playing === props.id;
+  return (
+    <li>
+      <button
+        type="button"
+        class="ui-button"
+        disabled={!bytes}
+        aria-label={`${on ? "Stop" : "Play"} ${props.label}`}
+        onClick={() => {
+          if (bytes) preview.toggle(props, bytes);
+        }}
+      >
+        {on ? "Stop" : "Play"}
+      </button>
+      <span>
+        <strong>{props.label}</strong> <span class="muted">{props.about}</span>{" "}
+        <span class="muted" data-testid="clip-facts">
+          {bytes
+            ? `${length === undefined ? "…" : formatLength(length)} · ${formatBytes(bytes.byteLength)}`
+            : "(no file yet)"}
+        </span>
+      </span>
+      {props.children}
+    </li>
+  );
+}
+
+/** Music in one list and everything else in another (SCR-1122). */
+const LISTS = [
+  ["Music", (kind: ClipKind) => kind === "music"],
+  ["Sounds", (kind: ClipKind) => kind !== "music"],
+] as const;
+
+/** The game's own sounds for windows, pickups and minigames: fixed, so no layout names them. */
+const GAME_SOUNDS = UI_SOUNDS.map((name) => ({
+  id: `game-${name}`,
+  label: name.replace("-", " ").replace(/^./, (c) => c.toUpperCase()),
+  file: `sfx-${name}.mp3`,
+}));
+
 /** The clips that ship with the game, to hear them (SCR-821). */
 function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePreviewPlayer> }) {
   return (
@@ -197,30 +287,41 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
         Every scenario can name these. Effects and greetings also play on their own where the
         scenario brings no file.
       </p>
-      <ul class="scn-sounds" data-testid="builtin-sounds">
-        {BUILTIN_CLIPS.map((c) => (
-          <li key={c.id}>
-            <button
-              type="button"
-              class="ui-button"
-              aria-label={`${preview.playing === c.id ? "Stop" : "Play"} ${c.label}`}
-              onClick={() => {
-                const bytes = builtinBytes(c.id);
-                if (bytes) preview.toggle(c, bytes);
-              }}
-            >
-              {preview.playing === c.id ? "Stop" : "Play"}
-            </button>
-            <span>
-              <strong>{c.label}</strong>{" "}
-              <span class="muted">
-                {c.id}
-                {c.credit ? `, by ${c.credit}` : ""}
-              </span>
-            </span>
-          </li>
+      <div data-testid="builtin-sounds">
+        {LISTS.map(([title, has]) => (
+          <section key={title}>
+            <h4>{title}</h4>
+            <ul class="scn-sounds">
+              {BUILTIN_CLIPS.filter((c) => has(c.kind)).map((c) => (
+                <ClipRow
+                  key={c.id}
+                  id={c.id}
+                  label={c.label}
+                  file={c.file}
+                  about={`${c.id}${c.credit ? `, by ${c.credit}` : ""}`}
+                  bytes={builtinBytes(c.id)}
+                  preview={preview}
+                />
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+        <section>
+          <h4>Game sounds</h4>
+          <p class="muted">Windows, pickups and minigames. A scenario cannot replace these.</p>
+          <ul class="scn-sounds">
+            {GAME_SOUNDS.map((c) => (
+              <ClipRow
+                key={c.id}
+                {...c}
+                about={c.id}
+                bytes={builtinBytes(c.id)}
+                preview={preview}
+              />
+            ))}
+          </ul>
+        </section>
+      </div>
     </>
   );
 }
@@ -234,6 +335,29 @@ export function AudioBankPreview(props: Props): JSX.Element {
   const clips = bankOf(props.files.get(props.bankPath))?.clips ?? [];
   const bytesOf = (c: AudioClip) => props.assets.get(`${dirOf(props.bankPath)}${c.file}`);
   const ready = clips.filter((c) => bytesOf(c)).length;
+  const row = (c: AudioClip): JSX.Element => (
+    <ClipRow
+      key={c.id}
+      id={c.id}
+      label={c.label}
+      file={c.file}
+      about={`${c.file}${c.credit ? `, by ${c.credit}` : ""}`}
+      bytes={bytesOf(c)}
+      preview={preview}
+    >
+      <FilePicker
+        label="Choose file"
+        testId={`audio-${c.id}`}
+        disabled={props.readOnly}
+        onFiles={async (files) => {
+          const file = files[0];
+          if (!file) return;
+          const bytes = new Uint8Array(await file.arrayBuffer());
+          setNote(place(props, c, file.name, bytes));
+        }}
+      />
+    </ClipRow>
+  );
   return (
     <div data-testid="audio-bank-preview">
       <p class="scn-actions">
@@ -254,45 +378,15 @@ export function AudioBankPreview(props: Props): JSX.Element {
       <p class="muted" aria-live="polite">
         {note}
       </p>
-      <ul class="scn-sounds">
-        {clips.map((c) => {
-          const bytes = bytesOf(c);
-          return (
-            <li key={c.id}>
-              <button
-                type="button"
-                class="ui-button"
-                disabled={!bytes}
-                aria-label={`${preview.playing === c.id ? "Stop" : "Play"} ${c.label}`}
-                onClick={() => {
-                  if (bytes) preview.toggle(c, bytes);
-                }}
-              >
-                {preview.playing === c.id ? "Stop" : "Play"}
-              </button>
-              <span>
-                <strong>{c.label}</strong>{" "}
-                <span class="muted">
-                  {c.file}
-                  {c.credit ? `, by ${c.credit}` : ""}{" "}
-                  {bytes ? `(${String(Math.ceil(bytes.byteLength / 1024))} KB)` : "(no file yet)"}
-                </span>
-              </span>
-              <FilePicker
-                label="Choose file"
-                testId={`audio-${c.id}`}
-                disabled={props.readOnly}
-                onFiles={async (files) => {
-                  const file = files[0];
-                  if (!file) return;
-                  const bytes = new Uint8Array(await file.arrayBuffer());
-                  setNote(place(props, c, file.name, bytes));
-                }}
-              />
-            </li>
-          );
-        })}
-      </ul>
+      {LISTS.map(([title, has]) => {
+        const listed = clips.filter((c) => has(c.kind));
+        return listed.length === 0 ? null : (
+          <section key={title}>
+            <h3>{title}</h3>
+            <ul class="scn-sounds">{listed.map(row)}</ul>
+          </section>
+        );
+      })}
       <BuiltinSounds preview={preview} />
     </div>
   );

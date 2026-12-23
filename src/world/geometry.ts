@@ -105,6 +105,8 @@ export interface GeometryDescription {
     readonly roomId: string;
     /** A closed room (not a corridor, lobby or open area): its contents hide while it is shut. */
     readonly enclosed: boolean;
+    /** The floor seen through the room's window doors while it is shut (SCR-1131). */
+    readonly views: readonly (readonly Vec2[])[];
   })[];
   readonly walls: readonly WallPiece[];
   readonly boxes: readonly { readonly kind: BoxKind; readonly instances: readonly BoxInstance[] }[];
@@ -163,6 +165,36 @@ function isEnclosed(
   return open < OPEN_SIDE_M;
 }
 
+/** How far into a room a window door lets one see, and how much wider than the door that gets. */
+const VIEW_DEPTH_M = 3.5;
+const VIEW_SPREAD_M = 1;
+
+/**
+ * The part of a room seen through each of its window doors: a wedge widening from the door. It is
+ * made shallower until it fits inside the room.
+ */
+function windowViews(room: readonly Vec2[], doors: readonly PlanDoor[]): Vec2[][] {
+  return doors
+    .filter((d) => d.glazed)
+    .flatMap((d) => {
+      for (const s of [1, -1]) {
+        const at = (along: number, into: number): Vec2 => [
+          d.center[0] + d.dir[0] * along + d.normal[0] * s * into,
+          d.center[1] + d.dir[1] * along + d.normal[1] * s * into,
+        ];
+        if (!polygonContains(room, at(0, 0.5))) continue;
+        for (let k = 1; k > 0.2; k -= 0.1) {
+          const near = d.width / 2 - 0.05;
+          const far = d.width / 2 + VIEW_SPREAD_M * k;
+          const depth = VIEW_DEPTH_M * k;
+          const wedge = [at(-near, 0.1), at(near, 0.1), at(far, depth), at(-far, depth)];
+          if (wedge.every((p) => polygonContains(room, p))) return [wedge];
+        }
+      }
+      return [];
+    });
+}
+
 /** Rooms 0.5 m to either side of a door. */
 function sideRooms(
   d: PlanDoor,
@@ -213,12 +245,17 @@ export function describeGeometry(
   const rooms = floor.rooms.map((r) => ({ id: r.id, polygon: polygonToPlan(floor, r.polygon) }));
   const walls = wallPieces(floor, doors, config, rooms);
   return {
-    slabs: floor.rooms.map((r, i) => ({
-      material: MATERIAL_BY_TYPE[r.type] ?? "base",
-      roomId: r.id,
-      enclosed: isEnclosed(r.type, rooms[i]?.polygon ?? [], doors, walls),
-      ...planMesh(rooms[i]?.polygon ?? []),
-    })),
+    slabs: floor.rooms.map((r, i) => {
+      const polygon = rooms[i]?.polygon ?? [];
+      const enclosed = isEnclosed(r.type, polygon, doors, walls);
+      return {
+        material: MATERIAL_BY_TYPE[r.type] ?? "base",
+        roomId: r.id,
+        enclosed,
+        views: enclosed ? windowViews(polygon, doors) : [],
+        ...planMesh(polygon),
+      };
+    }),
     walls,
     boxes: [
       // No lintel over open passages (issue #2 feedback 4): it hid the view between open areas.

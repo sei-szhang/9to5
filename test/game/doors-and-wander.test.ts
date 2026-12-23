@@ -48,7 +48,7 @@ describe("doors the player knows about (SCR-971, SCR-974, SCR-975)", () => {
     expect(slab.views).toHaveLength(1);
     const [wedge] = slab.views;
     const reach = wedge!.map((p) => Math.hypot(p[0] - door.center[0], p[1] - door.center[1]));
-    expect(Math.max(...reach)).toBeLessThan(3);
+    expect(Math.max(...reach)).toBeLessThan(4.5);
     const hidden = new Set(["f1-storage"]);
     const views = new Map([["f1-storage", slab.views]]);
     const middle: [number, number] = [

@@ -157,7 +157,7 @@ export function buildScenarioWorld(
     if (!floor) return [];
     const position = toGame(floor, [c.at[0], c.at[1]]);
     // A walker leaves their spot, so only coworkers who stay put block the floor (SCR-110).
-    if (!c.walk)
+    if (!c.walk && !c.wander)
       add(c.floorId, obstacle(`coworker.${c.id}`, floor, square(position, COWORKER_HALF_M)));
     return [{ placement: c, position, facing: facingIntoRoom(plan, c), approach: undefined }];
   });
@@ -399,6 +399,18 @@ function canLeaveFor(
   );
 }
 
+/** A wanderer starts on free floor, since they do not block it (SCR-976). */
+function wanderProblems(
+  c: PlacedCoworker,
+  floorId: string,
+  nav: Navigator,
+  file: string,
+): ScenarioProblem[] {
+  const { id, wander, floorId: home } = c.placement;
+  if (!wander || home !== floorId || nav.canStand(c.position)) return [];
+  return [{ file, id, message: "A wandering coworker's spot ('at') must be free floor." }];
+}
+
 /**
  * The walks that touch one floor (SCR-110, SCR-450). A walker who lives here can stand at home and
  * walk to their rooms here and to the stairs or elevator toward their other floors; a walker from
@@ -416,6 +428,7 @@ function walkProblems(
   const out: ScenarioProblem[] = [];
   for (const c of coworkers) {
     const walk = c.placement.walk;
+    out.push(...wanderProblems(c, floorId, nav, file));
     if (!walk) continue;
     const id = `${c.placement.id}/walk`;
     const home = c.placement.floorId;

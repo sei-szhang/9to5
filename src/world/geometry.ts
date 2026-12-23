@@ -278,6 +278,8 @@ export interface PlanDoor {
   readonly hostWallIds: readonly string[];
   /** Elevator connector of the car this door opens into (SCR-030). */
   readonly elevatorId: string | undefined;
+  /** Has a window in its leaf (SCR-974). */
+  readonly glazed: boolean;
 }
 
 /** Converts a door to plan meters. */
@@ -296,6 +298,7 @@ export function planDoor(floor: FloorSpec, d: FloorSpec["doors"][number]): PlanD
     hinge: d.hinge,
     hostWallIds: d.hostWallIds,
     elevatorId: d.elevatorId,
+    glazed: d.glazed === true,
   };
 }
 
@@ -433,6 +436,45 @@ export function hingedLeaves(d: PlanDoor, config: WorldConfig, open: number): Bo
   return leaves(d, config, config.doorOpenRad * Math.min(1, Math.max(0, open)));
 }
 
+/** The window of a glazed leaf: its bottom and top (m) and the width of the stiles beside it. */
+const GLASS_BOTTOM_M = 0.95;
+const GLASS_TOP_M = 1.85;
+const STILE_M = 0.16;
+
+/**
+ * A glazed door leaf (SCR-974) cut into the solid frame (bottom panel, two stiles, top rail) and
+ * the pane, swung like any hinged door.
+ */
+export function glazedParts(
+  d: PlanDoor,
+  config: WorldConfig,
+  open: number,
+): { frame: BoxInstance[]; glass: BoxInstance[] } {
+  const frame: BoxInstance[] = [];
+  const glass: BoxInstance[] = [];
+  const top = config.doorLeafHeightM;
+  for (const leaf of hingedLeaves(d, config, open)) {
+    const [length, , thickness] = leaf.size;
+    const dx = Math.cos(leaf.rotationY);
+    const dz = -Math.sin(leaf.rotationY);
+    const part = (along: number, y: number, w: number, h: number, t: number): BoxInstance => ({
+      position: [leaf.position[0] + dx * along, y, leaf.position[2] + dz * along],
+      size: [w, h, t],
+      rotationY: leaf.rotationY,
+    });
+    const stile = Math.min(STILE_M, length / 4);
+    const pane = length - 2 * stile;
+    frame.push(
+      part(0, 0, length, GLASS_BOTTOM_M, thickness),
+      part(-(length - stile) / 2, GLASS_BOTTOM_M, stile, GLASS_TOP_M - GLASS_BOTTOM_M, thickness),
+      part((length - stile) / 2, GLASS_BOTTOM_M, stile, GLASS_TOP_M - GLASS_BOTTOM_M, thickness),
+      part(0, GLASS_TOP_M, length, top - GLASS_TOP_M, thickness),
+    );
+    glass.push(part(0, GLASS_BOTTOM_M, pane, GLASS_TOP_M - GLASS_BOTTOM_M, thickness / 3));
+  }
+  return { frame, glass };
+}
+
 /** Door leaves: hinged at the jamb, opened by `angle` toward the swing side (doc 07 §2). */
 function leaves(d: PlanDoor, config: WorldConfig, angle: number): BoxInstance[] {
   if (d.kind === "opening") return [];
@@ -497,7 +539,8 @@ function obstacleBoxes(
     } else {
       const box: BoxInstance = {
         position: [(min[0] + max[0]) / 2, 0, (min[1] + max[1]) / 2],
-        size: [max[0] - min[0], floor.wallHeightM, max[1] - min[1]],
+        // Just under the walls, so their tops never share a plane and flicker.
+        size: [max[0] - min[0], floor.wallHeightM - 0.004, max[1] - min[1]],
         rotationY: 0,
       };
       (o.kind === "shaft" ? shafts : columns).push(box);

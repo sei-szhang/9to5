@@ -18,23 +18,81 @@
   zoom: var(--ui-scale, 1);
 }
 
-/* Dialogs stay inside the window and scroll inside themselves. */
+/*
+ * Popup bounds (SCR-960): every dialog, window, map and menu starts right below the player's HUD
+ * and ends above the clock bar at the latest; what does not fit scrolls inside. The two lines are
+ * in screen pixels, on .app so that the shell's modals and notices share them.
+ */
+.app:has(.play) {
+  --popup-top: calc(var(--space-4) + 4.25rem * var(--ui-scale, 1) + var(--space-2));
+  --popup-bottom: calc(var(--space-4) + 2.75rem * var(--ui-scale, 1) + var(--space-2));
+}
 .play .play__dialog {
+  box-sizing: border-box;
+  top: calc(var(--popup-top) / var(--ui-scale, 1));
+  transform: translateX(-50%);
   max-width: calc(100vw / var(--ui-scale, 1) - 1rem);
-  max-height: calc(100dvh / var(--ui-scale, 1) - 1rem);
+  max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--ui-scale, 1));
   overflow: auto;
   grid-template-columns: minmax(0, 1fr);
 }
+.play .play__dialog--pause {
+  transform: none;
+  width: min(44rem, calc(100vw - 2rem));
+}
+.play .play__dialog.charsheet {
+  width: min(40rem, calc(100vw - 2rem));
+}
+.play .play__dialog.scorecard {
+  width: min(52rem, calc(100vw - 2rem));
+}
 .play .play__dialog > * {
   max-width: 100%;
+}
+/* A day popup that has to scroll keeps its button in view. */
+.play .play__dialog.intro .play__pause-actions {
+  position: sticky;
+  bottom: calc(-1 * var(--dialog-pad, 0px));
+  margin-bottom: calc(-1 * var(--dialog-pad, 0px));
+  padding: var(--space-2) 0 var(--dialog-pad, 0px);
+  background: var(--color-surface);
 }
 /* Long option rows (UI scale) wrap instead of making a narrow dialog scroll sideways. */
 .play .play__dialog .ui-segmented {
   flex-wrap: wrap;
   max-width: 100%;
 }
-.play .play__scrim--top .play__dialog {
-  max-height: calc((100dvh - var(--dialog-top)) / var(--ui-scale, 1) - 0.5rem);
+.play .play__scrim {
+  align-content: start;
+  padding-top: var(--popup-top);
+}
+.play :is(.computer, .play__map-scrim) {
+  box-sizing: border-box;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+  padding-top: var(--popup-top);
+  padding-bottom: var(--popup-bottom);
+}
+.play :is(.computer__screen, .play__map) {
+  box-sizing: border-box;
+  max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--ui-scale, 1));
+}
+.play .play__start-list {
+  max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--ui-scale, 1) - 3rem);
+  overflow: auto;
+}
+.play .play__menu {
+  max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--menu-zoom, 1));
+  overflow: auto;
+}
+/* Notices stack up from above the clock and never reach the minimap; the newest stay in view. */
+.app:has(.play) .ui-toasts {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  bottom: var(--popup-bottom);
+  max-height: calc(100dvh - var(--popup-bottom) - var(--space-4) - 19rem * var(--ui-scale, 1));
+  overflow: hidden;
 }
 
 @media (max-width: 40rem), (max-height: 30rem) {
@@ -46,13 +104,18 @@
     --menu-zoom: var(--ui-scale, 1);
   }
 
-  /* Tap targets of at least 40 px on screen. */
+  .app:has(.play) {
+    --popup-top: calc(2 * var(--space-2) + 3.25rem * var(--ui-scale, 1));
+    --popup-bottom: calc(2 * var(--space-2) + 1.75rem * var(--ui-scale, 1));
+  }
+
+  /* Tap targets of at least 32 px on screen, without much room around the text (SCR-961). */
   .play :is(button:not(.ww-cal__block, .ww-sudoku__cell), select, input:not([type])),
   .play :is(input[type="text"], input[type="search"], .ui-input, .ui-segmented span) {
-    min-height: calc(40px / var(--ui-scale, 1));
+    min-height: calc(32px / var(--ui-scale, 1));
   }
   .play button:not(.ww-cal__block, .ww-sudoku__cell) {
-    min-width: calc(40px / var(--ui-scale, 1));
+    min-width: calc(32px / var(--ui-scale, 1));
   }
   .play kbd {
     display: none;
@@ -102,8 +165,8 @@
     grid-template-columns: repeat(2, auto);
   }
   .play__icon-button {
-    width: calc(40px / var(--ui-scale, 1));
-    height: calc(40px / var(--ui-scale, 1));
+    width: calc(32px / var(--ui-scale, 1));
+    height: calc(32px / var(--ui-scale, 1));
   }
   .play__place {
     padding: var(--space-1) var(--space-2);
@@ -124,16 +187,19 @@
     left: 5.5rem;
     right: var(--space-2);
     width: auto;
-    min-height: 40px;
+    min-height: 1.75rem;
     transform: none;
     gap: var(--space-2);
-    padding: var(--space-1) var(--space-2);
-    font-size: var(--text-sm);
+    padding: 0 var(--space-2);
+    font-size: var(--text-xs);
+  }
+  .play__clock-bar {
+    height: 5px;
   }
   .ww-hud {
     left: auto;
     right: var(--space-2);
-    bottom: 3.5rem;
+    bottom: 3rem;
     justify-items: end;
   }
   .chatwin {
@@ -158,22 +224,18 @@
     margin-top: -56px;
   }
 
-  /* Dialogs and windows use the whole screen. */
-  .play__scrim--top {
-    --dialog-top: 0.5rem;
-  }
-  .play .play__dialog {
-    box-sizing: border-box;
+  /* Dialogs and windows use the whole width. */
+  .play .play__dialog,
+  .play .play__dialog:is(.charsheet, .scorecard) {
     width: calc(100vw / var(--ui-scale, 1) - 1rem);
     min-width: 0;
-    --dialog-pad: var(--space-4);
-    padding: var(--space-4);
+    gap: var(--space-3);
+    --dialog-pad: var(--space-3);
+    padding: var(--space-3);
   }
-  .computer__screen,
-  .ww-panel,
-  .ww-panel--full {
+  .play :is(.computer__screen, .ww-panel, .ww-panel--full) {
     width: calc(100% - var(--space-2));
-    height: calc(100% - var(--space-2));
+    height: 100%;
     border-width: 4px;
   }
   .computer__bar {
@@ -197,8 +259,9 @@
   .ww-cal__strip {
     height: 2.875rem;
   }
-  .play__map-scrim {
-    padding: var(--space-2);
+  .play .play__map-scrim {
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
   }
   .play__map {
     padding: var(--space-2);
@@ -232,10 +295,12 @@
 /* Toasts sit at the top on phones, clear of the clock, chat and Menu. */
 @media (max-width: 40rem), (max-height: 30rem) {
   .app:has(.play) .ui-toasts {
-    top: var(--space-2);
+    top: calc(var(--popup-top) / var(--ui-scale, 1));
     bottom: auto;
-    right: var(--space-2);
-    width: calc(100vw / var(--ui-scale, 1) - 2 * var(--space-2));
+    right: calc(7rem + 2 * var(--space-2));
+    width: calc(100vw / var(--ui-scale, 1) - 7rem - 3 * var(--space-2));
+    max-height: calc(30dvh / var(--ui-scale, 1));
+    justify-content: flex-start;
     gap: var(--space-1);
   }
   /* Small notices (SCR-372): the full text of mail and rewards is in the Events tab. */
@@ -263,6 +328,8 @@
   .app:has(.play :is(.computer, .play__scrim, .play__map-scrim, [aria-modal="true"])) .ui-toasts {
     top: auto;
     bottom: var(--space-2);
+    right: var(--space-2);
+    width: calc(100vw / var(--ui-scale, 1) - 2 * var(--space-2));
   }
 }
 

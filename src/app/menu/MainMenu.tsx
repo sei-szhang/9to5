@@ -91,10 +91,13 @@ export function MainMenu(): JSX.Element {
   return (
     <div class="lobby">
       <header class="lobby__header">
-        <h1 class="lobby__wordmark">
-          Nine <span class="lobby__to">to</span> Five
-        </h1>
-        <p class="lobby__tagline">Your office, as a place to play.</p>
+        <div>
+          <h1 class="lobby__wordmark">
+            Nine <span class="lobby__to">to</span> Five
+          </h1>
+          <p class="lobby__tagline">Your office, as a place to play.</p>
+        </div>
+        <GithubLink />
       </header>
       <nav class="directory" aria-label="Main menu">
         <ul>
@@ -115,7 +118,6 @@ export function MainMenu(): JSX.Element {
           ))}
         </ul>
       </nav>
-      <GithubLink />
     </div>
   );
 }
@@ -125,7 +127,7 @@ function GithubLink(): JSX.Element {
   const modules = qrModules(GITHUB_URL);
   const size = modules.length + 8;
   return (
-    <footer class="lobby__github">
+    <div class="lobby__github">
       <svg
         class="lobby__qr"
         viewBox={`0 0 ${String(size)} ${String(size)}`}
@@ -136,12 +138,9 @@ function GithubLink(): JSX.Element {
         <rect width={size} height={size} fill="#fff" />
         <path d={qrPath(modules)} fill="#000" />
       </svg>
-      <p>
-        9to5 on GitHub:{" "}
-        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-          {GITHUB_URL.replace("https://", "")}
-        </a>
-      </p>
-    </footer>
+      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+        {GITHUB_URL.replace("https://", "")}
+      </a>
+    </div>
   );
 }

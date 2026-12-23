@@ -51,6 +51,23 @@ in the accent color, a coworker's in the personality color. Coworkers also have 
 label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan
 `#4FD8FF`, dark outline), gold social-question circles, the blue AI chat circle, the chat-cone triangle.
 
+- **Facing arrow.** Under every person, the outline of an arrow in their accent color, 75% opaque,
+  so the floor and anything on it show through.
+- **Door frames.** Once the player has come across a door's lock, the door has a border: red while
+  locked, green once unlocked (two posts, a header and a threshold strip; lowered with the walls in
+  the lowered-wall view).
+- **Stairs and elevator icons.** The floor icon's ring is white until the player has reached that
+  landing, then green if any floor it leads to is open to them and red if none is. The icon lies
+  clear of the stair steps, and it is the connector's target: walking onto it, or clicking it (or
+  the blue ring around it while in reach), uses the stairs or elevator.
+- **Walking path.** While a walk ordered by a click or a map is under way, the destination has a
+  small accent ring and a faint dotted line leads there; dots disappear behind the player, and
+  both go when the walk stops or arrives.
+- **Window doors.** A glazed leaf has a clear pane from 0.95 to 1.85 m. Rooms with such a door are
+  never shaded or emptied; coming within 3.5 m of the door explores them for the maps.
+- **Wall joints.** A wall end that meets another stops 4 mm short of the other wall's outer face, so
+  no two faces share a plane and flicker.
+
 ## 5. Camera
 
 Third person: perspective, vertical FOV 30°, yaw 45° (right-drag 0.008 rad per pixel times the

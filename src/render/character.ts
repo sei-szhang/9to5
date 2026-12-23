@@ -13,8 +13,11 @@ export interface CharacterPose {
   readonly phase: number;
 }
 
+/** The arrow lets what is under it show through. */
+export const ARROW_OPACITY = 0.75;
+
 /**
- * A flat navigation arrow on the floor under a person, pointing where they face (+x). It reaches
+ * The outline of a flat navigation arrow on the floor under a person, pointing where they face (+x). It reaches
  * past the body on every side, so the tip and both tails stay visible from above.
  */
 function facingArrow(color: string): THREE.Mesh {
@@ -24,9 +27,23 @@ function facingArrow(color: string): THREE.Mesh {
   shape.lineTo(-0.16, 0);
   shape.lineTo(-0.36, -0.4);
   shape.closePath();
+  // Only the border: the same arrow, smaller, is cut out of the middle.
+  const hole = new THREE.Path();
+  hole.moveTo(0.45, 0);
+  hole.lineTo(-0.26, 0.296);
+  hole.lineTo(-0.09, 0);
+  hole.lineTo(-0.26, -0.296);
+  hole.closePath();
+  shape.holes.push(hole);
   const arrow = new THREE.Mesh(
     new THREE.ShapeGeometry(shape),
-    new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({
+      color,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: ARROW_OPACITY,
+      depthWrite: false,
+    }),
   );
   arrow.name = "facing-arrow";
   arrow.rotation.x = -Math.PI / 2;
@@ -36,7 +53,7 @@ function facingArrow(color: string): THREE.Mesh {
 
 /**
  * Procedural low-poly humanoid (doc 08 §7): 1.75 m tall, faces local +x, arms and legs pivot at
- * shoulders and hips, an accent arrow underneath.
+ * shoulders and hips, an accent arrow outline underneath.
  */
 export class Character {
   readonly root = new THREE.Group();
@@ -70,10 +87,10 @@ export class Character {
       this.body.add(cap);
     }
     this.addClothes(params, body, skin, lower);
-    this.root.add(facingArrow(accentColor));
     this.root.traverse((o) => {
       o.castShadow = true;
     });
+    this.root.add(facingArrow(accentColor));
   }
 
   /** Places the character and plays its animation (walk phase comes from distance walked). */

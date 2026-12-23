@@ -43,6 +43,8 @@ export interface PlanIndex {
   readonly floors: ReadonlySet<string>;
   /** Connection id → the two endpoints, per floor. */
   readonly connections: ReadonlyMap<string, readonly string[]>;
+  /** Connection id → its kind (door, window-door, opening …). */
+  readonly kinds: ReadonlyMap<string, string>;
 }
 
 const key = (floorId: string, id: string): string => `${floorId}/${id}`;
@@ -51,6 +53,9 @@ const key = (floorId: string, id: string): string => `${floorId}/${id}`;
 export function indexPlan(plan: Blueprint): PlanIndex {
   const spaces = new Map<string, readonly (readonly [number, number])[]>();
   const connections = new Map<string, readonly string[]>();
+  const kinds = new Map(
+    plan.floors.flatMap((f) => f.connections.map((c) => [c.id, c.kind] as const)),
+  );
   for (const f of plan.floors) {
     for (const s of f.spaces) spaces.set(key(f.id, s.id), s.polygon);
     for (const c of f.connections) connections.set(key(f.id, c.id), c.connects);
@@ -60,6 +65,7 @@ export function indexPlan(plan: Blueprint): PlanIndex {
     spaces,
     floors: new Set(plan.floors.map((f) => f.id)),
     connections,
+    kinds,
   };
 }
 
@@ -144,7 +150,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     }
     weekdays(file, c.id, c.days, out);
     if (c.greets) checkGreeter(f, c, out);
-    if (c.walk) checkWalk(file, plan, c, s.personBindings, out);
+    if (c.walk || c.wander) checkWalk(file, plan, c, s.personBindings, out);
     for (const d of c.days) {
       if (d.meetingOffer) checkMeetingOffer(f, c.id, d.day, d.meetingOffer, out);
       const o = d.offer;
@@ -224,6 +230,12 @@ function checkWalk(
   out: Out,
 ): void {
   const walk = c.walk;
+  if (walk && c.wander)
+    out.push({
+      file,
+      id: c.id,
+      message: "'wander' is for a coworker who stays in their room; remove it or 'walk'.",
+    });
   if (!walk) return;
   const id = `${c.id}/walk`;
   const rooms = walkRooms(walk, c.floorId);
@@ -890,6 +902,19 @@ function checkFinishes(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     out,
   );
   for (const w of windows) space(plan, file, w.id, w.floorId, w.spaceId, out);
+  const doorColors = fin.doorColors ?? [];
+  duplicates(
+    file,
+    doorColors.map((d) => d.connectionId),
+    "door color",
+    out,
+  );
+  for (const d of doorColors) {
+    const kind = plan.kinds.get(d.connectionId);
+    if (kind === undefined) out.push({ file, id: d.connectionId, message: "Unknown door." });
+    else if (kind === "opening" || kind === "elevator-door")
+      out.push({ file, id: d.connectionId, message: "Only a door with a leaf can have a color." });
+  }
 }
 
 function checkPictures(f: ScenarioFiles, plan: PlanIndex, out: Out): void {

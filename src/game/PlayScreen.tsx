@@ -1194,9 +1194,9 @@ function ObjectMenuPopup(props: {
   readonly onClose: () => void;
 }): JSX.Element {
   const { info, x, y } = props.menu;
-  // Keep the 240 px wide menu inside the window.
+  // Keep the 240 px wide menu inside the window, between the HUD and the clock (SCR-960).
   const left = Math.max(8, Math.min(x + 12, window.innerWidth - 248));
-  const top = Math.max(8, Math.min(y + 12, window.innerHeight - 220));
+  const top = y + 12;
   return (
     <div
       class="play__menu"
@@ -1205,7 +1205,7 @@ function ObjectMenuPopup(props: {
       style={{
         // Divided by the zoom a phone puts on the menu, so it opens where the click was.
         left: `calc(${String(left)}px / var(--menu-zoom, 1))`,
-        top: `calc(${String(top)}px / var(--menu-zoom, 1))`,
+        top: `calc(clamp(var(--popup-top, 8px), ${String(top)}px, 100dvh - var(--popup-bottom, 8px) - 220px) / var(--menu-zoom, 1))`,
       }}
     >
       <div class="dialog-head">

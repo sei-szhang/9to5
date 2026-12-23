@@ -144,5 +144,5 @@
     "buildingId"
   ],
   "additionalProperties": false,
-  "description": "A clipId is a clip of the audio bank or a built-in one. Built-in music: game-clock-in, game-first-light, game-desk-bell-routine, game-before-the-first-cup, game-paper-trail, game-window-seat. Effects (game-<cue>, and game-door-2) and greetings play on their own where the layout names none. A person's own gender and voice (People and avatars) come before the greetings here."
+  "description": "A clipId is a clip of the audio bank or a built-in one. Built-in music: game-clock-in, game-first-light, game-desk-bell-routine, game-before-the-first-cup, game-paper-trail, game-window-seat, game-coffee-before-the-elevator, game-the-door-ajar, game-ink-and-morning-light, game-arrival-at-desk-four. Effects (game-<cue>, and game-door-2) and greetings play on their own where the layout names none. A person's own gender and voice (People and avatars) come before the greetings here."
 }

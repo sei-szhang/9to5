@@ -95,8 +95,8 @@ Assets made with AI, as they are credited in the app's About page.
 | AI                                                  | Made                                                                                                                                  |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Claude (Anthropic)                                  | The code, scenarios, 3D models and pictures, sound effects, three greeting voices, and the music tracks Paper Trail and Window Seat   |
-| ChatGPT (OpenAI)                                    | The music tracks Clock In and First Light, and a suite of synthetic test floor plans                                                  |
-| Gemini (Google)                                     | The music tracks Desk Bell Routine, Before the First Cup and Wind-up Waltz                                                            |
+| ChatGPT (OpenAI)                                    | The music tracks Clock In, First Light, Coffee Before the Elevator and The Door Ajar, and a suite of synthetic test floor plans       |
+| Gemini (Google)                                     | The music tracks Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz               |
 | [ElevenLabs](https://elevenlabs.io) (elevenlabs.io) | The eight female and male greeting voices. Not under the MIT license: see their [NOTICE](src/game/sound/builtin/elevenlabs/NOTICE.md) |
 
 ## License and forking

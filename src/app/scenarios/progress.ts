@@ -23,6 +23,12 @@ export interface BestScore {
 /** Variant id → 1-based day → EP. */
 export type BankedDays = Readonly<Record<string, Readonly<Record<string, number>>>>;
 
+/** The perks of a scenario: what was paid for each one owned, and the ones equipped. */
+export interface PerkRecord {
+  readonly owned: Readonly<Record<string, number>>;
+  readonly equipped: readonly string[];
+}
+
 /** Everything a scenario remembers between plays. */
 export interface ScenarioProgress {
   readonly version: 1;
@@ -33,6 +39,8 @@ export interface ScenarioProgress {
   readonly banked?: BankedDays;
   /** Ids of the collectibles ever found, in any run (SCR-1071). */
   readonly found?: readonly string[];
+  /** The perks bought and equipped (SCR-1291). */
+  readonly perks?: PerkRecord | undefined;
   /** When a run of the scenario last started (ISO time); absent when it was never played. */
   readonly lastPlayed?: string;
 }
@@ -65,6 +73,16 @@ function parseBanked(raw: BankedDays | undefined): BankedDays | undefined {
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
+/** The perks of a progress file; undefined when none are owned. */
+function parsePerks(raw: Partial<PerkRecord> | undefined): PerkRecord | undefined {
+  const owned = Object.fromEntries(
+    Object.entries(raw?.owned ?? {}).filter(([, paid]) => typeof paid === "number" && paid >= 0),
+  );
+  if (Object.keys(owned).length === 0) return undefined;
+  const equipped = Array.isArray(raw?.equipped) ? raw.equipped.filter((id) => id in owned) : [];
+  return { owned, equipped };
+}
+
 /** Reads progress text; anything unusable gives an empty progress. */
 export function parseProgress(text: string | undefined): ScenarioProgress {
   if (!text) return emptyProgress();
@@ -74,8 +92,10 @@ export function parseProgress(text: string | undefined): ScenarioProgress {
     const best = parseBest(d.best);
     const banked = parseBanked(d.banked);
     const found = Array.isArray(d.found) ? d.found.filter((x) => typeof x === "string") : [];
+    const perks = parsePerks(d.perks);
     return {
       version: 1,
+      ...(perks ? { perks } : {}),
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
       best,
       ...(banked ? { banked } : {}),
@@ -125,6 +145,73 @@ export function recordDay(
   };
 }
 
+/** A finished week: banks the part of its bonus above the variant's earlier best (SCR-1291). */
+export function recordBonus(p: ScenarioProgress, variant: string, bonus: number): ScenarioProgress {
+  const before = bonusOn(p, variant);
+  if (bonus <= before) return p;
+  return {
+    ...p,
+    ep: p.ep + bonus - before,
+    banked: { ...p.banked, [variant]: { ...p.banked?.[variant], [BONUS_KEY]: bonus } },
+  };
+}
+
+const BONUS_KEY = "bonus";
+
+/** The finish bonus already banked for a variant. */
+export function bonusOn(p: ScenarioProgress, variant: string): number {
+  return p.banked?.[variant]?.[BONUS_KEY] ?? 0;
+}
+
+/** The ids of the perks owned. */
+export function ownedPerks(p: ScenarioProgress): ReadonlySet<string> {
+  return new Set(Object.keys(p.perks?.owned ?? {}));
+}
+
+/** Buys a perk with banked EP; nothing changes when it is owned or too dear. */
+export function buyPerk(p: ScenarioProgress, id: string, cost: number): ScenarioProgress {
+  if (ownedPerks(p).has(id) || p.ep < cost) return p;
+  return {
+    ...p,
+    ep: p.ep - cost,
+    perks: {
+      owned: { ...p.perks?.owned, [id]: cost },
+      equipped: p.perks?.equipped ?? [],
+    },
+  };
+}
+
+/** Gives a perk back for what was paid; it is unequipped. */
+export function refundPerk(p: ScenarioProgress, id: string): ScenarioProgress {
+  const paid = p.perks?.owned[id];
+  if (paid === undefined) return p;
+  const { [id]: _dropped, ...owned } = p.perks?.owned ?? {};
+  const { perks: _old, ...rest } = p;
+  const equipped = (p.perks?.equipped ?? []).filter((x) => x !== id);
+  return {
+    ...rest,
+    ep: p.ep + paid,
+    ...(Object.keys(owned).length > 0 ? { perks: { owned, equipped } } : {}),
+  };
+}
+
+/** Gives every perk back. */
+export function refundAllPerks(p: ScenarioProgress): ScenarioProgress {
+  return Object.keys(p.perks?.owned ?? {}).reduce(refundPerk, p);
+}
+
+/** Equips an owned perk in place of any in `tierPeers`, or takes it off when it is on. */
+export function toggleEquip(
+  p: ScenarioProgress,
+  id: string,
+  tierPeers: readonly string[],
+): ScenarioProgress {
+  if (!p.perks || !(id in p.perks.owned)) return p;
+  const on = p.perks.equipped.includes(id);
+  const others = p.perks.equipped.filter((x) => x !== id && !tierPeers.includes(x));
+  return { ...p, perks: { ...p.perks, equipped: on ? others : [...others, id] } };
+}
+
 /** A collectible was found for the first time. */
 export function recordFound(p: ScenarioProgress, id: string): ScenarioProgress {
   return p.found?.includes(id) ? p : { ...p, found: [...(p.found ?? []), id] };
@@ -138,7 +225,8 @@ export function resetFound(p: ScenarioProgress): ScenarioProgress {
 
 /** The scenario's EP, every variant's best PP and furthest day and what was found, back to nothing. */
 export function resetScores(p: ScenarioProgress): ScenarioProgress {
-  return { ...resetFound(resetEp(p)), best: {} };
+  const { perks: _dropped, ...rest } = resetFound(resetEp(p));
+  return { ...rest, best: {} };
 }
 
 /** The EP bank back to zero, so every day can be banked again; best PP and days stay. */

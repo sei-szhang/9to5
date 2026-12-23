@@ -187,6 +187,8 @@ const config = z.strictObject({
   endings: path.optional(),
   /** Things hidden in the building to find (`9to5-collectibles`, SCR-1070). */
   collectibles: path.optional(),
+  /** Perks to buy with EP (`9to5-perks`, SCR-1290). */
+  perks: path.optional(),
 });
 
 /** The text of the popup shown when a run starts (round 3b item 7). Every field is optional. */
@@ -286,6 +288,7 @@ export const variantsMeta = {
     "9to5-access",
     "9to5-endings",
     "9to5-collectibles",
+    "9to5-perks",
   ],
 };
 
@@ -705,6 +708,7 @@ export function loadListOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadList |
     ...(lib.audioBank !== undefined ? { audioBank: lib.audioBank } : {}),
     ...(v.config.endings !== undefined ? { endings: v.config.endings } : {}),
     ...(v.config.collectibles !== undefined ? { collectibles: v.config.collectibles } : {}),
+    ...(v.config.perks !== undefined ? { perks: v.config.perks } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
   };

@@ -45,8 +45,11 @@ Each picker has a Random choice; Random play opens with both on Random. The butt
 PP and furthest weekday (Mon to Fri) of any variant; **EP** has its own column, a bold number.
 **Source** is Test, Premade or User. While the list shows a user scenario, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the Scenario Inspector and is kept
-while the page is open, so moving between the two, or back from a scenario, keeps it. The ⚙ dialog has **Skills** (empty, a note) and **Reset** (EP
-and PP separately, each a hold button).
+while the page is open, so moving between the two, or back from a scenario, keeps it. **Perks** has a **Customize**
+button for a scenario that sells perks (else "–"). It opens the perk tree: themes as rows, tiers as
+columns, the EP to spend, **Buy for N EP**, **Refund N EP** and **Refund all**. The start popup shows
+the same tree under the variant, without prices: an owned perk is a toggle (one per tier), the rest
+are dimmed. Progress is wiped only in Settings > Data.
 
 ## 4. Scenario Inspector
 

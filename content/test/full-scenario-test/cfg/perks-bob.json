@@ -1,0 +1,36 @@
+{
+  "format": "9to5-perks",
+  "version": 1,
+  "id": "fst-perks-bob",
+  "enabled": false,
+  "all": "enabled",
+  "finishBonus": 0.2,
+  "perks": [
+    {
+      "id": "process-of-elimination",
+      "name": "Process of elimination",
+      "costEp": 25
+    },
+    {
+      "id": "grace-period"
+    },
+    {
+      "id": "two-in-the-tank"
+    },
+    {
+      "id": "quick-recharge"
+    },
+    {
+      "id": "better-hints"
+    },
+    {
+      "id": "first-impression"
+    },
+    {
+      "id": "thick-skin"
+    },
+    {
+      "id": "networker"
+    }
+  ]
+}

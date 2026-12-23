@@ -76,7 +76,13 @@ export const ELEMENTS: readonly {
   {
     id: "rules",
     label: "Rules",
-    formats: ["9to5-gameplay-rules", "9to5-access", "9to5-endings", "9to5-collectibles"],
+    formats: [
+      "9to5-gameplay-rules",
+      "9to5-access",
+      "9to5-endings",
+      "9to5-collectibles",
+      "9to5-perks",
+    ],
   },
   {
     id: "quizzes",
@@ -185,7 +191,8 @@ type CfgKey =
   | "sounds"
   | "access"
   | "endings"
-  | "collectibles";
+  | "collectibles"
+  | "perks";
 
 /** Which Library and Manifest entries of a `.scnr` make up each element. */
 const ELEMENT_FILES: Readonly<
@@ -200,7 +207,7 @@ const ELEMENT_FILES: Readonly<
   dialogue: [["dialogueBank", "socialQuestionBank"], []],
   tasks: [["taskBank"], []],
   schedule: [["scheduleBank"], ["playerSchedule"]],
-  rules: [[], ["rules", "access", "endings", "collectibles"]],
+  rules: [[], ["rules", "access", "endings", "collectibles", "perks"]],
   quizzes: [["triviaBank", "puzzleBanks"], []],
   audio: [["audioBank"], ["sounds"]],
 };
@@ -249,6 +256,7 @@ const CFG_KEY: Readonly<Record<string, CfgKey>> = {
   "9to5-access": "access",
   "9to5-endings": "endings",
   "9to5-collectibles": "collectibles",
+  "9to5-perks": "perks",
 };
 
 /** The files the package names for one format. */

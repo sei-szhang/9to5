@@ -10,7 +10,6 @@ import {
   type Board,
   type CoworkerView,
   swatchBackground,
-  SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   type DialogueLine,
@@ -490,7 +489,8 @@ function SocialPanel(props: {
 }): JSX.Element {
   const { run, coworkerId } = props;
   const count = run.socialCount(coworkerId);
-  const left = SOCIAL_AWARD_CAP - count;
+  const cap = run.socialCap;
+  const left = cap - count;
   const rolls = run.socialAwards.filter((a) => a.coworkerId === coworkerId);
   const [asking, setAsking] = useState(false);
   const asked = run.socialQuestion(coworkerId);
@@ -498,17 +498,14 @@ function SocialPanel(props: {
     <section class="ww-social" aria-label="Social capital" data-testid="social-panel">
       <p class="ww-social__head">
         <strong>Social capital</strong>{" "}
-        <span
-          class="ww-social__dots"
-          aria-label={`${String(count)} of ${String(SOCIAL_AWARD_CAP)}`}
-        >
-          {Array.from({ length: SOCIAL_AWARD_CAP }, (_, i) => (
+        <span class="ww-social__dots" aria-label={`${String(count)} of ${String(cap)}`}>
+          {Array.from({ length: cap }, (_, i) => (
             <span key={i} class={`ww-social__dot${i < count ? " is-on" : ""}`} />
           ))}
         </span>{" "}
         <span data-testid="social-count">
           {left > 0
-            ? `${String(left)} of ${String(SOCIAL_AWARD_CAP)} questions left this run`
+            ? `${String(left)} of ${String(cap)} questions left this run`
             : "No more questions this run"}
         </span>
       </p>

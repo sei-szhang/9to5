@@ -1,7 +1,8 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { Avatar, ObjectiveBar, SocialBars, StatBar } from "../../game";
-import { randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
+import { Avatar, ObjectiveBar, PerkTree, SocialBars, StatBar } from "../../game";
+import type { OfferedPerk } from "../../workweek";
+import { ownedPerks, randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
 import { namedCard, type AvatarCard, type StartValues, type VariantCard } from "./variant-cards";
 import "./variant-select.css";
 
@@ -20,6 +21,10 @@ export function VariantSelect(props: {
   /** The choice the popup opens with: a variant id or {@link RANDOM}. */
   readonly initial: string;
   readonly onStart: (variantId: string, avatarId: string) => void;
+  /** The perks a variant offers to equip (SCR-1291); empty when it has none. */
+  readonly perksOf?: (variantId: string) => readonly OfferedPerk[];
+  /** An owned perk was clicked: equip it, or take it off. */
+  readonly onEquip?: (perk: OfferedPerk, offered: readonly OfferedPerk[]) => void;
   /** An avatar was picked: their greeting is heard (SCR-1211). */
   readonly onHear?: (avatarId: string) => void;
 }): JSX.Element {
@@ -34,6 +39,7 @@ export function VariantSelect(props: {
     if (who !== RANDOM) props.onHear?.(who);
   }, []);
   const card = cards.find((c) => c.id === choice);
+  const offered = props.perksOf?.(card?.id ?? cards[0]?.id ?? "") ?? [];
   const avatar = avatars.find((a) => a.id === who);
   const start = (): void => {
     const id = card?.id ?? randomVariant(cards.map((c) => c.id));
@@ -83,12 +89,35 @@ export function VariantSelect(props: {
           <Unknown avatar={avatar} />
         )}
       </section>
+      <EquipPerks offered={offered} progress={progress} onEquip={props.onEquip} />
       <div class="variants__actions">
         <button type="button" class="ui-button ui-button--primary" onClick={start}>
           {avatar ? `Start as ${avatar.name}` : "Start as a random avatar"}
         </button>
       </div>
     </div>
+  );
+}
+
+/** The perks to equip, under the variant (SCR-1291); nothing for a scenario without perks. */
+function EquipPerks(props: {
+  readonly offered: readonly OfferedPerk[];
+  readonly progress: ScenarioProgress;
+  readonly onEquip: ((perk: OfferedPerk, offered: readonly OfferedPerk[]) => void) | undefined;
+}): JSX.Element | null {
+  if (props.offered.length === 0) return null;
+  return (
+    <section class="variants__perks" aria-label="Perks">
+      <h4>Perks: equip one per tier</h4>
+      <PerkTree
+        perks={props.offered}
+        lit={ownedPerks(props.progress)}
+        chosen={new Set(props.progress.perks?.equipped)}
+        onToggle={(p) => {
+          props.onEquip?.(p, props.offered);
+        }}
+      />
+    </section>
   );
 }
 

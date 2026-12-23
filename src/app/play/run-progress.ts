@@ -2,7 +2,9 @@ import type { StoragePort } from "../../core";
 import type { EpBanking, PlayProgress } from "../../game";
 import {
   bankedOn,
+  bonusOn,
   markPlayed,
+  recordBonus,
   recordDay,
   recordFound,
   updateProgress,
@@ -36,15 +38,18 @@ export function runProgress(
     onFound: (item) => {
       write((p) => recordFound(p, item));
     },
-    onDayEnd: ({ day, dayEp, pp }) => {
+    onDayEnd: ({ day, dayEp, pp, bonus = 0 }) => {
       const at = new Date().toISOString();
       let before = 0;
+      let extra = 0;
       write((p) => {
         before = bankedOn(p, variant, day + 1);
-        return recordDay(p, { variant, pp, day: day + 1, dayEp, at });
+        extra = Math.max(0, bonus - bonusOn(p, variant));
+        return recordBonus(recordDay(p, { variant, pp, day: day + 1, dayEp, at }), variant, bonus);
       });
       return queue.then((): EpBanking => {
-        return { day, earned: dayEp, before, added: Math.max(0, dayEp - before) };
+        const added = Math.max(0, dayEp - before);
+        return { day, earned: dayEp, before, added, ...(extra > 0 ? { bonus: extra } : {}) };
       });
     },
     settled: () => queue,

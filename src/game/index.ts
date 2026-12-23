@@ -54,3 +54,4 @@ export { fetchSong, isSongUrl, songSize, songSource } from "./sound/songs";
 export { soundPlan } from "./sound/plan";
 export { SoundPlayer, type Volumes } from "./sound/player";
 export * from "./ObjectiveBar";
+export { PerkTree } from "./PerkTree";

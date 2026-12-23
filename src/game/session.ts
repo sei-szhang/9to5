@@ -306,6 +306,8 @@ export interface SessionOptions {
   readonly onPickup?: (id: string) => void;
   /** The player is now in this room (SCR-190: room recipients of a fetch task). */
   readonly onEnterRoom?: (floorId: string, roomId: string) => void;
+  /** The player moved or clicked somewhere themselves: auto play lets go. */
+  readonly onManual?: () => void;
   /** A click on the minimap opens the full-floor map (human feedback). */
   readonly onOpenMap?: () => void;
   /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
@@ -649,6 +651,7 @@ export class GameSession {
 
   /** Runs a map popup's command: walks there, by the named stairs or elevator if it is here. */
   runMapCommand(c: MapCommand): void {
+    this.options.onManual?.();
     const here = this.sim.model.floorId;
     const zone = this.sim.model.connectors.find((z) => z.connectorId === c.via);
     if (zone && c.floorId !== here && !this.floorAccess(c.floorId)?.locked) {
@@ -1350,6 +1353,7 @@ export class GameSession {
     this.lastDir = dir;
     this.queue.push({ t: "MoveDir", tick: this.sim.tick, dir, hurry: true });
     if (dir[0] !== 0 || dir[1] !== 0) {
+      this.options.onManual?.();
       this.route = undefined;
     }
   }
@@ -1464,6 +1468,7 @@ export class GameSession {
 
   /** Runs a menu entry: "use" walks to the connector and uses it, "go" walks there. */
   runObjectAction(info: ObjectInfo, action: ObjectAction["id"]): void {
+    this.options.onManual?.();
     this.options.onObjectMenu?.(undefined);
     this.route = undefined;
     if (action === "use" && info.connectorId !== undefined) {
@@ -1487,6 +1492,7 @@ export class GameSession {
     const picked = this.renderer.pick(clientX - rect.left, clientY - rect.top);
     const hit = picked.floorPoint;
     if (!hit) return false;
+    this.options.onManual?.();
     if (picked.objectPoint && this.nearStation(picked.objectPoint, STATION_CLICK_M)) {
       this.options.onObjectMenu?.(undefined);
       // Only within reach (issue #2 feedback); from afar a click walks toward the desk.

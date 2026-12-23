@@ -1877,3 +1877,16 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: extra errands start or end in the rooms that had no part in the week, and eight of them hold something small to read. A test checks that every room has a reason to visit it.
 - Reason: human asked; empty rooms make exploring feel pointless.
 - Impact on other modules / phases: none.
+
+## SCR-1022: Auto play and hints
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (help, records); docs/autoplay.md.
+- Change: the task list offers Auto play and Hint. Auto play walks the week and passes every
+  dialog except the day results; moving or clicking stops it. A run that used it earns no EP and
+  sets no records. A hint says the next step, marks the place and costs a help. While auto play
+  runs the character thinks built-in lines.
+- Reason: human asked.
+- Impact on other modules / phases: the run keeps an `autoplayed` flag in its snapshot. No
+  scenario format changes.

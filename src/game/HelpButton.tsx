@@ -8,6 +8,8 @@ export function HelpButton(props: {
   readonly run: WorkWeekRun;
   readonly active: boolean;
   readonly effect: string;
+  /** What the button says ("Help" when left out). */
+  readonly label?: string;
   readonly onConfirm: () => void;
   /** Called as the confirm dialog opens and closes, so a timed game can wait. */
   readonly onAsking?: (asking: boolean) => void;
@@ -20,6 +22,7 @@ export function HelpButton(props: {
     props.onAsking?.(open);
   };
   const h = run.help;
+  const label = props.label ?? "Help";
   const cool = `${(run.helpCooldownMinutes / 60).toFixed(run.helpCooldownMinutes % 60 === 0 ? 0 : 1)} h`;
   if (asking && h.ready) {
     return (
@@ -62,7 +65,7 @@ export function HelpButton(props: {
         setAsking(true);
       }}
     >
-      {h.ready ? "Help" : `Help (ready in ${hoursLeft(h.minutesLeft)})`}
+      {h.ready ? label : `${label} (ready in ${hoursLeft(h.minutesLeft)})`}
     </button>
   );
 }

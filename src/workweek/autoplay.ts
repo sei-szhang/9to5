@@ -458,7 +458,8 @@ export function performStep(run: WorkWeekRun, step: PlanStep): boolean {
 
 const roomText = (run: WorkWeekRun, r: RoomRef): string => {
   const label = run.roomLabel(r.floorId, r.spaceId);
-  return label === undefined ? "" : ` in room ${label}`;
+  if (label === undefined) return "";
+  return /^\d/.test(label) ? ` in room ${label}` : ` in the ${label}`;
 };
 
 const attemptTitle = (run: WorkWeekRun, id: string): string =>
@@ -493,7 +494,11 @@ function coworkerText(run: WorkWeekRun, id: string, a: Of<"coworker">["action"])
       return `Talk about work with ${name}.`;
     case "social": {
       const needs = Object.keys(socialNeeds(run)) as SocialAxis[];
-      return `Chat with ${name} to build ${needs.map((x) => SOCIAL_AXIS_INFO[x].label).join(" and ")}.`;
+      const what =
+        needs.length > 2
+          ? "social capital"
+          : needs.map((x) => SOCIAL_AXIS_INFO[x].label).join(" and ");
+      return `Chat with ${name} to build ${what}.`;
     }
     case "confirm":
       return `Talk to ${name} for "${attemptTitle(run, a.attemptId)}".`;
@@ -509,7 +514,7 @@ function objectText(run: WorkWeekRun, step: Of<"object">): string {
   if (a && playable(a))
     return `Do "${a.offer.task.title}" ${run.placeText(a.offer.task) ?? where.trim()}.`;
   const item = a ? run.itemLabel(a) : undefined;
-  return `Pick up ${item ? `the ${item.toLowerCase()}` : "the item"}${where}.`;
+  return `Pick up: ${item ?? "the item"}${where}.`;
 }
 
 function roomStepText(run: WorkWeekRun, step: Of<"room">): string {

@@ -583,3 +583,12 @@ WebAssembly check stays.
   `architecture/`, the practices and test harness in `engineering/`, the logs and changelog in
   `history/`. The other folders keep their names. Entries written before this use the old paths.
 - `test/docs/doc-links.test.ts` fails on a broken link or a document the master page misses.
+
+## D-1450: Scenario folders are parsed and checked once
+- Date: 2026-12-23
+- The Play list asked for the folders several times per row, and each time every scenario kept in the
+  browser was parsed and its assets decoded again: with one copy of Launch Week the list took about
+  20 seconds. A folder is now parsed once, and its row and package are read once per folder object.
+  Folders are therefore shared and must not be changed in place; a save makes a new one. A change
+  from another tab is seen because the stored text differs.
+- `reread.test.ts` counts the decoding instead of timing it.

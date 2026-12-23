@@ -144,24 +144,24 @@ The errands are extras. None of them is needed to pass a day, and the quizzes ne
 
 ### Things that play games
 
-**Planned.** Ten objects, one for each minigame, stand in the rooms off the main story. Each has a name, a “!” while it has a game to offer, and lines of its own. One game a day pays a little EP, less than a coworker’s task, and never PP or social capital. After that it is for practice. It gets harder during the week, and a floor starts easy on the day it opens, except floor 3.
+Ten objects, one for each minigame, stand in the rooms off the main story. Each has a name, a “!” while it has a game to offer, and lines of its own. One game a day pays a little EP, less than a coworker’s task, and never PP or social capital. After that it is for practice. It gets harder during the week, and a floor starts easy on the day it opens, except floor 3.
 
-| Object                    | Game            | Room          | Mon  | Tue  | Wed    | Thu    | Fri  |
-| ------------------------- | --------------- | ------------- | ---- | ---- | ------ | ------ | ---- |
-| Big Stan, the box stapler | Stapler Timing  | Loading bay   | Easy | Easy | Medium | Medium | Hard |
-| The hand dryer            | Cable Connect   | Restroom      | Easy | Easy | Medium | Medium | Hard |
-| Clara, the adding machine | Spreadsheet Sum | Accounts      | Easy | Easy | Medium | Medium | Hard |
-| The retired copier        | Copier Jam      | Stockroom     |      | Easy | Easy   | Medium | Hard |
-| The puzzle cube           | Mini Sudoku     | Reading nook  |      |      | Easy   | Medium | Hard |
-| The packing crate         | Calendar Tetris | Packaging lab |      |      | Easy   | Medium | Hard |
-| The fan mail box          | Inbox Sort      | Customer care |      |      | Easy   | Medium | Hard |
-| The memory game           | Meeting Memory  | Toy library   |      |      |        | Medium | Hard |
-| The tea trolley           | Coffee Run      | Sitting room  |      |      |        | Medium | Hard |
-| The typewriter            | Spot the Typo   | Archive       |      |      |        | Medium | Hard |
+| Object                           | Game            | Room          | Mon  | Tue  | Wed    | Thu    | Fri  |
+| -------------------------------- | --------------- | ------------- | ---- | ---- | ------ | ------ | ---- |
+| Big Stan, the box stapler        | Stapler Timing  | Loading bay   | Easy | Easy | Medium | Medium | Hard |
+| Old Hum, the switch cabinet      | Cable Connect   | Restroom      | Easy | Easy | Medium | Medium | Hard |
+| Clara, the adding machine        | Spreadsheet Sum | Accounts      | Easy | Easy | Medium | Medium | Hard |
+| Grandpa Copy, the retired copier | Copier Jam      | Stockroom     |      | Easy | Easy   | Medium | Hard |
+| Quadra, the puzzle board         | Mini Sudoku     | Reading nook  |      |      | Easy   | Medium | Hard |
+| Fitz, the packing plan           | Calendar Tetris | Packaging lab |      |      | Easy   | Medium | Hard |
+| Letty, the mail trays            | Inbox Sort      | Customer care |      |      | Easy   | Medium | Hard |
+| The Twins, a memory board        | Meeting Memory  | Toy library   |      |      |        | Medium | Hard |
+| Theodora, the tea machine        | Coffee Run      | Sitting room  |      |      |        | Medium | Hard |
+| Miss Tipp, the typewriter        | Spot the Typo   | Archive       |      |      |        | Medium | Hard |
 
 Rooms with a busy story of their own, such as the kitchen, the studio and the showroom, get no object, so that a “!” on a thing stays a small surprise.
 
-**The games’ own look.** Once a scenario can dress its minigames, Launch Week puts the company logo behind the board and uses its own words: “Pack the crate” for Calendar Tetris, “Close the box” for Stapler Timing, “Tea run” for Coffee Run.
+**The games’ own look.** Once a scenario can dress its minigames, Launch Week puts the company logo behind the board and uses its own words: “Pack the van” for Calendar Tetris, “Close the box” for Stapler Timing, “Tea run” for Coffee Run.
 
 ### What changes during the week
 

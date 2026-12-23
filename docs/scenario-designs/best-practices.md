@@ -79,6 +79,9 @@ with how and when each opens; the points per day; the ending.
   build. A room without a reason is better left out, if the building is yours.
 - **Change something every day.** A countdown, a tally or a note that is different each morning makes a
   known hallway worth another walk. Give pictures `days`, and let them tell a small joke in steps.
+- **Give a few quiet rooms an object with a minigame** (`objectTasks`). Make it a character with a name
+  and dry jokes, let the game fit the thing, and raise its difficulty during the week. Pay less than any
+  task, and leave busy rooms without one.
 - **Mix the reasons.** If every spare room holds the same kind of thing, they feel empty again.
 - **Furnish the rooms the story uses most** and keep the others simple. Leave a clear path from every door.
 - **Put people where their work is,** in different rooms. Let at most two of them walk around, and never

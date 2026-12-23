@@ -567,10 +567,10 @@ function TaskRow(props: {
   const fallback = a.offer.source === "mail" ? "Inbox" : "A coworker";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
   const pp = rewardText(a).split(" · PP ")[1] ?? "";
-  const color = (c: string): { color: string; borderColor: string } => ({
-    color: c,
-    borderColor: c,
-  });
+  const color = (c: string): { color: string; borderColor: string } => {
+    const lifted = `color-mix(in srgb, ${c}, white var(--label-lift))`;
+    return { color: lifted, borderColor: lifted };
+  };
   return (
     <tr class="ww-table__row" data-task={a.id} data-status={a.status}>
       <th scope="row">

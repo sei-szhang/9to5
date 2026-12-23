@@ -441,8 +441,8 @@
   overflow: hidden;
   border: 10px solid #2b2f36;
   border-radius: 12px;
-  background: #fff;
-  color: #1b1f27;
+  background: var(--color-surface);
+  color: var(--color-ink);
   box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
 }
 /* The Map and Me windows: the frame of the others around a body in the theme's colors. */
@@ -477,10 +477,10 @@
 }
 .computer__button {
   padding: var(--space-1) var(--space-3);
-  border: 1px solid #b9bfc9;
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-sm);
-  background: #eef0f3;
-  color: #1b1f27;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
   cursor: pointer;
 }
 .computer__button:disabled {
@@ -516,7 +516,7 @@
 }
 .computer__logo--plain {
   width: auto;
-  color: #1f4e79;
+  color: var(--color-heading);
   font-family: var(--font-sign);
   font-size: 6rem;
   font-weight: 800;
@@ -526,7 +526,7 @@
   width: 100%;
   margin: 0;
   border: 0;
-  border-top: 1px solid #c5ccd6;
+  border-top: 1px solid var(--color-line);
 }
 .computer__app-sub {
   font-size: var(--text-xs);
@@ -549,14 +549,14 @@
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: #1b1f27;
+  color: var(--color-ink);
   cursor: pointer;
 }
 .computer__app:hover:not(:disabled) {
-  background: rgb(0 0 0 / 0.07);
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
 }
 .computer__app:disabled {
-  color: #4b5563;
+  color: var(--color-ink-muted);
   cursor: not-allowed;
 }
 .computer__app:disabled .computer__app-icon {
@@ -575,7 +575,7 @@
 }
 .computer__note {
   width: 100%;
-  color: #4b5563;
+  color: var(--color-ink-muted);
   font-size: var(--text-sm);
 }
 .computer__chat {
@@ -583,8 +583,8 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  background: #f7f8fa;
-  color: #1e2226;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
 }
 .computer__messages {
   flex: 1;
@@ -592,7 +592,7 @@
   padding: var(--space-3);
 }
 .computer__messages .computer__note {
-  color: #5a6169;
+  color: var(--color-ink-muted);
 }
 .computer__msg {
   max-width: 80%;
@@ -607,11 +607,11 @@
   color: #fff;
 }
 .computer__msg--assistant {
-  background: #e6e8ec;
-  color: #1e2226;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
 }
 .computer__error {
-  color: #b3261e;
+  color: var(--color-danger);
 }
 .computer__input {
   display: flex;
@@ -1157,11 +1157,11 @@
   height: min(600px, 92%);
 }
 .computer__app-body:has(.help) {
-  background: #fff;
+  background: var(--color-surface);
 }
 .help h3 {
   margin: 0;
-  color: #1f4e79;
+  color: var(--color-heading);
 }
 .help__lead {
   margin: 0;
@@ -1177,7 +1177,7 @@
   display: block;
   margin: 0 auto;
   padding: 0;
-  border: 1px solid #c5ccd6;
+  border: 1px solid var(--color-line);
   border-radius: 6px;
   overflow: hidden;
   background: none;
@@ -1234,7 +1234,7 @@
   padding-left: 1.2rem;
 }
 .help__points li::marker {
-  color: #1f4e79;
+  color: var(--color-heading);
 }
 .help__nav {
   display: flex;
@@ -1243,11 +1243,11 @@
 }
 /* The window is white in either theme, so the unfilled Back button needs dark ink. */
 .help__nav .ui-button:not(.ui-button--primary) {
-  color: #1b1f27;
+  color: var(--color-ink);
 }
 /* A tap leaves :hover on a touch screen; the theme's dark hover fill would hide the dark ink. */
 .help__nav .ui-button:not(.ui-button--primary):hover:not(:disabled) {
-  background: #eef0f3;
+  background: var(--color-surface-sunken);
 }
 /* On an upright phone the diagrams would be too small to read; the points say the same. */
 @media (max-width: 40rem) and (orientation: portrait) {

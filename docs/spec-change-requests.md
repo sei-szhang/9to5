@@ -2309,6 +2309,17 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked.
 - Impact on other modules / phases: none; no data format changes.
 
+## SCR-1093: The game windows follow light or dark mode
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md (color).
+- Change: Tasks, Inbox, Calendar, People, the computer's desktop and Help! take the device's light or
+  dark mode, like the menus and Settings. They were always white. Title bars and minigame pieces keep
+  their own colors.
+- Reason: human request (menu and Settings differed on an iPhone in dark mode).
+- Impact on other modules / phases: manual screenshots are retaken with the end-of-wave refresh.
+
 ## SCR-1140: Big-headed, more detailed people
 
 - Date / milestone: 2026-12-23 / feedback wave.

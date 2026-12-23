@@ -83,18 +83,18 @@
   cursor: pointer;
 }
 .ww-inbox__item.is-open {
-  background: rgb(0 0 0 / 0.09);
+  background: color-mix(in srgb, var(--color-ink) 9%, transparent);
 }
 .ww-inbox__item.is-unread .ww-inbox__subject {
   font-weight: 800;
 }
 .ww-inbox__item.is-unread .ww-inbox__subject::before {
   content: "● ";
-  color: #b26a00;
+  color: var(--color-warn);
 }
 .ww-inbox__item.is-old .ww-inbox__subject,
 .ww-inbox__item.is-old .ww-inbox__meta {
-  color: #6b7280;
+  color: var(--color-ink-muted);
   opacity: 0.75;
 }
 .ww-inbox__mark {
@@ -116,7 +116,7 @@
 .ww-inbox__meta,
 .ww-tasks__meta {
   display: block;
-  color: #4b5563;
+  color: var(--color-ink-muted);
   font-size: var(--text-sm);
 }
 .ww-inbox__body h3 {
@@ -132,7 +132,7 @@
   margin: var(--space-3) 0;
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  background: #f1f3f6;
+  background: var(--color-surface-sunken);
 }
 .ww-offer__head {
   display: flex;
@@ -141,7 +141,7 @@
 }
 .ww-offer__difficulty {
   text-transform: capitalize;
-  color: #4b5563;
+  color: var(--color-ink-muted);
 }
 .ww-offer__desc {
   margin: 0;
@@ -165,7 +165,7 @@
 }
 .ww-offer__status {
   font-weight: 700;
-  color: #8a5300;
+  color: var(--color-warn);
 }
 .ww-tasks {
   display: grid;
@@ -179,7 +179,7 @@
   gap: 2px;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
-  background: #f1f3f6;
+  background: var(--color-surface-sunken);
 }
 .ww-person {
   display: flex;
@@ -230,7 +230,7 @@
 .ww-delta {
   font-style: normal;
   font-weight: 700;
-  color: #8a5300;
+  color: var(--color-warn);
 }
 .ww-unlock {
   font-style: normal;
@@ -397,7 +397,7 @@
   cursor: pointer;
 }
 .ww-chip--on {
-  background: rgb(0 0 0 / 0.1);
+  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
   font-weight: 700;
 }
 .ww-tasks__diff {
@@ -523,12 +523,12 @@
 }
 
 .computer__button.ww-choice.is-out {
-  color: #6b7280;
+  color: var(--color-ink-muted);
   text-decoration: line-through;
   opacity: 0.55;
 }
 .ww-noticed {
-  color: #1f6b3a;
+  color: var(--color-ok);
   font-size: 0.85em;
   font-weight: 700;
   white-space: nowrap;
@@ -558,13 +558,13 @@
 .ww-table thead th {
   position: sticky;
   top: 0;
-  background: #fff;
-  border-bottom: 2px solid rgb(0 0 0 / 0.3);
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-line-strong);
   white-space: nowrap;
 }
 .ww-epic__head th {
-  border-top: 2px solid rgb(0 0 0 / 0.3);
-  background: #f1f3f6;
+  border-top: 2px solid var(--color-line-strong);
+  background: var(--color-surface-sunken);
 }
 .ww-epic__progress {
   font-variant-numeric: tabular-nums;
@@ -581,10 +581,10 @@
   opacity: 0.8;
 }
 .ww-table__row {
-  border-bottom: 1px solid rgb(0 0 0 / 0.15);
+  border-bottom: 1px solid var(--color-line);
 }
 .ww-table__row:hover {
-  background: rgb(0 0 0 / 0.04);
+  background: color-mix(in srgb, var(--color-ink) 5%, transparent);
 }
 .ww-table__sort {
   padding: 0;
@@ -622,9 +622,9 @@
 .ww-help__confirm {
   margin: 4px 0;
   padding: 6px 8px;
-  border: 1px solid #888;
+  border: 1px solid var(--color-line-strong);
   border-radius: 6px;
-  background: #f1f3f6;
+  background: var(--color-surface-sunken);
 }
 
 /* Work talk odds (SCR-640): gain on the left, loss on the right, one bar split by chance. */
@@ -636,7 +636,7 @@
   margin-top: 0.3em;
   padding: 0.15em 0.4em;
   border-radius: var(--radius-md);
-  background: #fff;
+  background: var(--color-surface);
   font-size: 0.85em;
 }
 .ww-odds__amt {
@@ -645,10 +645,10 @@
   white-space: nowrap;
 }
 .ww-odds__win {
-  color: #1b6e35;
+  color: var(--color-ok);
 }
 .ww-odds__lose {
-  color: #a5211a;
+  color: var(--color-danger);
   text-align: right;
 }
 .ww-odds__bar {
@@ -674,7 +674,7 @@
 .ww-objectives__rule {
   margin: var(--space-3) 0;
   border: 0;
-  border-top: 2px solid #c5ccd6;
+  border-top: 2px solid var(--color-line);
 }
 .ww-gatehint {
   font-size: 0.85em;
@@ -709,7 +709,7 @@
 .ww-social__dot--chat {
   display: inline-block;
   vertical-align: middle;
-  color: #1c86c4;
+  color: var(--color-focus);
 }
 .ww-social__scroll {
   overflow-x: auto;
@@ -735,14 +735,14 @@
 }
 .ww-cal__day {
   padding: 2px var(--space-2);
-  border: 1px solid #b9bfc9;
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
   cursor: pointer;
 }
 .ww-cal__day.is-on {
-  background: #d6dae1;
+  background: var(--color-line);
 }
 .ww-cal__day.is-today,
 .ww-cal__label.is-today {
@@ -764,7 +764,7 @@
   position: relative;
   height: 1rem;
   font-size: var(--text-sm);
-  color: #4b5563;
+  color: var(--color-ink-muted);
 }
 .ww-cal__scale span {
   position: absolute;
@@ -774,13 +774,13 @@
   position: relative;
   height: calc(2.25rem * var(--ww-cal-lanes, 1));
   border-radius: var(--radius-md);
-  background: #e9ebef;
+  background: var(--color-surface-sunken);
 }
 .ww-cal__hour {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-left: 1px solid rgb(0 0 0 / 0.15);
+  border-left: 1px solid var(--color-line);
 }
 .ww-cal__block {
   position: absolute;
@@ -809,7 +809,7 @@
   opacity: 0.45;
 }
 .ww-cal__block.is-selected {
-  outline: 2px solid #1b1f27;
+  outline: 2px solid var(--color-ink);
 }
 .ww-cal__now {
   position: absolute;
@@ -825,10 +825,10 @@
   font-weight: 700;
 }
 .ww-cal__status.is-starting {
-  color: #8a5300;
+  color: var(--color-warn);
 }
 .ww-cal__status.is-done {
-  color: #6b7280;
+  color: var(--color-ink-muted);
 }
 .ww-cal__actions {
   display: flex;
@@ -847,7 +847,7 @@
   font-size: var(--text-md, 1rem);
 }
 .ww-cal .computer__button.is-on {
-  background: #d6dae1;
+  background: var(--color-line);
   font-weight: 700;
 }
 
@@ -872,11 +872,11 @@
   margin: 0 0 4px;
 }
 .ww-repgate__met {
-  color: #1f7a3d;
+  color: var(--color-ok);
   font-weight: 700;
 }
 .ww-repgate__unmet {
-  color: #b3261e;
+  color: var(--color-danger);
   font-weight: 700;
 }
 .ww-repgate__marks {
@@ -892,9 +892,9 @@
 .ww-repgate__track {
   position: relative;
   height: 14px;
-  border: 1px solid #6b7280;
+  border: 1px solid var(--color-ink-muted);
   border-radius: 4px;
-  background: #e9ebef;
+  background: var(--color-surface-sunken);
 }
 .ww-repgate__zone {
   position: absolute;
@@ -908,7 +908,7 @@
   bottom: -5px;
   width: 4px;
   border-radius: 2px;
-  background: #1b1f27;
+  background: var(--color-ink);
 }
 .ww-repgate__tick--you {
   background: #1565c0;
@@ -925,10 +925,10 @@
   box-sizing: border-box;
   margin-bottom: var(--space-3);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid #b9bfc9;
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-sm);
-  background: #fff;
-  color: #1b1f27;
+  background: var(--color-surface);
+  color: var(--color-ink);
   font: inherit;
 }
 .ww-people__filters {
@@ -941,8 +941,8 @@
   padding: var(--space-1) var(--space-3);
   border: 2px solid var(--filter-color);
   border-radius: 999px;
-  background: #fff;
-  color: #1b1f27;
+  background: var(--color-surface);
+  color: var(--color-ink);
   font: inherit;
   cursor: pointer;
 }
@@ -962,7 +962,7 @@
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--space-2) var(--space-3);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid rgb(0 0 0 / 0.15);
+  border-bottom: 1px solid var(--color-line);
   font-size: var(--text-sm);
 }
 .ww-people__sub {

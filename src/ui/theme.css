@@ -51,6 +51,10 @@
   --color-danger: #b8102b;
   --color-danger-soft: #fbe5e8;
   --color-focus: #1f6feb;
+  /* Headings inside the game's windows. */
+  --color-heading: #1f4e79;
+  /* How far a label's own color is lightened to read on the surface. */
+  --label-lift: 0%;
   /* Scenario sections: light blue, light green, light orange. */
   --color-blueprint: #cfe6fb;
   --color-manifest: #d5efd2;
@@ -78,6 +82,8 @@
     --color-danger: #ff7a8c;
     --color-danger-soft: #3a1a20;
     --color-focus: #58a6ff;
+    --color-heading: #9cc7ee;
+    --label-lift: 55%;
     --color-blueprint: #1c3b57;
     --color-manifest: #23432a;
     --color-library: #55381b;

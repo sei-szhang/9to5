@@ -352,7 +352,7 @@
     box-sizing: border-box;
   }
   .play .ww-table thead tr {
-    border-bottom: 2px solid rgb(0 0 0 / 0.3);
+    border-bottom: 2px solid var(--color-line-strong);
   }
   .play .ww-table thead th {
     position: static;

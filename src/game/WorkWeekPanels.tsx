@@ -18,6 +18,7 @@ import {
   type SocialAward,
   type TaskAttempt,
   type WorkWeekRun,
+  type DialoguePrompt,
 } from "../workweek";
 import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
@@ -342,10 +343,12 @@ function WorkTalkPrompt(props: {
             }}
           >
             <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
+            <NoticedNote choice={c} />
             <OddsBar gain={c.reward.reputation} loss={c.penalty.reputation} win={win} />
           </button>
         );
       })}
+      <InsightHint prompt={view.prompt} />
       <HelpButton
         run={run}
         active={!view.promptHelped}
@@ -353,6 +356,29 @@ function WorkTalkPrompt(props: {
         onConfirm={() => run.helpPrompt(coworkerId)}
       />
     </div>
+  );
+}
+
+/** Marks an answer the player found out by looking around (SCR-1063). */
+export function NoticedNote(props: {
+  readonly choice: DialoguePrompt["choices"][number];
+}): JSX.Element | null {
+  if (props.choice.pictureId === undefined) return null;
+  return (
+    <span class="ww-noticed" data-testid="noticed">
+      👁 You noticed this
+    </span>
+  );
+}
+
+/** Says that looking around would give another answer, until it has (SCR-1063). */
+export function InsightHint({ prompt }: { readonly prompt: DialoguePrompt }): JSX.Element | null {
+  const { insight, choices } = prompt;
+  if (!insight || choices.some((c) => c.id === insight.id)) return null;
+  return (
+    <p class="ww-gatehint" data-testid="insight-hint">
+      👁 A look around the building could give you a better answer.
+    </p>
   );
 }
 

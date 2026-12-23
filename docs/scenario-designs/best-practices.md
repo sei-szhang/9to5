@@ -73,6 +73,8 @@ with how and when each opens; the points per day; the ending.
 - **No pointless rooms.** Give every room a reason to visit it at least once: a person, something a task
   needs, a task's destination, or a small thing to read. List rooms and days in a table before you
   build. A room without a reason is better left out, if the building is yours.
+- **Change something every day.** A countdown, a tally or a note that is different each morning makes a
+  known hallway worth another walk. Give pictures `days`, and let them tell a small joke in steps.
 - **Mix the reasons.** If every spare room holds the same kind of thing, they feel empty again.
 - **Furnish the rooms the story uses most** and keep the others simple. Leave a clear path from every door.
 - **Put people where their work is,** in different rooms. Let at most two of them walk around, and never
@@ -139,6 +141,10 @@ with how and when each opens; the points per day; the ending.
   one in the middle, one safe with a small reward.
 - **No answer that is always best.** Change the order too, so that the safe one is not always last.
 - **Tie important talks to a day** with `promptId`, so that they fit what has just happened.
+- **Let coworkers point at things.** A greeting with `days` can say what is worth seeing that day. Keep
+  it under 45 characters, and only hint at what is really there and open.
+- **Reward a good eye.** An `insight` adds a better answer for a player who has read a picture. Put the
+  picture where it can be reached before the talk, make the answer follow from it, and never need it.
 - **One thing per person per day.** Someone offers a task, a talk or an invitation on a day, not two of
   them. Plan this in a small table of people and days.
 

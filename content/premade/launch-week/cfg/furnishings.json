@@ -2246,6 +2246,76 @@
         6,
         5.39
       ]
+    },
+    {
+      "id": "f1-lobby-party",
+      "furnishingId": "bunting",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "yawDeg": 0,
+      "at": [
+        23.2,
+        2.4
+      ],
+      "days": [
+        "fri"
+      ]
+    },
+    {
+      "id": "f1-kitchen-party",
+      "furnishingId": "bunting",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "yawDeg": 0,
+      "at": [
+        10.2,
+        1.1
+      ],
+      "days": [
+        "fri"
+      ]
+    },
+    {
+      "id": "f1-workshop-party",
+      "furnishingId": "bunting",
+      "floorId": "f1-floor",
+      "spaceId": "f1-workshop",
+      "yawDeg": 0,
+      "at": [
+        7.4,
+        16.2
+      ],
+      "days": [
+        "fri"
+      ]
+    },
+    {
+      "id": "f2-studio-party",
+      "furnishingId": "bunting",
+      "floorId": "f2-floor",
+      "spaceId": "f2-studio",
+      "yawDeg": 0,
+      "at": [
+        3.2,
+        4.3
+      ],
+      "days": [
+        "fri"
+      ]
+    },
+    {
+      "id": "f2-care-party",
+      "furnishingId": "bunting",
+      "floorId": "f2-floor",
+      "spaceId": "f2-care",
+      "yawDeg": 0,
+      "at": [
+        23.4,
+        7.6
+      ],
+      "days": [
+        "fri"
+      ]
     }
   ]
 }

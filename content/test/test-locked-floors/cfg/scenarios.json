@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of locked floors.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Try the stairs, answer the quiz from your Inbox and look at floor 3 after 9:30."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Answer the quiz in your Inbox, then try the stairs."
       },
       "config": {
         "setup": "cfg/setup.json",

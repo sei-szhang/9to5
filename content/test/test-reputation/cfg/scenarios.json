@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of Reputation.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Take risks with Sam and see what Devon and Mira offer."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Take risks with Sam."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -25,7 +23,29 @@
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
         "sounds": "cfg/sounds.json"
-      }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 0
+            }
+          ],
+          "goHome": {}
+        },
+        {
+          "day": "tue",
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 0
+            }
+          ],
+          "goHome": {}
+        }
+      ]
     }
   ]
 }

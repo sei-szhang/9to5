@@ -112,8 +112,8 @@ function useAutoPlay(
     const tick = (): void => {
       const now = screen.current;
       if (now.dayEnd) {
-        // After Friday there is nothing left to play.
-        if (Math.floor(run.now / 1440) >= 4) setActive(false);
+        // After the last day there is nothing left to play.
+        if (Math.floor(run.now / 1440) >= run.dayCount - 1) setActive(false);
         return;
       }
       // The run is lost (SCR-1450): there is nothing more to play.

@@ -24,46 +24,6 @@
               "min": 55
             }
           }
-        },
-        {
-          "day": "tue",
-          "offer": {
-            "type": "conversation",
-            "ep": 2,
-            "reputation": {
-              "min": 55
-            }
-          }
-        },
-        {
-          "day": "wed",
-          "offer": {
-            "type": "conversation",
-            "ep": 2,
-            "reputation": {
-              "min": 55
-            }
-          }
-        },
-        {
-          "day": "thu",
-          "offer": {
-            "type": "conversation",
-            "ep": 2,
-            "reputation": {
-              "min": 55
-            }
-          }
-        },
-        {
-          "day": "fri",
-          "offer": {
-            "type": "conversation",
-            "ep": 2,
-            "reputation": {
-              "min": 55
-            }
-          }
         }
       ]
     },
@@ -88,29 +48,6 @@
               "at": "17:00"
             }
           }
-        },
-        {
-          "day": "tue",
-          "offer": {
-            "type": "task",
-            "taskId": "deliver-notebook",
-            "deadline": {
-              "day": "tue",
-              "at": "17:00"
-            },
-            "reputation": {
-              "max": 45
-            }
-          }
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ]
     },
@@ -127,34 +64,6 @@
       "days": [
         {
           "day": "mon",
-          "offer": {
-            "type": "conversation",
-            "ep": 3
-          }
-        },
-        {
-          "day": "tue",
-          "offer": {
-            "type": "conversation",
-            "ep": 3
-          }
-        },
-        {
-          "day": "wed",
-          "offer": {
-            "type": "conversation",
-            "ep": 3
-          }
-        },
-        {
-          "day": "thu",
-          "offer": {
-            "type": "conversation",
-            "ep": 3
-          }
-        },
-        {
-          "day": "fri",
           "offer": {
             "type": "conversation",
             "ep": 3

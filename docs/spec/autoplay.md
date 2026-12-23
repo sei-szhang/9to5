@@ -51,7 +51,7 @@ stops.
 
 ## The plan made while loading
 
-`planWeek` (`rehearse.ts`) plays a copy of the run to Friday without walking. When a day falls
+`planWeek` (`rehearse.ts`) plays a copy of the run to its last day without walking. When a day falls
 short, it tries leaving a task open until that day (a task due later that pays that day's PP goal)
 and keeps the change if more days pass. Each rehearsal is one step of a generator, so the game
 spreads them out and the first screen is not held up. In play the planner starts from the present

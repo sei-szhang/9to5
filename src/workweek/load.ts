@@ -103,6 +103,7 @@ export function loadWorldFiles(reader: FileReader, list: LoadList): LoadedFiles 
       ...(docs as Omit<WorldFiles, "setup" | "puzzleBanks">),
       setup,
       puzzleBanks: puzzleBanks as unknown as WorldFiles["puzzleBanks"],
+      ...(list.days !== undefined ? { days: list.days } : {}),
     },
     blueprint,
     problems,

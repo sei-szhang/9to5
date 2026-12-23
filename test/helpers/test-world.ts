@@ -17,3 +17,8 @@ export function testWorld(id: string, scenarioId?: string): World {
   if (!load.world || load.problems.length > 0) throw new Error(JSON.stringify(load.problems));
   return load.world;
 }
+
+/** The world played over a whole week, for rules that need more days than a test world has. */
+export function longer(world: World, days = 5): World {
+  return { ...world, files: { ...world.files, days } };
+}

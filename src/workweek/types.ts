@@ -14,6 +14,9 @@ import type { SocialAxis, SocialQuestionBank, SocialRanges } from "./social";
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
 /** Workdays in order, Monday first. */
 export const WEEKDAYS: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri"];
+/** How many days the world is played, Monday first: its `days`, else all five (SCR-1585). */
+export const dayCount = (files: { readonly days?: number | undefined }): number =>
+  files.days ?? WEEKDAYS.length;
 /** Authored difficulty of a task, question or puzzle. */
 export type Difficulty = "easy" | "medium" | "hard";
 /** A plan point or size pair, meters. */
@@ -701,6 +704,8 @@ export interface WorldFiles {
   readonly taskBank: TaskBank;
   readonly scheduleBank: ScheduleBank;
   readonly playerSchedule: PlayerSchedule;
+  /** How many days the world is played; five when left out (see {@link dayCount}). */
+  readonly days?: number | undefined;
   readonly rules: GameplayRules;
   readonly puzzleBanks: readonly PuzzleBank[];
   readonly finishes: BuildingFinishes | undefined;

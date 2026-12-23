@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of locked doors.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Try the east office before and after 9:20, run Devon's errand and talk to Sam."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Try the doors. Run Devon's errand and talk to Sam."
       },
       "config": {
         "setup": "cfg/setup.json",

@@ -6,12 +6,12 @@ import { testWorld } from "../helpers/test-world";
 
 const world = testWorld("test-collectibles");
 
-/** Goes home every day from Monday to Friday. */
+/** Goes home on each of the world's days. */
 function finishWeek(g: Playtest): void {
-  for (let day = 0; day < 5; day += 1) {
+  for (let day = 0; day < g.run.dayCount; day += 1) {
     g.walkToComputer();
     expect(g.leaveWork()).toBe(true);
-    if (day < 4) g.nextDay();
+    if (day < g.run.dayCount - 1) g.nextDay();
   }
 }
 
@@ -24,7 +24,7 @@ describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
     expect(g.takeCollectible("brass-gear")).toBeUndefined();
   });
 
-  it("finds all of them, and the full set adds its line on Friday", () => {
+  it("finds all of them, and the full set adds its line on the last day", () => {
     const g = new Playtest(world);
     const newOnes: string[] = [];
     g.run.onFound((id) => newOnes.push(id));

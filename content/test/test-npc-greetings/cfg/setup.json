@@ -17,18 +17,6 @@
       "days": [
         {
           "day": "mon"
-        },
-        {
-          "day": "tue"
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ],
       "greets": true
@@ -46,18 +34,6 @@
       "days": [
         {
           "day": "mon"
-        },
-        {
-          "day": "tue"
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ],
       "greets": true,

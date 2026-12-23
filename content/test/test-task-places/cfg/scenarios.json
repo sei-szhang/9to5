@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of tasks done at a place.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Accept the tasks in your Inbox and do each where it says."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Do each Inbox task where it says."
       },
       "config": {
         "setup": "cfg/setup.json",

@@ -3,13 +3,13 @@
  * copy of the run without walking, and where a day falls short it tries leaving a task for that
  * day. Pure.
  */
+import { dayCount } from "./types";
 import { accessNames } from "./access";
 import { reachableRooms } from "./access-check";
 import { nextStep, performStep, stepKey, type PlanStep, type WeekPlan } from "./autoplay";
 import { WorkWeekRun } from "./run";
 import type { World } from "./world";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
-import { WEEKDAYS } from "./types";
 
 /** Game minutes a step is taken to cost, walking included. */
 const STEP_MINUTES = 5;
@@ -77,7 +77,7 @@ function* rehearse(
   reachable: (run: WorkWeekRun) => ReadonlySet<string>,
 ): Generator<undefined, Rehearsal> {
   const passes: boolean[] = [];
-  for (let day = 0; day < WEEKDAYS.length; day += 1) {
+  for (let day = 0; day < run.dayCount; day += 1) {
     rehearseDay(run, day, { hold, passes }, reachable);
     run.advance(day, minutesOf("17:00"));
     passes.push(run.closeDay(day)?.passed ?? true);
@@ -121,7 +121,7 @@ export function* planWeek(world: World, seed: number): Generator<undefined, Week
     );
   let hold = new Map<string, number>();
   let best = yield* rehearse(freshRun(), hold, reachable);
-  for (let day = 1; day < WEEKDAYS.length; day += 1) {
+  for (let day = 1; day < dayCount(world.files); day += 1) {
     if (best.passes[day]) continue;
     const movable = [...best.finished].filter(([, f]) => f.day < day && f.last >= day);
     // First one task at a time, then more of them together.

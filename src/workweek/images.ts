@@ -71,14 +71,39 @@ const JPEG = [0xff, 0xd8, 0xff];
 const startsWith = (bytes: Uint8Array, magic: readonly number[]): boolean =>
   magic.every((b, i) => bytes[i] === b);
 
+/** The most pixels a side of a PNG or JPEG may have: a small file can unpack to a huge picture. */
+export const MAX_IMAGE_SIDE = 4096;
+
+/** Width and height a PNG's or JPEG's header gives; undefined when it gives none. */
+function pixelSize(bytes: Uint8Array): readonly [number, number] | undefined {
+  const at = (i: number): number => bytes[i] ?? 0;
+  const two = (i: number): number => at(i) * 256 + at(i + 1);
+  if (startsWith(bytes, PNG)) {
+    if (bytes.length < 24) return undefined;
+    return [two(16) * 65536 + two(18), two(20) * 65536 + two(22)];
+  }
+  // JPEG: walk the segments to the frame header (SOF0 to SOF15, without DHT, JPG and DAC).
+  let i = 2;
+  while (i + 8 < bytes.length && at(i) === 0xff) {
+    const marker = at(i + 1);
+    if (marker === 0xff) i += 1;
+    else if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
+      return [two(i + 7), two(i + 5)];
+    else if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) i += 2;
+    else i += 2 + two(i + 2);
+  }
+  return undefined;
+}
+
 /** Why the bytes of a picture file cannot be used, or undefined when they can. */
 export function imageFileProblem(name: string, bytes: Uint8Array): string | undefined {
   if (bytes.byteLength > MAX_IMAGE_BYTES) return "The picture is larger than 2 MB.";
   if (/\.svg$/i.test(name)) return svgProblem(new TextDecoder().decode(bytes));
   const magic = /\.png$/i.test(name) ? PNG : JPEG;
-  return startsWith(bytes, magic)
-    ? undefined
-    : "The file is not the kind of picture its name says.";
+  if (!startsWith(bytes, magic)) return "The file is not the kind of picture its name says.";
+  return pixelSize(bytes)?.some((side) => side > MAX_IMAGE_SIDE)
+    ? "The picture is wider or taller than 4096 pixels."
+    : undefined;
 }
 
 function base64(bytes: Uint8Array): string {

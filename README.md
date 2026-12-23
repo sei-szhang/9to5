@@ -71,7 +71,7 @@ The built-in scenarios use fictional people and synthetic buildings only.
 ## Continuous integration
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
-lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage,
+dependency audit, lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage,
 build and size budget, the same checks as `npm run ci`. They run as parallel jobs
 (lint and checks; the tests in shards, merged into one coverage report; build and smoke test),
 and the final **Lint, test, build** check is green only when all of them are. Each run's summary page shows

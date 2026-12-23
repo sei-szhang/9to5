@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useRef, useState } from "preact/hooks";
-import { dirOf, glbJson, glbVariants } from "../../workweek";
+import { dirOf, glbProblem, glbVariants } from "../../workweek";
 import { GlbPreview } from "./GlbPreview";
 
 const DEFAULT_DIR = "lib/assets/";
@@ -20,13 +20,6 @@ export function assetPathFor(dir: string, fileName: string): string {
   return `${dir}${base}`;
 }
 
-/** Why bytes are not a usable GLB, or undefined when they are. */
-export function glbProblem(name: string, bytes: Uint8Array): string | undefined {
-  return glbJson(bytes) === undefined
-    ? `${name} is not a valid GLB file, so it was not added.`
-    : undefined;
-}
-
 /** Reads picked files; valid GLBs go to `onAdd`. Returns the words about each file. */
 async function addFiles(
   files: FileList,
@@ -37,9 +30,9 @@ async function addFiles(
   let last: string | undefined;
   for (const file of [...files]) {
     const data = new Uint8Array(await file.arrayBuffer());
-    const problem = glbProblem(file.name, data);
-    if (problem) {
-      notes.push(problem);
+    const problem = glbProblem(data);
+    if (problem !== undefined) {
+      notes.push(`${file.name} ${problem}, so it was not added.`);
       continue;
     }
     last = assetPathFor(dir, file.name);

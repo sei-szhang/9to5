@@ -172,8 +172,13 @@ function jsonLines(folder: ScenarioFolder): number {
   return n;
 }
 
+/** A folder's files never change (a save makes a new folder object), so its row is read once. */
+const summaries = new WeakMap<ScenarioFolder, ScenarioSummary>();
+
 /** Summary row of a folder. */
 export function summarizeFolder(folder: ScenarioFolder): ScenarioSummary {
+  const known = summaries.get(folder);
+  if (known) return known;
   const summary = summarizeScenario({
     id: folder.id,
     source: sourceOf(folder.id) ?? "user",
@@ -181,7 +186,9 @@ export function summarizeFolder(folder: ScenarioFolder): ScenarioSummary {
     files: folder.files,
     raw: folder.raw ?? new Map(),
   });
-  return { ...summary, size: { lines: jsonLines(folder), bytes: folder.bytes ?? 0 } };
+  const row = { ...summary, size: { lines: jsonLines(folder), bytes: folder.bytes ?? 0 } };
+  summaries.set(folder, row);
+  return row;
 }
 
 /** All bundled rows (the presets). */

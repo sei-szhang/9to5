@@ -26,9 +26,9 @@ Kept as they were sent. The tracks in the repository are compressed further than
 
 ## Voice briefs
 
-| Brief                                 | For                                       | Voices in the game |
-| ------------------------------------- | ----------------------------------------- | ------------------ |
-| [Greeting voices](greeting-voices.md) | Nine more built-in wordless NPC greetings | None yet           |
+| Brief                                 | For                                       | Voices in the game                                                                        |
+| ------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Greeting voices](greeting-voices.md) | Nine more built-in wordless NPC greetings | None from this brief. The eight built-in female and male voices were made with ElevenLabs |
 
 ## For an AI that builds the game
 

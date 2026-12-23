@@ -2,7 +2,7 @@
   "format": "9to5-scenario",
   "version": 3,
   "name": "Test: Collectibles and discovery",
-  "description": "Three things hidden on one floor, in two sets. Walk the rooms to find them and to fill the floor's discovery bar. Go home from your computer each day to reach Friday, where finding the whole broken toy adds a line. Ground floor of the Full Scenario Test building.",
+  "description": "Three things hidden on one floor, in two sets. Walk the rooms to find them and to fill the floor's discovery bar. Leave work from your computer each day to reach Friday, where finding the whole broken toy adds a line. Ground floor of the Full Scenario Test building.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test blueprint).",
   "created": "2026-12-22",

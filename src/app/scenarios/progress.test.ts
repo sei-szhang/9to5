@@ -28,6 +28,15 @@ describe("scenario progress", () => {
     expect(p.ep).toBe(6);
   });
 
+  it("keeps who scored the best PP, and reads saves without it", () => {
+    const day = { variant: "a", dayEp: 0, at: "t", day: 1 };
+    let p = recordDay(emptyProgress(), { ...day, pp: 9, character: "Sam Lee" });
+    p = recordDay(p, { ...day, pp: 3, character: "Alex Kim" });
+    expect(parseProgress(JSON.stringify(p)).best.a?.character).toBe("Sam Lee");
+    const old = parseProgress('{"version":1,"ep":0,"best":{"a":{"pp":4,"at":"t"}}}');
+    expect(old.best.a).toEqual({ pp: 4, at: "t", day: 0 });
+  });
+
   it("remembers the furthest in-game day apart from the best PP", () => {
     let p = recordDay(emptyProgress(), { variant: "a", pp: 9, dayEp: 0, at: "d1", day: 1 });
     p = recordDay(p, { variant: "a", pp: 2, dayEp: 0, at: "d3", day: 3 });

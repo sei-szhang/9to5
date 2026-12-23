@@ -583,3 +583,4 @@ WebAssembly check stays.
   `architecture/`, the practices and test harness in `engineering/`, the logs and changelog in
   `history/`. The other folders keep their names. Entries written before this use the old paths.
 - `test/docs/doc-links.test.ts` fails on a broken link or a document the master page misses.
+| D-1470 | 2026-12-23 | Collectibles twinkle less often (human request). | Before, the four glints overlapped without a break, one starting every 0.4 s. Now one 1.6 s twinkle every 6.6 s, so about 5 s are quiet: still caught by someone who looks around a room. |

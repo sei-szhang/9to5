@@ -34,12 +34,69 @@ const perk = (theme: PerkTheme, tier: PerkTier, icon: string, name: string, text
 
 /** Every perk the game knows. */
 export const PERKS = {
+  "brisk-walk": perk("movement", 1, "👟", "Brisk walk", "Walk 10% faster, on top of game speed."),
+  "second-wind": perk(
+    "movement",
+    2,
+    "🌬️",
+    "Second wind",
+    "Walk 25% faster for 30 game minutes after finishing a task.",
+  ),
+  "back-to-work": perk(
+    "movement",
+    2,
+    "🖥️",
+    "Back to work",
+    "Teleport to your starting computer from the map. 2 hour cooldown.",
+  ),
+  "room-hop": perk(
+    "movement",
+    3,
+    "🚪",
+    "Room hop",
+    "Teleport to any room on this floor you have been in, from the map. 2 hour cooldown.",
+  ),
+  "express-pass": perk(
+    "movement",
+    3,
+    "🎫",
+    "Express pass",
+    "Teleport to the stairs or elevator of any floor you have visited, from the map. 2 hour cooldown.",
+  ),
+  "insiders-map": perk(
+    "knowledge",
+    1,
+    "🗺️",
+    "Insider's map",
+    "Every floor is on the map from the start, and locked doors say what opens them.",
+  ),
   "process-of-elimination": perk(
     "knowledge",
     1,
     "❎",
     "Process of elimination",
     "One wrong quiz answer is always grayed out. Help then grays out others.",
+  ),
+  "early-word": perk(
+    "knowledge",
+    2,
+    "💬",
+    "Early word",
+    "The People directory shows what each coworker offers today.",
+  ),
+  "treasure-sense": perk(
+    "knowledge",
+    2,
+    "💎",
+    "Treasure sense",
+    "The map marks rooms with a collectible you have not found.",
+  ),
+  "hold-the-door": perk(
+    "knowledge",
+    2,
+    "🧱",
+    "Hold the door",
+    "Doors you open stay open for the whole run.",
   ),
   "grace-period": perk(
     "focus",
@@ -49,7 +106,20 @@ export const PERKS = {
     "Task deadlines move 2 game hours later, but never past 17:00.",
   ),
   "two-in-the-tank": perk("focus", 1, "🔋", "Two in the tank", "Hold two Help charges."),
-  "quick-recharge": perk("focus", 2, "⚡", "Quick recharge", "Help recharges in half the time."),
+  "extra-seconds": perk(
+    "focus",
+    2,
+    "⏱️",
+    "Extra seconds",
+    "Minigames with a countdown get 5 bonus seconds. Speed is still scored on the original time.",
+  ),
+  "quick-recharge": perk(
+    "focus",
+    2,
+    "⚡",
+    "Quick recharge",
+    "Help and every teleport recharge in half the time.",
+  ),
   "better-hints": perk(
     "focus",
     3,
@@ -58,6 +128,20 @@ export const PERKS = {
     "Help grays out three quiz answers and fills in more of a Sudoku.",
   ),
   "first-impression": perk("people", 1, "🤝", "First impression", "Start with 10 more Reputation."),
+  "projecting-voice": perk(
+    "people",
+    1,
+    "📣",
+    "Projecting voice",
+    "Chat reaches anyone within 4 m, in any direction and through walls. Click coworkers from 4 m.",
+  ),
+  "people-greeter": perk(
+    "people",
+    1,
+    "👋",
+    "People greeter",
+    "A button in the People directory walks you to a coworker.",
+  ),
   "thick-skin": perk("people", 3, "🛡️", "Thick skin", "Reputation losses are halved."),
   networker: perk(
     "people",
@@ -136,6 +220,16 @@ export function activePerks(
     tiers.add(p.tier);
     return [p.id];
   });
+}
+
+/** The names of the offered perks a run could have bought and does not have; none with perks off. */
+export function lockedPerks(
+  config: PerksConfig | undefined,
+  active: readonly PerkId[],
+): Readonly<Partial<Record<PerkId, string>>> {
+  if (!config?.enabled) return {};
+  const locked = offeredPerks(config).filter((p) => !active.includes(p.id));
+  return Object.fromEntries(locked.map((p) => [p.id, p.name]));
 }
 
 /** The share of a finished week's EP banked on top; 0 with perks off. */

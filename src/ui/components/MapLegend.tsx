@@ -13,6 +13,7 @@ export type MapSymbol =
   | "item"
   | "meeting"
   | "goal"
+  | "treasure"
   | "stairs"
   | "elevator"
   | "locked"
@@ -85,6 +86,10 @@ const SYMBOLS: Readonly<Record<MapSymbol, readonly [string, JSX.Element]>> = {
       </text>
     </>,
   ],
+  treasure: [
+    "Collectible",
+    <path d="M8 1 L10 6 L15 6 L11 9.5 L12.5 15 L8 11.8 L3.5 15 L5 9.5 L1 6 L6 6Z" fill="#ffb300" />,
+  ],
   stairs: ["Stairs", lettered("S")],
   elevator: ["Elevator", lettered("E")],
   locked: ["Locked door", padlock("#d32f2f", "M4.5 7 V5 a2.5 2.5 0 0 1 5 0 V7")],
@@ -92,7 +97,11 @@ const SYMBOLS: Readonly<Record<MapSymbol, readonly [string, JSX.Element]>> = {
 };
 
 /** A compact key to a map's symbols, one row that wraps. */
-export function MapLegend(props: { readonly symbols: readonly MapSymbol[] }): JSX.Element {
+export function MapLegend(props: {
+  readonly symbols: readonly MapSymbol[];
+  /** Words after a symbol's name, e.g. "(Teleport)". */
+  readonly notes?: Partial<Record<MapSymbol, string>>;
+}): JSX.Element {
   return (
     <ul class="ui-legend" aria-label="Legend">
       {props.symbols.map((s) => (
@@ -101,6 +110,7 @@ export function MapLegend(props: { readonly symbols: readonly MapSymbol[] }): JS
             {SYMBOLS[s][1]}
           </svg>
           {SYMBOLS[s][0]}
+          {props.notes?.[s] === undefined ? "" : ` ${props.notes[s]}`}
         </li>
       ))}
     </ul>

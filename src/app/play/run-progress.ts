@@ -20,11 +20,16 @@ import {
 export function runProgress(
   storage: StoragePort,
   warn: (text: string) => void,
-  run: { readonly id: string; readonly variant: string },
+  run: {
+    readonly id: string;
+    readonly variant: string;
+    /** The names of the run's perks, kept with a best PP. */
+    readonly perks?: readonly string[];
+  },
   /** The collectibles found by earlier runs. */
   found: readonly string[] = [],
 ): PlayProgress & { readonly settled: () => Promise<void> } {
-  const { id, variant } = run;
+  const { id, variant, perks = [] } = run;
   let queue: Promise<void> = Promise.resolve();
   const write = (change: (p: ScenarioProgress) => ScenarioProgress): void => {
     queue = queue.then(async () => {
@@ -45,7 +50,11 @@ export function runProgress(
       write((p) => {
         before = bankedOn(p, variant, day + 1);
         extra = Math.max(0, bonus - bonusOn(p, variant));
-        return recordBonus(recordDay(p, { variant, pp, day: day + 1, dayEp, at }), variant, bonus);
+        return recordBonus(
+          recordDay(p, { variant, pp, day: day + 1, dayEp, at, perks }),
+          variant,
+          bonus,
+        );
       });
       return queue.then((): EpBanking => {
         const added = Math.max(0, dayEp - before);

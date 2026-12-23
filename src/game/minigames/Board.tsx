@@ -51,6 +51,7 @@ export function Board(
   return (
     <Clock
       seconds={seconds}
+      bonus={props.bonus ?? 0}
       initial={kept.current.clock}
       save={(clock) => {
         keep({ ...kept.current, clock });

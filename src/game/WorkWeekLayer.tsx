@@ -236,6 +236,8 @@ export function WorkWeekLayer(props: {
   readonly paused: boolean;
   /** Something else (the computer, a floor choice) owns the keyboard: Q does nothing. */
   readonly keysBusy: boolean;
+  /** A start popup is up: the run waits at the start of the day. */
+  readonly holdDay: boolean;
   readonly notify: WorkWeekNotify;
   /** Opens the calendar with a meeting selected ("Details" on its notification). */
   readonly onShowMeeting: (id: string) => void;
@@ -314,7 +316,7 @@ export function WorkWeekLayer(props: {
 /** What the run tells the player and the world as it changes. */
 function useFeedback(props: Parameters<typeof WorkWeekLayer>[0]): void {
   const { run, hud } = props;
-  useNotifications(run, hud, props.notify, props.onShowMeeting);
+  useNotifications(run, hud, props.notify, props.onShowMeeting, props.holdDay);
   useBadges(run, hud, props.setBadges, props.hintMark);
   useBelowMinimum(run, props.modal, props.dayOver, props.onBelowMinimum);
 }
@@ -550,6 +552,8 @@ function useNotifications(
   hud: HudState | undefined,
   notify: WorkWeekNotify,
   showMeeting: (id: string) => void,
+  /** A start popup is up: the day's mail and meetings wait for it to close (SCR-1500). */
+  hold: boolean,
 ): void {
   const send = useRef(notify);
   send.current = notify;
@@ -561,11 +565,11 @@ function useNotifications(
   const day = hud?.clock?.day;
   const minute = hud?.clock?.minute;
   useEffect(() => {
-    if (day === undefined || minute === undefined) return;
+    if (hold || day === undefined || minute === undefined) return;
     const fresh = run.advance(day, minute);
     if (fresh.length === 0) return;
     send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
-  }, [day, minute]);
+  }, [day, minute, hold]);
   useEffect(() => {
     // Forgotten whenever it stops being true, so a reloaded day says it again.
     if (!canLeave) told.current = undefined;

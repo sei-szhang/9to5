@@ -36,6 +36,8 @@ import { teleportToMeeting } from "./meeting-teleport";
 import type { ComputerApp } from "./ComputerScreen";
 import { HelpApp } from "./HelpApp";
 import { IntroPopup } from "./IntroPopup";
+import { StartWait } from "./StartWait";
+import { afterFirstFrame, startPopupReady } from "./start-popup";
 import { ObjectivesPopup } from "./Objectives";
 import { RunStats } from "./run-stats";
 import {
@@ -169,7 +171,6 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const { props, events } = useEventfulProps(rawProps, hud);
   const o = useOverlayState(props.scenario !== undefined);
-  const { paused, setPaused, chatOpen, menu, setMenu } = o;
   const uiScale = useApplySettings(props, session);
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
@@ -177,7 +178,8 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   usePickupNews(ww.run, sounds.player, props.onNotice);
   const recap = useRecap(ww, session, o, events, props.progress);
   const greet = useGreeting(ww.run, sounds.player);
-  const assist = useAssistedSession(props, { canvas, minimap, session }, ww, o, recap, hud, {
+  const start = startState(o, !loading, hud);
+  const assist = useAssistedSession(props, { canvas, minimap, session }, ww, start, recap, hud, {
     setHud,
     setLoading,
     ...spotHandlers(props, recap, ww, sounds),
@@ -192,14 +194,14 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         <Corner hud={hud} minimap={minimap} session={session} />
         <Hud hud={hud} autoPlaying={assist.active} session={session} />
         <PlayerHud hud={hud} scenario={props.scenario} ww={ww} o={o} />
-        {paused ? null : (
+        {o.paused ? null : (
           <Popups
             spec={props.spec}
             session={session.current}
             bigMap={o.bigMap}
-            menu={menu}
+            menu={o.menu}
             setBigMap={o.setBigMap}
-            setMenu={setMenu}
+            setMenu={o.setMenu}
           />
         )}
         <PlayChat
@@ -209,7 +211,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           ww={ww}
           recap={recap}
           blocked={chatBlocked(o, hud)}
-          openSignal={chatOpen}
+          openSignal={o.chatOpen}
           {...greet.sinks}
           events={events}
         />
@@ -218,7 +220,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           computer={ww.computer}
           chat={countedChat(props.chat, recap.countAi)}
           ww={ww}
-          paused={paused || props.held === true}
+          paused={o.paused || props.held === true}
           popupOpen={o.popupOpen}
           session={session}
           recap={recap}
@@ -228,7 +230,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           sound={sounds.player}
         />
         <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
-        <PickerAndStats hud={hud} paused={paused} session={session} />
+        <PickerAndStats hud={hud} paused={o.paused} session={session} />
         <AssistBanner assist={assist} />
         <StartMenu entries={entries} open={o.startOpen} onOpenChange={o.setStartOpen} />
         <Dialogs
@@ -236,9 +238,9 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           recap={recap}
           ww={ww}
           session={session}
-          paused={paused}
-          setPaused={setPaused}
-          overlays={o}
+          paused={o.paused}
+          setPaused={o.setPaused}
+          overlays={start}
         />
       </div>
     </PlayContexts>
@@ -351,6 +353,17 @@ function usePlayInput(
   });
 }
 
+/** The open dialogs, and whether a start popup may show yet (SCR-1500). */
+type StartState = ReturnType<typeof useOverlayState> & { readonly popupShown: boolean };
+
+function startState(
+  o: ReturnType<typeof useOverlayState>,
+  drawn: boolean,
+  hud: HudState | undefined,
+): StartState {
+  return { ...o, popupShown: startPopupReady(drawn, o.briefDay, hud?.clock, hud?.fade) };
+}
+
 /** Which dialogs are open: Settings, Log, chat input, object menu and full-floor map. */
 function useOverlayState(intro: boolean) {
   const [paused, setPaused] = useState(false);
@@ -406,7 +419,7 @@ function useAssistedSession(
   props: PlayScreenProps,
   refs: ReturnType<typeof useViewRefs>,
   ww: PlayWorkWeek,
-  o: ReturnType<typeof useOverlayState>,
+  o: StartState,
   recap: Recap,
   hud: HudState | undefined,
   set: Pick<
@@ -431,7 +444,8 @@ function useAssistedSession(
     speed: props.speed ?? 1,
     session,
     screen: {
-      ...assistScreen(o, ww, recap, hud, props.held === true),
+      // Auto play presses no popup away before the player could have seen it (SCR-1500).
+      ...assistScreen(o, ww, recap, hud, props.held === true || (o.popupOpen && !o.popupShown)),
       met: (id) => {
         recap.stats.talkedTo(id);
         logInteraction(props, recap, id);
@@ -480,6 +494,7 @@ function assistScreen(
       ww.computer ||
       (ww.modal !== undefined && !meeting),
     pass: () => {
+      if (held) return;
       if (o.introOpen) o.setIntroOpen(false);
       if (o.briefDay !== undefined) o.setBriefDay(undefined);
       if (meeting) ww.setModal(undefined);
@@ -497,7 +512,7 @@ function Dialogs(p: {
   readonly paused: boolean;
   readonly setPaused: (on: boolean) => void;
   /** The character sheet and the intro popup are among these. */
-  readonly overlays: ReturnType<typeof useOverlayState>;
+  readonly overlays: StartState;
 }): JSX.Element {
   return (
     <>
@@ -513,7 +528,7 @@ function Dialogs(p: {
           }}
         />
       ) : null}
-      {p.overlays.introOpen && p.recap.dayEnd === undefined ? (
+      {p.overlays.introOpen && p.overlays.popupShown && p.recap.dayEnd === undefined ? (
         <IntroPopup
           title={p.props.title ?? p.props.spec.name}
           objectives={p.ww.run?.dayReport(0)}
@@ -524,12 +539,15 @@ function Dialogs(p: {
       ) : null}
       <Briefing
         title={p.props.title ?? p.props.spec.name}
-        day={p.recap.dayEnd === undefined ? p.overlays.briefDay : undefined}
+        day={
+          p.overlays.popupShown && p.recap.dayEnd === undefined ? p.overlays.briefDay : undefined
+        }
         run={p.ww.run}
         onClose={() => {
           p.overlays.setBriefDay(undefined);
         }}
       />
+      <StartWait active={p.overlays.popupOpen && !p.overlays.popupShown} />
       <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
       {p.paused ? (
         <SettingsFor props={p.props} setPaused={p.setPaused} recap={p.recap} run={p.ww.run} />
@@ -1251,8 +1269,12 @@ function useGameSession(
       // A start popup holds the clock from the first frame, so it reads 9:00:00 (SCR-980).
       s.setPaused(held.current);
       s.start();
-      set.setLoading(undefined);
+      // The loading screen stays until the first frame is drawn: the start popup waits for it.
+      const stopWaiting = afterFirstFrame(() => {
+        set.setLoading(undefined);
+      });
       cleanup = () => {
+        stopWaiting();
         observer.disconnect();
         s.dispose();
         session.current = undefined;
@@ -1956,7 +1978,7 @@ function DayAndComputer(props: {
           hud={props.hud}
           {...layerModal(props.ww)}
           paused={props.paused}
-          keysBusy={keysBusy(props)}
+          {...held(props)}
           notify={(kind, text, action) => {
             notify?.(kind, text, action);
           }}
@@ -2023,6 +2045,11 @@ function StartComputer(
       }}
     />
   );
+}
+
+/** What holds the Work Week layer back: busy keys, or a start popup that holds the day. */
+function held(p: Parameters<typeof keysBusy>[0]): { keysBusy: boolean; holdDay: boolean } {
+  return { keysBusy: keysBusy(p), holdDay: p.popupOpen };
 }
 
 /** The computer, a start popup, the scorecard or a floor choice has the keys. */

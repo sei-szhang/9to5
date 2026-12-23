@@ -1,4 +1,5 @@
 ## SCR-1500: The start popup waits for the office
+
 - Date: 2026-12-23
 - Status: implemented
 - Spec sections affected: doc 05 (days and objectives)

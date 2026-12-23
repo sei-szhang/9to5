@@ -1,0 +1,117 @@
+/** The character of a live play session, as auto play moves it (docs/autoplay.md). */
+import type { Vec2 } from "../core";
+import type { PlanStep, RoomRef, Scenario, WorkWeekRun } from "../workweek";
+import { entranceSpot, reachability } from "../workweek";
+import type { AutoBody } from "./autopilot";
+import { STATION_USE_M } from "./computer";
+import type { GameSession } from "./session";
+import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
+
+/** Where a step happens: the floor, the point to walk to, and how near is near enough. */
+interface Target {
+  readonly floorId: string;
+  readonly walkTo: Vec2;
+  readonly near: Vec2;
+  readonly reach: number;
+}
+
+const spotTarget = (s: Spot): Target => ({
+  floorId: s.floorId,
+  walkTo: s.approach,
+  near: s.position,
+  reach: SPOT_USE_M,
+});
+
+function target(session: GameSession, scene: SessionScene, step: PlanStep): Target | undefined {
+  switch (step.kind) {
+    case "computer": {
+      const s = scene.station;
+      const at = scene.spawn.position;
+      return { floorId: s.floorId, walkTo: at, near: s.position, reach: STATION_USE_M };
+    }
+    case "coworker": {
+      const s = scene.spots.find((x) => x.id === step.coworkerId);
+      return s && spotTarget(s);
+    }
+    case "object": {
+      const s = scene.pickups.find((x) => x.id === step.placementId);
+      return s && spotTarget(s);
+    }
+    case "room": {
+      const room = session
+        .floorModel(step.room.floorId)
+        .rooms.find((r) => r.id === step.room.spaceId);
+      const at = room?.interiorPoint;
+      return at && { floorId: step.room.floorId, walkTo: at, near: at, reach: 0.5 };
+    }
+    default:
+      return undefined;
+  }
+}
+
+/** The session as an {@link AutoBody}; `onSkip` runs after the clock jumped. */
+export function sessionBody(
+  session: GameSession,
+  scene: SessionScene,
+  scenario: Scenario,
+  run: WorkWeekRun,
+  minute: () => number,
+): AutoBody {
+  const reach = reachability(scenario);
+  const position = (): { floorId: string; pos: Vec2 } => session.sim.playerTransform();
+  const distance = (step: PlanStep): number => {
+    const t = target(session, scene, step);
+    if (!t) return 0;
+    const p = position();
+    const away = Math.hypot(t.near[0] - p.pos[0], t.near[1] - p.pos[1]);
+    return t.floorId === p.floorId ? away : 1000 + away;
+  };
+  return {
+    context: () => ({
+      reachable: reach(run),
+      whereIs: (id): RoomRef | undefined => {
+        const pose = scene.walkers.pose(id);
+        return pose && { floorId: pose.floorId, spaceId: pose.roomId };
+      },
+      distance,
+    }),
+    minute,
+    at: (step) => {
+      if (step.kind === "room") {
+        const p = position();
+        return (
+          p.floorId === step.room.floorId && session.sim.currentRoom()?.id === step.room.spaceId
+        );
+      }
+      const t = target(session, scene, step);
+      if (!t) return true;
+      const p = position();
+      return (
+        p.floorId === t.floorId && Math.hypot(t.near[0] - p.pos[0], t.near[1] - p.pos[1]) <= t.reach
+      );
+    },
+    walk: (step) => {
+      const t = target(session, scene, step);
+      if (!t) return;
+      // A walker stops for the player, as when the player talks to them.
+      if (step.kind === "coworker") session.pauseCoworker(step.coworkerId);
+      session.goTo(t.floorId, t.walkTo);
+    },
+    walking: () => session.walking,
+    skipTo: (to) => {
+      session.advanceClockTo(to);
+    },
+    teleport: (id) => {
+      const check = run.canTeleport(id);
+      if (!check.ok) return;
+      const spot = session.entranceSpot(check.meeting);
+      if (!spot) return;
+      run.teleport(id);
+      session.teleportTo(spot);
+    },
+    stepOut: (entrance) => {
+      const spot = entranceSpot(session.floorModel(entrance.floorId), entrance);
+      if (spot) session.teleportTo(spot);
+    },
+  };
+}

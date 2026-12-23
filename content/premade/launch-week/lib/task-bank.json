@@ -498,6 +498,125 @@
       }
     },
     {
+      "id": "two-minutes-ahead",
+      "title": "Two minutes ahead",
+      "description": "Sol has left the delivery slip on the shelf in the loading bay, again. Take it to Felix in accounts, before the van notices.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "felix",
+        "itemLabel": "Delivery slip"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "good-pen",
+      "title": "The good pen",
+      "description": "Felix’s good pen has gone missing. It was last seen near the cabinet in the restroom. Do not ask. Bring it back to accounts.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "restroom-cabinet",
+        "recipientKey": "felix",
+        "itemLabel": "Felix’s good pen"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "draw-a-dragon",
+      "title": "How to draw a dragon",
+      "description": "A child has asked Rosa for a dragon. There is a book about them in the reading nook, at the back of floor 2. Bring it to customer care.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "dragon-shelf",
+        "recipientKey": "rosa",
+        "itemLabel": "“Dragons, Step by Step”"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "the-first-box",
+      "title": "The first box",
+      "description": "The first finished box is waiting in the packaging lab. Marcus wants to hold it, and possibly to hug it. Bring it to the sales office.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "box-shelf",
+        "recipientKey": "marcus",
+        "itemLabel": "The first Wobbert box"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "borrow-a-bear",
+      "title": "Borrow a bear",
+      "description": "Ines wants to see how they stitched feet in 1965. Borrow the old bear from the toy library on floor 3 and take it to the studio.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "bear-shelf",
+        "recipientKey": "ines",
+        "itemLabel": "The bear from 1965"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "the-old-ledger",
+      "title": "The ledger from 1962",
+      "description": "Felix has every ledger but the first. It should be in the archive on floor 3, under L, or under 1, or under the plant. Bring it to accounts.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "ledger-shelf",
+        "recipientKey": "felix",
+        "itemLabel": "The ledger from 1962"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "party-cake",
+      "title": "Cake with a view",
+      "description": "The party cake is in the sitting room on floor 3. The terrace opens at three. Carry it over, and walk like a waiter, not like a penguin.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "party-cake",
+        "recipientKey": "terrace",
+        "itemLabel": "The party cake"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
       "id": "launch-day-plan",
       "title": "Fit the day together",
       "description": "Cake, sound check, stage and balloons. Fit all four into the morning.",

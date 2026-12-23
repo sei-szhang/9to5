@@ -29,9 +29,9 @@ export function IntroPopup(props: {
         aria-label="Welcome"
       >
         <h2>{props.title}</h2>
+        <p class="intro__day">{weekdayName(0)}</p>
         {props.objectives ? (
           <section class="intro__section">
-            <h3>{weekdayName(0)}</h3>
             <ObjectiveList report={props.objectives} view="asked" />
             <p>Miss them and the run ends at 17:00.</p>
           </section>

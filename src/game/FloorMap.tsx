@@ -12,7 +12,14 @@ import { Segmented, CloseButton, MapLegend, type MapSymbol } from "../ui";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
 import { CountBar } from "./CountBar";
 import { drawMarkers } from "./discovery";
-import { drawMapLabels, drawRoomOutlines, fitPlan, searchRooms, type RoomHit } from "./floor-map";
+import {
+  drawFloorSilhouette,
+  drawMapLabels,
+  drawRoomOutlines,
+  fitPlan,
+  searchRooms,
+  type RoomHit,
+} from "./floor-map";
 import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "./map-info";
 import { MapPopup } from "./MapPopup";
 import { roomTitle } from "./object-info";
@@ -31,6 +38,7 @@ const MAP_SYMBOLS: readonly MapSymbol[] = [
   "person",
   "computer",
   "item",
+  "goal",
   "meeting",
   "stairs",
   "elevator",
@@ -141,10 +149,15 @@ function MapFrame(props: {
   const planAt = (e: MouseEvent): Vec2 | undefined => planPoint(e, canvas, transform.current);
   const { info } = picking;
   if (!props.session.floorDiscovered(model.floorId)) {
+    // Only the shape and the task goals; nothing here can be picked (SCR-1041).
     return (
-      <div class="play__map-frame play__map-undiscovered">
-        <p>Undiscovered</p>
-        <p>Visit {model.name} to see its map.</p>
+      <div class="play__map-frame">
+        <canvas
+          ref={canvas}
+          class="play__map-canvas play__map-canvas--unvisited"
+          role="img"
+          aria-label={`Outline of ${model.name}, not visited yet.`}
+        />
       </div>
     );
   }
@@ -201,9 +214,15 @@ const STATUS_SUFFIX = { ok: "", warn: " (unknown)", danger: " (locked)" } as con
 
 /** The floors to switch between, bottom floor first, each with the color of its status (SCR-351). */
 function floorTabs(spec: BuildingSpec, session: GameSession) {
+  const goals = new Set(session.taskGoals().map((g) => g.floorId));
   return [...spec.floors]
     .sort((a, b) => a.level - b.level)
-    .map((f) => ({ id: f.id, name: f.name, tone: STATUS_TONE[session.floorStatus(f.id)] }));
+    .map((f) => ({
+      id: f.id,
+      name: f.name,
+      tone: STATUS_TONE[session.floorStatus(f.id)],
+      goal: goals.has(f.id),
+    }));
 }
 
 /** The shown floor's status in words, with why it is locked or that it is open now. */
@@ -404,7 +423,12 @@ function FloorSwitcher(props: {
         name="map-floor"
         legend="Floor"
         value={props.floorId}
-        options={props.floors.map((f) => ({ value: f.id, label: f.name, tone: f.tone }))}
+        options={props.floors.map((f) => ({
+          value: f.id,
+          label: f.name,
+          tone: f.tone,
+          ...(f.goal ? { mark: "Task goal" } : {}),
+        }))}
         onChange={props.onFloor}
       />
     );
@@ -419,7 +443,7 @@ function FloorSwitcher(props: {
     >
       {props.floors.map((f) => (
         <option key={f.id} value={f.id}>
-          {`${f.name}${STATUS_SUFFIX[f.tone]}`}
+          {`${f.name}${STATUS_SUFFIX[f.tone]}${f.goal ? " ?" : ""}`}
         </option>
       ))}
     </select>
@@ -484,7 +508,7 @@ function useMapCanvas(
   model: FloorModel,
   highlight: readonly RoomInfo[],
   symbol: { current: string | undefined },
-  /** False while the floor is undiscovered and no canvas is drawn. */
+  /** False while the floor is undiscovered: only its outline and task goals are drawn. */
   shown: boolean,
 ): { current: MinimapTransform | undefined } {
   const transform = useRef<MinimapTransform | undefined>(undefined);
@@ -510,6 +534,10 @@ function useMapCanvas(
       const b = base.getContext("2d");
       if (!b) return;
       b.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!shown) {
+        drawFloorSilhouette(b, model, t);
+        return;
+      }
       drawMinimapBase(b, model, t);
       drawMapLabels(b, model, t);
     };
@@ -522,11 +550,12 @@ function useMapCanvas(
       ctx.clearRect(0, 0, el.width, el.height);
       ctx.drawImage(base, 0, 0);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      shadeRooms(ctx, model, session.exploredOn(model.floorId)?.left ?? [], t);
-      drawRoomOutlines(ctx, outline.current, t);
+      if (shown) shadeRooms(ctx, model, session.exploredOn(model.floorId)?.left ?? [], t);
+      if (shown) drawRoomOutlines(ctx, outline.current, t);
+      const markers = session.discoveredMarkers(model.floorId);
       drawMarkers(
         ctx,
-        session.discoveredMarkers(model.floorId),
+        shown ? markers : markers.filter((m) => m.goal === true),
         (p) => toMinimap(t, p),
         7,
         symbol.current,

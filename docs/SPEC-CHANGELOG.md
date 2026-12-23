@@ -7,6 +7,10 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
+- A tracker on screen shows the day's objectives and open tasks; the menu counts open tasks and
+  marks a new meeting invitation (SCR-1030, SCR-1031, D-1080).
+- Less text on Settings, character and day screens: objective bars, plain-word character sheet, a
+  Display and an LLM API tab, no units setting, no sandbox check (SCR-980 to 985, D-1030, D-1031).
 - Collectibles with a visual inventory and records across runs, and EP and a map bar for exploring
   floors (SCR-1070 to 1072, D-1120).
 - MIT license, and project rules on violence, real people and real building data (SCR-940, D-990).
@@ -69,6 +73,7 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 - The music player shows on every menu screen (`a0213e1`; SCR-910, D-960, #248).
 - The play screen's clock stays clear of the mail line in a narrow window; the manual and its
   screenshots are refreshed (D-1000).
+- Every room of Launch Week has a purpose at least once in the week (SCR-1060).
 
 ## 2.0 (2026-12-22)
 

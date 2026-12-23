@@ -18,6 +18,14 @@
                 "day": "mon",
                 "at": "17:00"
               }
+            },
+            {
+              "id": "mon-visit",
+              "taskId": "meet-upstairs",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
             }
           ]
         }

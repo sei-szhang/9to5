@@ -11,6 +11,22 @@ export const SOCIAL_MARKS = [-100, -75, -50, -25, -10, 10, 25, 50, 75, 100] as c
 /** Said after leaving a minigame when the file has no line for it. */
 export const BREAK_THOUGHT = "Whew, I need a break.";
 
+/** What the player thinks now and then on auto play; built in, so every scenario has them. */
+export const AUTOPLAY_THOUGHTS: readonly string[] = [
+  "Look at me, being productive on purpose.",
+  "My legs seem to know where we're going.",
+  "I've never been this organized. It's unsettling.",
+  "Is this what a morning person feels like?",
+  "I'd like to thank my autopilot for this promotion.",
+  "Walking briskly, so nobody asks me anything.",
+  "Note to self: I did not decide any of this.",
+  "If anyone asks, this was all my idea.",
+  "Inbox zero. Who am I?",
+  "I could get used to being carried by destiny.",
+  "My calendar and I are finally on speaking terms.",
+  "Somewhere, a coffee machine misses me.",
+];
+
 /** Lines by mark, as the file writes them ("-25": [...]). */
 export type MarkLines = Readonly<Partial<Record<string, readonly string[] | undefined>>>;
 

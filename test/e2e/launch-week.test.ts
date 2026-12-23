@@ -25,7 +25,7 @@ describe("Launch Week, played from Monday to Friday", () => {
     expect(bot.week()).toEqual(ALL_DAYS);
     expect(bot.trouble).toEqual([]);
     expect(Math.max(...bot.finished)).toBeLessThan(FIVE_PM);
-    expect([bot.g.run.ep - bot.g.run.discoveryEp, bot.g.run.pp]).toEqual([218, 427]);
+    expect([bot.g.run.ep - bot.g.run.discoveryEp, bot.g.run.pp]).toEqual([239, 483]);
     expect(bot.g.run.ending()?.lines).toHaveLength(5);
   });
 
@@ -178,5 +178,25 @@ describe("Launch Week's thoughts (SCR-920)", () => {
       return heard.at(-1);
     });
     expect(new Set(breaks).size).toBe(AVATARS.length);
+  });
+});
+
+describe("Launch Week's rooms (SCR-1060)", () => {
+  it("all have a reason to visit: somebody, something a task needs, or a task's destination", () => {
+    const { setup, furnishingLayout } = launchWeek().files;
+    const plan = JSON.parse(
+      readFileSync("content/premade/launch-week/bp/blueprint.json", "utf8"),
+    ) as { floors: { spaces: { id: string; type: string }[] }[] };
+    const used = new Set(setup.objectBindings.map((b) => b.placementId));
+    const reasons = new Set([
+      ...setup.coworkerPlacements.map((c) => c.spaceId),
+      ...setup.roomBindings.map((b) => b.spaceId),
+      ...furnishingLayout.placements
+        .filter((p) => used.has(p.id) || p.canStart)
+        .map((p) => p.spaceId),
+    ]);
+    const passages = ["corridor", "stair", "elevator"];
+    const rooms = plan.floors.flatMap((f) => f.spaces).filter((s) => !passages.includes(s.type));
+    expect(rooms.map((r) => r.id).filter((id) => !reasons.has(id))).toEqual([]);
   });
 });

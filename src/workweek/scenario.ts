@@ -2,7 +2,7 @@ import { checkImages, imageUrl, type FolderAsset } from "./images";
 import { checkAudio, clipBytes } from "./audio";
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import type { WindowConfig } from "../world";
-import { checkAccess, reachableRooms } from "./access-check";
+import { checkAccess, explorableRooms } from "./access-check";
 import { checkScenario, indexPlan } from "./check";
 import { resolveLayout } from "./furnish";
 import { glbJson, glbVariants } from "./glb";
@@ -182,7 +182,7 @@ export function loadScenario(
       world,
       finishes: resolveFinishes(files),
       images: imageUrls(files, folderAssetOf(options)),
-      rooms: reachableRooms(files, plan, startRoom),
+      rooms: explorableRooms(files, plan, startRoom),
       audio: clipBytes(files, folderAssetOf(options)),
       ...playedWith(files, played),
     },

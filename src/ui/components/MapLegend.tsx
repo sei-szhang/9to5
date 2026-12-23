@@ -12,6 +12,7 @@ export type MapSymbol =
   | "computer"
   | "item"
   | "meeting"
+  | "goal"
   | "stairs"
   | "elevator"
   | "locked"
@@ -73,6 +74,15 @@ const SYMBOLS: Readonly<Record<MapSymbol, readonly [string, JSX.Element]>> = {
       <rect x="2.5" y="2.5" width="11" height="3" fill="#fff" stroke="#7e57c2" />
       <rect x="5" y="8" width="2" height="2" fill="#fff" />
       <rect x="9" y="8" width="2" height="2" fill="#fff" />
+    </>,
+  ],
+  goal: [
+    "Task goal",
+    <>
+      {dot("#f2c94c")}
+      <text x="8" y="11.4" fill="#1c1f24" font-size="10" font-weight="800" text-anchor="middle">
+        ?
+      </text>
     </>,
   ],
   stairs: ["Stairs", lettered("S")],

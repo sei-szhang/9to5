@@ -12,7 +12,7 @@ runs and stores.
 | Game space | plan meters × world scale `k` on x and y; heights unscaled | `world`, `sim`, distances shown |
 | Render space | Three.js, Y up, ground plane = game x/y | `render` |
 
-The UI shows feet or meters by the units setting.
+There is no units setting.
 
 ## 2. `BuildingSpec` (compiled building)
 
@@ -59,7 +59,6 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 | `graphics.cameraRotationSpeed` | 1 | 0.25–3 |
 | `game.dayLengthMinutes` | 6 | 1–60 |
 | `game.seed` | unset (random) | integer ≥ 0 |
-| `ui.units` | `imperial` | imperial, metric |
 | `ui.scale` | `100` | auto, 80, 90, 100, 115, 130 |
 
 ## 5. Run state (in memory)

@@ -198,6 +198,8 @@ export interface SegmentOption<T extends string> {
   readonly label: string;
   /** A colored dot before the label; say what it means in text near the control. */
   readonly tone?: "ok" | "warn" | "danger" | undefined;
+  /** A "?" badge after the label; the text is what it means, for screen readers. */
+  readonly mark?: string | undefined;
 }
 
 /** Props for {@link Segmented}. */
@@ -224,7 +226,14 @@ export function Segmented<T extends string>(props: SegmentedProps<T>): JSX.Eleme
               props.onChange(option.value);
             }}
           />
-          <span>{option.label}</span>
+          <span>
+            {option.label}
+            {option.mark ? (
+              <b class="ui-segmented__mark" role="img" aria-label={option.mark}>
+                ?
+              </b>
+            ) : null}
+          </span>
         </label>
       ))}
     </div>

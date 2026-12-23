@@ -58,6 +58,9 @@ import { AvatarHud } from "./AvatarHud";
 import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { placeName, recordInteraction } from "./interactions";
+import { Tracker } from "./Tracker";
+import { openTaskCount } from "./tracker-model";
+import { useNewMeetings } from "./new-meetings";
 import "./compact.css";
 import { useSounds } from "./sound/hooks";
 import type { Volumes } from "./sound/player";
@@ -161,11 +164,11 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const recap = useRecap(ww, session, o, events, props.progress);
   const greet = useGreeting(ww.run);
   useGameSession(props, canvas, minimap, session, {
+    ...o,
     setHud,
     setMenu,
     setComputer: ww.setComputer,
     setLoading,
-    openMap: o.openMap,
     ...spotHandlers(props, recap, ww, sounds),
     greet: greet.say,
     recap,
@@ -176,9 +179,9 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     <div class="play" style={{ "--ui-scale": uiScale }}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
       {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
-      <Corner hud={hud} minimap={minimap} session={session} />
+      <Corner hud={hud} minimap={minimap} session={session} tracker={o.tracker} />
       <Hud hud={hud} />
-      <PlayerHud hud={hud} scenario={props.scenario} run={ww.run} onOpenSheet={o.setSheetOpen} />
+      <PlayerHud hud={hud} scenario={props.scenario} ww={ww} o={o} />
       {paused ? null : (
         <Popups
           spec={props.spec}
@@ -293,8 +296,10 @@ function usePlayInput(
       },
     },
   );
+  const newMeeting = useNewMeetings(ww.run, ww.modal?.t === "calendar");
   return useStartEntries({
     ww,
+    newMeeting,
     extra: props.menuEntries,
     set: { setMenu, setBigMap, setChatOpen, setPaused, setSheetOpen: o.setSheetOpen },
     blocked:
@@ -319,6 +324,8 @@ function useOverlayState(intro: boolean) {
   const [introOpen, setIntroOpen] = useState(intro);
   /** The day whose objectives popup is up (SCR-531). */
   const [briefDay, setBriefDay] = useState<number | undefined>(undefined);
+  /** The objective and task tracker is on screen (SCR-1030). */
+  const [shown, setShown] = useState(true);
   const openMap = (): void => {
     setMenu(undefined);
     setBigMap(true);
@@ -331,6 +338,7 @@ function useOverlayState(intro: boolean) {
     setSheetOpen(false);
   };
   return {
+    tracker: { shown, setShown },
     introOpen,
     setIntroOpen,
     /** A start-of-run or start-of-day popup is up: the clock waits. */
@@ -389,6 +397,7 @@ function Dialogs(p: {
         />
       ) : null}
       <Briefing
+        title={p.props.title ?? p.props.spec.name}
         day={p.recap.dayEnd === undefined ? p.overlays.briefDay : undefined}
         run={p.ww.run}
         onClose={() => {
@@ -406,6 +415,8 @@ function Dialogs(p: {
 /** What the start menu's entries need from the Play screen. */
 interface StartEntryDeps {
   readonly ww: PlayWorkWeek;
+  /** A meeting invitation the player has not looked at (SCR-1031). */
+  readonly newMeeting: boolean;
   readonly extra: readonly StartMenuEntry[] | undefined;
   readonly blocked: boolean;
   readonly set: {
@@ -433,7 +444,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "tasks",
-      label: "Tasks",
+      label: ww.run ? `Tasks (${String(openTaskCount(ww.run.attempts.values()))})` : "Tasks",
       key: "T",
       enabled: ww.run !== undefined,
       run: () => {
@@ -444,6 +455,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       id: "calendar",
       label: "Calendar",
       key: "C",
+      mark: d.newMeeting ? "New meeting" : undefined,
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "calendar" });
@@ -621,6 +633,7 @@ function RecapCard(props: {
 
 /** The objectives popup of a new day, when that day has any. */
 function Briefing(props: {
+  readonly title: string;
   readonly day: number | undefined;
   readonly run: PlayWorkWeek["run"];
   readonly onClose: () => void;
@@ -631,7 +644,14 @@ function Briefing(props: {
     if (props.day !== undefined && !report) props.onClose();
   }, [props.day, report === undefined]);
   if (props.day === undefined || !report) return null;
-  return <ObjectivesPopup day={weekdayName(props.day)} report={report} onClose={props.onClose} />;
+  return (
+    <ObjectivesPopup
+      title={props.title}
+      day={weekdayName(props.day)}
+      report={report}
+      onClose={props.onClose}
+    />
+  );
 }
 
 /** Enter-to-chat: bubbles, the chat log and coworker replies. */
@@ -870,6 +890,8 @@ export function LoadingScreen(props: {
 }
 
 interface SessionSetters {
+  /** A start popup is up, so the session begins paused. */
+  readonly popupOpen: boolean;
   readonly setHud: (hud: HudState) => void;
   readonly setMenu: (menu: ObjectMenu | undefined) => void;
   readonly setComputer: (open: boolean) => void;
@@ -993,6 +1015,9 @@ function useGameSession(
   session: { current: GameSession | undefined },
   set: SessionSetters,
 ): void {
+  // Read when the session is made, which is after the loading screen (SCR-980).
+  const held = useRef(set.popupOpen);
+  held.current = set.popupOpen;
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     let cancelled = false;
@@ -1046,6 +1071,8 @@ function useGameSession(
       });
       observer.observe(view);
       s.resize(view.clientWidth, view.clientHeight);
+      // A start popup holds the clock from the first frame, so it reads 9:00:00 (SCR-980).
+      s.setPaused(held.current);
       s.start();
       set.setLoading(undefined);
       cleanup = () => {
@@ -1066,6 +1093,7 @@ function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
   readonly session: { current: GameSession | undefined };
+  readonly tracker: { readonly shown: boolean; readonly setShown: (on: boolean) => void };
 }): JSX.Element {
   const [showMap, setShowMap] = useState(true);
   const [firstPerson, setFirstPerson] = useState(false);
@@ -1122,6 +1150,7 @@ function Corner(props: {
           }}
           path={showMap ? "M3 5h18v14H3zM8 5v14M16 5v14" : "M3 5h18v14H3zM4 4l16 16"}
         />
+        <TrackerToggle {...props.tracker} />
       </div>
       <canvas
         ref={props.minimap}
@@ -1132,6 +1161,23 @@ function Corner(props: {
         aria-label="Minimap. Click to open the floor map."
       />
     </div>
+  );
+}
+
+/** Hides and shows the task tracker, as the minimap's button does the minimap (SCR-1030). */
+function TrackerToggle(props: {
+  readonly shown: boolean;
+  readonly setShown: (on: boolean) => void;
+}): JSX.Element {
+  return (
+    <IconButton
+      label={props.shown ? "Hide task tracker" : "Show task tracker"}
+      pressed={!props.shown}
+      onClick={() => {
+        props.setShown(!props.shown);
+      }}
+      path={props.shown ? "M4 6l2 2 3-3M12 7h8M4 16l2 2 3-3M12 17h8" : "M12 7h8M12 17h8M4 4l16 16"}
+    />
   );
 }
 
@@ -1392,31 +1438,20 @@ function Joystick(props: { readonly session: { current: GameSession | undefined 
 
 /** Every control, shown on the Settings dialog's Controls tab (human feedback). */
 export const CONTROLS: readonly (readonly [string, string])[] = [
-  ["WASD or arrow keys", "Move (relative to the camera)"],
-  ["Eye button (top right)", "First-person view at head height, and back"],
-  ["W/S, A/D, Q/E (first person)", "Walk forward and back, turn, step sideways"],
-  ["Right-drag (first person)", "Look around; the view eases back to ahead as you walk"],
-  ["Joystick, left (first person, touch)", "Walk forward and back, turn"],
-  ["Click or tap", "Walk there"],
-  ["Click", "Use what you click: computer, coworker, stairs or elevator"],
-  ["Right-drag, or press and drag (touch)", "Turn the camera"],
-  ["Mouse wheel, or pinch (touch)", "Zoom"],
-  [
-    "Camera buttons (top right)",
-    "Reset the camera, first person, lock it behind the player, hide the minimap",
-  ],
-  ["M, Tab, or click the minimap", "Open or close the floor map"],
-  ["T", "Open or close the task list (Esc also closes it)"],
-  ["C", "Open or close the calendar (Esc also closes it)"],
-  ["P", "Open or close the People directory (Esc also closes it)"],
-  ["H, or click your avatar", "Open the character sheet (H or Esc closes it)"],
-  ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
-  [
-    "Menu button (bottom left)",
-    "Map (M), Tasks (T), Calendar (C), People (P), Character (H), Chat (Enter) and Settings (G); Esc opens it",
-  ],
-  ["G", "Open Settings (its Log tab has the game log)"],
-  ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],
+  ["WASD or arrows", "Move"],
+  ["Q / E", "Sidestep (first person)"],
+  ["Click or tap", "Walk or use"],
+  ["Right-drag or touch drag", "Turn view"],
+  ["Wheel or pinch", "Zoom"],
+  ["Joystick", "Move (first person)"],
+  ["M or Tab", "Map"],
+  ["T", "Tasks"],
+  ["C", "Calendar"],
+  ["P", "People"],
+  ["H", "Character"],
+  ["G", "Settings"],
+  ["Enter", "Chat"],
+  ["Esc", "Menu"],
 ];
 
 /**
@@ -1727,22 +1762,33 @@ function logInteraction(
   recordInteraction(recap.stats, props.scenario, c, recap.now());
 }
 
-/** The avatar block at the top left, once the session is up. */
+/** The avatar block at the top left and the tracker under it, once the session is up. */
 function PlayerHud(props: {
   readonly hud: HudState | undefined;
   readonly scenario: Scenario | undefined;
-  readonly run: WorkWeekRun | undefined;
-  readonly onOpenSheet: (open: boolean) => void;
+  readonly ww: PlayWorkWeek;
+  readonly o: ReturnType<typeof useOverlayState>;
 }): JSX.Element | null {
+  const { run, setModal } = props.ww;
   if (!props.hud) return null;
   return (
-    <AvatarHud
-      player={playerCard(props.scenario)}
-      run={props.run}
-      onOpenSheet={() => {
-        props.onOpenSheet(true);
-      }}
-    />
+    <>
+      <AvatarHud
+        player={playerCard(props.scenario)}
+        run={run}
+        onOpenSheet={() => {
+          props.o.setSheetOpen(true);
+        }}
+      />
+      {run && props.o.tracker.shown ? (
+        <Tracker
+          run={run}
+          onOpen={() => {
+            setModal({ t: "tasks" });
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 

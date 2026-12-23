@@ -11,11 +11,11 @@ export interface CollectibleVisual {
   readonly url: string;
 }
 
-const SIZE_M = 0.32;
+const SIZE_M = 0.45;
 /** The picture's middle above the floor: low, so it is found by looking. */
-const HEIGHT_M = 0.3;
+const HEIGHT_M = 0.35;
 const SPARKLES = 4;
-const SPARKLE_M = 0.14;
+const SPARKLE_M = 0.26;
 /** Seconds of one twinkle. */
 const TWINKLE_S = 1.6;
 
@@ -92,11 +92,12 @@ export class CollectibleSprites {
       g.name = `collectible:${v.id}`;
       g.position.set(v.position[0], elevation + HEIGHT_M, v.position[1]);
       const picture = sprite(itemTexture(v.url), SIZE_M);
+      picture.userData.pick = "label";
       picture.userData.anchor = v.position;
       const glints = Array.from({ length: SPARKLES }, (_, i) => {
         const s = sprite(this.glint, SPARKLE_M);
         const a = (i / SPARKLES) * Math.PI * 2 + 0.6;
-        s.position.set(Math.cos(a) * 0.24, 0.1 + Math.sin(a) * 0.2, Math.sin(a * 2) * 0.1);
+        s.position.set(Math.cos(a) * 0.34, 0.12 + Math.sin(a) * 0.28, Math.sin(a * 2) * 0.1);
         return s;
       });
       g.add(picture, ...glints);

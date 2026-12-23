@@ -120,6 +120,8 @@ export interface ScenarioSummary {
   /** Shipped in `content/premade/` (SCR-600); any other built-in scenario is a test. */
   readonly premade: boolean;
   readonly floors: number | undefined;
+  /** The blueprint's building name, when it gives one. */
+  readonly building?: string;
   /** The `.scnr` has variants (setups); without them only the blueprint can be played. */
   readonly hasSetup: boolean;
   /** The variants of the `.scnr` (id and job title), in file order. */
@@ -304,14 +306,15 @@ function elementState(
 function planInfo(
   blueprint: ElementState,
   files: ReadonlyMap<string, unknown>,
-): { floors: number | undefined; title: string | undefined } {
+): { floors: number | undefined; title: string | undefined; building: { building?: string } } {
   const name = blueprint.files.find((f) => f.present)?.name;
   const plan = name === undefined ? undefined : files.get(name);
-  if (!isObject(plan)) return { floors: undefined, title: undefined };
+  if (!isObject(plan)) return { floors: undefined, title: undefined, building: {} };
   const building = isObject(plan.building) ? plan.building : undefined;
   return {
     floors: Array.isArray(plan.floors) ? plan.floors.length : undefined,
     title: typeof building?.name === "string" ? building.name : undefined,
+    building: typeof building?.name === "string" ? { building: building.name } : {},
   };
 }
 
@@ -359,7 +362,7 @@ export function summarizeScenario(args: {
   ];
   const elements = {} as Record<ElementId, ElementState>;
   for (const el of ELEMENTS) elements[el.id] = elementState(el, pkg, files);
-  const { floors, title } = planInfo(elements.blueprint, files);
+  const { floors, title, building } = planInfo(elements.blueprint, files);
   return {
     id: args.id,
     name: args.name ?? meta.name ?? prettyName(args.id),
@@ -367,6 +370,7 @@ export function summarizeScenario(args: {
     source: args.source,
     premade: args.premade ?? false,
     floors,
+    ...building,
     hasSetup: (pkg?.variants.length ?? 0) > 0,
     variants: pkg?.variants.map((v) => ({ id: v.id, name: variantLabel(v) })) ?? [],
     avatars: pkg?.avatars.map((a) => ({ id: a.id, name: a.name })) ?? [],

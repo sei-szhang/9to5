@@ -9,6 +9,7 @@ import {
 } from "../../core";
 import {
   Button,
+  HoldButton,
   Field,
   NumberInput,
   RangeInput,
@@ -575,7 +576,6 @@ function FormActions(props: {
  */
 function DataSection({ services }: { readonly services: AppServices }): JSX.Element {
   const [entries, setEntries] = useState<readonly DataEntry[]>([]);
-  const [asking, setAsking] = useState<DataCategory | "all" | undefined>(undefined);
   const [version, setVersion] = useState(0);
   const folder = userFolderState.value;
   const changed =
@@ -600,7 +600,6 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
     } catch (e) {
       services.status.notify("error", `Data was not reset: ${String(e)}`);
     }
-    setAsking(undefined);
     setVersion((v) => v + 1);
   };
   const all = DATA_CATEGORIES.filter((c) => entries.find((e) => e.id === c)?.count);
@@ -609,62 +608,23 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
       title="Data"
       description="What 9to5 keeps in this browser. Scenarios saved to disk are not touched; the Scenario Inspector manages those."
     >
-      <DataTable
-        entries={entries}
-        asking={asking}
-        onAsk={setAsking}
-        onReset={(c) => void reset([c])}
-      />
+      <DataTable entries={entries} onReset={(c) => void reset([c])} />
       <div class="button-row">
-        {asking === "all" ? (
-          <ConfirmReset
-            label="everything"
-            text="Reset everything"
-            onConfirm={() => void reset(all)}
-            onCancel={() => {
-              setAsking(undefined);
-            }}
-          />
-        ) : (
-          <Button
-            variant="danger"
-            disabled={all.length === 0}
-            onClick={() => {
-              setAsking("all");
-            }}
-          >
-            Reset everything
-          </Button>
-        )}
+        <HoldButton
+          class="ui-button ui-button--danger"
+          disabled={all.length === 0}
+          onHold={() => void reset(all)}
+        >
+          Reset everything
+        </HoldButton>
       </div>
     </Section>
-  );
-}
-
-/** The confirm and cancel buttons that take the place of the button that was pressed. */
-function ConfirmReset(props: {
-  readonly label: string;
-  readonly text: string;
-  readonly onConfirm: () => void;
-  readonly onCancel: () => void;
-}): JSX.Element {
-  return (
-    <span class="button-row" role="alertdialog" aria-label={`Confirm reset of ${props.label}`}>
-      <Button variant="danger" onClick={props.onConfirm}>
-        {props.text}
-      </Button>
-      <Button autoFocus onClick={props.onCancel}>
-        Cancel
-      </Button>
-    </span>
   );
 }
 
 /** The categories of cached data with a Reset button each. */
 function DataTable(props: {
   readonly entries: readonly DataEntry[];
-  readonly asking: DataCategory | "all" | undefined;
-  readonly onAsk: (category: DataCategory | undefined) => void;
   readonly onReset: (category: DataCategory) => void;
 }): JSX.Element {
   const { entries } = props;
@@ -679,27 +639,15 @@ function DataTable(props: {
             </th>
             <td>{e.summary}</td>
             <td>
-              {props.asking === e.id ? (
-                <ConfirmReset
-                  label={DATA_LABELS[e.id].label}
-                  text="Reset"
-                  onConfirm={() => {
-                    props.onReset(e.id);
-                  }}
-                  onCancel={() => {
-                    props.onAsk(undefined);
-                  }}
-                />
-              ) : (
-                <Button
-                  disabled={e.count === 0}
-                  onClick={() => {
-                    props.onAsk(e.id);
-                  }}
-                >
-                  Reset
-                </Button>
-              )}
+              <HoldButton
+                class="ui-button ui-button--secondary"
+                disabled={e.count === 0}
+                onHold={() => {
+                  props.onReset(e.id);
+                }}
+              >
+                Reset
+              </HoldButton>
             </td>
           </tr>
         ))}

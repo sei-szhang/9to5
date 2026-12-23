@@ -4,6 +4,11 @@ A scenario is one folder. The Scenario Editor shows it as tabs: **Blueprint** is
 **Library** holds content that every variant shares, and **Manifest** says how a variant uses it. These three are the
 scenario's **sections**, and each holds **elements**.
 
+A file at the top of the folder, the **scenario package**, lists everything in it. In the
+**Scenario Inspector**, **Create scenario** makes a new one and **Copy** gives you your own copy of
+any scenario, kept in `content/user/<name>/` or in this browser. **Inspect** opens one to view or
+edit.
+
 Each section has its own color, on its tab, its **Dependencies** buttons and in the diagram:
 **light blue** is the Blueprint, **light green** the Manifest and **light orange** the Library. An arrow means "uses names from". If you rename or delete something, fix whatever points to it.
 

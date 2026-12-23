@@ -13,8 +13,10 @@ on:
 permissions:
   contents: read
 
+# A newer push cancels a pull request's older run. Other runs get a group per commit, so that quick
+# merges do not cancel each other's waiting runs and every commit on main is tested.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -281,14 +283,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       pages: write
       id-token: write
     concurrency:
       group: pages
       cancel-in-progress: false
+      queue: max
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # Runs on main can finish out of order: never put an older commit over a newer one.
+      - id: head
+        name: Is this commit still the head of main?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not deployed: main has moved to ${head::10}, whose own run deploys it." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - id: deploy
+        if: steps.head.outputs.latest == 'true'
         uses: actions/deploy-pages@v5

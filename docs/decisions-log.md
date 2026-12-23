@@ -521,3 +521,9 @@ stored day length is not mapped to a speed: it meant something else (clock only)
 A person is six meshes (torso, head, two arms, two legs) with vertex colors instead of one mesh per
 primitive. A crowd costs fewer draw calls than before and more triangles (about 4,000 a person).
 Faces are geometry, so no canvas texture is made per person. There are no knees or elbows.
+
+## D-1230: Every commit on main gets its own CI run
+
+Pushes to `main` shared one concurrency group, so quick merges cancelled the waiting run of the
+commit before. Each non-PR run now has a group per commit. Runs can then finish out of order, so the
+Pages job deploys only while its commit is still the head of `main`, and waits in a queue.

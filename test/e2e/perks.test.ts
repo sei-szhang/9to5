@@ -299,4 +299,45 @@ describe("Test: Perks", () => {
     expect(withPerks().run.perkLock("people-greeter")).toBe("Unlocks with People greeter perk");
     expect(withPerks("people-greeter").run.perkLock("people-greeter")).toBeUndefined();
   });
+
+  it("puts back what every perk holds when a morning is reloaded, again and again", () => {
+    const g = withPerks("insiders-map", "back-to-work", "two-in-the-tank");
+    const floors = scenario.world.spec.floors.map((f) => f.id);
+    const start = {
+      day: 0,
+      run: g.run.snapshot(),
+      stats: g.stats.snapshot(),
+      discovery: { rooms: [] },
+      logs: { events: [], chat: [], ai: [] },
+    };
+    const desk = g.roomId()!;
+    for (let again = 0; again < 3; again += 1) {
+      expect(g.run.useHint()).toBe(true);
+      expect(g.run.useHint()).toBe(true);
+      walk(g, otherRoom(g));
+      expect(g.teleportBy(teleportButton(g, "room", desk)!)).toBe(true);
+      // Reload while standing where the run started, as the reported fault needed.
+      g.resume(start);
+      expect(teleportButton(g, "room", desk)).toMatchObject({
+        id: "teleport:back-to-work",
+        label: "Teleport",
+        disabled: false,
+      });
+      expect(g.mapSources(g.floorId()).markers.some((m) => m.kind === "computer")).toBe(true);
+      expect(floors.every((id) => g.discovery.visitedFloor(id))).toBe(true);
+      expect(g.run.help).toMatchObject({ ready: true, charges: 2 });
+    }
+  });
+
+  it("shuts the doors Hold the door opened since the reloaded morning", () => {
+    const g = withPerks("hold-the-door");
+    g.endDay();
+    const tuesday = g.saves.at(-1)!;
+    g.nextDay();
+    const before = g.sim.doors.kept().length;
+    walk(g, otherRoom(g));
+    expect(g.sim.doors.kept().length).toBeGreaterThan(before);
+    g.resume(tuesday);
+    expect(g.sim.doors.kept()).toHaveLength(before);
+  });
 });

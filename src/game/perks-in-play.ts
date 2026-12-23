@@ -3,7 +3,7 @@ import type { Simulation } from "../sim";
 import type { MapSymbol } from "../ui";
 import type { AccessState, PerkId, WorkWeekRun } from "../workweek";
 import { Navigator, type FloorModelCache, type SpawnPoint } from "../world";
-import type { Discovery, MapMarker } from "./discovery";
+import type { Discovery, DiscoveryState, MapMarker } from "./discovery";
 import type { MapCommand, SessionPerks } from "./map-info";
 
 /** How far Projecting voice reaches, to chat and to click a coworker (m). */
@@ -52,6 +52,25 @@ export function applyPerks(
     const ids = [floor.id, ...floor.doors.map((d) => d.id)];
     discovery.encounter(ids.filter((id) => access?.status(id) !== undefined));
   }
+}
+
+/**
+ * Puts the world back to a saved morning: exactly the save's explored rooms, known locks and held
+ * doors, plus what the perks give from the start.
+ */
+export function restoreWorld(
+  world: Parameters<typeof applyPerks>[0],
+  save: {
+    readonly discovery?: DiscoveryState | undefined;
+    readonly doors?: readonly string[] | undefined;
+  },
+  startFloorId: string,
+  perks: SessionPerks | undefined,
+): void {
+  if (save.discovery) world.discovery.restore(save.discovery);
+  world.discovery.visitFloor(startFloorId);
+  world.sim.doors.reset(save.doors ?? []);
+  applyPerks(world, perks);
 }
 
 /** Treasure sense: a mark in each room that still holds a collectible. */

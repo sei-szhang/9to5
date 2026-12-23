@@ -386,6 +386,7 @@ export interface Earning {
 export interface RunSnapshot {
   readonly inventory?: InventoryEntry[];
   readonly entered?: Set<string>;
+  readonly helpFullAt?: number;
   readonly teleportReady?: Map<PerkId, number>;
   readonly windUntil?: number;
   readonly picked?: Set<string>;
@@ -1426,6 +1427,7 @@ export class WorkWeekRun {
       choices: this.choices,
       lowReputation: this.lowReputation,
       helpByDay: this.helpByDay,
+      helpFullAt: this.helpFullAt,
       teleportReady: this.teleportReady,
       windUntil: this.windUntil,
       checkedIn: this.checkedIn,
@@ -1480,8 +1482,9 @@ export class WorkWeekRun {
     this.changed();
   }
 
-  /** Puts back the teleport cooldowns and Second wind. */
+  /** Puts back the Help and teleport cooldowns and Second wind. */
   private restorePerks(s: RunSnapshot): void {
+    this.helpFullAt = s.helpFullAt ?? 0;
     this.teleportReady.clear();
     for (const [id, at] of s.teleportReady ?? []) this.teleportReady.set(id, at);
     this.windUntil = s.windUntil ?? 0;

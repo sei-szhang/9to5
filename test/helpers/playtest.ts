@@ -69,6 +69,7 @@ import {
 } from "../../src/game/map-info";
 import {
   applyPerks,
+  restoreWorld,
   talkReachM,
   treasureMarkers,
   useTeleportCommand,
@@ -289,7 +290,9 @@ export class Playtest {
   resume(save: RunSave): void {
     applySave(save, this.run, this.stats);
     this.events.restore(save.logs.events);
-    if (save.discovery) this.discovery.restore(save.discovery);
+    const world = { sim: this.sim, discovery: this.discovery, access: this.run.access };
+    const spec = this.scenario.world.spec;
+    restoreWorld({ ...world, spec }, save, this.scene.spawn.floorId, this.run);
     this.beginDay(save.day);
   }
 
@@ -360,14 +363,12 @@ export class Playtest {
       this.day,
       this.run,
       this.stats,
-      (d) =>
-        this.saves.push(
-          daySave(d, this.run, this.stats, this.discovery.toJSON(), {
-            events: [...this.events.entries],
-            chat: [],
-            ai: [],
-          }),
-        ),
+      (d) => {
+        const logs = { events: [...this.events.entries], chat: [], ai: [] };
+        const doors = this.sim.doors.kept();
+        const save = daySave(d, this.run, this.stats, this.discovery.toJSON(), logs, doors);
+        this.saves.push(save);
+      },
       this.progress?.onDayEnd,
     );
   }

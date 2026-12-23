@@ -115,6 +115,19 @@ export class DoorStates {
     return out;
   }
 
+  /** The doors Hold the door has open for good, to keep in a save. */
+  kept(): string[] {
+    return this.keep ? [...this.open].filter((k) => !this.held.has(k)) : [];
+  }
+
+  /** Back to the start of a saved morning: only the doors the save kept are open. */
+  reset(kept: readonly string[]): void {
+    this.open.clear();
+    this.held.clear();
+    for (const k of kept) this.open.add(k);
+    this.version += 1;
+  }
+
   clear(): void {
     if (this.keep) return;
     if (this.open.size > 0) this.version += 1;

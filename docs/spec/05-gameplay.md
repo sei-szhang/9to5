@@ -43,7 +43,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
   Monday 09:00). Quit asks first when something would be lost.
   Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
-  how they were then.
+  how they were then. So do the explored rooms, the Help and teleport cooldowns and the doors Hold
+  the door has open; what a perk gives from the start is there again.
 - Explored rooms, open doors and the like reset as follows: doors close each morning; explored maps
   and unlocked locks last for the run.
 

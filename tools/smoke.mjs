@@ -511,6 +511,23 @@ try {
   await map.getByRole("button", { name: /^Close/ }).click();
   await map.waitFor({ state: "detached", timeout: TIMEOUT });
 
+  await begin("reload: morning");
+  // A reload from the start remembers the room the player starts in, however often (SCR-1390).
+  for (let again = 0; again < 2; again += 1) {
+    await page.keyboard.press("KeyG");
+    await settings.getByRole("tab", { name: "Saves" }).click();
+    await settings.getByRole("button", { name: /Start of the run/ }).click();
+    await page.waitForTimeout(500);
+    for (let i = 0; i < 4 && (await page.locator('[role="dialog"]:visible').count()) > 0; i += 1) {
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(300);
+    }
+    await page.keyboard.press("KeyM");
+    await map.getByText(/^1 \/ \d+$/).waitFor({ timeout: TIMEOUT });
+    await page.keyboard.press("Escape");
+    await map.waitFor({ state: "detached", timeout: TIMEOUT });
+  }
+
   await begin("back during a run");
   // Back asks first and Stay keeps the run, however often; leaving goes where Back led (SCR-1130).
   const leave = page.getByRole("dialog", { name: "Leave this run?" });

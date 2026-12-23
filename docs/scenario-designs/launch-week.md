@@ -106,6 +106,63 @@ Pictures make the building feel like a toy company, and some of them let a curio
 
 **3D props:** Wobbert, a workbench, toy shelves, a copier, a glass case, a stage, a drawing table, a sofa, bunting and a play mat. Every prop is a simple GLB file, and all pictures are drawn as SVG for this scenario.
 
+## What every room is for
+
+An empty room makes exploring feel pointless, so every room has a reason to visit it at least once in the week: somebody who works there, something a task needs, or a small thing to find.
+
+| Room              | What happens there                            | When          | To find                                   |
+| ----------------- | --------------------------------------------- | ------------- | ----------------------------------------- |
+| **Floor 1**       |                                               |               |                                           |
+| Your office       | You start here and read your mail             | Every day     |                                           |
+| Lobby             | Nell                                          | Every day     | Winifred’s photo from 1962 (clue)         |
+| Kitchen           | Bea; the parcel; the sample check             | Mon, Tue      | The cake counter                          |
+| Mail room         | The morning post; Gus and his keys            | Mon, Tue      |                                           |
+| Loading bay       | Sol; the slip that is two minutes ahead       | Mon           | Sol’s route                               |
+| Accounts          | Felix; three errands end here                 | Mon, Tue, Fri | A bill for brass buttons from 1962 (clue) |
+| Restroom          | Felix’s good pen                              | Tue           | A note on the mirror                      |
+| Workshop          | Otto, the test bench and the sample           | Tue to Fri    | The parts poster (clue)                   |
+| Stockroom         | Wind-up keys; the crate of brass buttons      | Tue, Wed      |                                           |
+| **Floor 2**       |                                               |               |                                           |
+| Studio            | Ines; the penguins to color; the paint review | Wed to Fri    | Beak sketches                             |
+| Sales office      | Marcus; the rehearsal; the buyers’ faces      | Wed to Fri    | The chart that only goes up               |
+| Toy Box           | The wobble huddle                             | Wed           | The launch plan                           |
+| Customer care     | Rosa and the child who wants a dragon         | Wed, Fri      | Children’s letters                        |
+| Reading nook      | The book about dragons                        | Wed           | A dragon, by Ada, age five                |
+| Print room        | The jammed copier; Dot and the surprise card  | Thu, Fri      |                                           |
+| Playroom          | Hana counts wobbles                           | Thu, Fri      | Hopscotch                                 |
+| Packaging lab     | The first finished box                        | Thu           | This way up, mostly                       |
+| **Floor 3**       |                                               |               |                                           |
+| Museum            | The first Wobbert; the old paint swatch       | Thu           | The drawing from 1962 (clue)              |
+| Winifred’s office | Winifred; the decision                        | Thu, Fri      |                                           |
+| Toy library       | The bear from 1965                            | Thu, Fri      | The bear’s library card                   |
+| Archive           | The ledger from 1962                          | Fri           | How the archive works                     |
+| Sitting room      | The party cake                                | Fri           | Winifred’s motto                          |
+| Showroom          | The launch                                    | Fri           |                                           |
+| Terrace           | The party, once the cake is there             | Fri           |                                           |
+
+The errands are extras. None of them is needed to pass a day, and the quizzes never ask about them.
+
+### Things that play games
+
+**Planned.** Ten objects, one for each minigame, stand in the rooms off the main story. Each has a name, a “!” while it has a game to offer, and lines of its own. One game a day pays a little EP, less than a coworker’s task, and never PP or social capital. After that it is for practice. It gets harder during the week, and a floor starts easy on the day it opens, except floor 3.
+
+| Object                    | Game            | Room          | Mon  | Tue  | Wed    | Thu    | Fri  |
+| ------------------------- | --------------- | ------------- | ---- | ---- | ------ | ------ | ---- |
+| Big Stan, the box stapler | Stapler Timing  | Loading bay   | Easy | Easy | Medium | Medium | Hard |
+| The hand dryer            | Cable Connect   | Restroom      | Easy | Easy | Medium | Medium | Hard |
+| Clara, the adding machine | Spreadsheet Sum | Accounts      | Easy | Easy | Medium | Medium | Hard |
+| The retired copier        | Copier Jam      | Stockroom     |      | Easy | Easy   | Medium | Hard |
+| The puzzle cube           | Mini Sudoku     | Reading nook  |      |      | Easy   | Medium | Hard |
+| The packing crate         | Calendar Tetris | Packaging lab |      |      | Easy   | Medium | Hard |
+| The fan mail box          | Inbox Sort      | Customer care |      |      | Easy   | Medium | Hard |
+| The memory game           | Meeting Memory  | Toy library   |      |      |        | Medium | Hard |
+| The tea trolley           | Coffee Run      | Sitting room  |      |      |        | Medium | Hard |
+| The typewriter            | Spot the Typo   | Archive       |      |      |        | Medium | Hard |
+
+Rooms with a busy story of their own, such as the kitchen, the studio and the showroom, get no object, so that a “!” on a thing stays a small surprise.
+
+**The games’ own look.** Once a scenario can dress its minigames, Launch Week puts the company logo behind the board and uses its own words: “Pack the crate” for Calendar Tetris, “Close the box” for Stapler Timing, “Tea run” for Coffee Run.
+
 ## The people
 
 Most people carry the story. A few are only there to chat with: they give no tasks, but each can raise your social capital. Almost everyone stays in one place, so new players can always find them.
@@ -161,7 +218,8 @@ _Front of floor 1. The workshop, the stockroom and both upper floors are locked.
 3. **Main: The morning post** (fetch). Nell sends you to the mail room, and the parcel goes to Bea in the kitchen.
 4. **Main: Sort the launch mail** (Inbox Sort). It arrives at 11:30.
 5. **Extra: Tea run** (Coffee Run). From Bea.
-6. **Extra: Name that tool** (quiz). From Otto, only if you open the workshop on Monday. It rewards being quick.
+6. **Extra: Two minutes ahead** (fetch). Sol left a slip in the loading bay, and it goes to Felix.
+7. **Extra: Name that tool** (quiz). From Otto, only if you open the workshop on Monday. It rewards being quick.
 
 **New to the player:** the daily objective, the marks overhead (“!” new, “?” goal, “@” your computer), Inbox, walking, the map, talking, carrying, quizzes, one minigame, EP and PP, Task Help Request.
 
@@ -177,7 +235,8 @@ _Back of floor 1._
 2. **Main: Rewire the test bench** (Cable Connect). Otto offers it, and solving it opens the stockroom. Gus can open it too, if you give him the right answer in his work talk. Otherwise it opens at noon.
 3. **Main: Sample check** (meeting, 2:00 PM, kitchen). Everyone watches Wobbert fall over. He stays down. One short quiz and one opinion question.
 4. **Extra: three requests** arrive at 12:30, one for each path below.
-5. **Extra: The Topple Times** (quiz). Nell’s newsletter arrives by mail and asks about Monday, such as who the parcel was for.
+5. **Extra: The good pen** (fetch). Felix lost it in the restroom.
+6. **Extra: The Topple Times** (quiz). Nell’s newsletter arrives by mail and asks about Monday, such as who the parcel was for.
 
 **New to the player:** locked doors, task chains, meetings, the calendar, work talks and Reputation.
 
@@ -194,7 +253,8 @@ _Floor 2, studio side._
 3. **Main: Wobble huddle** (meeting, noon, Toy Box). Ines invites you. You proofread a leaflet from 1962 (Spot the Typo), and one line stands out: “with a button in his boots”. It ends with an opinion question.
 4. **Extra: Placemat puzzle** (Mini Sudoku). From Bea.
 5. **Extra: Paint review (Spreadsheet Sum) or sales rehearsal (Stapler Timing).** Both meetings are at 3:00 PM, so you can only attend one.
-6. **Extra: The Topple Times** (quiz). About Tuesday, such as what Otto needed from the stockroom.
+6. **Extra: How to draw a dragon** (fetch). Rosa needs a book from the reading nook.
+7. **Extra: The Topple Times** (quiz). About Tuesday, such as what Otto needed from the stockroom.
 
 **New to the player:** stairs and elevator, invitations from coworkers, the People directory, social capital, choosing between meetings.
 
@@ -211,7 +271,9 @@ _Floor 2, testing side, then floor 3 for the first time._
 3. **Main: The first Wobbert** (fetch). Winifred asks for “the old fellow in the glass case” from the museum. He has a button in his boots.
 4. **Main: The decision** (meeting, 3:00 PM, Winifred’s office). A short quiz on what you found, then your vote on what to do.
 5. **Extra: The surprise card** (fetch). Dot asks only people with Reputation 45 or more.
-6. **Extra: The Topple Times** (quiz). About Monday to Wednesday, such as what the old leaflet said was in the boots.
+6. **Extra: The first box** (fetch). From the packaging lab to Marcus.
+7. **Extra: Borrow a bear** (fetch). From the toy library to Ines, today or tomorrow.
+8. **Extra: The Topple Times** (quiz). About Monday to Wednesday, such as what the old leaflet said was in the boots.
 
 **The decision** has three good answers, and it shapes the ending:
 
@@ -234,7 +296,9 @@ _Floor 3, then the whole building._
 3. **Main: Launch!** (meeting, 2:00 PM, showroom). Cut the ribbon (Stapler Timing), then take questions from the children (a quiz on the week’s story).
 4. **Extra: a launch moment** for each path you finished.
 5. **Extra: goodbyes.** Several coworkers have a last talk for you, and the terrace opens for the party at 3:00 PM.
-6. **Extra: The Topple Times** (quiz). The hardest one, about the whole week.
+6. **Extra: The ledger from 1962** (fetch). From the archive to Felix.
+7. **Extra: Cake with a view** (fetch). Carry the party cake from the sitting room to the terrace, once it opens.
+8. **Extra: The Topple Times** (quiz). The hardest one, about the whole week.
 
 **New to the player:** nothing. Friday uses what they already know.
 
@@ -290,7 +354,7 @@ Every lock has a time when it opens by itself, so a failed puzzle never closes o
 - Mail comes at 9:00 AM, plus once on Monday and once on Tuesday, so players rarely walk back to their desk just to read it.
 - Path steps can be finished the next day.
 
-**Time check.** An automated player walks the whole week in `test/e2e/launch-week.test.ts`. With only the main tasks, every day is done by 3:30 PM. With every task, path and extra, the longest day (Thursday) ends at about 4:10 PM. When every task that opens a door goes wrong, all main meetings are still reached. The game clock stops during tasks and talks, so a slower player loses time only by walking.
+**Time check.** An automated player walks the whole week in `test/e2e/launch-week.test.ts`. With only the main tasks, every day is done by 3:30 PM. With every task, path and extra, the longest day (Thursday) ends at about 4:50 PM. When every task that opens a door goes wrong, all main meetings are still reached. The game clock stops during tasks and talks, so a slower player loses time only by walking.
 
 ## Points
 

@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
-import { resolveLook, type PersonLookInput } from "../core";
+import { colorName, hairName, resolveLook, skinName, type PersonLookInput } from "../core";
 import {
   awardTotals,
   signed,
@@ -31,23 +31,33 @@ export const ANONYMOUS_PLAYER: PlayerCard = {
   person: undefined,
 };
 
-/** Attribute lines of a look: "Height: tall" and so on. */
+const titleCase = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
+
+/** "Blue long shirt". */
+function garment(color: string, piece: string): string {
+  const name = piece === "t-shirt" ? "T-shirt" : piece.replace("-", " ");
+  return `${colorName(color)} ${name}`;
+}
+
+/**
+ * Attribute lines of a look in words: "Height: Tall", "Top: Blue long shirt". The face is left
+ * out, as the avatar picture shows it.
+ */
 export function lookLines(person: PersonLookInput | undefined): [string, string][] {
   const l = resolveLook(person);
   return [
-    ["Height", l.height],
-    ["Size", l.size],
-    ["Skin", l.skinColor],
-    ["Top", `${l.top} (${l.clothingColor})`],
-    ["Bottom", l.top === "dress" ? "covered by the dress" : `${l.bottom} (${l.bottomColor})`],
-    ["Hair", l.hair ? `yes (${l.hairColor})` : "no"],
-    ["Face", l.face],
+    ["Height", titleCase(l.height)],
+    ["Size", titleCase(l.size)],
+    ["Skin", skinName(l.skinColor)],
+    ["Top", garment(l.clothingColor, l.top)],
+    ["Bottom", l.top === "dress" ? "Dress" : garment(l.bottomColor, l.bottom)],
+    ["Hair", l.hair ? hairName(l.hairColor) : "None"],
   ];
 }
 
 /**
  * The character sheet (round-3 item 22): tabs Identity (attributes, EP, PP, Reputation, social
- * capital), Inventory (SCR-340), NPC interactions and Stats (scorecard so far, AI usage); the
+ * capital), Inventory (SCR-340), Encounters and Stats (scorecard so far, AI usage); the
  * Task Help Request cooldown sits top right.
  */
 export function CharacterSheet(props: {
@@ -191,7 +201,7 @@ type SheetTab = "identity" | "stats" | "inventory" | "npc";
 const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
   { id: "identity", label: "Identity" },
   { id: "inventory", label: "Inventory" },
-  { id: "npc", label: "NPC interactions" },
+  { id: "npc", label: "Encounters" },
   { id: "stats", label: "Stats" },
 ];
 

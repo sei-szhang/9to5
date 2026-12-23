@@ -223,7 +223,7 @@
     {
       "id": "cake-table",
       "label": "Cake table",
-      "kind": "furniture",
+      "kind": "pickup",
       "sizeM": [
         1.2,
         1.182

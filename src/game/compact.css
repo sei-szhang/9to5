@@ -39,9 +39,6 @@
   transform: none;
   width: min(44rem, calc(100vw - 2rem));
 }
-.play .play__dialog.charsheet {
-  width: min(40rem, calc(100vw - 2rem));
-}
 .play .play__dialog.scorecard {
   width: min(52rem, calc(100vw - 2rem));
 }
@@ -225,7 +222,7 @@
 
   /* Dialogs and windows use the whole width. */
   .play .play__dialog,
-  .play .play__dialog:is(.charsheet, .scorecard) {
+  .play .play__dialog:is(.scorecard) {
     width: calc(100vw / var(--ui-scale, 1) - 1rem);
     min-width: 0;
     gap: var(--space-3);

@@ -2697,3 +2697,10 @@ paused is not started again.
   bar's height, although the corner itself was free.
 - Impact on other modules / phases: replaces the notice position of SCR-1192 and SCR-1221. The phone
   smoke test checks that a notice covers neither the Menu button nor the clock bar.
+
+## SCR-1461: The prompt near a usable thing is a button
+
+- Change: the purple prompt drops "Click - " and is a button. A click or tap on it does what a click
+  on the object does: opens the computer, talks, picks up, or takes the stairs or elevator.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game` only.

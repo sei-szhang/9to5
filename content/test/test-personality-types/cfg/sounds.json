@@ -78,14 +78,14 @@
   ],
   "greetings": {
     "voices": [
-      "game-hello-low",
-      "game-hello-mid",
-      "game-hello-high"
+      "game-hello-soft-f",
+      "game-hello-cheery-m",
+      "game-hello-energy-f"
     ],
     "people": [
       {
         "personId": "devon",
-        "clipId": "game-hello-high"
+        "clipId": "game-hello-energy-f"
       }
     ]
   }

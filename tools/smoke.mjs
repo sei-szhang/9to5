@@ -539,6 +539,12 @@ try {
     .getByRole("link", { name: "Inspect" })
     .click();
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
+  // Tabs with a previewer say so, and the header says what kind of scenario this is (SCR-1311).
+  await page.getByTestId("scenario-kind").getByText("Test scenario").waitFor({ timeout: TIMEOUT });
+  await page
+    .locator('[role="tab"][title^="Has a previewer"]')
+    .first()
+    .waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Library" }).click();
   await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });

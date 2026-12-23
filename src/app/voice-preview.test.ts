@@ -9,8 +9,8 @@ describe("hearing a voice outside a run (SCR-1240)", () => {
 
   it("plays the named voice, an avatar's or a coworker's", () => {
     expect(voiceBytes({ person: { voice: "mine" }, own }, () => 0)).toEqual(new Uint8Array([1]));
-    expect(voiceBytes({ person: { personId: "a", voice: "game-hello-low" } }, () => 0)).toEqual(
-      builtinBytes("game-hello-low"),
+    expect(voiceBytes({ person: { personId: "a", voice: "game-hello-soft-f" } }, () => 0)).toEqual(
+      builtinBytes("game-hello-soft-f"),
     );
   });
 

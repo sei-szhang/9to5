@@ -322,12 +322,14 @@ scenario's own gets the built-in sound, so only music needs files or a layout.
 default), which picks one of the gender's voices at every greeting. A neutral person may have any
 voice; others only their gender's, or a clip of the scenario's own. The
 ElevenLabs voices are not under the MIT license ([NOTICE](../src/game/sound/builtin/elevenlabs/NOTICE.md)).
+A build without them greets in text only. Files that name the former `game-hello-low`, `-mid` or
+`-high` still load, and count as `random`.
 
 | Gender  | Built-in voices (`game-hello-…`)                                                            |
 | ------- | ------------------------------------------------------------------------------------------- |
 | female  | `soft-f`, `flat-f`, `surprise-f`, `energy-f` (ElevenLabs)                                    |
 | male    | `rough-m`, `cheery-m`, `vibrant-m`, `profound-m` (ElevenLabs)                               |
-| neutral | `low`, `mid`, `high` (made by `tools/make-sounds.mjs`); a neutral person also gets the rest |
+| neutral | none of its own: a neutral person gets any of the above                                 |
 
 - `music.floors[]` names a music clip per floor; `music.default` plays where none is named.
 - `effects[]` gives clips per `cue` (several are variations): `door`, `door-locked`, `stairs`,

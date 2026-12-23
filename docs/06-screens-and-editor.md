@@ -71,6 +71,8 @@ variant: "Scenario Tester" shows under "You".
 
 ## 5. Scenario Editor
 
+- The top bar's back button returns to the list. Under the scenario's name the header says whether it
+  is a Test, Premade or User scenario.
 - Header: **Play**, **Export zip** (built-in scenarios are read-only), **Help**
   (the scenario map diagram and file list), **Refresh** (rereads; files edited both here and on disk
   open a keep/use/cancel dialog; files deleted on disk stay as unsaved).
@@ -102,6 +104,14 @@ variant: "Scenario Tester" shows under "You".
   shows them, and **Save** writes them. Renaming or deleting an avatar updates the variants that default
   to it. On a narrow screen the figure stays at the top while the fields scroll. An older scenario shows
   one button that moves its avatars out of the variants file.
+- **People** (Library) opens in **Visualize** too, and edits a coworker as an avatar is edited: the
+  same list, figure, voice and looks, plus name, id, job title, personality and manner of speaking,
+  and no strengths or weaknesses. A new id is written into every file that names the person
+  (placements, dialogue, social questions, greeting voices, minigame faces), which then shows `*`;
+  **Save** there writes them together. An id that is empty, badly formed or taken is refused. A person
+  whom a file names cannot be deleted. Social capital ranges are edited in **Edit**.
+- A tab whose element has a previewer (Blueprint, Avatars, People, Assets, Images, Audio, Pictures,
+  Minigames and each game) shows an eye beside its name. `scenarios/previewers.ts` is the one list.
 - **Blueprint** is one file, so it has no "Save Blueprint" bar. Its Edit tab has Validate JSON, Save
   and Discard above the text, like every other file. Validate also reports the geometry check.
 - **Blueprint** adds **View** and **Test**, both off while the JSON does not parse.

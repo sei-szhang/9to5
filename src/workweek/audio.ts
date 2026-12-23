@@ -93,18 +93,14 @@ const effect = (name: string, label: string, cue: SoundCue): BuiltinClip => ({
   file: `sfx-${name}.mp3`,
   cue,
 });
-const greeting = (name: string, label: string, gender: Gender = "neutral"): BuiltinClip => ({
-  id: `game-${name}`,
-  label,
-  kind: "voice",
-  file: `sfx-${name}.mp3`,
-  gender,
-});
 /** A voice made with ElevenLabs: its folder has its own terms, outside the MIT license (SCR-1212). */
 const voice = (name: string, label: string, gender: Gender): BuiltinClip => ({
-  ...greeting(name, `${label} (elevenlabs.io)`, gender),
+  id: `game-${name}`,
+  label: `${label} (elevenlabs.io)`,
+  kind: "voice",
   file: `elevenlabs/sfx-${name}.mp3`,
   credit: "ElevenLabs",
+  gender,
 });
 
 /** The music, sound effects and greetings every scenario can use. Music is in playlist order. */
@@ -130,9 +126,6 @@ export const BUILTIN_CLIPS: readonly BuiltinClip[] = [
   effect("minigame-win", "Game won", "minigame-win"),
   effect("minigame-miss", "Missed", "minigame-miss"),
   effect("meeting-start", "Meeting soon", "meeting-start"),
-  greeting("hello-low", "Greeting, low voice"),
-  greeting("hello-mid", "Greeting, middle voice"),
-  greeting("hello-high", "Greeting, high voice"),
   voice("hello-soft-f", "Soft", "female"),
   voice("hello-flat-f", "Flat", "female"),
   voice("hello-surprise-f", "Surprised", "female"),
@@ -144,7 +137,16 @@ export const BUILTIN_CLIPS: readonly BuiltinClip[] = [
 ];
 
 /**
- * Whether a person of this gender may have this voice (SCR-1210): a neutral person any, others
+ * Built-in voices that are gone (SCR-1312). Files that name one still load, and it counts as a
+ * random voice of the person's gender.
+ */
+export const RETIRED_VOICES: readonly string[] = [
+  "game-hello-low",
+  "game-hello-mid",
+  "game-hello-high",
+];
+
+/** Whether a person of this gender may have this voice (SCR-1210): a neutral person any, others
  * their gender's. A scenario's own clip has no gender and suits anyone.
  */
 export function voiceSuits(voice: Gender | undefined, person: Gender | undefined): boolean {

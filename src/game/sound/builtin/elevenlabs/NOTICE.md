@@ -10,8 +10,8 @@ and asks for credit to elevenlabs.io, which must stay with the clips.
 
 ## Removing them
 
-Delete this folder and build again. The game keeps working: everyone who had one of these voices
-greets with one of the three wordless voices made by `tools/make-sounds.mjs`.
+Delete this folder and build again. The game keeps working: greetings are then text only, unless a
+scenario brings voice clips of its own.
 
 ## Where else the clips are
 

@@ -78,7 +78,7 @@ export const personLookSchema = z.strictObject({
     .string()
     .min(1)
     .describe(
-      'Greeting voice: "random" (any of the gender\'s voices each time, also when left out) or a voice clip id. Built-in female: game-hello-soft-f, -flat-f, -surprise-f, -energy-f. Male: game-hello-rough-m, -cheery-m, -vibrant-m, -profound-m. Neutral: game-hello-low, -mid, -high.',
+      'Greeting voice: "random" (any of the gender\'s voices each time, also when left out) or a voice clip id. Built-in female: game-hello-soft-f, -flat-f, -surprise-f, -energy-f. Male: game-hello-rough-m, -cheery-m, -vibrant-m, -profound-m. A neutral person may have any of them.',
     )
     .optional(),
 });

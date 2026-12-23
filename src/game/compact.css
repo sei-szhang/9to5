@@ -4,6 +4,7 @@
 .play
   :is(
     .avatarhud,
+    .tracker,
     .play__corner,
     .chatwin,
     .ww-hud,
@@ -99,7 +100,7 @@
   }
   .play__icons {
     display: grid;
-    grid-template-columns: repeat(2, auto);
+    grid-template-columns: repeat(3, auto);
   }
   .play__icon-button {
     width: calc(40px / var(--ui-scale, 1));

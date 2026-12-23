@@ -74,7 +74,8 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Place | Element |
 |---|---|
 | Top left | 68 px avatar tile (`#2b3340`), then a 68 px stat box (black 45 %, white): EP, PP, Reputation bar; Skill and Vibe; Power and Rules |
-| Top right | 200 px column: dark place block (`#23272d`; floor large and bold, room in `#cfc3e3`), 28 px icon buttons (first person, reset, lock, hide), 200 px minimap |
+| Top right | 200 px column: dark place block (`#23272d`; floor large and bold, room in `#cfc3e3`), 28 px icon buttons (first person, reset, lock, hide minimap, hide tracker), 200 px minimap |
+| Under the player block | Tracker, 14 rem wide, dark and translucent: the day's objectives as small bars, then open epics (★, bold) with their tasks (◇) indented under them, one line per name. Hidden by its button beside the minimap's; scrolls when long. On phones 9.5 rem |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
 | Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent hint pill above it ("Click — Use the computer"); unread mail chip |
 | Bottom right | Toasts |
@@ -110,7 +111,7 @@ the short side is under 360 px and 115 % from 1300 px. On a phone (at most 640 p
 high) every setting is shown at 80 % of that, so 100 % there is 0.8 of the desktop size. It covers
 text, dialogs and notices, on the Play screen and on the menu, Play list, Manual and Settings
 screens. The Scenario Inspector and Editor keep their size. At ≤ 640 px wide or ≤ 480 px high: small
-avatar and minimap, camera buttons two by two, unlabeled social bars, Menu and clock in one row,
+avatar and minimap, camera buttons three to a row, unlabeled social bars, Menu and clock in one row,
 chat starts closed, windows fill the screen and scroll inside, controls ≥ 40 px, toasts wait while
 a window is open. Tables of scenarios become cards. Nothing may overflow the window
 (`tools/smoke-mobile.mjs` checks this).

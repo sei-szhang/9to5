@@ -1305,3 +1305,17 @@
   border-radius: 2px;
   background: currentcolor;
 }
+
+/* Something new behind this menu line (SCR-1031). */
+.play__mark {
+  display: inline-block;
+  min-width: 1.1em;
+  margin-left: var(--space-2);
+  border-radius: 0.6em;
+  background: #d9534f;
+  color: #fff;
+  text-align: center;
+}
+.ww-cal__invite {
+  margin: 0;
+}

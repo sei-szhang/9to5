@@ -1780,3 +1780,26 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   content validator uses it.
 - Reason: human asked.
 - Impact on other modules / phases: `app` diagnostics and `tools/spikes`.
+
+## SCR-1030: Objectives and tasks are tracked on screen
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md §4.
+- Change: under the player block a tracker shows today's objectives as bars (limits only once
+  broken, bonus goals not at all) and the open epics and tasks by name. Clicking it opens the task
+  list. A button beside the minimap's hides and shows it. The menu line reads **Tasks (n)**, n
+  being the open tasks.
+- Reason: human asked not to have to reopen the task list to know what to do.
+- Impact on other modules / phases: `game` only. No data format changes.
+
+## SCR-1031: A new meeting invitation is marked
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md §4.
+- Change: while an invitation waits that is not answered, not opened in the Inbox and not seen in
+  the Calendar, **!** stands beside **Calendar** in the menu and on the Menu button. The Calendar
+  names the invitations still waiting in the Inbox.
+- Reason: human asked for new meetings to be marked.
+- Impact on other modules / phases: `game` only.

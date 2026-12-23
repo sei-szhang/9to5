@@ -65,6 +65,9 @@ scorecard) keeps the unit in the cell.
 
 Pages have a header with "‹ back" and a large title, and, where a screen needs one, a narrow lead paragraph (Play and the Scenario Inspector have none).
 
+The pictures below are retaken with `npm run screenshots ui/<name>`; every picture that shows the game
+is listed in `tools/pictures.mjs`.
+
 ![Main menu](ui/main-menu.jpg)
 ![Play lobby](ui/play-lobby.jpg)
 ![Variant popup](ui/variant-popup.jpg)

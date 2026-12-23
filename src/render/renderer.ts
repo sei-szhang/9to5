@@ -40,6 +40,7 @@ import {
 } from "./picking";
 import { WindowMeshes, WINDOW_COLORS } from "./windows";
 import { PictureMeshes } from "./pictures";
+import { CollectibleSprites, type CollectibleVisual } from "./collectibles";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
 import { FurnishingLayer, type SceneDecor, type SurfaceFinishes } from "./furnishings";
@@ -126,6 +127,10 @@ export interface RenderHandle {
   setDecor(decor: SceneDecor): void;
   /** The items that get an exclamation mark overhead; call before the first floor loads. */
   setUsables(items: readonly Usable[]): void;
+  /** What can be found, on every floor (SCR-1070). */
+  setCollectibles(items: readonly CollectibleVisual[]): void;
+  /** The collectibles that have been picked up, so no longer show. */
+  setCollected(ids: ReadonlySet<string>): void;
   /** Which usable items carry a quest mark, by item id. */
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
   /** The weekday (0 = Monday): pictures and furnishings can be there on some days only (SCR-1062). */
@@ -225,6 +230,9 @@ class ThreeRenderer implements RenderHandle {
   private connectorLabels: ConnectorLabels | undefined;
   private useMarks: UseMarks | undefined;
   private usables: readonly Usable[] = [];
+  private collectibles: readonly CollectibleVisual[] = [];
+  private collected: ReadonlySet<string> = new Set();
+  private collectibleSprites: CollectibleSprites | undefined;
   private marks: ReadonlyMap<string, OverheadMark> = new Map();
   private ceiling: THREE.Mesh | undefined;
   private readonly outdoors = outdoorGround();
@@ -295,6 +303,15 @@ class ThreeRenderer implements RenderHandle {
 
   windowCount(): number {
     return this.windows?.count ?? 0;
+  }
+
+  setCollectibles(items: readonly CollectibleVisual[]): void {
+    this.collectibles = items;
+  }
+
+  setCollected(ids: ReadonlySet<string>): void {
+    this.collected = ids;
+    this.collectibleSprites?.setCollected(ids);
   }
 
   setUsables(items: readonly Usable[]): void {
@@ -412,6 +429,13 @@ class ThreeRenderer implements RenderHandle {
     );
     this.useMarks.setHidden(this.hiddenRooms);
     group.add(this.useMarks.group);
+    this.collectibleSprites = new CollectibleSprites(
+      this.collectibles.filter((c) => c.floorId === model.floorId),
+      this.elevation,
+    );
+    this.collectibleSprites.setHidden(this.hiddenRooms);
+    this.collectibleSprites.setCollected(this.collected);
+    group.add(this.collectibleSprites.group);
     this.ceiling = ceilingPlane(g.slabs, this.elevation + model.wallHeightM);
     this.ceiling.visible = Boolean(this.firstPerson);
     group.add(this.ceiling);
@@ -445,10 +469,12 @@ class ThreeRenderer implements RenderHandle {
     this.animateDoors(frame.dt);
     this.updateChatCone(frame.dt);
     this.furnish.update(frame.dt);
+    this.collectibleSprites?.update(frame.dt);
     this.updateSight();
     const highlight = this.connectorLabels?.ringAt(frame.highlight) ?? frame.highlight;
     placeRing(this.highlightRing, highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
+    this.useMarks?.tick(performance.now());
     this.pathDots.show(frame.route ?? [], this.elevation + 0.019);
     this.renderer.render(this.scene, this.camera);
     this.frameMs = performance.now() - start;
@@ -667,6 +693,7 @@ class ThreeRenderer implements RenderHandle {
     this.hiddenRooms = hidden;
     this.furnish.setHidden(hidden);
     this.useMarks?.setHidden(hidden);
+    this.collectibleSprites?.setHidden(hidden);
     this.pictures?.setHidden(hidden);
     for (const [id, overlay] of this.roomOverlays) overlay.visible = hidden.has(id);
     const m = new THREE.Matrix4();
@@ -1030,6 +1057,8 @@ class ThreeRenderer implements RenderHandle {
     this.doorFrames = undefined;
     this.useMarks?.dispose();
     this.useMarks = undefined;
+    this.collectibleSprites?.dispose();
+    this.collectibleSprites = undefined;
     this.ceiling = undefined;
     this.doorBatches = [];
     this.propRooms = [];

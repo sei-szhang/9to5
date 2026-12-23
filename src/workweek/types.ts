@@ -123,6 +123,7 @@ export interface ScenarioPaths {
   readonly sounds?: string;
   readonly socialQuestionBank?: string;
   readonly endings?: string;
+  readonly collectibles?: string;
 }
 
 /**
@@ -304,6 +305,8 @@ export interface DoorAccess {
   readonly access: "locked" | "unlocked";
   /** When a locked door unlocks by itself. */
   readonly unlocksAt?: DayTime;
+  /** A task whose acceptance unlocks the door at once (SCR-1010). */
+  readonly unlocksOnAccept?: string;
 }
 
 /** One floor of an Access element. */
@@ -331,6 +334,8 @@ export interface AccessConfig {
 export type EndingCondition =
   | { readonly kind: "choice"; readonly promptId: string; readonly choiceId: string }
   | { readonly kind: "task"; readonly taskId: string }
+  /** Every item of a collectible set has been found, in this or an earlier run (SCR-1072). */
+  | { readonly kind: "collection"; readonly setId: string }
   | { readonly kind: "epic"; readonly epicId: string }
   | { readonly kind: "reputation" | "pp"; readonly min?: number; readonly max?: number }
   | {
@@ -339,6 +344,37 @@ export type EndingCondition =
       readonly min?: number;
       readonly max?: number;
     };
+
+/** One thing hidden in the building (SCR-1070). */
+export interface Collectible {
+  readonly id: string;
+  readonly name: string;
+  /** Shown in the inventory until it is found. */
+  readonly hint: string;
+  /** Shown once it has been found. */
+  readonly flavor: string;
+  readonly imageId: string;
+  readonly floorId: string;
+  readonly spaceId: string;
+  /** Plan meters; else `atPct`, percent of the room's bounding box (default the middle). */
+  readonly at?: readonly [number, number];
+  readonly atPct?: readonly [number, number];
+}
+
+/** A group of collectibles; finishing it can add a line to an ending. */
+export interface CollectibleSet {
+  readonly id: string;
+  readonly name: string;
+  readonly items: readonly Collectible[];
+}
+
+/** `9to5-collectibles`: what there is to find. */
+export interface CollectiblesConfig {
+  readonly format: "9to5-collectibles";
+  readonly version: 1;
+  readonly id: string;
+  readonly sets: readonly CollectibleSet[];
+}
 
 /** `9to5-endings`: how a variant's week ends, put together from parts (SCR-572). */
 export interface EndingsConfig {
@@ -518,6 +554,8 @@ export type TaskActivity =
       readonly pickupKey: string;
       readonly recipientKey: string;
       readonly itemLabel: string;
+      /** A picture of the item for the inventory, from the image bank (SCR-1073). */
+      readonly itemImageId?: string;
     }
   | {
       readonly type: "trivia";
@@ -665,6 +703,8 @@ export interface ScenarioFiles {
   readonly access?: AccessConfig | undefined;
   /** The texts a finished week ends with (SCR-572); absent: the scorecard alone. */
   readonly endings?: EndingsConfig | undefined;
+  /** Things hidden in the building (SCR-1070). */
+  readonly collectibles?: CollectiblesConfig | undefined;
   readonly decorationBank: DecorationBank | undefined;
   readonly imageBank: ImageBank | undefined;
   readonly pictures: PictureLayout | undefined;

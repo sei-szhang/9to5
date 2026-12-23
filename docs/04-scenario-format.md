@@ -47,7 +47,7 @@ content/user/my-office/
     variants.json            the variants (where and how a run plays, with which elements)
     avatars.json             the avatars (who the player can be)
     setup.json  furnishings.json  player-schedule-setup.json
-    gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json
+    gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json  collectibles.json
     sounds.json
 ```
 
@@ -241,7 +241,8 @@ that object. A variant's `config.endings` names a `9to5-endings` file:
 `headlines` (`id`, `title`, `text?`, `when?`; the first match is shown, the last has no `when`) and
 `lines` (`id`, `text`, `when?`; every match is shown). `when` lists conditions that must all hold:
 `choice` (`promptId`, `choiceId`), `task` (`taskId`), `epic` (`epicId`), `reputation` or `pp`
-(`min?`, `max?`; PP of the whole week) and `social` (`axis`, `min?`, `max?`). The ending shows on the
+(`min?`, `max?`; PP of the whole week), `social` (`axis`, `min?`, `max?`) and `collection` (`setId`: every
+item of the set found, in this run or an earlier one). The ending shows on the
 last day's scorecard when that day is passed.
 
 A file the package names
@@ -263,6 +264,15 @@ scenario carries no file: `game-sudoku` (both sizes), `game-inbox-sort`, `game-c
 `game-coffee-run`, `game-spot-the-typo` and `game-calendar-tetris`
 (`tools/make-game-props.mjs`, `src/game/props/`). Any furnishing may hold a game, with or without
 one of these models.
+
+### Collectibles
+
+A variant's `config.collectibles` names a `9to5-collectibles` file: `sets` (`id`, `name`, `items`).
+Each item has `id`, `name`, `hint` (shown until it is found), `flavor` (shown after), `imageId` (an
+image bank picture), `floorId`, `spaceId` and `at` (plan meters) or `atPct` (percent of the room's
+box; the middle when both are left out). It must lie in its room where the player can get close
+enough to pick it up (doc 05 §12). A `fetch` activity may name `itemImageId`, the inventory picture
+of its item.
 
 The setup's optional `minigameText` gives games the scenario's own words: entries of `gameType`,
 `title` (up to 40 characters) and `line` (up to 100). `"minigameLogo": true` shows the picture
@@ -286,7 +296,7 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | furnishings.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
-| access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
+| access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
 | social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the coworker says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
 | people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices, optional `insight` | Personality or person IDs, follow-up pool IDs, and picture IDs |
@@ -301,7 +311,8 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt, optional `credit` (who made it) | None |
 | sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
-| endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts |
+| endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
+| collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan

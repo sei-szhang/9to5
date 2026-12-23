@@ -64,6 +64,8 @@ export function CharacterSheet(props: {
   readonly player: PlayerCard;
   readonly run: WorkWeekRun | undefined;
   readonly stats: RunStats;
+  /** The image bank's pictures by id. */
+  readonly images: ReadonlyMap<string, string> | undefined;
   /** Names a floor and room, for the inventory log. */
   readonly placeOf: PlaceOf;
   readonly onClose: () => void;
@@ -103,7 +105,9 @@ export function CharacterSheet(props: {
         </div>
         {tab === "identity" ? <IdentityTab player={player} run={run} /> : null}
         {tab === "stats" ? <StatsTable stats={stats} run={run} /> : null}
-        {tab === "inventory" ? <InventoryTab run={run} placeOf={props.placeOf} /> : null}
+        {tab === "inventory" ? (
+          <InventoryTab run={run} images={props.images} placeOf={props.placeOf} />
+        ) : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
       </div>
     </AppWindow>

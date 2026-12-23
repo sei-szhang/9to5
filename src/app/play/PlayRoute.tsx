@@ -13,6 +13,7 @@ import {
 import type { Scenario } from "../../workweek";
 import {
   folderById,
+  loadProgress,
   loadBrowserFolders,
   openFolder,
   packageOf,
@@ -73,7 +74,8 @@ async function loadState(
       "play",
       `Playing scenario ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
     );
-    const state = withProgress(services, buildingId, opened, seed);
+    const { found } = await loadProgress(services.storage, buildingId);
+    const state = withProgress(services, buildingId, opened, seed, found);
     const title = packageOf(folder)?.name;
     return state.t === "ready" && title !== undefined ? { ...state, title } : state;
   }
@@ -92,6 +94,7 @@ function withProgress(
   id: string,
   opened: OpenedFolder,
   seed: number,
+  found: readonly string[] | undefined,
 ): LoadState {
   const state = stateOf(opened, seed);
   const variant = opened.kind === "scenario" ? opened.scenario.variant?.id : undefined;
@@ -99,7 +102,7 @@ function withProgress(
   const warn = (text: string): void => {
     services.status.notify("warning", text);
   };
-  return { ...state, progress: runProgress(services.storage, warn, { id, variant }) };
+  return { ...state, progress: runProgress(services.storage, warn, { id, variant }, found) };
 }
 
 /** Loads a building by id and starts Play mode (FR-APP-02). */

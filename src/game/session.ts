@@ -319,6 +319,13 @@ export interface SessionOptions {
   readonly onSpot?: (id: string) => void;
   /** The player uses a pickup (a shelf or parcel a fetch task names) within reach (SCR-190). */
   readonly onPickup?: (id: string) => void;
+  /** True once a collectible is out of the world (SCR-1070). */
+  readonly collected?: (id: string) => boolean;
+  /** How much of a floor has been explored (SCR-1075). */
+  readonly explored?: (
+    floorId: string,
+  ) =>
+    { readonly seen: number; readonly total: number; readonly left: readonly string[] } | undefined;
   /** The player is now in this room (SCR-190: room recipients of a fetch task). */
   readonly onEnterRoom?: (floorId: string, roomId: string) => void;
   /** The player moved or clicked somewhere themselves: auto play lets go. */
@@ -450,6 +457,8 @@ export class GameSession {
     });
     if (options.scene) this.renderer.setDecor(options.scene.decor);
     this.renderer.setUsables(usables(this.station, this.models, options.scene));
+    this.renderer.setCollectibles(options.scene?.collectibles ?? []);
+    this.syncCollected();
     this.eyeHeightM = eyeHeightM(options.scene?.decor.playerLook);
     // The start floor's map is known from the beginning.
     this.discovery.visitFloor(spawn.floorId);
@@ -933,14 +942,34 @@ export class GameSession {
   private pickupNear(p: Vec2, radius: number): Spot | undefined {
     let best: { spot: Spot; d: number } | undefined;
     const { pickups = [], readables = [] } = this.options.scene ?? {};
-    for (const spot of [...pickups, ...readables]) {
+    const hidden = this.lyingCollectibles();
+    for (const spot of [...pickups, ...readables, ...hidden]) {
       if (spot.floorId !== this.sim.model.floorId || !onDay(spot.days, this.day)) continue;
       // A picture is looked at from its own room, not through the wall behind it.
-      if (readables.includes(spot) && roomAt(this.sim.model, p)?.id !== spot.roomId) continue;
+      const ownRoom = readables.includes(spot) || hidden.some((h) => h === spot);
+      if (ownRoom && roomAt(this.sim.model, p)?.id !== spot.roomId) continue;
       const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
       if (d <= radius && (!best || d < best.d)) best = { spot, d };
     }
     return best?.spot;
+  }
+
+  /** The collectibles still lying where they were put. */
+  private lyingCollectibles(): readonly Spot[] {
+    const collected = this.options.collected;
+    return (this.options.scene?.collectibles ?? []).filter((c) => !collected?.(c.id));
+  }
+
+  /** How much of a floor has been explored, for the map. */
+  exploredOn(floorId: string): ReturnType<NonNullable<SessionOptions["explored"]>> {
+    return this.options.explored?.(floorId);
+  }
+
+  /** Takes picked up collectibles out of the world (and puts them back after a restore). */
+  syncCollected(): void {
+    const all = this.options.scene?.collectibles ?? [];
+    const collected = this.options.collected;
+    this.renderer.setCollected(new Set(all.filter((c) => collected?.(c.id)).map((c) => c.id)));
   }
 
   private lastRoom: string | undefined;

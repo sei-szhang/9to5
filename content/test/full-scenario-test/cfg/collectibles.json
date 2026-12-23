@@ -1,0 +1,58 @@
+{
+  "format": "9to5-collectibles",
+  "version": 1,
+  "id": "fst-collectibles",
+  "sets": [
+    {
+      "id": "old-toy",
+      "name": "The broken toy",
+      "items": [
+        {
+          "id": "brass-gear",
+          "name": "Brass gear",
+          "hint": "Where people stop for coffee.",
+          "flavor": "It still smells faintly of toast.",
+          "imageId": "toy-gear",
+          "floorId": "f1-floor",
+          "spaceId": "f1-kitchen",
+          "atPct": [
+            80,
+            20
+          ]
+        },
+        {
+          "id": "windup-key",
+          "name": "Wind-up key",
+          "hint": "Paper clips live near it.",
+          "flavor": "Someone wound it one turn too far.",
+          "imageId": "toy-key",
+          "floorId": "f1-floor",
+          "spaceId": "f1-storage",
+          "at": [
+            26.5,
+            11.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-things",
+      "name": "Lost property",
+      "items": [
+        {
+          "id": "lost-mug",
+          "name": "Lost mug",
+          "hint": "A long table and nobody at it.",
+          "flavor": "Says WORLD'S OKAYEST BOSS.",
+          "imageId": "toy-mug",
+          "floorId": "f1-floor",
+          "spaceId": "f1-conference",
+          "atPct": [
+            20,
+            80
+          ]
+        }
+      ]
+    }
+  ]
+}

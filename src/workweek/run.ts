@@ -1,4 +1,5 @@
 import { endingOf, type Ending } from "./endings";
+import { collectiblesOf, completeSets } from "./collectibles";
 import { objectDifficulty, objectGameTask } from "./object-tasks";
 import {
   dayReport,
@@ -8,7 +9,7 @@ import {
   type VariantRules,
 } from "./objectives";
 import { onDay, Rng, type PersonLookInput } from "../core";
-import { AccessState, type Unlocked } from "./access";
+import { AccessState, type Unlocked, firstOffers } from "./access";
 import { puzzlePool, triviaPool } from "./check";
 import {
   boostedProbability,
@@ -91,6 +92,7 @@ import {
   type TaskDefinition,
   type TriviaQuestion,
   type SudokuPuzzle,
+  type Collectible,
   type ObjectTask,
   type Difficulty,
 } from "./types";
@@ -300,6 +302,8 @@ export interface ObjectOffer {
 
 /** One line of the inventory log: what happened to a fetched item, when and where (SCR-340). */
 export interface InventoryEntry {
+  /** The item\'s own picture, when its task names one. */
+  readonly imageId?: string | undefined;
   readonly action: "picked-up" | "delivered" | "dropped";
   /** Week minute. */
   readonly minute: number;
@@ -380,6 +384,8 @@ export interface Earning {
  */
 export interface RunSnapshot {
   readonly inventory?: InventoryEntry[];
+  readonly entered?: Set<string>;
+  readonly picked?: Set<string>;
   readonly inbox: InboxMessage[];
   readonly offers: Map<string, Offer>;
   readonly attempts: Map<string, TaskAttempt>;
@@ -501,6 +507,36 @@ function chainOrder(tasks: readonly TaskDefinition[]): TaskDefinition[] {
   return [...out];
 }
 
+/** EP for the first time a room is entered, and for having entered every room of a floor (SCR-1075). */
+export const DISCOVERY_EP = { room: 1, floor: 5 } as const;
+
+/** A room, or a whole floor, the player has just explored. */
+export interface Discovered {
+  readonly kind: "room" | "floor";
+  readonly floorId: string;
+  readonly ep: number;
+}
+
+/** One place of a collectible set as the inventory shows it. */
+export interface CollectibleSlot {
+  readonly item: Collectible;
+  /** Picked up in this run, so gone from the world. */
+  readonly here: boolean;
+  /** Found at some time, in this run or an earlier one. */
+  readonly found: boolean;
+}
+
+/** What picking a collectible up shows. */
+export interface CollectibleFind {
+  readonly item: Collectible;
+  readonly set: string;
+  /** Never found before, in any run. */
+  readonly first: boolean;
+  /** Items of the set found so far, over all runs. */
+  readonly got: number;
+  readonly total: number;
+}
+
 /** Stable 32-bit hash of a string (FNV-1a), for per-event random streams. */
 export function hashString(s: string): number {
   let h = 0x811c9dc5;
@@ -537,6 +573,14 @@ export class WorkWeekRun {
   /** The room the player entered last, for the inventory log. */
   private playerRoom: { floorId: string; spaceId: string } | undefined;
   reputation: number;
+  /** Rooms the player has been in, as `floorId/spaceId` (SCR-1075). */
+  private readonly entered = new Set<string>();
+  /** Collectibles picked up in this run (SCR-1070). */
+  private readonly picked = new Set<string>();
+  /** Every collectible ever found: the scenario's records, not part of a day's save. */
+  private readonly record = new Set<string>();
+  private readonly discoveredListeners = new Set<(d: Discovered) => void>();
+  private readonly foundListeners = new Set<(id: string) => void>();
   /** Auto play had the wheel at some point: the run earns no EP and sets no records. */
   autoplayed = false;
   /** LLM replies received in chat (local chat and AI Chat); the end-of-day scorecard reads it. */
@@ -600,6 +644,8 @@ export class WorkWeekRun {
     names?: ReadonlyMap<string, string>,
     /** The variant's starting values and daily objectives (SCR-530). */
     readonly variantRules: VariantRules = {},
+    /** The rooms of each floor that count as explorable ({@link explorableRooms}). */
+    private readonly rooms: ReadonlyMap<string, readonly string[]> = new Map(),
   ) {
     this.helpCooldownMinutes =
       helpCooldownHours === undefined
@@ -608,7 +654,13 @@ export class WorkWeekRun {
     this.reputation = variantRules.start?.reputation ?? files.rules.reputation.start;
     this.social = { ...this.social, ...variantRules.start?.social } as Record<SocialAxis, number>;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
-    this.access = new AccessState(files.access, files.taskBank, names, files.dialogueBank.prompts);
+    this.access = new AccessState(
+      files.access,
+      files.taskBank,
+      names,
+      files.dialogueBank.prompts,
+      firstOffers(files),
+    );
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
@@ -650,6 +702,94 @@ export class WorkWeekRun {
   onCompleted(fn: (a: TaskAttempt) => void): () => void {
     this.completedListeners.add(fn);
     return () => this.completedListeners.delete(fn);
+  }
+
+  /** Calls `fn` when a room or a whole floor is explored for the first time (SCR-1075). */
+  onDiscovered(fn: (d: Discovered) => void): () => void {
+    this.discoveredListeners.add(fn);
+    return () => this.discoveredListeners.delete(fn);
+  }
+
+  /** Calls `fn` with each collectible found for the first time ever; returns the unsubscribe. */
+  onFound(fn: (id: string) => void): () => void {
+    this.foundListeners.add(fn);
+    return () => this.foundListeners.delete(fn);
+  }
+
+  /** The rooms of a floor explored so far, of those that can be; undefined when none count. */
+  exploredOn(floorId: string): { seen: number; total: number; left: string[] } | undefined {
+    const rooms = this.rooms.get(floorId) ?? [];
+    if (rooms.length === 0) return undefined;
+    const left = rooms.filter((id) => !this.entered.has(`${floorId}/${id}`));
+    return { seen: rooms.length - left.length, total: rooms.length, left };
+  }
+
+  /** Pays the first visit of a room and of a floor's last room. The start room pays nothing. */
+  private explore(floorId: string, spaceId: string): void {
+    const key = `${floorId}/${spaceId}`;
+    if (this.entered.has(key)) return;
+    const first = this.entered.size === 0;
+    this.entered.add(key);
+    if (!first) this.payDiscovery("room", floorId, `room:${key}`);
+    const all = this.exploredOn(floorId);
+    if (all?.left.length === 0 && this.rooms.get(floorId)?.includes(spaceId))
+      this.payDiscovery("floor", floorId, `floor:${floorId}`);
+    this.changed();
+  }
+
+  private payDiscovery(kind: Discovered["kind"], floorId: string, source: string): void {
+    const ep = DISCOVERY_EP[kind];
+    this.earnings.push({ day: this.today().day, ep, pp: 0, source });
+    for (const fn of this.discoveredListeners) fn({ kind, floorId, ep });
+  }
+
+  // --- Collectibles (SCR-1070) ---
+
+  /** Brings in what earlier runs of the scenario found. */
+  loadRecord(ids: Iterable<string>): void {
+    for (const id of ids) this.record.add(id);
+    this.changed();
+  }
+
+  /** True while the collectible is out of the world: picked up in this run. */
+  collected(id: string): boolean {
+    return this.picked.has(id);
+  }
+
+  /** Every set with its places, for the inventory. */
+  collections(): { id: string; name: string; slots: CollectibleSlot[] }[] {
+    return (this.files.collectibles?.sets ?? []).map((s) => ({
+      id: s.id,
+      name: s.name,
+      slots: s.items.map((item) => ({
+        item,
+        here: this.picked.has(item.id),
+        found: this.record.has(item.id) || this.picked.has(item.id),
+      })),
+    }));
+  }
+
+  /** Picks up collectible `id`; undefined for none such or one already picked up in this run. */
+  takeCollectible(id: string): CollectibleFind | undefined {
+    const item = collectiblesOf(this.files.collectibles).find((c) => c.id === id);
+    if (!item || this.picked.has(id)) return undefined;
+    const first = !this.record.has(id);
+    this.picked.add(id);
+    this.record.add(id);
+    if (first) for (const fn of this.foundListeners) fn(id);
+    this.changed();
+    return this.findOf(id, first);
+  }
+
+  /** What the popup of a picked up collectible shows. */
+  findOf(id: string, first: boolean): CollectibleFind | undefined {
+    for (const s of this.files.collectibles?.sets ?? []) {
+      const item = s.items.find((c) => c.id === id);
+      if (!item) continue;
+      const got = s.items.filter((c) => this.record.has(c.id)).length;
+      return { item, set: s.name, first, got, total: s.items.length };
+    }
+    return undefined;
   }
 
   /** Calls `fn` when a work conversation is answered (it earned EP); returns the unsubscribe. */
@@ -1048,6 +1188,13 @@ export class WorkWeekRun {
     return this.earnings.reduce((s, e) => s + e.ep, 0);
   }
 
+  /** The part of {@link ep} that came from exploring rooms and floors. */
+  get discoveryEp(): number {
+    return this.earnings
+      .filter((e) => e.source.startsWith("room:") || e.source.startsWith("floor:"))
+      .reduce((s, e) => s + e.ep, 0);
+  }
+
   /** Total PP earned. */
   get pp(): number {
     return this.earnings.reduce((s, e) => s + e.pp, 0);
@@ -1165,6 +1312,8 @@ export class WorkWeekRun {
       ambientCount: this.ambientCount,
       earnings: this.earnings,
       inventory: this.inventory,
+      entered: this.entered,
+      picked: this.picked,
       aiMessages: this.aiMessages,
       autoplayed: this.autoplayed,
       social: this.social,
@@ -1195,7 +1344,7 @@ export class WorkWeekRun {
     this.inbox.splice(0, this.inbox.length, ...s.inbox);
     this.earnings.splice(0, this.earnings.length, ...s.earnings);
     this.inventory.splice(0, this.inventory.length, ...(s.inventory ?? []));
-    this.playerRoom = undefined;
+    this.restoreExploration(s);
     refill(this.offers, s.offers);
     refill(this.attempts, s.attempts);
     refill(this.objectGames, s.objectGames ?? new Map<string, TaskAttempt>());
@@ -1224,6 +1373,15 @@ export class WorkWeekRun {
     this.lastStatus.clear();
     this.syncMeetings(false);
     this.changed();
+  }
+
+  /** Puts back the rooms entered and collectibles picked up; the player's room is found again. */
+  private restoreExploration(s: RunSnapshot): void {
+    this.playerRoom = undefined;
+    this.entered.clear();
+    for (const key of s.entered ?? []) this.entered.add(key);
+    this.picked.clear();
+    for (const id of s.picked ?? []) this.picked.add(id);
   }
 
   /** Adds `delta` to Reputation within the rules' range, keeping the day's lowest value. */
@@ -1803,6 +1961,7 @@ export class WorkWeekRun {
       ...puzzle,
     };
     this.attempts.set(offerId, attempt);
+    this.announce(this.access.accepted(offer.task.id));
     this.changed();
     return attempt;
   }
@@ -2040,6 +2199,7 @@ export class WorkWeekRun {
       reputation: this.reputation,
       social: this.social,
       pp: this.pp,
+      collections: completeSets(this.files.collectibles, this.record),
     });
   }
 
@@ -2221,6 +2381,12 @@ export class WorkWeekRun {
     return act.type === "fetch" ? act.itemLabel : undefined;
   }
 
+  /** The image bank picture of a fetch task's item, when it names one (SCR-1073). */
+  itemImage(a: TaskAttempt): string | undefined {
+    const act = a.offer.task.activity;
+    return act.type === "fetch" ? act.itemImageId : undefined;
+  }
+
   /** Turns in every carried item addressed to `coworkerId`; returns the finished attempts. */
   turnIn(coworkerId: string): TaskAttempt[] {
     const keys = new Set(this.personKeyOf(coworkerId));
@@ -2240,6 +2406,7 @@ export class WorkWeekRun {
    */
   enterRoom(floorId: string, spaceId: string): TaskAttempt[] {
     this.playerRoom = { floorId, spaceId };
+    this.explore(floorId, spaceId);
     const rooms = new Set(
       this.files.setup.roomBindings
         .filter((b) => b.floorId === floorId && b.spaceId === spaceId)
@@ -2259,6 +2426,7 @@ export class WorkWeekRun {
       action,
       minute: this.now,
       item: this.itemLabel(a) ?? "item",
+      ...(this.itemImage(a) === undefined ? {} : { imageId: this.itemImage(a) }),
       task: a.offer.task.title,
       ...this.playerRoom,
       ...(to === undefined ? {} : { to }),

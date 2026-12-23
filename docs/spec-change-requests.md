@@ -2137,6 +2137,50 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked.
 - Impact on other modules / phases: `app` only.
 
+## SCR-1010: A door that opens when a task is accepted
+
+- Date / milestone: 2026-12-23 / new-player feedback.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (access.json), 05-gameplay.md §6, the access schema.
+- Change: a locked door may name a task in `unlocksOnAccept`. Accepting it unlocks the door for the
+  run; so does the deadline of the task's first offer. Only tasks offered by mail or by a coworker
+  count. The softlock check knows this kind of opening, and the computer's mark pulses while a door
+  waits for a mail task. Launch Week's desk room uses it for "Say hello to Nell".
+- Reason: human asked; a new player who walked away without accepting a task was lost.
+- Impact on other modules / phases: access schema gains an optional field and now uses the task
+  bank; old files load unchanged.
+
+## SCR-1070: Collectibles hidden in the building
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (Collectibles), 05-gameplay.md §12.
+- Change: a new optional Manifest element `9to5-collectibles` (sets of items with a hint, a flavor
+  text, a picture and a place); an ending condition `collection`; an optional `itemImageId` on a
+  fetch activity. A new test scenario, "Test: Collectibles and discovery".
+- Reason: human asked for reasons to explore.
+- Impact on other modules / phases: schemas, checks, Create from AI, editor, renderer, inventory.
+
+## SCR-1071: Collectibles are a record across runs
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §12, 03-data-model.md (scenario progress `found`).
+- Change: scenario progress keeps the ids ever found, saved at once. The Play lobby has a
+  Collectibles column, the Reset tab clears it, and moving a scenario to disk carries it.
+- Reason: human: finding a new one should be meaningful.
+- Impact on other modules / phases: progress files gain an optional field; old ones load.
+
+## SCR-1072: Exploring rooms pays EP and fills a bar per floor
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §12.
+- Change: 1 EP per newly entered room, 5 EP per full floor, a bar and shaded unvisited rooms on the
+  full map.
+- Reason: human liked a discovery bar tracked on the map.
+- Impact on other modules / phases: a run's EP now includes this.
+
 ## SCR-1053: A scenario's own words in minigames
 
 - Date / milestone: 2026-12-23 / feedback wave.

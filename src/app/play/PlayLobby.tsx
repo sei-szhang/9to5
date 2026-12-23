@@ -15,6 +15,7 @@ import {
   packageOf,
   resetEp,
   resetPp,
+  resetFound,
   loadProgress,
   rowBadge,
   scenarioFilter,
@@ -45,7 +46,7 @@ export function PlayLobby({
   const filter = scenarioFilter.value;
   const all = useScenarios(storage, version);
   const rows = filterRows(all, filter);
-  const played = useLastPlayed(storage, all);
+  const records = useRecords(storage, all);
   const chooseVariant = useVariantPopup(storage, modals);
   const bump = (): void => {
     setVersion((v) => v + 1);
@@ -93,8 +94,12 @@ export function PlayLobby({
         <ScenarioTable
           rows={rows}
           lobby={cells}
+          found={new Map([...records].map(([id, p]) => [id, p.found]))}
           badge={(row) => (
-            <BadgeIcon badge={rowBadge(row, played.get(row.id))} loaded={played.has(row.id)} />
+            <BadgeIcon
+              badge={rowBadge(row, records.get(row.id)?.lastPlayed)}
+              loaded={records.has(row.id)}
+            />
           )}
         />
       )}
@@ -161,19 +166,19 @@ function useVariantPopup(
 }
 
 /**
- * When each scenario was last played ("" for never), read from its progress. Rows read later than
- * the first render show no badge until their progress is known.
+ * What each scenario remembers, read from its progress. Rows read later than the first render show
+ * no badge or count until theirs is known.
  */
-function useLastPlayed(
+function useRecords(
   storage: StoragePort,
   rows: readonly ScenarioSummary[],
-): ReadonlyMap<string, string | undefined> {
-  const [map, setMap] = useState<ReadonlyMap<string, string | undefined>>(new Map());
+): ReadonlyMap<string, ScenarioProgress> {
+  const [map, setMap] = useState<ReadonlyMap<string, ScenarioProgress>>(new Map());
   const key = rows.map((r) => r.id).join("|");
   useEffect(() => {
     let live = true;
     void Promise.all(
-      rows.map(async (r) => [r.id, (await loadProgress(storage, r.id)).lastPlayed] as const),
+      rows.map(async (r) => [r.id, await loadProgress(storage, r.id)] as const),
     ).then((pairs) => {
       if (live) setMap(new Map(pairs));
     });
@@ -382,6 +387,15 @@ function ResetTab(props: {
         >
           Reset EP
         </HoldButton>{" "}
+        {progress.found ? (
+          <HoldButton
+            onHold={() => {
+              props.onApply(resetFound(progress));
+            }}
+          >
+            Reset collectibles
+          </HoldButton>
+        ) : null}{" "}
         <HoldButton
           onHold={() => {
             props.onApply(resetPp(progress));

@@ -25,7 +25,7 @@ describe("Launch Week, played from Monday to Friday", () => {
     expect(bot.week()).toEqual(ALL_DAYS);
     expect(bot.trouble).toEqual([]);
     expect(Math.max(...bot.finished)).toBeLessThan(FIVE_PM);
-    expect([bot.g.run.ep, bot.g.run.pp]).toEqual([239, 483]);
+    expect([bot.g.run.ep - bot.g.run.discoveryEp, bot.g.run.pp]).toEqual([239, 483]);
     expect(bot.g.run.ending()?.lines).toHaveLength(5);
   });
 
@@ -115,6 +115,24 @@ describe("Launch Week's social questions", () => {
 });
 
 describe("Launch Week's locks", () => {
+  it("keeps a new player at the desk until they accept Nell's errand, on each new Monday", () => {
+    const g = new Playtest(launchWeek());
+    const door = "f1-door-desk";
+    expect(g.walkToRoom("f1-floor", "f1-corridor-north")).toBe(false);
+    expect(g.notices.at(-1)).toContain("Check your computer and accept “Say hello to Nell”");
+    expect(g.run.access.awaitsMail()).toBe(true);
+    const morning = g.run.snapshot();
+    expect(g.walkToComputer()).toBe(true);
+    g.useComputer();
+    g.accept("mon-hello-nell");
+    expect(g.run.access.isLocked(door)).toBe(false);
+    expect(g.run.access.awaitsMail()).toBe(false);
+    expect(g.walkToRoom("f1-floor", "f1-corridor-north")).toBe(true);
+    // Trying Monday again brings the lock back.
+    g.run.restore(morning);
+    expect(g.run.access.isLocked(door)).toBe(true);
+  });
+
   it("open by themselves in time for the day that needs them", () => {
     const g = new Playtest(launchWeek());
     const locked = (id: string): boolean => g.run.access.isLocked(id);

@@ -43,6 +43,8 @@ export {
 } from "./furnishings";
 export type { CoworkerBadge } from "./badge";
 export type { OverheadMark, Usable } from "./use-marks";
+export { COMPUTER_CALL } from "./use-marks";
 export type { PictureVisual } from "./pictures";
+export type { CollectibleVisual } from "./collectibles";
 export { Character } from "./character";
 export { modelPortrait } from "./portrait";

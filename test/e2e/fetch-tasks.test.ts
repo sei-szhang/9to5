@@ -65,12 +65,12 @@ describe("Fetch tasks", () => {
     expect(g.talkTo("devon-at-office")?.turnInTasks).toEqual([]);
     expect(g.run.turnIn("devon-at-office")).toEqual([]);
     // Mira is the recipient.
-    const ep = g.run.ep;
+    const ep = g.run.ep - g.run.discoveryEp;
     expect(g.walkToCoworker("mira-at-office")).toBe(true);
     expect(g.talkTo("mira-at-office")?.turnInTasks.map((a) => a.id)).toEqual([id]);
     expect(g.run.turnIn("mira-at-office").map((a) => a.id)).toEqual([id]);
     expect(g.tasks("completed").map((a) => a.id)).toEqual([id]);
-    expect(g.run.ep).toBe(ep + 3);
+    expect(g.run.ep - g.run.discoveryEp).toBe(ep + 3);
     expect(g.run.carried()).toEqual([]);
     expect(g.notifications.at(-1)?.text).toContain("Task complete");
   });
@@ -109,7 +109,7 @@ describe("Fetch tasks", () => {
     expect(g.run.inventory.map((e) => e.action)).toEqual(["picked-up", "dropped"]);
     expect(g.walkToCoworker("mira-at-office")).toBe(true);
     expect(g.run.turnIn("mira-at-office")).toEqual([]);
-    expect(g.run.ep).toBe(0);
+    expect(g.run.ep - g.run.discoveryEp).toBe(0);
   });
 
   it("an expired task drops the item", () => {

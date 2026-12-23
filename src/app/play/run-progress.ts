@@ -4,6 +4,7 @@ import {
   bankedOn,
   markPlayed,
   recordDay,
+  recordFound,
   updateProgress,
   type ScenarioProgress,
 } from "../scenarios/progress";
@@ -18,6 +19,8 @@ export function runProgress(
   storage: StoragePort,
   warn: (text: string) => void,
   run: { readonly id: string; readonly variant: string },
+  /** The collectibles found by earlier runs. */
+  found: readonly string[] = [],
 ): PlayProgress & { readonly settled: () => Promise<void> } {
   const { id, variant } = run;
   let queue: Promise<void> = Promise.resolve();
@@ -29,6 +32,10 @@ export function runProgress(
   };
   write((p) => markPlayed(p, new Date().toISOString()));
   return {
+    found,
+    onFound: (item) => {
+      write((p) => recordFound(p, item));
+    },
     onDayEnd: ({ day, dayEp, pp }) => {
       const at = new Date().toISOString();
       let before = 0;

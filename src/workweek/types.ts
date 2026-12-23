@@ -150,6 +150,17 @@ export interface Setup {
   readonly objectBindings: readonly { readonly key: string; readonly placementId: string }[];
   /** Objects with a task of their own (SCR-1050). */
   readonly objectTasks?: readonly ObjectTask[];
+  /** Shows the desktop's picture faintly behind every minigame (SCR-1054). */
+  readonly minigameLogo?: boolean;
+  /** The scenario's own words inside minigames (SCR-1053). */
+  readonly minigameText?: readonly MinigameText[];
+}
+
+/** A title and a flavor line for one game, shown above its board. */
+export interface MinigameText {
+  readonly gameType: string;
+  readonly title?: string;
+  readonly line?: string;
 }
 
 /** A task an object offers (SCR-1050): only minigames for now. */

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { itemMarks, MINIGAME_TYPES, rulesOf } from "../../src/workweek";
 import { builtinProp } from "../../src/game/props";
+import { minigameLooks } from "../../src/game/minigames/looks";
 import { rewardNotice } from "../../src/game/WorkWeekLayer";
 import { glbJson } from "../../src/workweek/glb";
 import { testScenario } from "../helpers/test-scenario";
@@ -82,6 +83,13 @@ describe("object games", () => {
     g.run.advance(4, 9 * 60);
     expect(g.run.objectOffer(id)).toMatchObject({ fresh: true, ep: 4, difficulty: "hard" });
     expect(g.run.playObject(id)?.game?.level.difficulty).toBe("hard");
+  });
+
+  it("carries the scenario's own words and logo for its games", () => {
+    const g = start();
+    const looks = minigameLooks(g.run, testScenario("test-object-games").images);
+    expect(looks.texts.map((t) => t.gameType)).toEqual(["copier-jam"]);
+    expect(looks.logo).toMatch(/^data:image/);
   });
 
   it("forgets the day's game when the day is played again", () => {

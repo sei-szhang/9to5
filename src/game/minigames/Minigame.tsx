@@ -5,6 +5,7 @@ import { isPractice, rulesOf, type TaskAttempt, type WorkWeekRun } from "../../w
 import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
 import { Board } from "./Board";
+import { GameWords, useBacking } from "./looks";
 
 /** How a try went and what it scored, in a banner. */
 export function GameResult({
@@ -40,6 +41,7 @@ export function Minigame({
 }): JSX.Element | null {
   useRun(run);
   const [asking, setAsking] = useState(false);
+  const backing = useBacking();
   const played = useRef(false);
   // Closing the window in the middle of a game is tiring (SCR-854).
   useEffect(
@@ -57,7 +59,11 @@ export function Minigame({
   if (!active && !(played.current && attempt.status === "completed"))
     return q === undefined ? null : <GameResult quality={q} score={attempt.score} />;
   return (
-    <div class={`mg${active ? "" : " is-over"}`} data-game={g.gameType}>
+    <div
+      class={`mg${active ? "" : " is-over"}${backing.class}`}
+      style={backing.style}
+      data-game={g.gameType}
+    >
       {active ? (
         <div class="mg__head">
           <p>{rules.instruction}</p>
@@ -75,6 +81,7 @@ export function Minigame({
       ) : q === undefined ? null : (
         <GameResult quality={q} score={attempt.score} />
       )}
+      <GameWords gameType={g.gameType} />
       <Board
         key={attempt.id}
         gameType={g.gameType}

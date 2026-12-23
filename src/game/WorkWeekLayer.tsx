@@ -31,6 +31,7 @@ import { socialSummary } from "./chat";
 import type { HudState } from "./session";
 import { CoworkerPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { ObjectPanel } from "./ObjectPanel";
+import { MinigameLooks, minigameLooks } from "./minigames/looks";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import { GoHomeApp } from "./GoHome";
 import type { ComputerApp } from "./ComputerScreen";
@@ -251,48 +252,50 @@ export function WorkWeekLayer(props: {
   return (
     <>
       <UnreadLine unread={run.unread()} />
-      <PausedContext.Provider value={props.paused}>
-        <div class={props.paused ? "ww-inert" : undefined}>
-          <CoworkerDialog
-            run={run}
-            modal={modal}
-            setModal={setModal}
-            llmOn={props.llmOn === true}
-          />
-          {modal?.t === "task" ? (
-            <TaskPanel
+      <MinigameLooks.Provider value={minigameLooks(run, props.images)}>
+        <PausedContext.Provider value={props.paused}>
+          <div class={props.paused ? "ww-inert" : undefined}>
+            <CoworkerDialog
               run={run}
-              attemptId={modal.id}
-              atPlace={modal.atPlace === true}
+              modal={modal}
+              setModal={setModal}
+              llmOn={props.llmOn === true}
+            />
+            {modal?.t === "task" ? (
+              <TaskPanel
+                run={run}
+                attemptId={modal.id}
+                atPlace={modal.atPlace === true}
+                onClose={close}
+              />
+            ) : null}
+            <ThingPanels
+              run={run}
+              modal={modal}
+              images={props.images}
+              objectModel={props.objectModel}
               onClose={close}
             />
-          ) : null}
-          <ThingPanels
-            run={run}
-            modal={modal}
-            images={props.images}
-            objectModel={props.objectModel}
-            onClose={close}
-          />
-          {modal?.t === "calendar" ? (
-            <CalendarPanel
-              key={modal.meetingId ?? ""}
+            {modal?.t === "calendar" ? (
+              <CalendarPanel
+                key={modal.meetingId ?? ""}
+                run={run}
+                focus={modal.meetingId}
+                onClose={close}
+                onTeleport={props.onTeleport}
+              />
+            ) : null}
+            <MeetingDialogs
               run={run}
-              focus={modal.meetingId}
-              onClose={close}
-              onTeleport={props.onTeleport}
+              modal={modal}
+              setModal={setModal}
+              onDecline={props.onDeclineMeeting}
+              onLeave={props.onLeaveMeeting}
             />
-          ) : null}
-          <MeetingDialogs
-            run={run}
-            modal={modal}
-            setModal={setModal}
-            onDecline={props.onDeclineMeeting}
-            onLeave={props.onLeaveMeeting}
-          />
-          <ListPanels run={run} modal={modal} setModal={setModal} directory={props.directory} />
-        </div>
-      </PausedContext.Provider>
+            <ListPanels run={run} modal={modal} setModal={setModal} directory={props.directory} />
+          </div>
+        </PausedContext.Provider>
+      </MinigameLooks.Provider>
     </>
   );
 }

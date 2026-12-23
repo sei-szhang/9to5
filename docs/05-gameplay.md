@@ -154,6 +154,13 @@ in a column beside the board. The time bar stays at the bottom when a window has
 and the coworker's dialog and the offer say **Resume**. **Abandon** ends it for good; abandoning a
 replay keeps what was earned before and offers no further replay.
 
+**A scenario's own words** (`minigameText` in the setup, doc 04): a title and one line for a game,
+shown above its board wherever it is started (mail, coworker, object or meeting). The levels and
+rules stay the same, and a game without words looks as usual.
+
+With `"minigameLogo": true` the desktop picture (`desktopImageId`, the company logo) shows faintly
+behind every board.
+
 **Objects with games** (`objectTasks` in the setup, doc 04). A named object in a room offers one
 minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N EP)** and
 **Practice**.

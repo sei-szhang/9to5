@@ -24,6 +24,7 @@ import {
 import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
 import { GameResult, Minigame } from "./minigames/Minigame";
+import { GameWords, useBacking } from "./minigames/looks";
 import { HelpButton } from "./HelpButton";
 import { weekdayName } from "./Scorecard";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
@@ -842,6 +843,7 @@ export function Sudoku({
   const [board, setBoard] = useState(s?.board ?? []);
   const [asking, setAsking] = useState(false);
   const putRef = useDigitKeys();
+  const backing = useBacking();
   if (!s) return <></>;
   const active = attempt.status === "active";
   const n = board.length;
@@ -873,7 +875,7 @@ export function Sudoku({
     </div>
   );
   return (
-    <div class="ww-sudoku-wrap">
+    <div class={`ww-sudoku-wrap${backing.class}`} style={backing.style}>
       {!active && attempt.quality !== undefined ? (
         <GameResult quality={attempt.quality} score={attempt.score} />
       ) : null}
@@ -887,6 +889,7 @@ export function Sudoku({
           if (run.helpSudoku(attempt.id)) setBoard(s.board);
         }}
       />
+      <GameWords gameType={s.gameType} />
       {s.seconds === undefined ? (
         view
       ) : (

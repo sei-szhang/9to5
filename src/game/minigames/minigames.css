@@ -858,3 +858,25 @@
     min-height: 0;
   }
 }
+
+/* A scenario's own words above a board (SCR-1053). */
+.mg-look {
+  margin: 0;
+  text-align: center;
+}
+
+/* The company's picture behind a board (SCR-1054): faint, under everything and out of the layout. */
+.mg-backed {
+  position: relative;
+  isolation: isolate;
+}
+
+.mg-backed::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  background: var(--mg-logo) center / contain no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: -1;
+}

@@ -167,6 +167,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   checkNamedPrompts(f, out);
   checkBindings(f, plan, placements, out);
   checkObjectTasks(f, placements, out);
+  checkMinigameText(f, out);
 }
 
 /** Every work talk that names its prompt (SCR-710); a prompt is named at most once. */
@@ -292,6 +293,27 @@ function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string
     if (!placements.has(o.placementId)) {
       out.push({ file, id: o.key, message: `Unknown placement "${o.placementId}".` });
     }
+}
+
+/** Each minigame text names a known game, once (SCR-1053). */
+function checkMinigameText(f: ScenarioFiles, out: Out): void {
+  const file = f.setup.files.setup;
+  if (f.setup.minigameLogo === true && f.pictures?.desktopImageId === undefined)
+    out.push({
+      file,
+      id: "minigameLogo",
+      message: 'The logo behind minigames needs "desktopImageId" in the picture layout.',
+    });
+  const texts = f.setup.minigameText ?? [];
+  duplicates(
+    file,
+    texts.map((t) => t.gameType),
+    "minigame text",
+    out,
+  );
+  for (const { gameType } of texts)
+    if (!GAME_TYPES.includes(gameType))
+      out.push({ file, id: gameType, message: `Unknown game type "${gameType}".` });
 }
 
 /** Each object task names its own placement, a known game and every day at most once (SCR-1050). */

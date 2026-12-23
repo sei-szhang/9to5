@@ -274,6 +274,10 @@ box; the middle when both are left out). It must lie in its room where the playe
 enough to pick it up (doc 05 §12). A `fetch` activity may name `itemImageId`, the inventory picture
 of its item.
 
+The setup's optional `minigameText` gives games the scenario's own words: entries of `gameType`,
+`title` (up to 40 characters) and `line` (up to 100). `"minigameLogo": true` shows the picture
+layout's `desktopImageId` behind the games too.
+
 ## Which element uses which
 
 A schema's top-level `x-uses` lists the formats whose ids or keys that file names. It is the one

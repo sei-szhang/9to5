@@ -108,7 +108,7 @@ export function ScenarioTable(props: {
   );
 }
 
-/** Collectibles found over all runs, of those there are; blank for a scenario without any. */
+/** Collectibles found over all runs, of those there are; N/A for a scenario without any. */
 function FoundCell(props: {
   readonly row: ScenarioSummary;
   readonly found: readonly string[] | undefined;
@@ -118,7 +118,7 @@ function FoundCell(props: {
   return (
     <td class="scn-table__num scn-found" data-label="Collectibles">
       {all.length === 0
-        ? ""
+        ? "N/A"
         : `${got === all.length ? "✓ " : ""}${String(got)} / ${String(all.length)}`}
     </td>
   );

@@ -21,12 +21,6 @@
   border-radius: 50%;
   background: #e5362b;
 }
-.computer__bar-end {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-left: auto;
-}
 .ww-toast {
   position: absolute;
   top: var(--space-4);

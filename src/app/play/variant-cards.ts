@@ -22,6 +22,8 @@ export interface VariantCard {
   readonly id: string;
   /** The variant's job title, else its id. */
   readonly title: string;
+  /** The variant to beat before this one opens (SCR-1511). */
+  readonly requires: string | undefined;
   /** The avatar chosen when the popup opens on this variant. */
   readonly avatarId: string | undefined;
   /** "Floor 1, West office": where the run starts; undefined when the variant names no room. */
@@ -201,6 +203,7 @@ export function variantCards(
   return pkg.variants.map((v) => ({
     id: v.id,
     title: variantLabel(v),
+    requires: v.requires,
     avatarId: v.avatar ?? pkg.avatars[0]?.id,
     startsIn: v.startRoom ? roomName(blueprint, v.startRoom) : undefined,
     role: v.intro?.role,

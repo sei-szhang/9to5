@@ -5,6 +5,8 @@
   "headlines": [
     {
       "id": "all-of-it",
+      "epMultiplier": 1.5,
+      "ppMultiplier": 2,
       "title": "Everything at once",
       "text": "Only for a week that did every single thing on the list.",
       "when": [

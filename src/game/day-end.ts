@@ -41,6 +41,16 @@ export interface DayEndInfo {
   readonly pp: number;
   /** The bonus of a week just finished (SCR-1291); 0 on other days. */
   readonly bonus?: number | undefined;
+  /** Set when this day finished the week: the variant is beaten (SCR-1511). */
+  readonly finished?: FinishedWeek | undefined;
+}
+
+/** What a passed last day adds for its ending (SCR-1510). */
+export interface FinishedWeek {
+  /** The EP the ending's multiplier adds on top of the week's. */
+  readonly endingEp: number;
+  /** What the run's PP is multiplied by. */
+  readonly ppMultiplier: number;
 }
 
 /** What a day end did to the EP bank (SCR-311), shown with the day's results. */
@@ -53,6 +63,8 @@ export interface EpBanking {
   readonly added: number;
   /** The finish bonus banked with the last day. */
   readonly bonus?: number | undefined;
+  /** The EP the ending's multiplier added (SCR-1510). */
+  readonly ending?: number | undefined;
   /** The pool is at its limit, so some of the EP did not go in (SCR-1400). */
   readonly full?: boolean | undefined;
   /** EP of the day that was not banked because Reputation fell below the minimum (SCR-1450). */
@@ -69,10 +81,11 @@ export function bankingText(b: EpBanking, dayName: string): string {
   const week = b.bonus
     ? ` Week finished: a ${String(b.bonus)} EP bonus was added to your bank.`
     : "";
-  if (!b.full) return dayText(b, dayName) + week;
+  const ending = b.ending ? ` Your ending added ${String(b.ending)} EP more.` : "";
+  if (!b.full) return dayText(b, dayName) + week + ending;
   const earned = `You earned ${String(b.earned)} EP on ${dayName}.`;
   const added = b.added > 0 ? ` ${String(b.added)} EP added to your bank.` : "";
-  return `${earned}${added}${week} Your EP pool is full.`;
+  return `${earned}${added}${week}${ending} Your EP pool is full.`;
 }
 
 function dayText(b: EpBanking, dayName: string): string {
@@ -116,7 +129,18 @@ export function finishDay(
   if (!isLastDay(day) && !lost && objectives?.passed !== false) save(day);
   // A run auto play had a hand in is not recorded.
   if (!run || run.autoplayed) return undefined;
-  return bankDay(day, run, report);
+  const passed = isLastDay(day) && !lost && objectives?.passed !== false;
+  return bankDay(day, run, report, passed ? finishedWeek(run) : undefined);
+}
+
+/** The week's EP and ending, for a run that passed its last day. */
+function finishedWeek(run: WorkWeekRun): FinishedWeek {
+  const ending = run.ending();
+  const ep = run.earnings.reduce((s, e) => s + e.ep, 0);
+  return {
+    endingEp: Math.round(ep * ((ending?.epMultiplier ?? 1) - 1)),
+    ppMultiplier: ending?.ppMultiplier ?? 1,
+  };
 }
 
 /** Reports the day's EP and the run's PP; a day lost to the minimum banks no EP (SCR-1450). */
@@ -124,6 +148,7 @@ function bankDay(
   day: number,
   run: WorkWeekRun,
   report: ((info: DayEndInfo) => Promise<EpBanking>) | undefined,
+  finished: FinishedWeek | undefined,
 ): Promise<EpBanking> | undefined {
   const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
   const share = isLastDay(day) && !run.belowMinimum ? (run.variantRules.finishBonus ?? 0) : 0;
@@ -133,6 +158,7 @@ function bankDay(
     dayEp: forfeit ? 0 : dayEp,
     pp: run.pp,
     bonus: Math.round(run.ep * share),
+    finished,
   });
   return forfeit ? banked?.then((b) => ({ ...b, forfeited: dayEp })) : banked;
 }

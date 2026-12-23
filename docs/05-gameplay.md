@@ -152,6 +152,19 @@ in a column beside the board. The time bar stays at the bottom when a window has
 and the coworker's dialog and the offer say **Resume**. **Abandon** ends it for good; abandoning a
 replay keeps what was earned before and offers no further replay.
 
+**Objects with games** (`objectTasks` in the setup, doc 04). A named object in a room offers one
+minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N EP)** and
+**Practice**.
+
+- **Play** is today's rewarded game: one per object per day, at the day's difficulty. A finished
+  game pays its EP (in full, like a task) and never PP or social capital. Closing keeps it
+  (**Resume**); **Abandon** or 17:00 uses it up. It is not a task: it never appears in the Inbox,
+  the task list, objectives or going home.
+- **Practice** is always there, as often as wanted, with a new level each time, at today's
+  difficulty (else the last earlier one, else the first). It pays nothing, and Help in it is free
+  and starts no cooldown.
+- **Marks:** "!" while today's game is not started, "?" while it is under way, none otherwise.
+
 ## 8. Coworkers
 
 - A coworker is a person from the people bank at an authored placement. Over their head: name and
@@ -167,7 +180,8 @@ replay keeps what was earned before and offers no further replay.
 - **Work talk:** the prompt the day names (`promptId`), else one drawn from the person's own prompts, or their personality's, that no day names; fixed for that coworker and day,
   retired for the run once answered (another coworker's unused copy is redrawn once). Three
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
-  (summing to 100), shown before choosing. One seeded roll applies one. The conversation pays its
+  (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
+  the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
   EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
 - **Starting from the dialog:** while a quiz or minigame task this coworker gave is active, their

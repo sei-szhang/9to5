@@ -2,7 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 furnishing-layout version 2",
   "type": "object",
-  "x-uses": ["9to5-blueprint", "9to5-furnishing-bank"],
+  "x-uses": [
+    "9to5-blueprint",
+    "9to5-furnishing-bank"
+  ],
   "properties": {
     "format": {
       "const": "9to5-furnishing-layout"
@@ -83,6 +86,21 @@
           "paletteId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "days": {
+            "description": "The furnishing is there on these days only; left out, every day. Only for one that is not solid, is no start computer and that no task uses.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
           }
         },
         "required": [

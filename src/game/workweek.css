@@ -522,6 +522,16 @@
   cursor: pointer;
 }
 
+.ww-noticed {
+  color: #1f6b3a;
+  font-size: 0.85em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.is-right .ww-noticed,
+.is-wrong .ww-noticed {
+  color: inherit;
+}
 .ww-choice__letter {
   display: inline-block;
   min-width: 1.4em;
@@ -985,4 +995,23 @@
   text-align: left;
   border-left: 4px solid currentColor;
   padding-left: 0.75rem;
+}
+
+/* An object with a task of its own (SCR-1052). */
+.ww-object {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.ww-object__portrait {
+  width: 6rem;
+  height: 6rem;
+  flex: none;
+}
+
+.ww-object__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }

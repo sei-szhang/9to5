@@ -30,6 +30,7 @@ import {
 import { socialSummary } from "./chat";
 import type { HudState } from "./session";
 import { CoworkerPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
+import { ObjectPanel } from "./ObjectPanel";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import { GoHomeApp } from "./GoHome";
 import type { ComputerApp } from "./ComputerScreen";
@@ -48,6 +49,8 @@ export type WorkWeekModal =
   | { readonly t: "people" }
   | { readonly t: "picture"; readonly id: string }
   | { readonly t: "collectible"; readonly id: string; readonly first: boolean }
+  /** An object with a task of its own (SCR-1052), by placement id. */
+  | { readonly t: "object"; readonly id: string }
   | { readonly t: "calendar"; readonly meetingId?: string }
   | { readonly t: "meeting-join"; readonly id: string }
   | { readonly t: "meeting"; readonly id: string };
@@ -70,6 +73,7 @@ export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyActi
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
 export function rewardNotice(a: TaskAttempt): string {
   const { title, reward } = a.offer.task;
+  if (a.offer.source === "object") return `${title}: +${String(reward.ep)} EP.`;
   const pp = basePp(reward, a.score ?? a.quality ?? 0);
   const earned = `${String(reward.ep)} EP, ${String(pp)} PP`;
   if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
@@ -211,6 +215,8 @@ export function WorkWeekLayer(props: {
   /** Sends the coworker labels, and the quest marks of items and goal rooms, to the 3D view. */
   readonly setBadges: SetBadges;
   readonly modal: WorkWeekModal | undefined;
+  /** The model of a placed object, for its dialog (SCR-1052). */
+  readonly objectModel?: ((placementId: string) => ArrayBuffer | undefined) | undefined;
   /** The image bank's pictures by id (SCR-550). */
   readonly images: ReadonlyMap<string, string> | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
@@ -241,14 +247,9 @@ export function WorkWeekLayer(props: {
   const close = (): void => {
     setModal(undefined);
   };
-  const unread = run.unread();
   return (
     <>
-      <div class="ww-hud">
-        <span class="ww-hud__line">
-          {unread > 0 ? `✉ ${String(unread)} unread · check your computer` : "✉ Inbox read"}
-        </span>
-      </div>
+      <UnreadLine unread={run.unread()} />
       <PausedContext.Provider value={props.paused}>
         <div class={props.paused ? "ww-inert" : undefined}>
           <CoworkerDialog
@@ -265,7 +266,13 @@ export function WorkWeekLayer(props: {
               onClose={close}
             />
           ) : null}
-          <LookPanels run={run} modal={modal} images={props.images} onClose={close} />
+          <ThingPanels
+            run={run}
+            modal={modal}
+            images={props.images}
+            objectModel={props.objectModel}
+            onClose={close}
+          />
           {modal?.t === "calendar" ? (
             <CalendarPanel
               key={modal.meetingId ?? ""}
@@ -289,23 +296,44 @@ export function WorkWeekLayer(props: {
   );
 }
 
-/** A picture looked at, or a collectible just picked up. */
-function LookPanels(props: {
+function UnreadLine({ unread }: { readonly unread: number }): JSX.Element {
+  return (
+    <div class="ww-hud">
+      <span class="ww-hud__line">
+        {unread > 0 ? `✉ ${String(unread)} unread · check your computer` : "✉ Inbox read"}
+      </span>
+    </div>
+  );
+}
+
+/** The dialogs of things in the building: an object with a game, a picture, a new find. */
+function ThingPanels(props: {
   readonly run: WorkWeekRun;
   readonly modal: WorkWeekModal | undefined;
   readonly images: ReadonlyMap<string, string> | undefined;
+  readonly objectModel: ((placementId: string) => ArrayBuffer | undefined) | undefined;
   readonly onClose: () => void;
 }): JSX.Element | null {
-  const { run, modal, images, onClose } = props;
+  const { run, modal, onClose } = props;
   if (modal?.t === "picture")
-    return <PicturePanel run={run} pictureId={modal.id} images={images} onClose={onClose} />;
-  if (modal?.t !== "collectible") return null;
+    return <PicturePanel run={run} pictureId={modal.id} images={props.images} onClose={onClose} />;
+  if (modal?.t === "collectible")
+    return (
+      <CollectiblePanel
+        run={run}
+        id={modal.id}
+        first={modal.first}
+        images={props.images}
+        onClose={onClose}
+      />
+    );
+  if (modal?.t !== "object") return null;
   return (
-    <CollectiblePanel
+    <ObjectPanel
+      key={modal.id}
       run={run}
-      id={modal.id}
-      first={modal.first}
-      images={images}
+      placementId={modal.id}
+      glb={props.objectModel?.(modal.id)}
       onClose={onClose}
     />
   );

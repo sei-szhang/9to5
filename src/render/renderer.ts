@@ -115,6 +115,8 @@ export interface RenderHandle {
   setLowWalls(on: boolean): void;
   /** Which usable doors of the loaded floor are open; doors swing or slide to match (SCR-031). */
   setOpenDoors(open: ReadonlySet<string>): void;
+  /** The color of the player's arrow, target ring and dotted path (SCR-977). */
+  setPlayerColor(color: string): void;
   /** Colored frames around doors, by door id (SCR-971). */
   setDoorFrames(frames: ReadonlyMap<string, DoorFrameState>): void;
   /** Ring colors of the stairs and elevator icons, by connector id (SCR-972). */
@@ -131,6 +133,8 @@ export interface RenderHandle {
   setCollected(ids: ReadonlySet<string>): void;
   /** Which usable items carry a quest mark, by item id. */
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
+  /** The weekday (0 = Monday): pictures and furnishings can be there on some days only (SCR-1062). */
+  setDay(day: number): void;
   /** Ids of the coworkers whose overhead label is shown. */
   labelledCoworkers(): string[];
   /** How many windows the loaded floor draws (SCR-180). */
@@ -215,12 +219,14 @@ class ThreeRenderer implements RenderHandle {
   private readonly highlightRing: THREE.Mesh;
   private readonly marker: THREE.Mesh;
   private readonly pathDots = new PathDots(PALETTE.accent);
+  private playerColor: string = PALETTE.accent;
   private doorFrames: DoorFrames | undefined;
   private floorGroup = new THREE.Group();
   private readonly furnish = new FurnishingLayer();
   private walls: WallMesh | undefined;
   private windows: WindowMeshes | undefined;
   private pictures: PictureMeshes | undefined;
+  private day = 0;
   private connectorLabels: ConnectorLabels | undefined;
   private useMarks: UseMarks | undefined;
   private usables: readonly Usable[] = [];
@@ -281,6 +287,11 @@ class ThreeRenderer implements RenderHandle {
     );
     this.highlightRing = ring(0.9, 1.1, PALETTE.accent);
     this.marker = ring(0.18, 0.28, PALETTE.accent);
+    // A white edge, so the neutral grey target shows on a grey floor (SCR-977).
+    const markerRim = ring(0.28, 0.33, "#FFFFFF");
+    markerRim.rotation.x = 0;
+    markerRim.visible = true;
+    this.marker.add(markerRim);
     this.scene.add(this.highlightRing, this.marker, this.pathDots.mesh, this.outdoors);
     this.setQuality(options.quality);
   }
@@ -310,6 +321,13 @@ class ThreeRenderer implements RenderHandle {
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void {
     this.marks = marks;
     this.useMarks?.setMarks(marks);
+  }
+
+  setDay(day: number): void {
+    if (day === this.day) return;
+    this.day = day;
+    this.furnish.setDay(day);
+    this.pictures?.setDay(day);
   }
 
   loadFloor(model: FloorModel): void {
@@ -392,7 +410,7 @@ class ThreeRenderer implements RenderHandle {
   }
 
   private addPictures(group: THREE.Group, model: FloorModel): void {
-    this.pictures = new PictureMeshes(this.furnish.pictures(model), this.elevation);
+    this.pictures = new PictureMeshes(this.furnish.pictures(model), this.elevation, this.day);
     this.pictures.setCuts(this.cuts, this.fullWalls());
     this.pictures.setHidden(this.hiddenRooms);
     group.add(this.pictures.group);
@@ -566,6 +584,18 @@ class ThreeRenderer implements RenderHandle {
     if (lintels) lintels.visible = this.fullWalls();
   }
 
+  setPlayerColor(color: string): void {
+    if (color === this.playerColor) return;
+    this.playerColor = color;
+    this.paintPlayer();
+  }
+
+  private paintPlayer(): void {
+    this.player.setAccent(this.playerColor);
+    (this.marker.material as THREE.MeshBasicMaterial).color.set(this.playerColor);
+    this.pathDots.setColor(this.playerColor);
+  }
+
   setDoorFrames(frames: ReadonlyMap<string, DoorFrameState>): void {
     this.doorFrames?.set(frames);
   }
@@ -589,6 +619,7 @@ class ThreeRenderer implements RenderHandle {
       this.scene.remove(old.root);
       old.dispose();
       this.scene.add(this.player.root);
+      this.paintPlayer();
     }
   }
 

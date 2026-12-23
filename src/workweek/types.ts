@@ -148,6 +148,21 @@ export interface Setup {
   }[];
   readonly personBindings: readonly { readonly key: string; readonly coworkerId: string }[];
   readonly objectBindings: readonly { readonly key: string; readonly placementId: string }[];
+  /** Objects with a task of their own (SCR-1050). */
+  readonly objectTasks?: readonly ObjectTask[];
+}
+
+/** A task an object offers (SCR-1050): only minigames for now. */
+export interface ObjectTask {
+  readonly placementId: string;
+  readonly name: string;
+  readonly lines: readonly string[];
+  readonly activity: { readonly type: "minigame"; readonly gameType: string };
+  readonly days: readonly {
+    readonly day: Weekday;
+    readonly difficulty: Difficulty;
+    readonly ep: number;
+  }[];
 }
 
 /** What a furnishing is for (interaction kind). */
@@ -187,6 +202,8 @@ export interface FurnishingPlacement {
   readonly canStart?: boolean;
   readonly scale?: number;
   readonly paletteId?: string;
+  /** The days it is there; every day when unset (SCR-1062). */
+  readonly days?: readonly Weekday[];
 }
 
 /** `9to5-furnishing-layout`. */
@@ -400,6 +417,8 @@ export interface PeopleBank {
 export interface DialogueLine {
   readonly id: string;
   readonly text: string;
+  /** Said on these days only, before the pool's other lines (SCR-1061). */
+  readonly days?: readonly Weekday[];
 }
 
 /** One possible Reputation result of a work-talk answer: a signed amount and its chance. */
@@ -423,8 +442,21 @@ export interface DialoguePrompt {
     /** Doors and floors in `unlock` open when the roll gives the reward (SCR-331). */
     readonly reward: ReputationOutcome & { readonly unlock?: readonly string[] };
     readonly penalty: ReputationOutcome;
+    /** The picture that gave this answer away, on an {@link DialoguePrompt.insight}. */
+    readonly pictureId?: string;
   }[];
   readonly followUpPoolId: string;
+  /** One more answer for a player who has looked at the picture it names (SCR-1063). */
+  readonly insight?: DialogueInsight;
+}
+
+/** An answer the player has to find out first. */
+export interface DialogueInsight {
+  readonly id: string;
+  readonly pictureId: string;
+  readonly text: string;
+  readonly reward: ReputationOutcome;
+  readonly penalty: ReputationOutcome;
 }
 
 /** `9to5-dialogue-bank`. */

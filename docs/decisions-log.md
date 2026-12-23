@@ -480,6 +480,12 @@ iOS ignores for pinch zoom. Checked in Chromium's iPhone profile only; no WebKit
 The maps take the ids that carry a "?" overhead, so the two always agree. That includes the room of a
 meeting that can be joined now. A mail or coworker offer ("!") is not a goal.
 
+## D-1100: Defaults for object games
+
+The human agreed to one rewarded game a day per object, then practice without a mark, and small
+EP. Chosen here: EP is 1 to 10 per day, set by the scenario; a finished game pays it in full
+whatever the result, as tasks do; practice help is free; practice gives no notification.
+
 ## D-1120: Choices made for collectibles and discovery
 
 - One element holds both what there is to find and where, so a set is written in one place.

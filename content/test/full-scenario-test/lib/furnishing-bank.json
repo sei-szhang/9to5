@@ -129,6 +129,32 @@
         2.8,
         1.1
       ]
+    },
+    {
+      "id": "bunting",
+      "label": "Bunting",
+      "kind": "decor",
+      "sizeM": [
+        3.4,
+        0.19
+      ],
+      "solid": false,
+      "assetPath": "assets/bunting.glb"
+    },
+    {
+      "id": "game-copier-jam",
+      "label": "Jammed copier",
+      "kind": "furniture",
+      "sizeM": [
+        0.76,
+        0.8
+      ],
+      "solid": true,
+      "modelKey": "game-copier-jam",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
     }
   ]
 }

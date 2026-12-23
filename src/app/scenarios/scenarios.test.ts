@@ -49,6 +49,7 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
       "preset/test-npc-floors",
       "preset/test-npc-greetings",
       "preset/test-npc-walking",
+      "preset/test-object-games",
       "preset/test-objectives",
       "preset/test-personality-types",
       "preset/test-reputation",
@@ -119,7 +120,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per scenario, each with a valid <folder>.scnr", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(22);
+    expect(folders.length).toBe(23);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeScenario({ id: f.id, source: "preset", files: f.files });
@@ -150,7 +151,7 @@ describe("the content folder layout (SCR-042)", () => {
 describe("opening a scenario folder", () => {
   it("opens the demo with its GLBs in lib/assets and its picture file, as the bank names them", () => {
     const folder = bundledFolder(DEMO_ID);
-    expect(folder?.assets.size).toBe(12);
+    expect(folder?.assets.size).toBe(13);
     expect(folder?.assets.has("lib/images/company-logo.svg")).toBe(true);
     expect(folder?.assets.has("lib/assets/chair.glb")).toBe(true);
     const opened = folder && openFolder(folder, STAMP);

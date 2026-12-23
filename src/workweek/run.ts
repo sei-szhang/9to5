@@ -1,5 +1,6 @@
 import { endingOf, type Ending } from "./endings";
 import { collectiblesOf, completeSets } from "./collectibles";
+import { objectDifficulty, objectGameTask } from "./object-tasks";
 import {
   dayReport,
   goalNames,
@@ -7,7 +8,7 @@ import {
   type DayReport,
   type VariantRules,
 } from "./objectives";
-import { Rng, type PersonLookInput } from "../core";
+import { onDay, Rng, type PersonLookInput } from "../core";
 import { AccessState, type Unlocked } from "./access";
 import { puzzlePool, triviaPool } from "./check";
 import {
@@ -36,6 +37,9 @@ import {
   type SocialRanges,
   type SocialScores,
   type SocialRange,
+  nextLead,
+  NO_LEAD,
+  type CapitalLead,
 } from "./social";
 import {
   AUTOPLAY_THOUGHTS,
@@ -89,6 +93,8 @@ import {
   type TriviaQuestion,
   type SudokuPuzzle,
   type Collectible,
+  type ObjectTask,
+  type Difficulty,
 } from "./types";
 
 /** "09:05" for 545. */
@@ -106,7 +112,8 @@ export interface Offer {
   readonly id: string;
   readonly task: TaskDefinition;
   readonly deadline: DayTime;
-  readonly source: "mail" | "coworker" | "meeting";
+  /** "object": a game an object offers (SCR-1050), rewarded or practice. */
+  readonly source: "mail" | "coworker" | "meeting" | "object";
   readonly coworkerId?: string;
   /** Who it came from: the email's sender or the coworker's name. */
   readonly origin?: string;
@@ -278,6 +285,21 @@ export interface TaskAttempt {
   carrying?: boolean;
 }
 
+/** What an object with a task offers now (SCR-1050). */
+export interface ObjectOffer {
+  readonly task: ObjectTask;
+  /** What a game started now would be. */
+  readonly difficulty: Difficulty;
+  /** EP of today's rewarded game; undefined when today has none. */
+  readonly ep: number | undefined;
+  /** Today's rewarded game, once started. */
+  readonly game: TaskAttempt | undefined;
+  /** The last practice game started today. */
+  readonly practice: TaskAttempt | undefined;
+  /** Today's rewarded game is there to be started. */
+  readonly fresh: boolean;
+}
+
 /** One line of the inventory log: what happened to a fetched item, when and where (SCR-340). */
 export interface InventoryEntry {
   /** The item\'s own picture, when its task names one. */
@@ -375,10 +397,12 @@ export interface RunSnapshot {
   readonly promptBoost: Map<string, number>;
   readonly talked: Set<string>;
   readonly ambientCount: Map<string, number>;
+  readonly objectGames?: Map<string, TaskAttempt>;
   readonly earnings: Earning[];
   readonly aiMessages: number;
   /** Social capital totals and awards (SCR-090); absent in older saves. */
   readonly social?: Record<SocialAxis, number>;
+  readonly capitalLead?: CapitalLead;
   readonly socialAwards?: SocialAward[];
   /** Person ids the player has seen (SCR-670); absent in older saves. */
   readonly seen?: Set<string>;
@@ -390,6 +414,8 @@ export interface RunSnapshot {
   readonly lowReputation?: Map<number, number>;
   readonly helpByDay?: Map<number, number>;
   readonly checkedIn?: Set<number>;
+  /** Pictures looked at (SCR-1063); absent in older saves. */
+  readonly seenPictures?: Set<string>;
   /** Doors and floors unlocked so far (SCR-202); absent in older saves. */
   readonly unlocked?: Set<string>;
 }
@@ -415,6 +441,11 @@ export interface GoHome {
 }
 
 /** The place key of a task played at a place (SCR-570). */
+/** A practice game at an object: no reward. */
+export function isPractice(a: TaskAttempt): boolean {
+  return a.offer.source === "object" && a.offer.task.reward.ep === 0;
+}
+
 function placeKeyOf(t: TaskDefinition): string | undefined {
   const a = t.activity;
   return a.type === "trivia" || a.type === "minigame" ? a.placeKey : undefined;
@@ -449,6 +480,12 @@ export interface CoworkerView {
   readonly talkTasks: readonly TaskAttempt[];
   /** Active fetch tasks whose item is carried and whose recipient is this coworker (SCR-190). */
   readonly turnInTasks: readonly TaskAttempt[];
+}
+
+/** What of `lines` can be said on `day`: the lines of that day, else those of every day (SCR-1061). */
+function linesToday(lines: readonly DialogueLine[], day: number): readonly DialogueLine[] {
+  const today = lines.filter((l) => l.days && onDay(l.days, day));
+  return today.length > 0 ? today : lines.filter((l) => !l.days);
 }
 
 /** The tasks of one epic, each after the tasks of the epic it requires; else in bank order. */
@@ -549,6 +586,8 @@ export class WorkWeekRun {
   now = weekMinute(0, "09:00");
   /** Social capital totals, -100..100 per axis (SCR-090). */
   social: Record<SocialAxis, number> = zeroScores();
+  /** The leading social capital, which colors the player's arrow and target (SCR-977). */
+  capitalLead: CapitalLead = NO_LEAD;
   /** Person ids the player has shared a room with. */
   private readonly seen = new Set<string>();
   /** Every social capital award of the run, oldest first. */
@@ -1070,8 +1109,8 @@ export class WorkWeekRun {
 
   /** Sudoku help: fills most of the board with the solution's values. Starts the cooldown. */
   helpSudoku(attemptId: string): boolean {
-    const a = this.attempts.get(attemptId);
-    if (!this.canProgress(a) || !a.sudoku || !this.help.ready) return false;
+    const a = this.attemptOf(attemptId);
+    if (!this.canProgress(a) || !a.sudoku || !this.helpAllowed(a)) return false;
     const { gameType, puzzleId } = a.sudoku;
     const level = findLevel(this.files, gameType, puzzleId) as SudokuPuzzle | undefined;
     const solution = level?.solution;
@@ -1081,24 +1120,29 @@ export class WorkWeekRun {
       solution,
       this.rng(`help:${a.id}:${String(this.helpUses)}`),
     );
-    this.spendHelp();
+    if (!isPractice(a)) this.spendHelp();
     this.changed();
     return true;
   }
 
+  /** Practice takes help any time and spends nothing (SCR-1050). */
+  private helpAllowed(a: TaskAttempt): boolean {
+    return isPractice(a) || this.help.ready;
+  }
+
   /** Minigame help (SCR-500): the game applies its effect. Starts the cooldown. */
   helpGame(attemptId: string): boolean {
-    const a = this.attempts.get(attemptId);
-    if (!this.canProgress(a) || !a.game || a.game.helped || !this.help.ready) return false;
+    const a = this.attemptOf(attemptId);
+    if (!this.canProgress(a) || !a.game || a.game.helped || !this.helpAllowed(a)) return false;
     a.game.helped = true;
-    this.spendHelp();
+    if (!isPractice(a)) this.spendHelp();
     this.changed();
     return true;
   }
 
   /** Keeps a minigame's progress while its panel is closed. */
   setGameProgress(attemptId: string, progress: unknown): void {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status === "active" && a.game) a.game.progress = progress;
   }
 
@@ -1109,7 +1153,7 @@ export class WorkWeekRun {
     /** Share of the time limit used; 0 for the games whose pace is fixed. */
     used = 0,
   ): "solved" | "failed" | "done" | undefined {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (!this.canProgress(a) || !a.game) return undefined;
     const g = a.game;
     const rules = rulesOf(g.gameType);
@@ -1147,12 +1191,108 @@ export class WorkWeekRun {
     return this.earnings.reduce((s, e) => s + e.pp, 0);
   }
 
+  // --- Objects with a task (SCR-1050) ---
+
+  /** Games played at objects, rewarded and practice, apart from the player's tasks. */
+  private readonly objectGames = new Map<string, TaskAttempt>();
+
+  /** The attempt with `id`: a task's, or an object's game. */
+  private attemptOf(id: string): TaskAttempt | undefined {
+    return this.attempts.get(id) ?? this.objectGames.get(id);
+  }
+
+  /** The task of the object at `placementId`, if it has one. */
+  objectTask(placementId: string): ObjectTask | undefined {
+    return this.files.setup.objectTasks?.find((t) => t.placementId === placementId);
+  }
+
+  /** What the object at `placementId` offers now; undefined for an object without a task. */
+  objectOffer(placementId: string): ObjectOffer | undefined {
+    const task = this.objectTask(placementId);
+    if (!task) return undefined;
+    const { day, minute } = this.today();
+    const weekday = WEEKDAYS[day] ?? "fri";
+    const ep = task.days.find((d) => d.day === weekday)?.ep;
+    const game = this.objectGames.get(`object:${placementId}:${weekday}`);
+    const last = this.objectGames.get(`practice:${placementId}`);
+    const practice = last?.offer.deadline.day === weekday ? last : undefined;
+    const open = day < WEEKDAYS.length && minute < DAY_END;
+    return {
+      task,
+      difficulty: objectDifficulty(task, weekday),
+      ep,
+      game,
+      practice,
+      fresh: open && ep !== undefined && !game,
+    };
+  }
+
+  /** Starts today's rewarded game of an object; a started one is returned as it is. */
+  playObject(placementId: string): TaskAttempt | undefined {
+    const o = this.objectOffer(placementId);
+    if (!o) return undefined;
+    if (o.game) return o.game;
+    if (!o.fresh || o.ep === undefined) return undefined;
+    const weekday = WEEKDAYS[this.today().day] ?? "fri";
+    return this.startObjectGame(`object:${placementId}:${weekday}`, o, o.ep, 0);
+  }
+
+  /** Starts a new practice game of an object: no reward, as often as wanted. */
+  practiceObject(placementId: string): TaskAttempt | undefined {
+    const o = this.objectOffer(placementId);
+    if (!o || this.today().minute >= DAY_END) return undefined;
+    const id = `practice:${placementId}`;
+    const plays = (this.objectGames.get(id)?.plays ?? -1) + 1;
+    return this.startObjectGame(id, o, 0, plays);
+  }
+
+  private startObjectGame(
+    id: string,
+    o: ObjectOffer,
+    ep: number,
+    plays: number,
+  ): TaskAttempt | undefined {
+    const weekday = WEEKDAYS[this.today().day] ?? "fri";
+    const task = objectGameTask(o.task, o.difficulty, ep);
+    const offer: Offer = {
+      id,
+      task,
+      deadline: { day: weekday, at: "17:00" },
+      source: "object",
+      origin: o.task.name,
+      status: "accepted",
+    };
+    const seed = `${id}:${weekday}:${String(plays)}`;
+    const puzzle = this.pickPuzzle(task, seed, this.rng(`select:${seed}`));
+    if (!puzzle.game && !puzzle.sudoku) return undefined;
+    const attempt: TaskAttempt = {
+      id,
+      offer,
+      status: "active",
+      acceptedAt: this.now,
+      plays,
+      ...puzzle,
+    };
+    this.objectGames.set(id, attempt);
+    this.changed();
+    return attempt;
+  }
+
+  /** A finished object game pays its EP and nothing else (SCR-1050). */
+  private finishObjectGame(a: TaskAttempt): void {
+    const { ep } = a.offer.task.reward;
+    if (ep > 0) this.earnings.push({ day: this.today().day, ep, pp: 0, source: a.id });
+    this.changed();
+    for (const fn of this.completedListeners) fn(a);
+  }
+
   /** A deep copy of the run's state (a save point at a day boundary, SCR-039). */
   snapshot(): RunSnapshot {
     return structuredClone({
       inbox: this.inbox,
       offers: this.offers,
       attempts: this.attempts,
+      objectGames: this.objectGames,
       reputation: this.reputation,
       now: this.now,
       delivered: this.delivered,
@@ -1167,6 +1307,7 @@ export class WorkWeekRun {
       picked: this.picked,
       aiMessages: this.aiMessages,
       social: this.social,
+      capitalLead: this.capitalLead,
       socialAwards: this.socialAwards,
       seen: this.seen,
       meetingStates: this.meetingStates,
@@ -1174,6 +1315,7 @@ export class WorkWeekRun {
       lowReputation: this.lowReputation,
       helpByDay: this.helpByDay,
       checkedIn: this.checkedIn,
+      seenPictures: this.seenPictures,
       unlocked: new Set(this.access.unlocked),
     });
   }
@@ -1192,11 +1334,10 @@ export class WorkWeekRun {
     this.inbox.splice(0, this.inbox.length, ...s.inbox);
     this.earnings.splice(0, this.earnings.length, ...s.earnings);
     this.inventory.splice(0, this.inventory.length, ...(s.inventory ?? []));
-    this.playerRoom = undefined;
-    reset(this.entered, s.entered ?? new Set<string>());
-    reset(this.picked, s.picked ?? new Set<string>());
+    this.restoreExploration(s);
     refill(this.offers, s.offers);
     refill(this.attempts, s.attempts);
+    refill(this.objectGames, s.objectGames ?? new Map<string, TaskAttempt>());
     refill(this.prompts, s.prompts);
     refill(this.promptBoost, s.promptBoost);
     refill(this.ambientCount, s.ambientCount);
@@ -1207,6 +1348,7 @@ export class WorkWeekRun {
     this.now = s.now;
     this.aiMessages = s.aiMessages;
     this.social = s.social ?? zeroScores();
+    this.capitalLead = s.capitalLead ?? NO_LEAD;
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
     reset(this.seen, s.seen ?? new Set<string>());
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
@@ -1214,11 +1356,21 @@ export class WorkWeekRun {
     refill(this.lowReputation, s.lowReputation ?? new Map<number, number>());
     refill(this.helpByDay, s.helpByDay ?? new Map<number, number>());
     reset(this.checkedIn, s.checkedIn ?? new Set<number>());
+    reset(this.seenPictures, s.seenPictures ?? new Set<string>());
     this.access.restore(s.unlocked ?? []);
     this.access.advance(this.now);
     this.lastStatus.clear();
     this.syncMeetings(false);
     this.changed();
+  }
+
+  /** Puts back the rooms entered and collectibles picked up; the player's room is found again. */
+  private restoreExploration(s: RunSnapshot): void {
+    this.playerRoom = undefined;
+    this.entered.clear();
+    for (const key of s.entered ?? []) this.entered.add(key);
+    this.picked.clear();
+    for (const id of s.picked ?? []) this.picked.add(id);
   }
 
   /** Adds `delta` to Reputation within the rules' range, keeping the day's lowest value. */
@@ -1613,7 +1765,15 @@ export class WorkWeekRun {
 
   private meetingPrompt(m: Meeting, step: number): DialoguePrompt | undefined {
     const id = m.promptIds[step - m.taskIds.length];
-    return this.files.dialogueBank.prompts.find((p) => p.id === id);
+    const prompt = this.files.dialogueBank.prompts.find((p) => p.id === id);
+    return prompt && this.withInsight(prompt);
+  }
+
+  /** A prompt with its insight among the answers once its picture has been looked at (SCR-1063). */
+  private withInsight(prompt: DialoguePrompt): DialoguePrompt {
+    const { insight } = prompt;
+    if (!insight || !this.seenPictures.has(insight.pictureId)) return prompt;
+    return { ...prompt, choices: [...prompt.choices, insight] };
   }
 
   /** Answers the current reputation question, rolled on the run seed like a work talk. */
@@ -1735,6 +1895,12 @@ export class WorkWeekRun {
       if (a.status === "active" && deadlineMinute(a.offer.deadline) <= this.now) {
         a.status = "expired";
         this.drop(a);
+        changed = true;
+      }
+    }
+    for (const a of this.objectGames.values()) {
+      if (a.status === "active" && deadlineMinute(a.offer.deadline) <= this.now) {
+        a.status = "expired";
         changed = true;
       }
     }
@@ -1924,7 +2090,7 @@ export class WorkWeekRun {
 
   /** Whether an active game was started and left (SCR-880): it offers Resume. */
   underway(attemptId: string): boolean {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status !== "active") return false;
     return a.game?.progress !== undefined || (a.sudoku?.elapsed ?? 0) > 0;
   }
@@ -2045,6 +2211,10 @@ export class WorkWeekRun {
     if (score !== undefined) a.score = score;
     a.completedAt = this.now;
     if (outcome) a.outcome = outcome;
+    if (a.offer.source === "object") {
+      this.finishObjectGame(a);
+      return;
+    }
     // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
     const reward = a.offer.task.reward;
     this.earnings.push({
@@ -2083,19 +2253,19 @@ export class WorkWeekRun {
 
   /** Keeps the current Sudoku entries (restored when the panel reopens). */
   setBoard(attemptId: string, board: Board): void {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status === "active" && a.sudoku) a.sudoku.board = board;
   }
 
   /** Keeps the seconds used of a timed Sudoku while its window is closed (SCR-760). */
   setSudokuElapsed(attemptId: string, seconds: number): void {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status === "active" && a.sudoku) a.sudoku.elapsed = seconds;
   }
 
   /** Submits a filled Sudoku: solved or a failed attempt. */
   submitSudoku(attemptId: string): "solved" | "failed" | undefined {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (!this.canProgress(a) || !a.sudoku) return undefined;
     const solved = isSolved(a.sudoku.board);
     const { seconds, elapsed = 0 } = a.sudoku;
@@ -2107,7 +2277,7 @@ export class WorkWeekRun {
 
   /** Explicitly abandons an attempt: no reward. */
   abandon(attemptId: string): void {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status !== "active") return;
     this.drop(a);
     // A replay given up leaves the task as it was finished before, with no further try.
@@ -2118,7 +2288,7 @@ export class WorkWeekRun {
 
   // --- Pictures (SCR-550) ---
 
-  /** Ids of the pictures the player has looked at in this run. */
+  /** Ids of the pictures the player has looked at in this run; kept in save points (SCR-1063). */
   private readonly seenPictures = new Set<string>();
 
   /** True once picture `id` has been looked at. */
@@ -2126,10 +2296,10 @@ export class WorkWeekRun {
     return this.seenPictures.has(id);
   }
 
-  /** What a picture's popup shows, or undefined when it has none. */
+  /** What a picture's popup shows, or undefined when it has none or is not there today. */
   picture(id: string): { title: string; text: string; imageId: string } | undefined {
     const p = this.files.pictures?.pictures.find((x) => x.id === id);
-    if (!p?.popup) return undefined;
+    if (!p?.popup || !onDay(p.days, this.today().day)) return undefined;
     const label = this.files.imageBank?.images.find((i) => i.id === p.imageId)?.label ?? "Picture";
     return { title: p.popup.title ?? label, text: p.popup.text, imageId: p.imageId };
   }
@@ -2316,12 +2486,12 @@ export class WorkWeekRun {
     const all = this.files.dialogueBank.prompts;
     if (entry.promptId !== undefined) {
       const named = all.find((p) => p.id === entry.promptId && !this.retired.has(p.id));
-      return named && { prompt: named, ep: entry.ep };
+      return named && { prompt: this.withInsight(named), ep: entry.ep };
     }
     const frozen = this.prompts.get(key);
     if (frozen !== undefined && !this.retired.has(frozen)) {
       const p = all.find((x) => x.id === frozen);
-      if (p) return { prompt: p, ep: entry.ep };
+      if (p) return { prompt: this.withInsight(p), ep: entry.ep };
     }
     // Meeting questions are not work talk, so they do not count as a person's own.
     const mine = workPromptsFor(
@@ -2332,7 +2502,7 @@ export class WorkWeekRun {
     const pick = sample(open, 1, this.rng(`prompt:${key}:${frozen ?? ""}`))[0];
     if (!pick) return undefined;
     this.prompts.set(key, pick.id);
-    return { prompt: pick, ep: entry.ep };
+    return { prompt: this.withInsight(pick), ep: entry.ep };
   }
 
   /** The availability badge: task offer, work conversation, or ambient chat. */
@@ -2495,8 +2665,11 @@ export class WorkWeekRun {
     if (!c?.greets) return undefined;
     const { person } = this.personOf(c);
     const pools = greetingPoolsFor(this.files.dialogueBank, person);
-    const lines = pools.flatMap((p) => p.lines);
     const { day } = this.today();
+    const lines = linesToday(
+      pools.flatMap((p) => p.lines),
+      day,
+    );
     return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
   }
 
@@ -2504,7 +2677,12 @@ export class WorkWeekRun {
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === c.ambientPoolId);
     const n = this.ambientCount.get(c.id) ?? 0;
     this.ambientCount.set(c.id, n + 1);
-    return pool ? sample(pool.lines, 1, this.rng(`ambient:${c.id}:${String(n)}`))[0] : undefined;
+    return this.lineOf(pool?.lines, `ambient:${c.id}:${String(n)}`);
+  }
+
+  /** One of a pool's lines for today, drawn on the stream `event`. */
+  private lineOf(lines: readonly DialogueLine[] = [], event: string): DialogueLine | undefined {
+    return sample(linesToday(lines, this.today().day), 1, this.rng(event))[0];
   }
 
   /**
@@ -2531,7 +2709,7 @@ export class WorkWeekRun {
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
     this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
-    const line = pool ? sample(pool.lines, 1, this.rng(`follow:${key}`))[0] : undefined;
+    const line = this.lineOf(pool?.lines, `follow:${key}`);
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners)
       fn({ coworkerId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
@@ -2649,6 +2827,7 @@ export class WorkWeekRun {
     const before = this.social;
     this.social = addScores(this.social, award.scores);
     this.socialAwards.push(award);
+    this.capitalLead = nextLead(this.capitalLead, before, this.social, this.socialAwards.length);
     this.changed();
     for (const fn of this.socialListeners) fn(award);
     const passed = strongest(

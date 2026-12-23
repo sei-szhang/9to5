@@ -8,6 +8,7 @@ import {
   type BuildingSpec,
   type CoreEvents,
   type Vec2,
+  onDay,
 } from "../core";
 import {
   createRenderer,
@@ -62,7 +63,7 @@ import {
   type MapCommand,
   type MapSources,
 } from "./map-info";
-import { GreetingWatcher, inSameRoom, type AccessState } from "../workweek";
+import { GreetingWatcher, inSameRoom, NEUTRAL_COLOR, type AccessState } from "../workweek";
 import {
   connectorStates,
   doorFrames,
@@ -339,6 +340,8 @@ export interface SessionOptions {
   readonly onDayEnd?: (day: number) => void;
   /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-039). */
   readonly stats?: RunStats;
+  /** The color of the player's arrow and target; neutral grey when unset (SCR-977). */
+  readonly playerColor?: () => string;
 }
 
 /** An open object info menu and the screen point (client pixels) it was opened at. */
@@ -539,6 +542,15 @@ export class GameSession {
         const r = canvas.getBoundingClientRect();
         return [r.left + px[0], r.top + px[1]];
       },
+      /** An item or object with a game: where to stand and its client pixel (SCR-1052). */
+      pickup: (id: string) => {
+        const spot = this.options.scene?.pickups.find((p) => p.id === id);
+        const px = spot && this.renderer.screenOf(spot.position, 0.8);
+        if (!spot) return undefined;
+        const r = canvas.getBoundingClientRect();
+        const screen: Vec2 | undefined = px ? [r.left + px[0], r.top + px[1]] : undefined;
+        return { approach: spot.approach, label: spot.label, screen };
+      },
       /** Client pixel of the start computer, or undefined when it is off screen. */
       stationScreen: (): Vec2 | undefined => {
         const station = this.options.scene?.station;
@@ -653,7 +665,8 @@ export class GameSession {
   discoveredMarkers(floorId: string): readonly MapMarker[] {
     const markers = this.options.scene?.markers ?? [];
     const model = this.models.get(floorId);
-    return mapMarkers(this.discovery, this.options.access, markers, model, this.taskGoals());
+    const goals = this.taskGoals();
+    return mapMarkers(this.discovery, this.options.access, markers, model, this.day, goals);
   }
 
   /** The ids marked "?" overhead, as last sent by {@link setMarks}. */
@@ -676,6 +689,7 @@ export class GameSession {
       discovery: this.discovery,
       access: this.options.access,
       markers: scene?.markers ?? [],
+      day: this.day,
       goals: this.taskGoals(),
       person: (id) => scene?.decor.coworkers.find((c) => c.id === id),
     });
@@ -882,6 +896,7 @@ export class GameSession {
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
     if (near) this.discovery.encounter([landingKey(this.sim.model.floorId, near.connectorId)]);
     this.syncLocks();
+    this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
     const dt = this.frameDt(now);
     this.updateFirstPerson(blocked ? 0 : dt);
     if (this.chatAim) {
@@ -926,7 +941,7 @@ export class GameSession {
     const { pickups = [], readables = [] } = this.options.scene ?? {};
     const hidden = this.lyingCollectibles();
     for (const spot of [...pickups, ...readables, ...hidden]) {
-      if (spot.floorId !== this.sim.model.floorId) continue;
+      if (spot.floorId !== this.sim.model.floorId || !onDay(spot.days, this.day)) continue;
       // A picture is looked at from its own room, not through the wall behind it.
       const ownRoom = readables.includes(spot) || hidden.some((h) => h === spot);
       if (ownRoom && roomAt(this.sim.model, p)?.id !== spot.roomId) continue;
@@ -1248,6 +1263,7 @@ export class GameSession {
     this.walkedFrom = undefined;
     this.countedRoom = "";
     this.day = day;
+    this.renderer.setDay(day);
     this.dayStartSeconds = this.sim.gameSeconds;
     if (this.options.stats) this.options.stats.day = day;
     this.countRoom();

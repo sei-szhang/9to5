@@ -38,6 +38,7 @@ export {
 export * from "./greeting";
 export * from "./social";
 export { upgradeAxisNames } from "./axis-names";
+export * from "./object-tasks";
 export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";
@@ -53,6 +54,8 @@ export {
   type CollectibleFind,
   type CollectibleSlot,
   type Discovered,
+  isPractice,
+  type ObjectOffer,
   type BadgeKind,
   type GoHome,
   type EpicTask,

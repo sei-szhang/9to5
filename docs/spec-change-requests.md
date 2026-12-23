@@ -1958,6 +1958,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human feedback on iPhone.
 - Impact on other modules / phases: stored settings keep their value.
 
+## SCR-977: The player's color follows the leading social capital
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md.
+- Change: the player's arrow, target ring and dotted path start in the neutral color and take the color of the highest social capital from the first change on; ties stay with the earlier one.
+- Reason: human asked for it.
+- Impact on other modules / phases: the run snapshot keeps the leader; `render`, `game`, `workweek`.
+
 ## SCR-1060: Every room of Launch Week has a purpose
 
 - Date / milestone: 2026-12-23 / feedback wave.
@@ -1965,7 +1974,69 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
 - Change: extra errands start or end in the rooms that had no part in the week, and eight of them hold something small to read. A test checks that every room has a reason to visit it.
 - Reason: human asked; empty rooms make exploring feel pointless.
+
+## SCR-1050: Objects offer minigames
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (Objects with games), 05-gameplay.md (§7),
+  `setup.v3.schema.json` (`objectTasks`, optional).
+- Change: a placed furnishing can offer a minigame: one rewarded game a day that pays EP only, and
+  unlimited practice. Two older rules change: a task can now start from an object as well as from
+  the Inbox or a coworker, and practice can be replayed freely. A rewarded game still cannot be
+  replayed after Abandon.
+- Reason: human request.
+- Impact on other modules / phases: files without `objectTasks` are unchanged; older builds reject
+  files that have it. Object games are kept apart from tasks, so task lists and objectives ignore
+  them.
+
+## SCR-1051: Built-in models for the games
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (Objects with games).
+- Change: `modelKey` `game-<name>` on a furnishing shows one of ten GLB models built into the app.
+  An unknown `game-` key is a scenario problem.
+- Reason: human request (a model for each minigame); built in so that any scenario, including one
+  written by an AI, can use them.
+- Impact on other modules / phases: about 220 kB in the built file.
+
+## SCR-1052: Object dialog
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (§7, §10).
+- Change: using such an object opens its picture, a line of its own, Play and Practice. It carries
+  "!" while today's game is not started and "?" while it is under way.
+- Reason: human request.
 - Impact on other modules / phases: none.
+
+## SCR-1061: Lines of one day
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), dialogue bank schema.
+- Change: a line of a line pool may have `days`. It is said on these days only, before the pool's other lines. Launch Week uses it for greetings that hint at something to see.
+- Reason: human approved overheard hints that turn out to be true.
+- Impact on other modules / phases: none; lines without `days` work as before.
+
+## SCR-1062: Pictures and decorations of one day
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), picture layout and furnishing layout schemas.
+- Change: a picture or a furnishing that is not solid may have `days`. It is drawn, marked, mapped and readable on these days only. Two pictures may share a spot on different days.
+- Reason: human approved rooms that change during the week.
+- Impact on other modules / phases: the renderer and the maps are told the day. Solid furnishings stay all week, so paths never change.
+
+## SCR-1063: Insights in work talks
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), doc 05 §8, dialogue bank schema.
+- Change: a prompt may have an `insight`, a fourth answer for a player who has looked at a picture. Until then the dialog says that a look around could give a better answer. It works in meetings too.
+- Reason: human approved knowledge that pays off.
+- Impact on other modules / phases: the pictures a player has read are kept in save points; older saves have none. The dialogue bank now also uses the pictures.
 
 ## SCR-1040: Task goals on the maps
 - Date / milestone: 2026-12-23, human feedback.
@@ -1987,6 +2058,17 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   click.
 - Reason: human request.
 - Impact on other modules / phases: game.
+
+## SCR-962: Minigames fit the smaller game window on phones
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (§7, window layout).
+- Change: with the popup bounds of SCR-960 a game window is lower. On a sideways phone it has a
+  thinner title bar and margins, Inbox Sort's two buttons sit under the belt, and Meeting Memory's
+  cards are sized by the height. On a small upright phone board cells may be smaller than 32 px.
+- Reason: every minigame must play without scrolling on a phone.
+- Impact on other modules / phases: styles only.
 
 ## SCR-1070: Collectibles hidden in the building
 

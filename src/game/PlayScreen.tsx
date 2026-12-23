@@ -22,7 +22,7 @@ import {
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
-import { minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
+import { leadColor, minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
 import {
   useWorkWeekRun,
   WorkWeekLayer,
@@ -111,12 +111,13 @@ export interface PlayScreenProps {
   readonly onNotice: (text: string) => void;
 }
 
-/** What the 3D view and the maps ask the run. */
-function runViews(
+/** What the session reads from the run: its locks, the player's color, finds and explored rooms. */
+function runHandlers(
   run: WorkWeekRun | undefined,
-): Pick<SessionSetters, "access" | "collected" | "explored"> {
+): Pick<SessionSetters, "access" | "playerColor" | "collected" | "explored"> {
   return {
     access: run?.access,
+    playerColor: () => leadColor(run?.capitalLead),
     collected: (id) => run?.collected(id) === true,
     explored: (floorId) => run?.exploredOn(floorId),
   };
@@ -172,7 +173,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     ...spotHandlers(props, recap, ww, sounds),
     greet: greet.say,
     recap,
-    ...runViews(ww.run),
+    ...runHandlers(ww.run),
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud);
   return (
@@ -909,6 +910,8 @@ interface SessionSetters {
   /** True once a collectible is out of the world. */
   readonly collected: (id: string) => boolean;
   readonly explored: (floorId: string) => ReturnType<WorkWeekRun["exploredOn"]>;
+  /** The color of the player's arrow and target (SCR-977). */
+  readonly playerColor: () => string;
 }
 
 /** The 3D canvas, the minimap canvas and the session they host. */
@@ -999,6 +1002,7 @@ function fetchHandlers(
       if (what !== "") notify(`You picked up: ${what}.`);
       // A task played at this object opens here (SCR-570).
       if (used?.task) ww.setModal({ t: "task", id: used.task.id, atPlace: true });
+      else if (run?.objectTask(id)) ww.setModal({ t: "object", id });
       else if (what === "") notify("There is nothing here for your tasks.");
     },
     enterRoom: (floorId, roomId) => {
@@ -1042,6 +1046,7 @@ function useGameSession(
           access: set.access,
           collected: set.collected,
           explored: set.explored,
+          playerColor: set.playerColor,
           onSpot: set.openSpot,
           onGreet: set.greet,
           onSound: set.sound,
@@ -1564,6 +1569,8 @@ interface PlayWorkWeek {
   readonly setComputer: (open: boolean) => void;
   /** The image bank's pictures by id, for a picture's popup (SCR-550). */
   readonly images: ReadonlyMap<string, string> | undefined;
+  /** The model shown in an object's dialog (SCR-1052). */
+  readonly objectModel: SessionScene["objectModel"];
   /** Opens a coworker's panel. */
   readonly openSpot: (id: string) => void;
 }
@@ -1587,12 +1594,16 @@ function usePlayWorkWeek(
     setModal({ t: "coworker", id });
   };
   const images = props.scenario?.images;
-  return { run, modal, setModal, computer, setComputer, images, openSpot };
+  const objectModel = props.scene?.objectModel;
+  return { run, modal, setModal, computer, setComputer, images, objectModel, openSpot };
 }
 
 /** What the Work Week layer needs of the open panel. */
-function layerModal(ww: PlayWorkWeek): Pick<PlayWorkWeek, "modal" | "setModal" | "images"> {
-  return { modal: ww.modal, setModal: ww.setModal, images: ww.images };
+function layerModal(
+  ww: PlayWorkWeek,
+): Pick<PlayWorkWeek, "modal" | "setModal" | "images" | "objectModel"> {
+  const { modal, setModal, images, objectModel } = ww;
+  return { modal, setModal, images, objectModel };
 }
 
 /** The scenario's people and floor names, for the People directory. */

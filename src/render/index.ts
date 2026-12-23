@@ -46,3 +46,4 @@ export type { OverheadMark, Usable } from "./use-marks";
 export type { PictureVisual } from "./pictures";
 export type { CollectibleVisual } from "./collectibles";
 export { Character } from "./character";
+export { modelPortrait } from "./portrait";

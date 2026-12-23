@@ -83,7 +83,7 @@ function unknownName(c: EndingCondition, names: Names): string | undefined {
   if (c.kind !== "choice") return undefined;
   const p = names.prompts.get(c.promptId);
   if (!p) return `Unknown prompt "${c.promptId}".`;
-  return p.choices.some((x) => x.id === c.choiceId)
+  return [...p.choices, ...(p.insight ? [p.insight] : [])].some((x) => x.id === c.choiceId)
     ? undefined
     : `Prompt "${c.promptId}" has no choice "${c.choiceId}".`;
 }

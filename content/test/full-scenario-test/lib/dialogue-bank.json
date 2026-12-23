@@ -15,6 +15,23 @@
         {
           "id": "line-2",
           "text": "The break room has fresh supplies."
+        },
+        {
+          "id": "line-early",
+          "text": "The kitchen photo is going to be swapped on Thursday.",
+          "days": [
+            "mon",
+            "tue",
+            "wed"
+          ]
+        },
+        {
+          "id": "line-late",
+          "text": "Have you seen the new board in the kitchen?",
+          "days": [
+            "thu",
+            "fri"
+          ]
         }
       ]
     },
@@ -160,7 +177,20 @@
           }
         }
       ],
-      "followUpPoolId": "driver-follow-up"
+      "followUpPoolId": "driver-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "board-conference",
+        "text": "Ship on Friday, before the demo. It is circled on the board.",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
     },
     {
       "id": "handoff-choice",

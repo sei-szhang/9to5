@@ -1,5 +1,5 @@
 /**
- * The week worked out ahead, while the scenario loads (docs/autoplay.md): the planner plays a
+ * The week worked out ahead, while the scenario loads (docs/spec/autoplay.md): the planner plays a
  * copy of the run without walking, and where a day falls short it tries leaving a task for that
  * day. Pure.
  */

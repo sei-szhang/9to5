@@ -13,7 +13,7 @@ logging, `Math.random` and `Date.now` only in `core/rng` and `platform`. Module 
 | Kind | Where | Covers |
 |---|---|---|
 | Unit | `src/**/*.test.ts`, `test/` | Geometry, A*, validator and compiler, world, sim, workweek checks and run rules, stores, pure UI helpers |
-| Scripted play | `test/e2e/` | Whole flows with no rendering, including a full week ([harness](playtest-harness.md)) |
+| Scripted play | `test/e2e/` | Whole flows with no rendering, including a full week ([harness](../engineering/playtest-harness.md)) |
 | Scenario coverage | `test/presets/` | Every bundled scenario loads; the Full Scenario Test uses every schema property and enum value |
 | Drift | tests beside the source | Generated JSON Schemas, Create from AI packs and the manual match the code |
 | Browser smoke | `npm run smoke` | Opens the built file in Chromium, walks the main screens, takes screenshots, fails on console errors; phone profiles check layout |
@@ -42,7 +42,7 @@ commit is tested; the Pages preview is deployed only from the commit that is sti
 ## 4. Workflow and definition of done
 
 Short-lived branches, pull requests with CI green, squash merge, no direct pushes to `main`.
-Deviations from this spec go to `decisions-log.md` (small) or `spec-change-requests.md` (behavior,
+Deviations from this spec go to [decisions log](../history/decisions-log.md) (small) or [spec change requests](../history/spec-change-requests.md) (behavior,
 data formats, module boundaries) and are folded into the next spec version, whose changelog lists
 the commits. Done means: tests and coverage pass, lint and boundaries clean, no new runtime
 dependency without an ADR, the manual and Help! pages updated when what the player sees changes,

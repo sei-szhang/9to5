@@ -1,4 +1,4 @@
-/** The character of a live play session, as auto play moves it (docs/autoplay.md). */
+/** The character of a live play session, as auto play moves it (docs/spec/autoplay.md). */
 import type { Vec2 } from "../core";
 import type { PlanStep, RoomRef, Scenario, WorkWeekRun } from "../workweek";
 import { entranceSpot, reachability } from "../workweek";

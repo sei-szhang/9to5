@@ -1,6 +1,6 @@
 /**
  * Auto play: takes the planner's next step, walks the character there and does it, one
- * {@link Autopilot.tick} at a time (docs/autoplay.md). The game and the headless tests give it
+ * {@link Autopilot.tick} at a time (docs/spec/autoplay.md). The game and the headless tests give it
  * their own {@link AutoBody}. No DOM.
  */
 import {

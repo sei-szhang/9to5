@@ -1,9 +1,9 @@
 # 04 — Scenario Format
 
 For people and for any AI asked to write or package a 9to5 scenario. JSON Schemas in
-[`schemas/`](schemas) define each file's structure and are the authority for field names and
+[`schemas/`](../schemas) define each file's structure and are the authority for field names and
 ranges; this document gives the meaning and the cross-file rules. The building file is described in
-[`blueprint-spec/`](blueprint-spec/README.md). For a diagram of how the files depend on each other
+[`blueprint-spec/`](../blueprint-spec/README.md). For a diagram of how the files depend on each other
 see [`scenario-map.md`](scenario-map.md) (the Scenario Editor shows it behind its Help button).
 
 **Contents:** [Words](#words-we-use) · [Layout](#layout) · [Package](#the-scnr-file) ·
@@ -120,7 +120,7 @@ hold a `player` (name, title, start room, looks), and each player becomes an ava
 variant's default. Such a scenario has no `avatars` field in its `.scnr`, and its **Avatars** tab offers
 **Move the avatars to their own file**. A scenario that names an avatars file and still has `avatars` in
 its variants file is refused. Older versions of the setup (1, 2), decoration bank (1), furnishing bank
-(1) and furnishing layout (1) also load; their schemas are in [schemas/](schemas/).
+(1) and furnishing layout (1) also load; their schemas are in [schemas/](../schemas/).
 
 | Avatar field | Meaning |
 | ------------ | ------- |
@@ -330,7 +330,7 @@ scenario's own gets the built-in sound, so only music needs files or a layout.
 (`female`, `male` or `neutral`, the default) and `voice`: a voice clip id, or `random` (also the
 default), which picks one of the gender's voices at every greeting. A neutral person may have any
 voice; others only their gender's, or a clip of the scenario's own. The
-ElevenLabs voices are not under the MIT license ([NOTICE](../src/game/sound/builtin/elevenlabs/NOTICE.md)).
+ElevenLabs voices are not under the MIT license ([NOTICE](../../src/game/sound/builtin/elevenlabs/NOTICE.md)).
 A build without them greets in text only. Files that name the former `game-hello-low`, `-mid` or
 `-high` still load, and count as `random`.
 
@@ -352,7 +352,7 @@ A build without them greets in text only. Files that name the former `game-hello
 
 ### Building finishes
 
-The optional [finishes file](schemas/building-finishes.v1.schema.json) is named by a variant's `config.finishes`; without it the renderer's default colors apply. The decoration bank holds floor and wall color presets. The appearance file’s `buildingId` must equal the blueprint’s building ID. Its optional decoration-bank basename resolves relative to the appearance file. A default or room preset requires that bank. Reject duplicate or unknown floor/space overrides and unresolved preset IDs when validating an explicitly supplied appearance file.
+The optional [finishes file](../schemas/building-finishes.v1.schema.json) is named by a variant's `config.finishes`; without it the renderer's default colors apply. The decoration bank holds floor and wall color presets. The appearance file’s `buildingId` must equal the blueprint’s building ID. Its optional decoration-bank basename resolves relative to the appearance file. A default or room preset requires that bank. Reject duplicate or unknown floor/space overrides and unresolved preset IDs when validating an explicitly supplied appearance file.
 
 For each surface color use the room preset’s field, then the building default preset’s field, then the existing renderer default. For a wall shared by rooms, each face uses the space it faces. One-sided or unassigned faces fall back to the building or renderer default. Furniture and physical decor remain explicit placements in the furnishing layout.
 
@@ -371,7 +371,7 @@ window while the door is shut or locked.
 
 ### Furnishing placement
 
-Schemas: [furnishing bank v2](schemas/furnishing-bank.v2.schema.json) and [furnishing layout v2](schemas/furnishing-layout.v2.schema.json).
+Schemas: [furnishing bank v2](../schemas/furnishing-bank.v2.schema.json) and [furnishing layout v2](../schemas/furnishing-layout.v2.schema.json).
 
 **Bank.** `assetPath` references a bundled glTF 2.0 binary file relative to the bank. Resolve it locally. Bundled GLBs are static triangle meshes with flat material colors, meter units, +Y up, +Z forward and a floor-level pivot at the center of the declared footprint. Load each asset directly. A definition with an asset and an unresolved path is an error. Definitions without an asset continue to use their existing built-in visual path.
 

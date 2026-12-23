@@ -24,7 +24,7 @@ project used, where to see each one, and what is new when AI does the work.
 - [A coordinator and many specialist threads](#a-coordinator-and-specialist-threads)
 - [Designing together in a living document](#designing-together-in-a-living-document)
 - [AI as the content author, not only the coder](#ai-as-the-content-author-not-only-the-coder)
-- [Music from other AIs, sound effects from code](#music-from-other-ais-sound-effects-from-code)
+- [Music and voices from other AIs, sound effects from code](#music-and-voices-from-other-ais-sound-effects-from-code)
 - [Documents that brief other AIs](#documents-that-brief-other-ais)
 - [Spending tokens with care](#spending-tokens-with-care)
 
@@ -47,11 +47,11 @@ Measured on 2026-12-22 at commit `af7e044`.
 
 ## 1. Design before code
 
-- The project started from a written [specification](SPEC-README.md): numbered requirements,
-  architecture, data formats, a [UI style guide](09-ui-style-guide.md) and
-  [decision records](adr/).
+- The project started from a written [specification](../README.md): numbered requirements,
+  architecture, data formats, a [UI style guide](../spec/09-ui-style-guide.md) and
+  [decision records](../architecture/adr/).
 - Large or cross-cutting changes wait for the human to approve a design.
-- Each premade scenario has an [approved design](scenario-designs/README.md) before it is built.
+- Each premade scenario has an [approved design](../scenario-designs/README.md) before it is built.
 - The spec was later rewritten from the finished code, so that it is meant to be enough to build the
   app again. That has not been tried.
 
@@ -60,21 +60,21 @@ Measured on 2026-12-22 at commit `af7e044`.
 | Situation | What happens |
 | --- | --- |
 | Detail within the spec | Just do it |
-| Spec silent or ambiguous | Add a line to the [decisions log](decisions-log.md) |
-| Behavior, data format or module boundary changes | Add a [spec change request](spec-change-requests.md) |
-| A new spec version | The [changelog](SPEC-CHANGELOG.md) names the commits behind every change |
+| Spec silent or ambiguous | Add a line to the [decisions log](../history/decisions-log.md) |
+| Behavior, data format or module boundary changes | Add a [spec change request](../history/spec-change-requests.md) |
+| A new spec version | The [changelog](../history/spec-changelog.md) names the commits behind every change |
 
 Every choice the AI made on its own can be found and overruled later.
 
 ## 3. Architecture the build enforces
 
-- **[Ports and adapters](02-architecture.md):** the rules of the game are pure code, apart from the
+- **[Ports and adapters](../spec/02-architecture.md):** the rules of the game are pure code, apart from the
   browser and the 3D view. An import that crosses a forbidden boundary fails the build.
 - **Deterministic simulation:** the same content, seed and input give the same result, so a failure
   can be replayed.
 - **The app is an engine:** buildings and scenarios are data files with published
-  [schemas](schemas/). A validator returns a list of problems with element IDs.
-- **[Code rules](10-quality-testing-ci.md) checked by tools:** strict TypeScript, no lint warnings,
+  [schemas](../schemas/). A validator returns a list of problems with element IDs.
+- **[Code rules](../spec/10-quality-testing-ci.md) checked by tools:** strict TypeScript, no lint warnings,
   limits on complexity and function length, a doc comment on every export.
 
 ## 4. Test in layers
@@ -94,7 +94,7 @@ work.
 ## 5. One gate for every change
 
 - Short-lived branches, pull requests, squash merges, no direct pushes to the main branch.
-- Every pull request runs [CI](10-quality-testing-ci.md): lint, format, types, module boundaries,
+- Every pull request runs [CI](../spec/10-quality-testing-ci.md): lint, format, types, module boundaries,
   tests in 3 parallel shards, size budget, build and smoke test. The same checks run locally with
   one command.
 - Merges to main add static analysis (CodeQL), a software bill of materials and a build report.
@@ -108,14 +108,14 @@ Of 328 pull-request CI runs, 279 passed, 25 failed and 24 were cancelled by a ne
 - A coordinator hands out blocks of log numbers and sets the merge order, so that two branches don't
   claim the same number.
 - Run the full checks before pushing, and again after merging the main branch.
-- Keep knowledge in the repository ([module guides](modules/README.md), spec, logs), so that whoever
+- Keep knowledge in the repository ([module guides](../architecture/modules.md), spec, logs), so that whoever
   starts next, human or AI, needs no history.
 
 ## 7. Use it responsibly
 
-- **Open source:** [MIT license](../LICENSE). The project is meant to stay open source, and anyone
+- **Open source:** [MIT license](../../LICENSE). The project is meant to stay open source, and anyone
   may fork it.
-- **Acceptable use** ([requirements](01-requirements.md#51-acceptable-use)): no simulated violence or
+- **Acceptable use** ([requirements](../spec/01-requirements.md#51-acceptable-use)): no simulated violence or
   harm; no real person without their consent; real building data goes only to an AI model approved
   for its classification. The AI prompts built into the app repeat the first two rules.
 - **Synthetic data only** in the repository. Real floor plans stay on the user's machine.
@@ -156,7 +156,7 @@ The first premade scenario was designed before any of it was built:
    where it would push back.
 3. The AI kept the design up to date as new game mechanics were merged.
 4. Missing mechanics were added to the game as general features, so the approved
-   [scenario](scenario-designs/launch-week.md) itself is data files, pictures and models.
+   [scenario](../scenario-designs/launch-week.md) itself is data files, pictures and models.
 
 A comment that changes a design costs far less than a rework of finished content.
 
@@ -166,43 +166,43 @@ A comment that changes a design costs far less than a rework of finished content
   the rules a schema can't express. A test fails if a prompt names something the schemas don't have.
 - **The validator talks back:** problems can be copied and pasted to the AI that wrote the file.
 - **Lessons feed the next AI.** A [best practices page for scenario
-  design](scenario-designs/best-practices.md) ships in the package and grows after each scenario. For
+  design](../scenario-designs/best-practices.md) ships in the package and grows after each scenario. For
   example, a playtest showed that social questions were pointless when every answer paid about the
   same, so the page now says to keep the results far apart.
 
 ## Music and voices from other AIs, sound effects from code
 
-- Claude wrote descriptions of the music it wanted, for the [main menu](prompts/main-menu-music.md)
-  and for [Launch Week](prompts/launch-week-music.md). ChatGPT and Gemini composed the tracks, and the
+- Claude wrote descriptions of the music it wanted, for the [main menu](../prompts/main-menu-music.md)
+  and for [Launch Week](../prompts/launch-week-music.md). ChatGPT and Gemini composed the tracks, and the
   app credits them.
-- Claude later wrote two more menu tracks to the same brief, as [a script](../tools/make-music.mjs):
+- Claude later wrote two more menu tracks to the same brief, as [a script](../../tools/make-music.mjs):
   one for strings and wood, one for electric and metal instruments. They are credited the same way.
-- The sound effects are [generated by a script](../tools/make-sounds.mjs), so they can be tuned and
+- The sound effects are [generated by a script](../../tools/make-sounds.mjs), so they can be tuned and
   made again.
 - Eight wordless greeting voices, four female and four male, were made with
   [ElevenLabs](https://elevenlabs.io). Their file names say the gender and character, which is what
   Claude worked from, since it cannot listen to them. They were made on the free plan, so they are
-  [outside the MIT license](../src/game/sound/builtin/elevenlabs/NOTICE.md).
+  [outside the MIT license](../../src/game/sound/builtin/elevenlabs/NOTICE.md).
 
 ## Documents that brief other AIs
 
 The project also writes for AIs other than the one building it, so that they can add content or
 rebuild the game. A brief is treated like code: it lives in the repository, and tests check the
 Create from AI instructions and the best practices against the schemas.
-[The full list](prompts/README.md) says where each one is.
+[The full list](../prompts/README.md) says where each one is.
 
 | Document | AI it is for | What came of it |
 | --- | --- | --- |
-| [Create from AI instructions](../src/app/scenarios/ai-prompts.ts) and package | Any AI | Built into the Scenario Editor |
-| [Scenario design best practices](scenario-designs/best-practices.md) | Any AI, or a person | Ships in the package. No scenario in the repository was written from it yet |
-| [Blueprint spec and authoring handoff](blueprint-spec/README.md) | Any AI that reads floor plans | Replaced the image importer |
-| [Sound file prompts](../src/app/scenarios/sound-list.ts) | Any audio AI | Built into the Audio element |
-| [Main menu music brief](prompts/main-menu-music.md) | Any audio AI | Clock In, First Light, Coffee Before the Elevator and The Door Ajar by **ChatGPT**; Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four by **Gemini**; Paper Trail and Window Seat by **Claude** |
-| [Launch Week music brief](prompts/launch-week-music.md) | Any audio AI | Wind-up Waltz by **Gemini** |
-| [Implementation kickoff](prompts/implementation-kickoff.md) and [comparison rubric](prompts/model-comparison-rubric.md) | A model that rebuilds the game | Not run against the current specification |
+| [Create from AI instructions](../../src/app/scenarios/ai-prompts.ts) and package | Any AI | Built into the Scenario Editor |
+| [Scenario design best practices](../scenario-designs/best-practices.md) | Any AI, or a person | Ships in the package. No scenario in the repository was written from it yet |
+| [Blueprint spec and authoring handoff](../blueprint-spec/README.md) | Any AI that reads floor plans | Replaced the image importer |
+| [Sound file prompts](../../src/app/scenarios/sound-list.ts) | Any audio AI | Built into the Audio element |
+| [Main menu music brief](../prompts/main-menu-music.md) | Any audio AI | Clock In, First Light, Coffee Before the Elevator and The Door Ajar by **ChatGPT**; Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four by **Gemini**; Paper Trail and Window Seat by **Claude** |
+| [Launch Week music brief](../prompts/launch-week-music.md) | Any audio AI | Wind-up Waltz by **Gemini** |
+| [Implementation kickoff](../prompts/implementation-kickoff.md) and [comparison rubric](../prompts/model-comparison-rubric.md) | A model that rebuilds the game | Not run against the current specification |
 
 Credit also goes the other way. **ChatGPT** made a suite of synthetic floor plans with their expected
-results ([`fixtures/suite-v2`](../fixtures/suite-v2/README.md)), which tested the image importer until
+results ([`fixtures/suite-v2`](../../fixtures/suite-v2/README.md)), which tested the image importer until
 it was removed.
 
 ## Spending tokens with care
@@ -221,7 +221,7 @@ No savings were measured, so these are practices, not results.
 
 | What happened | What changed |
 | --- | --- |
-| Reading floor plans from images took many rounds of tuning and stayed fragile | The image importer was removed. An AI now writes a structured [building file](adr/ADR-017-blueprint-input.md) that the game validates |
+| Reading floor plans from images took many rounds of tuning and stayed fragile | The image importer was removed. An AI now writes a structured [building file](../architecture/adr/ADR-017-blueprint-input.md) that the game validates |
 | Long-lived role threads (implementation, design, CI, review, product owner) got expensive | Cut to fewer roles, then module owners, then a small thread per task |
 | Token use climbed fast in the first days | Scope was cut to the essentials, then grown again |
 | Parallel threads took the same log numbers | Number blocks and a fixed merge order |
@@ -244,7 +244,7 @@ Show the process, and only enough game to make it real.
 | 1 | "At a glance" above | What one person directed in nine days |
 | 2 | The coordinator chat and its list of threads | Roles, briefs, parallel work |
 | 2 | One [merged pull request](https://github.com/sei-szhang/9to5/pull/206) and its checks | The gate that makes hands-off merging reasonable |
-| 1 | The [decisions log](decisions-log.md) | AI judgment is written down |
+| 1 | The [decisions log](../history/decisions-log.md) | AI judgment is written down |
 | 1 | A screenshot of one comment and its reply from a design review | Design is a conversation before it is code |
 | 2 | [Live preview](https://sei-szhang.github.io/9to5/): play part of one day of Launch Week (walk, talk to a coworker, take a task, play a minigame) | It works |
 | 1 | Scenario Editor, **Create from AI** | The next AI can add content |

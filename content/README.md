@@ -27,7 +27,7 @@ The folder decides which one a scenario is under.
 A **scenario** is one folder. It holds:
 
 - `<folder>.scnr`: the package (format `9to5-scenario` version 3): metadata and the path of every file of the
-  scenario, including `cfg/variants.json`. Every scenario has one; `docs/04-scenario-format.md` describes it.
+  scenario, including `cfg/variants.json`. Every scenario has one; `docs/spec/04-scenario-format.md` describes it.
 - The blueprint (`9to5-blueprint`) in `bp/blueprint.json`. A folder with only the `.scnr` and a blueprint is playable.
 - `lib/`: the banks and `lib/assets/*.glb`, shared by every variant.
 - `cfg/`: the Manifest, each variant's elements (setup v3, furnishing layout, player schedule, rules, finishes).
@@ -47,7 +47,7 @@ worked out from the files the `.scnr` names):
 | Rules             | gameplay rules                                                       |
 | Quizzes & puzzles | trivia bank and puzzle banks                                         |
 
-The formats are documented in `docs/04-scenario-format.md` and the JSON Schemas in `docs/schemas/`
+The formats are documented in `docs/spec/04-scenario-format.md` and the JSON Schemas in `docs/schemas/`
 (setup version 3 is `setup.v3.schema.json`). Use synthetic data only in committed folders.
 
 ## Refresh, save, import, delete

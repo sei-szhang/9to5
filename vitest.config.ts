@@ -41,7 +41,7 @@ export default defineConfig({
         "src/**/index.ts",
         "src/**/*.d.ts",
         // Browser-bound code (IndexedDB, WebGL, workers, DOM). Verified in real Chrome by
-        // `npm run spikes` and the smoke checklist; see docs/decisions-log.md (D-009).
+        // `npm run spikes` and the smoke checklist; see docs/history/decisions-log.md (D-009).
         "src/app/main.tsx",
         "src/app/composition-root.ts",
         "src/app/download.ts",

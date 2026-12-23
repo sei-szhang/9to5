@@ -73,7 +73,7 @@ function songsBesideThePage(): Plugin {
 /**
  * Content Security Policy for the built file (doc 02 §8). `connect-src` allows any http(s)
  * origin because the LLM endpoint is configured at run time in Settings, after the policy is
- * fixed; see docs/decisions-log.md.
+ * fixed; see docs/history/decisions-log.md.
  */
 const CSP = [
   "default-src 'none'",

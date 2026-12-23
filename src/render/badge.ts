@@ -1,4 +1,4 @@
-/** What a coworker offers now (docs/05-gameplay.md, "Coworkers"). */
+/** What a coworker offers now (docs/spec/05-gameplay.md, "Coworkers"). */
 export interface CoworkerBadge {
   readonly kind: "ambient" | "conversation" | "task" | "meeting";
   /** Text beside the icon, e.g. "Task offer". */

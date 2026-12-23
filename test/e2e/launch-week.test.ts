@@ -242,3 +242,33 @@ describe("Launch Week's object games (SCR-1064)", () => {
     }
   });
 });
+
+describe("Launch Week's pocket toys (SCR-1065)", () => {
+  const toys = (run: WorkWeekRun) =>
+    run
+      .collections()
+      .find((c) => c.id === "pocket-toys")!
+      .slots.map((s) => s.item);
+
+  it("can all be reached by the end of the week", () => {
+    const g = new Playtest(launchWeek(), { seed: 7 });
+    // The terrace, where the last one waits, opens for the party.
+    g.skipTo(4, 15 * 60 + 5);
+    for (const toy of toys(g.run))
+      expect(g.takeCollectible(toy.id), toy.name).toMatchObject({ first: true });
+  });
+
+  it("add a line to the ending once all of them have been found, in this run or before", () => {
+    const line = "All eight pocket toys are back.";
+    for (const missing of [0, 1]) {
+      const bot = new LaunchWeekBot({ chats: true });
+      bot.g.run.loadRecord(
+        toys(bot.g.run)
+          .slice(missing)
+          .map((t) => t.id),
+      );
+      expect(bot.week()).toEqual(ALL_DAYS);
+      expect(bot.g.run.ending()?.lines.some((l) => l.startsWith(line))).toBe(missing === 0);
+    }
+  });
+});

@@ -702,6 +702,59 @@
       "coworkerId": "marcus-at-work"
     }
   ],
+  "minigameLogo": true,
+  "minigameText": [
+    {
+      "gameType": "stapler-timing",
+      "title": "Close the box",
+      "line": "Every penguin leaves in a box that stays shut."
+    },
+    {
+      "gameType": "cable-connect",
+      "title": "Rewire the wobble machine",
+      "line": "It was built in 1974. So was its wiring."
+    },
+    {
+      "gameType": "spreadsheet-sum",
+      "title": "Felix wants to know",
+      "line": "To the penny. He will check."
+    },
+    {
+      "gameType": "copier-jam",
+      "title": "A sheet of Wobbert’s parts",
+      "line": "It went in flat. It will not come out flat."
+    },
+    {
+      "gameType": "sudoku-4x4",
+      "title": "One of each, says Ines",
+      "line": "No color twice in a row. She is strict about it."
+    },
+    {
+      "gameType": "calendar-tetris",
+      "title": "Pack the van",
+      "line": "Sol leaves on time, full or not."
+    },
+    {
+      "gameType": "inbox-sort",
+      "title": "The morning post",
+      "line": "Orders, cake and dragons. Mostly dragons."
+    },
+    {
+      "gameType": "meeting-memory",
+      "title": "Who said what?",
+      "line": "Winifred will ask. She always asks."
+    },
+    {
+      "gameType": "coffee-run",
+      "title": "The tea run",
+      "line": "Winifred likes it hot and her corridors straight."
+    },
+    {
+      "gameType": "spot-the-typo",
+      "title": "Before it goes to print",
+      "line": "One wrong letter, and it is on two thousand boxes."
+    }
+  ],
   "objectTasks": [
     {
       "placementId": "big-stan",

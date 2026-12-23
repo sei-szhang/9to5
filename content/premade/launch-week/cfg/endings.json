@@ -141,6 +141,16 @@
       ]
     },
     {
+      "id": "pocket-toys",
+      "text": "All eight pocket toys are back. Winifred had stopped counting. She has started again.",
+      "when": [
+        {
+          "kind": "collection",
+          "setId": "pocket-toys"
+        }
+      ]
+    },
+    {
       "id": "last-line",
       "text": "Everyone falls over in their first week. You got up."
     }

@@ -1,10 +1,10 @@
 import { randomVariant, type ScenarioSummary } from "../scenarios";
 
 /**
- * "Just Play" (round-3b 6): a random scenario that has variants, with one of its variants picked
+ * "Random play" (round-3b 6): a random scenario that has variants, with one of its variants picked
  * at random. `rnd` is 0 to 1 (the browser's crypto by default); undefined when nothing can run.
  */
-export function pickJustPlay(
+export function pickRandomPlay(
   rows: readonly ScenarioSummary[],
   rnd?: () => number,
 ): { readonly row: ScenarioSummary; readonly variant: string } | undefined {

@@ -502,7 +502,7 @@ try {
   // A floor not been to shows only its outline (SCR-1041): the player just arrived upstairs, so the third is new.
   await page.keyboard.press("KeyM");
   await map.waitFor({ timeout: TIMEOUT });
-  await map.getByText("Floor 3", { exact: true }).click();
+  await map.getByRole("combobox", { name: "Floor" }).selectOption({ index: 2 });
   await map.getByRole("img", { name: /not visited yet/ }).waitFor({ timeout: TIMEOUT });
   await map.getByText(/Floor status:/).waitFor({ timeout: TIMEOUT });
   await shot("3k-map-undiscovered");

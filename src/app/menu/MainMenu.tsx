@@ -95,7 +95,6 @@ export function MainMenu(): JSX.Element {
           <h1 class="lobby__wordmark">
             Nine <span class="lobby__to">to</span> Five
           </h1>
-          <p class="lobby__tagline">Your office, as a place to play.</p>
         </div>
         <GithubLink />
       </header>

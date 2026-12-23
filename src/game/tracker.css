@@ -1,0 +1,76 @@
+/* The objective and task tracker under the player block (SCR-1030). */
+.tracker {
+  --tracker-top: calc(var(--space-4) + 4.25rem + var(--space-2));
+  position: absolute;
+  top: var(--tracker-top);
+  left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  width: 14rem;
+  /* Ends above the chat window at the bottom left. */
+  max-height: max(6rem, calc(100dvh / var(--ui-scale, 1) - var(--tracker-top) - 18.5rem));
+  overflow: auto;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: rgb(20 24 30 / 0.72);
+  color: #fff;
+  font: inherit;
+  font-size: var(--text-xs);
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.tracker > * {
+  flex: none;
+}
+.tracker .objbar__track {
+  height: 6px;
+}
+.tracker .objbar__target {
+  top: -2px;
+  bottom: -2px;
+}
+.tracker__need {
+  opacity: 0.8;
+}
+.tracker__task {
+  display: flex;
+  gap: var(--space-1);
+}
+.tracker__task.is-epic {
+  font-weight: 700;
+}
+.tracker__task.is-nested {
+  padding-left: var(--space-3);
+}
+/* One line per name; the task list has the rest. */
+.tracker__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The first-person joystick sits halfway down the left side. */
+.play:has(.play__joystick) .tracker {
+  max-height: max(4rem, calc((50dvh - 72px) / var(--ui-scale, 1) - var(--tracker-top)));
+}
+
+@media (max-width: 40rem), (max-height: 30rem) {
+  /* Small on a phone: a narrow column that leaves the middle of the view free. */
+  .tracker {
+    --tracker-top: calc(var(--space-2) + 3.25rem + var(--space-1));
+    left: var(--space-2);
+    width: 9.5rem;
+    max-height: max(4rem, calc(34dvh / var(--ui-scale, 1)));
+    gap: 2px;
+    padding: var(--space-1);
+  }
+}
+@media (max-width: 30rem) {
+  .play .tracker {
+    zoom: min(var(--ui-scale, 1), 1);
+  }
+}

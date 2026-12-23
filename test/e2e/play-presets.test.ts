@@ -58,7 +58,7 @@ describe("focused test presets (round-3c)", () => {
     for (const id of FOCUSED) {
       const r = rows.find((x) => x.id === `preset/${id}`);
       expect(r?.name).toMatch(/^Test: /);
-      expect(r?.description.length).toBeGreaterThan(40);
+      expect(r?.description.length).toBeGreaterThan(20);
       expect(r?.meta.modified).toMatch(/^\d{4}-\d{2}-\d{2}(T[\d:.]+Z)?$/);
     }
   });

@@ -20,7 +20,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   the clock and the player stand still and no key opens anything behind it.
 - The scenario's start room holds the start computer (`canStart`); the run seed picks one when there
   are several. Every morning starts there at 09:00.
-- A week is Monday to Friday, 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
+- A run is Monday to Friday, or fewer days when the world's `days` says so (the last of them then stands for Friday below), 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
   The HUD clock shows seconds and a progress bar.
 - **Game speed** (setting): Very slow ×0.6, Slow ×0.8, Normal ×1, Fast ×1.2, Very fast ×1.4. It
   scales the time of the whole world: the clock, the player's and colleagues' walking, their pauses,

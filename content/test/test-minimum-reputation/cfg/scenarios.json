@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of the minimum Reputation.",
         "role": "You are {player}, an Analyst on thin ice.",
-        "goal": "Stay at 30 Reputation or more. Talk to Sam to risk it."
+        "goal": "Talk to Sam and see what happens."
       },
       "config": {
         "setup": "cfg/setup.json",

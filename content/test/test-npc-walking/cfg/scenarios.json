@@ -13,9 +13,7 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of walking colleagues.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
+        "role": "You are {player}, an Analyst in the west office.",
         "goal": "Watch them walk."
       },
       "config": {

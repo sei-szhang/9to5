@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of epics.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Finish all three tasks of the epic. Watch it in your task list."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Finish all three tasks."
       },
       "config": {
         "setup": "cfg/setup.json",

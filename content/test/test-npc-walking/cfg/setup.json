@@ -18,18 +18,6 @@
       "days": [
         {
           "day": "mon"
-        },
-        {
-          "day": "tue"
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ]
     },
@@ -46,18 +34,6 @@
       "days": [
         {
           "day": "mon"
-        },
-        {
-          "day": "tue"
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ],
       "walk": {
@@ -92,18 +68,6 @@
       "days": [
         {
           "day": "mon"
-        },
-        {
-          "day": "tue"
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ],
       "walk": {
@@ -138,18 +102,6 @@
       "days": [
         {
           "day": "mon"
-        },
-        {
-          "day": "tue"
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ],
       "walk": {

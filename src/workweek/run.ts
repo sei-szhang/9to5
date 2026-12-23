@@ -83,6 +83,7 @@ import {
 import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
+  dayCount,
   type ColleaguePlacement,
   type DayTime,
   type DialogueLine,
@@ -704,6 +705,11 @@ export class WorkWeekRun {
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
     this.pinnedPrompts = pinnedPromptIds(files.setup.colleaguePlacements);
     this.syncMeetings(false);
+  }
+
+  /** How many days the run has, Monday first (SCR-1585). */
+  get dayCount(): number {
+    return dayCount(this.files);
   }
 
   /** Calls `fn` with each thought the player has; returns the unsubscribe function (SCR-854). */
@@ -1418,7 +1424,7 @@ export class WorkWeekRun {
     const game = this.objectGames.get(`object:${placementId}:${weekday}`);
     const last = this.objectGames.get(`practice:${placementId}`);
     const practice = last?.offer.deadline.day === weekday ? last : undefined;
-    const open = day < WEEKDAYS.length && minute < DAY_END;
+    const open = day < this.dayCount && minute < DAY_END;
     return {
       task,
       difficulty: objectDifficulty(task, weekday),

@@ -6,7 +6,7 @@
     {
       "id": "shipper",
       "title": "The one who ships",
-      "text": "You told Devon to share the small change today. By Friday the whole floor says it that way.",
+      "text": "You told Devon to share the small change today. By evening the whole floor says it that way.",
       "when": [
         {
           "kind": "choice",
@@ -18,7 +18,7 @@
     {
       "id": "planner",
       "title": "The careful one",
-      "text": "You told Devon to wait for the coordinated update, and nothing broke all week.",
+      "text": "You told Devon to wait for the coordinated update, and nothing broke.",
       "when": [
         {
           "kind": "choice",
@@ -41,8 +41,8 @@
     },
     {
       "id": "default",
-      "title": "A week done",
-      "text": "You got through the week without saying much."
+      "title": "A day done",
+      "text": "You got through the day without saying much."
     }
   ],
   "lines": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "bye",
-      "text": "See you on Monday."
+      "text": "See you tomorrow."
     }
   ]
 }

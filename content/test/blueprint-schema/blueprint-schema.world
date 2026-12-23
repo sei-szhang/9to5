@@ -2,10 +2,10 @@
   "format": "9to5-world",
   "version": 3,
   "name": "Blueprint Schema",
-  "description": "The blueprint schema example: a minimal two-floor plan that uses every kind and type the schema allows, with stairs in a stairwell. A floor plan only, playable without furnishings, people or tasks.",
+  "description": "Every kind and type a floor plan can use, on two floors. Nothing but the building.",
   "author": "9to5 project",
   "source": "Copy of docs/blueprint-spec/schema-example.json (synthetic).",
   "created": "2026-12-17",
-  "modified": "2026-12-22T04:00:00.000Z",
+  "modified": "2026-12-23T23:30:00.000Z",
   "blueprint": "bp/blueprint.json"
 }

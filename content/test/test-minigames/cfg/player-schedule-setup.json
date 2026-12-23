@@ -15,7 +15,7 @@
               "id": "offer-sudoku",
               "taskId": "game-sudoku",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -23,7 +23,7 @@
               "id": "offer-inbox-sort",
               "taskId": "game-inbox-sort",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -31,7 +31,7 @@
               "id": "offer-cable-connect",
               "taskId": "game-cable-connect",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -39,7 +39,7 @@
               "id": "offer-stapler-timing",
               "taskId": "game-stapler-timing",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -47,7 +47,7 @@
               "id": "offer-spreadsheet-sum",
               "taskId": "game-spreadsheet-sum",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -55,7 +55,7 @@
               "id": "offer-meeting-memory",
               "taskId": "game-meeting-memory",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -63,7 +63,7 @@
               "id": "offer-copier-jam",
               "taskId": "game-copier-jam",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -71,7 +71,7 @@
               "id": "offer-coffee-run",
               "taskId": "game-coffee-run",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -79,7 +79,7 @@
               "id": "offer-spot-the-typo",
               "taskId": "game-spot-the-typo",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             },
@@ -87,37 +87,13 @@
               "id": "offer-calendar-tetris",
               "taskId": "game-calendar-tetris",
               "deadline": {
-                "day": "fri",
+                "day": "mon",
                 "at": "17:00"
               }
             }
           ]
         }
       ],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "tue",
-      "emails": [],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "wed",
-      "emails": [],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "thu",
-      "emails": [],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "fri",
-      "emails": [],
       "meetingsToSelect": 0,
       "meetingCandidates": []
     }

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
+import { longer } from "../helpers/test-world";
 
 const DIR = "content/test/test-objectives/";
 const [MON, TUE] = [0, 1];
@@ -96,7 +97,11 @@ describe("Test: Objectives (SCR-531)", () => {
   });
 
   it("carries part of the extra PP into the next day's goal", () => {
-    const g = new Playtest(nia);
+    // Nia's days with a third one added, so that Tuesday has a day to carry into.
+    const tue = nia.scenario!.objectives!.find((d) => d.day === "tue")!;
+    const wed = { ...tue, day: "wed" as const, goals: [{ kind: "pp" as const, min: 8 }] };
+    const objectives = [...nia.scenario!.objectives!, wed];
+    const g = new Playtest(longer({ ...nia, scenario: { ...nia.scenario!, objectives } }, 3));
     const snapshot = g.run.snapshot();
     // Monday has no PP goal, so nothing carries into Tuesday; Tuesday's extra carries into Wednesday.
     g.run.restore({
@@ -122,7 +127,7 @@ describe("Test: Objectives (SCR-531)", () => {
       },
     );
     if (!load.world) throw new Error("test-epics did not load");
-    const g = new Playtest(load.world);
+    const g = new Playtest(longer(load.world));
     g.endDay();
     expect(g.run.dayReport(MON)).toBeUndefined();
     expect(g.saves.map((s) => s.day)).toEqual([TUE]);

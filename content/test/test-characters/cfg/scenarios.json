@@ -13,10 +13,8 @@
       },
       "character": "nia",
       "intro": {
-        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
-        "level": "A test of scenarios and characters.",
         "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
-        "goal": "Compare the character sheet across scenarios and characters."
+        "goal": "Compare the character sheets."
       },
       "start": {
         "reputation": 25
@@ -41,10 +39,8 @@
       },
       "character": "vic",
       "intro": {
-        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
-        "level": "A test of scenarios and characters.",
         "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
-        "goal": "Compare the character sheet across scenarios and characters."
+        "goal": "Compare the character sheets."
       },
       "start": {
         "reputation": 75,

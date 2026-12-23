@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of personality types.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Meet everyone and use the People menu filters."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Meet everyone and filter the People menu."
       },
       "config": {
         "setup": "cfg/setup.json",

@@ -68,8 +68,8 @@
               "id": "tue-puzzle",
               "taskId": "sudoku-random",
               "deadline": {
-                "day": "wed",
-                "at": "12:00"
+                "day": "tue",
+                "at": "17:00"
               }
             }
           ]
@@ -85,56 +85,6 @@
               "deadline": {
                 "day": "tue",
                 "at": "17:00"
-              }
-            }
-          ]
-        }
-      ],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "wed",
-      "emails": [],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "thu",
-      "emails": [
-        {
-          "id": "thu-mail",
-          "emailId": "thursday-note",
-          "at": "09:00",
-          "offers": [
-            {
-              "id": "thu-puzzle",
-              "taskId": "sudoku-break",
-              "deadline": {
-                "day": "thu",
-                "at": "16:00"
-              }
-            }
-          ]
-        }
-      ],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "fri",
-      "emails": [
-        {
-          "id": "fri-mail",
-          "emailId": "friday-note",
-          "at": "09:00",
-          "offers": [
-            {
-              "id": "fri-puzzle",
-              "taskId": "sudoku-second",
-              "deadline": {
-                "day": "fri",
-                "at": "15:00"
               }
             }
           ]

@@ -77,7 +77,7 @@ export function applySave(save: RunSave, run: WorkWeekRun | undefined, stats: Ru
 /**
  * The end-of-day scorecard (human feedback 26): the day with Success or Failure, then its
  * objectives; Stats, Social capital and Encounters fold away (SCR-1451). The day is saved on its
- * own (round-3b 12): Monday–Thursday offer the next day, Friday offers a new week, and "End run"
+ * own (round-3b 12): each day but the last offers the next one, the last offers a new run, and "End run"
  * goes back to the menu with the EP and PP banked so far. A run below its minimum Reputation can
  * only play the day or the run again (SCR-1450). The run is not saved (SCR-310).
  */
@@ -116,7 +116,7 @@ export function Scorecard(props: {
           </span>
         </h2>
         <p class="play__dialog-sub">{summaryText(day, run, objectives)}</p>
-        {isLastDay(day) && !failed ? <EndingText run={run} /> : null}
+        {isLastDay(day, run?.dayCount) && !failed ? <EndingText run={run} /> : null}
         {props.banking ? (
           <p class="scorecard__banked" role="status">
             {bankingText(props.banking, weekdayName(day))}
@@ -125,7 +125,7 @@ export function Scorecard(props: {
         <AutoPlayNote run={run} />
         <DayObjectives report={objectives} />
         <Fold title="Stats">
-          <ScoreTable day={day} rows={rows} />
+          <ScoreTable day={day} rows={rows} days={run?.dayCount ?? RUN_DAYS} />
         </Fold>
         {run ? (
           <Fold title="Social capital">
@@ -148,18 +148,19 @@ function summaryText(
   report: DayReport | undefined,
 ): string {
   const name = weekdayName(day);
+  const last = isLastDay(day, run?.dayCount);
+  // A shorter world (SCR-1585) is not a week.
+  const what = (run?.dayCount ?? RUN_DAYS) === RUN_DAYS ? "week" : "run";
   if (run?.belowMinimum) {
     const min = String(run.minReputation);
     return `Your Reputation fell below the minimum of ${min}. Try ${name} again or restart the run.`;
   }
   if (report && !report.passed) {
-    const then = isLastDay(day)
-      ? "The week is not passed"
-      : `You can't start ${weekdayName(day + 1)}`;
+    const then = last ? `The ${what} is not passed` : `You can't start ${weekdayName(day + 1)}`;
     return `${failureText(report)} ${then}. Try ${name} again, or end the run.`;
   }
-  return isLastDay(day)
-    ? "The week is over. Your results are recorded."
+  return last
+    ? `The ${what} is over. Your results are recorded.`
     : "Your day so far. It is recorded; ending the run or leaving drops the rest of the run.";
 }
 
@@ -169,11 +170,15 @@ function resultActions(
   failed: boolean,
   lost: boolean,
 ): JSX.Element {
-  const { day } = props;
+  const { day, run } = props;
+  const last = isLastDay(day, run?.dayCount);
   const [label, go] = failed
     ? [`Try ${weekdayName(day)} again`, props.onRetry]
-    : isLastDay(day)
-      ? ["Play the week again", props.onRestart]
+    : last
+      ? [
+          (run?.dayCount ?? RUN_DAYS) === RUN_DAYS ? "Play the week again" : "Play again",
+          props.onRestart,
+        ]
       : [`Start ${weekdayName(day + 1)}`, props.onNextDay];
   return (
     <div class="play__pause-actions">
@@ -361,6 +366,7 @@ export function SavesList(props: {
 function ScoreTable(props: {
   readonly day: number;
   readonly rows: readonly ScoreRow[];
+  readonly days: number;
 }): JSX.Element {
   const { day, rows } = props;
   return (
@@ -368,11 +374,11 @@ function ScoreTable(props: {
       <thead>
         <tr>
           <th scope="col">Stats</th>
-          {DAY_LABELS.map((d, i) => (
+          {DAY_LABELS.slice(0, props.days).map((d, i) => (
             <th
               key={d}
               scope="col"
-              class={i === Math.min(day, RUN_DAYS - 1) ? "scorecard__today" : undefined}
+              class={i === Math.min(day, props.days - 1) ? "scorecard__today" : undefined}
             >
               {d}
             </th>

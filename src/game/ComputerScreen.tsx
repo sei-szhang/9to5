@@ -1,6 +1,6 @@
 import { isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { LlmMessage } from "../core";
 import { askAssistant, type AiContext, type AiLine } from "./ai-chat";
 import { HOW_AM_I_DOING, stampOf } from "./llm-context";
@@ -69,7 +69,9 @@ export function ComputerScreen(props: {
   const windowed = extra?.window !== undefined;
   const onEsc = useRef(props.onClose);
   onEsc.current = app === "desktop" ? props.onClose : back;
-  useEffect(() => {
+  // A layout effect: the keys must be trapped as soon as the screen shows, or an Esc pressed right
+  // after an app's window closes is lost on a slow machine.
+  useLayoutEffect(() => {
     // An app's own window has its own keys.
     if (windowed) return undefined;
     // Capture every key while the computer is open, so typing never moves the player.

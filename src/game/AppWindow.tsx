@@ -1,5 +1,5 @@
 import type { ComponentChildren, JSX } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { useLayoutEffect, useRef } from "preact/hooks";
 import { CloseButton } from "../ui";
 import { isKey } from "./keybindings";
 import { releaseFocus } from "./ww-hooks";
@@ -40,7 +40,7 @@ export function AppKeys(props: {
 }): JSX.Element {
   const close = useRef(props.onClose);
   close.current = props.onClose;
-  useEffect(() => {
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (e.key === "Enter" && e.target instanceof HTMLInputElement) return;
       e.stopImmediatePropagation();

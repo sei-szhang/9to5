@@ -16,6 +16,8 @@ async function pickSpeed(settings, step) {
 
 /** Game seconds the clock advances per real second. */
 async function clockRate(page) {
+  // The intro popup opens before the 3D world has loaded: the clock comes with the first frame.
+  await page.locator(".play__clock-time").waitFor();
   return page.evaluate(async (ms) => {
     const read = () => {
       const text = globalThis.document.querySelector(".play__clock-time").textContent;

@@ -12,8 +12,13 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   the clock and the player stand still and no key opens anything behind it.
 - The variant's start room holds the start computer (`canStart`); the run seed picks one when there
   are several. Every morning starts there at 09:00.
-- A week is Monday to Friday, 09:00 to 17:00. A day takes the player's **Work week length** setting
-  in real minutes (default 6). The HUD clock shows seconds and a progress bar.
+- A week is Monday to Friday, 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
+  The HUD clock shows seconds and a progress bar.
+- **Game speed** (setting): Very slow ×0.6, Slow ×0.8, Normal ×1, Fast ×1.2, Very fast ×1.4. It
+  scales the time of the whole world: the clock, the player's and coworkers' walking, their pauses,
+  doors, stairs and elevators, first-person turning, on-screen animation and the pace of auto play.
+  So a game hour holds the same distance at every speed. Minigame timers, speech bubbles and
+  interface transitions keep real time. A change applies as soon as it is saved, also in a run.
 - The clock stops while a dialog, the computer, a minigame, a meeting, the character sheet, the
   Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it.
 - Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
@@ -207,6 +212,10 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   is.
 - **Greetings** (`greets`): once a day, without an LLM, a bubble and chat line when the player
   enters a walking coworker's cone, or comes within 2.5 m of a standing one.
+- **Coworkers greet each other**: a coworker who comes to see another one (the same rule as for the
+  player) says a greeting line of their own with the other's first name, as a bubble only, with no
+  chat line. Not while either is in a greeting (6 s), and the same two not again for 45 s (one game
+  hour). Only coworkers on the player's floor do.
 - **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
   Walkers give way to the player for up to 3 s and use stairs and elevators.
 - **Social capital:** four axes with their own colors: skill (clueless–capable), vibe

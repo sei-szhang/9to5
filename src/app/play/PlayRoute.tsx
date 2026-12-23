@@ -1,7 +1,13 @@
-import { dayLengthFor } from "./day-length";
+import { DAY_MINUTES } from "./day-length";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { isLlmConfigured, type BuildingSpec, type LlmPort, type Logger } from "../../core";
+import {
+  GAME_SPEED_FACTORS,
+  isLlmConfigured,
+  type BuildingSpec,
+  type LlmPort,
+  type Logger,
+} from "../../core";
 import {
   LoadingScreen,
   PlayScreen,
@@ -212,7 +218,8 @@ export function PlayRoute(props: {
       scene={state.scene}
       scenario={state.scenario}
       progress={state.progress}
-      dayLengthMinutes={dayLengthFor(settings.game.dayLengthMinutes)}
+      dayLengthMinutes={DAY_MINUTES}
+      speed={GAME_SPEED_FACTORS[settings.game.speed]}
       chat={chatPort(
         services.llm,
         isLlmConfigured(settings),

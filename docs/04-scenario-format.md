@@ -487,6 +487,7 @@ A coworker placement may add `"greets": true`. Once per game day that coworker s
 - The line is drawn from the dialogue bank line pools with `"use": "greeting"` for the person, or else for their personality (all such pools are merged). Each greeter needs at least one of them with lines.
 - Every greeting says the player's first name. A line that does not hold it (write `{first}` to place it) starts with it, as "Juno! Good shoes today."
 - A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
+- Coworkers also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` are used (dated lines are hints for the player). `{first}`, `{last}` and `{player}` then name the coworker greeted, and a line without their first name starts with it.
 
 ## Validation beyond JSON Schema
 

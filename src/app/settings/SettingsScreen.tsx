@@ -4,6 +4,9 @@ import {
   defaultSettings,
   parseSettings,
   UI_SCALES,
+  GAME_SPEEDS,
+  GAME_SPEED_FACTORS,
+  type GameSpeed,
   type LlmHealth,
   type Settings,
 } from "../../core";
@@ -33,7 +36,6 @@ import {
   type DataCategory,
   type DataEntry,
 } from "../scenarios";
-import { DAY_LENGTH_STOPS, dayLengthStop } from "../play/day-length";
 import { ModelField } from "./ModelField";
 
 /** Props for {@link SettingsScreen}. */
@@ -60,11 +62,9 @@ function sectionTabs({
   draft,
   update,
   error,
-  inRun,
 }: SectionProps & {
   readonly services: AppServices;
   readonly error: string | undefined;
-  readonly inRun: boolean;
 }): TabSpec[] {
   return [
     {
@@ -82,7 +82,7 @@ function sectionTabs({
     {
       id: "game",
       label: "Game",
-      content: <GameSection draft={draft} update={update} inRun={inRun} />,
+      content: <GameSection draft={draft} update={update} />,
     },
   ];
 }
@@ -90,8 +90,7 @@ function sectionTabs({
 /**
  * Edits a draft of the settings; nothing is stored until "Save settings" (FR-PLT-01), though the
  * running game previews the draft's display settings. Used by the Settings screen and the in-game
- * dialog (human feedback): during a run (`inRun`) settings that only apply when a run starts, such
- * as Day length, are shown but disabled, and the Data tab is left out.
+ * dialog (human feedback): during a run (`inRun`) the Data tab is left out.
  */
 export function SettingsForm(props: {
   readonly services: AppServices;
@@ -129,7 +128,7 @@ export function SettingsForm(props: {
   const extra = props.extraTabs ?? [];
   const data = { id: "data", label: "Data", content: <DataSection services={services} /> };
   const tabs = orderTabs([
-    ...sectionTabs({ services, draft, update, error, inRun }),
+    ...sectionTabs({ services, draft, update, error }),
     ...(inRun ? [] : [data]),
     ...extra,
   ]);
@@ -490,39 +489,38 @@ function AudioSection({ draft, update }: SectionProps): JSX.Element {
   );
 }
 
-function GameSection({
-  draft,
-  update,
-  inRun,
-}: SectionProps & { readonly inRun: boolean }): JSX.Element {
+const SPEED_LABELS: Readonly<Record<GameSpeed, string>> = {
+  "very-slow": "Very slow",
+  slow: "Slow",
+  normal: "Normal",
+  fast: "Fast",
+  "very-fast": "Very fast",
+};
+
+function GameSection({ draft, update }: SectionProps): JSX.Element {
   return (
-    <Section
-      title="Gameplay"
-      description={
-        inRun ? "Work week length applies when the next run starts." : "Applies when a run starts."
-      }
-    >
+    <Section title="Gameplay" description="Applies as soon as you save, also during a run.">
       <Field
-        id="day-length"
-        label="Work week length"
-        hint="Real minutes per workday. 6 minutes makes a 30-minute week."
+        id="game-speed"
+        label="Game speed"
+        hint="How fast the clock runs and everyone moves. Normal is 6 real minutes per workday."
       >
         <RangeInput
-          id="day-length"
-          value={dayLengthStop(draft.game.dayLengthMinutes)}
+          id="game-speed"
+          value={GAME_SPEEDS.indexOf(draft.game.speed)}
           min={0}
-          max={DAY_LENGTH_STOPS.length - 1}
+          max={GAME_SPEEDS.length - 1}
           step={1}
-          disabled={inRun}
           format={() => {
-            const m = draft.game.dayLengthMinutes;
-            return `${String(m)} min per day (${String(m * 5)} min week)`;
+            const speed = draft.game.speed;
+            const percent = Math.round((GAME_SPEED_FACTORS[speed] - 1) * 100);
+            const change =
+              percent === 0 ? "" : ` (${percent > 0 ? "+" : "−"}${String(Math.abs(percent))}%)`;
+            return `${SPEED_LABELS[speed]}${change}`;
           }}
-          describedBy="day-length-hint"
+          describedBy="game-speed-hint"
           onChange={(i) => {
-            update(
-              (s) => (s.game.dayLengthMinutes = DAY_LENGTH_STOPS[i] ?? s.game.dayLengthMinutes),
-            );
+            update((s) => (s.game.speed = GAME_SPEEDS[i] ?? "normal"));
           }}
         />
       </Field>

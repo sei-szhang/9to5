@@ -22,6 +22,7 @@ import {
   collectiblesOf,
   collectibleSpot,
   gamePropKey,
+  type PeerVoices,
 } from "../workweek";
 import type { ComputerStation } from "./computer";
 import { builtinAssetKey, builtinProp } from "./props";
@@ -66,6 +67,8 @@ export interface SessionScene {
   readonly objectModel?: (placementId: string) => ArrayBuffer | undefined;
   /** Coworkers flagged `greets` (SCR-170). */
   readonly greeters: ReadonlySet<string>;
+  /** For coworkers greeting each other (SCR-1111). */
+  readonly peers: PeerVoices;
   /** Floor models the scenario's checks built; the session reuses them (SCR-040). */
   readonly models?: FloorModelCache;
   /** Checks of a floor not checked at load, run on its first visit; returns problem lines. */
@@ -182,6 +185,18 @@ function coworkerVisual(
     ...(person?.manner ? { manner: person.manner } : {}),
     look: person?.person,
   };
+}
+
+/** Who every coworker is, and the lines they greet each other with (SCR-1111). */
+function peerVoices(scenario: Scenario, seed: number): PeerVoices {
+  const byId = new Map(scenario.files.peopleBank.people.map((p) => [p.id, p]));
+  const people = new Map(
+    scenario.world.coworkers.flatMap((c) => {
+      const person = byId.get(c.placement.personId);
+      return person ? [[c.placement.id, person] as const] : [];
+    }),
+  );
+  return { bank: scenario.peerBank, people, seed };
 }
 
 /** Coworkers flagged `greets` (SCR-170). */
@@ -429,6 +444,7 @@ export function sessionScene(
     objectModel: (id) => objectModel(scenario, assets, id),
     walkers,
     greeters: greeterIds(scenario),
+    peers: peerVoices(scenario, seed),
     startId: start.id,
     markers,
     models: scenario.world.models,

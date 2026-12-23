@@ -4,6 +4,7 @@ import {
   GreetingWatcher,
   greetByName,
   inGreetingRange,
+  PeerGreetings,
   type GreeterPose,
   type GreetPlayer,
 } from "./greeting";
@@ -88,5 +89,56 @@ describe("greetings say the first name (SCR-852)", () => {
       ["Juno! Hello.", "Hi, Juno."],
       ["Hm."],
     ]);
+  });
+});
+
+describe("peer greetings", () => {
+  const person = (id: string, name: string) => ({ id, name, personalityId: "p" }) as never;
+  const voices = {
+    bank: {
+      linePools: [
+        {
+          id: "g",
+          personalityId: "p",
+          use: "greeting",
+          lines: [
+            { id: "a", text: "Hello!" },
+            { id: "d", text: "A hint for you.", days: ["mon"] },
+          ],
+        },
+      ],
+    } as never,
+    people: new Map([
+      ["a", person("a", "Ada Lane")],
+      ["b", person("b", "Ben Hill")],
+    ]),
+    seed: 1,
+  };
+  const at = (id: string, x: number) => ({
+    id,
+    floorId: "f",
+    roomId: "r",
+    position: [x, 0] as [number, number],
+    facing: 0,
+    moving: false,
+  });
+
+  it("greets once on coming into sight, one bubble per encounter", () => {
+    const peers = new PeerGreetings(voices);
+    const near = [at("a", 0), at("b", 1)];
+    expect(peers.update(0, 0, near)).toEqual([{ from: "a", to: "b", text: "Ben! Hello!" }]);
+    expect(peers.update(0, 100, near)).toEqual([]);
+    peers.update(0, 101, [at("a", 0), at("b", 9)]);
+    expect(peers.update(0, 102, near)).toHaveLength(1);
+    peers.update(0, 103, [at("a", 0), at("b", 9)]);
+    expect(peers.update(0, 104, near)).toEqual([]);
+  });
+
+  it("does not start one while greeting the player", () => {
+    const peers = new PeerGreetings(voices);
+    peers.hold("a", 0);
+    expect(peers.update(-1, 1, [at("a", 0), at("b", 9)])).toEqual([]);
+    peers.hold("a", 1);
+    expect(peers.update(-1, 2, [at("a", 0), at("b", 1)]).map((g) => g.from)).toEqual(["b"]);
   });
 });

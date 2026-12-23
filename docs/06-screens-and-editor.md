@@ -18,8 +18,8 @@ Edits are a draft until **Save settings**; **Discard changes** and a confirmed *
 saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
 **Display** (quality with a line describing each preset, low walls, camera turn speed,
 performance stats, UI scale), **LLM API** (endpoint, key masked, model dropdown from
-**Get models** or typed, timeout, enable, Test connection), **Game** (work week length slider with
-set stops from 1 to 60 minutes, default 6), **Log** (in a run; level filter, Copy, Export) and
+**Get models** or typed, timeout, enable, Test connection), **Game** (game speed slider with
+five steps from Very slow to Very fast, default Normal; also usable in a run), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc
 09). The first tab opens. The in-run dialog (G) shows the scenario's name under its title (the full map
 shows the building's, and has a legend of its symbols under it) and keeps its top in one

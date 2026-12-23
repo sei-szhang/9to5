@@ -1413,3 +1413,24 @@
 .ww-cal__invite {
   margin: 0;
 }
+
+/* The portrait's small hop when the player's face changes (SCR-1470). */
+.avatarhud__face {
+  display: contents;
+}
+
+.avatarhud__face--new svg {
+  animation: avatar-face 0.6s ease-out;
+}
+
+@keyframes avatar-face {
+  35% {
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatarhud__face--new svg {
+    animation: none;
+  }
+}

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Vec2 } from "../core";
+import type { Mood, Vec2 } from "../core";
 import {
   glazedParts,
   hingedLeaves,
@@ -124,6 +124,8 @@ export interface RenderHandle {
   setOpenDoors(open: ReadonlySet<string>): void;
   /** The color of the player's arrow, target ring and dotted path (SCR-977). */
   setPlayerColor(color: string): void;
+  /** The expression on the player's face (SCR-1470). */
+  setPlayerMood(mood: Mood): void;
   /** Colored frames around doors, by door id (SCR-971). */
   setDoorFrames(frames: ReadonlyMap<string, DoorFrameState>): void;
   /** Ring colors of the stairs and elevator icons, by connector id (SCR-972). */
@@ -227,6 +229,7 @@ class ThreeRenderer implements RenderHandle {
   private readonly marker: THREE.Mesh;
   private readonly pathDots = new PathDots(PALETTE.accent);
   private playerColor: string = PALETTE.accent;
+  private playerMood: Mood = "neutral";
   private doorFrames: DoorFrames | undefined;
   private floorGroup = new THREE.Group();
   private readonly furnish = new FurnishingLayer();
@@ -595,6 +598,11 @@ class ThreeRenderer implements RenderHandle {
     if (lintels) lintels.visible = this.fullWalls();
   }
 
+  setPlayerMood(mood: Mood): void {
+    this.playerMood = mood;
+    this.player.setMood(mood);
+  }
+
   setPlayerColor(color: string): void {
     if (color === this.playerColor) return;
     this.playerColor = color;
@@ -625,7 +633,7 @@ class ThreeRenderer implements RenderHandle {
     if (decor.playerLook) {
       // The player's look comes with the variant: swap the figure for one that matches.
       const old = this.player;
-      this.player = new Character(decor.playerLook, PALETTE.accent);
+      this.player = new Character(decor.playerLook, PALETTE.accent, this.playerMood);
       this.player.root.visible = old.root.visible;
       this.scene.remove(old.root);
       old.dispose();

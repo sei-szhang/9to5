@@ -83,6 +83,18 @@ export const personLookSchema = z.strictObject({
     .optional(),
 });
 
+/**
+ * An avatar's looks: a person's without `face`, which follows Reputation (SCR-1470). Files that
+ * still name one load, and it is dropped.
+ */
+export const avatarLookSchema = z.preprocess(
+  (look) => {
+    if (typeof look !== "object" || look === null || Array.isArray(look)) return look;
+    return Object.fromEntries(Object.entries(look).filter(([key]) => key !== "face"));
+  },
+  personLookSchema.omit({ face: true }),
+);
+
 /** The range of a variant's `helpCooldownHours` (SCR-130). */
 export const HELP_COOLDOWN_HOURS = { min: 1, max: 8, default: 2 } as const;
 
@@ -125,8 +137,8 @@ const thoughts = z.strictObject({
 
 /** Everything about an avatar but its name. */
 const avatarBody = {
-  /** Looks: height, size, skin, clothing, hair, hair color and face (SCR-052). */
-  person: personLookSchema.default({}),
+  /** Looks: height, size, skin, clothing, hair and hair color (SCR-052). */
+  person: avatarLookSchema.default({}),
   adjust: adjustments
     .describe(
       "Strengths and weaknesses, added to a variant's starting values. Keep them small: never enough to meet a Monday goal before the day begins or to start below a Reputation floor.",
@@ -305,7 +317,7 @@ const variantV1 = variant.omit({ title: true, startRoom: true, avatar: true }).e
     name: z.string().min(1).max(60),
     title: z.string().max(80).default(""),
     startRoom: startRoom.optional(),
-    person: personLookSchema.default({}),
+    person: avatarLookSchema.default({}),
   }),
 });
 const variantsV1Schema = z.strictObject({

@@ -102,7 +102,7 @@ variant: "Scenario Tester" shows under "You".
 - **Avatars** (Manifest) has a complete visual editor, **Visualize**, which is the tab it opens in:
   the avatars as buttons with **Add avatar**, **Duplicate** and **Delete**; the picked one turning in 3D
   as the game draws it (drag to turn) with its HUD portrait; every field (first and last name, id, height, size, skin,
-  top and bottom with their colors, hair, hair color, face, and the Reputation and social adjustments,
+  top and bottom with their colors, hair, hair color (no face: it follows Reputation), and the Reputation and social adjustments,
   -30 to 30, on sliders drawn in the game's bar colors). The figure and every portrait stand on white; and the
   starting values each variant gives it. Changes are written into the file's text at once, so **Edit**
   shows them, and **Save** writes them. Renaming or deleting an avatar updates the variants that default

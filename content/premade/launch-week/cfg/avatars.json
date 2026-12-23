@@ -17,7 +17,6 @@
         "clothingColor": "#F2B632",
         "hair": true,
         "hairColor": "#2b1b12",
-        "face": "happy",
         "gender": "neutral",
         "voice": "game-hello-energy-f"
       },
@@ -47,7 +46,6 @@
         "clothingColor": "#3E8E5A",
         "hair": true,
         "hairColor": "#C4502B",
-        "face": "happy",
         "gender": "neutral",
         "voice": "game-hello-cheery-m"
       },
@@ -83,7 +81,6 @@
         "clothingColor": "#7A4FA3",
         "hair": true,
         "hairColor": "#120c08",
-        "face": "happy",
         "gender": "neutral",
         "voice": "game-hello-surprise-f"
       },
@@ -121,7 +118,6 @@
         "clothingColor": "#2A9D9A",
         "hair": false,
         "hairColor": "#000000",
-        "face": "happy",
         "gender": "neutral",
         "voice": "game-hello-vibrant-m"
       },

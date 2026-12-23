@@ -5,11 +5,10 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { LookParams, PersonFace } from "../core";
+import type { LookParams, Mood } from "../core";
+import { addFace, HEAD_R, HEAD_Y } from "./face";
 
 /** Heights and radii of the unscaled figure, meters. It faces local +x; y is up. */
-const HEAD_R = 0.215;
-const HEAD_Y = 1.5;
 const HIP_Y = 0.7;
 const SHOULDER_Y = 1.21;
 const SHOULDER_Z = 0.27;
@@ -22,10 +21,13 @@ const TORSO_BOTTOM_R = 0.19;
 /** Depth of the torso as a share of its width. */
 const TORSO_DEPTH = 0.75;
 
+/** Where the player's head turns when it is tipped up, meters above the floor. */
+const NECK_Y = 1.3;
+const PLAYER_HEAD_SCALE = 1.2;
+/** Radians the player's head is tipped back. */
+const PLAYER_HEAD_TILT = 0.5;
+
 const SHOE = "#23262b";
-const EYE = "#1d2026";
-const MOUTH = "#5a2a28";
-const CHEEK = "#e8908a";
 
 /** How much of each arm a top covers, 0..1. */
 const SLEEVE: Readonly<Record<LookParams["top"], number>> = {
@@ -103,14 +105,16 @@ export interface Limb {
 export interface Figure {
   readonly parts: readonly THREE.Object3D[];
   readonly torso: THREE.Mesh;
+  /** Redraws the player's face; a coworker's stays as built. */
+  setMood(mood: Mood): void;
   readonly limbs: readonly Limb[];
 }
 
 /** Builds the meshes of one look. They share one material. */
-export function buildFigure(look: LookParams): Figure {
+export function buildFigure(look: LookParams, mood?: Mood): Figure {
   const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
   const torso = buildTorso(look).mesh(material, "torso", HIP_Y);
-  const head = buildHead(look).mesh(material, "head");
+  const head = headMesh(look, material, mood);
   const limbs: Limb[] = [];
   const dress = look.top === "dress";
   // What covers each leg: trousers or shorts; a skirt or dress leaves the legs bare.
@@ -128,7 +132,14 @@ export function buildFigure(look: LookParams): Figure {
       limbs.push({ pivot, sign: arm ? -side : side, arm });
     }
   }
-  return { parts: [torso, head, ...limbs.map((l) => l.pivot)], torso, limbs };
+  let shown = mood;
+  const setMood = (next: Mood): void => {
+    if (next === shown) return;
+    shown = next;
+    head.geometry.dispose();
+    head.geometry = headMesh(look, material, next).geometry;
+  };
+  return { parts: [torso, head, ...limbs.map((l) => l.pivot)], torso, limbs, setMood };
 }
 
 /** Everything between the hips and the head, with what each top adds (SCR-850). */
@@ -216,22 +227,6 @@ function buildTorso(look: LookParams): Pieces {
   return pieces;
 }
 
-/** The mouth of each face, on the front of the head. */
-function addMouth(pieces: Pieces, face: PersonFace): void {
-  const r = HEAD_R * 0.26;
-  const x = HEAD_R * 0.9;
-  const y = HEAD_Y - HEAD_R * 0.4;
-  if (face === "neutral") {
-    pieces.add(box(0.008, 0.012, r * 1.5), MOUTH, { at: [x + 0.01, y, 0] });
-    return;
-  }
-  const happy = face === "happy";
-  const arc = new THREE.TorusGeometry(r, 0.009, 4, 10, Math.PI * 0.7);
-  arc.rotateZ(Math.PI * (happy ? 1.15 : 0.15));
-  arc.rotateY(Math.PI / 2);
-  pieces.add(arc, MOUTH, { at: [x + 0.006, y + (happy ? r * 0.6 : -r * 0.6), 0] });
-}
-
 /** A crown tipped back to show the forehead, a mass down the back of the head and a fringe. */
 function addHair(pieces: Pieces, color: string): void {
   const r = HEAD_R * 1.09;
@@ -257,33 +252,33 @@ function addHair(pieces: Pieces, color: string): void {
   });
 }
 
+/**
+ * The head as a mesh. The player's (the one with a mood) is a little larger and tipped up toward
+ * the camera, which looks down, so that the face can be read from there (SCR-1470).
+ */
+function headMesh(look: LookParams, material: THREE.Material, mood: Mood | undefined): THREE.Mesh {
+  const head = buildHead(look, mood).mesh(material, "head");
+  if (mood !== undefined)
+    head.geometry
+      .translate(0, -NECK_Y, 0)
+      .scale(PLAYER_HEAD_SCALE, PLAYER_HEAD_SCALE, PLAYER_HEAD_SCALE)
+      .rotateZ(PLAYER_HEAD_TILT)
+      .translate(0, NECK_Y, 0);
+  return head;
+}
+
 /** Head, ears, face and hair. */
-function buildHead(look: LookParams): Pieces {
+function buildHead(look: LookParams, mood: Mood | undefined): Pieces {
   const pieces = new Pieces();
   const skin = look.skinColor;
   pieces.add(ball(HEAD_R, 2), skin, { at: [0, HEAD_Y, 0], scale: [0.96, 1.04, 0.96] });
-  const eyeX = HEAD_R * 0.9;
-  const eyeY = HEAD_Y + HEAD_R * 0.08;
   const brow = look.hasHair ? look.hairColor : shade(skin, 0.6);
-  for (const side of [-1, 1]) {
-    const z = side * HEAD_R * 0.34;
-    pieces.add(ball(HEAD_R * 0.13), EYE, { at: [eyeX, eyeY, z], scale: [0.55, 1.2, 1] });
-    // Brows lift in the middle on a sad face.
-    pieces.add(box(0.012, 0.016, HEAD_R * 0.34), brow, {
-      at: [eyeX + 0.002, eyeY + HEAD_R * 0.24, z],
-      turn: [side * (look.face === "sad" ? 0.28 : -0.05), 0, 0],
-    });
+  for (const side of [-1, 1])
     pieces.add(ball(HEAD_R * 0.22, 0), shade(skin, 0.92), {
       at: [-0.005, HEAD_Y - 0.005, side * HEAD_R * 0.96],
       scale: [0.8, 1, 0.45],
     });
-    if (look.face === "happy")
-      pieces.add(ball(HEAD_R * 0.13, 0), CHEEK, {
-        at: [eyeX - 0.022, HEAD_Y - HEAD_R * 0.24, side * HEAD_R * 0.54],
-        scale: [0.3, 0.6, 1],
-      });
-  }
-  addMouth(pieces, look.face);
+  addFace(pieces, look, brow, mood);
   if (look.hasHair) addHair(pieces, look.hairColor);
   return pieces;
 }

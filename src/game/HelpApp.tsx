@@ -1,6 +1,6 @@
-import type { JSX } from "preact";
+import type { ComponentChildren, JSX } from "preact";
 import { useState } from "preact/hooks";
-import { Button } from "../ui";
+import { Button, ZoomImage } from "../ui";
 import accessSvg from "./diagrams/access.svg";
 import calendarSvg from "./diagrams/calendar.svg";
 import flowSvg from "./diagrams/flow.svg";
@@ -14,7 +14,7 @@ import { HELP_PAGES, pageAfter, type HelpDiagram, type HelpPage } from "./help-p
 
 /**
  * One picture per {@link HelpDiagram}: a flow rendered from `diagrams/*.mmd` (`npm run diagrams`),
- * or a `shot` of the game (`npm run screenshots`), which can be clicked to see it larger.
+ * or a `shot` of the game (`npm run screenshots`).
  */
 export const HELP_DIAGRAMS: Readonly<
   Record<HelpDiagram, { readonly src: string; readonly alt: string; readonly shot?: true }>
@@ -34,7 +34,6 @@ export const HELP_DIAGRAMS: Readonly<
 export function HelpApp(props: { readonly pages?: readonly HelpPage[] }): JSX.Element {
   const pages = props.pages ?? HELP_PAGES;
   const [i, setI] = useState(0);
-  const [large, setLarge] = useState(false);
   const page = pages[i];
   if (!page) return <p>No help pages.</p>;
   const diagram = HELP_DIAGRAMS[page.diagram];
@@ -42,53 +41,57 @@ export function HelpApp(props: { readonly pages?: readonly HelpPage[] }): JSX.El
     <div class="help" data-testid="help-app">
       <h3 data-testid="help-title">{page.title}</h3>
       <p class="help__lead">{page.lead}</p>
-      {diagram.shot ? (
-        <button
-          type="button"
-          class={`help__shot${large ? " help__shot--large" : ""}`}
-          aria-pressed={large}
-          title={large ? "Show smaller" : "Show larger"}
-          onClick={() => {
-            setLarge((on) => !on);
-          }}
-        >
-          <img src={diagram.src} alt={diagram.alt} />
-        </button>
-      ) : (
-        <div class="help__diagram">
-          <img src={diagram.src} alt={diagram.alt} />
-        </div>
-      )}
-      <ul class="help__points">
+      <ZoomImage
+        key={diagram.src}
+        class={diagram.shot ? "help__shot" : "help__diagram"}
+        src={diagram.src}
+        alt={diagram.alt}
+      />
+      <Points class="help__points" numbered={page.numbered}>
         {page.points.map((p) => (
           <li key={p}>{p}</li>
         ))}
-      </ul>
+      </Points>
+      {/* The first page has no Back and the last no Next; their places stay. */}
       <div class="help__nav">
-        <Button
-          variant="ghost"
-          disabled={i === 0}
-          onClick={() => {
-            setLarge(false);
-            setI((n) => pageAfter(n, -1, pages.length));
-          }}
-        >
-          Back
-        </Button>
+        {i === 0 ? (
+          <span />
+        ) : (
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setI((n) => pageAfter(n, -1, pages.length));
+            }}
+          >
+            Back
+          </Button>
+        )}
         <span class="help__count" data-testid="help-count">
           {i + 1} / {pages.length}
         </span>
-        <Button
-          variant="primary"
-          disabled={i === pages.length - 1}
-          onClick={() => {
-            setLarge(false);
-            setI((n) => pageAfter(n, 1, pages.length));
-          }}
-        >
-          Next
-        </Button>
+        {i === pages.length - 1 ? (
+          <span />
+        ) : (
+          <Button
+            variant="primary"
+            onClick={() => {
+              setI((n) => pageAfter(n, 1, pages.length));
+            }}
+          >
+            Next
+          </Button>
+        )}
       </div>
     </div>
   );
+}
+
+/** A page's points: bullets, or numbers where they name the numbered parts of its picture. */
+export function Points(props: {
+  readonly class?: string;
+  readonly numbered: boolean | undefined;
+  readonly children: ComponentChildren;
+}): JSX.Element {
+  const List = props.numbered ? "ol" : "ul";
+  return <List class={props.class}>{props.children}</List>;
 }

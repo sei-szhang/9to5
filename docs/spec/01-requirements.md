@@ -57,7 +57,7 @@ scenarios and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-PLY-01 | A table of scenarios: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, record (best PP, furthest weekday), EP bank, settings (reset scores). On narrow screens each row is a card. |
+| FR-PLY-01 | A table of scenarios: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, PP record (best PP, with furthest weekday, date, character and variant in a tooltip), EP bank, settings (reset scores). On narrow screens each row is a card. |
 | FR-PLY-02 | Filters **All**, **Test**, **Premade** (default), **User**. The folder decides: `content/test/`, `content/premade/` or the player's own `content/user/`. |
 | FR-PLY-03 | **New** marks a scenario never played; **Updated** marks one whose `modified` is later than the last play. |
 | FR-PLY-04 | **Play** opens a start popup with an avatar picker and a variant picker, each with a random choice (title, start room, record, difficulty, then background, goal and role, starting values of the pair and each day's objectives as bars). **Random play** picks a random scenario with variants from the filtered list and opens its popup on "Random variant". A `?variant=` link starts directly. A blueprint-only scenario starts directly and is walkable. |
@@ -92,7 +92,7 @@ scenarios and contributions, not license terms.
 | FR-WW-03 | Ten minigames, each under 30 seconds and playable by touch and keyboard. |
 | FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, coworker chat, personality types, greetings and walking coworkers. |
 | FR-WW-05 | Locked doors and floors (access rules), with a softlock check. |
-| FR-WW-06 | Daily objectives that gate the next day, bonus goals, limits, carry-over, going home early and endings. |
+| FR-WW-06 | Daily objectives that gate the next day, bonus goals, limits, carry-over, leaving work early and endings. |
 | FR-WW-07 | A day scorecard. Runs are not saved; EP bank, best PP and furthest day are. |
 | FR-WW-08 | Auto play walks and does the work toward the day's objectives, and a hint names the next step. Neither needs anything from the scenario's author. EP and PP of a run that used auto play are not recorded. |
 | FR-WW-09 | Optional things to find: collectibles kept in a record across runs, objects that offer a minigame, and EP for exploring rooms. |

@@ -5,6 +5,7 @@ import { devices } from "playwright-core";
 
 const PANELS = [
   ".avatarhud",
+  ".tracker",
   ".play__corner",
   ".play__clock",
   ".play__start",
@@ -17,7 +18,15 @@ const PANELS = [
   ".play__map-popup",
 ];
 /** HUD blocks that must not overlap each other. */
-const HUD = [".avatarhud", ".play__corner", ".play__clock", ".play__start", ".ww-hud", ".chatwin"];
+const HUD = [
+  ".avatarhud",
+  ".tracker",
+  ".play__corner",
+  ".play__clock",
+  ".play__start",
+  ".ww-hud",
+  ".chatwin",
+];
 
 async function checkLayout(page, what, errors) {
   const problems = await page.evaluate(

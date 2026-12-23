@@ -33,6 +33,7 @@ import {
   checkInNotice,
   GreetingWatcher,
   inSameRoom,
+  itemMarks,
   WorkWeekRun,
   type CoworkerPose,
   type CoworkerView,
@@ -55,8 +56,9 @@ import {
   socialAwardNotice,
   meetingDoneNotice,
   unlockNotice,
+  coworkerBadges,
 } from "../../src/game/WorkWeekLayer";
-import { mapSources, type MapSources } from "../../src/game/map-info";
+import { goalIds, goalMarkers, mapSources, type MapSources } from "../../src/game/map-info";
 import { teleportToMeeting } from "../../src/game/meeting-teleport";
 import {
   entranceSpot,
@@ -370,6 +372,12 @@ export class Playtest {
     this.checkMeetingRoom();
   }
 
+  /** Where the goals of active tasks and meetings are, as the maps show them (SCR-1040). */
+  taskGoals(): MapMarker[] {
+    const ids = goalIds(coworkerBadges(this.run), itemMarks(this.run));
+    return goalMarkers(ids, this.scene.markers, this.scene.goalRooms);
+  }
+
   /** What the map's info popups read about a floor, as the Play screen's session does (SCR-230). */
   mapSources(floorId: string): MapSources {
     return mapSources({
@@ -380,6 +388,7 @@ export class Playtest {
       discovery: this.discovery,
       access: this.run.access,
       markers: this.scene.markers,
+      goals: this.taskGoals(),
       person: (id) => this.scene.decor.coworkers.find((c) => c.id === id),
     });
   }

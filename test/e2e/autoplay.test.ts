@@ -14,7 +14,7 @@ describe("auto play", () => {
 
   it("gets Launch Week's points", () => {
     const { g } = autoPlay(launchWeek());
-    expect([g.run.ep, g.run.pp]).toEqual([218, 427]);
+    expect([g.run.ep, g.run.pp]).toEqual([239, 483]);
   });
 
   it("leaves a task for the day whose objective needs its points", () => {

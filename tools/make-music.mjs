@@ -745,7 +745,7 @@ for (const [name, make] of [
   const level = samples.map((v) => v * gain);
   const peak = level.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   if (peak > 0.8) throw new Error(`${name} peaks at ${(20 * Math.log10(peak)).toFixed(1)} dBFS`);
-  const output = ["-map_metadata", "-1", "-b:a", "96k", `${OUT}${name}.mp3`];
+  const output = ["-map_metadata", "-1", "-b:a", "80k", `${OUT}${name}.mp3`];
   execFileSync("ffmpeg", ["-v", "error", "-y", ...raw, ...output], {
     input: Buffer.from(level.buffer),
   });

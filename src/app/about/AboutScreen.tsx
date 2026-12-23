@@ -31,8 +31,14 @@ const AI_CREDITS: readonly (readonly [string, string])[] = [
     "Claude",
     "Code, scenarios, 3D models, pictures, sound effects, three greeting voices; Paper Trail and Window Seat",
   ],
-  ["ChatGPT", "Clock In and First Light; synthetic test floor plans"],
-  ["Gemini", "Desk Bell Routine, Before the First Cup and Wind-up Waltz"],
+  [
+    "ChatGPT",
+    "Clock In, First Light, Coffee Before the Elevator and The Door Ajar; synthetic test floor plans",
+  ],
+  [
+    "Gemini",
+    "Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz",
+  ],
   ["ElevenLabs (elevenlabs.io)", "Female and male greeting voices"],
 ];
 

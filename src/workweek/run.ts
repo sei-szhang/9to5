@@ -435,7 +435,7 @@ export function basePp(
   return Math.floor(reward.ppMin + quality * (reward.ppMax - reward.ppMin) + 0.5);
 }
 
-/** Going home early (SCR-571). */
+/** Leaving work early (SCR-571). */
 export interface GoHome {
   readonly ready: boolean;
   /** What still has to be done first. */
@@ -2279,9 +2279,9 @@ export class WorkWeekRun {
     return { got, task: this.tasksAt(placementId)[0] };
   }
 
-  // --- Going home early (SCR-571) ---
+  // --- Leaving work early (SCR-571) ---
 
-  /** Where today stands on going home early; undefined when the day does not offer it. */
+  /** Where today stands on leaving work early; undefined when the day does not offer it. */
   goHome(): GoHome | undefined {
     const { day, minute } = this.today();
     const entry = objectiveDay(this.variantRules, day);
@@ -2318,7 +2318,7 @@ export class WorkWeekRun {
     return { ready: once.length === 0 && minute < DAY_END, waiting: once, missed };
   }
 
-  /** Ends the workday early: time moves to 17:00 as usual. False when going home is not offered. */
+  /** Ends the workday early: time moves to 17:00 as usual. False when leaving early is not offered. */
   leaveForToday(): boolean {
     if (!this.goHome()?.ready) return false;
     this.advance(this.today().day, DAY_END);

@@ -119,10 +119,10 @@ export class Autopilot {
     this.aside.set(key, this.run.now + RETRY_MINUTES);
   }
 
-  /** What follows a done step: the clock moves on after a meeting or going home. */
+  /** What follows a done step: the clock moves on after a meeting or leaving work. */
   private after(step: PlanStep): void {
     if (step.kind === "coworker") this.body.met?.(step.coworkerId);
-    if (step.kind === "computer" && step.action.type === "go-home") {
+    if (step.kind === "computer" && step.action.type === "leave-work") {
       this.body.skipTo(DAY_END);
       return;
     }

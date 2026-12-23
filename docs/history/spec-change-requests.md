@@ -2687,20 +2687,24 @@ paused is not started again.
   start the same way every time.
 - Impact on other modules / phases: the app shell only; browser scripts that open the menu go past it.
 
-## SCR-1460: Notices start in the bottom right corner
+## SCR-1420: PP Record with its details in a tooltip
 
-- Change: in Play, notices appear in the very bottom right corner, level with the Menu button, and
-  stack upward, on desktop and on phones. Where the clock bar and the auto play or hint banner leave
-  too little of that corner (auto play on an upright phone, large UI scales, narrow windows), they
-  stand above those bars instead. An upright phone shortens the clock bar to make room.
-- Reason: human feedback that they appeared too high. They ended where popups end, above the clock
-  bar's height, although the corner itself was free.
-- Impact on other modules / phases: replaces the notice position of SCR-1192 and SCR-1221. The phone
-  smoke test checks that a notice covers neither the Menu button nor the clock bar.
+- Date: 2026-12-23
+- Spec sections affected: doc 01 (FR-PLY-01), doc 03, doc 06
+- Change: the Play table's Record column is **PP Record**: one bold number and an info button listing
+  the furthest day, the date, the character and the variant, all of the variant holding the best PP
+  (the furthest day used to be the highest of any variant). `best.<variant>.character` is new and
+  optional in the progress file.
+- Reason: human request.
+- Impact on other modules / phases: older progress files still load; their tooltip has no
+  "Character" line.
 
-## SCR-1461: The prompt near a usable thing is a button
+## SCR-1421: Leave Work, in every scenario
 
-- Change: the purple prompt drops "Click - " and is a button. A click or tap on it does what a click
-  on the object does: opens the computer, talks, picks up, or takes the stairs or elevator.
-- Reason: human asked for it.
-- Impact on other modules / phases: `game` only.
+- Date: 2026-12-23
+- Spec sections affected: doc 05 §3 and §9
+- Change: the "Go home" app is **Leave Work**, alone in the desktop's third row, shown in every
+  scenario and grayed with a short reason while it cannot be used. The `goHome` key of the variants
+  file keeps its name.
+- Reason: human request.
+- Impact on other modules / phases: none for data.

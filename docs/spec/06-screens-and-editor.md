@@ -45,8 +45,9 @@ Daily objectives have one tab per day, the first day open, as bars from the avat
 The character sheet and the windows of a run are in doc 05.
 
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
-<avatar>**. The record column shows the best
-PP and furthest weekday (Mon to Fri) of any variant; **EP** has its own column, a bold number.
+<avatar>**. The **PP Record** column shows the best PP of
+any variant as a bold number; its info button (hover or tap) lists that variant's furthest day, the
+date, the character and the variant, leaving out what an older save lacks. **EP** has its own column, a bold number.
 **Source** is Test, Premade or User. While the list shows a user scenario, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the Scenario Inspector and is kept
 while the page is open, so moving between the two, or back from a scenario, keeps it. **Perks** has a **Customize**

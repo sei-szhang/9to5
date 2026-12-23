@@ -93,4 +93,44 @@ describe("the menu music player (SCR-821)", () => {
     Object.assign(made[0] ?? {}, { currentTime: 30, duration: 120 });
     expect(player.progress()).toBe(0.25);
   });
+
+  it("shows silent while the browser refuses to play, and starts at the Play key (SCR-1320)", async () => {
+    let allowed = false;
+    const element = {
+      src: "",
+      volume: 1,
+      muted: false,
+      loop: false,
+      onended: null,
+      paused: true,
+      play() {
+        if (!allowed) return Promise.reject(new Error("NotAllowedError"));
+        this.paused = false;
+        return Promise.resolve();
+      },
+      pause() {
+        this.paused = true;
+      },
+    };
+    const player = new MenuPlayer(
+      () => element,
+      () => 0,
+    );
+    const settle = () => new Promise((done) => setTimeout(done, 0));
+    player.set(true, sound);
+    await settle();
+    expect([player.state.value.on, player.state.value.silent]).toEqual([true, true]);
+    allowed = true;
+    player.toggle();
+    await settle();
+    expect([player.state.value.on, player.state.value.silent, element.paused]).toEqual([
+      true,
+      false,
+      false,
+    ]);
+    // Paused by the person: a later click does not start it again.
+    player.toggle();
+    player.sync();
+    expect([player.state.value.on, element.paused]).toEqual([false, true]);
+  });
 });

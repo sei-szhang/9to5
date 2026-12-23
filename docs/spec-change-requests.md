@@ -2504,3 +2504,10 @@ is downloaded when its run starts. A song that cannot be downloaded is passed ov
 silent in a run. Copying or exporting a shipped scenario downloads its songs first, and fails with a
 message rather than leave them out. `media-src` allows the page's own site in this build only. The
 single file (local build and CI artifact) is unchanged and needs no network.
+
+## SCR-1320: The menu player shows what is really playing
+
+Asked by human, 2026-12-23. When the browser blocks sound until the first click or key press, the
+menu player shows Play instead of Pause, and the music starts at that click or key, or at the Play
+key itself. It also shows Play when something outside the game pauses the music. Music the person
+paused is not started again.

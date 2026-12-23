@@ -52,11 +52,11 @@
 }
 .mg__toast.is-good,
 .mg__sum.is-good {
-  color: #2e7d32;
+  color: var(--color-ok);
 }
 .mg__toast.is-bad,
 .mg__sum.is-bad {
-  color: #c62828;
+  color: var(--color-danger);
 }
 .mg__sum {
   margin: 0;
@@ -117,6 +117,7 @@
   overflow: hidden;
   border: 2px solid #333;
   background: #e9ebef;
+  color: #111;
   touch-action: none;
   user-select: none;
   flex-shrink: 0;
@@ -165,10 +166,10 @@
   line-height: 1;
 }
 .mg__hit.is-right {
-  color: #2e7d32;
+  color: var(--color-ok);
 }
 .mg__hit.is-wrong {
-  color: #c62828;
+  color: var(--color-danger);
 }
 .mg__hit.is-last {
   opacity: 1;
@@ -278,7 +279,7 @@
   animation: mg-flip 0.22s ease-out;
 }
 .mg__card.is-matched {
-  border-color: #2e7d32;
+  border-color: var(--color-ok);
   background: #e3f4e4;
   box-shadow: 0 0 0 3px #66bb6a;
 }

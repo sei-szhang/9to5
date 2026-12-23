@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { PerkTree } from "../../game";
+import { HelpMark } from "../../ui";
 import {
   epCap,
   offeredPerks,
@@ -93,17 +94,11 @@ export function PerkShop(props: {
           >
             - All
           </button>
-          <button
-            type="button"
-            class="ui-button"
-            aria-label="Help"
-            title="How perks work"
+          <HelpMark
             onClick={() => {
               props.onHelp(max);
             }}
-          >
-            ?
-          </button>
+          />
         </span>
       </div>
       <PerkTree

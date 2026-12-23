@@ -7,8 +7,8 @@ function PerkHelp({ max }: { readonly max: number }): JSX.Element {
     <div class="perk-help">
       <ul>
         <li>
-          Perks make your week easier. <strong>Press or point at an icon</strong> to see what it
-          does.
+          Perks make your week easier. <strong>Press an icon</strong> to see what it does in the box
+          under the tree.
         </li>
         <li>
           You earn <strong>EP</strong> by playing. <strong>+</strong> enables a perk for its EP

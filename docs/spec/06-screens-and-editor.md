@@ -50,8 +50,9 @@ button for a scenario with perks (else "–"). It opens the perk screen. The top
 **EP: N / M** (unspent, and the price of every offered perk), with **+ All** (only when the unspent
 EP covers every disabled perk), **- All** (disable every perk) and **?** (a help page on how
 perks work, short enough not to scroll). The tree has tiers as columns, headed by the tier's price,
-and themes as rows. Each perk is a large icon with its name below; what it does shows in a line at
-the bottom once it is pointed at, focused or pressed. Left of the icon is one button, **+** (enable) on a disabled perk and **−**
+and themes as rows. Each perk is a large icon with its name below; what it does shows in a box under
+the tree, outside the part that scrolls, for the perk last pressed or focused (before that it says to
+press one). Left of the icon is one button, **+** (enable) on a disabled perk and **−**
 (disable) on an enabled one; right of it a checkbox that equips an enabled perk and unequips the others of its tier.
 Disabled perks are grayed out; an equipped one has a green border. The start popup has no tree: at
 the top right, beside the avatars (which scroll sideways when there are many), it shows the three

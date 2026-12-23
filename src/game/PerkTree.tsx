@@ -36,8 +36,8 @@ function tierPrice(perks: readonly OfferedPerk[], tier: PerkTier): number | unde
 
 /**
  * The perk tree (SCR-1400): tiers as columns, themes as rows, each perk an app-like icon. What a
- * perk does shows below once it is pointed at, focused or pressed. One component for the shop and
- * the character sheet.
+ * perk does shows in a box below the scrolling tree once it is pressed or focused. One component
+ * for the shop and the character sheet.
  */
 export function PerkTree(props: PerkTreeProps): JSX.Element {
   const [picked, setPicked] = useState<string>();
@@ -45,41 +45,43 @@ export function PerkTree(props: PerkTreeProps): JSX.Element {
   const info = props.perks.find((p) => p.id === picked);
   return (
     <div class="perks" data-testid="perk-tree">
-      <div class="perks__row perks__head">
-        {PERK_TIERS.map((tier) => {
-          const price = props.shop ? tierPrice(props.perks, tier) : undefined;
-          return (
-            <div key={tier}>
-              Tier {String(tier)}
-              {price === undefined ? null : <strong> · {String(price)} EP</strong>}
-            </div>
-          );
-        })}
-      </div>
-      {themes.map((theme) => (
-        <section key={theme} class={`perks__theme perks__theme--${theme}`}>
-          <h4>{PERK_THEME_NAMES[theme]}</h4>
-          <div class="perks__row">
-            {PERK_TIERS.map((tier) => (
-              <div key={tier} class="perks__cell">
-                {props.perks
-                  .filter((p) => p.theme === theme && p.tier === tier)
-                  .map((p) => (
-                    <Perk
-                      key={p.id}
-                      {...props}
-                      perk={p}
-                      price={tierPrice(props.perks, tier) === undefined}
-                      picked={picked === p.id}
-                      onPick={setPicked}
-                    />
-                  ))}
+      <div class="perks__scroll">
+        <div class="perks__row perks__head">
+          {PERK_TIERS.map((tier) => {
+            const price = props.shop ? tierPrice(props.perks, tier) : undefined;
+            return (
+              <div key={tier}>
+                Tier {String(tier)}
+                {price === undefined ? null : <strong> · {String(price)} EP</strong>}
               </div>
-            ))}
-          </div>
-        </section>
-      ))}
-      <p class="perks__info" aria-live="polite">
+            );
+          })}
+        </div>
+        {themes.map((theme) => (
+          <section key={theme} class={`perks__theme perks__theme--${theme}`}>
+            <h4>{PERK_THEME_NAMES[theme]}</h4>
+            <div class="perks__row">
+              {PERK_TIERS.map((tier) => (
+                <div key={tier} class="perks__cell">
+                  {props.perks
+                    .filter((p) => p.theme === theme && p.tier === tier)
+                    .map((p) => (
+                      <Perk
+                        key={p.id}
+                        {...props}
+                        perk={p}
+                        price={tierPrice(props.perks, tier) === undefined}
+                        picked={picked === p.id}
+                        onPick={setPicked}
+                      />
+                    ))}
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <p class="perks__info" aria-live="polite" data-testid="perk-info">
         {info ? (
           <>
             <strong>
@@ -87,7 +89,9 @@ export function PerkTree(props: PerkTreeProps): JSX.Element {
             </strong>{" "}
             {info.text}
           </>
-        ) : null}
+        ) : (
+          "Press a perk to see what it does."
+        )}
       </p>
     </div>
   );
@@ -120,7 +124,6 @@ function Perk(
         class={`perk__app${props.picked ? " is-picked" : ""}`}
         onClick={pick}
         onFocus={pick}
-        onMouseEnter={pick}
       >
         <span class="perk__icon" aria-hidden="true">
           {perk.icon}

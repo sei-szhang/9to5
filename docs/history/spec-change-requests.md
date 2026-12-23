@@ -2679,7 +2679,8 @@ paused is not started again.
 - Date / milestone: 2026-12-23, feedback
 - Status: implemented-pending-spec (docs/spec/05 and 06 updated)
 - Spec sections affected: 05 Perks and EP bank, 06 main menu and start popup
-- Change: The tree shows large icons with names; descriptions on pointing or pressing. One button
+- Change: The tree shows large icons with names; descriptions of the pressed perk in a box under the scrolling
+  tree. One button
   enables (+) or disables (−) a perk, with "+ All" and "- All"; equipping is a checkbox. The start popup only
   shows the three equipped perks. A help page explains perks. The EP pool, spent and unspent, is
   capped at the price of every offered perk. Perk names are title case; the locked tooltip reads

@@ -81,13 +81,19 @@
   max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--menu-zoom, 1));
   overflow: auto;
 }
-/* Notices stack up from above the clock and never reach the minimap; the newest stay in view. */
+/*
+ * Notices start in the bottom right corner, level with the Menu button, and stack upward
+ * (SCR-1460). notices.ts measures what the bottom row leaves free and sets the --notice values;
+ * the newest stay in view and they never reach the minimap.
+ */
 .app:has(.play) .ui-toasts {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  bottom: var(--popup-bottom);
-  max-height: calc(100dvh - var(--popup-bottom) - var(--space-4) - 19rem * var(--ui-scale, 1));
+  right: var(--notice-right, var(--space-4));
+  bottom: var(--notice-bottom, var(--space-4));
+  width: min(26rem, var(--notice-width, 26rem));
+  max-height: calc(100dvh - var(--notice-bottom, var(--space-4)) - var(--space-4) - 19rem);
   overflow: hidden;
 }
 
@@ -414,22 +420,11 @@
   }
 }
 
-/* Notices stand above the auto play or hint banner, so they never cover its button (SCR-1221). */
-.app:has(.play__assist) .ui-toasts {
-  bottom: calc(var(--popup-bottom) + 4.5rem);
-}
-
-/* Phones keep notices at the bottom right too, above the clock (SCR-1192). */
 @media (max-width: 40rem), (max-height: 30rem) {
   .app:has(.play) .ui-toasts {
-    bottom: calc(var(--popup-bottom) / var(--ui-scale, 1));
-    right: var(--space-2);
-    width: min(16rem, calc(100vw / var(--ui-scale, 1) - 112px - 4 * var(--space-2)));
+    width: min(16rem, var(--notice-width, 16rem));
     max-height: calc(30dvh / var(--ui-scale, 1));
     gap: var(--space-1);
-  }
-  .app:has(.play__assist) .ui-toasts {
-    bottom: calc(var(--popup-bottom) / var(--ui-scale, 1) + 4.5rem);
   }
   /* Small notices (SCR-372): the full text of mail and rewards is in the Events tab. */
   .app:has(.play) .ui-toast {
@@ -445,6 +440,26 @@
     -webkit-line-clamp: 2;
   }
 }
+/* An upright phone shortens the clock bar to leave the corner to notices, which are slim there. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .play {
+    --clock-width: min(12rem, calc(100% - 5.5rem - var(--space-7)));
+  }
+  .app:has(.play) .ui-toast {
+    gap: var(--space-1);
+  }
+  .app:has(.play) .ui-toast__icon {
+    display: none;
+  }
+  .app:has(.play) .ui-toast .ui-close {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .app:has(.play) :is(.ui-toast--mail, .ui-toast--reward) .ui-toast__text {
+    -webkit-line-clamp: 3;
+  }
+}
+
 /* An open window keeps mail and rewards out of its way (they are also behind the mail icon and in
    the chat window tabs). */
 @media (max-width: 40rem), (max-height: 30rem) {

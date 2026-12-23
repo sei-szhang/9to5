@@ -17,9 +17,18 @@ const PANELS = [
   ".play__map-popup",
   ".play__assist",
   ".mailicon",
+  ".ui-toast",
 ];
 /** HUD blocks that must not overlap each other. */
-const HUD = [".avatarhud", ".tracker", ".play__corner", ".play__clock", ".play__start", ".chatwin"];
+const HUD = [
+  ".avatarhud",
+  ".tracker",
+  ".play__corner",
+  ".play__clock",
+  ".play__start",
+  ".chatwin",
+  ".ui-toast",
+];
 
 async function checkLayout(page, what, errors) {
   const problems = await page.evaluate(
@@ -107,6 +116,12 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await intro.getByRole("button", { name: /^Start/ }).click();
       await intro.waitFor({ state: "detached", timeout });
       await check("hud");
+      // The prompt is a button that does what a tap on the object does (SCR-1461).
+      await page.getByRole("button", { name: "Use the computer" }).tap();
+      const computer = page.locator(".computer__screen");
+      await computer.waitFor({ timeout });
+      await page.keyboard.press("Escape");
+      await computer.waitFor({ state: "detached", timeout });
       await open("KeyT", "Tasks");
       await open("KeyC", "Calendar");
       await open("KeyP", "People");

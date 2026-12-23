@@ -53,8 +53,8 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
 | Switch | 40 × 22 px pill, accent when on |
 | Table | 14 px, muted bold headers, row rules, sortable headers |
 | Pill | 12 px bold with a dot (circle ok, diamond warn, square danger) |
-| Dialog | Centered, ≤ 512 px, padding 24, radius 6, sticky title row with a 40 px × at top right |
-| Toast | Bottom right, 4 px colored left edge; mail `#e8f1fc` / `#1f6fd0`, reward `#fff6d6` / `#c28a00`, always dark text |
+| Dialog | Centered sideways, ≤ 512 px, padding 24, radius 6, sticky title row with a 40 px × at top right. Outside a run it sits between the page's top bar and the version bar, and scrolls inside |
+| Toast | Bottom right, text centered on the line of its ×, 4 px colored left edge; mail `#e8f1fc` / `#1f6fd0`, reward `#fff6d6` / `#c28a00`, always dark text |
 
 Pages have a header with "‹ back" and a large title, and, where a screen needs one, a narrow lead paragraph (Play and the Scenario Inspector have none).
 
@@ -64,7 +64,8 @@ Pages have a header with "‹ back" and a large title, and, where a screen needs
 
 The main menu is a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
 (`#23272d`): one row per destination with a round purple icon, name, description and a room-like
-location label. Below it the repository link and QR code.
+location label. The QR code sits at the top right with the repository link under it. The version
+bar stays at the bottom of the window.
 
 ## 4. Play screen
 
@@ -78,7 +79,11 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Top right | 200 px column: dark place block (`#23272d`; floor large and bold, room in `#cfc3e3`), 28 px icon buttons (first person, reset, lock, hide), 200 px minimap |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
 | Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent hint pill above it ("Click — Use the computer"); unread mail chip |
-| Bottom right | Toasts |
+| Bottom right | Toasts, stacked above the clock and never up to the minimap; the oldest drop out of view |
+
+**Popup bounds.** Every dialog, window, map and menu starts just below the avatar and stat box and
+ends above the clock bar at the latest. Its height follows its content up to that line, then it
+scrolls inside. A day popup that scrolls keeps its button in view.
 
 Stat bars are a thin gray track with a colored marker. Social capital colors: skill `#3B82C4`,
 vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
@@ -106,14 +111,18 @@ flat Lambert shading, one hemisphere and one sun light.
 
 ## 6. Phones and scale
 
-The **UI scale** setting (auto, 80–130 %) sizes HUD and windows, not the 3D view; auto is 90 % when
-the short side is under 360 px and 115 % from 1300 px. On a phone (at most 640 px wide or 480 px
-high) every setting is shown at 80 % of that, so 100 % there is 0.8 of the desktop size. It covers
-text, dialogs and notices, on the Play screen and on the menu, Play list, Manual and Settings
-screens. The Scenario Inspector and Editor keep their size. At ≤ 640 px wide or ≤ 480 px high: small
-avatar and minimap, camera buttons two by two, unlabeled social bars, Menu and clock in one row,
-chat starts closed, windows fill the screen and scroll inside, controls ≥ 40 px, toasts wait while
-a window is open. Tables of scenarios become cards. Nothing may overflow the window
+The **UI scale** setting (auto, 80–130 %, default 100 %) sizes HUD and windows, not the 3D view;
+auto is 90 % when the short side is under 360 px and 115 % from 1300 px. On a phone (at most 640 px
+wide or 480 px high) every setting is shown at 80 % of that, so 100 % there is 0.8 of the desktop
+size. It covers text, dialogs and notices, on the Play screen and on the menu, Play list, Manual and
+Settings screens. The Scenario Inspector and Editor keep their size. The main menu is not shrunk.
+
+At ≤ 640 px wide or ≤ 480 px high: one closer set of text sizes (about 11 px at the smallest, small
+headings), tight padding, small avatar and minimap, camera buttons two by two, unlabeled social
+bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between
+the popup lines, controls ≥ 32 px. Toasts sit under the stat box, beside the minimap, and mail and
+reward toasts wait while a window is open. Tables of scenarios become cards. iOS is kept from
+enlarging text or zooming into a focused field. Nothing may overflow the window
 (`tools/smoke-mobile.mjs` checks this).
 
 ![Phone HUD](ui/phone-hud.jpg)

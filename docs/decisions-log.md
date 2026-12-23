@@ -448,3 +448,9 @@ using Help, restoring default settings and leaving unsaved edits.
 The JSON views, tabs, fields and the map viewer take their colors from the theme. The scenario map
 diagram is drawn for a light page, so on a dark screen it is inverted with its hues kept. A game
 preview keeps the light look it has in play.
+
+## D-1010: How iOS text sizes are held
+
+iOS zooms into a focused field with small text and stays zoomed, and enlarges some text blocks by
+itself. The app sets `text-size-adjust: 100%` and, on iOS only, a viewport `maximum-scale=1`, which
+iOS ignores for pinch zoom. Checked in Chromium's iPhone profile only; no WebKit in CI.

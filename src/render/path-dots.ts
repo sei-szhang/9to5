@@ -4,7 +4,7 @@ import type { Vec2 } from "../core";
 /** Distance between dots, their radius (m) and how faint they are. */
 export const PATH_DOT_GAP_M = 0.4;
 const DOT_RADIUS_M = 0.06;
-const DOT_OPACITY = 0.45;
+const DOT_OPACITY = 0.6;
 const MAX_DOTS = 500;
 /** No dots this close to the destination (the target ring is there) or to the walker. */
 const CLEAR_M = 0.45;
@@ -57,6 +57,10 @@ export class PathDots {
     // The dots move about; a bounding sphere measured once would cull them.
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 1.6;
+  }
+
+  setColor(color: string): void {
+    (this.mesh.material as THREE.MeshBasicMaterial).color.set(color);
   }
 
   show(route: readonly Vec2[], y: number): void {

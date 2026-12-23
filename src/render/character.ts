@@ -93,6 +93,12 @@ export class Character {
     this.root.add(facingArrow(accentColor));
   }
 
+  /** Repaints the arrow under them (SCR-977). */
+  setAccent(color: string): void {
+    const arrow = this.root.getObjectByName("facing-arrow") as THREE.Mesh | undefined;
+    (arrow?.material as THREE.MeshBasicMaterial | undefined)?.color.set(color);
+  }
+
   /** Places the character and plays its animation (walk phase comes from distance walked). */
   update(x: number, y: number, z: number, facing: number, pose: CharacterPose, dt: number): void {
     this.time += dt;

@@ -53,6 +53,10 @@ label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow 
 
 - **Facing arrow.** Under every person, the outline of an arrow in their accent color, 75% opaque,
   so the floor and anything on it show through.
+- **Player color.** The arrow under the player, the target ring and the dotted path are a neutral
+  type's grey until a social capital changes. Then they take the color of the highest capital above
+  0. In a tie the one that got there first keeps it until another goes higher. A restored run keeps
+  its color.
 - **Door frames.** Once the player has come across a door's lock, the door has a border: red while
   locked, green once unlocked (two posts, a header and a threshold strip; lowered with the walls in
   the lowered-wall view).

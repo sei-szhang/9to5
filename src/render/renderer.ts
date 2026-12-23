@@ -114,6 +114,8 @@ export interface RenderHandle {
   setLowWalls(on: boolean): void;
   /** Which usable doors of the loaded floor are open; doors swing or slide to match (SCR-031). */
   setOpenDoors(open: ReadonlySet<string>): void;
+  /** The color of the player's arrow, target ring and dotted path (SCR-977). */
+  setPlayerColor(color: string): void;
   /** Colored frames around doors, by door id (SCR-971). */
   setDoorFrames(frames: ReadonlyMap<string, DoorFrameState>): void;
   /** Ring colors of the stairs and elevator icons, by connector id (SCR-972). */
@@ -210,6 +212,7 @@ class ThreeRenderer implements RenderHandle {
   private readonly highlightRing: THREE.Mesh;
   private readonly marker: THREE.Mesh;
   private readonly pathDots = new PathDots(PALETTE.accent);
+  private playerColor: string = PALETTE.accent;
   private doorFrames: DoorFrames | undefined;
   private floorGroup = new THREE.Group();
   private readonly furnish = new FurnishingLayer();
@@ -541,6 +544,18 @@ class ThreeRenderer implements RenderHandle {
     if (lintels) lintels.visible = this.fullWalls();
   }
 
+  setPlayerColor(color: string): void {
+    if (color === this.playerColor) return;
+    this.playerColor = color;
+    this.paintPlayer();
+  }
+
+  private paintPlayer(): void {
+    this.player.setAccent(this.playerColor);
+    (this.marker.material as THREE.MeshBasicMaterial).color.set(this.playerColor);
+    this.pathDots.setColor(this.playerColor);
+  }
+
   setDoorFrames(frames: ReadonlyMap<string, DoorFrameState>): void {
     this.doorFrames?.set(frames);
   }
@@ -564,6 +579,7 @@ class ThreeRenderer implements RenderHandle {
       this.scene.remove(old.root);
       old.dispose();
       this.scene.add(this.player.root);
+      this.paintPlayer();
     }
   }
 

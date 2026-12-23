@@ -35,6 +35,9 @@ import {
   type SocialRanges,
   type SocialScores,
   type SocialRange,
+  nextLead,
+  NO_LEAD,
+  type CapitalLead,
 } from "./social";
 import {
   BREAK_THOUGHT,
@@ -372,6 +375,7 @@ export interface RunSnapshot {
   readonly aiMessages: number;
   /** Social capital totals and awards (SCR-090); absent in older saves. */
   readonly social?: Record<SocialAxis, number>;
+  readonly capitalLead?: CapitalLead;
   readonly socialAwards?: SocialAward[];
   /** Person ids the player has seen (SCR-670); absent in older saves. */
   readonly seen?: Set<string>;
@@ -504,6 +508,8 @@ export class WorkWeekRun {
   now = weekMinute(0, "09:00");
   /** Social capital totals, -100..100 per axis (SCR-090). */
   social: Record<SocialAxis, number> = zeroScores();
+  /** The leading social capital, which colors the player's arrow and target (SCR-977). */
+  capitalLead: CapitalLead = NO_LEAD;
   /** Person ids the player has shared a room with. */
   private readonly seen = new Set<string>();
   /** Every social capital award of the run, oldest first. */
@@ -1009,6 +1015,7 @@ export class WorkWeekRun {
       inventory: this.inventory,
       aiMessages: this.aiMessages,
       social: this.social,
+      capitalLead: this.capitalLead,
       socialAwards: this.socialAwards,
       seen: this.seen,
       meetingStates: this.meetingStates,
@@ -1047,6 +1054,7 @@ export class WorkWeekRun {
     this.now = s.now;
     this.aiMessages = s.aiMessages;
     this.social = s.social ?? zeroScores();
+    this.capitalLead = s.capitalLead ?? NO_LEAD;
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
     reset(this.seen, s.seen ?? new Set<string>());
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
@@ -2480,6 +2488,7 @@ export class WorkWeekRun {
     const before = this.social;
     this.social = addScores(this.social, award.scores);
     this.socialAwards.push(award);
+    this.capitalLead = nextLead(this.capitalLead, before, this.social, this.socialAwards.length);
     this.changed();
     for (const fn of this.socialListeners) fn(award);
     const passed = strongest(

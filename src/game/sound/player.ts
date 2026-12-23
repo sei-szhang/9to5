@@ -17,6 +17,10 @@ export const FADE_S = 1.5;
 export const CUE_GAP_MS = 400;
 /** The shortest time between two greetings. */
 export const GREET_GAP_MS = 2500;
+/** The shortest time between two greetings of one coworker to the player (SCR-1211). */
+export const SELF_GREET_GAP_MS = 1500;
+/** The shortest time between two of the player's own. */
+export const SAY_GAP_MS = 600;
 
 /** The shortest time between two plays of one interface sound. */
 export const UI_GAP_MS = 60;
@@ -114,10 +118,22 @@ export class SoundPlayer {
     this.once(sound, `game-${sound}`, "effects", UI_GAP_MS, rate);
   }
 
-  /** A coworker's greeting as a talk with them starts. */
-  greet(personId: string): void {
-    const id = this.plan.voiceOf(personId);
-    if (id !== undefined) this.once("greeting", id, "voices", GREET_GAP_MS);
+  /** A coworker greets the player, or the player clicks them (SCR-1211). */
+  greet(coworkerId: string): void {
+    const id = this.plan.voiceOf(coworkerId, this.host.random);
+    if (id !== undefined) this.once(`greeting:${coworkerId}`, id, "voices", SELF_GREET_GAP_MS);
+  }
+
+  /** A coworker greets another nearby: one at a time, however many meet. */
+  overhear(coworkerId: string): void {
+    const id = this.plan.voiceOf(coworkerId, this.host.random);
+    if (id !== undefined) this.once("overheard", id, "voices", GREET_GAP_MS);
+  }
+
+  /** The player's own voice: a chat message, or being picked in character select. */
+  say(): void {
+    const id = this.plan.playerVoice(this.host.random);
+    if (id !== undefined) this.once("you", id, "voices", SAY_GAP_MS);
   }
 
   dispose(): void {

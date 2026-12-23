@@ -1,8 +1,8 @@
-import { BUILTIN_CLIPS } from "./audio";
+import { BUILTIN_CLIPS, voiceSuits } from "./audio";
 import { greetingPoolsFor } from "./personality";
 import { checkEndings } from "./endings";
 import { collectiblesOf } from "./collectibles";
-import { polygonContains } from "../core";
+import { polygonContains, RANDOM_VOICE, type Gender } from "../core";
 import type { Blueprint } from "../plan";
 import {
   drawLevels,
@@ -1145,6 +1145,24 @@ function checkSounds(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   checkVoices(f, layout, file, clip, out);
 }
 
+/** A person's `voice` names a voice clip that suits their gender (SCR-1210). */
+function checkPersonVoices(f: ScenarioFiles, out: Out): void {
+  const own = f.audioBank?.clips ?? [];
+  const clips = new Map<string, { kind: AudioClip["kind"]; gender?: Gender }>(
+    [...BUILTIN_CLIPS, ...own].map((c) => [c.id, c]),
+  );
+  const file = f.setup.files.peopleBank;
+  for (const p of f.peopleBank.people) {
+    const { voice, gender } = p.person ?? {};
+    if (voice === undefined || voice === RANDOM_VOICE) continue;
+    const clip = clips.get(voice);
+    if (clip?.kind !== "voice")
+      out.push({ file, id: p.id, message: `"${voice}" is not a voice clip.` });
+    else if (!voiceSuits(clip.gender, gender))
+      out.push({ file, id: p.id, message: `"${voice}" is not a ${String(gender)} voice.` });
+  }
+}
+
 /**
  * Cross-file checks beyond JSON Schema (docs/04-scenario-format.md, "Validation beyond
  * JSON Schema"): references, answer keys, Sudoku grids, pool sizes, deadlines and meeting pools.
@@ -1163,6 +1181,7 @@ export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProble
   checkFinishes(f, plan, out);
   checkPictures(f, plan, out);
   checkSounds(f, plan, out);
+  checkPersonVoices(f, out);
   checkCollectibles(f, plan, out);
   out.push(...checkEndings(f));
   return out;

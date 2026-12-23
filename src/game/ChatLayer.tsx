@@ -40,6 +40,8 @@ export interface ChatLayerProps {
   readonly events: EventLog;
   /** Something else (a panel, the computer, a menu, a floor choice) owns the keyboard. */
   readonly busy: boolean;
+  /** The player sent a message: their voice is heard (SCR-1211). */
+  readonly onSay?: () => void;
   /** Counts up each time something else (the start menu) asks to open the chat. */
   readonly openSignal?: number;
   /** Filled with a function that shows a coworker's greeting (bubble and chat line, SCR-170). */
@@ -164,7 +166,7 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
             focusTick={focusTick}
             onAim={(on) => latest.current.onAim?.(on)}
             onSend={(text) => {
-              void chat.say(text);
+              send(chat, latest.current, text);
             }}
             onClose={() => {
               setOpen(false);
@@ -176,6 +178,12 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
       )}
     </section>
   );
+}
+
+/** Sends what was typed, and sounds the player's voice for it. */
+function send(chat: ChatController, props: ChatLayerProps, text: string): void {
+  if (text.trim() !== "") props.onSay?.();
+  void chat.say(text);
 }
 
 /** The tabs and the close button. */

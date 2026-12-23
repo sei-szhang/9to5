@@ -528,6 +528,12 @@ Pushes to `main` shared one concurrency group, so quick merges cancelled the wai
 commit before. Each non-PR run now has a group per commit. Runs can then finish out of order, so the
 Pages job deploys only while its commit is still the head of `main`, and waits in a queue.
 
+## D-1260: Genders and voices of the shipped people
+
+A gender is set only where a scenario's text already says one; everyone else is neutral. Each
+Launch Week person and avatar has one fixed voice that fits their manner, picked by its file name.
+The ElevenLabs files were mixed to mono, trimmed and leveled to about -16.7 LUFS.
+
 ## D-1280: The smoke test checks the game speed in the built game
 
 The game speed setting had no effect: the session wrapped `FixedStepLoop.frame` to keep the

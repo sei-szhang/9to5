@@ -1,6 +1,6 @@
 import { upgradeAxisNames } from "./axis-names";
 import { z } from "zod";
-import { BOTTOMS, FACES, HEIGHTS, SIZES, TOPS } from "../core";
+import { BOTTOMS, FACES, GENDERS, HEIGHTS, SIZES, TOPS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
 import type { StartValues } from "./objective-schema";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
@@ -70,6 +70,17 @@ export const personLookSchema = z.strictObject({
   /** Clothes on the lower body; pants when left out. A dress covers them. */
   bottom: z.enum(BOTTOMS).optional(),
   bottomColor: color.optional(),
+  gender: z
+    .enum(GENDERS)
+    .describe('Which greeting voices are theirs; "neutral" when left out, which allows all.')
+    .optional(),
+  voice: z
+    .string()
+    .min(1)
+    .describe(
+      'Greeting voice: "random" (any of the gender\'s voices each time, also when left out) or a voice clip id. Built-in female: game-hello-soft-f, -flat-f, -surprise-f, -energy-f. Male: game-hello-rough-m, -cheery-m, -vibrant-m, -profound-m. Neutral: game-hello-low, -mid, -high.',
+    )
+    .optional(),
 });
 
 /** The range of a variant's `helpCooldownHours` (SCR-130). */

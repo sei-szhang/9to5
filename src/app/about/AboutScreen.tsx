@@ -21,6 +21,21 @@ const STATE_LABEL: Record<CapabilityState, string> = {
   missing: "Missing",
 };
 
+const ABOUT =
+  "Turns office floor plan screenshots into a building you can walk through. Everything runs " +
+  "in this browser; floor plans never leave this computer.";
+
+/** Which AI made which assets (also in the README). */
+const AI_CREDITS: readonly (readonly [string, string])[] = [
+  [
+    "Claude",
+    "Code, scenarios, 3D models, pictures, sound effects, three greeting voices; Paper Trail and Window Seat",
+  ],
+  ["ChatGPT", "Clock In and First Light; synthetic test floor plans"],
+  ["Gemini", "Desk Bell Routine, Before the First Cup and Wind-up Waltz"],
+  ["ElevenLabs (elevenlabs.io)", "Female and male greeting voices"],
+];
+
 /** Props for {@link AboutScreen}. */
 export interface AboutScreenProps {
   readonly services: AppServices;
@@ -46,10 +61,7 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
   return (
     <div class="screen screen--narrow">
       <Section title="Nine to Five">
-        <p>
-          Turns office floor plan screenshots into a building you can walk through. Everything runs
-          in this browser; floor plans never leave this computer.
-        </p>
+        <p>{ABOUT}</p>
         <ManualLink />
         <KeyValue
           items={[
@@ -61,6 +73,7 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
           ]}
         />
       </Section>
+      <Credits />
       <Section
         title="Browser capabilities"
         description="Checked at startup. Limited items have a fallback, listed with them."
@@ -105,6 +118,14 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
       </Section>
       <LogSection services={services} />
     </div>
+  );
+}
+
+function Credits(): JSX.Element {
+  return (
+    <Section title="AI credits">
+      <KeyValue items={AI_CREDITS} />
+    </Section>
   );
 }
 

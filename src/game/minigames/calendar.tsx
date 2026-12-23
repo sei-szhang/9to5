@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { blockFits, solveCalendar, type Cell, type Levels, type Placement } from "../../workweek";
+import { useGameSound } from "../sound/context";
 import { useSaved, useTimeUp, type GameProps } from "./shared";
 
 const BLOCK_COLORS = [
@@ -235,19 +236,72 @@ function BlockList(props: {
   );
 }
 
+/** What Calendar Tetris keeps while its window is closed. */
+interface Calendar {
+  readonly placed: Placement[];
+  readonly pick: number;
+  readonly helped: boolean;
+}
+
+/** What the player's hands do on the calendar: drag a meeting, tap a cell, take one back. */
+function useBlockMoves(
+  props: GameProps<"calendar-tetris">,
+  s: Calendar,
+  set: (next: Calendar) => void,
+  place: (placed: Placement[], helped: boolean) => void,
+) {
+  const { level, over } = props;
+  const play = useGameSound();
+  const without = (block: number): Placement[] => s.placed.filter((p) => p.block !== block);
+  const at = (block: number, [row, column]: Cell): Placement => ({ block, row, column });
+  const { drag, start, swallowClick, handlers } = useBlockDrag((d) => {
+    const others = without(d.block);
+    if (d.over && blockFits(level, others, at(d.block, d.over)))
+      place([...others, at(d.block, d.over)], s.helped);
+    // A placed meeting dragged off the day goes back to the list.
+    else if (!d.over && d.fromGrid) {
+      play("tap", 0.8);
+      set({ ...s, placed: others, pick: d.block });
+    } else play("thud");
+  });
+  const tap = (cell: Cell): void => {
+    if (swallowClick() || over) return;
+    const there = coveredBy(level, s.placed, cell);
+    if (there !== undefined) {
+      play("tap", 0.8);
+      set({ ...s, placed: without(there), pick: there });
+      return;
+    }
+    // The tapped cell takes the block's first cell.
+    const [r, c] = firstCell(level, s.pick);
+    const next = at(s.pick, [cell[0] - r, cell[1] - c]);
+    if (level.blocks[s.pick] && blockFits(level, s.placed, next))
+      place([...s.placed, next], s.helped);
+    else if (level.blocks[s.pick]) play("thud");
+  };
+  const press = (e: PointerEvent, cell: Cell): void => {
+    const block = coveredBy(level, s.placed, cell);
+    const p = s.placed.find((q) => q.block === block);
+    if (p && !over) start(e, p.block, [cell[0] - p.row, cell[1] - p.column], true);
+  };
+  return { without, at, drag, start, swallowClick, handlers, tap, press };
+}
+
 /**
  * Fit every meeting block into the day grid: drag each one onto the day, or pick it and tap where
  * it starts. A placed meeting can be dragged elsewhere, or tapped to take it back.
  */
 export function CalendarTetris(props: GameProps<"calendar-tetris">): JSX.Element {
   const { level, over } = props;
-  const [s, set] = useSaved(props, () => ({
+  const [s, set] = useSaved<Calendar>(props, () => ({
     placed: [] as Placement[],
     pick: 0,
     helped: false,
   }));
+  const play = useGameSound();
   const place = (placed: Placement[], helped: boolean): void => {
     const open = level.blocks.findIndex((_, i) => !placed.some((p) => p.block === i));
+    play("snap");
     set({ placed, pick: open, helped });
     if (open === -1) props.done(placed);
   };
@@ -258,33 +312,12 @@ export function CalendarTetris(props: GameProps<"calendar-tetris">): JSX.Element
   useTimeUp(props.timeUp, over, () => {
     props.done(s.placed);
   });
-  const without = (block: number): Placement[] => s.placed.filter((p) => p.block !== block);
-  const at = (block: number, [row, column]: Cell): Placement => ({ block, row, column });
-  const { drag, start, swallowClick, handlers } = useBlockDrag((d) => {
-    const others = without(d.block);
-    if (d.over && blockFits(level, others, at(d.block, d.over)))
-      place([...others, at(d.block, d.over)], s.helped);
-    // A placed meeting dragged off the day goes back to the list.
-    else if (!d.over && d.fromGrid) set({ ...s, placed: others, pick: d.block });
-  });
-  const tap = (cell: Cell): void => {
-    if (swallowClick() || over) return;
-    const there = coveredBy(level, s.placed, cell);
-    if (there !== undefined) {
-      set({ ...s, placed: without(there), pick: there });
-      return;
-    }
-    // The tapped cell takes the block's first cell.
-    const [r, c] = firstCell(level, s.pick);
-    const next = at(s.pick, [cell[0] - r, cell[1] - c]);
-    if (level.blocks[s.pick] && blockFits(level, s.placed, next))
-      place([...s.placed, next], s.helped);
-  };
-  const press = (e: PointerEvent, cell: Cell): void => {
-    const block = coveredBy(level, s.placed, cell);
-    const p = s.placed.find((q) => q.block === block);
-    if (p && !over) start(e, p.block, [cell[0] - p.row, cell[1] - p.column], true);
-  };
+  const { without, at, drag, start, swallowClick, handlers, tap, press } = useBlockMoves(
+    props,
+    s,
+    set,
+    place,
+  );
   const fits = !!drag?.over && blockFits(level, without(drag.block), at(drag.block, drag.over));
   return (
     <div class="mg__calendar" {...handlers}>
@@ -306,7 +339,9 @@ export function CalendarTetris(props: GameProps<"calendar-tetris">): JSX.Element
           start(e, i, firstCell(level, i), false);
         }}
         onPick={(pick) => {
-          if (!swallowClick()) set({ ...s, pick });
+          if (swallowClick()) return;
+          play("tap");
+          set({ ...s, pick });
         }}
         onGiveUp={() => {
           props.done(s.placed);

@@ -2220,6 +2220,24 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human request.
 - Impact on other modules / phases: none without the field.
 
+## SCR-1120: Collectible and minigame sounds
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md, 06-screens-and-editor.md.
+- Change: picking up a collectible plays a rising sparkle on a first find and a short pop on a find made before. Every minigame, Sudoku included, sounds what the player does: starting, tapping, sliding, snapping into place, right and wrong. They join the interface's sounds (SCR-1002): they follow the sound effects volume and are not set by a scenario's sound layout. The editor's minigame preview stays silent.
+- Reason: human asked.
+- Impact on other modules / phases: none; no data format changes.
+
+## SCR-1121: Picking up a task item is heard and told
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md.
+- Change: picking up any task item plays a sound and shows the notice "You picked up: …", whether the player or auto play picked it up. It follows the sound effects volume.
+- Reason: human asked.
+- Impact on other modules / phases: none; the run gains an `onPickedUp` listener.
+
 ## SCR-1100: Auto play works only for the objectives
 
 - Date / milestone: 2026-12-23 / feedback wave.

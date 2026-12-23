@@ -1,5 +1,6 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import { useGameSound } from "../sound/context";
 import { TimerBar } from "./TimerBar";
 import { useTicker } from "./shared";
 
@@ -25,6 +26,7 @@ export function Clock(props: {
   readonly children: (timeUp: boolean, used: number) => ComponentChildren;
 }): JSX.Element {
   const [clock, setClock] = useState<ClockState>(props.initial ?? { started: false, t: 0 });
+  const play = useGameSound();
   const latest = useRef(clock);
   latest.current = clock;
   const update = (next: ClockState): void => {
@@ -46,6 +48,7 @@ export function Clock(props: {
         type="button"
         class="computer__button mg__big mg__start"
         onClick={() => {
+          play("start");
           update({ started: true, t: 0 });
         }}
       >

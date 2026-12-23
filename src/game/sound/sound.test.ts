@@ -3,6 +3,7 @@ import { bundledFolder } from "../../app/scenarios/bundled";
 import { openFolder } from "../../app/scenarios/open";
 import { soundPrompts, withSoundList } from "../../app/scenarios/sound-list";
 import { audioFileProblem, SOUND_CUES, type SoundLayout } from "../../workweek";
+import { builtinBytes, UI_SOUNDS } from "./builtin";
 import { scenarioSounds, soundPlan } from "./plan";
 import { CUE_GAP_MS, SoundPlayer, UI_GAP_MS } from "./player";
 
@@ -113,5 +114,13 @@ describe("the interface's sounds (SCR-1002)", () => {
     now = UI_GAP_MS;
     player.ui("ui-key");
     expect(player.played).toEqual(["app-open", "ui-key", "ui-key"]);
+  });
+});
+
+describe("the interface's sounds (SCR-1002, SCR-1120)", () => {
+  it.each(UI_SOUNDS)("%s has a sound file in the build", (name) => {
+    const bytes = builtinBytes(`game-${name}`);
+    expect(bytes && audioFileProblem("x.mp3", bytes)).toBeUndefined();
+    expect(bytes?.byteLength).toBeGreaterThan(500);
   });
 });

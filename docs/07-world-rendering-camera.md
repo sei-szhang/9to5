@@ -84,12 +84,23 @@ instead. Faded walls take no clicks.
 ## 8. Maps
 
 **Minimap:** 200 px canvas, north-up, room fills by type, walls, doors, connectors, player arrow,
-view cone and symbols; a dark block above shows floor and room. Click opens the full map.
+view cone and symbols; a dark block above shows floor and room. When a task goal waits on another
+floor, a corner badge shows "?" with ▲ (above) and/or ▼ (below). Click opens the full map.
 
 **Full map** (M or Tab): one floor, floor buttons with status dots (green unlocked: visited or
 announced; yellow unknown; red locked and met; with more than four floors a dropdown that says
 "(unknown)" or "(locked)" instead), room search over all floors, live player and cone.
-A floor not yet visited reads "Undiscovered". Symbols (only in explored rooms unless stated): orange
+A floor not yet visited shows only its silhouette (the rooms filled in one color: no walls, labels
+or symbols) and its task goals; nothing on it can be picked. A floor button with a task goal carries
+a "?" badge.
+
+**Task goals** (yellow disc with "?", legend "Task goal") mark exactly what has a "?" overhead
+([05-gameplay.md](05-gameplay.md) §10): a talk or delivery target (followed as they walk), an item
+still to be fetched, the object a placed task is played at, the delivery room, or the room of a
+meeting that can be joined now. They show whether or not the room is explored or the floor locked,
+and replace the thing's usual symbol. On a visited floor their popups work and say "Task goal".
+
+Symbols (only in explored rooms unless stated): orange
 start computer, coworkers, teal diamond usable item, purple calendar meeting room (always), pictures
 with text, red padlock for a locked door the player came near (green once open). Clicking a room,
 door, stair, elevator, person or item opens a popup with what and where it is, who is in an explored

@@ -25,6 +25,21 @@
           "f2-floor"
         ]
       }
+    },
+    {
+      "id": "meet-upstairs",
+      "title": "Say hello upstairs",
+      "description": "Mira Chen sits on floor 2. Find them and introduce yourself.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "upstairs-contact"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      }
     }
   ]
 }

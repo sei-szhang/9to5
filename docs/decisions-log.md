@@ -448,3 +448,8 @@ using Help, restoring default settings and leaving unsaved edits.
 The JSON views, tabs, fields and the map viewer take their colors from the theme. The scenario map
 diagram is drawn for a light page, so on a dark screen it is inverted with its hues kept. A game
 preview keeps the light look it has in play.
+
+## D-1090: What counts as a task goal on the maps
+
+The maps take the ids that carry a "?" overhead, so the two always agree. That includes the room of a
+meeting that can be joined now. A mail or coworker offer ("!") is not a goal.

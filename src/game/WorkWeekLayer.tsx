@@ -205,6 +205,7 @@ export function WorkWeekLayer(props: {
   readonly directory: PeopleSource;
   readonly hud: HudState | undefined;
   /** Sends the coworker labels, and the quest marks of items and goal rooms, to the 3D view. */
+  readonly hintMark?: string | undefined;
   readonly setBadges: SetBadges;
   readonly modal: WorkWeekModal | undefined;
   /** The model of a placed object, for its dialog (SCR-1052). */
@@ -233,7 +234,7 @@ export function WorkWeekLayer(props: {
   const { run, hud, modal, setModal } = props;
   useRun(run);
   useNotifications(run, hud, props.notify, props.onShowMeeting);
-  useBadges(run, hud, props.setBadges);
+  useBadges(run, hud, props.setBadges, props.hintMark);
   useTasksHotkey(modal, setModal, props.paused || props.keysBusy);
   useJoinPrompt(run, hud, props.spot, modal, setModal, props.paused || props.keysBusy);
   const close = (): void => {
@@ -592,12 +593,23 @@ export function coworkerBadges(run: WorkWeekRun): Map<string, CoworkerBadge> {
   return badges;
 }
 
-function useBadges(run: WorkWeekRun, hud: HudState | undefined, setBadges: SetBadges): void {
+function useBadges(
+  run: WorkWeekRun,
+  hud: HudState | undefined,
+  setBadges: SetBadges,
+  /** What a hint points at gets a "?" of its own. */
+  hint: string | undefined,
+): void {
   const last = useRef("");
   const badges = coworkerBadges(run);
   const marks = itemMarks(run);
   // The computer calls while a door waits for a task from its Inbox (SCR-1010).
   if (run.access.awaitsMail()) marks.set(COMPUTER_CALL, "!");
+  if (hint !== undefined) {
+    const badge = badges.get(hint);
+    if (badge) badges.set(hint, { ...badge, mark: badge.mark ?? "?" });
+    else if (!marks.has(hint)) marks.set(hint, "?");
+  }
   const key = [
     ...[...badges].map(
       ([id, b]) => `${id}:${b.kind}:${String(b.social ?? 0)}:${String(b.chat)}:${b.mark ?? ""}`,

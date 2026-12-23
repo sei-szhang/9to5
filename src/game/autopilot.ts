@@ -34,6 +34,8 @@ export interface AutoBody {
   teleport(meetingId: string): void;
   /** Puts the player outside a room after a meeting. */
   stepOut(entrance: RoomEntrance): void;
+  /** A coworker was dealt with, for the day's list of who the player talked to. */
+  met?(coworkerId: string): void;
 }
 
 /** What a tick did. */
@@ -69,6 +71,8 @@ export class Autopilot {
 
   tick(): TickResult {
     const step = this.next();
+    // A walk under way is finished first, unless a meeting calls: what is nearest keeps changing.
+    if (this.current !== "" && this.body.walking() && step.kind !== "room") return "walking";
     const key = stepKey(step);
     this.text = stepText(this.run, step);
     if (key !== this.current) {
@@ -117,6 +121,7 @@ export class Autopilot {
 
   /** What follows a done step: the clock moves on after a meeting or going home. */
   private after(step: PlanStep): void {
+    if (step.kind === "coworker") this.body.met?.(step.coworkerId);
     if (step.kind === "computer" && step.action.type === "go-home") {
       this.body.skipTo(DAY_END);
       return;

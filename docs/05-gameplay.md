@@ -266,3 +266,9 @@ and after closing a minigame midway. The lines come from the avatars file
 - The meeting dialog cannot be closed, only **Abandon** (confirmed; keeps what was earned; no
   rejoin). It shows opening lines, then the tasks and reputation questions one at a time, each
   paying at once. Then the clock jumps to the scheduled end and the player stands outside the door.
+
+## Auto play and hints
+
+The task list offers both (docs/autoplay.md). Auto play walks and does each step until the player
+moves or clicks; the day results still wait for the player. A run that used it earns no EP and sets
+no records. A hint says the next step, marks the place and shares the help cooldown.

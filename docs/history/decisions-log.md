@@ -584,5 +584,13 @@ WebAssembly check stays.
   `history/`. The other folders keep their names. Entries written before this use the old paths.
 - `test/docs/doc-links.test.ts` fails on a broken link or a document the master page misses.
 
+| D-1380 | 2026-12-23 | Measuring difficulty (asked by human: does less idle time mean harder?). | `npm run difficulty` plays auto play in the headless game with three assumed player skills and counts each day's game minutes and pass rate (docs/engineering/difficulty.md). | Auto play alone plays perfectly, and idle time alone misses days that fail on Reputation or social goals. |
+
+## D-1430: The welcome pictures are stored renders
+
+The human picked the "team photo" of four mock-ups. The two pictures in `src/app/welcome/` (wide and
+upright screens) are game renders of the Launch Week lobby with the people posed, names and marks
+hidden and the rug's lettering removed. They were made with a throwaway patch to the renderer, so no
+tool retakes them; they stay as they are when figures or the lobby change.
 | D-1380 | 2026-12-23 | Measuring difficulty (asked by human: does less idle time mean harder?). | `npm run difficulty` plays auto play in the headless game with three assumed player skills and counts each day's game minutes and pass rate (docs/engineering/simulated-playtesting.md). | Auto play alone plays perfectly, and idle time alone misses days that fail on Reputation or social goals. |
 | D-1490 | 2026-12-23 | Simulated play testing as a repeatable step (asked by human). | The guide is docs/engineering/simulated-playtesting.md, with difficulty bands set from Launch Week alone. The scenario best practices, which ship in Create from AI, name the step and say it needs the repository. | Design choices can be backed by numbers, and an outside AI must not invent them. |

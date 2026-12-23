@@ -12,6 +12,8 @@ import { MainMenu } from "./menu/MainMenu";
 import { useMenuMusic } from "./menu/menu-player";
 import { MiniPlayer } from "./menu/MiniPlayer";
 import { hrefFor, type Route } from "./router";
+import { useWelcome } from "./welcome/use-welcome";
+import { WelcomeScreen } from "./welcome/WelcomeScreen";
 import { PlayLobby } from "./play/PlayLobby";
 import { PlayRoute } from "./play/PlayRoute";
 import { PlanViewerScreen } from "./plans/PlanViewerScreen";
@@ -44,31 +46,16 @@ export interface AppProps {
 export function App({ services, route, param, spikes }: AppProps): JSX.Element {
   useMenuMusic(services, route, param);
   const screen = useMemo(() => renderScreen(route, param, services, spikes), [route, param]);
-  const parent = PARENT[route] ?? "menu";
   // Play mode is fullscreen, with its own pause menu instead of the header.
   const fullscreen = route === "play" && param !== undefined;
   // Phones show everything smaller, by the UI scale setting (SCR-861). The inspector and the
   // editor keep their size: their maps and editors are for a desktop.
   const uiScale = useUiScale(services.settings.shown.value.ui.scale);
+  const start = useWelcome(route);
+  if (start) return <WelcomeScreen onStart={start} />;
   return (
     <div class={route === "plans" ? "app" : "app app--scaled"} style={{ "--ui-scale": uiScale }}>
-      {route === "menu" || fullscreen ? null : (
-        <header class="app-header">
-          <a
-            class="app-header__back"
-            href={hrefFor(route === "plans" && param !== undefined ? "plans" : parent)}
-          >
-            <span aria-hidden="true">‹</span>{" "}
-            {route === "plans" && param !== undefined ? TITLES.plans : TITLES[parent]}
-          </a>
-          <h1 class="app-header__title">
-            {route === "plans" && param !== undefined ? "Scenario Editor" : TITLES[route]}
-          </h1>
-          {(route === "play" || route === "plans") && param === undefined ? (
-            <ScenarioStorage />
-          ) : null}
-        </header>
-      )}
+      {route === "menu" || fullscreen ? null : <Header route={route} param={param} />}
       <main class="app-main" id="main">
         {screen}
       </main>
@@ -76,6 +63,26 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
       <StatusArea store={services.status} context={buildLabel()} />
       <ModalHost store={services.modals} />
     </div>
+  );
+}
+
+/** The bar over every screen but the menu and a run: a link back and the screen's name. */
+function Header({ route, param }: Pick<AppProps, "route" | "param">): JSX.Element {
+  const parent = PARENT[route] ?? "menu";
+  return (
+    <header class="app-header">
+      <a
+        class="app-header__back"
+        href={hrefFor(route === "plans" && param !== undefined ? "plans" : parent)}
+      >
+        <span aria-hidden="true">‹</span>{" "}
+        {route === "plans" && param !== undefined ? TITLES.plans : TITLES[parent]}
+      </a>
+      <h1 class="app-header__title">
+        {route === "plans" && param !== undefined ? "Scenario Editor" : TITLES[route]}
+      </h1>
+      {(route === "play" || route === "plans") && param === undefined ? <ScenarioStorage /> : null}
+    </header>
   );
 }
 

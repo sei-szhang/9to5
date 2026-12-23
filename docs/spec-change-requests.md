@@ -2484,3 +2484,12 @@ are the same height.
 Asked by human, 2026-12-23. The status bar stays one line high; spare height under a short screen
 such as the main menu is left blank. The Play table's Collectibles cell says "N/A" for a scenario
 without collectibles.
+
+## SCR-1270: The built file may be up to 35 MB
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md, 10-quality-testing-ci.md, ADR-002.
+- Change: the size budget for `9to5.html` goes from 25 MB to 35 MB, for now.
+- Reason: human request.
+- Impact on other modules / phases: only the build check.

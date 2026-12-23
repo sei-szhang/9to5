@@ -63,7 +63,7 @@ build:
   stage: build
   script:
     - npm run build
-    - node tools/size-budget.mjs dist/9to5.html 25MB
+    - node tools/size-budget.mjs dist/9to5.html 35MB
     - sha256sum dist/9to5.html > dist/9to5.html.sha256
   artifacts:
     paths: [dist/9to5.html, dist/9to5.html.sha256]

@@ -2571,3 +2571,14 @@ single file (local build and CI artifact) is unchanged and needs no network.
   content packs, and new databases have no store for either. Nothing the player sees changes.
 - Reason: human request.
 - Impact on other modules / phases: none; no screen used them.
+
+## SCR-1330: Auto play also works on a social goal beside a Reputation goal
+
+- Date / milestone: 2026-12-23 / difficulty measuring.
+- Status: implemented.
+- Spec sections affected: autoplay.md.
+- Change: on an "any N" day, when a goal being worked on is Reputation, the easiest social goal left
+  is worked on too.
+- Reason: Reputation comes from a few rolled answers. When they ran out short of the target, auto play
+  chatted with nobody and failed Launch Week's Thursday in some runs.
+- Impact on other modules / phases: auto play and hints only.

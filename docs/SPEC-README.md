@@ -48,6 +48,7 @@ This package is meant to be enough to build the whole application again.
 | [scenario-designs/](scenario-designs/README.md) | Approved designs of the premade scenarios |
 | [scenario-map.md](scenario-map.md) | Which file uses which (shown in the Scenario Editor) |
 | [autoplay.md](autoplay.md) | The planner behind auto play and hints |
+| [difficulty.md](difficulty.md) | Measuring how hard a variant is (`npm run difficulty`) |
 | [software-engineering-best-practices.md](software-engineering-best-practices.md) | Engineering practices and uses of AI in this project, for presentations |
 | [manual/](manual/user-manual.md) | User manual (shown in the app) |
 | [adr/](adr) | Architecture decision records |

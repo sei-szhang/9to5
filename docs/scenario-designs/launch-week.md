@@ -440,13 +440,43 @@ Added during the design review:
 - **Personality types:** each type raises one capital and has its color, and the directory reveals it on first sight. Each person can have their own greetings, work talks and manner of speaking.
 - **AI chat:** the offline questions stay available when a model is connected, plus one scored chat per person per day. The chat scores within the range of the person’s questions.
 
-## A second variant, later
+## Second variant: The Relative (proposed)
 
-**The Relative** is an idea for a harder variant. It is not part of the first build. You are distantly related to Winifred, and everyone assumes that is how you got the job. It works with every avatar. The building, people and most tasks stay the same, so it is mostly new settings and a new welcome text:
+**Not approved and not built.** A harder week for a player who knows the first one, or has perks.
+You are distantly related to Winifred, and everyone assumes that is how you got the job. It works
+with every avatar. The building, people, mail, doors, meetings, tasks and games stay the same, so it
+is only new settings, a welcome text and, later, a few lines of dialog that doubt you.
 
-- **Start:** Reputation 25, high power, low skill.
-- **Difficulty:** Hard, with Task Help Request every 5 hours.
-- **Objectives:** reach the usual Reputation of 50 by Wednesday, higher PP goals, and limits such as using Help at most once a day.
+- **Start:** Reputation 25, Power 20, Skill -20, with each avatar’s usual strengths on top.
+- **Difficulty:** Hard. Help is ready every 5 hours. No PP carries over.
+- **Also, not measured:** Help at most once a day.
+
+| Day       | To pass the day                                                          | Bonus               |
+| --------- | ------------------------------------------------------------------------ | ------------------- |
+| Monday    | 35 PP                                                                    | as for The New Hire |
+| Tuesday   | The chain “Where toys come from” and 45 PP                               | as for The New Hire |
+| Wednesday | 55 PP and Reputation 26                                                  | the placemat puzzle |
+| Thursday  | Three of six: 60 PP, Reputation 32, Vibe 20, Skill 0, Power 35, Rules 15 | the surprise card   |
+| Friday    | The launch tasks and 45 PP                                               | Reputation 50       |
+
+**Measured** with `npm run difficulty` ([how to read it](../difficulty.md)), over every avatar.
+Idle is game minutes with nothing to do in the whole week, out of 2400.
+
+| Player   | New Hire: idle / week passed first time | The Relative | The Relative, 10 more Reputation |
+| -------- | --------------------------------------- | ------------ | -------------------------------- |
+| perfect  | 1835 / 100 %                            | 1580 / 100 % | 1585 / 100 %                     |
+| average  | 1615 / 100 %                            | 1170 / 65 %  | 1185 / 89 %                      |
+| careless | 1310 / 78 %                             | 580 / 6 %    | 650 / 8 %                        |
+
+The last column stands in for perks (it is what First impression gives). The variant should feel
+like this:
+
+- **Without perks:** winnable by every avatar on every day, but an average player has to retry a day
+  or two, mostly Wednesday and Friday. Extras stop being extra: the PP goals need some of them.
+- **With perks:** a clear, earned relief. An average player usually gets through; a careless one
+  still does not.
+- **Uneven avatars:** Milo, who starts with the least Reputation, has the hardest Wednesday. Settle
+  that in test play.
 
 ## The ending
 

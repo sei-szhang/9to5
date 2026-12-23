@@ -1,0 +1,234 @@
+/**
+ * One week of a scenario played by auto play in the headless game, with every game minute of each
+ * day counted as walking, in a meeting, waiting or left over (docs/difficulty.md).
+ */
+import { Autopilot, type AutoBody } from "../../src/game/autopilot";
+import {
+  entranceSpot,
+  minutesOf,
+  planWeek,
+  reachability,
+  WEEKDAYS,
+  type PlanStep,
+  type Scenario,
+  type WeekPlan,
+} from "../../src/workweek";
+import { Playtest } from "../../test/helpers/playtest";
+import { handicap, type Player } from "./players";
+
+/** Real minutes per workday in the game (src/app/play/day-length.ts). */
+const DAY_MINUTES = 6;
+const DAY_END = minutesOf("17:00");
+
+/** Where the 480 game minutes of a day went. */
+export interface Minutes {
+  walking: number;
+  meetings: number;
+  /** Idle: waiting for new mail or a meeting invitation. */
+  forMail: number;
+  /** Idle: waiting for a meeting to start. */
+  forMeeting: number;
+  /** Idle: waiting for a door to open by itself. */
+  forDoor: number;
+  /** Idle: the day's work done, time left until 17:00. */
+  leftOver: number;
+}
+
+/** One measured day. */
+export interface Day {
+  readonly minutes: Minutes;
+  /** Tasks finished and coworkers spoken with; the clock holds for both. */
+  tasks: number;
+  talks: number;
+  passed: boolean;
+  /** How far the day's goals got: the value over the target of the `need`th best goal. */
+  margin: number | undefined;
+  /** Every goal of the day with where it ended. */
+  goals: { label: string; value: number; target: number }[];
+  /** PP earned that day. */
+  pp: number;
+}
+
+/** One measured week. */
+export interface Week {
+  readonly days: Day[];
+  readonly ep: number;
+  readonly pp: number;
+  readonly reputation: number;
+}
+
+const empty = (): Minutes => ({
+  walking: 0,
+  meetings: 0,
+  forMail: 0,
+  forMeeting: 0,
+  forDoor: 0,
+  leftOver: 0,
+});
+
+function weekPlan(scenario: Scenario, seed: number): WeekPlan {
+  const work = planWeek(scenario, seed);
+  let next = work.next();
+  while (!next.done) next = work.next();
+  return next.value;
+}
+
+/** Why the clock is about to jump, for the step auto play is on. */
+function idleKind(step: PlanStep): keyof Minutes {
+  if (step.kind === "meeting-step") return "meetings";
+  if (step.kind === "room") return "forMeeting";
+  if (step.kind !== "wait" || step.until >= DAY_END) return "leftOver";
+  if (step.for.startsWith("the meeting")) return "forMeeting";
+  return step.for === "a door to open" ? "forDoor" : "forMail";
+}
+
+/** Where steps are, as the game's body sees it: close enough, and how far. */
+function senses(g: Playtest): { at: AutoBody["at"]; distance: (s: PlanStep) => number } {
+  /** Where a step happens, to choose the nearest, as the game's body does. */
+  const distance = (s: PlanStep): number => {
+    const spot =
+      s.kind === "coworker"
+        ? g.scene.spots.find((x) => x.id === s.coworkerId)
+        : s.kind === "object"
+          ? g.scene.pickups.find((x) => x.id === s.placementId)
+          : s.kind === "computer"
+            ? g.scene.station
+            : undefined;
+    const room =
+      s.kind === "room"
+        ? g.models.get(s.room.floorId).rooms.find((r) => r.id === s.room.spaceId)
+        : undefined;
+    const at = spot?.position ?? room?.interiorPoint;
+    if (!at) return 0;
+    const floorId = spot?.floorId ?? (s.kind === "room" ? s.room.floorId : g.floorId());
+    return g.distanceTo(at) + (floorId === g.floorId() ? 0 : 1000);
+  };
+
+  const at = (s: PlanStep): boolean => {
+    switch (s.kind) {
+      case "computer":
+        return g.canUseComputer();
+      case "coworker":
+        return g.canTalkTo(s.coworkerId);
+      case "object": {
+        const p = g.scene.pickups.find((x) => x.id === s.placementId);
+        return !!p && p.floorId === g.floorId() && g.distanceTo(p.position) <= 1.8;
+      }
+      case "room":
+        return g.floorId() === s.room.floorId && g.sim.currentRoom()?.id === s.room.spaceId;
+      default:
+        return true;
+    }
+  };
+
+  return { at, distance };
+}
+
+/** Plays Monday to Friday once. */
+export function playWeek(scenario: Scenario, seed: number, player: Player): Week {
+  const g = new Playtest(scenario, { seed, dayLengthMinutes: DAY_MINUTES });
+  const plan = weekPlan(scenario, seed);
+  handicap(g.run, player, seed);
+  const reach = reachability(scenario);
+  let today: Minutes = empty();
+  let step: PlanStep | undefined;
+  const perSecond = 480 / (DAY_MINUTES * 60);
+
+  const jump = (to: number): void => {
+    const gap = Math.min(to, DAY_END) - g.state().minute;
+    if (gap <= 0 || !step) return;
+    today[idleKind(step)] += gap;
+    if (to >= DAY_END) g.endDay();
+    else g.skipTo(g.state().day, to);
+  };
+
+  const { at, distance } = senses(g);
+
+  const walk = (s: PlanStep): void => {
+    const from = g.sim.gameSeconds;
+    if (s.kind === "computer") g.walkToComputer();
+    else if (s.kind === "coworker") {
+      g.scene.walkers.pause(s.coworkerId, g.position());
+      g.walkToCoworker(s.coworkerId);
+    } else if (s.kind === "object") g.walkToPickup(s.placementId);
+    else if (s.kind === "room") g.walkToRoom(s.room.floorId, s.room.spaceId);
+    const walked = (g.sim.gameSeconds - from) * perSecond;
+    today.walking += walked;
+    // A player who looks around or takes a wrong turn walks longer.
+    const extra = Math.min(walked * (player.detour - 1), DAY_END - g.state().minute);
+    if (extra > 0 && !g.dayOver) {
+      g.wait(extra);
+      today.walking += extra;
+    }
+  };
+
+  const body: AutoBody = {
+    context: () => ({
+      reachable: reach(g.run),
+      whereIs: (id) => {
+        const pose = g.scene.walkers.pose(id);
+        return pose && { floorId: pose.floorId, spaceId: pose.roomId };
+      },
+      distance,
+    }),
+    minute: () => g.state().minute,
+    at,
+    walk,
+    walking: () => false,
+    skipTo: jump,
+    teleport: (id) => {
+      g.teleportToMeeting(id);
+    },
+    stepOut: (entrance) => {
+      const spot = entranceSpot(g.models.get(entrance.floorId), entrance);
+      if (spot) g.sim.respawn(spot);
+    },
+  };
+
+  const pilot = new Autopilot(g.run, body, () => plan);
+  const days: Day[] = [];
+  for (let day = 0; day < WEEKDAYS.length; day += 1) {
+    if (day > 0) g.nextDay();
+    today = empty();
+    const talked = new Set<string>();
+    for (let i = 0; i < 2000 && !g.dayOver; i += 1) {
+      step = pilot.next();
+      const did = pilot.tick();
+      if (step.kind === "coworker" && did === "did") talked.add(step.coworkerId);
+      if (did === "day-over") break;
+    }
+    // Auto play stopped with nothing to do: the rest of the day is left over.
+    step = { kind: "day-over" };
+    if (!g.dayOver) jump(DAY_END);
+    if (!g.dayOver) g.endDay();
+    days.push(dayResult(g, day, today, talked.size));
+  }
+  return { days, ep: g.run.ep, pp: g.run.pp, reputation: g.run.reputation };
+}
+
+function dayResult(g: Playtest, day: number, minutes: Minutes, talks: number): Day {
+  const report = g.run.dayReport(day);
+  const goals = (report?.goals ?? []).map((s) => ({
+    label: s.meter.label,
+    value: s.meter.value,
+    target: s.meter.target,
+  }));
+  const reached = goals.map((x) => (x.target > 0 ? x.value / x.target : 1)).sort((a, b) => b - a);
+  const done = [...g.run.attempts.values()].filter(
+    (a) => a.completedAt !== undefined && Math.floor(a.completedAt / 1440) === day,
+  );
+  return {
+    minutes,
+    tasks: done.length,
+    talks,
+    passed: report?.passed ?? true,
+    margin: report ? reached[report.need - 1] : undefined,
+    goals,
+    pp: Math.round(
+      g.run
+        .snapshot()
+        .earnings.filter((e) => e.day === day)
+        .reduce((s, e) => s + e.pp, 0),
+    ),
+  };
+}

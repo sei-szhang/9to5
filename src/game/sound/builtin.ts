@@ -6,8 +6,30 @@ const FILES = import.meta.glob<string>("./builtin/*.mp3", {
   query: "?inline",
 });
 
-/** The interface's own sounds: not clips a sound layout can name (SCR-1002). */
-const UI_SOUNDS = ["app-open", "ui-key"] as const;
+/**
+ * The interface's own sounds: not clips a sound layout can name (SCR-1002). Besides windows and
+ * apps, these are picked up collectibles and task items, and what the hands do in a minigame (SCR-1120).
+ */
+export const UI_SOUNDS = [
+  "app-open",
+  "ui-key",
+  "collect-new",
+  "collect-again",
+  "pickup",
+  "start",
+  "tap",
+  "tick",
+  "flip",
+  "swish",
+  "scribble",
+  "snap",
+  "plug",
+  "staple",
+  "thud",
+  "good",
+  "bad",
+  "splash",
+] as const;
 /** One of them. */
 export type UiSound = (typeof UI_SOUNDS)[number];
 

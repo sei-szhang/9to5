@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 import { cableSize, drawCable, isCable, type Cell, type Levels, solveCables } from "../../workweek";
+import { useGameSound } from "../sound/context";
 import { useSaved, useTimeUp, type GameProps } from "./shared";
 
 const at = (c: Cell, d: Cell): boolean => c[0] === d[0] && c[1] === d[1];
@@ -17,6 +18,7 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
     helped: false,
     sent: false,
   }));
+  const play = useGameSound();
   const latest = useRef(s);
   latest.current = s;
   const update = (
@@ -39,7 +41,15 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
 
   const touch = (c: Cell, start: boolean): void => {
     if (props.over || latest.current.sent) return;
+    const before = latest.current.paths;
     const next = drawCable(pairs, latest.current, c, start, props.level.walls);
+    const done = (paths: readonly (readonly Cell[])[]): number =>
+      pairs.filter((p, i) => isCable(paths[i] ?? [], p, props.level)).length;
+    const path = next.paths[next.pair] ?? [];
+    // A plug as a pair joins; else a tick that climbs as the cable grows.
+    if (done(next.paths) > done(before)) play("plug");
+    else if (JSON.stringify(next.paths) !== JSON.stringify(before))
+      play("tick", 1 + Math.min(path.length, 12) * 0.04);
     update(next.paths, next.pair);
   };
   const joined = pairs.map((pair, i) => isCable(s.paths[i] ?? [], pair, props.level));

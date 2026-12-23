@@ -540,5 +540,6 @@
       "title": "Tray 2",
       "line": "Slide the pages home before anyone needs a copy."
     }
-  ]
+  ],
+  "minigameLogo": true
 }

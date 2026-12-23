@@ -30,7 +30,7 @@ import { socialSummary } from "./chat";
 import type { HudState } from "./session";
 import { CoworkerPanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { ObjectPanel } from "./ObjectPanel";
-import { MinigameLooks } from "./minigames/looks";
+import { MinigameLooks, minigameLooks } from "./minigames/looks";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import { GoHomeApp } from "./GoHome";
 import type { ComputerApp } from "./ComputerScreen";
@@ -244,7 +244,7 @@ export function WorkWeekLayer(props: {
   return (
     <>
       <UnreadLine unread={run.unread()} />
-      <MinigameLooks.Provider value={run.files.setup.minigameText ?? []}>
+      <MinigameLooks.Provider value={minigameLooks(run, props.images)}>
         <PausedContext.Provider value={props.paused}>
           <div class={props.paused ? "ww-inert" : undefined}>
             <CoworkerDialog

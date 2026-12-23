@@ -156,6 +156,9 @@ replay keeps what was earned before and offers no further replay.
 shown above its board wherever it is started (mail, coworker, object or meeting). The levels and
 rules stay the same, and a game without words looks as usual.
 
+With `"minigameLogo": true` the desktop picture (`desktopImageId`, the company logo) shows faintly
+behind every board.
+
 **Objects with games** (`objectTasks` in the setup, doc 04). A named object in a room offers one
 minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N EP)** and
 **Practice**.

@@ -297,6 +297,12 @@ function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string
 /** Each minigame text names a known game, once (SCR-1053). */
 function checkMinigameText(f: ScenarioFiles, out: Out): void {
   const file = f.setup.files.setup;
+  if (f.setup.minigameLogo === true && f.pictures?.desktopImageId === undefined)
+    out.push({
+      file,
+      id: "minigameLogo",
+      message: 'The logo behind minigames needs "desktopImageId" in the picture layout.',
+    });
   const texts = f.setup.minigameText ?? [];
   duplicates(
     file,

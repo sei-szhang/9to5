@@ -7,7 +7,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
-- A scenario can give minigames a title and a line of its own (SCR-1053).
+- A scenario can give minigames a title and a line of its own (SCR-1053), and show the company logo behind
+  them (SCR-1054).
 - A tracker on screen shows the day's objectives and open tasks; the menu counts open tasks and
   marks a new meeting invitation (SCR-1030, SCR-1031, D-1080).
 - The Menu's windows are apps on the computer, with a company picture behind the desktop, click

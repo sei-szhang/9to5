@@ -2146,3 +2146,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: a title and one line per game, shown above the board wherever the game is played.
 - Reason: human request (scenario-specific minigames).
 - Impact on other modules / phases: none without the field.
+
+## SCR-1054: The company logo behind minigames
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md, 05-gameplay.md (§7), `setup.v3.schema.json`
+  (`minigameLogo`, optional).
+- Change: a variant can show the desktop's picture faintly behind every minigame. One logo setting
+  (`desktopImageId`, SCR-1001) serves both.
+- Reason: human request.
+- Impact on other modules / phases: none without the field.

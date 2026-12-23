@@ -460,6 +460,10 @@
       },
       "minItems": 0
     },
+    "minigameLogo": {
+      "description": "Shows the company's picture (\"desktopImageId\" of the picture layout) faintly behind every minigame (SCR-1054). Left out: plain.",
+      "type": "boolean"
+    },
     "minigameText": {
       "description": "Words of the scenario's own inside a minigame (SCR-1053), shown above its board wherever the game is played. Labels and flavor only; the levels stay the same. A game left out looks plain.",
       "type": "array",

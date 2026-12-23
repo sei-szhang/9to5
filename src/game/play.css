@@ -440,16 +440,8 @@
 .play__map-access[data-status="locked"] strong {
   color: var(--color-danger);
 }
-.play__map-undiscovered {
-  display: grid;
-  place-content: center;
-  text-align: center;
-  color: var(--color-ink-muted);
-  border: 1px dashed var(--color-line-strong);
-  border-radius: var(--radius-md);
-}
-.play__map-undiscovered p {
-  margin: var(--space-1);
+.play__map-canvas--unvisited {
+  cursor: default;
 }
 .play__map-results button:disabled {
   cursor: default;

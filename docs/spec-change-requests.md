@@ -1974,3 +1974,24 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   "!" while today's game is not started and "?" while it is under way.
 - Reason: human request.
 - Impact on other modules / phases: none.
+
+## SCR-1040: Task goals on the maps
+- Date / milestone: 2026-12-23, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 07-world-rendering-camera.md §8; SCR-031 (symbols in explored rooms).
+- Change: the minimap and full map show a "?" ("Task goal" in the legend) on everything that has a
+  "?" overhead, on any floor, explored or not. A floor button with a goal carries a "?", and the
+  minimap shows a corner badge with an arrow toward goals on other floors. "Test: Locked floors"
+  adds a coworker to meet on the locked floor 2.
+- Reason: human wants goals visible as in a role-playing game.
+- Impact on other modules / phases: game and ui. No data format change; floors behind a task use the
+  existing `reward.unlock`, and the softlock check already covers task goals.
+
+## SCR-1041: Silhouette for floors not yet visited
+- Date / milestone: 2026-12-23, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 07-world-rendering-camera.md §8; replaces the "Undiscovered" text of SCR-350.
+- Change: an unvisited floor's full map shows its outline and task goals only, with nothing to
+  click.
+- Reason: human request.
+- Impact on other modules / phases: game.

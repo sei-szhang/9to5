@@ -31,9 +31,42 @@
           "day": "fri"
         }
       ]
+    },
+    {
+      "id": "mira-upstairs",
+      "personId": "mira",
+      "floorId": "f2-floor",
+      "spaceId": "f2-open-work",
+      "at": [
+        4,
+        11
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
     }
   ],
   "roomBindings": [],
-  "personBindings": [],
+  "personBindings": [
+    {
+      "key": "upstairs-contact",
+      "coworkerId": "mira-upstairs"
+    }
+  ],
   "objectBindings": []
 }

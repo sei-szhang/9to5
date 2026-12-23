@@ -151,8 +151,8 @@ function PersonForm(props: {
           props.onChange(withSound(person, sound));
         }}
       />
-      <h4>Looks</h4>
       <LooksFields
+        ownFace
         person={person.person}
         disabled={disabled}
         set={(key, value) => {

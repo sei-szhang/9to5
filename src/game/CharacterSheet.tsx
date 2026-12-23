@@ -13,6 +13,7 @@ import {
 } from "../workweek";
 import { AppWindow } from "./AppWindow";
 import { Avatar } from "./Avatar";
+import { playerMood } from "./mood";
 import { InteractionLog } from "./InteractionLog";
 import { CollectiblesTab, InventoryTab, type PlaceOf } from "./InventoryTab";
 import { scorecardRows, type RunStats } from "./run-stats";
@@ -83,7 +84,12 @@ export function CharacterSheet(props: {
     <AppWindow title="Me" label="Character sheet" class="charsheet" onClose={props.onClose}>
       <div class="ww-panel__body charsheet__body">
         <header class="charsheet__head">
-          <Avatar look={player.person} size={72} label={`Avatar of ${player.name}`} />
+          <Avatar
+            look={player.person}
+            mood={playerMood(run)}
+            size={72}
+            label={`Avatar of ${player.name}`}
+          />
           <div class="charsheet__who">
             <h2 data-testid="sheet-name">{player.name}</h2>
             {player.title ? <p class="play__dialog-sub charsheet__title">{player.title}</p> : null}
@@ -117,7 +123,9 @@ export function CharacterSheet(props: {
         ) : null}
         {tab === "collectibles" ? <CollectiblesTab run={run} images={props.images} /> : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
-        {tab === "perks" ? <PerkTree perks={perks} lit={new Set(run?.variantRules.perks)} /> : null}
+        {tab === "perks" ? (
+          <PerkTree perks={perks} owned={new Set(run?.variantRules.perks)} />
+        ) : null}
       </div>
     </AppWindow>
   );

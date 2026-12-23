@@ -20,6 +20,7 @@ export { Table, type TableColumn } from "./components/Table";
 export { ProgressBar } from "./components/ProgressBar";
 export { KeyValue } from "./components/KeyValue";
 export { CloseButton } from "./components/CloseButton";
+export { HelpMark } from "./components/HelpMark";
 export { InfoTip } from "./components/InfoTip";
 export { ZoomImage } from "./components/ZoomImage";
 export { StatusArea } from "./components/StatusArea";

@@ -1,5 +1,6 @@
 import type { JSX } from "preact";
-import { lookParams, resolveLook, type LookParams, type PersonLookInput } from "../core";
+import { lookParams, resolveLook, type LookParams, type Mood, type PersonLookInput } from "../core";
+import { Face, MOOD_BACKGROUND } from "./AvatarFace";
 
 /** The line around the person in a portrait. */
 const OUTLINE = "#4a515c";
@@ -10,20 +11,15 @@ const OUTLINE = "#4a515c";
  */
 export function Avatar(props: {
   readonly look: PersonLookInput | undefined;
+  /** The player's face in a run (SCR-1470); else the look's own, neutral for an avatar. */
+  readonly mood?: Mood;
   readonly size?: number;
   readonly label?: string;
 }): JSX.Element {
   const p = lookParams(resolveLook(props.look));
   const shoulder = 18 * p.scaleXZ;
   const px = props.size ?? 48;
-  const mouth =
-    p.face === "happy"
-      ? "M42 55 Q50 63 58 55"
-      : p.face === "sad"
-        ? "M42 60 Q50 53 58 60"
-        : "M43 58 L57 58";
-  // Brows lift in the middle on a sad face.
-  const brows = p.face === "sad" ? "M34 36 L44 33 M56 33 L66 36" : "M35 34 L44 34 M56 34 L65 34";
+  const mood: Mood = props.mood ?? p.face;
   const parts = silhouette(p, shoulder);
   return (
     <svg
@@ -34,11 +30,19 @@ export function Avatar(props: {
       role="img"
       aria-label={props.label ?? "Avatar"}
       data-testid="avatar"
-      data-face={p.face}
+      data-face={mood}
       data-hair={p.hasHair ? "yes" : "no"}
       data-top={p.top}
     >
-      <rect x="1" y="1" width="98" height="98" rx="12" fill="#fff" stroke="#c5cbd3" />
+      <rect
+        x="1"
+        y="1"
+        width="98"
+        height="98"
+        rx="12"
+        fill={MOOD_BACKGROUND[mood]}
+        stroke="#c5cbd3"
+      />
       {/* A thin line around the whole person, so pale hair or clothes stand out on the white. */}
       <g
         data-testid="avatar-outline"
@@ -57,22 +61,7 @@ export function Avatar(props: {
       {parts.ears(p.skinColor)}
       {parts.head(p.skinColor)}
       {parts.fringe(p.hairColor)}
-      <path
-        d={brows}
-        stroke={p.hasHair ? p.hairColor : "#4a3428"}
-        stroke-width="2.6"
-        fill="none"
-        stroke-linecap="round"
-      />
-      <ellipse cx="40" cy="43" rx="3.2" ry="4" fill="#1d2026" />
-      <ellipse cx="60" cy="43" rx="3.2" ry="4" fill="#1d2026" />
-      {p.face === "happy" ? (
-        <g fill="#e8908a" opacity="0.75">
-          <ellipse cx="33" cy="52" rx="4" ry="2.4" />
-          <ellipse cx="67" cy="52" rx="4" ry="2.4" />
-        </g>
-      ) : null}
-      <path d={mouth} stroke="#5a2a28" stroke-width="2.6" fill="none" stroke-linecap="round" />
+      <Face mood={mood} browColor={p.hasHair ? p.hairColor : "#4a3428"} />
     </svg>
   );
 }

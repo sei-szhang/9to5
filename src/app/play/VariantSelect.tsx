@@ -1,8 +1,8 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { Avatar, ObjectiveBar, PerkTree, SocialBars, StatBar } from "../../game";
-import type { OfferedPerk } from "../../workweek";
-import { ownedPerks, randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
+import { Avatar, ObjectiveBar, SocialBars, StatBar } from "../../game";
+import { PERK_TIERS, type OfferedPerk } from "../../workweek";
+import { randomVariant, type BestScore, type ScenarioProgress } from "../scenarios";
 import { namedCard, type AvatarCard, type StartValues, type VariantCard } from "./variant-cards";
 import "./variant-select.css";
 
@@ -21,10 +21,8 @@ export function VariantSelect(props: {
   /** The choice the popup opens with: a variant id or {@link RANDOM}. */
   readonly initial: string;
   readonly onStart: (variantId: string, avatarId: string) => void;
-  /** The perks a variant offers to equip (SCR-1291); empty when it has none. */
+  /** The perks a variant sells (SCR-1291); empty when it has none. */
   readonly perksOf?: (variantId: string) => readonly OfferedPerk[];
-  /** An owned perk was clicked: equip it, or take it off. */
-  readonly onEquip?: (perk: OfferedPerk, offered: readonly OfferedPerk[]) => void;
   /** An avatar was picked: their greeting is heard (SCR-1211). */
   readonly onHear?: (avatarId: string) => void;
 }): JSX.Element {
@@ -63,14 +61,17 @@ export function VariantSelect(props: {
   );
   return (
     <div class="variants">
-      <Avatars
-        avatars={avatars}
-        chosen={who}
-        onChoose={(id) => {
-          setWho(id);
-          props.onHear?.(id);
-        }}
-      />
+      <div class="variants__top">
+        <Avatars
+          avatars={avatars}
+          chosen={who}
+          onChoose={(id) => {
+            setWho(id);
+            props.onHear?.(id);
+          }}
+        />
+        <Equipped offered={offered} progress={progress} />
+      </div>
       <hr class="variants__divider" />
       <fieldset class="variants__list">
         <legend class="visually-hidden">Variant</legend>
@@ -89,7 +90,6 @@ export function VariantSelect(props: {
           <Unknown avatar={avatar} />
         )}
       </section>
-      <EquipPerks offered={offered} progress={progress} onEquip={props.onEquip} />
       <div class="variants__actions">
         <button type="button" class="ui-button ui-button--primary" onClick={start}>
           {avatar ? `Start as ${avatar.name}` : "Start as a random avatar"}
@@ -99,24 +99,53 @@ export function VariantSelect(props: {
   );
 }
 
-/** The perks to equip, under the variant (SCR-1291); nothing for a scenario without perks. */
-function EquipPerks(props: {
+/**
+ * The three equipped perks, one per tier, beside the avatars (SCR-1400); a perk tells what it does
+ * on pointing at it or pressing it. Equipping is in Customize. Nothing for a scenario without perks.
+ */
+function Equipped(props: {
   readonly offered: readonly OfferedPerk[];
   readonly progress: ScenarioProgress;
-  readonly onEquip: ((perk: OfferedPerk, offered: readonly OfferedPerk[]) => void) | undefined;
 }): JSX.Element | null {
+  const [open, setOpen] = useState<string>();
   if (props.offered.length === 0) return null;
+  const on = new Set(props.progress.perks?.equipped);
+  const worn = PERK_TIERS.map((tier) => ({
+    tier,
+    perk: props.offered.find((p) => p.tier === tier && on.has(p.id)),
+  }));
+  const shown = worn.find((w) => w.perk?.id === open)?.perk;
   return (
-    <section class="variants__perks" aria-label="Perks">
-      <h4>Perks: equip one per tier</h4>
-      <PerkTree
-        perks={props.offered}
-        lit={ownedPerks(props.progress)}
-        chosen={new Set(props.progress.perks?.equipped)}
-        onToggle={(p) => {
-          props.onEquip?.(p, props.offered);
-        }}
-      />
+    <section class="variants__equipped" aria-label="Equipped perks">
+      {worn.map(({ tier, perk }) =>
+        perk ? (
+          <button
+            key={tier}
+            type="button"
+            class="variants__perk"
+            data-perk={perk.id}
+            aria-label={`${perk.name}: ${perk.text}`}
+            aria-expanded={shown === perk}
+            title={`${perk.name}: ${perk.text}`}
+            onClick={() => {
+              setOpen(shown === perk ? undefined : perk.id);
+            }}
+          >
+            {perk.icon}
+          </button>
+        ) : (
+          <span
+            key={tier}
+            class="variants__perk variants__perk--none"
+            title={`No tier ${String(tier)} perk equipped. Use Customize.`}
+          />
+        ),
+      )}
+      {shown ? (
+        <p class="variants__tip" role="status">
+          <strong>{shown.name}</strong> {shown.text}
+        </p>
+      ) : null}
     </section>
   );
 }

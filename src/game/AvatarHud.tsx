@@ -4,6 +4,7 @@ import type { WorkWeekRun } from "../workweek";
 import { Avatar } from "./Avatar";
 import type { PlayerCard } from "./CharacterSheet";
 import { MailIcon } from "./MailIcon";
+import { playerMood } from "./mood";
 import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
@@ -18,6 +19,8 @@ export function AvatarHud(props: {
   readonly onOpenSheet: () => void;
   /** The button under the mail icon. */
   readonly below?: ComponentChildren;
+  /** Opens the computer from the mail icon; used only with the Remote Work perk. */
+  readonly onComputer: () => void;
 }): JSX.Element {
   const { run, player } = props;
   const [, tick] = useState(0);
@@ -31,11 +34,19 @@ export function AvatarHud(props: {
     };
   }, []);
   const rep = run?.files.rules.reputation;
+  const mood = playerMood(run);
+  // The portrait gives a small hop when the face changes, not on first sight.
+  const [first] = useState(mood);
+  const [moved, setMoved] = useState(false);
+  if (!moved && mood !== first) setMoved(true);
   return (
     <div class="avatarhud">
       {run ? (
         <div class="avatarhud__side">
-          <MailIcon unread={run.unread()} />
+          <MailIcon
+            unread={run.unread()}
+            onOpen={run.hasPerk("remote-work") ? props.onComputer : undefined}
+          />
           {props.below}
         </div>
       ) : null}
@@ -46,7 +57,9 @@ export function AvatarHud(props: {
         data-testid="avatar-button"
         onClick={props.onOpenSheet}
       >
-        <Avatar look={player.person} size={64} label={player.name} />
+        <span key={mood} class={moved ? "avatarhud__face avatarhud__face--new" : "avatarhud__face"}>
+          <Avatar look={player.person} mood={mood} size={64} label={player.name} />
+        </span>
       </button>
       {run && rep ? (
         <div class="avatarhud__stats">

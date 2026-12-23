@@ -127,7 +127,7 @@ its variants file is refused. Older versions of the setup (1, 2), decoration ban
 | `id`         | `alice` |
 | `firstName`  | Up to 30 characters; what coworkers call the player |
 | `lastName`   | Optional, up to 30 characters |
-| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `top` t-shirt/long-shirt/suit/hoodie/sleeveless/dress, `clothingColor` (the color of the top), `bottom` pants/shorts/skirt/long-skirt and `bottomColor` (both unused under a dress), `hair` true/false, `hairColor`, `face` sad/neutral/happy, and `gender` and `voice` ("Music and sound"). Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
+| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `top` t-shirt/long-shirt/suit/hoodie/sleeveless/dress, `clothingColor` (the color of the top), `bottom` pants/shorts/skirt/long-skirt and `bottomColor` (both unused under a dress), `hair` true/false, `hairColor`, and `gender` and `voice` ("Music and sound"). Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. A coworker's `person` may also name `face` sad/neutral/happy. An avatar has none: its face follows Reputation (doc 05), and a file that still names one loads with it ignored. |
 | `adjust`     | Optional strengths and weaknesses: `reputation` and `social` (any of the four axes), each -30 to 30, added to the variant's starting values and kept within the scales. Without it the avatar is neutral. The editor warns when an avatar meets a Monday goal before the day begins, or starts below a Monday Reputation floor. |
 
 Variant fields:
@@ -189,7 +189,7 @@ The Full Scenario Test's package and its variants file, shortened:
       "person": {
         "height": "short", "size": "small", "skinColor": "#f1c9a5", "clothingColor": "#7A4FA3",
         "top": "suit", "bottom": "skirt", "bottomColor": "#2b2f36",
-        "hair": true, "hairColor": "#6b3e26", "face": "happy"
+        "hair": true, "hairColor": "#6b3e26"
       }
     },
     { "id": "joy", "firstName": "Joy", "adjust": { "reputation": 4, "social": { "vibe": 5 } } }
@@ -297,7 +297,7 @@ layout's `desktopImageId` behind the games too.
 
 ### Perks
 
-A variant's `config.perks` names a `9to5-perks` file (`cfg/perks.json`): `enabled` (EP buys perks),
+A variant's `config.perks` names a `9to5-perks` file (`cfg/perks.json`): `enabled` (players enable perks with EP),
 `all` (with `enabled` false, everyone has every listed perk, `"enabled"`, or nobody does,
 `"disabled"`, the default), `finishBonus` (share of a finished week's EP banked on top, 0.2 when
 left out) and `perks` (entries of `id`, and optionally `name` and `costEp`; every perk when left
@@ -520,7 +520,7 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
 | collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
-| perks.json | Optional. Whether EP buys perks, which ones and their prices | |
+| perks.json | Optional. Whether players enable perks with EP, which ones and their prices | |
 
 A JSON file of a scenario may be at most 2 MB. A file over a limit is reported as a problem, and the
 scenario does not play.

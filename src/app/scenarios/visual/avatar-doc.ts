@@ -37,7 +37,18 @@ export function parseAvatarsDoc(text: string | undefined): AvatarsDoc | undefine
   const doc = parseObject(text);
   if (!doc || !Array.isArray(doc.avatars) || !doc.avatars.every(isObject)) return undefined;
   // A version 1 file is shown, and written by the first edit, as version 2.
-  return (upgradeAvatars(doc) ?? doc) as AvatarsDoc;
+  const current = (upgradeAvatars(doc) ?? doc) as AvatarsDoc;
+  return { ...current, avatars: current.avatars.map(withoutFace) };
+}
+
+/** An avatar without the retired `face` (SCR-1470): an edit drops it from the file. */
+function withoutFace<T extends object>(avatar: T): T {
+  const person = (avatar as { person?: unknown }).person;
+  if (!isObject(person) || !("face" in person)) return avatar;
+  return {
+    ...avatar,
+    person: Object.fromEntries(Object.entries(person).filter(([key]) => key !== "face")),
+  };
 }
 
 /** A document as file text. */

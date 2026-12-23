@@ -119,6 +119,11 @@ try {
   const intro = page.getByRole("dialog", { name: "Welcome" });
   await intro.waitFor({ timeout: TIMEOUT });
   await intro.getByText(/click the computer/i).waitFor({ timeout: TIMEOUT });
+  // The popup opens on a loaded office, at 9:00 on the dot (SCR-1500).
+  if ((await page.locator(".play__loading").count()) > 0)
+    throw new Error("the intro popup opened while the office was still loading");
+  if (!(await page.locator(".play__clock").innerText()).includes("9:00:00"))
+    throw new Error("the clock does not read 9:00:00 behind the intro popup");
   await shot("3-intro");
   // The popup holds the game (SCR-860): no time passes, no window opens behind it, Enter does
   // nothing and Esc closes it.
@@ -518,6 +523,23 @@ try {
   // The Close button, not Esc: an earlier step can leave the Menu open, which takes Esc first.
   await map.getByRole("button", { name: /^Close/ }).click();
   await map.waitFor({ state: "detached", timeout: TIMEOUT });
+
+  await begin("reload: morning");
+  // A reload from the start remembers the room the player starts in, however often (SCR-1390).
+  for (let again = 0; again < 2; again += 1) {
+    await page.keyboard.press("KeyG");
+    await settings.getByRole("tab", { name: "Saves" }).click();
+    await settings.getByRole("button", { name: /Start of the run/ }).click();
+    await page.waitForTimeout(500);
+    for (let i = 0; i < 4 && (await page.locator('[role="dialog"]:visible').count()) > 0; i += 1) {
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(300);
+    }
+    await page.keyboard.press("KeyM");
+    await map.getByText(/^1 \/ \d+$/).waitFor({ timeout: TIMEOUT });
+    await page.keyboard.press("Escape");
+    await map.waitFor({ state: "detached", timeout: TIMEOUT });
+  }
 
   await begin("back during a run");
   // Back asks first and Stay keeps the run, however often; leaving goes where Back led (SCR-1130).

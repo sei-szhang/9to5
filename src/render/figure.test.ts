@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { BOTTOMS, FACES, lookParams, resolveLook, TOPS } from "../core";
+import { BOTTOMS, FACES, lookParams, MOODS, resolveLook, TOPS } from "../core";
 import { Character } from "./character";
 import { buildFigure } from "./figure";
 
@@ -37,5 +37,18 @@ describe("figure", () => {
     character.update(0, 0, 0, 0, { state: "walk", phase: 0 }, 0.1);
     expect(torso.position.y).toBeCloseTo(rest + 0.03, 5);
     character.dispose();
+  });
+});
+
+describe("the player's face (SCR-1470)", () => {
+  it("redraws the head for each mood and keeps six meshes", () => {
+    const figure = buildFigure(lookParams(resolveLook({})), "neutral");
+    const head = figure.parts[1] as THREE.Mesh;
+    const counts = MOODS.map((mood) => {
+      figure.setMood(mood);
+      expect(figure.parts).toHaveLength(6);
+      return head.geometry.getAttribute("position").count;
+    });
+    expect(new Set(counts).size).toBe(MOODS.length);
   });
 });

@@ -56,8 +56,8 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
 - **PP Record** is the best PP of any variant. Its **i** button says the furthest day, the date,
   the character and the variant. **EP** is the scenario's EP bank.
 - **New** marks a scenario you never played. **Updated** marks one that changed since you did.
-- **Perks** shows **Customize** where EP buys perks: buy them there, then equip one of each tier
-  when you start a run. **Settings > Data** wipes EP, perks and PP.
+- **Perks** shows **Customize** where you can spend EP on perks: enable them there, then equip one
+  in each tier. **Settings > Data** wipes EP, perks and PP.
 - **Edit** appears on your own scenarios and opens the Scenario Editor.
 - **Random play** picks a scenario from the list for you and opens its popup with both on **Random**.
 
@@ -572,7 +572,8 @@ It lists every scenario and whether its parts are there.
 - Pick an avatar, or use **Add avatar**, **Duplicate** or **Delete**.
 - Choose a **Gender** and a greeting **Voice**, or a random one, and hear it with **Play voice**.
 - Give a first name and, if you like, a last name. The figure turns as you change its height, size,
-  clothes, colors, hair and face. Drag it to turn it.
+  clothes, colors and hair. Drag it to turn it. There is no face to pick: in a run it follows your
+  Reputation.
 - The sliders add strengths and weaknesses to **Reputation** and social capital. The table below
   shows what each variant starts that avatar with.
 - What an avatar thinks in its bubbles is written in **Edit**.

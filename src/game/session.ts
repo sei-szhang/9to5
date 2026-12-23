@@ -7,6 +7,7 @@ import {
   eyeHeightM,
   type BuildingSpec,
   type CoreEvents,
+  type Mood,
   type Vec2,
   onDay,
 } from "../core";
@@ -46,7 +47,13 @@ import {
   withBuildingPois,
 } from "../world";
 import type { ChatSpot } from "./chat";
-import { applyPerks, talkReachM, treasureMarkers, useTeleportCommand } from "./perks-in-play";
+import {
+  applyPerks,
+  restoreWorld,
+  talkReachM,
+  treasureMarkers,
+  useTeleportCommand,
+} from "./perks-in-play";
 import { applyKey, directionFor, firstPersonInput, noKeys, type HeldKeys } from "./input";
 import {
   FIRST_PERSON_CONFIG,
@@ -82,14 +89,7 @@ import {
   type FloorStatus,
 } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
-import {
-  Discovery,
-  drawMarkers,
-  drawOffFloorGoals,
-  goalDirections,
-  shownRooms,
-  type DiscoveryState,
-} from "./discovery";
+import { Discovery, drawMarkers, drawOffFloorGoals, goalDirections, shownRooms } from "./discovery";
 import type { CoworkerBadge, FirstPersonCamera } from "../render";
 import type { RunStats } from "./run-stats";
 import { entranceSpot, type RoomEntrance } from "../workweek";
@@ -284,7 +284,7 @@ export interface ViewCone {
   readonly direction: Vec2;
   readonly halfAngle: number;
   readonly range: number;
-  /** Projecting voice (SCR-1300): the cone is a full circle that walls do not stop. */
+  /** Projecting Voice (SCR-1300): the cone is a full circle that walls do not stop. */
   readonly throughWalls?: boolean;
   /** True when a plan point on `floorId` lies in the cone. */
   readonly contains: (p: Vec2) => boolean;
@@ -364,6 +364,8 @@ export interface SessionOptions {
   readonly stats?: RunStats;
   /** The color of the player's arrow and target; neutral grey when unset (SCR-977). */
   readonly playerColor?: () => string;
+  /** The player's expression (SCR-1470). */
+  readonly playerMood?: () => Mood;
 }
 
 /** An open object info menu and the screen point (client pixels) it was opened at. */
@@ -686,11 +688,21 @@ export class GameSession {
   /** Rooms explored so far; lives as long as the run, so it carries over between days. */
   readonly discovery = new Discovery();
 
-  /** Restores explored rooms from a save: exactly the save's rooms and known
-   * locks, nothing explored since. */
-  restoreDiscovery(state: DiscoveryState): void {
-    this.discovery.restore(state);
-    this.discovery.visitFloor(this.sim.model.floorId);
+  /** The doors Hold the Door has open for good, for a day save. */
+  keptDoors(): readonly string[] {
+    return this.sim.doors.kept();
+  }
+
+  /** Puts the explored rooms, locks and doors back to a save, before {@link restartAt}. */
+  restoreWorld(save: Parameters<typeof restoreWorld>[1]): void {
+    const { access, perks } = this.options;
+    const world = { sim: this.sim, spec: this.spec, discovery: this.discovery, access };
+    restoreWorld(world, save, this.spawn.floorId, perks);
+    // Look again, also when the player stands where they stood: the save forgot those rooms.
+    this.doorKey = "";
+    this.lockKey = "";
+    this.lastRoom = undefined;
+    this.countedRoom = "";
   }
 
   /** Map symbols of explored rooms on `floorId`, and of the locks the player knows there. */
@@ -736,7 +748,7 @@ export class GameSession {
     return this.options.perks;
   }
 
-  /** Walks to a coworker wherever they are, and talks on arrival (People greeter). */
+  /** Walks to a coworker wherever they are, and talks on arrival (People Greeter). */
   walkToCoworker(id: string): void {
     const spot = this.options.scene?.spots.find((s) => s.id === id);
     if (!spot) return;
@@ -950,6 +962,12 @@ export class GameSession {
     };
   }
 
+  /** The player's arrow and face, as the run has them now. */
+  private paintPlayer(): void {
+    this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
+    this.renderer.setPlayerMood(this.options.playerMood?.() ?? "neutral");
+  }
+
   private frame(now: number): void {
     if (!this.sim.choice) this.choiceAnswered = false;
     this.followRoute();
@@ -978,7 +996,7 @@ export class GameSession {
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
     if (near) this.discovery.encounter([landingKey(this.sim.model.floorId, near.connectorId)]);
     this.syncLocks();
-    this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
+    this.paintPlayer();
     // What is animated on screen keeps pace with the world.
     const dt = this.frameDt(now) * this.speed;
     this.updateFirstPerson(blocked ? 0 : dt);
@@ -1142,7 +1160,7 @@ export class GameSession {
   ): ViewCone {
     const t = this.sim.playerTransform();
     const facing = this.playerFacing();
-    // Projecting voice: all around, and through walls.
+    // Projecting Voice: all around, and through walls.
     const around = this.options.perks?.hasPerk("projecting-voice") === true;
     const half = around ? Math.PI : halfAngle;
     return {

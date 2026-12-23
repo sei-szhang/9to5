@@ -91,6 +91,19 @@ function schemaProblems(
   return [...found];
 }
 
+/** `doc` without the fields that files may still name and nothing reads: an avatar's `face`. */
+function dropRetired(doc: unknown): unknown {
+  const file = doc as { format?: unknown; avatars?: unknown } | null;
+  if (file?.format !== "9to5-avatars" || !Array.isArray(file.avatars)) return doc;
+  const avatars = (file.avatars as unknown[]).map((avatar) => {
+    const person = (avatar as { person?: unknown } | null)?.person;
+    if (typeof person !== "object" || person === null || !("face" in person)) return avatar;
+    const { face: _, ...rest } = person as Record<string, unknown>;
+    return { ...(avatar as object), person: rest };
+  });
+  return { ...file, avatars };
+}
+
 /**
  * Checks a file's text: JSON syntax, then its `format` and `version`, then the schema of the
  * format the file should have (`expected`, else its own).
@@ -98,7 +111,7 @@ function schemaProblems(
 export function validateFile(name: string, text: string, expected?: string): FileVerdict {
   const syntax = checkJson(text);
   if (!syntax.ok) return { ok: false, summary: "Not valid JSON.", problems: [syntax.message] };
-  const doc = upgradeAxisNames(JSON.parse(text) as unknown);
+  const doc = dropRetired(upgradeAxisNames(JSON.parse(text) as unknown));
   const own = (doc as { format?: unknown } | null)?.format;
   const format = expected ?? (typeof own === "string" ? own : "");
   const wrongKind =

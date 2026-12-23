@@ -188,7 +188,7 @@ export function drawMarkers(
       drawDiamond(ctx, q, r * 0.45);
       ctx.fill();
     } else if (m.kind === "treasure") {
-      // Treasure sense: a gold star.
+      // Treasure Sense: a gold star.
       ctx.fillStyle = "#ffb300";
       drawStar(ctx, q, r * 1.4);
       ctx.fill();

@@ -14,8 +14,7 @@
         "skinColor": "#f1c9a5",
         "clothingColor": "#7A4FA3",
         "hair": true,
-        "hairColor": "#6b3e26",
-        "face": "happy"
+        "hairColor": "#6b3e26"
       }
     },
     {
@@ -30,8 +29,7 @@
         "skinColor": "#8d5524",
         "clothingColor": "#C2403A",
         "hair": false,
-        "hairColor": "#000000",
-        "face": "sad"
+        "hairColor": "#000000"
       }
     },
     {
@@ -46,8 +44,7 @@
         "skinColor": "#c68642",
         "clothingColor": "#2E8B57",
         "hair": true,
-        "hairColor": "#1c1c1c",
-        "face": "happy"
+        "hairColor": "#1c1c1c"
       },
       "adjust": {
         "reputation": 4,
@@ -68,8 +65,7 @@
         "skinColor": "#e0ac69",
         "clothingColor": "#4A5568",
         "hair": true,
-        "hairColor": "#a0522d",
-        "face": "sad"
+        "hairColor": "#a0522d"
       },
       "adjust": {
         "reputation": -8,

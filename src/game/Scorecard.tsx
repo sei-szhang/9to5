@@ -43,6 +43,8 @@ export function useRunSaves(
   discovery: () => DiscoveryState | undefined,
   /** The chat window's and AI Chat's lines so far; read through refs, at any later time. */
   logs: () => RunLogs,
+  /** The doors held open for good, read like `discovery`. */
+  doors: () => readonly string[] | undefined,
 ): RunSaves {
   const start = useMemo<RunSave>(
     () => ({
@@ -56,7 +58,7 @@ export function useRunSaves(
   );
   const [list, setList] = useState<readonly RunSave[]>([]);
   const save = (endedDay: number): RunSave => {
-    const next = daySave(endedDay, run, stats, discovery(), logs());
+    const next = daySave(endedDay, run, stats, discovery(), logs(), doors() ?? []);
     setList((old) =>
       [...old.filter((s) => s.day !== next.day), next].sort((a, b) => a.day - b.day),
     );

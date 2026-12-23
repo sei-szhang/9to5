@@ -11,7 +11,7 @@
   gap: var(--space-4);
   align-items: start;
 }
-.variants__avatars,
+.variants__top,
 .variants__divider {
   grid-column: 1 / -1;
   min-width: 0;
@@ -22,15 +22,27 @@
   border: 0;
   border-top: 1px solid var(--color-line);
 }
+.variants__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+/* Many avatars scroll sideways, beside the equipped perks and never under them. */
+.variants__avatars {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
 .variants__avatars fieldset {
   display: flex;
-  flex-wrap: wrap;
+  width: max-content;
   gap: var(--space-2);
   margin: 0;
   padding: 0;
   border: 0;
 }
 .variants__avatar {
+  flex: none;
   display: grid;
   justify-items: center;
   min-width: 4rem;
@@ -165,20 +177,25 @@
 }
 /* On a phone the choices stay small, so the details are on the first screen. */
 @media (max-width: 40rem) {
-  /* Five avatars fit in one row. */
   .variants__avatars fieldset {
     gap: var(--space-1);
   }
   .variants__avatar {
-    min-width: 0;
+    min-width: 3.25rem;
     padding: var(--space-1) 2px;
-    flex: 1 1 3rem;
-    max-width: 5rem;
     font-size: 0.75rem;
   }
   .variants__avatar :is(.avatar, .variants__mystery--small) {
     width: 36px;
     height: 36px;
+  }
+  .variants__top {
+    gap: var(--space-2);
+  }
+  .variants__equipped .variants__perk {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.1rem;
   }
   .variants__list {
     grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
@@ -188,7 +205,41 @@
   }
 }
 
-/* The perks to equip sit under the avatar and variant (SCR-1291). */
-.variants__perks {
-  grid-column: 1 / -1;
+/* The equipped perks, top right (SCR-1400). */
+.variants__equipped {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+}
+.variants__perk {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 3px solid #22b45e;
+  border-radius: 0.7rem;
+  background: var(--color-accent-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.variants__perk--none {
+  border: 2px dashed var(--color-line);
+  background: none;
+  cursor: default;
+}
+.variants__tip {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 2;
+  width: min(16rem, 80vw);
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
 }

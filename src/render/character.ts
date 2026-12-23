@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { lookParams, resolveLook, type PersonLookInput } from "../core";
+import { lookParams, resolveLook, type Mood, type PersonLookInput } from "../core";
 import { buildFigure, type Figure } from "./figure";
 
 /** Animation input of a character (mirrors sim snapshots without depending on `sim`). */
@@ -89,16 +89,21 @@ export class Character {
   private readonly figure: Figure;
   private time = 0;
 
-  constructor(look: PersonLookInput | undefined, accentColor: string) {
+  /** `mood` is the player's face; coworkers keep their own. */
+  constructor(look: PersonLookInput | undefined, accentColor: string, mood?: Mood) {
     const params = lookParams(resolveLook(look));
     this.body.scale.set(params.scaleXZ, params.scaleY, params.scaleXZ);
-    this.figure = buildFigure(params);
+    this.figure = buildFigure(params, mood);
     this.body.add(...this.figure.parts);
     this.root.add(this.body);
     this.root.traverse((o) => {
       o.castShadow = true;
     });
     this.root.add(facingArrow(accentColor));
+  }
+
+  setMood(mood: Mood): void {
+    this.figure.setMood(mood);
   }
 
   /**

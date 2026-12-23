@@ -32,7 +32,9 @@ describe("the visual avatar editor's edits (SCR-700)", () => {
   });
 
   it("sets looks and leaves neutral adjustments out", () => {
-    expect(withLook(first, "face", "happy").person).toEqual({ face: "happy" });
+    expect(withLook(first, "top", "suit").person).toEqual({ top: "suit" });
+    const old = { ...doc, avatars: [{ ...first, person: { top: "suit", face: "sad" } }] };
+    expect(parseAvatarsDoc(toText(old))?.avatars[0]?.person).toEqual({ top: "suit" });
     const strong = withAdjust(withAdjust(first, "reputation", 5), "vibe", -3);
     expect(strong.adjust).toEqual({ reputation: 5, social: { vibe: -3 } });
     expect(withAdjust(strong, "vibe", 0).adjust).toEqual({ reputation: 5 });

@@ -2249,6 +2249,15 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human request.
 - Impact on other modules / phases: a week played by auto play ends with fewer points.
 
+## SCR-1122: The audio preview lists music and sounds apart
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: Library → Audio → Preview lists music and sounds separately, both for the scenario's clips and the built-in ones. Every clip with a file shows its length and size. The game's own window, pickup and minigame sounds are listed too.
+- Reason: human asked.
+- Impact on other modules / phases: none; no data format changes.
+
 ## SCR-1140: Big-headed, more detailed people
 
 - Date / milestone: 2026-12-23 / feedback wave.

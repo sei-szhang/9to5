@@ -49,5 +49,5 @@ export { HELP_PAGES } from "./help-pages";
 export { Avatar } from "./Avatar";
 export { PuzzlePreview } from "./minigames/Preview";
 export { useUiScale } from "./ui-scale";
-export { builtinBytes, BUILTIN_URLS } from "./sound/builtin";
+export { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./sound/builtin";
 export * from "./ObjectiveBar";

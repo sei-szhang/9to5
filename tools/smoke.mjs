@@ -531,7 +531,10 @@ try {
     await settings.getByRole("tab", { name: "Saves" }).click();
     await settings.getByRole("button", { name: /Start of the run/ }).click();
     // The morning's briefing opens once the office is drawn again (SCR-1500), so wait for it.
-    await page.getByRole("button", { name: /^Start the day/ }).click({ timeout: TIMEOUT });
+    const startDay = page.getByRole("button", { name: /^Start the day/ });
+    await startDay.click({ timeout: TIMEOUT });
+    // The briefing takes every key until it is gone.
+    await startDay.waitFor({ state: "detached", timeout: TIMEOUT });
     await page.keyboard.press("KeyM");
     await map.getByText(/^1 \/ \d+$/).waitFor({ timeout: TIMEOUT });
     await map.getByRole("button", { name: /^Close/ }).click();

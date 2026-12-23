@@ -2,7 +2,6 @@ import {
   APP_CONFIG,
   Logger,
   type CapabilityReport,
-  type CodeRunnerPort,
   type FilePort,
   type LlmPort,
   type StoragePort,
@@ -14,11 +13,9 @@ import {
   MemoryStorage,
   OpenAiLlmClient,
   SystemClock,
-  WorkerCodeRunner,
   probeCapabilities,
 } from "../platform";
 import { ModalStore, StatusStore } from "../ui";
-import { PackCatalog } from "./pack-catalog";
 import { SettingsController } from "./settings-controller";
 
 /** Everything the screens need, created once and injected (doc 02 §3, ADR-005). */
@@ -31,10 +28,6 @@ export interface AppServices {
   readonly llmFor: (connection: LlmConnection) => LlmPort;
   readonly probeCapabilities: () => Promise<CapabilityReport>;
   readonly files: FilePort;
-  /** Sandboxed JavaScript runner (ADR-014), used by the content validator. */
-  readonly codeRunner: CodeRunnerPort;
-  /** Bundled and imported content packs (FR-CNT-02). */
-  readonly packs: PackCatalog;
   readonly status: StatusStore;
   readonly modals: ModalStore;
   /** True when IndexedDB failed and settings live only in memory (SP-2 fallback). */
@@ -56,9 +49,6 @@ export async function createServices(): Promise<AppServices> {
   const settings = new SettingsController(storage, logger);
   await settings.load();
   const llm = new OpenAiLlmClient(() => settings.settings.value.llm);
-  const codeRunner = new WorkerCodeRunner();
-  const packs = new PackCatalog(storage, codeRunner, logger);
-  await packs.refresh();
   return {
     logger,
     storage,
@@ -67,8 +57,6 @@ export async function createServices(): Promise<AppServices> {
     llmFor: (connection) => new OpenAiLlmClient(() => connection),
     probeCapabilities,
     files: new BrowserFiles(),
-    codeRunner,
-    packs,
     status: new StatusStore(APP_CONFIG),
     modals: new ModalStore(),
     storageVolatile: volatile,

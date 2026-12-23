@@ -20,7 +20,7 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
   `toJSON`) and draws `MapMarker` symbols (start computer, coworkers) on the minimap and full map
   for discovered rooms only; a save should store `session.discovery.toJSON()` and call
   `restoreDiscovery`.
-- **Imports**: `core`, `world`, `sim`, `render`, `ui`, `content`, `workweek`. Not `editor` or `importer`.
+- **Imports**: `core`, `world`, `sim`, `render`, `ui`, `workweek`.
 - **Entry**: `app/play/PlayRoute.tsx` mounts `PlayScreen` at `#/play/<buildingId>` (D-041).
 - **Tests**: `npx vitest run --project unit src/game`; the screen itself is checked in headless
   Chrome (see `render`) and by `npm run smoke`. Scripted playthroughs without rendering:

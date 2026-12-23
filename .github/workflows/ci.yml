@@ -44,9 +44,6 @@ jobs:
         run: npm run paths
       - name: Presets up to date
         run: node tools/make-presets.mjs --check
-      - name: Content packs
-        shell: bash
-        run: for f in test/fixtures/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
 
   # The unit, golden and e2e tests, split into 3 shards that run at the same time. Each shard writes
   # a blob report (with its coverage); the report job merges them and enforces the thresholds.

@@ -50,7 +50,6 @@ export default defineConfig({
         "src/platform/clock.ts",
         "src/platform/idb.ts",
         "src/platform/storage-idb.ts",
-        "src/platform/code-runner.ts",
         "src/platform/files.ts",
         "src/platform/blueprint-folder.ts",
         // WebGL and DOM wiring of Play mode; verified in Chrome by the play smoke check (D-037).
@@ -70,8 +69,6 @@ export default defineConfig({
             "src/plan/**": DOMAIN_THRESHOLD,
             "src/world/**": DOMAIN_THRESHOLD,
             "src/sim/**": DOMAIN_THRESHOLD,
-            "src/content/**": DOMAIN_THRESHOLD,
-            "src/rules/**": DOMAIN_THRESHOLD,
           },
     },
   },

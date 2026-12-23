@@ -548,3 +548,11 @@ charges are kept as the time at which all are full again, which with one charge 
 Equipped perks live in the scenario's progress, not in the URL, so a reload keeps them. Perks are
 read into the run from the variant, so auto play's rehearsal plays with them too. Better hints acts
 on quiz and Sudoku help; minigame and Reputation question help are unchanged.
+
+## D-1390: Which unused code went
+
+The human asked for the unused importer and content-pack code to be removed. Removed: the `content`
+module, its pack catalog, validator tool and CI step; the code sandbox, code-runner and grader ports
+that only packs used; content-pack and import-profile storage; the importer's thresholds, profile
+and `.9to5.json` export schemas. Browsers that already have the old `profiles` and `packs` stores
+keep them, empty and unread. Unused code outside that list stays until the human decides.

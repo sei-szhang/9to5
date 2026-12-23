@@ -10,20 +10,8 @@ module.exports = {
     {
       name: "domain-no-dom-libs",
       severity: "error",
-      from: { path: "^src/(importer|plan|world|sim|content|rules|workweek)/" },
-      to: { path: "three|preact|^src/(render|ui|editor|game|platform|app)" },
-    },
-    {
-      name: "content-is-leaf",
-      severity: "error",
-      from: { path: "^src/content/" },
-      to: { path: "^src/(?!core|content)" },
-    },
-    {
-      name: "rules-scope",
-      severity: "error",
-      from: { path: "^src/rules/" },
-      to: { path: "^src/(?!core|content|world|rules)" },
+      from: { path: "^src/(plan|world|sim|workweek)/" },
+      to: { path: "three|preact|^src/(render|ui|game|platform|app)" },
     },
     {
       name: "ui-core-types-only",
@@ -50,12 +38,6 @@ module.exports = {
       to: { path: "^src/(?!core|world)" },
     },
     {
-      name: "importer-scope",
-      severity: "error",
-      from: { path: "^src/importer/" },
-      to: { path: "^src/(?!core|importer)" },
-    },
-    {
       name: "workweek-scope",
       severity: "error",
       from: { path: "^src/workweek/" },
@@ -68,32 +50,16 @@ module.exports = {
       to: { path: "^src/(?!core|plan)" },
     },
     {
-      name: "editor-not-game",
-      severity: "error",
-      from: { path: "^src/editor/" },
-      to: { path: "^src/(game|sim)" },
-    },
-    {
-      name: "game-not-editor",
-      severity: "error",
-      from: { path: "^src/game/" },
-      to: { path: "^src/(editor|importer)" },
-    },
-    {
       name: "platform-is-adapter",
       severity: "error",
       from: { path: "^src/platform/" },
-      to: { path: "^src/(editor|game|render|sim|world|importer|rules|app|ui)" },
+      to: { path: "^src/(game|render|sim|world|app|ui)" },
     },
     {
       name: "public-api-only",
       severity: "error",
       from: { path: "^src/([^/]+)/" },
-      // The importer worker entry is a separate bundle, loaded with `?worker&inline` (D-061).
-      to: {
-        path: "^src/([^/]+)/(?!index\\.ts$).+",
-        pathNot: ["^src/$1/", "^src/importer/worker\\.ts$"],
-      },
+      to: { path: "^src/([^/]+)/(?!index\\.ts$).+", pathNot: "^src/$1/" },
     },
     { name: "no-circular", severity: "error", from: {}, to: { circular: true } },
   ],

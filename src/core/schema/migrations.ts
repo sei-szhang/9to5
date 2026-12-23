@@ -39,8 +39,6 @@ export const BUILDING_MIGRATIONS: MigrationChain = {
   current: 3,
   steps: { 1: (doc) => doc, 2: dropRestricted },
 };
-/** Import profile migrations. */
-export const PROFILE_MIGRATIONS: MigrationChain = { kind: "profile", current: 1, steps: {} };
 /** Save game migrations. */
 export const SAVE_MIGRATIONS: MigrationChain = { kind: "save", current: 1, steps: {} };
 

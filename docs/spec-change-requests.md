@@ -2591,3 +2591,13 @@ paused is not started again.
   content packs, and new databases have no store for either. Nothing the player sees changes.
 - Reason: human request.
 - Impact on other modules / phases: none; no screen used them.
+
+## SCR-1350: The confirming hold takes 1 second
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none; supersedes the 2 seconds of SCR-991.
+- Change: every hold-to-confirm button (deleting a scenario or a meeting, resetting stored data, EP or
+  PP) acts after 1 second.
+- Reason: human request.
+- Impact on other modules / phases: only `HoldButton`.

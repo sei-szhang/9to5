@@ -65,6 +65,7 @@ import { useNewMeetings } from "./new-meetings";
 import "./compact.css";
 import "./assist.css";
 import { AssistBanner } from "./AssistBanner";
+import { useNoticePlacement } from "./notices";
 import { AssistContext } from "./AssistBar";
 import { useAssist, type Assistance, type AssistScreen } from "./use-assist";
 import { GameSound, type PlaySound } from "./sound/context";
@@ -1287,7 +1288,9 @@ function useApplySettings(
   useEffect(() => {
     session.current?.setSpeed(props.speed ?? 1);
   }, [props.speed]);
-  return useUiScale(props.graphics.uiScale);
+  const uiScale = useUiScale(props.graphics.uiScale);
+  useNoticePlacement(uiScale);
+  return uiScale;
 }
 
 /** The corner block: the view buttons at the very top, then the minimap with its labels. */

@@ -1,4 +1,4 @@
-import { SOCIAL_AXIS_INFO, type SocialAxis } from "./social";
+import { SOCIAL_AXIS_INFO, SOCIAL_MAX, SOCIAL_MIN, type SocialAxis } from "./social";
 import type {
   BonusGoal,
   CarryOver,
@@ -101,6 +101,20 @@ export function objectiveDay(rules: VariantRules, day: number): ObjectiveDay | u
   return rules.objectives?.find((d) => d.day === WEEK[day]);
 }
 
+/** A goal or limit as numbers, for the objective bar (SCR-981). */
+export interface Meter {
+  /** Short name over the bar: "PP", "Reputation", a task title. */
+  readonly label: string;
+  readonly value: number;
+  readonly target: number;
+  readonly min: number;
+  readonly max: number;
+  /** A limit kept by staying at or under the target. */
+  readonly atMost: boolean;
+  /** Reputation or social capital: the value depends on what the run starts with. */
+  readonly standing: boolean;
+}
+
 /** What a run has to show for its objectives. */
 export interface ObjectiveState {
   readonly names: GoalNames;
@@ -116,6 +130,8 @@ export interface ObjectiveState {
   readonly lowestReputation: (day: number) => number;
   /** How often Help was used on a day. */
   readonly helpOn: (day: number) => number;
+  /** The rules' Reputation scale; 0 to 100 without it. */
+  readonly reputationRange?: { readonly min: number; readonly max: number } | undefined;
 }
 
 /** One goal or limit with where the player stands. */
@@ -124,6 +140,7 @@ export interface GoalStatus {
   readonly current: string;
   readonly target: string;
   readonly met: boolean;
+  readonly meter: Meter;
   /** EP a bonus goal pays. */
   readonly ep?: number;
 }
@@ -155,26 +172,56 @@ function carriedInto(rules: VariantRules, state: ObjectiveState, day: number): n
   return Math.min(rule.max, Math.floor((extra * rule.percent) / 100));
 }
 
+/** A bar from 0 up to the target, or to the value once it is past it. */
+function counting(label: string, value: number, target: number, atMost = false): Meter {
+  const max = Math.max(1, target, value);
+  return { label, value, target, min: 0, max, atMost, standing: false };
+}
+
+/** A bar on the Reputation scale. */
+function onReputation(label: string, value: number, target: number, state: ObjectiveState): Meter {
+  const { min, max } = state.reputationRange ?? { min: 0, max: 100 };
+  return { label, value, target, min, max, atMost: false, standing: true };
+}
+
 function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number): GoalStatus {
   const text = goalText(g, state.names);
-  const number = (current: number, target: number): GoalStatus => ({
+  const number = (current: number, meter: Meter): GoalStatus => ({
     text,
     current: String(Math.round(current)),
-    target: String(target),
-    met: current >= target,
+    target: String(meter.target),
+    met: current >= meter.target,
+    meter,
   });
   switch (g.kind) {
     case "pp": {
       const target = Math.max(0, g.min - carried);
-      return { ...number(state.ppOn(day), target), text: `Earn ${String(target)} PP` };
+      const pp = state.ppOn(day);
+      return { ...number(pp, counting("PP", pp, target)), text: `Earn ${String(target)} PP` };
     }
     case "reputation":
-      return number(state.reputation, g.min);
-    case "social":
-      return number(state.social[g.axis], g.min);
+      return number(state.reputation, onReputation("Reputation", state.reputation, g.min, state));
+    case "social": {
+      const value = state.social[g.axis];
+      return number(value, {
+        label: SOCIAL_AXIS_INFO[g.axis].label,
+        value,
+        target: g.min,
+        min: SOCIAL_MIN,
+        max: SOCIAL_MAX,
+        atMost: false,
+        standing: true,
+      });
+    }
     case "task": {
       const met = state.finished.has(g.taskId);
-      return { text, current: met ? "Finished" : "Not finished", target: "Finished", met };
+      return {
+        text,
+        current: met ? "Finished" : "Not finished",
+        target: "Finished",
+        met,
+        meter: counting(state.names.task(g.taskId) ?? g.taskId, met ? 1 : 0, 1),
+      };
     }
     case "epic": {
       const ids = state.epicTasks(g.epicId);
@@ -185,6 +232,7 @@ function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number
         current: `${String(done)} of ${total}`,
         target: total,
         met: done === ids.length,
+        meter: counting(state.names.epic(g.epicId) ?? g.epicId, done, ids.length),
       };
     }
   }
@@ -194,7 +242,13 @@ function limitStatus(l: Limit, state: ObjectiveState, day: number): GoalStatus {
   const text = limitText(l);
   if (l.kind === "help") {
     const used = state.helpOn(day);
-    return { text, current: String(used), target: `at most ${String(l.max)}`, met: used <= l.max };
+    return {
+      text,
+      current: String(used),
+      target: `at most ${String(l.max)}`,
+      met: used <= l.max,
+      meter: counting("Help used", used, l.max, true),
+    };
   }
   const low = state.lowestReputation(day);
   return {
@@ -202,6 +256,7 @@ function limitStatus(l: Limit, state: ObjectiveState, day: number): GoalStatus {
     current: `lowest ${String(Math.round(low))}`,
     target: `at least ${String(l.min)}`,
     met: low >= l.min,
+    meter: onReputation("Lowest Reputation", low, l.min, state),
   };
 }
 

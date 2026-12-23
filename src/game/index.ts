@@ -50,3 +50,4 @@ export { Avatar } from "./Avatar";
 export { PuzzlePreview } from "./minigames/Preview";
 export { useUiScale } from "./ui-scale";
 export { builtinBytes, BUILTIN_URLS } from "./sound/builtin";
+export * from "./ObjectiveBar";

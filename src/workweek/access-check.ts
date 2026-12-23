@@ -82,6 +82,20 @@ function arrivals(
   return best;
 }
 
+/**
+ * The spaces (`floorId/spaceId`) the player can get to from `start` while the doors and floors
+ * `isLocked` names are locked.
+ */
+export function reachableRooms(
+  plan: Blueprint,
+  start: RoomRef,
+  isLocked: (id: string) => boolean,
+): ReadonlySet<string> {
+  const opens = (id: string): number => (isLocked(id) ? NEVER : RUN_START);
+  const at = arrivals(graphOf(plan), node(start), opens);
+  return new Set([...at.keys()].filter((k) => (at.get(k) ?? NEVER) < NEVER));
+}
+
 /** Something the player must get to: any of `rooms`, by week minute `by`. */
 interface Need {
   readonly file: string;

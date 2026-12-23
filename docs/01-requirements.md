@@ -58,7 +58,7 @@ scenarios and contributions, not license terms.
 | FR-PLY-01 | A table of scenarios: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, record (best PP, furthest weekday), EP bank, settings (reset scores). On narrow screens each row is a card. |
 | FR-PLY-02 | Filters **All**, **Test**, **Premade** (default), **User**. The folder decides: `content/test/`, `content/premade/` or the player's own `content/user/`. |
 | FR-PLY-03 | **New** marks a scenario never played; **Updated** marks one whose `modified` is later than the last play. |
-| FR-PLY-04 | **Play** opens a start popup with an avatar picker and a variant picker, each with a random choice (title, start room, record, intro, difficulty, starting values of the pair, objectives). **Just Play** picks a random scenario with variants from the filtered list and opens its popup on "Random variant". A `?variant=` link starts directly. A blueprint-only scenario starts directly and is walkable. |
+| FR-PLY-04 | **Play** opens a start popup with an avatar picker and a variant picker, each with a random choice (title, start room, record, difficulty, then background, goal and role, starting values of the pair and each day's objectives as bars). **Just Play** picks a random scenario with variants from the filtered list and opens its popup on "Random variant". A `?variant=` link starts directly. A blueprint-only scenario starts directly and is walkable. |
 | FR-PLY-05 | **Connect content/user folder** (File System Access) or browser storage, with a status line saying which is used. **Refresh** and **Change folder**. |
 
 ### 4.3 Building (BLD)
@@ -150,6 +150,6 @@ describes what the player sees.
 
 ## 7. Diagnostics spikes
 
-About → Diagnostics runs three browser checks, one by one or with **Run all**: (1) IndexedDB
-persists across sessions on `file://`, (2) WebGL 2 performance with 10k instanced boxes, (3) the
-sandboxed code worker. `npm run spikes` runs them headlessly.
+About → Diagnostics runs two browser checks, one by one or with **Run all**: (1) IndexedDB
+persists across sessions on `file://`, (2) WebGL 2 performance with 10k instanced boxes.
+`npm run spikes` runs them headlessly.

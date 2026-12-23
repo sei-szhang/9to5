@@ -415,6 +415,134 @@
       "heightM": 0.9
     },
     {
+      "id": "find-loading",
+      "imageId": "find-route",
+      "floorId": "f1-floor",
+      "spaceId": "f1-loading",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 1.4,
+      "bottomM": 1.0,
+      "widthM": 1.4,
+      "heightM": 1.05,
+      "popup": {
+        "title": "Sol’s route",
+        "text": "Five stops, one van, and a note in the corner: “If you can read this, I have already left.”"
+      }
+    },
+    {
+      "id": "find-restroom",
+      "imageId": "find-mirror",
+      "floorId": "f1-floor",
+      "spaceId": "f1-restroom",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.2,
+      "bottomM": 1.0,
+      "widthM": 0.9,
+      "heightM": 1.1,
+      "popup": {
+        "title": "A note on the mirror",
+        "text": "“This is you, standing. Remember what it looks like. You will need it on Friday.” Signed: Hana, Safety and testing."
+      }
+    },
+    {
+      "id": "find-accounts",
+      "imageId": "find-invoice",
+      "floorId": "f1-floor",
+      "spaceId": "f1-accounts",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 6.0,
+      "bottomM": 1.0,
+      "widthM": 0.95,
+      "heightM": 1.17,
+      "popup": {
+        "title": "A bill from 1962",
+        "text": "“Brass buttons, two for every penguin. Paid in cake.” Felix has framed it. He says it is the only bill that ever made him smile, and nobody has ever asked what the buttons were for."
+      }
+    },
+    {
+      "id": "find-nook",
+      "imageId": "find-dragon",
+      "floorId": "f2-floor",
+      "spaceId": "f2-nook",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 2.4,
+      "bottomM": 1.0,
+      "widthM": 1.4,
+      "heightM": 1.0,
+      "popup": {
+        "title": "A dragon, by Ada, age five",
+        "text": "“He is not scary. He only breathes fire on toast.” Somebody has answered on the back: “Then he may stay. The reading nook.”"
+      }
+    },
+    {
+      "id": "find-packaging",
+      "imageId": "find-box",
+      "floorId": "f2-floor",
+      "spaceId": "f2-packaging",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 4.2,
+      "bottomM": 1.0,
+      "widthM": 1.2,
+      "heightM": 0.9,
+      "popup": {
+        "title": "This way up, mostly",
+        "text": "A test label for Wobbert’s box. The printer asked which way is up. Hana wrote: “That is what we are trying to find out.”"
+      }
+    },
+    {
+      "id": "find-library",
+      "imageId": "find-card",
+      "floorId": "f3-floor",
+      "spaceId": "f3-library",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 1.6,
+      "bottomM": 1.0,
+      "widthM": 1.35,
+      "heightM": 0.9,
+      "popup": {
+        "title": "The bear’s library card",
+        "text": "The 1965 bear has been borrowed more often than any other toy. The last entry says “again”, in Winifred’s handwriting."
+      }
+    },
+    {
+      "id": "find-sitting",
+      "imageId": "find-motto",
+      "floorId": "f3-floor",
+      "spaceId": "f3-sitting",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.6,
+      "bottomM": 1.0,
+      "widthM": 1.6,
+      "heightM": 0.97,
+      "popup": {
+        "title": "Winifred’s motto",
+        "text": "Embroidered in 1963, the year after the first Wobbert. The last line was added later, in a different color, by somebody who liked tea."
+      }
+    },
+    {
+      "id": "find-archive",
+      "imageId": "find-label",
+      "floorId": "f3-floor",
+      "spaceId": "f3-archive",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 8.4,
+      "bottomM": 1.0,
+      "widthM": 1.3,
+      "heightM": 0.8,
+      "popup": {
+        "title": "How the archive works",
+        "text": "“A to M: here. N to Z: also here.” Three archivists have tried to improve it. All three are filed under their first names."
+      }
+    },
+    {
       "id": "hall-1-north-1",
       "imageId": "toy-bear",
       "floorId": "f1-floor",

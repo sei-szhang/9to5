@@ -5,7 +5,9 @@ export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
 export * from "./package";
 export * from "./thoughts";
 export * from "./access";
-export { checkAccess, type RoomRef } from "./access-check";
+export { checkAccess, reachableRooms, type RoomRef } from "./access-check";
+export * from "./autoplay";
+export { planWeek, reachability } from "./rehearse";
 export { checkScenario, indexPlan, puzzlePool, requireCycles, triviaPool } from "./check";
 export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from "./furnish";
 export {

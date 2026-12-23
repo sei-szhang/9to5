@@ -198,7 +198,7 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Perks",
     group: "manifest",
     depends: [],
-    about: "perks bought with EP, and their prices",
+    about: "perks players enable with EP, and their prices",
   },
   {
     format: "9to5-endings",

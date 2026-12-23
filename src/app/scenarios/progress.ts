@@ -141,6 +141,8 @@ export function recordDay(
     readonly day: number;
     /** The names of the run's perks. */
     readonly perks?: readonly string[];
+    /** The most EP the pool holds ({@link capEp}); no limit when unset. */
+    readonly cap?: number | undefined;
     /** The player's name in the run. */
     readonly character?: string;
   },
@@ -159,24 +161,40 @@ export function recordDay(
     : { ...old, day: reached };
   const next = { ...p, best: { ...p.best, [day.variant]: entry } };
   const before = bankedOn(p, day.variant, day.day);
-  if (day.dayEp <= before) return next;
-  const days = { ...p.banked?.[day.variant], [String(day.day)]: day.dayEp };
-  return {
-    ...next,
-    ep: p.ep + day.dayEp - before,
-    banked: { ...p.banked, [day.variant]: days },
-  };
+  const added = Math.min(day.dayEp - before, room(p, day.cap));
+  if (added <= 0) return next;
+  // Only what went in counts as banked, so a cap raised by a new perk can still be reached.
+  const days = { ...p.banked?.[day.variant], [String(day.day)]: before + added };
+  return { ...next, ep: p.ep + added, banked: { ...p.banked, [day.variant]: days } };
+}
+
+/** The EP the pool can still take under `cap`, spent and unspent together. */
+function room(p: ScenarioProgress, cap: number | undefined): number {
+  if (cap === undefined) return Infinity;
+  const spent = Object.values(p.perks?.owned ?? {}).reduce((sum, paid) => sum + paid, 0);
+  return Math.max(0, cap - spent - p.ep);
+}
+
+/** Brings a pool that is above `cap` down to it: the unspent EP gives way. */
+export function capEp(p: ScenarioProgress, cap: number | undefined): ScenarioProgress {
+  if (cap === undefined) return p;
+  const spent = Object.values(p.perks?.owned ?? {}).reduce((sum, paid) => sum + paid, 0);
+  const ep = Math.min(p.ep, Math.max(0, cap - spent));
+  return ep === p.ep ? p : { ...p, ep };
 }
 
 /** A finished week: banks the part of its bonus above the variant's earlier best (SCR-1291). */
-export function recordBonus(p: ScenarioProgress, variant: string, bonus: number): ScenarioProgress {
+export function recordBonus(
+  p: ScenarioProgress,
+  variant: string,
+  bonus: number,
+  cap?: number,
+): ScenarioProgress {
   const before = bonusOn(p, variant);
-  if (bonus <= before) return p;
-  return {
-    ...p,
-    ep: p.ep + bonus - before,
-    banked: { ...p.banked, [variant]: { ...p.banked?.[variant], [BONUS_KEY]: bonus } },
-  };
+  const added = Math.min(bonus - before, room(p, cap));
+  if (added <= 0) return p;
+  const banked = { ...p.banked?.[variant], [BONUS_KEY]: before + added };
+  return { ...p, ep: p.ep + added, banked: { ...p.banked, [variant]: banked } };
 }
 
 const BONUS_KEY = "bonus";
@@ -216,6 +234,27 @@ export function refundPerk(p: ScenarioProgress, id: string): ScenarioProgress {
     ep: p.ep + paid,
     ...(Object.keys(owned).length > 0 ? { perks: { owned, equipped } } : {}),
   };
+}
+
+/**
+ * Buys every offered perk not yet owned, when the unspent EP covers them all; otherwise unchanged
+ * (SCR-1401).
+ */
+export function buyAllPerks(
+  p: ScenarioProgress,
+  offered: readonly { readonly id: string; readonly cost: number }[],
+): ScenarioProgress {
+  if (!canBuyAll(p, offered)) return p;
+  return offered.reduce((next, perk) => buyPerk(next, perk.id, perk.cost), p);
+}
+
+/** Some offered perk is not owned, and the unspent EP covers all of them. */
+export function canBuyAll(
+  p: ScenarioProgress,
+  offered: readonly { readonly id: string; readonly cost: number }[],
+): boolean {
+  const missing = offered.filter((perk) => p.perks?.owned[perk.id] === undefined);
+  return missing.length > 0 && missing.reduce((sum, perk) => sum + perk.cost, 0) <= p.ep;
 }
 
 /** Gives every perk back. */

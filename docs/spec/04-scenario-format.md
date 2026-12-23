@@ -297,7 +297,7 @@ layout's `desktopImageId` behind the games too.
 
 ### Perks
 
-A variant's `config.perks` names a `9to5-perks` file (`cfg/perks.json`): `enabled` (EP buys perks),
+A variant's `config.perks` names a `9to5-perks` file (`cfg/perks.json`): `enabled` (players enable perks with EP),
 `all` (with `enabled` false, everyone has every listed perk, `"enabled"`, or nobody does,
 `"disabled"`, the default), `finishBonus` (share of a finished week's EP banked on top, 0.2 when
 left out) and `perks` (entries of `id`, and optionally `name` and `costEp`; every perk when left
@@ -520,7 +520,7 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
 | collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
-| perks.json | Optional. Whether EP buys perks, which ones and their prices | |
+| perks.json | Optional. Whether players enable perks with EP, which ones and their prices | |
 
 A JSON file of a scenario may be at most 2 MB. A file over a limit is reported as a problem, and the
 scenario does not play.

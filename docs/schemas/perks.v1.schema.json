@@ -16,7 +16,7 @@
     },
     "enabled": {
       "type": "boolean",
-      "description": "Whether EP buys perks in this scenario."
+      "description": "Whether players enable perks with EP in this scenario."
     },
     "all": {
       "enum": [
@@ -39,7 +39,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "enum": ["brisk-walk", "second-wind", "back-to-work", "room-hop", "express-pass", "insiders-map", "process-of-elimination", "early-word", "treasure-sense", "hold-the-door", "grace-period", "two-in-the-tank", "extra-seconds", "quick-recharge", "better-hints", "first-impression", "projecting-voice", "people-greeter", "thick-skin", "networker"]
+            "enum": ["brisk-walk", "second-wind", "back-to-work", "room-hop", "express-pass", "insiders-map", "process-of-elimination", "early-word", "treasure-sense", "hold-the-door", "remote-work", "grace-period", "two-in-the-tank", "extra-seconds", "quick-recharge", "better-hints", "first-impression", "projecting-voice", "people-greeter", "thick-skin", "networker"]
           },
           "name": {
             "type": "string",

@@ -701,7 +701,13 @@ function useRecap(
 ): Recap {
   const logs = useRunLogs(events);
   const stats = useMemo(() => new RunStats(), []);
-  const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON(), logs.take);
+  const saves = useRunSaves(
+    ww.run,
+    stats,
+    () => session.current?.discovery.toJSON(),
+    logs.take,
+    () => session.current?.keptDoors(),
+  );
   const [dayEnd, setDayEnd] = useState<number | undefined>(undefined);
   const [banking, setBanking] = useState<EpBanking | undefined>(undefined);
   const run = useRef(ww.run);
@@ -727,7 +733,7 @@ function useRecap(
       const target = save ?? saves.start;
       applySave(target, ww.run, stats);
       logs.put(target.logs);
-      if (target.discovery) session.current?.restoreDiscovery(target.discovery);
+      session.current?.restoreWorld(target);
       session.current?.restartAt(target.day);
       setDayEnd(undefined);
       ww.setModal(undefined);
@@ -2133,6 +2139,9 @@ function PlayerHud(props: {
           props.o.setSheetOpen(true);
         }}
         below={run ? <TrackerToggle {...props.o.tracker} /> : null}
+        onComputer={() => {
+          props.ww.setComputer(true);
+        }}
       />
       {run && props.o.tracker.shown ? (
         <Tracker

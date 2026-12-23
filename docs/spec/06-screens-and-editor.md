@@ -51,10 +51,18 @@ date, the character and the variant, leaving out what an older save lacks. **EP*
 **Source** is Test, Premade or User. While the list shows a user scenario, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the Scenario Inspector and is kept
 while the page is open, so moving between the two, or back from a scenario, keeps it. **Perks** has a **Customize**
-button for a scenario that sells perks (else "–"). It opens the perk tree: themes as rows, tiers as
-columns, the EP to spend, **Buy for N EP**, **Refund N EP** and **Refund all**. The start popup shows
-the same tree under the variant, without prices: an owned perk is a toggle (one per tier), the rest
-are dimmed. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the People directory, a
+button for a scenario with perks (else "–"). It opens the perk screen. The top line reads
+**EP: N / M** (unspent, and the price of every offered perk), with **+ All** (only when the unspent
+EP covers every disabled perk), **- All** (disable every perk) and **?** (a help page on how
+perks work, short enough not to scroll). The tree has tiers as columns, headed by the tier's price,
+and themes as rows. Each perk is a large icon with its name below; what it does shows in a box under
+the tree, outside the part that scrolls, for the perk last pressed or focused (before that it says to
+press one). Left of the icon is one button, **+** (enable) on a disabled perk and **−**
+(disable) on an enabled one; right of it a checkbox that equips an enabled perk and unequips the others of its tier.
+Disabled perks are grayed out; an equipped one has a green border. The start popup has no tree: at
+the top right, beside the avatars (which scroll sideways when there are many), it shows the three
+equipped perks, one place per tier, empty places dashed; pointing at or pressing one tells what it
+does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the People directory, a
 Collectible star to the map and its legend, and a second color to a minigame's time bar (doc 05 §2).
 
 ## 4. Scenario Inspector

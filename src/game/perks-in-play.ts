@@ -3,13 +3,13 @@ import type { Simulation } from "../sim";
 import type { MapSymbol } from "../ui";
 import type { AccessState, PerkId, WorkWeekRun } from "../workweek";
 import { Navigator, type FloorModelCache, type SpawnPoint } from "../world";
-import type { Discovery, MapMarker } from "./discovery";
+import type { Discovery, DiscoveryState, MapMarker } from "./discovery";
 import type { MapCommand, SessionPerks } from "./map-info";
 
-/** How far Projecting voice reaches, to chat and to click a coworker (m). */
+/** How far Projecting Voice reaches, to chat and to click a coworker (m). */
 export const PROJECTING_REACH_M = 4;
 
-/** The map's legend with the run's perks: what teleports, and the mark Treasure sense adds. */
+/** The map's legend with the run's perks: what teleports, and the mark Treasure Sense adds. */
 export function mapLegend(
   symbols: readonly MapSymbol[],
   perks: SessionPerks | undefined,
@@ -31,8 +31,8 @@ export function talkReachM(perks: SessionPerks | undefined, usual: number): numb
 }
 
 /**
- * Sets up a run's perks in its world: the walking pace, held doors (Hold the door) and, with
- * Insider's map, every floor and lock known from the start.
+ * Sets up a run's perks in its world: the walking pace, held doors (Hold the Door) and, with
+ * Insider's Map, every floor and lock known from the start.
  */
 export function applyPerks(
   world: {
@@ -54,7 +54,26 @@ export function applyPerks(
   }
 }
 
-/** Treasure sense: a mark in each room that still holds a collectible. */
+/**
+ * Puts the world back to a saved morning: exactly the save's explored rooms, known locks and held
+ * doors, plus what the perks give from the start.
+ */
+export function restoreWorld(
+  world: Parameters<typeof applyPerks>[0],
+  save: {
+    readonly discovery?: DiscoveryState | undefined;
+    readonly doors?: readonly string[] | undefined;
+  },
+  startFloorId: string,
+  perks: SessionPerks | undefined,
+): void {
+  if (save.discovery) world.discovery.restore(save.discovery);
+  world.discovery.visitFloor(startFloorId);
+  world.sim.doors.reset(save.doors ?? []);
+  applyPerks(world, perks);
+}
+
+/** Treasure Sense: a mark in each room that still holds a collectible. */
 export function treasureMarkers(
   perks: SessionPerks | undefined,
   lying: readonly { readonly floorId: string; readonly roomId: string; readonly position: Vec2 }[],
@@ -73,7 +92,7 @@ export function treasureMarkers(
 }
 
 /**
- * Where a teleport command lands: the player's start spot for Back to work, else the free spot
+ * Where a teleport command lands: the player's start spot for Back to Work, else the free spot
  * nearest the target. Starts the cooldown; undefined when the perk cannot be used now.
  */
 export function useTeleportCommand(
@@ -98,7 +117,7 @@ export function useTeleportCommand(
   return { floorId, position, facing, source: "room", startDeskIndex: undefined };
 }
 
-/** The bonus time of Extra seconds, on a minigame with a countdown. */
+/** The bonus time of Extra Seconds, on a minigame with a countdown. */
 export function bonusSeconds(perks: Pick<WorkWeekRun, "hasPerk">): number {
   return perks.hasPerk("extra-seconds") ? 5 : 0;
 }

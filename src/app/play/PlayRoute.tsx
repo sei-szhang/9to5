@@ -18,6 +18,7 @@ import {
 } from "../../game";
 import {
   activePerks,
+  epCap,
   finishBonusOf,
   lockedPerks,
   offeredPerks,
@@ -147,8 +148,9 @@ function withProgress(
     services.status.notify("warning", text);
   };
   const perks = perkNames(opened);
+  const cap = opened.kind === "scenario" ? epCap(opened.scenario.files.perks) : undefined;
   const character = opened.kind === "scenario" ? opened.scenario.variant?.player.name : undefined;
-  const run = { id, variant, perks, character };
+  const run = { id, variant, perks, cap, character };
   return { ...state, progress: runProgress(services.storage, warn, run, found) };
 }
 

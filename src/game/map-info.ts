@@ -358,7 +358,7 @@ function roomInfo(
   };
 }
 
-/** Back to work for the room with the player's computer, else Room hop for this floor's rooms. */
+/** Back to Work for the room with the player's computer, else Room Hop for this floor's rooms. */
 function roomTeleports(s: MapSources, room: RoomInfo, position: Vec2): MapCommand[] {
   if (s.markers.some((m) => m.kind === "computer" && m.roomId === room.id))
     return teleports(teleportCommand(s.perks, "back-to-work", s.floorId, position));
@@ -368,7 +368,7 @@ function roomTeleports(s: MapSources, room: RoomInfo, position: Vec2): MapComman
   return teleports(teleportCommand(s.perks, "room-hop", s.floorId, position));
 }
 
-/** Express pass: to this stairs or elevator, on a visited floor that is not locked. */
+/** Express Pass: to this stairs or elevator, on a visited floor that is not locked. */
 function linkTeleports(s: MapSources, zone: ConnectorZone): MapCommand[] {
   if (s.floorAccess(s.floorId)?.locked === true) return [];
   return teleports(teleportCommand(s.perks, "express-pass", s.floorId, zone.arrival));

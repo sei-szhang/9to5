@@ -18,6 +18,8 @@ export function AvatarHud(props: {
   readonly onOpenSheet: () => void;
   /** The button under the mail icon. */
   readonly below?: ComponentChildren;
+  /** Opens the computer from the mail icon; used only with the Remote Work perk. */
+  readonly onComputer: () => void;
 }): JSX.Element {
   const { run, player } = props;
   const [, tick] = useState(0);
@@ -35,7 +37,10 @@ export function AvatarHud(props: {
     <div class="avatarhud">
       {run ? (
         <div class="avatarhud__side">
-          <MailIcon unread={run.unread()} />
+          <MailIcon
+            unread={run.unread()}
+            onOpen={run.hasPerk("remote-work") ? props.onComputer : undefined}
+          />
           {props.below}
         </div>
       ) : null}

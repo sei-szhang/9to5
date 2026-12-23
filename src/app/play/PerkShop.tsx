@@ -1,14 +1,18 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { PerkTree } from "../../game";
+import { HelpMark } from "../../ui";
 import {
+  epCap,
   offeredPerks,
   type OfferedPerk,
   type PerksConfig,
   type ScenarioPackage,
 } from "../../workweek";
 import {
+  buyAllPerks,
   buyPerk,
+  canBuyAll,
   ownedPerks,
   refundAllPerks,
   refundPerk,
@@ -44,46 +48,73 @@ export function equip(
   return toggleEquip(progress, perk.id, peers);
 }
 
-/** The lobby's Perks popup (SCR-1291): the scenario's EP and the tree to buy from. */
+/** The lobby's Perks popup (SCR-1291, SCR-1400): the EP to spend and the tree. */
 export function PerkShop(props: {
   readonly config: PerksConfig;
   readonly progress: ScenarioProgress;
   readonly onChange: (next: ScenarioProgress) => void;
+  /** Opens the help page; it gets the most EP the pool holds. */
+  readonly onHelp: (max: number) => void;
 }): JSX.Element {
   const [progress, setProgress] = useState(props.progress);
   const apply = (next: ScenarioProgress): void => {
     setProgress(next);
     props.onChange(next);
   };
+  const offered = offeredPerks(props.config);
+  const max = epCap(props.config) ?? 0;
   const owned = ownedPerks(progress);
   return (
     <div class="perk-shop">
-      <p>
-        <strong data-testid="perk-ep">{String(progress.ep)} EP</strong> to spend. Equip perks when
-        you start a run.{" "}
-        {owned.size > 0 ? (
+      <div class="perk-shop__top">
+        <strong data-testid="perk-ep">
+          EP: {String(progress.ep)} / {String(max)}
+        </strong>
+        <span class="perk-shop__tools">
+          {canBuyAll(progress, offered) ? (
+            <button
+              type="button"
+              class="ui-button"
+              title="Enable every perk"
+              onClick={() => {
+                apply(buyAllPerks(progress, offered));
+              }}
+            >
+              + All
+            </button>
+          ) : null}
           <button
             type="button"
             class="ui-button"
+            title="Disable every perk"
+            disabled={owned.size === 0}
             onClick={() => {
               apply(refundAllPerks(progress));
             }}
           >
-            Refund all
+            - All
           </button>
-        ) : null}
-      </p>
+          <HelpMark
+            onClick={() => {
+              props.onHelp(max);
+            }}
+          />
+        </span>
+      </div>
       <PerkTree
-        perks={offeredPerks(props.config)}
-        lit={owned}
+        perks={offered}
+        owned={owned}
         shop={{
           ep: progress.ep,
-          paid: progress.perks?.owned ?? {},
+          equipped: new Set(progress.perks?.equipped),
           onBuy: (p) => {
             apply(buyPerk(progress, p.id, p.cost));
           },
           onRefund: (p) => {
             apply(refundPerk(progress, p.id));
+          },
+          onEquip: (p) => {
+            apply(equip(progress, p, offered));
           },
         }}
       />

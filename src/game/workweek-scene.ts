@@ -18,8 +18,10 @@ import {
   floorPictures,
   roomMarkId,
   personalityLook,
+  gamePropKey,
 } from "../workweek";
 import type { ComputerStation } from "./computer";
+import { builtinAssetKey, builtinProp } from "./props";
 import type { MapMarker } from "./discovery";
 
 /** How close (m) the player must stand to a coworker to talk. */
@@ -53,6 +55,8 @@ export interface SessionScene {
   readonly walkers: Walkers;
   /** The start computer's placement id. */
   readonly startId: string;
+  /** The model shown in an object's dialog (SCR-1052). */
+  readonly objectModel?: (placementId: string) => ArrayBuffer | undefined;
   /** Coworkers flagged `greets` (SCR-170). */
   readonly greeters: ReadonlySet<string>;
   /** Floor models the scenario's checks built; the session reuses them (SCR-040). */
@@ -76,8 +80,43 @@ export function pickStart(scenario: Scenario, seed: number): PlacedFurnishing | 
   return starts[new Rng(seed).int(0, starts.length - 1)];
 }
 
+/** The GLB a furnishing shows: its own, else the built-in prop its model key names. */
+function assetKeyOf(def: PlacedFurnishing["def"]): string | undefined {
+  if (def.assetPath !== undefined) return def.assetPath;
+  return def.modelKey !== undefined && builtinProp(def.modelKey)
+    ? builtinAssetKey(def.modelKey)
+    : undefined;
+}
+
+/** The scenario's GLBs with the built-in props its furnishings name (SCR-1051). */
+function withBuiltins(
+  scenario: Scenario,
+  assets: ReadonlyMap<string, ArrayBuffer>,
+): ReadonlyMap<string, ArrayBuffer> {
+  const out = new Map(assets);
+  for (const { def } of scenario.world.furnishings) {
+    const glb = def.assetPath === undefined ? builtinProp(def.modelKey) : undefined;
+    if (glb && def.modelKey !== undefined) out.set(builtinAssetKey(def.modelKey), glb);
+  }
+  return out;
+}
+
+/** The picture model of an object with a task: its own, else its game's built-in prop. */
+export function objectModel(
+  scenario: Scenario,
+  assets: ReadonlyMap<string, ArrayBuffer>,
+  placementId: string,
+): ArrayBuffer | undefined {
+  const own = scenario.world.furnishings.find((f) => f.id === placementId);
+  const key = own && assetKeyOf(own.def);
+  const found = key === undefined ? undefined : withBuiltins(scenario, assets).get(key);
+  const task = scenario.files.setup.objectTasks?.find((t) => t.placementId === placementId);
+  return found ?? (task && builtinProp(gamePropKey(task.activity.gameType)));
+}
+
 /** The renderer's view of one placed furnishing. */
 function furnishingVisual(f: PlacedFurnishing): FurnishingVisual {
+  const asset = assetKeyOf(f.def);
   return {
     id: f.id,
     floorId: f.floorId,
@@ -87,7 +126,7 @@ function furnishingVisual(f: PlacedFurnishing): FurnishingVisual {
     scale: f.scale,
     size: f.size,
     kind: f.def.kind,
-    ...(f.def.assetPath !== undefined ? { asset: f.def.assetPath } : {}),
+    ...(asset !== undefined ? { asset } : {}),
     ...(f.paletteId !== undefined ? { paletteId: f.paletteId } : {}),
     ...(f.def.color !== undefined ? { color: f.def.color } : {}),
   };
@@ -225,6 +264,16 @@ function placeMarkers(scenario: Scenario, readables: readonly Spot[]): MapMarker
   ];
 }
 
+const objectName = (scenario: Scenario, id: string): string | undefined =>
+  scenario.files.setup.objectTasks?.find((t) => t.placementId === id)?.name;
+
+/** "Search the parcel shelf", "Use the copier", or "Play with Old Chompy". */
+function spotLabel(scenario: Scenario, f: PlacedFurnishing, searched: boolean): string {
+  if (searched) return `Search the ${f.def.label.toLowerCase()}`;
+  const name = objectName(scenario, f.id);
+  return name === undefined ? `Use the ${f.def.label.toLowerCase()}` : `Play with ${name}`;
+}
+
 /** A map symbol on every item a fetch task can use, shown once its room is explored. */
 export function itemMarkers(scenario: Scenario): MapMarker[] {
   return boundFurnishings(scenario).map((f) => ({
@@ -233,13 +282,14 @@ export function itemMarkers(scenario: Scenario): MapMarker[] {
     roomId: f.spaceId,
     position: f.position,
     kind: "item",
-    label: f.def.label,
+    label: objectName(scenario, f.id) ?? f.def.label,
   }));
 }
 
-/** The placements an object binding names (SCR-190). */
+/** The placements the player can use: those a binding names (SCR-190) or with a task. */
 function boundFurnishings(scenario: Scenario): PlacedFurnishing[] {
-  const bound = new Set(scenario.files.setup.objectBindings.map((b) => b.placementId));
+  const { objectBindings, objectTasks = [] } = scenario.files.setup;
+  const bound = new Set([...objectBindings, ...objectTasks].map((b) => b.placementId));
   return scenario.world.furnishings.filter((f) => bound.has(f.id));
 }
 
@@ -258,7 +308,7 @@ function pickupSpots(scenario: Scenario): Spot[] {
     roomId: f.spaceId,
     position: f.position,
     approach: f.approach ?? f.position,
-    label: `${searched.has(f.id) ? "Search" : "Use"} the ${f.def.label.toLowerCase()}`,
+    label: spotLabel(scenario, f, searched.has(f.id)),
   }));
 }
 
@@ -327,7 +377,7 @@ export function sessionScene(
       pictures: (model) => floorVisuals(scenario, model),
       furnishings,
       coworkers,
-      assets,
+      assets: withBuiltins(scenario, assets),
       playerLook: scenario.variant?.player.person,
     },
     spawn: startSpawn(start),
@@ -336,6 +386,7 @@ export function sessionScene(
     pickups: pickupSpots(scenario),
     readables,
     goalRooms: goalRooms(scenario),
+    objectModel: (id) => objectModel(scenario, assets, id),
     walkers,
     greeters: greeterIds(scenario),
     startId: start.id,

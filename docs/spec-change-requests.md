@@ -1785,3 +1785,39 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   or zooms into a focused field.
 - Reason: human feedback on iPhone.
 - Impact on other modules / phases: stored settings keep their value.
+
+## SCR-1050: Objects offer minigames
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (Objects with games), 05-gameplay.md (§7),
+  `setup.v3.schema.json` (`objectTasks`, optional).
+- Change: a placed furnishing can offer a minigame: one rewarded game a day that pays EP only, and
+  unlimited practice. Two older rules change: a task can now start from an object as well as from
+  the Inbox or a coworker, and practice can be replayed freely. A rewarded game still cannot be
+  replayed after Abandon.
+- Reason: human request.
+- Impact on other modules / phases: files without `objectTasks` are unchanged; older builds reject
+  files that have it. Object games are kept apart from tasks, so task lists and objectives ignore
+  them.
+
+## SCR-1051: Built-in models for the games
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (Objects with games).
+- Change: `modelKey` `game-<name>` on a furnishing shows one of ten GLB models built into the app.
+  An unknown `game-` key is a scenario problem.
+- Reason: human request (a model for each minigame); built in so that any scenario, including one
+  written by an AI, can use them.
+- Impact on other modules / phases: about 220 kB in the built file.
+
+## SCR-1052: Object dialog
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (§7, §10).
+- Change: using such an object opens its picture, a line of its own, Play and Practice. It carries
+  "!" while today's game is not started and "?" while it is under way.
+- Reason: human request.
+- Impact on other modules / phases: none.

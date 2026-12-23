@@ -455,6 +455,63 @@
         "additionalProperties": false
       },
       "minItems": 0
+    },
+    "objectTasks": {
+      "description": "Objects that offer the player a task of their own (SCR-1050), one per placement. Only minigames for now. A rewarded game once a day pays EP only, never PP or social capital; practice pays nothing. Give them to a few rooms with little else, not every room.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "placementId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "description": "What the object is called in its dialog.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "lines": {
+            "description": "Short flavor lines the object says, one each time it is opened.",
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 160 },
+            "minItems": 1,
+            "maxItems": 6
+          },
+          "activity": {
+            "type": "object",
+            "properties": {
+              "type": { "const": "minigame" },
+              "gameType": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "description": "sudoku-4x4, sudoku-6x6, inbox-sort, cable-connect, stapler-timing, spreadsheet-sum, meeting-memory, copier-jam, coffee-run, spot-the-typo or calendar-tetris."
+              }
+            },
+            "required": ["type", "gameType"],
+            "additionalProperties": false
+          },
+          "days": {
+            "description": "The days with a rewarded game. A day left out offers practice only.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": { "enum": ["mon", "tue", "wed", "thu", "fri"] },
+                "difficulty": { "enum": ["easy", "medium", "hard"] },
+                "ep": { "type": "integer", "minimum": 1, "maximum": 10 }
+              },
+              "required": ["day", "difficulty", "ep"],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": ["placementId", "name", "lines", "activity", "days"],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

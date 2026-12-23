@@ -491,5 +491,46 @@
       "key": "test-bench",
       "placementId": "team-desk"
     }
+  ],
+  "objectTasks": [
+    {
+      "placementId": "old-chompy",
+      "name": "Old Chompy",
+      "lines": [
+        "Paper jam in tray 2. There is no tray 2.",
+        "Feed me. Gently."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "easy",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "thu",
+          "difficulty": "medium",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 4
+        }
+      ]
+    }
   ]
 }

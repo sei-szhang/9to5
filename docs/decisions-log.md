@@ -454,3 +454,9 @@ preview keeps the light look it has in play.
 iOS zooms into a focused field with small text and stays zoomed, and enlarges some text blocks by
 itself. The app sets `text-size-adjust: 100%` and, on iOS only, a viewport `maximum-scale=1`, which
 iOS ignores for pinch zoom. Checked in Chromium's iPhone profile only; no WebKit in CI.
+
+## D-1100: Defaults for object games
+
+The human agreed to one rewarded game a day per object, then practice without a mark, and small
+EP. Chosen here: EP is 1 to 10 per day, set by the scenario; a finished game pays it in full
+whatever the result, as tasks do; practice help is free; practice gives no notification.

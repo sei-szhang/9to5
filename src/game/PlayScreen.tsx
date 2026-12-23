@@ -941,6 +941,7 @@ function fetchHandlers(
       if (what !== "") notify(`You picked up: ${what}.`);
       // A task played at this object opens here (SCR-570).
       if (used?.task) ww.setModal({ t: "task", id: used.task.id, atPlace: true });
+      else if (run?.objectTask(id)) ww.setModal({ t: "object", id });
       else if (what === "") notify("There is nothing here for your tasks.");
     },
     enterRoom: (floorId, roomId) => {
@@ -1491,6 +1492,8 @@ interface PlayWorkWeek {
   readonly setComputer: (open: boolean) => void;
   /** The image bank's pictures by id, for a picture's popup (SCR-550). */
   readonly images: ReadonlyMap<string, string> | undefined;
+  /** The model shown in an object's dialog (SCR-1052). */
+  readonly objectModel: SessionScene["objectModel"];
   /** Opens a coworker's panel. */
   readonly openSpot: (id: string) => void;
 }
@@ -1513,12 +1516,16 @@ function usePlayWorkWeek(
     setModal({ t: "coworker", id });
   };
   const images = props.scenario?.images;
-  return { run, modal, setModal, computer, setComputer, images, openSpot };
+  const objectModel = props.scene?.objectModel;
+  return { run, modal, setModal, computer, setComputer, images, objectModel, openSpot };
 }
 
 /** What the Work Week layer needs of the open panel. */
-function layerModal(ww: PlayWorkWeek): Pick<PlayWorkWeek, "modal" | "setModal" | "images"> {
-  return { modal: ww.modal, setModal: ww.setModal, images: ww.images };
+function layerModal(
+  ww: PlayWorkWeek,
+): Pick<PlayWorkWeek, "modal" | "setModal" | "images" | "objectModel"> {
+  const { modal, setModal, images, objectModel } = ww;
+  return { modal, setModal, images, objectModel };
 }
 
 /** The scenario's people and floor names, for the People directory. */

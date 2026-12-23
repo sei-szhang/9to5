@@ -1,7 +1,7 @@
 import "./minigames.css";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
+import { isPractice, rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
 import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
 import { Board } from "./Board";
@@ -64,6 +64,7 @@ export function Minigame({
           <HelpButton
             run={run}
             active={!g.helped}
+            free={isPractice(attempt)}
             effect={rules.helpEffect}
             onAsking={setAsking}
             onConfirm={() => {

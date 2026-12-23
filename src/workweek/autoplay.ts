@@ -46,6 +46,8 @@ export type PlanStep =
         | { readonly type: "deliver"; readonly attemptId: string }
         | { readonly type: "meeting"; readonly meetingId: string };
     }
+  /** Today's rewarded game of an object (SCR-1050): optional EP, never the practice games. */
+  | { readonly kind: "game"; readonly placementId: string }
   /** A quiz or minigame that opens anywhere. */
   | { readonly kind: "play"; readonly attemptId: string }
   /** The next step of the meeting the player is in. */
@@ -319,6 +321,20 @@ function coworkerSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
   return out;
 }
 
+/** Rewarded object games still to be played today: for when nothing else is left to do. */
+function gameSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
+  const { day, minute } = today(run);
+  if (minute >= DAY_END) return [];
+  return (run.files.setup.objectTasks ?? []).flatMap(({ placementId }) => {
+    const offer = run.objectOffer(placementId);
+    const room = roomOfPlacement(run, placementId);
+    if (!offer || !(offer.fresh || offer.game?.status === "active")) return [];
+    if (!room || !ctx.reachable.has(nodeOf(room))) return [];
+    const step: PlanStep = { kind: "game", placementId };
+    return [{ step, by: weekMinute(day, DAY_END) }];
+  });
+}
+
 /** The next time of day at which something new can happen, at the latest 17:00. */
 function nextEvent(run: WorkWeekRun, ctx: PlanContext): { until: number; for: string } {
   const { day, minute } = today(run);
@@ -362,6 +378,10 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   const distance = (s: PlanStep): number => ctx.distance?.(s) ?? 0;
   all.sort((a, b) => urgency(a) - urgency(b) || distance(a.step) - distance(b.step));
   if (all[0]) return all[0].step;
+  const [game] = gameSteps(run, ctx)
+    .filter((c) => open(c.step))
+    .sort((a, b) => distance(a.step) - distance(b.step));
+  if (game) return game.step;
   const next = nextEvent(run, ctx);
   const home: PlanStep = { kind: "computer", action: { type: "go-home" } };
   // Going home ends the day, so only once nothing else is on its way.
@@ -372,7 +392,12 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
 /** Plays an accepted quiz, Sudoku or minigame perfectly. */
 export function solveAttempt(run: WorkWeekRun, attemptId: string): void {
   const a = run.attempts.get(attemptId);
-  if (a?.status !== "active") return;
+  if (a) solve(run, a);
+}
+
+function solve(run: WorkWeekRun, a: TaskAttempt): void {
+  if (a.status !== "active") return;
+  const attemptId = a.id;
   if (a.trivia) {
     for (const q of a.trivia.questions) run.answer(attemptId, q.id, q.correctChoiceId);
   } else if (a.sudoku) {
@@ -418,6 +443,13 @@ function atObject(run: WorkWeekRun, step: Of<"object">): boolean {
   return true;
 }
 
+function atGame(run: WorkWeekRun, placementId: string): boolean {
+  const a = run.playObject(placementId);
+  if (a?.status !== "active") return false;
+  solve(run, a);
+  return true;
+}
+
 function inMeeting(run: WorkWeekRun, meetingId: string): boolean {
   const view = run.meetingView(meetingId);
   if (!view) return false;
@@ -442,6 +474,8 @@ export function performStep(run: WorkWeekRun, step: PlanStep): boolean {
       return withCoworker(run, step.coworkerId, step.action);
     case "object":
       return atObject(run, step);
+    case "game":
+      return atGame(run, step.placementId);
     case "play":
       solveAttempt(run, step.attemptId);
       return true;
@@ -526,6 +560,13 @@ function roomStepText(run: WorkWeekRun, step: Of<"room">): string {
   return `Join ${meetingName(run, step.action.meetingId)}${where}${at}.`;
 }
 
+function gameText(run: WorkWeekRun, placementId: string): string {
+  const offer = run.objectOffer(placementId);
+  const at = roomOfPlacement(run, placementId);
+  const ep = offer?.ep === undefined ? "" : ` for ${String(offer.ep)} EP`;
+  return `Play with ${offer?.task.name ?? "the game"}${at ? roomText(run, at) : ""}${ep} (optional).`;
+}
+
 /** A step in words, for a hint or the auto play banner. It says where, not the answers. */
 export function stepText(run: WorkWeekRun, step: PlanStep): string {
   switch (step.kind) {
@@ -535,6 +576,8 @@ export function stepText(run: WorkWeekRun, step: PlanStep): string {
       return coworkerText(run, step.coworkerId, step.action);
     case "object":
       return objectText(run, step);
+    case "game":
+      return gameText(run, step.placementId);
     case "room":
       return roomStepText(run, step);
     case "play":

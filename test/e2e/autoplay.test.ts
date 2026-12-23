@@ -25,4 +25,15 @@ describe("auto play", () => {
     expect([...r.plan.hold]).toEqual([["sudoku-random", 2]]);
     expect(r.passed).toEqual(ALL_DAYS);
   });
+
+  it("plays each object's rewarded game once a day and never practices", () => {
+    const { g } = autoPlay(testScenario("test-object-games"));
+    const games = g.run.files.setup.objectTasks ?? [];
+    const week = games.flatMap((t) => t.days).reduce((sum, d) => sum + d.ep, 0);
+    const snap = g.run.snapshot();
+    expect([...(snap.objectGames?.keys() ?? [])].filter((k) => k.startsWith("practice"))).toEqual(
+      [],
+    );
+    expect(g.run.ep).toBeGreaterThanOrEqual(week);
+  });
 });

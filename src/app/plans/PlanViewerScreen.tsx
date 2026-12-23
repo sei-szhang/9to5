@@ -1,5 +1,6 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
+import { HoldButton } from "../../ui";
 import type { AppServices } from "../composition-root";
 import { hrefFor } from "../router";
 import type { ScenarioSummary } from "../scenarios/analyze";
@@ -8,6 +9,7 @@ import { EMPTY_TEXT, filterRows, scenarioFilter } from "../scenarios/badges";
 import { moveToFolder } from "../scenarios/move";
 import { userFolderState } from "../scenarios/user-folder";
 import { SourceFilterButtons } from "../scenarios/SourceFilterButtons";
+import { ScenarioHelpButton } from "../scenarios/MapHelp";
 import { ScenarioTable } from "../scenarios/ScenarioTable";
 import { ScenarioToolbar, useStorageNews } from "../scenarios/ScenarioToolbar";
 import { ScenarioViewer } from "../scenarios/ScenarioViewer";
@@ -49,15 +51,6 @@ export function PlanViewerScreen(props: {
   }
   return (
     <div class="screen fp-screen">
-      <p class="screen__lead">
-        A <strong>scenario</strong> is a folder with a <code>&lt;name&gt;.scnr</code> file that
-        lists everything in it. It has three sections of elements: the Blueprint (the building), the
-        Library in <code>lib/</code> (furnishings, people, dialogue, tasks, schedules, quizzes) and
-        the Manifest in <code>cfg/</code>, which says how each variant uses the Library. Create one
-        from scratch, or press Copy on any scenario to get your own, kept in{" "}
-        <code>content/user/&lt;name&gt;/</code> or in this browser. Inspect opens one to view or
-        edit.
-      </p>
       <NewScenario services={services} onNote={setNote} onChanged={bump} />
       {note ? (
         <p class="muted" aria-live="polite">
@@ -109,6 +102,10 @@ function NewScenario(props: {
         >
           Create scenario
         </button>
+        <a class="ui-button" href={hrefFor("play")}>
+          Open to Play
+        </a>
+        <ScenarioHelpButton modals={services.modals} />
       </ScenarioToolbar>
       {naming === undefined ? null : (
         <NameForm
@@ -124,7 +121,7 @@ function NewScenario(props: {
   );
 }
 
-/** Inspect, Copy, and for your own scenarios Move to folder and Delete (asks twice). */
+/** Inspect, Copy, and for your own scenarios Move to folder and Delete (held). */
 function RowActions(props: {
   readonly row: ScenarioSummary;
   readonly services: AppServices;
@@ -132,7 +129,6 @@ function RowActions(props: {
   readonly onChanged: () => void;
 }): JSX.Element {
   const { row } = props;
-  const [confirming, setConfirming] = useState(false);
   const [copying, setCopying] = useState(false);
   const copy = (): void => {
     setCopying(true);
@@ -165,24 +161,17 @@ function RowActions(props: {
       </button>
       <MoveButton {...props} />
       {row.source === "user" ? (
-        <button
-          type="button"
-          class="ui-button"
+        <HoldButton
           aria-label={`Delete ${row.name}`}
-          onClick={() => {
-            if (!confirming) {
-              setConfirming(true);
-              return;
-            }
-            setConfirming(false);
+          onHold={() => {
             void deleteScenario(props.services.storage, row).then((message) => {
               if (message) props.onNote(message);
               props.onChanged();
             });
           }}
         >
-          {confirming ? "Click again to delete" : "Delete"}
-        </button>
+          Delete
+        </HoldButton>
       ) : null}
     </span>
   );

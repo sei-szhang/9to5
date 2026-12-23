@@ -1,13 +1,15 @@
 import type { JSX } from "preact";
 import { useMemo, useState } from "preact/hooks";
 import { PuzzlePreview } from "../../game";
-import { gameLabel, isMinigameType, rulesOf, SHARED_BANKS, type PeopleBank } from "../../workweek";
+import { isMinigameType, rulesOf, SHARED_BANKS, type PeopleBank } from "../../workweek";
 import { validateFile } from "./validate-file";
 import { Verdict } from "./Verdict";
 
 interface Puzzle {
   readonly id: string;
   readonly difficulty?: string;
+  /** One of the game's own levels, listed beside a scenario's. */
+  readonly builtIn?: boolean;
 }
 
 /** The coworkers of the scenario's people bank, or none when there is no readable one. */
@@ -70,6 +72,7 @@ function LevelPlayer(props: {
           {shown.map((p) => (
             <option key={p.id} value={p.id}>
               {p.difficulty ? `${p.id} (${p.difficulty})` : p.id}
+              {p.builtIn ? " · built in" : ""}
             </option>
           ))}
         </select>
@@ -85,9 +88,14 @@ function LevelPlayer(props: {
   );
 }
 
+/** The levels built into the game for one game type (SCR-760), or none. */
+const builtInLevels = (gameType: string): readonly Puzzle[] =>
+  SHARED_BANKS.find((b) => b.gameType === gameType)?.puzzles ?? [];
+
 /**
- * The Preview tab of a puzzle bank (SCR-651): pick a puzzle and play it. It plays the text in the
- * editor, saved or not, and shows what to fix when that text does not match the bank's schema.
+ * The Preview tab of a game (SCR-651): pick a level and play it. It plays the text in the editor,
+ * saved or not, and shows what to fix when that text does not match the bank's schema. A scenario's
+ * own levels come first, then the built-in ones.
  */
 export function PuzzlePreviewTab(props: {
   readonly name: string;
@@ -99,42 +107,37 @@ export function PuzzlePreviewTab(props: {
   const people = useMemo(() => peopleOf(props.texts), [props.texts]);
   if (!verdict.ok) return <Verdict verdict={verdict} />;
   const bank = JSON.parse(text ?? "") as { gameType: string; puzzles: readonly Puzzle[] };
+  const ids = new Set(bank.puzzles.map((p) => p.id));
+  const builtIn = builtInLevels(bank.gameType)
+    .filter((p) => !ids.has(p.id))
+    .map((p) => ({ ...p, builtIn: true }));
   return (
     <div class="scn-pane">
-      <LevelPlayer gameType={bank.gameType} levels={bank.puzzles} people={people} />
+      <p class="muted">
+        This scenario's levels are used instead of the built-in ones of the same difficulty.
+      </p>
+      <LevelPlayer
+        gameType={bank.gameType}
+        levels={[...bank.puzzles, ...builtIn]}
+        people={people}
+      />
     </div>
   );
 }
 
-/** The levels built into the game (SCR-760): any scenario's tasks can draw from them. */
-export function SharedLevelsTab(props: {
+/** The Preview tab of a game with no levels of the scenario's own: the built-in ones. */
+export function BuiltInPreviewTab(props: {
+  readonly gameType: string;
   readonly texts: ReadonlyMap<string, string>;
 }): JSX.Element {
-  const [game, setGame] = useState(SHARED_BANKS[0]?.gameType ?? "");
   const people = useMemo(() => peopleOf(props.texts), [props.texts]);
-  const bank = SHARED_BANKS.find((b) => b.gameType === game);
   return (
     <div class="scn-pane">
-      <p class="muted">
-        Every scenario has 10 easy, 10 medium and 10 hard levels of each game. A minigame task only
-        names the game and the difficulty.
-      </p>
-      <label class="scn-scnr__field mg-preview__pick">
-        <span>Game</span>
-        <select
-          value={game}
-          onChange={(e) => {
-            setGame(e.currentTarget.value);
-          }}
-        >
-          {SHARED_BANKS.map((b) => (
-            <option key={b.gameType} value={b.gameType}>
-              {gameLabel(b.gameType)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <LevelPlayer key={game} gameType={game} levels={bank?.puzzles ?? []} people={people} />
+      <LevelPlayer
+        gameType={props.gameType}
+        levels={builtInLevels(props.gameType)}
+        people={people}
+      />
     </div>
   );
 }

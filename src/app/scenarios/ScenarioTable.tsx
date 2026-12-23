@@ -8,7 +8,7 @@ export const SOURCE_LABEL: Readonly<Record<ScenarioSource, string>> = {
   user: "User",
 };
 
-const LOCATION_LABEL = { disk: "Local file", browser: "Browser cache" } as const;
+const STORAGE_LABEL = { disk: "Local file", browser: "Browser cache" } as const;
 
 /** 950 B, 12 KB, 3.4 MB. */
 export function formatBytes(n: number): string {
@@ -41,6 +41,8 @@ export function ScenarioTable(props: {
   readonly caption?: string;
 }): JSX.Element {
   const { lobby } = props;
+  // Only your own scenarios are stored somewhere worth naming.
+  const storage = props.rows.some((r) => r.source === "user");
   return (
     <div class="scn-table-wrap">
       <table class={lobby ? "scn-table scn-table--lobby" : "scn-table"}>
@@ -49,7 +51,7 @@ export function ScenarioTable(props: {
           <tr>
             <th scope="col">Scenario</th>
             <th scope="col">Source</th>
-            <th scope="col">Location</th>
+            {storage ? <th scope="col">Storage</th> : null}
             <th scope="col">Floors</th>
             <th scope="col" class="scn-table__el scn-section--blueprint">
               Blueprint
@@ -73,9 +75,11 @@ export function ScenarioTable(props: {
               <td data-label="Source">
                 {row.premade && row.source === "preset" ? PREMADE_LABEL : SOURCE_LABEL[row.source]}
               </td>
-              <td data-label="Location">{row.location ? LOCATION_LABEL[row.location] : "–"}</td>
+              {storage ? (
+                <td data-label="Storage">{row.location ? STORAGE_LABEL[row.location] : "–"}</td>
+              ) : null}
               <td data-label="Floors">{row.floors ?? "–"}</td>
-              <BlueprintCell row={row} />
+              <BlueprintCell row={row} named={lobby === undefined} />
               {COUNTED.map((c) => (
                 <CountCell key={c.id} row={row} group={c.id} label={c.label} />
               ))}
@@ -126,16 +130,27 @@ function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
   );
 }
 
-function BlueprintCell(props: { readonly row: ScenarioSummary }): JSX.Element {
+/** ✓ or –; in the Scenario Inspector (`named`), the building's name when the blueprint gives one. */
+function BlueprintCell(props: {
+  readonly row: ScenarioSummary;
+  readonly named: boolean;
+}): JSX.Element {
   const present = props.row.elements.blueprint.present;
+  const name = props.named && present ? props.row.building : undefined;
   return (
     <td
       class={`scn-table__el scn-table__el--${present ? "yes" : "no"}`}
       data-label="Blueprint"
       title={`Blueprint: ${present ? "present" : "missing"}`}
     >
-      <span aria-hidden="true">{present ? "✓" : "–"}</span>
-      <span class="visually-hidden">{present ? "present" : "missing"}</span>
+      {name === undefined ? (
+        <>
+          <span aria-hidden="true">{present ? "✓" : "–"}</span>
+          <span class="visually-hidden">{present ? "present" : "missing"}</span>
+        </>
+      ) : (
+        <span class="scn-table__building">{name}</span>
+      )}
     </td>
   );
 }

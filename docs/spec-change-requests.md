@@ -2220,6 +2220,17 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human request.
 - Impact on other modules / phases: none without the field.
 
+## SCR-1100: Auto play works only for the objectives
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (auto play and hints).
+- Change: auto play and hints no longer collect every point. They do what the objectives, bonus
+  goals and each day's main tasks need, and leave out other tasks and the games of objects. The
+  button reads "Auto play" and asks to confirm on a run's first start.
+- Reason: human request.
+- Impact on other modules / phases: a week played by auto play ends with fewer points.
+
 ## SCR-1130: Leaving a run asks first
 
 - Date / milestone: 2026-12-23 / feedback wave.

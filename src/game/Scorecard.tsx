@@ -330,7 +330,7 @@ function ScoreTable(props: {
 function AutoPlayNote({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
   return run?.autoplayed ? (
     <p class="scorecard__banked" role="status">
-      Auto play was used: this run earns no EP and sets no records.
+      Auto play was used: EP and PP from this run are not recorded.
     </p>
   ) : null;
 }

@@ -33,8 +33,7 @@ function body(g: Playtest, reach: (run: WorkWeekRun) => ReadonlySet<string>): Au
         return g.canUseComputer();
       case "coworker":
         return g.canTalkTo(step.coworkerId);
-      case "object":
-      case "game": {
+      case "object": {
         const s = g.scene.pickups.find((x) => x.id === step.placementId);
         return !!s && s.floorId === g.floorId() && g.distanceTo(s.position) <= 1.8;
       }
@@ -57,7 +56,7 @@ function body(g: Playtest, reach: (run: WorkWeekRun) => ReadonlySet<string>): Au
     walk: (step) => {
       if (step.kind === "computer") g.walkToComputer();
       else if (step.kind === "coworker") g.walkToCoworker(step.coworkerId);
-      else if (step.kind === "object" || step.kind === "game") g.walkToPickup(step.placementId);
+      else if (step.kind === "object") g.walkToPickup(step.placementId);
       else if (step.kind === "room") g.walkToRoom(step.room.floorId, step.room.spaceId);
     },
     walking: () => false,

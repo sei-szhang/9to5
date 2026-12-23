@@ -121,7 +121,9 @@ Settings screens. The Scenario Inspector and Editor keep their size. The main me
 At ≤ 640 px wide or ≤ 480 px high: one closer set of text sizes (about 11 px at the smallest, small
 headings), tight padding, small avatar and minimap, camera buttons three to a row, unlabeled social
 bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between
-the popup lines, controls ≥ 32 px. Toasts sit under the stat box, beside the minimap, and mail and
+the popup lines, controls ≥ 24 px with little room around the text (close buttons 26 px),
+each task a block of its own on upright phones so that nothing is cut off, the clock bar 14 rem wide
+and clear of the right edge. Toasts sit under the stat box, beside the minimap, and mail and
 reward toasts wait while a window is open. Tables of scenarios become cards. iOS is kept from
 enlarging text or zooming into a focused field. Nothing may overflow the window
 (`tools/smoke-mobile.mjs` checks this).

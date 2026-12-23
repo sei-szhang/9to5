@@ -113,7 +113,8 @@ export function socialAwardNotice(run: WorkWeekRun, award: SocialAward): string 
 
 /** The text of the notification for exploring a room or a whole floor. */
 export function discoveryNotice(d: Discovered): string {
-  return `${d.kind === "room" ? "New room" : "Floor explored"}: +${String(d.ep)} EP.`;
+  const what = d.kind === "floor" ? "Floor explored" : `Found ${d.room ?? "a room"}`;
+  return `${what}: +${String(d.ep)} EP.`;
 }
 
 /** The text of the notification when doors or floors unlock, by time or as a reward. */

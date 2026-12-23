@@ -63,7 +63,13 @@ import {
   type MapCommand,
   type MapSources,
 } from "./map-info";
-import { GreetingWatcher, inSameRoom, NEUTRAL_COLOR, type AccessState } from "../workweek";
+import {
+  GreetingWatcher,
+  inSameRoom,
+  PeerGreetings,
+  NEUTRAL_COLOR,
+  type AccessState,
+} from "../workweek";
 import {
   connectorStates,
   doorFrames,
@@ -71,8 +77,6 @@ import {
   floorStatus,
   knownFloorAccess,
   landingKey,
-  lookThroughWindows,
-  windowedRooms,
   type FloorStatus,
 } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
@@ -299,6 +303,8 @@ export interface SessionOptions {
   readonly start?: { readonly floorId: string; readonly roomId: string } | "random" | undefined;
   /** Real minutes per workday (settings `game.dayLengthMinutes`); undefined = no clock. */
   readonly dayLengthMinutes?: number | undefined;
+  /** Game speed (SCR-1110): 1 is normal. Change it in a run with `setSpeed`. */
+  readonly speed?: number | undefined;
   readonly onHud: (hud: HudState) => void;
   readonly onNotice: (text: string) => void;
   /** Opens the computer station's screen (issue #40). */
@@ -313,6 +319,8 @@ export interface SessionOptions {
   readonly onSound?: (sound: SessionSound) => void;
   /** A coworker who greets says hello to the player (once a day each, SCR-170). */
   readonly onGreet?: (coworkerId: string) => void;
+  /** A coworker says hello to another one on the player's floor (SCR-1111). */
+  readonly onPeerGreet?: (coworkerId: string, text: string) => void;
   /** Coworkers in the player's room: seeing one reveals their personality type (SCR-670). */
   readonly onSee?: (coworkerIds: readonly string[]) => void;
   /** The player uses a spot (talks to a coworker) within reach. */
@@ -442,6 +450,7 @@ export class GameSession {
     this.station = placed.station;
     this.models = prepared.models;
     this.floorLoadMs = prepared.loadMs;
+    this.speed = options.speed ?? 1;
     // The start floor was checked with the scenario.
     this.checkedFloors.add(spawn.floorId);
     this.sim = createSimulation(placed.spec, this.models, {
@@ -606,6 +615,13 @@ export class GameSession {
   }
 
   /** Pauses or resumes the simulation (pause menu, doc 08 §2). */
+  /** How fast the world runs from now on (SCR-1110). */
+  setSpeed(speed: number): void {
+    this.speed = speed;
+  }
+
+  private speed = 1;
+
   setPaused(on: boolean): void {
     this.paused = on;
     if (!on) this.loop.resume();
@@ -785,8 +801,23 @@ export class GameSession {
     const t = this.sim.playerTransform();
     const player = { floorId: t.floorId, roomId: this.sim.currentRoom()?.id, position: t.pos };
     for (const id of this.greetings.update(this.day, player, scene.walkers.poses().values())) {
+      this.peers?.hold(id, this.sim.gameSeconds);
       onGreet(id);
     }
+  }
+
+  private peers: PeerGreetings | undefined;
+
+  /** Coworkers who come to see each other say hello, in bubbles only (SCR-1111). */
+  private checkPeerGreetings(): void {
+    const scene = this.options.scene;
+    const onPeerGreet = this.options.onPeerGreet;
+    if (!scene || !onPeerGreet || this.dayOver) return;
+    this.peers ??= new PeerGreetings(scene.peers);
+    const floorId = this.sim.model.floorId;
+    const here = [...scene.walkers.poses().values()].filter((p) => p.floorId === floorId);
+    for (const g of this.peers.update(this.day, this.sim.gameSeconds, here))
+      onPeerGreet(g.from, g.text);
   }
 
   /**
@@ -838,12 +869,9 @@ export class GameSession {
       model.floorId,
       shownRooms(model, this.sim.doors.metOn(model.floorId), room),
     );
-    const seen = windowedRooms(model);
     this.renderer.setHiddenRooms(
       new Set(
-        model.geometry.slabs
-          .filter((s) => s.enclosed && !shown.has(s.roomId) && !seen.has(s.roomId))
-          .map((s) => s.roomId),
+        model.geometry.slabs.filter((s) => s.enclosed && !shown.has(s.roomId)).map((s) => s.roomId),
       ),
     );
   }
@@ -882,17 +910,17 @@ export class GameSession {
     } else {
       this.continueHold(now);
       const t0 = performance.now();
-      const { steps } = this.loop.frame(now);
+      const { steps } = this.loop.frame(now, this.speed);
       if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
       this.stepWalkers(steps / this.sim.config.tickHz);
       this.checkGreetings();
+      this.checkPeerGreetings();
       this.checkSightings();
       this.checkRoom();
     }
     this.syncFloor();
     this.syncDoors();
     if (this.options.access) encounterAccess(this.discovery, this.options.access, this.sim);
-    lookThroughWindows(this.discovery, this.sim);
     this.countWalk();
     for (const n of this.sim.notices.splice(0)) this.options.onNotice(n);
     const snaps = this.sim.snapshots();
@@ -900,7 +928,8 @@ export class GameSession {
     if (near) this.discovery.encounter([landingKey(this.sim.model.floorId, near.connectorId)]);
     this.syncLocks();
     this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
-    const dt = this.frameDt(now);
+    // What is animated on screen keeps pace with the world.
+    const dt = this.frameDt(now) * this.speed;
     this.updateFirstPerson(blocked ? 0 : dt);
     if (this.chatAim) {
       const c = this.viewCone();

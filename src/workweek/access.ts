@@ -188,6 +188,15 @@ export class AccessState {
     );
   }
 
+  /** What accepting `taskId` opens right now, to say with its offer (SCR-1132). */
+  acceptText(taskId: string): string | undefined {
+    const doors = [...this.locks.values()].filter(
+      (l) => l.onAccept === taskId && !this.open.has(l.id),
+    ).length;
+    if (doors === 0) return undefined;
+    return `Accepting it unlocks the ${doors > 1 ? "doors" : "door"}.`;
+  }
+
   /** Unlocks the doors that wait for `taskId` to be accepted. */
   accepted(taskId: string): Unlocked | undefined {
     const ids = [...this.locks.values()].filter((l) => l.onAccept === taskId).map((l) => l.id);

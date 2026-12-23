@@ -72,8 +72,10 @@ label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow 
 - **Walking path.** While a walk ordered by a click or a map is under way, the destination has a
   small accent ring and a faint dotted line leads there; dots disappear behind the player, and
   both go when the walk stops or arrives.
-- **Window doors.** A glazed leaf has a clear pane from 0.95 to 1.85 m. Rooms with such a door are
-  never shaded or emptied; coming within 3.5 m of the door explores them for the maps.
+- **Window doors.** A glazed leaf has a clear pane from 0.95 to 1.85 m. Its room hides like any other,
+  except for a wedge of floor seen from the door (about 3.5 m deep, widening by 1 m on each side,
+  made shallower where the room is small): the wedge is not shaded, and furniture and people standing
+  in it are drawn. Looking through explores nothing.
 - **Wall joints.** A wall end that meets another stops 4 mm short of the other wall's outer face, so
   no two faces share a plane and flicker.
 
@@ -113,12 +115,12 @@ instead. Faded walls take no clicks.
 view cone and symbols; a dark block above shows floor and room. When a task goal waits on another
 floor, a corner badge shows "?" with ▲ (above) and/or ▼ (below). Click opens the full map.
 
-**Full map** (M or Tab): one floor, floor buttons with status dots (green unlocked: visited or
-announced; yellow unknown; red locked and met; with more than four floors a dropdown that says
-"(unknown)" or "(locked)" instead), room search over all floors, live player and cone.
+**Full map** (M or Tab): one floor, a floor dropdown however many floors there are (it says
+"(unknown)" for a floor not yet visited or announced and "(locked)" for one locked and met),
+room search over all floors, live player and cone.
 A floor not yet visited shows only its silhouette (the rooms filled in one color: no walls, labels
-or symbols) and its task goals; nothing on it can be picked. A floor button with a task goal carries
-a "?" badge.
+or symbols) and its task goals; nothing on it can be picked. A floor with a task goal has a "?" after
+its name in the dropdown.
 
 **Task goals** (yellow disc with "?", legend "Task goal") mark exactly what has a "?" overhead
 ([05-gameplay.md](05-gameplay.md) §10): a talk or delivery target (followed as they walk), an item

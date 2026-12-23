@@ -509,6 +509,13 @@ day's PP goal asks for more than they pay, auto play takes only as many other ta
 an "any N of these" day it works on the N easiest goals. A variant with no objectives has nothing
 to aim at, so auto play still does all of its work.
 
+## D-1160: When coworkers greet each other
+
+A greeting starts when one comes into sight of another, not while they merely stay in sight, so
+neighbors do not chatter. One bubble per encounter (no reply), the same two at most once per game
+hour. Coworkers without `greets` take part too, since that flag is about greeting the player. An old
+stored day length is not mapped to a speed: it meant something else (clock only).
+
 ## D-1190: One mesh per moving part
 
 A person is six meshes (torso, head, two arms, two legs) with vertex colors instead of one mesh per

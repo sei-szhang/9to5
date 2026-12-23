@@ -2220,6 +2220,37 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human request.
 - Impact on other modules / phases: none without the field.
 
+## SCR-1090: Compact controls on phones
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md (phones). Supersedes the 32 px tap targets of SCR-961.
+- Change: on phones controls are at least 24 px (close buttons 26 px) with less padding, the minimap's
+  buttons are 24 px, each task in the task list is a block instead of a table row on upright phones, and the clock bar stops short of the right edge.
+- Reason: human request (still too much padding on a real phone).
+- Impact on other modules / phases: smaller tap targets. Not tested on real iOS.
+
+## SCR-1091: The map's floors are always a dropdown
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (full map). Supersedes the floor buttons of SCR-771.
+- Change: any building with two floors or more has a floor dropdown, without status dots.
+- Reason: human request.
+- Impact on other modules / phases: the segmented control lost its unused dot and badge. The user
+  manual is updated with the end-of-wave refresh.
+
+## SCR-1092: Less text
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none.
+- Change: the main menu has no tagline; the map's explore bar is labeled "Explored" only; the notice
+  for a new room reads "Found <room>: +N EP." instead of "New room"; the lobby's "Just Play" button
+  reads "Random play".
+- Reason: human request.
+- Impact on other modules / phases: none.
+
 ## SCR-1120: Collectible and minigame sounds
 
 - Date / milestone: 2026-12-23 / testing feedback.
@@ -2248,6 +2279,26 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   button reads "Auto play" and asks to confirm on a run's first start.
 - Reason: human request.
 - Impact on other modules / phases: a week played by auto play ends with fewer points.
+
+## SCR-1110: A game speed setting replaces the day length
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 03-data-model.md (settings), 05-gameplay.md, 06-screens-and-editor.md.
+- Change: `game.dayLengthMinutes` (1–60) is replaced by `game.speed` (five steps, ×0.6 to ×1.4,
+  default normal). The factor scales the whole world's time, not only the clock, and can be changed
+  in a run. A stored day length is dropped, so those players start at normal.
+- Reason: human request; a faster clock without faster walking could make a scenario impossible.
+- Impact on other modules / phases: none on scenarios.
+
+## SCR-1111: Coworkers greet each other
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (greeting coworkers), 05-gameplay.md.
+- Change: bubble-only hellos between coworkers, from the greeting pools, by first name.
+- Reason: human request.
+- Impact on other modules / phases: none on data formats.
 
 ## SCR-1122: The audio preview lists music and sounds apart
 
@@ -2279,3 +2330,35 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   synthesized by `tools/make-music.mjs`. SCR-821 had all music coming from other AIs.
 - Reason: human request.
 - Impact on other modules / phases: the built file grows by about 2.5 MB.
+
+## SCR-1130: Leaving a run asks first
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §1.
+- Change: going back during a scenario run asks "Leave this run?" (Leave anyway, Stay) and holds the
+  game; closing or reloading the tab brings up the browser's own question. iOS Safari has no such
+  question for a closed or reloaded tab.
+- Reason: human feedback; a stray Back lost the run.
+- Impact on other modules / phases: `app`, `game` (a `held` prop on the play screen).
+
+## SCR-1131: A window door shows only a little of its room
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; 07-world-rendering-camera.md (replaces the part of
+  SCR-974 that showed the whole room).
+- Change: a room with a window door hides like any other, except for a wedge seen from the door.
+  Looking through it no longer marks the room explored.
+- Reason: human feedback; Launch Week's kitchen was visible from outside.
+- Impact on other modules / phases: `world` geometry, `render`, `game`; no data format change.
+
+## SCR-1132: An offer says it opens a door
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §6.
+- Change: the offer of a task named in a locked door's `unlocksOnAccept` says "Accepting it unlocks
+  the door."
+- Reason: human asked for it (Launch Week, "Say hello to Nell").
+- Impact on other modules / phases: `workweek`, `game`.

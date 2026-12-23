@@ -32,6 +32,8 @@ import {
   accessNames,
   checkInNotice,
   GreetingWatcher,
+  PeerGreetings,
+  type PeerGreeting,
   inSameRoom,
   itemMarks,
   WorkWeekRun,
@@ -125,6 +127,9 @@ export class Playtest {
   /** Every greeting so far, in order: who, on which day, and the line shown (SCR-170). */
   readonly greetings: { readonly id: string; readonly day: number; readonly text: string }[] = [];
   private readonly greetWatcher: GreetingWatcher;
+  /** What coworkers said to each other (SCR-1111). */
+  readonly peerGreetings: (PeerGreeting & { readonly day: number; readonly at: number })[] = [];
+  private readonly peers: PeerGreetings;
   private readonly queue = new CommandQueue();
   readonly models: FloorModelCache;
   private readonly dayLengthMinutes: number;
@@ -147,6 +152,7 @@ export class Playtest {
     if (!scene) throw new Error("The scenario has no start computer.");
     this.scene = scene;
     this.greetWatcher = new GreetingWatcher(scene.greeters);
+    this.peers = new PeerGreetings(scene.peers);
     this.models = new FloorModelCache(scenario.world.spec);
     const labels = new Map<string, string>();
     for (const f of scenario.plan.floors)
@@ -306,8 +312,12 @@ export class Playtest {
       this.scene.walkers.poses().values(),
     )) {
       const text = this.run.greetingLine(id)?.text;
+      this.peers.hold(id, this.sim.gameSeconds);
       if (text) this.greetings.push({ id, day: this.day, text });
     }
+    const here = [...this.scene.walkers.poses().values()].filter((x) => x.floorId === p.floorId);
+    for (const g of this.peers.update(this.day, this.sim.gameSeconds, here))
+      this.peerGreetings.push({ ...g, day: this.day, at: this.sim.gameSeconds });
   }
 
   /** A coworker's live pose (room, position, facing, walking) and whether a talk holds them. */

@@ -57,6 +57,8 @@ interface AssistProps {
   readonly scene: SessionScene | undefined;
   readonly run: WorkWeekRun | undefined;
   readonly seed: number;
+  /** Game speed: auto play acts in step with it (SCR-1110). */
+  readonly speed: number;
   readonly session: { current: GameSession | undefined };
   readonly screen: AssistScreen;
   /** Puts away the window auto play or a hint was asked for in. */
@@ -95,7 +97,7 @@ function useAutoPlay(
   setActive: (on: boolean) => void,
   plan: { readonly current: WeekPlan | undefined },
   screen: { readonly current: AssistScreen },
-  props: Pick<AssistProps, "scenario" | "scene" | "run" | "session">,
+  props: Pick<AssistProps, "scenario" | "scene" | "run" | "session" | "speed">,
 ): string {
   const { scenario, run, session } = props;
   const [doing, setDoing] = useState("");
@@ -122,7 +124,7 @@ function useAutoPlay(
     const think = (): void => {
       if (!screen.current.dayEnd && !screen.current.busy) run.think("autoplay");
     };
-    const timer = setInterval(tick, TICK_MS);
+    const timer = setInterval(tick, TICK_MS / props.speed);
     const first = setTimeout(think, FIRST_THOUGHT_MS);
     const thoughts = setInterval(think, THOUGHT_MS);
     return () => {
@@ -131,7 +133,7 @@ function useAutoPlay(
       clearInterval(thoughts);
       setDoing("");
     };
-  }, [active, run]);
+  }, [active, run, props.speed]);
 
   return doing;
 }

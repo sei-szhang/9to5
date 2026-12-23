@@ -7,6 +7,7 @@ import {
   type DynamicDoor,
   type WorldConfig,
   type FloorModel,
+  type PlanMesh,
   type PropKind,
   type WindowConfig,
   type WindowPlacement,
@@ -43,7 +44,13 @@ import { PictureMeshes } from "./pictures";
 import { CollectibleSprites, type CollectibleVisual } from "./collectibles";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
-import { FurnishingLayer, type SceneDecor, type SurfaceFinishes } from "./furnishings";
+import {
+  FurnishingLayer,
+  type SceneDecor,
+  type SurfaceFinishes,
+  concealed,
+  type RoomViews,
+} from "./furnishings";
 import { seesFigure } from "./sight";
 import type { CoworkerBadge } from "./badge";
 import { drawSpeech } from "./speech";
@@ -242,6 +249,7 @@ class ThreeRenderer implements RenderHandle {
   private roomOverlays = new Map<string, THREE.Mesh>();
   private propRooms: { mesh: THREE.InstancedMesh; rooms: readonly (string | undefined)[] }[] = [];
   private hiddenRooms: ReadonlySet<string> = new Set();
+  private views: RoomViews = new Map();
   private doorPoints: readonly Vec2[] = [];
   private cuts = new Float32Array(0);
   private elevation = 0;
@@ -399,6 +407,8 @@ class ThreeRenderer implements RenderHandle {
     this.addFloorLabels(group, model);
     this.addDoors(group, g.doors, model.config, finishes);
     this.addDoorFrames(group, g.doors, model.config);
+    this.views = new Map(g.slabs.map((s) => [s.roomId, s.views]));
+    this.furnish.setHidden(this.hiddenRooms, this.views);
     this.addRoomOverlays(group, g.slabs);
     this.addProps(group, g.props);
     for (const p of plaqueMeshes(g.plaques, this.elevation)) group.add(p);
@@ -691,7 +701,7 @@ class ThreeRenderer implements RenderHandle {
 
   setHiddenRooms(hidden: ReadonlySet<string>): void {
     this.hiddenRooms = hidden;
-    this.furnish.setHidden(hidden);
+    this.furnish.setHidden(hidden, this.views);
     this.useMarks?.setHidden(hidden);
     this.collectibleSprites?.setHidden(hidden);
     this.pictures?.setHidden(hidden);
@@ -701,7 +711,9 @@ class ThreeRenderer implements RenderHandle {
     for (const { mesh, rooms } of this.propRooms) {
       const base = mesh.userData.matrices as THREE.Matrix4[];
       rooms.forEach((room, i) => {
-        mesh.setMatrixAt(i, room !== undefined && hidden.has(room) ? zero : (base[i] ?? m));
+        const at = (mesh.userData.anchors as Vec2[])[i];
+        const out = room !== undefined && at !== undefined;
+        mesh.setMatrixAt(i, out && concealed(hidden, this.views, room, at) ? zero : (base[i] ?? m));
       });
       mesh.instanceMatrix.needsUpdate = true;
     }
@@ -1005,7 +1017,7 @@ class ThreeRenderer implements RenderHandle {
     });
     for (const s of slabs) {
       if (!s.enclosed) continue;
-      const mesh = new THREE.Mesh(planGeometry([s], this.elevation + 0.012), material);
+      const mesh = new THREE.Mesh(planGeometry([shade(s)], this.elevation + 0.012), material);
       mesh.visible = this.hiddenRooms.has(s.roomId);
       mesh.renderOrder = 1;
       this.roomOverlays.set(s.roomId, mesh);
@@ -1075,6 +1087,19 @@ class ThreeRenderer implements RenderHandle {
     });
     this.floorGroup = new THREE.Group();
   }
+}
+
+/** A hidden room's shade, with a hole for each view through a window door (SCR-1131). */
+function shade(slab: FloorModel["geometry"]["slabs"][number]): PlanMesh {
+  if (slab.views.length === 0) return slab;
+  const points = (p: readonly Vec2[]): THREE.Vector2[] =>
+    p.map(([x, z]) => new THREE.Vector2(x, z));
+  const outline: Vec2[] = [];
+  for (let i = 0; i < slab.positions.length; i += 2)
+    outline.push([slab.positions[i] ?? 0, slab.positions[i + 1] ?? 0]);
+  const all = [...outline, ...slab.views.flat()];
+  const faces = THREE.ShapeUtils.triangulateShape(points(outline), slab.views.map(points));
+  return { positions: Float32Array.from(all.flat()), indices: Uint32Array.from(faces.flat()) };
 }
 
 /** The land around the building, shown in first person only: what the windows look out on. */

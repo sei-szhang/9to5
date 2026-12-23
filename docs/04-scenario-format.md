@@ -370,8 +370,8 @@ look: doc 07 §6.
 Door leaves take the default wood color unless `defaultDoorColor` or an entry of `doorColors`
 (`connectionId`, `color` as `#RRGGBB`) names another. Openings and elevator doors have no leaf to
 paint. A blueprint connection of kind `window-door` is a single door with a window in it: it opens,
-locks and is named by Access like any door, and the room behind it shows through the window even
-while the door is shut or locked.
+locks and is named by Access like any door, and a little of the room behind it shows through the
+window while the door is shut or locked.
 
 ## References and coordinates
 
@@ -487,6 +487,7 @@ A coworker placement may add `"greets": true`. Once per game day that coworker s
 - The line is drawn from the dialogue bank line pools with `"use": "greeting"` for the person, or else for their personality (all such pools are merged). Each greeter needs at least one of them with lines.
 - Every greeting says the player's first name. A line that does not hold it (write `{first}` to place it) starts with it, as "Juno! Good shoes today."
 - A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
+- Coworkers also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` are used (dated lines are hints for the player). `{first}`, `{last}` and `{player}` then name the coworker greeted, and a line without their first name starts with it.
 
 ## Validation beyond JSON Schema
 

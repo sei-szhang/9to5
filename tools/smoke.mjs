@@ -502,13 +502,28 @@ try {
   // A floor not been to shows only its outline (SCR-1041): the player just arrived upstairs, so the third is new.
   await page.keyboard.press("KeyM");
   await map.waitFor({ timeout: TIMEOUT });
-  await map.getByText("Floor 3", { exact: true }).click();
+  await map.getByRole("combobox", { name: "Floor" }).selectOption({ index: 2 });
   await map.getByRole("img", { name: /not visited yet/ }).waitFor({ timeout: TIMEOUT });
   await map.getByText(/Floor status:/).waitFor({ timeout: TIMEOUT });
   await shot("3k-map-undiscovered");
   // The Close button, not Esc: an earlier step can leave the Menu open, which takes Esc first.
   await map.getByRole("button", { name: /^Close/ }).click();
   await map.waitFor({ state: "detached", timeout: TIMEOUT });
+
+  await begin("back during a run");
+  // Back asks first and Stay keeps the run, however often; leaving goes where Back led (SCR-1130).
+  const leave = page.getByRole("dialog", { name: "Leave this run?" });
+  const runUrl = page.url();
+  for (let i = 0; i < 2; i += 1) {
+    await page.goBack();
+    await leave.getByRole("button", { name: "Stay" }).click();
+    await leave.waitFor({ state: "detached", timeout: TIMEOUT });
+    if (page.url() !== runUrl) throw new Error(`Stay left the run: ${page.url()}`);
+  }
+  await page.goBack();
+  await leave.getByRole("button", { name: "Leave anyway" }).click();
+  await page.waitForURL(/#\/play$/, { timeout: TIMEOUT });
+  await page.locator(".play").waitFor({ state: "detached", timeout: TIMEOUT });
 
   await begin("scenario editor");
   await page.goto(`${PAGE_URL}#/plans`);

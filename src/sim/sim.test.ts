@@ -243,4 +243,17 @@ describe("FixedStepLoop", () => {
     loop.resume();
     expect(loop.frame(9000).steps).toBe(0);
   });
+
+  it("runs the world faster or slower by the game speed", () => {
+    for (const [speed, steps] of [
+      [0.6, 18],
+      [1, 30],
+      [1.4, 42],
+    ] as const) {
+      const loop = new FixedStepLoop(newSim(), new CommandQueue());
+      let total = 0;
+      for (let ms = 0; ms <= 1001; ms += 1000 / 60) total += loop.frame(ms, speed).steps;
+      expect(Math.abs(total - steps)).toBeLessThanOrEqual(1);
+    }
+  });
 });

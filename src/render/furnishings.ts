@@ -2,7 +2,7 @@ import type { FloorModel } from "../world";
 import type { PictureVisual } from "./pictures";
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { onDay, type PersonLookInput, type Vec2, type WeekdayKey } from "../core";
+import { onDay, polygonContains, type PersonLookInput, type Vec2, type WeekdayKey } from "../core";
 import type { WindowConfig } from "../world";
 import { Character } from "./character";
 import { drawBadge, type CoworkerBadge } from "./badge";
@@ -190,6 +190,19 @@ interface PersonView {
   unseen: boolean;
 }
 
+/** By room id, the floor seen through its window doors (SCR-1131). */
+export type RoomViews = ReadonlyMap<string, readonly (readonly Vec2[])[]>;
+
+/** Whether something at `at` in `roomId` is out of sight: a hidden room, away from any window. */
+export function concealed(
+  hidden: ReadonlySet<string>,
+  views: RoomViews,
+  roomId: string,
+  at: Vec2,
+): boolean {
+  return hidden.has(roomId) && !(views.get(roomId) ?? []).some((v) => polygonContains(v, at));
+}
+
 /** Draws a scenario's furnishings and coworkers on the loaded floor (SCR-033). */
 export class FurnishingLayer {
   readonly group = new THREE.Group();
@@ -207,6 +220,7 @@ export class FurnishingLayer {
   private readonly markMaterials = new MarkMaterials(false);
   private badges = new Map<string, CoworkerBadge | undefined>();
   private hidden: ReadonlySet<string> = new Set();
+  private views: RoomViews = new Map();
 
   /** Sets the scenario and parses its GLBs; redraws the floor when they are ready. */
   async setDecor(decor: SceneDecor): Promise<void> {
@@ -372,15 +386,22 @@ export class FurnishingLayer {
   }
 
   /** Hides furnishings and coworkers in closed rooms (SCR-031). */
-  setHidden(hidden: ReadonlySet<string>): void {
+  setHidden(hidden: ReadonlySet<string>, views: RoomViews = this.views): void {
     this.hidden = hidden;
-    for (const i of this.items) i.object.visible = !hidden.has(i.roomId);
+    this.views = views;
+    for (const i of this.items)
+      i.object.visible = !concealed(hidden, views, i.roomId, [
+        i.object.position.x,
+        i.object.position.z,
+      ]);
     for (const p of this.people.values()) this.showPerson(p);
   }
 
   private showPerson(p: PersonView): void {
     // A walker who left the floor (or the scene) is not drawn here.
-    const shown = p.visual.floorId === this.floorId && !this.hidden.has(p.visual.roomId);
+    const shown =
+      p.visual.floorId === this.floorId &&
+      !concealed(this.hidden, this.views, p.visual.roomId, p.visual.position);
     p.character.root.visible = shown;
     const labels = shown && !p.unseen;
     p.badge.visible = labels;

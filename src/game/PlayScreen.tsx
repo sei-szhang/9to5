@@ -112,6 +112,8 @@ export interface PlayScreenProps {
   /** Records scores between plays (round-3 15, 23, #98). */
   readonly progress?: PlayProgress | undefined;
   readonly onQuit: () => void;
+  /** The app is asking something over the run, so everything waits (SCR-1130). */
+  readonly held?: boolean;
   /** Mail and reward notifications, with the other notifications (bottom right). */
   readonly onNotify?: ((kind: EventKind, text: string, action?: NotifyAction) => void) | undefined;
   readonly onNotice: (text: string) => void;
@@ -210,7 +212,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           computer={ww.computer}
           chat={countedChat(props.chat, recap.countAi)}
           ww={ww}
-          paused={paused}
+          paused={paused || props.held === true}
           popupOpen={o.popupOpen}
           session={session}
           recap={recap}
@@ -400,7 +402,7 @@ function useAssistedSession(
     seed: props.seed,
     session,
     screen: {
-      ...assistScreen(o, ww, recap, hud),
+      ...assistScreen(o, ww, recap, hud, props.held === true),
       met: (id) => {
         recap.stats.talkedTo(id);
         logInteraction(props, recap, id);
@@ -436,12 +438,18 @@ function assistScreen(
   ww: PlayWorkWeek,
   recap: Recap,
   hud: HudState | undefined,
+  held: boolean,
 ): Omit<AssistScreen, "met"> {
   const meeting = isMeetingModal(ww.modal);
   return {
     dayEnd: recap.dayEnd !== undefined,
     busy:
-      o.paused || o.sheetOpen || o.bigMap || ww.computer || (ww.modal !== undefined && !meeting),
+      held ||
+      o.paused ||
+      o.sheetOpen ||
+      o.bigMap ||
+      ww.computer ||
+      (ww.modal !== undefined && !meeting),
     pass: () => {
       if (o.introOpen) o.setIntroOpen(false);
       if (o.briefDay !== undefined) o.setBriefDay(undefined);
@@ -1673,12 +1681,13 @@ function usePlayWorkWeek(
   o: ReturnType<typeof useOverlayState>,
   ready: boolean,
 ): PlayWorkWeek {
+  const held = props.held === true;
   const run = useWorkWeekRun(props.scenario, props.seed);
   useCollectibleRecord(run, props.progress);
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
   const [computer, setComputer] = usePausingComputer(
     session,
-    o.paused || o.sheetOpen || o.popupOpen || modal !== undefined,
+    held || o.paused || o.sheetOpen || o.popupOpen || modal !== undefined,
     ready,
   );
   const openSpot = (id: string): void => {

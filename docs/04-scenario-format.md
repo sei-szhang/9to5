@@ -370,8 +370,8 @@ look: doc 07 §6.
 Door leaves take the default wood color unless `defaultDoorColor` or an entry of `doorColors`
 (`connectionId`, `color` as `#RRGGBB`) names another. Openings and elevator doors have no leaf to
 paint. A blueprint connection of kind `window-door` is a single door with a window in it: it opens,
-locks and is named by Access like any door, and the room behind it shows through the window even
-while the door is shut or locked.
+locks and is named by Access like any door, and a little of the room behind it shows through the
+window while the door is shut or locked.
 
 ## References and coordinates
 

@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  connectorStates,
-  doorFrames,
-  landingKey,
-  lookThroughWindows,
-  windowedRooms,
-} from "../../src/game/access-map";
+import { connectorStates, doorFrames, landingKey } from "../../src/game/access-map";
 import { Discovery } from "../../src/game/discovery";
+import { concealed } from "../../src/render/furnishings";
 import { dotsAlong } from "../../src/render/path-dots";
 import { AccessState, Walkers } from "../../src/workweek";
 import { buildFloorModel, FloorModelCache, roomAt } from "../../src/world";
@@ -46,21 +41,26 @@ describe("doors the player knows about (SCR-971, SCR-974, SCR-975)", () => {
     expect([...doorFrames(discovery, access(), model)]).toEqual([["f1-door-storage", "locked"]]);
   });
 
-  it("shows the room behind a window door and explores it from the window, locked or not", () => {
-    expect(windowedRooms(model)).toContain("f1-storage");
-    const door = model.geometry.doors.find((d) => d.door.id === "f1-door-storage")!;
-    const discovery = new Discovery();
-    const at = (x: number, z: number): void => {
-      lookThroughWindows(discovery, {
-        model,
-        playerTransform: () => ({ pos: [x, z] }),
-        currentRoom: () => undefined,
-      } as never);
-    };
-    at(door.door.center[0] + 20, door.door.center[1]);
-    expect(discovery.has("f1-floor", "f1-storage")).toBe(false);
-    at(door.door.center[0], door.door.center[1] + 1);
-    expect(discovery.has("f1-floor", "f1-storage")).toBe(true);
+  it("shows a wedge of the room behind a window door, not the whole room", () => {
+    const door = model.geometry.doors.find((d) => d.door.id === "f1-door-storage")!.door;
+    const slab = model.geometry.slabs.find((x) => x.roomId === "f1-storage")!;
+    expect(slab.enclosed).toBe(true);
+    expect(slab.views).toHaveLength(1);
+    const [wedge] = slab.views;
+    const reach = wedge!.map((p) => Math.hypot(p[0] - door.center[0], p[1] - door.center[1]));
+    expect(Math.max(...reach)).toBeLessThan(3);
+    const hidden = new Set(["f1-storage"]);
+    const views = new Map([["f1-storage", slab.views]]);
+    const middle: [number, number] = [
+      wedge!.reduce((n, p) => n + p[0], 0) / 4,
+      wedge!.reduce((n, p) => n + p[1], 0) / 4,
+    ];
+    expect(concealed(hidden, views, "f1-storage", middle)).toBe(false);
+    expect(concealed(hidden, views, "f1-storage", [middle[0] + 20, middle[1]])).toBe(true);
+    const glazed = new Set(
+      model.geometry.doors.filter((d) => d.door.glazed).flatMap((d) => d.roomIds),
+    );
+    for (const x of model.geometry.slabs) if (!glazed.has(x.roomId)) expect(x.views).toEqual([]);
   });
 
   it("paints the doors the finishes name", () => {

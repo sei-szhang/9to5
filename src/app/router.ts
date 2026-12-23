@@ -77,8 +77,12 @@ export function createRouter(): ReadonlySignal<RouteState> {
   const current = signal<RouteState>(parseLocation(location.hash));
   window.addEventListener("hashchange", () => {
     const allowed = navGuard.onChange(location.hash, {
-      restore: (hash) => {
-        history.replaceState(null, "", hash || "#/");
+      restore: (hash, push) => {
+        if (push) history.pushState(null, "", hash || "#/");
+        else history.replaceState(null, "", hash || "#/");
+      },
+      back: () => {
+        history.back();
       },
       go: (hash) => {
         location.hash = hash;

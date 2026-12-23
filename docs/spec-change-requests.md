@@ -2219,3 +2219,35 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   (`desktopImageId`, SCR-1001) serves both.
 - Reason: human request.
 - Impact on other modules / phases: none without the field.
+
+## SCR-1130: Leaving a run asks first
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §1.
+- Change: going back during a scenario run asks "Leave this run?" (Leave anyway, Stay) and holds the
+  game; closing or reloading the tab brings up the browser's own question. iOS Safari has no such
+  question for a closed or reloaded tab.
+- Reason: human feedback; a stray Back lost the run.
+- Impact on other modules / phases: `app`, `game` (a `held` prop on the play screen).
+
+## SCR-1131: A window door shows only a little of its room
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; 07-world-rendering-camera.md (replaces the part of
+  SCR-974 that showed the whole room).
+- Change: a room with a window door hides like any other, except for a wedge seen from the door.
+  Looking through it no longer marks the room explored.
+- Reason: human feedback; Launch Week's kitchen was visible from outside.
+- Impact on other modules / phases: `world` geometry, `render`, `game`; no data format change.
+
+## SCR-1132: An offer says it opens a door
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §6.
+- Change: the offer of a task named in a locked door's `unlocksOnAccept` says "Accepting it unlocks
+  the door."
+- Reason: human asked for it (Launch Week, "Say hello to Nell").
+- Impact on other modules / phases: `workweek`, `game`.

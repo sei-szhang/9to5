@@ -59,6 +59,7 @@ export function OfferCard(props: {
   const t = offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
   const place = run.placeText(t);
+  const opens = run.access.acceptText(t.id);
   const epic = run.files.taskBank.epics?.find((e) => e.id === t.epicId);
   return (
     <div class="ww-offer">
@@ -93,6 +94,7 @@ export function OfferCard(props: {
           </>
         ) : null}
       </dl>
+      {opens ? <p class="ww-offer__opens">{opens}</p> : null}
       <OfferAction {...props} />
     </div>
   );

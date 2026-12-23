@@ -67,8 +67,10 @@ label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow 
 - **Walking path.** While a walk ordered by a click or a map is under way, the destination has a
   small accent ring and a faint dotted line leads there; dots disappear behind the player, and
   both go when the walk stops or arrives.
-- **Window doors.** A glazed leaf has a clear pane from 0.95 to 1.85 m. Rooms with such a door are
-  never shaded or emptied; coming within 3.5 m of the door explores them for the maps.
+- **Window doors.** A glazed leaf has a clear pane from 0.95 to 1.85 m. Its room hides like any other,
+  except for a wedge of floor seen from the door (about 3.5 m deep, widening by 1 m on each side,
+  made shallower where the room is small): the wedge is not shaded, and furniture and people standing
+  in it are drawn. Looking through explores nothing.
 - **Wall joints.** A wall end that meets another stops 4 mm short of the other wall's outer face, so
   no two faces share a plane and flicker.
 

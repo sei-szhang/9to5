@@ -194,6 +194,10 @@ with how and when each opens; the points per day; the ending.
   thing and behind in another, by 5 to 15 points. That makes one objective easier and another
   harder.
 - **Every avatar must be able to win every variant.** Check the hardest pair for each objective.
+- **All variants of a scenario go in its one design,** with a proposed one marked as proposed.
+- **Harder means more to do or a higher bar.** Higher PP goals use up free time. Higher Reputation
+  and social goals make days fail without using any, so free time alone does not say how hard a
+  week is. Play it with players who make mistakes and count the days they pass.
 - **A variant changes how the week plays:** starting values, objectives, limits, how often Help is
   ready. One good variant is better than three that feel the same.
 

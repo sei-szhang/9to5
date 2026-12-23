@@ -2662,3 +2662,14 @@ paused is not started again.
   bottom of the minimap frame; with the minimap hidden it stays under the buttons.
 - Reason: human asked.
 - Impact on other modules / phases: `game` only.
+
+## SCR-1330: Auto play also works on a social goal beside a Reputation goal
+
+- Date / milestone: 2026-12-23 / difficulty measuring.
+- Status: implemented.
+- Spec sections affected: spec/autoplay.md.
+- Change: on an "any N" day, when a goal being worked on is Reputation, the easiest social goal left
+  is worked on too.
+- Reason: Reputation comes from a few rolled answers. When they ran out short of the target, auto play
+  chatted with nobody and failed Launch Week's Thursday in some runs.
+- Impact on other modules / phases: auto play and hints only.

@@ -25,7 +25,7 @@ anywhere unless you connect a language model in Settings.
 
 ## Quick start
 
-1. Open `9to5.html` and choose **Play**.
+1. Open `9to5.html`. Click, tap or press a key on the welcome screen, then choose **Play**.
 2. The list opens on **Premade**. Press **Play** on **Launch Week**, a gentle first week at a small
    toy company, choose an avatar and a variant in the popup and press **Start as …**. The **Test**
    button lists the scenarios that try out features.
@@ -133,9 +133,9 @@ The menus and game windows are light or dark as your device is.
 Menus play music, with a small player at the bottom right: previous, play or pause, next, repeat,
 shuffle and mute. In a run a scenario may set music for each floor. Doors, lifts, mail, rewards and
 other events have sound effects, so do apps, window tabs, collectibles, items you pick up and the
-minigames, and coworkers greet you in wordless voices. A browser starts sound
-at your first click, tap or key; until then the player shows **Play**. **Settings → Audio** mutes
-everything or sets the volume of music, effects and voices.
+minigames, and coworkers greet you in wordless voices. A browser starts sound at your first click,
+tap or key, such as the one on the welcome screen; until then the player shows **Play**. **Settings
+→ Audio** mutes everything or sets the volume of music, effects and voices.
 
 ### Character sheet
 

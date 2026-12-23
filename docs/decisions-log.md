@@ -436,3 +436,9 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 On a window between the phone layout and about 1200 px wide, the clock bar covered the "unread" line
 beside the Menu button. The clock now starts no further left than 23rem and narrows when it must;
 wider windows are unchanged. Found while retaking the manual's screenshots.
+
+## D-1010: How iOS text sizes are held
+
+iOS zooms into a focused field with small text and stays zoomed, and enlarges some text blocks by
+itself. The app sets `text-size-adjust: 100%` and, on iOS only, a viewport `maximum-scale=1`, which
+iOS ignores for pinch zoom. Checked in Chromium's iPhone profile only; no WebKit in CI.

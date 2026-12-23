@@ -6,10 +6,22 @@ import { SpikeRunner, exposeDiagnostics } from "./diagnostics/spike-runner";
 import { createRouter } from "./router";
 import { dropOldCheckpoints } from "./scenarios/progress";
 
+/**
+ * iOS zooms the page in when a field with small text gets focus and stays zoomed, so the whole UI
+ * looks too big. A maximum scale stops that there; pinch zoom still works on iOS (SCR-961).
+ */
+function stopIosInputZoom(): void {
+  if (!/iPhone|iPod|iPad/.test(navigator.userAgent)) return;
+  document
+    .querySelector('meta[name="viewport"]')
+    ?.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0");
+}
+
 /** Boots the app: wires services, then renders the shell (doc 02 §3). */
 async function main(): Promise<void> {
   const root = document.getElementById("app");
   if (!root) throw new Error("Missing #app element");
+  stopIosInputZoom();
   const services = await createServices();
   await dropOldCheckpoints(services.storage).catch((error: unknown) => {
     services.logger.warn("app", `Old checkpoints were not removed: ${String(error)}`);

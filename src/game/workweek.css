@@ -256,7 +256,7 @@
 /* The Sudoku panel fills the window; the board takes the full height, the pad the rest. */
 .ww-panel--full {
   width: calc(100% - 2 * var(--space-4));
-  height: calc(100% - 2 * var(--space-4));
+  height: 100%;
 }
 .ww-sudoku-wrap {
   display: flex;
@@ -291,7 +291,7 @@
 @media (min-width: 60rem) and (min-height: 34rem) {
   .computer .computer__screen.ww-panel--full {
     width: min(48rem, calc((100% - 29rem) / var(--ui-scale, 1)));
-    height: min(40rem, calc((100% - 12rem) / var(--ui-scale, 1)));
+    height: min(40rem, 100%);
   }
   .computer:has(.ww-panel--full) {
     background: rgb(0 0 0 / 0.25);

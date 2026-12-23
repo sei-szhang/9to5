@@ -85,7 +85,7 @@
 /* Not owned: grayed, and still readable when pressed. */
 .perk:not(.is-owned) .perk__icon {
   filter: grayscale(1);
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 .perk.is-on .perk__icon {
@@ -133,10 +133,10 @@
 /* What the pointed-at perk does stays in view while the tree scrolls. */
 .perks__info {
   position: sticky;
-  bottom: 0;
+  bottom: calc(-1 * var(--dialog-pad, 0px));
   min-height: 2.6em;
-  margin: 0;
-  padding: 0.35rem 0;
+  margin: 0 0 calc(-1 * var(--dialog-pad, 0px));
+  padding: 0.35rem 0 var(--dialog-pad, 0.35rem);
   background: var(--color-surface);
   font-size: 0.85rem;
 }
@@ -178,4 +178,18 @@
 .perk-shop__tools {
   display: flex;
   gap: 0.35rem;
+}
+
+/* A wide screen puts a tier's perks side by side, so the tree fits without scrolling. */
+.ui-modal:has(.perk-shop) {
+  width: min(58rem, 100%);
+}
+
+@media (min-width: 58rem) {
+  .ui-modal .perks__cell {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-content: flex-start;
+    align-items: flex-start;
+  }
 }

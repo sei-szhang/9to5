@@ -38,6 +38,8 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 - A door opens when someone comes up to it heading through it: the player's walk route crosses its
   gap (within 1.5 m), or the held direction points at it (within 60° of straight on). Walking past,
   even brushing it, leaves it shut (SCR-830). Doors close once the player is 3 m away and at day end.
+  With the Hold the door perk a door that opened never closes. Brisk walk and Second wind multiply
+  the player's walking speed (doc 05 §2).
   Locked doors never open. A coworker's door opens the same way, from 1.2 m ahead of them to 0.9 m
   behind.
 - Using stairs or an elevator (click within reach): stairs with stops both ways and elevators show a

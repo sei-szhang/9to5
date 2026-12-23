@@ -466,6 +466,14 @@
   left: 0;
   background: #90caf9;
 }
+/* Extra seconds (SCR-1300): the bonus time, used up last. */
+.mg__timebar-bonus {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: #ffd54f;
+}
 .mg__timebar.is-low .mg__timebar-fill {
   background: #ffab91;
 }

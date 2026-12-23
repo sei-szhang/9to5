@@ -110,6 +110,8 @@ export class Simulation {
   private previous: EntitySnapshot[] = [];
   private current: EntitySnapshot[] = [];
   private pendingCommands: Command[] = [];
+  /** How much faster than usual the player walks (the walking perks, SCR-1300). */
+  pace: () => number = () => 1;
   /** Doors the player opened (SCR-031), and those that start open (SCR-201). */
   readonly doors = new DoorStates();
   private blockerCache: { key: string; blockers: DoorBlocker[] } = { key: "", blockers: [] };

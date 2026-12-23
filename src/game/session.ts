@@ -46,6 +46,7 @@ import {
   withBuildingPois,
 } from "../world";
 import type { ChatSpot } from "./chat";
+import { applyPerks, talkReachM, treasureMarkers, useTeleportCommand } from "./perks-in-play";
 import { applyKey, directionFor, firstPersonInput, noKeys, type HeldKeys } from "./input";
 import {
   FIRST_PERSON_CONFIG,
@@ -62,6 +63,7 @@ import {
   mapSources,
   type MapCommand,
   type MapSources,
+  type SessionPerks,
 } from "./map-info";
 import {
   GreetingWatcher,
@@ -276,6 +278,8 @@ export interface ViewCone {
   readonly direction: Vec2;
   readonly halfAngle: number;
   readonly range: number;
+  /** Projecting voice (SCR-1300): the cone is a full circle that walls do not stop. */
+  readonly throughWalls?: boolean;
   /** True when a plan point on `floorId` lies in the cone. */
   readonly contains: (p: Vec2) => boolean;
 }
@@ -313,6 +317,8 @@ export interface SessionOptions {
   readonly scene?: SessionScene | undefined;
   /** Locked doors and floors of the run (SCR-201). */
   readonly access?: AccessState | undefined;
+  /** The run's perks (SCR-1300). */
+  readonly perks?: SessionPerks | undefined;
   /** The player is on a floor for the first time, so its map is now shown (SCR-350). */
   readonly onFloorDiscovered?: (floorName: string) => void;
   /** The player changed floor, or did something that makes a sound (SCR-820). */
@@ -459,6 +465,8 @@ export class GameSession {
       events: this.events,
       access: options.access,
     });
+    const world = { sim: this.sim, spec, discovery: this.discovery, access: options.access };
+    applyPerks(world, options.perks);
     this.loop = new FixedStepLoop(this.sim, this.queue);
     this.renderer = createRenderer(options.canvas, {
       quality: options.quality,
@@ -706,16 +714,48 @@ export class GameSession {
       playerFloorId: this.sim.model.floorId,
       discovery: this.discovery,
       access: this.options.access,
-      markers: scene?.markers ?? [],
+      markers: [
+        ...(scene?.markers ?? []),
+        ...treasureMarkers(this.options.perks, this.lyingCollectibles()),
+      ],
+      perks: this.options.perks,
       day: this.day,
       goals: this.taskGoals(),
       person: (id) => scene?.decor.coworkers.find((c) => c.id === id),
     });
   }
 
+  /** The run's perks. */
+  get perks(): SessionPerks | undefined {
+    return this.options.perks;
+  }
+
+  /** Walks to a coworker wherever they are, and talks on arrival (People greeter). */
+  walkToCoworker(id: string): void {
+    const spot = this.options.scene?.spots.find((s) => s.id === id);
+    if (!spot) return;
+    this.options.onManual?.();
+    if (spot.floorId === this.sim.model.floorId) this.clickSpot(spot);
+    else this.goTo(spot.floorId, spot.approach);
+  }
+
   /** Runs a map popup's command: walks there, by the named stairs or elevator if it is here. */
   runMapCommand(c: MapCommand): void {
     this.options.onManual?.();
+    if (c.teleport) {
+      const spot = useTeleportCommand(
+        { ...c, teleport: c.teleport },
+        {
+          perks: this.options.perks,
+          models: this.models,
+          radius: this.sim.config.playerRadius,
+          start: this.spawn,
+          facing: this.playerFacing(),
+        },
+      );
+      if (spot) this.teleportTo(spot);
+      return;
+    }
     const here = this.sim.model.floorId;
     const zone = this.sim.model.connectors.find((z) => z.connectorId === c.via);
     if (zone && c.floorId !== here && !this.floorAccess(c.floorId)?.locked) {
@@ -1019,6 +1059,15 @@ export class GameSession {
     if (room !== undefined) onEnter(this.sim.model.floorId, room);
   }
 
+  /** Whether a click on a coworker talks from where the player stands. */
+  private withinTalk(spot: Spot): boolean {
+    const p = this.sim.playerTransform().pos;
+    const reach = talkReachM(this.options.perks, SPOT_USE_M);
+    if (reach === SPOT_USE_M) return this.spotNear(p, reach) === spot;
+    const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
+    return spot.floorId === this.sim.model.floorId && d <= reach;
+  }
+
   /** The nearest spot (coworker) within `radius` of `p` on the current floor. */
   private spotNear(p: Vec2, radius: number): Spot | undefined {
     let best: { spot: Spot; d: number } | undefined;
@@ -1087,14 +1136,21 @@ export class GameSession {
   ): ViewCone {
     const t = this.sim.playerTransform();
     const facing = this.playerFacing();
+    // Projecting voice: all around, and through walls.
+    const around = this.options.perks?.hasPerk("projecting-voice") === true;
+    const half = around ? Math.PI : halfAngle;
     return {
       floorId: t.floorId,
       origin: t.pos,
       facing,
       direction: planVector(facing),
-      halfAngle,
+      halfAngle: half,
       range,
-      contains: (p: Vec2) => inViewCone(t.pos, facing, p, halfAngle, range),
+      throughWalls: around,
+      contains: (p: Vec2) =>
+        around
+          ? Math.hypot(p[0] - t.pos[0], p[1] - t.pos[1]) <= range
+          : inViewCone(t.pos, facing, p, half, range),
     };
   }
 
@@ -1645,7 +1701,7 @@ export class GameSession {
     this.options.onObjectMenu?.(undefined);
     this.route = undefined;
     this.options.scene?.walkers.pause(spot.id, this.sim.playerTransform().pos);
-    if (this.spotNear(this.sim.playerTransform().pos, SPOT_USE_M) === spot) {
+    if (this.withinTalk(spot)) {
       this.options.onSpot?.(spot.id);
       return true;
     }

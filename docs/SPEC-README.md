@@ -59,8 +59,8 @@ This package is meant to be enough to build the whole application again.
 ## Project records and future work
 
 These are history and ideas, not part of the specification: [decisions log](decisions-log.md),
-[spec change requests](spec-change-requests.md), and the [skill tree proposal](proposals/skill-tree.md)
-(not built; EP has nothing to buy yet).
+[spec change requests](spec-change-requests.md). Perks, once the skill tree proposal, are specified
+in docs 04 and 05.
 
 ## Where it came from
 

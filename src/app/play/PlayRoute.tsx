@@ -16,7 +16,13 @@ import {
   type PlayGraphics,
   type SessionScene,
 } from "../../game";
-import { activePerks, finishBonusOf, type Scenario } from "../../workweek";
+import {
+  activePerks,
+  finishBonusOf,
+  lockedPerks,
+  offeredPerks,
+  type Scenario,
+} from "../../workweek";
 import {
   folderById,
   loadProgress,
@@ -108,11 +114,25 @@ function withPerks(opened: OpenedFolder, progress: ScenarioProgress): OpenedFold
   if (opened.kind !== "scenario" || !opened.scenario.variant) return opened;
   const config = opened.scenario.files.perks;
   const perks = activePerks(config, ownedPerks(progress), progress.perks?.equipped ?? []);
-  const variant = { ...opened.scenario.variant, perks, finishBonus: finishBonusOf(config) };
+  const variant = {
+    ...opened.scenario.variant,
+    perks,
+    lockedPerks: lockedPerks(config, perks),
+    finishBonus: finishBonusOf(config),
+  };
   return { ...opened, scenario: { ...opened.scenario, variant } };
 }
 
 /** The opened scenario as a load state that records the run's EP and PP. */
+/** The names of the run's perks, as the scenario calls them. */
+function perkNames(opened: OpenedFolder): string[] {
+  if (opened.kind !== "scenario") return [];
+  const has: readonly string[] = opened.scenario.variant?.perks ?? [];
+  return offeredPerks(opened.scenario.files.perks)
+    .filter((p) => has.includes(p.id))
+    .map((p) => p.name);
+}
+
 function withProgress(
   services: AppServices,
   id: string,
@@ -126,7 +146,8 @@ function withProgress(
   const warn = (text: string): void => {
     services.status.notify("warning", text);
   };
-  return { ...state, progress: runProgress(services.storage, warn, { id, variant }, found) };
+  const perks = perkNames(opened);
+  return { ...state, progress: runProgress(services.storage, warn, { id, variant, perks }, found) };
 }
 
 /**

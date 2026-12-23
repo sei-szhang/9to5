@@ -2529,6 +2529,19 @@ single file (local build and CI artifact) is unchanged and needs no network.
 - Impact on other modules / phases: progress of a scenario on disk is wiped by deleting its
   `.progress.json`.
 
+## SCR-1300: The other twelve perks
+
+- Date / milestone: 2026-12-23 / perk tree.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md, 06-screens-and-editor.md, 08-simulation-movement.md,
+  schemas.
+- Change: all twenty perks exist. Teleports from the map, a Walk there button in the People
+  directory, a map star for unfound collectibles, bonus minigame time, faster walking, doors that
+  stay open and chat through walls. Locked buttons name the perk that unlocks them. Launch Week
+  sells every perk. A best PP is kept with the names of the run's perks.
+- Reason: human request.
+- Impact on other modules / phases: progress (`best.perks`), Launch Week variant config.
+
 ## SCR-1310: Coworkers edited visually, with ids that carry their references
 
 - Date / milestone: 2026-12-23 / feedback wave.

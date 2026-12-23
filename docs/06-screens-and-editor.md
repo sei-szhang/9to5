@@ -49,7 +49,8 @@ while the page is open, so moving between the two, or back from a scenario, keep
 button for a scenario that sells perks (else "–"). It opens the perk tree: themes as rows, tiers as
 columns, the EP to spend, **Buy for N EP**, **Refund N EP** and **Refund all**. The start popup shows
 the same tree under the variant, without prices: an owned perk is a toggle (one per tier), the rest
-are dimmed. Progress is wiped only in Settings > Data.
+are dimmed. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the People directory, a
+Collectible star to the map and its legend, and a second color to a minigame's time bar (doc 05 §2).
 
 ## 4. Scenario Inspector
 

@@ -65,6 +65,7 @@ import { useNewMeetings } from "./new-meetings";
 import "./compact.css";
 import "./assist.css";
 import { AssistBanner } from "./AssistBanner";
+import { useNoticePlacement } from "./notices";
 import { AssistContext } from "./AssistBar";
 import { useAssist, type Assistance, type AssistScreen } from "./use-assist";
 import { GameSound, type PlaySound } from "./sound/context";
@@ -189,7 +190,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
         {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
         <Corner hud={hud} minimap={minimap} session={session} />
-        <Hud hud={hud} autoPlaying={assist.active} />
+        <Hud hud={hud} autoPlaying={assist.active} session={session} />
         <PlayerHud hud={hud} scenario={props.scenario} ww={ww} o={o} />
         {paused ? null : (
           <Popups
@@ -1293,7 +1294,9 @@ function useApplySettings(
   useEffect(() => {
     session.current?.setSpeed(props.speed ?? 1);
   }, [props.speed]);
-  return useUiScale(props.graphics.uiScale);
+  const uiScale = useUiScale(props.graphics.uiScale);
+  useNoticePlacement(uiScale);
+  return uiScale;
 }
 
 /** The corner block: the view buttons at the very top, then the minimap with its labels. */
@@ -1487,14 +1490,27 @@ function Hud(props: {
   readonly hud: HudState | undefined;
   /** Auto play does the clicking, so the bar saying what to click goes (SCR-1221). */
   readonly autoPlaying: boolean;
+  readonly session: { current: GameSession | undefined };
 }): JSX.Element | null {
   const { hud } = props;
   if (!hud) return null;
   return (
     <>
       {hud.hint && !props.autoPlaying ? (
-        <div class="play__hint" aria-live="polite">
-          {hud.hint}
+        <div aria-live="polite">
+          <button
+            type="button"
+            class="play__hint"
+            // Keeps the keyboard with the game after a press.
+            onMouseDown={(e) => {
+              e.preventDefault();
+            }}
+            onClick={() => {
+              props.session.current?.useNearby();
+            }}
+          >
+            {hud.hint}
+          </button>
         </div>
       ) : null}
     </>

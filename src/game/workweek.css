@@ -614,6 +614,7 @@
   gap: 2px;
   align-items: flex-start;
 }
+.ww-table th.ww-table__num,
 .ww-table__num {
   text-align: right;
   white-space: nowrap;

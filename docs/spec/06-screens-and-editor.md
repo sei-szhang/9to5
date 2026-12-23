@@ -67,8 +67,8 @@ Collectible star to the map and its legend, and a second color to a minigame's t
 
 ## 4. Scenario Inspector
 
-The same table without Play's columns, with **Config Size** (lines of all JSON files, as the editor
-shows them) and **File Size** (every file in the folder, whatever its kind), and the Blueprint column
+The same table without Play's columns, with **Config Size (Lines)** (all JSON files, as the editor
+shows them) and **File Size (KB)** (every file in the folder, whatever its kind), and the Blueprint column
 shows the building's name (✓ when it gives none). Each row has
 **Inspect**, **Copy** and, for user scenarios, **Delete** (a hold button, doc 09). **Copy** makes a user
 scenario with all the files and a name no other has ("Office (copy)", "Office (copy 2)"), and

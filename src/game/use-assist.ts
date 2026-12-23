@@ -116,6 +116,11 @@ function useAutoPlay(
         if (Math.floor(run.now / 1440) >= 4) setActive(false);
         return;
       }
+      // The run is lost (SCR-1450): there is nothing more to play.
+      if (run.belowMinimum) {
+        setActive(false);
+        return;
+      }
       now.pass();
       if (now.busy) return;
       pilot.tick();

@@ -12,14 +12,18 @@ export function InteractionLog(props: {
   readonly log: readonly Interaction[];
   /** Shows only this many lines (the total still counts all). */
   readonly limit?: number;
+  /** Leaves out the heading, for a section that has its own. */
+  readonly bare?: boolean;
 }): JSX.Element {
   const groups = groupInteractions(props.log);
   const shown = props.limit === undefined ? groups : groups.slice(0, props.limit);
   return (
     <section class="ilog" aria-label="Encounters">
-      <h3>
-        Encounters <span class="ilog__total">{interactionCount(props.log)}</span>
-      </h3>
+      {props.bare ? null : (
+        <h3>
+          Encounters <span class="ilog__total">{interactionCount(props.log)}</span>
+        </h3>
+      )}
       {shown.length === 0 ? (
         <p class="muted">Nobody yet. Click a coworker or press Enter and talk.</p>
       ) : (

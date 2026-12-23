@@ -35,6 +35,39 @@ function buildDate(): string {
   return `${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC`;
 }
 
+/**
+ * Puts the logo's sizes into the page itself (doc 09 §8): Vite would write them as files beside it,
+ * which the single file cannot have. The web build also has the home screen icon as a file, since
+ * phones fetch it by address.
+ */
+function icons(web: boolean): Plugin {
+  const read = (file: string): Buffer =>
+    readFileSync(new URL(`./src/ui/brand/${file}`, import.meta.url));
+  return {
+    name: "nine-to-five:icons",
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html) =>
+        html.replace(
+          /\.\/src\/ui\/brand\/([\w-]+\.(svg|png))/g,
+          (_all, file: string, ext: string) => {
+            if (web && file === "logo-180.png") return "./apple-touch-icon.png";
+            const type = ext === "svg" ? "image/svg+xml" : "image/png";
+            return `data:${type};base64,${read(file).toString("base64")}`;
+          },
+        ),
+    },
+    generateBundle() {
+      if (web)
+        this.emitFile({
+          type: "asset",
+          fileName: "apple-touch-icon.png",
+          source: read("logo-180.png"),
+        });
+    },
+  };
+}
+
 const MEDIA_SRC = "media-src data: blob:";
 
 /** In the web build, a sound file larger than this is downloaded when it plays (SCR-1280). */
@@ -136,6 +169,7 @@ export default defineConfig(({ mode }) => ({
     reportCompressedSize: false,
   },
   plugins: [
+    icons(mode === "web"),
     mode === "web" && songsBesideThePage(),
     contentSecurityPolicy(),
     viteSingleFile({ removeViteModuleLoader: true }),

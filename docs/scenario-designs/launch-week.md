@@ -449,6 +449,7 @@ is only new settings, a welcome text and, later, a few lines of dialog that doub
 
 - **Start:** Reputation 25, Power 20, Skill -20, with each avatar’s usual strengths on top.
 - **Difficulty:** Hard. Help is ready every 5 hours. No PP carries over.
+- **Minimum Reputation:** 17 (proposed). Falling below it loses the run.
 - **Also, not measured:** Help at most once a day.
 
 | Day       | To pass the day                                                          | Bonus               |
@@ -469,6 +470,14 @@ Idle is game minutes with nothing to do in the whole week, out of 2400.
 | careless | 1310 / 78 %                             | 570 / 5 %    | 650 / 8 %                        |
 
 The first two columns were measured on 2026-12-23 after the perks; the last one just before them.
+
+**The minimum** was measured apart, at 10, 14 and 17, with 10 runs per avatar. At 10 and 14 an
+average player never fell below it. At 17 the perfect player still never does, an average Milo (who
+starts at 20) loses 1 run in 10, and a careless player about 1 in 10 with three of the four
+avatars. The share of weeks passed at the first try stays about the same, because those runs were
+mostly failing a day already. Simulated players pick talk answers either well or at random, so a
+person who likes the bold answer will feel it more.
+
 The last column stands in for perks (it is what First impression gives). The variant should feel
 like this:
 

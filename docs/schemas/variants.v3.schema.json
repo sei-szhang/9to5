@@ -453,6 +453,11 @@
               "additionalProperties": false
             }
           },
+          "minReputation": {
+            "description": "The lowest Reputation the player may have. The moment it falls below this, at any time of the run, the day ends in failure and the day or the run must be played again. Reputation exactly at this number is fine. Left out, it is 0. No avatar may start below it.",
+            "type": "number",
+            "minimum": 0
+          },
           "carryOver": {
             "type": "object",
             "properties": {

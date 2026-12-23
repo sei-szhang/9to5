@@ -1987,3 +1987,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   click.
 - Reason: human request.
 - Impact on other modules / phases: game.
+
+## SCR-962: Minigames fit the smaller game window on phones
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (§7, window layout).
+- Change: with the popup bounds of SCR-960 a game window is lower. On a sideways phone it has a
+  thinner title bar and margins, Inbox Sort's two buttons sit under the belt, and Meeting Memory's
+  cards are sized by the height. On a small upright phone board cells may be smaller than 32 px.
+- Reason: every minigame must play without scrolling on a phone.
+- Impact on other modules / phases: styles only.

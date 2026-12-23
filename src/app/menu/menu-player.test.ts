@@ -78,4 +78,13 @@ describe("the menu music player (SCR-821)", () => {
     player.hold()();
     expect(playing()).toEqual([]);
   });
+
+  it("says how far the track has played (SCR-1004)", () => {
+    const { player, made } = make();
+    expect(player.progress()).toBe(0);
+    player.set(true, sound);
+    expect(player.progress()).toBe(0);
+    Object.assign(made[0] ?? {}, { currentTime: 30, duration: 120 });
+    expect(player.progress()).toBe(0.25);
+  });
 });

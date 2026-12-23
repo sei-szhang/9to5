@@ -452,6 +452,17 @@ a.ui-button {
 .mini-player__track span {
   color: var(--color-ink-muted);
 }
+.mini-player__progress {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+.mini-player__progress div {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.25s linear;
+}
 .mini-player__keys {
   display: flex;
   gap: 0.125rem;

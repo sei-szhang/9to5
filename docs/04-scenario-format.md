@@ -301,7 +301,8 @@ is `variantsMeta` in `src/workweek/package.ts`.
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
-meters.
+meters. `desktopImageId` (optional) names the image shown faintly behind the computer's desktop,
+such as the company's logo.
 
 ### Things of one day, hints and insights
 

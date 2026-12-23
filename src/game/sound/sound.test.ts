@@ -4,7 +4,7 @@ import { openFolder } from "../../app/scenarios/open";
 import { soundPrompts, withSoundList } from "../../app/scenarios/sound-list";
 import { audioFileProblem, SOUND_CUES, type SoundLayout } from "../../workweek";
 import { scenarioSounds, soundPlan } from "./plan";
-import { CUE_GAP_MS, SoundPlayer } from "./player";
+import { CUE_GAP_MS, SoundPlayer, UI_GAP_MS } from "./player";
 
 const clips = new Map(["a", "b", "v1", "v2"].map((id) => [id, new Uint8Array(1)]));
 const layout: SoundLayout = {
@@ -95,5 +95,23 @@ describe("the sound list for an audio AI", () => {
     const prompts = soundPrompts(all);
     for (const c of bank.clips) expect(prompts).toContain(`${c.id}.mp3`);
     expect(prompts).toContain("This track plays on:");
+  });
+});
+
+describe("the interface's sounds (SCR-1002)", () => {
+  it("come with the game, whatever the scenario sets, and can repeat quickly", () => {
+    let now = 0;
+    const player = new SoundPlayer(
+      soundPlan(layout, clips),
+      { muted: false, music: 1, effects: 1, voices: 1 },
+      { context: () => undefined, now: () => now, random: () => 0 },
+    );
+    expect(soundPlan(layout, clips).clips.get("game-app-open")?.length).toBeGreaterThan(0);
+    expect(soundPlan(layout, clips).clips.get("game-ui-key")?.length).toBeGreaterThan(0);
+    player.ui("app-open");
+    player.ui("ui-key");
+    now = UI_GAP_MS;
+    player.ui("ui-key");
+    expect(player.played).toEqual(["app-open", "ui-key", "ui-key"]);
   });
 });

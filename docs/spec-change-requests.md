@@ -2092,6 +2092,51 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: every minigame must play without scrolling on a phone.
 - Impact on other modules / phases: styles only.
 
+## SCR-1000: The Menu's windows are apps on the computer
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md (computer), 08-simulation-movement.md (keys).
+- Change: under a line on the computer's desktop are Map, Tasks, Calendar, People and Me, the same windows as the Menu's, so each can be read while the clock is held. The Menu's "Character" is now "Me", and Map and Me have the frame of the others. No app has a Back button: × and Esc leave an app for the desktop, and the desktop for the game. "Go here" on the map and Teleport in the calendar close the computer. AI Chat without an LLM says "No LLM API" under its name.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1001: A company picture behind the desktop
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (picture layout).
+- Change: the picture layout takes an optional `desktopImageId`, an image of the image bank shown faintly behind the computer's desktop. Without one the desktop shows a plain "9to5" mark. Launch Week and the Full Scenario Test set it.
+- Reason: human asked.
+- Impact on other modules / phases: picture layout schema gains an optional field; old files load unchanged.
+
+## SCR-1002: Sounds of the computer and the windows
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: opening a computer app sounds like a mouse double click; opening a Menu window and clicking a tab or switch in a window sounds like a soft keyboard key. Both follow the sound effects volume and are not set by a scenario's sound layout.
+- Reason: human asked.
+- Impact on other modules / phases: none; no data format changes.
+
+## SCR-1003: Trivia help grays answers out
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md.
+- Change: the wrong answers removed by Task Help stay in place, grayed out, and cannot be picked.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1004: Song progress on the music player
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md.
+- Change: a line between the track's name and the player's buttons fills from left to right as the song plays. It has no times and cannot be dragged.
+- Reason: human asked.
+- Impact on other modules / phases: `app` only.
+
 ## SCR-1010: A door that opens when a task is accepted
 
 - Date / milestone: 2026-12-23 / new-player feedback.

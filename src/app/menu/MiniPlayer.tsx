@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useEffect, useState } from "preact/hooks";
 import type { Settings } from "../../core";
 import type { AppServices } from "../composition-root";
 import { menuPlayer, TRACKS } from "./menu-player";
@@ -37,6 +38,36 @@ function Key(props: {
         <path d={ICONS[props.icon]} fill="currentColor" />
       </svg>
     </button>
+  );
+}
+
+/** How often the progress line reads the track. */
+const PROGRESS_MS = 250;
+
+/** A line that fills left to right as the track plays (SCR-1004); it cannot be dragged. */
+function Progress(): JSX.Element {
+  const [at, setAt] = useState(() => menuPlayer.progress());
+  useEffect(() => {
+    const read = (): void => {
+      setAt(menuPlayer.progress());
+    };
+    read();
+    const timer = window.setInterval(read, PROGRESS_MS);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [menuPlayer.state.value.index]);
+  return (
+    <div
+      class="mini-player__progress"
+      role="progressbar"
+      aria-label="Song progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(at * 100)}
+    >
+      <div style={{ width: `${(at * 100).toFixed(1)}%` }} />
+    </div>
   );
 }
 
@@ -79,6 +110,7 @@ export function MiniPlayer(props: {
       <p class="mini-player__track">
         <strong>{track.label}</strong> <span>by {track.credit}</span>
       </p>
+      <Progress />
       <div class="mini-player__keys">
         <Key
           disabled={state.held}

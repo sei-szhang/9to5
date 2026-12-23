@@ -1,5 +1,6 @@
 import { Rng } from "../../core";
 import type { SoundCue } from "../../workweek";
+import type { UiSound } from "./builtin";
 import type { SoundPlan } from "./plan";
 
 /** How loud each kind of sound is, 0 to 1, and the switch for all of them. */
@@ -16,6 +17,9 @@ export const FADE_S = 1.5;
 export const CUE_GAP_MS = 400;
 /** The shortest time between two greetings. */
 export const GREET_GAP_MS = 2500;
+
+/** The shortest time between two plays of one interface sound. */
+export const UI_GAP_MS = 60;
 
 type Bus = "music" | "effects" | "voices";
 
@@ -103,6 +107,11 @@ export class SoundPlayer {
     const ids = this.plan.effects(cue);
     const id = ids[Math.floor(this.host.random() * ids.length)];
     if (id !== undefined) this.once(cue, id, "effects", CUE_GAP_MS);
+  }
+
+  /** A sound of the game's interface; no scenario sets its own (SCR-1002). */
+  ui(sound: UiSound): void {
+    this.once(sound, `game-${sound}`, "effects", UI_GAP_MS);
   }
 
   /** A coworker's greeting as a talk with them starts. */

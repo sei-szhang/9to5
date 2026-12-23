@@ -102,6 +102,8 @@ function ClothesFields(props: {
 /** The looks of one person, an avatar or a coworker. */
 export function LooksFields(props: {
   readonly person: PersonLookInput | undefined;
+  /** A coworker picks a face; an avatar's follows Reputation (SCR-1470). */
+  readonly ownFace?: boolean;
   readonly disabled: boolean;
   readonly set: (key: string, value: unknown) => void;
 }): JSX.Element {
@@ -156,15 +158,17 @@ export function LooksFields(props: {
           set("hairColor", v);
         }}
       />
-      <ChoiceField
-        label="Face"
-        options={FACES}
-        value={look.face}
-        disabled={disabled}
-        onChange={(v) => {
-          set("face", v);
-        }}
-      />
+      {props.ownFace ? (
+        <ChoiceField
+          label="Face"
+          options={FACES}
+          value={look.face}
+          disabled={disabled}
+          onChange={(v) => {
+            set("face", v);
+          }}
+        />
+      ) : null}
     </>
   );
 }

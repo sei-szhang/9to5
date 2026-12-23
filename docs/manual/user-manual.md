@@ -572,7 +572,8 @@ It lists every scenario and whether its parts are there.
 - Pick an avatar, or use **Add avatar**, **Duplicate** or **Delete**.
 - Choose a **Gender** and a greeting **Voice**, or a random one, and hear it with **Play voice**.
 - Give a first name and, if you like, a last name. The figure turns as you change its height, size,
-  clothes, colors, hair and face. Drag it to turn it.
+  clothes, colors and hair. Drag it to turn it. There is no face to pick: in a run it follows your
+  Reputation.
 - The sliders add strengths and weaknesses to **Reputation** and social capital. The table below
   shows what each variant starts that avatar with.
 - What an avatar thinks in its bubbles is written in **Edit**.

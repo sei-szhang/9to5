@@ -19,7 +19,7 @@ describe("variant popup cards (SCR-540)", () => {
     expect(cards[0]?.days()[0]).toMatchObject({ day: "Monday", pick: "Meet 1 of these" });
     expect(cards[1]?.difficulty).toBe("Hard");
     expect(cards[1]?.goal).toContain("Keep requests moving");
-    expect(avatarCards(pkg)[1]?.look).toMatchObject({ height: "tall", face: "sad" });
+    expect(avatarCards(pkg)[1]?.look).toMatchObject({ height: "tall", hair: false });
   });
 
   it("shows a variant's rating, starting values and daily objectives", () => {

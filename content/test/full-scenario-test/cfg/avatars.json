@@ -16,7 +16,6 @@
         "clothingColor": "#7A4FA3",
         "hair": true,
         "hairColor": "#6b3e26",
-        "face": "happy",
         "gender": "female",
         "voice": "game-hello-energy-f"
       },
@@ -44,7 +43,6 @@
         "clothingColor": "#C2403A",
         "hair": false,
         "hairColor": "#000000",
-        "face": "sad",
         "gender": "male",
         "voice": "random"
       }
@@ -62,7 +60,6 @@
         "clothingColor": "#2E8B57",
         "hair": true,
         "hairColor": "#1c1c1c",
-        "face": "happy",
         "gender": "neutral",
         "voice": "random"
       },

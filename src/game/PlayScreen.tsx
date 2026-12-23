@@ -3,7 +3,7 @@ import { countAiReply, finishDay, type DayEndInfo, type EpBanking } from "./day-
 import { codeOf, isKey } from "./keybindings";
 import type { ComponentChildren, ComponentProps, JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import type { BuildingSpec } from "../core";
+import type { BuildingSpec, Mood } from "../core";
 import type { QualityPreset } from "../render";
 import type { FloorChoice } from "../sim";
 import { Button, Tabs, type TabSpec, CloseButton } from "../ui";
@@ -58,6 +58,7 @@ import { LogPanel, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
 import { runSocial, type ChatController, type ChatPerson } from "./chat";
 import { AvatarHud } from "./AvatarHud";
+import { playerMood } from "./mood";
 import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { placeName, recordInteraction } from "./interactions";
@@ -128,11 +129,15 @@ export interface PlayScreenProps {
 /** What the session reads from the run: its locks, the player's color, finds and explored rooms. */
 function runHandlers(
   run: WorkWeekRun | undefined,
-): Pick<SessionSetters, "access" | "perks" | "playerColor" | "collected" | "explored"> {
+): Pick<
+  SessionSetters,
+  "access" | "perks" | "playerColor" | "playerMood" | "collected" | "explored"
+> {
   return {
     access: run?.access,
     perks: run,
     playerColor: () => leadColor(run?.capitalLead),
+    playerMood: () => playerMood(run),
     collected: (id) => run?.collected(id) === true,
     explored: (floorId) => run?.exploredOn(floorId),
   };
@@ -1067,6 +1072,8 @@ interface SessionSetters {
   readonly manual: () => void;
   /** The color of the player's arrow and target (SCR-977). */
   readonly playerColor: () => string;
+  /** The expression on the player's face (SCR-1470). */
+  readonly playerMood: () => Mood;
 }
 
 /** The 3D canvas, the minimap canvas and the session they host. */
@@ -1295,8 +1302,8 @@ function useGameSession(
 
 /** What the session reads from the run. */
 function runHooks(set: SessionSetters) {
-  const { access, perks, collected, explored, playerColor } = set;
-  return { access, perks, collected, explored, playerColor };
+  const { access, perks, collected, explored, playerColor, playerMood } = set;
+  return { access, perks, collected, explored, playerColor, playerMood };
 }
 
 /** The hellos the session reports: to the player, and between coworkers. */

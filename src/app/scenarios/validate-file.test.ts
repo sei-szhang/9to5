@@ -26,6 +26,15 @@ describe("Validate JSON against the schema", () => {
     expect(checked).toBeGreaterThan(20);
   });
 
+  it("says nothing about an avatar file that still names a face (SCR-1470)", () => {
+    const doc = {
+      format: "9to5-avatars",
+      version: 2,
+      avatars: [{ id: "a", firstName: "Ada", person: { face: "sad" } }],
+    };
+    expect(validateFile("avatars.json", JSON.stringify(doc)).problems).toEqual([]);
+  });
+
   it("says where a problem is and how to fix it", () => {
     const bank = preset("lib/task-bank.json") as { tasks: Record<string, unknown>[] };
     const task = bank.tasks[0]!;

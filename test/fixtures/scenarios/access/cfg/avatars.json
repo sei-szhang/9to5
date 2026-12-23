@@ -14,8 +14,7 @@
         "skinColor": "#f1c9a5",
         "clothingColor": "#7A4FA3",
         "hair": true,
-        "hairColor": "#6b3e26",
-        "face": "happy"
+        "hairColor": "#6b3e26"
       }
     },
     {
@@ -30,8 +29,7 @@
         "skinColor": "#8d5524",
         "clothingColor": "#C2403A",
         "hair": false,
-        "hairColor": "#000000",
-        "face": "sad"
+        "hairColor": "#000000"
       }
     }
   ],

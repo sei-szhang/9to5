@@ -45,7 +45,9 @@ around, it hides too.
 Low-poly figures from primitives, about 1.75 m, scaled by `height` (short 0.88, tall 1.12) and
 `size`, tinted skin and hair. The head is large (radius 0.215 m, center 1.5 m) on short legs (hips
 at 0.7 m), so faces and hair read from the default camera. The face is modelled: eyes, brows, ears
-and a mouth that follows `face`, with pink cheeks when happy; hair has a fringe. Hands and shoes end
+and a mouth. A coworker's follows `face`, with pink cheeks when happy; the player's follows
+Reputation in five expressions ([05](05-gameplay.md)), drawn larger (the head also a fifth bigger and tipped up toward the camera), with tears at the bottom and
+sparkles at the top that stand beside the head so they show from any side. Hair has a fringe. Hands and shoes end
 the limbs. Clothes follow `top` (sleeve length; a t-shirt has a neckline, a long shirt a collar, a
 suit a shirt front and tie, a hoodie a hood and drawstrings, a dress a skirt) and `bottom`
 (trousers, shorts, or a short or long flared skirt over bare legs), each in its own color. Torso,

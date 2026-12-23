@@ -8,6 +8,13 @@ export const HEIGHTS = ["short", "medium", "tall"] as const;
 export const SIZES = ["small", "medium", "large"] as const;
 /** Allowed faces. */
 export const FACES = ["sad", "neutral", "happy"] as const;
+/**
+ * The expressions of the player's face, worst first (SCR-1470). They follow Reputation and are not
+ * authored; `face` above is a coworker's own.
+ */
+export const MOODS = ["very-sad", "sad", "neutral", "happy", "very-happy"] as const;
+/** How far past a border, as a share of the range, Reputation must go before the face changes. */
+export const MOOD_BUFFER = 0.02;
 /** Allowed clothes on the upper body (SCR-850). A dress also covers the lower body. */
 export const TOPS = ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "dress"] as const;
 /** Allowed clothes on the lower body (SCR-850). */
@@ -35,6 +42,8 @@ export type PersonHeight = (typeof HEIGHTS)[number];
 export type PersonSize = (typeof SIZES)[number];
 /** A face value. */
 export type PersonFace = (typeof FACES)[number];
+/** An expression of the player's face. */
+export type Mood = (typeof MOODS)[number];
 /** A top value. */
 export type PersonTop = (typeof TOPS)[number];
 /** A bottom value. */
@@ -122,4 +131,20 @@ export const BASE_EYE_HEIGHT_M = 1.6;
 /** Where a person's eyes are: the first-person camera scales with the height attribute. */
 export function eyeHeightM(look: PersonLookInput | undefined): number {
   return BASE_EYE_HEIGHT_M * lookParams(resolveLook(look)).scaleY;
+}
+
+/**
+ * The player's expression at a Reputation: where it sits between the variant's minimum and `max`,
+ * in five equal steps. With `previous`, a value just past a border keeps the face it had.
+ */
+export function moodFor(reputation: number, min: number, max: number, previous?: Mood): Mood {
+  const share = max > min ? Math.min(1, Math.max(0, (reputation - min) / (max - min))) : 0;
+  const step = 1 / MOODS.length;
+  if (previous !== undefined) {
+    const low = MOODS.indexOf(previous) * step;
+    // The small term keeps a value on the border of the buffer from falling out by rounding.
+    const slack = MOOD_BUFFER + 1e-9;
+    if (share >= low - slack && share <= low + step + slack) return previous;
+  }
+  return MOODS[Math.min(MOODS.length - 1, Math.floor(share / step + 1e-9))] ?? "neutral";
 }

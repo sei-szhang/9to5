@@ -66,6 +66,12 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 | Reputation | Rules' range (0–100), starting 50 or the variant's `start.reputation`, plus the avatar's adjustment; changed by work talks and meeting questions | No |
 | Social capital | Four axes −100…+100, starting 0 or the variant's `start.social`, plus the avatar's adjustment | No |
 
+**The player's face** follows Reputation, on the figure and every portrait of a run. It is where
+Reputation sits between the variant's minimum and 100, in five equal steps: very sad (tears and a
+wail), sad (frown, one tear), neutral, happy (smile), very happy (:D and sparkles). The face only
+changes once Reputation is more than 2 points in a hundred past a border, so it does not flicker.
+The corner portrait hops when it changes; there is no notice. Outside a run it is neutral.
+
 **EP bank:** at each day end only the EP above the most ever banked for that variant's same day is
 added. The results show earned, already banked and added. EP is spent on [perks](#perks). Where
 perks are on, the pool (spent and unspent together) holds at most the price of every offered perk;

@@ -7,6 +7,7 @@ import {
   eyeHeightM,
   type BuildingSpec,
   type CoreEvents,
+  type Mood,
   type Vec2,
   onDay,
 } from "../core";
@@ -363,6 +364,8 @@ export interface SessionOptions {
   readonly stats?: RunStats;
   /** The color of the player's arrow and target; neutral grey when unset (SCR-977). */
   readonly playerColor?: () => string;
+  /** The player's expression (SCR-1470). */
+  readonly playerMood?: () => Mood;
 }
 
 /** An open object info menu and the screen point (client pixels) it was opened at. */
@@ -959,6 +962,12 @@ export class GameSession {
     };
   }
 
+  /** The player's arrow and face, as the run has them now. */
+  private paintPlayer(): void {
+    this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
+    this.renderer.setPlayerMood(this.options.playerMood?.() ?? "neutral");
+  }
+
   private frame(now: number): void {
     if (!this.sim.choice) this.choiceAnswered = false;
     this.followRoute();
@@ -987,7 +996,7 @@ export class GameSession {
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
     if (near) this.discovery.encounter([landingKey(this.sim.model.floorId, near.connectorId)]);
     this.syncLocks();
-    this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
+    this.paintPlayer();
     // What is animated on screen keeps pace with the world.
     const dt = this.frameDt(now) * this.speed;
     this.updateFirstPerson(blocked ? 0 : dt);

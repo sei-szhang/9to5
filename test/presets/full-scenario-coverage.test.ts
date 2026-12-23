@@ -47,7 +47,6 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "setup/coworkerPlacements[]/walk/where/oneOf1/rooms[]/anyOf1/floorId": OTHER_FLOOR_WALKS,
   "setup/coworkerPlacements[]/walk/where/oneOf1/rooms[]/anyOf1/spaceId": OTHER_FLOOR_WALKS,
   "blueprint/building/scale/method = scale-bar": ONE_SCALE,
-  "avatars/avatars[]/person/face = neutral": DEFAULT_FIGURE,
   "avatars/avatars[]/person/height = medium": DEFAULT_FIGURE,
   "avatars/avatars[]/person/size = medium": DEFAULT_FIGURE,
   "access/floors[]/unlocksAt/day = mon": FLOOR_DAYS,

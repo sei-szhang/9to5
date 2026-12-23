@@ -32,12 +32,14 @@ function make(random = () => 0) {
 const url = (i: number) => BUILTIN_URLS.get(TRACKS[i]?.id ?? "") ?? "";
 
 describe("the menu music player (SCR-821)", () => {
-  it("has the four tracks, each with its maker", () => {
+  it("has the six tracks, each with its maker", () => {
     expect(TRACKS.map((t) => [t.label, t.credit])).toEqual([
       ["Clock In", "ChatGPT"],
       ["First Light", "ChatGPT"],
       ["Desk Bell Routine", "Gemini"],
       ["Before the First Cup", "Gemini"],
+      ["Paper Trail", "Claude"],
+      ["Window Seat", "Claude"],
     ]);
   });
 
@@ -63,7 +65,7 @@ describe("the menu music player (SCR-821)", () => {
     player.sync();
     expect(playing()).toEqual([]);
     player.skip(1);
-    expect(playing()).toEqual([url(3)]);
+    expect(playing()).toEqual([url(5)]);
   });
 
   it("waits while sounds are previewed and keeps Pause as it was (SCR-910)", () => {

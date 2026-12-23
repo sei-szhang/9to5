@@ -2320,6 +2320,17 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human request; the human picked this option from three mock-ups.
 - Impact on other modules / phases: none on scenarios or saved data.
 
+## SCR-1170: Two menu tracks by Claude
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (music and sound), 06-screens-and-editor.md.
+- Change: the menu playlist gains "Paper Trail" and "Window Seat", credited to Claude, under the
+  ids `game-paper-trail` and `game-window-seat`. They follow the main menu music brief and are
+  synthesized by `tools/make-music.mjs`. SCR-821 had all music coming from other AIs.
+- Reason: human request.
+- Impact on other modules / phases: the built file grows by about 2.5 MB.
+
 ## SCR-1130: Leaving a run asks first
 
 - Date / milestone: 2026-12-23 / feedback wave.

@@ -53,6 +53,7 @@
             "pattern": "^#[0-9a-fA-F]{6}$"
           },
           "modelKey": {
+            "description": "A built-in model, in place of a file. For a minigame object: game-sudoku, game-inbox-sort, game-cable-connect, game-stapler-timing, game-spreadsheet-sum, game-meeting-memory, game-copier-jam, game-coffee-run, game-spot-the-typo or game-calendar-tetris.",
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },

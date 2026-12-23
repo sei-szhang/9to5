@@ -17,6 +17,7 @@ const FOCUSED = [
   "test-npc-floors",
   "test-npc-greetings",
   "test-npc-walking",
+  "test-object-games",
   "test-objectives",
   "test-personality-types",
   "test-reputation",

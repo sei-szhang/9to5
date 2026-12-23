@@ -36,7 +36,8 @@ GitHub Actions on pull requests and pushes to `main`; `npm run ci` runs the same
 | Gate "Lint, test, build" | all of the above green |
 | On `main` only | CodeQL, a build report (test results, CycloneDX SBOM, analysis), Pages preview when `PAGES_ENABLED` is `true` |
 
-A newer push cancels a pull request's older run.
+A newer push cancels a pull request's older run. Runs on `main` never cancel each other, so every merged
+commit is tested; the Pages preview is deployed only from the commit that is still the head of `main`.
 
 ## 4. Workflow and definition of done
 

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FORMATS, USES } from "./formats";
 
-const doc = readFileSync("docs/scenario-map.md", "utf8");
+const doc = readFileSync("docs/spec/scenario-map.md", "utf8");
 
 describe("the scenario map page (SCR-100)", () => {
   it("names each file of the Full Scenario Test once", () => {

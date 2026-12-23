@@ -1,6 +1,6 @@
 # workweek
 
-Work Week content (docs/04-scenario-format.md): loading, validation and, from Work Week 1.1, the run
+Work Week content (docs/spec/04-scenario-format.md): loading, validation and, from Work Week 1.1, the run
 rules. Pure and DOM-free. Area: **Simulation**.
 
 - **Public API** (`index.ts`): `loadPackage(reader, "<name>.scnr", { variantId, asset, now,
@@ -26,5 +26,5 @@ appVersion })` reads the `.scnr` package (`package.ts`, SCR-050) and loads one v
   `answerPrompt`, `confirmTalk`, trivia `answer`, Sudoku `setBoard`/`submitSudoku`, `abandon`.
   `subscribe` notifies the UI after each change. Every draw uses `hashString(seed:event)`.
 - **Tests**: `npx vitest run --project unit test/workweek` loads the bundled example and checks
-  the rejections listed in docs/10-quality-testing-ci.md ("Ingest", "Furnishings");
+  the rejections listed in docs/spec/10-quality-testing-ci.md ("Ingest", "Furnishings");
   `test/workweek/run.test.ts` covers the "Work Week 1.1" row.

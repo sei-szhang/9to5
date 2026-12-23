@@ -5,7 +5,7 @@ import { REPUTATION_MARKS, SOCIAL_MARKS } from "../../src/workweek";
 /**
  * Coverage ratchet for the Full Scenario Test (round 3, 14a): every property and every enum or
  * const value its schemas offer must appear somewhere in the scenario's files. A new schema
- * feature therefore fails this test until the Full Scenario Test samples it (docs/04-scenario-format.md).
+ * feature therefore fails this test until the Full Scenario Test samples it (docs/spec/04-scenario-format.md).
  */
 const ROOT = new URL("../../", import.meta.url);
 const read = (path: string): string => readFileSync(new URL(path, ROOT), "utf8");

@@ -1,7 +1,7 @@
 import type { PerksConfig } from "./perks";
 import type { PictureSpec } from "../world";
 /**
- * Work Week content as the game reads it (docs/04-scenario-format.md). The JSON schemas in
+ * Work Week content as the game reads it (docs/spec/04-scenario-format.md). The JSON schemas in
  * docs/schemas are the authority; these types cover the fields the game uses and are
  * only applied to documents that passed those schemas.
  */

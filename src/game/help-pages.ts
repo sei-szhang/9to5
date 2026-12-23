@@ -16,7 +16,7 @@ export interface HelpPage {
 /**
  * The pages of the Help! app, in order. Add a page here for every new feature (with a picture key:
  * a Mermaid flow in `diagrams/`, or a screenshot taken by tools/screenshots.mjs):
- * docs/playtest-harness.md says so.
+ * docs/engineering/playtest-harness.md says so.
  */
 export const HELP_PAGES: readonly HelpPage[] = [
   {

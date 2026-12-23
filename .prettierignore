@@ -4,9 +4,11 @@ test-output/
 node_modules/
 fixtures/
 content/
-docs/*.md
-docs/adr/ADR-0[01]*.md
-docs/SPEC-*.md
+docs/README.md
+docs/spec/*.md
+docs/engineering/*.md
+docs/history/*.md
+docs/architecture/adr/ADR-0[01]*.md
 tools/validate-content-pack.mjs
 package-lock.json
 junit.xml

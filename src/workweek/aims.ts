@@ -1,6 +1,6 @@
 /**
  * What the objectives still ask for, so that auto play and hints leave out work that gets the
- * player no closer to them (docs/autoplay.md, SCR-1100). Pure.
+ * player no closer to them (docs/spec/autoplay.md, SCR-1100). Pure.
  */
 import { objectiveDay, type GoalStatus } from "./objectives";
 import type { Goal } from "./objective-schema";

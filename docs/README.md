@@ -1,0 +1,114 @@
+# Nine to Five (9to5): documentation
+
+Nine to Five is a browser game played in an office building: a five-day work week of tasks,
+coworkers, meetings and short minigames, ending in a score. The building and every piece of
+content are data files that an AI can write, so the app is an engine and a **scenario** is the
+game. It ships as one HTML file that runs offline.
+
+This page links every document in this folder. The specification is **version 2.1** (2026-12-23)
+and is meant to be enough to build the whole application again.
+
+## Start here
+
+| To | Read |
+| --- | --- |
+| Play the game | [User manual](manual/user-manual.md), also shown in the app |
+| Understand what was built and how | [Requirements](spec/01-requirements.md), then [Architecture](spec/02-architecture.md) |
+| Write or change a scenario | [Scenario format](spec/04-scenario-format.md) |
+| See how AI was used to engineer it | [Software engineering best practices](engineering/software-engineering-best-practices.md) |
+
+## Specification (`spec/`)
+
+Read in this order.
+
+| Document | Covers |
+| --- | --- |
+| [01 Requirements](spec/01-requirements.md) | Goals, environment, numbered requirements, acceptance |
+| [02 Architecture](spec/02-architecture.md) | Modules and boundaries, technology, ports, runtime, delivery |
+| [03 Data model](spec/03-data-model.md) | Coordinates, compiled building, settings, run state, storage |
+| [04 Scenario format](spec/04-scenario-format.md) | Scenario folders, `.scnr`, every file and its cross-file rules, how to author |
+| [05 Gameplay](spec/05-gameplay.md) | The week, scores, tasks, minigames, coworkers, meetings, objectives |
+| [06 Screens and editor](spec/06-screens-and-editor.md) | Menu, lobby, settings, Scenario Inspector and Editor, Create from AI |
+| [07 World, rendering, camera](spec/07-world-rendering-camera.md) | 3D level, camera, maps, performance |
+| [08 Simulation and movement](spec/08-simulation-movement.md) | Loop, movement, pathfinding, doors, controls |
+| [09 UI style guide](spec/09-ui-style-guide.md) | Colors, type, components, layouts, screenshots (in [spec/ui/](spec/ui)) |
+| [10 Quality, testing, CI](spec/10-quality-testing-ci.md) | Code rules, tests, pipeline, definition of done |
+| [Auto play planner](spec/autoplay.md) | How auto play and hints decide what to do next |
+| [Scenario map](spec/scenario-map.md) | Which scenario file uses which (shown in the Scenario Editor) |
+
+## Architecture (`architecture/`)
+
+[Module map](architecture/modules.md): where the code of each module is.
+
+Decision records:
+
+| Record | Decision |
+| --- | --- |
+| [ADR-001](architecture/adr/ADR-001-typescript-static-web-app.md) | TypeScript static web app, no server |
+| [ADR-002](architecture/adr/ADR-002-single-file-delivery.md) | Single-file HTML delivery |
+| [ADR-003](architecture/adr/ADR-003-threejs.md) | Three.js for rendering |
+| [ADR-004](architecture/adr/ADR-004-preact-ui.md) | Preact + signals for UI |
+| [ADR-005](architecture/adr/ADR-005-ports-and-adapters.md) | Ports and adapters with enforced module boundaries |
+| [ADR-006](architecture/adr/ADR-006-occupancy-grid-world-model.md) | Occupancy-grid-centric world model |
+| [ADR-007](architecture/adr/ADR-007-deterministic-fixed-step-simulation.md) | Deterministic fixed-step simulation |
+| [ADR-008](architecture/adr/ADR-008-engine-mechanics-llm-flavor.md) | The engine defines mechanics; the LLM only talks and scores manner |
+| [ADR-010](architecture/adr/ADR-010-synthetic-golden-fixtures.md) | Synthetic data only; real plans never in the repository |
+| [ADR-011](architecture/adr/ADR-011-isometric-camera-cutaway.md) | Isometric-style camera with see-through walls, plus first person |
+| [ADR-015](architecture/adr/ADR-015-time-model.md) | The office clock stops while reading and deciding |
+| [ADR-016](architecture/adr/ADR-016-dev-tooling-additions.md) | Additional dev-only tooling (playwright-core, globals) |
+| [ADR-017](architecture/adr/ADR-017-blueprint-input.md) | Buildings come from an AI-authored blueprint file |
+| [ADR-018](architecture/adr/ADR-018-scenarios-as-data.md) | All gameplay content is data; 9to5 is an engine |
+
+## Engineering (`engineering/`)
+
+| Document | Covers |
+| --- | --- |
+| [Software engineering best practices](engineering/software-engineering-best-practices.md) | Practices and uses of AI in this project, for presentations |
+| [Playtest harness](engineering/playtest-harness.md) | Scripted play and the smoke test |
+
+## Data file formats
+
+| Document or folder | What it is |
+| --- | --- |
+| [Blueprint spec](blueprint-spec/README.md) | The building file: JSON Schema, example and how to use them |
+| [Blueprint authoring handoff](blueprint-spec/authoring-handoff.md) | The contract an AI follows to write a building file |
+| [schemas/](schemas) | JSON Schemas of every scenario file |
+
+## Scenario designs (`scenario-designs/`)
+
+| Document | Covers |
+| --- | --- |
+| [About scenario designs](scenario-designs/README.md) | How a premade scenario gets designed and built |
+| [Best practices for scenario design](scenario-designs/best-practices.md) | What makes a scenario good to play |
+| [Launch Week](scenario-designs/launch-week.md) | The design of the first premade scenario |
+
+## Briefs for other AIs (`prompts/`)
+
+| Document | Covers |
+| --- | --- |
+| [Index of briefs](prompts/README.md) | Every text written for another AI, including those inside the code |
+| [Implementation kickoff](prompts/implementation-kickoff.md) | Rebuilding the app from this folder |
+| [Model comparison rubric](prompts/model-comparison-rubric.md) | Scoring what different models build |
+| [Main menu music](prompts/main-menu-music.md) | Brief for the menu tracks |
+| [Launch Week music](prompts/launch-week-music.md) | Brief for the Launch Week theme |
+| [Greeting voices](prompts/greeting-voices.md) | Brief for more wordless greetings |
+
+## History (`history/`)
+
+Records of how the project got here. They are not part of the specification.
+
+| Document | Covers |
+| --- | --- |
+| [Specification changelog](history/spec-changelog.md) | What changed in each version, with commits |
+| [Spec change requests](history/spec-change-requests.md) | Every change to behavior, data formats or module boundaries |
+| [Decisions log](history/decisions-log.md) | Small decisions where the spec was silent or unclear |
+
+## Conventions
+
+- The first tasking asked for a web app, a professional UI, TypeScript or another allowed language
+  (no Python), at least 5,000 lines of code, demonstrated software engineering practice with
+  documented architecture, and a user manual. All still hold ([Requirements](spec/01-requirements.md)).
+- MUST / SHOULD / MAY follow RFC 2119. Requirement ids (`FR-WW-03`) are for tests and reviews.
+- "Human" is the project owner. Numbers are defaults; keep them as named constants.
+- A new document goes in a subfolder here and gets a line on this page. A test fails when one is
+  missing or a link is broken.

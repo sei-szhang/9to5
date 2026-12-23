@@ -1,4 +1,4 @@
-import scenarioMap from "../../../docs/scenario-map.md?raw";
+import scenarioMap from "../../../docs/spec/scenario-map.md?raw";
 import manual from "../../../docs/manual/user-manual.md?raw";
 import { CONTROLS, HELP_PAGES } from "../../game";
 

@@ -85,7 +85,282 @@
       "offsetM": 2.4,
       "bottomM": 1.0,
       "widthM": 1.8,
+      "heightM": 1.2,
+      "days": [
+        "mon",
+        "tue",
+        "wed"
+      ]
+    },
+    {
+      "id": "sales-up-2",
+      "imageId": "sales-chart-2",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 2.4,
+      "bottomM": 1.0,
+      "widthM": 1.8,
+      "heightM": 1.2,
+      "days": [
+        "thu"
+      ]
+    },
+    {
+      "id": "sales-up-3",
+      "imageId": "sales-chart-3",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 2.4,
+      "bottomM": 1.0,
+      "widthM": 1.8,
+      "heightM": 1.6,
+      "days": [
+        "fri"
+      ]
+    },
+    {
+      "days": [
+        "mon"
+      ],
+      "id": "lobby-count-mon",
+      "imageId": "count-mon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
       "heightM": 1.2
+    },
+    {
+      "days": [
+        "tue"
+      ],
+      "id": "lobby-count-tue",
+      "imageId": "count-tue",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "wed"
+      ],
+      "id": "lobby-count-wed",
+      "imageId": "count-wed",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "thu"
+      ],
+      "id": "lobby-count-thu",
+      "imageId": "count-thu",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "fri"
+      ],
+      "id": "lobby-count-fri",
+      "imageId": "count-fri",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "mon"
+      ],
+      "id": "kitchen-slices-mon",
+      "imageId": "slices-mon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.8,
+      "bottomM": 1.0,
+      "widthM": 1.1,
+      "heightM": 0.85
+    },
+    {
+      "days": [
+        "tue"
+      ],
+      "id": "kitchen-slices-tue",
+      "imageId": "slices-tue",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.8,
+      "bottomM": 1.0,
+      "widthM": 1.1,
+      "heightM": 0.85
+    },
+    {
+      "days": [
+        "wed"
+      ],
+      "id": "kitchen-slices-wed",
+      "imageId": "slices-wed",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.8,
+      "bottomM": 1.0,
+      "widthM": 1.1,
+      "heightM": 0.85
+    },
+    {
+      "days": [
+        "thu"
+      ],
+      "id": "kitchen-slices-thu",
+      "imageId": "slices-thu",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.8,
+      "bottomM": 1.0,
+      "widthM": 1.1,
+      "heightM": 0.85
+    },
+    {
+      "days": [
+        "fri"
+      ],
+      "id": "kitchen-slices-fri",
+      "imageId": "slices-fri",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.8,
+      "bottomM": 1.0,
+      "widthM": 1.1,
+      "heightM": 0.85
+    },
+    {
+      "days": [
+        "wed",
+        "thu"
+      ],
+      "id": "find-restroom-late",
+      "imageId": "find-mirror-late",
+      "floorId": "f1-floor",
+      "spaceId": "f1-restroom",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.2,
+      "bottomM": 1.0,
+      "widthM": 0.9,
+      "heightM": 1.1,
+      "popup": {
+        "title": "Another note on the mirror",
+        "text": "“Still standing. Good.” Hana has crossed out “for now”."
+      }
+    },
+    {
+      "days": [
+        "fri"
+      ],
+      "id": "find-restroom-fri",
+      "imageId": "find-mirror-fri",
+      "floorId": "f1-floor",
+      "spaceId": "f1-restroom",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.2,
+      "bottomM": 1.0,
+      "widthM": 0.9,
+      "heightM": 1.1,
+      "popup": {
+        "title": "The last note on the mirror",
+        "text": "“If you fall today, get up. If he falls today, wait. He knows how.”"
+      }
+    },
+    {
+      "days": [
+        "fri"
+      ],
+      "id": "find-museum",
+      "imageId": "find-away",
+      "floorId": "f3-floor",
+      "spaceId": "f3-museum",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 5.5,
+      "bottomM": 1.0,
+      "widthM": 1.1,
+      "heightM": 0.85,
+      "popup": {
+        "title": "A note in the museum",
+        "text": "The first Wobbert has gone to a party. He has not been to one since 1962. He will be back on Monday, and he would like some cake."
+      }
+    },
+    {
+      "id": "lobby-confetti",
+      "imageId": "confetti",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "floor",
+      "atPct": [
+        62,
+        66
+      ],
+      "widthM": 5,
+      "heightM": 3,
+      "days": [
+        "fri"
+      ]
+    },
+    {
+      "id": "studio-confetti",
+      "imageId": "confetti",
+      "floorId": "f2-floor",
+      "spaceId": "f2-corridor-north",
+      "on": "floor",
+      "at": [
+        9.5,
+        6
+      ],
+      "widthM": 5,
+      "heightM": 1.6,
+      "days": [
+        "fri"
+      ]
     },
     {
       "id": "toybox-plan",
@@ -445,7 +720,11 @@
       "popup": {
         "title": "A note on the mirror",
         "text": "“This is you, standing. Remember what it looks like. You will need it on Friday.” Signed: Hana, Safety and testing."
-      }
+      },
+      "days": [
+        "mon",
+        "tue"
+      ]
     },
     {
       "id": "find-accounts",

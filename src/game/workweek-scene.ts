@@ -1,4 +1,4 @@
-import { Rng, type Vec2 } from "../core";
+import { Rng, type Vec2, type WeekdayKey } from "../core";
 import type {
   CoworkerVisual,
   FurnishingVisual,
@@ -37,6 +37,8 @@ export interface Spot {
   readonly approach: Vec2;
   /** "Talk to Devon Hale". */
   readonly label: string;
+  /** The days it is there; every day when unset (SCR-1062). */
+  readonly days?: readonly WeekdayKey[] | undefined;
 }
 
 /** What a Work Week scenario adds to a play session (SCR-033). */
@@ -129,6 +131,7 @@ function furnishingVisual(f: PlacedFurnishing): FurnishingVisual {
     ...(asset !== undefined ? { asset } : {}),
     ...(f.paletteId !== undefined ? { paletteId: f.paletteId } : {}),
     ...(f.def.color !== undefined ? { color: f.def.color } : {}),
+    ...(f.days !== undefined ? { days: f.days } : {}),
   };
 }
 
@@ -221,6 +224,7 @@ function readableSpots(scenario: Scenario): Spot[] {
         return placed()?.stand ?? [0, 0];
       },
       label: `Look at ${p.popup?.title ?? imageLabel(files, p.imageId)}`,
+      days: p.days,
     };
   });
 }
@@ -241,6 +245,7 @@ function pictureMarkers(scenario: Scenario, spots: readonly Spot[]): MapMarker[]
       },
       kind: "item",
       label: entry?.popup?.title ?? imageLabel(scenario.files, entry?.imageId ?? ""),
+      days: spot.days,
     };
   });
 }
@@ -251,7 +256,9 @@ function floorVisuals(scenario: Scenario, model: FloorModel): PictureVisual[] {
   return floorPictures(world.spec, files, model).placements.flatMap((placement) => {
     const entry = files.pictures?.pictures.find((p) => p.id === placement.id);
     const url = entry && scenario.images.get(entry.imageId);
-    return url === undefined ? [] : [{ ...placement, url, readable: Boolean(entry?.popup) }];
+    return url === undefined
+      ? []
+      : [{ ...placement, url, readable: Boolean(entry?.popup), days: entry?.days }];
   });
 }
 

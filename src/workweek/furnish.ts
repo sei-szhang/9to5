@@ -27,6 +27,8 @@ export interface Furnishing {
   readonly approachOffset: Vec2 | undefined;
   readonly canStart: boolean;
   readonly paletteId: string | undefined;
+  /** The days it is there; every day when undefined (SCR-1062). */
+  readonly days?: FurnishingPlacement["days"];
 }
 
 const ORIGIN: Vec2 = [0, 0];
@@ -97,6 +99,7 @@ export function resolvePlacement(
     approachOffset,
     canStart: p.canStart === true,
     paletteId: p.paletteId,
+    days: p.days,
   };
 }
 

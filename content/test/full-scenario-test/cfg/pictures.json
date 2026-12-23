@@ -56,7 +56,27 @@
       "side": "south",
       "offsetM": 1.6,
       "widthM": 1.4,
-      "heightM": 1.0
+      "heightM": 1.0,
+      "days": [
+        "mon",
+        "tue",
+        "wed"
+      ]
+    },
+    {
+      "id": "photo-kitchen-late",
+      "imageId": "week-board",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "south",
+      "offsetM": 1.6,
+      "widthM": 1.4,
+      "heightM": 1.0,
+      "days": [
+        "thu",
+        "fri"
+      ]
     },
     {
       "id": "chart-team",

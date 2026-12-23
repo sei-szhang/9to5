@@ -527,6 +527,16 @@
   text-decoration: line-through;
   opacity: 0.55;
 }
+.ww-noticed {
+  color: #1f6b3a;
+  font-size: 0.85em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.is-right .ww-noticed,
+.is-wrong .ww-noticed {
+  color: inherit;
+}
 .ww-choice__letter {
   display: inline-block;
   min-width: 1.4em;

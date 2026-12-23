@@ -423,20 +423,30 @@ function checkDialogue(f: ScenarioFiles, personalities: ReadonlySet<string>, out
       "line",
       out,
     );
+    if (p.lines.every((l) => l.days))
+      out.push({ file, id: p.id, message: 'Keep one line without "days" for the other days.' });
   }
   const followUps = new Set(pools.filter((p) => p.use === "follow-up").map((p) => p.id));
+  const readable = new Set(f.pictures?.pictures.filter((p) => p.popup).map((p) => p.id));
   for (const p of f.dialogueBank.prompts) {
     checkOwner(p);
     if (!followUps.has(p.followUpPoolId)) {
       out.push({ file, id: p.id, message: `Unknown follow-up pool "${p.followUpPoolId}".` });
     }
+    const answers = [...p.choices, ...(p.insight ? [p.insight] : [])];
     duplicates(
       file,
-      p.choices.map((c) => `${p.id}/${c.id}`),
+      answers.map((c) => `${p.id}/${c.id}`),
       "choice",
       out,
     );
-    for (const c of p.choices) {
+    if (p.insight && !readable.has(p.insight.pictureId))
+      out.push({
+        file,
+        id: p.id,
+        message: `The insight's picture "${p.insight.pictureId}" is not a picture with a popup.`,
+      });
+    for (const c of answers) {
       if (c.reward.percent + c.penalty.percent !== 100) {
         out.push({
           file,
@@ -841,6 +851,18 @@ function checkCandidates(
   }
 }
 
+/** What `days` on a furnishing asks for (SCR-1062). */
+const DAYS_ON_FURNISHING =
+  'Only a furnishing that is not solid, no start computer and used by no task can have "days".';
+
+function checkFurnishingDays(f: ScenarioFiles, out: Out): void {
+  const solid = new Set(f.furnishingBank.definitions.filter((d) => d.solid).map((d) => d.id));
+  const bound = new Set(f.setup.objectBindings.map((b) => b.placementId));
+  for (const p of f.furnishingLayout.placements)
+    if (p.days && (solid.has(p.furnishingId) || p.canStart || bound.has(p.id)))
+      out.push({ file: f.setup.files.furnishingLayout, id: p.id, message: DAYS_ON_FURNISHING });
+}
+
 /** A "game-" model key names one of the built-in props (SCR-1051). */
 function checkGameModels(f: ScenarioFiles, out: Out): void {
   const file = f.setup.files.furnishingBank;
@@ -852,6 +874,7 @@ function checkGameModels(f: ScenarioFiles, out: Out): void {
 function checkLayout(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   const file = f.setup.files.furnishingLayout;
   const bankFile = f.setup.files.furnishingBank;
+  checkFurnishingDays(f, out);
   if (f.furnishingLayout.buildingId !== plan.buildingId) {
     out.push({
       file,

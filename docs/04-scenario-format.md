@@ -285,7 +285,7 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | access.json | Optional . Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
 | social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the coworker says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
 | people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
-| dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices | Personality or person IDs, and follow-up pool IDs |
+| dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices, optional `insight` | Personality or person IDs, follow-up pool IDs, and picture IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
 | task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
@@ -293,7 +293,7 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
-| pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}` | Image ids, blueprint rooms |
+| pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}`, optional `days` | Image ids, blueprint rooms |
 | audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt, optional `credit` (who made it) | None |
 | sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
@@ -303,6 +303,20 @@ A wall picture keeps its shape inside its box, lies on one stretch of wall and i
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
 meters. `desktopImageId` (optional) names the image shown faintly behind the computer's desktop,
 such as the company's logo.
+
+### Things of one day, hints and insights
+
+Three small options give players a reason to look around again (SCR-1061 to 1063):
+
+- **`days`** (`["thu", "fri"]`) on a picture or a furnishing placement: it is there on these days
+  only. Two pictures may take the same spot on different days, so that a chart or a note changes. A
+  furnishing with `days` is not solid, is no start computer and is used by no task.
+- **`days`** on a line of a line pool: said on these days only, and then before the pool's other
+  lines. Use it for a greeting that hints at something the player can go and see. Speech bubbles
+  show 60 characters, the player's name included. Every pool keeps a line without `days`.
+- **`insight`** on a prompt: `{ id, pictureId, text, reward, penalty }`, a fourth answer for a player
+  who has looked at that picture (it needs a `popup`). Until then the dialog says that a look around
+  could give a better answer.
 
 ## Music and sound
 

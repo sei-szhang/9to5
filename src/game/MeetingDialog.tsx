@@ -3,7 +3,16 @@ import { Minigame } from "./minigames/Minigame";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { formatClock, minutesOf, type MeetingView, type WorkWeekRun } from "../workweek";
 import { isKey } from "./keybindings";
-import { choiceLetter, HelpButton, Quiz, signed, Sudoku, UnlockLine } from "./WorkWeekPanels";
+import {
+  choiceLetter,
+  HelpButton,
+  InsightHint,
+  NoticedNote,
+  Quiz,
+  signed,
+  Sudoku,
+  UnlockLine,
+} from "./WorkWeekPanels";
 import { releaseFocus, useRun } from "./ww-hooks";
 
 /**
@@ -110,6 +119,7 @@ function MeetingPrompt(props: {
             onClick={() => run.answerMeetingPrompt(meetingId, c.id)}
           >
             <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
+            <NoticedNote choice={c} />
             <span class="ww-odds">
               <span class="ww-odds__win">
                 {signed(c.reward.reputation)}R ({win}%)
@@ -121,6 +131,7 @@ function MeetingPrompt(props: {
           </button>
         );
       })}
+      {result ? null : <InsightHint prompt={prompt} />}
       {result ? (
         <p class="ww-line" data-testid="prompt-result">
           {result.won ? "Paid off" : "Backfired"}: Reputation {signed(result.delta)} (

@@ -79,8 +79,12 @@ export function mapMarkers(
   access: AccessState | undefined,
   scene: readonly MapMarker[],
   model: FloorModel,
+  day: number,
 ): MapMarker[] {
-  return [...accessMarkers(discovery, access, model), ...discovery.visible(scene, model.floorId)];
+  return [
+    ...accessMarkers(discovery, access, model),
+    ...discovery.visible(scene, model.floorId, day),
+  ];
 }
 
 /** {@link MapSources} of one floor, from the game's state. */
@@ -92,6 +96,8 @@ export function mapSources(game: {
   readonly discovery: Discovery;
   readonly access: AccessState | undefined;
   readonly markers: readonly MapMarker[];
+  /** Today, 0 = Monday. */
+  readonly day: number;
   readonly person: MapSources["person"];
 }): MapSources {
   const { floorId, discovery, access } = game;
@@ -101,7 +107,7 @@ export function mapSources(game: {
     floorId,
     playerFloorId: game.playerFloorId,
     discovered: floorId === game.playerFloorId || discovery.visitedFloor(floorId),
-    markers: mapMarkers(discovery, access, game.markers, game.model(floorId)),
+    markers: mapMarkers(discovery, access, game.markers, game.model(floorId), game.day),
     explored: (roomId) => discovery.has(floorId, roomId),
     floorAccess: (id) => knownFloorAccess(discovery, access, id),
     person: game.person,

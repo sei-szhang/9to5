@@ -1877,3 +1877,30 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: extra errands start or end in the rooms that had no part in the week, and eight of them hold something small to read. A test checks that every room has a reason to visit it.
 - Reason: human asked; empty rooms make exploring feel pointless.
 - Impact on other modules / phases: none.
+
+## SCR-1061: Lines of one day
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), dialogue bank schema.
+- Change: a line of a line pool may have `days`. It is said on these days only, before the pool's other lines. Launch Week uses it for greetings that hint at something to see.
+- Reason: human approved overheard hints that turn out to be true.
+- Impact on other modules / phases: none; lines without `days` work as before.
+
+## SCR-1062: Pictures and decorations of one day
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), picture layout and furnishing layout schemas.
+- Change: a picture or a furnishing that is not solid may have `days`. It is drawn, marked, mapped and readable on these days only. Two pictures may share a spot on different days.
+- Reason: human approved rooms that change during the week.
+- Impact on other modules / phases: the renderer and the maps are told the day. Solid furnishings stay all week, so paths never change.
+
+## SCR-1063: Insights in work talks
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: doc 04 (things of one day), doc 05 §8, dialogue bank schema.
+- Change: a prompt may have an `insight`, a fourth answer for a player who has looked at a picture. Until then the dialog says that a look around could give a better answer. It works in meetings too.
+- Reason: human approved knowledge that pays off.
+- Impact on other modules / phases: the pictures a player has read are kept in save points; older saves have none. The dialogue bank now also uses the pictures.

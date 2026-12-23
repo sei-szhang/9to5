@@ -25,7 +25,7 @@ export function coworkerMark(run: WorkWeekRun, coworkerId: string): QuestMark | 
 /**
  * The marks over items and rooms, by id: a pickup whose item is still to be fetched, a room a
  * carried item goes to, the room of a meeting that can be joined now, and a "!" on each picture
- * with a popup that has not been read (SCR-550).
+ * with a popup that is there today and has not been read (SCR-550).
  */
 export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
   const marks = new Map<string, QuestMark>();
@@ -48,6 +48,6 @@ export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
     if (run.canJoin(m.meeting.id)) marks.set(roomMarkId(m.meeting.floorId, m.meeting.spaceId), "?");
   }
   for (const p of run.files.pictures?.pictures ?? [])
-    if (p.popup && !run.pictureSeen(p.id)) marks.set(p.id, "!");
+    if (run.picture(p.id) && !run.pictureSeen(p.id)) marks.set(p.id, "!");
   return marks;
 }

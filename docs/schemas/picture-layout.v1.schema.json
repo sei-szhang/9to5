@@ -2,7 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 picture-layout version 1",
   "type": "object",
-  "x-uses": ["9to5-blueprint", "9to5-image-bank"],
+  "x-uses": [
+    "9to5-blueprint",
+    "9to5-image-bank"
+  ],
   "properties": {
     "format": {
       "const": "9to5-picture-layout"
@@ -125,6 +128,21 @@
               "text"
             ],
             "additionalProperties": false
+          },
+          "days": {
+            "description": "The picture is there on these days only; left out, every day. Two pictures may take the same spot on different days.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
           }
         },
         "required": [

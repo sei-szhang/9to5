@@ -126,6 +126,8 @@ export interface RenderHandle {
   setUsables(items: readonly Usable[]): void;
   /** Which usable items carry a quest mark, by item id. */
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
+  /** The weekday (0 = Monday): pictures and furnishings can be there on some days only (SCR-1062). */
+  setDay(day: number): void;
   /** Ids of the coworkers whose overhead label is shown. */
   labelledCoworkers(): string[];
   /** How many windows the loaded floor draws (SCR-180). */
@@ -216,6 +218,7 @@ class ThreeRenderer implements RenderHandle {
   private walls: WallMesh | undefined;
   private windows: WindowMeshes | undefined;
   private pictures: PictureMeshes | undefined;
+  private day = 0;
   private connectorLabels: ConnectorLabels | undefined;
   private useMarks: UseMarks | undefined;
   private usables: readonly Usable[] = [];
@@ -293,6 +296,13 @@ class ThreeRenderer implements RenderHandle {
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void {
     this.marks = marks;
     this.useMarks?.setMarks(marks);
+  }
+
+  setDay(day: number): void {
+    if (day === this.day) return;
+    this.day = day;
+    this.furnish.setDay(day);
+    this.pictures?.setDay(day);
   }
 
   loadFloor(model: FloorModel): void {
@@ -375,7 +385,7 @@ class ThreeRenderer implements RenderHandle {
   }
 
   private addPictures(group: THREE.Group, model: FloorModel): void {
-    this.pictures = new PictureMeshes(this.furnish.pictures(model), this.elevation);
+    this.pictures = new PictureMeshes(this.furnish.pictures(model), this.elevation, this.day);
     this.pictures.setCuts(this.cuts, this.fullWalls());
     this.pictures.setHidden(this.hiddenRooms);
     group.add(this.pictures.group);

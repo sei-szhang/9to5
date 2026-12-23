@@ -8,6 +8,7 @@ import {
   type BuildingSpec,
   type CoreEvents,
   type Vec2,
+  onDay,
 } from "../core";
 import {
   createRenderer,
@@ -629,7 +630,8 @@ export class GameSession {
   /** Map symbols of explored rooms on `floorId`, and of the locks the player knows there. */
   discoveredMarkers(floorId: string): readonly MapMarker[] {
     const markers = this.options.scene?.markers ?? [];
-    return mapMarkers(this.discovery, this.options.access, markers, this.models.get(floorId));
+    const model = this.models.get(floorId);
+    return mapMarkers(this.discovery, this.options.access, markers, model, this.day);
   }
 
   /** What the map's info popups read about `floorId` (SCR-230). */
@@ -643,6 +645,7 @@ export class GameSession {
       discovery: this.discovery,
       access: this.options.access,
       markers: scene?.markers ?? [],
+      day: this.day,
       person: (id) => scene?.decor.coworkers.find((c) => c.id === id),
     });
   }
@@ -891,7 +894,7 @@ export class GameSession {
     let best: { spot: Spot; d: number } | undefined;
     const { pickups = [], readables = [] } = this.options.scene ?? {};
     for (const spot of [...pickups, ...readables]) {
-      if (spot.floorId !== this.sim.model.floorId) continue;
+      if (spot.floorId !== this.sim.model.floorId || !onDay(spot.days, this.day)) continue;
       // A picture is looked at from its own room, not through the wall behind it.
       if (readables.includes(spot) && roomAt(this.sim.model, p)?.id !== spot.roomId) continue;
       const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
@@ -1193,6 +1196,7 @@ export class GameSession {
     this.walkedFrom = undefined;
     this.countedRoom = "";
     this.day = day;
+    this.renderer.setDay(day);
     this.dayStartSeconds = this.sim.gameSeconds;
     if (this.options.stats) this.options.stats.day = day;
     this.countRoom();

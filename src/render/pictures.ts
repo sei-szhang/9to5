@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Vec2 } from "../core";
+import { onDay, type Vec2, type WeekdayKey } from "../core";
 import type { PicturePlacement } from "../world";
 
 /** One picture to draw (SCR-550): where it goes and what it shows. */
@@ -8,6 +8,8 @@ export interface PictureVisual extends PicturePlacement {
   readonly url: string;
   /** Has a popup: a click on it counts as a click on the picture, not on what is behind. */
   readonly readable: boolean;
+  /** The days it is there; every day when unset (SCR-1062). */
+  readonly days?: readonly WeekdayKey[] | undefined;
 }
 
 /** Longest side of a picture's texture, pixels. */
@@ -54,7 +56,11 @@ export class PictureMeshes {
   private cuts: ArrayLike<number> = [];
   private seeThrough = true;
 
-  constructor(pictures: readonly PictureVisual[], elevation: number) {
+  constructor(
+    pictures: readonly PictureVisual[],
+    elevation: number,
+    private day = 0,
+  ) {
     this.group.name = "pictures";
     for (const v of pictures) {
       const material = new THREE.MeshBasicMaterial({
@@ -86,6 +92,12 @@ export class PictureMeshes {
     this.apply();
   }
 
+  /** Shows the pictures of `day` (0 = Monday). */
+  setDay(day: number): void {
+    this.day = day;
+    this.apply();
+  }
+
   setHidden(hidden: ReadonlySet<string>): void {
     this.hidden = hidden;
     this.apply();
@@ -94,10 +106,11 @@ export class PictureMeshes {
   private apply(): void {
     for (const { mesh, v } of this.items) {
       const out = v.pieceIndex >= 0 && (this.cuts[v.pieceIndex] ?? 0) >= 0.02;
-      mesh.visible = !this.hidden.has(v.roomId) && (!out || this.seeThrough);
+      const today = onDay(v.days, this.day);
+      mesh.visible = today && !this.hidden.has(v.roomId) && (!out || this.seeThrough);
       mesh.material.opacity = out ? FADED_OPACITY : 1;
       // Only a readable picture in full view takes clicks; others let them through.
-      mesh.userData.pick = v.readable && !out ? "box" : undefined;
+      mesh.userData.pick = v.readable && today && !out ? "box" : undefined;
     }
   }
 

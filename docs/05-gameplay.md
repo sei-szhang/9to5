@@ -167,7 +167,8 @@ replay keeps what was earned before and offers no further replay.
 - **Work talk:** the prompt the day names (`promptId`), else one drawn from the person's own prompts, or their personality's, that no day names; fixed for that coworker and day,
   retired for the run once answered (another coworker's unused copy is redrawn once). Three
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
-  (summing to 100), shown before choosing. One seeded roll applies one. The conversation pays its
+  (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
+  the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
   EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
 - **Starting from the dialog:** while a quiz or minigame task this coworker gave is active, their

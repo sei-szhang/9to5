@@ -1,4 +1,4 @@
-import type { Vec2 } from "../core";
+import { onDay, type Vec2, type WeekdayKey } from "../core";
 import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
@@ -16,6 +16,8 @@ export interface MapMarker {
   readonly label: string;
   /** Shown before its room is explored (meeting rooms, SCR-140). */
   readonly always?: boolean;
+  /** The days it is there; every day when unset (SCR-1062). */
+  readonly days?: readonly WeekdayKey[] | undefined;
 }
 
 /** Serializable form of {@link Discovery}, small enough to put into a save. */
@@ -112,10 +114,13 @@ export class Discovery {
     return this.rooms.has(key(floorId, roomId));
   }
 
-  /** The markers on `floorId` whose room has been explored. */
-  visible(markers: readonly MapMarker[], floorId: string): MapMarker[] {
+  /** The markers there on `day` on `floorId` whose room has been explored. */
+  visible(markers: readonly MapMarker[], floorId: string, day = 0): MapMarker[] {
     return markers.filter(
-      (m) => m.floorId === floorId && (m.always === true || this.has(floorId, m.roomId)),
+      (m) =>
+        m.floorId === floorId &&
+        onDay(m.days, day) &&
+        (m.always === true || this.has(floorId, m.roomId)),
     );
   }
 

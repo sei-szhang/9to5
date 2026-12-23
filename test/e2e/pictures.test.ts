@@ -40,7 +40,7 @@ describe("pictures", () => {
     const g = start();
     const model = g.scene.models!.get("f1-floor");
     const drawn = g.scene.decor.pictures!(model);
-    expect(drawn).toHaveLength(7);
+    expect(drawn).toHaveLength(8);
     expect(drawn.every((p) => /^data:image\/(svg\+xml|png)/.test(p.url))).toBe(true);
     expect(drawn.find((p) => p.id === "chart-team")?.url).toMatch(/^data:image\/png;base64,/);
     expect(

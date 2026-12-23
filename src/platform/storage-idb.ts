@@ -6,14 +6,11 @@ import {
   type BuildingSpec,
   type BuildingSummary,
   type Logger,
-  type SaveGame,
-  type SaveSlot,
-  type SaveSummary,
   type Settings,
   type StoragePort,
 } from "../core";
 import { IDB_STORES, requestToPromise, idbGet, idbGetAll, idbWrite, openDatabase } from "./idb";
-import { checkedBuilding, checkedSave, checkedSettings } from "./storage-validation";
+import { checkedBuilding, checkedSettings } from "./storage-validation";
 
 const SETTINGS_KEY = "current";
 
@@ -95,26 +92,6 @@ export class IdbStorage implements StoragePort {
   async saveSettings(settings: Settings): Promise<void> {
     const checked = checkedSettings(settings);
     await idbWrite(await this.db(), IDB_STORES.settings, (s) => s.put(checked, SETTINGS_KEY));
-  }
-
-  /** Lists saves by slot. */
-  async listSaves(): Promise<SaveSummary[]> {
-    const raw = (await idbGetAll(await this.db(), IDB_STORES.saves)) as SaveGame[];
-    return raw
-      .map((s) => ({ slot: s.slot, label: s.label, savedAt: s.savedAt, buildingId: s.buildingId }))
-      .sort((a, b) => a.slot.localeCompare(b.slot));
-  }
-
-  /** Loads a save slot. */
-  async loadGame(slot: SaveSlot): Promise<SaveGame | undefined> {
-    const raw = await idbGet(await this.db(), IDB_STORES.saves, slot);
-    return raw === undefined ? undefined : checkedSave(raw);
-  }
-
-  /** Validates and stores a save. */
-  async saveGame(save: SaveGame): Promise<void> {
-    const checked = checkedSave(save);
-    await idbWrite(await this.db(), IDB_STORES.saves, (s) => s.put(checked, checked.slot));
   }
 
   /** Opens the database, creating any store added since the stored version (M1 had settings only). */

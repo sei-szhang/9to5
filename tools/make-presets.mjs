@@ -99,17 +99,13 @@ function readTruth(fixture) {
   return JSON.parse(readFileSync(resolve(ROOT, `fixtures/truth/${fixture}.truth.json`), "utf8"));
 }
 
-/** Truth and image size of a fixture floor, or of a generated `loop-N` floor. */
+/** Truth and plan size of a fixture floor, or of a generated `loop-N` floor. */
 function floorSource(key) {
   const loop = /^loop-(\d)$/.exec(key);
   if (loop) return { key, truth: loopOfficeTruth(Number(loop[1])), size: LOOP_IMAGE };
   const truth = readTruth(key);
-  return { key, truth, size: pngSize(truth.image.file), fileName: `${key}.png` };
-}
-
-function pngSize(file) {
-  const buf = readFileSync(resolve(ROOT, "fixtures", file));
-  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  const size = { width: truth.image.widthPx, height: truth.image.heightPx };
+  return { key, truth, size, fileName: `${key}.png` };
 }
 
 // ---------- Walls: merge the segments a door or opening splits, so doors have a host wall ----------

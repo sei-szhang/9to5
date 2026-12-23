@@ -6,7 +6,7 @@ export class Rng {
     this.state = seed >>> 0;
   }
 
-  /** Recreates a generator from {@link Rng.getState} output (SaveGame `rngState`). */
+  /** Recreates a generator from {@link Rng.getState} output. */
   static fromState(state: readonly number[]): Rng {
     const rng = new Rng(0);
     rng.state = (state[0] ?? 0) >>> 0;

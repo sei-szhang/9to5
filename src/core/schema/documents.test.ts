@@ -8,7 +8,6 @@ import {
   migrate,
   parseBuilding,
   parseDocument,
-  parseSaveGame,
   summarizeBuilding,
   type BuildingSpec,
 } from "./index";
@@ -229,39 +228,5 @@ describe("building invariants (doc 03 §7)", () => {
     const result = parseBuilding(b);
     expect(result).toMatchObject({ ok: false, error: { code: "INVARIANT_VIOLATED" } });
     expect(!result.ok && result.error.issues[0]?.elementId).toBe("f1-door-0001");
-  });
-});
-
-describe("SaveGame schema", () => {
-  it("validates a save game", () => {
-    const save = {
-      schemaVersion: 1,
-      slot: "auto",
-      savedAt: "2026-12-14T15:00:00.000Z",
-      label: "Wed 13:55 — 142 PP",
-      buildingId: "b1",
-      buildingUpdatedAt: "2026-12-14T15:00:00.000Z",
-      pack: { id: "sample-engineering", version: "1.0.0" },
-      seed: 42,
-      rngState: [123],
-      day: 3,
-      gameMinute: 295,
-      player: { floorId: "f1", pos: [1, 2], facing: 0, startDeskIndex: 0 },
-      ep: 10,
-      pp: 142,
-      skills: [],
-      items: {},
-      buffs: [],
-      talkingPoints: [],
-      quests: { "q-a": { state: "active", objectiveIndex: 0, boundRooms: {} } },
-      flags: [],
-      trainings: {},
-      inbox: [],
-      npcs: {},
-      history: [],
-      dailyOffers: {},
-    };
-    expect(parseSaveGame(save).ok).toBe(true);
-    expect(parseSaveGame({ ...save, day: 6 }).ok).toBe(false);
   });
 });

@@ -564,4 +564,13 @@ module, its pack catalog, validator tool and CI step; the code sandbox, code-run
 that only packs used; content-pack and import-profile storage; the importer's thresholds, profile
 and `.9to5.json` export schemas. Browsers that already have the old `profiles` and `packs` stores
 keep them, empty and unread. Unused code outside that list stays until the human decides.
+
+## D-1391: The rest of the leftovers went too, except suite-v2
+
+The human asked for the leftovers listed after D-1390 to be removed: the saved-game format and its
+storage, the old image fixtures (`fixtures/suite`, `png`, `source`) with `make-fixture-truth.mjs`,
+and `'wasm-unsafe-eval'` in the content security policy, which only the importer's text recognition
+needed. `fixtures/suite-v2` stays because the software engineering page credits it. `fixtures/truth`
+stays because the test buildings are generated from it, now edited by hand. The About page's
+WebAssembly check stays.
 | D-1380 | 2026-12-23 | Measuring difficulty (asked by human: does less idle time mean harder?). | `npm run difficulty` plays auto play in the headless game with three assumed player skills and counts each day's game minutes and pass rate (docs/difficulty.md). | Auto play alone plays perfectly, and idle time alone misses days that fail on Reputation or social goals. |

@@ -861,9 +861,7 @@ interface SessionSetters {
 }
 
 /** What the session reads from the run: its locks and the player's color. */
-function runHandlers(
-  run: WorkWeekRun | undefined,
-): Pick<SessionSetters, "access" | "playerColor"> {
+function runHandlers(run: WorkWeekRun | undefined): Pick<SessionSetters, "access" | "playerColor"> {
   return { access: run?.access, playerColor: () => leadColor(run?.capitalLead) };
 }
 

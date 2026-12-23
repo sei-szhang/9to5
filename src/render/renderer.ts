@@ -276,6 +276,11 @@ class ThreeRenderer implements RenderHandle {
     );
     this.highlightRing = ring(0.9, 1.1, PALETTE.accent);
     this.marker = ring(0.18, 0.28, PALETTE.accent);
+    // A white edge, so the neutral grey target shows on a grey floor (SCR-977).
+    const markerRim = ring(0.28, 0.33, "#FFFFFF");
+    markerRim.rotation.x = 0;
+    markerRim.visible = true;
+    this.marker.add(markerRim);
     this.scene.add(this.highlightRing, this.marker, this.pathDots.mesh, this.outdoors);
     this.setQuality(options.quality);
   }

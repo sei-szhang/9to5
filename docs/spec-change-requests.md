@@ -2246,7 +2246,8 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Status: implemented.
 - Spec sections affected: none.
 - Change: the main menu has no tagline; the map's explore bar is labeled "Explored" only; the notice
-  for a new room reads "Found <room>: +N EP." instead of "New room".
+  for a new room reads "Found <room>: +N EP." instead of "New room"; the lobby's "Just Play" button
+  reads "Random play".
 - Reason: human request.
 - Impact on other modules / phases: none.
 

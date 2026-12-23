@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ScenarioSummary } from "./analyze";
 import { DEFAULT_FILTER, filterRows, rowBadge, scenarioBadge } from "./badges";
 import { emptyProgress, markPlayed, parseProgress, resetPp } from "./progress";
-import { pickJustPlay } from "../play/just-play";
+import { pickRandomPlay } from "../play/random-play";
 
 const row = (
   id: string,
@@ -49,7 +49,7 @@ describe("New and Updated badges", () => {
   });
 });
 
-describe("source filters and Just Play", () => {
+describe("source filters and Random play", () => {
   const rows = [
     row("preset/a", "preset"),
     row("preset/b", "preset", undefined, true),
@@ -65,11 +65,11 @@ describe("source filters and Just Play", () => {
     expect(ids("user")).toEqual(["user/c", "user/d"]);
     expect(DEFAULT_FILTER).toBe("premade");
   });
-  it("Just Play draws only from the filtered rows", () => {
+  it("Random play draws only from the filtered rows", () => {
     for (const roll of [0, 0.5, 0.99]) {
-      expect(pickJustPlay(filterRows(rows, "user"), () => roll)?.row.id).not.toMatch(/^preset/);
-      expect(pickJustPlay(filterRows(rows, "premade"), () => roll)?.row.id).toBe("preset/b");
+      expect(pickRandomPlay(filterRows(rows, "user"), () => roll)?.row.id).not.toMatch(/^preset/);
+      expect(pickRandomPlay(filterRows(rows, "premade"), () => roll)?.row.id).toBe("preset/b");
     }
-    expect(pickJustPlay([])).toBeUndefined();
+    expect(pickRandomPlay([])).toBeUndefined();
   });
 });

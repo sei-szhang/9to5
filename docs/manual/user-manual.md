@@ -55,7 +55,7 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
 - **⚙** opens the scenario's settings: **Skills** (nothing to buy yet) and **Reset**, which clears
   the EP bank or the best PP, after asking.
 - **Edit** appears on your own scenarios and opens the Scenario Editor.
-- **Just Play** picks a scenario from the list for you and opens its popup with both on **Random**.
+- **Random play** picks a scenario from the list for you and opens its popup with both on **Random**.
 
 ### The start popup
 

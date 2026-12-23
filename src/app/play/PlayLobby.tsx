@@ -4,7 +4,7 @@ import type { StoragePort } from "../../core";
 import type { ModalStore } from "../../ui";
 import { HoldButton, Tabs } from "../../ui";
 import { hrefFor, playHref } from "../router";
-import { pickJustPlay } from "./just-play";
+import { pickRandomPlay } from "./random-play";
 import { avatarCards, variantCards } from "./variant-cards";
 import { RANDOM, VariantSelect } from "./VariantSelect";
 import {
@@ -62,15 +62,15 @@ export function PlayLobby({
           type="button"
           class="ui-button ui-button--primary"
           onClick={() => {
-            const pick = pickJustPlay(rows);
+            const pick = pickRandomPlay(rows);
             if (!pick) {
-              setNote("Just Play picks from the list below, and none of it can be played.");
+              setNote("Random play picks from the list below, and none of it can be played.");
               return;
             }
             chooseVariant(pick.row, RANDOM);
           }}
         >
-          Just Play
+          Random play
         </button>
         <a class="ui-button" href={hrefFor("plans")}>
           Open the Scenario Inspector

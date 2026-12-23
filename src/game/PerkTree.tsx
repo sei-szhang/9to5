@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useState } from "preact/hooks";
 import {
   PERK_THEME_NAMES,
   PERK_THEMES,
@@ -8,117 +9,161 @@ import {
 } from "../workweek";
 import "./perks.css";
 
-/** What a perk's card can do: buy and refund in the lobby, equip in character select. */
+/** Buying and equipping, in the lobby's Customize popup. */
+export interface PerkShopActions {
+  /** EP to spend. */
+  readonly ep: number;
+  readonly equipped: ReadonlySet<string>;
+  readonly onBuy: (perk: OfferedPerk) => void;
+  readonly onRefund: (perk: OfferedPerk) => void;
+  readonly onEquip: (perk: OfferedPerk) => void;
+}
+
+/** What the tree shows. */
 export interface PerkTreeProps {
   readonly perks: readonly OfferedPerk[];
-  /** Perks bought (shop, equip) or in force (view), lit on the tree. */
-  readonly lit: ReadonlySet<string>;
-  /** Equip mode: the perks chosen for the run. */
-  readonly chosen?: ReadonlySet<string> | undefined;
-  /** Shop mode: the EP to spend, with what buying and refunding do. */
-  readonly shop?: {
-    readonly ep: number;
-    /** What each owned perk was bought for. */
-    readonly paid: Readonly<Record<string, number>>;
-    readonly onBuy: (perk: OfferedPerk) => void;
-    readonly onRefund: (perk: OfferedPerk) => void;
-  };
-  /** Equip mode: an owned perk was clicked. */
-  readonly onToggle?: ((perk: OfferedPerk) => void) | undefined;
+  /** Perks owned, or in force during a run: in full color, the others grayed. */
+  readonly owned: ReadonlySet<string>;
+  /** Shop mode; without it the tree is only for looking and the owned perks are bordered. */
+  readonly shop?: PerkShopActions | undefined;
+}
+
+/** The price every perk of a tier costs; undefined when they differ. */
+function tierPrice(perks: readonly OfferedPerk[], tier: PerkTier): number | undefined {
+  const prices = new Set(perks.filter((p) => p.tier === tier).map((p) => p.cost));
+  return prices.size === 1 ? [...prices][0] : undefined;
 }
 
 /**
- * The perk tree (SCR-1291): themes as rows, tiers as columns. One component for buying, equipping
- * and looking, so all three read the same.
+ * The perk tree (SCR-1400): tiers as columns, themes as rows, each perk an app-like icon. What a
+ * perk does shows below once it is pointed at, focused or pressed. One component for the shop and
+ * the character sheet.
  */
 export function PerkTree(props: PerkTreeProps): JSX.Element {
+  const [picked, setPicked] = useState<string>();
   const themes = PERK_THEMES.filter((t) => props.perks.some((p) => p.theme === t));
+  const info = props.perks.find((p) => p.id === picked);
   return (
     <div class="perks" data-testid="perk-tree">
+      <div class="perks__row perks__head">
+        {PERK_TIERS.map((tier) => {
+          const price = props.shop ? tierPrice(props.perks, tier) : undefined;
+          return (
+            <div key={tier}>
+              Tier {String(tier)}
+              {price === undefined ? null : <strong> · {String(price)} EP</strong>}
+            </div>
+          );
+        })}
+      </div>
       {themes.map((theme) => (
         <section key={theme} class={`perks__theme perks__theme--${theme}`}>
           <h4>{PERK_THEME_NAMES[theme]}</h4>
-          <div class="perks__tiers">
+          <div class="perks__row">
             {PERK_TIERS.map((tier) => (
-              <Tier key={tier} {...props} tier={tier} theme={theme} />
+              <div key={tier} class="perks__cell">
+                {props.perks
+                  .filter((p) => p.theme === theme && p.tier === tier)
+                  .map((p) => (
+                    <Perk
+                      key={p.id}
+                      {...props}
+                      perk={p}
+                      price={tierPrice(props.perks, tier) === undefined}
+                      picked={picked === p.id}
+                      onPick={setPicked}
+                    />
+                  ))}
+              </div>
             ))}
           </div>
         </section>
       ))}
+      <p class="perks__info" aria-live="polite">
+        {info ? (
+          <>
+            <strong>
+              {info.icon} {info.name}
+            </strong>{" "}
+            {info.text}
+          </>
+        ) : null}
+      </p>
     </div>
   );
 }
 
-function Tier(
-  props: PerkTreeProps & { readonly tier: PerkTier; readonly theme: string },
+function Perk(
+  props: PerkTreeProps & {
+    readonly perk: OfferedPerk;
+    /** Shows the price on the perk itself: its tier has more than one. */
+    readonly price: boolean;
+    readonly picked: boolean;
+    readonly onPick: (id: string) => void;
+  },
 ): JSX.Element {
-  const here = props.perks.filter((p) => p.theme === props.theme && p.tier === props.tier);
+  const { perk, shop } = props;
+  const owned = props.owned.has(perk.id);
+  const on = shop ? shop.equipped.has(perk.id) : owned;
+  const pick = (): void => {
+    props.onPick(perk.id);
+  };
   return (
-    <div class={`perks__tier${here.length === 0 ? " is-empty" : ""}`}>
-      <span class="perks__tier-name">Tier {String(props.tier)}</span>
-      {here.map((p) => (
-        <Card key={p.id} {...props} perk={p} />
-      ))}
-    </div>
-  );
-}
-
-function Card(props: PerkTreeProps & { readonly perk: OfferedPerk }): JSX.Element {
-  const { perk, shop, onToggle } = props;
-  const owned = props.lit.has(perk.id);
-  const chosen = props.chosen?.has(perk.id) ?? false;
-  const on = props.chosen ? chosen : owned;
-  const body = (
-    <>
-      <span class="perks__name">
-        <span aria-hidden="true">{perk.icon}</span> {perk.name}
-      </span>
-      <span class="perks__text">{perk.text}</span>
-    </>
-  );
-  const cls = `perks__card${on ? " is-on" : ""}${owned || shop ? "" : " is-locked"}`;
-  if (onToggle) {
-    return (
+    <div
+      class={`perk${owned ? " is-owned" : ""}${on ? " is-on" : ""}`}
+      data-perk={perk.id}
+      data-on={on}
+    >
+      {shop ? <Step shop={shop} perk={perk} owned={owned} /> : null}
       <button
         type="button"
-        class={cls}
-        data-perk={perk.id}
-        aria-pressed={chosen}
-        disabled={!owned}
-        onClick={() => {
-          onToggle(perk);
-        }}
+        class={`perk__app${props.picked ? " is-picked" : ""}`}
+        onClick={pick}
+        onFocus={pick}
+        onMouseEnter={pick}
       >
-        {body}
+        <span class="perk__icon" aria-hidden="true">
+          {perk.icon}
+        </span>
+        <span class="perk__name">{perk.name}</span>
+        {shop && props.price ? <span class="perk__price">{String(perk.cost)} EP</span> : null}
       </button>
-    );
-  }
-  return (
-    <div class={cls} data-perk={perk.id} data-on={on}>
-      {body}
-      {shop && owned ? (
-        <button
-          type="button"
-          class="ui-button"
-          onClick={() => {
-            shop.onRefund(perk);
+      {shop ? (
+        <input
+          type="checkbox"
+          class="perk__check"
+          aria-label={`Equip ${perk.name}`}
+          checked={on}
+          disabled={!owned}
+          onChange={() => {
+            shop.onEquip(perk);
           }}
-        >
-          Refund {String(shop.paid[perk.id] ?? 0)} EP
-        </button>
-      ) : null}
-      {shop && !owned ? (
-        <button
-          type="button"
-          class="ui-button ui-button--primary"
-          disabled={shop.ep < perk.cost}
-          onClick={() => {
-            shop.onBuy(perk);
-          }}
-        >
-          Buy for {String(perk.cost)} EP
-        </button>
+        />
       ) : null}
     </div>
+  );
+}
+
+/** The + that buys a perk, or the − that gives it back. */
+function Step(props: {
+  readonly shop: PerkShopActions;
+  readonly perk: OfferedPerk;
+  readonly owned: boolean;
+}): JSX.Element {
+  const { shop, perk, owned } = props;
+  return (
+    <button
+      type="button"
+      class="perk__step"
+      aria-label={owned ? `Refund ${perk.name}` : `Buy ${perk.name}`}
+      title={owned ? `Refund ${perk.name}` : `Buy ${perk.name}`}
+      disabled={!owned && shop.ep < perk.cost}
+      onClick={() => {
+        if (owned) shop.onRefund(perk);
+        else shop.onBuy(perk);
+      }}
+    >
+      {owned ? "−" : "+"}
+    </button>
   );
 }

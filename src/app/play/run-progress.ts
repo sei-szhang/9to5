@@ -3,6 +3,7 @@ import type { EpBanking, PlayProgress } from "../../game";
 import {
   bankedOn,
   bonusOn,
+  capEp,
   markPlayed,
   recordBonus,
   recordDay,
@@ -25,11 +26,13 @@ export function runProgress(
     readonly variant: string;
     /** The names of the run's perks, kept with a best PP. */
     readonly perks?: readonly string[];
+    /** The most EP the pool holds; no limit when unset. */
+    readonly cap?: number | undefined;
   },
   /** The collectibles found by earlier runs. */
   found: readonly string[] = [],
 ): PlayProgress & { readonly settled: () => Promise<void> } {
-  const { id, variant, perks = [] } = run;
+  const { id, variant, perks = [], cap } = run;
   let queue: Promise<void> = Promise.resolve();
   const write = (change: (p: ScenarioProgress) => ScenarioProgress): void => {
     queue = queue.then(async () => {
@@ -46,20 +49,28 @@ export function runProgress(
     onDayEnd: ({ day, dayEp, pp, bonus = 0 }) => {
       const at = new Date().toISOString();
       let before = 0;
+      let added = 0;
       let extra = 0;
+      let full = false;
       write((p) => {
-        before = bankedOn(p, variant, day + 1);
-        extra = Math.max(0, bonus - bonusOn(p, variant));
-        return recordBonus(
-          recordDay(p, { variant, pp, day: day + 1, dayEp, at, perks }),
-          variant,
-          bonus,
-        );
+        const had = capEp(p, cap);
+        before = bankedOn(had, variant, day + 1);
+        const earned = { variant, pp, day: day + 1, dayEp, at, perks, cap };
+        const banked = recordDay(had, earned);
+        const done = recordBonus(banked, variant, bonus, cap);
+        added = banked.ep - had.ep;
+        extra = done.ep - banked.ep;
+        full = added < dayEp - before || extra < bonus - bonusOn(had, variant);
+        return done;
       });
-      return queue.then((): EpBanking => {
-        const added = Math.max(0, dayEp - before);
-        return { day, earned: dayEp, before, added, ...(extra > 0 ? { bonus: extra } : {}) };
-      });
+      return queue.then((): EpBanking => ({
+        day,
+        earned: dayEp,
+        before,
+        added,
+        ...(extra > 0 ? { bonus: extra } : {}),
+        ...(full ? { full } : {}),
+      }));
     },
     settled: () => queue,
   };

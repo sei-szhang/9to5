@@ -68,7 +68,7 @@ export function truncateBubble(text: string, max = BUBBLE_MAX_CHARS): string {
 export interface ChatCone {
   readonly floorId: string;
   readonly origin: Vec2;
-  /** Projecting voice (SCR-1300): it also reaches people in other rooms. */
+  /** Projecting Voice (SCR-1300): it also reaches people in other rooms. */
   readonly throughWalls?: boolean;
   /** True when a plan point lies in the cone. */
   readonly contains: (p: Vec2) => boolean;

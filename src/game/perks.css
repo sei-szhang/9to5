@@ -1,73 +1,181 @@
-/* The perk tree (SCR-1291). */
+/* The perk tree (SCR-1400): app-like icons in three tier columns. */
 .perks {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-}
-
-.perks h4 {
-  margin: 0 0 0.25rem;
-}
-
-.perks__tiers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
-.perks__tier {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.perks__tier-name {
-  font-size: 0.75rem;
-  opacity: 0.7;
-}
-
-.perks__card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.perks__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.25rem;
-  padding: 0.5rem;
-  border: 1px solid var(--border, #8886);
-  border-radius: 0.5rem;
-  background: transparent;
+}
+
+.perks__head {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.perks__theme {
+  border-top: 2px solid var(--perk-theme);
+}
+
+.perks__theme--movement {
+  --perk-theme: #2f80ed;
+}
+
+.perks__theme--knowledge {
+  --perk-theme: #8e5bd9;
+}
+
+.perks__theme--focus {
+  --perk-theme: #e08a00;
+}
+
+.perks__theme--people {
+  --perk-theme: #2f9e63;
+}
+
+.perks h4 {
+  margin: 0.25rem 0;
+  font-size: 0.8rem;
+  color: var(--perk-theme);
+}
+
+.perks__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.perk {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.perk__app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 4.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
   color: inherit;
   font: inherit;
-  text-align: left;
-}
-
-button.perks__card:not(:disabled) {
   cursor: pointer;
 }
 
-.perks__card.is-on {
-  border-width: 2px;
-  border-color: #2f9e63;
-  background: #2f9e6322;
+.perk__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 3px solid transparent;
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--perk-theme) 30%, transparent);
+  font-size: 2rem;
+  line-height: 1;
 }
 
-.perks__card.is-locked {
+/* Not owned: grayed, and still readable when pressed. */
+.perk:not(.is-owned) .perk__icon {
+  filter: grayscale(1);
   opacity: 0.45;
 }
 
-.perks__name {
-  font-weight: 600;
+.perk.is-on .perk__icon {
+  border-color: #22b45e;
+  box-shadow: 0 0 0 2px #22b45e66;
 }
 
-.perks__text {
+.perk__app.is-picked .perk__name {
+  text-decoration: underline;
+}
+
+.perk__name,
+.perk__price {
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.15;
+}
+
+.perk__step,
+.perk__check {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 1rem 0 0;
+  flex: none;
+  cursor: pointer;
+}
+
+.perk__step {
+  padding: 0;
+  border: 1px solid var(--color-line, #8886);
+  border-radius: 50%;
+  background: var(--color-surface, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.perk__step:disabled,
+.perk__check:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* What the pointed-at perk does stays in view while the tree scrolls. */
+.perks__info {
+  position: sticky;
+  bottom: 0;
+  min-height: 2.6em;
+  margin: 0;
+  padding: 0.35rem 0;
+  background: var(--color-surface);
   font-size: 0.85rem;
 }
 
 @media (max-width: 34rem) {
-  .perks__tiers {
-    grid-template-columns: minmax(0, 1fr);
+  .perk {
+    gap: 0;
   }
 
-  .perks__tier.is-empty {
-    display: none;
+  .perk__app {
+    width: 3.9rem;
   }
+
+  .perk__icon {
+    width: 2.9rem;
+    height: 2.9rem;
+    font-size: 1.6rem;
+  }
+
+  .perk__step,
+  .perk__check {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.8rem;
+  }
+
+  .perk__name {
+    font-size: 0.68rem;
+  }
+}
+
+.perk-shop__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.perk-shop__tools {
+  display: flex;
+  gap: 0.35rem;
 }

@@ -1093,7 +1093,7 @@ export class WorkWeekRun {
   private helpFullAt = 0;
   /** When each teleport perk is ready again, in week minutes. */
   private readonly teleportReady = new Map<PerkId, number>();
-  /** Second wind lasts until this week minute. */
+  /** Second Wind lasts until this week minute. */
   private windUntil = 0;
   /** Times help was used in this run. */
   helpUses = 0;
@@ -1109,10 +1109,10 @@ export class WorkWeekRun {
   /** The tooltip of a button that needs a perk this run could have had and does not. */
   perkLock(id: PerkId): string | undefined {
     const name = this.variantRules.lockedPerks?.[id];
-    return name === undefined ? undefined : `Unlocks with ${name} perk`;
+    return name === undefined ? undefined : `Unlocks with perk: ${name}`;
   }
 
-  /** How much faster the player walks: Brisk walk, and Second wind after a task. */
+  /** How much faster the player walks: Brisk Walk, and Second Wind after a task. */
   walkPace(): number {
     const brisk = this.hasPerk("brisk-walk") ? BRISK_PACE : 1;
     return brisk * (this.now < this.windUntil ? WIND_PACE : 1);
@@ -1137,7 +1137,7 @@ export class WorkWeekRun {
     return this.entered.has(`${floorId}/${spaceId}`);
   }
 
-  /** What a coworker has for the player today, whether or not it is on offer yet (Early word). */
+  /** What a coworker has for the player today, whether or not it is on offer yet (Early Word). */
   todaysOffers(coworkerId: string): string[] {
     const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
     const today = c?.days[this.today().day % WEEKDAYS.length];
@@ -1209,7 +1209,7 @@ export class WorkWeekRun {
     const hide = pickEliminations(
       wrong,
       this.rng(`help:${a.id}:${String(this.helpUses)}`),
-      // Better hints grays three, always leaving the right one.
+      // Better Hints grays three, always leaving the right one.
       this.hasPerk("better-hints") ? 3 : undefined,
     );
     t.eliminated[q.id] = [...(t.eliminated[q.id] ?? []), ...hide];
@@ -1482,7 +1482,7 @@ export class WorkWeekRun {
     this.changed();
   }
 
-  /** Puts back the Help and teleport cooldowns and Second wind. */
+  /** Puts back the Help and teleport cooldowns and Second Wind. */
   private restorePerks(s: RunSnapshot): void {
     this.helpFullAt = s.helpFullAt ?? 0;
     this.teleportReady.clear();
@@ -1511,7 +1511,7 @@ export class WorkWeekRun {
     if (mark !== undefined) this.think({ topic: "reputation", mark });
   }
 
-  /** A Reputation change as it lands: Thick skin halves a loss (SCR-1290). */
+  /** A Reputation change as it lands: Thick Skin halves a loss (SCR-1290). */
   private softened(delta: number): number {
     return delta < 0 && this.hasPerk("thick-skin") ? -Math.ceil(-delta / 2) : delta;
   }
@@ -1597,7 +1597,7 @@ export class WorkWeekRun {
     }
   }
 
-  /** A task's deadline as this run has it: Grace period adds 2 hours, up to 17:00. */
+  /** A task's deadline as this run has it: Grace Period adds 2 hours, up to 17:00. */
   private graced(d: DayTime): DayTime {
     if (!this.hasPerk("grace-period")) return d;
     const at = Math.max(minutesOf(d.at), Math.min(DAY_END, minutesOf(d.at) + 120));

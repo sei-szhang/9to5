@@ -56,7 +56,7 @@ function CapitalFilters(props: {
   );
 }
 
-/** People greeter's button: walks to the person, or says what unlocks it (SCR-1300). */
+/** People Greeter's button: walks to the person, or says what unlocks it (SCR-1300). */
 function WalkThere(props: {
   readonly run: WorkWeekRun;
   readonly id: string;

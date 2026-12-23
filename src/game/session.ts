@@ -277,7 +277,7 @@ export interface ViewCone {
   readonly direction: Vec2;
   readonly halfAngle: number;
   readonly range: number;
-  /** Projecting voice (SCR-1300): the cone is a full circle that walls do not stop. */
+  /** Projecting Voice (SCR-1300): the cone is a full circle that walls do not stop. */
   readonly throughWalls?: boolean;
   /** True when a plan point on `floorId` lies in the cone. */
   readonly contains: (p: Vec2) => boolean;
@@ -679,7 +679,7 @@ export class GameSession {
   /** Rooms explored so far; lives as long as the run, so it carries over between days. */
   readonly discovery = new Discovery();
 
-  /** The doors Hold the door has open for good, for a day save. */
+  /** The doors Hold the Door has open for good, for a day save. */
   keptDoors(): readonly string[] {
     return this.sim.doors.kept();
   }
@@ -739,7 +739,7 @@ export class GameSession {
     return this.options.perks;
   }
 
-  /** Walks to a coworker wherever they are, and talks on arrival (People greeter). */
+  /** Walks to a coworker wherever they are, and talks on arrival (People Greeter). */
   walkToCoworker(id: string): void {
     const spot = this.options.scene?.spots.find((s) => s.id === id);
     if (!spot) return;
@@ -1145,7 +1145,7 @@ export class GameSession {
   ): ViewCone {
     const t = this.sim.playerTransform();
     const facing = this.playerFacing();
-    // Projecting voice: all around, and through walls.
+    // Projecting Voice: all around, and through walls.
     const around = this.options.perks?.hasPerk("projecting-voice") === true;
     const half = around ? Math.PI : halfAngle;
     return {

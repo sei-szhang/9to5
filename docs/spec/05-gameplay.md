@@ -71,40 +71,40 @@ listed perks or none, as the scenario says; none is the default.
 
 | Theme | Perk | Tier | Effect |
 |---|---|---|---|
-| Movement | Brisk walk | 1 | Walk 10 % faster, on top of game speed |
-| Movement | Second wind | 2 | Walk 25 % faster for 30 game minutes after finishing a task; stacks |
-| Movement | Back to work | 2 | Teleport to the starting computer |
-| Movement | Room hop | 3 | Teleport to any room on this floor entered before |
-| Movement | Express pass | 3 | Teleport to the stairs or elevator of a visited, unlocked floor |
-| Knowledge | Insider's map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
-| Knowledge | Process of elimination | 1 | One wrong quiz answer starts grayed out; Help grays others |
-| Knowledge | Early word | 2 | The People directory lists what each coworker offers today |
-| Knowledge | Treasure sense | 2 | The map stars rooms with a collectible not yet found |
-| Knowledge | Hold the door | 2 | A door that opened stays open for the whole run |
-| Focus | Grace period | 1 | Task offers get 2 more game hours, never past 17:00 |
-| Focus | Two in the tank | 1 | Two Help charges, refilling one at a time; both full each morning |
-| Focus | Extra seconds | 2 | 5 more seconds on a minigame's countdown, drawn in their own color; speed is scored on the original time, so finishing in the bonus counts as using all of it. Inbox Sort shares them over its emails; Coffee Run, a walk of fixed length, has none |
-| Focus | Quick recharge | 2 | Help and every teleport recharge in half the time |
-| Focus | Better hints | 3 | Help grays three quiz answers and fills 90 % of a Sudoku's open cells |
-| People | First impression | 1 | Starting Reputation +10 |
-| People | Projecting voice | 1 | Chat reaches anyone within 4 m in every direction, through walls; a click talks from 4 m |
-| People | People greeter | 1 | **Walk there** in the People directory walks to that coworker |
-| People | Thick skin | 3 | Reputation losses are halved, rounded up |
+| Movement | Brisk Walk | 1 | Walk 10 % faster, on top of game speed |
+| Movement | Second Wind | 2 | Walk 25 % faster for 30 game minutes after finishing a task; stacks |
+| Movement | Back to Work | 2 | Teleport to the starting computer |
+| Movement | Room Hop | 3 | Teleport to any room on this floor entered before |
+| Movement | Express Pass | 3 | Teleport to the stairs or elevator of a visited, unlocked floor |
+| Knowledge | Insider's Map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
+| Knowledge | Process of Elimination | 1 | One wrong quiz answer starts grayed out; Help grays others |
+| Knowledge | Early Word | 2 | The People directory lists what each coworker offers today |
+| Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found |
+| Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
+| Focus | Grace Period | 1 | Task offers get 2 more game hours, never past 17:00 |
+| Focus | Two in the Tank | 1 | Two Help charges, refilling one at a time; both full each morning |
+| Focus | Extra Seconds | 2 | 5 more seconds on a minigame's countdown, drawn in their own color; speed is scored on the original time, so finishing in the bonus counts as using all of it. Inbox Sort shares them over its emails; Coffee Run, a walk of fixed length, has none |
+| Focus | Quick Recharge | 2 | Help and every teleport recharge in half the time |
+| Focus | Better Hints | 3 | Help grays three quiz answers and fills 90 % of a Sudoku's open cells |
+| People | First Impression | 1 | Starting Reputation +10 |
+| People | Projecting Voice | 1 | Chat reaches anyone within 4 m in every direction, through walls; a click talks from 4 m |
+| People | People Greeter | 1 | **Walk there** in the People directory walks to that coworker |
+| People | Thick Skin | 3 | Reputation losses are halved, rounded up |
 | People | Networker | 3 | Four scored social questions per coworker instead of three |
 
 Default prices are 25, 50 and 100 EP for tiers 1 to 3.
 
 **Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
-work, another room for Room hop, stairs or an elevator for Express pass. Each recharges for 2 game
+work, another room for Room Hop, stairs or an elevator for Express Pass. Each recharges for 2 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
 teleports. A scenario that sells perks shows the Teleport and Walk there buttons without the perk
-too, disabled, with "Unlocks with [perk name] perk"; perks that only change text or behavior add no
+too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
 hint.
 
 **Why it works this way.** Perks give EP a use and a reason to play a week again: one per tier means
 no run has everything, and there are no dependencies, so a refund never undoes anything else. Tiers
-are set so that the good pairs can be worn together (Quick recharge with a teleport or Two in the
-tank, Process of elimination with Better hints, Early word with People greeter). Walking to rooms
+are set so that the good pairs can be worn together (Quick Recharge with a teleport or Two in the
+tank, Process of Elimination with Better Hints, Early Word with People Greeter). Walking to rooms
 from the map and seeing coworkers on it are free for everyone, since taking them away would only
 hurt a new player. No objective or lock depends on a perk, and a week that falls short of a price is
 meant to be played again. A best PP is kept with the perks it was scored with. Auto play walks and
@@ -275,7 +275,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - **Starting from the dialog:** while a quiz or minigame task this coworker gave is active, their
   dialog lists it with **Start now**, which opens it. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they
-  speak (Projecting voice widens this, §2). The nearest coworker within a 35° half-angle, 4 m cone in the same
+  speak (Projecting Voice widens this, §2). The nearest coworker within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
   bubble shows while waiting and further lines to them are refused. With no one in front: "No one
   in front of you. Face someone nearby and try again." With no LLM: "No one, not even AI, hears

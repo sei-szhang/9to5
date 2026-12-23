@@ -27,10 +27,7 @@ const ABOUT =
 
 /** Which AI made which assets (also in the README). */
 const AI_CREDITS: readonly (readonly [string, string])[] = [
-  [
-    "Claude",
-    "Code, scenarios, 3D models, pictures, sound effects, three greeting voices; Paper Trail and Window Seat",
-  ],
+  ["Claude", "Code, scenarios, 3D models, pictures, sound effects; Paper Trail and Window Seat"],
   [
     "ChatGPT",
     "Clock In, First Light, Coffee Before the Elevator and The Door Ajar; synthetic test floor plans",
@@ -39,7 +36,7 @@ const AI_CREDITS: readonly (readonly [string, string])[] = [
     "Gemini",
     "Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz",
   ],
-  ["ElevenLabs (elevenlabs.io)", "Female and male greeting voices"],
+  ["ElevenLabs (elevenlabs.io)", "Greeting voices"],
 ];
 
 /** Props for {@link AboutScreen}. */

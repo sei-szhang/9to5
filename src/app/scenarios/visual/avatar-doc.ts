@@ -84,10 +84,20 @@ export function removeAvatar(doc: AvatarsDoc, index: number): AvatarsDoc {
 
 /** Why `id` cannot be the id of `avatars[index]`, or undefined when it can. */
 export function idProblem(doc: AvatarsDoc, index: number, id: string): string | undefined {
+  return takenIdProblem(doc.avatars, index, id, "avatar");
+}
+
+/** Why `id` cannot be the id of `list[index]`: empty, badly formed or another's. */
+export function takenIdProblem(
+  list: readonly { readonly id?: string | undefined }[],
+  index: number,
+  id: string,
+  what: string,
+): string | undefined {
   if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id))
     return "An id is lower-case words joined by dashes, such as front-desk.";
-  if (doc.avatars.some((a, i) => i !== index && a.id === id))
-    return `Another avatar already has the id "${id}".`;
+  if (list.some((a, i) => i !== index && a.id === id))
+    return `Another ${what} already has the id "${id}".`;
   return undefined;
 }
 
@@ -113,7 +123,11 @@ export function retargetVariants(
 }
 
 /** One look set; `person` is created when the avatar had none. */
-export function withLook(a: AvatarEntry, key: string, value: unknown): AvatarEntry {
+export function withLook<T extends { readonly person?: object | undefined }>(
+  a: T,
+  key: string,
+  value: unknown,
+): T {
   return { ...a, person: { ...a.person, [key]: value } };
 }
 

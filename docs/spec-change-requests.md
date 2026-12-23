@@ -2529,3 +2529,36 @@ single file (local build and CI artifact) is unchanged and needs no network.
 - Impact on other modules / phases: progress of a scenario on disk is wiped by deleting its
   `.progress.json`.
 
+## SCR-1310: Coworkers edited visually, with ids that carry their references
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §5.
+- Change: the People bank's Visualize view edits every field avatars have, except strengths and
+  weaknesses, and adds, duplicates and deletes people. Changing a person's id rewrites every
+  `personId` that names it in the scenario's files. A person a file names cannot be deleted.
+- Reason: human request.
+- Impact on other modules / phases: none on data formats. References are found by the `personId`
+  key in every file, not by the schemas' `x-uses`, which the social question and puzzle banks do not
+  declare.
+
+## SCR-1311: An icon on tabs that have a previewer
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §5.
+- Change: an element tab with a previewer or visual editor shows an eye. `scenarios/previewers.ts`
+  lists them, and the sub-tabs come from it. The open scenario drops its "All scenarios" button and
+  says under its name whether it is Test, Premade or User.
+- Reason: human request.
+- Impact on other modules / phases: a new previewer is registered in that file.
+
+## SCR-1312: The three wordless greeting voices are removed
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md, "Music and sound".
+- Change: `game-hello-low`, `-mid` and `-high` are gone. Files that name them still load and count as
+  `random`. Without the ElevenLabs folder a greeting is text only, unless the scenario has voice clips.
+- Reason: human request.
+- Impact on other modules / phases: the voices' NOTICE, credits and schema descriptions.

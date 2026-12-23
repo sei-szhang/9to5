@@ -16,14 +16,20 @@ import {
 } from "../../workweek";
 import { Rng } from "../../core";
 import { Avatar } from "../Avatar";
+import { useGameSound } from "../sound/context";
 import { TimerBar } from "./TimerBar";
 import { useGameKeys, useSaved, useTicker, type GameProps } from "./shared";
 
 const percent = (share: number): string => `${String(Math.round(share * 1000) / 10)}%`;
 
 function Start(props: { readonly onStart: () => void; readonly label: string }): JSX.Element {
+  const play = useGameSound();
+  const start = (): void => {
+    play("start");
+    props.onStart();
+  };
   return (
-    <button type="button" class="computer__button mg__big" onClick={props.onStart}>
+    <button type="button" class="computer__button mg__big" onClick={start}>
       {props.label}
     </button>
   );
@@ -120,7 +126,12 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
     answers: [] as (boolean | null)[],
     helped: false,
   }));
+  const play = useGameSound();
   const file = (urgent: boolean | null, from = s): void => {
+    const right = urgent === level.emails[from.answers.length]?.urgent;
+    // Paper sliding away, higher to the Later pile; a soft buzz for a wrong one.
+    if (right) play("swish", urgent ? 1 : 1.2);
+    else play("bad");
     const answers = [...from.answers, urgent];
     set({ ...from, t: 0, answers });
     if (answers.length === level.emails.length) props.done(answers);
@@ -194,16 +205,20 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
     set({ ...s, t });
     if (t >= goal.seconds) props.done(s.times);
   });
+  const play = useGameSound();
   const press = (): void => {
     if (props.over) return;
     if (!s.started) {
+      play("start");
       set({ ...s, started: true });
       return;
     }
     if (!running) return;
     const times = [...s.times, s.t];
     set({ ...s, times });
-    const good = staplerPresses(level, helped, times).filter((p) => p.hit).length;
+    const landed = staplerPresses(level, helped, times);
+    play(landed[landed.length - 1]?.hit ? "staple" : "thud");
+    const good = landed.filter((p) => p.hit).length;
     if (good >= goal.hits || times.length >= goal.presses) props.done(times);
   };
   useGameKeys([" "], press);
@@ -323,6 +338,7 @@ function useMemoryClock(
   const { level } = props;
   const mismatch = s.open.length === 2;
   const flipBack = useRef(0);
+  const play = useGameSound();
   useEffect(() => {
     if (!mismatch) flipBack.current = 0;
   }, [mismatch]);
@@ -338,10 +354,12 @@ function useMemoryClock(
       if (flipBack.current >= 0.8) {
         open = [];
         misses += 1;
+        play("flip", 0.75);
         const every = level.swapEvery ?? 0;
         moved = [];
         if (every > 0 && misses % every === 0) {
           order = swapped(s.order, s.matched, new Rng(props.seed + misses));
+          play("swish", 0.8);
           moved = order.flatMap((face, i) => (face === s.order[i] ? [] : [i]));
         }
       }
@@ -374,12 +392,15 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
   const card = (i: number): number => s.order[i] ?? 0;
   const mismatch = s.open.length === 2;
   useMemoryClock(props, s, set, pairs);
+  const play = useGameSound();
   const flip = (i: number): void => {
     if (props.over || s.peek > 0 || mismatch || s.open.includes(i) || s.matched.includes(card(i)))
       return;
     const open = [...s.open, i];
     const [a, b] = open;
+    play("flip");
     if (a !== undefined && b !== undefined && card(a) === card(b)) {
+      play("good");
       const matched = [...s.matched, card(a)];
       set({ ...s, open: [], moved: [], matched });
       if (matched.length === pairs) props.done(pairs, s.t / level.seconds);
@@ -486,17 +507,21 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
   }));
   const obstacles = coffeeObstacles(level, helped);
   const running = s.started && !props.waiting && !props.over;
+  const play = useGameSound();
   useTicker(running, (dt) => {
     const t = s.t + dt;
     const lanes = [...s.lanes];
     for (const o of coffeeObstacles(level, false))
       if (o.at > s.t && o.at <= t) lanes[o.index] = s.lane;
+    if (obstacles.some((o) => o.at > s.t && o.at <= t && o.lanes.includes(s.lane))) play("splash");
     set({ ...s, t, lanes });
     if (t >= level.seconds) props.done(lanes);
   });
   const steer = (by: number): void => {
     if (props.over) return;
-    set({ ...s, lane: Math.max(0, Math.min(2, s.lane + by)) });
+    const lane = Math.max(0, Math.min(2, s.lane + by));
+    if (lane !== s.lane) play("swish", 1.5);
+    set({ ...s, lane });
   };
   useGameKeys(["ArrowLeft", "ArrowRight"], (k) => {
     steer(k === "ArrowLeft" ? -1 : 1);

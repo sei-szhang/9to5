@@ -55,11 +55,15 @@ describe("Fetch tasks", () => {
     const id = acceptParcel(g);
     expect(g.pickUp(PICKUP)).toBeUndefined(); // out of reach from Devon
     expect(g.walkToPickup(PICKUP)).toBe(true);
+    const told: string[] = [];
+    g.run.onPickedUp((items) => told.push(...items.map((a) => a.id)));
     const got = g.pickUp(PICKUP);
     expect(got?.map((a) => a.id)).toEqual([id]);
+    expect(told).toEqual([id]);
     expect(g.run.carried().map((a) => g.run.itemLabel(a))).toEqual(["Parcel"]);
     // A second use does not hand out a second item.
     expect(g.pickUp(PICKUP)).toEqual([]);
+    expect(told).toEqual([id]); // nor another sound and notice
     // Handing it to the wrong person does nothing.
     expect(g.walkToCoworker("devon-at-office")).toBe(true);
     expect(g.talkTo("devon-at-office")?.turnInTasks).toEqual([]);

@@ -110,8 +110,8 @@ export class SoundPlayer {
   }
 
   /** A sound of the game's interface; no scenario sets its own (SCR-1002). */
-  ui(sound: UiSound): void {
-    this.once(sound, `game-${sound}`, "effects", UI_GAP_MS);
+  ui(sound: UiSound, rate = 1): void {
+    this.once(sound, `game-${sound}`, "effects", UI_GAP_MS, rate);
   }
 
   /** A coworker's greeting as a talk with them starts. */
@@ -127,7 +127,7 @@ export class SoundPlayer {
     this.ctx = undefined;
   }
 
-  private once(key: string, id: string, bus: Bus, gapMs: number): void {
+  private once(key: string, id: string, bus: Bus, gapMs: number, rate = 1): void {
     const now = this.host.now();
     if (now - (this.lastPlayed.get(key) ?? -Infinity) < gapMs) return;
     this.lastPlayed.set(key, now);
@@ -139,6 +139,7 @@ export class SoundPlayer {
       if (!buffer || this.ctx !== ctx) return;
       const source = ctx.createBufferSource();
       source.buffer = buffer;
+      if (rate !== 1) source.playbackRate.value = rate;
       source.connect(out);
       source.start();
     });

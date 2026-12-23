@@ -22,6 +22,7 @@ import {
 import { Avatar } from "./Avatar";
 import { Clock, TimeUp } from "./minigames/Clock";
 import { GameResult, Minigame } from "./minigames/Minigame";
+import { GameLook } from "./minigames/looks";
 import { HelpButton } from "./HelpButton";
 import { weekdayName } from "./Scorecard";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
@@ -833,13 +834,15 @@ export function Sudoku({
           if (run.helpSudoku(attempt.id)) setBoard(s.board);
         }}
       />
-      {s.seconds === undefined ? (
-        view
-      ) : (
-        <TimedSudoku run={run} attempt={attempt} seconds={s.seconds} stopped={asking}>
-          {view}
-        </TimedSudoku>
-      )}
+      <GameLook gameType={s.gameType}>
+        {s.seconds === undefined ? (
+          view
+        ) : (
+          <TimedSudoku run={run} attempt={attempt} seconds={s.seconds} stopped={asking}>
+            {view}
+          </TimedSudoku>
+        )}
+      </GameLook>
     </div>
   );
 }

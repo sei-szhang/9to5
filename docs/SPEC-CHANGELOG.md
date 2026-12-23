@@ -7,6 +7,7 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
+- A scenario can give minigames a title and a line of its own (SCR-1053).
 - A tracker on screen shows the day's objectives and open tasks; the menu counts open tasks and
   marks a new meeting invitation (SCR-1030, SCR-1031, D-1080).
 - Less text on Settings, character and day screens: objective bars, plain-word character sheet, a

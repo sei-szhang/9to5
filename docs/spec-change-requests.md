@@ -2033,3 +2033,13 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   cards are sized by the height. On a small upright phone board cells may be smaller than 32 px.
 - Reason: every minigame must play without scrolling on a phone.
 - Impact on other modules / phases: styles only.
+
+## SCR-1053: A scenario's own words in minigames
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md, 05-gameplay.md (§7), `setup.v3.schema.json`
+  (`minigameText`, optional).
+- Change: a title and one line per game, shown above the board wherever the game is played.
+- Reason: human request (scenario-specific minigames).
+- Impact on other modules / phases: none without the field.

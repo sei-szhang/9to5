@@ -460,6 +460,24 @@
       },
       "minItems": 0
     },
+    "minigameText": {
+      "description": "Words of the scenario's own inside a minigame (SCR-1053), shown above its board wherever the game is played. Labels and flavor only; the levels stay the same. A game left out looks plain.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gameType": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "sudoku-4x4, sudoku-6x6, inbox-sort, cable-connect, stapler-timing, spreadsheet-sum, meeting-memory, copier-jam, coffee-run, spot-the-typo or calendar-tetris."
+          },
+          "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "line": { "type": "string", "minLength": 1, "maxLength": 100 }
+        },
+        "required": ["gameType"],
+        "additionalProperties": false
+      }
+    },
     "objectTasks": {
       "description": "Objects that offer the player a task of their own (SCR-1050), one per placement. Only minigames for now. A rewarded game once a day pays EP only, never PP or social capital; practice pays nothing. Give them to a few rooms with little else, not every room.",
       "type": "array",

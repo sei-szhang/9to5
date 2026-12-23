@@ -5,6 +5,7 @@ import { isPractice, rulesOf, type TaskAttempt, type WorkWeekRun } from "../../w
 import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
 import { Board } from "./Board";
+import { GameLook } from "./looks";
 
 /** How a try went and what it scored, in a banner. */
 export function GameResult({
@@ -75,23 +76,25 @@ export function Minigame({
       ) : q === undefined ? null : (
         <GameResult quality={q} score={attempt.score} />
       )}
-      <Board
-        key={attempt.id}
-        gameType={g.gameType}
-        people={run.files.peopleBank.people}
-        level={g.level}
-        seed={g.seed}
-        helped={g.helped}
-        waiting={asking}
-        over={!active}
-        saved={g.progress}
-        save={(p) => {
-          run.setGameProgress(attempt.id, p);
-        }}
-        done={(answer, used) => {
-          run.submitGame(attempt.id, answer, used);
-        }}
-      />
+      <GameLook gameType={g.gameType}>
+        <Board
+          key={attempt.id}
+          gameType={g.gameType}
+          people={run.files.peopleBank.people}
+          level={g.level}
+          seed={g.seed}
+          helped={g.helped}
+          waiting={asking}
+          over={!active}
+          saved={g.progress}
+          save={(p) => {
+            run.setGameProgress(attempt.id, p);
+          }}
+          done={(answer, used) => {
+            run.submitGame(attempt.id, answer, used);
+          }}
+        />
+      </GameLook>
     </div>
   );
 }

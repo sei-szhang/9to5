@@ -858,3 +858,9 @@
     min-height: 0;
   }
 }
+
+/* A scenario's own words above a board (SCR-1053). */
+.mg-look {
+  margin: 0;
+  text-align: center;
+}

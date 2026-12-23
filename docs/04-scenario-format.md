@@ -264,6 +264,9 @@ scenario carries no file: `game-sudoku` (both sizes), `game-inbox-sort`, `game-c
 (`tools/make-game-props.mjs`, `src/game/props/`). Any furnishing may hold a game, with or without
 one of these models.
 
+The setup's optional `minigameText` gives games the scenario's own words: entries of `gameType`,
+`title` (up to 40 characters) and `line` (up to 100).
+
 ## Which element uses which
 
 A schema's top-level `x-uses` lists the formats whose ids or keys that file names. It is the one

@@ -84,6 +84,10 @@ describe("object games", () => {
     expect(g.run.playObject(id)?.game?.level.difficulty).toBe("hard");
   });
 
+  it("carries the scenario's own words for a game", () => {
+    expect(start().run.files.setup.minigameText?.map((t) => t.gameType)).toEqual(["copier-jam"]);
+  });
+
   it("forgets the day's game when the day is played again", () => {
     const g = start();
     const morning = g.run.snapshot();

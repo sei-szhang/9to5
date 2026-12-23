@@ -109,7 +109,8 @@ function report(player: Player, weeks: ReadonlyMap<string, readonly Week[]>): st
   const avatars = [...weeks].map(([avatar, list]) => [
     avatar,
     whole(mean(list.map((w) => w.days.reduce((s, d) => s + free(d.minutes), 0)))),
-    share(list.map((w) => w.days.every((d) => d.passed))),
+    share(list.map((w) => !w.lost && w.days.every((d) => d.passed))),
+    share(list.map((w) => w.lost)),
     ...DAY_NAMES.map((_, i) => share(list.map((w) => w.days[i]?.passed ?? false))),
     whole(mean(list.map((w) => w.pp))),
     whole(mean(list.map((w) => w.reputation))),
@@ -118,7 +119,15 @@ function report(player: Player, weeks: ReadonlyMap<string, readonly Week[]>): st
     `### ${player.id} player (${String(all.length)} weeks)`,
     table(HEAD, days),
     table(
-      ["Avatar", "Idle per week", "Every day passed", ...DAY_NAMES, "PP", "Reputation"],
+      [
+        "Avatar",
+        "Idle per week",
+        "Every day passed",
+        "Below minimum",
+        ...DAY_NAMES,
+        "PP",
+        "Reputation",
+      ],
       avatars,
     ),
   ].join("\n\n");

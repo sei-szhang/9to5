@@ -31,11 +31,20 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it.
 - Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
   order. Nothing passes 17:00. An offer can be accepted only strictly before its deadline.
-- At 17:00 the screen holds on the **scorecard**: one row per metric (EP, PP, tasks completed and
-  accepted, emails, people talked to, distance, rooms visited, floor changes, AI messages,
-  Reputation, social capital with the day's change, conversations), a column per weekday and a
-  total, plus objective results (§9). From it: **Start <next day>** or **End run**; after Friday,
-  **Play the week again**.
+- At 17:00 the screen holds on the **scorecard**: **End of <day>** with **Success** (green) or
+  **Failure** (red) beside it, the objective results (§9), then three sections that start closed:
+  **Stats** (one row each for EP, PP, tasks completed and accepted, emails, people talked to,
+  distance, rooms visited, floor changes, AI messages and Reputation, a column per weekday and a
+  total), **Social capital** (with the day's change) and **Encounters**. A day is a Failure when
+  its objectives are not passed or Reputation fell below the minimum; any other day is a Success,
+  also one that asked for nothing. From a successful day: **Start <next day>** or **End run**;
+  after Friday, **Play the week again**.
+- **Minimum Reputation:** every variant has one (0 unless it says otherwise), a red tick on every
+  Reputation bar. The moment Reputation falls below it the run is lost. An open talk or meeting
+  dialog first shows the answer that caused it; on closing it (or at once, when none is open) the
+  day ends as a Failure. The only ways on are **Try <day> again**, from that morning, and
+  **Restart the run** (on Monday the two are the same, so one button). The day's EP is not banked,
+  no finish bonus is paid and no next morning is saved.
 - While a run is on screen, going back (the browser's button or a phone's back gesture) asks
   "Leave this run?" with **Leave anyway** and **Stay**, and the game waits. Closing or reloading the
   tab brings up the browser's own question, where the browser has one.
@@ -314,7 +323,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   surplus. Objectives show in a popup at the start of a day (the scenario's name, the weekday under it) and atop
   the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
   limit and bonus goal is one bar with a mark at the target and `value / target`; the task list and
-  scorecard color it and add ✓ or ✗. The clock stands at 9:00:00 while a start popup is up. A day not passed ends the run: retry it from its morning or end.
+  scorecard color it and add ✓ or ✗. The clock stands at 9:00:00 while a start popup is up. A day not passed ends the run: retry it from its morning or end (a day lost to the minimum Reputation, §1, cannot be ended this way).
 - **Go home:** when the objectives are met (and `goHome.tasks` finished) the computer's app lists
   what would be missed and ends the day at 17:00 as usual.
 - **Endings:** on passing the last day, the first matching headline and every matching line show on

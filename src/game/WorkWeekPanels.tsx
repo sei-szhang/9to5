@@ -27,6 +27,7 @@ import { useGameSound } from "./sound/context";
 import { GameWords, useBacking } from "./minigames/looks";
 import { HelpButton } from "./HelpButton";
 import { weekdayName } from "./Scorecard";
+import { BelowMinimumLine } from "./MeetingDialog";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
 import { CloseButton } from "../ui";
 
@@ -198,6 +199,11 @@ function ReputationBar(props: {
           <span key={r.word} class="ww-repgate__tick ww-repgate__tick--req" style={place(r.v)} />
         ))}
         <span class="ww-repgate__tick ww-repgate__tick--you" style={place(you)} />
+        <span
+          class="statbar__min"
+          title={`Minimum ${String(run.minReputation)}`}
+          style={{ left: `${String(at(run.minReputation))}%` }}
+        />
       </div>
       <div class="ww-repgate__marks">
         {reqs.map((r) => (
@@ -268,6 +274,7 @@ export function CoworkerPanel(props: {
           {reply.access}
         </p>
       ) : null}
+      <BelowMinimumLine run={run} action="Close this to see the day results." />
       {view.gate ? <ReputationBar run={run} gate={view.gate} /> : null}
       {view.gateHint ? (
         <p class="ww-gatehint" data-testid="gate-hint">

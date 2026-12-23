@@ -158,6 +158,19 @@ function MeetingPrompt(props: {
   );
 }
 
+/** Under the answer that lost the run (SCR-1450). */
+export function BelowMinimumLine(props: {
+  readonly run: WorkWeekRun;
+  readonly action: string;
+}): JSX.Element | null {
+  if (!props.run.belowMinimum) return null;
+  return (
+    <p class="ww-below" role="alert">
+      Your Reputation fell below the minimum of {String(props.run.minReputation)}. {props.action}
+    </p>
+  );
+}
+
 /** Leaving early needs a confirmation: finished rewards stay, the meeting cannot be rejoined. */
 function LeaveConfirm(props: {
   readonly onLeave: () => void;
@@ -266,18 +279,19 @@ export function MeetingDialog(props: {
               ))
             : null}
           <MeetingStep run={run} meetingId={meetingId} step={step} />
-          {v.stepDone ? (
+          <BelowMinimumLine run={run} action="Press See day results." />
+          {v.stepDone || run.belowMinimum ? (
             <div class="ww-cal__actions">
               <button
                 type="button"
                 class="computer__button ww-offer__accept"
                 data-testid="meeting-next"
                 onClick={() => {
-                  if (last) props.onLeave();
+                  if (last || run.belowMinimum) props.onLeave();
                   else run.nextMeetingStep(meetingId);
                 }}
               >
-                {last ? "Finish meeting" : "Next"}
+                {run.belowMinimum ? "See day results" : last ? "Finish meeting" : "Next"}
               </button>
             </div>
           ) : null}

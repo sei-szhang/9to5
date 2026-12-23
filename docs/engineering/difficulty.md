@@ -11,7 +11,7 @@ npm run difficulty -- --patch try.json               # try numbers without chang
 ```
 
 A patch file replaces fields of every variant: `objectives`, `start`, `carryOver`,
-`helpCooldownHours`.
+`helpCooldownHours`, `minReputation`.
 
 ## The columns
 
@@ -27,7 +27,9 @@ A patch file replaces fields of every variant: `objectives`, `start`, `carryOver
 
 The clock holds during tasks, talks, mail and dialogs, so those take no game minutes; the table
 counts them instead. **Margin** is how far the last goal the day needed got (1.00 is just met), and
-**Passed** is the share of runs that passed the day at the first try.
+**Passed** is the share of runs that passed the day at the first try. A run whose Reputation falls
+below the variant's `minReputation` stops there: **Below minimum** is the share of such runs, and
+each later day counts as not passed in the avatar table (the day table counts only days played).
 
 ## The players
 

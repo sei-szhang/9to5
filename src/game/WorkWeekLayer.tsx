@@ -240,11 +240,13 @@ export function WorkWeekLayer(props: {
   readonly onDeclineMeeting: (id: string) => void;
   /** The meeting was finished or abandoned: move out and on to the meeting's end. */
   readonly onLeaveMeeting: (id: string) => void;
+  /** Reputation fell below the minimum and its result has been seen: end the day (SCR-1450). */
+  readonly onBelowMinimum: () => void;
+  readonly dayOver: boolean;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
   useRun(run);
-  useNotifications(run, hud, props.notify, props.onShowMeeting);
-  useBadges(run, hud, props.setBadges, props.hintMark);
+  useFeedback(props);
   useTasksHotkey(modal, setModal, props.paused || props.keysBusy);
   useJoinPrompt(run, hud, props.spot, modal, setModal, props.paused || props.keysBusy);
   const close = (): void => {
@@ -298,6 +300,30 @@ export function WorkWeekLayer(props: {
       </MinigameLooks.Provider>
     </>
   );
+}
+
+/** What the run tells the player and the world as it changes. */
+function useFeedback(props: Parameters<typeof WorkWeekLayer>[0]): void {
+  const { run, hud } = props;
+  useNotifications(run, hud, props.notify, props.onShowMeeting);
+  useBadges(run, hud, props.setBadges, props.hintMark);
+  useBelowMinimum(run, props.modal, props.dayOver, props.onBelowMinimum);
+}
+
+/**
+ * Ends the day once Reputation is below the minimum. A talk or meeting dialog shows the answer
+ * that caused it, so the day ends when the player closes it (SCR-1450).
+ */
+function useBelowMinimum(
+  run: WorkWeekRun,
+  modal: WorkWeekModal | undefined,
+  dayOver: boolean,
+  end: () => void,
+): void {
+  const reading = modal?.t === "coworker" || modal?.t === "meeting";
+  useEffect(() => {
+    if (run.belowMinimum && !reading && !dayOver) end();
+  }, [run.belowMinimum, reading, dayOver]);
 }
 
 /** The dialogs of things in the building: an object with a game, a picture, a new find. */

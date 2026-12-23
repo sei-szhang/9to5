@@ -155,7 +155,14 @@ function IdentityTab(props: {
               PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
             </span>
           </p>
-          <StatBar label="Reputation" value={run.reputation} min={rep.min} max={rep.max} />
+          <StatBar
+            label="Reputation"
+            value={run.reputation}
+            min={rep.min}
+            max={rep.max}
+            minimum={run.minReputation}
+          />
+          <p class="muted">The run fails below {String(run.minReputation)}.</p>
           <div class="charsheet__social" data-testid="sheet-social">
             <h3>Social capital</h3>
             <SocialBars values={run.social} variant="full" />

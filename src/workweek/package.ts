@@ -222,6 +222,14 @@ const variant = z.strictObject({
   start: startValues.optional(),
   /** What each day asks for; a day left out asks for nothing (SCR-530). */
   objectives: objectiveDays.optional(),
+  /** Below this Reputation the run is lost (SCR-1450). */
+  minReputation: z
+    .number()
+    .min(0)
+    .optional()
+    .describe(
+      "The lowest Reputation the player may have. The moment it falls below this, at any time of the run, the day ends in failure and the day or the run must be played again. Reputation exactly at this number is fine. Left out, it is 0. No avatar may start below it.",
+    ),
   /** A strong day lowers the next day's PP goal (SCR-530). */
   carryOver: carryOver.optional(),
   /** The start-of-run popup text. */

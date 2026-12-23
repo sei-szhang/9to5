@@ -494,3 +494,10 @@ sends the player out of the room.
 - The amounts are built in (1 EP a room, 5 EP a floor), so every scenario has them without config.
 - Reachable rooms come from the softlock check's graph, so a room that never opens is not counted.
 - Auto play and hints leave collectibles to the player. One picked up by hand after auto play ran is still recorded, though the run earns no EP.
+
+## D-1130: The refresh after the feature wave
+
+Help! gained an "Exploring" page for collectibles, discovery and objects with games. To keep pages
+from scrolling, Help! pictures are shorter, and on a short screen (a phone held sideways) the picture
+stands beside the points; such a screen may still scroll by a few pixels on the three screenshot
+pages. The style guide's screenshots in `docs/ui/` were retaken too.

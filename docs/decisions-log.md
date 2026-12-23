@@ -486,6 +486,13 @@ The human agreed to one rewarded game a day per object, then practice without a 
 EP. Chosen here: EP is 1 to 10 per day, set by the scenario; a finished game pays it in full
 whatever the result, as tasks do; practice help is free; practice gives no notification.
 
+## D-1050: The desktop's apps reuse the Menu's windows
+
+A Menu window opened from the computer takes the place of the computer's screen instead of being
+drawn inside it, so it keeps its own size and UI scale. A task picked in the Tasks app opens over
+it and closing it returns to the list. Launch Week has a second copy of its logo without the
+carpet-colored square for the desktop.
+
 ## D-1120: Choices made for collectibles and discovery
 
 - One element holds both what there is to find and where, so a set is written in one place.

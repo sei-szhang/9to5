@@ -3,6 +3,7 @@
   "version": 1,
   "id": "fst-pictures",
   "buildingId": "fb-full-scenario-test",
+  "desktopImageId": "company-logo",
   "pictures": [
     {
       "id": "logo-lobby",

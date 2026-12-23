@@ -91,7 +91,7 @@ Expiry and abandonment pay nothing.
 Every task panel has **Help**, with a confirm dialog naming the effect and cost. It starts one
 cooldown shared by all tasks: the variant's `helpCooldownHours` (1–8, default 2), ready again each
 morning. The character sheet shows a bar for it. Help never changes grading. Trivia: hides about
-half the wrong answers of the first open question. Sudoku: fills about 75 % of the empty or wrong
+half the wrong answers of the first open question (they stay, grayed out). Sudoku: fills about 75 % of the empty or wrong
 cells (small boards: all but one). Minigames: §7. Work talk: raises each answer's reward chance by
 5 to 25 points (cap 95 %) once for that prompt.
 

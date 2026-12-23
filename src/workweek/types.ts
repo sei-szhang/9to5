@@ -244,6 +244,8 @@ export interface PictureLayout {
   readonly id: string;
   readonly buildingId: string;
   readonly pictures: readonly PictureEntry[];
+  /** The company's picture behind the computer's desktop (SCR-1001). */
+  readonly desktopImageId?: string;
 }
 
 /** `9to5-decoration-bank` v2: floor and wall color presets. */

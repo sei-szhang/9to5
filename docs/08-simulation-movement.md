@@ -51,7 +51,7 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 | Right-drag / press-drag (touch) | Turn the camera |
 | Wheel / pinch | Zoom |
 | M, Tab | Full map |
-| T, C, P, H, G | Tasks, Calendar, People, Character sheet, Settings |
+| T, C, P, H, G | Tasks, Calendar, People, Me (the character sheet), Settings |
 | Enter | Chat |
 | Esc | Close the top dialog, else open or close the Menu |
 

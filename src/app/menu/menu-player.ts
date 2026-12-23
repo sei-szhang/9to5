@@ -26,6 +26,9 @@ export interface AudioElement {
   volume: number;
   muted: boolean;
   loop: boolean;
+  /** Seconds into the track, and its length (NaN until known). */
+  readonly currentTime?: number;
+  readonly duration?: number;
   onended: ((ev: Event) => unknown) | null;
   play(): Promise<void>;
   pause(): void;
@@ -56,6 +59,12 @@ export class MenuPlayer {
 
   get state(): ReadonlySignal<PlayerState> {
     return this.current;
+  }
+
+  /** How far the track has played, 0 to 1; 0 while its length is unknown. */
+  progress(): number {
+    const { currentTime = 0, duration = 0 } = this.element ?? {};
+    return duration > 0 && Number.isFinite(duration) ? Math.min(1, currentTime / duration) : 0;
   }
 
   /**

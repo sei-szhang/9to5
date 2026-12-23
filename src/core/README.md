@@ -2,13 +2,13 @@
 
 Shared foundation (doc 02 §3, doc 03). Every module may import it; it imports nothing else.
 
-- **Public API** (`index.ts`): `Result`; app and importer config (`APP_CONFIG`,
-  `BUILDING_DEFAULTS`, `ImporterConfig`); **schemas** (`schema/`: `BuildingSpec` and its
-  element types, `ImportProfile`, settings, `SaveGame`, export files, migrations,
+- **Public API** (`index.ts`): `Result`; app config (`APP_CONFIG`,
+  `BUILDING_DEFAULTS`); **schemas** (`schema/`: `BuildingSpec` and its
+  element types, settings, `SaveGame`, migrations,
   `checkBuildingInvariants`, `parseBuilding`); geometry (`Vec2`, polygons, segments,
   `pixelToPlan`); grids (`FlagGrid`, `CellFlag`, `BLOCKED_MASK`); A* (`path/`); seeded `Rng`;
   `EventBus` and `CoreEvents`; `Logger`; **port interfaces** (`ports/`: clock, storage, LLM,
-  files, blueprint folder, code runner, grader).
+  files, blueprint folder).
 - **Owns**: every persisted data format. A change to `schema/` that alters what is stored is an
   SCR, and usually needs a migration in `schema/migrations.ts`.
 - **Must not**: touch the DOM, Three.js, Preact or workers.

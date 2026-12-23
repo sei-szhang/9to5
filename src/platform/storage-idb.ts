@@ -5,24 +5,15 @@ import {
   summarizeBuilding,
   type BuildingSpec,
   type BuildingSummary,
-  type ImportProfile,
   type Logger,
-  type PackSummary,
   type SaveGame,
   type SaveSlot,
   type SaveSummary,
   type Settings,
   type StoragePort,
-  type StoredPack,
 } from "../core";
 import { IDB_STORES, requestToPromise, idbGet, idbGetAll, idbWrite, openDatabase } from "./idb";
-import {
-  checkedBuilding,
-  checkedPack,
-  checkedProfile,
-  checkedSave,
-  checkedSettings,
-} from "./storage-validation";
+import { checkedBuilding, checkedSave, checkedSettings } from "./storage-validation";
 
 const SETTINGS_KEY = "current";
 
@@ -61,18 +52,6 @@ export class IdbStorage implements StoragePort {
   /** Removes a building. */
   async deleteBuilding(id: string): Promise<void> {
     await idbWrite(await this.db(), IDB_STORES.buildings, (s) => s.delete(id));
-  }
-
-  /** Loads a profile. */
-  async loadProfile(id: string): Promise<ImportProfile | undefined> {
-    const raw = await idbGet(await this.db(), IDB_STORES.profiles, id);
-    return raw === undefined ? undefined : checkedProfile(raw);
-  }
-
-  /** Validates and stores a profile. */
-  async saveProfile(profile: ImportProfile): Promise<void> {
-    const checked = checkedProfile(profile);
-    await idbWrite(await this.db(), IDB_STORES.profiles, (s) => s.put(checked, checked.id));
   }
 
   /** Stores a source image (kept only on this machine, doc 12). */
@@ -116,32 +95,6 @@ export class IdbStorage implements StoragePort {
   async saveSettings(settings: Settings): Promise<void> {
     const checked = checkedSettings(settings);
     await idbWrite(await this.db(), IDB_STORES.settings, (s) => s.put(checked, SETTINGS_KEY));
-  }
-
-  /** Lists stored packs. */
-  async listPacks(): Promise<PackSummary[]> {
-    const raw = (await idbGetAll(await this.db(), IDB_STORES.packs)) as StoredPack[];
-    return raw
-      .map((p) => ({ id: p.id, version: p.version, title: p.title, bundled: false }))
-      .sort((a, b) => a.id.localeCompare(b.id));
-  }
-
-  /** Loads a stored pack. */
-  async loadPack(id: string): Promise<StoredPack> {
-    const raw = (await idbGet(await this.db(), IDB_STORES.packs, id)) as StoredPack | undefined;
-    if (!raw) throw new StorageError("NOT_FOUND", `Content pack ${id} was not found.`);
-    return checkedPack(raw);
-  }
-
-  /** Stores a pack validated by `content`. */
-  async savePack(pack: StoredPack): Promise<void> {
-    const checked = checkedPack(pack);
-    await idbWrite(await this.db(), IDB_STORES.packs, (s) => s.put(checked, checked.id));
-  }
-
-  /** Removes a stored pack. */
-  async deletePack(id: string): Promise<void> {
-    await idbWrite(await this.db(), IDB_STORES.packs, (s) => s.delete(id));
   }
 
   /** Lists saves by slot. */

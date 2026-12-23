@@ -1,18 +1,20 @@
 /**
- * Retakes the in-game screenshots of the manual and the Help! pages: drives dist/9to5.html with
- * the bundled test scenarios and writes small WebP files to docs/manual/screenshots/, which are
- * committed and built into 9to5.html. Run `npm run build && npm run screenshots && npm run build`
+ * Retakes the pictures of the game listed in tools/pictures.mjs: drives dist/9to5.html with the
+ * bundled test scenarios. The manual and Help! pictures are small WebP files in
+ * docs/manual/screenshots/, built into 9to5.html; the style guide's, named `ui/…`, are JPEG files
+ * in docs/spec/ui/. Run `npm run build && npm run screenshots && npm run build`
  * after a screen changes. Usage: npm run screenshots [name ...] (all pictures when none is named).
  * Env: CHROME_PATH overrides the browser.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { chromium } from "playwright-core";
+import { chromium, devices } from "playwright-core";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const PAGE_URL = pathToFileURL(join(ROOT, "dist/9to5.html")).href;
 const OUT = join(ROOT, "docs/manual/screenshots");
+const UI_OUT = join(ROOT, "docs/spec/ui");
 const TIMEOUT = 60_000;
 const QUALITY = 0.72;
 const only = new Set(process.argv.slice(2));
@@ -93,14 +95,87 @@ const unmark = (page) =>
     for (const dot of globalThis.document.querySelectorAll(".shot-mark")) dot.remove();
   });
 
-async function open(viewport = { width: 1100, height: 660 }) {
-  const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+async function open(viewport = { width: 1100, height: 660 }, options = {}) {
+  const context = await browser.newContext({
+    viewport,
+    reducedMotion: "reduce",
+    colorScheme: "light",
+    ...options,
+  });
   const page = await context.newPage();
   page.setDefaultTimeout(TIMEOUT);
   await page.goto(PAGE_URL);
+  // The welcome screen comes before the menu.
   await page.getByRole("button", { name: /to start$/ }).click();
   await page.getByRole("heading", { level: 1 }).waitFor();
   return page;
+}
+
+/** A picture of the whole window for the style guide. */
+async function ui(page, name) {
+  if (!wanted(name)) return;
+  await page.waitForTimeout(800);
+  const path = join(UI_OUT, `${name.slice("ui/".length)}.jpg`);
+  await page.screenshot({ path, type: "jpeg", quality: 80 });
+  console.log(`${name}.jpg`);
+}
+
+/** Opens a list on its Test filter and follows a row's link for the Full Scenario Test. */
+async function fromList(page, hash, action) {
+  await page.goto(`${PAGE_URL}#/${hash}`);
+  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page
+    .locator("tr", { hasText: "Full Scenario Test" })
+    .first()
+    .getByRole("link", { name: action })
+    .click();
+}
+
+/** The pictures of the UI style guide (doc 09). */
+async function styleGuide() {
+  const desk = { width: 1100, height: 619 };
+  let page = await open(desk);
+  await ui(page, "ui/main-menu");
+  await page.goto(`${PAGE_URL}#/play`);
+  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await ui(page, "ui/play-lobby");
+  await fromList(page, "play", "Play");
+  await page.getByRole("dialog", { name: "Full Scenario Test" }).waitFor();
+  await ui(page, "ui/variant-popup");
+  await esc(page);
+  await page.goto(`${PAGE_URL}#/plans`);
+  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await ui(page, "ui/scenario-inspector");
+  await fromList(page, "plans", "Inspect");
+  await page.getByRole("tab", { name: "Manifest" }).click();
+  await page.getByRole("tab", { name: "Coworkers" }).click();
+  await ui(page, "ui/scenario-editor");
+  await page.context().close();
+
+  page = await open({ width: 1280, height: 720 });
+  await start(page, "Full Scenario Test", "Alice");
+  await ui(page, "ui/play-hud");
+  await page.context().close();
+
+  page = await open(desk);
+  await start(page, "Full Scenario Test", "Alice");
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await ui(page, "ui/start-menu");
+  await esc(page);
+  await page.keyboard.press("KeyH");
+  await page.getByRole("dialog", { name: "Character sheet" }).waitFor();
+  await ui(page, "ui/character-sheet");
+  await esc(page);
+  await page.keyboard.press("KeyM");
+  await page.getByRole("dialog", { name: "Building map" }).waitFor();
+  await ui(page, "ui/full-map");
+  await page.context().close();
+
+  const { viewport, userAgent, isMobile, hasTouch } = devices["iPhone 13"];
+  page = await open(viewport, { userAgent, isMobile, hasTouch, deviceScaleFactor: 1 });
+  await start(page, "Full Scenario Test", "Alice");
+  await ui(page, "ui/phone-hud");
+  await page.context().close();
 }
 
 /** Starts a test scenario from the Play list and closes the welcome popup. */
@@ -311,6 +386,9 @@ try {
   await page.getByRole("tab", { name: "Manifest" }).click();
   await page.getByRole("tab", { name: "Coworkers" }).click();
   await shot(page, "editor", { width: 800 });
+  await page.context().close();
+
+  if (only.size === 0 || [...only].some((n) => n.startsWith("ui/"))) await styleGuide();
 } finally {
   await browser.close();
 }

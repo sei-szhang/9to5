@@ -9,7 +9,7 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { useRun } from "./ww-hooks";
-import { CloseButton } from "../ui";
+import { CloseButton, HoldButton } from "../ui";
 
 /** The calendar's time span: 09:00 to 17:00. */
 const DAY_FROM = 9 * 60;
@@ -249,40 +249,6 @@ export function InviteCard(props: {
   );
 }
 
-/** Delete, asking once more in the same place. */
-function DeleteButton(props: { readonly onDelete: () => void }): JSX.Element {
-  const [asking, setAsking] = useState(false);
-  if (!asking)
-    return (
-      <button
-        type="button"
-        class="computer__button ww-cal__delete"
-        onClick={() => {
-          setAsking(true);
-        }}
-      >
-        Delete
-      </button>
-    );
-  return (
-    <>
-      <span>Delete this meeting for good?</span>
-      <button type="button" class="computer__button" onClick={props.onDelete}>
-        Delete meeting
-      </button>
-      <button
-        type="button"
-        class="computer__button"
-        onClick={() => {
-          setAsking(false);
-        }}
-      >
-        Keep
-      </button>
-    </>
-  );
-}
-
 /**
  * A calendar meeting's details (see {@link MeetingFacts}), Delete and, while it is starting, the
  * one-time teleport to the room's door.
@@ -315,11 +281,14 @@ export function MeetingCard(props: {
             {entry.state.teleported ? "Teleport used" : "Teleport to the door"}
           </button>
         ) : null}
-        <DeleteButton
-          onDelete={() => {
+        <HoldButton
+          class="computer__button ww-cal__delete"
+          onHold={() => {
             run.removeMeeting(m.id);
           }}
-        />
+        >
+          Delete
+        </HoldButton>
       </div>
       {error ? <p class="ww-offer__status">{error}</p> : null}
     </div>

@@ -20,8 +20,8 @@ saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (
 performance stats, UI scale), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (work week length slider with
 set stops from 1 to 60 minutes, default 6), **Log** (in a run; level filter, Copy, Export) and
-**Data** (main menu only; stored categories with per-kind and full reset; Reset and Cancel replace
-the pressed button to confirm). The first tab opens. The in-run dialog (G) shows the scenario's name under its title (the full map
+**Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc
+09). The first tab opens. The in-run dialog (G) shows the scenario's name under its title (the full map
 shows the building's, and has a legend of its symbols under it) and keeps its top in one
 place while the tabs change its height.
 
@@ -42,19 +42,21 @@ door lists When, Tasks and Rewards on their own lines.
 Each picker has a Random choice; Just Play opens with both on Random. The button reads **Start as
 <avatar>**. The record column shows the best
 PP and furthest weekday (Mon to Fri) of any variant; **EP** has its own column, a bold number.
-**Source** is Test, Premade or User, and **Location** is **Local file** or **Browser cache** for user
-scenarios. A row has no Edit button. The filter is shared with the Scenario Inspector and is kept
+**Source** is Test, Premade or User. While the list shows a user scenario, a **Storage** column says
+**Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the Scenario Inspector and is kept
 while the page is open, so moving between the two, or back from a scenario, keeps it. The ⚙ dialog has **Skills** (empty, a note) and **Reset** (EP
-and PP separately, confirmed).
+and PP separately, each a hold button).
 
 ## 4. Scenario Inspector
 
 The same table without Play's columns, with **Config Size** (lines of all JSON files, as the editor
-shows them) and **File Size** (every file in the folder, whatever its kind). Each row has
-**Inspect**, **Copy** and, for user scenarios, **Delete** (asked twice). **Copy** makes a user
+shows them) and **File Size** (every file in the folder, whatever its kind), and the Blueprint column
+shows the building's name (✓ when it gives none). Each row has
+**Inspect**, **Copy** and, for user scenarios, **Delete** (a hold button, doc 09). **Copy** makes a user
 scenario with all the files and a name no other has ("Office (copy)", "Office (copy 2)"), and
 switches the filter to User. Above the table: **Create scenario** (a `.scnr` and a small valid
-blueprint) and **Refresh**. There is no import: a folder put into `content/user/` is listed. Both
+blueprint), **Refresh**, **Open to Play** (the Play lobby, on the same filter) and **Help** (the
+same popup as the editor's). There is no text above them. There is no import: a folder put into `content/user/` is listed. Both
 screens show where scenarios are saved, with the connect, reconnect or change folder button, at the
 right of the page header. An empty list says so and points to Test.
 
@@ -78,7 +80,9 @@ variant: "Scenario Tester" shows under "You".
   file and names it). Sub-tab names: Variants, Coworkers, Furnishings, Schedule, Rules, Finishes,
   Access, Pictures, Endings; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
   Minigames.
-- **Minigames** holds every puzzle bank, with a sub-tab per game named after it, Sudoku first.
+- **Minigames** has a sub-tab per game, Sudoku first, in every scenario. A game with a puzzle bank
+  of the scenario's own opens that file, with the built-in levels listed read-only under its text.
+  Any other game shows its built-in levels as a read-only file.
 - Each file: **Edit** (JSON text with search, line and column, **Validate JSON**, **Dependencies:**
   buttons for the files it uses (one **Minigames** button for all puzzle banks; a Manifest element
   that names tasks also gets Trivia and Minigames), in tab order, colored by the section they open
@@ -113,7 +117,8 @@ variant: "Scenario Tester" shows under "You".
 prompt per file, not a schema. Sound settings are an **Audio** tab in Settings,
 after Display. Its Preview also plays the built-in sounds. Every screen but a run plays the four built-in tracks, with a small player bottom right (previous, play or pause, next, repeat, shuffle, mute; title and maker). On the Audio element's Preview the music waits and the player is grayed out; leaving the tab resumes it, unless it was paused. In the preview lists Play comes first in each row.
 - **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**
-  (no cost) and **Restart**. It plays the edited text, saved or not, and lists the problems instead
+  (no cost) and **Restart**. It lists the scenario's own levels, then the built-in ones. It plays the
+  edited text, saved or not, and lists the problems instead
   when the text breaks the schema. Nothing is scored or stored.
 
 ## 6. Create from AI

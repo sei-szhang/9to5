@@ -2248,3 +2248,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   button reads "Auto play" and asks to confirm on a run's first start.
 - Reason: human request.
 - Impact on other modules / phases: a week played by auto play ends with fewer points.
+
+## SCR-1140: Big-headed, more detailed people
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (§4).
+- Change: people have a larger head on shorter legs, rounded bodies, hands, shoes and a modelled
+  face. The HUD and dialog portraits are drawn to match, with a thin line around the person so
+  pale hair and clothes show on the white. The look fields are unchanged.
+- Reason: human request; the human picked this option from three mock-ups.
+- Impact on other modules / phases: none on scenarios or saved data.

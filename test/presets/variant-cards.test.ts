@@ -13,11 +13,10 @@ describe("variant popup cards (SCR-540)", () => {
     expect(cards[0]).toMatchObject({
       title: "Analyst",
       startsIn: "Floor 1, West office 101",
-      helpHours: 2,
       difficulty: "Easy",
     });
     expect(cards[0]?.start().reputation).toMatchObject({ min: 0, max: 100 });
-    expect(cards[0]?.days[0]).toMatchObject({ day: "Monday", pick: "Meet 1 of these" });
+    expect(cards[0]?.days()[0]).toMatchObject({ day: "Monday", pick: "Meet 1 of these" });
     expect(cards[1]?.difficulty).toBe("Hard");
     expect(cards[1]?.goal).toContain("Keep requests moving");
     expect(avatarCards(pkg)[1]?.look).toMatchObject({ height: "tall", face: "sad" });
@@ -52,14 +51,15 @@ describe("variant popup cards (SCR-540)", () => {
       reputation: { value: 0 },
       social: { vibe: 3 },
     });
-    expect(card?.days).toEqual([
-      {
-        day: "Tuesday",
-        pick: "Meet 1 of these",
-        goals: ["Earn 10 PP", "End the day with Reputation 30 or more"],
-        limits: ["Do not use Help"],
-        bonus: ["Earn 20 PP (+5 EP)"],
-      },
+    const [day] = card?.days() ?? [];
+    expect(day).toMatchObject({ day: "Tuesday", pick: "Meet 1 of these" });
+    expect(day?.goals.map((g) => g.meter)).toMatchObject([
+      { label: "PP", value: 0, target: 10 },
+      { label: "Reputation", value: 20, target: 30 },
     ]);
+    expect(day?.limits[0]?.meter).toMatchObject({ label: "Help used", target: 0, atMost: true });
+    expect(day?.bonus[0]).toMatchObject({ ep: 5, meter: { target: 20 } });
+    // The avatar's start moves where the bars stand.
+    expect(card?.days({ reputation: 5 })[0]?.goals[1]?.meter.value).toBe(25);
   });
 });

@@ -74,9 +74,9 @@ export function storageContract(name: string, make: () => StoragePort): void {
       expect(await s.getImage("missing")).toBeUndefined();
       expect(await s.getSettings()).toEqual(defaultSettings());
       const settings = defaultSettings();
-      settings.ui.units = "metric";
+      settings.ui.scale = "115";
       await s.saveSettings(settings);
-      expect((await s.getSettings()).ui.units).toBe("metric");
+      expect((await s.getSettings()).ui.scale).toBe("115");
     });
 
     it("FR-CNT-02 stores, lists and deletes content packs", async () => {

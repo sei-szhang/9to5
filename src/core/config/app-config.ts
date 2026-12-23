@@ -64,8 +64,6 @@ export const WORLD_SCALE_CONFIG = {
 export const CODE_RUNNER_CONFIG = {
   /** Time limit per test batch or snippet; the worker is terminated after it. */
   timeLimitMs: 1_000,
-  /** SP-5 pass mark: an infinite loop must be stopped within this time. */
-  sp5MaxTerminateMs: 1_500,
   /** Maximum captured console lines per run. */
   maxLogLines: 200,
 } as const;

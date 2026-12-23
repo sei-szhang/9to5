@@ -18,33 +18,33 @@ import {
   formatStamp,
   formatTimeLeft,
   WorkWeekRun,
-  type Scenario,
+  type World,
 } from "../../src/workweek";
 
-const DIR = "content/test/full-scenario-test/";
-function scenario(): Scenario {
+const DIR = "content/test/full-world-test/";
+function world(): World {
   const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "full-scenario-test.scnr",
+    "full-world-test.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
     },
   );
-  if (!r.scenario) throw new Error("fixture");
-  return r.scenario;
+  if (!r.world) throw new Error("fixture");
+  return r.world;
 }
 
 describe("playtest polish (SCR-034)", () => {
   it("the game speed is a setting, and the rules have no day length", () => {
-    const sc = scenario();
+    const sc = world();
     expect(defaultSettings().game.speed).toBe("normal");
     expect(sc.files.rules.clock).not.toHaveProperty("realMinutesPerDay");
   });
 
   it("a completed task raises a reward notice with EP and PP", () => {
-    const sc = scenario();
+    const sc = world();
     const run = new WorkWeekRun(sc.files, 7, roomLabels(sc));
     const seen: string[] = [];
     run.onCompleted((a) => seen.push(rewardNotice(a)));
@@ -55,8 +55,8 @@ describe("playtest polish (SCR-034)", () => {
     expect(seen[0]).toMatch(/Task complete: .*\d+ EP, .*PP/);
   });
 
-  it("knows the room number a coworker sits in", () => {
-    const sc = scenario();
+  it("knows the room number a colleague sits in", () => {
+    const sc = world();
     const run = new WorkWeekRun(sc.files, 7, roomLabels(sc));
     const room = run.roomOf("devon-at-office");
     expect(room).toBeTruthy();
@@ -82,7 +82,7 @@ describe("playtest polish (SCR-034)", () => {
 
 describe("task list details, filters and sort (SCR-035)", () => {
   function runWith() {
-    const sc = scenario();
+    const sc = world();
     const run = new WorkWeekRun(sc.files, 7, roomLabels(sc));
     run.advance(0, 540);
     return run;

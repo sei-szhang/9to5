@@ -34,7 +34,7 @@ import {
   userFolderState,
   type DataCategory,
   type DataEntry,
-} from "../scenarios";
+} from "../worlds";
 import { ModelField } from "./ModelField";
 import { UiSection } from "./UiSection";
 
@@ -456,14 +456,14 @@ export function restoreTab(draft: Settings, tab: string): Settings {
 const VOLUMES = [
   ["music", "Music"],
   ["effects", "Sound effects"],
-  ["voices", "Coworker voices"],
+  ["voices", "Colleague voices"],
 ] as const;
 
 function AudioSection({ draft, update }: SectionProps): JSX.Element {
   return (
     <Section
       title="Audio"
-      description="Menu music, and the sounds of scenarios that have audio files."
+      description="Menu music, and the sounds of worlds that have audio files."
     >
       <Switch
         id="mute"
@@ -593,7 +593,7 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
   return (
     <Section
       title="Data"
-      description="What 9to5 keeps in this browser. Scenarios saved to disk are not touched; the Scenario Inspector manages those."
+      description="What 9to5 keeps in this browser. Worlds saved to disk are not touched; the World Inspector manages those."
     >
       <DataTable entries={entries} onReset={(c) => void reset([c])} />
       <div class="button-row">

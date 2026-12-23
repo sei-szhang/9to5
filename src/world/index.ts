@@ -1,4 +1,4 @@
-/** Public API of `world`: derived models of a `BuildingSpec` (doc 07 §1, doc 02 §3). */
+/** Public API of `office`: derived models of a `BuildingSpec` (doc 07 §1, doc 02 §3). */
 export { glazedParts } from "./geometry";
 export { CONNECTOR_LABEL_RADIUS_M, labelSpot } from "./connector-spot";
 export { WORLD_CONFIG, type WorldConfig } from "./config";

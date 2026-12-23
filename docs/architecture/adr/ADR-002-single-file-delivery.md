@@ -6,7 +6,7 @@
 The app must run on a locked-down laptop with no installs. Hosting options are limited.
 
 ## Decision
-Ship one self-contained `9to5.html` (Vite + vite-plugin-singlefile) that opens from `file://`. All code, workers, assets and built-in scenarios are inlined. `npm run serve` is an optional fallback for capabilities that need an HTTP origin.
+Ship one self-contained `9to5.html` (Vite + vite-plugin-singlefile) that opens from `file://`. All code, workers, assets and built-in worlds are inlined. `npm run serve` is an optional fallback for capabilities that need an HTTP origin.
 
 ## Consequences
 - No dynamic chunk loading.

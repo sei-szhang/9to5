@@ -1,52 +1,52 @@
-/** Plays a scenario many times and prints where the time goes (docs/engineering/simulated-playtesting.md). */
+/** Plays a world many times and prints where the time goes (docs/engineering/simulated-playtesting.md). */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { loadPackage, type Scenario } from "../../src/workweek";
+import { loadPackage, type World } from "../../src/workweek";
 import { PLAYERS, type Player } from "./players";
 import { playWeek, type Day, type Minutes, type Week } from "./week";
 
 const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
 interface Ids {
-  readonly variants: { id: string }[];
-  readonly avatars: (string | undefined)[];
+  readonly scenarios: { id: string }[];
+  readonly characters: (string | undefined)[];
 }
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, "utf8")) as unknown;
 
 function idsOf(dir: string): Ids {
-  const variants = (json(`${dir}/cfg/variants.json`) as { variants: { id: string }[] }).variants;
-  const file = `${dir}/cfg/avatars.json`;
-  const avatars = existsSync(file)
-    ? (json(file) as { avatars: { id: string }[] }).avatars.map((a) => a.id)
+  const scenarios = (json(`${dir}/cfg/scenarios.json`) as { scenarios: { id: string }[] })
+    .scenarios;
+  const file = `${dir}/cfg/characters.json`;
+  const characters = existsSync(file)
+    ? (json(file) as { characters: { id: string }[] }).characters.map((a) => a.id)
     : [undefined];
-  return { variants, avatars };
+  return { scenarios, characters };
 }
 
 /**
- * The scenario as played; `patch` replaces fields of the variant (objectives, start,
- * helpCooldownHours), to try numbers before they go into a scenario.
+ * The world as played; `patch` replaces fields of the scenario (objectives, start,
+ * helpCooldownHours), to try numbers before they go into a world.
  */
-function load(dir: string, variantId: string, avatarId: string | undefined, patch: object) {
+function load(dir: string, scenarioId: string, characterId: string | undefined, patch: object) {
   const name = dir.split("/").filter(Boolean).pop() ?? "";
   const read = (path: string): unknown => {
     const data = json(`${dir}/${path}`);
-    if (path !== "cfg/variants.json") return data;
-    const file = data as { variants: { id: string }[] };
-    const variants = file.variants.map((v) => (v.id === variantId ? { ...v, ...patch } : v));
-    return { ...file, variants };
+    if (path !== "cfg/scenarios.json") return data;
+    const file = data as { scenarios: { id: string }[] };
+    const scenarios = file.scenarios.map((v) => (v.id === scenarioId ? { ...v, ...patch } : v));
+    return { ...file, scenarios };
   };
-  const result = loadPackage(read, `${name}.scnr`, {
+  const result = loadPackage(read, `${name}.world`, {
     asset: (p) => (existsSync(`${dir}/${p}`) ? readFileSync(`${dir}/${p}`) : undefined),
     now: "2000-01-01T00:00:00.000Z",
     appVersion: "difficulty",
-    variantId,
-    ...(avatarId === undefined ? {} : { avatarId }),
+    scenarioId,
+    ...(characterId === undefined ? {} : { characterId }),
   });
-  if (!result.scenario || result.problems.length > 0)
-    throw new Error(JSON.stringify(result.problems));
-  return result.scenario;
+  if (!result.world || result.problems.length > 0) throw new Error(JSON.stringify(result.problems));
+  return result.world;
 }
 
 const mean = (list: readonly number[]): number =>
@@ -106,8 +106,8 @@ function report(player: Player, weeks: ReadonlyMap<string, readonly Week[]>): st
       all.flatMap((w) => w.days[i] ?? []),
     ),
   );
-  const avatars = [...weeks].map(([avatar, list]) => [
-    avatar,
+  const characters = [...weeks].map(([character, list]) => [
+    character,
     whole(mean(list.map((w) => w.days.reduce((s, d) => s + free(d.minutes), 0)))),
     share(list.map((w) => !w.lost && w.days.every((d) => d.passed))),
     share(list.map((w) => w.lost)),
@@ -120,7 +120,7 @@ function report(player: Player, weeks: ReadonlyMap<string, readonly Week[]>): st
     table(HEAD, days),
     table(
       [
-        "Avatar",
+        "Character",
         "Idle per week",
         "Every day passed",
         "Below minimum",
@@ -128,7 +128,7 @@ function report(player: Player, weeks: ReadonlyMap<string, readonly Week[]>): st
         "PP",
         "Reputation",
       ],
-      avatars,
+      characters,
     ),
   ].join("\n\n");
 }
@@ -144,22 +144,22 @@ export function main(argv: readonly string[]): void {
       patch: { type: "string" },
     },
   });
-  const dir = resolve(positionals[0] ?? "content/premade/launch-week");
+  const dir = resolve(positionals[0] ?? "content/themed/topple-and-co");
   const seeds = Number(values.seeds);
   const patch = values.patch === undefined ? {} : (json(values.patch) as object);
   const players = PLAYERS.filter((p) => values.players.split(",").includes(p.id));
-  const { variants, avatars } = idsOf(dir);
-  for (const variant of variants) {
-    const loaded = avatars.map((a): [string, Scenario] => [
+  const { scenarios, characters } = idsOf(dir);
+  for (const scenario of scenarios) {
+    const loaded = characters.map((a): [string, World] => [
       a ?? "-",
-      load(dir, variant.id, a, patch),
+      load(dir, scenario.id, a, patch),
     ]);
-    console.log(`\n## ${variant.id} (game minutes; a day has 480)\n`);
+    console.log(`\n## ${scenario.id} (game minutes; a day has 480)\n`);
     for (const player of players) {
       const weeks = new Map(
-        loaded.map(([avatar, scenario]) => [
-          avatar,
-          Array.from({ length: seeds }, (_, i) => playWeek(scenario, i + 1, player)),
+        loaded.map(([character, world]) => [
+          character,
+          Array.from({ length: seeds }, (_, i) => playWeek(world, i + 1, player)),
         ]),
       );
       console.log(`${report(player, weeks)}\n`);

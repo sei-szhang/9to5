@@ -2,8 +2,8 @@
   "format": "9to5-setup",
   "version": 3,
   "id": "test-minigames-setup",
-  "buildingId": "fb-full-scenario-test",
-  "coworkerPlacements": [
+  "buildingId": "fb-full-world-test",
+  "colleaguePlacements": [
     {
       "id": "sam-sudoku",
       "personId": "sam",
@@ -696,11 +696,11 @@
   "personBindings": [
     {
       "key": "delivery-contact",
-      "coworkerId": "sam-sudoku"
+      "colleagueId": "sam-sudoku"
     },
     {
       "key": "quality-contact",
-      "coworkerId": "ivy-inbox-sort"
+      "colleagueId": "ivy-inbox-sort"
     }
   ],
   "objectBindings": [

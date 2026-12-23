@@ -1,0 +1,29 @@
+{
+  "format": "9to5-world",
+  "version": 3,
+  "name": "Test: Objectives",
+  "description": "Daily goals, bonus goals, limits and the midday check-in, in two scenarios: an easy one for a new hire and a hard one for a veteran. Ground floor of the Full World Test building.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; reuses the Full World Test content).",
+  "created": "2026-12-22",
+  "modified": "2026-12-23T18:20:06.000Z",
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "socialQuestionBank": "lib/social-question-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json",
+    "puzzleBanks": [
+      {
+        "gameType": "sudoku-4x4",
+        "file": "lib/sudoku-puzzles-bank.json"
+      }
+    ]
+  },
+  "scenarios": "cfg/scenarios.json",
+  "characters": "cfg/characters.json"
+}

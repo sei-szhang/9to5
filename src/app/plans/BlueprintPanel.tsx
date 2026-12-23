@@ -15,7 +15,7 @@ import type { AppServices } from "../composition-root";
 import { downloadText } from "../download";
 import { playHref } from "../router";
 import { saveSpec } from "./spec-store";
-import { validateFile, type FileVerdict } from "../scenarios/validate-file";
+import { validateFile, type FileVerdict } from "../worlds/validate-file";
 import { StartPicker, type StartRoom } from "./StartPicker";
 import { FloorViewport } from "./FloorViewport";
 import {

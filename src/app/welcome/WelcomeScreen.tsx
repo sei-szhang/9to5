@@ -6,7 +6,7 @@ import team from "./team.webp";
 import "./welcome.css";
 
 /**
- * The screen before the main menu (SCR-1380): the Launch Week team under "Welcome to Nine to
+ * The screen before the main menu (SCR-1380): the Topple & Co. team under "Welcome to Nine to
  * Five". Any click, tap or key goes on; the menu music starts with it (the player listens for the
  * same first action).
  */

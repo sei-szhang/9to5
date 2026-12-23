@@ -2,7 +2,7 @@
   "format": "9to5-building-finishes",
   "version": 1,
   "id": "fst-finishes-layout",
-  "buildingId": "fb-full-scenario-test",
+  "buildingId": "fb-full-world-test",
   "defaultPresetId": "office-neutral",
   "proceduralWindows": true,
   "roomOverrides": [

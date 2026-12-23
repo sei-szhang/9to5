@@ -14,7 +14,7 @@ logging, `Math.random` and `Date.now` only in `core/rng` and `platform`. Module 
 |---|---|---|
 | Unit | `src/**/*.test.ts`, `test/` | Geometry, A*, validator and compiler, world, sim, workweek checks and run rules, stores, pure UI helpers |
 | Scripted play | `test/e2e/` | Whole flows with no rendering, including a full week ([harness](../engineering/playtest-harness.md)) |
-| Scenario coverage | `test/presets/` | Every bundled scenario loads; the Full Scenario Test uses every schema property and enum value |
+| World coverage | `test/presets/` | Every bundled world loads; the Full World Test uses every schema property and enum value |
 | Drift | tests beside the source | Generated JSON Schemas, Create from AI packs and the manual match the code |
 | Browser smoke | `npm run smoke` | Opens the built file in Chromium, walks the main screens, takes screenshots, fails on console errors; phone profiles check layout |
 | Performance | `npm run test:perf` | A* and world build budgets |
@@ -22,7 +22,7 @@ logging, `Math.random` and `Date.now` only in `core/rng` and `platform`. Module 
 Coverage: at least 85 % of lines in domain modules, 70 % overall. Unit tests time out at 60 s.
 
 Every new interactable, task type or minigame gets a scripted-play test. Every new schema field or
-enum value gets a sample in the Full Scenario Test in the same change.
+enum value gets a sample in the Full World Test in the same change.
 
 ## 3. CI
 

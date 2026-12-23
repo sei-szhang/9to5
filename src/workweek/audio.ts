@@ -1,11 +1,11 @@
 import type { Gender } from "../core";
 import { dirOf } from "./package";
-import type { ClipKind, ScenarioFiles, ScenarioProblem, SoundCue } from "./types";
+import type { ClipKind, WorldFiles, WorldProblem, SoundCue } from "./types";
 
 /**
  * Music and sound effects (SCR-820). The audio bank (`lib/audio-bank.json`) lists the clips and
  * the sound layout (`cfg/sounds.json`) says which clip plays where. A clip whose file is not there
- * yet is silent, so a scenario can name its sounds before anyone has made them.
+ * yet is silent, so a world can name its sounds before anyone has made them.
  */
 export const AUDIO_FILE = /\.(mp3|ogg|wav|m4a)$/i;
 
@@ -31,7 +31,7 @@ export function audioFileProblem(name: string, bytes: Uint8Array): string | unde
 
 /** The bytes of every clip whose file is there and usable, by clip id. */
 export function clipBytes(
-  files: ScenarioFiles,
+  files: WorldFiles,
   asset: (path: string) => Uint8Array | undefined,
 ): Map<string, Uint8Array> {
   const out = new Map<string, Uint8Array>();
@@ -46,12 +46,12 @@ export function clipBytes(
 
 /** A file that is there must be a sound. A missing one is silent, not a problem. */
 export function checkAudio(
-  files: ScenarioFiles,
+  files: WorldFiles,
   asset: (path: string) => Uint8Array | undefined,
-): ScenarioProblem[] {
+): WorldProblem[] {
   const file = files.setup.files.audioBank;
   if (file === undefined) return [];
-  const out: ScenarioProblem[] = [];
+  const out: WorldProblem[] = [];
   for (const c of files.audioBank?.clips ?? []) {
     const bytes = asset(dirOf(file) + c.file);
     const message = bytes && audioFileProblem(c.file, bytes);
@@ -71,7 +71,7 @@ export interface BuiltinClip {
   readonly credit?: "ChatGPT" | "Gemini" | "Claude" | "ElevenLabs";
   /** Whose greeting a built-in voice is (SCR-1210). */
   readonly gender?: Gender;
-  /** The event an effect plays for when the scenario has no sound of its own. */
+  /** The event an effect plays for when the world has no sound of its own. */
   readonly cue?: SoundCue;
 }
 
@@ -103,7 +103,7 @@ const voice = (name: string, label: string, gender: Gender): BuiltinClip => ({
   gender,
 });
 
-/** The music, sound effects and greetings every scenario can use. Music is in playlist order. */
+/** The music, sound effects and greetings every world can use. Music is in playlist order. */
 export const BUILTIN_CLIPS: readonly BuiltinClip[] = [
   track("clock-in", "Clock In", "ChatGPT"),
   track("first-light", "First Light", "ChatGPT"),
@@ -147,7 +147,7 @@ export const RETIRED_VOICES: readonly string[] = [
 ];
 
 /** Whether a person of this gender may have this voice (SCR-1210): a neutral person any, others
- * their gender's. A scenario's own clip has no gender and suits anyone.
+ * their gender's. A world's own clip has no gender and suits anyone.
  */
 export function voiceSuits(voice: Gender | undefined, person: Gender | undefined): boolean {
   return person === undefined || person === "neutral" || voice === undefined || voice === person;

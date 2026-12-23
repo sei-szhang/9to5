@@ -1,0 +1,43 @@
+{
+  "format": "9to5-world",
+  "version": 3,
+  "name": "Topple & Co.",
+  "description": "Five days at a small toy company, ending in the launch of a penguin who can’t stay on his feet. A gentle first world: it shows every part of the game, one day at a time.",
+  "author": "Claude",
+  "source": "Designed and written by Claude for 9to5; the design is docs/world-designs/topple-and-co.md.",
+  "created": "2026-12-22",
+  "modified": "2026-12-23T17:30:00.000Z",
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "imageBank": "lib/image-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "socialQuestionBank": "lib/social-question-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json",
+    "audioBank": "lib/audio-bank.json",
+    "puzzleBanks": [
+      {
+        "gameType": "inbox-sort",
+        "file": "lib/inbox-sort-puzzles-bank.json"
+      },
+      {
+        "gameType": "meeting-memory",
+        "file": "lib/meeting-memory-puzzles-bank.json"
+      },
+      {
+        "gameType": "spot-the-typo",
+        "file": "lib/spot-the-typo-puzzles-bank.json"
+      },
+      {
+        "gameType": "calendar-tetris",
+        "file": "lib/calendar-tetris-puzzles-bank.json"
+      }
+    ]
+  },
+  "characters": "cfg/characters.json",
+  "scenarios": "cfg/scenarios.json"
+}

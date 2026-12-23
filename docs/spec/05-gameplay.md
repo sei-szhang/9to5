@@ -4,7 +4,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 
 **Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The computer](#3-the-computer) ·
 [4 Tasks](#4-tasks) · [5 Help](#5-help) · [6 Access and places](#6-objectives-access-and-places) ·
-[7 Minigames](#7-minigames) · [8 Coworkers](#8-coworkers) ·
+[7 Minigames](#7-minigames) · [8 Colleagues](#8-colleagues) ·
 [9 Objectives and endings](#9-daily-objectives-leaving-work-endings) ·
 [10 Marks and notices](#10-marks-and-notices) · [11 Meetings](#11-meetings) ·
 [12 Collectibles](#12-collectibles-and-discovery) · [13 Auto play and hints](#13-auto-play-and-hints) ·
@@ -12,18 +12,18 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 
 ## 1. A run
 
-- The player picks a scenario, an avatar and a variant. The avatar is who they are (name, looks and
+- The player picks a world, a character and a scenario. The character is who they are (name, looks and
   optional strengths and weaknesses that shift the starting Reputation and social capital); the
-  variant is how the run plays. A welcome popup shows the scenario name, the first
+  scenario is how the run plays. A welcome popup shows the world name, the first
   day's objectives and "First time? Click the computer in front of you, then open the Help! app for a
   short manual." It closes with Esc or its button. While it or a later day's objectives popup is up
   the clock and the player stand still and no key opens anything behind it.
-- The variant's start room holds the start computer (`canStart`); the run seed picks one when there
+- The scenario's start room holds the start computer (`canStart`); the run seed picks one when there
   are several. Every morning starts there at 09:00.
 - A week is Monday to Friday, 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
   The HUD clock shows seconds and a progress bar.
 - **Game speed** (setting): Very slow ×0.6, Slow ×0.8, Normal ×1, Fast ×1.2, Very fast ×1.4. It
-  scales the time of the whole world: the clock, the player's and coworkers' walking, their pauses,
+  scales the time of the whole world: the clock, the player's and colleagues' walking, their pauses,
   doors, stairs and elevators, first-person turning, on-screen animation and the pace of auto play.
   So a game hour holds the same distance at every speed. Minigame timers, speech bubbles and
   interface transitions keep real time. A change applies as soon as it is saved, also in a run.
@@ -39,7 +39,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   its objectives are not passed or Reputation fell below the minimum; any other day is a Success,
   also one that asked for nothing. From a successful day: **Start <next day>** or **End run**;
   after Friday, **Play the week again**.
-- **Minimum Reputation:** every variant has one (0 unless it says otherwise), a red tick on every
+- **Minimum Reputation:** every scenario has one (0 unless it says otherwise), a red tick on every
   Reputation bar. The moment Reputation falls below it the run is lost. An open talk or meeting
   dialog first shows the answer that caused it; on closing it (or at once, when none is open) the
   day ends as a Failure. The only ways on are **Try <day> again**, from that morning, and
@@ -48,7 +48,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - While a run is on screen, going back (the browser's button or a phone's back gesture) asks
   "Leave this run?" with **Leave anyway** and **Stay**, and the game waits. Closing or reloading the
   tab brings up the browser's own question, where the browser has one.
-- Runs are **not saved**. Leaving the scenario discards the run; the day-end writes of the EP bank,
+- Runs are **not saved**. Leaving the world discards the run; the day-end writes of the EP bank,
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
   Monday 09:00). Quit asks first when something would be lost.
   Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
@@ -61,30 +61,30 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 
 | Score | Rule | Kept after the run |
 |---|---|---|
-| EP | The task's fixed EP for any submitted result, plus conversation EP, epic and bonus-goal EP | Scenario EP bank |
-| PP | `round_half_up(ppMin + quality × (ppMax − ppMin))`; may be negative | Best PP per variant |
-| Reputation | Rules' range (0–100), starting 50 or the variant's `start.reputation`, plus the avatar's adjustment; changed by work talks and meeting questions | No |
-| Social capital | Four axes −100…+100, starting 0 or the variant's `start.social`, plus the avatar's adjustment | No |
+| EP | The task's fixed EP for any submitted result, plus conversation EP, epic and bonus-goal EP | World EP bank |
+| PP | `round_half_up(ppMin + quality × (ppMax − ppMin))`; may be negative | Best PP per scenario |
+| Reputation | Rules' range (0–100), starting 50 or the scenario's `start.reputation`, plus the character's adjustment; changed by work talks and meeting questions | No |
+| Social capital | Four axes −100…+100, starting 0 or the scenario's `start.social`, plus the character's adjustment | No |
 
 **The player's face** follows Reputation, on the figure and every portrait of a run. It is where
-Reputation sits between the variant's minimum and 100, in five equal steps: very sad (tears and a
+Reputation sits between the scenario's minimum and 100, in five equal steps: very sad (tears and a
 wail), sad (frown, one tear), neutral, happy (smile), very happy (:D and sparkles). The face only
 changes once Reputation is more than 2 points in a hundred past a border, so it does not flicker.
 The corner portrait hops when it changes; there is no notice. Outside a run it is neutral.
 
-**EP bank:** at each day end only the EP above the most ever banked for that variant's same day is
+**EP bank:** at each day end only the EP above the most ever banked for that scenario's same day is
 added. The results show earned, already banked and added. EP is spent on [perks](#perks). Where
 perks are on, the pool (spent and unspent together) holds at most the price of every offered perk;
 EP past that counts in the run but is not banked, and the day's results say the pool is full.
 
 ### Perks
 
-A variant's Perks element (doc 04) turns perks on and lists them. A perk is enabled with banked EP
-for the whole scenario (disabling it returns the full EP), and equipped one per tier, all on the
+A scenario's Perks element (doc 04) turns perks on and lists them. A perk is enabled with banked EP
+for the whole world (disabling it returns the full EP), and equipped one per tier, all on the
 Customize screen (doc 06); a run uses what was equipped when it started. The character sheet's
 **Perks** tab shows the tree with the run's perks bordered. Finishing Friday banks a bonus, 20 % of
-the run's EP unless the scenario says otherwise, counted only above the variant's best bonus. With
-perks off, a run has all of the listed perks or none, as the scenario says; none is the default.
+the run's EP unless the world says otherwise, counted only above the scenario's best bonus. With
+perks off, a run has all of the listed perks or none, as the world says; none is the default.
 
 | Theme | Perk | Tier | Effect |
 |---|---|---|---|
@@ -95,7 +95,7 @@ perks off, a run has all of the listed perks or none, as the scenario says; none
 | Movement | Express Pass | 3 | Teleport to the stairs or elevator of a visited, unlocked floor |
 | Knowledge | Insider's Map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
 | Knowledge | Process of Elimination | 1 | One wrong quiz answer starts grayed out; Help grays others |
-| Knowledge | Early Word | 2 | The People directory lists what each coworker offers today |
+| Knowledge | Early Word | 2 | The People directory lists what each colleague offers today |
 | Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found |
 | Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
 | Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the computer from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
@@ -106,16 +106,16 @@ perks off, a run has all of the listed perks or none, as the scenario says; none
 | Focus | Better Hints | 3 | Help grays three quiz answers and fills 90 % of a Sudoku's open cells |
 | People | First Impression | 1 | Starting Reputation +10 |
 | People | Projecting Voice | 1 | Chat reaches anyone within 4 m in every direction, through walls; a click talks from 4 m |
-| People | People Greeter | 1 | **Walk there** in the People directory walks to that coworker |
+| People | People Greeter | 1 | **Walk there** in the People directory walks to that colleague |
 | People | Thick Skin | 3 | Reputation losses are halved, rounded up |
-| People | Networker | 3 | Four scored social questions per coworker instead of three |
+| People | Networker | 3 | Four scored social questions per colleague instead of three |
 
 Default prices are 25, 50 and 100 EP for tiers 1 to 3.
 
 **Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
 work, another room for Room Hop, stairs or an elevator for Express Pass. Each recharges for 2 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
-teleports. A scenario with perks shows the Teleport and Walk there buttons without the perk
+teleports. A world with perks shows the Teleport and Walk there buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
 hint.
 
@@ -123,7 +123,7 @@ hint.
 no run has everything, and there are no dependencies, so disabling one never undoes anything else. Tiers
 are set so that the good pairs can be worn together (Quick Recharge with a teleport or Two in the
 tank, Process of Elimination with Better Hints, Early Word with People Greeter). Walking to rooms
-from the map and seeing coworkers on it are free for everyone, since taking them away would only
+from the map and seeing colleagues on it are free for everyone, since taking them away would only
 hurt a new player. No objective or lock depends on a perk, and a week that falls short of a price is
 meant to be played again. A best PP is kept with the perks it was scored with. Auto play walks and
 does not teleport.
@@ -143,18 +143,18 @@ windows as apps, then another line and **Leave Work** alone:
 
 × and Esc leave an app for the desktop, and the desktop for the game; no app has a Back button. "Go
 here" on the map and Teleport in the Calendar close the computer. Behind the desktop is the
-scenario's picture (`desktopImageId` of its picture layout), faint, or a plain "9to5" mark.
+world's picture (`desktopImageId` of its picture layout), faint, or a plain "9to5" mark.
 
 The Inbox opens with no mail selected, so the newest stays unread until picked. Read or unread is
 shown as before; mail from earlier days is grayed in the list, and mail that still has a button to
 press (an offer to take or play, an unanswered invitation) has a **"!"** beside it.
 
-A mail icon (a computer with Remote Work) sits left of the player's avatar, over the button that hides the tracker, with a dot
+A mail icon (a computer with Remote Work) sits left of the player's character, over the button that hides the tracker, with a dot
 while mail is unread. It only tells: mail is read at the start computer.
 
 ## 4. Tasks
 
-An **offer** comes from a scheduled email or from a coworker's entry for the day. It names a task in
+An **offer** comes from a scheduled email or from a colleague's entry for the day. It names a task in
 the bank, a deadline and shows title, type, difficulty (color plus text), EP, PP range, deadline,
 what it unlocks and, for a placed task, "Where". States: offered → active → completed (solved or
 not), abandoned or expired. Closing a panel keeps the attempt and its entries; **Abandon** ends it.
@@ -162,7 +162,7 @@ Expiry and abandonment pay nothing.
 
 | Type | How it is done | Quality |
 |---|---|---|
-| Talk | Reach the named coworker and confirm | 1 |
+| Talk | Reach the named colleague and confirm | 1 |
 | Fetch | Use the named item (`pickupKey`) to pick up; hand it to the person or enter the room (`recipientKey`) | 1 |
 | Trivia | Multiple choice (five choices, one right, explanation after) | share correct |
 | Minigame | One level of a game (§7) | per game |
@@ -181,12 +181,12 @@ Expiry and abandonment pay nothing.
 - **Task list:** a sortable table (Task, Type, Difficulty, EP, PP, Status, Due) with quick filters
   for status (default Open), type, difficulty and text. Minigames show as "Minigame · <name>".
   It only lists accepted tasks, under today's objectives. Tasks and meetings start in the Inbox
-  or with a coworker, never here.
+  or with a colleague, never here.
 
 ## 5. Help
 
 Every task panel has **Help**, with a confirm dialog naming the effect and cost. It starts one
-cooldown shared by all tasks: the variant's `helpCooldownHours` (1–8, default 2), ready again each
+cooldown shared by all tasks: the scenario's `helpCooldownHours` (1–8, default 2), ready again each
 morning. The character sheet shows a bar for it. Help never changes grading. Trivia: hides about
 half the wrong answers of the first open question (they stay, grayed out). Sudoku: fills about 75 % of the empty or wrong
 cells (small boards: all but one). Minigames: §7. Work talk: raises each answer's reward chance by
@@ -200,7 +200,7 @@ puzzle solved, talk or delivery done), or from a talk or meeting answer's `unloc
 pays off. A door with `unlocksOnAccept` also opens as soon as that task is accepted, or at the
 deadline of the task's first offer if it never was; while it waits for a task offered by mail, the
 computer's mark pulses. The offer of such a task says that accepting it unlocks the door. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
-with the reason and, if known, when it opens. Walking coworkers ignore locks.
+with the reason and, if known, when it opens. Walking colleagues ignore locks.
 
 ## 7. Minigames
 
@@ -215,11 +215,11 @@ bar at the bottom of the game, the seconds written inside it. Meeting Memory dea
 **Levels.** The game has 10 easy, 10 medium and 10 hard levels of every game (ids
 `<gameType>-<difficulty>-01` … `-10`, data in `src/workweek/minigames/levels/`, made by
 `npm run levels`), each asking more per second than the one before: harder content, less time or
-both. A task names a game and a difficulty. It draws from the scenario's own levels of that game and
+both. A task names a game and a difficulty. It draws from the world's own levels of that game and
 difficulty when there are any, else from the built-in ones; a task may also name one level (its own
 first), and may set `seconds`, a shorter time limit (it never lengthens; Inbox Sort divides it over
 its emails). A game without a clock of its own that has a time limit hides its board until **Start**;
-when the time runs out, what is on the board is submitted. A level without `seconds` (a scenario's
+when the time runs out, what is on the board is submitted. A level without `seconds` (a world's
 own) gets 30. Every level must be winnable (schema
 `schemas/<game>-puzzles-bank.v1.schema.json`).
 
@@ -230,7 +230,7 @@ own) gets 30. Every level must be winnable (schema
 | `cable-connect` | 5×5 to 7×7 grid, join 3–6 color pairs without crossing (drawn as cables), around blocked cells, then **Submit** | share of cables | lays all but one |
 | `stapler-timing` | Press while the sweeping marker is in the green zone; a level sets hits and presses, and may make the zone move or shrink and the marker change speed. An arrow under the bar marks where each press landed | hits / hits needed | zone ×2.5 (max 80 %) |
 | `spreadsheet-sum` | Each round, pick the two or three cells that add to the target (exactly one choice) | share of rounds | greys wrong cells |
-| `meeting-memory` | Flip two cards, match 3–8 pairs of faces within the time: those the level names (`people`), else coworkers drawn by chance; a face-up card shows the first name. A level may show every card first, or swap two face-down cards after some misses | pairs found / pairs | shows all for 2 s |
+| `meeting-memory` | Flip two cards, match 3–8 pairs of faces within the time: those the level names (`people`), else colleagues drawn by chance; a face-up card shows the first name. A level may show every card first, or swap two face-down cards after some misses | pairs found / pairs | shows all for 2 s |
 | `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last; sheets slide, and those that can move are outlined | solved or not | all but last two moves |
 | `coffee-run` | Three lanes; dodge 4–30 obstacles carrying coffee, some two lanes wide | 1 − hits / obstacles | one obstacle left |
 | `spot-the-typo` | Mark the 2–5 typos in a memo, then **Submit**; a tap on a marked word unmarks it | typos found | highlights all but one |
@@ -248,11 +248,11 @@ dimming. A window wider than tall, on a desktop or a phone held sideways, puts t
 in a column beside the board. The time bar stays at the bottom when a window has to scroll.
 
 **Leaving.** Closing the window keeps the game: its clock stops where it is, with the same board,
-and the coworker's dialog and the offer say **Resume**. **Abandon** ends it for good; abandoning a
+and the colleague's dialog and the offer say **Resume**. **Abandon** ends it for good; abandoning a
 replay keeps what was earned before and offers no further replay.
 
-**A scenario's own words** (`minigameText` in the setup, doc 04): a title and one line for a game,
-shown above its board wherever it is started (mail, coworker, object or meeting). The levels and
+**A world's own words** (`minigameText` in the setup, doc 04): a title and one line for a game,
+shown above its board wherever it is started (mail, colleague, object or meeting). The levels and
 rules stay the same, and a game without words looks as usual.
 
 With `"minigameLogo": true` the desktop picture (`desktopImageId`, the company logo) shows faintly
@@ -271,9 +271,9 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   and starts no cooldown.
 - **Marks:** "!" while today's game is not started, "?" while it is under way, none otherwise.
 
-## 8. Coworkers
+## 8. Colleagues
 
-- A coworker is a person from the people bank at an authored placement. Over their head: name and
+- A colleague is a person from the people bank at an authored placement. Over their head: name and
   title, and a quest mark (§10). Clicking (within 1.8 m) opens their dialog with a portrait header.
 - **Personality type:** the person's personality, shown with its label and color. A type stands for
   one social capital, a pair or none (neutral): it shows those bars' colors (grey for none) and its
@@ -283,77 +283,77 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
   range, "YOU" and "REQ" marks and the day. Otherwise an ambient line.
-- **Work talk:** the prompt the day names (`promptId`), else one drawn from the person's own prompts, or their personality's, that no day names; fixed for that coworker and day,
-  retired for the run once answered (another coworker's unused copy is redrawn once). Three
+- **Work talk:** the prompt the day names (`promptId`), else one drawn from the person's own prompts, or their personality's, that no day names; fixed for that colleague and day,
+  retired for the run once answered (another colleague's unused copy is redrawn once). Three
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
   the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
   EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
-- **Starting from the dialog:** while a quiz or minigame task this coworker gave is active, their
+- **Starting from the dialog:** while a quiz or minigame task this colleague gave is active, their
   dialog lists it with **Start now**, which opens it. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they
-  speak (Projecting Voice widens this, §2). The nearest coworker within a 35° half-angle, 4 m cone in the same
+  speak (Projecting Voice widens this, §2). The nearest colleague within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
   bubble shows while waiting and further lines to them are refused. With no one in front: "No one
   in front of you. Face someone nearby and try again." With no LLM: "No one, not even AI, hears
   you...". A flashing triangle shows the cone while typing, wherever the player
   is.
 - **Greetings** (`greets`): once a day, without an LLM, a bubble and chat line when the player
-  enters a walking coworker's cone, or comes within 2.5 m of a standing one.
-- **Coworkers greet each other**: a coworker who comes to see another one (the same rule as for the
+  enters a walking colleague's cone, or comes within 2.5 m of a standing one.
+- **Colleagues greet each other**: a colleague who comes to see another one (the same rule as for the
   player) says a greeting line of their own with the other's first name, as a bubble only, with no
   chat line. Not while either is in a greeting (6 s), and the same two not again for 45 s (one game
-  hour). Only coworkers on the player's floor do.
+  hour). Only colleagues on the player's floor do.
 - **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
   Walkers give way to the player for up to 3 s and use stairs and elevators.
 - **Social capital:** four axes with their own colors: skill (clueless–capable), vibe
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
-  - **Test social interaction**, with or without an LLM: at most 3 per coworker per run, shown as
+  - **Test social interaction**, with or without an LLM: at most 3 per colleague per run, shown as
     gold circles. It asks a three-answer question, laid out as a quiz question is, with the pick
     staying marked; the chosen answer rolls
-    from the coworker's good, okay or poor range, as its `result` says (by chance on the run seed
-    when the answers name none), and the coworker's reply to it shows.
-  - **AI chat**, with an LLM: one scored chat per coworker per day. A second call scores the
-    player's last message as that coworker would and must return exactly four integers in JSON;
+    from the colleague's good, okay or poor range, as its `result` says (by chance on the run seed
+    when the answers name none), and the colleague's reply to it shows.
+  - **AI chat**, with an LLM: one scored chat per colleague per day. A second call scores the
+    player's last message as that colleague would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
-    0; each axis is then held within the lowest to the highest range of that coworker's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
-  - The coworker's dialog lists the results with a row per social capital and a column per
-    interaction, a scored chat headed "Chat" with its day. Only the results are shown, never the range they came from. The character sheet has one row per coworker, all their awards added up, the most
+    0; each axis is then held within the lowest to the highest range of that colleague's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
+  - The colleague's dialog lists the results with a row per social capital and a column per
+    interaction, a scored chat headed "Chat" with its day. Only the results are shown, never the range they came from. The character sheet has one row per colleague, all their awards added up, the most
     recently talked to first.
   - The People directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
     people whose type stands for that capital; neutral types and people not met yet are left out.
 
 ## 9. Daily objectives, leaving work, endings
 
-- A variant may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
+- A scenario may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
-  surplus. Objectives show in a popup at the start of a day (the scenario's name, the weekday under it) and atop
+  surplus. Objectives show in a popup at the start of a day (the world's name, the weekday under it) and atop
   the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
   limit and bonus goal is one bar with a mark at the target and `value / target`; the task list and
   scorecard color it and add ✓ or ✗. A start popup opens once the office is loaded and drawn (for a later or reloaded day, once that morning has faded in). Until it is closed the clock stands at 9:00:00, the day's mail and meetings wait, and no key or click reaches the game. A day not passed ends the run: retry it from its morning or end (a day lost to the minimum Reputation, §1, cannot be ended this way).
-- **Leave Work:** every scenario's desktop has it, grayed with a short reason (hover or tap) while
+- **Leave Work:** every world's desktop has it, grayed with a short reason (hover or tap) while
   it cannot be used. When the objectives are met (and `goHome.tasks` finished) the app lists
   what would be missed and ends the day at 17:00 as usual.
 - **Endings:** on passing the last day, the first matching headline and every matching line show on
   the scorecard. Conditions: a reputation answer chosen (whatever the roll), a task, an epic,
   Reputation, week PP, social capital.
 - **Ending multipliers:** the shown headline may multiply the week. The extra EP, the week's EP
-  times (multiplier − 1), is banked on top of the days; a variant keeps the most extra any ending
+  times (multiplier − 1), is banked on top of the days; a scenario keeps the most extra any ending
   has given, so a later week adds only the difference. The finish bonus is not multiplied. The
-  variant's best PP is the week's PP times its multiplier. The scorecard says both. Ending
+  scenario's best PP is the week's PP times its multiplier. The scorecard says both. Ending
   conditions are judged on PP before multiplying.
-- **Beaten variants:** passing the last day, with any ending or none, marks the variant beaten.
-  A run auto play had a hand in does not. A variant with `requires` shows a lock in the start popup,
-  says which variant to finish and cannot be started; "Random variant" picks only open ones, and an
-  address naming a locked variant does not open. Resetting a scenario's scores forgets what was
+- **Beaten scenarios:** passing the last day, with any ending or none, marks the scenario beaten.
+  A run auto play had a hand in does not. A scenario with `requires` shows a lock in the start popup,
+  says which scenario to finish and cannot be started; "Random scenario" picks only open ones, and an
+  address naming a locked scenario does not open. Resetting a world's scores forgets what was
   beaten.
 
 ## 10. Marks and notices
 
-Overhead marks over coworkers, items and rooms: **"!"** something new (an offer, meeting or work
+Overhead marks over colleagues, items and rooms: **"!"** something new (an offer, meeting or work
 talk, an unread picture), **"?"** a goal is done here (talk or delivery target, item to fetch,
 destination room, joinable meeting room, placed task), none when nothing. "?" wins. The start
 computer always shows **"@"**.
@@ -364,14 +364,14 @@ together, each keeping its color), **Notifications** (needs attention: mail, inv
 starting) and **Updates** (what happened), each line stamped with game time.
 
 The player thinks a line in a bubble when Reputation or a social capital reaches or passes a mark,
-and after closing a minigame midway. The lines come from the avatars file
-([04](04-scenario-format.md)); a thought changes nothing.
+and after closing a minigame midway. The lines come from the characters file
+([04](04-world-format.md)); a thought changes nothing.
 
 ## 11. Meetings
 
 - At run start each day's `meetingsToSelect` candidates are drawn with the run seed (overlaps
   allowed); all end by 16:30.
-- A meeting reaches the player by Inbox invitation, by a coworker's `meetingOffer`, or unannounced
+- A meeting reaches the player by Inbox invitation, by a colleague's `meetingOffer`, or unannounced
   at `appearsAt` with a game-written invitation. It is on the Calendar only once **accepted**
   (until it stops being starting); the invitation then disappears. **Declining** is final: the
   invitation stays in the Inbox as "Declined." with no buttons.
@@ -389,14 +389,14 @@ and after closing a minigame midway. The lines come from the avatars file
 
 ## 12. Collectibles and discovery
 
-**Collectibles.** A scenario may hide things in the building (Collectibles element). One lies low in
+**Collectibles.** A world may hide things in the building (Collectibles element). One lies low in
 its room as a small picture with sparkles: no overhead mark, no map or minimap symbol. Walking up
 and using it picks it up, and it is gone until the next run, when every item lies in its place again.
-A found item is recorded at once in the scenario's records, across runs, variants and avatars, even
+A found item is recorded at once in the world's records, across runs, scenarios and characters, even
 if the run is abandoned. The popup marks a first-ever find apart from a refind. The character
-sheet's Collectibles tab (only where the scenario has collectibles) shows each set with a bar and one place per item: a hint until it is found, then
+sheet's Collectibles tab (only where the world has collectibles) shows each set with a bar and one place per item: a hint until it is found, then
 its picture and flavor text ("Found before" when not picked up in this run). The Play lobby's
-Collectibles column counts found of total. Resetting a scenario's collectibles (Settings > Data, for browser
+Collectibles column counts found of total. Resetting a world's collectibles (Settings > Data, for browser
 progress) clears the record.
 
 **Discovery.** Entering a room for the first time in a run pays 1 EP and entering the last room of a
@@ -418,21 +418,21 @@ these tabs:
 
 - **Identity:** height, size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"; the
   face is in the picture), then EP, PP, Reputation and social capital, with a row of awards per
-  coworker (§8).
+  colleague (§8).
 - **Inventory:** what is carried now and the pick-up, delivery and drop log.
-- **Collectibles:** only where the scenario has some (§12).
-- **Encounters:** the log of dealings with coworkers.
+- **Collectibles:** only where the world has some (§12).
+- **Encounters:** the log of dealings with colleagues.
 - **Stats:** the scorecard so far, including AI messages.
 
 ## 15. Music and sound
 
-- **Music** plays per floor where the scenario's sound layout names a track (doc 04). Outside a run
+- **Music** plays per floor where the world's sound layout names a track (doc 04). Outside a run
   the built-in tracks play.
 - **Events** of a run (doors, stairs, mail, finished tasks, points, meetings) each have a sound, the
-  scenario's own or a built-in one. Greetings have short wordless
-  voices (doc 04, "Music and sound"): a coworker's when they greet or are opened, the player's when
-  they send a chat message or pick the avatar.
-- **The interface** has fixed sounds that a scenario does not name: opening an app (a double click),
+  world's own or a built-in one. Greetings have short wordless
+  voices (doc 04, "Music and sound"): a colleague's when they greet or are opened, the player's when
+  they send a chat message or pick the character.
+- **The interface** has fixed sounds that a world does not name: opening an app (a double click),
   a tab or switch in a window (a soft key), finding a collectible (one for a first find, another for
   a repeat), picking up a task item (with a notice, by hand or by auto play) and the moves and
   results in minigames.

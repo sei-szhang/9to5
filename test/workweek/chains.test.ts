@@ -5,47 +5,43 @@ import {
   accessNames,
   arrangeTasks,
   checkAccess,
-  checkScenario,
+  checkWorld,
   groupTasks,
   indexPlan,
-  loadScenarioFiles,
+  loadWorldFiles,
   loadListOf,
   NO_FILTERS,
   readPackage,
   requireCycles,
   WorkWeekRun,
-  type ScenarioFiles,
+  type WorldFiles,
   type TaskDefinition,
 } from "../../src/workweek";
 
-const DIR = "test/fixtures/scenarios/chains/";
-/** The fixture has no blueprint or GLBs of its own: they are the Full Scenario Test's. */
-const SHARED = "content/test/full-scenario-test/";
-const PACKAGE = "test-epics.scnr";
+const DIR = "test/fixtures/worlds/chains/";
+/** The fixture has no blueprint or GLBs of its own: they are the Full World Test's. */
+const SHARED = "content/test/full-world-test/";
+const PACKAGE = "test-epics.world";
 const readFile = (n: string): unknown =>
   JSON.parse(readFileSync((n.startsWith("bp/") ? SHARED : DIR) + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;
-const FILES = loadScenarioFiles(readFile, loadListOf(pkg, pkg.variants[0]!)!).files!;
+const FILES = loadWorldFiles(readFile, loadListOf(pkg, pkg.scenarios[0]!)!).files!;
 const PLAN = validateBlueprint(readFile("bp/blueprint.json")).plan!;
 const START = { floorId: "f1-floor", spaceId: "f1-office-west" };
 const STORAGE = "f1-door-storage";
 
-function withTask(
-  files: ScenarioFiles,
-  id: string,
-  change: Partial<TaskDefinition>,
-): ScenarioFiles {
+function withTask(files: WorldFiles, id: string, change: Partial<TaskDefinition>): WorldFiles {
   const tasks = files.taskBank.tasks.map((t) => (t.id === id ? { ...t, ...change } : t));
   return { ...files, taskBank: { ...files.taskBank, tasks } };
 }
-const check = (f: ScenarioFiles): string[] =>
+const check = (f: WorldFiles): string[] =>
   checkAccess(f, PLAN, START).map((p) => `${p.id ?? ""}: ${p.message}`);
-const refs = (f: ScenarioFiles): string[] =>
-  checkScenario(f, indexPlan(PLAN)).map((p) => `${p.id ?? ""}: ${p.message}`);
+const refs = (f: WorldFiles): string[] =>
+  checkWorld(f, indexPlan(PLAN)).map((p) => `${p.id ?? ""}: ${p.message}`);
 const newRun = (): WorkWeekRun =>
   new WorkWeekRun(FILES, 7, new Map(), undefined, accessNames(PLAN));
 
-/** Signs in (the coworker's quiz), then returns the run. */
+/** Signs in (the colleague's quiz), then returns the run. */
 function signIn(run: WorkWeekRun): WorkWeekRun {
   const offer = run.view("devon-at-office")!.offer!;
   const a = run.accept(offer.id)!;
@@ -73,14 +69,14 @@ describe("task chains (SCR-240)", () => {
     expect(run.canAccept("mon-stock")).toBe(true);
   });
 
-  it("says where to get the next task, also from a coworker who offers it", () => {
+  it("says where to get the next task, also from a colleague who offers it", () => {
     const run = newRun();
     run.advance(0, 540);
     const task = (id: string): TaskDefinition => FILES.taskBank.tasks.find((t) => t.id === id)!;
     expect(run.whereToGet(task("setup-sign-in"))).toBe("Ask Devon Hale for it");
     expect(run.whereToGet(task("setup-stock"))).toBe("Accept it in your Inbox, at your computer");
     expect(run.whereToGet(task("sudoku-hard"))).toBe("It is not offered again this week");
-    // A coworker who offers a chained task says what comes first instead of staying silent.
+    // A colleague who offers a chained task says what comes first instead of staying silent.
     const files = withTask(FILES, "setup-sign-in", { requires: ["setup-parcel"] });
     const waiting = new WorkWeekRun(files, 7);
     waiting.advance(0, 540);
@@ -137,18 +133,18 @@ describe("task chains (SCR-240)", () => {
       ...walled,
       setup: {
         ...walled.setup,
-        coworkerPlacements: walled.setup.coworkerPlacements.map((c) =>
+        colleaguePlacements: walled.setup.colleaguePlacements.map((c) =>
           c.id === "devon-at-office" ? { ...c, spaceId: "f1-storage", at: [26.5, 12] as const } : c,
         ),
       },
     };
     expect(check(inside).join()).toContain(STORAGE);
-    // Only the finished epic opens floor 2: putting the last task's coworker there blocks it.
+    // Only the finished epic opens floor 2: putting the last task's colleague there blocks it.
     const upstairs = {
       ...FILES,
       setup: {
         ...FILES.setup,
-        coworkerPlacements: FILES.setup.coworkerPlacements.map((c) =>
+        colleaguePlacements: FILES.setup.colleaguePlacements.map((c) =>
           c.id === "sam-in-storage" ? { ...c, floorId: "f2-floor", spaceId: "f2-hoteling" } : c,
         ),
       },

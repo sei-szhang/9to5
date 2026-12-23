@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pickRandomPlay } from "../../src/app/play/random-play";
-import { bundledFolders, filterRows, summarizeFolder } from "../../src/app/scenarios";
+import { bundledFolders, filterRows, summarizeFolder } from "../../src/app/worlds";
 import { loadPackage } from "../../src/workweek";
 
 const FOCUSED = [
-  "test-avatars",
+  "test-characters",
   "test-endings",
   "test-epics",
   "test-fetch-tasks",
@@ -29,10 +29,10 @@ const FOCUSED = [
 const dir = (id: string): string => `content/test/${id}/`;
 
 describe("focused test presets (round-3c)", () => {
-  it.each(FOCUSED)("%s loads cleanly on the Full Scenario Test building", (id) => {
+  it.each(FOCUSED)("%s loads cleanly on the Full World Test building", (id) => {
     const load = loadPackage(
       (n) => JSON.parse(readFileSync(dir(id) + n, "utf8")) as unknown,
-      `${id}.scnr`,
+      `${id}.world`,
       {
         asset: (p) => new Uint8Array(readFileSync(dir(id) + p)),
         now: "2000-01-01T00:00:00.000Z",
@@ -40,13 +40,13 @@ describe("focused test presets (round-3c)", () => {
       },
     );
     expect(load.problems).toEqual([]);
-    expect(load.scenario).toBeDefined();
-    // The same building; a scenario that needs no upper floor keeps the ground floor alone.
+    expect(load.world).toBeDefined();
+    // The same building; a world that needs no upper floor keeps the ground floor alone.
     const plan = (of: string) =>
       JSON.parse(readFileSync(dir(of) + "bp/blueprint.json", "utf8")) as {
         floors: { id: string; walls: unknown; spaces: unknown }[];
       };
-    const full = plan("full-scenario-test").floors;
+    const full = plan("full-world-test").floors;
     for (const floor of plan(id).floors) {
       const same = full.find((f) => f.id === floor.id);
       expect([floor.walls, floor.spaces]).toEqual([same?.walls, same?.spaces]);
@@ -63,10 +63,10 @@ describe("focused test presets (round-3c)", () => {
     }
   });
 
-  it("lists content/test/ under Test and content/premade/ under Premade; User starts empty", () => {
+  it("lists content/test/ under Test and content/themed/ under Themed; User starts empty", () => {
     const rows = bundledFolders().map(summarizeFolder);
     expect(filterRows(rows, "user")).toHaveLength(0);
-    expect(filterRows(rows, "premade").map((r) => r.id)).toEqual(["preset/launch-week"]);
+    expect(filterRows(rows, "themed").map((r) => r.id)).toEqual(["preset/topple-and-co"]);
     expect(filterRows(rows, "test")).toHaveLength(rows.length - 1);
     expect(pickRandomPlay(filterRows(rows, "user"))).toBeUndefined();
     const ids = new Set<string>();

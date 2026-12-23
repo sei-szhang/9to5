@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { meetingsAt } from "../../src/game/Calendar";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 const MON = 0;
@@ -8,11 +8,11 @@ const WED = 2;
 /** Seed 1 picks Wednesday Sprint Planning over the check-in. */
 const SEED = 1;
 
-// Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
+// Building the demo office is slow on a busy CI runner (issue #112): allow 30 s a test.
 
 describe("Calendar and meetings (SCR-290, SCR-291)", () => {
-  it("shows a coworker's meeting only once accepted, and teleports once while starting", () => {
-    const g = new Playtest(demoScenario(), { seed: SEED });
+  it("shows a colleague's meeting only once accepted, and teleports once while starting", () => {
+    const g = new Playtest(demoWorld(), { seed: SEED });
     expect(g.calendar()).toEqual([]);
     expect(g.run.badge("mira-at-office")).toBe("task");
 
@@ -44,7 +44,7 @@ describe("Calendar and meetings (SCR-290, SCR-291)", () => {
   });
 
   it("an unaccepted meeting is neither announced nor on the calendar", () => {
-    const g = new Playtest(demoScenario(), { seed: SEED });
+    const g = new Playtest(demoWorld(), { seed: SEED });
     g.skipTo(MON, 11 * 60 + 5);
     expect(g.calendar()).toEqual([]);
     expect(g.notifications.map((n) => n.text).join(" ")).not.toContain("is starting");
@@ -52,7 +52,7 @@ describe("Calendar and meetings (SCR-290, SCR-291)", () => {
   });
 
   it("a meeting invitation arrives by mail and moves to the calendar when accepted", () => {
-    const g = new Playtest(demoScenario(), { seed: SEED });
+    const g = new Playtest(demoWorld(), { seed: SEED });
     g.skipTo(WED, 9 * 60);
     expect(g.notifications.at(-1)?.text).toContain("Planning invitation");
     const invite = g.run.inbox.filter((m) => m.meetingId !== undefined);
@@ -73,15 +73,15 @@ describe("Test: Meetings preset", () => {
     const dir = "content/test/test-meetings/";
     const load = loadPackage(
       (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
-      "test-meetings.scnr",
+      "test-meetings.world",
       {
         asset: (p) => new Uint8Array(readFileSync(dir + p)),
         now: "2000-01-01T00:00:00.000Z",
         appVersion: "test",
       },
     );
-    if (!load.scenario) throw new Error(JSON.stringify(load.problems));
-    const g = new Playtest(load.scenario);
+    if (!load.world) throw new Error(JSON.stringify(load.problems));
+    const g = new Playtest(load.world);
     g.skipTo(MON, 9 * 60 + 5);
     expect(g.calendar(MON)).toEqual([]);
     expect(g.run.respondToInvitation("mon-sync", true)).toBe(true);

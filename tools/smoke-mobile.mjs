@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { devices } from "playwright-core";
 
 const PANELS = [
-  ".avatarhud",
+  ".characterhud",
   ".tracker",
   ".play__corner",
   ".play__clock",
@@ -21,7 +21,7 @@ const PANELS = [
 ];
 /** HUD blocks that must not overlap each other. */
 const HUD = [
-  ".avatarhud",
+  ".characterhud",
   ".tracker",
   ".play__corner",
   ".play__clock",
@@ -105,10 +105,10 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
     try {
       await page.goto(`${url}#/play`);
       await page.getByRole("button", { name: "Test", exact: true }).click({ timeout });
-      await page.locator('a[href="#/play/preset%2Ffull-scenario-test"]').click({ timeout });
-      const picker = page.getByRole("dialog", { name: "Full Scenario Test" });
+      await page.locator('a[href="#/play/preset%2Ffull-world-test"]').click({ timeout });
+      const picker = page.getByRole("dialog", { name: "Full World Test" });
       await picker.waitFor({ timeout });
-      await check("variants");
+      await check("scenarios");
       await picker.getByRole("button", { name: /^Start as/ }).click();
       const intro = page.getByRole("dialog", { name: "Welcome" });
       await intro.waitFor({ timeout });

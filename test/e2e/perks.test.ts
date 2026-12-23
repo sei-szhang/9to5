@@ -11,7 +11,7 @@ import {
   offeredPerks,
   PERKS,
   type PerkId,
-  type Scenario,
+  type World,
 } from "../../src/workweek";
 import {
   buyAllPerks,
@@ -27,21 +27,21 @@ import {
   refundPerk,
   resetScores,
   toggleEquip,
-} from "../../src/app/scenarios/progress";
+} from "../../src/app/worlds/progress";
 import { Playtest } from "../helpers/playtest";
-import { testScenario } from "../helpers/test-scenario";
+import { testWorld } from "../helpers/test-world";
 
-const scenario = testScenario("test-perks");
-const collectibles = testScenario("test-collectibles");
+const world = testWorld("test-perks");
+const collectibles = testWorld("test-collectibles");
 
-/** The test scenario played with `perks` equipped. */
-const withPerks = (...perks: PerkId[]): Playtest => playing(scenario, ...perks);
+/** The test world played with `perks` equipped. */
+const withPerks = (...perks: PerkId[]): Playtest => playing(world, ...perks);
 
 /** `base` played with `perks` equipped and every other perk locked. */
-const playing = (base: Scenario, ...perks: PerkId[]): Playtest => {
-  const locked = lockedPerks(scenario.files.perks, perks);
-  const played = { ...base.variant!, perks, lockedPerks: locked };
-  return new Playtest({ ...base, variant: played }, { seed: 3 });
+const playing = (base: World, ...perks: PerkId[]): Playtest => {
+  const locked = lockedPerks(world.files.perks, perks);
+  const played = { ...base.scenario!, perks, lockedPerks: locked };
+  return new Playtest({ ...base, scenario: played }, { seed: 3 });
 };
 
 /** The buttons of a map popup on the floor the player is on. */
@@ -54,7 +54,7 @@ const teleportButton = (g: Playtest, kind: MapPoi["kind"], id: string): MapComma
 
 describe("Test: Perks", () => {
   it("banks enough on the first morning to buy a perk of every tier", () => {
-    const g = new Playtest(scenario, { seed: 3 });
+    const g = new Playtest(world, { seed: 3 });
     expect(g.walkToComputer()).toBe(true);
     for (const m of g.useComputer() ?? []) g.run.markRead(m.id);
     expect(g.accept("mon-shelf-check")).toBeTruthy();
@@ -62,9 +62,9 @@ describe("Test: Perks", () => {
     g.answerTrivia(g.tasks("active")[0]!.id, true);
     expect(g.run.ep).toBeGreaterThanOrEqual(400);
 
-    const offered = offeredPerks(scenario.files.perks);
+    const offered = offeredPerks(world.files.perks);
     let p = recordDay(emptyProgress(), {
-      variant: "alice",
+      scenario: "alice",
       pp: 1,
       dayEp: g.run.ep,
       at: "2026-12-23T00:00:00Z",
@@ -81,7 +81,7 @@ describe("Test: Perks", () => {
     }
     expect(p.ep).toBe(g.run.ep - 175);
     expect(parseProgress(JSON.stringify(p))).toEqual(p);
-    expect(activePerks(scenario.files.perks, ownedPerks(p), p.perks!.equipped)).toEqual([
+    expect(activePerks(world.files.perks, ownedPerks(p), p.perks!.equipped)).toEqual([
       "quick-recharge",
       "first-impression",
       "thick-skin",
@@ -100,8 +100,8 @@ describe("Test: Perks", () => {
     p = toggleEquip(p, "grace-period", ["grace-period", "first-impression"]);
     p = toggleEquip(p, "first-impression", ["grace-period", "first-impression"]);
     expect(p.perks?.equipped).toEqual(["first-impression"]);
-    expect(activePerks(scenario.files.perks, ownedPerks(p), ["thick-skin"])).toEqual([]);
-    const off = { ...scenario.files.perks!, enabled: false };
+    expect(activePerks(world.files.perks, ownedPerks(p), ["thick-skin"])).toEqual([]);
+    const off = { ...world.files.perks!, enabled: false };
     expect(activePerks(off, new Set(), [])).toEqual([]);
     expect(activePerks({ ...off, all: "enabled" }, new Set(), [])).toHaveLength(
       Object.keys(PERKS).length,
@@ -109,13 +109,13 @@ describe("Test: Perks", () => {
   });
 
   it("Test: Perks pays enough for every perk in one task", () => {
-    const reward = scenario.files.taskBank.tasks[0]!.reward;
-    expect(reward.ep).toBe(epCap(scenario.files.perks));
+    const reward = world.files.taskBank.tasks[0]!.reward;
+    expect(reward.ep).toBe(epCap(world.files.perks));
   });
 
   it("buys every perk at once only when the EP covers them all", () => {
-    const offered = offeredPerks(scenario.files.perks);
-    const cap = epCap(scenario.files.perks)!;
+    const offered = offeredPerks(world.files.perks);
+    const cap = epCap(world.files.perks)!;
     const short = { ...emptyProgress(), ep: cap - 1 };
     expect(canBuyAll(short, offered)).toBe(false);
     expect(buyAllPerks(short, offered)).toBe(short);
@@ -126,9 +126,9 @@ describe("Test: Perks", () => {
   });
 
   it("stops the pool at the price of every perk, refunds included", () => {
-    const cap = epCap(scenario.files.perks)!;
-    expect(cap).toBe(offeredPerks(scenario.files.perks).reduce((n, p) => n + p.cost, 0));
-    const day = { variant: "alice", pp: 0, at: "2026-12-23T00:00:00Z", cap };
+    const cap = epCap(world.files.perks)!;
+    expect(cap).toBe(offeredPerks(world.files.perks).reduce((n, p) => n + p.cost, 0));
+    const day = { scenario: "alice", pp: 0, at: "2026-12-23T00:00:00Z", cap };
     let p = buyPerk({ ...emptyProgress(), ep: cap - 10 }, "thick-skin", 100);
     p = recordDay(p, { ...day, day: 1, dayEp: 130 });
     expect(p.ep).toBe(cap - 100);
@@ -258,7 +258,7 @@ describe("Test: Perks", () => {
   });
 
   it("takes the Express Pass to the stairs or elevator of a visited floor", () => {
-    const g = playing(testScenario("test-locked-floors"), "express-pass");
+    const g = playing(testWorld("test-locked-floors"), "express-pass");
     const zone = g.models.get(g.floorId()).connectors[0]!;
     expect(g.teleportBy(teleportButton(g, "link", zone.connectorId)!)).toBe(true);
     expect(g.distanceTo(zone.arrival)).toBeLessThan(4);
@@ -266,7 +266,7 @@ describe("Test: Perks", () => {
   });
 
   it("knows every floor with Insider's Map", () => {
-    const floors = scenario.world.spec.floors.map((f) => f.id);
+    const floors = world.office.spec.floors.map((f) => f.id);
     const g = withPerks("insiders-map");
     expect(floors.every((id) => g.discovery.visitedFloor(id))).toBe(true);
     expect(floors.every((id) => withPerks().mapSources(id).discovered)).toBe(floors.length === 1);
@@ -274,11 +274,11 @@ describe("Test: Perks", () => {
 
   it("shows today's offers in the directory with Early Word", () => {
     const rows = (g: Playtest) =>
-      directory(g.run, g.scene.decor.coworkers, (id) => id).flatMap((p) => p.actions);
+      directory(g.run, g.scene.decor.colleagues, (id) => id).flatMap((p) => p.actions);
     const today = (g: Playtest) => rows(g).filter((a) => a.startsWith("Today: "));
     expect(today(withPerks())).toEqual([]);
     const g = withPerks("early-word");
-    const offers = g.scene.decor.coworkers.flatMap((c) => g.run.todaysOffers(c.id));
+    const offers = g.scene.decor.colleagues.flatMap((c) => g.run.todaysOffers(c.id));
     expect(offers.length).toBeGreaterThan(0);
     expect(today(g)).toHaveLength(offers.length);
   });
@@ -308,10 +308,10 @@ describe("Test: Perks", () => {
     expect(JSON.stringify(bar)).toContain("mg__timebar-bonus");
   });
 
-  it("reaches a coworker from 4 m, through walls, with Projecting Voice", () => {
+  it("reaches a colleague from 4 m, through walls, with Projecting Voice", () => {
     const reaches = (g: Playtest) => {
       const spot = g.scene.spots[0]!;
-      g.walkToCoworker(spot.id);
+      g.walkToColleague(spot.id);
       // Step back to somewhere out of the usual reach and within 4 m.
       const back = [-3, 3, 0].flatMap((dx) =>
         [-3, 3, 0].map((dy): [number, number] => [spot.position[0] + dx, spot.position[1] + dy]),
@@ -345,7 +345,7 @@ describe("Test: Perks", () => {
 
   it("puts back what every perk holds when a morning is reloaded, again and again", () => {
     const g = withPerks("insiders-map", "back-to-work", "two-in-the-tank");
-    const floors = scenario.world.spec.floors.map((f) => f.id);
+    const floors = world.office.spec.floors.map((f) => f.id);
     const start = {
       day: 0,
       run: g.run.snapshot(),

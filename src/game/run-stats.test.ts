@@ -3,20 +3,20 @@ import { describe, expect, it } from "vitest";
 import { loadPackage, WorkWeekRun } from "../workweek";
 import { RunStats, scorecardRows } from "./run-stats";
 
-const DIR = "content/test/full-scenario-test/";
+const DIR = "content/test/full-world-test/";
 
 function demoRun(): WorkWeekRun {
   const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "full-scenario-test.scnr",
+    "full-world-test.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
     },
   );
-  if (!r.scenario) throw new Error("fixture");
-  return new WorkWeekRun(r.scenario.files, 7);
+  if (!r.world) throw new Error("fixture");
+  return new WorkWeekRun(r.world.files, 7);
 }
 
 describe("end-of-day scorecard", () => {

@@ -12,7 +12,7 @@ import {
   type ChatSpot,
 } from "./chat";
 import { formatStamp } from "../workweek";
-import type { WorldContext } from "./llm-context";
+import type { OfficeContext } from "./llm-context";
 import { eventTab, type EventLog, type EventTab, type GameEvent } from "./events";
 import "./workweek.css";
 
@@ -21,8 +21,8 @@ import { isCompactScreen } from "./ui-scale";
 export interface ChatLayerProps {
   readonly llm: ChatLlm | undefined;
   readonly people: readonly ChatPerson[];
-  /** The world as the NPC prompt sees it (time, player identity). */
-  readonly world?: () => WorldContext;
+  /** The office as the NPC prompt sees it (time, player identity). */
+  readonly office?: () => OfficeContext;
   readonly spot: () => ChatSpot | undefined;
   /** The player's frontal cone, or undefined when not in play. */
   readonly cone: () => ChatCone | undefined;
@@ -30,9 +30,9 @@ export interface ChatLayerProps {
   readonly onAim?: (on: boolean) => void;
   readonly speak: (who: string, text: string | undefined) => void;
   readonly onAiMessage: () => void;
-  /** A coworker answered the player. */
+  /** A colleague answered the player. */
   readonly onInteraction?: (personId: string) => void;
-  /** The player's line is addressed to this coworker (walkers stop, SCR-110). */
+  /** The player's line is addressed to this colleague (walkers stop, SCR-110). */
   readonly onAddress?: (personId: string) => void;
   /** Social capital scoring of chat messages (SCR-090); left out, chat scores nothing. */
   readonly social?: ChatSocial | undefined;
@@ -44,9 +44,9 @@ export interface ChatLayerProps {
   readonly onSay?: () => void;
   /** Counts up each time something else (the start menu) asks to open the chat. */
   readonly openSignal?: number;
-  /** Filled with a function that shows a coworker's greeting (bubble and chat line, SCR-170). */
+  /** Filled with a function that shows a colleague's greeting (bubble and chat line, SCR-170). */
   readonly greetSink?: {
-    /** `overheard`: said to another coworker, so it gets a bubble and no chat line. */
+    /** `overheard`: said to another colleague, so it gets a bubble and no chat line. */
     current: ((personId: string, text: string, overheard?: boolean) => void) | undefined;
   };
   /** Filled with this screen's chat log, so a reloaded day can put it back (SCR-781). */
@@ -95,7 +95,7 @@ const EMPTY_TEXT: Readonly<Record<Exclude<Tab, "chat">, string>> = {
 /**
  * The chat window, in the manner of an MMO: tabs Chat, Events (notifications and updates together),
  * Notifications and Updates above a scrolling history, and the input at the bottom. Enter (or the start menu's Chat line) opens it and focuses the input;
- * what you type shows in a bubble over your head, and the nearest coworker in the frontal cone answers
+ * what you type shows in a bubble over your head, and the nearest colleague in the frontal cone answers
  * through the LLM (WW1.1 playtest 18; WW1.1 round 2, 4, 10-12).
  */
 export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
@@ -248,7 +248,7 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
           latest.current.onAddress?.(id);
         },
         now: () => latest.current.events.now(),
-        world: () => latest.current.world?.() ?? {},
+        office: () => latest.current.office?.() ?? {},
         get social() {
           return latest.current.social;
         },

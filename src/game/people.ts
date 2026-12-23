@@ -1,12 +1,12 @@
 import type { PersonalityLook, SocialAxis, WorkWeekRun } from "../workweek";
 
 /**
- * The People directory (P): everyone placed in the scenario, where they sit, where they are now and
+ * The People directory (P): everyone placed in the world, where they sit, where they are now and
  * what they have for the player. Pure, so the panel and the headless tests share it. It names a
  * floor and room only: whether that floor is locked is never part of it.
  */
 
-/** A coworker as the session draws them; floor and room are live for walkers. */
+/** A colleague as the session draws them; floor and room are live for walkers. */
 export interface DirectoryPerson {
   readonly id: string;
   readonly name: string;
@@ -20,7 +20,7 @@ export interface DirectoryPerson {
 export interface PeopleSource {
   readonly people: readonly DirectoryPerson[];
   readonly floorName: (floorId: string) => string;
-  /** Walks to a coworker (People Greeter, SCR-1300). */
+  /** Walks to a colleague (People Greeter, SCR-1300). */
   readonly walkTo?: (id: string) => void;
 }
 

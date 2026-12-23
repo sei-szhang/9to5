@@ -74,7 +74,7 @@ export function drawMinimapBase(
     ctx.stroke();
   }
   // Of the blueprint's points of interest only the player's computer is drawn: nothing else
-  // among them is in the 3D world or can be used.
+  // among them is in the 3D office or can be used.
   for (const poi of model.pois) {
     if (!isStationPoi(poi.id)) continue;
     // The player's computer: a bright square with a monitor glyph (issue #40).

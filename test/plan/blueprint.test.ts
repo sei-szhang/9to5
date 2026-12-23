@@ -45,7 +45,7 @@ describe("schema example plan (SCR-028 acceptance)", () => {
   });
 
   it("lets the player walk from office 101 through the corridor to the stairs and on floor 2", () => {
-    // k = 1 so plan meters are world meters (the game derives k > 1 for narrow corridors).
+    // k = 1 so plan meters are office meters (the game derives k > 1 for narrow corridors).
     const cache = new FloorModelCache({ ...compileBlueprint(check.plan!, OPTS), worldScale: 1 });
     const f1 = cache.get("f1-floor");
     const f2 = cache.get("f2-floor");

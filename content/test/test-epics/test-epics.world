@@ -1,0 +1,22 @@
+{
+  "format": "9to5-world",
+  "version": 3,
+  "name": "Test: Epics",
+  "description": "Tasks grouped into an epic with its own reward. Finish Devon's sign-in quiz and the two errands in your Inbox, in any order, to complete \"First day setup\". Watch it in your task list. Ground floor of the Full World Test building.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; reuses the Full World Test blueprint).",
+  "created": "2026-12-22",
+  "modified": "2026-12-23T18:20:06.000Z",
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json"
+  },
+  "scenarios": "cfg/scenarios.json",
+  "characters": "cfg/characters.json"
+}

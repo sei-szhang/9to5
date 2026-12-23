@@ -5,24 +5,24 @@ tests read stay next to the code that uses them; this page is the one list of al
 
 ## For an AI that adds content to the game
 
-| Document                                                                                                      | Brief for                                                               | Where the player gets it                                                                                                            |
-| ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| [Create from AI instructions](../../src/app/scenarios/ai-prompts.ts)                                          | Writing one element of a scenario, or a whole one                       | Scenario Editor, **Create from AI**. [The package](../../src/app/scenarios/ai-pack.ts) adds the schemas, examples and current files |
-| [Best practices for scenario design](../scenario-designs/best-practices.md)                                   | Designing a scenario that is good to play                               | `BEST-PRACTICES.md` in the whole-scenario package                                                                                   |
-| [Blueprint spec](../blueprint-spec/README.md) and [authoring handoff](../blueprint-spec/authoring-handoff.md) | Turning floor plans into a building file                                | Create from AI on the Blueprint tab packs the schema and example                                                                    |
-| [Sound file prompts](../../src/app/scenarios/sound-list.ts)                                                   | Making the music, effects and greetings of a scenario with any audio AI | Audio element, **Create from AI**: one prompt per file, with technical requirements                                                 |
+| Document                                                                                                      | Brief for                                                            | Where the player gets it                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [Create from AI instructions](../../src/app/worlds/ai-prompts.ts)                                             | Writing one element of a world, or a whole one                       | World Editor, **Create from AI**. [The package](../../src/app/worlds/ai-pack.ts) adds the schemas, examples and current files |
+| [Best practices for world design](../world-designs/best-practices.md)                                         | Designing a world that is good to play                               | `BEST-PRACTICES.md` in the whole-world package                                                                                |
+| [Blueprint spec](../blueprint-spec/README.md) and [authoring handoff](../blueprint-spec/authoring-handoff.md) | Turning floor plans into a building file                             | Create from AI on the Blueprint tab packs the schema and example                                                              |
+| [Sound file prompts](../../src/app/worlds/sound-list.ts)                                                      | Making the music, effects and greetings of a world with any audio AI | Audio element, **Create from AI**: one prompt per file, with technical requirements                                           |
 
-[Scenario designs](../scenario-designs/README.md) are the approved design of each premade scenario.
+[World designs](../world-designs/README.md) are the approved design of each themed world.
 They are written for the human first; the best practices page is what the next AI gets.
 
 ## Music briefs
 
 Kept as they were sent. The tracks in the repository are compressed further than the briefs ask.
 
-| Brief                                     | Made by                    | Tracks in the game                                                                                                                                                                                                                                             |
-| ----------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Main menu theme](main-menu-music.md)     | ChatGPT, Gemini and Claude | Clock In, First Light, Coffee Before the Elevator and The Door Ajar (ChatGPT); Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four (Gemini); Paper Trail and Window Seat (Claude, [from code](../../tools/make-music.mjs)) |
-| [Launch Week theme](launch-week-music.md) | Gemini                     | Wind-up Waltz. The optional floor versions in the brief are not used                                                                                                                                                                                           |
+| Brief                                        | Made by                    | Tracks in the game                                                                                                                                                                                                                                             |
+| -------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Main menu theme](main-menu-music.md)        | ChatGPT, Gemini and Claude | Clock In, First Light, Coffee Before the Elevator and The Door Ajar (ChatGPT); Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four (Gemini); Paper Trail and Window Seat (Claude, [from code](../../tools/make-music.mjs)) |
+| [Topple & Co. theme](topple-and-co-music.md) | Gemini                     | Wind-up Waltz. The optional floor versions in the brief are not used                                                                                                                                                                                           |
 
 ## Voice briefs
 

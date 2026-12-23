@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bundledFolders, packageOf } from "../../src/app/scenarios";
+import { bundledFolders, packageOf } from "../../src/app/worlds";
 import { upgradeAxisNames } from "../../src/workweek";
 
 describe("old social capital names (SCR-870)", () => {
@@ -23,9 +23,9 @@ describe("old social capital names (SCR-870)", () => {
     expect(upgradeAxisNames(doc)).toBe(doc);
   });
 
-  it("loads a scenario whose files still use the old names", () => {
-    const folder = bundledFolders().find((f) => f.id === "preset/full-scenario-test");
-    if (!folder) throw new Error("the Full Scenario Test is missing");
+  it("loads a world whose files still use the old names", () => {
+    const folder = bundledFolders().find((f) => f.id === "preset/full-world-test");
+    if (!folder) throw new Error("the Full World Test is missing");
     const old: Readonly<Record<string, string>> = {
       skill: "competence",
       vibe: "warmth",

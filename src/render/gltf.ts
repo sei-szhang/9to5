@@ -10,8 +10,8 @@ export function offlineUrl(url: string): string {
 }
 
 /**
- * The loader for every model. Scenario files can come from other people, so a model never reaches
- * the network, whatever it names; the scenario checks reject such a file as well.
+ * The loader for every model. World files can come from other people, so a model never reaches
+ * the network, whatever it names; the world checks reject such a file as well.
  */
 export function offlineGltfLoader(): GLTFLoader {
   const manager = new LoadingManager();

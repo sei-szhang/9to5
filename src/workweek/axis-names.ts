@@ -1,6 +1,6 @@
 /**
  * The social capitals were once called by their long names, and files written then still load
- * (SCR-870): every reader of scenario JSON passes it through here first.
+ * (SCR-870): every reader of world JSON passes it through here first.
  */
 
 const RENAMED: ReadonlyMap<string, string> = new Map([

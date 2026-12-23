@@ -46,7 +46,7 @@ Each is a folder under `src/` with an `index.ts`; others import only from that f
 | `plan` | Blueprint schema, validator, compiler, serializer | `core` |
 | `world` | From `BuildingSpec`: world scale, floor model, nav grid, collision geometry, navigator, spawn, windows, pictures, geometry for the renderer | `core` |
 | `sim` | Entities, fixed-step loop, movement, collision, doors, floor transitions | `core`, `world` |
-| `workweek` | Scenario package and file schemas, loading and checks, furnishing fit, the week run (offers, tasks, meetings, access, social, objectives, endings), minigame level rules | `core`, `plan`, `world` |
+| `workweek` | World package and file schemas, loading and checks, furnishing fit, the week run (offers, tasks, meetings, access, social, objectives, endings), minigame level rules | `core`, `plan`, `world` |
 | `render` | Three.js scene, camera, cutaway, picking, characters, marks, minimap | `core`, `world` |
 | `ui` | Design-system components, theme, status and modal stores | `core` (types) |
 | `platform` | IndexedDB storage, files, LLM client, capability probe | `core` |
@@ -63,7 +63,7 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 
 | Port | Does |
 |---|---|
-| `StoragePort` | Settings, saved blueprints, key/value blobs (progress, folder handle, user scenarios) in IndexedDB |
+| `StoragePort` | Settings, saved blueprints, key/value blobs (progress, folder handle, user worlds) in IndexedDB |
 | `LlmPort` | `testConnection`, `listModels`, `complete(request, signal)` against `/v1`-style chat completions |
 | `ClockPort` | Monotonic time |
 | `FilePort` | Save a download, open a file |
@@ -79,16 +79,16 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
   change a selection.
 
 ```
-.scnr package ─► workweek.loadPackage ─► blueprint validate + compile ─► BuildingSpec
+.world package ─► workweek.loadPackage ─► blueprint validate + compile ─► BuildingSpec
                         │                                                   │
                         ▼                                                   ▼
-                 Scenario (content) ─► WorkWeekRun        world.buildFloorModel ─► sim + render
+                 World (content) ─► WorkWeekRun        world.buildFloorModel ─► sim + render
 ```
 
 ## 6. Delivery
 
 `npm run build` makes `dist/9to5.html` with all code, CSS, GLB assets, sounds and built-in
-scenarios (`content/test/`, `content/premade/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
+worlds (`content/test/`, `content/themed/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
 hot-reload server (it ignores `content/user/`). Workers are classic scripts from blob URLs.
 
 ## 7. Cross-cutting

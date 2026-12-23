@@ -2,7 +2,7 @@ import { useMemo } from "preact/hooks";
 import type { JSX } from "preact";
 import { useUiScaleStyle } from "../game";
 import { ModalHost, StatusArea } from "../ui";
-import { ScenarioStorage } from "./scenarios";
+import { WorldStorage } from "./worlds";
 import { AboutScreen } from "./about/AboutScreen";
 import type { AppServices } from "./composition-root";
 import { DiagnosticsScreen } from "./diagnostics/DiagnosticsScreen";
@@ -23,7 +23,7 @@ import { buildLabel } from "./build-info";
 const TITLES: Record<Route, string> = {
   menu: "Directory",
   play: "Play",
-  plans: "Scenario Inspector",
+  plans: "World Inspector",
   manual: "Manual",
   settings: "Settings",
   about: "About",
@@ -79,9 +79,9 @@ function Header({ route, param }: Pick<AppProps, "route" | "param">): JSX.Elemen
         {route === "plans" && param !== undefined ? TITLES.plans : TITLES[parent]}
       </a>
       <h1 class="app-header__title">
-        {route === "plans" && param !== undefined ? "Scenario Editor" : TITLES[route]}
+        {route === "plans" && param !== undefined ? "World Editor" : TITLES[route]}
       </h1>
-      {(route === "play" || route === "plans") && param === undefined ? <ScenarioStorage /> : null}
+      {(route === "play" || route === "plans") && param === undefined ? <WorldStorage /> : null}
     </header>
   );
 }

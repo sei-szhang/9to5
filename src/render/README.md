@@ -8,10 +8,10 @@ Three.js view of a `FloorModel` (doc 07 §2–§9, ADR-003, ADR-011). Area: **Wo
   `rayPlaneY`); cutaway (`cutTargets`, `animateCuts`); minimap drawing and transform;
   `PALETTE`. Work Week (SCR-033): `setDecor(SceneDecor)` before the first floor loads draws
   furnishings (`furnishings.ts`: GLBs via `GLTFLoader` with `KHR_materials_variants` palettes per
-  instance, built-in shapes otherwise), coworkers (a `Character` with a personality ring and a
+  instance, built-in shapes otherwise), colleagues (a `Character` with a personality ring and a
   badge sprite from `badge.ts`; in first person the labels show only while `sight.ts` finds the
-  coworker in view, SCR-630) and finishes (slab colors per room; each long wall face takes the
-  room it looks into, `WallPiece.sides`). `setCoworkerBadges` changes the badges. All of them hide
+  colleague in view, SCR-630) and finishes (slab colors per room; each long wall face takes the
+  room it looks into, `WallPiece.sides`). `setColleagueBadges` changes the badges. All of them hide
   with their room (SCR-031).
 - **Imports**: `core`, `world`. No Preact; reads `sim` only through snapshots passed in by
   `game`.

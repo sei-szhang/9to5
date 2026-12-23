@@ -1,5 +1,5 @@
 // Browser smoke test: opens dist/9to5.html in headless Chromium, visits the lobby, Play, the Work
-// Week Demo and the Scenario Inspector, saves a screenshot of each to test-output/smoke/ and fails on
+// Week Demo and the World Inspector, saves a screenshot of each to test-output/smoke/ and fails on
 // any page error or console error. Then checks the phone layout (smoke-mobile.mjs). Usage: npm run smoke (after npm run build).
 // Env: CHROME_PATH overrides the browser. The page is opened from file://, like a real download.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -64,7 +64,7 @@ const begin = async (name) => {
   }
 };
 // "previous step > dialog name" pairs that are meant to carry over into the next step.
-const CARRIED = new Set(["full scenario test > Welcome", "click a coworker > Devon Hale"]);
+const CARRIED = new Set(["full world test > Welcome", "click a colleague > Devon Hale"]);
 const shot = async (name) => {
   await page.screenshot({ path: join(OUT, `${name}.png`) });
   console.log(`ok  ${name}`);
@@ -86,27 +86,27 @@ try {
 
   await begin("play lobby");
   await page.locator('a[href="#/play"]').first().click();
-  // The list starts on Premade; the scenarios used here are test ones.
+  // The list starts on Themed; the worlds used here are test ones.
   await page.getByRole("button", { name: "Test", exact: true }).click();
-  await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
+  await page.getByText("Full World Test").first().waitFor({ timeout: TIMEOUT });
   await shot("2-play-lobby");
 
-  await begin("full scenario test");
-  const row = page.locator("tr", { hasText: "Full Scenario Test" }).first();
-  // Play asks which avatar and variant first (SCR-540, SCR-620).
+  await begin("full world test");
+  const row = page.locator("tr", { hasText: "Full World Test" }).first();
+  // Play asks which character and scenario first (SCR-540, SCR-620).
   await row.getByRole("link", { name: "Play" }).click();
-  const picker = page.getByRole("dialog", { name: "Full Scenario Test" });
-  // The avatar radios are visually hidden, so their labels are clicked.
+  const picker = page.getByRole("dialog", { name: "Full World Test" });
+  // The character radios are visually hidden, so their labels are clicked.
   await picker.getByRole("radio", { name: /Coordinator/ }).check();
   await picker.locator("label", { hasText: "Joy" }).click();
   // The starting values are bars (SCR-790).
   await picker
-    .getByTestId("variant-start")
+    .getByTestId("scenario-start")
     .locator('[role="meter"][aria-label="Reputation"][aria-valuenow="39"]')
     .waitFor({ timeout: TIMEOUT });
   await picker.getByRole("radio", { name: /Analyst/ }).check();
   await picker.locator("label", { hasText: "Alice" }).click();
-  await shot("2b-variant-popup");
+  await shot("2b-scenario-popup");
   await picker.getByRole("button", { name: "Start as Alice" }).click();
   await page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
   // The 9to5 clock appears once the first HUD frame has been drawn.
@@ -138,7 +138,7 @@ try {
   await page.keyboard.press("Escape");
   await intro.waitFor({ state: "detached", timeout: TIMEOUT });
   await page.waitForTimeout(1500);
-  await shot("3-full-scenario-test");
+  await shot("3-full-world-test");
   // The wall and floor pictures of the floor on screen are drawn (SCR-550).
   if ((await page.evaluate(() => globalThis.__nineToFiveE2E.pictureCount())) < 1)
     throw new Error("no pictures were drawn on the start floor");
@@ -269,13 +269,13 @@ try {
   await chat.getByRole("button", { name: "Close chat window" }).click();
   await chat.waitFor({ state: "detached", timeout: TIMEOUT });
 
-  await begin("click a coworker");
+  await begin("click a colleague");
   // Walk to a spot a few meters from Devon, then click his chest: the click must hit the person
   // (not the floor behind him), walk up to him and open the talk dialog (issue #111).
   const devon = await page.evaluate(() =>
     globalThis.__nineToFiveE2E.spots().find((s) => s.id === "devon-at-office"),
   );
-  if (!devon) throw new Error("no coworker devon-at-office in the demo");
+  if (!devon) throw new Error("no colleague devon-at-office in the demo");
   await page.evaluate(
     (d) => globalThis.__nineToFiveE2E.walkTo([d.position[0] - 3.5, d.position[1]]),
     devon,
@@ -289,16 +289,16 @@ try {
     { timeout: TIMEOUT },
   );
   const chest = await page.evaluate(() => globalThis.__nineToFiveE2E.spotScreen("devon-at-office"));
-  if (!chest) throw new Error("coworker is not on screen");
+  if (!chest) throw new Error("colleague is not on screen");
   // The ray hits the person: an object hit that names Devon, not the floor behind him.
   const hit = await page.evaluate(([x, y]) => globalThis.__nineToFiveE2E.pick(x, y), chest);
   if (hit.surface !== "object" || hit.objectPoint === undefined) {
-    throw new Error(`click on a coworker hit ${hit.surface}, not the person`);
+    throw new Error(`click on a colleague hit ${hit.surface}, not the person`);
   }
   if (
     Math.hypot(hit.objectPoint[0] - devon.position[0], hit.objectPoint[1] - devon.position[1]) > 0.1
   ) {
-    throw new Error("click on a coworker named another object");
+    throw new Error("click on a colleague named another object");
   }
   // A click from afar walks up to him; a second click, in reach, talks.
   await page.mouse.click(chest[0], chest[1]);
@@ -317,7 +317,7 @@ try {
   const close = page.getByRole("button", { name: "Close", exact: true });
   await close.waitFor({ timeout: TIMEOUT });
   await page.getByText("Delivery lead").first().waitFor({ timeout: TIMEOUT });
-  await shot("3f-click-coworker");
+  await shot("3f-click-colleague");
 
   await begin("test social interaction");
   // No LLM in the smoke test: "Test social interaction" asks a question three times (SCR-160).
@@ -344,8 +344,8 @@ try {
   await shot("3f3-social-circles");
 
   await begin("character sheet");
-  // The avatar at the top left opens the character sheet, which lists the talk with Devon.
-  await page.getByTestId("avatar-button").click();
+  // The character at the top left opens the character sheet, which lists the talk with Devon.
+  await page.getByTestId("character-button").click();
   const sheet = page.getByRole("dialog", { name: "Character sheet" });
   await sheet.waitFor({ timeout: TIMEOUT });
   await sheet.getByRole("tab", { name: "Encounters" }).click();
@@ -421,24 +421,24 @@ try {
   }
   await page.waitForTimeout(600);
   await shot("3i2-windows-first-person");
-  // Every coworker is behind a wall from here: no label shows through it (SCR-630).
-  const through = await page.evaluate(() => globalThis.__nineToFiveE2E.labelledCoworkers());
+  // Every colleague is behind a wall from here: no label shows through it (SCR-630).
+  const through = await page.evaluate(() => globalThis.__nineToFiveE2E.labelledColleagues());
   if (through.length > 0)
     throw new Error(`first person shows labels through walls: ${through.join(", ")}`);
   await page.getByRole("button", { name: "Third-person view" }).click();
-  await page.waitForFunction(() => globalThis.__nineToFiveE2E.labelledCoworkers().length > 0);
+  await page.waitForFunction(() => globalThis.__nineToFiveE2E.labelledColleagues().length > 0);
 
-  await begin("walking coworker");
+  await begin("walking colleague");
   // Lena walks her route at fixed times, the first at 09:05 (SCR-110): once she is on her way,
   // a click on her stops her and she turns toward the player.
   await page.waitForFunction(
-    () => globalThis.__nineToFiveE2E.coworker("lena-meetings").moving,
+    () => globalThis.__nineToFiveE2E.colleague("lena-meetings").moving,
     null,
     {
       timeout: 120_000,
     },
   );
-  const lena0 = await page.evaluate(() => globalThis.__nineToFiveE2E.coworker("lena-meetings"));
+  const lena0 = await page.evaluate(() => globalThis.__nineToFiveE2E.colleague("lena-meetings"));
   // Stand still a few meters ahead of her (the camera follows the player, so clicks need a
   // steady view), then click her as she walks.
   const ahead = [
@@ -457,7 +457,7 @@ try {
       if (!at || globalThis.document.elementFromPoint(at[0], at[1])?.tagName !== "CANVAS")
         return false;
       const hit = h.pick(at[0], at[1]);
-      const p = h.coworker("lena-meetings").position;
+      const p = h.colleague("lena-meetings").position;
       if (
         !hit.objectPoint ||
         Math.hypot(hit.objectPoint[0] - p[0], hit.objectPoint[1] - p[1]) > 0.3
@@ -472,14 +472,14 @@ try {
       await page.mouse.click(at[0], at[1]);
       await page.waitForTimeout(100);
       clicked = await page.evaluate(
-        () => globalThis.__nineToFiveE2E.coworker("lena-meetings").paused,
+        () => globalThis.__nineToFiveE2E.colleague("lena-meetings").paused,
       );
     }
   }
-  if (!clicked) throw new Error("the walking coworker could not be clicked");
-  const held = await page.evaluate(() => globalThis.__nineToFiveE2E.coworker("lena-meetings"));
-  if (!held.paused) throw new Error("a click did not stop the walking coworker");
-  await shot("3h-walking-coworker");
+  if (!clicked) throw new Error("the walking colleague could not be clicked");
+  const held = await page.evaluate(() => globalThis.__nineToFiveE2E.colleague("lena-meetings"));
+  if (!held.paused) throw new Error("a click did not stop the walking colleague");
+  await shot("3h-walking-colleague");
   await page.keyboard.press("Escape");
 
   await begin("map popup");
@@ -571,21 +571,21 @@ try {
   await page.waitForURL(/#\/play$/, { timeout: TIMEOUT });
   await page.locator(".play").waitFor({ state: "detached", timeout: TIMEOUT });
 
-  await begin("scenario editor");
+  await begin("world editor");
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByRole("button", { name: "Test", exact: true }).click();
-  await page.getByText("Full Scenario Test").first().waitFor({ timeout: TIMEOUT });
-  await shot("4-scenario-editor");
+  await page.getByText("Full World Test").first().waitFor({ timeout: TIMEOUT });
+  await shot("4-world-editor");
 
-  await begin("scenario viewer");
+  await begin("world viewer");
   await page
-    .locator("tr", { hasText: "Full Scenario Test" })
+    .locator("tr", { hasText: "Full World Test" })
     .first()
     .getByRole("link", { name: "Inspect" })
     .click();
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
-  // Tabs with a previewer say so, and the header says what kind of scenario this is (SCR-1311).
-  await page.getByTestId("scenario-kind").getByText("Test scenario").waitFor({ timeout: TIMEOUT });
+  // Tabs with a previewer say so, and the header says what kind of world this is (SCR-1311).
+  await page.getByTestId("world-kind").getByText("Test world").waitFor({ timeout: TIMEOUT });
   await page
     .locator('[role="tab"][title^="Has a previewer"]')
     .first()
@@ -593,9 +593,9 @@ try {
   await page.getByRole("tab", { name: "Library" }).click();
   await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
-  await shot("5-scenario-viewer");
+  await shot("5-world-viewer");
 
-  step = "scenario viewer pictures";
+  step = "world viewer pictures";
   // Every picture of the image bank and of the layout draws (SCR-550).
   for (const [section, element] of [
     ["Library", "Images"],
@@ -620,7 +620,7 @@ try {
   await page.getByRole("tab", { name: "Library" }).click();
   await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByRole("tab", { name: "Manifest" }).click();
-  await page.getByRole("tab", { name: "Coworkers" }).click();
+  await page.getByRole("tab", { name: "Colleagues" }).click();
   await shot("5a-go-to-buttons");
   await page.getByRole("button", { name: "Validate JSON" }).click();
   await page.getByText(/Valid: matches setup/).waitFor({ timeout: TIMEOUT });
@@ -628,24 +628,24 @@ try {
   await page.getByRole("textbox", { name: /setup.*schema/ }).waitFor({ timeout: TIMEOUT });
   await shot("5a2-schema-tab");
   await page.getByRole("tab", { name: "Edit" }).click();
-  // The avatars open in their visual editor, with the figure turning (SCR-700).
-  await page.getByRole("tab", { name: "Avatars" }).click();
-  await page.getByTestId("avatar-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
-  await shot("5a3-avatar-editor");
-  await page.getByRole("tab", { name: "Coworkers" }).click();
+  // The characters open in their visual editor, with the figure turning (SCR-700).
+  await page.getByRole("tab", { name: "Characters" }).click();
+  await page.getByTestId("character-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  await shot("5a3-character-editor");
+  await page.getByRole("tab", { name: "Colleagues" }).click();
   await page
     .getByRole("group", { name: "Dependencies" })
     .getByRole("button", { name: "People" })
     .click();
   // People open in their visual view too (SCR-1241).
-  await page.getByTestId("avatar-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
+  await page.getByTestId("character-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
   await page.getByRole("button", { name: "▶ Play voice" }).click();
   await shot("5a4-people-view");
   await page.getByRole("tab", { name: "Edit" }).click();
   await page.getByText("lib/people-bank.json").first().waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Assets" }).click();
 
-  await begin("scenario editor create from ai");
+  await begin("world editor create from ai");
   await page.getByRole("tab", { name: "Create from AI" }).first().click();
   const [download] = await Promise.all([
     page.waitForEvent("download", { timeout: TIMEOUT }),
@@ -655,10 +655,10 @@ try {
   await page.getByRole("button", { name: "Copy AI instructions" }).waitFor();
   await shot("5b-create-from-ai");
 
-  await begin("scenario editor unsaved changes");
+  await begin("world editor unsaved changes");
   await page.goto(`${PAGE_URL}#/plans`);
-  await page.getByRole("button", { name: "Create scenario" }).click();
-  await page.getByLabel("Scenario name").fill("Smoke Edit");
+  await page.getByRole("button", { name: "Create world" }).click();
+  await page.getByLabel("World name").fill("Smoke Edit");
   await page.getByRole("button", { name: "Create", exact: true }).click();
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
   const save = page.getByRole("button", { name: "Save", exact: true });
@@ -675,7 +675,7 @@ try {
   await discard.last().click();
   if (await save.first().isEnabled()) throw new Error("Discard did not clear the edit");
   await dirtyEdit();
-  await page.getByRole("link", { name: /Scenario Inspector/ }).click();
+  await page.getByRole("link", { name: /World Inspector/ }).click();
   await page.getByRole("dialog").getByText("Unsaved changes").waitFor({ timeout: TIMEOUT });
   await shot("5c-unsaved-changes");
   await page.getByRole("button", { name: "Stay and keep editing" }).click();
@@ -684,7 +684,7 @@ try {
   for (let i = 0; i < 100 && (await save.first().isEnabled()); i += 1)
     await page.waitForTimeout(100);
   if (await save.first().isEnabled()) throw new Error("Save did not finish");
-  await begin("scenario editor blueprint view and help");
+  await begin("world editor blueprint view and help");
   await page.getByRole("tab", { name: "View" }).click();
   await page.getByRole("button", { name: "Copy problem list" }).waitFor({ timeout: TIMEOUT });
   await shot("5d-blueprint-view");
@@ -702,12 +702,12 @@ try {
   await page.getByRole("button", { name: "Help", exact: true }).click();
   await page.getByRole("img", { name: /use names from/ }).waitFor({ timeout: TIMEOUT });
   const overflow = await page.getByRole("dialog").evaluate((el) => el.scrollWidth - el.clientWidth);
-  if (overflow > 0) throw new Error(`the scenario help scrolls sideways by ${overflow}px`);
-  await shot("5e-scenario-map-help");
+  if (overflow > 0) throw new Error(`the world help scrolls sideways by ${overflow}px`);
+  await shot("5e-world-map-help");
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
-  await begin("scenario editor assets");
-  const glbDir = join(ROOT, "content/test/full-scenario-test/lib/assets");
+  await begin("world editor assets");
+  const glbDir = join(ROOT, "content/test/full-world-test/lib/assets");
   const glb = readdirSync(glbDir).find((n) => n.endsWith(".glb"));
   const bad = join(OUT, "not-a-model.glb");
   writeFileSync(bad, "this is not a model");
@@ -718,7 +718,7 @@ try {
   await addGlb.setInputFiles(bad);
   await page.getByText(/not a valid GLB/).waitFor({ timeout: TIMEOUT });
   await addGlb.setInputFiles(join(glbDir, glb));
-  await page.getByText(/Save the scenario to keep it/).waitFor({ timeout: TIMEOUT });
+  await page.getByText(/Save the world to keep it/).waitFor({ timeout: TIMEOUT });
   await page.getByTestId("glb-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
   await shot("5f-assets-preview");
   await save.first().click();
@@ -726,16 +726,16 @@ try {
     await page.waitForTimeout(100);
   if (await save.first().isEnabled()) throw new Error("Save did not keep the added GLB");
   // Nothing unsaved now, so leaving asks nothing.
-  await page.getByRole("link", { name: /Scenario Inspector/ }).click();
-  await page.getByRole("button", { name: "Create scenario" }).waitFor({ timeout: TIMEOUT });
-  // Delete the scenario again so the run leaves nothing behind.
+  await page.getByRole("link", { name: /World Inspector/ }).click();
+  await page.getByRole("button", { name: "Create world" }).waitFor({ timeout: TIMEOUT });
+  // Delete the world again so the run leaves nothing behind.
   await page.getByRole("button", { name: "User", exact: true }).click();
   const mine = page.locator("tr", { hasText: "Smoke Edit" }).first();
-  // Delete is held for one second (SCR-991, SCR-1350): a click must leave the scenario there.
+  // Delete is held for one second (SCR-991, SCR-1350): a click must leave the world there.
   const del = mine.getByRole("button", { name: /Delete/ });
   await del.click();
   await page.waitForTimeout(300);
-  if ((await mine.count()) === 0) throw new Error("a click deleted the scenario");
+  if ((await mine.count()) === 0) throw new Error("a click deleted the world");
   await del.hover();
   await page.mouse.down();
   await mine.waitFor({ state: "detached", timeout: TIMEOUT });

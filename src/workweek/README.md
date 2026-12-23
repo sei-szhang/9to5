@@ -1,28 +1,28 @@
 # workweek
 
-Work Week content (docs/spec/04-scenario-format.md): loading, validation and, from Work Week 1.1, the run
+Work Week content (docs/spec/04-world-format.md): loading, validation and, from Work Week 1.1, the run
 rules. Pure and DOM-free. Area: **Simulation**.
 
-- **Public API** (`index.ts`): `loadPackage(reader, "<name>.scnr", { variantId, asset, now,
-appVersion })` reads the `.scnr` package (`package.ts`, SCR-050) and loads one variant;
-  `loadScenario(reader, list, options)` loads the files a file list names. Both give
-  `{ scenario?, problems }`; a `Scenario` holds the schema-checked files, the floor plan, the
-  playable `ScenarioWorld` (spec with footprints, furnishings and coworkers in game meters,
+- **Public API** (`index.ts`): `loadPackage(reader, "<name>.world", { scenarioId, asset, now,
+appVersion })` reads the `.world` package (`package.ts`, SCR-050) and loads one scenario;
+  `loadWorld(reader, list, options)` loads the files a file list names. Both give
+  `{ world?, problems }`; a `World` holds the schema-checked files, the floor plan, the
+  playable `BuiltOffice` (spec with footprints, furnishings and colleagues in game meters,
   eligible start computers) and resolved `Finishes`. Also the content types (`types.ts`),
-  `formatScenarioProblem`, Sudoku rules (`sudoku.ts`) and week-time helpers (`time.ts`).
-- **Imports**: `core`, `plan`, `world`.
+  `formatWorldProblem`, Sudoku rules (`sudoku.ts`) and week-time helpers (`time.ts`).
+- **Imports**: `core`, `plan`, `office`.
 - **Validation layers**: (1) each file against its JSON schema in `docs/schemas`
   (embedded and converted with `z.fromJSONSchema`; two keyword forms Zod cannot read are checked by
   hand in `check.ts`), (2) the blueprint validator, (3) cross-file rules in `check.ts`
   (references, answer keys, Sudoku grids, pool sizes, deadlines, meeting pools), (4) GLB assets
   and palettes, (5) furnishing fit in plan meters (`furnish.ts`: room polygon, overlaps, door
   clearance 0.75 m), (6) approaches and reachability from every start computer with the game's
-  own navigator (`world.ts`).
-- **World**: solid furnishings and coworkers become `ObstacleSpec` of kind `furnishing` at their
+  own navigator (`office.ts`).
+- **World**: solid furnishings and colleagues become `ObstacleSpec` of kind `furnishing` at their
   native size (the world scale moves centers, not sizes) and the world scale is pinned so the
-  footprints cannot change it. The renderer draws them from the scenario, not as boxes.
+  footprints cannot change it. The renderer draws them from the world, not as boxes.
 - **Run** (`run.ts`, Work Week 1.1): `WorkWeekRun(files, seed)`; call `advance(day, minute)` as
-  the clock moves (returns new mail). Offers, attempts, coworker `badge`/`view`/`nextAmbient`,
+  the clock moves (returns new mail). Offers, attempts, colleague `badge`/`view`/`nextAmbient`,
   `answerPrompt`, `confirmTalk`, trivia `answer`, Sudoku `setBoard`/`submitSudoku`, `abandon`.
   `subscribe` notifies the UI after each change. Every draw uses `hashString(seed:event)`.
 - **Tests**: `npx vitest run --project unit test/workweek` loads the bundled example and checks

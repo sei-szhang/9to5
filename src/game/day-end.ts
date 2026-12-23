@@ -41,7 +41,7 @@ export interface DayEndInfo {
   readonly pp: number;
   /** The bonus of a week just finished (SCR-1291); 0 on other days. */
   readonly bonus?: number | undefined;
-  /** Set when this day finished the week: the variant is beaten (SCR-1511). */
+  /** Set when this day finished the week: the scenario is beaten (SCR-1511). */
   readonly finished?: FinishedWeek | undefined;
 }
 
@@ -151,7 +151,7 @@ function bankDay(
   finished: FinishedWeek | undefined,
 ): Promise<EpBanking> | undefined {
   const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
-  const share = isLastDay(day) && !run.belowMinimum ? (run.variantRules.finishBonus ?? 0) : 0;
+  const share = isLastDay(day) && !run.belowMinimum ? (run.scenarioRules.finishBonus ?? 0) : 0;
   const forfeit = run.belowMinimum && !BELOW_MINIMUM_BANKS_EP;
   const banked = report?.({
     day,

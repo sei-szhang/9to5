@@ -10,7 +10,7 @@ const FILES = import.meta.glob<string>("./*.glb", {
   query: "?inline",
 });
 
-/** The key a built-in model is loaded under, beside the scenario's own asset paths. */
+/** The key a built-in model is loaded under, beside the world's own asset paths. */
 export function builtinAssetKey(modelKey: string): string {
   return `builtin:${modelKey}`;
 }

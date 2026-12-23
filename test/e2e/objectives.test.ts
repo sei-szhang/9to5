@@ -1,24 +1,24 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadPackage, type Scenario } from "../../src/workweek";
+import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
 const DIR = "content/test/test-objectives/";
 const [MON, TUE] = [0, 1];
 
-function load(variantId: string): Scenario {
+function load(scenarioId: string): World {
   const loaded = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-objectives.scnr",
+    "test-objectives.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
-      variantId,
+      scenarioId,
     },
   );
-  if (!loaded.scenario) throw new Error(JSON.stringify(loaded.problems));
-  return loaded.scenario;
+  if (!loaded.world) throw new Error(JSON.stringify(loaded.problems));
+  return loaded.world;
 }
 
 const nia = load("nia");
@@ -29,12 +29,12 @@ function meetDevon(g: Playtest): void {
   g.walkToComputer();
   g.useComputer();
   expect(g.accept("mon-talk")?.status).toBe("active");
-  g.walkToCoworker("devon-at-office");
+  g.walkToColleague("devon-at-office");
   expect(g.run.confirmTalk("mon-talk")).toBe(true);
 }
 
 describe("Test: Objectives (SCR-531)", () => {
-  it("starts each variant with its own Reputation and social capital", () => {
+  it("starts each scenario with its own Reputation and social capital", () => {
     expect(new Playtest(nia).run.reputation).toBe(25);
     const v = new Playtest(vic).run;
     expect(v.reputation).toBe(75);
@@ -111,18 +111,18 @@ describe("Test: Objectives (SCR-531)", () => {
     expect(g.run.dayReport(2)?.goals[0]?.target).toBe("5");
   });
 
-  it("leaves a scenario without objectives as it was", () => {
+  it("leaves a world without objectives as it was", () => {
     const load = loadPackage(
       (n) => JSON.parse(readFileSync(`content/test/test-epics/${n}`, "utf8")) as unknown,
-      "test-epics.scnr",
+      "test-epics.world",
       {
         asset: (p) => new Uint8Array(readFileSync(`content/test/test-epics/${p}`)),
         now: "2000-01-01T00:00:00.000Z",
         appVersion: "test",
       },
     );
-    if (!load.scenario) throw new Error("test-epics did not load");
-    const g = new Playtest(load.scenario);
+    if (!load.world) throw new Error("test-epics did not load");
+    const g = new Playtest(load.world);
     g.endDay();
     expect(g.run.dayReport(MON)).toBeUndefined();
     expect(g.saves.map((s) => s.day)).toEqual([TUE]);

@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { Playtest } from "../helpers/playtest";
-import { testScenario } from "../helpers/test-scenario";
+import { testWorld } from "../helpers/test-world";
 
 /** "Test: NPC walking" (SCR-111): every walker kind right next to Alice's desk. */
 describe("Test: NPC walking", () => {
-  const s = testScenario("test-npc-walking");
+  const s = testWorld("test-npc-walking");
 
-  it("has Alice only and one idle, random, route and scheduled coworker", () => {
-    expect(s.variant?.id).toBe("alice");
-    const walks = new Map(s.files.setup.coworkerPlacements.map((c) => [c.id, c.walk]));
+  it("has Alice only and one idle, random, route and scheduled colleague", () => {
+    expect(s.scenario?.id).toBe("alice");
+    const walks = new Map(s.files.setup.colleaguePlacements.map((c) => [c.id, c.walk]));
     expect(walks.get("devon-at-office")).toBeUndefined();
     expect(walks.get("priya-wanders")?.where.type).toBe("random");
     expect(walks.get("theo-mail-round")?.where.type).toBe("route");
@@ -19,17 +19,17 @@ describe("Test: NPC walking", () => {
     const g = new Playtest(s);
     expect(g.roomId()).toBe("f1-office-west");
     for (const id of ["priya-wanders", "theo-mail-round", "lena-meetings"])
-      expect(["f1-office-west", "f1-corridor"]).toContain(g.coworker(id).roomId);
-    const start = g.coworker("lena-meetings").position;
+      expect(["f1-office-west", "f1-corridor"]).toContain(g.colleague(id).roomId);
+    const start = g.colleague("lena-meetings").position;
     g.wait(3); // Lena's first walk is at 09:02
-    expect(g.coworker("lena-meetings").position).not.toEqual(start);
-    expect(g.coworker("devon-at-office").moving).toBe(false);
+    expect(g.colleague("lena-meetings").position).not.toEqual(start);
+    expect(g.colleague("devon-at-office").moving).toBe(false);
   });
 });
 
 /** Mira's second task needs Reputation 45 or less, on Tuesday (SCR-302). */
 describe("Test: Reputation, Mira's gated task", () => {
-  const s = testScenario("test-reputation");
+  const s = testWorld("test-reputation");
 
   /** Takes the answer of Sam's work talk that lowers Reputation to 45 or less; true if one does. */
   function lower(seed: number): Playtest | undefined {
@@ -86,15 +86,15 @@ describe("Test: Reputation, Mira's gated task", () => {
 });
 
 describe("Test: NPC greetings", () => {
-  it("has two coworkers who greet, one of them on a round", () => {
-    const s = testScenario("test-npc-greetings");
-    const greeters = s.files.setup.coworkerPlacements.filter((c) => c.greets);
+  it("has two colleagues who greet, one of them on a round", () => {
+    const s = testWorld("test-npc-greetings");
+    const greeters = s.files.setup.colleaguePlacements.filter((c) => c.greets);
     expect(greeters.map((c) => [c.id, c.walk?.where.type])).toEqual([
       ["devon-at-office", undefined],
       ["theo-mail-round", "route"],
     ]);
     const g = new Playtest(s);
-    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    expect(g.walkToColleague("devon-at-office")).toBe(true);
     g.wait(1);
     expect(g.greetings.map((x) => x.id)).toContain("devon-at-office");
   });

@@ -1,6 +1,6 @@
 import type { Rng } from "../core";
 import { minutesOf, weekMinute } from "./time";
-import { WEEKDAYS, type MeetingCandidate, type ScenarioFiles, type TaskDefinition } from "./types";
+import { WEEKDAYS, type MeetingCandidate, type WorldFiles, type TaskDefinition } from "./types";
 
 /**
  * Meetings (round 3 item 27, issues #102 and #103; docs/spec/05-gameplay.md "Meetings").
@@ -40,12 +40,12 @@ export interface Meeting {
   readonly reward: { readonly ep: number; readonly ppMin: number; readonly ppMax: number };
   /**
    * The Inbox invitation's occurrence id: the email's, `auto:<meeting id>` for a meeting nothing
-   * offers (SCR-290), or undefined when only a coworker offers it.
+   * offers (SCR-290), or undefined when only a colleague offers it.
    */
   readonly invitationId: string | undefined;
   /** Week minute the invitation arrives (0 when there is none). */
   readonly invitationAt: number;
-  /** The invitation is one the game writes, because no email or coworker offers the meeting. */
+  /** The invitation is one the game writes, because no email or colleague offers the meeting. */
   readonly automatic: boolean;
 }
 
@@ -97,15 +97,15 @@ export function chainReward(
   return { ep, ppMin, ppMax };
 }
 
-/** How meeting `c` of day `d` is offered: by email, by a coworker or by the game (SCR-290). */
+/** How meeting `c` of day `d` is offered: by email, by a colleague or by the game (SCR-290). */
 function invitation(
-  files: ScenarioFiles,
-  d: ScenarioFiles["playerSchedule"]["days"][number],
+  files: WorldFiles,
+  d: WorldFiles["playerSchedule"]["days"][number],
   c: MeetingCandidate,
   day: number,
 ): Pick<Meeting, "invitationId" | "invitationAt" | "automatic"> {
   const email = d.emails.find((e) => e.meetingCandidateId === c.id);
-  const offered = files.setup.coworkerPlacements.some((p) =>
+  const offered = files.setup.colleaguePlacements.some((p) =>
     p.days.some((x) => x.day === d.day && x.meetingOffer?.meetingCandidateId === c.id),
   );
   const automatic = !email && !offered;
@@ -121,7 +121,7 @@ function invitation(
  * The week's meetings, in time order. `rngFor(event)` gives the run's random stream for an event
  * name; each day draws from `meetings:<day>`, so nothing else in the run changes the draw.
  */
-export function resolveMeetings(files: ScenarioFiles, rngFor: (event: string) => Rng): Meeting[] {
+export function resolveMeetings(files: WorldFiles, rngFor: (event: string) => Rng): Meeting[] {
   const templates = new Map(files.scheduleBank.meetings.map((m) => [m.id, m]));
   const rooms = new Map(files.setup.roomBindings.map((r) => [r.key, r]));
   const tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));

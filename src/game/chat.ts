@@ -11,7 +11,7 @@ import {
   type SocialScores,
   type WorkWeekRun,
 } from "../workweek";
-import { npcMessages, scoringMessages, type WorldContext } from "./llm-context";
+import { npcMessages, scoringMessages, type OfficeContext } from "./llm-context";
 
 /** Longest text a speech bubble shows; the chat window keeps the full text. */
 export const BUBBLE_MAX_CHARS = 60;
@@ -34,7 +34,7 @@ export interface ChatEntry {
   readonly minute?: number | undefined;
 }
 
-/** A coworker who can answer, with where they stand. */
+/** A colleague who can answer, with where they stand. */
 export interface ChatPerson {
   readonly id: string;
   readonly name: string;
@@ -95,12 +95,12 @@ export function nearestInCone(
   return best?.p;
 }
 
-/** Prompt for the coworker's reply: world and NPC context, guardrails, the last few lines. */
+/** Prompt for the colleague's reply: office and NPC context, guardrails, the last few lines. */
 export function replyMessages(
   person: ChatPerson,
   log: readonly ChatEntry[],
   text: string,
-  world: WorldContext = {},
+  office: OfficeContext = {},
 ): LlmMessage[] {
   const recent = log
     .filter((e) => e.from === "you" || (e.from === "npc" && e.name === person.name))
@@ -109,7 +109,7 @@ export function replyMessages(
       content: e.text,
     }));
   return npcMessages(
-    world,
+    office,
     { name: person.name, title: person.title, personality: person.personality },
     recent,
     text,
@@ -117,13 +117,13 @@ export function replyMessages(
 }
 
 /**
- * Social capital through chat (SCR-090): after a coworker answers, a second LLM call scores the
+ * Social capital through chat (SCR-090): after a colleague answers, a second LLM call scores the
  * player's message. The run behind it enforces the cap and the anti-halo guard.
  */
 export interface ChatSocial {
-  /** False once the coworker has awarded three times this run. */
+  /** False once the colleague has awarded three times this run. */
   readonly canAward: (personId: string) => boolean;
-  /** The player's messages this coworker already scored. */
+  /** The player's messages this colleague already scored. */
   readonly earlier: (personId: string) => readonly string[];
   /** What a chat with them can give per axis, for the scorer. */
   readonly span: (personId: string) => Readonly<Record<SocialAxis, SocialRange>>;
@@ -158,18 +158,18 @@ export interface ChatDeps {
   /** The player's frontal cone now; undefined when it is unknown (nobody can be addressed). */
   readonly cone: () => ChatCone | undefined;
   readonly people: readonly ChatPerson[];
-  /** Puts (or clears, with undefined) a bubble over the player or a coworker id. */
+  /** Puts (or clears, with undefined) a bubble over the player or a colleague id. */
   readonly speak: (who: string, text: string | undefined) => void;
   /** Called for each reply that came from the LLM (the run's AI message counter). */
   readonly onAiMessage: () => void;
-  /** Called when a coworker answered the player (a conversation for the NPC interaction log). */
+  /** Called when a colleague answered the player (a conversation for the NPC interaction log). */
   readonly onInteraction?: (personId: string) => void;
-  /** The player's line is addressed to this coworker (a walker stops to listen, SCR-110). */
+  /** The player's line is addressed to this colleague (a walker stops to listen, SCR-110). */
   readonly onAddress?: (personId: string) => void;
   /** The game's week minute now, for time stamps; undefined without a clock. */
   readonly now?: () => number | undefined;
-  /** The world as prompts see it (time, player identity); read at each send. */
-  readonly world?: () => WorldContext;
+  /** The office as prompts see it (time, player identity); read at each send. */
+  readonly office?: () => OfficeContext;
   /** Social capital scoring; left out, chat scores nothing. */
   readonly social?: ChatSocial | undefined;
   readonly setTimer?: (fn: () => void, ms: number) => unknown;
@@ -180,7 +180,7 @@ export interface ChatDeps {
 export const PLAYER_ID = "player";
 
 /**
- * The chat: a persistent log, bubbles over heads, and the nearest coworker answering through the
+ * The chat: a persistent log, bubbles over heads, and the nearest colleague answering through the
  * LLM. Free of the DOM so it can be tested with a fake LLM.
  */
 export class ChatController {
@@ -188,7 +188,7 @@ export class ChatController {
   private nextId = 1;
   private readonly listeners = new Set<() => void>();
   private readonly timers = new Map<string, unknown>();
-  /** Coworkers whose reply is on its way. */
+  /** Colleagues whose reply is on its way. */
   private readonly thinking = new Set<string>();
 
   constructor(private readonly deps: ChatDeps) {}
@@ -211,7 +211,7 @@ export class ChatController {
     if (text === "") return;
     const llm = this.deps.llm;
     const person = llm?.available ? this.addressee() : undefined;
-    // Input to a coworker who is still thinking is discarded (SCR-300).
+    // Input to a colleague who is still thinking is discarded (SCR-300).
     if (person && this.thinking.has(person.id)) {
       this.add("system", "", `${person.name} is still thinking. Your message was not sent.`);
       return;
@@ -231,7 +231,7 @@ export class ChatController {
     this.think(person.id);
     try {
       const reply = (
-        await llm.send(replyMessages(person, earlier, text, this.deps.world?.()))
+        await llm.send(replyMessages(person, earlier, text, this.deps.office?.()))
       ).trim();
       this.stopThinking(person.id);
       this.deps.onAiMessage();
@@ -248,13 +248,13 @@ export class ChatController {
     await this.score(llm, person, text);
   }
 
-  /** The nearest coworker in the player's frontal cone. */
+  /** The nearest colleague in the player's frontal cone. */
   private addressee(): ChatPerson | undefined {
     const cone = this.deps.cone();
     return cone ? nearestInCone(cone, this.deps.spot().roomId, this.deps.people) : undefined;
   }
 
-  /** A coworker greets the player (SCR-170): a bubble over their head and a line in the chat. */
+  /** A colleague greets the player (SCR-170): a bubble over their head and a line in the chat. */
   greet(personId: string, text: string): void {
     const person = this.deps.people.find((p) => p.id === personId);
     this.add("npc", person?.name ?? personId, text);
@@ -262,7 +262,7 @@ export class ChatController {
   }
 
   /**
-   * A coworker says something to another one (SCR-1111): a bubble only, never the chat log, and
+   * A colleague says something to another one (SCR-1111): a bubble only, never the chat log, and
    * not over a bubble that is already up.
    */
   mutter(personId: string, text: string): void {
@@ -298,7 +298,7 @@ export class ChatController {
 
   /**
    * Scores `text` for social capital as `person` perceives it (SCR-090). Skipped when the
-   * coworker is capped or the message repeats one they already scored (no LLM call then); an
+   * colleague is capped or the message repeats one they already scored (no LLM call then); an
    * invalid reply awards nothing. The scoring call counts as an AI message (SCR-160).
    */
   private async score(llm: ChatLlm, person: ChatPerson, text: string): Promise<void> {
@@ -313,7 +313,7 @@ export class ChatController {
     try {
       const reply = await llm.send(
         scoringMessages(
-          this.deps.world?.() ?? {},
+          this.deps.office?.() ?? {},
           { name: person.name, title: person.title, personality: person.personality },
           text,
           { span: social.span(person.id), earlier },

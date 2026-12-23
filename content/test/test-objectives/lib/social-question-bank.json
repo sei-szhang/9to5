@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "late-deadline",
-      "question": "Your coworker asks: \"The deadline just moved up a day. Can you cover for me?\"",
+      "question": "Your colleague asks: \"The deadline just moved up a day. Can you cover for me?\"",
       "answers": [
         {
           "id": "a",
@@ -23,7 +23,7 @@
     },
     {
       "id": "lunch-invite",
-      "question": "Your coworker asks: \"A few of us are going out for lunch. Want to join?\"",
+      "question": "Your colleague asks: \"A few of us are going out for lunch. Want to join?\"",
       "answers": [
         {
           "id": "a",
@@ -41,7 +41,7 @@
     },
     {
       "id": "process-change",
-      "question": "Your coworker asks: \"What do you think of the new review process?\"",
+      "question": "Your colleague asks: \"What do you think of the new review process?\"",
       "answers": [
         {
           "id": "a",
@@ -59,7 +59,7 @@
     },
     {
       "id": "mistake-spotted",
-      "question": "Your coworker says: \"I think I made a mistake in the report I sent around.\"",
+      "question": "Your colleague says: \"I think I made a mistake in the report I sent around.\"",
       "answers": [
         {
           "id": "a",
@@ -77,7 +77,7 @@
     },
     {
       "id": "new-tool",
-      "question": "Your coworker asks: \"Should we try the new planning tool the vendor pitched?\"",
+      "question": "Your colleague asks: \"Should we try the new planning tool the vendor pitched?\"",
       "answers": [
         {
           "id": "a",

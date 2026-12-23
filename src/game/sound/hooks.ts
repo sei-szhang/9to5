@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "preact/hooks";
 import type { SessionSound } from "../session";
-import type { Scenario, SoundCue, TaskAttempt, WorkWeekRun } from "../../workweek";
-import { scenarioSounds } from "./plan";
+import type { World, SoundCue, TaskAttempt, WorkWeekRun } from "../../workweek";
+import { worldSounds } from "./plan";
 import { SoundPlayer, type Volumes } from "./player";
 
 /** The cue of a finished task: a miss, a game won, or plain work done. */
@@ -84,18 +84,18 @@ export function useMenuSounds(player: SoundPlayer | undefined, open: string | un
 }
 
 /**
- * The sound of one Play screen: a player when the scenario has sounds, started by the first click,
+ * The sound of one Play screen: a player when the world has sounds, started by the first click,
  * tap or key, silent while the tab is hidden and closed on leaving.
  */
 export function useSounds(
-  scenario: Scenario | undefined,
+  world: World | undefined,
   run: WorkWeekRun | undefined,
   volumes: Volumes,
 ): { player: SoundPlayer | undefined; hear: (sound: SessionSound) => void } {
   const player = useMemo(() => {
-    const plan = scenarioSounds(scenario);
+    const plan = worldSounds(world);
     return plan && new SoundPlayer(plan, volumes);
-  }, [scenario]);
+  }, [world]);
   useEffect(() => {
     player?.setVolumes(volumes);
   }, [player, volumes.muted, volumes.music, volumes.effects, volumes.voices]);

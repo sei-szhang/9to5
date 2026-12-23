@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "9to5-characters"
+    },
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "characters": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "person": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "height": {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "medium",
+                  "tall"
+                ]
+              },
+              "size": {
+                "type": "string",
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ]
+              },
+              "skinColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "clothingColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "hair": {
+                "type": "boolean"
+              },
+              "hairColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "adjust": {
+            "type": "object",
+            "properties": {
+              "reputation": {
+                "type": "integer",
+                "minimum": -30,
+                "maximum": 30
+              },
+              "social": {
+                "type": "object",
+                "properties": {
+                  "skill": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": 30
+                  },
+                  "vibe": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": 30
+                  },
+                  "power": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": 30
+                  },
+                  "rules": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": 30
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Strengths and weaknesses, added to a scenario's starting values. Keep them small: never enough to meet a Monday goal before the day begins or to start below a Reputation floor."
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Who the player can be. Any character plays any scenario, so write {player}, never a name, in the world's texts."
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "characters"
+  ],
+  "additionalProperties": false
+}

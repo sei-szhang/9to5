@@ -1,0 +1,31 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "id": "test-meetings-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "helpCooldownHours": 2,
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "background": "A short visit to Northwind Logistics to try one thing.",
+        "level": "A test of meetings.",
+        "role": "You are {player}, an Analyst who sits in the west office.",
+        "goal": "Accept the invitation and Devon's huddle, and attend."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    }
+  ]
+}

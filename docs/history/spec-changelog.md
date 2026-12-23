@@ -9,7 +9,7 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 The design documents are tidied and brought in line with the code on `main`: game speed in place of
 a day length, phone layout and light or dark mode, the computer's apps, the character sheet and
-sound in [05](../spec/05-gameplay.md), [04](../spec/04-scenario-format.md) grouped by section, a "Where to look"
+sound in [05](../spec/05-gameplay.md), [04](../spec/04-world-format.md) grouped by section, a "Where to look"
 table, and no stale parts. The page that only said it had moved (`ai-showcase.md`) is gone.
 
 ### Changes since 2.0
@@ -68,7 +68,7 @@ table, and no stale parts. The page that only said it had moved (`ai-showcase.md
   mechanics to make them harder; a task only names a game and a difficulty, and AI no longer writes
   levels (SCR-760, SCR-761, D-810).
 - A work talk can name its prompt for a day (SCR-710). Designs of premade scenarios live in
-  [scenario-designs/](../scenario-designs/README.md), Launch Week first.
+  [scenario-designs/](../world-designs/README.md), Launch Week first.
 - A Meeting Memory level can say whose faces to match: coworkers or people made up for the level
   (SCR-711).
 - Launch Week, the first premade scenario; inbox mails keep their line breaks (D-760).
@@ -240,7 +240,7 @@ exists now.
 
 ### Documents
 - New: [09 UI style guide](../spec/09-ui-style-guide.md) with screenshots, ADR-017, ADR-018,
-  [04 Scenario format](../spec/04-scenario-format.md) (from the scenario folder, content format and
+  [04 Scenario format](../spec/04-world-format.md) (from the scenario folder, content format and
   authoring documents).
 - The Work Week documents were merged into documents 01 to 10. Schemas moved from
   `docs/workweek/schemas/` to `docs/schemas/`. The Python fixture checker was removed; the app's

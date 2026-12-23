@@ -14,8 +14,8 @@ export const DIAGRAMS = [
     src: `docs/manual/diagrams/${f}`,
     out: `docs/manual/diagrams/${f.replace(/mmd$/, "svg")}`,
   })),
-  // The mermaid block of the scenario map page, which GitHub renders from the Markdown itself.
-  { src: "docs/spec/scenario-map.md", out: "src/app/scenarios/diagrams/scenario-map.svg" },
+  // The mermaid block of the world map page, which GitHub renders from the Markdown itself.
+  { src: "docs/spec/world-map.md", out: "src/app/worlds/diagrams/world-map.svg" },
 ];
 
 /** The diagram text: a `.mmd` file, or the first mermaid block of a Markdown file. */

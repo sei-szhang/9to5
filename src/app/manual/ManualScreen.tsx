@@ -3,7 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import { CONTROLS, HELP_DIAGRAMS, HELP_PAGES, Points } from "../../game";
 import { ZoomImage } from "../../ui";
 import { hrefFor } from "../router";
-import { MapHelp } from "../scenarios/MapHelp";
+import { MapHelp } from "../worlds/MapHelp";
 import { CHAPTERS, type Chapter } from "./chapters";
 import { Markdown } from "./Markdown";
 import "./manual.css";
@@ -71,7 +71,7 @@ function controlsTable(): JSX.Element {
 
 function directive(name: string): ComponentChildren {
   if (name === "controls") return controlsTable();
-  if (name === "scenario-map") return <MapHelp />;
+  if (name === "world-map") return <MapHelp />;
   if (name.startsWith("help:")) return helpPage(name.slice("help:".length));
   return null;
 }

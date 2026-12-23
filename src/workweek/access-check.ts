@@ -8,8 +8,8 @@ import {
   type DayTime,
   type DialoguePrompt,
   type MeetingCandidate,
-  type ScenarioFiles,
-  type ScenarioProblem,
+  type WorldFiles,
+  type WorldProblem,
   type TaskDefinition,
 } from "./types";
 import { walkRooms } from "./walk-route";
@@ -115,15 +115,13 @@ interface TaskOffer {
   readonly task: TaskDefinition;
   readonly from: number;
   readonly by: number;
-  /** The coworker who offers it, or its meeting; none for a mail offer. */
+  /** The colleague who offers it, or its meeting; none for a mail offer. */
   readonly offeredIn: Need | undefined;
   readonly inMeeting?: boolean;
 }
 
 /** The meetings the days may draw, as something to reach while they can be joined. */
-function meetingsOf(
-  files: ScenarioFiles,
-): { need: Need; candidate: MeetingCandidate; end: number }[] {
+function meetingsOf(files: WorldFiles): { need: Need; candidate: MeetingCandidate; end: number }[] {
   return files.playerSchedule.days.flatMap((d) =>
     d.meetingCandidates.flatMap((candidate) => {
       const room = files.setup.roomBindings.find((r) => r.key === candidate.roomKey);
@@ -141,16 +139,16 @@ function meetingsOf(
   );
 }
 
-/** The rooms a coworker can be found in. */
-function roomsOf(files: ScenarioFiles, coworkerId: string): string[] {
-  const c = files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+/** The rooms a colleague can be found in. */
+function roomsOf(files: WorldFiles, colleagueId: string): string[] {
+  const c = files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
   if (!c) return [];
   const walked = c.walk ? walkRooms(c.walk, c.floorId) : [];
   return [{ floorId: c.floorId, spaceId: c.spaceId }, ...walked].map(node);
 }
 
-/** Every offer of the week: mail, coworkers and the tasks of meetings. */
-function offersOf(files: ScenarioFiles): TaskOffer[] {
+/** Every offer of the week: mail, colleagues and the tasks of meetings. */
+function offersOf(files: WorldFiles): TaskOffer[] {
   const tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
   const out: TaskOffer[] = [];
   const add = (o: Omit<TaskOffer, "task">, taskId: string): void => {
@@ -170,7 +168,7 @@ function offersOf(files: ScenarioFiles): TaskOffer[] {
           },
           o.taskId,
         );
-  for (const c of files.setup.coworkerPlacements)
+  for (const c of files.setup.colleaguePlacements)
     for (const d of c.days) {
       if (d.offer?.type !== "task") continue;
       const id = `${c.id}/${d.day}`;
@@ -179,7 +177,7 @@ function offersOf(files: ScenarioFiles): TaskOffer[] {
       const offeredIn: Need = {
         file,
         id,
-        what: `The coworker who offers task "${d.offer.taskId}"`,
+        what: `The colleague who offers task "${d.offer.taskId}"`,
         rooms: roomsOf(files, c.id),
         // The offer is only there on its own day.
         by: Math.min(by, weekMinute(d.day, "17:00")),
@@ -206,13 +204,13 @@ interface TalkOffer {
 }
 
 /** Every question of the week that may unlock something: work talks and meeting questions. */
-function talksOf(files: ScenarioFiles): TalkOffer[] {
+function talksOf(files: WorldFiles): TalkOffer[] {
   const meetingPrompts = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
   const unlocks = (prompts: readonly DialoguePrompt[]): string[] =>
     prompts.flatMap((p) => p.choices.flatMap((c) => c.reward.unlock ?? []));
-  const pinned = pinnedPromptIds(files.setup.coworkerPlacements);
+  const pinned = pinnedPromptIds(files.setup.colleaguePlacements);
   const out: TalkOffer[] = [];
-  for (const c of files.setup.coworkerPlacements) {
+  for (const c of files.setup.colleaguePlacements) {
     const person = files.peopleBank.people.find((p) => p.id === c.personId);
     const drawn = workPromptsFor(
       files.dialogueBank.prompts.filter((p) => !meetingPrompts.has(p.id)),
@@ -227,7 +225,7 @@ function talksOf(files: ScenarioFiles): TalkOffer[] {
       const at: Need = {
         file: files.setup.files.setup,
         id: `${c.id}/${d.day}`,
-        what: "The coworker",
+        what: "The colleague",
         rooms: roomsOf(files, c.id),
         by: weekMinute(d.day, "17:00"),
       };
@@ -245,7 +243,7 @@ function talksOf(files: ScenarioFiles): TalkOffer[] {
 }
 
 /** The places a task sends the player to, in order. */
-function needsOf(files: ScenarioFiles, o: TaskOffer): Need[] {
+function needsOf(files: WorldFiles, o: TaskOffer): Need[] {
   const a = o.task.activity;
   const need = (what: string, rooms: readonly string[]): Need => ({
     file: o.file,
@@ -256,9 +254,9 @@ function needsOf(files: ScenarioFiles, o: TaskOffer): Need[] {
   });
   const person = (key: string): string[] => {
     const b = files.setup.personBindings.find((x) => x.key === key);
-    return b ? roomsOf(files, b.coworkerId) : [];
+    return b ? roomsOf(files, b.colleagueId) : [];
   };
-  if (a.type === "talk") return [need("The coworker", person(a.personKey))];
+  if (a.type === "talk") return [need("The colleague", person(a.personKey))];
   const object = (key: string): string[] => {
     const id = files.setup.objectBindings.find((b) => b.key === key)?.placementId;
     return files.furnishingLayout.placements.filter((p) => p.id === id).map(node);
@@ -300,7 +298,7 @@ function acceptDoors(config: AccessConfig | undefined): Map<string, string[]> {
 
 /** When the player can first take `o` and first finish it; undefined for what is out of reach. */
 function playOffer(
-  files: ScenarioFiles,
+  files: WorldFiles,
   o: TaskOffer,
   e: ReadonlyMap<string, number>,
   open: Opens,
@@ -317,7 +315,7 @@ function playOffer(
 }
 
 /** The talks and epics that can unlock something; none when rewards do not count. */
-function earners(files: ScenarioFiles, rewards: boolean) {
+function earners(files: WorldFiles, rewards: boolean) {
   return rewards
     ? { talks: talksOf(files), epics: files.taskBank.epics ?? [] }
     : { talks: [], epics: [] };
@@ -336,7 +334,7 @@ function openEarlier(
 
 /** When the last task of an epic can first be finished. */
 function epicDone(
-  files: ScenarioFiles,
+  files: WorldFiles,
   epicId: string,
   finished: ReadonlyMap<string, number>,
 ): number {
@@ -352,7 +350,7 @@ function epicDone(
  * lock never opens it.
  */
 function timeline(
-  files: ScenarioFiles,
+  files: WorldFiles,
   config: AccessConfig | undefined,
   graph: ReadonlyMap<string, readonly Edge[]>,
   start: string,
@@ -391,14 +389,14 @@ function timeline(
 }
 
 /**
- * Chain check (SCR-241): every task with requirements that the variant offers must have an offer
+ * Chain check (SCR-241): every task with requirements that the scenario offers must have an offer
  * that comes late enough for them, even with no locks at all.
  */
 export function checkChainTiming(
-  files: ScenarioFiles,
+  files: WorldFiles,
   plan: Blueprint,
   startRoom?: RoomRef,
-): ScenarioProblem[] {
+): WorldProblem[] {
   const chained = new Map(
     offersOf(files)
       .filter((o) => o.task.requires)
@@ -417,30 +415,30 @@ export function checkChainTiming(
     }));
 }
 
-function startsOf(files: ScenarioFiles, startRoom: RoomRef | undefined): readonly RoomRef[] {
+function startsOf(files: WorldFiles, startRoom: RoomRef | undefined): readonly RoomRef[] {
   return startRoom
     ? [startRoom]
     : files.furnishingLayout.placements.filter((p) => p.canStart === true);
 }
 
 /** Everything the week asks the player to reach. */
-function allNeeds(files: ScenarioFiles): Need[] {
+function allNeeds(files: WorldFiles): Need[] {
   const setup = files.setup;
   const out: Need[] = meetingsOf(files).map((m) => m.need);
   for (const o of offersOf(files))
     out.push(...(o.offeredIn ? [o.offeredIn] : []), ...needsOf(files, o));
-  for (const c of setup.coworkerPlacements)
+  for (const c of setup.colleaguePlacements)
     out.push({
       file: setup.files.setup,
       id: c.id,
-      what: "The coworker",
+      what: "The colleague",
       rooms: roomsOf(files, c.id),
       by: NEVER,
     });
   return out;
 }
 
-/** One start room with the variant's locks. */
+/** One start room with the scenario's locks. */
 interface Situation {
   readonly graph: ReadonlyMap<string, readonly Edge[]>;
   readonly start: string;
@@ -480,7 +478,7 @@ function stuckProblem(
   timed: ReadonlyMap<string, number>,
   room: RoomRef,
   file: string,
-): ScenarioProblem | undefined {
+): WorldProblem | undefined {
   if (!canLeave(arrivals(best.graph, best.start, () => 0))) return undefined;
   const byTime = { ...best, opens: timed };
   if (canLeave(reachIn(byTime))) return undefined;
@@ -492,7 +490,7 @@ function stuckProblem(
 }
 
 /** Places of the week that locks keep the player from, even with the best results. */
-function shutOut(files: ScenarioFiles, s: Situation): ScenarioProblem[] {
+function shutOut(files: WorldFiles, s: Situation): WorldProblem[] {
   const free = arrivals(s.graph, s.start, () => 0);
   const reached = reachIn(s);
   return allNeeds(files).flatMap((n) => {
@@ -517,7 +515,7 @@ function shutOut(files: ScenarioFiles, s: Situation): ScenarioProblem[] {
  * behind a lock that never opens, or with no door at all, does not count toward exploring a floor.
  */
 export function explorableRooms(
-  files: ScenarioFiles,
+  files: WorldFiles,
   plan: Blueprint,
   startRoom?: RoomRef,
 ): Map<string, string[]> {
@@ -537,21 +535,21 @@ export function explorableRooms(
 
 /**
  * The softlock check (SCR-203, SCR-332). An error where the player would be truly stuck in the
- * start room. A warning for every meeting room, pickup, recipient and coworker that the locks keep
+ * start room. A warning for every meeting room, pickup, recipient and colleague that the locks keep
  * out of reach whatever the player does: that may be meant, so the author decides. Places the
  * player could not reach without any locks are other checks' business.
  */
 export function checkSoftlocks(
-  files: ScenarioFiles,
+  files: WorldFiles,
   plan: Blueprint,
   startRoom?: RoomRef,
-): ScenarioProblem[] {
+): WorldProblem[] {
   const config = files.access;
   const file = files.setup.files.access;
   if (!config || file === undefined) return [];
   const graph = graphOf(plan);
   const names = accessNames(plan);
-  const problems = new Map<string, ScenarioProblem>();
+  const problems = new Map<string, WorldProblem>();
   for (const s of startsOf(files, startRoom)) {
     const start = node(s);
     const closed = config.floors.find((f) => f.floorId === s.floorId && !f.accessible);
@@ -587,10 +585,7 @@ function unlockTimeProblem(locked: boolean, at: DayTime | undefined): string | u
 }
 
 /** Rewards of tasks, epics and answers may only unlock doors and floors of the blueprint. */
-function checkUnlockRewards(
-  files: ScenarioFiles,
-  known: (id: string) => boolean,
-): ScenarioProblem[] {
+function checkUnlockRewards(files: WorldFiles, known: (id: string) => boolean): WorldProblem[] {
   const { taskBank, dialogueBank } = files.setup.files;
   const rewards = [
     ...[...files.taskBank.tasks, ...(files.taskBank.epics ?? [])].map((t) => ({
@@ -615,7 +610,7 @@ function checkUnlockRewards(
 
 /** A door may wait for a task only if it starts locked and the player is offered that task. */
 function acceptProblem(
-  files: ScenarioFiles,
+  files: WorldFiles,
   locked: boolean,
   taskId: string | undefined,
 ): string | undefined {
@@ -625,11 +620,11 @@ function acceptProblem(
     return `unlocksOnAccept names the unknown task "${taskId}".`;
   return firstOffers(files).has(taskId)
     ? undefined
-    : `No mail or coworker offers task "${taskId}", so accepting it cannot open the door.`;
+    : `No mail or colleague offers task "${taskId}", so accepting it cannot open the door.`;
 }
 
 /** Reference and shape checks of the Access element against the blueprint (SCR-201). */
-export function checkAccessConfig(files: ScenarioFiles, plan: Blueprint): ScenarioProblem[] {
+export function checkAccessConfig(files: WorldFiles, plan: Blueprint): WorldProblem[] {
   const doors = new Map(plan.floors.flatMap((f) => f.connections.map((c) => [c.id, c.kind])));
   const floors = new Set(plan.floors.map((f) => f.id));
   const out = checkUnlockRewards(files, (id) => doors.has(id) || floors.has(id));
@@ -664,12 +659,12 @@ export function checkAccessConfig(files: ScenarioFiles, plan: Blueprint): Scenar
   return out;
 }
 
-/** The access checks of one variant: references first, then softlocks when those are clean. */
+/** The access checks of one scenario: references first, then softlocks when those are clean. */
 export function checkAccess(
-  files: ScenarioFiles,
+  files: WorldFiles,
   plan: Blueprint,
   startRoom?: RoomRef,
-): ScenarioProblem[] {
+): WorldProblem[] {
   const refs = checkAccessConfig(files, plan);
   if (refs.length > 0) return refs;
   const chains = checkChainTiming(files, plan, startRoom);

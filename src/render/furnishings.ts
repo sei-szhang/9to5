@@ -6,7 +6,7 @@ import { offlineGltfLoader } from "./gltf";
 import { onDay, polygonContains, type PersonLookInput, type Vec2, type WeekdayKey } from "../core";
 import type { WindowConfig } from "../world";
 import { Character } from "./character";
-import { drawBadge, type CoworkerBadge } from "./badge";
+import { drawBadge, type ColleagueBadge } from "./badge";
 import { drawSpeech } from "./speech";
 import { MarkMaterials, USE_MARK_HEIGHT_M } from "./use-marks";
 
@@ -34,8 +34,8 @@ export interface FurnishingVisual {
   readonly days?: readonly WeekdayKey[];
 }
 
-/** A coworker as the renderer sees it. */
-export interface CoworkerVisual {
+/** A colleague as the renderer sees it. */
+export interface ColleagueVisual {
   readonly id: string;
   readonly floorId: string;
   readonly roomId: string;
@@ -74,13 +74,13 @@ export interface SurfaceFinishes {
   readonly windows?: WindowConfig;
 }
 
-/** Furnishings, coworkers, finishes and GLB files of a Work Week scenario. */
+/** Furnishings, colleagues, finishes and GLB files of a Work Week world. */
 export interface SceneDecor {
   readonly finishes: SurfaceFinishes | undefined;
   /** The wall and floor pictures of a floor, once it is built (SCR-550). */
   readonly pictures?: (model: FloorModel) => readonly PictureVisual[];
   readonly furnishings: readonly FurnishingVisual[];
-  readonly coworkers: readonly CoworkerVisual[];
+  readonly colleagues: readonly ColleagueVisual[];
   readonly assets: ReadonlyMap<string, ArrayBuffer>;
   /** How the player looks (the variant's person); the default figure when unset. */
   readonly playerLook?: PersonLookInput | undefined;
@@ -176,16 +176,16 @@ function builtIn(f: FurnishingVisual): THREE.Object3D {
   return mesh;
 }
 
-/** From a coworker label's center to the bottom of the quest mark above it (screen meters). */
+/** From a colleague label's center to the bottom of the quest mark above it (screen meters). */
 const MARK_RISE_M = 0.4;
 
-/** A drawn coworker. */
+/** A drawn colleague. */
 interface PersonView {
   character: Character;
   badge: THREE.Sprite;
   /** The quest mark over the label; hidden without one and while they speak. */
   mark: THREE.Sprite;
-  visual: CoworkerVisual;
+  visual: ColleagueVisual;
   bubble: THREE.Sprite | undefined;
   /** A wall is between them and the first-person eye: no labels (SCR-630). */
   unseen: boolean;
@@ -204,7 +204,7 @@ export function concealed(
   return hidden.has(roomId) && !(views.get(roomId) ?? []).some((v) => polygonContains(v, at));
 }
 
-/** Draws a scenario's furnishings and coworkers on the loaded floor (SCR-033). */
+/** Draws a world's furnishings and colleagues on the loaded floor (SCR-033). */
 export class FurnishingLayer {
   readonly group = new THREE.Group();
   private templates = new Map<string, Template>();
@@ -216,14 +216,14 @@ export class FurnishingLayer {
   /** Height of each placed furnishing on the shown floor (m above the floor). */
   private tops = new Map<string, number>();
   private people = new Map<string, PersonView>();
-  /** Text of each coworker's speech bubble (chat), kept across floor changes. */
+  /** Text of each colleague's speech bubble (chat), kept across floor changes. */
   private speech = new Map<string, string>();
   private readonly markMaterials = new MarkMaterials(false);
-  private badges = new Map<string, CoworkerBadge | undefined>();
+  private badges = new Map<string, ColleagueBadge | undefined>();
   private hidden: ReadonlySet<string> = new Set();
   private views: RoomViews = new Map();
 
-  /** Sets the scenario and parses its GLBs; redraws the floor when they are ready. */
+  /** Sets the world and parses its GLBs; redraws the floor when they are ready. */
   async setDecor(decor: SceneDecor): Promise<void> {
     this.decor = decor;
     const parsed = await Promise.all(
@@ -233,7 +233,7 @@ export class FurnishingLayer {
     this.show(this.floorId, this.elevation);
   }
 
-  /** The finishes of the scenario, if any. */
+  /** The finishes of the world, if any. */
   finishes(): SurfaceFinishes | undefined {
     return this.decor?.finishes;
   }
@@ -250,7 +250,7 @@ export class FurnishingLayer {
     this.show(this.floorId, this.elevation);
   }
 
-  /** Shows the furnishings and coworkers of `floorId`. */
+  /** Shows the furnishings and colleagues of `floorId`. */
   show(floorId: string, elevation: number): void {
     this.clear();
     this.floorId = floorId;
@@ -276,11 +276,11 @@ export class FurnishingLayer {
       this.group.add(object);
     }
     // Walkers are all made, hidden while elsewhere, so they can arrive from another floor.
-    for (const c of decor.coworkers) if (c.walker || c.floorId === floorId) this.addPerson(c);
+    for (const c of decor.colleagues) if (c.walker || c.floorId === floorId) this.addPerson(c);
     this.setHidden(this.hidden);
   }
 
-  private addPerson(c: CoworkerVisual): void {
+  private addPerson(c: ColleagueVisual): void {
     const character = new Character(c.look, c.personality.color);
     character.update(
       c.position[0],
@@ -302,7 +302,7 @@ export class FurnishingLayer {
     const mark = new THREE.Sprite();
     mark.renderOrder = 5;
     mark.scale.set(USE_MARK_HEIGHT_M, USE_MARK_HEIGHT_M, 1);
-    // At the label's own point, raised on screen (not in the world) so it sits clear of it from
+    // At the label's own point, raised on screen (not in the office) so it sits clear of it from
     // any camera angle.
     mark.center.set(0.5, -MARK_RISE_M / USE_MARK_HEIGHT_M);
     mark.position.copy(badge.position);
@@ -315,7 +315,7 @@ export class FurnishingLayer {
     this.paintSpeech(c.id);
   }
 
-  /** Puts a chat bubble over a coworker (undefined clears it). */
+  /** Puts a chat bubble over a colleague (undefined clears it). */
   setSpeech(id: string, text: string | undefined): void {
     if (text === undefined) this.speech.delete(id);
     else this.speech.set(id, text);
@@ -354,8 +354,8 @@ export class FurnishingLayer {
     this.showPerson(p);
   }
 
-  /** Sets what each coworker's badge shows (undefined hides it). */
-  setBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
+  /** Sets what each colleague's badge shows (undefined hides it). */
+  setBadges(badges: ReadonlyMap<string, ColleagueBadge | undefined>): void {
     this.badges = new Map(badges);
     for (const id of this.people.keys()) this.paintBadge(id);
   }
@@ -386,7 +386,7 @@ export class FurnishingLayer {
     return this.tops.get(id);
   }
 
-  /** Hides furnishings and coworkers in closed rooms (SCR-031). */
+  /** Hides furnishings and colleagues in closed rooms (SCR-031). */
   setHidden(hidden: ReadonlySet<string>, views: RoomViews = this.views): void {
     this.hidden = hidden;
     this.views = views;
@@ -412,8 +412,8 @@ export class FurnishingLayer {
   }
 
   /**
-   * Shows the labels of only the coworkers that `sees` finds at their plan position; without it
-   * (third person) every coworker's labels show (SCR-630).
+   * Shows the labels of only the colleagues that `sees` finds at their plan position; without it
+   * (third person) every colleague's labels show (SCR-630).
    */
   setSight(sees: ((x: number, z: number) => boolean) | undefined): void {
     for (const p of this.people.values()) {
@@ -424,13 +424,13 @@ export class FurnishingLayer {
     }
   }
 
-  /** Ids of the coworkers whose label is shown. */
+  /** Ids of the colleagues whose label is shown. */
   labelled(): string[] {
     return [...this.people].filter(([, p]) => p.badge.visible).map(([id]) => id);
   }
 
   /**
-   * Plays the coworkers' idle or walk animation and keeps walkers' badges, bubbles, pick anchors
+   * Plays the colleagues' idle or walk animation and keeps walkers' badges, bubbles, pick anchors
    * and room visibility where they are now (SCR-110).
    */
   update(dt: number): void {

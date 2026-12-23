@@ -9,16 +9,16 @@ import type {
   StartValues,
 } from "./objective-schema";
 import type { Thoughts } from "./thoughts";
-import type { ScenarioFiles, ScenarioProblem } from "./types";
+import type { WorldFiles, WorldProblem } from "./types";
 
-/** What a variant says about starting values and daily objectives (SCR-530). */
-export interface VariantRules {
+/** What a scenario says about starting values and daily objectives (SCR-530). */
+export interface ScenarioRules {
   readonly start?: StartValues | undefined;
   readonly objectives?: readonly ObjectiveDay[] | undefined;
   /** Reputation below this loses the run (SCR-1450). */
   readonly minReputation?: number | undefined;
   readonly carryOver?: CarryOver | undefined;
-  /** What the player thinks, when the avatars file says (SCR-854). */
+  /** What the player thinks, when the characters file says (SCR-854). */
   readonly thoughts?: Thoughts | undefined;
   /** The perks the run has (SCR-1290). */
   readonly perks?: readonly PerkId[] | undefined;
@@ -35,14 +35,14 @@ export interface GoalNames {
 }
 
 /** The names a task bank gives its tasks and epics. */
-export function goalNames(files: Pick<ScenarioFiles, "taskBank">): GoalNames {
+export function goalNames(files: Pick<WorldFiles, "taskBank">): GoalNames {
   return {
     task: (id) => files.taskBank.tasks.find((t) => t.id === id)?.title,
     epic: (id) => files.taskBank.epics?.find((e) => e.id === id)?.name,
   };
 }
 
-/** A goal as one line, for popups, the task list and the variant picker. */
+/** A goal as one line, for popups, the task list and the scenario picker. */
 export function goalText(g: Goal, names: GoalNames): string {
   switch (g.kind) {
     case "pp":
@@ -70,15 +70,15 @@ function unknownMainTasks(d: ObjectiveDay, names: GoalNames): string[] {
   return (d.goHome?.tasks ?? []).filter((t) => names.task(t) === undefined);
 }
 
-/** Problems of one variant's starting values and objectives against its files. */
+/** Problems of one scenario's starting values and objectives against its files. */
 export function checkObjectives(
-  files: ScenarioFiles,
-  variantId: string,
-  rules: VariantRules,
-): ScenarioProblem[] {
-  const out: ScenarioProblem[] = [];
+  files: WorldFiles,
+  scenarioId: string,
+  rules: ScenarioRules,
+): WorldProblem[] {
+  const out: WorldProblem[] = [];
   const add = (message: string): void => {
-    out.push({ file: "variants", id: variantId, message });
+    out.push({ file: "scenarios", id: scenarioId, message });
   };
   const names = goalNames(files);
   const { min, max } = files.rules.reputation;
@@ -106,8 +106,8 @@ export function checkObjectives(
 
 const WEEK = ["mon", "tue", "wed", "thu", "fri"] as const;
 
-/** The entry of the 0-based weekday `day`, when the variant asks something of it. */
-export function objectiveDay(rules: VariantRules, day: number): ObjectiveDay | undefined {
+/** The entry of the 0-based weekday `day`, when the scenario asks something of it. */
+export function objectiveDay(rules: ScenarioRules, day: number): ObjectiveDay | undefined {
   return rules.objectives?.find((d) => d.day === WEEK[day]);
 }
 
@@ -142,7 +142,7 @@ export interface ObjectiveState {
   readonly lowestReputation: (day: number) => number;
   /** How often Help was used on a day. */
   readonly helpOn: (day: number) => number;
-  /** The variant's minimum Reputation; 0 without it. */
+  /** The scenario's minimum Reputation; 0 without it. */
   readonly minimumReputation?: number | undefined;
   /** The rules' Reputation scale; 0 to 100 without it. */
   readonly reputationRange?: { readonly min: number; readonly max: number } | undefined;
@@ -176,7 +176,7 @@ export interface DayReport {
 }
 
 /** PP carried into `day`: a share of the PP the day before earned above its goal. */
-function carriedInto(rules: VariantRules, state: ObjectiveState, day: number): number {
+function carriedInto(rules: ScenarioRules, state: ObjectiveState, day: number): number {
   const rule = rules.carryOver;
   if (!rule || day <= 0) return 0;
   const goal = objectiveDay(rules, day - 1)?.goals.find((g) => g.kind === "pp");
@@ -277,7 +277,7 @@ function limitStatus(l: Limit, state: ObjectiveState, day: number): GoalStatus {
 
 /** Where the player stands on `day`'s objectives; undefined when the day asks for nothing. */
 export function dayReport(
-  rules: VariantRules,
+  rules: ScenarioRules,
   state: ObjectiveState,
   day: number,
 ): DayReport | undefined {

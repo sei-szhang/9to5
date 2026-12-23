@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { placeWindows } from "../../src/world";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 
-// Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
+// Building the demo office is slow on a busy CI runner (issue #112): allow 30 s a test.
 
-/** Windows of the Full Scenario Test per floor (SCR-180): procedural plus the manual four. */
-describe("Full Scenario Test windows", () => {
-  const scenario = demoScenario();
+/** Windows of the Full World Test per floor (SCR-180): procedural plus the manual four. */
+describe("Full World Test windows", () => {
+  const world = demoWorld();
   const count = (floorId: string) => {
-    const m = scenario.world.models.get(floorId);
+    const m = world.office.models.get(floorId);
     const r = placeWindows(
       floorId,
       m.geometry.walls,
       m.rooms,
-      scenario.finishes.windows,
+      world.finishes.windows,
       m.wallHeightM,
     );
     expect(r.problems).toEqual([]);
@@ -36,11 +36,11 @@ describe("Full Scenario Test windows", () => {
     ]);
   });
 
-  it("has no problems for any floor in the scenario check", () => {
+  it("has no problems for any floor in the world check", () => {
     for (const f of ["f1-floor", "f2-floor", "f3-floor"]) {
-      expect(
-        scenario.world.checkFloor(f).filter((p) => p.file === "building-finishes.json"),
-      ).toEqual([]);
+      expect(world.office.checkFloor(f).filter((p) => p.file === "building-finishes.json")).toEqual(
+        [],
+      );
     }
   });
 });

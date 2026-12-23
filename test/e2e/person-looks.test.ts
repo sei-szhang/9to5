@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { FACES, HEIGHTS, SIZES, resolveLook } from "../../src/core";
 import { sessionScene } from "../../src/game";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 
-describe("Person attributes in the Full Scenario Test", () => {
+describe("Person attributes in the Full World Test", () => {
   it("gives Alice and Bob different looks", () => {
-    const alice = sessionScene(demoScenario("alice"), 1, new Map())?.decor.playerLook;
-    const bob = sessionScene(demoScenario("bob"), 1, new Map())?.decor.playerLook;
+    const alice = sessionScene(demoWorld("alice"), 1, new Map())?.decor.playerLook;
+    const bob = sessionScene(demoWorld("bob"), 1, new Map())?.decor.playerLook;
     expect(alice).toBeDefined();
     expect(bob).toBeDefined();
     const a = resolveLook(alice);
@@ -18,9 +18,9 @@ describe("Person attributes in the Full Scenario Test", () => {
     expect(a.hair).not.toBe(b.hair);
   });
 
-  it("covers every height, size and face value (and hair on and off) among the coworkers", () => {
-    const scene = sessionScene(demoScenario("alice"), 1, new Map());
-    const looks = (scene?.decor.coworkers ?? []).map((c) => resolveLook(c.look));
+  it("covers every height, size and face value (and hair on and off) among the colleagues", () => {
+    const scene = sessionScene(demoWorld("alice"), 1, new Map());
+    const looks = (scene?.decor.colleagues ?? []).map((c) => resolveLook(c.look));
     expect(new Set(looks.map((l) => l.height))).toEqual(new Set(HEIGHTS));
     expect(new Set(looks.map((l) => l.size))).toEqual(new Set(SIZES));
     expect(new Set(looks.map((l) => l.face))).toEqual(new Set(FACES));

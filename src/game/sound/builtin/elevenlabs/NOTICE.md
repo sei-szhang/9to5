@@ -11,10 +11,10 @@ and asks for credit to elevenlabs.io, which must stay with the clips.
 ## Removing them
 
 Delete this folder and build again. The game keeps working: greetings are then text only, unless a
-scenario brings voice clips of its own.
+world brings voice clips of its own.
 
 ## Where else the clips are
 
 - A built game (`9to5.html`, including the live preview and CI artifacts) contains them. A build made
   with this folder is for non-commercial use only; for commercial use, delete the folder first.
-- Scenarios and Create from AI packages only name these voices by id. They contain no copy.
+- Worlds and Create from AI packages only name these voices by id. They contain no copy.

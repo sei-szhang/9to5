@@ -2,7 +2,7 @@
 
 ## 1. Loop
 
-A small entity-component store (player and coworkers) advanced at a fixed **30 Hz** (at most 5 steps
+A small entity-component store (player and colleagues) advanced at a fixed **30 Hz** (at most 5 steps
 per frame, frame gap capped at 0.25 s), with previous and current snapshots interpolated by the
 renderer. Order: commands, pathfinding, movement, collision, doors, interaction, floor transition,
 animation. All input enters as commands stamped with a tick; with the same content, seed and
@@ -13,7 +13,7 @@ commands, state is identical.
 | Parameter | Value |
 |---|---|
 | Player speed | 2.2 m/s (always running) |
-| Coworker walking speed | 1.3 m/s |
+| Colleague walking speed | 1.3 m/s |
 | Acceleration | 14 m/s² |
 | Turn rate | 12 rad/s |
 | Collider radius | 0.28 m |
@@ -40,7 +40,7 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
   even brushing it, leaves it shut (SCR-830). Doors close once the player is 3 m away and at day end.
   With the Hold the Door perk a door that opened never closes. Brisk Walk and Second Wind multiply
   the player's walking speed (doc 05 §2).
-  Locked doors never open. A coworker's door opens the same way, from 1.2 m ahead of them to 0.9 m
+  Locked doors never open. A colleague's door opens the same way, from 1.2 m ahead of them to 0.9 m
   behind.
 - Using stairs or an elevator (click within reach): stairs with stops both ways and elevators show a
   floor picker ("Stay here" is its ×). Fade out 0.35 s, place at the arrival point, fade in (the
@@ -50,7 +50,7 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 
 | Input | Action |
 |---|---|
-| Click / tap | Walk there; on a computer, coworker, item, picture or connector within 1.8 m, use it (else walk to it) |
+| Click / tap | Walk there; on a computer, colleague, item, picture or connector within 1.8 m, use it (else walk to it) |
 | Hold mouse | Keep walking toward the cursor |
 | W A S D, arrows | Walk relative to the camera; cancels a path |
 | Right-drag / press-drag (touch) | Turn the camera |
@@ -66,4 +66,4 @@ joystick on touch screens. Bindings live in `src/game/keybindings.ts`. Open pane
 ## 6. Testing
 
 Collision property test over random input, determinism by snapshot hash, pathfinding edge cases,
-and scripted walks through bundled scenarios.
+and scripted walks through bundled worlds.

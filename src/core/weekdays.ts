@@ -1,7 +1,7 @@
-/** The five workdays, Monday first, as scenario files name them. */
+/** The five workdays, Monday first, as world files name them. */
 export const WEEKDAY_KEYS = ["mon", "tue", "wed", "thu", "fri"] as const;
 
-/** A workday as scenario files name it. */
+/** A workday as world files name it. */
 export type WeekdayKey = (typeof WEEKDAY_KEYS)[number];
 
 /** True when something with these `days` is there on `day` (0 = Monday); without any, always. */

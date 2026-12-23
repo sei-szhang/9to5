@@ -43,7 +43,7 @@ export function matchCount(text: string, query: string, at: number): { n: number
 }
 
 /**
- * The JSON box used for every scenario file (human feedback; SCR-045): built-in search (Enter / Shift+Enter, or
+ * The JSON box used for every world file (human feedback; SCR-045): built-in search (Enter / Shift+Enter, or
  * Ctrl+F in the box) and a status bar with the caret's line and column and the line count. The
  * textarea stays uncontrolled so large pastes stay fast.
  */

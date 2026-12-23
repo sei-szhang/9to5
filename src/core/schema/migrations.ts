@@ -32,7 +32,7 @@ const dropRestricted: MigrationStep = (doc) => {
 /**
  * Building migrations. Version 1 is the first released version; v2 adds the optional
  * `worldScale` override (SCR-021), so 1 → 2 changes no data (absent = auto). v3 drops secure doors
- * and restricted rooms and areas: locks come from a scenario's Access config (SCR-200).
+ * and restricted rooms and areas: locks come from a world's Access config (SCR-200).
  */
 export const BUILDING_MIGRATIONS: MigrationChain = {
   kind: "building",

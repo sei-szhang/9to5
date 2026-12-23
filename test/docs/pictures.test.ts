@@ -5,7 +5,7 @@ import { posix } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PICTURES } from "../../tools/pictures.mjs";
 
-/** Scenario content, test drawings and the logo are not pictures of the game; diagrams are SVG. */
+/** World content, test drawings and the logo are not pictures of the game; diagrams are SVG. */
 const pictures = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"])
   .toString()
   .split("\n")

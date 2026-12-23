@@ -105,11 +105,11 @@ The fixture palette defines color families and representative composites. Edge p
 |---|---|---|
 | White | `#FFFFFF` | Canvas, unshaded areas, icon glyphs, badge rims, overlay captions |
 | Black | `#000000` | Walls, door leaves, base type, structural marks, stair lines, dashes |
-| Cool gray | `#C4C6C8`, `#C3C5C7`, `#C5C4C7` | Base fill variants |
+| Cool gray | `#C4C6C8`, `#C3C5C7`, `#C5C4C7` | Base fill scenarios |
 | Lavender purple | `#A375CB` | Typical amenity or direction badge on a light background |
 | Darker lavender | `#9869C2` | Typical badge appearance over gray |
 | Muted green | `#599B67` | Light-background resource fill |
-| Muted green, disk variant | `#599A69` | Representative workstation badge pixel |
+| Muted green, disk scenario | `#599A69` | Representative workstation badge pixel |
 | Deeper green | `#4E8F5D` | Resource fill as rendered on a darker base |
 | Dark green | `#3D864E` to `#266734` | Representative overlay edges and green-tinted dark linework |
 | Raspberry | `#DC3363` | Pink resource fill |

@@ -2,8 +2,8 @@
   "format": "9to5-blueprint",
   "version": 2,
   "building": {
-    "id": "fb-full-scenario-test",
-    "name": "Full Scenario Test office",
+    "id": "fb-full-world-test",
+    "name": "Full World Test office",
     "units": "m",
     "scale": {
       "method": "dimension",
@@ -489,7 +489,7 @@
               14
             ]
           ],
-          "note": "A scenario's Access file can lock this door; the blueprint has no locks."
+          "note": "A world's Access file can lock this door; the blueprint has no locks."
         },
         {
           "id": "f1-mail",

@@ -1,6 +1,6 @@
 # 03 — Data Model
 
-Authored files (blueprint and scenario) are in doc 04. This document covers what the app derives,
+Authored files (blueprint and world) are in doc 04. This document covers what the app derives,
 runs and stores.
 
 ## 1. Coordinates and units
@@ -69,18 +69,18 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 
 The run holds: seed, day and minute, computer id, delivered and consumed mail and offer ids, task
 attempts with their drawn questions or levels and progress, carried items and inventory log,
-Reputation, social capital and awards per coworker, people seen, prompts frozen and answered, meetings with
+Reputation, social capital and awards per colleague, people seen, prompts frozen and answered, meetings with
 accepted/attended state, unlocked doors and floors, EP and PP per day, help cooldown, AI message
 count, NPC interaction log, collectibles picked up, explored rooms and encountered locks. A snapshot is taken each morning
-so the Saves tab can return to it. Nothing of a run survives leaving the scenario.
+so the Saves tab can return to it. Nothing of a run survives leaving the world.
 
 ## 6. What is stored
 
 | Data | Where |
 |---|---|
 | Settings | IndexedDB |
-| Progress per scenario: EP bank, best EP banked per variant and day, best PP with its date and character, and furthest day per variant, last played, collectibles ever found (`found`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per variant | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<scenario id>` |
-| User scenarios | the connected `content/user/` folder, else browser storage |
+| Progress per world: EP bank, best EP banked per scenario and day, best PP with its date and character, and furthest day per scenario, last played, collectibles ever found (`found`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per scenario | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<world id>` |
+| User worlds | the connected `content/user/` folder, else browser storage |
 | Folder grant | IndexedDB (File System Access handle) |
 
 Settings → Data lists each kind with a reset. Files on disk are never deleted by a reset.

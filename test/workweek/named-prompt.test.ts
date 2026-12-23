@@ -1,18 +1,18 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadPackage, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
+import { loadPackage, WorkWeekRun, type WorldFiles } from "../../src/workweek";
 
-const DIR = "content/test/full-scenario-test/";
+const DIR = "content/test/full-world-test/";
 type Json = Record<string, unknown>;
 
 interface SetupJson {
-  coworkerPlacements: {
+  colleaguePlacements: {
     id: string;
     days: { day: string; offer?: { type: string; ep?: number; promptId?: string } }[];
   }[];
 }
 
-/** Loads the Full Scenario Test after `edit` changed its setup. */
+/** Loads the Full World Test after `edit` changed its setup. */
 function load(edit: (setup: SetupJson) => void) {
   return loadPackage(
     (n) => {
@@ -20,7 +20,7 @@ function load(edit: (setup: SetupJson) => void) {
       if (n === "cfg/setup.json") edit(doc as unknown as SetupJson);
       return doc;
     },
-    "full-scenario-test.scnr",
+    "full-world-test.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -29,19 +29,19 @@ function load(edit: (setup: SetupJson) => void) {
   );
 }
 
-/** Names `promptId` for `coworker`'s talk on `day`. */
-function name(setup: SetupJson, coworker: string, day: string, promptId: string): void {
-  const slot = setup.coworkerPlacements
-    .find((c) => c.id === coworker)
+/** Names `promptId` for `colleague`'s talk on `day`. */
+function name(setup: SetupJson, colleague: string, day: string, promptId: string): void {
+  const slot = setup.colleaguePlacements
+    .find((c) => c.id === colleague)
     ?.days.find((d) => d.day === day);
   if (slot) slot.offer = { type: "conversation", ep: 1, promptId };
 }
 
-/** The scenario's files; throws with the problems when it does not load. */
-function filesOf(edit: (setup: SetupJson) => void): ScenarioFiles {
+/** The world's files; throws with the problems when it does not load. */
+function filesOf(edit: (setup: SetupJson) => void): WorldFiles {
   const r = load(edit);
-  if (!r.scenario) throw new Error(JSON.stringify(r.problems));
-  return r.scenario.files;
+  if (!r.world) throw new Error(JSON.stringify(r.problems));
+  return r.world.files;
 }
 
 const messages = (edit: (setup: SetupJson) => void): string[] =>

@@ -1,4 +1,4 @@
-# 06 — Screens and Scenario Editor
+# 06 — Screens and World Editor
 
 The non-play screens. Their look is in doc 09; the Play screen's HUD and windows are in doc 09 §4.
 
@@ -8,11 +8,11 @@ Opening the game at the main menu first shows a welcome screen: the name over a 
 Week team. Any click, tap or key goes on, which also lets the music start. A link to any other screen
 skips it, and it does not return during the visit (SCR-1380).
 
-The menu lists Play, Scenario Inspector, Manual, Settings and About, each with a one-line
+The menu lists Play, World Inspector, Manual, Settings and About, each with a one-line
 description, and the repository link with a QR code drawn in the page. About: version, build hash
 and time, capability list, diagnostics, log. The Manual: `manual/user-manual.md` by chapter with
 contents, search, previous/next; comments such as `<!-- help:tasks -->`, `<!-- controls -->` and
-`<!-- scenario-map -->` pull in the in-game Help! pages, the controls table and the scenario map so
+`<!-- world-map -->` pull in the in-game Help! pages, the controls table and the world map so
 text is written once. Diagrams are Mermaid sources committed as SVG.
 
 Every screen but a run plays the built-in tracks, with a small player bottom right: previous, play or
@@ -29,29 +29,29 @@ performance stats), **UI** (in a run only: the master UI scale and one per area 
 **Get models** or typed, timeout, enable, Test connection), **Game** (game speed slider with
 five steps from Very slow to Very fast, default Normal; also usable in a run), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc
-09). The first tab opens. The in-run dialog (G) shows the scenario's name under its title (the full map
+09). The first tab opens. The in-run dialog (G) shows the world's name under its title (the full map
 shows the building's, and has a legend of its symbols under it) and keeps its top in one
 place while the tabs change its height.
 
 ## 3. Play lobby
 
-Requirements FR-PLY-01–05. The start popup has a small avatar picker across the
-top, a divider, then the variants at the left and
-the selected variant at the right (stacked on phones), showing what the two start with together (totals only, never the
-avatar's adjustments). The variant's texts read Background, Your goal, Who you are. A chosen avatar
-is pictured beside "Random variant"; "?" stands only for both left to chance.
+Requirements FR-PLY-01–05. The start popup has a small character picker across the
+top, a divider, then the scenarios at the left and
+the selected scenario at the right (stacked on phones), showing what the two start with together (totals only, never the
+character's adjustments). The scenario's texts read Background, Your goal, Who you are. A chosen character
+is pictured beside "Random scenario"; "?" stands only for both left to chance.
 Starting Reputation and all four social capitals are drawn as the bars of the character sheet.
-Daily objectives have one tab per day, the first day open, as bars from the avatar's start.
+Daily objectives have one tab per day, the first day open, as bars from the character's start.
 The character sheet and the windows of a run are in doc 05.
 
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
-<avatar>**. The **PP Record** column shows the best PP of
-any variant as a bold number; its info button (hover or tap) lists that variant's furthest day, the
-date, the character and the variant, leaving out what an older save lacks. **EP** has its own column, a bold number.
-**Source** is Test, Premade or User. While the list shows a user scenario, a **Storage** column says
-**Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the Scenario Inspector and is kept
-while the page is open, so moving between the two, or back from a scenario, keeps it. **Perks** has a **Customize**
-button for a scenario with perks (else "–"). It opens the perk screen. The top line reads
+<character>**. The **PP Record** column shows the best PP of
+any scenario as a bold number; its info button (hover or tap) lists that scenario's furthest day, the
+date, the character and the scenario, leaving out what an older save lacks. **EP** has its own column, a bold number.
+**Source** is Test, Themed, Challenge or User. While the list shows a user world, a **Storage** column says
+**Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the World Inspector and is kept
+while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**
+button for a world with perks (else "–"). It opens the perk screen. The top line reads
 **EP: N / M** (unspent, and the price of every offered perk), with **+ All** (only when the unspent
 EP covers every disabled perk), **- All** (disable every perk) and **?** (a help page on how
 perks work, short enough not to scroll). The tree has tiers as columns, headed by the tier's price,
@@ -60,48 +60,48 @@ the tree, outside the part that scrolls, for the perk last pressed or focused (b
 press one). Left of the icon is one button, **+** (enable) on a disabled perk and **−**
 (disable) on an enabled one; right of it a checkbox that equips an enabled perk and unequips the others of its tier.
 Disabled perks are grayed out; an equipped one has a green border. The start popup has no tree: at
-the top right, beside the avatars (which scroll sideways when there are many), it shows the three
+the top right, beside the characters (which scroll sideways when there are many), it shows the three
 equipped perks, one place per tier, empty places dashed; pointing at or pressing one tells what it
 does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the People directory, a
 Collectible star to the map and its legend, and a second color to a minigame's time bar (doc 05 §2).
 
-## 4. Scenario Inspector
+## 4. World Inspector
 
 The same table without Play's columns, with **Config Size (Lines)** (all JSON files, as the editor
 shows them) and **File Size (KB)** (every file in the folder, whatever its kind), and the Blueprint column
 shows the building's name (✓ when it gives none). Each row has
-**Inspect**, **Copy** and, for user scenarios, **Delete** (a hold button, doc 09). **Copy** makes a user
-scenario with all the files and a name no other has ("Office (copy)", "Office (copy 2)"), and
-switches the filter to User. Above the table: **Create scenario** (a `.scnr` and a small valid
+**Inspect**, **Copy** and, for user worlds, **Delete** (a hold button, doc 09). **Copy** makes a user
+world with all the files and a name no other has ("Office (copy)", "Office (copy 2)"), and
+switches the filter to User. Above the table: **Create world** (a `.world` and a small valid
 blueprint), **Refresh**, **Open to Play** (the Play lobby, on the same filter) and **Help** (the
 same popup as the editor's). There is no text above them. There is no import: a folder put into `content/user/` is listed. Both
-screens show where scenarios are saved, with the connect, reconnect or change folder button, at the
+screens show where worlds are saved, with the connect, reconnect or change folder button, at the
 right of the page header. An empty list says so and points to Test.
 
-A user scenario behaves the same whether it is a local file or in the browser cache. It stays where
+A user world behaves the same whether it is a local file or in the browser cache. It stays where
 it is until moved: after a folder is connected, reconnected or changed, the game asks whether to move
 the browser ones, and each of them also has **Move to folder**. A move writes a new folder (never an
 existing one), reads it back, then removes the browser copy, taking the records along. Floor plans that
-older versions listed on their own become user scenarios once, unless a scenario already holds the
+older versions listed on their own become user worlds once, unless a world already holds the
 same plan. **Test in Play** adds nothing to the lists. Such a run has no
-variant: "Scenario Tester" shows under "You".
+scenario: "World Tester" shows under "You".
 
-## 5. Scenario Editor
+## 5. World Editor
 
-- The top bar's back button returns to the list. Under the scenario's name the header says whether it
-  is a Test, Premade or User scenario.
-- Header: **Play**, **Export zip** (built-in scenarios are read-only), **Help**
-  (the scenario map diagram and file list), **Refresh** (rereads; files edited both here and on disk
+- The top bar's back button returns to the list. Under the world's name the header says whether it
+  is a Test, Themed, Challenge or User world.
+- Header: **Play**, **Export zip** (built-in worlds are read-only), **Help**
+  (the world map diagram and file list), **Refresh** (rereads; files edited both here and on disk
   open a keep/use/cancel dialog; files deleted on disk stay as unsaved).
-- A box above the tabs shows the `.scnr`; name, description, author and source are editable.
+- A box above the tabs shows the `.world`; name, description, author and source are editable.
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library
-  format has a sub-tab, also when the scenario has no file for it (saving content then creates the
-  file and names it). Sub-tab names: Variants, Coworkers, Furnishings, Schedule, Rules, Finishes,
+  format has a sub-tab, also when the world has no file for it (saving content then creates the
+  file and names it). Sub-tab names: Scenarios, Colleagues, Furnishings, Schedule, Rules, Finishes,
   Access, Pictures, Endings, Collectibles; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
   Minigames.
-- **Minigames** has a sub-tab per game, Sudoku first, in every scenario. A game with a puzzle bank
-  of the scenario's own opens that file, with the built-in levels listed read-only under its text.
+- **Minigames** has a sub-tab per game, Sudoku first, in every world. A game with a puzzle bank
+  of the world's own opens that file, with the built-in levels listed read-only under its text.
   Any other game shows its built-in levels as a read-only file.
 - Each file: **Edit** (JSON text with search, line and column, **Validate JSON**, **Dependencies:**
   buttons for the files it uses (one **Minigames** button for all puzzle banks; a Manifest element
@@ -110,25 +110,25 @@ variant: "Scenario Tester" shows under "You".
   typing. A file with a syntax error opens as text. Unsaved tabs and title show `*`.
 - **Validate JSON** checks syntax, format, version and schema and lists each problem with path,
   line and expectation; older versions get a note on what to change.
-- **Save** writes nothing unless the whole scenario as it would be on disk has no broken link.
+- **Save** writes nothing unless the whole world as it would be on disk has no broken link.
   Softlock warnings are listed but do not block.
-- **Avatars** (Manifest) has a complete visual editor, **Visualize**, which is the tab it opens in:
-  the avatars as buttons with **Add avatar**, **Duplicate** and **Delete**; the picked one turning in 3D
+- **Characters** (Manifest) has a complete visual editor, **Visualize**, which is the tab it opens in:
+  the characters as buttons with **Add character**, **Duplicate** and **Delete**; the picked one turning in 3D
   as the game draws it (drag to turn) with its HUD portrait; every field (first and last name, id, height, size, skin,
   top and bottom with their colors, hair, hair color (no face: it follows Reputation), and the Reputation and social adjustments,
   -30 to 30, on sliders drawn in the game's bar colors). The figure and every portrait stand on white; and the
-  starting values each variant gives it. Changes are written into the file's text at once, so **Edit**
-  shows them, and **Save** writes them. Renaming or deleting an avatar updates the variants that default
-  to it. On a narrow screen the figure stays at the top while the fields scroll. An older scenario shows
-  one button that moves its avatars out of the variants file.
-- **People** (Library) opens in **Visualize** too, and edits a coworker as an avatar is edited: the
+  starting values each scenario gives it. Changes are written into the file's text at once, so **Edit**
+  shows them, and **Save** writes them. Renaming or deleting a character updates the scenarios that default
+  to it. On a narrow screen the figure stays at the top while the fields scroll. An older world shows
+  one button that moves its characters out of the scenarios file.
+- **People** (Library) opens in **Visualize** too, and edits a colleague as a character is edited: the
   same list, figure, voice and looks, plus name, id, job title, personality and manner of speaking,
   and no strengths or weaknesses. A new id is written into every file that names the person
   (placements, dialogue, social questions, greeting voices, minigame faces), which then shows `*`;
   **Save** there writes them together. An id that is empty, badly formed or taken is refused. A person
   whom a file names cannot be deleted. Social capital ranges are edited in **Edit**.
-- A tab whose element has a previewer (Blueprint, Avatars, People, Assets, Images, Audio, Pictures,
-  Minigames and each game) shows an eye beside its name. `scenarios/previewers.ts` is the one list.
+- A tab whose element has a previewer (Blueprint, Characters, People, Assets, Images, Audio, Pictures,
+  Minigames and each game) shows an eye beside its name. `worlds/previewers.ts` is the one list.
 - **Blueprint** is one file, so it has no "Save Blueprint" bar. Its Edit tab has Validate JSON, Save
   and Discard above the text, like every other file. Validate also reports the geometry check.
 - **Blueprint** adds **View** and **Test**, both off while the JSON does not parse.
@@ -141,23 +141,23 @@ variant: "Scenario Tester" shows under "You".
   - **Test**: the filterable list of rooms and **Test in Play** from the picked one.
 - **Assets** adds **GLB**: list, rotating preview, size and palettes, **Add GLB** (valid GLBs only,
   lower-case name). **Images** and **Pictures** have a Preview and **Add image**.
-- **Audio** has a Preview that lists music and sounds apart, the scenario's and the built-in ones,
+- **Audio** has a Preview that lists music and sounds apart, the world's and the built-in ones,
   each with Play first in its row and its length and size; **Choose file**, **Add audio files** by
   name and **Make the sound list**. Its Create from AI gives a prompt per file, not a schema. While
   the Preview is open the menu music waits and its player is grayed out; leaving the tab resumes it,
   unless it was paused.
 - **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**
-  (no cost) and **Restart**. It lists the scenario's own levels, then the built-in ones. It plays the
+  (no cost) and **Restart**. It lists the world's own levels, then the built-in ones. It plays the
   edited text, saved or not, and lists the problems instead
   when the text breaks the schema. Nothing is scored or stored.
 
 ## 6. Create from AI
 
 **Download spec** gives one zip: schema, an example, the current JSON and every file it depends on
-(all files of each format); the package pack includes every element. The whole-scenario pack also has
-`BEST-PRACTICES.md`, a copy of [best-practices.md](../scenario-designs/best-practices.md), and its prompt
+(all files of each format); the package pack includes every element. The whole-world pack also has
+`BEST-PRACTICES.md`, a copy of [best-practices.md](../world-designs/best-practices.md), and its prompt
 asks for a one-page design to approve first. **Copy AI instructions** gives
 a short prompt that asks the AI to check what is unclear first (extend or new, what experience, floor
 plans for a new building), states only rules a schema cannot check, and asks it to bring older files
-up to date. Prompts name the format id, not versions. Source: `src/app/scenarios/ai-prompts.ts`; a
+up to date. Prompts name the format id, not versions. Source: `src/app/worlds/ai-prompts.ts`; a
 test fails when packs or prompts drift from the schemas.

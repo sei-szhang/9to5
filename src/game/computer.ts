@@ -23,7 +23,7 @@ export const STATION_CLICK_M = 1.0;
 
 /**
  * Picks a standable spot about 1.4 m from the start point (trying eight directions) and adds a
- * workstation POI there, which the world draws as a desk with a monitor. Returns the building
+ * workstation POI there, which the office draws as a desk with a monitor. Returns the building
  * to play and the station; the station is session-only and never saved.
  */
 export function placeStation(

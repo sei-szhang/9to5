@@ -6,7 +6,7 @@ import {
   type SocialQuestion,
   type SocialRanges,
 } from "./social";
-import type { CoworkerPlacement, DialogueBank, DialoguePrompt, PeopleBank } from "./types";
+import type { ColleaguePlacement, DialogueBank, DialoguePrompt, PeopleBank } from "./types";
 
 /**
  * Personality types and what is tied to a person (SCR-670, SCR-750). A type stands for one social
@@ -158,8 +158,8 @@ export function socialQuestionsFor(
   return questions.filter((q) => q.personId === undefined && q.personalityId === undefined);
 }
 
-/** The prompts that a coworker's day names (`promptId`); no other day may draw them (SCR-710). */
-export function pinnedPromptIds(placements: readonly CoworkerPlacement[]): ReadonlySet<string> {
+/** The prompts that a colleague's day names (`promptId`); no other day may draw them (SCR-710). */
+export function pinnedPromptIds(placements: readonly ColleaguePlacement[]): ReadonlySet<string> {
   return new Set(
     placements.flatMap((c) =>
       c.days.flatMap((d) =>

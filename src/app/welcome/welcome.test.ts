@@ -12,7 +12,7 @@ const key = (k: string, mods: { ctrlKey?: boolean } = {}) => ({
 describe("welcome screen (SCR-1380)", () => {
   it("shows at the main menu only", () => {
     for (const hash of ["", "#/", "#/nowhere"]) expect(showsWelcome(hash)).toBe(true);
-    for (const hash of ["#/play", "#/play/launch-week", "#/settings", "#/manual/play"])
+    for (const hash of ["#/play", "#/play/topple-and-co", "#/settings", "#/manual/play"])
       expect(showsWelcome(hash)).toBe(false);
   });
 

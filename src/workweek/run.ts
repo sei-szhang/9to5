@@ -6,7 +6,7 @@ import {
   goalNames,
   objectiveDay,
   type DayReport,
-  type VariantRules,
+  type ScenarioRules,
 } from "./objectives";
 import { onDay, Rng, type PersonLookInput } from "../core";
 import { AccessState, type Unlocked, firstOffers } from "./access";
@@ -83,12 +83,12 @@ import {
 import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
-  type CoworkerPlacement,
+  type ColleaguePlacement,
   type DayTime,
   type DialogueLine,
   type DialoguePrompt,
   type EpicDefinition,
-  type ScenarioFiles,
+  type WorldFiles,
   type ScheduledEmail,
   type TaskDefinition,
   type TriviaQuestion,
@@ -108,15 +108,15 @@ const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /** 17:00: no offer can be accepted or activity started at or after it. */
 const DAY_END = minutesOf("17:00");
 
-/** An offer from Inbox or a coworker (docs/spec/05-gameplay.md, "Offers"). */
+/** An offer from Inbox or a colleague (docs/spec/05-gameplay.md, "Offers"). */
 export interface Offer {
   readonly id: string;
   readonly task: TaskDefinition;
   readonly deadline: DayTime;
   /** "object": a game an object offers (SCR-1050), rewarded or practice. */
-  readonly source: "mail" | "coworker" | "meeting" | "object";
-  readonly coworkerId?: string;
-  /** Who it came from: the email's sender or the coworker's name. */
+  readonly source: "mail" | "colleague" | "meeting" | "object";
+  readonly colleagueId?: string;
+  /** Who it came from: the email's sender or the colleague's name. */
   readonly origin?: string;
   status: "open" | "accepted" | "expired";
 }
@@ -351,14 +351,14 @@ export interface MeetingDone {
 
 /** A finished work conversation: who it was with and the EP it earned. */
 export interface TalkDone {
-  readonly coworkerId: string;
+  readonly colleagueId: string;
   readonly name: string;
   readonly ep: number;
   /** How far the answer moved Reputation, after clamping. */
   readonly reputation: number;
 }
 
-/** A Reputation requirement as the coworker dialog shows it (SCR-302). */
+/** A Reputation requirement as the colleague dialog shows it (SCR-302). */
 export interface ReputationGate {
   readonly min: number | undefined;
   readonly max: number | undefined;
@@ -375,13 +375,13 @@ export interface Earning {
   readonly day: number;
   readonly ep: number;
   readonly pp: number;
-  /** The attempt id, or `talk:<coworker>/<day>` for a conversation. */
+  /** The attempt id, or `talk:<colleague>/<day>` for a conversation. */
   readonly source: string;
 }
 
 /**
  * Everything a run changes, copied at a day boundary so the run can go back to it (SCR-039).
- * Opaque to callers: pass it back to {@link WorkWeekRun.restore} of the same scenario.
+ * Opaque to callers: pass it back to {@link WorkWeekRun.restore} of the same world.
  */
 export interface RunSnapshot {
   readonly inventory?: InventoryEntry[];
@@ -457,12 +457,12 @@ function placeKeyOf(t: TaskDefinition): string | undefined {
   return a.type === "trivia" || a.type === "minigame" ? a.placeKey : undefined;
 }
 
-/** The availability badge of a coworker. */
+/** The availability badge of a colleague. */
 export type BadgeKind = "ambient" | "conversation" | "task" | "meeting";
 
-/** What the coworker panel shows. */
-export interface CoworkerView {
-  readonly placement: CoworkerPlacement;
+/** What the colleague panel shows. */
+export interface ColleagueView {
+  readonly placement: ColleaguePlacement;
   readonly name: string;
   readonly title: string;
   readonly personality: { readonly label: string; readonly color: string };
@@ -472,19 +472,19 @@ export interface CoworkerView {
   readonly promptOdds: Readonly<Record<string, number>>;
   /** True when help already raised today's odds. */
   readonly promptHelped: boolean;
-  /** Says more of this coworker's entries open at another Reputation, when there are any. */
+  /** Says more of this colleague's entries open at another Reputation, when there are any. */
   readonly gateHint: string | undefined;
   /** Today's Reputation requirement, else the next one still closed (SCR-302). */
   readonly gate: ReputationGate | undefined;
-  /** The coworker's looks, for the portrait. */
+  /** The colleague's looks, for the portrait. */
   readonly look: PersonLookInput | undefined;
   readonly conversationEp: number | undefined;
   readonly offer: Offer | undefined;
   /** The meeting they offer today that can still be accepted (SCR-290). */
   readonly meetingOffer: CalendarEntry | undefined;
-  /** Active talk tasks whose objective is this coworker. */
+  /** Active talk tasks whose objective is this colleague. */
   readonly talkTasks: readonly TaskAttempt[];
-  /** Active fetch tasks whose item is carried and whose recipient is this coworker (SCR-190). */
+  /** Active fetch tasks whose item is carried and whose recipient is this colleague (SCR-190). */
   readonly turnInTasks: readonly TaskAttempt[];
 }
 
@@ -533,7 +533,7 @@ export interface Discovered {
 /** One place of a collectible set as the inventory shows it. */
 export interface CollectibleSlot {
   readonly item: Collectible;
-  /** Picked up in this run, so gone from the world. */
+  /** Picked up in this run, so gone from the office. */
   readonly here: boolean;
   /** Found at some time, in this run or an earlier one. */
   readonly found: boolean;
@@ -571,9 +571,9 @@ function sample<T>(items: readonly T[], count: number, rng: Rng): T[] {
 
 /**
  * One Work Week run (Work Week 1.1 rules): Inbox delivery, offers and their deadlines, task
- * attempts with trivia and Sudoku state, coworker badges and work conversations. Time comes in
+ * attempts with trivia and Sudoku state, colleague badges and work conversations. Time comes in
  * through {@link advance}; every random choice uses a stream seeded by the run seed and the
- * logical event (offer id, coworker/day), so unrelated actions never change it. Pure: no DOM.
+ * logical event (offer id, colleague/day), so unrelated actions never change it. Pure: no DOM.
  */
 export class WorkWeekRun {
   readonly inbox: InboxMessage[] = [];
@@ -590,7 +590,7 @@ export class WorkWeekRun {
   private readonly entered = new Set<string>();
   /** Collectibles picked up in this run (SCR-1070). */
   private readonly picked = new Set<string>();
-  /** Every collectible ever found: the scenario's records, not part of a day's save. */
+  /** Every collectible ever found: the world's records, not part of a day's save. */
   private readonly record = new Set<string>();
   private readonly discoveredListeners = new Set<(d: Discovered) => void>();
   private readonly foundListeners = new Set<(id: string) => void>();
@@ -610,10 +610,10 @@ export class WorkWeekRun {
   readonly socialAwards: SocialAward[] = [];
   private readonly delivered = new Set<string>();
   private readonly retired = new Set<string>();
-  /** Frozen prompt per `coworker/day`, and conversations finished that day. */
+  /** Frozen prompt per `colleague/day`, and conversations finished that day. */
   private readonly prompts = new Map<string, string>();
   private readonly talked = new Set<string>();
-  /** Help boost (probability points, 0.05 to 0.25) on today's prompt, by `coworker/day`. */
+  /** Help boost (probability points, 0.05 to 0.25) on today's prompt, by `colleague/day`. */
   private readonly promptBoost = new Map<string, number>();
   private readonly ambientCount = new Map<string, number>();
   private readonly listeners = new Set<() => void>();
@@ -638,7 +638,7 @@ export class WorkWeekRun {
   private readonly pinnedPrompts: ReadonlySet<string>;
   private readonly lastStatus = new Map<string, MeetingStatus>();
   private readonly lowReputation = new Map<number, number>();
-  /** Set once Reputation has fallen below the variant's minimum: the run is lost (SCR-1450). */
+  /** Set once Reputation has fallen below the scenario's minimum: the run is lost (SCR-1450). */
   private lost = false;
   private readonly helpByDay = new Map<number, number>();
   /** The answer picked for each reputation question, by prompt id, for the endings (SCR-572). */
@@ -650,16 +650,16 @@ export class WorkWeekRun {
   private thoughtCount = 0;
 
   constructor(
-    readonly files: ScenarioFiles,
+    readonly files: WorldFiles,
     readonly seed: number,
     /** Room number or name by `floorId/spaceId`, for "where is it" texts. */
     private readonly roomLabels: ReadonlyMap<string, string> = new Map(),
-    /** The variant's Task Help Request cooldown in in-game hours (1 to 8, default 2). */
+    /** The scenario's Task Help Request cooldown in in-game hours (1 to 8, default 2). */
     helpCooldownHours?: number,
     /** Names of the blueprint's doors and floors by id ({@link accessNames}). */
     names?: ReadonlyMap<string, string>,
-    /** The variant's starting values and daily objectives (SCR-530). */
-    readonly variantRules: VariantRules = {},
+    /** The scenario's starting values and daily objectives (SCR-530). */
+    readonly scenarioRules: ScenarioRules = {},
     /** The rooms of each floor that count as explorable ({@link explorableRooms}). */
     private readonly rooms: ReadonlyMap<string, readonly string[]> = new Map(),
   ) {
@@ -668,10 +668,10 @@ export class WorkWeekRun {
         ? DEFAULT_HELP_COOLDOWN_MINUTES
         : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
     if (this.hasPerk("quick-recharge")) this.helpCooldownMinutes /= 2;
-    this.reputation = variantRules.start?.reputation ?? files.rules.reputation.start;
+    this.reputation = scenarioRules.start?.reputation ?? files.rules.reputation.start;
     if (this.hasPerk("first-impression"))
       this.reputation = Math.min(files.rules.reputation.max, this.reputation + 10);
-    this.social = { ...this.social, ...variantRules.start?.social } as Record<SocialAxis, number>;
+    this.social = { ...this.social, ...scenarioRules.start?.social } as Record<SocialAxis, number>;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
     this.access = new AccessState(
       files.access,
@@ -683,7 +683,7 @@ export class WorkWeekRun {
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
-    this.pinnedPrompts = pinnedPromptIds(files.setup.coworkerPlacements);
+    this.pinnedPrompts = pinnedPromptIds(files.setup.colleaguePlacements);
     this.syncMeetings(false);
   }
 
@@ -698,7 +698,7 @@ export class WorkWeekRun {
    * now and then while auto play has the wheel.
    */
   think(about: "break" | "autoplay" | Mark): void {
-    const thoughts = this.variantRules.thoughts;
+    const thoughts = this.scenarioRules.thoughts;
     const lines =
       about === "break"
         ? (thoughts?.break ?? [BREAK_THOUGHT])
@@ -775,13 +775,13 @@ export class WorkWeekRun {
 
   // --- Collectibles (SCR-1070) ---
 
-  /** Brings in what earlier runs of the scenario found. */
+  /** Brings in what earlier runs of the world found. */
   loadRecord(ids: Iterable<string>): void {
     for (const id of ids) this.record.add(id);
     this.changed();
   }
 
-  /** True while the collectible is out of the world: picked up in this run. */
+  /** True while the collectible is out of the office: picked up in this run. */
   collected(id: string): boolean {
     return this.picked.has(id);
   }
@@ -893,9 +893,9 @@ export class WorkWeekRun {
     return task.requires.filter((id) => !done.has(id)).map((id) => this.tasks.get(id)?.title ?? id);
   }
 
-  private personName(coworkerId: string): string {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
-    return this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name ?? coworkerId;
+  private personName(colleagueId: string): string {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+    return this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name ?? colleagueId;
   }
 
   /** The delivered Inbox offer of a task that can still be taken. */
@@ -913,7 +913,7 @@ export class WorkWeekRun {
   private laterOffers(taskId: string): { at: number; text: string }[] {
     const today = this.today().day;
     const out: { at: number; text: string }[] = [];
-    for (const c of this.files.setup.coworkerPlacements)
+    for (const c of this.files.setup.colleaguePlacements)
       for (const d of c.days) {
         const day = WEEKDAYS.indexOf(d.day);
         if (d.offer?.type !== "task" || d.offer.taskId !== taskId || day < today) continue;
@@ -953,12 +953,12 @@ export class WorkWeekRun {
   }
 
   /**
-   * What a coworker says about chained tasks that involve them and cannot be taken from them yet:
+   * What a colleague says about chained tasks that involve them and cannot be taken from them yet:
    * what has to be finished first, or where to accept the task (SCR-360).
    */
-  chainHints(coworkerId: string): string[] {
-    const keys = new Set(this.personKeyOf(coworkerId));
-    const own = this.files.setup.coworkerPlacements.find((c) => c.id === coworkerId);
+  chainHints(colleagueId: string): string[] {
+    const keys = new Set(this.personKeyOf(colleagueId));
+    const own = this.files.setup.colleaguePlacements.find((c) => c.id === colleagueId);
     const today = own?.days[this.today().day % WEEKDAYS.length]?.offer;
     const offersToday = today?.type === "task" ? today.taskId : undefined;
     const attempts = [...this.attempts.values()];
@@ -1049,7 +1049,7 @@ export class WorkWeekRun {
   dayReport(day: number): DayReport | undefined {
     const bank = this.files.taskBank;
     const report = dayReport(
-      this.variantRules,
+      this.scenarioRules,
       {
         names: goalNames(this.files),
         reputation: this.reputation,
@@ -1088,7 +1088,7 @@ export class WorkWeekRun {
   /** Sends today's midday check-in once, when the time has come and the day is not on track. */
   private checkIn(): void {
     const { day, minute } = this.today();
-    const at = objectiveDay(this.variantRules, day)?.checkIn?.at;
+    const at = objectiveDay(this.scenarioRules, day)?.checkIn?.at;
     if (at === undefined || this.checkedIn.has(day) || minute < minutesOf(at)) return;
     this.checkedIn.add(day);
     const report = this.dayReport(day);
@@ -1104,17 +1104,17 @@ export class WorkWeekRun {
   /** Times help was used in this run. */
   helpUses = 0;
 
-  /** Help cooldown in in-game minutes (the variant's `helpCooldownHours`, default 2 h). */
+  /** Help cooldown in in-game minutes (the scenario's `helpCooldownHours`, default 2 h). */
   readonly helpCooldownMinutes: number;
 
   /** True when the run has this perk (SCR-1290). */
   hasPerk(id: PerkId): boolean {
-    return this.variantRules.perks?.includes(id) ?? false;
+    return this.scenarioRules.perks?.includes(id) ?? false;
   }
 
   /** The tooltip of a button that needs a perk this run could have had and does not. */
   perkLock(id: PerkId): string | undefined {
-    const name = this.variantRules.lockedPerks?.[id];
+    const name = this.scenarioRules.lockedPerks?.[id];
     return name === undefined ? undefined : `Unlocks with perk: ${name}`;
   }
 
@@ -1143,9 +1143,9 @@ export class WorkWeekRun {
     return this.entered.has(`${floorId}/${spaceId}`);
   }
 
-  /** What a coworker has for the player today, whether or not it is on offer yet (Early Word). */
-  todaysOffers(coworkerId: string): string[] {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  /** What a colleague has for the player today, whether or not it is on offer yet (Early Word). */
+  todaysOffers(colleagueId: string): string[] {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     const today = c?.days[this.today().day % WEEKDAYS.length];
     if (!today) return [];
     const { offer, meetingOffer } = today;
@@ -1520,9 +1520,9 @@ export class WorkWeekRun {
     if (mark !== undefined) this.think({ topic: "reputation", mark });
   }
 
-  /** The Reputation the run must not fall below; 0 unless the variant says (SCR-1450). */
+  /** The Reputation the run must not fall below; 0 unless the scenario says (SCR-1450). */
   get minReputation(): number {
-    return this.variantRules.minReputation ?? 0;
+    return this.scenarioRules.minReputation ?? 0;
   }
 
   /** True once Reputation has been below {@link minReputation}: the run is over. */
@@ -1578,7 +1578,7 @@ export class WorkWeekRun {
         this.delivered.add(e.id);
         // An invitation to a meeting the seed did not pick is never sent (content-formats "Runtime").
         if (e.meetingCandidateId !== undefined && !this.meeting(e.meetingCandidateId)) continue;
-        // Already answered through a coworker: the invitation has nothing left to offer.
+        // Already answered through a colleague: the invitation has nothing left to offer.
         const rsvp = this.meetingStates.get(e.meetingCandidateId ?? "")?.rsvp;
         const answered = rsvp === "accepted" || rsvp === "removed";
         if (answered && (e.offers ?? []).length === 0) continue;
@@ -1592,7 +1592,7 @@ export class WorkWeekRun {
     return fresh;
   }
 
-  /** Invitations to meetings that no email or coworker offers (SCR-290). */
+  /** Invitations to meetings that no email or colleague offers (SCR-290). */
   private deliverAutomatic(now: number, fresh: InboxMessage[]): void {
     for (const m of this.meetings) {
       const id = m.invitationId;
@@ -1762,10 +1762,10 @@ export class WorkWeekRun {
     return this.respond(id, accept, from);
   }
 
-  /** The same for the meeting a coworker offers today (SCR-290). */
-  respondToMeetingOffer(coworkerId: string, accept: boolean): boolean {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
-    const m = c ? this.coworkerMeeting(c) : undefined;
+  /** The same for the meeting a colleague offers today (SCR-290). */
+  respondToMeetingOffer(colleagueId: string, accept: boolean): boolean {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+    const m = c ? this.colleagueMeeting(c) : undefined;
     if (!c || !m) return false;
     return this.respond(m.id, accept, this.personOf(c).person?.name ?? c.id);
   }
@@ -1801,8 +1801,8 @@ export class WorkWeekRun {
     return true;
   }
 
-  /** The meeting a coworker offers today, while it can still be accepted. */
-  private coworkerMeeting(c: CoworkerPlacement): Meeting | undefined {
+  /** The meeting a colleague offers today, while it can still be accepted. */
+  private colleagueMeeting(c: ColleaguePlacement): Meeting | undefined {
     const { day } = this.today();
     const entry = c.days[day % WEEKDAYS.length]?.meetingOffer;
     if (!entry || !this.gateOpen(entry.reputation)) return undefined;
@@ -2209,9 +2209,9 @@ export class WorkWeekRun {
     return { sudoku: { ...sudoku, seconds: seconds ?? GAME_SECONDS, elapsed: 0 } };
   }
 
-  /** The room number (or name) a coworker sits in, if the plan labels it. */
-  roomOf(coworkerId: string): string | undefined {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  /** The room number (or name) a colleague sits in, if the plan labels it. */
+  roomOf(colleagueId: string): string | undefined {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     return c ? this.roomLabels.get(`${c.floorId}/${c.spaceId}`) : undefined;
   }
 
@@ -2269,12 +2269,12 @@ export class WorkWeekRun {
     return a.game?.progress !== undefined || (a.sudoku?.elapsed ?? 0) > 0;
   }
 
-  /** Active quiz and minigame tasks this coworker gave, for "Start now" in their dialog. */
-  startableFrom(coworkerId: string): TaskAttempt[] {
+  /** Active quiz and minigame tasks this colleague gave, for "Start now" in their dialog. */
+  startableFrom(colleagueId: string): TaskAttempt[] {
     return this.activeAttempts().filter(
       (a) =>
-        a.offer.source === "coworker" &&
-        a.offer.coworkerId === coworkerId &&
+        a.offer.source === "colleague" &&
+        a.offer.colleagueId === colleagueId &&
         (a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined),
     );
   }
@@ -2306,7 +2306,7 @@ export class WorkWeekRun {
   /** Where today stands on leaving work early; undefined when the day does not offer it. */
   goHome(): GoHome | undefined {
     const { day, minute } = this.today();
-    const entry = objectiveDay(this.variantRules, day);
+    const entry = objectiveDay(this.scenarioRules, day);
     if (!entry?.goHome) return undefined;
     const report = this.dayReport(day);
     const finished = this.finishedTaskIds();
@@ -2350,7 +2350,7 @@ export class WorkWeekRun {
 
   // --- Endings (SCR-572) ---
 
-  /** The ending the run has earned so far; undefined when the scenario has no endings. */
+  /** The ending the run has earned so far; undefined when the world has no endings. */
   ending(): Ending | undefined {
     if (!this.files.endings) return undefined;
     const bank = this.files.taskBank;
@@ -2491,7 +2491,7 @@ export class WorkWeekRun {
 
   // --- Fetch tasks (SCR-190) ---
 
-  /** Placement ids of the pickups some task of the scenario names (objects bound to a fetch). */
+  /** Placement ids of the pickups some task of the world names (objects bound to a fetch). */
   pickupIds(): Set<string> {
     const keys = new Set<string>();
     for (const t of this.tasks.values()) {
@@ -2553,16 +2553,16 @@ export class WorkWeekRun {
     return act.type === "fetch" ? act.itemImageId : undefined;
   }
 
-  /** Turns in every carried item addressed to `coworkerId`; returns the finished attempts. */
-  turnIn(coworkerId: string): TaskAttempt[] {
-    const keys = new Set(this.personKeyOf(coworkerId));
+  /** Turns in every carried item addressed to `colleagueId`; returns the finished attempts. */
+  turnIn(colleagueId: string): TaskAttempt[] {
+    const keys = new Set(this.personKeyOf(colleagueId));
     const done = this.carried().filter((a) => {
       const act = a.offer.task.activity;
       return act.type === "fetch" && keys.has(act.recipientKey) && this.canProgress(a);
     });
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     const name = this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name;
-    for (const a of done) this.deliverItem(a, name ?? coworkerId);
+    for (const a of done) this.deliverItem(a, name ?? colleagueId);
     return done;
   }
 
@@ -2612,9 +2612,9 @@ export class WorkWeekRun {
     this.finish(a, 1, "done");
   }
 
-  private personKeyOf(coworkerId: string): string[] {
+  private personKeyOf(colleagueId: string): string[] {
     return this.files.setup.personBindings
-      .filter((b) => b.coworkerId === coworkerId)
+      .filter((b) => b.colleagueId === colleagueId)
       .map((b) => b.key);
   }
 
@@ -2625,13 +2625,13 @@ export class WorkWeekRun {
     );
   }
 
-  private slot(c: CoworkerPlacement): { day: number; key: string } {
+  private slot(c: ColleaguePlacement): { day: number; key: string } {
     const { day } = this.today();
     return { day, key: `${c.id}/${String(day)}` };
   }
 
-  /** The coworker's task offer for today (created once), if any. */
-  private coworkerOffer(c: CoworkerPlacement): Offer | undefined {
+  /** The colleague's task offer for today (created once), if any. */
+  private colleagueOffer(c: ColleaguePlacement): Offer | undefined {
     const { day, key } = this.slot(c);
     const entry = c.days[day % WEEKDAYS.length]?.offer;
     if (entry?.type !== "task") return undefined;
@@ -2650,8 +2650,8 @@ export class WorkWeekRun {
       id: key,
       task,
       deadline: this.graced(entry.deadline),
-      source: "coworker",
-      coworkerId: c.id,
+      source: "colleague",
+      colleagueId: c.id,
       origin: this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? "",
       status: "open",
     };
@@ -2660,7 +2660,7 @@ export class WorkWeekRun {
   }
 
   /** Today's work conversation prompt, frozen once offered; undefined when none is left. */
-  private conversation(c: CoworkerPlacement): { prompt: DialoguePrompt; ep: number } | undefined {
+  private conversation(c: ColleaguePlacement): { prompt: DialoguePrompt; ep: number } | undefined {
     const { day, key } = this.slot(c);
     const entry = c.days[day % WEEKDAYS.length]?.offer;
     if (entry?.type !== "conversation" || this.talked.has(key) || !this.gateOpen(entry.reputation))
@@ -2688,31 +2688,31 @@ export class WorkWeekRun {
   }
 
   /** The availability badge: task offer, work conversation, or ambient chat. */
-  badge(coworkerId: string): BadgeKind {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  badge(colleagueId: string): BadgeKind {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     if (!c) return "ambient";
-    const offer = this.coworkerOffer(c);
+    const offer = this.colleagueOffer(c);
     if (offer?.status === "open" && this.canAccept(offer.id)) return "task";
-    if (this.coworkerMeeting(c)) return "meeting";
+    if (this.colleagueMeeting(c)) return "meeting";
     if (this.today().minute < DAY_END && this.conversation(c)) return "conversation";
     return "ambient";
   }
 
   /** The work talk the panel offers beside a meeting invitation or on its own. */
-  private openConversation(c: CoworkerPlacement, badge: BadgeKind) {
+  private openConversation(c: ColleaguePlacement, badge: BadgeKind) {
     return this.today().minute < DAY_END && badge !== "task" ? this.conversation(c) : undefined;
   }
 
-  /** Everything the coworker panel shows (the ambient line comes from {@link nextAmbient}). */
-  view(coworkerId: string): CoworkerView | undefined {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  /** Everything the colleague panel shows (the ambient line comes from {@link nextAmbient}). */
+  view(colleagueId: string): ColleagueView | undefined {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     if (!c) return undefined;
     const { person, personality } = this.personOf(c);
-    const badge = this.badge(coworkerId);
+    const badge = this.badge(colleagueId);
     const conv = this.openConversation(c, badge);
-    const meeting = this.coworkerMeeting(c);
-    const offer = this.coworkerOffer(c);
-    const keys = new Set(this.personKeyOf(coworkerId));
+    const meeting = this.colleagueMeeting(c);
+    const offer = this.colleagueOffer(c);
+    const keys = new Set(this.personKeyOf(colleagueId));
     const talkTasks = this.activeAttempts().filter((a) => {
       const act = a.offer.task.activity;
       return act.type === "talk" && keys.has(act.personKey);
@@ -2740,16 +2740,16 @@ export class WorkWeekRun {
     };
   }
 
-  /** Who the coworker dialog is about: the portrait header's facts. */
+  /** Who the colleague dialog is about: the portrait header's facts. */
   private identity(
-    c: CoworkerPlacement,
-    person: ScenarioFiles["peopleBank"]["people"][number] | undefined,
+    c: ColleaguePlacement,
+    person: WorldFiles["peopleBank"]["people"][number] | undefined,
   ): { name: string; title: string; look: PersonLookInput | undefined } {
     return { name: person?.name ?? c.id, title: person?.title ?? "", look: person?.person };
   }
 
   /** Reward chance (percent) of each choice today, with the help boost if help was used. */
-  private oddsOf(c: CoworkerPlacement, prompt: DialoguePrompt): Record<string, number> {
+  private oddsOf(c: ColleaguePlacement, prompt: DialoguePrompt): Record<string, number> {
     const boost = this.promptBoost.get(this.slot(c).key) ?? 0;
     const odds: Record<string, number> = {};
     for (const ch of prompt.choices) {
@@ -2758,8 +2758,8 @@ export class WorkWeekRun {
     return odds;
   }
 
-  /** Today's and the coming days' Reputation requirements with this coworker, in day order. */
-  private gates(c: CoworkerPlacement): ReputationGate[] {
+  /** Today's and the coming days' Reputation requirements with this colleague, in day order. */
+  private gates(c: ColleaguePlacement): ReputationGate[] {
     const first = this.today().day % WEEKDAYS.length;
     const names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
     return c.days.slice(first).flatMap((d, i) => {
@@ -2783,7 +2783,7 @@ export class WorkWeekRun {
    * table, else the next closed one (which the hint names).
    */
   private shownGate(
-    c: CoworkerPlacement,
+    c: ColleaguePlacement,
     onTable: boolean,
   ): { gate: ReputationGate | undefined; closed: ReputationGate | undefined } {
     const gates = this.gates(c);
@@ -2810,8 +2810,8 @@ export class WorkWeekRun {
    * prompt by a random 5 to 25 points. Starts the cooldown. Once per prompt.
    * Returns the boost, or undefined when nothing happened.
    */
-  helpPrompt(coworkerId: string): number | undefined {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  helpPrompt(colleagueId: string): number | undefined {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     if (!c || this.today().minute >= DAY_END || !this.help.ready) return undefined;
     if (!this.conversation(c)) return undefined;
     const { key } = this.slot(c);
@@ -2823,8 +2823,8 @@ export class WorkWeekRun {
     return boost;
   }
 
-  private personOf(c: CoworkerPlacement): {
-    person: ScenarioFiles["peopleBank"]["people"][number] | undefined;
+  private personOf(c: ColleaguePlacement): {
+    person: WorldFiles["peopleBank"]["people"][number] | undefined;
     personality: { label: string; color: string };
   } {
     const person = this.files.peopleBank.people.find((p) => p.id === c.personId);
@@ -2832,18 +2832,18 @@ export class WorkWeekRun {
     return { person, personality: personalityLook(p) };
   }
 
-  /** The coworker's next ambient line, from a stream of its own (it changes no other draw). */
-  nextAmbient(coworkerId: string): DialogueLine | undefined {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  /** The colleague's next ambient line, from a stream of its own (it changes no other draw). */
+  nextAmbient(colleagueId: string): DialogueLine | undefined {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     return c ? this.ambientLine(c) : undefined;
   }
 
   /**
-   * The coworker's greeting for today, drawn from their own pools or their personality's on a stream of the run seed and the
+   * The colleague's greeting for today, drawn from their own pools or their personality's on a stream of the run seed and the
    * day (no LLM, SCR-170); undefined when they do not greet or have no greeting pool.
    */
-  greetingLine(coworkerId: string): DialogueLine | undefined {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  greetingLine(colleagueId: string): DialogueLine | undefined {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     if (!c?.greets) return undefined;
     const { person } = this.personOf(c);
     const pools = greetingPoolsFor(this.files.dialogueBank, person);
@@ -2855,7 +2855,7 @@ export class WorkWeekRun {
     return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
   }
 
-  private ambientLine(c: CoworkerPlacement): DialogueLine | undefined {
+  private ambientLine(c: ColleaguePlacement): DialogueLine | undefined {
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === c.ambientPoolId);
     const n = this.ambientCount.get(c.id) ?? 0;
     this.ambientCount.set(c.id, n + 1);
@@ -2872,8 +2872,8 @@ export class WorkWeekRun {
    * (clamped), retires the
    * prompt for the run, earns the conversation's EP and returns a follow-up line.
    */
-  answerPrompt(coworkerId: string, choiceId: string): TalkReply | undefined {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  answerPrompt(colleagueId: string, choiceId: string): TalkReply | undefined {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     if (!c || this.talkingIsOver()) return undefined;
     const conv = this.conversation(c);
     const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
@@ -2895,7 +2895,7 @@ export class WorkWeekRun {
     const line = this.lineOf(pool?.lines, `follow:${key}`);
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners)
-      fn({ coworkerId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
+      fn({ colleagueId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
     const ids = choice.reward.unlock ?? [];
     const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
     this.changed();
@@ -2909,7 +2909,7 @@ export class WorkWeekRun {
     return this.lost || this.today().minute >= DAY_END;
   }
 
-  /** Confirms a talk task's objective with its coworker (separate from the daily slot). */
+  /** Confirms a talk task's objective with its colleague (separate from the daily slot). */
   confirmTalk(attemptId: string): boolean {
     const a = this.attempts.get(attemptId);
     if (!this.canProgress(a) || a.offer.task.activity.type !== "talk") return false;
@@ -2919,11 +2919,11 @@ export class WorkWeekRun {
 
   // --- People the player has seen (SCR-670) ---
 
-  /** Notes coworkers the player shares a room with; their personality type is then known. */
-  see(coworkerIds: Iterable<string>): void {
+  /** Notes colleagues the player shares a room with; their personality type is then known. */
+  see(colleagueIds: Iterable<string>): void {
     let added = false;
-    for (const id of coworkerIds) {
-      const c = this.files.setup.coworkerPlacements.find((x) => x.id === id);
+    for (const id of colleagueIds) {
+      const c = this.files.setup.colleaguePlacements.find((x) => x.id === id);
       if (!c || this.seen.has(c.personId)) continue;
       this.seen.add(c.personId);
       added = true;
@@ -2931,88 +2931,88 @@ export class WorkWeekRun {
     if (added) this.changed();
   }
 
-  /** The coworker's personality type, or undefined while the player has not seen them. */
-  knownPersonality(coworkerId: string): PersonalityLook | undefined {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+  /** The colleague's personality type, or undefined while the player has not seen them. */
+  knownPersonality(colleagueId: string): PersonalityLook | undefined {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     return c && this.seen.has(c.personId) ? this.personOf(c).personality : undefined;
   }
 
   // --- Social capital (round-3 item 37, SCR-090) ---
 
   /**
-   * "Test social interaction" awards coworker `coworkerId` has given this run (0..3: the circles
+   * "Test social interaction" awards colleague `colleagueId` has given this run (0..3: the circles
    * over their head). AI chat awards do not count here (SCR-671).
    */
-  socialCount(coworkerId: string): number {
-    return this.socialAwards.filter((a) => a.coworkerId === coworkerId && a.source === "test")
+  socialCount(colleagueId: string): number {
+    return this.socialAwards.filter((a) => a.colleagueId === colleagueId && a.source === "test")
       .length;
   }
 
-  /** Scored social questions per coworker in a run: one more with Networker. */
+  /** Scored social questions per colleague in a run: one more with Networker. */
   get socialCap(): number {
     return SOCIAL_AWARD_CAP + (this.hasPerk("networker") ? 1 : 0);
   }
 
-  /** True once today's chat with this coworker has been scored. */
-  chatScoredToday(coworkerId: string): boolean {
+  /** True once today's chat with this colleague has been scored. */
+  chatScoredToday(colleagueId: string): boolean {
     const { day } = this.today();
     return this.socialAwards.some(
-      (a) => a.coworkerId === coworkerId && a.source === "llm" && a.day === day,
+      (a) => a.colleagueId === colleagueId && a.source === "llm" && a.day === day,
     );
   }
 
-  /** True while an AI chat with this coworker can still be scored today. */
-  canAwardSocial(coworkerId: string): boolean {
-    return !this.chatScoredToday(coworkerId);
+  /** True while an AI chat with this colleague can still be scored today. */
+  canAwardSocial(colleagueId: string): boolean {
+    return !this.chatScoredToday(colleagueId);
   }
 
-  /** The person and personality behind a coworker, for their social capital ranges. */
+  /** The person and personality behind a colleague, for their social capital ranges. */
   private socialOf(
-    coworkerId: string,
+    colleagueId: string,
     byResult = false,
   ): { person: Person | undefined; preset: Partial<SocialRanges> } {
-    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
     const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
     const type = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
     return { person, preset: socialPreset(person, type, byResult) };
   }
 
   /**
-   * The coworker's three preset ranges per axis (defaults where the people bank gives none).
+   * The colleague's three preset ranges per axis (defaults where the people bank gives none).
    * `byResult`: for a question whose answers say how they land, good, okay and poor.
    */
-  socialRanges(coworkerId: string, byResult = false): SocialRanges {
-    return presetRanges(this.socialOf(coworkerId, byResult).preset);
+  socialRanges(colleagueId: string, byResult = false): SocialRanges {
+    return presetRanges(this.socialOf(colleagueId, byResult).preset);
   }
 
   /**
-   * Per axis, the lowest to the highest the coworker's questions can give: the range an AI chat
+   * Per axis, the lowest to the highest the colleague's questions can give: the range an AI chat
    * with them is scored in (SCR-873).
    */
-  socialSpan(coworkerId: string): Record<SocialAxis, SocialRange> {
+  socialSpan(colleagueId: string): Record<SocialAxis, SocialRange> {
     const pool = socialQuestionsFor(
       this.files.socialQuestionBank?.questions ?? [],
-      this.socialOf(coworkerId).person,
+      this.socialOf(colleagueId).person,
     );
     const kinds = new Set(pool.map(hasResults));
     if (kinds.size === 0) kinds.add(false);
-    return spanOf([...kinds].map((byResult) => this.socialRanges(coworkerId, byResult)));
+    return spanOf([...kinds].map((byResult) => this.socialRanges(colleagueId, byResult)));
   }
 
-  /** What the coworker said to the player's latest answer, if the bank gives that answer a reply. */
-  socialReply(coworkerId: string): string | undefined {
+  /** What the colleague said to the player's latest answer, if the bank gives that answer a reply. */
+  socialReply(colleagueId: string): string | undefined {
     const last = this.socialAwards.findLast(
-      (a) => a.coworkerId === coworkerId && a.question,
+      (a) => a.colleagueId === colleagueId && a.question,
     )?.question;
     return this.files.socialQuestionBank?.questions
       .find((q) => q.id === last?.id)
       ?.answers.find((a) => a.id === last?.answerId)?.reply;
   }
 
-  /** The player's messages that earned this coworker's earlier LLM awards (anti-spam context). */
-  socialTexts(coworkerId: string): string[] {
+  /** The player's messages that earned this colleague's earlier LLM awards (anti-spam context). */
+  socialTexts(colleagueId: string): string[] {
     return this.socialAwards
-      .filter((a) => a.coworkerId === coworkerId && a.text !== undefined)
+      .filter((a) => a.colleagueId === colleagueId && a.text !== undefined)
       .map((a) => a.text ?? "");
   }
 
@@ -3036,22 +3036,22 @@ export class WorkWeekRun {
   /**
    * "Test social interaction" (no LLM): answer `answerIndex` (0..2) of {@link socialQuestion}
    * rolls the award from the preset range that answer is mapped to, with a stream seeded by the
-   * run seed; applies it and returns it. Undefined once the coworker has awarded three times.
+   * run seed; applies it and returns it. Undefined once the colleague has awarded three times.
    */
-  testSocial(coworkerId: string, answerIndex: number): SocialAward | undefined {
-    const asked = this.socialQuestion(coworkerId);
+  testSocial(colleagueId: string, answerIndex: number): SocialAward | undefined {
+    const asked = this.socialQuestion(colleagueId);
     if (!asked) return undefined;
     const answer = asked.question.answers[answerIndex];
     if (!answer) return undefined;
-    const n = this.socialCount(coworkerId);
+    const n = this.socialCount(colleagueId);
     const ranges = rangesFor(
-      this.socialRanges(coworkerId, hasResults(asked.question)),
+      this.socialRanges(colleagueId, hasResults(asked.question)),
       asked.rangeOf[answerIndex] ?? 0,
     );
-    const scores = rollScores(ranges, this.rng(`social:${coworkerId}:${String(n)}`));
+    const scores = rollScores(ranges, this.rng(`social:${colleagueId}:${String(n)}`));
     const { day } = this.today();
     return this.recordSocial({
-      coworkerId,
+      colleagueId,
       day,
       minute: this.now,
       source: "test",
@@ -3062,40 +3062,40 @@ export class WorkWeekRun {
   }
 
   /**
-   * The question "Test social interaction" asks next (SCR-160): drawn from the scenario's social
-   * question bank on the run seed: the coworker's own questions, else their type's, else the ones
+   * The question "Test social interaction" asks next (SCR-160): drawn from the world's social
+   * question bank on the run seed: the colleague's own questions, else their type's, else the ones
    * for anyone (SCR-800). An answer rolls from the range its result names, else from one by chance.
-   * Undefined for an unknown coworker or once they have awarded three times.
+   * Undefined for an unknown colleague or once they have awarded three times.
    */
-  socialQuestion(coworkerId: string): AskedSocialQuestion | undefined {
-    if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
-    const n = this.socialCount(coworkerId);
+  socialQuestion(colleagueId: string): AskedSocialQuestion | undefined {
+    if (!this.files.setup.colleaguePlacements.some((c) => c.id === colleagueId)) return undefined;
+    const n = this.socialCount(colleagueId);
     if (n >= this.socialCap) return undefined;
     return askSocialQuestion(
       socialQuestionsFor(
         this.files.socialQuestionBank?.questions ?? [],
-        this.socialOf(coworkerId).person,
+        this.socialOf(colleagueId).person,
       ),
       n,
-      this.rng(`socialq:${coworkerId}`),
-      this.rng(`socialmap:${coworkerId}:${String(n)}`),
+      this.rng(`socialq:${colleagueId}`),
+      this.rng(`socialmap:${colleagueId}:${String(n)}`),
     );
   }
 
   /**
    * Applies an LLM score of the player's message `text` (already validated): the anti-halo guard,
-   * then the coworker's span. An all-zero score is "not enough to judge" and leaves today's chat
-   * open. Undefined when today's chat with this coworker was already scored or the score was
+   * then the colleague's span. An all-zero score is "not enough to judge" and leaves today's chat
+   * open. Undefined when today's chat with this colleague was already scored or the score was
    * neutral.
    */
-  awardSocial(coworkerId: string, scores: SocialScores, text: string): SocialAward | undefined {
-    if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
-    if (!this.canAwardSocial(coworkerId)) return undefined;
-    const ranges = this.socialSpan(coworkerId);
+  awardSocial(colleagueId: string, scores: SocialScores, text: string): SocialAward | undefined {
+    if (!this.files.setup.colleaguePlacements.some((c) => c.id === colleagueId)) return undefined;
+    if (!this.canAwardSocial(colleagueId)) return undefined;
+    const ranges = this.socialSpan(colleagueId);
     const s = boundScores(dampenHalo(scores), ranges);
     if (SOCIAL_AXES.every((a) => s[a] === 0)) return undefined;
     return this.recordSocial({
-      coworkerId,
+      colleagueId,
       day: this.today().day,
       minute: this.now,
       source: "llm",

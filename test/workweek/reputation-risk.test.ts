@@ -1,22 +1,22 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadPackage, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
+import { loadPackage, WorkWeekRun, type WorldFiles } from "../../src/workweek";
 
-const DIR = "content/test/full-scenario-test/";
-let cached: ScenarioFiles | undefined;
-function files(): ScenarioFiles {
+const DIR = "content/test/full-world-test/";
+let cached: WorldFiles | undefined;
+function files(): WorldFiles {
   if (cached) return cached;
   const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "full-scenario-test.scnr",
+    "full-world-test.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
     },
   );
-  if (!r.scenario) throw new Error("fixture");
-  cached = r.scenario.files;
+  if (!r.world) throw new Error("fixture");
+  cached = r.world.files;
   return cached;
 }
 

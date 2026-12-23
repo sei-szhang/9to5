@@ -5,7 +5,7 @@
  * takes its own scale as --ui-scale, which its zoom and its own lengths read (SCR-1462); dialogs,
  * menus and minigames keep the master.
  */
-.play :is(.avatarhud, .tracker) {
+.play :is(.characterhud, .tracker) {
   --ui-scale: var(--ui-tl, 1);
 }
 .play .play__corner {
@@ -23,7 +23,7 @@
 }
 .play
   :is(
-    .avatarhud,
+    .characterhud,
     .tracker,
     .play__corner,
     .chatwin,
@@ -189,32 +189,32 @@
   }
 
   /* Top left: the same three columns, narrow; social capital keeps its names, not numbers. */
-  .avatarhud {
-    /* Tall enough for two 24 px targets beside the avatar (SCR-1220). */
+  .characterhud {
+    /* Tall enough for two 24 px targets beside the character (SCR-1220). */
     --hud-h: max(3.25rem, calc(50px / var(--ui-scale, 1)));
     top: var(--space-2);
     left: var(--space-2);
     gap: var(--space-1);
   }
-  .avatarhud__stats {
+  .characterhud__stats {
     gap: 6px;
     padding: 2px var(--space-1);
     font-size: var(--text-xs);
   }
-  .avatarhud__main {
+  .characterhud__main {
     gap: 0;
     min-width: 4.25rem;
   }
-  .avatarhud__pts {
+  .characterhud__pts {
     gap: var(--space-2);
     white-space: nowrap;
   }
-  .avatarhud .socialbars--hud {
+  .characterhud .socialbars--hud {
     grid-auto-columns: 2.5rem;
     column-gap: 6px;
     row-gap: 2px;
   }
-  .avatarhud .socialbars--hud :is(.statbar__value, .statbar__poles) {
+  .characterhud .socialbars--hud :is(.statbar__value, .statbar__poles) {
     display: none;
   }
 
@@ -269,10 +269,10 @@
   .play__clock-bar {
     height: 5px;
   }
-  .avatarhud__side {
+  .characterhud__side {
     gap: calc(2px / var(--ui-scale, 1));
   }
-  .avatarhud__side :is(.mailicon, .play__icon-button) {
+  .characterhud__side :is(.mailicon, .play__icon-button) {
     width: calc(24px / var(--ui-scale, 1));
     height: calc(24px / var(--ui-scale, 1));
   }

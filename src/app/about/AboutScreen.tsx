@@ -35,7 +35,7 @@ const ABOUT =
 
 /** Which AI made which assets (also in the README). */
 const AI_CREDITS: readonly (readonly [string, string])[] = [
-  ["Claude", "Code, scenarios, 3D models, pictures, sound effects; Paper Trail and Window Seat"],
+  ["Claude", "Code, worlds, 3D models, pictures, sound effects; Paper Trail and Window Seat"],
   [
     "ChatGPT",
     "Clock In, First Light, Coffee Before the Elevator and The Door Ajar; synthetic test floor plans",

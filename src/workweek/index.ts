@@ -1,7 +1,7 @@
 /** Public API of `workweek`: Work Week content loading, validation and run rules (SCR-033). */
 export * from "./types";
 export { bundledSchemas, checkDocument, latestVersion, schemaFor } from "./schemas";
-export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
+export { loadWorldFiles, type FileReader, type LoadedFiles } from "./load";
 export * from "./package";
 export * from "./thoughts";
 export * from "./perks";
@@ -10,32 +10,32 @@ export { checkAccess, explorableRooms, type RoomRef } from "./access-check";
 export { collectiblesOf, collectibleSpot, completeSets } from "./collectibles";
 export * from "./autoplay";
 export { planWeek, reachability } from "./rehearse";
-export { checkScenario, indexPlan, puzzlePool, requireCycles, triviaPool } from "./check";
+export { checkWorld, indexPlan, puzzlePool, requireCycles, triviaPool } from "./check";
 export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from "./furnish";
 export {
-  buildScenarioWorld,
+  buildOffice,
   startSpawn,
   floorPictures,
   entranceSpot,
   roomCenter,
-  COWORKER_REACH_M,
+  COLLEAGUE_REACH_M,
   type RoomEntrance,
-  type PlacedCoworker,
+  type PlacedColleague,
   type PlacedFurnishing,
-  type ScenarioWorld,
-} from "./world";
+  type BuiltOffice,
+} from "./office";
 export {
   checkReferences,
-  formatScenarioProblem,
+  formatWorldProblem,
   isError,
   loadPackage,
-  loadScenario,
+  loadWorld,
   type LoadOptions,
   resolveFinishes,
   type Finishes,
-  type Scenario,
-  type ScenarioLoad,
-} from "./scenario";
+  type World,
+  type WorldLoad,
+} from "./world";
 export * from "./greeting";
 export * from "./social";
 export { upgradeAxisNames } from "./axis-names";
@@ -63,7 +63,7 @@ export {
   type EpicView,
   type Earning,
   type RunSnapshot,
-  type CoworkerView,
+  type ColleagueView,
   type CalendarEntry,
   type InboxMessage,
   type MeetingState,
@@ -89,7 +89,7 @@ export {
   stopPoint,
   Walkers,
   WALK_CONFIG,
-  type CoworkerPose,
+  type ColleaguePose,
   type Departure,
   type WalkObstacle,
 } from "./walking";
@@ -98,7 +98,7 @@ export {
   DIFFICULTIES,
   type BonusGoal,
   type CarryOver,
-  type Difficulty as VariantDifficulty,
+  type Difficulty as ScenarioDifficulty,
   type Goal,
   type Limit,
   type ObjectiveDay,

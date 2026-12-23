@@ -8,7 +8,7 @@ import {
   isFilled,
   setCell,
   type Board,
-  type CoworkerView,
+  type ColleagueView,
   swatchBackground,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
@@ -20,7 +20,7 @@ import {
   type DialoguePrompt,
   type AskedSocialQuestion,
 } from "../workweek";
-import { Avatar } from "./Avatar";
+import { Character } from "./Character";
 import { Clock, TimeUp } from "./minigames/Clock";
 import { GameResult, Minigame } from "./minigames/Minigame";
 import { useGameSound } from "./sound/context";
@@ -133,11 +133,11 @@ export function CollectiblePanel(props: {
   );
 }
 
-/** The coworker's portrait with name and title, as on the character sheet (SCR-303). */
-function PersonHeader({ view }: { readonly view: CoworkerView }): JSX.Element {
+/** The colleague's portrait with name and title, as on the character sheet (SCR-303). */
+function PersonHeader({ view }: { readonly view: ColleagueView }): JSX.Element {
   return (
     <div class="ww-person" data-testid="person-header">
-      <Avatar look={view.look} size={64} label={`Portrait of ${view.name}`} />
+      <Character look={view.look} size={64} label={`Portrait of ${view.name}`} />
       <div class="ww-person__who">
         <strong class="ww-person__name">{view.name}</strong>
         <span>{view.title}</span>
@@ -219,32 +219,32 @@ function ReputationBar(props: {
 }
 
 /**
- * Talking to a coworker (WW1.1-03, WW1.1-05): the availability badge with its text, the
+ * Talking to a colleague (WW1.1-03, WW1.1-05): the availability badge with its text, the
  * personality label beside its color, an ambient line, today's work conversation or task offer,
  * and a separate Confirm for an active talk task.
  */
-export function CoworkerPanel(props: {
+export function ColleaguePanel(props: {
   readonly run: WorkWeekRun;
-  readonly coworkerId: string;
+  readonly colleagueId: string;
   readonly onClose: () => void;
   /** Opens a task's window, from the "Start now" button. */
   readonly onStart: (attemptId: string) => void;
   /** An LLM is connected: social capital comes from chat, not the Test button (SCR-090). */
   readonly llmOn?: boolean;
 }): JSX.Element | null {
-  const { run, coworkerId } = props;
+  const { run, colleagueId } = props;
   useRun(run);
-  const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(coworkerId));
+  const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(colleagueId));
   const [reply, setReply] = useState<ReturnType<WorkWeekRun["answerPrompt"]>>();
   const [talkEp, setTalkEp] = useState(0);
-  const view = run.view(coworkerId);
+  const view = run.view(colleagueId);
   if (!view) return null;
   return (
     <Panel title={view.name} onClose={props.onClose} theme="person">
       <PersonHeader view={view} />
       {ambient ? <p class="ww-line">“{ambient.text}”</p> : null}
       <PersonTasks run={run} view={view} />
-      {run.chainHints(coworkerId).map((hint) => (
+      {run.chainHints(colleagueId).map((hint) => (
         <p key={hint} class="ww-gatehint" data-testid="chain-hint">
           {hint}
         </p>
@@ -284,18 +284,18 @@ export function CoworkerPanel(props: {
         </p>
       ) : null}
       {view.offer ? <OfferCard run={run} offer={view.offer} onPlay={props.onStart} /> : null}
-      <StartableTasks run={run} coworkerId={coworkerId} onStart={props.onStart} />
+      <StartableTasks run={run} colleagueId={colleagueId} onStart={props.onStart} />
       {view.meetingOffer ? (
         <InviteCard
           run={run}
           entry={view.meetingOffer}
-          onRespond={(accept) => run.respondToMeetingOffer(coworkerId, accept)}
+          onRespond={(accept) => run.respondToMeetingOffer(colleagueId, accept)}
         />
       ) : null}
       <SocialPanel
-        key={coworkerId}
+        key={colleagueId}
         run={run}
-        coworkerId={coworkerId}
+        colleagueId={colleagueId}
         name={view.name}
         llmOn={props.llmOn === true}
       />
@@ -303,10 +303,10 @@ export function CoworkerPanel(props: {
   );
 }
 
-/** Active tasks this coworker can finish (a talk, a delivery), and what finishing them unlocked. */
+/** Active tasks this colleague can finish (a talk, a delivery), and what finishing them unlocked. */
 function PersonTasks(props: {
   readonly run: WorkWeekRun;
-  readonly view: CoworkerView;
+  readonly view: ColleagueView;
 }): JSX.Element {
   const { run, view } = props;
   const [finished, setFinished] = useState<readonly TaskAttempt[]>([]);
@@ -353,12 +353,12 @@ function PersonTasks(props: {
 /** A work talk: the question, three answers with both outcomes, and the Help button. */
 function WorkTalkPrompt(props: {
   readonly run: WorkWeekRun;
-  readonly view: CoworkerView;
+  readonly view: ColleagueView;
   readonly onAnswer: (r: ReturnType<WorkWeekRun["answerPrompt"]>) => void;
 }): JSX.Element | null {
   const { run, view } = props;
   if (!view.prompt) return null;
-  const coworkerId = view.placement.id;
+  const colleagueId = view.placement.id;
   return (
     <div class="ww-prompt">
       <p>
@@ -377,7 +377,7 @@ function WorkTalkPrompt(props: {
             class="computer__button ww-choice"
             data-testid={`prompt-choice-${c.id}`}
             onClick={() => {
-              props.onAnswer(run.answerPrompt(coworkerId, c.id));
+              props.onAnswer(run.answerPrompt(colleagueId, c.id));
             }}
           >
             <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
@@ -391,7 +391,7 @@ function WorkTalkPrompt(props: {
         run={run}
         active={!view.promptHelped}
         effect="Raises the chance of the good outcome of every answer by a random amount."
-        onConfirm={() => run.helpPrompt(coworkerId)}
+        onConfirm={() => run.helpPrompt(colleagueId)}
       />
     </div>
   );
@@ -450,18 +450,18 @@ function OddsBar(props: {
 }
 
 /**
- * Tasks this coworker gave that can be played right here (SCR-641): a quiz or a minigame starts
+ * Tasks this colleague gave that can be played right here (SCR-641): a quiz or a minigame starts
  * from the dialog; one played at an object says where to go instead.
  */
 function StartableTasks(props: {
   readonly run: WorkWeekRun;
-  readonly coworkerId: string;
+  readonly colleagueId: string;
   readonly onStart: (attemptId: string) => void;
 }): JSX.Element {
   const { run } = props;
   return (
     <>
-      {run.startableFrom(props.coworkerId).map((a) => {
+      {run.startableFrom(props.colleagueId).map((a) => {
         const goTo = run.placeToGo(a);
         return (
           <div key={a.id} class="ww-offer" data-testid="accepted-task">
@@ -488,28 +488,28 @@ function StartableTasks(props: {
 }
 
 /**
- * Social capital with this coworker (SCR-090): the award counter (up to three circles), and
+ * Social capital with this colleague (SCR-090): the award counter (up to three circles), and
  * without an LLM the "Test social interaction" button, which asks a question from the social
  * question bank (SCR-160); the chosen answer rolls the award and the table shows the result (SCR-1193).
  */
 function SocialPanel(props: {
   readonly run: WorkWeekRun;
-  readonly coworkerId: string;
+  readonly colleagueId: string;
   readonly name: string;
   readonly llmOn: boolean;
 }): JSX.Element {
-  const { run, coworkerId } = props;
-  const count = run.socialCount(coworkerId);
+  const { run, colleagueId } = props;
+  const count = run.socialCount(colleagueId);
   const cap = run.socialCap;
   const left = cap - count;
-  const rolls = run.socialAwards.filter((a) => a.coworkerId === coworkerId);
+  const rolls = run.socialAwards.filter((a) => a.colleagueId === colleagueId);
   const [asking, setAsking] = useState(false);
   // The question just answered stays on screen with the pick marked, as a quiz question does.
   const [answered, setAnswered] = useState<{
     readonly question: AskedSocialQuestion["question"];
     readonly pick: string;
   }>();
-  const asked = run.socialQuestion(coworkerId);
+  const asked = run.socialQuestion(colleagueId);
   const live = asking ? asked?.question : undefined;
   const shown = live ?? answered?.question;
   return (
@@ -527,7 +527,7 @@ function SocialPanel(props: {
             : "No more questions this run"}
         </span>
       </p>
-      {props.llmOn ? <ChatHint run={run} coworkerId={coworkerId} name={props.name} /> : null}
+      {props.llmOn ? <ChatHint run={run} colleagueId={colleagueId} name={props.name} /> : null}
       {shown ? (
         <div data-testid={live ? "social-question" : "social-answered"}>
           <ChoiceQuestion
@@ -539,7 +539,7 @@ function SocialPanel(props: {
               disabled: !live,
               testId: `social-answer-${String(i)}`,
               onPick: () => {
-                run.testSocial(coworkerId, i);
+                run.testSocial(colleagueId, i);
                 setAnswered({ question: shown, pick: a.id });
                 setAsking(false);
               },
@@ -547,7 +547,7 @@ function SocialPanel(props: {
           />
         </div>
       ) : null}
-      {live ? null : <SocialReply text={run.socialReply(coworkerId)} />}
+      {live ? null : <SocialReply text={run.socialReply(colleagueId)} />}
       {live ? null : (
         <button
           type="button"
@@ -566,13 +566,13 @@ function SocialPanel(props: {
   );
 }
 
-/** With an LLM, whether today's chat with this coworker has counted. */
+/** With an LLM, whether today's chat with this colleague has counted. */
 function ChatHint(props: {
   readonly run: WorkWeekRun;
-  readonly coworkerId: string;
+  readonly colleagueId: string;
   readonly name: string;
 }): JSX.Element {
-  const counted = props.run.chatScoredToday(props.coworkerId);
+  const counted = props.run.chatScoredToday(props.colleagueId);
   return (
     <p class="ww-social__hint" data-testid="social-chat-hint">
       <span
@@ -586,7 +586,7 @@ function ChatHint(props: {
   );
 }
 
-/** What the coworker said to the latest answer, when the question gives that answer a reply. */
+/** What the colleague said to the latest answer, when the question gives that answer a reply. */
 function SocialReply(props: { readonly text: string | undefined }): JSX.Element | null {
   if (props.text === undefined) return null;
   return (
@@ -597,7 +597,7 @@ function SocialReply(props: { readonly text: string | undefined }): JSX.Element 
 }
 
 /**
- * Each roll with this coworker (SCR-791): one row per social capital, one column per interaction,
+ * Each roll with this colleague (SCR-791): one row per social capital, one column per interaction,
  * with the result only (SCR-1193).
  */
 function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Element {

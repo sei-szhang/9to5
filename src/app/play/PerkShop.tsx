@@ -7,7 +7,7 @@ import {
   offeredPerks,
   type OfferedPerk,
   type PerksConfig,
-  type ScenarioPackage,
+  type WorldPackage,
 } from "../../workweek";
 import {
   buyAllPerks,
@@ -17,20 +17,21 @@ import {
   refundAllPerks,
   refundPerk,
   toggleEquip,
-  type ScenarioProgress,
-} from "../scenarios";
+  type WorldProgress,
+} from "../worlds";
 
 /**
- * The perks element of a variant, when it sells perks; without a variant, of the first one that
+ * The perks element of a scenario, when it sells perks; without a scenario, of the first one that
  * does.
  */
 export function perksConfigOf(
-  pkg: ScenarioPackage | undefined,
+  pkg: WorldPackage | undefined,
   file: (name: string) => unknown,
-  variantId?: string,
+  scenarioId?: string,
 ): PerksConfig | undefined {
-  const variants = pkg?.variants.filter((v) => variantId === undefined || v.id === variantId) ?? [];
-  for (const v of variants) {
+  const scenarios =
+    pkg?.scenarios.filter((v) => scenarioId === undefined || v.id === scenarioId) ?? [];
+  for (const v of scenarios) {
     const path = v.config.perks;
     const config = path === undefined ? undefined : (file(path) as PerksConfig | undefined);
     if (config?.enabled) return config;
@@ -40,10 +41,10 @@ export function perksConfigOf(
 
 /** Equips or unequips a perk: the others of its tier come off. */
 export function equip(
-  progress: ScenarioProgress,
+  progress: WorldProgress,
   perk: OfferedPerk,
   offered: readonly OfferedPerk[],
-): ScenarioProgress {
+): WorldProgress {
   const peers = offered.filter((p) => p.tier === perk.tier).map((p) => p.id);
   return toggleEquip(progress, perk.id, peers);
 }
@@ -51,13 +52,13 @@ export function equip(
 /** The lobby's Perks popup (SCR-1291, SCR-1400): the EP to spend and the tree. */
 export function PerkShop(props: {
   readonly config: PerksConfig;
-  readonly progress: ScenarioProgress;
-  readonly onChange: (next: ScenarioProgress) => void;
+  readonly progress: WorldProgress;
+  readonly onChange: (next: WorldProgress) => void;
   /** Opens the help page; it gets the most EP the pool holds. */
   readonly onHelp: (max: number) => void;
 }): JSX.Element {
   const [progress, setProgress] = useState(props.progress);
-  const apply = (next: ScenarioProgress): void => {
+  const apply = (next: WorldProgress): void => {
     setProgress(next);
     props.onChange(next);
   };

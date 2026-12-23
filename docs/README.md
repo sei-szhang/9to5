@@ -1,8 +1,8 @@
 # Nine to Five (9to5): documentation
 
 Nine to Five is a browser game played in an office building: a five-day work week of tasks,
-coworkers, meetings and short minigames, ending in a score. The building and every piece of
-content are data files that an AI can write, so the app is an engine and a **scenario** is the
+colleagues, meetings and short minigames, ending in a score. The building and every piece of
+content are data files that an AI can write, so the app is an engine and a **world** is the
 game. It ships as one HTML file that runs offline.
 
 This page links every document in this folder. The specification is **version 2.1** (2026-12-23)
@@ -14,7 +14,7 @@ and is meant to be enough to build the whole application again.
 | --- | --- |
 | Play the game | [User manual](manual/user-manual.md), also shown in the app |
 | Understand what was built and how | [Requirements](spec/01-requirements.md), then [Architecture](spec/02-architecture.md) |
-| Write or change a scenario | [Scenario format](spec/04-scenario-format.md) |
+| Write or change a world | [World format](spec/04-world-format.md) |
 | See how AI was used to engineer it | [Software engineering best practices](engineering/software-engineering-best-practices.md) |
 
 ## Specification (`spec/`)
@@ -26,15 +26,15 @@ Read in this order.
 | [01 Requirements](spec/01-requirements.md) | Goals, environment, numbered requirements, acceptance |
 | [02 Architecture](spec/02-architecture.md) | Modules and boundaries, technology, ports, runtime, delivery |
 | [03 Data model](spec/03-data-model.md) | Coordinates, compiled building, settings, run state, storage |
-| [04 Scenario format](spec/04-scenario-format.md) | Scenario folders, `.scnr`, every file and its cross-file rules, how to author |
-| [05 Gameplay](spec/05-gameplay.md) | The week, scores, tasks, minigames, coworkers, meetings, objectives |
-| [06 Screens and editor](spec/06-screens-and-editor.md) | Menu, lobby, settings, Scenario Inspector and Editor, Create from AI |
+| [04 World format](spec/04-world-format.md) | World folders, `.world`, every file and its cross-file rules, how to author |
+| [05 Gameplay](spec/05-gameplay.md) | The week, scores, tasks, minigames, colleagues, meetings, objectives |
+| [06 Screens and editor](spec/06-screens-and-editor.md) | Menu, lobby, settings, World Inspector and Editor, Create from AI |
 | [07 World, rendering, camera](spec/07-world-rendering-camera.md) | 3D level, camera, maps, performance |
 | [08 Simulation and movement](spec/08-simulation-movement.md) | Loop, movement, pathfinding, doors, controls |
 | [09 UI style guide](spec/09-ui-style-guide.md) | Colors, type, components, layouts, screenshots (in [spec/ui/](spec/ui)) |
 | [10 Quality, testing, CI](spec/10-quality-testing-ci.md) | Code rules, tests, pipeline, definition of done |
 | [Auto play planner](spec/autoplay.md) | How auto play and hints decide what to do next |
-| [Scenario map](spec/scenario-map.md) | Which scenario file uses which (shown in the Scenario Editor) |
+| [World map](spec/world-map.md) | Which world file uses which (shown in the World Editor) |
 
 ## Architecture (`architecture/`)
 
@@ -57,7 +57,7 @@ Decision records:
 | [ADR-015](architecture/adr/ADR-015-time-model.md) | The office clock stops while reading and deciding |
 | [ADR-016](architecture/adr/ADR-016-dev-tooling-additions.md) | Additional dev-only tooling (playwright-core, globals) |
 | [ADR-017](architecture/adr/ADR-017-blueprint-input.md) | Buildings come from an AI-authored blueprint file |
-| [ADR-018](architecture/adr/ADR-018-scenarios-as-data.md) | All gameplay content is data; 9to5 is an engine |
+| [ADR-018](architecture/adr/ADR-018-worlds-as-data.md) | All gameplay content is data; 9to5 is an engine |
 
 ## Engineering (`engineering/`)
 
@@ -65,7 +65,7 @@ Decision records:
 | --- | --- |
 | [Software engineering best practices](engineering/software-engineering-best-practices.md) | Practices and uses of AI in this project, for presentations |
 | [Playtest harness](engineering/playtest-harness.md) | Scripted play and the smoke test |
-| [Simulated play testing](engineering/simulated-playtesting.md) | How hard a scenario is, and numbers to justify design choices (`npm run difficulty`) |
+| [Simulated play testing](engineering/simulated-playtesting.md) | How hard a world is, and numbers to justify design choices (`npm run difficulty`) |
 
 ## Data file formats
 
@@ -73,15 +73,15 @@ Decision records:
 | --- | --- |
 | [Blueprint spec](blueprint-spec/README.md) | The building file: JSON Schema, example and how to use them |
 | [Blueprint authoring handoff](blueprint-spec/authoring-handoff.md) | The contract an AI follows to write a building file |
-| [schemas/](schemas) | JSON Schemas of every scenario file |
+| [schemas/](schemas) | JSON Schemas of every world file |
 
-## Scenario designs (`scenario-designs/`)
+## World designs (`world-designs/`)
 
 | Document | Covers |
 | --- | --- |
-| [About scenario designs](scenario-designs/README.md) | How a premade scenario gets designed and built |
-| [Best practices for scenario design](scenario-designs/best-practices.md) | What makes a scenario good to play |
-| [Launch Week](scenario-designs/launch-week.md) | The design of the first premade scenario |
+| [About world designs](world-designs/README.md) | How a themed world gets designed and built |
+| [Best practices for world design](world-designs/best-practices.md) | What makes a world good to play |
+| [Topple & Co.](world-designs/topple-and-co.md) | The design of the first themed world |
 
 ## Briefs for other AIs (`prompts/`)
 
@@ -91,7 +91,7 @@ Decision records:
 | [Implementation kickoff](prompts/implementation-kickoff.md) | Rebuilding the app from this folder |
 | [Model comparison rubric](prompts/model-comparison-rubric.md) | Scoring what different models build |
 | [Main menu music](prompts/main-menu-music.md) | Brief for the menu tracks |
-| [Launch Week music](prompts/launch-week-music.md) | Brief for the Launch Week theme |
+| [Topple & Co. music](prompts/topple-and-co-music.md) | Brief for the Topple & Co. theme |
 | [Greeting voices](prompts/greeting-voices.md) | Brief for more wordless greetings |
 
 ## History (`history/`)

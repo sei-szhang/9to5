@@ -1,0 +1,198 @@
+{
+  "format": "9to5-building-finishes",
+  "version": 1,
+  "id": "topple-and-co-finishes-layout",
+  "buildingId": "fb-topple-and-co",
+  "defaultPresetId": "floor-one",
+  "proceduralWindows": true,
+  "doorColors": [
+    {
+      "connectionId": "f1-door-desk",
+      "color": "#3E6FA8"
+    },
+    {
+      "connectionId": "f1-door-kitchen",
+      "color": "#C0503A"
+    },
+    {
+      "connectionId": "f1-door-workshop",
+      "color": "#4E7D4A"
+    },
+    {
+      "connectionId": "f2-door-studio",
+      "color": "#D9A21B"
+    },
+    {
+      "connectionId": "f2-door-toybox",
+      "color": "#C0503A"
+    },
+    {
+      "connectionId": "f2-door-care",
+      "color": "#3E6FA8"
+    },
+    {
+      "connectionId": "f2-door-playroom",
+      "color": "#D9A21B"
+    },
+    {
+      "connectionId": "f3-door-winifred",
+      "color": "#2F5D50"
+    },
+    {
+      "connectionId": "f3-door-library",
+      "color": "#2F5D50"
+    },
+    {
+      "connectionId": "f3-door-showroom",
+      "color": "#8C6A2F"
+    }
+  ],
+  "roomOverrides": [
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "presetId": "one-red"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "presetId": "one-lobby"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-loading",
+      "presetId": "one-stone"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-restroom",
+      "presetId": "tiles"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-workshop",
+      "presetId": "one-stone"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-stockroom",
+      "presetId": "one-stone"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-studio",
+      "presetId": "two-yellow"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-print",
+      "presetId": "two-blue"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "presetId": "floor-two"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-toybox",
+      "presetId": "two-yellow"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-care",
+      "presetId": "two-blue"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-playroom",
+      "presetId": "two-yellow"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-nook",
+      "presetId": "two-blue"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-packaging",
+      "presetId": "floor-two"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-stairwell",
+      "presetId": "floor-two"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-lift",
+      "presetId": "floor-two"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-corridor-north",
+      "presetId": "floor-two"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-corridor-south",
+      "presetId": "floor-two"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-museum",
+      "presetId": "three-brass"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-winifred",
+      "presetId": "three-green"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-library",
+      "presetId": "three-green"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-sitting",
+      "presetId": "floor-three"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-showroom",
+      "presetId": "three-brass",
+      "windows": false
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-terrace",
+      "presetId": "terrace"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-archive",
+      "presetId": "floor-three"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-stairwell",
+      "presetId": "floor-three"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-lift",
+      "presetId": "floor-three"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-corridor-north",
+      "presetId": "floor-three"
+    },
+    {
+      "floorId": "f3-floor",
+      "spaceId": "f3-corridor-south",
+      "presetId": "floor-three"
+    }
+  ]
+}

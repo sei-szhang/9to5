@@ -2,7 +2,7 @@
   "format": "9to5-access",
   "version": 1,
   "id": "test-locked-doors-access",
-  "buildingId": "fb-full-scenario-test",
+  "buildingId": "fb-full-world-test",
   "doors": [
     {
       "connectionId": "f1-door-team-room",

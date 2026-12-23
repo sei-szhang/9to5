@@ -10,7 +10,7 @@ import { WEEKDAYS } from "./types";
 
 /** What the objectives still ask for, from today on. */
 export interface Aims {
-  /** The variant sets no objectives: there is nothing to aim at, so all work counts. */
+  /** The scenario sets no objectives: there is nothing to aim at, so all work counts. */
   readonly everything: boolean;
   /** Tasks a goal or a day's main tasks need, from today on, with what they require. */
   readonly tasks: ReadonlySet<string>;
@@ -31,7 +31,7 @@ function cost(g: Goal, s: GoalStatus): number {
 
 /** The open goals of a day worth working on: as many as it still needs, and every bonus goal. */
 function chosen(run: WorkWeekRun, day: number): [Goal, GoalStatus][] {
-  const entry = objectiveDay(run.variantRules, day);
+  const entry = objectiveDay(run.scenarioRules, day);
   const report = run.dayReport(day);
   if (!entry || !report) return [];
   const open = (goals: readonly Goal[], states: readonly GoalStatus[]) =>
@@ -91,12 +91,12 @@ function note(run: WorkWeekRun, asked: Asked, day: number, [g, s]: [Goal, GoalSt
 export function aimsOf(run: WorkWeekRun): Aims {
   const asked: Asked = { tasks: new Set(), pp: new Map(), social: {}, reputation: false };
   for (let day = Math.floor(run.now / 1440); day < WEEKDAYS.length; day += 1) {
-    const main = objectiveDay(run.variantRules, day)?.goHome?.tasks ?? [];
+    const main = objectiveDay(run.scenarioRules, day)?.goHome?.tasks ?? [];
     for (const id of main) asked.tasks.add(id);
     for (const open of chosen(run, day)) note(run, asked, day, open);
   }
   return {
-    everything: (run.variantRules.objectives?.length ?? 0) === 0,
+    everything: (run.scenarioRules.objectives?.length ?? 0) === 0,
     tasks: withRequired(run, asked.tasks),
     pp: (day) => asked.pp.get(day) ?? 0,
     reputation: asked.reputation,

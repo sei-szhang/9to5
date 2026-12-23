@@ -4,7 +4,7 @@ import { App } from "./App";
 import { createServices } from "./composition-root";
 import { SpikeRunner, exposeDiagnostics } from "./diagnostics/spike-runner";
 import { createRouter } from "./router";
-import { dropOldCheckpoints } from "./scenarios/progress";
+import { dropOldCheckpoints } from "./worlds/progress";
 
 /**
  * iOS zooms the page in when a field with small text gets focus and stays zoomed, so the whole UI

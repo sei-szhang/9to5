@@ -244,7 +244,7 @@ describe("FixedStepLoop", () => {
     expect(loop.frame(9000).steps).toBe(0);
   });
 
-  it("runs the world faster or slower by the game speed", () => {
+  it("runs the office faster or slower by the game speed", () => {
     for (const [speed, steps] of [
       [0.6, 18],
       [1, 30],

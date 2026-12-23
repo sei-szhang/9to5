@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { itemMarks, type WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
-import { checkScenario, indexPlan } from "../../src/workweek/check";
-import { demoScenario } from "../helpers/demo-scenario";
+import { itemMarks, type WorkWeekRun, type WorldFiles } from "../../src/workweek";
+import { checkWorld, indexPlan } from "../../src/workweek/check";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
-import { launchWeek } from "../helpers/launch-week";
+import { toppleAndCo } from "../helpers/topple-and-co";
 
 /** Reasons to look around again: lines, pictures and things of one day, and what they teach. */
-const week = () => new Playtest(launchWeek(), { seed: 7 });
+const week = () => new Playtest(toppleAndCo(), { seed: 7 });
 const NOTE = { mon: "find-restroom", wed: "find-restroom-late", fri: "find-restroom-fri" };
 
 describe("Rooms that change (SCR-1062)", () => {
@@ -40,7 +40,7 @@ describe("Rooms that change (SCR-1062)", () => {
 });
 
 describe("Overheard hints (SCR-1061)", () => {
-  it("are said on their day, before the coworker's other lines", () => {
+  it("are said on their day, before the colleague's other lines", () => {
     const g = week();
     expect(g.run.greetingLine("nell-at-work")?.text).toContain("restroom mirror");
     g.skipTo(1, 600);
@@ -76,9 +76,9 @@ describe("Knowledge that pays off (SCR-1063)", () => {
 });
 
 describe("Checks of day-bound content", () => {
-  const problems = (change: (f: ScenarioFiles) => ScenarioFiles) => {
-    const s = demoScenario();
-    return checkScenario(change(s.files), indexPlan(s.plan)).map((p) => p.message);
+  const problems = (change: (f: WorldFiles) => WorldFiles) => {
+    const s = demoWorld();
+    return checkWorld(change(s.files), indexPlan(s.plan)).map((p) => p.message);
   };
 
   it("names an insight without a readable picture, a pool without a spare line, a solid thing", () => {

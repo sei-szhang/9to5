@@ -1,5 +1,5 @@
 /**
- * One week of a scenario played by auto play in the headless game, with every game minute of each
+ * One week of a world played by auto play in the headless game, with every game minute of each
  * day counted as walking, in a meeting, waiting or left over (docs/engineering/simulated-playtesting.md).
  */
 import { Autopilot, type AutoBody } from "../../src/game/autopilot";
@@ -10,7 +10,7 @@ import {
   reachability,
   WEEKDAYS,
   type PlanStep,
-  type Scenario,
+  type World,
   type WeekPlan,
 } from "../../src/workweek";
 import { Playtest } from "../../test/helpers/playtest";
@@ -37,7 +37,7 @@ export interface Minutes {
 /** One measured day. */
 export interface Day {
   readonly minutes: Minutes;
-  /** Tasks finished and coworkers spoken with; the clock holds for both. */
+  /** Tasks finished and colleagues spoken with; the clock holds for both. */
   tasks: number;
   talks: number;
   passed: boolean;
@@ -55,7 +55,7 @@ export interface Week {
   readonly ep: number;
   readonly pp: number;
   readonly reputation: number;
-  /** Reputation fell below the variant's minimum, which ends the run (SCR-1450). */
+  /** Reputation fell below the scenario's minimum, which ends the run (SCR-1450). */
   readonly lost: boolean;
 }
 
@@ -68,8 +68,8 @@ const empty = (): Minutes => ({
   leftOver: 0,
 });
 
-function weekPlan(scenario: Scenario, seed: number): WeekPlan {
-  const work = planWeek(scenario, seed);
+function weekPlan(world: World, seed: number): WeekPlan {
+  const work = planWeek(world, seed);
   let next = work.next();
   while (!next.done) next = work.next();
   return next.value;
@@ -89,8 +89,8 @@ function senses(g: Playtest): { at: AutoBody["at"]; distance: (s: PlanStep) => n
   /** Where a step happens, to choose the nearest, as the game's body does. */
   const distance = (s: PlanStep): number => {
     const spot =
-      s.kind === "coworker"
-        ? g.scene.spots.find((x) => x.id === s.coworkerId)
+      s.kind === "colleague"
+        ? g.scene.spots.find((x) => x.id === s.colleagueId)
         : s.kind === "object"
           ? g.scene.pickups.find((x) => x.id === s.placementId)
           : s.kind === "computer"
@@ -110,8 +110,8 @@ function senses(g: Playtest): { at: AutoBody["at"]; distance: (s: PlanStep) => n
     switch (s.kind) {
       case "computer":
         return g.canUseComputer();
-      case "coworker":
-        return g.canTalkTo(s.coworkerId);
+      case "colleague":
+        return g.canTalkTo(s.colleagueId);
       case "object": {
         const p = g.scene.pickups.find((x) => x.id === s.placementId);
         return !!p && p.floorId === g.floorId() && g.distanceTo(p.position) <= 1.8;
@@ -127,11 +127,11 @@ function senses(g: Playtest): { at: AutoBody["at"]; distance: (s: PlanStep) => n
 }
 
 /** Plays Monday to Friday once. */
-export function playWeek(scenario: Scenario, seed: number, player: Player): Week {
-  const g = new Playtest(scenario, { seed, dayLengthMinutes: DAY_MINUTES });
-  const plan = weekPlan(scenario, seed);
+export function playWeek(world: World, seed: number, player: Player): Week {
+  const g = new Playtest(world, { seed, dayLengthMinutes: DAY_MINUTES });
+  const plan = weekPlan(world, seed);
   handicap(g.run, player, seed);
-  const reach = reachability(scenario);
+  const reach = reachability(world);
   let today: Minutes = empty();
   let step: PlanStep | undefined;
   const perSecond = 480 / (DAY_MINUTES * 60);
@@ -149,9 +149,9 @@ export function playWeek(scenario: Scenario, seed: number, player: Player): Week
   const walk = (s: PlanStep): void => {
     const from = g.sim.gameSeconds;
     if (s.kind === "computer") g.walkToComputer();
-    else if (s.kind === "coworker") {
-      g.scene.walkers.pause(s.coworkerId, g.position());
-      g.walkToCoworker(s.coworkerId);
+    else if (s.kind === "colleague") {
+      g.scene.walkers.pause(s.colleagueId, g.position());
+      g.walkToColleague(s.colleagueId);
     } else if (s.kind === "object") g.walkToPickup(s.placementId);
     else if (s.kind === "room") g.walkToRoom(s.room.floorId, s.room.spaceId);
     const walked = (g.sim.gameSeconds - from) * perSecond;
@@ -196,7 +196,7 @@ export function playWeek(scenario: Scenario, seed: number, player: Player): Week
     for (let i = 0; i < 2000 && !g.dayOver; i += 1) {
       step = pilot.next();
       const did = pilot.tick();
-      if (step.kind === "coworker" && did === "did") talked.add(step.coworkerId);
+      if (step.kind === "colleague" && did === "did") talked.add(step.colleagueId);
       if (did === "day-over") break;
     }
     // Auto play stopped with nothing to do: the rest of the day is left over.

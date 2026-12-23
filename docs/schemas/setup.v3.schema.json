@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 setup version 3",
-  "description": "How a variant sets up the scenario: coworker placements and bindings. The file list lives in the .scnr package (docs/spec/04-scenario-format.md, SCR-050).",
+  "description": "How a scenario sets up the world: colleague placements and bindings. The file list lives in the .world package (docs/spec/04-world-format.md, SCR-050).",
   "type": "object",
   "x-uses": ["9to5-blueprint", "9to5-people-bank", "9to5-dialogue-bank", "9to5-task-bank", "9to5-furnishing-layout"],
   "properties": {
@@ -20,7 +20,7 @@
       "minLength": 1,
       "maxLength": 200
     },
-    "coworkerPlacements": {
+    "colleaguePlacements": {
       "type": "array",
       "items": {
         "type": "object",
@@ -70,7 +70,7 @@
                   ]
                 },
                 "meetingOffer": {
-                  "description": "A meeting candidate of this day that the coworker invites the player to, beside any offer. Accepting puts it on the calendar.",
+                  "description": "A meeting candidate of this day that the colleague invites the player to, beside any offer. Accepting puts it on the calendar.",
                   "type": "object",
                   "properties": {
                     "meetingCandidateId": {
@@ -202,15 +202,15 @@
             "maxItems": 5
           },
           "greets": {
-            "description": "The coworker greets the player once a day (SCR-170): a walker when the player enters their frontal cone, a coworker standing still when the player comes within a few meters. The line is drawn from a 'greeting' pool of the dialogue bank for their personality, with no LLM.",
+            "description": "The colleague greets the player once a day (SCR-170): a walker when the player enters their frontal cone, a colleague standing still when the player comes within a few meters. The line is drawn from a 'greeting' pool of the dialogue bank for their personality, with no LLM.",
             "type": "boolean"
           },
           "wander": {
-            "description": "true makes a coworker who stays in one room stroll about it now and then (SCR-976); false or omitted, they stand at 'at'. Not together with 'walk'.",
+            "description": "true makes a colleague who stays in one room stroll about it now and then (SCR-976); false or omitted, they stand at 'at'. Not together with 'walk'.",
             "type": "boolean"
           },
           "walk": {
-            "description": "Makes the coworker walk around the building during the day (SCR-110, SCR-450). Omit it for a coworker who stays at 'at'. A coworker named in personBindings (a task sends the player to them) must not walk.",
+            "description": "Makes the colleague walk around the building during the day (SCR-110, SCR-450). Omit it for a colleague who stays at 'at'. A colleague named in personBindings (a task sends the player to them) must not walk.",
             "type": "object",
             "properties": {
               "where": {
@@ -229,13 +229,13 @@
                           "anyOf": [
                             {
                               "type": "string",
-                              "description": "A space on the coworker's own floor.",
+                              "description": "A space on the colleague's own floor.",
                               "minLength": 1,
                               "maxLength": 200
                             },
                             {
                               "type": "object",
-                              "description": "A space on any floor; the coworker takes the stairs or elevator on their way (SCR-450).",
+                              "description": "A space on any floor; the colleague takes the stairs or elevator on their way (SCR-450).",
                               "properties": {
                                 "floorId": { "type": "string", "minLength": 1, "maxLength": 200 },
                                 "spaceId": { "type": "string", "minLength": 1, "maxLength": 200 }
@@ -247,7 +247,7 @@
                         },
                         "minItems": 1,
                         "uniqueItems": true,
-                        "description": "Space ids on the coworker's own floor, or floor and space ids for other floors."
+                        "description": "Space ids on the colleague's own floor, or floor and space ids for other floors."
                       }
                     },
                     "required": [
@@ -269,13 +269,13 @@
                           "anyOf": [
                             {
                               "type": "string",
-                              "description": "A space on the coworker's own floor.",
+                              "description": "A space on the colleague's own floor.",
                               "minLength": 1,
                               "maxLength": 200
                             },
                             {
                               "type": "object",
-                              "description": "A space on any floor; the coworker takes the stairs or elevator on their way (SCR-450).",
+                              "description": "A space on any floor; the colleague takes the stairs or elevator on their way (SCR-450).",
                               "properties": {
                                 "floorId": { "type": "string", "minLength": 1, "maxLength": 200 },
                                 "spaceId": { "type": "string", "minLength": 1, "maxLength": 200 }
@@ -287,7 +287,7 @@
                         },
                         "minItems": 2,
                         "uniqueItems": true,
-                        "description": "Space ids on the coworker's own floor, or floor and space ids for other floors."
+                        "description": "Space ids on the colleague's own floor, or floor and space ids for other floors."
                       }
                     },
                     "required": [
@@ -425,14 +425,14 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
-          "coworkerId": {
+          "colleagueId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           }
         },
         "required": [
           "key",
-          "coworkerId"
+          "colleagueId"
         ],
         "additionalProperties": false
       },
@@ -465,7 +465,7 @@
       "type": "boolean"
     },
     "minigameText": {
-      "description": "Words of the scenario's own inside a minigame (SCR-1053), shown above its board wherever the game is played. Labels and flavor only; the levels stay the same. A game left out looks plain.",
+      "description": "Words of the world's own inside a minigame (SCR-1053), shown above its board wherever the game is played. Labels and flavor only; the levels stay the same. A game left out looks plain.",
       "type": "array",
       "items": {
         "type": "object",
@@ -545,7 +545,7 @@
     "version",
     "id",
     "buildingId",
-    "coworkerPlacements",
+    "colleaguePlacements",
     "roomBindings",
     "personBindings",
     "objectBindings"

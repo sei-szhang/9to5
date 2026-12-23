@@ -1,0 +1,196 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "id": "full-world-test-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "helpCooldownHours": 2,
+      "minReputation": 5,
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "difficulty": "easy",
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 1
+            },
+            {
+              "kind": "task",
+              "taskId": "meet-devon"
+            }
+          ],
+          "pick": 1,
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 10,
+              "ep": 2
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          }
+        },
+        {
+          "day": "thu",
+          "goals": [
+            {
+              "kind": "reputation",
+              "min": 20
+            }
+          ]
+        },
+        {
+          "day": "fri",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 1
+            },
+            {
+              "kind": "social",
+              "axis": "vibe",
+              "min": -10
+            }
+          ],
+          "pick": 1
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 4
+      },
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
+        "level": "Level 1: the west office. A friendly, compact workplace with a handful of colleagues, simple tasks and plenty of time between deadlines.",
+        "role": "You are {player}, an Analyst who sits in the west office on the first floor.",
+        "goal": "Get through the work week. Accept tasks from your Inbox and colleagues, finish them before their deadlines and earn as much EP and PP as you can while keeping your Reputation up."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json",
+        "endings": "cfg/endings.json",
+        "collectibles": "cfg/collectibles.json",
+        "perks": "cfg/perks.json"
+      }
+    },
+    {
+      "id": "bob",
+      "requires": "alice",
+      "helpCooldownHours": 5,
+      "minReputation": 5,
+      "title": "Coordinator",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-east"
+      },
+      "character": "bob",
+      "difficulty": "hard",
+      "start": {
+        "reputation": 35,
+        "social": {
+          "skill": 10,
+          "vibe": -15,
+          "power": 20,
+          "rules": -5
+        }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "reputation",
+              "min": 35
+            },
+            {
+              "kind": "social",
+              "axis": "skill",
+              "min": 10
+            },
+            {
+              "kind": "social",
+              "axis": "power",
+              "min": 15
+            }
+          ],
+          "pick": 2,
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 20
+            },
+            {
+              "kind": "help",
+              "max": 1
+            }
+          ]
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 8
+            }
+          ],
+          "goHome": {
+            "tasks": [
+              "sudoku-random"
+            ]
+          }
+        },
+        {
+          "day": "wed",
+          "goals": [
+            {
+              "kind": "social",
+              "axis": "rules",
+              "min": -10
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "epic",
+              "epicId": "puzzle-streak",
+              "ep": 5
+            }
+          ]
+        }
+      ],
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
+        "level": "Level 2: the east office. The same building from the other side, with a different desk, different neighbors and a livelier inbox.",
+        "role": "You are {player}, a Coordinator who sits in the east office on the first floor and keeps the team's requests moving.",
+        "goal": "Keep requests moving all week. Take on tasks, meet your deadlines, talk to colleagues to build Reputation and finish the week with the highest PP you can."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json",
+        "endings": "cfg/endings.json",
+        "collectibles": "cfg/collectibles.json",
+        "perks": "cfg/perks-bob.json"
+      }
+    }
+  ]
+}

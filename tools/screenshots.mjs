@@ -1,6 +1,6 @@
 /**
  * Retakes the pictures of the game listed in tools/pictures.mjs: drives dist/9to5.html with the
- * bundled test scenarios. The manual and Help! pictures are small WebP files in
+ * bundled test worlds. The manual and Help! pictures are small WebP files in
  * docs/manual/screenshots/, built into 9to5.html; the style guide's, named `ui/…`, are JPEG files
  * in docs/spec/ui/. Run `npm run build && npm run screenshots && npm run build`
  * after a screen changes. Usage: npm run screenshots [name ...] (all pictures when none is named).
@@ -120,12 +120,12 @@ async function ui(page, name) {
   console.log(`${name}.jpg`);
 }
 
-/** Opens a list on its Test filter and follows a row's link for the Full Scenario Test. */
+/** Opens a list on its Test filter and follows a row's link for the Full World Test. */
 async function fromList(page, hash, action) {
   await page.goto(`${PAGE_URL}#/${hash}`);
   await page.getByRole("button", { name: "Test", exact: true }).click();
   await page
-    .locator("tr", { hasText: "Full Scenario Test" })
+    .locator("tr", { hasText: "Full World Test" })
     .first()
     .getByRole("link", { name: action })
     .click();
@@ -140,25 +140,25 @@ async function styleGuide() {
   await page.getByRole("button", { name: "Test", exact: true }).click();
   await ui(page, "ui/play-lobby");
   await fromList(page, "play", "Play");
-  await page.getByRole("dialog", { name: "Full Scenario Test" }).waitFor();
-  await ui(page, "ui/variant-popup");
+  await page.getByRole("dialog", { name: "Full World Test" }).waitFor();
+  await ui(page, "ui/scenario-popup");
   await esc(page);
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByRole("button", { name: "Test", exact: true }).click();
-  await ui(page, "ui/scenario-inspector");
+  await ui(page, "ui/world-inspector");
   await fromList(page, "plans", "Inspect");
   await page.getByRole("tab", { name: "Manifest" }).click();
-  await page.getByRole("tab", { name: "Coworkers" }).click();
-  await ui(page, "ui/scenario-editor");
+  await page.getByRole("tab", { name: "Colleagues" }).click();
+  await ui(page, "ui/world-editor");
   await page.context().close();
 
   page = await open({ width: 1280, height: 720 });
-  await start(page, "Full Scenario Test", "Alice");
+  await start(page, "Full World Test", "Alice");
   await ui(page, "ui/play-hud");
   await page.context().close();
 
   page = await open(desk);
-  await start(page, "Full Scenario Test", "Alice");
+  await start(page, "Full World Test", "Alice");
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await ui(page, "ui/start-menu");
   await esc(page);
@@ -173,26 +173,22 @@ async function styleGuide() {
 
   const { viewport, userAgent, isMobile, hasTouch } = devices["iPhone 13"];
   page = await open(viewport, { userAgent, isMobile, hasTouch, deviceScaleFactor: 1 });
-  await start(page, "Full Scenario Test", "Alice");
+  await start(page, "Full World Test", "Alice");
   await ui(page, "ui/phone-hud");
   await page.context().close();
 }
 
-/** Starts a test scenario from the Play list and closes the welcome popup. */
-async function start(page, scenario, avatar) {
+/** Starts a test world from the Play list and closes the welcome popup. */
+async function start(page, world, character) {
   await page.goto("about:blank");
   await page.goto(`${PAGE_URL}#/play`);
   await page.getByRole("button", { name: "Test", exact: true }).click();
-  await page
-    .locator("tr", { hasText: scenario })
-    .first()
-    .getByRole("link", { name: "Play" })
-    .click();
-  const picker = page.getByRole("dialog", { name: scenario });
-  await picker.locator("label", { hasText: avatar }).first().click();
-  const first = picker.getByRole("radio").and(picker.locator('[name="variant"]')).first();
+  await page.locator("tr", { hasText: world }).first().getByRole("link", { name: "Play" }).click();
+  const picker = page.getByRole("dialog", { name: world });
+  await picker.locator("label", { hasText: character }).first().click();
+  const first = picker.getByRole("radio").and(picker.locator('[name="scenario"]')).first();
   await first.check();
-  await picker.getByRole("button", { name: `Start as ${avatar}` }).click();
+  await picker.getByRole("button", { name: `Start as ${character}` }).click();
   await page.locator("canvas").first().waitFor();
   const intro = page.getByRole("dialog", { name: "Welcome" });
   await intro.getByRole("button", { name: /^Start/ }).click();
@@ -200,7 +196,7 @@ async function start(page, scenario, avatar) {
   await page.waitForTimeout(1500);
 }
 
-/** Walks up to a coworker and opens their dialog. */
+/** Walks up to a colleague and opens their dialog. */
 async function talkTo(page, id) {
   const spot = await page.evaluate(
     (id) => globalThis.__nineToFiveE2E.spots().find((s) => s.id === id),
@@ -231,22 +227,22 @@ const esc = async (page) => {
 };
 
 try {
-  // Menu, start popup and the Full Scenario Test.
+  // Menu, start popup and the Full World Test.
   let page = await open();
   await shot(page, "main-menu", { width: 700 });
   await page.goto(`${PAGE_URL}#/play`);
   await page.getByRole("button", { name: "Test", exact: true }).click();
   await page
-    .locator("tr", { hasText: "Full Scenario Test" })
+    .locator("tr", { hasText: "Full World Test" })
     .first()
     .getByRole("link", { name: "Play" })
     .click();
-  const picker = page.getByRole("dialog", { name: "Full Scenario Test" });
+  const picker = page.getByRole("dialog", { name: "Full World Test" });
   await picker.getByRole("radio", { name: /Analyst/ }).check();
   await picker.locator("label", { hasText: "Joy" }).click();
   await shot(page, "start-popup", { of: picker, width: 800 });
 
-  await start(page, "Full Scenario Test", "Alice");
+  await start(page, "Full World Test", "Alice");
   const chat = page.getByRole("region", { name: "Chat window" });
   await chat.getByRole("button", { name: "Close chat window" }).click();
   await shot(page, "marks", { clip: { x: 450, y: 210, width: 420, height: 280 }, width: 420 });
@@ -257,7 +253,7 @@ try {
   await page.waitForTimeout(3000);
   if (wanted("screen")) {
     await mark(page, [
-      { at: '[data-testid="avatar-button"]', dx: 30, dy: 30 },
+      { at: '[data-testid="character-button"]', dx: 30, dy: 30 },
       { at: '[data-testid="social-hud"]', dx: 120 },
       { at: ".tracker", dx: 140 },
       { at: ".play__minimap", dx: -110 },
@@ -293,15 +289,15 @@ try {
 
   await talkTo(page, "devon-at-office");
   const dialog = page.locator(".computer__screen--person");
-  await shot(page, "coworker", { of: dialog, width: 700 });
+  await shot(page, "colleague", { of: dialog, width: 700 });
   await esc(page);
-  await page.getByTestId("avatar-button").click();
+  await page.getByTestId("character-button").click();
   const sheet = page.getByRole("dialog", { name: "Character sheet" });
   await sheet.getByRole("tab", { name: "Identity" }).click();
   await shot(page, "character-sheet", { of: page.locator(".charsheet"), width: 600 });
   await page.context().close();
 
-  // The People directory, beside coworkers already seen, so their types show.
+  // The People directory, beside colleagues already seen, so their types show.
   page = await open();
   await start(page, "Test: Social capital", "Alice");
   await page.keyboard.press("KeyP");
@@ -374,17 +370,17 @@ try {
   });
   await page.context().close();
 
-  // The Scenario Editor.
+  // The World Editor.
   page = await open();
   await page.goto(`${PAGE_URL}#/plans`);
   await page.getByRole("button", { name: "Test", exact: true }).click();
   await page
-    .locator("tr", { hasText: "Full Scenario Test" })
+    .locator("tr", { hasText: "Full World Test" })
     .first()
     .getByRole("link", { name: "Inspect" })
     .click();
   await page.getByRole("tab", { name: "Manifest" }).click();
-  await page.getByRole("tab", { name: "Coworkers" }).click();
+  await page.getByRole("tab", { name: "Colleagues" }).click();
   await shot(page, "editor", { width: 800 });
   await page.context().close();
 

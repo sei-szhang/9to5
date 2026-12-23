@@ -1,0 +1,248 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "test-access-setup",
+  "buildingId": "fb-full-world-test",
+  "colleaguePlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2.0,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "fetch-parcel",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-draw",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            },
+            "reputation": {
+              "min": 55
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-medium",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "reputation": {
+              "min": 30,
+              "max": 90
+            }
+          }
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "mira-at-office",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-team-room",
+      "at": [
+        21.5,
+        3.5
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "planning-check",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "deliver-notebook",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            },
+            "reputation": {
+              "max": 45
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "review-hard",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sam-in-kitchen",
+      "personId": "sam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "at": [
+        12.0,
+        11.0
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "sudoku-hard",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "theo-mail-round",
+      "personId": "theo",
+      "floorId": "f1-floor",
+      "spaceId": "f1-corridor",
+      "at": [
+        3.0,
+        7.0
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "route",
+          "rooms": [
+            "f1-office-east",
+            "f1-conference",
+            "f1-office-west",
+            "f1-corridor"
+          ]
+        },
+        "when": {
+          "type": "random",
+          "everyMinutes": {
+            "min": 5,
+            "max": 10
+          }
+        }
+      }
+    }
+  ],
+  "roomBindings": [
+    {
+      "key": "meeting-room",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "entranceConnectionId": "f1-door-conference"
+    }
+  ],
+  "personBindings": [
+    {
+      "key": "delivery-contact",
+      "colleagueId": "devon-at-office"
+    },
+    {
+      "key": "quality-contact",
+      "colleagueId": "mira-at-office"
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "notebook-source",
+      "placementId": "break-shelf"
+    },
+    {
+      "key": "west-parcel-source",
+      "placementId": "west-parcel"
+    }
+  ]
+}

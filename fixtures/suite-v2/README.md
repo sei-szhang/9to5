@@ -1,6 +1,6 @@
 # Building editor fixture handoff
 
-This revision supersedes cases 02 and 11–13, including every scale and raster variant. Replace earlier copies of these cases when importing the suite.
+This revision supersedes cases 02 and 11–13, including every scale and raster scenario. Replace earlier copies of these cases when importing the suite.
 
 Use straight strokes for ordinary wall runs. Model sloped facades with straight segments, changes of direction with corners, and localized curved features with a single smooth arc. Repeated undulations along a wall are outside the fixture vocabulary.
 

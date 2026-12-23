@@ -1,0 +1,22 @@
+{
+  "format": "9to5-world",
+  "version": 3,
+  "name": "Test: Fetch tasks",
+  "description": "Carrying an item and the marks overhead: take Devon's errand, pick up the parcel by your desk and deliver it to Mira across the office. Ground floor of the Full World Test building.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; reuses the Full World Test blueprint).",
+  "created": "2026-12-22",
+  "modified": "2026-12-23T18:20:06.000Z",
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json"
+  },
+  "scenarios": "cfg/scenarios.json",
+  "characters": "cfg/characters.json"
+}

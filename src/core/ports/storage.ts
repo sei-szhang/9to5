@@ -10,7 +10,7 @@ export interface StoragePort {
   deleteBuilding(id: string): Promise<void>;
   putImage(hash: string, blob: Blob): Promise<void>;
   getImage(hash: string): Promise<Blob | undefined>;
-  /** Keys of every stored blob (the blob store also keeps scenario data and progress). */
+  /** Keys of every stored blob (the blob store also keeps world data and progress). */
   listImageKeys(): Promise<string[]>;
   /** Removes a stored blob; nothing happens when the key is unknown. */
   deleteImage(hash: string): Promise<void>;

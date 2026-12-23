@@ -2,7 +2,7 @@
   "format": "9to5-sound-layout",
   "version": 1,
   "id": "test-personality-types-sounds",
-  "buildingId": "fb-full-scenario-test",
+  "buildingId": "fb-full-world-test",
   "mood": "Friendly and unhurried.",
   "music": {
     "default": "game-clock-in",

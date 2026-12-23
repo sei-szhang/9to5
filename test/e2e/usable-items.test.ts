@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { mapInfo, mapPoiAt } from "../../src/game/map-info";
 import { useMarkHeight, USE_MARK_HEIGHT_M } from "../../src/render/use-marks";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 /** Items a fetch task searches: their map symbol, popup and overhead mark. */
 describe("usable items", () => {
-  const start = () => new Playtest(demoScenario(), { seed: 7 });
+  const start = () => new Playtest(demoWorld(), { seed: 7 });
 
   it("shows an item on the map once its room is explored, with its own popup", () => {
     const g = start();

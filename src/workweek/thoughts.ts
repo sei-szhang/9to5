@@ -1,6 +1,6 @@
 /**
  * Thought bubbles (SCR-854): what the player thinks when Reputation or social capital reaches a
- * mark, or when a minigame is left midway. The lines are in the avatars file. Pure: no DOM.
+ * mark, or when a minigame is left midway. The lines are in the characters file. Pure: no DOM.
  */
 import type { SocialAxis } from "./social";
 
@@ -11,7 +11,7 @@ export const SOCIAL_MARKS = [-100, -75, -50, -25, -10, 10, 25, 50, 75, 100] as c
 /** Said after leaving a minigame when the file has no line for it. */
 export const BREAK_THOUGHT = "Whew, I need a break.";
 
-/** What the player thinks now and then on auto play; built in, so every scenario has them. */
+/** What the player thinks now and then on auto play; built in, so every world has them. */
 export const AUTOPLAY_THOUGHTS: readonly string[] = [
   "Look at me, being productive on purpose.",
   "My legs seem to know where we're going.",
@@ -30,7 +30,7 @@ export const AUTOPLAY_THOUGHTS: readonly string[] = [
 /** Lines by mark, as the file writes them ("-25": [...]). */
 export type MarkLines = Readonly<Partial<Record<string, readonly string[] | undefined>>>;
 
-/** The thoughts of an avatars file, for everyone or for one avatar. */
+/** The thoughts of a characters file, for everyone or for one character. */
 export interface Thoughts {
   readonly break?: readonly string[] | undefined;
   readonly reputation?: MarkLines | undefined;
@@ -72,7 +72,7 @@ export function strongest(marks: readonly Mark[]): Mark | undefined {
   return [...marks].sort((a, b) => intensity(b) - intensity(a))[0];
 }
 
-/** Everyone's thoughts with an avatar's own in their place, mark by mark. */
+/** Everyone's thoughts with a character's own in their place, mark by mark. */
 export function mergeThoughts(all: Thoughts | undefined, own: Thoughts | undefined): Thoughts {
   const topic = (t: ThoughtTopic): MarkLines => ({ ...all?.[t], ...own?.[t] });
   return {

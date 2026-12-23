@@ -19,7 +19,7 @@ A separate authoring assistant receives the real source plans and generates buil
 ## AI instructions
 
 The instructions an authoring assistant gets are the ones 9to5 copies from **Create from AI**
-(`src/app/scenarios/ai-prompts.ts`, SCR-380), used with the schema, the example and the source plans.
+(`src/app/worlds/ai-prompts.ts`, SCR-380), used with the schema, the example and the source plans.
 
 ## Implementation details
 
@@ -33,7 +33,7 @@ Implement checks that compare values across objects in the importer or existing 
 - Normalize space names for case and whitespace when checking uniqueness per floor. Check that each room number from a numbered label appears in the visible name as an identifier, so `341` does not match `3410`. Accept letter suffixes and grouped labels.
 - Validate polygon geometry, overlap, positive dimensions, and start and stop placement. Require connector stops on distinct floors with at most one stop per floor. Check matching coordinates where the source specifies a stacked same-position feature.
 - Validate that a door is centered on its supporting wall and touches exactly its declared spaces, or its indoor space and the exterior boundary. A wall-free opening should meet the intended shared boundary without requiring a wall. Reuse the existing geometric tolerance and report the relevant floor, connection, and space IDs when a third space is detected.
-- Check topological reachability with every door open. Locks belong to the scenario's Access file and are checked with the scenario.
+- Check topological reachability with every door open. Locks belong to the world's Access file and are checked with the world.
 
 ### Rendering
 

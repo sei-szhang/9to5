@@ -1,7 +1,7 @@
-// Plays a scenario with auto play many times and prints where each day's time goes, and how often
+// Plays a world with auto play many times and prints where each day's time goes, and how often
 // players of three skill levels pass (docs/engineering/simulated-playtesting.md).
 //
-//   npm run difficulty -- [scenario folder] [--seeds 20] [--players perfect,careless] [--patch f.json]
+//   npm run difficulty -- [world folder] [--seeds 20] [--players perfect,careless] [--patch f.json]
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 

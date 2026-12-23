@@ -11,11 +11,11 @@ describe("the user manual", () => {
     expect(new Set(CHAPTERS.map((c) => c.id)).size).toBe(CHAPTERS.length);
   });
 
-  it("includes every Help! page, the controls and the scenario map", () => {
+  it("includes every Help! page, the controls and the world map", () => {
     const names = [...source.matchAll(/^<!-- (\S+) -->/gm)].map((m) => m[1]).sort();
-    // The chapters on the screen and on coworkers say in full what those two pages say in short.
+    // The chapters on the screen and on colleagues say in full what those two pages say in short.
     const pages = HELP_PAGES.filter((p) => p.id !== "screen" && p.id !== "talk");
-    const want = [...pages.map((p) => `help:${p.id}`), "controls", "scenario-map"].sort();
+    const want = [...pages.map((p) => `help:${p.id}`), "controls", "world-map"].sort();
     expect(names).toEqual(want);
   });
 

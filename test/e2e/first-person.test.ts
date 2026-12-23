@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { Vec2 } from "../../src/core";
 import { FIRST_PERSON_CONFIG, planVector } from "../../src/game/first-person";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
-// Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
+// Building the demo office is slow on a busy CI runner (issue #112): allow 30 s a test.
 
 const FLOOR = "f1-floor";
 const ROOM = "f1-kitchen";
-/** These walks were tuned from the east office, which is variant Bob's start room (SCR-050). */
+/** These walks were tuned from the east office, which is scenario Bob's start room (SCR-050). */
 const START = "bob";
 
 /** Wraps an angle into (−π, π]. */
@@ -35,7 +35,7 @@ function openHeading(g: Playtest, p: Vec2, clear = 1.6): number {
 
 /** Walks into the test room and turns on first person, facing open floor. */
 function inRoom(): { g: Playtest; heading: number } {
-  const g = new Playtest(demoScenario(START));
+  const g = new Playtest(demoWorld(START));
   expect(g.walkToRoom(FLOOR, ROOM)).toBe(true);
   g.setFirstPerson(true);
   const heading = openHeading(g, g.position());
@@ -51,7 +51,7 @@ function moved(from: Vec2, to: Vec2): Vec2 {
 
 describe("First-person mode (SCR-049)", () => {
   it("starts facing where the body faces", () => {
-    const g = new Playtest(demoScenario(START));
+    const g = new Playtest(demoWorld(START));
     const facing = g.sim.playerTransform().facing;
     g.setFirstPerson(true);
     expect(g.fp?.heading).toBeCloseTo(wrap(facing), 9);
@@ -117,7 +117,7 @@ describe("First-person mode (SCR-049)", () => {
   });
 
   it("switches while walking: a click-walk keeps going and the view follows the body", () => {
-    const g = new Playtest(demoScenario(START));
+    const g = new Playtest(demoWorld(START));
     const room = g.models.get(FLOOR).rooms.find((r) => r.id === ROOM);
     if (!room?.interiorPoint) throw new Error("no kitchen");
     g.startWalk(room.interiorPoint);

@@ -1,6 +1,6 @@
 /**
  * Auto play and hints (docs/spec/autoplay.md): one planner that reads a run and says what to do next.
- * Auto play does the step; a hint only says it. It needs nothing from the scenario's author and
+ * Auto play does the step; a hint only says it. It needs nothing from the world's author and
  * never looks at the outcome of a roll that has not happened yet. Pure: no DOM, no movement.
  */
 import { aimsOf, type Aims } from "./aims";
@@ -12,7 +12,7 @@ import type { RoomRef } from "./access-check";
 import { SOCIAL_AXES, SOCIAL_AXIS_INFO, rangesFor, type SocialAxis } from "./social";
 import {
   WEEKDAYS,
-  type CoworkerPlacement,
+  type ColleaguePlacement,
   type DialoguePrompt,
   type SudokuPuzzle,
   type TaskDefinition,
@@ -32,10 +32,10 @@ export type PlanStep =
         | { readonly type: "invite"; readonly meetingId: string }
         | { readonly type: "leave-work" };
     }
-  /** Next to a coworker. */
+  /** Next to a colleague. */
   | {
-      readonly kind: "coworker";
-      readonly coworkerId: string;
+      readonly kind: "colleague";
+      readonly colleagueId: string;
       readonly action:
         | { readonly type: "accept"; readonly offerId: string }
         | { readonly type: "meeting"; readonly meetingId: string }
@@ -69,8 +69,8 @@ type Of<K extends PlanStep["kind"]> = Extract<PlanStep, { kind: K }>;
 export interface PlanContext {
   /** The spaces the player can get to now ({@link reachableRooms}). */
   readonly reachable: ReadonlySet<string>;
-  /** Where a coworker is now; their seat when left out. */
-  readonly whereIs?: ((coworkerId: string) => RoomRef | undefined) | undefined;
+  /** Where a colleague is now; their seat when left out. */
+  readonly whereIs?: ((colleagueId: string) => RoomRef | undefined) | undefined;
   /** How far a step is from the player, any unit; used to order steps that are equally urgent. */
   readonly distance?: ((step: PlanStep) => number) | undefined;
   /** What was worked out for the week when it loaded ({@link planWeek}). */
@@ -116,7 +116,7 @@ function today(run: WorkWeekRun): { day: number; minute: number } {
   return { day: Math.floor(run.now / 1440), minute: run.now % 1440 };
 }
 
-function roomOfCoworker(c: CoworkerPlacement, ctx: PlanContext): RoomRef {
+function roomOfColleague(c: ColleaguePlacement, ctx: PlanContext): RoomRef {
   return ctx.whereIs?.(c.id) ?? { floorId: c.floorId, spaceId: c.spaceId };
 }
 
@@ -124,19 +124,19 @@ function roomOfPlacement(run: WorkWeekRun, placementId: string): RoomRef | undef
   return run.files.furnishingLayout.placements.find((p) => p.id === placementId);
 }
 
-/** The answer to a coworker's social question that helps the goals most, when one helps at all. */
+/** The answer to a colleague's social question that helps the goals most, when one helps at all. */
 function socialAnswer(
   run: WorkWeekRun,
-  coworkerId: string,
+  colleagueId: string,
   needs: Aims["social"],
 ): number | undefined {
   if (Object.keys(needs).length === 0) return undefined;
-  const asked = run.socialQuestion(coworkerId);
+  const asked = run.socialQuestion(colleagueId);
   if (!asked) return undefined;
   // Which range an answer without a stated result rolls from is a roll of its own: not peeked at.
   const stated = asked.question.answers.findIndex((a) => a.result === "good");
   const index = Math.max(0, stated);
-  const ranges = rangesFor(run.socialRanges(coworkerId, stated >= 0), stated >= 0 ? 0 : 1);
+  const ranges = rangesFor(run.socialRanges(colleagueId, stated >= 0), stated >= 0 ? 0 : 1);
   const gain = SOCIAL_AXES.reduce((sum, a) => {
     const need = needs[a];
     return need === undefined ? sum : sum + Math.min(need, (ranges[a].min + ranges[a].max) / 2);
@@ -157,7 +157,7 @@ export function bestChoice(
   const minimum = run.minReputation;
   const floor = Math.max(
     -Infinity,
-    ...(run.variantRules.objectives?.find((d) => d.day === WEEKDAYS[day])?.limits ?? []).flatMap(
+    ...(run.scenarioRules.objectives?.find((d) => d.day === WEEKDAYS[day])?.limits ?? []).flatMap(
       (l) => (l.kind === "reputation-floor" ? [l.min] : []),
     ),
   );
@@ -165,7 +165,7 @@ export function bestChoice(
     const p = (odds[c.id] ?? c.reward.percent) / 100;
     const worst = p < 1 ? c.penalty.reputation : c.reward.reputation;
     const opens = (c.reward.unlock ?? []).some((id) => run.access.isLocked(id));
-    // The chance this answer drops Reputation below the variant's minimum (SCR-1450).
+    // The chance this answer drops Reputation below the scenario's minimum (SCR-1450).
     const fails = (change: number): boolean => run.reputation + run.softened(change) < minimum;
     const risk = (fails(c.reward.reputation) ? p : 0) + (fails(c.penalty.reputation) ? 1 - p : 0);
     return {
@@ -252,19 +252,19 @@ function playable(a: TaskAttempt): boolean {
 /** A step and where it happens (nowhere in particular: anywhere will do). */
 type Option = readonly [PlanStep, RoomRef | undefined, "anywhere"?];
 
-const coworkerWith = (run: WorkWeekRun, personKey: string): CoworkerPlacement | undefined => {
-  const id = run.files.setup.personBindings.find((b) => b.key === personKey)?.coworkerId;
-  return run.files.setup.coworkerPlacements.find((c) => c.id === id);
+const colleagueWith = (run: WorkWeekRun, personKey: string): ColleaguePlacement | undefined => {
+  const id = run.files.setup.personBindings.find((b) => b.key === personKey)?.colleagueId;
+  return run.files.setup.colleaguePlacements.find((c) => c.id === id);
 };
 
 /** The ways a carried item gets where it goes. */
 function deliveries(run: WorkWeekRun, ctx: PlanContext, a: TaskAttempt, key: string): Option[] {
   const out: Option[] = [];
-  const c = coworkerWith(run, key);
+  const c = colleagueWith(run, key);
   if (c)
     out.push([
-      { kind: "coworker", coworkerId: c.id, action: { type: "turn-in" } },
-      roomOfCoworker(c, ctx),
+      { kind: "colleague", colleagueId: c.id, action: { type: "turn-in" } },
+      roomOfColleague(c, ctx),
     ]);
   for (const r of run.files.setup.roomBindings)
     if (r.key === key)
@@ -280,9 +280,9 @@ function waysFor(run: WorkWeekRun, ctx: PlanContext, a: TaskAttempt): Option[] {
     roomOfPlacement(run, placementId),
   ];
   if (act.type === "talk") {
-    const c = coworkerWith(run, act.personKey);
+    const c = colleagueWith(run, act.personKey);
     const action = { type: "confirm", attemptId: a.id } as const;
-    return c ? [[{ kind: "coworker", coworkerId: c.id, action }, roomOfCoworker(c, ctx)]] : [];
+    return c ? [[{ kind: "colleague", colleagueId: c.id, action }, roomOfColleague(c, ctx)]] : [];
   }
   if (act.type === "fetch") {
     if (a.carrying) return deliveries(run, ctx, a, act.recipientKey);
@@ -330,8 +330,8 @@ function stuck(run: WorkWeekRun, ctx: PlanContext, aims: Aims): boolean {
   const meeting = run
     .invitations()
     .some(({ meeting: m }) => shut(m) && run.meetingTasks(m.id).some((t) => aims.tasks.has(t.id)));
-  const offer = run.files.setup.coworkerPlacements.some((c) => {
-    if (!shut(roomOfCoworker(c, ctx))) return false;
+  const offer = run.files.setup.colleaguePlacements.some((c) => {
+    if (!shut(roomOfColleague(c, ctx))) return false;
     const task = run.view(c.id)?.offer?.task;
     return task !== undefined && aims.tasks.has(task.id);
   });
@@ -356,7 +356,7 @@ function attemptSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candida
  * that are still to come.
  */
 function promisedPp(run: WorkWeekRun, ctx: PlanContext): number {
-  const main = objectiveDay(run.variantRules, today(run).day)?.goHome?.tasks ?? [];
+  const main = objectiveDay(run.scenarioRules, today(run).day)?.goHome?.tasks ?? [];
   const taken = new Set([...run.attempts.values()].map((a) => a.offer.task.id));
   const coming = run.files.taskBank.tasks.filter((t) => main.includes(t.id) && !taken.has(t.id));
   const accepted = openAttempts(run, ctx).map((a) => a.offer.task);
@@ -415,22 +415,22 @@ function talkChoice(
   return best && !best.breaksLimit && best.risk === 0 ? best.choiceId : undefined;
 }
 
-/** What the coworkers have for the player today. */
-function coworkerSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
+/** What the colleagues have for the player today. */
+function colleagueSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
   const out: Candidate[] = [];
   const { day, minute } = today(run);
   const tonight = weekMinute(day, DAY_END);
   if (minute >= DAY_END) return out;
-  for (const c of run.files.setup.coworkerPlacements) {
-    if (!ctx.reachable.has(nodeOf(roomOfCoworker(c, ctx)))) continue;
+  for (const c of run.files.setup.colleaguePlacements) {
+    if (!ctx.reachable.has(nodeOf(roomOfColleague(c, ctx)))) continue;
     const view = run.view(c.id);
     if (!view) continue;
     const add = (
-      action: Extract<PlanStep, { kind: "coworker" }>["action"],
+      action: Extract<PlanStep, { kind: "colleague" }>["action"],
       by: number = tonight,
       extra = false,
     ): void => {
-      out.push({ step: { kind: "coworker", coworkerId: c.id, action }, by, extra });
+      out.push({ step: { kind: "colleague", colleagueId: c.id, action }, by, extra });
     };
     const want = view.offer && wanted(run, ctx, goals, view.offer.task);
     if (view.offer && want)
@@ -488,7 +488,7 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   const all = [
     ...attemptSteps(run, ctx, goals),
     ...computerSteps(run, ctx, goals),
-    ...coworkerSteps(run, ctx, goals),
+    ...colleagueSteps(run, ctx, goals),
   ].filter((c) => open(c.step));
   // Deadlines of a later day are all equally far off: then only the distance counts.
   const urgency = (c: Candidate): number => Math.min(c.by, weekMinute(today(run).day, DAY_END));
@@ -534,7 +534,7 @@ function atComputer(run: WorkWeekRun, a: Of<"computer">["action"]): boolean {
   return run.leaveForToday();
 }
 
-function withCoworker(run: WorkWeekRun, id: string, a: Of<"coworker">["action"]): boolean {
+function withColleague(run: WorkWeekRun, id: string, a: Of<"colleague">["action"]): boolean {
   switch (a.type) {
     case "accept":
       return run.accept(a.offerId) !== undefined;
@@ -579,8 +579,8 @@ export function performStep(run: WorkWeekRun, step: PlanStep): boolean {
   switch (step.kind) {
     case "computer":
       return atComputer(run, step.action);
-    case "coworker":
-      return withCoworker(run, step.coworkerId, step.action);
+    case "colleague":
+      return withColleague(run, step.colleagueId, step.action);
     case "object":
       return atObject(run, step);
     case "play":
@@ -612,8 +612,8 @@ const offerTitle = (run: WorkWeekRun, id: string): string =>
 const meetingName = (run: WorkWeekRun, id: string): string => `"${run.meeting(id)?.title ?? id}"`;
 
 /** "Nell Sato in room 104". */
-function coworkerName(run: WorkWeekRun, id: string): string {
-  const c = run.files.setup.coworkerPlacements.find((x) => x.id === id);
+function colleagueName(run: WorkWeekRun, id: string): string {
+  const c = run.files.setup.colleaguePlacements.find((x) => x.id === id);
   const p = run.files.peopleBank.people.find((x) => x.id === c?.personId);
   return `${p?.name ?? id}${c ? roomText(run, c) : ""}`;
 }
@@ -624,8 +624,8 @@ function computerText(run: WorkWeekRun, a: Of<"computer">["action"]): string {
   return "Leave Work at your computer: today's work is done.";
 }
 
-function coworkerText(run: WorkWeekRun, id: string, a: Of<"coworker">["action"]): string {
-  const name = coworkerName(run, id);
+function colleagueText(run: WorkWeekRun, id: string, a: Of<"colleague">["action"]): string {
+  const name = colleagueName(run, id);
   switch (a.type) {
     case "accept":
       return `Ask ${name} for "${offerTitle(run, a.offerId)}".`;
@@ -672,8 +672,8 @@ export function stepText(run: WorkWeekRun, step: PlanStep): string {
   switch (step.kind) {
     case "computer":
       return computerText(run, step.action);
-    case "coworker":
-      return coworkerText(run, step.coworkerId, step.action);
+    case "colleague":
+      return colleagueText(run, step.colleagueId, step.action);
     case "object":
       return objectText(run, step);
     case "room":

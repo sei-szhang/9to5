@@ -329,9 +329,7 @@ export function SavesList(props: {
   return (
     <section class="scorecard__saves" aria-label="Saves">
       <h3>Saves</h3>
-      <p class="muted">
-        Go back within this run. Nothing here is kept once you leave the scenario.
-      </p>
+      <p class="muted">Go back within this run. Nothing here is kept once you leave the world.</p>
       <ul>
         <li>
           <Button

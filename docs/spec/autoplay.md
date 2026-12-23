@@ -1,13 +1,13 @@
 # Auto play and hints
 
 Both come from one planner, `src/workweek/autoplay.ts`. A hint is auto play's next step, said
-instead of done. Neither needs anything from the scenario's author.
+instead of done. Neither needs anything from the world's author.
 
 ## What the planner knows
 
 The run (mail, offers, tasks, meetings, locks, objectives, Reputation and social capital), the
-scenario's files (when mail and meetings are due, when doors unlock), the rooms the player can
-reach with the locks as they are, and where the coworkers stand. It does not read the outcome of a
+world's files (when mail and meetings are due, when doors unlock), the rooms the player can
+reach with the locks as they are, and where the colleagues stand. It does not read the outcome of a
 roll that has not happened, and a hint says where to go, not the answer.
 
 ## What it aims for
@@ -25,14 +25,14 @@ goals, and break no limit. It is not a collector of points. Work counts when:
 - it opens a lock that keeps the player from such work.
 
 Collectibles, the games of objects, errands, newsletters and optional meetings that do none of this
-are left alone. A variant with no objectives has nothing to aim at, so all of its work counts. It is
+are left alone. A scenario with no objectives has nothing to aim at, so all of its work counts. It is
 a good greedy player, not a proof: it does not try every possible week.
 
 ## How it picks a step
 
 1. The meeting that is on, or starts within 30 game minutes.
 2. Anything due today: finishing accepted tasks, accepting mail and invitations at the computer,
-   coworkers' offers, work talks and social chats. Equally urgent steps go to named work before
+   colleagues' offers, work talks and social chats. Equally urgent steps go to named work before
    extra PP, then nearest first.
 3. Otherwise wait for the next mail, meeting or unlocking door, or leave work.
 
@@ -45,7 +45,7 @@ Reputation answers are picked by their expected value, never one that could brea
 Reputation floor, and a chance to open a lock counts for much more. A social answer the bank marks
 as `good` is picked; otherwise which range it rolls from is chance. A rehearsal and the real run
 use the same seed, but the plan only decides *when* to finish tasks, never which answer to give.
-The variant's minimum Reputation comes first: the answer least likely to drop Reputation below it
+The scenario's minimum Reputation comes first: the answer least likely to drop Reputation below it
 is picked, and a work talk that could drop it there is skipped. Once the run is lost, auto play
 stops.
 

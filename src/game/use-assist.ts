@@ -7,7 +7,7 @@ import {
   stepKey,
   stepText,
   type PlanStep,
-  type Scenario,
+  type World,
   type WeekPlan,
   type WorkWeekRun,
   roomMarkId,
@@ -34,8 +34,8 @@ export interface AssistScreen {
   readonly busy: boolean;
   /** Closes the popups the game opens by itself (start of day, meeting). */
   readonly pass: () => void;
-  /** Notes a conversation with a coworker on the day's counters. */
-  readonly met: (coworkerId: string) => void;
+  /** Notes a conversation with a colleague on the day's counters. */
+  readonly met: (colleagueId: string) => void;
   /** Minutes since midnight on the clock. */
   readonly minute: number | undefined;
 }
@@ -47,13 +47,13 @@ export interface Assistance extends Assist {
   /** Gives the wheel back to the player (they moved). */
   readonly stop: () => void;
   readonly dismiss: () => void;
-  /** The id of what a hint marks: a coworker, an object or a room. */
+  /** The id of what a hint marks: a colleague, an object or a room. */
   readonly mark: string | undefined;
 }
 
 /** What auto play needs of the Play screen. */
 interface AssistProps {
-  readonly scenario: Scenario | undefined;
+  readonly world: World | undefined;
   readonly scene: SessionScene | undefined;
   readonly run: WorkWeekRun | undefined;
   readonly seed: number;
@@ -66,12 +66,12 @@ interface AssistProps {
 }
 
 /** The week's plan, worked out while the player reads the first popup. */
-function useWeekPlan(scenario: Scenario | undefined, seed: number) {
+function useWeekPlan(world: World | undefined, seed: number) {
   const plan = useRef<WeekPlan | undefined>(undefined);
   useEffect(() => {
     plan.current = undefined;
-    if (!scenario) return;
-    const work = planWeek(scenario, seed);
+    if (!world) return;
+    const work = planWeek(world, seed);
     let timer = setTimeout(function slice() {
       const next = work.next();
       if (next.done) plan.current = next.value;
@@ -80,12 +80,12 @@ function useWeekPlan(scenario: Scenario | undefined, seed: number) {
     return () => {
       clearTimeout(timer);
     };
-  }, [scenario, seed]);
+  }, [world, seed]);
   return plan;
 }
 
 function markOf(step: PlanStep): string | undefined {
-  if (step.kind === "coworker") return step.coworkerId;
+  if (step.kind === "colleague") return step.colleagueId;
   if (step.kind === "object") return step.placementId;
   if (step.kind === "room") return roomMarkId(step.room.floorId, step.room.spaceId);
   return undefined;
@@ -97,14 +97,14 @@ function useAutoPlay(
   setActive: (on: boolean) => void,
   plan: { readonly current: WeekPlan | undefined },
   screen: { readonly current: AssistScreen },
-  props: Pick<AssistProps, "scenario" | "scene" | "run" | "session" | "speed">,
+  props: Pick<AssistProps, "world" | "scene" | "run" | "session" | "speed">,
 ): string {
-  const { scenario, run, session } = props;
+  const { world, run, session } = props;
   const [doing, setDoing] = useState("");
   useEffect(() => {
     const s = session.current;
-    if (!active || !run || !scenario || !props.scene || !s) return;
-    const body = sessionBody(s, props.scene, scenario, run, () => screen.current.minute ?? 0);
+    if (!active || !run || !world || !props.scene || !s) return;
+    const body = sessionBody(s, props.scene, world, run, () => screen.current.minute ?? 0);
     const met = (id: string): void => {
       screen.current.met(id);
     };
@@ -145,17 +145,15 @@ function useAutoPlay(
 
 /** Runs auto play on the live session and keeps the current hint. */
 export function useAssist(props: AssistProps): Assistance {
-  const { scenario, run } = props;
-  const plan = useWeekPlan(scenario, props.seed);
+  const { world, run } = props;
+  const plan = useWeekPlan(world, props.seed);
   const screen = useRef(props.screen);
   screen.current = props.screen;
   const [active, setActive] = useState(false);
   const [hint, setHint] = useState<{ step: PlanStep; key: string; text: string }>();
 
   const peek = (): PlanStep | undefined =>
-    run &&
-    scenario &&
-    nextStep(run, { reachable: reachability(scenario)(run), plan: plan.current });
+    run && world && nextStep(run, { reachable: reachability(world)(run), plan: plan.current });
 
   const doing = useAutoPlay(active, setActive, plan, screen, props);
 

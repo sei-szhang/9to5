@@ -3,22 +3,22 @@ import { useState } from "preact/hooks";
 import { HoldButton } from "../../ui";
 import type { AppServices } from "../composition-root";
 import { hrefFor } from "../router";
-import type { ScenarioSummary } from "../scenarios/analyze";
-import { copyScenario, createScenario, deleteScenario, savedNote } from "../scenarios/store";
-import { EMPTY_TEXT, filterRows, scenarioFilter } from "../scenarios/badges";
-import { moveToFolder } from "../scenarios/move";
-import { userFolderState } from "../scenarios/user-folder";
-import { SourceFilterButtons } from "../scenarios/SourceFilterButtons";
-import { ScenarioHelpButton } from "../scenarios/MapHelp";
-import { ScenarioTable } from "../scenarios/ScenarioTable";
-import { ScenarioToolbar, useStorageNews } from "../scenarios/ScenarioToolbar";
-import { ScenarioViewer } from "../scenarios/ScenarioViewer";
-import { useScenarios } from "../scenarios/useScenarios";
+import type { WorldSummary } from "../worlds/analyze";
+import { copyWorld, createWorld, deleteWorld, savedNote } from "../worlds/store";
+import { EMPTY_TEXT, filterRows, worldFilter } from "../worlds/badges";
+import { moveToFolder } from "../worlds/move";
+import { userFolderState } from "../worlds/user-folder";
+import { SourceFilterButtons } from "../worlds/SourceFilterButtons";
+import { WorldHelpButton } from "../worlds/MapHelp";
+import { WorldTable } from "../worlds/WorldTable";
+import { WorldToolbar, useStorageNews } from "../worlds/WorldToolbar";
+import { WorldViewer } from "../worlds/WorldViewer";
+import { useWorlds } from "../worlds/useWorlds";
 import "./plans.css";
 
 /**
- * Scenario Inspector: the table of scenarios, with Create and Copy, and with an id
- * (`#/plans/<id>`) the Scenario Editor of one scenario (human feedback; SCR-042, SCR-045).
+ * World Inspector: the table of worlds, with Create and Copy, and with an id
+ * (`#/plans/<id>`) the World Editor of one world (human feedback; SCR-042, SCR-045).
  */
 export function PlanViewerScreen(props: {
   readonly services: AppServices;
@@ -27,8 +27,8 @@ export function PlanViewerScreen(props: {
   const { services, buildingId } = props;
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
-  const filter = scenarioFilter.value;
-  const rows = useScenarios(services.storage, version);
+  const filter = worldFilter.value;
+  const rows = useWorlds(services.storage, version);
   const shown = filterRows(rows, filter);
   const bump = (): void => {
     setVersion((v) => v + 1);
@@ -39,11 +39,10 @@ export function PlanViewerScreen(props: {
     return (
       <div class="screen fp-screen">
         {row ? (
-          <ScenarioViewer key={row.id} services={services} row={row} onSaved={bump} />
+          <WorldViewer key={row.id} services={services} row={row} onSaved={bump} />
         ) : (
           <p class="muted">
-            There is no scenario called {buildingId}.{" "}
-            <a href={hrefFor("plans")}>Back to the list</a>
+            There is no world called {buildingId}. <a href={hrefFor("plans")}>Back to the list</a>
           </p>
         )}
       </div>
@@ -51,7 +50,7 @@ export function PlanViewerScreen(props: {
   }
   return (
     <div class="screen fp-screen">
-      <NewScenario services={services} onNote={setNote} onChanged={bump} />
+      <NewWorld services={services} onNote={setNote} onChanged={bump} />
       {note ? (
         <p class="muted" aria-live="polite">
           {note}
@@ -60,14 +59,14 @@ export function PlanViewerScreen(props: {
       <SourceFilterButtons
         filter={filter}
         onChange={(f) => {
-          scenarioFilter.value = f;
+          worldFilter.value = f;
           setNote("");
         }}
       />
       {shown.length === 0 && rows.length > 0 ? (
         <p class="muted">{EMPTY_TEXT[filter]}</p>
       ) : (
-        <ScenarioTable
+        <WorldTable
           rows={shown}
           actions={(r) => (
             <RowActions row={r} services={services} onNote={setNote} onChanged={bump} />
@@ -78,8 +77,8 @@ export function PlanViewerScreen(props: {
   );
 }
 
-/** Refresh and Create scenario (from scratch). */
-function NewScenario(props: {
+/** Refresh and Create world (from scratch). */
+function NewWorld(props: {
   readonly services: AppServices;
   readonly onNote: (text: string) => void;
   readonly onChanged: () => void;
@@ -92,7 +91,7 @@ function NewScenario(props: {
   };
   return (
     <>
-      <ScenarioToolbar onNote={props.onNote} onChanged={props.onChanged}>
+      <WorldToolbar onNote={props.onNote} onChanged={props.onChanged}>
         <button
           type="button"
           class="ui-button ui-button--primary"
@@ -100,20 +99,20 @@ function NewScenario(props: {
             setNaming(naming === undefined ? "" : undefined);
           }}
         >
-          Create scenario
+          Create world
         </button>
         <a class="ui-button" href={hrefFor("play")}>
           Open to Play
         </a>
-        <ScenarioHelpButton modals={services.modals} />
-      </ScenarioToolbar>
+        <WorldHelpButton modals={services.modals} />
+      </WorldToolbar>
       {naming === undefined ? null : (
         <NameForm
           value={naming}
           onInput={setNaming}
           onSubmit={(title) => {
             setNaming(undefined);
-            void createScenario(services.storage, title).then(open);
+            void createWorld(services.storage, title).then(open);
           }}
         />
       )}
@@ -121,9 +120,9 @@ function NewScenario(props: {
   );
 }
 
-/** Inspect, Copy, and for your own scenarios Move to folder and Delete (held). */
+/** Inspect, Copy, and for your own worlds Move to folder and Delete (held). */
 function RowActions(props: {
-  readonly row: ScenarioSummary;
+  readonly row: WorldSummary;
   readonly services: AppServices;
   readonly onNote: (text: string) => void;
   readonly onChanged: () => void;
@@ -132,9 +131,9 @@ function RowActions(props: {
   const [copying, setCopying] = useState(false);
   const copy = (): void => {
     setCopying(true);
-    void copyScenario(props.services.storage, row)
+    void copyWorld(props.services.storage, row)
       .then((made) => {
-        scenarioFilter.value = "user";
+        worldFilter.value = "user";
         props.onNote(`Copied to "${made.title}". ${savedNote(made.where, made.id)}`);
         props.onChanged();
       })
@@ -164,7 +163,7 @@ function RowActions(props: {
         <HoldButton
           aria-label={`Delete ${row.name}`}
           onHold={() => {
-            void deleteScenario(props.services.storage, row).then((message) => {
+            void deleteWorld(props.services.storage, row).then((message) => {
               if (message) props.onNote(message);
               props.onChanged();
             });
@@ -177,9 +176,9 @@ function RowActions(props: {
   );
 }
 
-/** Move to folder, for a scenario still in the browser once content/user is connected. */
+/** Move to folder, for a world still in the browser once content/user is connected. */
 function MoveButton(props: {
-  readonly row: ScenarioSummary;
+  readonly row: WorldSummary;
   readonly services: AppServices;
   readonly onNote: (text: string) => void;
   readonly onChanged: () => void;
@@ -231,8 +230,8 @@ function NameForm(props: {
       <input
         type="text"
         class="ui-input"
-        placeholder="Scenario name"
-        aria-label="Scenario name"
+        placeholder="World name"
+        aria-label="World name"
         value={props.value}
         autofocus
         onInput={(e) => {

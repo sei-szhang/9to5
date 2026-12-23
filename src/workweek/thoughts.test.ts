@@ -16,7 +16,7 @@ describe("thought marks (SCR-854)", () => {
     expect(markPassed(SOCIAL_MARKS, 10, 10)).toBeUndefined();
   });
 
-  it("says the most extreme of several, and an avatar's own line first", () => {
+  it("says the most extreme of several, and a character's own line first", () => {
     expect(
       strongest([
         { topic: "vibe", mark: 25 },

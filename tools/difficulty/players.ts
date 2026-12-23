@@ -65,10 +65,10 @@ export function handicap(run: WorkWeekRun, player: Player, seed: number): void {
   };
 
   const answerPrompt = run.answerPrompt.bind(run);
-  run.answerPrompt = (coworkerId, choiceId) => {
-    const choices = run.view(coworkerId)?.prompt?.choices ?? [];
+  run.answerPrompt = (colleagueId, choiceId) => {
+    const choices = run.view(colleagueId)?.prompt?.choices ?? [];
     const other = chance(player.guess) ? pick(choices)?.id : undefined;
-    return answerPrompt(coworkerId, other ?? choiceId);
+    return answerPrompt(colleagueId, other ?? choiceId);
   };
 
   const meetingAnswer = run.answerMeetingPrompt.bind(run);
@@ -82,9 +82,9 @@ export function handicap(run: WorkWeekRun, player: Player, seed: number): void {
   };
 
   const testSocial = run.testSocial.bind(run);
-  run.testSocial = (coworkerId, index) => {
-    const n = run.socialQuestion(coworkerId)?.question.answers.length ?? 0;
+  run.testSocial = (colleagueId, index) => {
+    const n = run.socialQuestion(colleagueId)?.question.answers.length ?? 0;
     const other = chance(player.guess) ? Math.floor(rng.next() * n) : index;
-    return testSocial(coworkerId, other);
+    return testSocial(colleagueId, other);
   };
 }

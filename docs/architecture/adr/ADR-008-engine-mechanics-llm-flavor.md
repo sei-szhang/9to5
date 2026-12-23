@@ -6,7 +6,7 @@
 The available model may be weak or unavailable. The game must stay testable and balanced.
 
 ## Decision
-All mechanics are deterministic data and code. The LLM writes coworker chat and AI Chat replies and scores chat messages into bounded social capital awards (strict JSON, validated, with code guardrails). It never grades tasks, changes PP or supplies facts to puzzles.
+All mechanics are deterministic data and code. The LLM writes colleague chat and AI Chat replies and scores chat messages into bounded social capital awards (strict JSON, validated, with code guardrails). It never grades tasks, changes PP or supplies facts to puzzles.
 
 ## Consequences
 - Fully playable offline (social capital has an authored test question instead).

@@ -1,0 +1,227 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "id": "test-objectives-scenarios",
+  "scenarios": [
+    {
+      "id": "nia",
+      "helpCooldownHours": 2,
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "nia",
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
+        "level": "Objectives test.",
+        "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
+        "goal": "Meet each day's objectives to reach the next day."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "meet-devon"
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 8,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          }
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 6
+            },
+            {
+              "kind": "reputation",
+              "min": 30
+            }
+          ],
+          "pick": 1,
+          "checkIn": {
+            "at": "14:00"
+          }
+        },
+        {
+          "day": "wed",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 8
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          }
+        },
+        {
+          "day": "thu",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 8
+            },
+            {
+              "kind": "social",
+              "axis": "vibe",
+              "min": 6
+            }
+          ],
+          "pick": 1
+        },
+        {
+          "day": "fri",
+          "goals": [
+            {
+              "kind": "epic",
+              "epicId": "puzzle-streak"
+            },
+            {
+              "kind": "reputation",
+              "min": 30
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "social",
+              "axis": "vibe",
+              "min": 15,
+              "ep": 5
+            }
+          ]
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 4
+      },
+      "start": {
+        "reputation": 25
+      },
+      "difficulty": "easy",
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    },
+    {
+      "id": "vic",
+      "helpCooldownHours": 5,
+      "title": "Veteran",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "vic",
+      "intro": {
+        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
+        "level": "Objectives test.",
+        "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
+        "goal": "Keep your standing while you get the work done."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "reputation",
+              "min": 70
+            },
+            {
+              "kind": "social",
+              "axis": "skill",
+              "min": 40
+            },
+            {
+              "kind": "pp",
+              "min": 12
+            }
+          ],
+          "pick": 3,
+          "bonus": [
+            {
+              "kind": "task",
+              "taskId": "sudoku-break",
+              "ep": 3
+            }
+          ],
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 65
+            },
+            {
+              "kind": "help",
+              "max": 0
+            }
+          ],
+          "checkIn": {
+            "at": "13:00"
+          }
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 15
+            },
+            {
+              "kind": "social",
+              "axis": "power",
+              "min": 40
+            }
+          ],
+          "limits": [
+            {
+              "kind": "help",
+              "max": 1
+            }
+          ],
+          "checkIn": {
+            "at": "13:00"
+          }
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 6
+      },
+      "start": {
+        "reputation": 75,
+        "social": {
+          "skill": 40,
+          "vibe": -20,
+          "power": 35,
+          "rules": 15
+        }
+      },
+      "difficulty": "hard",
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    }
+  ]
+}

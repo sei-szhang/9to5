@@ -106,7 +106,7 @@
     {
       "id": "game-meeting-memory",
       "title": "Meeting Memory",
-      "description": "Match the pairs of coworkers.",
+      "description": "Match the pairs of colleagues.",
       "difficulty": "easy",
       "activity": {
         "type": "minigame",

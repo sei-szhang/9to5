@@ -2,7 +2,7 @@
   "format": "9to5-sound-layout",
   "version": 1,
   "id": "test-object-games-sounds",
-  "buildingId": "fb-full-scenario-test",
+  "buildingId": "fb-full-world-test",
   "music": {
     "default": "game-desk-bell-routine",
     "floors": [

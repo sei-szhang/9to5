@@ -5,35 +5,32 @@ import {
   accessNames,
   checkAccess,
   checkReferences,
-  loadScenarioFiles,
+  loadWorldFiles,
   loadListOf,
   readPackage,
   WorkWeekRun,
   type AccessConfig,
   type DoorAccess,
   type FloorAccess,
-  type ScenarioFiles,
+  type WorldFiles,
   type Unlocked,
 } from "../../src/workweek";
 
-const DIR = "test/fixtures/scenarios/access/";
-/** The fixture has no blueprint or GLBs of its own: they are the Full Scenario Test's. */
-const SHARED = "content/test/full-scenario-test/";
-const PACKAGE = "test-access.scnr";
+const DIR = "test/fixtures/worlds/access/";
+/** The fixture has no blueprint or GLBs of its own: they are the Full World Test's. */
+const SHARED = "content/test/full-world-test/";
+const PACKAGE = "test-access.world";
 const readFile = (n: string): unknown =>
   JSON.parse(readFileSync((n.startsWith("bp/") ? SHARED : DIR) + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;
-const FILES = loadScenarioFiles(readFile, loadListOf(pkg, pkg.variants[0]!)!).files!;
+const FILES = loadWorldFiles(readFile, loadListOf(pkg, pkg.scenarios[0]!)!).files!;
 const PLAN = validateBlueprint(readFile("bp/blueprint.json")).plan!;
 const START = { floorId: "f1-floor", spaceId: "f1-office-west" };
 const EAST = "f1-door-office-east";
 const STORAGE = "f1-door-storage";
 
 /** The preset with other locks. */
-function withAccess(
-  doors: readonly DoorAccess[],
-  floors: readonly FloorAccess[] = [],
-): ScenarioFiles {
+function withAccess(doors: readonly DoorAccess[], floors: readonly FloorAccess[] = []): WorldFiles {
   const access: AccessConfig = { ...FILES.access!, doors, floors };
   return { ...FILES, access };
 }
@@ -44,7 +41,7 @@ const locked = (connectionId: string, unlocksAt?: DoorAccess["unlocksAt"]): Door
   ...(unlocksAt ? { unlocksAt } : {}),
 });
 /** The preset where task `taskId` (and no other) unlocks `ids`. */
-function rewarding(files: ScenarioFiles, taskId: string, ids: readonly string[]): ScenarioFiles {
+function rewarding(files: WorldFiles, taskId: string, ids: readonly string[]): WorldFiles {
   const tasks = files.taskBank.tasks.map((t) => {
     const { ep, ppMin, ppMax } = t.reward;
     const unlock = t.id === taskId ? { unlock: ids } : {};
@@ -52,7 +49,7 @@ function rewarding(files: ScenarioFiles, taskId: string, ids: readonly string[])
   });
   return { ...files, taskBank: { ...files.taskBank, tasks } };
 }
-const check = (f: ScenarioFiles): string[] =>
+const check = (f: WorldFiles): string[] =>
   checkAccess(f, PLAN, START).map(
     (p) => `${p.severity ?? "error"} ${p.file} ${p.id ?? ""}: ${p.message}`,
   );
@@ -142,7 +139,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
     expect(access.resultText(["f1-door-mail"], true)).toBeUndefined();
   });
 
-  it("names a reward's unlocks only where the variant has the lock", () => {
+  it("names a reward's unlocks only where the scenario has the lock", () => {
     const { access } = newRun();
     expect(access.rewardNames(["f2-floor", "f1-door-mail"])).toEqual(["Floor 2"]);
     expect(access.rewardNames(undefined)).toEqual([]);
@@ -174,7 +171,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
 });
 
 describe("Access element checks (SCR-201)", () => {
-  it("accepts the preset, and a variant without an access file", () => {
+  it("accepts the preset, and a scenario without an access file", () => {
     expect(check(FILES)).toEqual([]);
     expect(check({ ...FILES, access: undefined })).toEqual([]);
     const glb = (p: string): Uint8Array => new Uint8Array(readFileSync(SHARED + p));
@@ -209,7 +206,7 @@ describe("Access element checks (SCR-201)", () => {
 describe("softlock check (SCR-203, SCR-332)", () => {
   it("lets a task that is accepted open the start room's door (SCR-1010)", () => {
     const door = "f1-door-office-west";
-    // No mail, so only the coworkers offer their tasks.
+    // No mail, so only the colleagues offer their tasks.
     const days = FILES.playerSchedule.days.map((d) => ({ ...d, emails: [] }));
     const noMail = { ...FILES, playerSchedule: { ...FILES.playerSchedule, days } };
     const waits = (taskId: string): string[] => {
@@ -277,14 +274,14 @@ describe("softlock check (SCR-203, SCR-332)", () => {
     expect(mira.some((m) => m.includes("mira-at-office/thu"))).toBe(false);
   });
 
-  it("finds a pickup and a coworker that are only reachable through a lock", () => {
+  it("finds a pickup and a colleague that are only reachable through a lock", () => {
     const kitchen = check(rewarding(withAccess([locked("f1-door-kitchen")]), "", [])).join("\n");
     expect(kitchen).toMatch(/The pickup of task "deliver-notebook" cannot be reached/);
-    expect(kitchen).toMatch(/sam-in-kitchen: The coworker cannot be reached/);
+    expect(kitchen).toMatch(/sam-in-kitchen: The colleague cannot be reached/);
     expect(kitchen).toMatch(/the lock on Break room 105 \(f1-door-kitchen\) never opens/);
   });
 
-  it("finds an unlock task whose coworker is behind the same lock", () => {
+  it("finds an unlock task whose colleague is behind the same lock", () => {
     const team = "f1-door-team-room";
     // The parcel goes to Mira in the team room, and finishing it would open her own door.
     const own = check(rewarding(withAccess([locked(team)]), "fetch-parcel", [team]));
@@ -297,7 +294,7 @@ describe("softlock check (SCR-203, SCR-332)", () => {
   it("counts the answers of talks as a way to unlock", () => {
     // Sam's talk is in the kitchen on Monday; Mira's storage errand would need the copy room.
     const files = withAccess([locked("f1-door-team-room")]);
-    const prompts = (unlock: string): ScenarioFiles => ({
+    const prompts = (unlock: string): WorldFiles => ({
       ...rewarding(files, "", []),
       dialogueBank: {
         ...files.dialogueBank,
@@ -333,7 +330,7 @@ describe("softlock check (SCR-203, SCR-332)", () => {
 
   it("lets stairs pass a closed floor only by elevator", () => {
     const files = withAccess([], [{ floorId: "f2-floor", accessible: false }]);
-    const upstairs: ScenarioFiles = {
+    const upstairs: WorldFiles = {
       ...rewarding(files, "", []),
       setup: {
         ...files.setup,

@@ -105,7 +105,7 @@ export interface Limb {
 export interface Figure {
   readonly parts: readonly THREE.Object3D[];
   readonly torso: THREE.Mesh;
-  /** Redraws the player's face; a coworker's stays as built. */
+  /** Redraws the player's face; a colleague's stays as built. */
   setMood(mood: Mood): void;
   readonly limbs: readonly Limb[];
 }

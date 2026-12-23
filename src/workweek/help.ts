@@ -1,7 +1,7 @@
 import type { Rng } from "../core";
 import type { Board } from "./sudoku";
 
-/** Cooldown after any help, in in-game minutes, when the variant sets none (2 h). */
+/** Cooldown after any help, in in-game minutes, when the scenario sets none (2 h). */
 export const DEFAULT_HELP_COOLDOWN_MINUTES = 120;
 
 /** Share of the empty cells a Sudoku help fills in ("most of the board"). */

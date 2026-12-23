@@ -15,7 +15,7 @@ import {
   staplerZone,
 } from "../../workweek";
 import { Rng } from "../../core";
-import { Avatar } from "../Avatar";
+import { Character } from "../Character";
 import { useGameSound } from "../sound/context";
 import { TimerBar } from "./TimerBar";
 import { useGameKeys, useSaved, useTicker, type GameProps } from "./shared";
@@ -281,7 +281,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
 
 const SPARE_FACES = ["☕", "📎", "🖨️", "🌵", "🗂️", "💡", "🔑", "⏰"];
 
-/** One card of Meeting Memory: a coworker's face and name once it is up. */
+/** One card of Meeting Memory: a colleague's face and name once it is up. */
 function Card(props: {
   readonly face: number;
   readonly person: MemoryCard | undefined;
@@ -303,7 +303,7 @@ function Card(props: {
         "?"
       ) : person ? (
         <>
-          <Avatar look={person.look} size={props.size} />
+          <Character look={person.look} size={props.size} />
           <span class="mg__name">{person.label}</span>
         </>
       ) : (
@@ -386,7 +386,7 @@ function useMemoryClock(
 /** Columns of the card table for this many cards. */
 const columnsFor = (cards: number): number => (cards === 6 ? 3 : cards === 10 ? 5 : 4);
 
-/** Flip two cards at a time to match the pairs of coworker faces. */
+/** Flip two cards at a time to match the pairs of colleague faces. */
 export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
   const { level, people } = props;
   const pairs = memoryPairs(level);

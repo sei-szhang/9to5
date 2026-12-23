@@ -3,7 +3,7 @@ export interface PresetDef {
   readonly id: string;
   /** Folder under `content/test/`; absent for fixture-only buildings. */
   readonly folder?: string;
-  /** A test building in `fixtures/buildings/`, not a scenario. */
+  /** A test building in `fixtures/buildings/`, not a world. */
   readonly fixture?: boolean;
   readonly name: string;
   readonly description: string;

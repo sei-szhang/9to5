@@ -5,7 +5,7 @@ import {
   planWeek,
   reachability,
   type PlanStep,
-  type Scenario,
+  type World,
   type WeekPlan,
   type WorkWeekRun,
 } from "../../src/workweek";
@@ -19,8 +19,8 @@ export interface AutoPlayResult {
 }
 
 /** The week worked out ahead, as the game does while loading. */
-export function weekPlan(scenario: Scenario, seed: number): WeekPlan {
-  const work = planWeek(scenario, seed);
+export function weekPlan(world: World, seed: number): WeekPlan {
+  const work = planWeek(world, seed);
   let next = work.next();
   while (!next.done) next = work.next();
   return next.value;
@@ -31,8 +31,8 @@ function body(g: Playtest, reach: (run: WorkWeekRun) => ReadonlySet<string>): Au
     switch (step.kind) {
       case "computer":
         return g.canUseComputer();
-      case "coworker":
-        return g.canTalkTo(step.coworkerId);
+      case "colleague":
+        return g.canTalkTo(step.colleagueId);
       case "object": {
         const s = g.scene.pickups.find((x) => x.id === step.placementId);
         return !!s && s.floorId === g.floorId() && g.distanceTo(s.position) <= 1.8;
@@ -55,7 +55,7 @@ function body(g: Playtest, reach: (run: WorkWeekRun) => ReadonlySet<string>): Au
     at: here,
     walk: (step) => {
       if (step.kind === "computer") g.walkToComputer();
-      else if (step.kind === "coworker") g.walkToCoworker(step.coworkerId);
+      else if (step.kind === "colleague") g.walkToColleague(step.colleagueId);
       else if (step.kind === "object") g.walkToPickup(step.placementId);
       else if (step.kind === "room") g.walkToRoom(step.room.floorId, step.room.spaceId);
     },
@@ -75,14 +75,10 @@ function body(g: Playtest, reach: (run: WorkWeekRun) => ReadonlySet<string>): Au
 }
 
 /** Plays the week from Monday to Friday. */
-export function autoPlay(
-  scenario: Scenario,
-  seed = 7,
-  log?: (line: string) => void,
-): AutoPlayResult {
-  const g = new Playtest(scenario, { seed, dayLengthMinutes: 8 });
-  const plan = weekPlan(scenario, seed);
-  const pilot = new Autopilot(g.run, body(g, reachability(scenario)), () => plan);
+export function autoPlay(world: World, seed = 7, log?: (line: string) => void): AutoPlayResult {
+  const g = new Playtest(world, { seed, dayLengthMinutes: 8 });
+  const plan = weekPlan(world, seed);
+  const pilot = new Autopilot(g.run, body(g, reachability(world)), () => plan);
   const passed: boolean[] = [];
   for (let day = 0; day < 5; day += 1) {
     if (day > 0) g.nextDay();

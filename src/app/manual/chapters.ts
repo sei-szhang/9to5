@@ -1,4 +1,4 @@
-import scenarioMap from "../../../docs/spec/scenario-map.md?raw";
+import worldMap from "../../../docs/spec/world-map.md?raw";
 import manual from "../../../docs/manual/user-manual.md?raw";
 import { CONTROLS, HELP_PAGES } from "../../game";
 
@@ -22,7 +22,7 @@ const slug = (title: string): string =>
 /** The shared text a directive comment pulls in, for searching. */
 function sharedText(name: string): string {
   if (name === "controls") return CONTROLS.flat().join(" ");
-  if (name === "scenario-map") return scenarioMap;
+  if (name === "world-map") return worldMap;
   const page = HELP_PAGES.find((p) => `help:${p.id}` === name);
   return page ? [page.title, page.lead, ...page.points].join(" ") : "";
 }

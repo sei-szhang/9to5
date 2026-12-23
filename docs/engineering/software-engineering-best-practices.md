@@ -52,7 +52,7 @@ Measured on 2026-12-22 at commit `af7e044`.
   architecture, data formats, a [UI style guide](../spec/09-ui-style-guide.md) and
   [decision records](../architecture/adr/).
 - Large or cross-cutting changes wait for the human to approve a design.
-- Each premade scenario has an [approved design](../scenario-designs/README.md) before it is built.
+- Each themed world has an [approved design](../world-designs/README.md) before it is built.
 - The spec was later rewritten from the finished code, so that it is meant to be enough to build the
   app again. That has not been tried.
 
@@ -73,7 +73,7 @@ Every choice the AI made on its own can be found and overruled later.
   browser and the 3D view. An import that crosses a forbidden boundary fails the build.
 - **Deterministic simulation:** the same content, seed and input give the same result, so a failure
   can be replayed.
-- **The app is an engine:** buildings and scenarios are data files with published
+- **The app is an engine:** buildings and worlds are data files with published
   [schemas](../schemas/). A validator returns a list of problems with element IDs.
 - **[Code rules](../spec/10-quality-testing-ci.md) checked by tools:** strict TypeScript, no lint warnings,
   limits on complexity and function length, a doc comment on every export.
@@ -84,8 +84,8 @@ Every choice the AI made on its own can be found and overruled later.
 | --- | --- |
 | Unit tests, with coverage thresholds | Wrong rules, geometry and validation |
 | [Scripted play](playtest-harness.md), no rendering | Broken flows, including a full Monday to Friday |
-| An automated player for the premade scenario | A week that can't be finished, or a path that gets stuck |
-| Scenario coverage | A bundled scenario that no longer loads; a schema field with no example |
+| An automated player for the themed world | A week that can't be finished, or a path that gets stuck |
+| World coverage | A bundled world that no longer loads; a schema field with no example |
 | Drift tests | Schemas, AI prompts and documents that no longer match the code |
 | Browser smoke test, desktop and phone | Console errors and broken screens in the real built file |
 
@@ -124,18 +124,18 @@ Of 328 pull-request CI runs, 279 passed, 25 failed and 24 were cancelled by a ne
 ## 8. Security
 
 The game has no server and no accounts. What needs care is content written by someone else (a
-scenario, often by an AI), the replies of a language model, the player's API key, and the code and
+world, often by an AI), the replies of a language model, the player's API key, and the code and
 packages the game is built from.
 
 **In the game**
 
-- **Scenario files are untrusted.** They are checked against schemas before play, and unknown fields
+- **World files are untrusted.** They are checked against schemas before play, and unknown fields
   are refused. Files have size limits, a 3D model must hold all of its own data and is loaded without
   network access, and pictures are only ever drawn as pictures.
-- **Text is shown as text.** Nothing from a scenario or a model reply is inserted as HTML, and the
+- **Text is shown as text.** Nothing from a world or a model reply is inserted as HTML, and the
   built page has a Content Security Policy that loads no outside scripts.
 - **Model replies are untrusted too.** A score is accepted only in its exact format and is held to
-  set ranges. Prompts never include the API key, and a scenario can't choose where requests go.
+  set ranges. Prompts never include the API key, and a world can't choose where requests go.
 - **The API key stays on the player's device.** It is sent only to the endpoint the player enters,
   left out of logs and exports, and stored only when the player ticks **Remember key on this device**.
 
@@ -153,7 +153,7 @@ packages the game is built from.
 built game with harmless sample files before anything was fixed. Reading the code alone was not
 treated as proof.
 
-**What this does not cover.** Text in a scenario, or typed by the player, can still sway a language
+**What this does not cover.** Text in a world, or typed by the player, can still sway a language
 model into scoring a chat too kindly. A remembered key is not encrypted. No independent security
 expert has reviewed the project.
 
@@ -185,31 +185,31 @@ flowchart TB
 
 ## Designing together in a living document
 
-The first premade scenario was designed before any of it was built:
+The first themed world was designed before any of it was built:
 
 1. The AI wrote the design as a shared, living document: story, days, goals and open questions.
 2. The human commented on the text itself. The AI answered every comment, updated the design and said
    where it would push back.
 3. The AI kept the design up to date as new game mechanics were merged.
 4. Missing mechanics were added to the game as general features, so the approved
-   [scenario](../scenario-designs/launch-week.md) itself is data files, pictures and models.
+   [world](../world-designs/topple-and-co.md) itself is data files, pictures and models.
 
 A comment that changes a design costs far less than a rework of finished content.
 
 ## AI as the content author, not only the coder
 
-- **Any AI can write a scenario.** **Create from AI** gives an outside AI the schemas, an example and
+- **Any AI can write a world.** **Create from AI** gives an outside AI the schemas, an example and
   the rules a schema can't express. A test fails if a prompt names something the schemas don't have.
 - **The validator talks back:** problems can be copied and pasted to the AI that wrote the file.
-- **Lessons feed the next AI.** A [best practices page for scenario
-  design](../scenario-designs/best-practices.md) ships in the package and grows after each scenario. For
+- **Lessons feed the next AI.** A [best practices page for world
+  design](../world-designs/best-practices.md) ships in the package and grows after each world. For
   example, a playtest showed that social questions were pointless when every answer paid about the
   same, so the page now says to keep the results far apart.
 
 ## Music and voices from other AIs, sound effects from code
 
 - Claude wrote descriptions of the music it wanted, for the [main menu](../prompts/main-menu-music.md)
-  and for [Launch Week](../prompts/launch-week-music.md). ChatGPT and Gemini composed the tracks, and the
+  and for [Topple & Co.](../prompts/topple-and-co-music.md). ChatGPT and Gemini composed the tracks, and the
   app credits them.
 - Claude later wrote two more menu tracks to the same brief, as [a script](../../tools/make-music.mjs):
   one for strings and wood, one for electric and metal instruments. They are credited the same way.
@@ -229,12 +229,12 @@ Create from AI instructions and the best practices against the schemas.
 
 | Document | AI it is for | What came of it |
 | --- | --- | --- |
-| [Create from AI instructions](../../src/app/scenarios/ai-prompts.ts) and package | Any AI | Built into the Scenario Editor |
-| [Scenario design best practices](../scenario-designs/best-practices.md) | Any AI, or a person | Ships in the package. No scenario in the repository was written from it yet |
+| [Create from AI instructions](../../src/app/worlds/ai-prompts.ts) and package | Any AI | Built into the World Editor |
+| [World design best practices](../world-designs/best-practices.md) | Any AI, or a person | Ships in the package. No world in the repository was written from it yet |
 | [Blueprint spec and authoring handoff](../blueprint-spec/README.md) | Any AI that reads floor plans | Replaced the image importer |
-| [Sound file prompts](../../src/app/scenarios/sound-list.ts) | Any audio AI | Built into the Audio element |
+| [Sound file prompts](../../src/app/worlds/sound-list.ts) | Any audio AI | Built into the Audio element |
 | [Main menu music brief](../prompts/main-menu-music.md) | Any audio AI | Clock In, First Light, Coffee Before the Elevator and The Door Ajar by **ChatGPT**; Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four by **Gemini**; Paper Trail and Window Seat by **Claude** |
-| [Launch Week music brief](../prompts/launch-week-music.md) | Any audio AI | Wind-up Waltz by **Gemini** |
+| [Topple & Co. music brief](../prompts/topple-and-co-music.md) | Any audio AI | Wind-up Waltz by **Gemini** |
 | [Implementation kickoff](../prompts/implementation-kickoff.md) and [comparison rubric](../prompts/model-comparison-rubric.md) | A model that rebuilds the game | Not run against the current specification |
 
 Credit also goes the other way. **ChatGPT** made a suite of synthetic floor plans with their expected
@@ -282,8 +282,8 @@ Show the process, and only enough game to make it real.
 | 2 | One [merged pull request](https://github.com/sei-szhang/9to5/pull/206) and its checks | The gate that makes hands-off merging reasonable |
 | 1 | The [decisions log](../history/decisions-log.md) | AI judgment is written down |
 | 1 | A screenshot of one comment and its reply from a design review | Design is a conversation before it is code |
-| 2 | [Live preview](https://sei-szhang.github.io/9to5/): play part of one day of Launch Week (walk, talk to a coworker, take a task, play a minigame) | It works |
-| 1 | Scenario Editor, **Create from AI** | The next AI can add content |
+| 2 | [Live preview](https://sei-szhang.github.io/9to5/): play part of one day of Topple & Co. (walk, talk to a colleague, take a task, play a minigame) | It works |
+| 1 | World Editor, **Create from AI** | The next AI can add content |
 
 Keep the other game features for questions. The in-game **Manual** covers them. Rehearse once, check
 that no private message is on screen when showing the chat, and have a screen recording ready in case

@@ -88,8 +88,8 @@ function songsBesideThePage(): Plugin {
       if (query !== "inline" || !/\.(mp3|ogg|wav|m4a)$/i.test(file)) return undefined;
       const bytes = readFileSync(file);
       if (bytes.length <= SONG_BYTES) return undefined;
-      const scenario = /\/content\/(?:test|premade)\/([^/]+)\//.exec(file)?.[1];
-      const name = `audio/${scenario ? `${scenario}-` : ""}${basename(file)}`;
+      const world = /\/content\/(?:test|themed)\/([^/]+)\//.exec(file)?.[1];
+      const name = `audio/${world ? `${world}-` : ""}${basename(file)}`;
       if ((taken.get(name) ?? file) !== file) this.error(`Two songs would be named ${name}.`);
       taken.set(name, file);
       this.emitFile({ type: "asset", fileName: name, source: bytes });

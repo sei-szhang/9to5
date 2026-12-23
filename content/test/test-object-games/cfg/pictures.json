@@ -2,7 +2,7 @@
   "format": "9to5-picture-layout",
   "version": 1,
   "id": "test-object-games-pictures",
-  "buildingId": "fb-full-scenario-test",
+  "buildingId": "fb-full-world-test",
   "desktopImageId": "company-logo",
   "pictures": []
 }

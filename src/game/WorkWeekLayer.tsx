@@ -3,19 +3,19 @@ import type { PeopleSource } from "./people";
 import { isKey, type KeyAction } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
-import { COMPUTER_CALL, type CoworkerBadge } from "../render";
+import { COMPUTER_CALL, type ColleagueBadge } from "../render";
 import {
   accessNames,
   checkInNotice,
   basePp,
-  coworkerMark,
+  colleagueMark,
   itemMarks,
   type QuestMark,
   WorkWeekRun,
   MeetingRoomWatcher,
   startingNotice,
   type BadgeKind,
-  type Scenario,
+  type World,
   type TalkDone,
   type TaskAttempt,
   type Unlocked,
@@ -29,7 +29,7 @@ import {
 } from "../workweek";
 import { socialSummary } from "./chat";
 import type { HudState } from "./session";
-import { CoworkerPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
+import { ColleaguePanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { ObjectPanel } from "./ObjectPanel";
 import { MinigameLooks, minigameLooks } from "./minigames/looks";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
@@ -44,7 +44,7 @@ import { CloseButton } from "../ui";
 
 /** An open Work Week panel. */
 export type WorkWeekModal =
-  | { readonly t: "coworker"; readonly id: string }
+  | { readonly t: "colleague"; readonly id: string }
   | { readonly t: "task"; readonly id: string; readonly atPlace?: boolean }
   | { readonly t: "tasks" }
   | { readonly t: "people" }
@@ -100,7 +100,7 @@ export function meetingDoneNotice(d: MeetingDone): string {
   return `${head}: ${d.meeting.title}. Rewards: ${earned}.`;
 }
 
-/** The text of the notification for social capital gained or lost with a coworker. */
+/** The text of the notification for social capital gained or lost with a colleague. */
 export function socialNotice(name: string, award: SocialAward): string {
   return `Social capital with ${name}: ${socialSummary(award.scores)}.`;
 }
@@ -108,7 +108,7 @@ export function socialNotice(name: string, award: SocialAward): string {
 /** The notification of an award, or undefined when no axis moved. */
 export function socialAwardNotice(run: WorkWeekRun, award: SocialAward): string | undefined {
   if (SOCIAL_AXES.every((a) => award.scores[a] === 0)) return undefined;
-  return socialNotice(run.view(award.coworkerId)?.name ?? award.coworkerId, award);
+  return socialNotice(run.view(award.colleagueId)?.name ?? award.colleagueId, award);
 }
 
 /** The text of the notification for exploring a room or a whole floor. */
@@ -138,36 +138,33 @@ export function epicNotice(e: EpicDefinition): string {
 }
 
 type SetBadges = (
-  badges: ReadonlyMap<string, CoworkerBadge | undefined>,
+  badges: ReadonlyMap<string, ColleagueBadge | undefined>,
   marks: ReadonlyMap<string, QuestMark>,
 ) => void;
 
-/** The run of a Work Week scenario, made once per screen. */
-export function useWorkWeekRun(
-  scenario: Scenario | undefined,
-  seed: number,
-): WorkWeekRun | undefined {
+/** The run of a Work Week world, made once per screen. */
+export function useWorkWeekRun(world: World | undefined, seed: number): WorkWeekRun | undefined {
   return useMemo(
     () =>
-      scenario
+      world
         ? new WorkWeekRun(
-            scenario.files,
+            world.files,
             seed,
-            roomLabels(scenario),
-            scenario.variant?.helpCooldownHours,
-            accessNames(scenario.plan),
-            scenario.variant,
-            scenario.rooms,
+            roomLabels(world),
+            world.scenario?.helpCooldownHours,
+            accessNames(world.plan),
+            world.scenario,
+            world.rooms,
           )
         : undefined,
-    [scenario],
+    [world],
   );
 }
 
 /** Room number (else name) of every space, by `floorId/spaceId`. */
-export function roomLabels(scenario: Scenario): Map<string, string> {
+export function roomLabels(world: World): Map<string, string> {
   const out = new Map<string, string>();
-  for (const f of scenario.plan.floors)
+  for (const f of world.plan.floors)
     for (const sp of f.spaces) out.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
   return out;
 }
@@ -182,7 +179,7 @@ export function leaveBlocked(run: WorkWeekRun | undefined): string | undefined {
   return `First: ${first}${more.length > 0 ? ` (+${String(more.length)} more)` : ""}`;
 }
 
-/** Inbox on the start computer (WW1.1-02), and Leave Work, which every scenario has. */
+/** Inbox on the start computer (WW1.1-02), and Leave Work, which every world has. */
 export function workWeekApps(
   run: WorkWeekRun | undefined,
   /** The player chose to end the day early (SCR-571); the clock then moves to 17:00. */
@@ -215,15 +212,15 @@ export function workWeekApps(
 
 /**
  * The Work Week layer of the Play screen: moves the run's time with the clock, raises a
- * notification for new mail, keeps the coworker badges current and shows
- * the coworker, task and task-list panels (the task list opens from the start menu or T) (the clock is paused while one is open).
+ * notification for new mail, keeps the colleague badges current and shows
+ * the colleague, task and task-list panels (the task list opens from the start menu or T) (the clock is paused while one is open).
  */
 export function WorkWeekLayer(props: {
   readonly run: WorkWeekRun;
   /** For the People directory. */
   readonly directory: PeopleSource;
   readonly hud: HudState | undefined;
-  /** Sends the coworker labels, and the quest marks of items and goal rooms, to the 3D view. */
+  /** Sends the colleague labels, and the quest marks of items and goal rooms, to the 3D view. */
   readonly hintMark?: string | undefined;
   readonly setBadges: SetBadges;
   readonly modal: WorkWeekModal | undefined;
@@ -268,7 +265,7 @@ export function WorkWeekLayer(props: {
       <MinigameLooks.Provider value={minigameLooks(run, props.images)}>
         <PausedContext.Provider value={props.paused}>
           <div class={props.paused ? "ww-inert" : undefined}>
-            <CoworkerDialog
+            <ColleagueDialog
               run={run}
               modal={modal}
               setModal={setModal}
@@ -313,7 +310,7 @@ export function WorkWeekLayer(props: {
   );
 }
 
-/** What the run tells the player and the world as it changes. */
+/** What the run tells the player and the office as it changes. */
 function useFeedback(props: Parameters<typeof WorkWeekLayer>[0]): void {
   const { run, hud } = props;
   useNotifications(run, hud, props.notify, props.onShowMeeting, props.holdDay);
@@ -331,7 +328,7 @@ function useBelowMinimum(
   dayOver: boolean,
   end: () => void,
 ): void {
-  const reading = modal?.t === "coworker" || modal?.t === "meeting";
+  const reading = modal?.t === "colleague" || modal?.t === "meeting";
   useEffect(() => {
     if (run.belowMinimum && !reading && !dayOver) end();
   }, [run.belowMinimum, reading, dayOver]);
@@ -370,19 +367,19 @@ function ThingPanels(props: {
   );
 }
 
-/** The coworker dialog; its "Start now" swaps to the task's window (SCR-641). */
-function CoworkerDialog(props: {
+/** The colleague dialog; its "Start now" swaps to the task's window (SCR-641). */
+function ColleagueDialog(props: {
   readonly run: WorkWeekRun;
   readonly modal: WorkWeekModal | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
   readonly llmOn: boolean;
 }): JSX.Element | null {
   const { run, modal, setModal } = props;
-  if (modal?.t !== "coworker") return null;
+  if (modal?.t !== "colleague") return null;
   return (
-    <CoworkerPanel
+    <ColleaguePanel
       run={run}
-      coworkerId={modal.id}
+      colleagueId={modal.id}
       llmOn={props.llmOn}
       onClose={() => {
         setModal(undefined);
@@ -629,13 +626,13 @@ function useNotifications(
   }, [run]);
 }
 
-/** Sends the coworker badges to the 3D view when they change. */
-/** What each coworker's label shows: availability badge and social capital circles. */
-export function coworkerBadges(run: WorkWeekRun): Map<string, CoworkerBadge> {
-  const badges = new Map<string, CoworkerBadge>();
-  for (const c of run.files.setup.coworkerPlacements) {
+/** Sends the colleague badges to the 3D view when they change. */
+/** What each colleague's label shows: availability badge and social capital circles. */
+export function colleagueBadges(run: WorkWeekRun): Map<string, ColleagueBadge> {
+  const badges = new Map<string, ColleagueBadge>();
+  for (const c of run.files.setup.colleaguePlacements) {
     const kind = run.badge(c.id);
-    const mark = coworkerMark(run, c.id);
+    const mark = colleagueMark(run, c.id);
     badges.set(c.id, {
       kind,
       label: BADGE_LABEL[kind],
@@ -655,7 +652,7 @@ function useBadges(
   hint: string | undefined,
 ): void {
   const last = useRef("");
-  const badges = coworkerBadges(run);
+  const badges = colleagueBadges(run);
   const marks = itemMarks(run);
   // The computer calls while a door waits for a task from its Inbox (SCR-1010).
   if (run.access.awaitsMail()) marks.set(COMPUTER_CALL, "!");

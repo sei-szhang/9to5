@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { directory, searchDirectory } from "../../src/game/people";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 describe("People directory", () => {
   const entries = (g: Playtest) =>
     directory(
       g.run,
-      g.scene.decor.coworkers,
-      (id) => demoScenario().world.spec.floors.find((f) => f.id === id)?.name ?? id,
+      g.scene.decor.colleagues,
+      (id) => demoWorld().office.spec.floors.find((f) => f.id === id)?.name ?? id,
     );
 
-  it("lists every placed coworker with room, location and what they offer", () => {
-    const g = new Playtest(demoScenario(), { seed: 7 });
+  it("lists every placed colleague with room, location and what they offer", () => {
+    const g = new Playtest(demoWorld(), { seed: 7 });
     const list = entries(g);
     expect(list.map((e) => e.id).sort()).toEqual(
-      demoScenario()
-        .files.setup.coworkerPlacements.map((c) => c.id)
+      demoWorld()
+        .files.setup.colleaguePlacements.map((c) => c.id)
         .sort(),
     );
     expect(list.map((e) => e.name)).toEqual(
@@ -32,8 +32,8 @@ describe("People directory", () => {
     }
   });
 
-  it("follows a walking coworker's current location", () => {
-    const g = new Playtest(demoScenario(), { seed: 7 });
+  it("follows a walking colleague's current location", () => {
+    const g = new Playtest(demoWorld(), { seed: 7 });
     const id = "priya-wanders";
     const home = entries(g).find((e) => e.id === id)!.location;
     const seen = new Set([home]);
@@ -45,7 +45,7 @@ describe("People directory", () => {
   });
 
   it("searches names, titles, rooms and actions by every word", () => {
-    const g = new Playtest(demoScenario(), { seed: 7 });
+    const g = new Playtest(demoWorld(), { seed: 7 });
     const list = entries(g);
     const first = list[0]!;
     expect(searchDirectory(list, "")).toEqual(list);

@@ -18,7 +18,7 @@ One factor `k` per building, applied to horizontal positions so plans feel roomy
 
 `corridorWidth` is the 10th percentile of corridor typical widths (twice the median distance to the
 boundary along the middle), `doorWidth` the median single door. Heights, wall thickness, props, grid
-size and movement do not scale. Doors still under 1.8 person widths are widened in place. A scenario
+size and movement do not scale. Doors still under 1.8 person widths are widened in place. A world
 may pin `k`; furnishing sizes stay native and only their positions scale.
 
 ## 3. Geometry
@@ -33,7 +33,7 @@ may pin `k`; furnishing sizes stay native and only their positions scale.
 | Connector labels | "STAIRS" or "ELEVATOR", dark disc with white ring at each stop, turned upright to the camera; clicking it uses the connector |
 | Plaques | Room number beside each door on a flat wall piece that fits it, else none |
 | Obstacles | Columns and shafts full height; fixtures and counters as boxes |
-| Furnishings | GLBs from the scenario (with palette variant) or built-in shapes; POIs are map markers only |
+| Furnishings | GLBs from the world (with palette variant) or built-in shapes; POIs are map markers only |
 
 No ceilings in third person. A closed room hides its contents and darkens its
 floor unless the player is inside or one of its doors is open. Corridors always show, and so does a
@@ -45,7 +45,7 @@ around, it hides too.
 Low-poly figures from primitives, about 1.75 m, scaled by `height` (short 0.88, tall 1.12) and
 `size`, tinted skin and hair. The head is large (radius 0.215 m, center 1.5 m) on short legs (hips
 at 0.7 m), so faces and hair read from the default camera. The face is modelled: eyes, brows, ears
-and a mouth. A coworker's follows `face`, with pink cheeks when happy; the player's follows
+and a mouth. A colleague's follows `face`, with pink cheeks when happy; the player's follows
 Reputation in five expressions ([05](05-gameplay.md)), drawn larger (the head also a fifth bigger and tipped up toward the camera), with tears at the bottom and
 sparkles at the top that stand beside the head so they show from any side. Hair has a fringe. Hands and shoes end
 the limbs. Clothes follow `top` (sleeve length; a t-shirt has a neckline, a long shirt a collar, a
@@ -54,7 +54,7 @@ suit a shirt front and tie, a hoodie a hood and drawstrings, a dress a skirt) an
 head and each limb are one mesh each with vertex colors, six draw calls a person.
 Idle breathing and a distance-driven
 walk cycle. Every figure stands on a flat navigation arrow that points where it faces: the player's
-in the accent color, a coworker's in the personality color. Coworkers also have a name and title
+in the accent color, a colleague's in the personality color. Colleagues also have a name and title
 label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan
 `#4FD8FF`, dark outline), gold social-question circles, the blue AI chat circle, the chat-cone triangle.
 
@@ -92,7 +92,7 @@ First person: eye at 1.6 m × the height scale, FOV 70°, ceilings at wall heigh
 height. Right-drag looks up to 60° up or down and turns the body; pitch eases level while moving
 (time constant 0.9 s). The own body is hidden. Windows show sky and ground.
 
-In first person a coworker's labels (name, availability badge, social capital circles, quest mark,
+In first person a colleague's labels (name, availability badge, social capital circles, quest mark,
 speech bubble) show only while a sight line from the eye reaches their head or body. Walls,
 lintels, shut doors and columns block it; open doors, windows and furniture do not. The whole set
 shows or hides together, and a hidden label cannot be clicked (`render/sight.ts`).
@@ -132,7 +132,7 @@ meeting that can be joined now. They show whether or not the room is explored or
 and replace the thing's usual symbol. On a visited floor their popups work and say "Task goal".
 
 Symbols (only in explored rooms unless stated): orange
-start computer, coworkers, teal diamond usable item, purple calendar meeting room (always), pictures
+start computer, colleagues, teal diamond usable item, purple calendar meeting room (always), pictures
 with text, red padlock for a locked door the player came near (green once open). Clicking a room,
 door, stair, elevator, person or item opens a popup with what and where it is, who is in an explored
 room, any lock state met, and **Go here** / **Go to <floor>** (walking there across floors, one

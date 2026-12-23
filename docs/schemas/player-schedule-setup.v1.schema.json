@@ -135,7 +135,7 @@
                   "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
                 },
                 "appearsAt": {
-                  "description": "Only for a meeting that no email and no coworker offers: the time on its day when the game sends its Inbox invitation (from 09:00, before start). Left out, it is sent at 09:00.",
+                  "description": "Only for a meeting that no email and no colleague offers: the time on its day when the game sends its Inbox invitation (from 09:00, before start). Left out, it is sent at 09:00.",
                   "type": "string",
                   "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
                 }

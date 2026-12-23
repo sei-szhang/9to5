@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { HELP_PAGES, pageAfter } from "../../src/game/help-pages";
 import { FIRST_TIME_HINT } from "../../src/game/intro";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 describe("Start-of-run popup and Help! app (round 3b item 7)", () => {
@@ -9,9 +9,9 @@ describe("Start-of-run popup and Help! app (round 3b item 7)", () => {
     expect(FIRST_TIME_HINT).toMatch(/click the computer/i);
   });
 
-  it("starts each variant within reach of its computer", () => {
+  it("starts each scenario within reach of its computer", () => {
     for (const id of ["alice", "bob"]) {
-      const g = new Playtest(demoScenario(id));
+      const g = new Playtest(demoWorld(id));
       expect(g.canUseComputer(), id).toBe(true);
       expect(g.useComputer(), id).toBeDefined();
     }

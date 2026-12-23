@@ -5,7 +5,7 @@ Paste everything below the line into any AI that makes audio.
 ---
 
 Compose the main menu theme of **9to5**, a friendly video game about your first week in an office.
-The player walks the halls, meets coworkers, finds out who is who, takes on small tasks and pokes
+The player walks the halls, meets colleagues, finds out who is who, takes on small tasks and pokes
 into rooms they have not seen yet. The menu is the moment before all that: early light, the first
 coffee, a building full of doors you have not opened.
 

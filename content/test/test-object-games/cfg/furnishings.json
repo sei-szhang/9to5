@@ -2,7 +2,7 @@
   "format": "9to5-furnishing-layout",
   "version": 2,
   "id": "fst-layout",
-  "buildingId": "fb-full-scenario-test",
+  "buildingId": "fb-full-world-test",
   "placements": [
     {
       "id": "west-desk",

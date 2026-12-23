@@ -48,7 +48,7 @@ export function ObjectiveList(props: {
 }
 
 /**
- * Shown at the start of a day that has objectives (SCR-531): the scenario's name with the day
+ * Shown at the start of a day that has objectives (SCR-531): the world's name with the day
  * under it (SCR-982); the clock waits until it closes.
  */
 export function ObjectivesPopup(props: {

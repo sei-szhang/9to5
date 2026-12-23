@@ -1,25 +1,25 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadPackage, type Scenario } from "../../src/workweek";
+import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
-// Building the demo world is slow on a busy CI runner (issue #112): allow 30 s a test.
+// Building the demo office is slow on a busy CI runner (issue #112): allow 30 s a test.
 
 const MON = 0;
 const DIR = "content/test/test-meetings/";
 
-function meetingsPreset(): Scenario {
+function meetingsPreset(): World {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-meetings.scnr",
+    "test-meetings.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
     },
   );
-  if (!load.scenario) throw new Error(JSON.stringify(load.problems));
-  return load.scenario;
+  if (!load.world) throw new Error(JSON.stringify(load.problems));
+  return load.world;
 }
 
 /** A playthrough standing in the meeting room of `mon-sync` (9:10) at `minute`. */

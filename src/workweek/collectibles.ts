@@ -4,11 +4,11 @@ import { toGame } from "./world-frame";
 import type { Collectible, CollectiblesConfig } from "./types";
 
 /**
- * Collectibles (SCR-1070): things hidden in the building. A found one leaves the world for the rest
- * of the run; the scenario's records remember it for good.
+ * Collectibles (SCR-1070): things hidden in the building. A found one leaves the office for the rest
+ * of the run; the world's records remember it for good.
  */
 
-/** Every collectible of a scenario, set by set. */
+/** Every collectible of a world, set by set. */
 export function collectiblesOf(config: CollectiblesConfig | undefined): readonly Collectible[] {
   return (config?.sets ?? []).flatMap((s) => s.items);
 }

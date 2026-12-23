@@ -17,7 +17,7 @@ export interface ManualWindow {
   readonly sillM?: number | undefined;
 }
 
-/** How windows are made for a scenario. */
+/** How windows are made for a world. */
 export interface WindowConfig {
   /** Windows on exterior walls without any being authored. */
   readonly procedural: boolean;

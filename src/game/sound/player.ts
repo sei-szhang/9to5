@@ -18,7 +18,7 @@ export const FADE_S = 1.5;
 export const CUE_GAP_MS = 400;
 /** The shortest time between two greetings. */
 export const GREET_GAP_MS = 2500;
-/** The shortest time between two greetings of one coworker to the player (SCR-1211). */
+/** The shortest time between two greetings of one colleague to the player (SCR-1211). */
 export const SELF_GREET_GAP_MS = 1500;
 /** The shortest time between two of the player's own. */
 export const SAY_GAP_MS = 600;
@@ -51,7 +51,7 @@ const browserHost: SoundHost = {
 };
 
 /**
- * Plays a scenario's sounds through Web Audio. Nothing is created until {@link unlock}, which the
+ * Plays a world's sounds through Web Audio. Nothing is created until {@link unlock}, which the
  * first click, tap or key calls: browsers allow no sound before one.
  */
 export class SoundPlayer {
@@ -116,20 +116,20 @@ export class SoundPlayer {
     if (id !== undefined) this.once(cue, id, "effects", CUE_GAP_MS);
   }
 
-  /** A sound of the game's interface; no scenario sets its own (SCR-1002). */
+  /** A sound of the game's interface; no world sets its own (SCR-1002). */
   ui(sound: UiSound, rate = 1): void {
     this.once(sound, `game-${sound}`, "effects", UI_GAP_MS, rate);
   }
 
-  /** A coworker greets the player, or the player clicks them (SCR-1211). */
-  greet(coworkerId: string): void {
-    const id = this.plan.voiceOf(coworkerId, this.host.random);
-    if (id !== undefined) this.once(`greeting:${coworkerId}`, id, "voices", SELF_GREET_GAP_MS);
+  /** A colleague greets the player, or the player clicks them (SCR-1211). */
+  greet(colleagueId: string): void {
+    const id = this.plan.voiceOf(colleagueId, this.host.random);
+    if (id !== undefined) this.once(`greeting:${colleagueId}`, id, "voices", SELF_GREET_GAP_MS);
   }
 
-  /** A coworker greets another nearby: one at a time, however many meet. */
-  overhear(coworkerId: string): void {
-    const id = this.plan.voiceOf(coworkerId, this.host.random);
+  /** A colleague greets another nearby: one at a time, however many meet. */
+  overhear(colleagueId: string): void {
+    const id = this.plan.voiceOf(colleagueId, this.host.random);
     if (id !== undefined) this.once("overheard", id, "voices", GREET_GAP_MS);
   }
 

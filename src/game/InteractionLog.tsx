@@ -4,7 +4,7 @@ import { groupInteractions, interactionCount } from "./interactions";
 import type { Interaction } from "./run-stats";
 
 /**
- * Every conversation with a coworker, newest first, with the total (round-3 item 30). Used by
+ * Every conversation with a colleague, newest first, with the total (round-3 item 30). Used by
  * the character sheet and the end-of-day scorecard.
  */
 export function InteractionLog(props: {
@@ -25,7 +25,7 @@ export function InteractionLog(props: {
         </h3>
       )}
       {shown.length === 0 ? (
-        <p class="muted">Nobody yet. Click a coworker or press Enter and talk.</p>
+        <p class="muted">Nobody yet. Click a colleague or press Enter and talk.</p>
       ) : (
         <ol class="ilog__list">
           {shown.map((g, i) => (

@@ -1,0 +1,394 @@
+import type { JSX } from "preact";
+import { useEffect, useState } from "preact/hooks";
+import { Character, ObjectiveBar, SocialBars, StatBar } from "../../game";
+import { PERK_TIERS, type OfferedPerk } from "../../workweek";
+import { isUnlocked, randomScenario, type BestScore, type WorldProgress } from "../worlds";
+import {
+  namedCard,
+  type CharacterCard,
+  type StartValues,
+  type ScenarioCard,
+} from "./scenario-cards";
+import "./scenario-select.css";
+
+/** The picker's choice for "Random scenario". */
+export const RANDOM = "$random";
+
+/**
+ * The start popup (SCR-540, SCR-620): a small character picker above the scenario picker. Any character
+ * goes with any scenario, and each can be left to chance. Below, the chosen scenario's details,
+ * with the values the two start with together.
+ */
+export function ScenarioSelect(props: {
+  readonly cards: readonly ScenarioCard[];
+  readonly characters: readonly CharacterCard[];
+  readonly progress: WorldProgress;
+  /** The choice the popup opens with: a scenario id or {@link RANDOM}. */
+  readonly initial: string;
+  readonly onStart: (scenarioId: string, characterId: string) => void;
+  /** The perks a scenario sells (SCR-1291); empty when it has none. */
+  readonly perksOf?: (scenarioId: string) => readonly OfferedPerk[];
+  /** A character was picked: their greeting is heard (SCR-1211). */
+  readonly onHear?: (characterId: string) => void;
+}): JSX.Element {
+  const { cards, characters, progress } = props;
+  const [choice, setChoice] = useState(props.initial);
+  // Random play opens with both left to chance.
+  const [who, setWho] = useState(
+    () => cards.find((c) => c.id === props.initial)?.characterId ?? RANDOM,
+  );
+  // The character already picked greets as the popup opens (SCR-1240).
+  useEffect(() => {
+    if (who !== RANDOM) props.onHear?.(who);
+  }, []);
+  const card = cards.find((c) => c.id === choice);
+  const offered = props.perksOf?.(card?.id ?? cards[0]?.id ?? "") ?? [];
+  const character = characters.find((a) => a.id === who);
+  const open = (c: ScenarioCard): boolean => isUnlocked(progress, c.requires);
+  const locked = card !== undefined && !open(card);
+  const start = (): void => {
+    if (locked) return;
+    const id = card?.id ?? randomScenario(cards.filter(open).map((c) => c.id));
+    const as = character?.id ?? randomScenario(characters.map((a) => a.id));
+    if (id !== undefined && as !== undefined) props.onStart(id, as);
+  };
+  return (
+    <div class="scenarios">
+      <div class="scenarios__top">
+        <Characters
+          characters={characters}
+          chosen={who}
+          onChoose={(id) => {
+            setWho(id);
+            props.onHear?.(id);
+          }}
+        />
+        <Equipped offered={offered} progress={progress} />
+      </div>
+      <hr class="scenarios__divider" />
+      <Scenarios cards={cards} choice={choice} open={open} onChoose={setChoice} />
+      <section class="scenarios__detail" aria-live="polite" data-testid="scenario-detail">
+        {card ? (
+          <Detail
+            card={namedCard(
+              card,
+              character ?? { name: "your character", firstName: "your character" },
+            )}
+            start={startFor(card, character, characters)}
+            character={character}
+            best={progress.best[card.id]}
+            needs={locked ? cards.find((c) => c.id === card.requires)?.title : undefined}
+          />
+        ) : (
+          <Unknown character={character} />
+        )}
+      </section>
+      <div class="scenarios__actions">
+        <button
+          type="button"
+          class="ui-button ui-button--primary"
+          disabled={locked}
+          onClick={start}
+        >
+          {locked ? "Locked" : startText(character)}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** The scenarios and "Random scenario"; a locked one carries a lock (SCR-1511). */
+function Scenarios(props: {
+  readonly cards: readonly ScenarioCard[];
+  readonly choice: string;
+  readonly open: (card: ScenarioCard) => boolean;
+  readonly onChoose: (id: string) => void;
+}): JSX.Element {
+  const option = (id: string, name: string, sub: string): JSX.Element => (
+    <label class="scenarios__option" key={id}>
+      <input
+        type="radio"
+        name="scenario"
+        value={id}
+        checked={props.choice === id}
+        onChange={() => {
+          props.onChoose(id);
+        }}
+      />
+      <span class="scenarios__name">{name}</span>
+      {sub ? <span class="scenarios__sub">{sub}</span> : null}
+    </label>
+  );
+  return (
+    <fieldset class="scenarios__list">
+      <legend class="visually-hidden">Scenario</legend>
+      {props.cards.map((c) =>
+        option(c.id, props.open(c) ? c.title : `🔒 ${c.title}`, c.difficulty ?? ""),
+      )}
+      {option(RANDOM, "Random scenario", "Surprise me")}
+    </fieldset>
+  );
+}
+
+function startText(character: CharacterCard | undefined): string {
+  return character ? `Start as ${character.name}` : "Start as a random character";
+}
+
+/**
+ * The three equipped perks, one per tier, beside the characters (SCR-1400); a perk tells what it does
+ * on pointing at it or pressing it. Equipping is in Customize. Nothing for a world without perks.
+ */
+function Equipped(props: {
+  readonly offered: readonly OfferedPerk[];
+  readonly progress: WorldProgress;
+}): JSX.Element | null {
+  const [open, setOpen] = useState<string>();
+  if (props.offered.length === 0) return null;
+  const on = new Set(props.progress.perks?.equipped);
+  const worn = PERK_TIERS.map((tier) => ({
+    tier,
+    perk: props.offered.find((p) => p.tier === tier && on.has(p.id)),
+  }));
+  const shown = worn.find((w) => w.perk?.id === open)?.perk;
+  return (
+    <section class="scenarios__equipped" aria-label="Equipped perks">
+      {worn.map(({ tier, perk }) =>
+        perk ? (
+          <button
+            key={tier}
+            type="button"
+            class="scenarios__perk"
+            data-perk={perk.id}
+            aria-label={`${perk.name}: ${perk.text}`}
+            aria-expanded={shown === perk}
+            title={`${perk.name}: ${perk.text}`}
+            onClick={() => {
+              setOpen(shown === perk ? undefined : perk.id);
+            }}
+          >
+            {perk.icon}
+          </button>
+        ) : (
+          <span
+            key={tier}
+            class="scenarios__perk scenarios__perk--none"
+            title={`No tier ${String(tier)} perk equipped. Use Customize.`}
+          />
+        ),
+      )}
+      {shown ? (
+        <p class="scenarios__tip" role="status">
+          <strong>{shown.name}</strong> {shown.text}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+/** The small character picker. */
+function Characters(props: {
+  readonly characters: readonly CharacterCard[];
+  readonly chosen: string;
+  readonly onChoose: (id: string) => void;
+}): JSX.Element {
+  const option = (id: string, name: string, picture: JSX.Element): JSX.Element => (
+    <label class="scenarios__character" key={id}>
+      <input
+        type="radio"
+        name="character"
+        class="visually-hidden"
+        value={id}
+        checked={props.chosen === id}
+        onClick={() => {
+          props.onChoose(id);
+        }}
+      />
+      {picture}
+      <span>{name}</span>
+    </label>
+  );
+  return (
+    <div class="scenarios__characters">
+      <fieldset>
+        <legend class="visually-hidden">Character</legend>
+        {props.characters.map((a) =>
+          option(
+            a.id,
+            a.name,
+            <Character look={a.look} size={44} label={`Character of ${a.name}`} />,
+          ),
+        )}
+        {option(
+          RANDOM,
+          "Random",
+          <span class="scenarios__mystery scenarios__mystery--small" aria-hidden="true">
+            ?
+          </span>,
+        )}
+      </fieldset>
+    </div>
+  );
+}
+
+/** "Best 40 PP, furthest day 3", and the perks it was scored with. */
+function bestText({ pp, day, perks }: BestScore): string {
+  const text = `Best ${String(pp)} PP, furthest day ${String(day)}`;
+  return perks ? `${text}, with ${perks.join(", ")}` : text;
+}
+
+function Detail(props: {
+  readonly card: ScenarioCard;
+  /** The starting values of the chosen combination; undefined while they are not known. */
+  readonly start: StartValues | undefined;
+  readonly character: CharacterCard | undefined;
+  readonly best: BestScore | undefined;
+  /** The title of the scenario still to be beaten, when this one is locked (SCR-1511). */
+  readonly needs: string | undefined;
+}): JSX.Element {
+  const { card, best, needs } = props;
+  return (
+    <>
+      <header>
+        <h3>{card.title}</h3>
+        {needs === undefined ? null : (
+          <p class="scenarios__locked">
+            <strong>🔒 Locked.</strong> First finish the week as {needs}, without auto play.
+          </p>
+        )}
+        {card.difficulty ? (
+          <p>
+            Difficulty: <strong>{card.difficulty}</strong>
+          </p>
+        ) : null}
+        {card.startsIn ? <p class="muted">Starts in {card.startsIn}</p> : null}
+        <p class="muted">{best ? bestText(best) : "Not played yet"}</p>
+      </header>
+      <Block heading="Background" text={card.background} />
+      <Block heading="Your goal" text={card.goal} />
+      <Block heading="Who you are" text={card.role} />
+      <Start values={props.start} />
+      <Objectives
+        key={card.id}
+        days={card.days(props.character?.adjust)}
+        unknownStart={props.start === undefined}
+        carryOver={card.carryOver}
+      />
+    </>
+  );
+}
+
+/**
+ * What a run starts with, character included (only the totals are shown, SCR-620). A random character
+ * has no known totals unless every character gives the same ones.
+ */
+function startFor(
+  card: ScenarioCard,
+  chosen: CharacterCard | undefined,
+  characters: readonly CharacterCard[],
+): StartValues | undefined {
+  if (chosen) return card.start(chosen.adjust);
+  const all = characters.map((a) => card.start(a.adjust));
+  return new Set(all.map((v) => JSON.stringify(v))).size === 1 ? all[0] : undefined;
+}
+
+function Start(props: { readonly values: StartValues | undefined }) {
+  if (!props.values)
+    return (
+      <>
+        <h4>You start with</h4>
+        <p>Depends on the character picked.</p>
+      </>
+    );
+  const { reputation, social } = props.values;
+  return (
+    <div class="scenarios__start" data-testid="scenario-start">
+      <h4>You start with</h4>
+      {reputation ? <StatBar label="Reputation" {...reputation} /> : null}
+      {reputation ? <p class="muted">The run fails below {String(reputation.minimum)}.</p> : null}
+      <SocialBars values={social} variant="full" />
+    </div>
+  );
+}
+
+/**
+ * Each day's goals, limits and bonus goals, one tab per day with the first day open (SCR-790);
+ * nothing for a scenario without objectives.
+ */
+function Objectives(props: {
+  readonly days: ReturnType<ScenarioCard["days"]>;
+  /** The character is left to chance and the characters start differently. */
+  readonly unknownStart: boolean;
+  readonly carryOver: string | undefined;
+}): JSX.Element | null {
+  const [index, setIndex] = useState(0);
+  const d = props.days[index] ?? props.days[0];
+  if (!d) return null;
+  return (
+    <>
+      <h4>Daily objectives</h4>
+      <div class="scenarios__tabs" role="tablist" aria-label="Days">
+        {props.days.map((day, i) => (
+          <button
+            key={day.day}
+            type="button"
+            role="tab"
+            class="scenarios__tab"
+            aria-label={day.day}
+            aria-selected={day === d}
+            onClick={() => {
+              setIndex(i);
+            }}
+          >
+            {day.day.slice(0, 3)}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" aria-label={d.day}>
+        <div class="scenarios__days">
+          {d.pick ? <p class="muted">{d.pick}</p> : null}
+          {[...d.goals, ...d.limits, ...d.bonus].map((g, i) => (
+            <ObjectiveBar
+              key={`${String(i)} ${g.text}`}
+              meter={g.meter}
+              ep={g.ep}
+              unknown={props.unknownStart && g.meter.standing}
+            />
+          ))}
+        </div>
+      </div>
+      {props.carryOver ? <p class="muted">{props.carryOver}</p> : null}
+    </>
+  );
+}
+
+function Block(props: { readonly heading: string; readonly text: string | undefined }) {
+  return props.text ? (
+    <>
+      <h4>{props.heading}</h4>
+      <p>{props.text}</p>
+    </>
+  ) : null;
+}
+
+/**
+ * The right side while Random scenario is chosen: nothing is given away. A chosen character is still
+ * shown; "?" stands only for both left to chance.
+ */
+function Unknown(props: { readonly character: CharacterCard | undefined }): JSX.Element {
+  const { character } = props;
+  return (
+    <header class="scenarios__who">
+      {character ? (
+        <Character look={character.look} size={112} label={`${character.name}, chosen character`} />
+      ) : (
+        <span class="scenarios__mystery" aria-hidden="true">
+          ?
+        </span>
+      )}
+      <div>
+        <h3>Random scenario</h3>
+        <p>One of the scenarios is picked when you start.</p>
+      </div>
+    </header>
+  );
+}

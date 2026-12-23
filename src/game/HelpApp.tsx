@@ -9,7 +9,7 @@ import tasksSvg from "./diagrams/tasks.svg";
 import exploreShot from "../../docs/manual/screenshots/object.webp";
 import marksShot from "../../docs/manual/screenshots/marks.webp";
 import screenShot from "../../docs/manual/screenshots/screen.webp";
-import talkShot from "../../docs/manual/screenshots/coworker.webp";
+import talkShot from "../../docs/manual/screenshots/colleague.webp";
 import { HELP_PAGES, pageAfter, type HelpDiagram, type HelpPage } from "./help-pages";
 
 /**
@@ -22,7 +22,7 @@ export const HELP_DIAGRAMS: Readonly<
   flow: { src: flowSvg, alt: "9 AM start, tasks, 5 PM recap, next day" },
   screen: { src: screenShot, alt: "The screen during a run, with its parts numbered", shot: true },
   marks: { src: marksShot, alt: "The office with an @ over your computer", shot: true },
-  talk: { src: talkShot, alt: "A coworker's dialog with a work talk", shot: true },
+  talk: { src: talkShot, alt: "A colleague's dialog with a work talk", shot: true },
   tasks: { src: tasksSvg, alt: "Offer, accept, do it, reward" },
   points: { src: pointsSvg, alt: "A task pays a fixed EP and a PP that depends on quality" },
   calendar: { src: calendarSvg, alt: "A meeting: not started, starting, started, done" },

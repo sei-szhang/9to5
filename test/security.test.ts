@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { jsonSizeProblems, MAX_JSON_CHARS } from "../src/app/scenarios/limits";
+import { jsonSizeProblems, MAX_JSON_CHARS } from "../src/app/worlds/limits";
 import { defaultSettings, parseSettings, settingsToStore } from "../src/core";
 import { offlineUrl } from "../src/render/gltf";
 import { glbProblem, MAX_GLB_BYTES } from "../src/workweek";
@@ -45,7 +45,7 @@ function jpeg(width: number, height: number): Uint8Array {
   ]);
 }
 
-describe("Scenario files from other people (SCR-1360)", () => {
+describe("World files from other people (SCR-1360)", () => {
   const asset = { version: "2.0" };
 
   it("refuses a model that names anything outside itself", () => {
@@ -79,7 +79,7 @@ describe("Scenario files from other people (SCR-1360)", () => {
   });
 
   it("accepts every shipped model", () => {
-    for (const list of ["content/test", "content/premade", "src/game/props"]) {
+    for (const list of ["content/test", "content/themed", "src/game/props"]) {
       for (const name of readdirSync(list, { recursive: true, encoding: "utf8" })) {
         if (name.endsWith(".glb"))
           expect(glbProblem(new Uint8Array(readFileSync(`${list}/${name}`))), name).toBeUndefined();

@@ -22,7 +22,7 @@
     "mood": {
       "type": "string",
       "maxLength": 300,
-      "description": "The feel of the scenario's music, for the prompts."
+      "description": "The feel of the world's music, for the prompts."
     },
     "music": {
       "type": "object",
@@ -106,7 +106,7 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
-          "description": "The voices coworkers without one of their own share; only clips of the audio bank are shared out."
+          "description": "The voices colleagues without one of their own share; only clips of the audio bank are shared out."
         },
         "people": {
           "type": "array",
@@ -144,5 +144,5 @@
     "buildingId"
   ],
   "additionalProperties": false,
-  "description": "A clipId is a clip of the audio bank or a built-in one. Built-in music: game-clock-in, game-first-light, game-desk-bell-routine, game-before-the-first-cup, game-paper-trail, game-window-seat, game-coffee-before-the-elevator, game-the-door-ajar, game-ink-and-morning-light, game-arrival-at-desk-four. Effects (game-<cue>, and game-door-2) and greetings play on their own where the layout names none. A person's own gender and voice (People and avatars) come before the greetings here."
+  "description": "A clipId is a clip of the audio bank or a built-in one. Built-in music: game-clock-in, game-first-light, game-desk-bell-routine, game-before-the-first-cup, game-paper-trail, game-window-seat, game-coffee-before-the-elevator, game-the-door-ajar, game-ink-and-morning-light, game-arrival-at-desk-four. Effects (game-<cue>, and game-door-2) and greetings play on their own where the layout names none. A person's own gender and voice (People and characters) come before the greetings here."
 }

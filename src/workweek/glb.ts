@@ -47,7 +47,7 @@ function pointsOutside(json: Record<string, unknown>): boolean {
 }
 
 /**
- * Why the bytes cannot be used as a model, or undefined when they can. Scenario files can come from
+ * Why the bytes cannot be used as a model, or undefined when they can. World files can come from
  * other people, so a model must hold all of its data: it may not name anything to be fetched.
  */
 export function glbProblem(bytes: Uint8Array): string | undefined {

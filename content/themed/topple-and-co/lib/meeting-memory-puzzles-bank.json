@@ -1,0 +1,92 @@
+{
+  "format": "9to5-puzzle-bank",
+  "version": 1,
+  "id": "topple-and-co-meeting-memory",
+  "gameType": "meeting-memory",
+  "puzzles": [
+    {
+      "id": "floor-two-faces",
+      "difficulty": "easy",
+      "seconds": 30,
+      "people": [
+        {
+          "personId": "ines"
+        },
+        {
+          "personId": "marcus"
+        },
+        {
+          "personId": "dot"
+        },
+        {
+          "personId": "hana"
+        }
+      ]
+    },
+    {
+      "id": "the-buyers",
+      "difficulty": "medium",
+      "seconds": 28,
+      "people": [
+        {
+          "name": "Mr. Pym",
+          "person": {
+            "top": "suit",
+            "bottom": "pants",
+            "bottomColor": "#3A1F1F",
+            "height": "tall",
+            "size": "small",
+            "skinColor": "#f1c9a5",
+            "clothingColor": "#7A2E2E",
+            "hair": false,
+            "hairColor": "#000000",
+            "face": "neutral"
+          }
+        },
+        {
+          "name": "Ms. Osgood",
+          "person": {
+            "top": "sleeveless",
+            "bottom": "skirt",
+            "bottomColor": "#5A2F2F",
+            "height": "short",
+            "size": "large",
+            "skinColor": "#8d5524",
+            "clothingColor": "#E5B83B",
+            "hair": true,
+            "hairColor": "#D9D5CE",
+            "face": "happy"
+          }
+        },
+        {
+          "name": "Dr. Lark",
+          "person": {
+            "top": "hoodie",
+            "bottom": "pants",
+            "bottomColor": "#8A8F98",
+            "height": "medium",
+            "size": "medium",
+            "skinColor": "#eec39a",
+            "clothingColor": "#2E7D6B",
+            "hair": true,
+            "hairColor": "#C8452F",
+            "face": "happy"
+          }
+        },
+        {
+          "name": "Aunt Fern",
+          "person": {
+            "top": "dress",
+            "height": "short",
+            "size": "small",
+            "skinColor": "#5d3a22",
+            "clothingColor": "#8E6BBF",
+            "hair": true,
+            "hairColor": "#120c08",
+            "face": "happy"
+          }
+        }
+      ]
+    }
+  ]
+}

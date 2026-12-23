@@ -105,7 +105,7 @@ const SPOT_CLICK_M = 0.8;
 const PICKUP_CLICK_M = 1.0;
 
 /** What the prompt names, and what a press on it does. */
-interface Usable {
+interface HintTarget {
   readonly label: string;
   readonly run: () => void;
 }
@@ -1259,7 +1259,7 @@ export class GameSession {
    * What is usable from where the player stands: the prompt's text, and what a press on it does,
    * the same as a click on the object (SCR-1461).
    */
-  private usable(near: ConnectorZone | undefined): Usable | undefined {
+  private hintTarget(near: ConnectorZone | undefined): HintTarget | undefined {
     const pos = this.sim.playerTransform().pos;
     if (this.nearStation(pos, STATION_USE_M)) {
       return {
@@ -1291,7 +1291,7 @@ export class GameSession {
 
   /** A press on the prompt that names what is usable here. */
   useNearby(): void {
-    const usable = this.usable(this.sim.nearbyConnector());
+    const usable = this.hintTarget(this.sim.nearbyConnector());
     if (!usable) return;
     this.options.onManual?.();
     usable.run();
@@ -1468,7 +1468,7 @@ export class GameSession {
     return {
       floorName: this.sim.model.name,
       roomLabel,
-      hint: this.usable(near)?.label,
+      hint: this.hintTarget(near)?.label,
       choice: this.sim.choice,
       fade: Math.max(this.sim.fade(), this.nightFade),
       clock: this.clock(),

@@ -10,14 +10,14 @@ list and the Scenario Editor's help), so edit those at their source.
 are an employee: you take on tasks, talk to coworkers, go to meetings and try to finish Friday with
 a good score.
 
-![The main menu: Play, Scenario Inspector, Manual, Settings and About, with the music player at the bottom right](screenshots/main-menu.webp)
+![The main menu: Play, Scenario Inspector, Manual, Settings and About, with a QR code at the top right and the music player at the bottom right](screenshots/main-menu.webp)
 
 | Main menu line         | What it is for                                               |
 | ---------------------- | ------------------------------------------------------------ |
 | **Play**               | Pick a scenario, an avatar and a variant, and start.         |
 | **Scenario Inspector** | Look inside a scenario, check it, edit it or make a new one. |
 | **Manual**             | This manual.                                                 |
-| **Settings**           | Language model, graphics, sound, day length and stored data. |
+| **Settings**           | LLM API, display, sound, day length and stored data.         |
 | **About**              | Version, what your browser can do, diagnostics and the log.  |
 
 9to5 is one HTML file that runs in your browser, preferably Chrome or Edge. Nothing is sent
@@ -32,7 +32,7 @@ anywhere unless you connect a language model in Settings.
 3. Read the **Welcome** popup: it shows the first day's objectives, if any. The clock waits until you
    press **Start**.
 4. Click the computer in front of you. Open **Help!** for a short tour, then **Inbox** for your
-   first tasks.
+   first tasks. In Launch Week the door opens once you accept your first task.
 5. Press **T** to see your tasks, do one, and watch your EP and PP grow.
 
 ![Open the game, pick a scenario, read the welcome, use the computer, do tasks](diagrams/start.svg)
@@ -46,9 +46,10 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
 - The **All**, **Test**, **Premade** and **User** buttons filter the list, which starts on
   **Premade**. Premade scenarios are stories for players, test scenarios try out one feature, and
   user scenarios are your own.
-- **Blueprint**, **Manifest** and **Library** show how many parts the scenario has.
-- **Source** says Test, Premade or User. **Location** says where one of yours is kept: a **Local
-  file** in your folder, or the **Browser cache**.
+- **Blueprint** shows the building's name, **Manifest** and **Library** how many parts the scenario
+  has, and **Collectibles** how many you have found.
+- **Source** says Test, Premade or User. While you have scenarios of your own, **Storage** says
+  where each is kept: a **Local file** in your folder, or the **Browser cache**.
 - **Record** shows the best PP and furthest day of any variant. **EP** is the scenario's EP bank.
 - **New** marks a scenario you never played. **Updated** marks one that changed since you did.
 - **⚙** opens the scenario's settings: **Skills** (nothing to buy yet) and **Reset**, which clears
@@ -60,7 +61,8 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
 
 **Play** opens one popup before the run starts. Pick your **avatar** in the row at the top and your
 **variant** below it (beside its details on a wide screen). Either can be **Random**. The details
-show the variant's difficulty, start room, record, story and each day's objectives, and the
+show the variant's difficulty, start room, record, background, your goal, who you are and each day's
+objectives, and the
 Reputation and social capital you start with. Those are the final values for the pair you picked, so
 with a random avatar they may not be known yet. Picking an avatar for a variant is part of the
 strategy. **Start as …** begins the run. Records and the EP bank are kept per variant, whichever
@@ -70,45 +72,51 @@ avatar you play.
 
 ### Test scenarios that show one feature each
 
-| Test scenario              | What to try there                                  |
-| -------------------------- | -------------------------------------------------- |
-| Full Scenario Test         | Most features, on several floors, with variants.   |
-| Test: Minigames            | Every minigame: a coworker each, or all by mail.   |
-| Test: Locked doors         | Locked doors and the ways to open them.            |
-| Test: Locked floors        | Locked floors, stairs and the elevator.            |
-| Test: Tasks at a place     | Tasks done at the copier, a shelf and a desk.      |
-| Test: Going home early     | Ending the day before 17:00.                       |
-| Test: Endings              | The text shown when the week ends.                 |
-| Test: Task chains          | Tasks that open one after another.                 |
-| Test: Epics                | Tasks grouped under one reward.                    |
-| Test: Fetch tasks          | Carrying an item, and the marks overhead.          |
-| Test: Meetings             | Invitations and meetings from 9:10.                |
-| Test: NPC walking          | Coworkers who walk around.                         |
-| Test: NPC floor changes    | Coworkers who take the stairs and elevator.        |
-| Test: NPC greetings        | Coworkers who greet you.                           |
-| Test: Objectives           | Daily objectives, limits and the midday check-in.  |
-| Test: Variants and avatars | Starting values and avatar strengths.              |
-| Test: Social capital       | Work talks and the four social capitals.           |
-| Test: Reputation           | Risky answers, and what Reputation opens.          |
-| Test: Personality types    | One coworker of each type, and the People filters. |
-| Blueprint Schema           | A building only, for walking around.               |
+| Test scenario                    | What to try there                                  |
+| -------------------------------- | -------------------------------------------------- |
+| Full Scenario Test               | Most features, on several floors, with variants.   |
+| Test: Minigames                  | Every minigame: a coworker each, or all by mail.   |
+| Test: Locked doors               | Locked doors and the ways to open them.            |
+| Test: Locked floors              | Locked floors, stairs and the elevator.            |
+| Test: Tasks at a place           | Tasks done at the copier, a shelf and a desk.      |
+| Test: Going home early           | Ending the day before 17:00.                       |
+| Test: Endings                    | The text shown when the week ends.                 |
+| Test: Task chains                | Tasks that open one after another.                 |
+| Test: Epics                      | Tasks grouped under one reward.                    |
+| Test: Fetch tasks                | Carrying an item, and the marks overhead.          |
+| Test: Meetings                   | Invitations and meetings from 9:10.                |
+| Test: NPC walking                | Coworkers who walk around.                         |
+| Test: NPC floor changes          | Coworkers who take the stairs and elevator.        |
+| Test: NPC greetings              | Coworkers who greet you.                           |
+| Test: Objectives                 | Daily objectives, limits and the midday check-in.  |
+| Test: Variants and avatars       | Starting values and avatar strengths.              |
+| Test: Social capital             | Work talks and the four social capitals.           |
+| Test: Reputation                 | Risky answers, and what Reputation opens.          |
+| Test: Personality types          | One coworker of each type, and the People filters. |
+| Test: Object games               | Objects that offer a minigame.                     |
+| Test: Collectibles and discovery | Hidden things to find and rooms to explore.        |
+| Blueprint Schema                 | A building only, for walking around.               |
 
 ## The screen
 
-![The screen during a run, with its six parts numbered](screenshots/screen.webp)
+![The screen during a run, with its seven parts numbered](screenshots/screen.webp)
 
 1. **Avatar** (top left): click it, or press **H**, for your character sheet.
 2. **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars.
-3. **Minimap** (top right, under the floor and room name): click it for the full map. Above it are
-   the **camera buttons**: first person, reset the camera, lock the camera behind you, and hide the
-   minimap.
-4. **Chat window** (above the Menu): four tabs. **Chat** is what was said, **Notifications** (blue)
+3. **Tracker** (under them): today's objectives as bars, and your open epics and tasks. Click it for
+   the task list. A button beside the minimap's hides it.
+4. **Minimap** (top right, under the floor and room name): click it for the full map. Above it are
+   the **camera buttons**: first person, reset the camera, lock the camera behind you, the minimap
+   and the tracker.
+5. **Chat window** (above the Menu): four tabs. **Chat** is what was said, **Notifications** (blue)
    is what asks for you, such as mail and meetings, **Updates** (green) is what happened, such as
    rewards and unlocks, and **Events** lists those two together. Notices also pop up at the bottom
    right (at the top on a phone).
-5. **Menu** (bottom left): Map, Tasks, Calendar, People, Character (your character sheet), Chat and
-   Settings.
-6. **Clock** (bottom): the day, the time and how much of the workday has passed.
+6. **Menu** (bottom left): Map, **Tasks (n)** with your open tasks, Calendar, People, Me (your
+   character sheet), Chat and Settings. A **!** on Calendar and Menu means a new meeting invitation.
+7. **Clock** (bottom): the day, the time and how much of the workday has passed.
+
+The arrow under you is white until your social capital changes, then takes the color of your highest.
 
 Every popup and window closes with the **×** at its top right, or **Esc**.
 
@@ -127,10 +135,10 @@ effects and voices.
 
 ![The character sheet's Identity tab](screenshots/character-sheet.webp)
 
-It has four tabs. **Identity** shows your Reputation and, in its own box, your social capital.
-**Inventory** lists what you carry now and a log of pick-ups, deliveries and drops, each in its own
-box. **NPC interactions** is who you have dealt with. **Stats** has your numbers. When **Task Help
-Request** is ready again shows at the top.
+Its window is called **Me**. It has four tabs. **Identity** shows your looks, your Reputation and
+your social capital. **Inventory** lists what you carry now, your collectibles, and a log of
+pick-ups, deliveries and drops. **Encounters** is who you have dealt with. **Stats** has your
+numbers. When **Task Help Request** is ready again shows at the top.
 
 ### Marks overhead
 
@@ -157,9 +165,11 @@ sideways with Q and E. On a touch screen a joystick appears on the left. Right-d
 
 ### Stairs, elevators and doors
 
-Click stairs or an elevator to change floor; an elevator asks which floor. Every floor loads when the
-run starts. A door opens only when you head through it, and what is inside a room stays hidden
-until you have opened it. Walls between you and the camera turn see-through.
+Click stairs, an elevator or its round icon to change floor; an elevator asks which floor. Every
+floor loads when the run starts. A door opens only when you head through it, and what is inside a
+room stays hidden until you have opened it, unless the door has a window. Walls between you and the
+camera turn see-through. When you click to walk, a ring marks where you are going and a dotted line
+shows the way.
 
 ### Pictures
 
@@ -170,12 +180,13 @@ click it from inside its room to see it up close and read it. Reading it gives n
 
 Press **M** or click the minimap. Click or tap a room, door, stairs, elevator, coworker or computer
 for a popup that says what and where it is. **Go here** or **Go to floor** walks you there. The
-search box finds rooms.
+search box finds rooms. A **?** marks each task goal, on any floor; the minimap points to those on
+other floors.
 
 ![The full map with the popup of the stairs: Go to floor, or Go here](screenshots/map.webp)
 
-A floor's map is drawn once you have been there; until then it reads **Undiscovered**, though the
-search still lists its rooms. Each floor button has a dot, with words under the map: green for
+A floor you have not visited shows only its outline and task goals, though the search still lists
+its rooms. A bar shows how much of each floor you have explored. Each floor button has a dot, with words under the map: green for
 unlocked, yellow for unknown, red for locked. A lock you have not met yet is only found out when you
 walk to the stairs or elevator.
 
@@ -186,9 +197,22 @@ the floor buttons.
 | --------------- | ----------------------------------------------------------- |
 | Orange mark     | Your computer                                               |
 | Teal diamond    | An item or picture you can use, once you have seen its room |
+| Question mark   | A task goal                                                 |
 | Purple calendar | A meeting room                                              |
 | Red padlock     | A locked door you have come across                          |
 | Green padlock   | That door after it unlocked                                 |
+
+## Exploring
+
+<!-- help:explore -->
+
+![An object's dialog with Play and Practice](screenshots/object.webp)
+
+- **Rooms:** 1 EP for each room you first enter in a run, and 5 more for a whole floor.
+- **Collectibles:** they have no mark and are not on the maps. **Me → Inventory** shows a hint for
+  each you have not found. Finds are kept across runs.
+- **Objects with games:** **Play** pays EP once a day; **Practice** is free. A **!** means today's
+  game waits.
 
 ## A day and a week
 
@@ -203,8 +227,8 @@ meeting and at the end-of-day scorecard.
 ### Daily objectives
 
 Some variants set objectives for some days: PP, a task or epic, Reputation or social capital. A
-popup shows them when the day starts, and the task list (**T**) shows where you stand, above a
-line that sets them apart from your tasks.
+popup shows them when the day starts, each as a bar with a mark at the target. The tracker and the
+task list (**T**) show where you stand.
 
 - A day may ask for all its goals, or let you choose, such as 2 of 3.
 - **Limits** hold all day, such as a lowest Reputation or how often you may use Help.
@@ -269,7 +293,8 @@ its deadline, drops it. An item you still need to fetch has a **?** above it, an
 
 ![A minigame in its window: Cable Connect](screenshots/minigame.webp)
 
-Each takes under half a minute and works by touch or mouse. Each comes in easy, medium and hard,
+Each takes under half a minute and works by touch or mouse. A scenario may give a game its own
+title and line, with its logo behind the board. Each comes in easy, medium and hard,
 with 10 levels of each. Press **Start** when you are ready: when the time runs out, what you have is
 handed in. Solving it in the first half of the time pays full PP; slower pays less, down to half,
 and in Stapler Timing each miss costs a little. Closing the window keeps your progress and stops
@@ -300,12 +325,18 @@ Coffee Run can be partly right. Sudoku, Copier Jam and Calendar Tetris are all o
 
 ![The task list, filtered to open tasks](screenshots/tasks.webp)
 
-Press **T**. It is a table you can sort by any column and filter by status, type, difficulty or
+Press **T**. At the top are **Auto play** and **Hint** (below). It is a table you can sort by any column and filter by status, type, difficulty or
 text. It shows rewards, deadlines and what a task unlocks. Reopen or abandon a task there.
+
+### Auto play and hints
+
+- **Hint** says what to do next and marks the place. It costs a help.
+- **Auto play** plays for you until you move or click. You still close each day's results. A run
+  that used it earns no EP and sets no records.
 
 ### Help
 
-**Task Help Request** hides some wrong quiz answers, helps with a minigame, or improves your
+**Task Help Request** grays out some wrong quiz answers, helps with a minigame, or improves your
 odds in a work talk. It then needs a cooldown, which depends on the variant (1 to 8 game hours) and
 is over again each morning. Your character sheet shows when it is ready.
 
@@ -335,7 +366,7 @@ your best Monday.
 
 Click a coworker to open their dialog. Depending on the day it holds a **work talk**, a **task
 offer**, a **meeting invite** or a delivery to hand over. Some coworkers walk around, and may take the stairs or elevator to other floors. They stop when
-you click them or chat to them. Some greet you once a day.
+you click them or chat to them. Some greet you once a day. Others stroll about their room.
 
 Listen to those greetings: they can point to something worth seeing. If a work talk says that a look
 around could give you a better answer, there is a picture in the building that gives it away. Read it,
@@ -430,6 +461,9 @@ reaches a mark, or after you close a minigame midway. A thought changes nothing.
 
 <!-- help:access -->
 
+A locked door you have come across has a red border, green once unlocked, and so do the round icons
+of stairs and elevators.
+
 A task opens its lock only with a fully right result: every quiz answer, or a solved minigame. A
 worse result still pays EP, but the lock stays unless something else opens it. Walking coworkers
 are not stopped by locks. Some answers in a work talk or meeting also open a door when they pay
@@ -438,17 +472,18 @@ the run.
 
 ## Your computer
 
-![The computer's desktop with Inbox, Help! and AI Chat](screenshots/computer.webp)
+![The computer's desktop: apps above the line, the Menu's windows below it](screenshots/computer.webp)
 
-Walk to your computer and click it.
+Walk to your computer and click it. The clock is held while you are there. **×** and **Esc** leave
+an app for the desktop, and the desktop for the game.
 
-| App         | What it does                                                                              |
-| ----------- | ----------------------------------------------------------------------------------------- |
-| **Inbox**   | Mail, task offers and meeting invitations                                                 |
-| **Tasks**   | Your accepted tasks                                                                       |
-| **AI Chat** | An assistant that knows the game state, with **How am I doing?** (needs a language model) |
-| **Help!**   | A short tour of the game                                                                  |
-| **Go home** | End the day early, on days that allow it                                                  |
+| App                                  | What it does                                              |
+| ------------------------------------ | --------------------------------------------------------- |
+| **Inbox**                            | Mail, task offers and meeting invitations                 |
+| **AI Chat**                          | An assistant that knows the game state (needs an LLM API) |
+| **Help!**                            | A short tour of the game                                  |
+| **Go home**                          | End the day early, on days that allow it                  |
+| **Map, Tasks, Calendar, People, Me** | Under the line: the same windows as in the Menu           |
 
 ## Saving and leaving
 
@@ -467,16 +502,16 @@ Open **Settings** from the main menu, or press **G** during a run. Changes apply
 settings**. In a run you see low walls, performance stats, UI scale and the other display settings
 change as you pick them, and closing without saving puts them back. **Restore defaults** asks first.
 
-| Tab                      | What you set                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| **Saves** (in a run)     | Go back to an earlier morning                                                        |
-| **Controls** (in a run)  | The list of keys and clicks                                                          |
-| **Graphics and display** | Quality, low walls, camera turn speed, performance stats, UI scale, units            |
-| **Audio**                | Mute all sound; music, effects and voice volumes                                     |
-| **Language model**       | Server address, key, model (**Get models** lists them), timeout, **Test connection** |
-| **Game**                 | Work week length (applies to the next run)                                           |
-| **Log** (in a run)       | Filter the game log, copy it or export it                                            |
-| **Data** (main menu)     | What this browser keeps for 9to5, with a reset per kind or for everything            |
+| Tab                     | What you set                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| **Saves** (in a run)    | Go back to an earlier morning                                                        |
+| **Controls** (in a run) | The list of keys and clicks                                                          |
+| **Display**             | Quality, low walls, camera turn speed, performance stats, UI scale                   |
+| **Audio**               | Mute all sound; music, effects and voice volumes                                     |
+| **LLM API**             | Server address, key, model (**Get models** lists them), timeout, **Test connection** |
+| **Game**                | Work week length (applies to the next run)                                           |
+| **Log** (in a run)      | Filter the game log, copy it or export it                                            |
+| **Data** (main menu)    | What this browser keeps for 9to5, with a reset per kind or for everything            |
 
 ### Connecting a language model
 
@@ -494,7 +529,8 @@ It lists every scenario and whether its parts are there.
 - **Create scenario** makes a new one with a small building.
 - **Copy** makes your own copy of any scenario, under a new name, and shows the **User** list.
 - **Config Size** counts the lines of its JSON files. **File Size** is the size of all its files.
-- **Delete** removes one of your own; it asks twice.
+- **Delete** removes one of your own; hold the button for 2 seconds.
+- **Open to Play** shows the same scenarios in **Play**, and **Help** shows which file uses which.
 - When you connect a folder while scenarios are kept in the browser, the game offers to move them
   into it. **Move to folder** moves one at a time.
 - The top right corner says where your scenarios are saved. **Connect content/user folder** there
@@ -530,9 +566,8 @@ It lists every scenario and whether its parts are there.
 - **Schema** shows what the file must look like. **Validate JSON** lists each problem with its line
   and what was expected.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
-- The Library's **Minigames** tab has **Built in**, which plays any level of the game's own set by
-  game and difficulty, and a tab for each game the scenario has levels of its own for. **Preview**
-  there plays them with **Help** and **Restart**; nothing is scored.
+- The Library's **Minigames** tab has a tab for every game, with the built-in levels and the
+  scenario's own. **Preview** there plays them with **Help** and **Restart**; nothing is scored.
 - The Library's **Audio** element has a **Preview** that plays each clip, and a **Create from AI** with
   one prompt per sound file for any audio AI. The Manifest's **Sounds** says where each one plays.
 - Every element has a tab, even one the scenario has no file for. It opens empty; if you save
@@ -594,7 +629,7 @@ To add one by hand, put the folder in `content/user/` and press **Refresh**.
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | The game is slow                     | Settings: Graphics quality **Low**; turn on **Low walls**.                                              |
 | Text or buttons are too small or big | Change **UI scale**.                                                                                    |
-| AI Chat says it needs an endpoint    | Set up a language model in Settings and press **Test connection**.                                      |
+| AI Chat says **No LLM API**          | Set up a language model in Settings and press **Test connection**.                                      |
 | A scenario will not play or save     | Open it in the Scenario Inspector and read the problem list.                                            |
 | My scenarios are gone                | Connect the `content/user` folder again (**Reconnect**), or check that you use the same browser.        |
 | There is no sound                    | Click once in the page, then check **Settings → Audio**.                                                |

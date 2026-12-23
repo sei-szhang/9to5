@@ -34,7 +34,7 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 Main menu → **Play**, pick a scenario (**Launch Week** is the place to start), an avatar and a variant,
 and click the computer in front of you. Controls: WASD or arrows, click to walk and use things, M map,
-T tasks, C calendar, P people, H character, Enter chat, G settings, Esc menu.
+T tasks, C calendar, P people, H me, Enter chat, G settings, Esc menu.
 Scenarios are folders in `content/test/` and `content/premade/` (built in) and `content/user/` (yours, git-ignored); see
 `content/README.md`.
 

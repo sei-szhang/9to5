@@ -7,22 +7,34 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
+- Auto play and hints on the task list (`f8c5efb`, `7a5e2f4`; SCR-1020 to 1022, #258, #267).
+- Task goals on the maps and silhouettes of unvisited floors (`3bd2149`; SCR-1040, SCR-1041, D-1090,
+  #259).
+- Door and stairs state, a dotted walking path, window doors, door colors, wandering coworkers, and
+  the player's arrow in the leading social capital's color (`01b9b84`, `1b52795`; SCR-970 to 977,
+  D-1020, #256, #262).
+- Popups keep between the stats and the clock, a tighter phone layout, 100 % as the default scale,
+  and minigames that fit it (`9d7c906`, `6876f83`; SCR-960 to 962, D-1010, #254, #264).
+- Scenario Inspector and editor: less text, hold buttons, minigame levels in each game's tab, dark
+  mode (`1620d75`; SCR-990 to 993, D-1040, D-1041, #253).
+- Launch Week: every room has a purpose, lines and pictures of one day, insights, objects with
+  games, pocket toys and its own minigame look (`842b939`, `559fc40`, `3aa5c16`, `0e06a29`;
+  SCR-1060 to 1066, #261, #266, #268, #271).
 - A scenario can give minigames a title and a line of its own (SCR-1053), and show the company logo behind
-  them (SCR-1054).
+  them (`5eafeb6`; SCR-1054, #270).
 - A tracker on screen shows the day's objectives and open tasks; the menu counts open tasks and
-  marks a new meeting invitation (SCR-1030, SCR-1031, D-1080).
+  marks a new meeting invitation (`829c846`; SCR-1030, SCR-1031, D-1080, #260).
 - The Menu's windows are apps on the computer, with a company picture behind the desktop, click
-  sounds, grayed-out trivia answers and song progress on the music player (SCR-1000 to 1004,
-  D-1050).
+  sounds, grayed-out trivia answers and song progress on the music player (`d928002`; SCR-1000 to 1004,
+  D-1050, #263).
 - Less text on Settings, character and day screens: objective bars, plain-word character sheet, a
-  Display and an LLM API tab, no units setting, no sandbox check (SCR-980 to 985, D-1030, D-1031).
+  Display and an LLM API tab, no units setting, no sandbox check (`b58a75a`; SCR-980 to 985, D-1030, D-1031, #255).
 - Objects in rooms offer minigames: a little EP once a day and free practice, with a built-in model
-  per game (SCR-1050 to 1052, D-1100).
+  per game (`37bcdcd`; SCR-1050 to 1052, D-1100, #265).
 - A locked door can open when a task is accepted; Launch Week keeps a new player at the desk until
-  then (SCR-1010, D-1060).
-
+  then (`58de9fc`; SCR-1010, D-1060, #257).
 - Collectibles with a visual inventory and records across runs, and EP and a map bar for exploring
-  floors (SCR-1070 to 1072, D-1120).
+  floors (`f3e5274`; SCR-1070 to 1072, D-1120, #269).
 - MIT license, and project rules on violence, real people and real building data (SCR-940, D-990).
 - Music and sound effects: an audio bank and a sound layout, volume settings, and audio prompts in
   Create from AI (SCR-820, D-870).

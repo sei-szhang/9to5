@@ -183,6 +183,7 @@ try {
     await mark(page, [
       { at: '[data-testid="avatar-button"]', dx: 30, dy: 30 },
       { at: '[data-testid="social-hud"]', dx: 120 },
+      { at: ".tracker", dx: 140 },
       { at: ".play__minimap", dx: -110 },
       { at: '[aria-label="Chat window"]', dx: 190 },
       { at: 'button:text-is("Menu")', dx: -20, dy: -18 },
@@ -194,8 +195,7 @@ try {
   await chat.getByRole("button", { name: "Close chat window" }).click();
 
   const desk = await computer(page);
-  await shot(page, "computer", { of: desk.locator(".computer__screen"), height: 260, width: 700 });
-  await esc(page);
+  await shot(page, "computer", { of: desk.locator(".computer__screen"), width: 700 });
   await esc(page);
 
   await page.locator(".play__minimap").click();
@@ -214,7 +214,6 @@ try {
     .getByRole("button", { name: /^Close/ })
     .first()
     .click();
-  await esc(page);
 
   await talkTo(page, "devon-at-office");
   const dialog = page.locator(".computer__screen--person");
@@ -275,6 +274,27 @@ try {
     of: calendar.locator(".computer__screen"),
     height: 420,
     width: 800,
+  });
+  await page.context().close();
+
+  // An object that offers a game.
+  page = await open();
+  await start(page, "Test: Object games", "Alice");
+  const object = await page.evaluate(() => globalThis.__nineToFiveE2E.pickup("obj-copier-jam"));
+  await page.evaluate((p) => globalThis.__nineToFiveE2E.walkTo(p), object.approach);
+  await page.waitForFunction((a) => {
+    const p = globalThis.__nineToFiveE2E.playerPos();
+    return Math.hypot(p[0] - a[0], p[1] - a[1]) < 0.5;
+  }, object.approach);
+  await page.waitForTimeout(2500);
+  const near = await page.evaluate(() => globalThis.__nineToFiveE2E.pickup("obj-copier-jam"));
+  await page.mouse.click(near.screen[0], near.screen[1]);
+  const play = page.getByRole("button", { name: /^Play \(/ });
+  await play.waitFor();
+  await shot(page, "object", {
+    of: page.locator(".computer__screen").last(),
+    height: 240,
+    width: 600,
   });
   await page.context().close();
 

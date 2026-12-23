@@ -194,13 +194,6 @@
 .play__dialog h2 {
   font-size: var(--text-xl);
 }
-/* The Settings dialog hangs from a fixed line, so it does not jump between tabs. The line is set
-   on the scrim, which the UI scale does not zoom. */
-.play__scrim--top {
-  --dialog-top: 8vh;
-  align-content: start;
-  padding-top: var(--dialog-top);
-}
 .play__dialog--pause {
   position: static;
   transform: none;

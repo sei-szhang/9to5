@@ -306,6 +306,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: The task list is a table with columns Task, Type, Difficulty, EP, PP, Status and Due, sortable by clicking a header, with quick filters for status, type, difficulty and text. The offer lifecycle is unchanged and now covered by tests.
 - Reason: Human feedback round 3, item 34; #95.
 - Impact on other modules / phases: `game` (WorkWeekUi) and `workweek/tasklist`; `arrangeTasks` takes a filters object and a sort column with direction. None on data formats.
+
 ## SCR-047: Remove the needs system; bundle only two presets
 - Date / milestone: 2026-12-21, round-3 feedback items 38 and 13.
 - Status: implemented-pending-spec
@@ -401,6 +402,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: (1) "Floor spec" is now **Blueprint** everywhere: format id `9to5-blueprint` (version 1, schema `9to5-blueprint.v1.schema.json`), the file `bp/blueprint.json` next to `cfg/` and `lib/`, the `.scnr` key `blueprint`, the preset `blueprint-schema`. A file with the old format id `9to5-floorplan` gets a version-check message that names the new id. (2) `.scnr` is version 3 and no longer holds the variants: its `variants` field is the path of `cfg/variants.json` (format `9to5-variants`, version 1, `{ id?, variants: [...] }`), shown as a Variants tab under Config; a package with a library needs it. (3) The Furnishings layout is one file (`cfg/furnishings.json`, format `9to5-furnishing-layout` unchanged) that takes any mix of `paletteId`; the palette-specific second layout and its tab are gone and the tab is named Furnishings. (4) `9to5-gameplay-rules` loses `clock.realMinutesPerDay` (the day length is the player's game setting; default 6 minutes). The Config tab "Day plan" is named Schedule. (5) Free Play is removed: no `?mode=free`, one Play button, "Test in Play" in the Blueprint tab. (6) The Full Scenario Test no longer says "Work Week Demo", every preset blueprint validates with no errors or warnings (a test keeps it so), and it has a third floor so the stairs go both up and down. (7) Tesseract/OCR is removed: the vendored language data, the recognizer port, the OCR capability and the spike constants. The persisted data formats `ImportProfile.ocr`, `Room.labelSource = "ocr"` and `TextItem.ocrConfidence` are left in the schemas so saved buildings and profiles still load; the importer that used them is gone.
 - Reason: Human feedback round 3b items 8, 9, 10, 17, 18 and 25, and the answer that Free Play goes away.
 - Impact on other modules / phases: `workweek/package.ts` (`readPackage` reads the variants file through a reader; `ScenarioPackage.variants` is still the parsed list), `app/scenarios` (formats, versions, analyze, ai-pack), `app/router` (`playHref(id, start?, variant?)`, no play mode), `app/play` (`dayLengthFor(setting)`), `plan` and `world` identifiers (`Blueprint`), content presets, schemas. Old `.scnr` v2 files, `floor-spec.json` and `9to5-floorplan` files must be converted by hand or by an AI (the editor's version check lists them).
+
 ## SCR-070: Sudoku becomes 4×4 (solvable in under 30 seconds)
 - Date / milestone: 2026-12-21, Work Week 1.1 playtest round 3 (minigame scope)
 - Status: implemented-pending-spec
@@ -464,6 +466,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Saving checks that each saved file is valid JSON and that the scenario as it will be on disk has no broken link: every file the `.scnr` names exists, every variant's files pass their schemas, every id one file names exists in the file it points to, every room exists in the blueprint, every start room exists and every GLB the furnishing bank names is present and valid. Otherwise nothing is written; the editor lists the problems. The world is not built for this check (a layout that does not fit is not a broken link and still shows when the scenario loads). `checkReferences` in `workweek/scenario.ts` does the work and is DOM-free.
 - Reason: Human feedback round 3b item 23: never save a scenario with broken links.
 - Impact on other modules / phases: `workweek` (new export), `app/scenarios`. Saving one tab fails while another tab still breaks a link; the header Save saves the whole scenario together.
+
 ## SCR-090: Social capital (four axes, LLM scoring, preset test rolls, 3 awards per coworker per run)
 - Date / milestone: 2026-12-21, round-3 item 37 and the human's answer on social capital without an LLM.
 - Status: implemented-pending-spec
@@ -559,6 +562,7 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: `modified` in a `.scnr` is written as a full ISO timestamp (the editor does this on save; threads that change a preset set the current time). The lobby shows "Updated" when `modified` is later than `lastPlayed`, so a change made after a run started shows even on the same day. A date-only `modified` still loads and counts as midnight UTC.
 - Reason: Same-day changes to a preset never showed as Updated.
 - Impact on other modules / phases: `app/scenarios` (`badges.ts`, editor save). Every preset's `modified` was bumped.
+
 ## SCR-140: Meetings resolved with the run seed, invitations, unannounced meetings and the Calendar
 - Date / milestone: 2026-12-21, round 3 item 27, issues #102 and #103 (Increment 3).
 - Status: implemented-pending-spec
@@ -1803,3 +1807,70 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   names the invitations still waiting in the Inbox.
 - Reason: human asked for new meetings to be marked.
 - Impact on other modules / phases: `game` only.
+
+## SCR-990: Less text on Play and the Scenario Inspector
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §3 and §4.
+- Change: neither screen has an introduction above its table; what the Inspector's said is in the
+  scenario map (the Help popup), which the Inspector now opens too. The Inspector gains **Open to
+  Play**. Its Blueprint column shows the building's name. **Location** is renamed **Storage** and
+  shows, on both screens, only while the list has a user scenario.
+- Reason: human asked for it.
+- Impact on other modules / phases: `app` only.
+
+## SCR-991: Hold to delete or reset
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (calendar), 06-screens-and-editor.md, 09-ui-style-guide.md.
+- Change: deleting a scenario or a meeting and resetting stored data, EP or PP take a 2 second hold,
+  with a bar filling the button, instead of a second click.
+- Reason: human asked for it.
+- Impact on other modules / phases: a shared `HoldButton` in `ui`.
+
+## SCR-992: Built-in levels in each game's tab
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §5; replaces the **Built in** tab of SCR-760.
+- Change: Library → Minigames has a tab for every game. The built-in levels are read and played there;
+  the **Built in** tab is gone. The levels stay shared by all scenarios and in the game.
+- Reason: human asked why there was a separate tab.
+- Impact on other modules / phases: `app` only. No data format changes.
+
+## SCR-993: Meeting Memory always starts with Start
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §7.
+- Change: every level shows **Start** before the cards, not only those with a first look, and the
+  clock runs from Start rather than from the first flip.
+- Reason: human saw that only some levels had it.
+- Impact on other modules / phases: none.
+
+## SCR-960: Popups keep between the player's stats and the clock
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md (§3, §4).
+- Change: in a run every dialog, window, map and menu starts below the avatar and stat box, ends
+  above the clock bar at the latest and scrolls inside. Outside a run a dialog keeps between the top
+  bar and the version bar, which now stays at the bottom of the window. Toasts stack without
+  reaching the minimap. The main menu's QR code moves to the top right with the address under it.
+- Reason: human feedback.
+- Impact on other modules / phases: new dialogs get the bounds from `play__dialog`,
+  `computer__screen` or `ui-modal`.
+
+## SCR-961: Tighter phone layout, and 100 % is the default UI scale
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md (§6), 03-data-model.md (`ui.scale`).
+- Change: `ui.scale` defaults to `100` instead of `auto`; on a phone 100 % is the size that was
+  shown as 80 % (SCR-861). Phones get one closer set of text sizes, less padding, controls from
+  32 px instead of 40, a thinner clock bar and an unshrunk main menu. iOS no longer enlarges text
+  or zooms into a focused field.
+- Reason: human feedback on iPhone.
+- Impact on other modules / phases: stored settings keep their value.

@@ -22,7 +22,7 @@ describe("Settings schema (doc 03 §5)", () => {
         voices: 0.8,
         menu: { muted: false, repeat: false, shuffle: false },
       },
-      ui: { scale: "auto" },
+      ui: { scale: "100" },
     });
   });
 

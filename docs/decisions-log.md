@@ -174,8 +174,6 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 ## D-490: What the People directory shows
 - Everyone is listed, including people in rooms or on floors not yet explored, and it never says whether a floor is locked. The actions are text only, because talking still needs the player to be there.
 
-
-
 ## D-510: Details of walking between floors (SCR-450)
 
 - The connector is the one with the fewest rides, then the shortest walk to it plus the straight distance from where it lets off to the room.
@@ -310,7 +308,6 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - Data was not in the human's order, so it comes last. The first tab opens, which in the main menu is now Graphics and display.
 | D-790 | 2026-12-22 | Details of SCR-740. | (1) A clicked room flashes until another is clicked; the second click needs no timing. (2) Lobbies, corridors and open areas are clickable too, as they can be start rooms. (3) A test filter that is exactly a space id shows only that space. (4) Zoom limits: down to 3 m wide, out to twice the floor. |
 
-
 ## D-800: Details of the eleven types (SCR-750)
 
 - "Affinity" covers the offline questions and the scored AI chat. Work talk's Reputation odds are unchanged.
@@ -357,7 +354,6 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
   drag and zoom maps and JSON editor work in screen pixels and are meant for a desktop.
 | D-830 | 2026-12-22 | Inbox, Events tab and reload feedback. | "Add an Events tab which combines Notifications and Updates" is read as a new tab beside the other two. "!" marks mail with a button to press, not mail whose accepted task is still open. |
 
-
 ## D-840: Day tabs and the objectives heading (SCR-790, SCR-792)
 
 - Tabs are labelled with three letters so a week fits one row on a phone; the panel names the day in full.
@@ -374,12 +370,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 - 0 is always inside it: an axis the message shows nothing about scores nothing, even where every range is positive.
 - An axis the coworker has no ranges for keeps the default -1..1.
 
-
 ## D-900: Choices in SCR-850 and SCR-852
 
 - Beyond the tops and bottoms the human named, hoodie, sleeveless, dress and long skirt were added. A dress covers the bottom.
 - A missing first name in a greeting is added in front ("Juno! ..."), which reads well before any line.
-
 
 ## D-860: Scoring details (SCR-810)
 
@@ -391,7 +385,6 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 
 - The time does not run while the window is closed, and nothing is refilled. The board is hidden
   while closed. If closed time should count, the clock would have to follow the game's day clock.
-
 
 ## D-890: How the size columns are counted
 - Config Size counts lines of each JSON file as the editor shows it (two-space indent), so a scenario counts the same as a local file, in the browser cache and as a copy.
@@ -439,3 +432,29 @@ wider windows are unchanged. Found while retaking the manual's screenshots.
 | D-1030 | 2026-12-23 | Color names (SCR-983). | A color is named from its hue, saturation and lightness; skin and natural hair tones have their own words. A value that is not a hex color is shown as written. |
 | D-1031 | 2026-12-23 | A random avatar's objective bars (SCR-981). | Where the avatars start differently, Reputation and social bars in the picker show only the target and "?" for the value. |
 | D-1080 | 2026-12-23 | What counts as a new meeting, and what the tracker leaves out (SCR-1030, SCR-1031). | New means an invitation not yet answered or looked at; the calendar holds only accepted meetings, so it also names the waiting invitations. The Menu button carries the mark too, as the menu is usually closed. Bonus goals stay in the task list to keep the tracker short. Whether the tracker is hidden lasts for the play session, as for the minimap. |
+
+## D-1030: Color names
+
+A color is named from its hue, saturation and lightness; skin and natural hair tones have their own words. A value that is not a hex color is shown as written.
+
+## D-1031: A random avatar's objective bars
+
+Where the avatars start differently, Reputation and social bars in the picker show only the target and "?" for the value.
+
+## D-1040: Which buttons are held
+
+Buttons that asked for a second click in place became hold buttons (SCR-991). Panels that explain
+what will be lost and offer two choices stay as they are: quitting a run, abandoning a meeting,
+using Help, restoring default settings and leaving unsaved edits.
+
+## D-1041: The editor on a dark screen
+
+The JSON views, tabs, fields and the map viewer take their colors from the theme. The scenario map
+diagram is drawn for a light page, so on a dark screen it is inverted with its hues kept. A game
+preview keeps the light look it has in play.
+
+## D-1010: How iOS text sizes are held
+
+iOS zooms into a focused field with small text and stays zoomed, and enlarges some text blocks by
+itself. The app sets `text-size-adjust: 100%` and, on iOS only, a viewport `maximum-scale=1`, which
+iOS ignores for pinch zoom. Checked in Chromium's iPhone profile only; no WebKit in CI.

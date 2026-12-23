@@ -3,11 +3,11 @@ import { defaultSettings, parseSettings } from "../core";
 import { resolveUiScale } from "./ui-scale";
 
 describe("UI scale (SCR-250)", () => {
-  it("defaults to auto, also for settings saved before the option existed", () => {
-    expect(defaultSettings().ui.scale).toBe("auto");
+  it("defaults to 100 %, also for settings saved before the option existed", () => {
+    expect(defaultSettings().ui.scale).toBe("100");
     const old = parseSettings({ ui: { units: "metric" } });
     // The old units setting is dropped (SCR-984).
-    expect(old.ok && old.value.ui).toEqual({ scale: "auto" });
+    expect(old.ok && old.value.ui).toEqual({ scale: "100" });
   });
 
   it("follows the window when automatic and the setting when fixed", () => {

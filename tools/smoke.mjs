@@ -645,8 +645,15 @@ try {
   // Delete the scenario again so the run leaves nothing behind.
   await page.getByRole("button", { name: "User", exact: true }).click();
   const mine = page.locator("tr", { hasText: "Smoke Edit" }).first();
-  await mine.getByRole("button", { name: /Delete/ }).click();
-  await mine.getByRole("button", { name: /Delete/ }).click();
+  // Delete is held for two seconds (SCR-991): a click must leave the scenario there.
+  const del = mine.getByRole("button", { name: /Delete/ });
+  await del.click();
+  await page.waitForTimeout(300);
+  if ((await mine.count()) === 0) throw new Error("a click deleted the scenario");
+  await del.hover();
+  await page.mouse.down();
+  await mine.waitFor({ state: "detached", timeout: TIMEOUT });
+  await page.mouse.up();
 } catch (e) {
   await shot(`failed-${step.replace(/[^a-z0-9]+/gi, "-")}`).catch(() => undefined);
   const where = await page

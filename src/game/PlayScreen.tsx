@@ -2090,6 +2090,9 @@ function PlayerHud(props: {
           props.o.setSheetOpen(true);
         }}
         below={run ? <TrackerToggle {...props.o.tracker} /> : null}
+        onComputer={() => {
+          props.ww.setComputer(true);
+        }}
       />
       {run && props.o.tracker.shown ? (
         <Tracker

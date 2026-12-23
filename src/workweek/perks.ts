@@ -34,115 +34,122 @@ const perk = (theme: PerkTheme, tier: PerkTier, icon: string, name: string, text
 
 /** Every perk the game knows. */
 export const PERKS = {
-  "brisk-walk": perk("movement", 1, "👟", "Brisk walk", "Walk 10% faster, on top of game speed."),
+  "brisk-walk": perk("movement", 1, "👟", "Brisk Walk", "Walk 10% faster, on top of game speed."),
   "second-wind": perk(
     "movement",
     2,
     "🌬️",
-    "Second wind",
+    "Second Wind",
     "Walk 25% faster for 30 game minutes after finishing a task.",
   ),
   "back-to-work": perk(
     "movement",
     2,
     "🖥️",
-    "Back to work",
+    "Back to Work",
     "Teleport to your starting computer from the map. 2 hour cooldown.",
   ),
   "room-hop": perk(
     "movement",
     3,
     "🚪",
-    "Room hop",
+    "Room Hop",
     "Teleport to any room on this floor you have been in, from the map. 2 hour cooldown.",
   ),
   "express-pass": perk(
     "movement",
     3,
     "🎫",
-    "Express pass",
+    "Express Pass",
     "Teleport to the stairs or elevator of any floor you have visited, from the map. 2 hour cooldown.",
   ),
   "insiders-map": perk(
     "knowledge",
     1,
     "🗺️",
-    "Insider's map",
+    "Insider's Map",
     "Every floor is on the map from the start, and locked doors say what opens them.",
   ),
   "process-of-elimination": perk(
     "knowledge",
     1,
     "❎",
-    "Process of elimination",
+    "Process of Elimination",
     "One wrong quiz answer is always grayed out. Help then grays out others.",
   ),
   "early-word": perk(
     "knowledge",
     2,
     "💬",
-    "Early word",
+    "Early Word",
     "The People directory shows what each coworker offers today.",
   ),
   "treasure-sense": perk(
     "knowledge",
     2,
     "💎",
-    "Treasure sense",
+    "Treasure Sense",
     "The map marks rooms with a collectible you have not found.",
   ),
   "hold-the-door": perk(
     "knowledge",
     2,
     "🧱",
-    "Hold the door",
+    "Hold the Door",
     "Doors you open stay open for the whole run.",
+  ),
+  "remote-work": perk(
+    "knowledge",
+    3,
+    "💻",
+    "Remote Work",
+    "The mail icon becomes your computer: use it from anywhere.",
   ),
   "grace-period": perk(
     "focus",
     1,
     "⏳",
-    "Grace period",
+    "Grace Period",
     "Task deadlines move 2 game hours later, but never past 17:00.",
   ),
-  "two-in-the-tank": perk("focus", 1, "🔋", "Two in the tank", "Hold two Help charges."),
+  "two-in-the-tank": perk("focus", 1, "🔋", "Two in the Tank", "Hold two Help charges."),
   "extra-seconds": perk(
     "focus",
     2,
     "⏱️",
-    "Extra seconds",
+    "Extra Seconds",
     "Minigames with a countdown get 5 bonus seconds. Speed is still scored on the original time.",
   ),
   "quick-recharge": perk(
     "focus",
     2,
     "⚡",
-    "Quick recharge",
+    "Quick Recharge",
     "Help and every teleport recharge in half the time.",
   ),
   "better-hints": perk(
     "focus",
     3,
     "💡",
-    "Better hints",
+    "Better Hints",
     "Help grays out three quiz answers and fills in more of a Sudoku.",
   ),
-  "first-impression": perk("people", 1, "🤝", "First impression", "Start with 10 more Reputation."),
+  "first-impression": perk("people", 1, "🤝", "First Impression", "Start with 10 more Reputation."),
   "projecting-voice": perk(
     "people",
     1,
     "📣",
-    "Projecting voice",
+    "Projecting Voice",
     "Chat reaches anyone within 4 m, in any direction and through walls. Click coworkers from 4 m.",
   ),
   "people-greeter": perk(
     "people",
     1,
     "👋",
-    "People greeter",
+    "People Greeter",
     "A button in the People directory walks you to a coworker.",
   ),
-  "thick-skin": perk("people", 3, "🛡️", "Thick skin", "Reputation losses are halved."),
+  "thick-skin": perk("people", 3, "🛡️", "Thick Skin", "Reputation losses are halved."),
   networker: perk(
     "people",
     3,
@@ -220,6 +227,14 @@ export function activePerks(
     tiers.add(p.tier);
     return [p.id];
   });
+}
+
+/**
+ * The most EP a scenario's pool holds, spent and unspent together: the price of every perk it
+ * sells. Undefined when it sells none, so the pool has no limit.
+ */
+export function epCap(config: PerksConfig | undefined): number | undefined {
+  return config?.enabled ? offeredPerks(config).reduce((sum, p) => sum + p.cost, 0) : undefined;
 }
 
 /** The names of the offered perks a run could have bought and does not have; none with perks off. */

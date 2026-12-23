@@ -1030,3 +1030,10 @@
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+/* Remote work: the icon is a button (SCR-1401). */
+.mailicon--open {
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}

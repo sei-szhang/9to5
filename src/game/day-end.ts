@@ -26,7 +26,7 @@ export interface RunSave {
   readonly stats: StatsSnapshot;
   /** Explored rooms (map symbols, D-089); undefined before the 3D view exists. */
   readonly discovery: DiscoveryState | undefined;
-  /** The doors Hold the door had open that morning (SCR-1390). */
+  /** The doors Hold the Door had open that morning (SCR-1390). */
   readonly doors?: readonly string[] | undefined;
   /** Put back on a reload, so nothing from the abandoned time stays listed. */
   readonly logs: RunLogs;
@@ -53,6 +53,8 @@ export interface EpBanking {
   readonly added: number;
   /** The finish bonus banked with the last day. */
   readonly bonus?: number | undefined;
+  /** The pool is at its limit, so some of the EP did not go in (SCR-1400). */
+  readonly full?: boolean | undefined;
 }
 
 /** The sentence about the EP bank in the day results. */
@@ -60,7 +62,10 @@ export function bankingText(b: EpBanking, dayName: string): string {
   const week = b.bonus
     ? ` Week finished: a ${String(b.bonus)} EP bonus was added to your bank.`
     : "";
-  return dayText(b, dayName) + week;
+  if (!b.full) return dayText(b, dayName) + week;
+  const earned = `You earned ${String(b.earned)} EP on ${dayName}.`;
+  const added = b.added > 0 ? ` ${String(b.added)} EP added to your bank.` : "";
+  return `${earned}${added}${week} Your EP pool is full.`;
 }
 
 function dayText(b: EpBanking, dayName: string): string {

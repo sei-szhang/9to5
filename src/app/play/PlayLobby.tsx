@@ -2,11 +2,12 @@ import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { Volumes } from "../../game";
-import { offeredPerks } from "../../workweek";
+import { epCap, offeredPerks, type PerksConfig } from "../../workweek";
 import type { ModalStore } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { avatarVoices } from "./hear-avatar";
-import { equip, PerkShop, perksConfigOf } from "./PerkShop";
+import { openPerkHelp } from "./PerkHelp";
+import { PerkShop, perksConfigOf } from "./PerkShop";
 import { pickRandomPlay } from "./random-play";
 import { avatarCards, variantCards } from "./variant-cards";
 import { RANDOM, VariantSelect } from "./VariantSelect";
@@ -16,6 +17,7 @@ import {
   filterRows,
   folderById,
   packageOf,
+  capEp,
   loadProgress,
   rowBadge,
   scenarioFilter,
@@ -151,11 +153,10 @@ function useVariantPopup(
             done(false);
           };
           return (
-            <Picker
-              storage={storage}
-              id={row.id}
-              pkg={pkg}
-              file={(name) => folder.files.get(name)}
+            <VariantSelect
+              perksOf={(variant) =>
+                offeredPerks(perksConfigOf(pkg, (name) => folder.files.get(name), variant))
+              }
               cards={cards}
               avatars={avatars}
               progress={progress}
@@ -174,30 +175,6 @@ function useVariantPopup(
       opening.current = false;
     });
   };
-}
-
-/** The start popup, remembering what is equipped as it is chosen (SCR-1291). */
-function Picker(
-  props: Omit<Parameters<typeof VariantSelect>[0], "perksOf" | "onEquip"> & {
-    readonly storage: StoragePort;
-    readonly id: string;
-    readonly pkg: Parameters<typeof perksConfigOf>[0];
-    readonly file: (name: string) => unknown;
-  },
-): JSX.Element {
-  const [progress, setProgress] = useState(props.progress);
-  return (
-    <VariantSelect
-      {...props}
-      progress={progress}
-      perksOf={(variant) => offeredPerks(perksConfigOf(props.pkg, props.file, variant))}
-      onEquip={(perk, offered) => {
-        const next = equip(progress, perk, offered);
-        setProgress(next);
-        void saveProgress(props.storage, props.id, next);
-      }}
-    />
-  );
 }
 
 /**
@@ -246,6 +223,47 @@ function BadgeIcon(props: {
 /** The date part of an ISO time, as written. */
 const dayOf = (iso: string): string => iso.slice(0, 10);
 
+/** A row's perks, if it sells any: the pool's limit and the popup that spends it. */
+function perksPopup(props: {
+  readonly row: ScenarioSummary;
+  readonly storage: StoragePort;
+  readonly modals: ModalStore;
+  readonly onSaved: (next: ScenarioProgress) => void;
+}): {
+  readonly perks: PerksConfig | undefined;
+  readonly cap: number | undefined;
+  readonly openPerks: () => void;
+} {
+  const { row, storage, modals } = props;
+  const folder = folderById(row.id);
+  const pkg = folder ? packageOf(folder) : undefined;
+  const perks = perksConfigOf(pkg, (name) => folder?.files.get(name));
+  const cap = epCap(perks);
+  const openPerks = (): void => {
+    if (!perks) return;
+    void loadProgress(storage, row.id).then((latest) =>
+      modals.open({
+        title: `Perks · ${row.name}`,
+        dismissResult: false,
+        render: () => (
+          <PerkShop
+            config={perks}
+            progress={capEp(latest, cap)}
+            onHelp={(max) => {
+              openPerkHelp(modals, max);
+            }}
+            onChange={(next) => {
+              void saveProgress(storage, row.id, next);
+              props.onSaved(next);
+            }}
+          />
+        ),
+      }),
+    );
+  };
+  return { perks, cap, openPerks };
+}
+
 /**
  * A row's Play cell (Play button; a scenario with variants asks which first), Record cell (best
  * PP, furthest day), EP cell (the bank) and Settings cell (round-3 15 and 23, SCR-320). Deleting
@@ -275,28 +293,7 @@ function RowCells(props: {
     e.preventDefault();
     props.onPlay(row);
   };
-  const folder = folderById(row.id);
-  const pkg = folder ? packageOf(folder) : undefined;
-  const perks = perksConfigOf(pkg, (name) => folder?.files.get(name));
-  const openPerks = (): void => {
-    if (!perks) return;
-    void loadProgress(storage, row.id).then((latest) =>
-      modals.open({
-        title: `Perks · ${row.name}`,
-        dismissResult: false,
-        render: () => (
-          <PerkShop
-            config={perks}
-            progress={latest}
-            onChange={(next) => {
-              void saveProgress(storage, row.id, next);
-              setProgress(next);
-            }}
-          />
-        ),
-      }),
-    );
-  };
+  const { perks, cap, openPerks } = perksPopup({ row, storage, modals, onSaved: setProgress });
   return (
     <>
       <td data-label="Play">
@@ -310,7 +307,7 @@ function RowCells(props: {
         {variants.length > 0 ? <Record variants={variants} progress={progress} /> : "–"}
       </td>
       <td class="scn-ep" data-label="EP">
-        {variants.length > 0 ? String(progress.ep) : "–"}
+        {variants.length > 0 ? String(capEp(progress, cap).ep) : "–"}
       </td>
       <td data-label="Perks">
         {perks ? (

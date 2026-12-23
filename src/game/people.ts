@@ -20,7 +20,7 @@ export interface DirectoryPerson {
 export interface PeopleSource {
   readonly people: readonly DirectoryPerson[];
   readonly floorName: (floorId: string) => string;
-  /** Walks to a coworker (People greeter, SCR-1300). */
+  /** Walks to a coworker (People Greeter, SCR-1300). */
   readonly walkTo?: (id: string) => void;
 }
 

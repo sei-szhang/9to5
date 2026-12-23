@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import type { ModalStore } from "../../ui";
+import { HelpMark, type ModalStore } from "../../ui";
 import scenarioMap from "../../../docs/spec/scenario-map.md?raw";
 import { Markdown } from "../manual/Markdown";
 import diagram from "./diagrams/scenario-map.svg";
@@ -40,15 +40,10 @@ export function openScenarioHelp(modals: ModalStore): void {
 /** The Help button that opens {@link openScenarioHelp}. */
 export function ScenarioHelpButton({ modals }: { readonly modals: ModalStore }): JSX.Element {
   return (
-    <button
-      type="button"
-      class="ui-button"
-      title="How the sections and elements of a scenario fit together"
+    <HelpMark
       onClick={() => {
         openScenarioHelp(modals);
       }}
-    >
-      Help
-    </button>
+    />
   );
 }

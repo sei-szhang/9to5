@@ -5,7 +5,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 **Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The computer](#3-the-computer) ·
 [4 Tasks](#4-tasks) · [5 Help](#5-help) · [6 Access and places](#6-objectives-access-and-places) ·
 [7 Minigames](#7-minigames) · [8 Coworkers](#8-coworkers) ·
-[9 Objectives and endings](#9-daily-objectives-going-home-endings) ·
+[9 Objectives and endings](#9-daily-objectives-leaving-work-endings) ·
 [10 Marks and notices](#10-marks-and-notices) · [11 Meetings](#11-meetings) ·
 [12 Collectibles](#12-collectibles-and-discovery) · [13 Auto play and hints](#13-auto-play-and-hints) ·
 [14 Character sheet](#14-character-sheet) · [15 Music and sound](#15-music-and-sound)
@@ -112,9 +112,9 @@ does not teleport.
 ## 3. The computer
 
 Click the computer (within 1.8 m). Its desktop shows its own apps, then a line, then the Menu's
-windows as apps:
+windows as apps, then another line and **Leave Work** alone:
 
-- **Inbox** (mail, task offers, meeting invitations), **Go home** when allowed (§9), **Help!** (short
+- **Inbox** (mail, task offers, meeting invitations), **Help!** (short
   paged manual that fits its window) and **AI Chat**. AI Chat needs an LLM; without one it is grayed
   out and says "No LLM API". It gets only the day and time, the player, the place, active tasks and
   deadlines, EP, PP, Reputation, time left and the last five events, has a "How am I doing?" button,
@@ -246,7 +246,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - **Play** is today's rewarded game: one per object per day, at the day's difficulty. A finished
   game pays its EP (in full, like a task) and never PP or social capital. Closing keeps it
   (**Resume**); **Abandon** or 17:00 uses it up. It is not a task: it never appears in the Inbox,
-  the task list, objectives or going home.
+  the task list, objectives or leaving work.
 - **Practice** is always there, as often as wanted, with a new level each time, at today's
   difficulty (else the last earlier one, else the first). It pays nothing, and Help in it is free
   and starts no cooldown.
@@ -306,7 +306,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   - The People directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
     people whose type stands for that capital; neutral types and people not met yet are left out.
 
-## 9. Daily objectives, going home, endings
+## 9. Daily objectives, leaving work, endings
 
 - A variant may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
@@ -315,7 +315,8 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
   limit and bonus goal is one bar with a mark at the target and `value / target`; the task list and
   scorecard color it and add ✓ or ✗. The clock stands at 9:00:00 while a start popup is up. A day not passed ends the run: retry it from its morning or end.
-- **Go home:** when the objectives are met (and `goHome.tasks` finished) the computer's app lists
+- **Leave Work:** every scenario's desktop has it, grayed with a short reason (hover or tap) while
+  it cannot be used. When the objectives are met (and `goHome.tasks` finished) the app lists
   what would be missed and ends the day at 17:00 as usual.
 - **Endings:** on passing the last day, the first matching headline and every matching line show on
   the scorecard. Conditions: a reputation answer chosen (whatever the roll), a task, an epic,

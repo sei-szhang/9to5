@@ -552,9 +552,10 @@
   overflow: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  /* Three rows of apps fit a short screen: close rows, roomy columns. */
+  gap: var(--space-1) var(--space-4);
   align-content: flex-start;
-  padding: var(--space-5);
+  padding: var(--space-3) var(--space-5);
 }
 .computer__app {
   display: grid;
@@ -568,14 +569,44 @@
   color: var(--color-ink);
   cursor: pointer;
 }
-.computer__app:hover:not(:disabled) {
+.computer__app:hover:not(:disabled, [aria-disabled="true"]) {
   background: color-mix(in srgb, var(--color-ink) 8%, transparent);
 }
-.computer__app:disabled {
+.computer__app:disabled,
+.computer__app[aria-disabled="true"] {
   color: var(--color-ink-muted);
   cursor: not-allowed;
 }
-.computer__app:disabled .computer__app-icon {
+/* The reason reads across the row, not squeezed into the tile. */
+.computer__app-why {
+  width: max-content;
+  max-width: 20rem;
+  font-size: var(--text-xs);
+  line-height: 1.2;
+}
+/* A short screen: smaller icons, so all three rows of the desktop show. */
+@media (max-height: 700px) {
+  .computer__desktop .computer__app {
+    padding: 2px var(--space-2);
+  }
+  .computer__desktop .computer__app-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-height: 450px) {
+  .computer__desktop {
+    padding-block: var(--space-1);
+  }
+  .computer__desktop .computer__app-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 1.1rem;
+  }
+}
+.computer__app:disabled .computer__app-icon,
+.computer__app[aria-disabled="true"] .computer__app-icon {
   opacity: 0.4;
   filter: grayscale(1);
 }

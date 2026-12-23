@@ -71,7 +71,7 @@ const day = z
       })
       .optional(),
     /**
-     * Going home early (SCR-571): once the day's objectives are met and `tasks` are finished, the
+     * Leaving work early (SCR-571): once the day's objectives are met and `tasks` are finished, the
      * computer offers to end the day.
      */
     goHome: z.strictObject({ tasks: z.array(id).min(1).optional() }).optional(),

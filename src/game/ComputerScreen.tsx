@@ -19,7 +19,7 @@ export interface ChatPort {
   send(messages: readonly LlmMessage[], signal?: AbortSignal): Promise<string>;
 }
 
-/** An extra desktop app (Inbox, Go home, Help!, and the Menu's windows). */
+/** An extra desktop app (Inbox, Help!, the Menu's windows and Leave Work). */
 export interface ComputerApp {
   readonly id: string;
   readonly label: string;
@@ -28,6 +28,10 @@ export interface ComputerApp {
   readonly color?: string;
   /** One of the Menu's windows: listed below the line on the desktop. */
   readonly menu?: boolean;
+  /** Listed alone in the desktop's last row (Leave Work, SCR-1421). */
+  readonly last?: boolean;
+  /** Why the app cannot be used now: it shows grayed, and says so on hover or tap. */
+  readonly blocked?: string | undefined;
   /** A count shown on the icon (unread mail, active tasks); 0 hides it. */
   readonly badge?: number;
   /** What the computer's screen shows while the app is open. */
@@ -123,12 +127,17 @@ function AppTile(props: {
   readonly onOpen: (app: string) => void;
 }): JSX.Element {
   const a = props.app;
+  const [told, setTold] = useState(false);
   return (
     <button
       type="button"
       class="computer__app"
+      // Not `disabled`: a tap has to reach it to show the reason.
+      aria-disabled={a.blocked !== undefined}
+      title={a.blocked}
       onClick={() => {
-        props.onOpen(a.id);
+        if (a.blocked !== undefined) setTold(true);
+        else props.onOpen(a.id);
       }}
     >
       <span
@@ -140,11 +149,17 @@ function AppTile(props: {
       </span>
       {a.label}
       {a.badge ? <span class="computer__app-badge">{a.badge}</span> : null}
+      {told && a.blocked !== undefined ? (
+        <small class="computer__app-why" role="status">
+          {a.blocked}
+        </small>
+      ) : null}
     </button>
   );
 }
 
-/** The apps only the computer has, then a line, then the Menu's windows (SCR-1000). */
+/** The apps only the computer has, then the Menu's windows (SCR-1000), then Leave Work, each
+ *  after a line. */
 function Desktop(props: {
   readonly apps: readonly ComputerApp[];
   readonly chatOk: boolean;
@@ -156,6 +171,7 @@ function Desktop(props: {
     <AppTile key={a.id} app={a} onOpen={props.onOpen} />
   );
   const menu = props.apps.filter((a) => a.menu === true);
+  const last = props.apps.filter((a) => a.last === true);
   return (
     <div class="computer__wallpaper">
       {/* A scenario without its own picture shows the game's logo. */}
@@ -166,7 +182,7 @@ function Desktop(props: {
         data-testid={props.logo === undefined ? "desktop-game-logo" : "desktop-logo"}
       />
       <div class="computer__desktop">
-        {props.apps.filter((a) => a.menu !== true).map(tile)}
+        {props.apps.filter((a) => a.menu !== true && a.last !== true).map(tile)}
         <button
           type="button"
           class="computer__app"
@@ -184,6 +200,8 @@ function Desktop(props: {
         </button>
         {menu.length > 0 ? <hr class="computer__divider" /> : null}
         {menu.map(tile)}
+        {last.length > 0 ? <hr class="computer__divider" /> : null}
+        {last.map(tile)}
       </div>
     </div>
   );

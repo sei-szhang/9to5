@@ -2219,3 +2219,33 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   (`desktopImageId`, SCR-1001) serves both.
 - Reason: human request.
 - Impact on other modules / phases: none without the field.
+
+## SCR-1090: Compact controls on phones
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md (phones). Supersedes the 32 px tap targets of SCR-961.
+- Change: on phones controls are at least 24 px (close buttons 26 px) with less padding, the minimap's
+  buttons are 24 px, each task in the task list is a block instead of a table row on upright phones, and the clock bar stops short of the right edge.
+- Reason: human request (still too much padding on a real phone).
+- Impact on other modules / phases: smaller tap targets. Not tested on real iOS.
+
+## SCR-1091: The map's floors are always a dropdown
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (full map). Supersedes the floor buttons of SCR-771.
+- Change: any building with two floors or more has a floor dropdown, without status dots.
+- Reason: human request.
+- Impact on other modules / phases: the segmented control lost its unused dot and badge. The user
+  manual is updated with the end-of-wave refresh.
+
+## SCR-1092: Less text
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none.
+- Change: the main menu has no tagline; the map's explore bar is labeled "Explored" only; the notice
+  for a new room reads "Found <room>: +N EP." instead of "New room".
+- Reason: human request.
+- Impact on other modules / phases: none.

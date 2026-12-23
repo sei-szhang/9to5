@@ -106,16 +106,47 @@
     --popup-bottom: calc(2 * var(--space-2) + 1.75rem * var(--ui-scale, 1));
   }
 
-  /* Tap targets of at least 32 px on screen, without much room around the text (SCR-961). */
+  /* Tap targets of at least 24 px on screen, with little room around the text (SCR-1090). */
   .play :is(button:not(.ww-cal__block, .ww-sudoku__cell), select, input:not([type])),
   .play :is(input[type="text"], input[type="search"], .ui-input, .ui-segmented span) {
-    min-height: calc(32px / var(--ui-scale, 1));
+    min-height: calc(24px / var(--ui-scale, 1));
   }
   .play button:not(.ww-cal__block, .ww-sudoku__cell) {
-    min-width: calc(32px / var(--ui-scale, 1));
+    min-width: calc(24px / var(--ui-scale, 1));
   }
   .play kbd {
     display: none;
+  }
+  .play :is(.ui-button, .computer__button, .play__pause-button) {
+    padding: 0 var(--space-2);
+  }
+  .play .ui-close {
+    width: calc(26px / var(--ui-scale, 1));
+    height: calc(26px / var(--ui-scale, 1));
+    min-height: 0;
+    min-width: 0;
+    font-size: var(--text-lg);
+  }
+  .play .computer__bar {
+    padding: 3px var(--space-2);
+  }
+  .play .ww-chip {
+    padding: 0 var(--space-2);
+    font-size: var(--text-xs);
+  }
+  .play .ww-tasks__bar {
+    gap: var(--space-1);
+  }
+  .play .ww-assist {
+    gap: var(--space-1);
+    margin-bottom: var(--space-1);
+  }
+
+  .play .ww-table {
+    font-size: var(--text-xs);
+  }
+  .play .ww-table .ww-table__sort {
+    min-width: 0;
   }
 
   /* Top left: the same three columns, narrow; social capital keeps its names, not numbers. */
@@ -160,10 +191,14 @@
   .play__icons {
     display: grid;
     grid-template-columns: repeat(3, auto);
+    gap: 2px;
   }
   .play__icon-button {
-    width: calc(32px / var(--ui-scale, 1));
-    height: calc(32px / var(--ui-scale, 1));
+    width: calc(24px / var(--ui-scale, 1));
+    height: calc(24px / var(--ui-scale, 1));
+  }
+  .play__corner {
+    gap: var(--space-1);
   }
   .play__place {
     padding: var(--space-1) var(--space-2);
@@ -182,8 +217,10 @@
   .play__clock {
     bottom: var(--space-2);
     left: 5.5rem;
-    right: var(--space-2);
-    width: auto;
+    /* Stops well short of the right edge and the phone's rounded corner (SCR-1090). */
+    right: auto;
+    width: 14rem;
+    max-width: calc(100% - 5.5rem - var(--space-7));
     min-height: 1.75rem;
     transform: none;
     gap: var(--space-2);
@@ -246,11 +283,11 @@
     gap: var(--space-2);
     flex-wrap: wrap;
   }
-  .computer__desktop {
-    padding: var(--space-3);
+  .play .computer__app-body,
+  .play .ww-panel__body {
+    padding: var(--space-2);
   }
-  .ww-panel__body,
-  .computer__app-body {
+  .computer__desktop {
     padding: var(--space-3);
   }
   .ww-inbox {
@@ -266,6 +303,9 @@
   .play__map {
     gap: var(--space-2);
     padding: var(--space-2);
+  }
+  .play .play__map-search {
+    padding: 2px var(--space-2);
   }
   /* The title bar already says Map: the building's name leaves its line to the map. */
   .play__map-head .dialog-head__sub {
@@ -284,6 +324,47 @@
   .play__controls div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+}
+
+/* Upright phones have no room for the task table's columns: the title takes a line, its labels
+   and numbers wrap under it, and the headings are a row of sort buttons (SCR-1090). */
+@media (max-width: 40rem) {
+  .play .ww-table,
+  .play .ww-table :is(thead, tbody) {
+    display: block;
+  }
+  .play .ww-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-2);
+  }
+  .play .ww-table :is(th, td) {
+    padding: 1px 2px;
+    border: 0;
+  }
+  .play .ww-table th {
+    text-align: left;
+  }
+  .play .ww-table tbody th {
+    flex-basis: 100%;
+    box-sizing: border-box;
+  }
+  .play .ww-table thead tr {
+    border-bottom: 2px solid rgb(0 0 0 / 0.3);
+  }
+  .play .ww-table thead th {
+    position: static;
+  }
+  .play .ww-table td:empty {
+    display: none;
+  }
+  .play .ww-table td:nth-of-type(3)::before {
+    content: "EP ";
+  }
+  .play .ww-table td:nth-of-type(4)::before {
+    content: "PP ";
   }
 }
 

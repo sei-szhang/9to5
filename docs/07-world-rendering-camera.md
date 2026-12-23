@@ -108,12 +108,12 @@ instead. Faded walls take no clicks.
 view cone and symbols; a dark block above shows floor and room. When a task goal waits on another
 floor, a corner badge shows "?" with ▲ (above) and/or ▼ (below). Click opens the full map.
 
-**Full map** (M or Tab): one floor, floor buttons with status dots (green unlocked: visited or
-announced; yellow unknown; red locked and met; with more than four floors a dropdown that says
-"(unknown)" or "(locked)" instead), room search over all floors, live player and cone.
+**Full map** (M or Tab): one floor, a floor dropdown however many floors there are (it says
+"(unknown)" for a floor not yet visited or announced and "(locked)" for one locked and met),
+room search over all floors, live player and cone.
 A floor not yet visited shows only its silhouette (the rooms filled in one color: no walls, labels
-or symbols) and its task goals; nothing on it can be picked. A floor button with a task goal carries
-a "?" badge.
+or symbols) and its task goals; nothing on it can be picked. A floor with a task goal has a "?" after
+its name in the dropdown.
 
 **Task goals** (yellow disc with "?", legend "Task goal") mark exactly what has a "?" overhead
 ([05-gameplay.md](05-gameplay.md) §10): a talk or delivery target (followed as they walk), an item

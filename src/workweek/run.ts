@@ -515,6 +515,8 @@ export interface Discovered {
   readonly kind: "room" | "floor";
   readonly floorId: string;
   readonly ep: number;
+  /** The room's number or name; none for a whole floor or an unlabeled room. */
+  readonly room?: string | undefined;
 }
 
 /** One place of a collectible set as the inventory shows it. */
@@ -730,17 +732,22 @@ export class WorkWeekRun {
     if (this.entered.has(key)) return;
     const first = this.entered.size === 0;
     this.entered.add(key);
-    if (!first) this.payDiscovery("room", floorId, `room:${key}`);
+    if (!first) this.payDiscovery("room", floorId, `room:${key}`, this.roomLabel(floorId, spaceId));
     const all = this.exploredOn(floorId);
     if (all?.left.length === 0 && this.rooms.get(floorId)?.includes(spaceId))
       this.payDiscovery("floor", floorId, `floor:${floorId}`);
     this.changed();
   }
 
-  private payDiscovery(kind: Discovered["kind"], floorId: string, source: string): void {
+  private payDiscovery(
+    kind: Discovered["kind"],
+    floorId: string,
+    source: string,
+    room?: string,
+  ): void {
     const ep = DISCOVERY_EP[kind];
     this.earnings.push({ day: this.today().day, ep, pp: 0, source });
-    for (const fn of this.discoveredListeners) fn({ kind, floorId, ep });
+    for (const fn of this.discoveredListeners) fn({ kind, floorId, ep, room });
   }
 
   // --- Collectibles (SCR-1070) ---

@@ -1,0 +1,152 @@
+# Simulated play testing
+
+How to find out how hard a scenario is before anyone plays it, and how to back a design choice with
+numbers. Auto play plays the whole week many times in the headless game, as players of three skill
+levels, and `npm run difficulty` prints where each day's time goes and how often each day is passed.
+
+It finds days that cannot be won, days that nobody can lose and numbers that do nothing. It does not
+find out whether the week is fun: a person still has to play it.
+
+## Run it for a scenario
+
+1. **Write the objectives first** in the [scenario design](../scenario-designs/README.md), with the
+   difficulty you aim for.
+2. **Build the scenario**, then measure it. It needs the repository and Node, but no browser.
+
+   ```sh
+   npm run difficulty -- content/premade/<name> --seeds 25
+   ```
+
+3. **Check that it can be won:** the perfect player passes every day, with every avatar.
+4. **Compare with the bands** below, for the whole week and for each day.
+5. **Change one thing and measure again.** A patch file tries numbers without editing the scenario.
+   It replaces the fields it names (`objectives`, `start`, `carryOver`, `helpCooldownHours`) in every
+   variant, so give each list in full.
+
+   ```sh
+   npm run difficulty -- content/premade/<name> --patch try.json
+   ```
+
+6. **Record the result** in the scenario's design: the table, the seeds, the date and the commit.
+   Say why each target is what it is.
+7. **Measure again** after a change to the objectives, tasks, schedule, locks or to a game rule. Then
+   let a person play it.
+
+Other options: `--players average,careless` to measure some players only. With no folder, Launch Week
+is measured. Each player and avatar takes `--seeds` weeks, 20 by default, and a week takes a few
+seconds. Run at least 100 weeks per player (25 seeds with four avatars) before you record a number.
+With 100 weeks, a pass rate is good to about 10 points either way, so do not tune for less than that.
+The same seeds give the same result.
+
+## The players
+
+Auto play chooses what to do for all three. It works only toward the day's objectives and main tasks.
+**The numbers are assumptions, not measured from people.** They are in `tools/difficulty/players.ts`.
+
+| Player   | Quiz answer wrong | Minigame lost | Minigame time used | Talk answers at random | Walks |
+| -------- | ----------------- | ------------- | ------------------ | ---------------------- | ----- |
+| perfect  | never             | never         | none               | never                  | ×1    |
+| average  | 1 in 5            | 1 in 10       | 40 to 80 %         | half                   | ×1.5  |
+| careless | 2 in 5            | 1 in 4        | 60 to 100 %        | all                    | ×2    |
+
+- **Perfect** is the check that the week can be won.
+- **Average** is the player the difficulty is set for: some mistakes, some guessing, some detours.
+- **Careless** is the floor: someone who does not read and plays in a hurry.
+
+When real play disagrees with them, change the numbers and measure every scenario again.
+
+## What it prints
+
+| Column       | Game minutes of the day's 480                                 |
+| ------------ | ------------------------------------------------------------- |
+| Walking      | On the way somewhere                                          |
+| Meetings     | From joining a meeting to its end                             |
+| Wait mail    | Nothing to do until new mail or an invitation                 |
+| Wait meeting | Nothing to do until a meeting starts                          |
+| Wait door    | Nothing to do until a door opens by itself                    |
+| Left over    | Nothing to do until 17:00                                     |
+| Idle         | The four columns above together, with the 10th and 90th value |
+
+The clock holds during tasks, talks, mail and dialogs, so those take no game minutes; the table
+counts them instead. **Margin** is how far the last goal the day needed got (1.00 is just met), and
+**Passed** is the share of runs that passed the day at the first try.
+
+## Easy, normal or hard
+
+Judge by the **share of weeks with every day passed first time**. These bands are a starting
+judgement from one scenario, not from real players. Adjust them as scenarios are played.
+
+| Difficulty | Perfect | Average     | Careless     |
+| ---------- | ------- | ----------- | ------------ |
+| Easy       | 100 %   | 95 % and up | 60 % and up  |
+| Normal     | 100 %   | 80 to 95 %  | 20 to 60 %   |
+| Hard       | 100 %   | 50 to 80 %  | under 20 %   |
+
+- **Perfect under 100 %** means luck or an avatar can make a day impossible. Fix that first.
+- **Average under 50 %** is more frustrating than hard.
+- **One day far below the others** is a spike: move some of its demand to another day.
+- **An avatar far below the others** needs a look, because every avatar should be a fair choice.
+- **A margin far above 1** for the perfect player marks a goal that asks for very little.
+
+### Idle time
+
+Idle time says how much room there is to wander, retry and explore. **It is not a measure of
+difficulty by itself.** It falls when a variant asks for more work (higher PP goals). It does not move
+when Reputation or social goals get stricter, although those days are then passed much less often. An
+average player with under an hour idle on a day has little room for the extras.
+
+## What it cannot tell
+
+- **Fun, story and clarity.** Whether a goal is understood or a room is worth visiting.
+- **Getting lost.** Every player knows where to go and what to do next, so real new players walk more
+  and wait less.
+- **Minigame and quiz difficulty.** The chance of losing is the same for an easy and a hard game.
+- **Help, replays, perks and extras.** No player asks for Help, replays a game, buys a perk, or does
+  work the objectives do not need. A limit on Help therefore changes nothing here. A perk that changes
+  a starting value can be tried with a patch.
+- **The best possible play.** Auto play is greedy. A day it cannot pass may still be possible.
+- **Real time.** Tasks take no game time, so the numbers say nothing about how long a sitting lasts.
+
+## Worked example: Launch Week
+
+The question was whether less idle time means harder, and what a second, harder variant should ask.
+
+**1. The first variant.** Out of 2400 game minutes in a week:
+
+| Player   | Idle per week | Every day passed |
+| -------- | ------------- | ---------------- |
+| perfect  | 1835          | 100 %            |
+| average  | 1615          | 100 %            |
+| careless | 1310          | 78 %             |
+
+That is easy, as intended: the average player always passes, the careless one mostly does.
+
+**2. Testing the idea** with two patches:
+
+| Change                              | Idle, perfect | Every day passed, average |
+| ----------------------------------- | ------------- | ------------------------- |
+| Much higher PP goals                | 1520          | about 50 %                |
+| Stricter Reputation and social only | 1825          | about 50 %                |
+
+Both are about as hard, and only one shows it in idle time.
+
+**3. The harder variant,** The Relative, after three rounds of patches. The last patch is
+`tools/difficulty/examples/launch-week-the-relative.json`:
+
+```sh
+npm run difficulty -- --seeds 25 --patch tools/difficulty/examples/launch-week-the-relative.json
+```
+
+| Player   | Idle per week | Every day passed |
+| -------- | ------------- | ---------------- |
+| perfect  | 1580          | 99 %             |
+| average  | 1170          | 68 %             |
+| careless | 570           | 5 %              |
+
+That is hard: an average player retries a day or two. It also shows what the check is for. With one
+avatar, Milo, the perfect player misses Wednesday in about 1 week in 25, so that day's Reputation
+target needs settling when the variant is built. The [design](../scenario-designs/launch-week.md)
+records the targets and the choice.
+
+The numbers in this example were measured on 2026-12-23. They move when the game or the scenario
+changes, so run the commands again before relying on them.

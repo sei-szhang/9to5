@@ -217,11 +217,24 @@ with how and when each opens; the points per day; the ending.
 - **There is always a headline,** also for a player who skipped the choice.
 - **Close with the theme** of the first day.
 
+## Measure how hard it is
+
+Before a scenario is handed over, play it many times with simulated players, check the results against
+the difficulty you aimed for, and put them in the scenario's design.
+
+- **This needs the 9to5 source repository.** An AI or a person who has only this package cannot run
+  it. Say so, do not guess the numbers, and ask the person to have it measured.
+- With the repository, run `npm run difficulty` and follow
+  [simulated play testing](https://github.com/sei-szhang/9to5/blob/main/docs/engineering/simulated-playtesting.md).
+- **Perfect play passes every day with every avatar.** Judge difficulty by how often an average
+  player passes the week. Free time alone does not say it.
+
 ## Before you hand it over
 
 - [ ] All main tasks of each day fit before 17:00, with walking, and most of the extras too.
 - [ ] A player who gets every quiz and puzzle wrong still reaches every main meeting.
 - [ ] Every objective can be met by every avatar.
+- [ ] The difficulty is measured and written in the design, or the person knows it was not.
 - [ ] A task that waits for another is offered on the same day or later, and its deadline can be met.
 - [ ] Nobody has two offers on one day, and nobody a task needs is walking around.
 - [ ] Every quiz answer appears in something all players have seen.

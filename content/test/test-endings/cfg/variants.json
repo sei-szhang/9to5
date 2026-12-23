@@ -16,7 +16,7 @@
         "background": "A short visit to Northwind Logistics to try one thing.",
         "level": "A test of endings.",
         "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Answer Devon, check the shelf if you like, and go home each day until Friday."
+        "goal": "Answer Devon, check the shelf if you like, and leave work each day until Friday."
       },
       "objectives": [
         {

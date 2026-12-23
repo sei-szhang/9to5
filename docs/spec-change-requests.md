@@ -2538,3 +2538,12 @@ single file (local build and CI artifact) is unchanged and needs no network.
   `random`. Without the ElevenLabs folder a greeting is text only, unless the scenario has voice clips.
 - Reason: human request.
 - Impact on other modules / phases: the voices' NOTICE, credits and schema descriptions.
+
+## SCR-1340: Unused importer and content-pack code removed
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 02 §3 (platform module), §4 (ports)
+- Change: `CodeRunnerPort` and the grader port are gone. Storage no longer offers import profiles or
+  content packs, and new databases have no store for either. Nothing the player sees changes.
+- Reason: human request.
+- Impact on other modules / phases: none; no screen used them.

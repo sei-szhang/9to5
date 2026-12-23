@@ -54,11 +54,6 @@ perf:
   script: [npm run test:perf]
   allow_failure: true
 
-content:
-  stage: test
-  script:
-    - for f in content/*.9to5pack.json; do node tools/validate-content-pack.mjs "$f"; done
-
 build:
   stage: build
   script:

@@ -28,7 +28,7 @@ function probeWebGl2(): CapabilityStatus {
       label: "WebGL 2",
       state: "missing",
       detail: "WebGL 2 is not available.",
-      fallback: "Play and the 3D preview are disabled. The importer still works.",
+      fallback: "Play and the 3D preview are disabled.",
     };
   }
   const info = gl.getExtension("WEBGL_debug_renderer_info");

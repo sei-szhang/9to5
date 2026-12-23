@@ -1,17 +1,14 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { clone, makeBuilding, makeProfile, rect } from "../../../test/helpers/building";
+import { clone, makeBuilding, rect } from "../../../test/helpers/building";
 import {
   BUILDING_MIGRATIONS,
   buildingSchema,
   checkBuildingInvariants,
   migrate,
   parseBuilding,
-  parseBuildingExport,
   parseDocument,
-  parseProfile,
   parseSaveGame,
-  serializeBuildingExport,
   summarizeBuilding,
   type BuildingSpec,
 } from "./index";
@@ -235,16 +232,7 @@ describe("building invariants (doc 03 §7)", () => {
   });
 });
 
-describe("ImportProfile and SaveGame schemas", () => {
-  it("accepts a valid profile and rejects bad regex and icon sizes", () => {
-    expect(parseProfile(makeProfile()).ok).toBe(true);
-    const badRegex = { ...makeProfile(), ocr: { whitelist: "", labelPatterns: ["("] } };
-    expect(parseProfile(badRegex).ok).toBe(false);
-    const badIcon = clone(makeProfile());
-    badIcon.icons[0]!.bits = "AAAA";
-    expect(parseProfile(badIcon).ok).toBe(false);
-  });
-
+describe("SaveGame schema", () => {
   it("validates a save game", () => {
     const save = {
       schemaVersion: 1,
@@ -275,79 +263,5 @@ describe("ImportProfile and SaveGame schemas", () => {
     };
     expect(parseSaveGame(save).ok).toBe(true);
     expect(parseSaveGame({ ...save, day: 6 }).ok).toBe(false);
-  });
-});
-
-describe(".9to5.json export (doc 03 §6, FR-BLD-02, NFR-PRIV-01)", () => {
-  const image = "data:image/png;base64,iVBORw0KGgo=";
-
-  it("excludes images by default and round-trips", () => {
-    const text = serializeBuildingExport({ building: makeBuilding(), profile: makeProfile() });
-    expect(text).not.toContain('"images"');
-    const back = parseBuildingExport(text);
-    expect(back.ok && back.value.building).toEqual(makeBuilding());
-    expect(back.ok && back.value.images).toBeUndefined();
-  });
-
-  it("includes images when the user opts in", () => {
-    const text = serializeBuildingExport({
-      building: makeBuilding(),
-      profile: makeProfile(),
-      images: { "sha256:f1": image },
-    });
-    const back = parseBuildingExport(text);
-    expect(back.ok && back.value.images).toEqual({ "sha256:f1": image });
-    const empty = serializeBuildingExport({
-      building: makeBuilding(),
-      profile: makeProfile(),
-      images: {},
-    });
-    expect(empty).not.toContain('"images"');
-  });
-
-  it("NFR-SEC-01 rejects bad JSON, wrong format, unsafe images and invalid contents", () => {
-    expect(parseBuildingExport("{")).toMatchObject({
-      ok: false,
-      error: { code: "EXPORT_NOT_JSON" },
-    });
-    expect(parseBuildingExport(JSON.stringify({ format: "other" }))).toMatchObject({
-      ok: false,
-      error: { code: "EXPORT_FORMAT" },
-    });
-    const svg = {
-      format: "9to5-building",
-      formatVersion: 1,
-      building: makeBuilding(),
-      profile: makeProfile(),
-      images: { h: "data:image/svg+xml;base64,PHN2Zz4=" },
-    };
-    expect(parseBuildingExport(JSON.stringify(svg))).toMatchObject({
-      ok: false,
-      error: { code: "EXPORT_FORMAT" },
-    });
-    const badBuilding = {
-      format: "9to5-building",
-      formatVersion: 1,
-      building: { schemaVersion: 1 },
-      profile: makeProfile(),
-    };
-    expect(parseBuildingExport(JSON.stringify(badBuilding))).toMatchObject({
-      ok: false,
-      error: { code: "SCHEMA_INVALID" },
-    });
-    const badProfile = {
-      format: "9to5-building",
-      formatVersion: 1,
-      building: makeBuilding(),
-      profile: {},
-    };
-    expect(parseBuildingExport(JSON.stringify(badProfile))).toMatchObject({
-      ok: false,
-      error: { code: "MIGRATION_NO_VERSION" },
-    });
-    expect(parseBuildingExport(" ".repeat(60_000_001))).toMatchObject({
-      ok: false,
-      error: { code: "EXPORT_TOO_LARGE" },
-    });
   });
 });

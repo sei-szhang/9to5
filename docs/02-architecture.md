@@ -49,7 +49,7 @@ Each is a folder under `src/` with an `index.ts`; others import only from that f
 | `workweek` | Scenario package and file schemas, loading and checks, furnishing fit, the week run (offers, tasks, meetings, access, social, objectives, endings), minigame level rules | `core`, `plan`, `world` |
 | `render` | Three.js scene, camera, cutaway, picking, characters, marks, minimap | `core`, `world` |
 | `ui` | Design-system components, theme, status and modal stores | `core` (types) |
-| `platform` | IndexedDB storage, files, LLM client, code sandbox, capability probe | `core` |
+| `platform` | IndexedDB storage, files, LLM client, capability probe | `core` |
 | `game` | Play screen: session, input, HUD, computer, dialogs, maps, minigames, auto play, sound | all above except `plan`, `platform` |
 | `app` | Shell, routing, screens (menu, lobby, inspector, editor, settings, manual, about), composition root | everything |
 
@@ -67,7 +67,6 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 | `LlmPort` | `testConnection`, `listModels`, `complete(request, signal)` against `/v1`-style chat completions |
 | `ClockPort` | Monotonic time |
 | `FilePort` | Save a download, open a file |
-| `CodeRunnerPort` | Runs code in a sandboxed worker with a time limit (no screen uses it) |
 
 ## 5. Runtime
 

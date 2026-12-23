@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { StorageError, defaultSettings, type SaveGame, type StoragePort } from "../../src/core";
-import { clone, makeBuilding, makeProfile } from "./building";
+import { clone, makeBuilding } from "./building";
 
 /** A valid save game. */
 export function makeSave(slot: SaveGame["slot"] = "auto"): SaveGame {
@@ -63,11 +63,8 @@ export function storageContract(name: string, make: () => StoragePort): void {
       expect((await s.loadBuilding(b.id)).name).toBe("Test Building");
     });
 
-    it("stores profiles, images and settings", async () => {
+    it("stores images and settings", async () => {
       const s = make();
-      expect(await s.loadProfile("default")).toBeUndefined();
-      await s.saveProfile(makeProfile());
-      expect(await s.loadProfile("default")).toEqual(makeProfile());
       const blob = new Blob(["png"], { type: "image/png" });
       await s.putImage("sha256:x", blob);
       expect(await (await s.getImage("sha256:x"))?.text()).toBe("png");
@@ -77,25 +74,6 @@ export function storageContract(name: string, make: () => StoragePort): void {
       settings.ui.scale = "115";
       await s.saveSettings(settings);
       expect((await s.getSettings()).ui.scale).toBe("115");
-    });
-
-    it("FR-CNT-02 stores, lists and deletes content packs", async () => {
-      const s = make();
-      const pack = {
-        id: "acme",
-        version: "1.0.0",
-        title: "Acme",
-        importedAt: "2026-12-14T15:00:00.000Z",
-        data: { id: "acme" },
-      };
-      await s.savePack(pack);
-      expect(await s.listPacks()).toEqual([
-        { id: "acme", version: "1.0.0", title: "Acme", bundled: false },
-      ]);
-      expect(await s.loadPack("acme")).toEqual(pack);
-      await expect(s.savePack({ ...pack, id: "" })).rejects.toMatchObject({ code: "INVALID" });
-      await s.deletePack("acme");
-      await expect(s.loadPack("acme")).rejects.toMatchObject({ code: "NOT_FOUND" });
     });
 
     it("FR-EXT-06 stores save slots", async () => {

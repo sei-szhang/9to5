@@ -34,7 +34,6 @@ export default tseslint.config(
       "fixtures/",
       "content/",
       "docs/",
-      "tools/validate-content-pack.mjs",
       "tools/make-fixture-truth.mjs",
     ],
   },

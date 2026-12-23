@@ -2673,3 +2673,16 @@ paused is not started again.
 - Reason: Reputation comes from a few rolled answers. When they ran out short of the target, auto play
   chatted with nobody and failed Launch Week's Thursday in some runs.
 - Impact on other modules / phases: auto play and hints only.
+
+## SCR-1380: A welcome screen before the main menu
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: doc 06 §1
+- Change: opening the game at the main menu first shows "Welcome to Nine to Five" over a picture of
+  the Launch Week team. Any click, tap or key goes on to the menu, and so starts the menu music;
+  Escape, modifier keys and browser shortcuts do nothing. It shows once per load: a link to another
+  screen or to a scenario skips it, and returning to the menu does not show it again.
+- Reason: human request. A browser blocks sound until the first click or key, so this makes the music
+  start the same way every time.
+- Impact on other modules / phases: the app shell only; browser scripts that open the menu go past it.

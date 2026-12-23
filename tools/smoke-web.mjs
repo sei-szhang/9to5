@@ -131,8 +131,8 @@ try {
 
   const menu = await open();
   // The first song may load in the background so that it starts at once, but no other does.
-  // Waited out before any query, which would count as a gesture and start the music.
-  await menu.page.waitForTimeout(3000);
+  // Wait before looking at the page: Playwright's looks count as a click and let the music start.
+  await menu.page.waitForTimeout(1500);
   await menu.page.getByRole("heading", { level: 1 }).waitFor({ timeout: TIMEOUT });
   check(
     menu.songs.every((name) => name === "clock-in.mp3"),

@@ -85,15 +85,15 @@
       "id": "break-shelf",
       "furnishingId": "supply-shelf",
       "floorId": "f1-floor",
-      "spaceId": "f1-kitchen",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
-      "interactionAt": [
-        10,
-        10.4
+      "at": [
+        0.9,
+        2.4
       ],
-      "atPct": [
-        12.5,
-        40
+      "interactionAt": [
+        1.9,
+        2.4
       ]
     },
     {

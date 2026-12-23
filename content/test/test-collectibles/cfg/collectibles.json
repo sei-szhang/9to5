@@ -10,24 +10,28 @@
         {
           "id": "brass-gear",
           "name": "Brass gear",
-          "hint": "Where people stop for coffee.",
+          "hint": "By the wall nearest the corridor.",
           "flavor": "It still smells faintly of toast.",
           "imageId": "toy-gear",
           "floorId": "f1-floor",
-          "spaceId": "f1-kitchen",
+          "spaceId": "f1-office-west",
           "atPct": [
-            80,
-            20
+            12,
+            80
           ]
         },
         {
           "id": "windup-key",
           "name": "Wind-up key",
-          "hint": "Paper clips live near it.",
+          "hint": "The other corner by the corridor.",
           "flavor": "Someone wound it one turn too far.",
           "imageId": "toy-key",
           "floorId": "f1-floor",
-          "spaceId": "f1-storage"
+          "spaceId": "f1-office-west",
+          "atPct": [
+            88,
+            80
+          ]
         }
       ]
     },
@@ -38,14 +42,14 @@
         {
           "id": "lost-mug",
           "name": "Lost mug",
-          "hint": "A long table and nobody at it.",
+          "hint": "The far corner from your mug.",
           "flavor": "Says WORLD'S OKAYEST BOSS.",
           "imageId": "toy-mug",
           "floorId": "f1-floor",
-          "spaceId": "f1-conference",
+          "spaceId": "f1-office-west",
           "atPct": [
-            20,
-            80
+            88,
+            20
           ]
         }
       ]

@@ -19,7 +19,7 @@
 .play__corner {
   position: absolute;
   right: var(--space-4);
-  top: var(--space-4);
+  top: var(--space-1);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -75,46 +75,48 @@
   cursor: default;
 }
 .play__minimap[hidden],
-.play__minimap-frame:has(.play__minimap[hidden]) {
+.play__minimap-frame:has(.play__minimap[hidden]) .play__floor {
   display: none;
 }
 .play__minimap-frame {
   position: relative;
 }
-/* The floor, centered at the top inside the minimap's frame (SCR-1192). */
-.play__floor {
+/* The floor at the top inside the minimap's frame (SCR-1192), the room at the bottom. */
+.play__floor,
+.play__room {
   position: absolute;
-  top: 3px;
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
   max-width: calc(100% - 8px);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   padding: 0 var(--space-2);
-  border-radius: var(--radius-pill);
   background: rgb(35 39 45 / 0.82);
-  color: #fff;
   font-family: var(--font-sign);
   font-size: var(--text-sm);
   font-weight: 700;
+  text-align: center;
   pointer-events: none;
 }
-.play__place {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  overflow-wrap: anywhere;
-  pointer-events: none;
-  border-radius: var(--radius-md);
-  background: #23272d;
+.play__floor {
+  top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
   color: #fff;
-  font-family: var(--font-sign);
 }
 .play__room {
+  bottom: 3px;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-md);
   color: #cfc3e3;
+}
+/* With the minimap hidden the room is still named, under the buttons. */
+.play__minimap-frame:has(.play__minimap[hidden]) .play__room {
+  position: static;
+  display: block;
+  margin-left: auto;
+  transform: none;
 }
 .play__hint {
   position: absolute;

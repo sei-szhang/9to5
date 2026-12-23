@@ -16,7 +16,7 @@
     },
     "enabled": {
       "type": "boolean",
-      "description": "Whether EP buys perks in this scenario."
+      "description": "Whether players enable perks with EP in this scenario."
     },
     "all": {
       "enum": [

@@ -64,8 +64,8 @@ EP past that counts in the run but is not banked, and the day's results say the 
 
 ### Perks
 
-A variant's Perks element (doc 04) turns perks on and lists them. Perks are bought with banked EP
-for the whole scenario, refunded at the full price paid, and equipped one per tier, all on the
+A variant's Perks element (doc 04) turns perks on and lists them. A perk is enabled with banked EP
+for the whole scenario (disabling it returns the full EP), and equipped one per tier, all on the
 Customize screen (doc 06); a run uses what was equipped when it started. The character sheet's
 **Perks** tab shows the tree with the run's perks bordered. Finishing Friday banks a bonus, 20 % of
 the run's EP unless the scenario says otherwise, counted only above the variant's best bonus. With
@@ -100,12 +100,12 @@ Default prices are 25, 50 and 100 EP for tiers 1 to 3.
 **Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
 work, another room for Room Hop, stairs or an elevator for Express Pass. Each recharges for 2 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
-teleports. A scenario that sells perks shows the Teleport and Walk there buttons without the perk
+teleports. A scenario with perks shows the Teleport and Walk there buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
 hint.
 
 **Why it works this way.** Perks give EP a use and a reason to play a week again: one per tier means
-no run has everything, and there are no dependencies, so a refund never undoes anything else. Tiers
+no run has everything, and there are no dependencies, so disabling one never undoes anything else. Tiers
 are set so that the good pairs can be worn together (Quick Recharge with a teleport or Two in the
 tank, Process of Elimination with Better Hints, Early Word with People Greeter). Walking to rooms
 from the map and seeing coworkers on it are free for everyone, since taking them away would only

@@ -74,7 +74,7 @@ export function PerkShop(props: {
             <button
               type="button"
               class="ui-button"
-              title="Buy every perk"
+              title="Enable every perk"
               onClick={() => {
                 apply(buyAllPerks(progress, offered));
               }}
@@ -85,7 +85,7 @@ export function PerkShop(props: {
           <button
             type="button"
             class="ui-button"
-            title="Refund every perk"
+            title="Disable every perk"
             disabled={owned.size === 0}
             onClick={() => {
               apply(refundAllPerks(progress));

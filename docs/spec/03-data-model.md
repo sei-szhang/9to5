@@ -79,7 +79,7 @@ so the Saves tab can return to it. Nothing of a run survives leaving the scenari
 | Data | Where |
 |---|---|
 | Settings | IndexedDB |
-| Progress per scenario: EP bank, best EP banked per variant and day, best PP, date and furthest day per variant, last played, collectibles ever found (`found`), perks owned with the price paid and those equipped (`perks`), finish bonus banked per variant | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<scenario id>` |
+| Progress per scenario: EP bank, best EP banked per variant and day, best PP, date and furthest day per variant, last played, collectibles ever found (`found`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per variant | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<scenario id>` |
 | User scenarios | the connected `content/user/` folder, else browser storage |
 | Folder grant | IndexedDB (File System Access handle) |
 

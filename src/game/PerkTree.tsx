@@ -22,7 +22,7 @@ export interface PerkShopActions {
 /** What the tree shows. */
 export interface PerkTreeProps {
   readonly perks: readonly OfferedPerk[];
-  /** Perks owned, or in force during a run: in full color, the others grayed. */
+  /** Perks enabled, or in force during a run: in full color, the others grayed. */
   readonly owned: ReadonlySet<string>;
   /** Shop mode; without it the tree is only for looking and the owned perks are bordered. */
   readonly shop?: PerkShopActions | undefined;
@@ -144,7 +144,7 @@ function Perk(
   );
 }
 
-/** The + that buys a perk, or the − that gives it back. */
+/** One button: + enables a disabled perk, − disables an enabled one and returns its EP. */
 function Step(props: {
   readonly shop: PerkShopActions;
   readonly perk: OfferedPerk;
@@ -155,8 +155,8 @@ function Step(props: {
     <button
       type="button"
       class="perk__step"
-      aria-label={owned ? `Refund ${perk.name}` : `Buy ${perk.name}`}
-      title={owned ? `Refund ${perk.name}` : `Buy ${perk.name}`}
+      aria-label={owned ? `Disable ${perk.name}` : `Enable ${perk.name}`}
+      title={owned ? `Disable ${perk.name}` : `Enable ${perk.name}`}
       disabled={!owned && shop.ep < perk.cost}
       onClick={() => {
         if (owned) shop.onRefund(perk);

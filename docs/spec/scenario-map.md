@@ -130,7 +130,7 @@ goes to another section.
 | Sounds | `cfg/sounds.json` (optional) | Which music plays on each floor and which sound each event makes |
 | Endings | `cfg/endings.json` (optional) | The text a finished week ends with |
 | Collectibles | `cfg/collectibles.json` (optional) | Things hidden in the building, in sets, with a hint and a few words each |
-| Perks | `cfg/perks.json` (optional) | Whether EP buys perks, which ones and their prices |
+| Perks | `cfg/perks.json` (optional) | Whether players enable perks with EP, which ones and their prices |
 
 ## Library
 

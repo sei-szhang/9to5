@@ -82,10 +82,16 @@
   line-height: 1;
 }
 
-/* Not owned: grayed, and still readable when pressed. */
+/* Disabled: grayed out, and still readable when pressed. */
 .perk:not(.is-owned) .perk__icon {
+  background: #8885;
   filter: grayscale(1);
-  opacity: 0.6;
+  opacity: 0.5;
+}
+
+.perk:not(.is-owned) .perk__name,
+.perk:not(.is-owned) .perk__price {
+  color: var(--color-ink-muted);
 }
 
 .perk.is-on .perk__icon {

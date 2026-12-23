@@ -52,8 +52,8 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
   where each is kept: a **Local file** in your folder, or the **Browser cache**.
 - **Record** shows the best PP and furthest day of any variant. **EP** is the scenario's EP bank.
 - **New** marks a scenario you never played. **Updated** marks one that changed since you did.
-- **Perks** shows **Customize** where EP buys perks: buy them there, then equip one of each tier
-  when you start a run. **Settings > Data** wipes EP, perks and PP.
+- **Perks** shows **Customize** where you can spend EP on perks: enable them there, then equip one
+  in each tier. **Settings > Data** wipes EP, perks and PP.
 - **Edit** appears on your own scenarios and opens the Scenario Editor.
 - **Random play** picks a scenario from the list for you and opens its popup with both on **Random**.
 

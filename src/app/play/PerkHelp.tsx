@@ -11,13 +11,13 @@ function PerkHelp({ max }: { readonly max: number }): JSX.Element {
           does.
         </li>
         <li>
-          You earn <strong>EP</strong> by playing. <strong>+</strong> buys a perk,{" "}
-          <strong>−</strong> gives it back for the full price. <strong>+ All</strong> and{" "}
-          <strong>- All</strong> do the same for every perk.
+          You earn <strong>EP</strong> by playing. <strong>+</strong> enables a perk for its EP
+          price. On an enabled perk the button is <strong>−</strong>, which disables it and returns
+          the EP. <strong>+ All</strong> and <strong>- All</strong> do the same for every perk.
         </li>
         <li>
-          Tick the box to <strong>equip</strong> a perk you own. A green border shows it is on. You
-          can equip one perk in each tier.
+          Tick the box to <strong>equip</strong> an enabled perk, untick it to unequip. A green
+          border shows it is equipped. You can equip one perk in each tier.
         </li>
         <li>Equipped perks start working the next time you start a run.</li>
         <li>

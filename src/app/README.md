@@ -22,6 +22,7 @@ Shell, routing, screens and the composition root. Area: **Shell**.
   Discard, `JsonFile`, `zip.ts` for Export zip) are the shared UI.
 - **Play lobby**: `play/PlayLobby.tsx` is the table, with a Play button for every
   scenario. `play/building-catalog.ts` only lists buildings saved in the browser.
+- **Welcome**: `welcome/` shows before the main menu, once per load (SCR-1380).
 - **Main menu**: `menu/MainMenu.tsx`, with the GitHub link and a locally drawn QR code (`menu/qr.ts`).
 - **Tests**: `npx vitest run --project unit src/app`.
 - **Gotchas**: settings edits are a draft until "Save settings"; the Files tab acts immediately.

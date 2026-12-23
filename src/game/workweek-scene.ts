@@ -1,7 +1,7 @@
 import { Rng, type Vec2, type WeekdayKey } from "../core";
 import type {
   CollectibleVisual,
-  CoworkerVisual,
+  ColleagueVisual,
   FurnishingVisual,
   PictureVisual,
   SceneDecor,
@@ -9,12 +9,12 @@ import type {
 } from "../render";
 import type { FloorModel, FloorModelCache, SpawnPoint } from "../world";
 import {
-  formatScenarioProblem,
+  formatWorldProblem,
   startSpawn,
   Walkers,
-  type CoworkerPose,
+  type ColleaguePose,
   type PlacedFurnishing,
-  type Scenario,
+  type World,
   roomCenter,
   floorPictures,
   roomMarkId,
@@ -28,10 +28,10 @@ import type { ComputerStation } from "./computer";
 import { builtinAssetKey, builtinProp } from "./props";
 import type { MapMarker } from "./discovery";
 
-/** How close (m) the player must stand to a coworker to talk. */
+/** How close (m) the player must stand to a colleague to talk. */
 export const SPOT_USE_M = 1.8;
 
-/** Something the player can walk up to and use (a coworker), in game meters; live for walkers. */
+/** Something the player can walk up to and use (a colleague), in game meters; live for walkers. */
 export interface Spot {
   readonly id: string;
   readonly floorId: string;
@@ -45,7 +45,7 @@ export interface Spot {
   readonly days?: readonly WeekdayKey[] | undefined;
 }
 
-/** What a Work Week scenario adds to a play session (SCR-033). */
+/** What a Work Week world adds to a play session (SCR-033). */
 export interface SessionScene {
   readonly decor: SceneDecor;
   readonly spawn: SpawnPoint;
@@ -55,21 +55,21 @@ export interface SessionScene {
   readonly pickups: readonly Spot[];
   /** Pictures with a popup: walk up and use to read one (SCR-550). */
   readonly readables: readonly Spot[];
-  /** Things to find (SCR-1070): their pictures in the world and the spots to pick them up. */
+  /** Things to find (SCR-1070): their pictures in the office and the spots to pick them up. */
   readonly collectibles: readonly (CollectibleVisual & Spot)[];
   /** Rooms a task or meeting can end in: each carries a "?" while it is the player's goal. */
   readonly goalRooms: readonly Usable[];
-  /** Every coworker's live pose and the walkers' movement (SCR-110). */
+  /** Every colleague's live pose and the walkers' movement (SCR-110). */
   readonly walkers: Walkers;
   /** The start computer's placement id. */
   readonly startId: string;
   /** The model shown in an object's dialog (SCR-1052). */
   readonly objectModel?: (placementId: string) => ArrayBuffer | undefined;
-  /** Coworkers flagged `greets` (SCR-170). */
+  /** Colleagues flagged `greets` (SCR-170). */
   readonly greeters: ReadonlySet<string>;
-  /** For coworkers greeting each other (SCR-1111). */
+  /** For colleagues greeting each other (SCR-1111). */
   readonly peers: PeerVoices;
-  /** Floor models the scenario's checks built; the session reuses them (SCR-040). */
+  /** Floor models the world's checks built; the session reuses them (SCR-040). */
   readonly models?: FloorModelCache;
   /** Checks of a floor not checked at load, run on its first visit; returns problem lines. */
   readonly checkFloor?: (floorId: string) => readonly string[];
@@ -78,12 +78,12 @@ export interface SessionScene {
 }
 
 /**
- * Picks the run's start computer with the run seed: from those in the variant's start room when
+ * Picks the run's start computer with the run seed: from those in the scenario's start room when
  * it names one (SCR-050), else from every eligible one.
  */
-export function pickStart(scenario: Scenario, seed: number): PlacedFurnishing | undefined {
-  const room = scenario.variant?.player.startRoom;
-  const starts = scenario.world.starts
+export function pickStart(world: World, seed: number): PlacedFurnishing | undefined {
+  const room = world.scenario?.player.startRoom;
+  const starts = world.office.starts
     .filter((s) => !room || (s.floorId === room.floorId && s.spaceId === room.spaceId))
     .sort((a, b) => a.id.localeCompare(b.id));
   if (starts.length === 0) return undefined;
@@ -98,13 +98,13 @@ function assetKeyOf(def: PlacedFurnishing["def"]): string | undefined {
     : undefined;
 }
 
-/** The scenario's GLBs with the built-in props its furnishings name (SCR-1051). */
+/** The world's GLBs with the built-in props its furnishings name (SCR-1051). */
 function withBuiltins(
-  scenario: Scenario,
+  world: World,
   assets: ReadonlyMap<string, ArrayBuffer>,
 ): ReadonlyMap<string, ArrayBuffer> {
   const out = new Map(assets);
-  for (const { def } of scenario.world.furnishings) {
+  for (const { def } of world.office.furnishings) {
     const glb = def.assetPath === undefined ? builtinProp(def.modelKey) : undefined;
     if (glb && def.modelKey !== undefined) out.set(builtinAssetKey(def.modelKey), glb);
   }
@@ -113,14 +113,14 @@ function withBuiltins(
 
 /** The picture model of an object with a task: its own, else its game's built-in prop. */
 export function objectModel(
-  scenario: Scenario,
+  world: World,
   assets: ReadonlyMap<string, ArrayBuffer>,
   placementId: string,
 ): ArrayBuffer | undefined {
-  const own = scenario.world.furnishings.find((f) => f.id === placementId);
+  const own = world.office.furnishings.find((f) => f.id === placementId);
   const key = own && assetKeyOf(own.def);
-  const found = key === undefined ? undefined : withBuiltins(scenario, assets).get(key);
-  const task = scenario.files.setup.objectTasks?.find((t) => t.placementId === placementId);
+  const found = key === undefined ? undefined : withBuiltins(world, assets).get(key);
+  const task = world.files.setup.objectTasks?.find((t) => t.placementId === placementId);
   return found ?? (task && builtinProp(gamePropKey(task.activity.gameType)));
 }
 
@@ -143,19 +143,19 @@ function furnishingVisual(f: PlacedFurnishing): FurnishingVisual {
   };
 }
 
-type PeopleBankPerson = Scenario["files"]["peopleBank"]["people"][number];
-type Personality = Scenario["files"]["peopleBank"]["personalities"][number];
+type PeopleBankPerson = World["files"]["peopleBank"]["people"][number];
+type Personality = World["files"]["peopleBank"]["personalities"][number];
 
 /**
- * The renderer's view of one placed coworker: name, title, personality and looks. Where they are
+ * The renderer's view of one placed colleague: name, title, personality and looks. Where they are
  * reads the live pose, so walkers move without rebuilding the scene (SCR-110).
  */
-function coworkerVisual(
-  c: Scenario["world"]["coworkers"][number],
-  pose: CoworkerPose,
+function colleagueVisual(
+  c: World["office"]["colleagues"][number],
+  pose: ColleaguePose,
   people: ReadonlyMap<string, PeopleBankPerson>,
   personalities: ReadonlyMap<string, Personality>,
-): CoworkerVisual {
+): ColleagueVisual {
   const person = people.get(c.placement.personId);
   const personality = personalities.get(person?.personalityId ?? "");
   return {
@@ -187,22 +187,22 @@ function coworkerVisual(
   };
 }
 
-/** Who every coworker is, and the lines they greet each other with (SCR-1111). */
-function peerVoices(scenario: Scenario, seed: number): PeerVoices {
-  const byId = new Map(scenario.files.peopleBank.people.map((p) => [p.id, p]));
+/** Who every colleague is, and the lines they greet each other with (SCR-1111). */
+function peerVoices(world: World, seed: number): PeerVoices {
+  const byId = new Map(world.files.peopleBank.people.map((p) => [p.id, p]));
   const people = new Map(
-    scenario.world.coworkers.flatMap((c) => {
+    world.office.colleagues.flatMap((c) => {
       const person = byId.get(c.placement.personId);
       return person ? [[c.placement.id, person] as const] : [];
     }),
   );
-  return { bank: scenario.peerBank, people, seed };
+  return { bank: world.peerBank, people, seed };
 }
 
-/** Coworkers flagged `greets` (SCR-170). */
-function greeterIds(scenario: Scenario): ReadonlySet<string> {
+/** Colleagues flagged `greets` (SCR-170). */
+function greeterIds(world: World): ReadonlySet<string> {
   return new Set(
-    scenario.world.coworkers.filter((c) => c.placement.greets).map((c) => c.placement.id),
+    world.office.colleagues.filter((c) => c.placement.greets).map((c) => c.placement.id),
   );
 }
 
@@ -222,15 +222,15 @@ function startMarker(start: PlacedFurnishing): MapMarker {
  * One spot per picture with a popup (SCR-550). Its place is worked out when first asked for, from
  * its floor's model, so floors are still built only when they are visited.
  */
-function readableSpots(scenario: Scenario): Spot[] {
-  const { files, world } = scenario;
+function readableSpots(world: World): Spot[] {
+  const { files, office } = world;
   const shown = (files.pictures?.pictures ?? []).filter(
-    (p) => p.popup !== undefined && scenario.images.has(p.imageId),
+    (p) => p.popup !== undefined && world.images.has(p.imageId),
   );
   return shown.map((p) => {
     let at: ReturnType<typeof floorPictures>["placements"][number] | undefined;
     const placed = () =>
-      (at ??= floorPictures(world.spec, files, world.models.get(p.floorId)).placements.find(
+      (at ??= floorPictures(office.spec, files, office.models.get(p.floorId)).placements.find(
         (x) => x.id === p.id,
       ));
     return {
@@ -249,18 +249,18 @@ function readableSpots(scenario: Scenario): Spot[] {
   });
 }
 
-const imageLabel = (files: Scenario["files"], id: string): string =>
+const imageLabel = (files: World["files"], id: string): string =>
   files.imageBank?.images.find((i) => i.id === id)?.label ?? "the picture";
 
 /** One thing to find per collectible whose picture and spot exist; placed when first asked for. */
-function collectibleSpots(scenario: Scenario): (CollectibleVisual & Spot)[] {
-  const { files, world } = scenario;
+function collectibleSpots(world: World): (CollectibleVisual & Spot)[] {
+  const { files, office } = world;
   return collectiblesOf(files.collectibles).flatMap((c) => {
-    const url = scenario.images.get(c.imageId);
+    const url = world.images.get(c.imageId);
     if (url === undefined) return [];
     let at: readonly [number, number] | undefined;
     const placed = () =>
-      (at ??= collectibleSpot(world.spec, world.models.get(c.floorId), c) ?? [0, 0]);
+      (at ??= collectibleSpot(office.spec, office.models.get(c.floorId), c) ?? [0, 0]);
     return [
       {
         id: c.id,
@@ -280,9 +280,9 @@ function collectibleSpots(scenario: Scenario): (CollectibleVisual & Spot)[] {
 }
 
 /** A map symbol on every picture with a popup. */
-function pictureMarkers(scenario: Scenario, spots: readonly Spot[]): MapMarker[] {
+function pictureMarkers(world: World, spots: readonly Spot[]): MapMarker[] {
   return spots.map((spot) => {
-    const entry = scenario.files.pictures?.pictures.find((p) => p.id === spot.id);
+    const entry = world.files.pictures?.pictures.find((p) => p.id === spot.id);
     return {
       id: spot.id,
       floorId: spot.floorId,
@@ -291,18 +291,18 @@ function pictureMarkers(scenario: Scenario, spots: readonly Spot[]): MapMarker[]
         return spot.position;
       },
       kind: "item",
-      label: entry?.popup?.title ?? imageLabel(scenario.files, entry?.imageId ?? ""),
+      label: entry?.popup?.title ?? imageLabel(world.files, entry?.imageId ?? ""),
       days: spot.days,
     };
   });
 }
 
 /** The pictures of a floor as the renderer draws them (SCR-550). */
-function floorVisuals(scenario: Scenario, model: FloorModel): PictureVisual[] {
-  const { files, world } = scenario;
-  return floorPictures(world.spec, files, model).placements.flatMap((placement) => {
+function floorVisuals(world: World, model: FloorModel): PictureVisual[] {
+  const { files, office } = world;
+  return floorPictures(office.spec, files, model).placements.flatMap((placement) => {
     const entry = files.pictures?.pictures.find((p) => p.id === placement.id);
-    const url = entry && scenario.images.get(entry.imageId);
+    const url = entry && world.images.get(entry.imageId);
     return url === undefined
       ? []
       : [{ ...placement, url, readable: Boolean(entry?.popup), days: entry?.days }];
@@ -310,87 +310,83 @@ function floorVisuals(scenario: Scenario, model: FloorModel): PictureVisual[] {
 }
 
 /** The map symbols of places: items, pictures with a popup and meeting rooms. */
-function placeMarkers(scenario: Scenario, readables: readonly Spot[]): MapMarker[] {
-  return [
-    ...itemMarkers(scenario),
-    ...pictureMarkers(scenario, readables),
-    ...meetingRoomMarkers(scenario),
-  ];
+function placeMarkers(world: World, readables: readonly Spot[]): MapMarker[] {
+  return [...itemMarkers(world), ...pictureMarkers(world, readables), ...meetingRoomMarkers(world)];
 }
 
-const objectName = (scenario: Scenario, id: string): string | undefined =>
-  scenario.files.setup.objectTasks?.find((t) => t.placementId === id)?.name;
+const objectName = (world: World, id: string): string | undefined =>
+  world.files.setup.objectTasks?.find((t) => t.placementId === id)?.name;
 
 /** "Search the parcel shelf", "Use the copier", or "Play with Old Chompy". */
-function spotLabel(scenario: Scenario, f: PlacedFurnishing, searched: boolean): string {
+function spotLabel(world: World, f: PlacedFurnishing, searched: boolean): string {
   if (searched) return `Search the ${f.def.label.toLowerCase()}`;
-  const name = objectName(scenario, f.id);
+  const name = objectName(world, f.id);
   return name === undefined ? `Use the ${f.def.label.toLowerCase()}` : `Play with ${name}`;
 }
 
 /** A map symbol on every item a fetch task can use, shown once its room is explored. */
-export function itemMarkers(scenario: Scenario): MapMarker[] {
-  return boundFurnishings(scenario).map((f) => ({
+export function itemMarkers(world: World): MapMarker[] {
+  return boundFurnishings(world).map((f) => ({
     id: f.id,
     floorId: f.floorId,
     roomId: f.spaceId,
     position: f.position,
     kind: "item",
-    label: objectName(scenario, f.id) ?? f.def.label,
+    label: objectName(world, f.id) ?? f.def.label,
   }));
 }
 
 /** The placements the player can use: those a binding names (SCR-190) or with a task. */
-function boundFurnishings(scenario: Scenario): PlacedFurnishing[] {
-  const { objectBindings, objectTasks = [] } = scenario.files.setup;
+function boundFurnishings(world: World): PlacedFurnishing[] {
+  const { objectBindings, objectTasks = [] } = world.files.setup;
   const bound = new Set([...objectBindings, ...objectTasks].map((b) => b.placementId));
-  return scenario.world.furnishings.filter((f) => bound.has(f.id));
+  return world.office.furnishings.filter((f) => bound.has(f.id));
 }
 
 /** One spot per placement an object binding names (SCR-190). */
-function pickupSpots(scenario: Scenario): Spot[] {
-  const { setup, taskBank } = scenario.files;
+function pickupSpots(world: World): Spot[] {
+  const { setup, taskBank } = world.files;
   const pickups = new Set(
     taskBank.tasks.flatMap((t) => (t.activity.type === "fetch" ? [t.activity.pickupKey] : [])),
   );
   const searched = new Set(
     setup.objectBindings.filter((b) => pickups.has(b.key)).map((b) => b.placementId),
   );
-  return boundFurnishings(scenario).map((f) => ({
+  return boundFurnishings(world).map((f) => ({
     id: f.id,
     floorId: f.floorId,
     roomId: f.spaceId,
     position: f.position,
     approach: f.approach ?? f.position,
-    label: spotLabel(scenario, f, searched.has(f.id)),
+    label: spotLabel(world, f, searched.has(f.id)),
   }));
 }
 
 /**
- * Builds the session scene: furnishings and coworkers for the renderer, the spawn beside the
- * seeded start computer, the computer station, and one spot per coworker.
+ * Builds the session scene: furnishings and colleagues for the renderer, the spawn beside the
+ * seeded start computer, the computer station, and one spot per colleague.
  */
 export function sessionScene(
-  scenario: Scenario,
+  world: World,
   seed: number,
   assets: ReadonlyMap<string, ArrayBuffer>,
 ): SessionScene | undefined {
-  const start = pickStart(scenario, seed);
+  const start = pickStart(world, seed);
   if (!start) return undefined;
-  const walkers = new Walkers(scenario.world.coworkers, seed);
-  const { files } = scenario;
+  const walkers = new Walkers(world.office.colleagues, seed);
+  const { files } = world;
   const people = new Map(files.peopleBank.people.map((p) => [p.id, p]));
   const personalities = new Map(files.peopleBank.personalities.map((p) => [p.id, p]));
-  const furnishings = scenario.world.furnishings.map(furnishingVisual);
-  const coworkers: CoworkerVisual[] = [];
+  const furnishings = world.office.furnishings.map(furnishingVisual);
+  const colleagues: ColleagueVisual[] = [];
   const spots: Spot[] = [];
   const markers: MapMarker[] = [startMarker(start)];
-  for (const c of scenario.world.coworkers) {
+  for (const c of world.office.colleagues) {
     const pose = walkers.pose(c.placement.id);
     if (!pose) continue;
-    const visual = coworkerVisual(c, pose, people, personalities);
+    const visual = colleagueVisual(c, pose, people, personalities);
     const name = visual.name;
-    coworkers.push(visual);
+    colleagues.push(visual);
     markers.push({
       id: c.placement.id,
       get floorId() {
@@ -423,38 +419,38 @@ export function sessionScene(
       label: `Talk to ${name}`,
     });
   }
-  const readables = readableSpots(scenario);
-  markers.push(...placeMarkers(scenario, readables));
+  const readables = readableSpots(world);
+  markers.push(...placeMarkers(world, readables));
   return {
     decor: {
-      finishes: scenario.finishes,
-      pictures: (model) => floorVisuals(scenario, model),
+      finishes: world.finishes,
+      pictures: (model) => floorVisuals(world, model),
       furnishings,
-      coworkers,
-      assets: withBuiltins(scenario, assets),
-      playerLook: scenario.variant?.player.person,
+      colleagues,
+      assets: withBuiltins(world, assets),
+      playerLook: world.scenario?.player.person,
     },
     spawn: startSpawn(start),
     station: { floorId: start.floorId, position: start.position },
     spots,
-    pickups: pickupSpots(scenario),
+    pickups: pickupSpots(world),
     readables,
-    collectibles: collectibleSpots(scenario),
-    goalRooms: goalRooms(scenario),
-    objectModel: (id) => objectModel(scenario, assets, id),
+    collectibles: collectibleSpots(world),
+    goalRooms: goalRooms(world),
+    objectModel: (id) => objectModel(world, assets, id),
     walkers,
-    greeters: greeterIds(scenario),
-    peers: peerVoices(scenario, seed),
+    greeters: greeterIds(world),
+    peers: peerVoices(world, seed),
     startId: start.id,
     markers,
-    models: scenario.world.models,
-    checkFloor: (floorId) => scenario.world.checkFloor(floorId).map(formatScenarioProblem),
+    models: world.office.models,
+    checkFloor: (floorId) => world.office.checkFloor(floorId).map(formatWorldProblem),
   };
 }
 
 /** The rooms a delivery or a meeting can end in (SCR-560). */
-function goalRooms(scenario: Scenario): Usable[] {
-  const { files } = scenario;
+function goalRooms(world: World): Usable[] {
+  const { files } = world;
   const keys = new Set([
     ...files.taskBank.tasks.flatMap((t) =>
       t.activity.type === "fetch" ? [t.activity.recipientKey] : [],
@@ -464,7 +460,7 @@ function goalRooms(scenario: Scenario): Usable[] {
   const rooms = new Map<string, Usable>();
   for (const r of files.setup.roomBindings) {
     if (!keys.has(r.key)) continue;
-    const position = roomCenter(scenario.world.spec, r.floorId, r.spaceId);
+    const position = roomCenter(world.office.spec, r.floorId, r.spaceId);
     if (!position) continue;
     const id = roomMarkId(r.floorId, r.spaceId);
     rooms.set(id, { id, floorId: r.floorId, roomId: r.spaceId, position });
@@ -473,15 +469,15 @@ function goalRooms(scenario: Scenario): Usable[] {
 }
 
 /** A map symbol on every room that hosts a meeting, shown from the start (SCR-140). */
-export function meetingRoomMarkers(scenario: Scenario): MapMarker[] {
+export function meetingRoomMarkers(world: World): MapMarker[] {
   const keys = new Set(
-    scenario.files.playerSchedule.days.flatMap((d) => d.meetingCandidates.map((c) => c.roomKey)),
+    world.files.playerSchedule.days.flatMap((d) => d.meetingCandidates.map((c) => c.roomKey)),
   );
-  return scenario.files.setup.roomBindings.flatMap((r) => {
+  return world.files.setup.roomBindings.flatMap((r) => {
     if (!keys.has(r.key)) return [];
-    const position = roomCenter(scenario.world.spec, r.floorId, r.spaceId);
+    const position = roomCenter(world.office.spec, r.floorId, r.spaceId);
     if (!position) return [];
-    const space = scenario.plan.floors
+    const space = world.plan.floors
       .find((f) => f.id === r.floorId)
       ?.spaces.find((sp) => sp.id === r.spaceId);
     const name = space?.label ?? space?.name;

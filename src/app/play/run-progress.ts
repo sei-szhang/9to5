@@ -12,13 +12,13 @@ import {
   recordEnding,
   recordFound,
   updateProgress,
-  type ScenarioProgress,
-} from "../scenarios/progress";
+  type WorldProgress,
+} from "../worlds/progress";
 
 /**
- * What Play keeps of a run, saved when a day ends: the EP that day added to the scenario bank
- * (only what is above the variant's best for that day, SCR-311), and the best PP and furthest day
- * of the variant. The run itself is never stored (SCR-310): leaving drops it, with whatever it
+ * What Play keeps of a run, saved when a day ends: the EP that day added to the world bank
+ * (only what is above the scenario's best for that day, SCR-311), and the best PP and furthest day
+ * of the scenario. The run itself is never stored (SCR-310): leaving drops it, with whatever it
  * earned since the last day end. Writes happen one after another; `settled` waits for them.
  */
 export function runProgress(
@@ -26,7 +26,7 @@ export function runProgress(
   warn: (text: string) => void,
   run: {
     readonly id: string;
-    readonly variant: string;
+    readonly scenario: string;
     /** The names of the run's perks, kept with a best PP. */
     readonly perks?: readonly string[];
     /** The most EP the pool holds; no limit when unset. */
@@ -37,10 +37,10 @@ export function runProgress(
   /** The collectibles found by earlier runs. */
   found: readonly string[] = [],
 ): PlayProgress & { readonly settled: () => Promise<void> } {
-  const { id, variant, perks = [], cap, character } = run;
+  const { id, scenario, perks = [], cap, character } = run;
   const who = character ? { character } : {};
   let queue: Promise<void> = Promise.resolve();
-  const write = (change: (p: ScenarioProgress) => ScenarioProgress): void => {
+  const write = (change: (p: WorldProgress) => WorldProgress): void => {
     queue = queue.then(async () => {
       const r = await updateProgress(storage, id, change);
       if (!r.saved) warn("Scores could not be saved; they last until you leave.");
@@ -61,21 +61,21 @@ export function runProgress(
       let full = false;
       write((p) => {
         const had = capEp(p, cap);
-        before = bankedOn(had, variant, day + 1);
+        before = bankedOn(had, scenario, day + 1);
         const best = Math.round(pp * (finished?.ppMultiplier ?? 1));
-        const earned = { variant, pp: best, day: day + 1, dayEp, at, perks, cap, ...who };
+        const earned = { scenario, pp: best, day: day + 1, dayEp, at, perks, cap, ...who };
         const banked = recordDay(had, earned);
-        const withBonus = recordBonus(banked, variant, bonus, cap);
+        const withBonus = recordBonus(banked, scenario, bonus, cap);
         const endingEp = finished?.endingEp ?? 0;
-        const done = recordEnding(withBonus, variant, endingEp, cap);
+        const done = recordEnding(withBonus, scenario, endingEp, cap);
         added = banked.ep - had.ep;
         extra = withBonus.ep - banked.ep;
         ending = done.ep - withBonus.ep;
         full =
           added < dayEp - before ||
-          extra < bonus - bonusOn(had, variant) ||
-          ending < endingEp - endingOn(had, variant);
-        return finished ? recordBeaten(done, variant) : done;
+          extra < bonus - bonusOn(had, scenario) ||
+          ending < endingEp - endingOn(had, scenario);
+        return finished ? recordBeaten(done, scenario) : done;
       });
       return queue.then((): EpBanking => ({
         day,

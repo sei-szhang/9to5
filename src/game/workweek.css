@@ -862,7 +862,7 @@
   font-weight: 700;
 }
 
-/* Coworker dialog: portrait header (SCR-303) and Reputation requirement bar (SCR-302). */
+/* Colleague dialog: portrait header (SCR-303) and Reputation requirement bar (SCR-302). */
 .ww-person__who {
   display: grid;
 }

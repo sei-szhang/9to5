@@ -1,6 +1,6 @@
 // Browser smoke test of the web version (SCR-1280): serves dist/web under /9to5/, as GitHub Pages
 // does, and checks that songs are downloaded only when wanted, that a missing one does not stop
-// anything, and that an exported scenario still has its music. The browser blocks sound before a
+// anything, and that an exported world still has its music. The browser blocks sound before a
 // click, as a desktop browser does, and the single file is checked for that too (SCR-1320). Run
 // after `npm run build` and `npm run build:web`.
 import { createReadStream, readFileSync, statSync } from "node:fs";
@@ -160,23 +160,23 @@ try {
   );
   await gone.context.close();
 
-  const run = await open("#/play/preset%2Flaunch-week");
+  const run = await open("#/play/preset%2Ftopple-and-co");
   await run.page.locator("canvas").first().waitFor({ timeout: TIMEOUT });
   await run.page.mouse.click(5, 5);
   check(
-    await until(() => run.songs.includes("launch-week-wind-up-waltz.mp3")),
-    "Launch Week downloads its floor music",
+    await until(() => run.songs.includes("topple-and-co-wind-up-waltz.mp3")),
+    "Topple & Co. downloads its floor music",
   );
   check(run.errors.length === 0, `run without errors ${run.errors.join("; ")}`);
   await run.context.close();
 
-  const edit = await open("#/plans/preset%2Flaunch-week");
+  const edit = await open("#/plans/preset%2Ftopple-and-co");
   const button = edit.page.getByRole("button", { name: "Export zip" });
   await button.waitFor({ timeout: TIMEOUT });
   const [download] = await Promise.all([edit.page.waitForEvent("download"), button.click()]);
   const zip = readFileSync(await download.path());
-  const song = readFileSync(join(WEB, "audio/launch-week-wind-up-waltz.mp3"));
-  check(zip.includes(song.subarray(0, 4096)), "an exported scenario has its music");
+  const song = readFileSync(join(WEB, "audio/topple-and-co-wind-up-waltz.mp3"));
+  check(zip.includes(song.subarray(0, 4096)), "an exported world has its music");
   check(edit.errors.length === 0, `editor without errors ${edit.errors.join("; ")}`);
   await edit.context.close();
 } catch (error) {

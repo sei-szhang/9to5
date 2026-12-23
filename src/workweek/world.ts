@@ -1,598 +1,489 @@
+import { checkImages, imageUrl, type FolderAsset } from "./images";
+import { checkAudio, clipBytes } from "./audio";
+import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
+import type { WindowConfig } from "../world";
+import { checkAccess, explorableRooms } from "./access-check";
+import { checkWorld, indexPlan } from "./check";
+import { resolveLayout } from "./furnish";
+import { glbProblem, glbVariants } from "./glb";
+import { loadWorldFiles, type FileReader } from "./load";
+import { checkObjectives, goalNames, goalText, type ScenarioRules } from "./objectives";
+import type { StartValues } from "./objective-schema";
 import {
-  isCounterClockwise,
-  pixelToPlan,
-  polygonContains,
-  reversePolygon,
-  planToPixel,
-  type BuildingSpec,
-  type FloorSpec,
-  type ObstacleSpec,
-  type Vec2,
-} from "../core";
-import type { Blueprint } from "../plan";
-import {
-  FloorModelCache,
-  Navigator,
-  resolveWorldScale,
-  toGameSpec,
-  type FloorModel,
-  type SpawnPoint,
-  placePictures,
-  placeWindows,
-  type WindowConfig,
-} from "../world";
-import { toGame } from "./world-frame";
-import { collectiblesOf, collectibleSpot } from "./collectibles";
-import { rotateLocal, type Furnishing } from "./furnish";
-import type { CoworkerPlacement, ScenarioFiles, ScenarioProblem } from "./types";
-import { leadsTo, walkRooms } from "./walk-route";
-import { WALK_CONFIG } from "./walk-config";
+  dirOf,
+  loadListOf,
+  pickCharacter,
+  pickScenario,
+  playerOf,
+  readPackage,
+  startWith,
+  withPlayerName,
+  type CharacterAdjust,
+  type LoadList,
+  type PlayerIdentity,
+  type WorldPackage,
+  type WorldScenario,
+  type ScenarioIntro,
+} from "./package";
+import { greetByName } from "./greeting";
+import { mergeThoughts, type Thoughts } from "./thoughts";
+import type { DialogueBank, WorldFiles, WorldProblem } from "./types";
+import { buildOffice, windowConfig, type BuiltOffice } from "./office";
 
-/** Half the side of the square a standing coworker blocks. */
-export const COWORKER_HALF_M = 0.25;
-/** How far from a coworker the player may stand to talk. */
-export const COWORKER_REACH_M = 1.4;
-
-/** A furnishing in game meters (after the world scale; footprints keep their native size). */
-export interface PlacedFurnishing extends Furnishing {
-  /** Footprint center, game meters. */
-  readonly position: Vec2;
-  /** Approach point, game meters, if the furnishing has one. */
-  readonly approach: Vec2 | undefined;
+/** Surface colors of one floor's rooms (docs/spec/04-world-format.md, "Building finishes"). */
+export interface Finishes {
+  readonly defaultFloor: string | undefined;
+  readonly defaultWall: string | undefined;
+  /** By `floorId/spaceId`. */
+  readonly rooms: ReadonlyMap<string, { readonly floor?: string; readonly wall?: string }>;
+  /** Door leaf colors by door id (SCR-975). */
+  readonly doors: ReadonlyMap<string, string>;
+  readonly defaultDoor: string | undefined;
+  /** Procedural and manual windows (SCR-180). */
+  readonly windows: WindowConfig;
 }
 
-/** A coworker in game meters. */
-export interface PlacedCoworker {
-  readonly placement: CoworkerPlacement;
-  readonly position: Vec2;
-  /** Facing (radians, plan angle) toward the room's middle. */
-  readonly facing: number;
-  /** A standable point next to them, if any. */
-  readonly approach: Vec2 | undefined;
+/** A loaded, validated Work Week world. */
+export interface World {
+  readonly files: WorldFiles;
+  /** The dialogue bank before any name is filled in, for colleagues greeting each other. */
+  readonly peerBank: DialogueBank;
+  readonly plan: Blueprint;
+  readonly office: BuiltOffice;
+  readonly finishes: Finishes;
+  /** The image bank's pictures as data URLs, by image id (SCR-550). */
+  readonly images: ReadonlyMap<string, string>;
+  /** The rooms of each floor the player can ever be in, for the discovery bar (SCR-1075). */
+  readonly rooms: ReadonlyMap<string, readonly string[]>;
+  /** The audio clips whose files are there, by clip id (SCR-820). */
+  readonly audio: ReadonlyMap<string, Uint8Array>;
+  /** Web build only: clips that are files beside the page, by clip id (SCR-1280). */
+  readonly songs?: ReadonlyMap<string, string>;
+  /** The scenario played (SCR-050): its id and the player's identity. */
+  readonly scenario?: PlayedScenario;
 }
 
-/** The building to play: the compiled plan with furnishing and coworker footprints added. */
-export interface ScenarioWorld {
-  readonly spec: BuildingSpec;
-  readonly furnishings: readonly PlacedFurnishing[];
-  readonly coworkers: readonly PlacedCoworker[];
-  /** Eligible start computers (canStart workstations with a standable approach). */
-  readonly starts: readonly PlacedFurnishing[];
-  readonly problems: readonly ScenarioProblem[];
-  /** Floor models the checks built, for the play session to reuse (SCR-040). */
-  readonly models: FloorModelCache;
-  /** Floors not checked yet (a lazy load checks only the start computers' floors). */
-  readonly deferred: readonly string[];
-  /** Runs (once) and returns the checks of a floor, e.g. on its first visit. */
-  readonly checkFloor: (floorId: string) => readonly ScenarioProblem[];
+/** The parts of a scenario a run uses. */
+export interface PlayedScenario extends ScenarioRules {
+  readonly id: string;
+  /** The character played, when the run comes from a package. */
+  readonly characterId?: string;
+  /** The character's adjustments to the starting values; already in `start` once loaded. */
+  readonly adjust?: CharacterAdjust | undefined;
+  readonly player: PlayerIdentity;
+  /** Help cooldown in in-game hours (1 to 8). */
+  readonly helpCooldownHours?: number;
+  readonly intro?: ScenarioIntro | undefined;
+  /** The scenario to beat before this one can be started (SCR-1511). */
+  readonly requires?: string | undefined;
 }
 
-const ccw = (poly: Vec2[]): [number, number][] =>
-  (isCounterClockwise(poly) ? poly : reversePolygon(poly)).map((p) => [p[0], p[1]]);
+/** Result of {@link loadWorld}. */
+export interface WorldLoad {
+  /** Present when there are no problems (warnings do not count). */
+  readonly world: World | undefined;
+  readonly problems: readonly WorldProblem[];
+}
 
-function obstacle(id: string, floor: FloorSpec, corners: readonly Vec2[]): ObstacleSpec {
+/** Door leaf colors (SCR-975). */
+function doorPaint(fin: WorldFiles["finishes"]): Pick<Finishes, "doors" | "defaultDoor"> {
   return {
-    id,
-    origin: "manual",
-    confidence: 1,
-    kind: "furnishing",
-    polygon: ccw(
-      corners.map((c) => {
-        const p = planToPixel(floor.transform, c);
-        return [p[0], p[1]] as [number, number];
-      }),
-    ),
+    doors: new Map((fin?.doorColors ?? []).map((d) => [d.connectionId, d.color])),
+    defaultDoor: fin?.defaultDoorColor,
   };
 }
 
-/** Corners (game meters) of a native-size footprint centered on `center`. */
-function gameCorners(f: Furnishing, center: Vec2): Vec2[] {
-  const hw = f.size[0] / 2;
-  const hd = f.size[1] / 2;
-  return (
-    [
-      [-hw, -hd],
-      [hw, -hd],
-      [hw, hd],
-      [-hw, hd],
-    ] as const
-  ).map((l) => {
-    const o = rotateLocal(l, f.yaw);
-    return [center[0] + o[0], center[1] + o[1]] as Vec2;
-  });
+/** Room colors: the room preset's field, then the default preset's, then the renderer's. */
+export function resolveFinishes(files: WorldFiles): Finishes {
+  const presets = new Map((files.decorationBank?.presets ?? []).map((p) => [p.id, p]));
+  const fin = files.finishes;
+  const def = fin?.defaultPresetId !== undefined ? presets.get(fin.defaultPresetId) : undefined;
+  const rooms = new Map<string, { floor?: string; wall?: string }>();
+  for (const o of fin?.roomOverrides ?? []) {
+    const p = o.presetId !== undefined ? presets.get(o.presetId) : undefined;
+    if (!p) continue;
+    rooms.set(`${o.floorId}/${o.spaceId}`, {
+      ...(p.floorColor !== undefined ? { floor: p.floorColor } : {}),
+      ...(p.wallColor !== undefined ? { wall: p.wallColor } : {}),
+    });
+  }
+  return {
+    defaultFloor: def?.floorColor,
+    defaultWall: def?.wallColor,
+    rooms,
+    ...doorPaint(fin),
+    windows: windowConfig(files),
+  };
 }
 
-function square(c: Vec2, h: number): Vec2[] {
+/** How picture files are read; without a reader, none are there. */
+const folderAssetOf = (options: LoadOptions): FolderAsset =>
+  options.folderAsset ?? (() => undefined);
+
+/** Data URLs of the image bank's pictures, by id. */
+function imageUrls(files: WorldFiles, asset: FolderAsset): Map<string, string> {
+  const bank = files.setup.files.imageBank;
+  const out = new Map<string, string>();
+  if (bank === undefined) return out;
+  for (const def of files.imageBank?.images ?? []) {
+    const url = imageUrl(def, bank, asset);
+    if (url !== undefined) out.set(def.id, url);
+  }
+  return out;
+}
+
+/** Options of {@link loadWorld}. */
+export interface LoadOptions {
+  /** Reads a file by its path in the world folder: picture files of the image bank. */
+  readonly folderAsset?: FolderAsset;
+  /** Reads a bundled asset (a GLB) by its path relative to the furnishing bank. */
+  readonly asset: (path: string) => Uint8Array | undefined;
+  readonly now: string;
+  readonly appVersion: string;
+  /** Check the office only on the start computers' floors; other floors on their first visit. */
+  readonly lazyFloors?: boolean;
+  /** The scenario played; its start room limits the start computers. */
+  readonly scenario?: PlayedScenario;
+}
+
+/**
+ * Loads a scenario's files (named by the file list), validates the floor plan, the schemas, the
+ * cross-file rules and the office (footprints, approaches, reachability), and returns the playable
+ * world or every problem found.
+ */
+export function loadWorld(reader: FileReader, list: LoadList, options: LoadOptions): WorldLoad {
+  const loaded = loadWorldFiles(reader, list);
+  const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
+  const planFile = loaded.files?.setup.files.blueprint ?? "blueprint";
+  const planProblems: WorldProblem[] = (check?.problems ?? [])
+    .filter((p) => p.severity === "error")
+    .map((p) => ({ file: planFile, id: p.ids[0], message: formatProblem(p) }));
+  const problems = [...loaded.problems, ...planProblems];
+  const plan = check?.plan;
+  if (!loaded.files || !plan || problems.length > 0) return { world: undefined, problems };
+  const played = options.scenario;
+  const startRoom = played?.player.startRoom;
+  const files = played ? withPlayerName(loaded.files, played.player) : loaded.files;
+  problems.push(...checkWorld(files, indexPlan(plan)), ...checkAssets(files, options.asset));
+  problems.push(...checkPlayed(files, options.scenario));
+  problems.push(...checkImages(files, folderAssetOf(options)));
+  problems.push(...checkAudio(files, folderAssetOf(options)));
+  // The softlock check follows ids across files, so it needs them all to be right.
+  if (problems.length === 0) problems.push(...checkAccess(files, plan, startRoom).filter(isError));
+  if (problems.length > 0) return { world: undefined, problems };
+  const layout = resolveLayout(files, plan);
+  problems.push(...layout.problems);
+  const base = compileBlueprint(plan, { now: options.now, appVersion: options.appVersion });
+  const office = buildOffice(base, plan, files, layout.furnishings, options.lazyFloors);
+  problems.push(...office.problems, ...checkStartRoom(files, office, options.scenario));
+  if (problems.length > 0) return { world: undefined, problems };
+  return {
+    world: {
+      files: greeting(files, played),
+      peerBank: loaded.files.dialogueBank,
+      plan,
+      office,
+      finishes: resolveFinishes(files),
+      images: imageUrls(files, folderAssetOf(options)),
+      rooms: explorableRooms(files, plan, startRoom),
+      audio: clipBytes(files, folderAssetOf(options)),
+      ...playedWith(files, played),
+    },
+    problems,
+  };
+}
+
+/**
+ * Every link between the files of a world (SCR-100): the package's files exist, and for each
+ * scenario the schemas pass, every id one file names exists in the file it points to, rooms exist in
+ * the blueprint and every GLB is there. The office (footprints, reachability) is not built, so a
+ * layout that merely does not fit is not a broken link. A blueprint that cannot be read at all is
+ * reported when a scenario needs it. Warnings (SCR-332) are in the list too. `asset` reads a GLB by its path in the world folder.
+ */
+export function checkReferences(
+  packageFile: string,
+  reader: FileReader,
+  asset: (path: string) => Uint8Array | undefined,
+): WorldProblem[] {
+  const read = readPackage(packageFile, reader(packageFile), reader);
+  const pkg = read.pkg;
+  if (!pkg) return [...read.problems];
+  const out: WorldProblem[] = [];
+  if (reader(pkg.blueprint) === undefined) {
+    out.push({ file: pkg.blueprint, id: undefined, message: "The file is missing." });
+  }
+  const seen = new Set<string>();
+  const add = (list: readonly WorldProblem[], scenarioId: string): void => {
+    for (const p of list) {
+      const key = `${p.file}|${p.id ?? ""}|${p.message}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(
+        pkg.scenarios.length > 1 ? { ...p, message: `${p.message} (scenario ${scenarioId})` } : p,
+      );
+    }
+  };
+  for (const v of pkg.scenarios) {
+    const list = loadListOf(pkg, v);
+    if (!list) continue;
+    const loaded = loadWorldFiles(reader, list);
+    add(loaded.problems, v.id);
+    const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
+    if (!loaded.files) continue;
+    if (!check?.plan) {
+      add(
+        [
+          {
+            file: pkg.blueprint,
+            id: undefined,
+            message: "The blueprint cannot be read, so room references cannot be checked.",
+          },
+        ],
+        v.id,
+      );
+      continue;
+    }
+    const bankDir = dirOf(list.paths.furnishingBank);
+    const links = checkWorld(loaded.files, indexPlan(check.plan));
+    add(
+      [
+        ...links,
+        ...checkObjectives(loaded.files, v.id, v).map((p) => ({
+          ...p,
+          file: pkg.charactersFile ?? pkg.scenariosFile ?? packageFile,
+        })),
+        ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.startRoom) : []),
+        ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
+        ...checkImages(loaded.files, asset),
+        ...checkAudio(loaded.files, asset),
+        ...checkMinimum(pkg, v, loaded.files).map((p) => ({
+          ...p,
+          file: pkg.scenariosFile ?? packageFile,
+        })),
+        ...checkCharacterStarts(pkg, v, loaded.files).map((p) => ({
+          ...p,
+          file: pkg.scenariosFile ?? packageFile,
+        })),
+      ],
+      v.id,
+    );
+    add(checkRoomExists(pkg.scenariosFile ?? packageFile, v, check.plan), v.id);
+  }
+  return out;
+}
+
+/** `{title}` in a thought is the job of the scenario played. */
+function withTitle(thoughts: Thoughts | undefined, title: string): Thoughts | undefined {
+  if (!thoughts) return undefined;
+  return JSON.parse(
+    JSON.stringify(thoughts).replaceAll("{title}", () =>
+      JSON.stringify(title || "new hire").slice(1, -1),
+    ),
+  ) as Thoughts;
+}
+
+/** The files with the player's first name in every greeting. */
+function greeting(files: WorldFiles, played: PlayedScenario | undefined): WorldFiles {
+  if (!played) return files;
+  return { ...files, dialogueBank: greetByName(files.dialogueBank, played.player.firstName) };
+}
+
+/** The `scenario` of a loaded world: the character's name in its texts, its adjustments in `start`. */
+function playedWith(files: WorldFiles, played: PlayedScenario | undefined) {
+  if (!played) return {};
+  return {
+    scenario: {
+      ...played,
+      intro: withPlayerName(played.intro, played.player),
+      thoughts: withPlayerName(withTitle(played.thoughts, played.player.title), played.player),
+      start: startWith(played.start, played.adjust, files.rules.reputation),
+    },
+  };
+}
+
+/** A scenario's start room must be in the blueprint. */
+function checkRoomExists(file: string, v: WorldScenario, plan: Blueprint): WorldProblem[] {
+  const room = v.startRoom;
+  if (
+    !room ||
+    plan.floors.some((f) => f.id === room.floorId && f.spaces.some((s) => s.id === room.spaceId))
+  )
+    return [];
+  const message = `The start room "${room.floorId}/${room.spaceId}" is not in the blueprint.`;
+  return [{ file, id: v.id, message }];
+}
+
+/** The starting values and objectives of the scenario played, when there is one. */
+function checkPlayed(files: WorldFiles, v: PlayedScenario | undefined): WorldProblem[] {
+  if (!v) return [];
+  const below = startsBelow(files, v, v.characterId ?? v.id, v.adjust);
+  return [...checkObjectives(files, v.id, v), ...(below ? [below] : [])];
+}
+
+/** The error of a character that would start below the scenario's minimum Reputation (SCR-1450). */
+function startsBelow(
+  files: WorldFiles,
+  v: { readonly id: string; readonly start?: StartValues | undefined } & Pick<
+    ScenarioRules,
+    "minReputation"
+  >,
+  characterId: string,
+  adjust: Parameters<typeof startWith>[1],
+): WorldProblem | undefined {
+  const min = v.minReputation;
+  if (min === undefined) return undefined;
+  const rules = files.rules.reputation;
+  const starts = startWith(v.start, adjust, rules)?.reputation ?? rules.start;
+  if (starts >= min) return undefined;
+  const message = `Character "${characterId}" starts with Reputation ${String(starts)}, below the minimum of ${String(min)}.`;
+  return { file: "scenarios", id: v.id, message };
+}
+
+/**
+ * Warnings for a character whose adjustments decide Monday before it begins (SCR-620): a goal
+ * already met, or a Reputation floor already broken, that the scenario alone does not.
+ */
+function checkCharacterStarts(
+  pkg: WorldPackage,
+  v: WorldScenario,
+  files: WorldFiles,
+): WorldProblem[] {
+  const monday = v.objectives?.find((d) => d.day === "mon");
+  if (!monday) return [];
+  const rules = files.rules.reputation;
+  const names = goalNames(files);
+  const out: WorldProblem[] = [];
+  const reputationOf = (start: StartValues | undefined) => start?.reputation ?? rules.start;
+  for (const a of pkg.characters) {
+    const start = startWith(v.start, a.adjust, rules);
+    const warn = (message: string): void => {
+      out.push({ file: "scenarios", id: v.id, message, severity: "warning" });
+    };
+    for (const g of [...monday.goals, ...monday.bonus]) {
+      if (g.kind !== "reputation" && g.kind !== "social") continue;
+      const value = (s: StartValues | undefined) =>
+        g.kind === "reputation" ? reputationOf(s) : (s?.social?.[g.axis] ?? 0);
+      if (value(start) >= g.min && value(v.start) < g.min)
+        warn(`Character "${a.id}" meets "${goalText(g, names)}" before Monday begins.`);
+    }
+    for (const l of monday.limits) {
+      if (l.kind !== "reputation-floor") continue;
+      if (reputationOf(start) < l.min && reputationOf(v.start) >= l.min)
+        warn(`Character "${a.id}" starts Monday below the Reputation floor of ${String(l.min)}.`);
+    }
+  }
+  return out;
+}
+
+/** An error for each character that would start below the scenario's minimum Reputation. */
+function checkMinimum(pkg: WorldPackage, v: WorldScenario, files: WorldFiles): WorldProblem[] {
+  return pkg.characters.flatMap((a) => startsBelow(files, v, a.id, a.adjust) ?? []);
+}
+
+/** A scenario's start room must hold a start computer (SCR-050). */
+function checkStartRoom(
+  files: WorldFiles,
+  office: BuiltOffice,
+  scenario: LoadOptions["scenario"],
+): WorldProblem[] {
+  const room = scenario?.player.startRoom;
+  if (!scenario || !room) return [];
+  if (office.starts.some((s) => s.floorId === room.floorId && s.spaceId === room.spaceId))
+    return [];
   return [
-    [c[0] - h, c[1] - h],
-    [c[0] + h, c[1] - h],
-    [c[0] + h, c[1] + h],
-    [c[0] - h, c[1] + h],
+    {
+      file: files.setup.files.furnishingLayout,
+      id: scenario.id,
+      message: `The start room "${room.floorId}/${room.spaceId}" has no start computer (canStart).`,
+    },
   ];
 }
 
 /**
- * Builds the playable building: compiles nothing itself, but adds every solid furnishing and
- * coworker as an obstacle (kind "furnishing", drawn by the furnishing layer, SCR-033) at the
- * native size, pins the world scale, then checks approaches and reachability from every start
- * computer with the game's own navigation (docs/spec/04-scenario-format.md).
+ * Loads a world folder through its `.world` package: reads the package, picks the scenario
+ * (`scenarioId`, else the first) and loads it. Assets are read by their path in the folder.
+ * A package without scenarios is a blueprint only and gives a problem here (open it as a plan).
  */
-export function buildScenarioWorld(
-  base: BuildingSpec,
-  plan: Blueprint,
-  files: ScenarioFiles,
-  furnishings: readonly Furnishing[],
-  /** Check only the start computers' floors now; the rest on demand (Play, SCR-040). */
-  lazy = false,
-): ScenarioWorld {
-  const k = resolveWorldScale(base).k;
-  const pinned: BuildingSpec = { ...base, worldScale: k };
-  const game = toGameSpec(pinned);
-  const gameFloor = new Map(game.floors.map((f) => [f.id, f]));
-  const placed: PlacedFurnishing[] = [];
-  const extra = new Map<string, ObstacleSpec[]>();
-  const add = (floorId: string, o: ObstacleSpec): void => {
-    extra.set(floorId, [...(extra.get(floorId) ?? []), o]);
-  };
-  for (const f of furnishings) {
-    const floor = gameFloor.get(f.floorId);
-    if (!floor) continue;
-    const position = toGame(floor, f.center);
-    const approach = f.approachOffset
-      ? ([position[0] + f.approachOffset[0], position[1] + f.approachOffset[1]] as Vec2)
-      : undefined;
-    placed.push({ ...f, position, approach });
-    if (f.def.solid)
-      add(f.floorId, obstacle(`furnishing.${f.id}`, floor, gameCorners(f, position)));
+export function loadPackage(
+  reader: FileReader,
+  packageFile: string,
+  options: Omit<LoadOptions, "scenario" | "asset"> & {
+    readonly scenarioId?: string;
+    /** The character played (SCR-620); left out, the scenario's own default. */
+    readonly characterId?: string | undefined;
+    /** Reads an asset by its path in the world folder (`lib/assets/chair.glb`). */
+    readonly asset: (path: string) => Uint8Array | undefined;
+  },
+): WorldLoad {
+  const read = readPackage(packageFile, reader(packageFile), reader);
+  if (!read.pkg) return { world: undefined, problems: read.problems };
+  const v = pickScenario(read.pkg, options.scenarioId);
+  const list = v ? loadListOf(read.pkg, v) : undefined;
+  const who = v ? pickCharacter(read.pkg, v, options.characterId) : undefined;
+  if (!v || !list || !who) {
+    return {
+      world: undefined,
+      problems: [{ file: packageFile, id: undefined, message: "The package has no scenarios." }],
+    };
   }
-  const coworkers = files.setup.coworkerPlacements.flatMap((c): PlacedCoworker[] => {
-    const floor = gameFloor.get(c.floorId);
-    if (!floor) return [];
-    const position = toGame(floor, [c.at[0], c.at[1]]);
-    // A walker leaves their spot, so only coworkers who stay put block the floor (SCR-110).
-    if (!c.walk && !c.wander)
-      add(c.floorId, obstacle(`coworker.${c.id}`, floor, square(position, COWORKER_HALF_M)));
-    return [{ placement: c, position, facing: facingIntoRoom(plan, c), approach: undefined }];
+  const bankDir = dirOf(list.paths.furnishingBank);
+  return loadWorld(reader, list, {
+    ...options,
+    asset: (p) => options.asset(bankDir + p),
+    folderAsset: options.asset,
+    scenario: {
+      id: v.id,
+      characterId: who.id,
+      adjust: who.adjust,
+      player: playerOf(v, who),
+      helpCooldownHours: v.helpCooldownHours,
+      intro: v.intro,
+      requires: v.requires,
+      start: v.start,
+      objectives: v.objectives,
+      minReputation: v.minReputation,
+      carryOver: v.carryOver,
+      thoughts: mergeThoughts(read.pkg.thoughts, who.thoughts),
+    },
   });
-  const spec: BuildingSpec = {
-    ...pinned,
-    floors: pinned.floors.map((f) => ({
-      ...f,
-      obstacles: [...f.obstacles, ...(extra.get(f.id) ?? [])],
-    })),
-  };
-  return checkWorld(spec, files, placed, coworkers, lazy);
 }
 
-/** Coworkers face their room's center. */
-function facingIntoRoom(plan: Blueprint, c: CoworkerPlacement): number {
-  const poly =
-    plan.floors.find((f) => f.id === c.floorId)?.spaces.find((s) => s.id === c.spaceId)?.polygon ??
-    [];
-  const n = Math.max(1, poly.length);
-  const cx = poly.reduce((s, p) => s + p[0], 0) / n;
-  const cy = poly.reduce((s, p) => s + p[1], 0) / n;
-  return Math.atan2(cy - c.at[1], cx - c.at[0]);
-}
-
-/** Kinds whose approach the player must reach (pickups, computers). */
-const REACHED_KINDS = new Set(["workstation", "pickup"]);
-
-/** The start candidates: workstations that may start the run and have an approach. */
-const isStartCandidate = (f: PlacedFurnishing): boolean =>
-  f.canStart && f.def.kind === "workstation" && f.approach !== undefined;
-
-/** What the checks of one floor found. */
-interface FloorCheck {
-  readonly problems: readonly ScenarioProblem[];
-  /** Coworkers of the floor with their approach, by placement id. */
-  readonly coworkers: ReadonlyMap<string, PlacedCoworker>;
-  readonly starts: readonly PlacedFurnishing[];
-}
-
-function checkWorld(
-  spec: BuildingSpec,
-  files: ScenarioFiles,
-  placed: readonly PlacedFurnishing[],
-  coworkers0: readonly PlacedCoworker[],
-  lazy: boolean,
-): ScenarioWorld {
-  const models = new FloorModelCache(spec);
-  const checked = new Map<string, FloorCheck>();
-  const check = (floorId: string): FloorCheck => {
-    const found = checked.get(floorId);
-    if (found) return found;
-    const result = checkFloor(spec, files, placed, coworkers0, floorId, models);
-    checked.set(floorId, result);
-    return result;
-  };
-  // Floors with anything to check, in building order.
-  const busy = new Set<string>([
-    ...placed.map((f) => f.floorId),
-    ...coworkers0.map((c) => c.placement.floorId),
-    ...coworkers0.flatMap((c) =>
-      c.placement.walk
-        ? walkRooms(c.placement.walk, c.placement.floorId).map((r) => r.floorId)
-        : [],
-    ),
-    ...files.setup.roomBindings.map((r) => r.floorId),
-    ...(files.finishes?.windows ?? []).map((w) => w.floorId),
-    ...(files.pictures?.pictures ?? []).map((p) => p.floorId),
-  ]);
-  const startFloors = new Set(placed.filter(isStartCandidate).map((f) => f.floorId));
-  const floors = spec.floors.map((f) => f.id).filter((id) => busy.has(id));
-  // In Play only the start computers' floors are built now; the rest wait for a visit (SCR-040).
-  const now = lazy ? floors.filter((id) => startFloors.has(id)) : floors;
-  const results = now.map(check);
-  const problems = results.flatMap((r) => r.problems);
-  const starts = results.flatMap((r) => r.starts);
-  if (starts.length === 0)
-    problems.push({
-      file: files.setup.files.furnishingLayout,
-      id: undefined,
-      message: "No start computer has a standable approach.",
-    });
-  const coworkers = coworkers0.map(
-    (c) => checked.get(c.placement.floorId)?.coworkers.get(c.placement.id) ?? c,
-  );
-  return {
-    spec,
-    furnishings: placed,
-    coworkers,
-    starts,
-    problems,
-    models,
-    deferred: floors.filter((id) => !now.includes(id)),
-    checkFloor: (floorId) => check(floorId).problems,
-  };
-}
-
-/**
- * The checks of one floor: approaches can be stood at, coworkers have a spot next to them, and
- * every target can be reached from each start computer of the floor.
- */
-function checkFloor(
-  spec: BuildingSpec,
-  files: ScenarioFiles,
-  placed: readonly PlacedFurnishing[],
-  coworkers0: readonly PlacedCoworker[],
-  floorId: string,
-  models: FloorModelCache,
-): FloorCheck {
-  const problems: ScenarioProblem[] = [];
-  let navigator: Navigator | undefined;
-  const nav = (): Navigator => (navigator ??= new Navigator(models.get(floorId)));
-  const layoutFile = files.setup.files.furnishingLayout;
-  problems.push(...windowProblems(models.get(floorId), files));
-  const picturesFile = files.setup.files.pictures;
-  if (picturesFile !== undefined)
-    problems.push(
-      ...floorPictures(spec, files, models.get(floorId)).problems.map((p) => ({
-        file: picturesFile,
+/** Every GLB must resolve, and every palette must be one of its asset's scenarios. */
+function checkAssets(
+  files: WorldFiles,
+  asset: (path: string) => Uint8Array | undefined,
+): WorldProblem[] {
+  const out: WorldProblem[] = [];
+  const scenarios = new Map<string, readonly string[]>();
+  for (const d of files.furnishingBank.definitions) {
+    if (d.assetPath === undefined) continue;
+    const bytes = asset(d.assetPath);
+    const problem = bytes ? glbProblem(bytes) : "is missing";
+    if (!bytes || problem !== undefined) {
+      out.push({
+        file: files.setup.files.furnishingBank,
+        id: d.id,
+        message: `The asset "${d.assetPath}" ${problem ?? "is missing"}.`,
+      });
+    } else scenarios.set(d.id, glbVariants(bytes));
+  }
+  for (const p of files.furnishingLayout.placements) {
+    const names = scenarios.get(p.furnishingId);
+    if (p.paletteId !== undefined && names && !names.includes(p.paletteId)) {
+      out.push({
+        file: files.setup.files.furnishingLayout,
         id: p.id,
-        message: p.message,
-      })),
-    );
-  problems.push(...collectibleProblems(spec, files, models.get(floorId), nav));
-  const furnishings = placed.filter((f) => f.floorId === floorId);
-  for (const f of furnishings) {
-    if (!f.approach || !REACHED_KINDS.has(f.def.kind)) continue;
-    if (!nav().canStand(f.approach))
-      problems.push({
-        file: layoutFile,
-        id: f.id,
-        message: "Nobody can stand at its approach point.",
+        message: `Unknown palette "${p.paletteId}".`,
       });
-  }
-  const coworkers = coworkers0
-    .filter((c) => c.placement.floorId === floorId)
-    .map((c) => {
-      const approach = coworkerApproach(nav(), c);
-      if (!approach)
-        problems.push({
-          file: files.setup.files.setup,
-          id: c.placement.id,
-          message: "Nobody can stand next to this coworker.",
-        });
-      return { ...c, approach };
-    });
-  problems.push(...walkProblems(spec, models.get(floorId), files, coworkers0));
-  const starts = furnishings.filter(
-    (f) => isStartCandidate(f) && f.approach !== undefined && nav().canStand(f.approach),
-  );
-  const targets = reachTargets(spec, files, furnishings, coworkers).filter(
-    (t) => t.floorId === floorId,
-  );
-  for (const s of starts) {
-    for (const t of targets) {
-      if (!s.approach) continue;
-      if (!nav().find(s.approach, t.at).ok) {
-        problems.push({
-          file: t.file,
-          id: t.id,
-          message: `Not reachable from the start computer "${s.id}".`,
-        });
-      }
-    }
-  }
-  return { problems, coworkers: new Map(coworkers.map((c) => [c.placement.id, c])), starts };
-}
-
-/** Manual windows of the floor that cannot be placed: interior wall, door overlap, no such wall. */
-function windowProblems(model: FloorModel, files: ScenarioFiles): ScenarioProblem[] {
-  const fin = files.finishes;
-  if (!fin?.windows?.some((w) => w.floorId === model.floorId)) return [];
-  const { problems } = placeWindows(
-    model.floorId,
-    model.geometry.walls,
-    model.rooms,
-    { procedural: false, optOut: new Set(), manual: fin.windows },
-    model.wallHeightM,
-  );
-  return problems.map((p) => ({ file: "building-finishes.json", id: p.id, message: p.message }));
-}
-
-/** Procedural switch, per-room opt-outs and manual windows of the finishes (SCR-180). */
-export function windowConfig(files: ScenarioFiles): WindowConfig {
-  const fin = files.finishes;
-  const optOut = new Set(
-    (fin?.roomOverrides ?? [])
-      .filter((o) => o.windows === false)
-      .map((o) => `${o.floorId}/${o.spaceId}`),
-  );
-  return { procedural: fin?.proceduralWindows === true, optOut, manual: fin?.windows ?? [] };
-}
-
-/**
- * Where the pictures of one floor hang and lie (SCR-550). Like windows, wall offsets and sizes are
- * meters of the built floor; a floor picture's `at` is plan meters, as furnishings' is.
- */
-export function floorPictures(
-  spec: BuildingSpec,
-  files: ScenarioFiles,
-  model: FloorModel,
-): ReturnType<typeof placePictures> {
-  const mine = (files.pictures?.pictures ?? []).filter((p) => p.floorId === model.floorId);
-  const floor = toGameSpec(spec).floors.find((f) => f.id === model.floorId);
-  if (mine.length === 0 || !floor) return { placements: [], problems: [] };
-  const { walls } = model.geometry;
-  const windows = placeWindows(
-    model.floorId,
-    walls,
-    model.rooms,
-    windowConfig(files),
-    model.wallHeightM,
-  ).placements;
-  const entries = mine.map((p) => (p.at ? { ...p, at: toGame(floor, p.at) } : p));
-  return placePictures(walls, model.rooms, windows, entries, model.wallHeightM);
-}
-
-/** A collectible lies in its room, where the player can get close enough to pick it up. */
-function collectibleProblems(
-  spec: BuildingSpec,
-  files: ScenarioFiles,
-  model: FloorModel,
-  nav: () => Navigator,
-): ScenarioProblem[] {
-  const file = files.setup.files.collectibles;
-  if (file === undefined) return [];
-  return collectiblesOf(files.collectibles)
-    .filter((c) => c.floorId === model.floorId)
-    .flatMap((c) => {
-      const at = collectibleSpot(spec, model, c);
-      if (!at) return [{ file, id: c.id, message: "The spot is outside its room." }];
-      return nav().nearestStandable(at, COWORKER_REACH_M)
-        ? []
-        : [{ file, id: c.id, message: "Nobody can get close enough to pick it up." }];
-    });
-}
-
-/** The rooms of `roomIds` that none of `starts` can walk to. */
-function unreachable(
-  model: FloorModel,
-  nav: Navigator,
-  starts: readonly Vec2[],
-  roomIds: readonly string[],
-): string[] {
-  return roomIds.filter((roomId) => {
-    const to = model.rooms.find((r) => r.id === roomId)?.interiorPoint;
-    return to !== undefined && !starts.some((from) => nav.find(from, to).ok);
-  });
-}
-
-/** True when a walk from `from` reaches stairs or an elevator that leads to `toFloorId`. */
-function canLeaveFor(
-  spec: BuildingSpec,
-  model: FloorModel,
-  nav: Navigator,
-  from: Vec2,
-  toFloorId: string,
-): boolean {
-  return model.connectors.some(
-    (z) => leadsTo(spec, z.connectorId, model.floorId, toFloorId) && nav.find(from, z.arrival).ok,
-  );
-}
-
-/** A wanderer starts on free floor, since they do not block it (SCR-976). */
-function wanderProblems(
-  c: PlacedCoworker,
-  floorId: string,
-  nav: Navigator,
-  file: string,
-): ScenarioProblem[] {
-  const { id, wander, floorId: home } = c.placement;
-  if (!wander || home !== floorId || nav.canStand(c.position)) return [];
-  return [{ file, id, message: "A wandering coworker's spot ('at') must be free floor." }];
-}
-
-/**
- * The walks that touch one floor (SCR-110, SCR-450). A walker who lives here can stand at home and
- * walk to their rooms here and to the stairs or elevator toward their other floors; a walker from
- * another floor can walk from the stairs or elevator to their rooms here.
- */
-function walkProblems(
-  spec: BuildingSpec,
-  model: FloorModel,
-  files: ScenarioFiles,
-  coworkers: readonly PlacedCoworker[],
-): ScenarioProblem[] {
-  const file = files.setup.files.setup;
-  const floorId = model.floorId;
-  const nav = new Navigator(model, WALK_CONFIG.radius);
-  const out: ScenarioProblem[] = [];
-  for (const c of coworkers) {
-    const walk = c.placement.walk;
-    out.push(...wanderProblems(c, floorId, nav, file));
-    if (!walk) continue;
-    const id = `${c.placement.id}/walk`;
-    const home = c.placement.floorId;
-    const rooms = walkRooms(walk, home);
-    const here = [...new Set(rooms.filter((r) => r.floorId === floorId).map((r) => r.spaceId))];
-    const away = [...new Set(rooms.map((r) => r.floorId).filter((f) => f !== home))];
-    const lives = home === floorId;
-    if (lives && !nav.canStand(c.position)) {
-      out.push({ file, id, message: "A walking coworker's spot ('at') must be free floor." });
-      continue;
-    }
-    if (!lives && here.length === 0) continue;
-    // Where their walks on this floor start: home, or where the stairs and elevators let off.
-    const starts = lives
-      ? [c.position]
-      : model.connectors
-          .filter((z) => leadsTo(spec, z.connectorId, floorId, home))
-          .map((z) => z.arrival);
-    for (const roomId of unreachable(model, nav, starts, here)) {
-      const from = lives ? "their spot" : "the stairs or elevator";
-      out.push({ file, id, message: `Can't walk from ${from} to "${roomId}".` });
-    }
-    if (!lives) continue;
-    for (const other of away) {
-      if (canLeaveFor(spec, model, nav, c.position, other)) continue;
-      const message = `No stairs or elevator leads from their spot to floor "${other}".`;
-      out.push({ file, id, message });
     }
   }
   return out;
 }
 
-/** Where to stand to talk: about 0.9 m in front of the coworker, else the nearest free spot. */
-function coworkerApproach(nav: Navigator, c: PlacedCoworker): Vec2 | undefined {
-  for (let k = 0; k < 8; k += 1) {
-    const a = c.facing + (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 4);
-    const p: Vec2 = [c.position[0] + Math.cos(a) * 0.9, c.position[1] + Math.sin(a) * 0.9];
-    if (nav.canStand(p)) return p;
-  }
-  return nav.nearestStandable(c.position, COWORKER_REACH_M);
-}
+/** True for a problem that stops saving and playing; false for a warning (SCR-332). */
+export const isError = (p: WorldProblem): boolean => p.severity !== "warning";
 
-interface Target {
-  readonly file: string;
-  readonly id: string;
-  readonly floorId: string;
-  readonly at: Vec2;
-}
-
-function reachTargets(
-  spec: BuildingSpec,
-  files: ScenarioFiles,
-  furnishings: readonly PlacedFurnishing[],
-  coworkers: readonly PlacedCoworker[],
-): Target[] {
-  const layoutFile = files.setup.files.furnishingLayout;
-  const out: Target[] = [];
-  for (const f of furnishings)
-    if (f.approach && REACHED_KINDS.has(f.def.kind))
-      out.push({ file: layoutFile, id: f.id, floorId: f.floorId, at: f.approach });
-  for (const c of coworkers)
-    if (c.approach)
-      out.push({
-        file: files.setup.files.setup,
-        id: c.placement.id,
-        floorId: c.placement.floorId,
-        at: c.approach,
-      });
-  const game = toGameSpec(spec);
-  for (const r of files.setup.roomBindings) {
-    const floor = game.floors.find((f) => f.id === r.floorId);
-    const door = floor?.doors.find((d) => d.id === r.entranceConnectionId);
-    if (floor && door)
-      out.push({
-        file: files.setup.files.setup,
-        id: r.key,
-        floorId: r.floorId,
-        at: pixelToPlan(floor.transform, door.center),
-      });
-  }
-  return out;
-}
-
-/** The spawn beside a start computer, facing it. */
-export function startSpawn(start: PlacedFurnishing): SpawnPoint {
-  const at = start.approach ?? start.position;
-  return {
-    floorId: start.floorId,
-    position: at,
-    facing: Math.atan2(start.position[1] - at[1], start.position[0] - at[0]),
-    source: "start-desk",
-    startDeskIndex: undefined,
-  };
-}
-
-/** A room binding of the setup: the room and the door used as its entrance. */
-export interface RoomEntrance {
-  readonly floorId: string;
-  readonly spaceId: string;
-  readonly entranceConnectionId: string;
-}
-
-/**
- * Where the player stands just outside a room's entrance door, facing it (meetings: the calendar
- * teleport and "put outside the door", round 3 items 27 and 28). `model` is the entrance floor's
- * model. Undefined when the door is unknown or nobody can stand near it outside the room.
- */
-export function entranceSpot(model: FloorModel, entrance: RoomEntrance): SpawnPoint | undefined {
-  if (model.floorId !== entrance.floorId) return undefined;
-  const door = model.doors.find((d) => d.id === entrance.entranceConnectionId);
-  if (!door) return undefined;
-  const room = model.rooms.find((r) => r.id === entrance.spaceId);
-  const nav = new Navigator(model);
-  const c = door.position;
-  const inside = room?.interiorPoint ?? c;
-  // Prefer the side of the door away from the room's interior.
-  const away: Vec2 = [c[0] - inside[0], c[1] - inside[1]];
-  let best: { p: Vec2; score: number } | undefined;
-  for (const r of [0.8, 1.1, 1.5]) {
-    for (let k = 0; k < 16; k += 1) {
-      const a = (k / 16) * Math.PI * 2;
-      const p: Vec2 = [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r];
-      if (room && polygonContains(room.polygon, p)) continue;
-      if (!nav.canStand(p)) continue;
-      const score = (p[0] - c[0]) * away[0] + (p[1] - c[1]) * away[1];
-      if (!best || score > best.score) best = { p, score };
-    }
-    if (best) break;
-  }
-  if (!best) return undefined;
-  return {
-    floorId: entrance.floorId,
-    position: best.p,
-    facing: Math.atan2(c[1] - best.p[1], c[0] - best.p[0]),
-    source: "room",
-    startDeskIndex: undefined,
-  };
-}
-
-/** The middle of a room (average of its corners) in game meters, for a map symbol. */
-export function roomCenter(spec: BuildingSpec, floorId: string, spaceId: string): Vec2 | undefined {
-  const floor = toGameSpec(spec).floors.find((f) => f.id === floorId);
-  const room = floor?.rooms.find((r) => r.id === spaceId);
-  if (!floor || !room || room.polygon.length === 0) return undefined;
-  let x = 0;
-  let y = 0;
-  for (const v of room.polygon) {
-    const p = pixelToPlan(floor.transform, v);
-    x += p[0];
-    y += p[1];
-  }
-  return [x / room.polygon.length, y / room.polygon.length];
+/** One problem as a line: "file (id): message". */
+export function formatWorldProblem(p: WorldProblem): string {
+  return `${p.file}${p.id !== undefined ? ` (${p.id})` : ""}: ${p.message}`;
 }

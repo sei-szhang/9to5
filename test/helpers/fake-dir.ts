@@ -1,4 +1,4 @@
-import type { DirEntry, FileEntry } from "../../src/app/scenarios/user-folder";
+import type { DirEntry, FileEntry } from "../../src/app/worlds/user-folder";
 
 /** An in-memory folder with the parts of the File System Access API the game uses. */
 export class FakeDir implements DirEntry {

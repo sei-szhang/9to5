@@ -17,7 +17,7 @@ export function ObjectiveBar(props: {
   readonly state?: BarState;
   /** EP a bonus goal pays. */
   readonly ep?: number | undefined;
-  /** The value is not known yet (a random avatar's start). */
+  /** The value is not known yet (a random character's start). */
   readonly unknown?: boolean;
 }): JSX.Element {
   const { meter, state, ep, unknown } = props;

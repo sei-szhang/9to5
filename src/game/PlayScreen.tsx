@@ -10,7 +10,7 @@ import { Button, Tabs, type TabSpec, CloseButton } from "../ui";
 import "./play.css";
 import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
-import { aiContext, worldContext, type AiContext, type AiLine } from "./ai-chat";
+import { aiContext, officeContext, type AiContext, type AiLine } from "./ai-chat";
 import { ComputerScreen, type ChatPort } from "./ComputerScreen";
 import { menuApps } from "./menu-apps";
 import {
@@ -23,7 +23,7 @@ import {
   prepareSession,
 } from "./session";
 import type { SessionScene } from "./workweek-scene";
-import { leadColor, minutesOf, type Meeting, type Scenario, type WorkWeekRun } from "../workweek";
+import { leadColor, minutesOf, type Meeting, type World, type WorkWeekRun } from "../workweek";
 import {
   useWorkWeekRun,
   WorkWeekLayer,
@@ -57,7 +57,7 @@ import type { RunLogs } from "./day-end";
 import { LogPanel, type LogPort } from "./LogWindow";
 import { StartMenu, useEntryHotkeys, type StartMenuEntry } from "./StartMenu";
 import { runSocial, type ChatController, type ChatPerson } from "./chat";
-import { AvatarHud } from "./AvatarHud";
+import { CharacterHud } from "./CharacterHud";
 import { playerMood } from "./mood";
 import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
@@ -89,7 +89,7 @@ export interface PlayGraphics {
 /** Props for {@link PlayScreen}. */
 export interface PlayScreenProps {
   readonly spec: BuildingSpec;
-  /** The scenario's name; a lone building goes by its own. */
+  /** The world's name; a lone building goes by its own. */
   readonly title?: string | undefined;
   readonly graphics: PlayGraphics;
   /** Volumes of music, effects and voices (SCR-820). */
@@ -103,10 +103,10 @@ export interface PlayScreenProps {
   readonly speed?: number | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;
-  /** Work Week furnishings, coworkers and start computer (SCR-033). */
+  /** Work Week furnishings, colleagues and start computer (SCR-033). */
   readonly scene?: SessionScene | undefined;
-  /** The Work Week scenario whose run this screen plays (Inbox, tasks, coworkers). */
-  readonly scenario?: Scenario | undefined;
+  /** The Work Week world whose run this screen plays (Inbox, tasks, colleagues). */
+  readonly world?: World | undefined;
   /**
    * The settings form shown in the Settings dialog; it puts the given tabs (Saves, Controls)
    * after its own. Saved settings come back as props.
@@ -155,7 +155,7 @@ function useCollectibleRecord(
   }, [run]);
 }
 
-/** What the app keeps of a scenario's runs. */
+/** What the app keeps of a world's runs. */
 export interface PlayProgress {
   /** The collectibles earlier runs found (SCR-1071). */
   readonly found: readonly string[];
@@ -175,11 +175,11 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { canvas, minimap, session } = useViewRefs();
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const { props, events } = useEventfulProps(rawProps, hud);
-  const o = useOverlayState(props.scenario !== undefined);
+  const o = useOverlayState(props.world !== undefined);
   const uiStyle = useApplySettings(props, session);
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
-  const sounds = useSounds(props.scenario, ww.run, props.volumes);
+  const sounds = useSounds(props.world, ww.run, props.volumes);
   usePickupNews(ww.run, sounds.player, props.onNotice);
   const recap = useRecap(ww, session, o, events, props.progress);
   const greet = useGreeting(ww.run, sounds.player);
@@ -198,7 +198,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
         <Corner hud={hud} minimap={minimap} session={session} />
         <Hud hud={hud} autoPlaying={assist.active} session={session} />
-        <PlayerHud hud={hud} scenario={props.scenario} ww={ww} o={o} />
+        <PlayerHud hud={hud} world={props.world} ww={ww} o={o} />
         {o.paused ? null : (
           <Popups
             spec={props.spec}
@@ -230,7 +230,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           session={session}
           recap={recap}
           hintMark={assist.mark}
-          ai={() => aiContext(props.scenario, ww.run, events)}
+          ai={() => aiContext(props.world, ww.run, events)}
           screen={props}
           sound={sounds.player}
         />
@@ -447,7 +447,7 @@ function useAssistedSession(
 ): Assistance {
   const { session } = refs;
   const assist = useAssist({
-    scenario: props.scenario,
+    world: props.world,
     scene: props.scene,
     run: ww.run,
     seed: props.seed,
@@ -528,11 +528,11 @@ function Dialogs(p: {
     <>
       {p.overlays.sheetOpen && p.recap.dayEnd === undefined ? (
         <CharacterSheet
-          player={playerCard(p.props.scenario)}
+          player={playerCard(p.props.world)}
           run={p.ww.run}
           images={p.ww.images}
           stats={p.recap.stats}
-          placeOf={(floorId, roomId) => placeName(p.props.scenario, floorId, roomId)}
+          placeOf={(floorId, roomId) => placeName(p.props.world, floorId, roomId)}
           onClose={() => {
             p.overlays.setSheetOpen(false);
           }}
@@ -670,7 +670,7 @@ interface Recap {
   readonly resume: (save: RunSave | undefined) => void;
   /** Moves on from the scorecard of day `ended` to the next morning. */
   readonly startNextDay: (ended: number) => void;
-  /** Counts one AI reply (AI Chat or a coworker's chat answer) on the run and today's column. */
+  /** Counts one AI reply (AI Chat or a colleague's chat answer) on the run and today's column. */
   readonly countAi: () => void;
   /** The chat window's and AI Chat's lines, which a reload puts back (SCR-781). */
   readonly logs: ReturnType<typeof useRunLogs>;
@@ -814,12 +814,12 @@ function Briefing(props: {
   );
 }
 
-/** Enter-to-chat: bubbles, the chat log and coworker replies. */
+/** Enter-to-chat: bubbles, the chat log and colleague replies. */
 function PlayChat(props: {
   readonly props: PlayScreenProps;
   readonly session: { current: GameSession | undefined };
   readonly ww: PlayWorkWeek;
-  /** Counts each coworker LLM reply; no chat while its scorecard is up. */
+  /** Counts each colleague LLM reply; no chat while its scorecard is up. */
   readonly recap: Recap;
   /** The Settings dialog, a map, the Log, the object menu or a floor choice is open. */
   readonly blocked: boolean;
@@ -837,7 +837,7 @@ function PlayChat(props: {
   return (
     <ChatLayer
       llm={chat}
-      world={() => worldContext(props.props.scenario, props.events.now())}
+      office={() => officeContext(props.props.world, props.events.now())}
       people={people}
       spot={() => props.session.current?.chatSpot()}
       cone={() => props.session.current?.viewCone()}
@@ -852,7 +852,7 @@ function PlayChat(props: {
         logInteraction(props.props, recap, id);
       }}
       onAddress={(id) => {
-        props.session.current?.pauseCoworker(id);
+        props.session.current?.pauseColleague(id);
       }}
       social={ww.run ? runSocial(ww.run) : undefined}
       openSignal={props.openSignal}
@@ -866,10 +866,10 @@ function PlayChat(props: {
   );
 }
 
-/** The coworkers chat can reach: who they are and where they stand. */
+/** The colleagues chat can reach: who they are and where they stand. */
 /** Who can answer a chat; floor, room and position stay live for walkers (SCR-110). */
 function chatPeople(scene: SessionScene | undefined): ChatPerson[] {
-  return (scene?.decor.coworkers ?? []).map((c) => ({
+  return (scene?.decor.colleagues ?? []).map((c) => ({
     id: c.id,
     name: c.name,
     title: c.title,
@@ -1070,7 +1070,7 @@ interface SessionSetters {
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: WorkWeekRun["access"] | undefined;
   readonly perks: WorkWeekRun | undefined;
-  /** True once a collectible is out of the world. */
+  /** True once a collectible is out of the office. */
   readonly collected: (id: string) => boolean;
   readonly explored: (floorId: string) => ReturnType<WorkWeekRun["exploredOn"]>;
   /** The player moved or clicked themselves. */
@@ -1094,7 +1094,7 @@ function useViewRefs(): {
   };
 }
 
-/** Coworker greetings (SCR-170): the line comes from the run, the chat shows it. */
+/** Colleague greetings (SCR-170): the line comes from the run, the chat shows it. */
 function useGreeting(
   run: WorkWeekRun | undefined,
   player: SoundPlayer | undefined,
@@ -1108,7 +1108,7 @@ function useGreeting(
   };
   readonly handlers: {
     readonly greet: (id: string) => void;
-    /** One coworker greets another: a bubble, and their voice when `near` (SCR-1211). */
+    /** One colleague greets another: a bubble, and their voice when `near` (SCR-1211). */
     readonly peerGreet: (id: string, text: string, near: boolean) => void;
   };
 } {
@@ -1144,7 +1144,7 @@ function useGreeting(
   };
 }
 
-/** Talking to a coworker (logged on the run), using a pickup, entering a room. */
+/** Talking to a colleague (logged on the run), using a pickup, entering a room. */
 function spotHandlers(
   props: PlayScreenProps,
   recap: Recap,
@@ -1311,7 +1311,7 @@ function runHooks(set: SessionSetters) {
   return { access, perks, collected, explored, playerColor, playerMood };
 }
 
-/** The hellos the session reports: to the player, and between coworkers. */
+/** The hellos the session reports: to the player, and between colleagues. */
 function greetingHooks(set: SessionSetters) {
   return { onGreet: set.greet, onPeerGreet: set.peerGreet };
 }
@@ -1849,7 +1849,7 @@ interface PlayWorkWeek {
   readonly images: ReadonlyMap<string, string> | undefined;
   /** The model shown in an object's dialog (SCR-1052). */
   readonly objectModel: SessionScene["objectModel"];
-  /** Opens a coworker's panel. */
+  /** Opens a colleague's panel. */
   readonly openSpot: (id: string) => void;
 }
 
@@ -1861,7 +1861,7 @@ function usePlayWorkWeek(
   ready: boolean,
 ): PlayWorkWeek {
   const held = props.held === true;
-  const run = useWorkWeekRun(props.scenario, props.seed);
+  const run = useWorkWeekRun(props.world, props.seed);
   useCollectibleRecord(run, props.progress);
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
   const [computer, setComputer] = usePausingComputer(
@@ -1870,9 +1870,9 @@ function usePlayWorkWeek(
     ready,
   );
   const openSpot = (id: string): void => {
-    setModal({ t: "coworker", id });
+    setModal({ t: "colleague", id });
   };
-  const images = props.scenario?.images;
+  const images = props.world?.images;
   const objectModel = props.scene?.objectModel;
   return { run, modal, setModal, computer, setComputer, images, objectModel, openSpot };
 }
@@ -1885,10 +1885,10 @@ function layerModal(
   return { modal, setModal, images, objectModel };
 }
 
-/** The scenario's people and floor names, for the People directory. */
+/** The world's people and floor names, for the People directory. */
 function peopleSource(props: PlayScreenProps): PeopleSource {
   return {
-    people: props.scene?.decor.coworkers ?? [],
+    people: props.scene?.decor.colleagues ?? [],
     floorName: (id) => props.spec.floors.find((f) => f.id === id)?.name ?? id,
   };
 }
@@ -1902,7 +1902,7 @@ function computerApps(props: {
   readonly ww: PlayWorkWeek;
   readonly session: { current: GameSession | undefined };
   readonly spec: BuildingSpec;
-  readonly scenario: Scenario | undefined;
+  readonly world: World | undefined;
   readonly recap: Recap;
   readonly directory: PeopleSource;
   readonly notify: WorkWeekNotify | undefined;
@@ -1928,10 +1928,10 @@ function computerApps(props: {
       spec: props.spec,
       session: props.session.current,
       directory: props.directory,
-      player: playerCard(props.scenario),
+      player: playerCard(props.world),
       images: props.ww.images,
       stats: props.recap.stats,
-      placeOf: (floorId, roomId) => placeName(props.scenario, floorId, roomId),
+      placeOf: (floorId, roomId) => placeName(props.world, floorId, roomId),
       onTeleport: (id) => {
         if (!run) return undefined;
         return teleport(run, props.session.current, id, props.notify, leave);
@@ -1969,7 +1969,7 @@ function DayAndComputer(props: {
   /** While a scorecard is up the task-list key does nothing. */
   readonly recap: Recap;
   readonly ai: () => AiContext; // The assistant's game state, read at each send.
-  /** The Play screen's own props: the plan, the scenario and where notices go. */
+  /** The Play screen's own props: the plan, the world and where notices go. */
   readonly screen: PlayScreenProps;
   /** For the computer's clicks. */
   readonly sound: SoundPlayer | undefined;
@@ -1982,7 +1982,7 @@ function DayAndComputer(props: {
     walkTo: (id) => {
       props.ww.setComputer(false);
       props.ww.setModal(undefined);
-      props.session.current?.walkToCoworker(id);
+      props.session.current?.walkToColleague(id);
     },
   };
   const notify = props.screen.onNotify;
@@ -2055,8 +2055,8 @@ function StartComputer(
   return (
     <ComputerScreen
       chat={props.chat}
-      apps={computerApps({ ...props, spec: props.screen.spec, scenario: props.screen.scenario })}
-      logo={desktopLogo(props.screen.scenario)}
+      apps={computerApps({ ...props, spec: props.screen.spec, world: props.screen.world })}
+      logo={desktopLogo(props.screen.world)}
       onOpenApp={() => props.sound?.ui("app-open")}
       history={props.recap.logs.history}
       onHistory={props.recap.logs.setHistory}
@@ -2108,19 +2108,19 @@ function usePausingComputer(
   return [computer, setComputer];
 }
 
-/** The picture the scenario's picture layout names for the computer's desktop (SCR-1001). */
-function desktopLogo(scenario: Scenario | undefined): string | undefined {
-  const id = scenario?.files.pictures?.desktopImageId;
-  return id === undefined ? undefined : scenario?.images.get(id);
+/** The picture the world's picture layout names for the computer's desktop (SCR-1001). */
+function desktopLogo(world: World | undefined): string | undefined {
+  const id = world?.files.pictures?.desktopImageId;
+  return id === undefined ? undefined : world?.images.get(id);
 }
 
-/** Who the player is in the variant being played. */
-function playerCard(scenario: Scenario | undefined): PlayerCard {
-  const p = scenario?.variant?.player;
+/** Who the player is in the scenario being played. */
+function playerCard(world: World | undefined): PlayerCard {
+  const p = world?.scenario?.player;
   return p ? { name: p.name, title: p.title, person: p.person } : ANONYMOUS_PLAYER;
 }
 
-/** Logs a conversation with coworker `id` (a dialog opened or a chat answered) for the run. */
+/** Logs a conversation with colleague `id` (a dialog opened or a chat answered) for the run. */
 function logInteraction(
   props: PlayScreenProps,
   recap: Recap,
@@ -2131,15 +2131,15 @@ function logInteraction(
     recap.stats.talkedTo(id);
     open(id);
   }
-  const c = props.scene?.decor.coworkers.find((x) => x.id === id);
+  const c = props.scene?.decor.colleagues.find((x) => x.id === id);
   if (!c) return;
-  recordInteraction(recap.stats, props.scenario, c, recap.now());
+  recordInteraction(recap.stats, props.world, c, recap.now());
 }
 
-/** The avatar block at the top left and the tracker under it, once the session is up. */
+/** The character block at the top left and the tracker under it, once the session is up. */
 function PlayerHud(props: {
   readonly hud: HudState | undefined;
-  readonly scenario: Scenario | undefined;
+  readonly world: World | undefined;
   readonly ww: PlayWorkWeek;
   readonly o: ReturnType<typeof useOverlayState>;
 }): JSX.Element | null {
@@ -2147,8 +2147,8 @@ function PlayerHud(props: {
   if (!props.hud) return null;
   return (
     <>
-      <AvatarHud
-        player={playerCard(props.scenario)}
+      <CharacterHud
+        player={playerCard(props.world)}
         run={run}
         onOpenSheet={() => {
           props.o.setSheetOpen(true);

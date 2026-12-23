@@ -5,7 +5,7 @@ import { ChatController, type ChatPerson } from "../../src/game/chat";
 import { inViewCone } from "../../src/game/first-person";
 import { EventLog } from "../../src/game/events";
 import { HOW_AM_I_DOING, stampOf } from "../../src/game/llm-context";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 const FLOOR = "f1-floor";
@@ -13,7 +13,7 @@ const ROOM = "f1-kitchen";
 
 describe("AI Chat grounded in game state (round-3 items 18 and 19)", () => {
   it("stamps both sides with the in-game day and time and sends the game state", async () => {
-    const g = new Playtest(demoScenario("alice"));
+    const g = new Playtest(demoWorld("alice"));
     g.skipTo(1, 9 * 60 + 5);
     const events = new EventLog(() => g.run.now);
     events.add("info", "Test event");
@@ -22,7 +22,7 @@ describe("AI Chat grounded in game state (round-3 items 18 and 19)", () => {
     await askAssistant({
       lines,
       text: HOW_AM_I_DOING,
-      context: () => aiContext(demoScenario("alice"), g.run, events),
+      context: () => aiContext(demoWorld("alice"), g.run, events),
       fallbackSystem: "x",
       send: (m) => {
         seen.push([...m]);
@@ -43,10 +43,10 @@ describe("AI Chat grounded in game state (round-3 items 18 and 19)", () => {
     expect(seen[0]?.at(-1)).toEqual({ role: "user", content: HOW_AM_I_DOING });
   });
 
-  it("sends active tasks and an NPC reply carries the world context", async () => {
-    const g = new Playtest(demoScenario("alice"));
+  it("sends active tasks and an NPC reply carries the office context", async () => {
+    const g = new Playtest(demoWorld("alice"));
     g.skipTo(0, 9 * 60 + 30);
-    const ctx = aiContext(demoScenario("alice"), g.run, new EventLog(() => g.run.now));
+    const ctx = aiContext(demoWorld("alice"), g.run, new EventLog(() => g.run.now));
     expect(ctx.state.tasks).toEqual([]);
     expect(g.walkToRoom(FLOOR, ROOM)).toBe(true);
     const pos = g.position();
@@ -72,7 +72,7 @@ describe("AI Chat grounded in game state (round-3 items 18 and 19)", () => {
       speak: () => undefined,
       onAiMessage: () => undefined,
       now: () => g.run.now,
-      world: () => ctx.world,
+      office: () => ctx.office,
     });
     await chat.say("hello");
     const system = send.mock.calls[0]?.[0][0]?.content ?? "";

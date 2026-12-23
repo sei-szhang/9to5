@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { daySave } from "../../src/game/day-end";
 import { mailNeedsAction } from "../../src/game/WorkWeekUi";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 const TUE = 1;
@@ -9,7 +9,7 @@ const WED = 2;
 
 describe("Reloading a day and inbox actions (SCR-780, SCR-781)", () => {
   it("puts the events back to the morning, so new mail is announced once", () => {
-    const g = new Playtest(demoScenario(), { seed: 1 });
+    const g = new Playtest(demoWorld(), { seed: 1 });
     g.skipTo(0, 9 * 60);
     g.endDay();
     // The same save the Play screen keeps, whether or not this day's objectives were met.
@@ -28,7 +28,7 @@ describe("Reloading a day and inbox actions (SCR-780, SCR-781)", () => {
   });
 
   it("marks mail that has something to do, and a declined invitation is final", () => {
-    const g = new Playtest(demoScenario(), { seed: 1 });
+    const g = new Playtest(demoWorld(), { seed: 1 });
     g.skipTo(WED, 9 * 60);
     const invite = g.run.inbox.find((m) => m.meetingId === "wed-planning");
     if (!invite) throw new Error("No invitation.");

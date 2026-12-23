@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ChatController, NO_ONE_IN_FRONT, type ChatPerson } from "../../src/game/chat";
 import { FIRST_PERSON_CONFIG, inViewCone, planVector } from "../../src/game/first-person";
 import { shapeChatCone } from "../../src/render/chat-cone";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 const FLOOR = "f1-floor";
@@ -38,8 +38,8 @@ function chatWith(g: Playtest, facing: number, along: number) {
 }
 
 describe("Chat cone (round-3 item 17)", () => {
-  it("a coworker in front answers; one behind does not", async () => {
-    const g = new Playtest(demoScenario());
+  it("a colleague in front answers; one behind does not", async () => {
+    const g = new Playtest(demoWorld());
     expect(g.walkToRoom(FLOOR, ROOM)).toBe(true);
     const facing = g.sim.playerTransform().facing;
 

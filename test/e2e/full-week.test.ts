@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { runProgress } from "../../src/app/play/run-progress";
-import { loadProgress, saveProgress, emptyProgress } from "../../src/app/scenarios/progress";
+import { loadProgress, saveProgress, emptyProgress } from "../../src/app/worlds/progress";
 import { Scorecard } from "../../src/game/Scorecard";
 import type { ScoreRow } from "../../src/game/run-stats";
 import { MemoryStorage } from "../../src/platform/storage-memory";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
-const ID = "preset/full-scenario-test";
+const ID = "preset/full-world-test";
 /** A run seed on which Alice's bold answer to Devon on Monday backfires (see Monday). */
 const SEED = 7;
 const [MON, TUE, WED, THU, FRI] = [0, 1, 2, 3, 4];
@@ -70,7 +70,7 @@ function finishDay(g: Playtest, day: number): ScoreRow[] {
   return rows;
 }
 
-describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
+describe("Full World Test, Monday to Friday as Alice (#101)", () => {
   it("plays the week: recaps, banked scores, and Friday ends the run", async () => {
     const storage = new MemoryStorage();
     await saveProgress(storage, ID, { ...emptyProgress(), ep: 10 });
@@ -78,9 +78,9 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
     const warn = (text: string): void => {
       warnings.push(text);
     };
-    const scenario = demoScenario("alice");
-    const progress = runProgress(storage, warn, { id: ID, variant: "alice" });
-    const g = new Playtest(scenario, { seed: SEED, progress });
+    const world = demoWorld("alice");
+    const progress = runProgress(storage, warn, { id: ID, scenario: "alice" });
+    const g = new Playtest(world, { seed: SEED, progress });
 
     /** Checks what the day end stored. */
     const expectSaved = async (day: number): Promise<void> => {
@@ -93,7 +93,7 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
     // Monday: a talk task, a work talk that backfires, a social test and a quiz.
     expect(g.state()).toMatchObject({ day: MON, minute: 540, roomId: START_ROOM });
     expect(g.accept("mon-talk")?.status).toBe("active");
-    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    expect(g.walkToColleague("devon-at-office")).toBe(true);
     const talk = g.talkTo("devon-at-office");
     expect(g.run.confirmTalk("mon-talk")).toBe(true);
     const bold = talk?.prompt?.choices.find((c) => c.id === "bold");
@@ -101,7 +101,7 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
     expect(g.run.reputation).toBeLessThanOrEqual(45); // opens Mira's fetch offer on Tuesday
     expect(g.run.socialQuestion("devon-at-office")).toBeDefined();
     expect(g.run.testSocial("devon-at-office", 0)?.source).toBe("test");
-    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    expect(g.walkToColleague("mira-at-office")).toBe(true);
     g.answerTrivia(g.accept(g.talkTo("mira-at-office")?.offer?.id ?? "")?.id ?? "");
     const monday = finishDay(g, MON);
     expect(row(monday, "completed").values[MON]).toBe(2);
@@ -112,13 +112,13 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
 
     // Tuesday: the fetch task, and one AI reply.
     startDay(g, TUE);
-    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    expect(g.walkToColleague("mira-at-office")).toBe(true);
     const offer = g.talkTo("mira-at-office")?.offer;
     expect(offer?.task.id).toBe("deliver-notebook");
     const fetch = g.accept(offer?.id ?? "")?.id ?? "";
     expect(g.walkToPickup("break-shelf")).toBe(true);
     expect(g.pickUp("break-shelf")?.map((a) => a.id)).toEqual([fetch]);
-    expect(g.walkToCoworker("mira-at-office")).toBe(true);
+    expect(g.walkToColleague("mira-at-office")).toBe(true);
     expect(g.run.turnIn("mira-at-office").map((a) => a.id)).toEqual([fetch]);
     g.aiReply();
     const tuesday = finishDay(g, TUE);
@@ -129,7 +129,7 @@ describe("Full Scenario Test, Monday to Friday as Alice (#101)", () => {
     startDay(g, WED);
 
     // Wednesday: a task from Devon.
-    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    expect(g.walkToColleague("devon-at-office")).toBe(true);
     g.answerTrivia(g.accept(g.talkTo("devon-at-office")?.offer?.id ?? "")?.id ?? "");
     const wednesday = finishDay(g, WED);
     expect(row(wednesday, "completed").values.slice(0, 3)).toEqual([2, 1, 1]);

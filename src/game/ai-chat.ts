@@ -1,6 +1,6 @@
 import type { LlmMessage } from "../core";
-import { formatDeadline, type Scenario, type WorkWeekRun } from "../workweek";
-import { assistantMessages, type GameStateContext, type WorldContext } from "./llm-context";
+import { formatDeadline, type World, type WorkWeekRun } from "../workweek";
+import { assistantMessages, type GameStateContext, type OfficeContext } from "./llm-context";
 
 /** Last events given to the assistant. */
 const RECENT_EVENTS = 5;
@@ -16,29 +16,26 @@ export interface AiLine {
 
 /** What the assistant's prompt reads, taken fresh at each send. */
 export interface AiContext {
-  readonly world: WorldContext;
+  readonly office: OfficeContext;
   readonly state: GameStateContext;
 }
 
 /** Day and time and who the player is: the base of every LLM prompt (items 18 and 19). */
-export function worldContext(
-  scenario: Scenario | undefined,
-  minute: number | undefined,
-): WorldContext {
-  const p = scenario?.variant?.player;
+export function officeContext(world: World | undefined, minute: number | undefined): OfficeContext {
+  const p = world?.scenario?.player;
   return { minute, player: p ? { name: p.name, title: p.title } : undefined };
 }
 
-/** What the AI Chat assistant is told: the world plus tasks, EP/PP, Reputation, time and events. */
+/** What the AI Chat assistant is told: the office plus tasks, EP/PP, Reputation, time and events. */
 export function aiContext(
-  scenario: Scenario | undefined,
+  world: World | undefined,
   run: WorkWeekRun | undefined,
   events: { now(): number | undefined; entries: readonly { text: string }[] },
 ): AiContext {
   const minute = events.now();
   const dayEnd = minute === undefined ? 0 : Math.floor(minute / 1440) * 1440 + DAY_END_MINUTE;
   return {
-    world: worldContext(scenario, minute),
+    office: officeContext(world, minute),
     state: {
       tasks: (run?.activeAttempts() ?? []).map((a) => ({
         title: a.offer.task.title,
@@ -69,11 +66,11 @@ export async function askAssistant(args: {
   const ctx = args.context?.();
   const next: AiLine[] = [
     ...args.lines,
-    { role: "user", content: args.text, minute: ctx?.world.minute },
+    { role: "user", content: args.text, minute: ctx?.office.minute },
   ];
   args.onLines(next);
   const prompt: readonly LlmMessage[] = ctx
-    ? assistantMessages(ctx.world, ctx.state, next)
+    ? assistantMessages(ctx.office, ctx.state, next)
     : [
         { role: "system", content: args.fallbackSystem },
         ...next.map((l): LlmMessage => ({ role: l.role, content: l.content })),
@@ -81,6 +78,6 @@ export async function askAssistant(args: {
   const reply = await args.send(prompt, args.signal);
   args.onLines([
     ...next,
-    { role: "assistant", content: reply, minute: args.context?.().world.minute },
+    { role: "assistant", content: reply, minute: args.context?.().office.minute },
   ]);
 }

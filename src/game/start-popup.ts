@@ -18,7 +18,7 @@ export function afterFirstFrame(done: () => void): () => void {
 const DAY_START = 9 * 60;
 
 /**
- * True once a start popup may show (SCR-1500): the 3D world is drawn and, for the popup of a later
+ * True once a start popup may show (SCR-1500): the 3D office is drawn and, for the popup of a later
  * or reloaded `day`, the clock has reached that morning and the night's fade is over.
  */
 export function startPopupReady(

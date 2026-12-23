@@ -1,5 +1,5 @@
 /**
- * Perks (SCR-1290): bought with a scenario's banked EP and equipped one per tier. The scenario's
+ * Perks (SCR-1290): bought with a world's banked EP and equipped one per tier. The world's
  * Perks element (`9to5-perks`) says which are offered and what they cost; this file is what each
  * one is called and which run rules it changes.
  */
@@ -19,9 +19,9 @@ export const PERK_THEME_NAMES: Readonly<Record<PerkTheme, string>> = {
 };
 /** The tiers, cheapest first. */
 export const PERK_TIERS: readonly PerkTier[] = [1, 2, 3];
-/** The price of a perk the scenario does not price itself. */
+/** The price of a perk the world does not price itself. */
 export const PERK_COSTS: Readonly<Record<PerkTier, number>> = { 1: 25, 2: 50, 3: 100 };
-/** The share of a finished week's EP added on top, when the scenario does not say. */
+/** The share of a finished week's EP added on top, when the world does not say. */
 export const DEFAULT_FINISH_BONUS = 0.2;
 
 const perk = (theme: PerkTheme, tier: PerkTier, icon: string, name: string, text: string) => ({
@@ -82,7 +82,7 @@ export const PERKS = {
     2,
     "💬",
     "Early Word",
-    "The People directory shows what each coworker offers today.",
+    "The People directory shows what each colleague offers today.",
   ),
   "treasure-sense": perk(
     "knowledge",
@@ -140,14 +140,14 @@ export const PERKS = {
     1,
     "📣",
     "Projecting Voice",
-    "Chat reaches anyone within 4 m, in any direction and through walls. Click coworkers from 4 m.",
+    "Chat reaches anyone within 4 m, in any direction and through walls. Click colleagues from 4 m.",
   ),
   "people-greeter": perk(
     "people",
     1,
     "👋",
     "People Greeter",
-    "A button in the People directory walks you to a coworker.",
+    "A button in the People directory walks you to a colleague.",
   ),
   "thick-skin": perk("people", 3, "🛡️", "Thick Skin", "Reputation losses are halved."),
   networker: perk(
@@ -155,7 +155,7 @@ export const PERKS = {
     3,
     "🔗",
     "Networker",
-    "Each coworker's social question counts 4 times a run, not 3.",
+    "Each colleague's social question counts 4 times a run, not 3.",
   ),
 } as const;
 
@@ -167,7 +167,7 @@ export const PERK_IDS = Object.keys(PERKS) as readonly PerkId[];
 /** True for a perk the game knows. */
 export const isPerkId = (id: string): id is PerkId => Object.hasOwn(PERKS, id);
 
-/** `9to5-perks`: whether a variant has perks, and which. */
+/** `9to5-perks`: whether a scenario has perks, and which. */
 export interface PerksConfig {
   readonly format: "9to5-perks";
   readonly version: 1;
@@ -184,7 +184,7 @@ export interface PerksConfig {
   }[];
 }
 
-/** A perk as a scenario offers it. */
+/** A perk as a world offers it. */
 export interface OfferedPerk {
   readonly id: PerkId;
   readonly name: string;
@@ -195,7 +195,7 @@ export interface OfferedPerk {
   readonly cost: number;
 }
 
-/** The perks a config lists, in catalog order, with the scenario's names and prices. */
+/** The perks a config lists, in catalog order, with the world's names and prices. */
 export function offeredPerks(config: PerksConfig | undefined): readonly OfferedPerk[] {
   if (!config) return [];
   const listed = new Map((config.perks ?? PERK_IDS.map((id) => ({ id }))).map((p) => [p.id, p]));
@@ -230,7 +230,7 @@ export function activePerks(
 }
 
 /**
- * The most EP a scenario's pool holds, spent and unspent together: the price of every perk it
+ * The most EP a world's pool holds, spent and unspent together: the price of every perk it
  * sells. Undefined when it sells none, so the pool has no limit.
  */
 export function epCap(config: PerksConfig | undefined): number | undefined {

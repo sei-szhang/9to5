@@ -1,0 +1,67 @@
+{
+  "format": "9to5-world",
+  "version": 3,
+  "name": "Full World Test",
+  "description": "The synthetic Full World Test: a small two-floor office with colleagues, tasks, mail, a quiz and a Sudoku, played over Monday to Friday.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; no real floor plan or people).",
+  "created": "2026-12-18",
+  "modified": "2026-12-23T04:59:00.000Z",
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "imageBank": "lib/image-bank.json",
+    "audioBank": "lib/audio-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "socialQuestionBank": "lib/social-question-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json",
+    "puzzleBanks": [
+      {
+        "gameType": "sudoku-4x4",
+        "file": "lib/sudoku-puzzles-bank.json"
+      },
+      {
+        "gameType": "inbox-sort",
+        "file": "lib/inbox-sort-puzzles-bank.json"
+      },
+      {
+        "gameType": "cable-connect",
+        "file": "lib/cable-connect-puzzles-bank.json"
+      },
+      {
+        "gameType": "stapler-timing",
+        "file": "lib/stapler-timing-puzzles-bank.json"
+      },
+      {
+        "gameType": "spreadsheet-sum",
+        "file": "lib/spreadsheet-sum-puzzles-bank.json"
+      },
+      {
+        "gameType": "meeting-memory",
+        "file": "lib/meeting-memory-puzzles-bank.json"
+      },
+      {
+        "gameType": "copier-jam",
+        "file": "lib/copier-jam-puzzles-bank.json"
+      },
+      {
+        "gameType": "coffee-run",
+        "file": "lib/coffee-run-puzzles-bank.json"
+      },
+      {
+        "gameType": "spot-the-typo",
+        "file": "lib/spot-the-typo-puzzles-bank.json"
+      },
+      {
+        "gameType": "calendar-tetris",
+        "file": "lib/calendar-tetris-puzzles-bank.json"
+      }
+    ]
+  },
+  "scenarios": "cfg/scenarios.json",
+  "characters": "cfg/characters.json"
+}

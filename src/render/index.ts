@@ -1,4 +1,4 @@
-/** Public API of `render`: Three.js scene from `world` geometry, camera, cutaway, minimap (doc 07). */
+/** Public API of `render`: Three.js scene from `office` geometry, camera, cutaway, minimap (doc 07). */
 export {
   createRenderer,
   type FirstPersonCamera,
@@ -36,12 +36,12 @@ export {
   type SceneHit,
 } from "./picking";
 export {
-  type CoworkerVisual,
+  type ColleagueVisual,
   type FurnishingVisual,
   type SceneDecor,
   type SurfaceFinishes,
 } from "./furnishings";
-export type { CoworkerBadge } from "./badge";
+export type { ColleagueBadge } from "./badge";
 export type { OverheadMark, Usable } from "./use-marks";
 export { COMPUTER_CALL } from "./use-marks";
 export type { PictureVisual } from "./pictures";

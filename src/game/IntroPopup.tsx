@@ -8,10 +8,10 @@ import { weekdayName } from "./Scorecard";
 
 /**
  * The popup shown when a run starts: the first day's objectives and the first-time help line. Who
- * you are and the story are in the variant popup before it (SCR-532).
+ * you are and the story are in the scenario popup before it (SCR-532).
  */
 export function IntroPopup(props: {
-  /** The scenario's name. */
+  /** The world's name. */
   readonly title: string;
   /** The first day's objectives, when the first day has some (SCR-531). */
   readonly objectives?: DayReport | undefined;

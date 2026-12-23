@@ -12,7 +12,7 @@ export const PICTURES = [
   },
   {
     file: "docs/manual/screenshots/start-popup.webp",
-    shows: "The start popup: avatars, variants and details",
+    shows: "The start popup: characters, scenarios and details",
     usedIn: ["docs/manual/user-manual.md"],
     take: "start-popup",
   },
@@ -59,10 +59,10 @@ export const PICTURES = [
     take: "tasks",
   },
   {
-    file: "docs/manual/screenshots/coworker.webp",
-    shows: "A coworker's work talk",
+    file: "docs/manual/screenshots/colleague.webp",
+    shows: "A colleague's work talk",
     usedIn: ["docs/manual/user-manual.md", "src/game/HelpApp.tsx"],
-    take: "coworker",
+    take: "colleague",
   },
   {
     file: "docs/manual/screenshots/people.webp",
@@ -84,7 +84,7 @@ export const PICTURES = [
   },
   {
     file: "docs/manual/screenshots/editor.webp",
-    shows: "The Scenario Editor",
+    shows: "The World Editor",
     usedIn: ["docs/manual/user-manual.md"],
     take: "editor",
   },
@@ -101,10 +101,10 @@ export const PICTURES = [
     take: "ui/play-lobby",
   },
   {
-    file: "docs/spec/ui/variant-popup.jpg",
-    shows: "The variant popup (style guide)",
+    file: "docs/spec/ui/scenario-popup.jpg",
+    shows: "The scenario popup (style guide)",
     usedIn: ["docs/spec/09-ui-style-guide.md"],
-    take: "ui/variant-popup",
+    take: "ui/scenario-popup",
   },
   {
     file: "docs/spec/ui/play-hud.jpg",
@@ -137,27 +137,27 @@ export const PICTURES = [
     take: "ui/phone-hud",
   },
   {
-    file: "docs/spec/ui/scenario-inspector.jpg",
-    shows: "The Scenario Inspector (style guide)",
+    file: "docs/spec/ui/world-inspector.jpg",
+    shows: "The World Inspector (style guide)",
     usedIn: ["docs/spec/09-ui-style-guide.md"],
-    take: "ui/scenario-inspector",
+    take: "ui/world-inspector",
   },
   {
-    file: "docs/spec/ui/scenario-editor.jpg",
-    shows: "The Scenario Editor (style guide)",
+    file: "docs/spec/ui/world-editor.jpg",
+    shows: "The World Editor (style guide)",
     usedIn: ["docs/spec/09-ui-style-guide.md"],
-    take: "ui/scenario-editor",
+    take: "ui/world-editor",
   },
   {
     file: "src/app/welcome/team.webp",
-    shows: "The Launch Week team behind the welcome words",
+    shows: "The Topple & Co. team behind the welcome words",
     usedIn: ["src/app/welcome/WelcomeScreen.tsx"],
-    byHand: "A stored render of Launch Week with names and marks hidden; no tool retakes it.",
+    byHand: "A stored render of Topple & Co. with names and marks hidden; no tool retakes it.",
   },
   {
     file: "src/app/welcome/team-narrow.webp",
     shows: "The same for a tall screen",
     usedIn: ["src/app/welcome/WelcomeScreen.tsx"],
-    byHand: "A stored render of Launch Week with names and marks hidden; no tool retakes it.",
+    byHand: "A stored render of Topple & Co. with names and marks hidden; no tool retakes it.",
   },
 ];

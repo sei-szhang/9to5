@@ -1,22 +1,22 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadPackage, WorkWeekRun, type ScenarioFiles } from "../../src/workweek";
+import { loadPackage, WorkWeekRun, type WorldFiles } from "../../src/workweek";
 
-const DIR = "content/test/full-scenario-test/";
-let cached: ScenarioFiles | undefined;
-function files(): ScenarioFiles {
+const DIR = "content/test/full-world-test/";
+let cached: WorldFiles | undefined;
+function files(): WorldFiles {
   if (cached) return cached;
   const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "full-scenario-test.scnr",
+    "full-world-test.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
     },
   );
-  if (!r.scenario) throw new Error("fixture");
-  cached = r.scenario.files;
+  if (!r.world) throw new Error("fixture");
+  cached = r.world.files;
   return cached;
 }
 const MON = 0;
@@ -68,7 +68,7 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     expect(run.respondToInvitation("wed-planning", false)).toBe(false);
   });
 
-  it("invites by mail to a meeting that no email or coworker offers", () => {
+  it("invites by mail to a meeting that no email or colleague offers", () => {
     const run = new WorkWeekRun(files(), PLANNING_SEED);
     expect(run.meeting("thu-review")?.automatic).toBe(true);
     const fresh = run.advance(THU, 9 * 60 + 30);
@@ -77,7 +77,7 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     expect(run.calendar(THU)[0]?.state.acceptedFrom).toBe("Calendar");
   });
 
-  it("takes an invitation from the coworker who offers it", () => {
+  it("takes an invitation from the colleague who offers it", () => {
     const run = new WorkWeekRun(files(), PLANNING_SEED);
     run.advance(MON, 9 * 60);
     expect(run.invitations()).toEqual([]);

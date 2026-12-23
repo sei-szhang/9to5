@@ -26,7 +26,7 @@ import { Clock, TimeUp } from "./Clock";
 import { GameResult } from "./Minigame";
 
 /**
- * One puzzle of a bank, played outside a run for the Scenario Editor (SCR-651): the game's own
+ * One puzzle of a bank, played outside a run for the World Editor (SCR-651): the game's own
  * screen, with Help to try at no cost and Restart for another shuffle. Give it a `key` per puzzle.
  */
 export function PuzzlePreview(props: {

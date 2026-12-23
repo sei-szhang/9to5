@@ -123,7 +123,7 @@ export const poiSchema = z.strictObject({
 
 /**
  * Column, shaft, stair treads or fixture (`ObstacleSpec`). `furnishing` is a Work Week furnishing
- * or coworker footprint: it blocks movement but is drawn by the furnishing layer (SCR-033).
+ * or colleague footprint: it blocks movement but is drawn by the furnishing layer (SCR-033).
  */
 export const obstacleSchema = z.strictObject({
   ...elementMeta,

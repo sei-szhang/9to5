@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bankingText, finishDay, type DayEndInfo } from "../../src/game/day-end";
 import { RunStats } from "../../src/game/run-stats";
 import { bestChoice, loadPackage, nextStep, type WorkWeekRun } from "../../src/workweek";
-import { testScenario } from "../helpers/test-scenario";
+import { testWorld } from "../helpers/test-world";
 import { Playtest } from "../helpers/playtest";
 import { readFileSync } from "node:fs";
 
@@ -20,8 +20,8 @@ function riskiest(g: Playtest): string {
 /** A run on the first seed where Sam's riskiest answer backfires. */
 function failRun(): Playtest {
   for (let seed = 1; seed < 50; seed += 1) {
-    const g = new Playtest(testScenario(ID), { seed });
-    expect(g.walkToCoworker(SAM)).toBe(true);
+    const g = new Playtest(testWorld(ID), { seed });
+    expect(g.walkToColleague(SAM)).toBe(true);
     if (g.run.answerPrompt(SAM, riskiest(g))?.won === false) return g;
   }
   throw new Error("No seed backfires.");
@@ -29,7 +29,7 @@ function failRun(): Playtest {
 
 describe("Test: Minimum Reputation (SCR-1450)", () => {
   it("starts above the minimum and is not lost", () => {
-    const g = new Playtest(testScenario(ID));
+    const g = new Playtest(testWorld(ID));
     expect(g.run.minReputation).toBe(30);
     expect(g.run.reputation).toBe(33);
     expect(g.run.belowMinimum).toBe(false);
@@ -45,7 +45,7 @@ describe("Test: Minimum Reputation (SCR-1450)", () => {
   });
 
   it("banks no EP for the day, keeps no next morning, and a save undoes it", async () => {
-    const fresh = new Playtest(testScenario(ID)).run.snapshot();
+    const fresh = new Playtest(testWorld(ID)).run.snapshot();
     const g = failRun();
     const saved: number[] = [];
     let info: DayEndInfo | undefined;
@@ -73,23 +73,23 @@ describe("Test: Minimum Reputation (SCR-1450)", () => {
   });
 
   it("auto play takes the answer least likely to lose the run", () => {
-    const g = new Playtest(testScenario(ID));
-    g.walkToCoworker(SAM);
+    const g = new Playtest(testWorld(ID));
+    g.walkToColleague(SAM);
     const view = g.talkTo(SAM);
     const best = view?.prompt && bestChoice(g.run, view.prompt, view.promptOdds);
     expect(best?.risk).toBe(0);
   });
 
-  it("reports an avatar that would start below the minimum", () => {
+  it("reports a character that would start below the minimum", () => {
     const dir = `content/test/${ID}/`;
     const load = loadPackage(
       (n) => {
         const doc = JSON.parse(readFileSync(dir + n, "utf8")) as Record<string, unknown>;
-        if (n !== "cfg/variants.json") return doc;
-        const [v] = doc.variants as object[];
-        return { ...doc, variants: [{ ...v, minReputation: 40 }] };
+        if (n !== "cfg/scenarios.json") return doc;
+        const [v] = doc.scenarios as object[];
+        return { ...doc, scenarios: [{ ...v, minReputation: 40 }] };
       },
-      `${ID}.scnr`,
+      `${ID}.world`,
       {
         asset: (p) => new Uint8Array(readFileSync(dir + p)),
         now: "2000-01-01T00:00:00.000Z",
@@ -102,7 +102,7 @@ describe("Test: Minimum Reputation (SCR-1450)", () => {
 
 /** A run whose answer lands exactly on the minimum. */
 function runAt(minimum: number): WorkWeekRun {
-  const g = new Playtest(testScenario(ID));
+  const g = new Playtest(testWorld(ID));
   const run = g.run as unknown as { changeReputation: (n: number) => void };
   // Called on the run: the method reads its own state.
   run.changeReputation(minimum - g.run.reputation);

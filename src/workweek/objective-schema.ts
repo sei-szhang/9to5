@@ -2,11 +2,11 @@ import { z } from "zod";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
 
 /**
- * The daily objectives and starting values of a variant (SCR-530, docs/spec/04-scenario-format.md), part
- * of the variants file. Every part is optional: a variant without them plays as before.
+ * The daily objectives and starting values of a scenario (SCR-530, docs/spec/04-world-format.md), part
+ * of the scenarios file. Every part is optional: a scenario without them plays as before.
  */
 
-/** The authored difficulty ratings of a variant. */
+/** The authored difficulty ratings of a scenario. */
 export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
 
 const DAYS = ["mon", "tue", "wed", "thu", "fri"] as const;
@@ -84,14 +84,14 @@ const day = z
     path: ["pick"],
   });
 
-/** `objectives` of a variant: at most one entry per weekday. */
+/** `objectives` of a scenario: at most one entry per weekday. */
 export const objectiveDays = z
   .array(day)
   .refine((days) => new Set(days.map((d) => d.day)).size === days.length, {
     error: "Each day may appear once.",
   });
 
-/** `start` of a variant: values the run starts with. */
+/** `start` of a scenario: values the run starts with. */
 export const startValues = z.strictObject({
   reputation: z.number().min(0).optional(),
   social: z
@@ -104,7 +104,7 @@ export const startValues = z.strictObject({
     .optional(),
 });
 
-/** `carryOver` of a variant: part of a day's PP above its goal comes off the next day's goal. */
+/** `carryOver` of a scenario: part of a day's PP above its goal comes off the next day's goal. */
 export const carryOver = z.strictObject({
   /** The share of the extra PP that carries over. */
   percent: z.number().int().min(1).max(100),

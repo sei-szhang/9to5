@@ -4,8 +4,8 @@ import type {
   FurnishingDefinition,
   FurnishingPlacement,
   Pt,
-  ScenarioFiles,
-  ScenarioProblem,
+  WorldFiles,
+  WorldProblem,
 } from "./types";
 
 /** A placement resolved in plan meters (scale 1), before the world scale. */
@@ -156,17 +156,17 @@ function distanceToQuad(p: Vec2, quad: readonly Vec2[]): number {
 
 /**
  * Resolves the layout and checks each footprint against its room polygon, the other solid
- * footprints and door clearance (docs/spec/04-scenario-format.md, "Fit"). A placement that does
+ * footprints and door clearance (docs/spec/04-world-format.md, "Fit"). A placement that does
  * not fit is reported, never moved.
  */
 export function resolveLayout(
-  files: ScenarioFiles,
+  files: WorldFiles,
   plan: Blueprint,
-): { readonly furnishings: readonly Furnishing[]; readonly problems: readonly ScenarioProblem[] } {
+): { readonly furnishings: readonly Furnishing[]; readonly problems: readonly WorldProblem[] } {
   const file = files.setup.files.furnishingLayout;
   const defs = new Map(files.furnishingBank.definitions.map((d) => [d.id, d]));
   const floors = new Map(plan.floors.map((f) => [f.id, f]));
-  const problems: ScenarioProblem[] = [];
+  const problems: WorldProblem[] = [];
   const furnishings: Furnishing[] = [];
   for (const p of files.furnishingLayout.placements) {
     const def = defs.get(p.furnishingId);
@@ -197,7 +197,7 @@ export function approachPoint(f: Furnishing): Vec2 {
   return [f.center[0] + o[0], f.center[1] + o[1]];
 }
 
-function checkOverlaps(file: string, items: readonly Furnishing[], out: ScenarioProblem[]): void {
+function checkOverlaps(file: string, items: readonly Furnishing[], out: WorldProblem[]): void {
   const solids = items.filter((f) => f.def.solid);
   solids.forEach((a, i) => {
     for (const b of solids.slice(i + 1)) {

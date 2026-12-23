@@ -29,7 +29,7 @@ export interface DoorBlocker {
 
 /**
  * Locks and starting door positions (SCR-201), kept by the Work Week run. Only the player is held
- * back: walking coworkers have keys.
+ * back: walking colleagues have keys.
  */
 export interface SimAccess {
   /** Changes whenever a lock opens. */

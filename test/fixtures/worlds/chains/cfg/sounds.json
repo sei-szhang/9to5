@@ -1,0 +1,23 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "test-epics-sounds",
+  "buildingId": "fb-full-world-test",
+  "music": {
+    "default": "game-first-light",
+    "floors": [
+      {
+        "floorId": "f1-floor",
+        "clipId": "game-first-light"
+      },
+      {
+        "floorId": "f2-floor",
+        "clipId": "game-desk-bell-routine"
+      },
+      {
+        "floorId": "f3-floor",
+        "clipId": "game-before-the-first-cup"
+      }
+    ]
+  }
+}

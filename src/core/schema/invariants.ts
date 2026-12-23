@@ -16,7 +16,7 @@ export interface BuildingIssue {
   readonly elementId?: string;
 }
 
-/** Optional checks that need derived models (`world`), injected by the caller. */
+/** Optional checks that need derived models (`office`), injected by the caller. */
 export interface InvariantOptions {
   /** True when the pixel position is walkable on the floor. Without it, a geometric approximation is used. */
   readonly isWalkable?: (floorId: string, position: Vec2) => boolean;

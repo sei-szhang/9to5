@@ -52,7 +52,7 @@ import {
   type RoomViews,
 } from "./furnishings";
 import { seesFigure } from "./sight";
-import type { CoworkerBadge } from "./badge";
+import type { ColleagueBadge } from "./badge";
 import { drawSpeech } from "./speech";
 
 /** Graphics presets (doc 07 §9). */
@@ -132,7 +132,7 @@ export interface RenderHandle {
   setConnectorStates(states: ReadonlyMap<string, ConnectorState>): void;
   /** Closed rooms whose contents are hidden: props are hidden and the floor is shaded (SCR-031). */
   setHiddenRooms(hidden: ReadonlySet<string>): void;
-  /** Work Week furnishings, coworkers and finishes (SCR-033); call before the first floor loads. */
+  /** Work Week furnishings, colleagues and finishes (SCR-033); call before the first floor loads. */
   setDecor(decor: SceneDecor): void;
   /** The items that get an exclamation mark overhead; call before the first floor loads. */
   setUsables(items: readonly Usable[]): void;
@@ -144,15 +144,15 @@ export interface RenderHandle {
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
   /** The weekday (0 = Monday): pictures and furnishings can be there on some days only (SCR-1062). */
   setDay(day: number): void;
-  /** Ids of the coworkers whose overhead label is shown. */
-  labelledCoworkers(): string[];
+  /** Ids of the colleagues whose overhead label is shown. */
+  labelledColleagues(): string[];
   /** How many windows the loaded floor draws (SCR-180). */
   windowCount(): number;
   /** How many pictures the loaded floor draws (SCR-550). */
   pictureCount(): number;
-  /** What each coworker's badge shows (undefined hides it). */
-  setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void;
-  /** A chat bubble over the player (`"player"`) or a coworker id; undefined clears it. */
+  /** What each colleague's badge shows (undefined hides it). */
+  setColleagueBadges(badges: ReadonlyMap<string, ColleagueBadge | undefined>): void;
+  /** A chat bubble over the player (`"player"`) or a colleague id; undefined clears it. */
   setSpeech(who: string, text: string | undefined): void;
   /** Shows the flashing chat triangle on the ground (undefined hides it); round-3 item 17. */
   setChatCone(cone: ChatConeShape | undefined): void;
@@ -493,7 +493,7 @@ class ThreeRenderer implements RenderHandle {
     this.frameMs = performance.now() - start;
   }
 
-  /** First person shows a coworker's labels only while the eye can see them (SCR-630). */
+  /** First person shows a colleague's labels only while the eye can see them (SCR-630). */
   private updateSight(): void {
     const walls = this.walls;
     if (!this.firstPerson || !walls) {
@@ -509,7 +509,7 @@ class ThreeRenderer implements RenderHandle {
     this.furnish.setSight((x, z) => seesFigure(scene, this.camera.position, x, z));
   }
 
-  labelledCoworkers(): string[] {
+  labelledColleagues(): string[] {
     return this.furnish.labelled();
   }
 
@@ -631,7 +631,7 @@ class ThreeRenderer implements RenderHandle {
     // Finishes apply to floors loaded from now on; GLB furnishings appear once parsed.
     void this.furnish.setDecor(decor);
     if (decor.playerLook) {
-      // The player's look comes with the variant: swap the figure for one that matches.
+      // The player's look comes with the scenario: swap the figure for one that matches.
       const old = this.player;
       this.player = new Character(decor.playerLook, PALETTE.accent, this.playerMood);
       this.player.root.visible = old.root.visible;
@@ -642,7 +642,7 @@ class ThreeRenderer implements RenderHandle {
     }
   }
 
-  setCoworkerBadges(badges: ReadonlyMap<string, CoworkerBadge | undefined>): void {
+  setColleagueBadges(badges: ReadonlyMap<string, ColleagueBadge | undefined>): void {
     this.furnish.setBadges(badges);
   }
 

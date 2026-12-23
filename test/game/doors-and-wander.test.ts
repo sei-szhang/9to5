@@ -5,13 +5,13 @@ import { concealed } from "../../src/render/furnishings";
 import { dotsAlong } from "../../src/render/path-dots";
 import { AccessState, Walkers } from "../../src/workweek";
 import { buildFloorModel, FloorModelCache, roomAt } from "../../src/world";
-import { testScenario } from "../helpers/test-scenario";
+import { testWorld } from "../helpers/test-world";
 
-describe("wandering coworkers (SCR-976)", () => {
+describe("wandering colleagues (SCR-976)", () => {
   it("strolls about their own room and never leaves it", () => {
-    const { world } = testScenario("test-npc-walking");
-    const walkers = new Walkers(world.coworkers, 5);
-    const models = new FloorModelCache(world.spec);
+    const { office } = testWorld("test-npc-walking");
+    const walkers = new Walkers(office.colleagues, 5);
+    const models = new FloorModelCache(office.spec);
     const pose = walkers.pose("devon-at-office")!;
     const model = models.get(pose.floorId);
     const home = pose.position;
@@ -30,9 +30,9 @@ describe("wandering coworkers (SCR-976)", () => {
 });
 
 describe("doors the player knows about (SCR-971, SCR-974, SCR-975)", () => {
-  const scenario = testScenario("test-locked-doors");
-  const model = buildFloorModel(scenario.world.spec, "f1-floor");
-  const access = () => new AccessState(scenario.files.access, scenario.files.taskBank, new Map());
+  const world = testWorld("test-locked-doors");
+  const model = buildFloorModel(world.office.spec, "f1-floor");
+  const access = () => new AccessState(world.files.access, world.files.taskBank, new Map());
 
   it("frames a locked door red only once it was come across", () => {
     const discovery = new Discovery();
@@ -64,19 +64,19 @@ describe("doors the player knows about (SCR-971, SCR-974, SCR-975)", () => {
   });
 
   it("paints the doors the finishes name", () => {
-    expect(scenario.finishes.doors.get("f1-door-copy")).toBe("#2F6F8F");
+    expect(world.finishes.doors.get("f1-door-copy")).toBe("#2F6F8F");
   });
 });
 
 describe("stairs icons (SCR-972)", () => {
   it("colors a ring only after the player reached the landing", () => {
-    const { world } = testScenario("test-locked-floors");
-    const model = buildFloorModel(world.spec, "f1-floor");
+    const { office } = testWorld("test-locked-floors");
+    const model = buildFloorModel(office.spec, "f1-floor");
     const discovery = new Discovery();
-    expect(connectorStates(discovery, undefined, world.spec, model).size).toBe(0);
+    expect(connectorStates(discovery, undefined, office.spec, model).size).toBe(0);
     const [zone] = model.connectors;
     discovery.encounter([landingKey("f1-floor", zone!.connectorId)]);
-    expect(connectorStates(discovery, undefined, world.spec, model).get(zone!.connectorId)).toBe(
+    expect(connectorStates(discovery, undefined, office.spec, model).get(zone!.connectorId)).toBe(
       "open",
     );
   });

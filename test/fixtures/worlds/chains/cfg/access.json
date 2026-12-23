@@ -1,0 +1,19 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "id": "test-epics-access",
+  "buildingId": "fb-full-world-test",
+  "doors": [
+    {
+      "connectionId": "f1-door-storage",
+      "state": "closed",
+      "access": "locked"
+    }
+  ],
+  "floors": [
+    {
+      "floorId": "f2-floor",
+      "accessible": false
+    }
+  ]
+}

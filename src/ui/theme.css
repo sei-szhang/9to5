@@ -55,7 +55,7 @@
   --color-heading: #1f4e79;
   /* How far a label's own color is lightened to read on the surface. */
   --label-lift: 0%;
-  /* Scenario sections: light blue, light green, light orange. */
+  /* World sections: light blue, light green, light orange. */
   --color-blueprint: #cfe6fb;
   --color-manifest: #d5efd2;
   --color-library: #ffe0bd;

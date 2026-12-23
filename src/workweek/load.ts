@@ -2,13 +2,13 @@ import { upgradeAxisNames } from "./axis-names";
 import { checkDocument } from "./schemas";
 import { moduleSchemaName } from "./minigames";
 import type { LoadList } from "./package";
-import type { ScenarioFiles, ScenarioPaths, ScenarioProblem, Setup } from "./types";
+import type { WorldFiles, WorldPaths, WorldProblem, Setup } from "./types";
 
-/** Reads a file by its path in the scenario folder; undefined when it is missing. */
+/** Reads a file by its path in the world folder; undefined when it is missing. */
 export type FileReader = (name: string) => unknown;
 
 /** The setup's file slots, their formats and (for puzzle banks) the game type schema. */
-const SLOTS: readonly (readonly [keyof ScenarioPaths, string])[] = [
+const SLOTS: readonly (readonly [keyof WorldPaths, string])[] = [
   ["furnishingBank", "9to5-furnishing-bank"],
   ["furnishingLayout", "9to5-furnishing-layout"],
   ["peopleBank", "9to5-people-bank"],
@@ -20,7 +20,7 @@ const SLOTS: readonly (readonly [keyof ScenarioPaths, string])[] = [
   ["rules", "9to5-gameplay-rules"],
 ];
 
-/** The files a variant may leave out; a slot it does not name stays undefined. */
+/** The files a scenario may leave out; a slot it does not name stays undefined. */
 const OPTIONAL_SLOTS: typeof SLOTS = [
   ["finishes", "9to5-building-finishes"],
   ["access", "9to5-access"],
@@ -35,19 +35,19 @@ const OPTIONAL_SLOTS: typeof SLOTS = [
   ["sounds", "9to5-sound-layout"],
 ];
 
-/** Result of {@link loadScenarioFiles}: the files when every schema check passed. */
+/** Result of {@link loadWorldFiles}: the files when every schema check passed. */
 export interface LoadedFiles {
-  readonly files: ScenarioFiles | undefined;
+  readonly files: WorldFiles | undefined;
   /** The blueprint document named by the setup (checked by the blueprint validator). */
   readonly blueprint: unknown;
-  readonly problems: readonly ScenarioProblem[];
+  readonly problems: readonly WorldProblem[];
 }
 
 function read(
   reader: FileReader,
   name: string,
   format: string,
-  problems: ScenarioProblem[],
+  problems: WorldProblem[],
   extra?: string,
 ): unknown {
   const doc = upgradeAxisNames(reader(name));
@@ -61,12 +61,12 @@ function read(
 }
 
 /**
- * Loads a variant's setup and every file its list names (from the `.scnr` package), plus the
+ * Loads a scenario's setup and every file its list names (from the `.world` package), plus the
  * optional building finishes, Access element and decoration bank, checking each against its JSON schema
- * (docs/spec/04-scenario-format.md). Problems name files by their path in the folder.
+ * (docs/spec/04-world-format.md). Problems name files by their path in the folder.
  */
-export function loadScenarioFiles(reader: FileReader, list: LoadList): LoadedFiles {
-  const problems: ScenarioProblem[] = [];
+export function loadWorldFiles(reader: FileReader, list: LoadList): LoadedFiles {
+  const problems: WorldProblem[] = [];
   const { paths } = list;
   const setupDoc = read(reader, paths.setup, "9to5-setup", problems) as
     Omit<Setup, "files" | "puzzleBanks"> | undefined;
@@ -100,9 +100,9 @@ export function loadScenarioFiles(reader: FileReader, list: LoadList): LoadedFil
   const setup: Setup = { ...setupDoc, files: paths, puzzleBanks: list.puzzleBanks };
   return {
     files: {
-      ...(docs as Omit<ScenarioFiles, "setup" | "puzzleBanks">),
+      ...(docs as Omit<WorldFiles, "setup" | "puzzleBanks">),
       setup,
-      puzzleBanks: puzzleBanks as unknown as ScenarioFiles["puzzleBanks"],
+      puzzleBanks: puzzleBanks as unknown as WorldFiles["puzzleBanks"],
     },
     blueprint,
     problems,

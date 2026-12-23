@@ -5,12 +5,12 @@ import type { Volumes } from "../../game";
 import { epCap, offeredPerks, type PerksConfig } from "../../workweek";
 import { InfoTip, type ModalStore } from "../../ui";
 import { hrefFor, playHref } from "../router";
-import { avatarVoices } from "./hear-avatar";
+import { characterVoices } from "./hear-character";
 import { openPerkHelp } from "./PerkHelp";
 import { PerkShop, perksConfigOf } from "./PerkShop";
 import { pickRandomPlay } from "./random-play";
-import { avatarCards, variantCards } from "./variant-cards";
-import { RANDOM, VariantSelect } from "./VariantSelect";
+import { characterCards, scenarioCards } from "./scenario-cards";
+import { RANDOM, ScenarioSelect } from "./ScenarioSelect";
 import {
   EMPTY_TEXT,
   emptyProgress,
@@ -20,20 +20,20 @@ import {
   capEp,
   loadProgress,
   rowBadge,
-  scenarioFilter,
-  type ScenarioBadge,
-  type ScenarioProgress,
+  worldFilter,
+  type WorldBadge,
+  type WorldProgress,
   saveProgress,
-  ScenarioTable,
-  ScenarioToolbar,
+  WorldTable,
+  WorldToolbar,
   useStorageNews,
   SourceFilterButtons,
-  useScenarios,
-  type ScenarioSummary,
-} from "../scenarios";
+  useWorlds,
+  type WorldSummary,
+} from "../worlds";
 
 /**
- * Play lobby: a table of the scenarios under `content/` (test, premade and user) and the ones
+ * Play lobby: a table of the worlds under `content/` (test, themed and user) and the ones
  * kept in this browser. Shipped ones are read-only (FR-APP-02, SCR-014, SCR-036, SCR-042).
  */
 export function PlayLobby({
@@ -43,26 +43,26 @@ export function PlayLobby({
 }: {
   readonly storage: StoragePort;
   readonly modals: ModalStore;
-  /** Settings' volumes, for the avatar voices of character select. */
+  /** Settings' volumes, for the character voices of character select. */
   readonly volumes: () => Volumes;
 }): JSX.Element {
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
-  const filter = scenarioFilter.value;
-  const all = useScenarios(storage, version);
+  const filter = worldFilter.value;
+  const all = useWorlds(storage, version);
   const rows = filterRows(all, filter);
   const records = useRecords(storage, all);
-  const chooseVariant = useVariantPopup(storage, modals, volumes);
+  const chooseScenario = useScenarioPopup(storage, modals, volumes);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
   useStorageNews(setNote, bump, { storage, modals });
-  const cells = (row: ScenarioSummary): JSX.Element => (
-    <RowCells row={row} storage={storage} modals={modals} onPlay={chooseVariant} />
+  const cells = (row: WorldSummary): JSX.Element => (
+    <RowCells row={row} storage={storage} modals={modals} onPlay={chooseScenario} />
   );
   return (
     <div class="screen play-lobby">
-      <ScenarioToolbar onNote={setNote} onChanged={bump}>
+      <WorldToolbar onNote={setNote} onChanged={bump}>
         <button
           type="button"
           class="ui-button ui-button--primary"
@@ -72,15 +72,15 @@ export function PlayLobby({
               setNote("Random play picks from the list below, and none of it can be played.");
               return;
             }
-            chooseVariant(pick.row, RANDOM);
+            chooseScenario(pick.row, RANDOM);
           }}
         >
           Random play
         </button>
         <a class="ui-button" href={hrefFor("plans")}>
-          Open the Scenario Inspector
+          Open the World Inspector
         </a>
-      </ScenarioToolbar>
+      </WorldToolbar>
       {note ? (
         <p class="muted" aria-live="polite">
           {note}
@@ -89,14 +89,14 @@ export function PlayLobby({
       <SourceFilterButtons
         filter={filter}
         onChange={(f) => {
-          scenarioFilter.value = f;
+          worldFilter.value = f;
           setNote("");
         }}
       />
       {rows.length === 0 && all.length > 0 ? (
         <p class="muted">{EMPTY_TEXT[filter]}</p>
       ) : (
-        <ScenarioTable
+        <WorldTable
           rows={rows}
           lobby={cells}
           found={new Map([...records].map(([id, p]) => [id, p.found]))}
@@ -113,14 +113,14 @@ export function PlayLobby({
 }
 
 /**
- * Opens the variant popup of a scenario (SCR-540); starting from it goes to Play. Leaving the
+ * Opens the scenario popup of a world (SCR-540); starting from it goes to Play. Leaving the
  * lobby closes it.
  */
-function useVariantPopup(
+function useScenarioPopup(
   storage: StoragePort,
   modals: ModalStore,
   volumes: () => Volumes,
-): (row: ScenarioSummary, initial?: string) => void {
+): (row: WorldSummary, initial?: string) => void {
   const close = useRef<() => void>(undefined);
   const opening = useRef(false);
   const live = useRef(true);
@@ -134,15 +134,15 @@ function useVariantPopup(
   return (row, initial) => {
     const folder = folderById(row.id);
     const pkg = folder ? packageOf(folder) : undefined;
-    if (!folder || !pkg || pkg.variants.length === 0) {
+    if (!folder || !pkg || pkg.scenarios.length === 0) {
       location.hash = playHref(row.id);
       return;
     }
     if (opening.current) return;
     opening.current = true;
-    const cards = variantCards(pkg, (name) => folder.files.get(name));
-    const avatars = avatarCards(pkg);
-    const voices = avatarVoices(folder, pkg, volumes);
+    const cards = scenarioCards(pkg, (name) => folder.files.get(name));
+    const characters = characterCards(pkg);
+    const voices = characterVoices(folder, pkg, volumes);
     void loadProgress(storage, row.id).then(async (progress) => {
       if (!live.current) return;
       await modals.open({
@@ -153,18 +153,18 @@ function useVariantPopup(
             done(false);
           };
           return (
-            <VariantSelect
-              perksOf={(variant) =>
-                offeredPerks(perksConfigOf(pkg, (name) => folder.files.get(name), variant))
+            <ScenarioSelect
+              perksOf={(scenario) =>
+                offeredPerks(perksConfigOf(pkg, (name) => folder.files.get(name), scenario))
               }
               cards={cards}
-              avatars={avatars}
+              characters={characters}
               progress={progress}
               initial={initial ?? cards[0]?.id ?? RANDOM}
               onHear={voices.hear}
-              onStart={(id, avatar) => {
+              onStart={(id, character) => {
                 done(true);
-                location.hash = playHref(row.id, undefined, id, avatar);
+                location.hash = playHref(row.id, undefined, id, character);
               }}
             />
           );
@@ -178,14 +178,14 @@ function useVariantPopup(
 }
 
 /**
- * What each scenario remembers, read from its progress. Rows read later than the first render show
+ * What each world remembers, read from its progress. Rows read later than the first render show
  * no badge or count until theirs is known.
  */
 function useRecords(
   storage: StoragePort,
-  rows: readonly ScenarioSummary[],
-): ReadonlyMap<string, ScenarioProgress> {
-  const [map, setMap] = useState<ReadonlyMap<string, ScenarioProgress>>(new Map());
+  rows: readonly WorldSummary[],
+): ReadonlyMap<string, WorldProgress> {
+  const [map, setMap] = useState<ReadonlyMap<string, WorldProgress>>(new Map());
   const key = rows.map((r) => r.id).join("|");
   useEffect(() => {
     let live = true;
@@ -201,14 +201,14 @@ function useRecords(
   return map;
 }
 
-const BADGE_TEXT: Readonly<Record<ScenarioBadge, { icon: string; label: string; tip: string }>> = {
+const BADGE_TEXT: Readonly<Record<WorldBadge, { icon: string; label: string; tip: string }>> = {
   new: { icon: "✨", label: "New", tip: "Never played" },
   updated: { icon: "🔄", label: "Updated", tip: "Changed since you last played it" },
 };
 
-/** The New or Updated mark beside a scenario's name. */
+/** The New or Updated mark beside a world's name. */
 function BadgeIcon(props: {
-  readonly badge: ScenarioBadge | undefined;
+  readonly badge: WorldBadge | undefined;
   readonly loaded: boolean;
 }): JSX.Element | null {
   if (!props.loaded || !props.badge) return null;
@@ -222,10 +222,10 @@ function BadgeIcon(props: {
 
 /** A row's perks, if it sells any: the pool's limit and the popup that spends it. */
 function perksPopup(props: {
-  readonly row: ScenarioSummary;
+  readonly row: WorldSummary;
   readonly storage: StoragePort;
   readonly modals: ModalStore;
-  readonly onSaved: (next: ScenarioProgress) => void;
+  readonly onSaved: (next: WorldProgress) => void;
 }): {
   readonly perks: PerksConfig | undefined;
   readonly cap: number | undefined;
@@ -262,31 +262,31 @@ function perksPopup(props: {
 }
 
 /**
- * A row's Play cell (Play button; a scenario with variants asks which first), PP Record cell (best
+ * A row's Play cell (Play button; a world with scenarios asks which first), PP Record cell (best
  * PP), EP cell (the bank) and Settings cell (round-3 15 and 23, SCR-320). Deleting
- * and editing belong to the Scenario Inspector.
+ * and editing belong to the World Inspector.
  */
 function RowCells(props: {
-  readonly row: ScenarioSummary;
+  readonly row: WorldSummary;
   readonly storage: StoragePort;
   readonly modals: ModalStore;
-  readonly onPlay: (row: ScenarioSummary) => void;
+  readonly onPlay: (row: WorldSummary) => void;
 }): JSX.Element {
   const { row, storage, modals } = props;
-  const variants = row.variants;
+  const scenarios = row.scenarios;
   const [progress, setProgress] = useState(emptyProgress());
   useEffect(() => {
     let live = true;
-    if (variants.length > 0)
+    if (scenarios.length > 0)
       void loadProgress(storage, row.id).then((p) => {
         if (live) setProgress(p);
       });
     return () => {
       live = false;
     };
-  }, [row.id, variants.length]);
+  }, [row.id, scenarios.length]);
   const play = (e: Event): void => {
-    if (variants.length === 0) return;
+    if (scenarios.length === 0) return;
     e.preventDefault();
     props.onPlay(row);
   };
@@ -301,10 +301,10 @@ function RowCells(props: {
         </span>
       </td>
       <td class="scn-record scn-num" data-label="PP Record">
-        {variants.length > 0 ? <PpRecord variants={variants} progress={progress} /> : "–"}
+        {scenarios.length > 0 ? <PpRecord scenarios={scenarios} progress={progress} /> : "–"}
       </td>
       <td class="scn-ep scn-num" data-label="EP">
-        {variants.length > 0 ? String(capEp(progress, cap).ep) : "–"}
+        {scenarios.length > 0 ? String(capEp(progress, cap).ep) : "–"}
       </td>
       <td data-label="Perks">
         {perks ? (
@@ -332,25 +332,25 @@ function dateOf(iso: string): string | undefined {
   return Number.isNaN(at.getTime()) ? undefined : at.toLocaleDateString("en-CA");
 }
 
-/** The best PP of any variant, with how it was reached behind an info button (SCR-1420). */
+/** The best PP of any scenario, with how it was reached behind an info button (SCR-1420). */
 function PpRecord(props: {
-  readonly variants: ScenarioSummary["variants"];
-  readonly progress: ScenarioProgress;
+  readonly scenarios: WorldSummary["scenarios"];
+  readonly progress: WorldProgress;
 }): JSX.Element {
-  const top = props.variants
+  const top = props.scenarios
     .flatMap((v) => {
       const score = props.progress.best[v.id];
-      return score ? [{ variant: v, score }] : [];
+      return score ? [{ scenario: v, score }] : [];
     })
     .sort((a, b) => b.score.pp - a.score.pp)[0];
   if (!top) return <>–</>;
-  const { score, variant } = top;
+  const { score, scenario } = top;
   // What an older save did not keep is left out.
   const lines = [
     ["Furthest day", WEEKDAYS[Math.min(score.day, WEEKDAYS.length) - 1]],
     ["Achieved", dateOf(score.at)],
     ["Character", score.character],
-    ["Variant", variant.name],
+    ["Scenario", scenario.name],
   ].flatMap(([label, value]) => (value ? [`${String(label)}: ${value}`] : []));
   return (
     <span class="scn-record__value">

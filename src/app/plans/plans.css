@@ -224,9 +224,9 @@
   tab-size: 2;
   white-space: pre;
 }
-/* Read-only viewers (presets, the .scnr text) are light gray: not editable. */
+/* Read-only viewers (presets, the .world text) are light gray: not editable. */
 .fp-json__text:read-only,
-.scn-scnr__text:read-only {
+.scn-worldfile__text:read-only {
   background: var(--color-surface-sunken);
   color: var(--color-ink);
   /* iOS grays read-only text unless told otherwise. */

@@ -4,26 +4,26 @@ import {
   basePp,
   loadPackage,
   WorkWeekRun,
-  type ScenarioFiles,
+  type WorldFiles,
   type SudokuPuzzle,
 } from "../../src/workweek";
 
-const DIR = "content/test/full-scenario-test/";
-let cached: ScenarioFiles | undefined;
+const DIR = "content/test/full-world-test/";
+let cached: WorldFiles | undefined;
 /** Loads the example once (the full load and reachability check is slow on CI); runs only read it. */
-function files(): ScenarioFiles {
+function files(): WorldFiles {
   if (cached) return cached;
   const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "full-scenario-test.scnr",
+    "full-world-test.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
     },
   );
-  if (!r.scenario) throw new Error("fixture");
-  cached = r.scenario.files;
+  if (!r.world) throw new Error("fixture");
+  cached = r.world.files;
   return cached;
 }
 const MON = 0;

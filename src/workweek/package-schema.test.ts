@@ -2,29 +2,29 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
-  AVATARS_FORMAT,
-  AVATARS_VERSION,
-  avatarsSchema,
+  CHARACTERS_FORMAT,
+  CHARACTERS_VERSION,
+  charactersSchema,
   PACKAGE_VERSION,
   packageSchema,
-  VARIANTS_FORMAT,
-  VARIANTS_VERSION,
-  variantsMeta,
-  variantsSchema,
+  SCENARIOS_FORMAT,
+  SCENARIOS_VERSION,
+  scenariosMeta,
+  scenariosSchema,
 } from "./package";
 
 const dir = "../../docs/schemas/";
 const PACKAGE_FILE = new URL(
-  `${dir}scenario.v${String(PACKAGE_VERSION)}.schema.json`,
+  `${dir}world.v${String(PACKAGE_VERSION)}.schema.json`,
   import.meta.url,
 );
-const VARIANTS_FILE = new URL(
-  `${dir}variants.v${String(VARIANTS_VERSION)}.schema.json`,
+const SCENARIOS_FILE = new URL(
+  `${dir}scenarios.v${String(SCENARIOS_VERSION)}.schema.json`,
   import.meta.url,
 );
 
-const AVATARS_FILE = new URL(
-  `${dir}avatars.v${String(AVATARS_VERSION)}.schema.json`,
+const CHARACTERS_FILE = new URL(
+  `${dir}characters.v${String(CHARACTERS_VERSION)}.schema.json`,
   import.meta.url,
 );
 
@@ -33,16 +33,18 @@ function generated(schema: z.ZodType): string {
   return `${JSON.stringify(z.toJSONSchema(schema, { io: "input" }), null, 2)}\n`;
 }
 
-describe("the .scnr, variants and avatars JSON Schemas", () => {
+describe("the .world, scenarios and characters JSON Schemas", () => {
   it("are up to date with the zod schemas (run with UPDATE_SCHEMAS=1 to rewrite them)", () => {
     if (process.env.UPDATE_SCHEMAS === "1") {
       writeFileSync(PACKAGE_FILE, generated(packageSchema));
-      writeFileSync(VARIANTS_FILE, generated(variantsSchema.meta(variantsMeta)));
-      writeFileSync(AVATARS_FILE, generated(avatarsSchema));
+      writeFileSync(SCENARIOS_FILE, generated(scenariosSchema.meta(scenariosMeta)));
+      writeFileSync(CHARACTERS_FILE, generated(charactersSchema));
     }
     expect(readFileSync(PACKAGE_FILE, "utf8")).toBe(generated(packageSchema));
-    expect(readFileSync(VARIANTS_FILE, "utf8")).toBe(generated(variantsSchema.meta(variantsMeta)));
-    expect(readFileSync(AVATARS_FILE, "utf8")).toBe(generated(avatarsSchema));
+    expect(readFileSync(SCENARIOS_FILE, "utf8")).toBe(
+      generated(scenariosSchema.meta(scenariosMeta)),
+    );
+    expect(readFileSync(CHARACTERS_FILE, "utf8")).toBe(generated(charactersSchema));
   });
 
   it("are named for their versions", () => {
@@ -51,13 +53,13 @@ describe("the .scnr, variants and avatars JSON Schemas", () => {
         properties: { format: { const: string }; version: { const: number } };
       };
     const pkg = read(PACKAGE_FILE);
-    expect(pkg.properties.format.const).toBe("9to5-scenario");
+    expect(pkg.properties.format.const).toBe("9to5-world");
     expect(pkg.properties.version.const).toBe(PACKAGE_VERSION);
-    const variants = read(VARIANTS_FILE);
-    expect(variants.properties.format.const).toBe(VARIANTS_FORMAT);
-    expect(variants.properties.version.const).toBe(VARIANTS_VERSION);
-    const avatars = read(AVATARS_FILE);
-    expect(avatars.properties.format.const).toBe(AVATARS_FORMAT);
-    expect(avatars.properties.version.const).toBe(AVATARS_VERSION);
+    const scenarios = read(SCENARIOS_FILE);
+    expect(scenarios.properties.format.const).toBe(SCENARIOS_FORMAT);
+    expect(scenarios.properties.version.const).toBe(SCENARIOS_VERSION);
+    const characters = read(CHARACTERS_FILE);
+    expect(characters.properties.format.const).toBe(CHARACTERS_FORMAT);
+    expect(characters.properties.version.const).toBe(CHARACTERS_VERSION);
   });
 });

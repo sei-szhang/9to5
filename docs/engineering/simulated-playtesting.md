@@ -1,40 +1,40 @@
 # Simulated play testing
 
-How to find out how hard a scenario is before anyone plays it, and how to back a design choice with
+How to find out how hard a world is before anyone plays it, and how to back a design choice with
 numbers. Auto play plays the whole week many times in the headless game, as players of three skill
 levels, and `npm run difficulty` prints where each day's time goes and how often each day is passed.
 
 It finds days that cannot be won, days that nobody can lose and numbers that do nothing. It does not
 find out whether the week is fun: a person still has to play it.
 
-## Run it for a scenario
+## Run it for a world
 
-1. **Write the objectives first** in the [scenario design](../scenario-designs/README.md), with the
+1. **Write the objectives first** in the [world design](../world-designs/README.md), with the
    difficulty you aim for.
-2. **Build the scenario**, then measure it. It needs the repository and Node, but no browser.
+2. **Build the world**, then measure it. It needs the repository and Node, but no browser.
 
    ```sh
-   npm run difficulty -- content/premade/<name> --seeds 25
+   npm run difficulty -- content/themed/<name> --seeds 25
    ```
 
-3. **Check that it can be won:** the perfect player passes every day, with every avatar.
+3. **Check that it can be won:** the perfect player passes every day, with every character.
 4. **Compare with the bands** below, for the whole week and for each day.
-5. **Change one thing and measure again.** A patch file tries numbers without editing the scenario.
+5. **Change one thing and measure again.** A patch file tries numbers without editing the world.
    It replaces the fields it names (`objectives`, `start`, `carryOver`, `helpCooldownHours`, `minReputation`) in every
-   variant, so give each list in full.
+   scenario, so give each list in full.
 
    ```sh
-   npm run difficulty -- content/premade/<name> --patch try.json
+   npm run difficulty -- content/themed/<name> --patch try.json
    ```
 
-6. **Record the result** in the scenario's design: the table, the seeds, the date and the commit.
+6. **Record the result** in the world's design: the table, the seeds, the date and the commit.
    Say why each target is what it is.
 7. **Measure again** after a change to the objectives, tasks, schedule, locks or to a game rule. Then
    let a person play it.
 
-Other options: `--players average,careless` to measure some players only. With no folder, Launch Week
-is measured. Each player and avatar takes `--seeds` weeks, 20 by default, and a week takes a few
-seconds. Run at least 100 weeks per player (25 seeds with four avatars) before you record a number.
+Other options: `--players average,careless` to measure some players only. With no folder, Topple & Co.
+is measured. Each player and character takes `--seeds` weeks, 20 by default, and a week takes a few
+seconds. Run at least 100 weeks per player (25 seeds with four characters) before you record a number.
 With 100 weeks, a pass rate is good to about 10 points either way, so do not tune for less than that.
 The same seeds give the same result.
 
@@ -53,7 +53,7 @@ Auto play chooses what to do for all three. It works only toward the day's objec
 - **Average** is the player the difficulty is set for: some mistakes, some guessing, some detours.
 - **Careless** is the floor: someone who does not read and plays in a hurry.
 
-When real play disagrees with them, change the numbers and measure every scenario again.
+When real play disagrees with them, change the numbers and measure every world again.
 
 ## What it prints
 
@@ -70,13 +70,13 @@ When real play disagrees with them, change the numbers and measure every scenari
 The clock holds during tasks, talks, mail and dialogs, so those take no game minutes; the table
 counts them instead. **Margin** is how far the last goal the day needed got (1.00 is just met), and
 **Passed** is the share of runs that passed the day at the first try. A run whose Reputation falls
-below the variant's `minReputation` stops there: **Below minimum** is the share of such runs, and
-each later day counts as not passed in the avatar table (the day table counts only days played).
+below the scenario's `minReputation` stops there: **Below minimum** is the share of such runs, and
+each later day counts as not passed in the character table (the day table counts only days played).
 
 ## Easy, normal or hard
 
 Judge by the **share of weeks with every day passed first time**. These bands are a starting
-judgement from one scenario, not from real players. Adjust them as scenarios are played.
+judgement from one world, not from real players. Adjust them as worlds are played.
 
 | Difficulty | Perfect | Average     | Careless     |
 | ---------- | ------- | ----------- | ------------ |
@@ -84,16 +84,16 @@ judgement from one scenario, not from real players. Adjust them as scenarios are
 | Normal     | 100 %   | 80 to 95 %  | 20 to 60 %   |
 | Hard       | 100 %   | 50 to 80 %  | under 20 %   |
 
-- **Perfect under 100 %** means luck or an avatar can make a day impossible. Fix that first.
+- **Perfect under 100 %** means luck or a character can make a day impossible. Fix that first.
 - **Average under 50 %** is more frustrating than hard.
 - **One day far below the others** is a spike: move some of its demand to another day.
-- **An avatar far below the others** needs a look, because every avatar should be a fair choice.
+- **A character far below the others** needs a look, because every character should be a fair choice.
 - **A margin far above 1** for the perfect player marks a goal that asks for very little.
 
 ### Idle time
 
 Idle time says how much room there is to wander, retry and explore. **It is not a measure of
-difficulty by itself.** It falls when a variant asks for more work (higher PP goals). It does not move
+difficulty by itself.** It falls when a scenario asks for more work (higher PP goals). It does not move
 when Reputation or social goals get stricter, although those days are then passed much less often. An
 average player with under an hour idle on a day has little room for the extras.
 
@@ -109,11 +109,11 @@ average player with under an hour idle on a day has little room for the extras.
 - **The best possible play.** Auto play is greedy. A day it cannot pass may still be possible.
 - **Real time.** Tasks take no game time, so the numbers say nothing about how long a sitting lasts.
 
-## Worked example: Launch Week
+## Worked example: Topple & Co.
 
-The question was whether less idle time means harder, and what a second, harder variant should ask.
+The question was whether less idle time means harder, and what a second, harder scenario should ask.
 
-**1. The first variant.** Out of 2400 game minutes in a week:
+**1. The first scenario.** Out of 2400 game minutes in a week:
 
 | Player   | Idle per week | Every day passed |
 | -------- | ------------- | ---------------- |
@@ -132,11 +132,11 @@ That is easy, as intended: the average player always passes, the careless one mo
 
 Both are about as hard, and only one shows it in idle time.
 
-**3. The harder variant,** The Relative, after three rounds of patches. The last patch is
-`tools/difficulty/examples/launch-week-the-relative.json`:
+**3. The harder scenario,** The Relative, after three rounds of patches. The last patch is
+`tools/difficulty/examples/topple-and-co-the-relative.json`:
 
 ```sh
-npm run difficulty -- --seeds 25 --patch tools/difficulty/examples/launch-week-the-relative.json
+npm run difficulty -- --seeds 25 --patch tools/difficulty/examples/topple-and-co-the-relative.json
 ```
 
 | Player   | Idle per week | Every day passed |
@@ -146,9 +146,9 @@ npm run difficulty -- --seeds 25 --patch tools/difficulty/examples/launch-week-t
 | careless | 570           | 5 %              |
 
 That is hard: an average player retries a day or two. It also shows what the check is for. With one
-avatar, Milo, the perfect player misses Wednesday in about 1 week in 25, so that day's Reputation
-target needs settling when the variant is built. The [design](../scenario-designs/launch-week.md)
+character, Milo, the perfect player misses Wednesday in about 1 week in 25, so that day's Reputation
+target needs settling when the scenario is built. The [design](../world-designs/topple-and-co.md)
 records the targets and the choice.
 
-The numbers in this example were measured on 2026-12-23. They move when the game or the scenario
+The numbers in this example were measured on 2026-12-23. They move when the game or the world
 changes, so run the commands again before relying on them.

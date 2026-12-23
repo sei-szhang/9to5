@@ -1,5 +1,5 @@
 /**
- * The week worked out ahead, while the scenario loads (docs/spec/autoplay.md): the planner plays a
+ * The week worked out ahead, while the world loads (docs/spec/autoplay.md): the planner plays a
  * copy of the run without walking, and where a day falls short it tries leaving a task for that
  * day. Pure.
  */
@@ -7,7 +7,7 @@ import { accessNames } from "./access";
 import { reachableRooms } from "./access-check";
 import { nextStep, performStep, stepKey, type PlanStep, type WeekPlan } from "./autoplay";
 import { WorkWeekRun } from "./run";
-import type { Scenario } from "./scenario";
+import type { World } from "./world";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import { WEEKDAYS } from "./types";
 
@@ -96,28 +96,28 @@ function* rehearse(
 
 const passed = (r: Rehearsal): number => r.passes.filter(Boolean).length;
 
-/** The spaces the player of a run of `scenario` can get to with the locks as they are. */
-export function reachability(scenario: Scenario): (run: WorkWeekRun) => ReadonlySet<string> {
+/** The spaces the player of a run of `world` can get to with the locks as they are. */
+export function reachability(world: World): (run: WorkWeekRun) => ReadonlySet<string> {
   // Every start computer reaches the same rooms, so any one will do.
-  const start = scenario.world.starts[0] ?? { floorId: "", spaceId: "" };
-  return (run) => reachableRooms(scenario.plan, start, (id) => run.access.isLocked(id));
+  const start = world.office.starts[0] ?? { floorId: "", spaceId: "" };
+  return (run) => reachableRooms(world.plan, start, (id) => run.access.isLocked(id));
 }
 
 /**
- * Works out the plan for a week of `scenario` played with `seed`, one rehearsed day per `next()` so a
+ * Works out the plan for a week of `world` played with `seed`, one rehearsed day per `next()` so a
  * caller can spread the work out.
  */
-export function* planWeek(scenario: Scenario, seed: number): Generator<undefined, WeekPlan> {
-  const names = accessNames(scenario.plan);
-  const reachable = reachability(scenario);
+export function* planWeek(world: World, seed: number): Generator<undefined, WeekPlan> {
+  const names = accessNames(world.plan);
+  const reachable = reachability(world);
   const freshRun = (): WorkWeekRun =>
     new WorkWeekRun(
-      scenario.files,
+      world.files,
       seed,
       new Map(),
-      scenario.variant?.helpCooldownHours,
+      world.scenario?.helpCooldownHours,
       names,
-      scenario.variant,
+      world.scenario,
     );
   let hold = new Map<string, number>();
   let best = yield* rehearse(freshRun(), hold, reachable);

@@ -1,0 +1,455 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "id": "topple-and-co-people",
+  "personalities": [
+    {
+      "id": "host",
+      "label": "Host",
+      "capital": "vibe",
+      "socialCapital": {
+        "vibe": [
+          {
+            "min": 7,
+            "max": 10
+          },
+          {
+            "min": 2,
+            "max": 5
+          },
+          {
+            "min": -8,
+            "max": -4
+          }
+        ],
+        "rules": [
+          {
+            "min": 2,
+            "max": 4
+          },
+          {
+            "min": 0,
+            "max": 2
+          },
+          {
+            "min": -2,
+            "max": 0
+          }
+        ],
+        "power": [
+          {
+            "min": -1,
+            "max": 0
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -3,
+            "max": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "expert",
+      "label": "Expert",
+      "capital": "skill",
+      "socialCapital": {
+        "skill": [
+          {
+            "min": 7,
+            "max": 10
+          },
+          {
+            "min": 2,
+            "max": 5
+          },
+          {
+            "min": -8,
+            "max": -4
+          }
+        ],
+        "power": [
+          {
+            "min": 2,
+            "max": 4
+          },
+          {
+            "min": 0,
+            "max": 2
+          },
+          {
+            "min": -2,
+            "max": 0
+          }
+        ],
+        "vibe": [
+          {
+            "min": -1,
+            "max": 0
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -3,
+            "max": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "driver",
+      "label": "Driver",
+      "capital": "power",
+      "socialCapital": {
+        "power": [
+          {
+            "min": 7,
+            "max": 10
+          },
+          {
+            "min": 2,
+            "max": 5
+          },
+          {
+            "min": -8,
+            "max": -4
+          }
+        ],
+        "skill": [
+          {
+            "min": 2,
+            "max": 4
+          },
+          {
+            "min": 0,
+            "max": 2
+          },
+          {
+            "min": -2,
+            "max": 0
+          }
+        ],
+        "rules": [
+          {
+            "min": -1,
+            "max": 0
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -3,
+            "max": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "keeper",
+      "label": "Keeper",
+      "capital": "rules",
+      "socialCapital": {
+        "rules": [
+          {
+            "min": 7,
+            "max": 10
+          },
+          {
+            "min": 2,
+            "max": 5
+          },
+          {
+            "min": -8,
+            "max": -4
+          }
+        ],
+        "vibe": [
+          {
+            "min": 2,
+            "max": 4
+          },
+          {
+            "min": 0,
+            "max": 2
+          },
+          {
+            "min": -2,
+            "max": 0
+          }
+        ],
+        "skill": [
+          {
+            "min": -1,
+            "max": 0
+          },
+          {
+            "min": -2,
+            "max": -1
+          },
+          {
+            "min": -3,
+            "max": -1
+          }
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "nell",
+      "name": "Nell Abernathy",
+      "title": "Receptionist",
+      "personalityId": "host",
+      "person": {
+        "top": "dress",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#C8452F",
+        "hair": true,
+        "hairColor": "#D9D5CE",
+        "face": "happy",
+        "gender": "female",
+        "voice": "game-hello-energy-f"
+      },
+      "manner": "Cheerful and chatty; remembers small things about everyone, shoes above all"
+    },
+    {
+      "id": "bea",
+      "name": "Bea Castellanos",
+      "title": "Office manager",
+      "personalityId": "host",
+      "person": {
+        "top": "sleeveless",
+        "bottom": "pants",
+        "bottomColor": "#F3E6CF",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#E07A5F",
+        "hair": true,
+        "hairColor": "#3a2418",
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "game-hello-soft-f"
+      },
+      "manner": "Warm and practical; answers most problems with cake"
+    },
+    {
+      "id": "otto",
+      "name": "Otto Lindqvist",
+      "title": "Workshop lead",
+      "personalityId": "expert",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#4A3B2E",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1d3b8",
+        "clothingColor": "#6E7F8D",
+        "hair": true,
+        "hairColor": "#B8B2A7",
+        "face": "neutral",
+        "gender": "male",
+        "voice": "game-hello-rough-m"
+      },
+      "manner": "Calm, precise and dry; gentle with machines, stern with deadlines"
+    },
+    {
+      "id": "gus",
+      "name": "Gus Okafor",
+      "title": "Post and keys",
+      "personalityId": "keeper",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "shorts",
+        "bottomColor": "#B59B6A",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#6b4226",
+        "clothingColor": "#2F5D50",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "happy",
+        "gender": "male",
+        "voice": "game-hello-profound-m"
+      },
+      "manner": "Steady and courteous; proud of his route, his timing and his keys"
+    },
+    {
+      "id": "ines",
+      "name": "Ines Duarte",
+      "title": "Toy designer",
+      "personalityId": "driver",
+      "person": {
+        "top": "t-shirt",
+        "bottom": "skirt",
+        "bottomColor": "#2F4B7C",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#d9a071",
+        "clothingColor": "#F29A66",
+        "hair": true,
+        "hairColor": "#231815",
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "game-hello-energy-f"
+      },
+      "manner": "Fast, vivid and sure of herself; has strong views on beaks"
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus Bell",
+      "title": "Head of sales",
+      "personalityId": "driver",
+      "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#22365A",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#2F4B7C",
+        "hair": true,
+        "hairColor": "#1b1b1b",
+        "face": "happy",
+        "gender": "male",
+        "voice": "game-hello-vibrant-m"
+      },
+      "manner": "Big, generous and always selling; promises first and checks later"
+    },
+    {
+      "id": "dot",
+      "name": "Dot Kowalski",
+      "title": "Photographer",
+      "personalityId": "keeper",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "long-skirt",
+        "bottomColor": "#2B2F36",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f3d6c0",
+        "clothingColor": "#5B4B8A",
+        "hair": true,
+        "hairColor": "#8C4A2F",
+        "face": "neutral",
+        "gender": "neutral",
+        "voice": "game-hello-flat-f"
+      },
+      "manner": "Quiet and exact; files everything by date, even the blurry ones"
+    },
+    {
+      "id": "hana",
+      "name": "Hana Mori",
+      "title": "Safety and testing",
+      "personalityId": "expert",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#3C9C98",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#eec39a",
+        "clothingColor": "#EEF2F2",
+        "hair": true,
+        "hairColor": "#17120f",
+        "face": "neutral",
+        "gender": "neutral",
+        "voice": "game-hello-surprise-f"
+      },
+      "manner": "Curious and exact; drops things for a living and takes notes"
+    },
+    {
+      "id": "winifred",
+      "name": "Winifred Topple",
+      "title": "Founder",
+      "personalityId": "keeper",
+      "person": {
+        "top": "suit",
+        "bottom": "long-skirt",
+        "bottomColor": "#2F6B4F",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f5dcc8",
+        "clothingColor": "#2F6B4F",
+        "hair": true,
+        "hairColor": "#F3F1EC",
+        "face": "happy",
+        "gender": "female",
+        "voice": "game-hello-soft-f"
+      },
+      "manner": "Eighty-four, amused and unhurried; hints rather than tells, and never gives the answer away"
+    },
+    {
+      "id": "felix",
+      "name": "Felix Ambrose",
+      "title": "Bookkeeper",
+      "personalityId": "expert",
+      "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#5B4632",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#c99b73",
+        "clothingColor": "#8A6B4A",
+        "hair": true,
+        "hairColor": "#4b3621",
+        "face": "neutral",
+        "gender": "male",
+        "voice": "game-hello-cheery-m"
+      },
+      "manner": "Polite and precise; quotes old prices with affection"
+    },
+    {
+      "id": "sol",
+      "name": "Sol Whitaker",
+      "title": "Deliveries",
+      "personalityId": "driver",
+      "person": {
+        "top": "hoodie",
+        "bottom": "pants",
+        "bottomColor": "#33527A",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#a86b3c",
+        "clothingColor": "#D9762B",
+        "hair": true,
+        "hairColor": "#2a1a10",
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "game-hello-cheery-m"
+      },
+      "manner": "Quick and breezy; always two minutes ahead of the van"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Adeyemi",
+      "title": "Customer care",
+      "personalityId": "host",
+      "person": {
+        "top": "t-shirt",
+        "bottom": "long-skirt",
+        "bottomColor": "#F3E6CF",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#5d3a22",
+        "clothingColor": "#E58CA0",
+        "hair": true,
+        "hairColor": "#120c08",
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "game-hello-soft-f"
+      },
+      "manner": "Kind and patient; answers every child’s letter by hand and quotes them"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 /**
  * The shared levels (SCR-760): 10 easy, 10 medium and 10 hard of every minigame, built into the
- * game, so that a scenario only names a game and a difficulty. Made by
- * tools/make-minigame-levels.mjs; a scenario's own puzzle banks add to them.
+ * game, so that a world only names a game and a difficulty. Made by
+ * tools/make-minigame-levels.mjs; a world's own puzzle banks add to them.
  */
-import type { Difficulty, PuzzleBank, ScenarioFiles, SudokuPuzzle } from "../types";
+import type { Difficulty, PuzzleBank, WorldFiles, SudokuPuzzle } from "../types";
 import cableConnect from "./levels/cable-connect.json";
 import calendarTetris from "./levels/calendar-tetris.json";
 import coffeeRun from "./levels/coffee-run.json";
@@ -38,19 +38,19 @@ export const SHARED_BANKS: readonly PuzzleBank[] = [
 const levelsIn = (banks: readonly PuzzleBank[], gameType: string): readonly AnyLevel[] =>
   banks.filter((b) => b.gameType === gameType).flatMap((b) => b.puzzles);
 
-/** The level a task names: the scenario's own, else the shared one. */
-export function findLevel(f: ScenarioFiles, gameType: string, id: string): AnyLevel | undefined {
+/** The level a task names: the world's own, else the shared one. */
+export function findLevel(f: WorldFiles, gameType: string, id: string): AnyLevel | undefined {
   return [...levelsIn(f.puzzleBanks, gameType), ...levelsIn(SHARED_BANKS, gameType)].find(
     (p) => p.id === id,
   );
 }
 
 /**
- * The levels a task can draw from: the scenario's own of that game and difficulty when it has any,
+ * The levels a task can draw from: the world's own of that game and difficulty when it has any,
  * else the shared ones.
  */
 export function drawLevels(
-  f: ScenarioFiles,
+  f: WorldFiles,
   gameType: string,
   difficulty?: Difficulty,
 ): readonly AnyLevel[] {

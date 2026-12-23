@@ -12,32 +12,32 @@ import {
   rulesOf,
   type SudokuPuzzle,
   typeLabel,
-  type Scenario,
+  type World,
 } from "../../src/workweek";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 const FRI = 4;
 
-/** Test: Minigames, where coworkers hand out games and quizzes. */
-function testMinigames(): Scenario {
+/** Test: Minigames, where colleagues hand out games and quizzes. */
+function testMinigames(): World {
   const dir = "content/test/test-minigames/";
   const loaded = loadPackage(
     (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
-    "test-minigames.scnr",
+    "test-minigames.world",
     {
       asset: (p) => new Uint8Array(readFileSync(dir + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
     },
   );
-  if (!loaded.scenario) throw new Error(JSON.stringify(loaded.problems));
-  return loaded.scenario;
+  if (!loaded.world) throw new Error(JSON.stringify(loaded.problems));
+  return loaded.world;
 }
 
-/** A run on Friday morning, when the Full Scenario Test mails one task per minigame. */
+/** A run on Friday morning, when the Full World Test mails one task per minigame. */
 function onFriday(): Playtest {
-  const g = new Playtest(demoScenario());
+  const g = new Playtest(demoWorld());
   g.skipTo(FRI, 9 * 60 + 30);
   return g;
 }
@@ -198,64 +198,64 @@ describe("minigames (SCR-500)", () => {
 
 const GAME_TYPES = ["sudoku-4x4", ...MINIGAME_TYPES];
 
-/** The one coworker of Test: Minigames who hands out this game. */
-function coworkerFor(scenario: Scenario, gameType: string): string {
+/** The one colleague of Test: Minigames who hands out this game. */
+function colleagueFor(world: World, gameType: string): string {
   const game = gameType === "sudoku-4x4" ? "sudoku" : gameType;
-  const found = scenario.files.setup.coworkerPlacements.find((c) => c.id.endsWith(`-${game}`));
-  if (!found) throw new Error(`no coworker for ${gameType}`);
+  const found = world.files.setup.colleaguePlacements.find((c) => c.id.endsWith(`-${game}`));
+  if (!found) throw new Error(`no colleague for ${gameType}`);
   return found.id;
 }
 
 /** Wins the attempt, Sudoku from its bank's solution. */
-function win(g: Playtest, scenario: Scenario, id: string): string | undefined {
+function win(g: Playtest, world: World, id: string): string | undefined {
   const sudoku = g.run.attempts.get(id)?.sudoku;
   if (!sudoku) return g.playGame(id);
-  const level = findLevel(scenario.files, sudoku.gameType, sudoku.puzzleId) as
+  const level = findLevel(world.files, sudoku.gameType, sudoku.puzzleId) as
     SudokuPuzzle | undefined;
   g.run.setBoard(id, level?.solution ?? []);
   return g.run.submitSudoku(id);
 }
 
 describe("Test: Minigames", () => {
-  const scenario = testMinigames();
+  const world = testMinigames();
 
-  it("has one coworker per game, all in the room where the player starts", () => {
-    const { coworkerPlacements } = scenario.files.setup;
-    expect(coworkerPlacements).toHaveLength(GAME_TYPES.length);
-    expect(new Set(coworkerPlacements.map((c) => c.spaceId))).toEqual(new Set(["f1-office-west"]));
+  it("has one colleague per game, all in the room where the player starts", () => {
+    const { colleaguePlacements } = world.files.setup;
+    expect(colleaguePlacements).toHaveLength(GAME_TYPES.length);
+    expect(new Set(colleaguePlacements.map((c) => c.spaceId))).toEqual(new Set(["f1-office-west"]));
   });
 
   it.each(GAME_TYPES)("%s: offered right away, started from the dialog, played again", (type) => {
-    const g = new Playtest(scenario);
+    const g = new Playtest(world);
     g.skipTo(0, 9 * 60 + 5);
-    const coworker = coworkerFor(scenario, type);
-    expect(g.walkToCoworker(coworker)).toBe(true);
-    const offer = g.talkTo(coworker)?.offer;
+    const colleague = colleagueFor(world, type);
+    expect(g.walkToColleague(colleague)).toBe(true);
+    const offer = g.talkTo(colleague)?.offer;
     expect(offer?.task.activity).toMatchObject({ gameType: type, repeatable: true });
     const a = g.run.accept(offer?.id ?? "");
-    expect(g.run.startableFrom(coworker)).toEqual([a]);
-    expect(win(g, scenario, a?.id ?? "")).toBe("solved");
+    expect(g.run.startableFrom(colleague)).toEqual([a]);
+    expect(win(g, world, a?.id ?? "")).toBe("solved");
     expect(g.run.replay(a?.id ?? "")).toBeDefined();
-    expect(win(g, scenario, a?.id ?? "")).toBe("solved");
+    expect(win(g, world, a?.id ?? "")).toBe("solved");
   });
 
   it("also mails all ten games on Monday", () => {
-    const g = new Playtest(scenario);
+    const g = new Playtest(world);
     g.skipTo(0, 9 * 60 + 5);
     for (const type of GAME_TYPES) {
       const a = g.accept(`offer-${type === "sudoku-4x4" ? "sudoku" : type}`);
       expect(a?.offer.task.activity, type).toMatchObject({ gameType: type, repeatable: true });
-      expect(win(g, scenario, a?.id ?? ""), type).toBe("solved");
+      expect(win(g, world, a?.id ?? ""), type).toBe("solved");
     }
   });
 
   it("drops an abandoned task from the dialog", () => {
-    const g = new Playtest(scenario);
-    const coworker = coworkerFor(scenario, "copier-jam");
-    g.walkToCoworker(coworker);
-    const a = g.run.accept(g.talkTo(coworker)?.offer?.id ?? "");
-    expect(g.run.startableFrom(coworker)).toEqual([a]);
+    const g = new Playtest(world);
+    const colleague = colleagueFor(world, "copier-jam");
+    g.walkToColleague(colleague);
+    const a = g.run.accept(g.talkTo(colleague)?.offer?.id ?? "");
+    expect(g.run.startableFrom(colleague)).toEqual([a]);
     g.run.abandon(a?.id ?? "");
-    expect(g.run.startableFrom(coworker)).toEqual([]);
+    expect(g.run.startableFrom(colleague)).toEqual([]);
   });
 });

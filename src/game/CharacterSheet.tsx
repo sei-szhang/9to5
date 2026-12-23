@@ -12,7 +12,7 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { AppWindow } from "./AppWindow";
-import { Avatar } from "./Avatar";
+import { Character } from "./Character";
 import { playerMood } from "./mood";
 import { InteractionLog } from "./InteractionLog";
 import { CollectiblesTab, InventoryTab, type PlaceOf } from "./InventoryTab";
@@ -20,17 +20,17 @@ import { scorecardRows, type RunStats } from "./run-stats";
 import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
-/** Who the player is (a variant's identity). */
+/** Who the player is (a scenario's identity). */
 export interface PlayerCard {
   readonly name: string;
   readonly title: string;
   readonly person: PersonLookInput | undefined;
 }
 
-/** The player when the scenario names nobody, as in a Blueprint test (SCR-871). */
+/** The player when the world names nobody, as in a Blueprint test (SCR-871). */
 export const ANONYMOUS_PLAYER: PlayerCard = {
   name: "You",
-  title: "Scenario Tester",
+  title: "World Tester",
   person: undefined,
 };
 
@@ -44,7 +44,7 @@ function garment(color: string, piece: string): string {
 
 /**
  * Attribute lines of a look in words: "Height: Tall", "Top: Blue long shirt". The face is left
- * out, as the avatar picture shows it.
+ * out, as the character picture shows it.
  */
 export function lookLines(person: PersonLookInput | undefined): [string, string][] {
   const l = resolveLook(person);
@@ -60,7 +60,7 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
 
 /**
  * The character sheet (round-3 item 22): tabs Identity (attributes, EP, PP, Reputation, social
- * capital), Inventory (SCR-340), Collectibles (SCR-1191, only where the scenario has some),
+ * capital), Inventory (SCR-340), Collectibles (SCR-1191, only where the world has some),
  * Encounters and Stats (scorecard so far, AI usage); the Task Help Request cooldown sits top right.
  */
 export function CharacterSheet(props: {
@@ -84,11 +84,11 @@ export function CharacterSheet(props: {
     <AppWindow title="Me" label="Character sheet" class="charsheet" onClose={props.onClose}>
       <div class="ww-panel__body charsheet__body">
         <header class="charsheet__head">
-          <Avatar
+          <Character
             look={player.person}
             mood={playerMood(run)}
             size={72}
-            label={`Avatar of ${player.name}`}
+            label={`Character of ${player.name}`}
           />
           <div class="charsheet__who">
             <h2 data-testid="sheet-name">{player.name}</h2>
@@ -124,14 +124,14 @@ export function CharacterSheet(props: {
         {tab === "collectibles" ? <CollectiblesTab run={run} images={props.images} /> : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
         {tab === "perks" ? (
-          <PerkTree perks={perks} owned={new Set(run?.variantRules.perks)} />
+          <PerkTree perks={perks} owned={new Set(run?.scenarioRules.perks)} />
         ) : null}
       </div>
     </AppWindow>
   );
 }
 
-/** The perks of the scenario's tree; none without a run or with perks off (SCR-1291). */
+/** The perks of the world's tree; none without a run or with perks off (SCR-1291). */
 function sellablePerks(run: WorkWeekRun | undefined): readonly OfferedPerk[] {
   return run?.files.perks?.enabled ? offeredPerks(run.files.perks) : [];
 }
@@ -183,7 +183,7 @@ function IdentityTab(props: {
 }
 
 /**
- * Social capital gained from each coworker (SCR-791): one row each, every award of the run added
+ * Social capital gained from each colleague (SCR-791): one row each, every award of the run added
  * up, the most recently talked to first.
  */
 export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element {
@@ -192,7 +192,7 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
   if (rows.length === 0) {
     return (
       <p class="charsheet__empty" data-testid="social-awards-empty">
-        No social capital yet. Use Test social interaction in a coworker's dialog, up to{" "}
+        No social capital yet. Use Test social interaction in a colleague's dialog, up to{" "}
         {run.socialCap} times each. With an AI model, one chat a day with them also counts.
       </p>
     );
@@ -216,8 +216,8 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
       </thead>
       <tbody>
         {rows.map((w) => (
-          <tr key={w.coworkerId}>
-            <td>{run.view(w.coworkerId)?.name ?? w.coworkerId}</td>
+          <tr key={w.colleagueId}>
+            <td>{run.view(w.colleagueId)?.name ?? w.colleagueId}</td>
             {SOCIAL_AXES.map((a) => (
               <td key={a} class="num">
                 {signed(w.scores[a])}
@@ -245,7 +245,7 @@ const HELP_BAR_MINUTES = 120;
 
 /**
  * Task Help Request cooldown, top right: a bar shaded by the fraction of the cooldown still left
- * (empty = ready). The bar spans the variant's whole cooldown (1 to 8 hours).
+ * (empty = ready). The bar spans the scenario's whole cooldown (1 to 8 hours).
  */
 export function HelpCooldown(props: {
   readonly remainingMin: number;

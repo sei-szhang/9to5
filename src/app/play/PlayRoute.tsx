@@ -22,7 +22,7 @@ import {
   finishBonusOf,
   lockedPerks,
   offeredPerks,
-  type Scenario,
+  type World,
 } from "../../workweek";
 import {
   folderById,
@@ -34,11 +34,11 @@ import {
   packageOf,
   restoreUserFolder,
   type OpenedFolder,
-  type ScenarioProgress,
-} from "../scenarios";
+  type WorldProgress,
+} from "../worlds";
 import type { AppServices } from "../composition-root";
 import { navGuard } from "../leave-guard";
-import { hrefFor, playAvatarOf, playStartOf, playVariantOf } from "../router";
+import { hrefFor, playCharacterOf, playStartOf, playScenarioOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 import { runProgress } from "./run-progress";
 import type { TabSpec } from "../../ui";
@@ -49,27 +49,27 @@ type LoadState =
   | {
       readonly t: "ready";
       readonly spec: BuildingSpec;
-      /** The scenario's name, shown in Settings and the start popup. */
+      /** The world's name, shown in Settings and the start popup. */
       readonly title?: string;
-      readonly scenario?: Scenario;
+      readonly world?: World;
       readonly scene?: SessionScene;
       readonly progress?: ReturnType<typeof runProgress>;
     }
   | { readonly t: "failed"; readonly message: string };
 
-/** Turns an opened scenario folder into a load state (and its session scene for Work Week). */
+/** Turns an opened world folder into a load state (and its session scene for Work Week). */
 function stateOf(opened: OpenedFolder, seed: number): LoadState {
   if (opened.kind === "failed") return { t: "failed", message: opened.message };
   if (opened.kind === "building") return { t: "ready", spec: opened.spec };
   const buffers = new Map([...opened.assets].map(([k, v]) => [k, v.slice().buffer] as const));
-  const scene = sessionScene(opened.scenario, seed, buffers);
-  if (!scene) return { t: "failed", message: "This scenario could not build its session." };
-  return { t: "ready", spec: opened.scenario.world.spec, scenario: opened.scenario, scene };
+  const scene = sessionScene(opened.world, seed, buffers);
+  if (!scene) return { t: "failed", message: "This world could not build its session." };
+  return { t: "ready", spec: opened.world.office.spec, world: opened.world, scene };
 }
 
 /**
- * Opens a scenario folder (its variant from `?variant=`, SCR-050) or a plan saved in this
- * browser, once your scenarios (browser storage, the connected content/user folder) are read.
+ * Opens a world folder (its scenario from `?scenario=`, SCR-050) or a plan saved in this
+ * browser, once your worlds (browser storage, the connected content/user folder) are read.
  */
 async function loadState(
   services: AppServices,
@@ -83,13 +83,13 @@ async function loadState(
       folder,
       { now: new Date().toISOString(), appVersion: __APP_VERSION__ },
       true,
-      playVariantOf(location.hash),
-      playAvatarOf(location.hash),
+      playScenarioOf(location.hash),
+      playCharacterOf(location.hash),
     );
-    const who = opened.kind === "scenario" ? opened.scenario.variant?.player.name : undefined;
+    const who = opened.kind === "world" ? opened.world.scenario?.player.name : undefined;
     services.logger.info(
       "play",
-      `Playing scenario ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
+      `Playing world ${buildingId}${who ? ` as ${who}` : ""} with seed ${String(seed)}.`,
     );
     const progress = await loadProgress(services.storage, buildingId);
     const locked = lockedText(opened, progress);
@@ -113,34 +113,34 @@ async function loadState(
   }
 }
 
-/** Why an address that names a locked variant cannot be played (SCR-1511). */
-function lockedText(opened: OpenedFolder, progress: ScenarioProgress): string | undefined {
-  if (opened.kind !== "scenario") return undefined;
-  const requires = opened.scenario.variant?.requires;
+/** Why an address that names a locked scenario cannot be played (SCR-1511). */
+function lockedText(opened: OpenedFolder, progress: WorldProgress): string | undefined {
+  if (opened.kind !== "world") return undefined;
+  const requires = opened.world.scenario?.requires;
   if (isUnlocked(progress, requires)) return undefined;
-  return "This variant is still locked. Finish the week it requires first, without auto play.";
+  return "This scenario is still locked. Finish the week it requires first, without auto play.";
 }
 
-/** The opened scenario with the perks this run has, from what is owned and equipped (SCR-1291). */
-function withPerks(opened: OpenedFolder, progress: ScenarioProgress): OpenedFolder {
-  if (opened.kind !== "scenario" || !opened.scenario.variant) return opened;
-  const config = opened.scenario.files.perks;
+/** The opened world with the perks this run has, from what is owned and equipped (SCR-1291). */
+function withPerks(opened: OpenedFolder, progress: WorldProgress): OpenedFolder {
+  if (opened.kind !== "world" || !opened.world.scenario) return opened;
+  const config = opened.world.files.perks;
   const perks = activePerks(config, ownedPerks(progress), progress.perks?.equipped ?? []);
-  const variant = {
-    ...opened.scenario.variant,
+  const scenario = {
+    ...opened.world.scenario,
     perks,
     lockedPerks: lockedPerks(config, perks),
     finishBonus: finishBonusOf(config),
   };
-  return { ...opened, scenario: { ...opened.scenario, variant } };
+  return { ...opened, world: { ...opened.world, scenario } };
 }
 
-/** The opened scenario as a load state that records the run's EP and PP. */
-/** The names of the run's perks, as the scenario calls them. */
+/** The opened world as a load state that records the run's EP and PP. */
+/** The names of the run's perks, as the world calls them. */
 function perkNames(opened: OpenedFolder): string[] {
-  if (opened.kind !== "scenario") return [];
-  const has: readonly string[] = opened.scenario.variant?.perks ?? [];
-  return offeredPerks(opened.scenario.files.perks)
+  if (opened.kind !== "world") return [];
+  const has: readonly string[] = opened.world.scenario?.perks ?? [];
+  return offeredPerks(opened.world.files.perks)
     .filter((p) => has.includes(p.id))
     .map((p) => p.name);
 }
@@ -153,15 +153,15 @@ function withProgress(
   found: readonly string[] | undefined,
 ): LoadState {
   const state = stateOf(opened, seed);
-  const variant = opened.kind === "scenario" ? opened.scenario.variant?.id : undefined;
-  if (variant === undefined || state.t !== "ready") return state;
+  const scenario = opened.kind === "world" ? opened.world.scenario?.id : undefined;
+  if (scenario === undefined || state.t !== "ready") return state;
   const warn = (text: string): void => {
     services.status.notify("warning", text);
   };
   const perks = perkNames(opened);
-  const cap = opened.kind === "scenario" ? epCap(opened.scenario.files.perks) : undefined;
-  const character = opened.kind === "scenario" ? opened.scenario.variant?.player.name : undefined;
-  const run = { id, variant, perks, cap, character };
+  const cap = opened.kind === "world" ? epCap(opened.world.files.perks) : undefined;
+  const character = opened.kind === "world" ? opened.world.scenario?.player.name : undefined;
+  const run = { id, scenario, perks, cap, character };
   return { ...state, progress: runProgress(services.storage, warn, run, found) };
 }
 
@@ -240,7 +240,7 @@ export function PlayRoute(props: {
     setState({ t: "loading" });
     void loadState(services, buildingId, seed).then(setState);
   }, [buildingId]);
-  const asking = useRunLeaveGuard(services, state.t === "ready" && state.scenario !== undefined);
+  const asking = useRunLeaveGuard(services, state.t === "ready" && state.world !== undefined);
 
   if (state.t === "loading")
     return (
@@ -269,7 +269,7 @@ export function PlayRoute(props: {
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}
       scene={state.scene}
-      scenario={state.scenario}
+      world={state.world}
       progress={state.progress}
       dayLengthMinutes={DAY_MINUTES}
       speed={GAME_SPEED_FACTORS[settings.game.speed]}

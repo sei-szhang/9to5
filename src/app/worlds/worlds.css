@@ -1,0 +1,625 @@
+/* ---------- World table (Play lobby and World Inspector) ---------- */
+.scn-table-wrap {
+  overflow-x: auto;
+}
+.scn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.scn-table th,
+.scn-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: middle;
+}
+/* A column of numbers lines up on the right, heading too. */
+.scn-table th.scn-num,
+.scn-table td.scn-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.scn-table thead th.scn-num {
+  white-space: nowrap;
+}
+.scn-table thead th {
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+.scn-table__name {
+  font-family: var(--font-sign);
+  font-size: var(--text-md, 1rem);
+}
+.scn-table__desc {
+  display: block;
+  color: var(--color-ink-muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+.scn-table__el {
+  text-align: center !important;
+}
+.scn-table td .scn-table__building {
+  display: inline-block;
+  max-width: 14rem;
+  white-space: normal;
+  color: var(--color-ink);
+  font-weight: 400;
+}
+.scn-table__el--yes {
+  color: var(--color-ok);
+  font-weight: 700;
+}
+.scn-table__el--no {
+  color: var(--color-ink-muted);
+}
+.scn-table__row--selected {
+  background: var(--color-accent-soft);
+}
+.scn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.scn-detail__file summary {
+  cursor: pointer;
+}
+.scn-detail__json {
+  max-height: 24rem;
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+.scn-detail__missing {
+  color: var(--color-danger);
+}
+
+/* Where worlds are saved (SCR-050). */
+.scn-storage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-self: center;
+  margin: 0 0 0 auto;
+}
+.scn-storage__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #9aa0a6;
+}
+.scn-storage__dot--folder {
+  background: #2e9d5b;
+}
+.scn-storage__dot--reconnect {
+  background: #d9902f;
+}
+
+/* The .world box above the section buttons (SCR-054). */
+.scn-worldfile {
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  margin: 0.5rem 0;
+}
+.scn-worldfile__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.4rem 0.8rem;
+  margin: 0.4rem 0;
+}
+.scn-worldfile__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+}
+.scn-worldfile__text {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  resize: vertical;
+}
+.scn-leave p {
+  margin-top: 0;
+}
+.scn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.scn-record__value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.scn-table__num,
+.scn-table td[data-label="Storage"],
+.scn-table td.scn-table__el {
+  white-space: nowrap;
+}
+@media (min-width: 70rem) {
+  .scn-table__actions .scn-actions {
+    flex-wrap: nowrap;
+  }
+}
+.scn-table td.scn-ep {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+/* Narrow screens (phones): each Play lobby row becomes a block, each cell labeled. */
+@media (max-width: 56rem) {
+  .scn-table--lobby,
+  .scn-table--lobby tbody {
+    display: block;
+  }
+  .scn-table--lobby thead {
+    display: none;
+  }
+  .scn-table--lobby tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .scn-table--lobby th,
+  .scn-table--lobby td {
+    padding: var(--space-1) var(--space-2);
+    border: 0;
+    text-align: left !important;
+  }
+  .scn-table--lobby th {
+    flex-basis: 100%;
+  }
+  .scn-table--lobby td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--color-ink-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+}
+.scn-settings {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* World map (Help) and the Assets tab (SCR-100, SCR-102). */
+.ui-modal:has(.scn-map) {
+  width: min(82rem, 100%);
+}
+.scn-map {
+  min-width: 0;
+}
+.scn-map code {
+  overflow-wrap: anywhere;
+}
+.scn-map td:first-child {
+  white-space: nowrap;
+}
+.scn-map table {
+  width: 100%;
+}
+.scn-map__scroll {
+  overflow-x: auto;
+}
+.scn-map__diagram {
+  display: block;
+  max-width: 100%;
+  min-width: 60rem;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+.scn-assets {
+  display: grid;
+  grid-template-columns: minmax(12rem, 20rem) 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.scn-assets__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 24rem;
+  overflow: auto;
+}
+.scn-assets__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.scn-assets__item--active {
+  background: var(--color-accent-soft);
+}
+.scn-assets__preview {
+  width: 100%;
+  height: 20rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.scn-assets__preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scn-floor__view {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(18rem, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .scn-floor__view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.scn-floor__problems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.scn-filters {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.scn-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  border-radius: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #3b5ba9;
+  color: #fff;
+}
+
+.scn-badge--updated {
+  background: #b36b00;
+}
+
+/* Phones: one card per world instead of a wide table. */
+@media (max-width: 40rem) {
+  .scn-table,
+  .scn-table tbody,
+  .scn-table caption {
+    display: block;
+  }
+  .scn-table thead {
+    display: none;
+  }
+  .scn-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .scn-table th,
+  .scn-table td {
+    padding: 0;
+    border: 0;
+  }
+  .scn-table__name,
+  .scn-table__actions {
+    flex-basis: 100%;
+  }
+  .scn-table td[data-label]::before {
+    content: attr(data-label) " ";
+    color: var(--color-ink-muted);
+    font-weight: 400;
+  }
+  .scn-table .ui-button {
+    min-height: 40px;
+  }
+}
+
+.scn-pane .fp-json__text[readonly] {
+  width: 100%;
+  min-height: 60vh;
+}
+.scn-verdict p {
+  margin: var(--space-2) 0;
+}
+.scn-verdict ul {
+  max-height: 30vh;
+  overflow: auto;
+}
+
+/* Picture previews of the image bank and the picture layout (SCR-550). */
+.scn-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.scn-images li {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.scn-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--radius-md);
+  /* A mid gray, so both dark and white pictures stand out. */
+  background: #8d99ae;
+}
+.scn-image--none {
+  display: grid;
+  place-items: center;
+  color: #14213d;
+}
+
+/* The three sections' colors, wherever a section is shown: its tab, the Dependencies buttons,
+   the world table's headings and the world map. Each place also names the section. */
+.scn-section--blueprint {
+  --section-color: var(--color-blueprint);
+}
+.scn-section--manifest {
+  --section-color: var(--color-manifest);
+}
+.scn-section--library {
+  --section-color: var(--color-library);
+}
+.fp-tab.scn-section--blueprint,
+.fp-tab.scn-section--manifest,
+.fp-tab.scn-section--library,
+.ui-button.scn-dep,
+.scn-table thead th.scn-section--blueprint,
+.scn-table thead th.scn-section--manifest,
+.scn-table thead th.scn-section--library,
+.scn-map [data-section] {
+  background: var(--section-color);
+  color: var(--color-ink);
+}
+.ui-button.scn-dep:hover:not(:disabled) {
+  background: var(--section-color);
+  border-color: var(--color-ink);
+}
+.scn-dep {
+  white-space: pre;
+}
+.scn-map [data-section] {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.scn-map [data-section="blueprint"] {
+  --section-color: var(--color-blueprint);
+}
+.scn-map [data-section="manifest"] {
+  --section-color: var(--color-manifest);
+}
+.scn-map [data-section="library"] {
+  --section-color: var(--color-library);
+}
+
+/* ---------- Visual JSON editors (issue #152): the character editor ---------- */
+.vis-list {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.vis-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.vis-person {
+  gap: var(--space-2);
+}
+.vis-choice--on,
+.vis-choice--on:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.vis-editor {
+  display: grid;
+  grid-template-columns: minmax(14rem, 2fr) 3fr;
+  gap: var(--space-3);
+  align-items: start;
+  margin-top: var(--space-3);
+}
+.vis-view {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+}
+.vis-stage {
+  height: 22rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.vis-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.vis-view__portrait {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.vis-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.vis-form h4 {
+  margin: var(--space-2) 0 0;
+}
+.vis-form p {
+  margin: 0;
+}
+.vis-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.vis-field__label {
+  min-width: 8rem;
+  font-size: var(--text-sm);
+}
+.vis-field--slider input[type="range"] {
+  flex: 1;
+  min-width: 8rem;
+}
+.vis-number {
+  width: 4.5rem;
+}
+.vis-color {
+  width: 2.75rem;
+  height: 2rem;
+  padding: 0;
+}
+.vis-swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.vis-swatch--on {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.vis-swatch:disabled,
+.vis-color:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.vis-starts {
+  overflow-x: auto;
+  margin-top: var(--space-3);
+}
+@media (max-width: 40rem) {
+  /* Not a grid, so the figure stays on screen while the fields scroll under it. */
+  .vis-editor {
+    display: block;
+  }
+  .vis-stage {
+    height: 11rem;
+  }
+  .vis-view__portrait {
+    display: none;
+  }
+  .vis-field__label {
+    min-width: 6rem;
+  }
+}
+
+/* White behind the figure, so every skin and hair color stands out (SCR-853). */
+.vis-stage {
+  background: #fff;
+  border-radius: var(--radius-md);
+}
+/* The value's bar as the game draws it: filled from 0 in its color, also when read-only. */
+.vis-field--slider input[type="range"] {
+  appearance: none;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(
+    to right,
+    var(--color-line) var(--vis-from),
+    var(--vis-color) var(--vis-from),
+    var(--vis-color) var(--vis-to),
+    var(--color-line) var(--vis-to)
+  );
+}
+.vis-field--slider input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.5rem;
+  height: 1.25rem;
+  border-radius: 0.2rem;
+  background: var(--vis-color);
+}
+.vis-field--slider input[type="range"]::-moz-range-thumb {
+  width: 0.5rem;
+  height: 1.25rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: var(--vis-color);
+}
+
+/* Library → Audio → Preview: one row per clip, Play first (SCR-820, SCR-910). */
+/* The file name beside a sound's name is not part of the heading's weight. */
+.scn-sounds th {
+  font-weight: 400;
+}
+.scn-sounds td .ui-button {
+  min-width: 4.5rem;
+}
+/* Fields of a read-only world stay easy to read (iOS grays them out on its own). */
+.scn-viewer input:disabled,
+.scn-viewer select:disabled {
+  color: var(--color-ink);
+  -webkit-text-fill-color: var(--color-ink);
+  opacity: 1;
+  background: var(--color-surface-sunken);
+}
+.scn-levels summary {
+  cursor: pointer;
+  margin: var(--space-2) 0;
+}
+.scn-levels .fp-json__text {
+  width: 100%;
+}
+/* The world map is drawn for a light page: on a dark screen it is turned dark, hues kept. */
+@media (prefers-color-scheme: dark) {
+  .scn-map__diagram {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+}
+
+/* On a phone a row is a card: a world with nothing to find leaves the line out. */
+.scn-table--lobby .scn-found:empty {
+  display: none;
+}
+
+/* The mark of a tab whose element has a previewer (SCR-1311). */
+.scn-previews {
+  width: 1.1em;
+  height: 0.7em;
+  margin-left: 0.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  vertical-align: 0.02em;
+}

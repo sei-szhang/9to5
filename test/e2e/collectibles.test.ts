@@ -2,9 +2,9 @@ import { discoveryNotice } from "../../src/game/WorkWeekLayer";
 import { describe, expect, it } from "vitest";
 import { itemMarks, DISCOVERY_EP } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
-import { testScenario } from "../helpers/test-scenario";
+import { testWorld } from "../helpers/test-world";
 
-const scenario = testScenario("test-collectibles");
+const world = testWorld("test-collectibles");
 
 /** Goes home every day from Monday to Friday. */
 function finishWeek(g: Playtest): void {
@@ -16,8 +16,8 @@ function finishWeek(g: Playtest): void {
 }
 
 describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
-  it("hides them without any overhead mark, and each leaves the world when picked up", () => {
-    const g = new Playtest(scenario);
+  it("hides them without any overhead mark, and each leaves the office when picked up", () => {
+    const g = new Playtest(world);
     expect([...itemMarks(g.run).keys()]).not.toContain("brass-gear");
     expect(g.takeCollectible("brass-gear")).toMatchObject({ first: true, got: 1, total: 2 });
     expect(g.run.collected("brass-gear")).toBe(true);
@@ -25,7 +25,7 @@ describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
   });
 
   it("finds all of them, and the full set adds its line on Friday", () => {
-    const g = new Playtest(scenario);
+    const g = new Playtest(world);
     const newOnes: string[] = [];
     g.run.onFound((id) => newOnes.push(id));
     for (const id of ["brass-gear", "windup-key", "lost-mug"])
@@ -35,8 +35,8 @@ describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
     expect(g.run.ending()?.lines).toContain("The broken toy on the front desk works again.");
   });
 
-  it("remembers earlier finds: back in the world, told apart, and counted for the ending", () => {
-    const g = new Playtest(scenario);
+  it("remembers earlier finds: back in the office, told apart, and counted for the ending", () => {
+    const g = new Playtest(world);
     g.run.loadRecord(["brass-gear"]);
     const newOnes: string[] = [];
     g.run.onFound((id) => newOnes.push(id));
@@ -56,7 +56,7 @@ describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
   });
 
   it("pays a little for each new room and a bonus for the whole floor, once", () => {
-    const g = new Playtest(scenario);
+    const g = new Playtest(world);
     const floor = "f1-floor";
     // The start room is known from the start and pays nothing.
     g.walkToComputer();

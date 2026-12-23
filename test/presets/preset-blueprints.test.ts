@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validateBlueprintText } from "../../src/plan";
 
 /** Preset blueprints must be spotless: no errors and no warnings (round 3b, 17). */
-const PRESETS = ["content/test", "content/premade"].flatMap((list) =>
+const PRESETS = ["content/test", "content/themed"].flatMap((list) =>
   readdirSync(list, { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => ({ name: e.name, dir: `${list}/${e.name}` })),
@@ -24,9 +24,9 @@ describe("preset blueprints", () => {
     expect(check.playable).toBe(true);
   });
 
-  it("the Full Scenario Test has stairs that go both up and down (round 3b, 17)", () => {
+  it("the Full World Test has stairs that go both up and down (round 3b, 17)", () => {
     const plan = JSON.parse(
-      readFileSync("content/test/full-scenario-test/bp/blueprint.json", "utf8"),
+      readFileSync("content/test/full-world-test/bp/blueprint.json", "utf8"),
     ) as {
       floors: { id: string; pois: { kind: string }[] }[];
       connectors: { kind: string; stops: { floor: string }[] }[];

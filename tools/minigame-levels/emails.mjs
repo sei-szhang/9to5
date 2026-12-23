@@ -1,4 +1,4 @@
-// Inbox Sort's shared emails (SCR-761): general office mail that fits any scenario. One string per
+// Inbox Sort's shared emails (SCR-761): general office mail that fits any world. One string per
 // level, "!" marks an urgent email. Easy is obvious, medium turns on the deadline, hard has
 // subjects that sound urgent and are not, and the other way round.
 export const EMAILS = {

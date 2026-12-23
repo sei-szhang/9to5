@@ -24,10 +24,10 @@ import {
   WorkWeekRun,
   zeroScores,
 } from "../../src/workweek";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 
 const DEVON = "devon-at-office";
-const files = () => demoScenario().files;
+const files = () => demoWorld().files;
 
 describe("Social capital model (SCR-090)", () => {
   it("parses strict score JSON and rejects anything else", () => {
@@ -151,7 +151,7 @@ describe("Social capital in a run", () => {
     expect(seen.size).toBeGreaterThan(3);
   });
 
-  it("scores one AI chat per coworker per day within their span, ignoring neutral ones", () => {
+  it("scores one AI chat per colleague per day within their span, ignoring neutral ones", () => {
     const run = new WorkWeekRun(files(), 7);
     const span = run.socialSpan(DEVON);
     const wild = { skill: 10, vibe: 0, power: 10, rules: -10 };
@@ -275,7 +275,7 @@ describe("Social question pool (SCR-160)", () => {
 
   it("checks the bank schema: exactly three answers", () => {
     const bank = JSON.parse(
-      readFileSync("content/test/full-scenario-test/lib/social-question-bank.json", "utf8"),
+      readFileSync("content/test/full-world-test/lib/social-question-bank.json", "utf8"),
     ) as { questions: { answers: unknown[] }[] };
     expect(checkDocument("sq.json", bank, "9to5-social-question-bank")).toEqual([]);
     const bad = structuredClone(bank);
@@ -286,10 +286,10 @@ describe("Social question pool (SCR-160)", () => {
 
 describe("People bank social capital schema", () => {
   const bank = JSON.parse(
-    readFileSync("content/test/full-scenario-test/lib/people-bank.json", "utf8"),
+    readFileSync("content/test/full-world-test/lib/people-bank.json", "utf8"),
   ) as { people: { socialCapital?: Record<string, { min: number; max: number }[]> }[] };
 
-  it("accepts the Full Scenario Test and rejects bad ranges", () => {
+  it("accepts the Full World Test and rejects bad ranges", () => {
     expect(checkDocument("people.json", bank, "9to5-people-bank")).toEqual([]);
     const bad = structuredClone(bank);
     const at = bank.people.findIndex((p) => p.socialCapital);
@@ -317,8 +317,8 @@ describe("the award limit (SCR-533)", () => {
   });
 });
 
-const award = (coworkerId: string, vibe: number): SocialAward => ({
-  coworkerId,
+const award = (colleagueId: string, vibe: number): SocialAward => ({
+  colleagueId,
   day: 0,
   minute: 0,
   source: "test",
@@ -326,14 +326,14 @@ const award = (coworkerId: string, vibe: number): SocialAward => ({
 });
 
 describe("social capital totals (SCR-791)", () => {
-  it("adds up each coworker's awards, the latest talked to first", () => {
+  it("adds up each colleague's awards, the latest talked to first", () => {
     expect(awardTotals([award("nell", 2), award("omar", 3), award("nell", -5)])).toEqual([
       {
-        coworkerId: "nell",
+        colleagueId: "nell",
         scores: { skill: 2, vibe: -3, power: 0, rules: 0 },
       },
       {
-        coworkerId: "omar",
+        colleagueId: "omar",
         scores: { skill: 1, vibe: 3, power: 0, rules: 0 },
       },
     ]);

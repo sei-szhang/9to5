@@ -3,7 +3,7 @@ import { goalDirections } from "../../src/game/discovery";
 import { mapInfo, mapPoiAt } from "../../src/game/map-info";
 import { checkAccess } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
-import { testScenario } from "../helpers/test-scenario";
+import { testWorld } from "../helpers/test-world";
 
 const F1 = "f1-floor";
 const F2 = "f2-floor";
@@ -12,7 +12,7 @@ const DEVON = "devon-at-office";
 
 /** Task goals on the maps (SCR-1040, SCR-1041). */
 describe("task goals on the map", () => {
-  const floors = testScenario("test-locked-floors");
+  const floors = testWorld("test-locked-floors");
   const game = (): Playtest => new Playtest(floors, { dayLengthMinutes: 60 });
 
   it("shows a goal on a locked, unvisited floor, and unlocking the floor leads there", () => {
@@ -22,7 +22,7 @@ describe("task goals on the map", () => {
     const goal = g.taskGoals().find((m) => m.id === MIRA)!;
     expect(goal).toMatchObject({ floorId: F2, goal: true, label: "Mira Chen" });
     expect(g.mapSources(F2).markers).toContainEqual(goal);
-    expect(goalDirections(floors.world.spec.floors, F1, g.taskGoals())).toEqual({
+    expect(goalDirections(floors.office.spec.floors, F1, g.taskGoals())).toEqual({
       up: true,
       down: false,
     });
@@ -31,7 +31,7 @@ describe("task goals on the map", () => {
 
     g.accept("mon-trivia");
     g.answerTrivia("mon-trivia");
-    expect(g.walkToCoworker(MIRA)).toBe(true);
+    expect(g.walkToColleague(MIRA)).toBe(true);
     const sources = g.mapSources(F2);
     const poi = mapPoiAt(sources, goal.position, 1)!;
     expect(mapInfo(sources, poi)?.lines).toContain("Task goal");
@@ -41,8 +41,8 @@ describe("task goals on the map", () => {
   });
 
   it("draws a goal in a room not explored yet in place of the usual symbol", () => {
-    const g = new Playtest(testScenario("test-fetch-tasks"));
-    expect(g.walkToCoworker(DEVON)).toBe(true);
+    const g = new Playtest(testWorld("test-fetch-tasks"));
+    expect(g.walkToColleague(DEVON)).toBe(true);
     g.accept(g.talkTo(DEVON)?.offer?.id ?? "");
     const [goal] = g.taskGoals();
     expect(goal).toMatchObject({ id: "west-parcel", goal: true, always: true });

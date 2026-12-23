@@ -8,7 +8,7 @@ export interface PlayableBuilding {
   readonly floors: number;
 }
 
-/** Lists the buildings saved in browser storage. (Presets are scenario folders now, SCR-042.) */
+/** Lists the buildings saved in browser storage. (Presets are world folders now, SCR-042.) */
 export async function listPlayable(storage: StoragePort): Promise<PlayableBuilding[]> {
   const saved = await storage.listBuildings().catch(() => []);
   return saved.map((s) => ({

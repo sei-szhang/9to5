@@ -1,0 +1,79 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "id": "topple-and-co-finishes",
+  "presets": [
+    {
+      "id": "floor-one",
+      "label": "Floor 1: warm wood and red",
+      "floorColor": "#B98A5E",
+      "wallColor": "#FBF0E4"
+    },
+    {
+      "id": "one-red",
+      "label": "Red wall",
+      "floorColor": "#B98A5E",
+      "wallColor": "#E9A093"
+    },
+    {
+      "id": "one-stone",
+      "label": "Workshop floor",
+      "floorColor": "#A89F94",
+      "wallColor": "#F6E3C8"
+    },
+    {
+      "id": "one-lobby",
+      "label": "Lobby",
+      "floorColor": "#C49A6C",
+      "wallColor": "#F7D9CF"
+    },
+    {
+      "id": "tiles",
+      "label": "White tiles",
+      "floorColor": "#CFD8DC",
+      "wallColor": "#F4F8F9"
+    },
+    {
+      "id": "floor-two",
+      "label": "Floor 2: paint-box blue",
+      "floorColor": "#8FA9C4",
+      "wallColor": "#EAF2FB"
+    },
+    {
+      "id": "two-blue",
+      "label": "Blue room",
+      "floorColor": "#7F9DBD",
+      "wallColor": "#A9CCF0"
+    },
+    {
+      "id": "two-yellow",
+      "label": "Yellow room",
+      "floorColor": "#C9B27C",
+      "wallColor": "#FBE6A2"
+    },
+    {
+      "id": "floor-three",
+      "label": "Floor 3: deep green and brass",
+      "floorColor": "#8A6B45",
+      "wallColor": "#DCE8DD"
+    },
+    {
+      "id": "three-green",
+      "label": "Green room",
+      "floorColor": "#8A6B45",
+      "wallColor": "#8FB8A0"
+    },
+    {
+      "id": "three-brass",
+      "label": "Brass room",
+      "floorColor": "#75583A",
+      "wallColor": "#EAD9A8"
+    },
+    {
+      "id": "terrace",
+      "label": "Terrace",
+      "floorColor": "#B7A58A",
+      "wallColor": "#CFE6F2"
+    }
+  ]
+}

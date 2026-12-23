@@ -46,7 +46,7 @@ export { quitNeedsConfirm, weekdayName } from "./Scorecard";
 export type { EpBanking } from "./day-end";
 export { HELP_DIAGRAMS, Points } from "./HelpApp";
 export { HELP_PAGES } from "./help-pages";
-export { Avatar } from "./Avatar";
+export { Character } from "./Character";
 export { PuzzlePreview } from "./minigames/Preview";
 export { autoUiScale, useUiScaleStyle } from "./ui-scale";
 export { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./sound/builtin";

@@ -29,8 +29,8 @@ images or web fonts, emoji only as small notice icons.
 
 Themes follow the OS. Each status color has a soft background.
 
-**Section colors** are used wherever a scenario section shows: its editor tab, the **Dependencies**
-buttons (colored by the section they open), the scenario table headings, the map's headings and
+**Section colors** are used wherever a world section shows: its editor tab, the **Dependencies**
+buttons (colored by the section they open), the world table headings, the map's headings and
 diagrams. Ink on top, never color alone: each place names the section, and a Dependencies button
 that leaves the current section ends with `↗`. Use the tokens `--color-blueprint`,
 `--color-manifest` and `--color-library`.
@@ -63,14 +63,14 @@ unit, rounded so the smallest real value still reads. Columns of numbers, headin
 on the right. A table whose rows measure different things (a list of label and value, such as the
 scorecard) keeps the unit in the cell.
 
-Pages have a header with "‹ back" and a large title, and, where a screen needs one, a narrow lead paragraph (Play and the Scenario Inspector have none).
+Pages have a header with "‹ back" and a large title, and, where a screen needs one, a narrow lead paragraph (Play and the World Inspector have none).
 
 The pictures below are retaken with `npm run screenshots ui/<name>`; every picture that shows the game
 is listed in `tools/pictures.mjs`.
 
 ![Main menu](ui/main-menu.jpg)
 ![Play lobby](ui/play-lobby.jpg)
-![Variant popup](ui/variant-popup.jpg)
+![Scenario popup](ui/scenario-popup.jpg)
 
 The main menu is the logo (§8) at the top left, then a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
 (`#23272d`): one row per destination with a round purple icon, name, description and a room-like
@@ -85,7 +85,7 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 
 | Place | Element |
 |---|---|
-| Top left | 68 px avatar tile (`#2b3340`), then a 68 px stat box (black 45 %, white): EP, PP, Reputation bar (a red tick at the minimum, on every Reputation bar); Skill and Vibe; Power and Rules; then a mail icon with a red dot while mail is unread |
+| Top left | 68 px character tile (`#2b3340`), then a 68 px stat box (black 45 %, white): EP, PP, Reputation bar (a red tick at the minimum, on every Reputation bar); Skill and Vibe; Power and Rules; then a mail icon with a red dot while mail is unread |
 | Top right | 200 px column: 28 px icon buttons at the very top (first person, reset, lock, hide minimap), then the 200 px minimap with the floor name centered at the top inside its frame and the room name (`#cfc3e3` on dark) at the bottom; with the minimap hidden the room name stays under the buttons |
 | Under the player block | Tracker, 14 rem wide, dark and translucent: the day's objectives as small bars, then open epics (★, bold) with their tasks (◇) indented under them, one line per name. Hidden by its button beside the minimap's; scrolls when long. On phones 9.5 rem |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
@@ -93,13 +93,13 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Bottom right | Toasts, stacked above the clock and never up to the minimap; the oldest drop out of view. Phones too |
 | Bottom left, touch screens | First-person joystick, just above Menu |
 
-**Popup bounds.** Every dialog, window, map and menu starts just below the avatar and stat box and
+**Popup bounds.** Every dialog, window, map and menu starts just below the character and stat box and
 ends above the clock bar at the latest. Its height follows its content up to that line, then it
 scrolls inside. A day popup that scrolls keeps its button in view.
 
 Stat bars are a thin gray track with a colored marker. Social capital colors: skill `#3B82C4`,
 vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
-`#ffe08a`, coworker `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
+`#ffe08a`, colleague `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
 
 ![Start menu](ui/start-menu.jpg)
 ![Character sheet](ui/character-sheet.jpg)
@@ -109,7 +109,7 @@ vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
 
 Anything read or answered is a window with a colored title bar and 10 px frame (radius 12), at most
 720 × 480 px. Its body follows the light or dark theme (§2), with task labels lightened in dark mode;
-title bars and minigame pieces keep their own colors. Bars: computer `#1f4e79` bar (frame `#1b2f45`), coworker brown `#5a3a1e` with a
+title bars and minigame pieces keep their own colors. Bars: computer `#1f4e79` bar (frame `#1b2f45`), colleague brown `#5a3a1e` with a
 serif face, task and minigame green `#1e4a2b`. Meeting, task list and calendar follow the same
 pattern. Desktop apps are 52 px rounded purple icons (`#7e57c2`) with labels. Availability badges:
 chat `#3d4652`, work talk `#2e6b57`, task `#8a5a14`, meeting `#5e35b1`, each with icon and text.
@@ -128,7 +128,7 @@ The **UI scale** setting (auto, 80–130 %, default 100 %) sizes HUD and windows
 auto is 90 % when the short side is under 360 px and 115 % from 1300 px. On a phone (at most 640 px
 wide or 480 px high) every setting is shown at 80 % of that, so 100 % there is 0.8 of the desktop
 size. It covers text, dialogs and notices, on the Play screen and on the menu, Play list, Manual and
-Settings screens. The Scenario Inspector and Editor keep their size. The main menu is not shrunk.
+Settings screens. The World Inspector and Editor keep their size. The main menu is not shrunk.
 
 In a run, Settings → UI holds that **Master UI Scale** and a scale for the top left, top right,
 bottom left, center bottom and bottom right of the Play screen. An area's scale multiplies the
@@ -139,12 +139,12 @@ Notices start in the bottom right corner, level with the Menu button, and stack 
 clock bar and the auto play or hint banner leave too little of that corner, they stand above them.
 
 At ≤ 640 px wide or ≤ 480 px high: one closer set of text sizes (about 11 px at the smallest, small
-headings), tight padding, small avatar and minimap, camera buttons three to a row, unlabeled social
+headings), tight padding, small character and minimap, camera buttons three to a row, unlabeled social
 bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between
 the popup lines, controls ≥ 24 px with little room around the text (close buttons 26 px),
 each task a block of its own on upright phones so that nothing is cut off, the clock bar 14 rem wide
 and clear of the right edge. Toasts sit at the bottom right above the clock, small (two lines at most for mail and rewards),
-and mail and reward toasts wait while a window is open. Tables of scenarios become cards. iOS is kept from
+and mail and reward toasts wait while a window is open. Tables of worlds become cards. iOS is kept from
 enlarging text or zooming into a focused field. Nothing may overflow the window
 (`tools/smoke-mobile.mjs` checks this).
 
@@ -153,11 +153,11 @@ enlarging text or zooming into a focused field. Nothing may overflow the window
 ## 7. Writing
 
 Short, plain, second person where it helps. Button labels are verbs ("Start as Alice", "Go here").
-Errors say what happened and what to do. Words: scenario, variant, run, section (Blueprint,
+Errors say what happened and what to do. Words: world, scenario, run, section (Blueprint,
 Manifest, Library), element, EP, PP, epic.
 
-![Scenario Inspector](ui/scenario-inspector.jpg)
-![Scenario Editor](ui/scenario-editor.jpg)
+![World Inspector](ui/world-inspector.jpg)
+![World Editor](ui/world-editor.jpg)
 
 ## 8. Logo
 
@@ -168,10 +168,10 @@ A white clock face with two hands on a rounded purple square.
 | | |
 |---|---|
 | Source | `src/ui/brand/logo.svg`, the only file to edit; `npm run icons` makes the rest |
-| Sizes made | `logo-32.png` (tab icon fallback), `logo-180.png` (phone home screen, filled to the edges), and the copy each test scenario shows as its company logo |
+| Sizes made | `logo-32.png` (tab icon fallback), `logo-180.png` (phone home screen, filled to the edges), and the copy each test world shows as its company logo |
 | Colors | purple `#6e44a6` (the light accent), white `#ffffff`; the same in both themes |
 | Smallest size | 16 px |
 | Backgrounds | light or dark; keep it whole, in these colors, with space of a quarter of its width around it |
-| Used | main menu (left of the wordmark, as tall as the letters), browser tab, phone home screen, About, README, the computer desktop of test scenarios and of any scenario without its own picture |
+| Used | main menu (left of the wordmark, as tall as the letters), browser tab, phone home screen, About, README, the computer desktop of test worlds and of any world without its own picture |
 
-A scenario's company logo (Launch Week's Topple & Co.) belongs to its story and is not this logo.
+A world's company logo (such as the Topple & Co. one) belongs to its story and is not this logo.

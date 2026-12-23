@@ -62,7 +62,7 @@ describe("first-person sight (SCR-630)", () => {
     expect(seesFigure(scene([lintel, door]), eye(4.5), 4.5, -2)).toBe(false);
   });
 
-  describe("the coworker's labels", () => {
+  describe("the colleague's labels", () => {
     beforeAll(() => {
       // Labels are canvases; without a 2D context they are drawn empty, which is enough here.
       vi.stubGlobal("document", { createElement: () => ({ getContext: () => null }) });
@@ -77,7 +77,7 @@ describe("first-person sight (SCR-630)", () => {
         finishes: undefined,
         assets: new Map(),
         furnishings: [],
-        coworkers: [
+        colleagues: [
           {
             id: "c",
             floorId: "f",

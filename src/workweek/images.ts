@@ -1,8 +1,8 @@
 import { dirOf } from "./package";
-import type { ImageDef, ScenarioFiles, ScenarioProblem } from "./types";
+import type { ImageDef, WorldFiles, WorldProblem } from "./types";
 
 /**
- * Pictures of the image bank (SCR-550). Scenario files can come from other people, so a picture is
+ * Pictures of the image bank (SCR-550). World files can come from other people, so a picture is
  * only ever drawn as an image (`<img>` and canvas), where an SVG cannot run scripts or load
  * anything. {@link svgProblem} rejects such content as well, so an author is told.
  */
@@ -123,7 +123,7 @@ export function fileImageUrl(name: string, bytes: Uint8Array): string | undefine
   return `data:image/${/\.png$/i.test(name) ? "png" : "jpeg"};base64,${base64(bytes)}`;
 }
 
-/** Reads a file by its path in the scenario folder. */
+/** Reads a file by its path in the world folder. */
 export type FolderAsset = (path: string) => Uint8Array | undefined;
 
 /**
@@ -138,10 +138,10 @@ export function imageUrl(def: ImageDef, bankPath: string, asset: FolderAsset): s
 }
 
 /** The checks of the image bank's pictures: exactly one source, present and safe. */
-export function checkImages(f: ScenarioFiles, asset: FolderAsset): ScenarioProblem[] {
+export function checkImages(f: WorldFiles, asset: FolderAsset): WorldProblem[] {
   const file = f.setup.files.imageBank;
   if (file === undefined) return [];
-  const out: ScenarioProblem[] = [];
+  const out: WorldProblem[] = [];
   for (const def of f.imageBank?.images ?? []) {
     let message: string | undefined;
     if ((def.svg === undefined) === (def.file === undefined))

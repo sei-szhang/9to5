@@ -82,7 +82,7 @@ function WalkThere(props: {
   );
 }
 
-/** The People directory (P): a searchable list of everyone in the scenario. */
+/** The People directory (P): a searchable list of everyone in the world. */
 export function PeoplePanel(props: {
   readonly run: WorkWeekRun;
   readonly people: readonly DirectoryPerson[];

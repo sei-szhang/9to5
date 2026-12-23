@@ -262,19 +262,22 @@ export function attemptStatus(a: TaskAttempt): string {
   return `Done${score}`;
 }
 
-/** The name of the coworker a person binding points at (else the key itself). */
-function personName(run: WorkWeekRun, key: string): { name: string; coworker: string | undefined } {
-  const coworker = run.files.setup.personBindings.find((b) => b.key === key)?.coworkerId;
-  const person = run.files.setup.coworkerPlacements.find((c) => c.id === coworker)?.personId;
-  return { name: run.files.peopleBank.people.find((p) => p.id === person)?.name ?? key, coworker };
+/** The name of the colleague a person binding points at (else the key itself). */
+function personName(
+  run: WorkWeekRun,
+  key: string,
+): { name: string; colleague: string | undefined } {
+  const colleague = run.files.setup.personBindings.find((b) => b.key === key)?.colleagueId;
+  const person = run.files.setup.colleaguePlacements.find((c) => c.id === colleague)?.personId;
+  return { name: run.files.peopleBank.people.find((p) => p.id === person)?.name ?? key, colleague };
 }
 
 /** "Take it to ...": the recipient is a room or a person. */
 function recipientText(run: WorkWeekRun, key: string): string {
   const room = run.files.setup.roomBindings.find((b) => b.key === key);
   if (room) return `room ${run.roomLabel(room.floorId, room.spaceId) ?? key}`;
-  const { name, coworker } = personName(run, key);
-  const label = coworker ? run.roomOf(coworker) : undefined;
+  const { name, colleague } = personName(run, key);
+  const label = colleague ? run.roomOf(colleague) : undefined;
   return label ? `${name} in room ${label}` : name;
 }
 
@@ -322,7 +325,7 @@ function NoTasks(props: { readonly children: ComponentChildren }): JSX.Element {
   return (
     <>
       {props.children}
-      <p class="computer__note">No tasks yet. Accept offers in Inbox or from coworkers.</p>
+      <p class="computer__note">No tasks yet. Accept offers in Inbox or from colleagues.</p>
     </>
   );
 }
@@ -565,7 +568,7 @@ function TaskRow(props: {
   const t = a.offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
   const desk = a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined;
-  const fallback = a.offer.source === "mail" ? "Inbox" : "A coworker";
+  const fallback = a.offer.source === "mail" ? "Inbox" : "A colleague";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
   const pp = rewardText(a).split(" · PP ")[1] ?? "";
   const color = (c: string): { color: string; borderColor: string } => {

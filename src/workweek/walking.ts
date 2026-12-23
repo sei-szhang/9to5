@@ -2,21 +2,21 @@ import { polygonContains, Rng, seedFromString, type Vec2 } from "../core";
 import { Navigator, roomAt, toGameSpec, type FloorModel, type FloorModelCache } from "../world";
 import { minutesOf } from "./time";
 import { WALK_CONFIG } from "./walk-config";
-import type { CoworkerWalk } from "./types";
+import type { ColleagueWalk } from "./types";
 import { nextHop, roomMiddle, walkRooms, type Hop, type SpaceRef } from "./walk-route";
-import type { PlacedCoworker } from "./world";
+import type { PlacedColleague } from "./office";
 
 export { WALK_CONFIG } from "./walk-config";
 
 /**
- * Walking coworkers (round-3 item 25, SCR-110). Each walker's day is a list of departures that is a
- * pure function of the run seed, the coworker and the day: when they set off and which room they
+ * Walking colleagues (round-3 item 25, SCR-110). Each walker's day is a list of departures that is a
+ * pure function of the run seed, the colleague and the day: when they set off and which room they
  * head for. Movement itself is stepped in real time along a navigation path on their floor; a room
  * on another floor is reached by walking to stairs or an elevator and riding it (SCR-450).
  */
 
-/** Where a coworker is and what they are doing right now (live; the session draws from it). */
-export interface CoworkerPose {
+/** Where a colleague is and what they are doing right now (live; the session draws from it). */
+export interface ColleaguePose {
   readonly id: string;
   floorId: string;
   /** The room they are in (the last room, while in a doorway). */
@@ -27,7 +27,7 @@ export interface CoworkerPose {
   moving: boolean;
   /** Walk cycle phase (radians), from distance walked. */
   phase: number;
-  /** True for coworkers who move: with a `walk`, or wandering their room (others never do). */
+  /** True for colleagues who move: with a `walk`, or wandering their room (others never do). */
   readonly walker: boolean;
 }
 
@@ -49,10 +49,10 @@ const rngFor = (seed: number, ...parts: (string | number)[]): Rng =>
  * seed; random rooms never repeat the room they are leaving when there is a choice.
  */
 export function departures(
-  walk: CoworkerWalk,
+  walk: ColleagueWalk,
   home: SpaceRef,
   seed: number,
-  coworkerId: string,
+  colleagueId: string,
   day: number,
 ): Departure[] {
   const times: number[] = [];
@@ -64,7 +64,7 @@ export function departures(
     }
     times.sort((a, b) => a - b);
   } else {
-    const rng = rngFor(seed, coworkerId, day, "when");
+    const rng = rngFor(seed, colleagueId, day, "when");
     const lo = Math.max(1, Math.min(when.everyMinutes.min, when.everyMinutes.max));
     const hi = Math.max(lo, when.everyMinutes.max);
     for (let t = WALK_CONFIG.dayStart + rng.int(lo, hi); t < WALK_CONFIG.dayEnd;) {
@@ -82,7 +82,7 @@ export function departures(
     } else {
       const choices = rooms.filter((r) => !sameSpace(r, here));
       const pool = choices.length > 0 ? choices : rooms;
-      room = pool[rngFor(seed, coworkerId, day, i, "room").int(0, pool.length - 1)] ?? home;
+      room = pool[rngFor(seed, colleagueId, day, i, "room").int(0, pool.length - 1)] ?? home;
     }
     out.push({ minute, floorId: room.floorId, roomId: room.spaceId });
     here = room;
@@ -96,7 +96,7 @@ const strideSpeed = (s: WalkerState): number =>
 const sameSpace = (a: SpaceRef, b: SpaceRef): boolean =>
   a.floorId === b.floorId && a.spaceId === b.spaceId;
 
-const homeOf = (c: PlacedCoworker): SpaceRef => ({
+const homeOf = (c: PlacedColleague): SpaceRef => ({
   floorId: c.placement.floorId,
   spaceId: c.placement.spaceId,
 });
@@ -121,9 +121,9 @@ export function stopPoint(model: FloorModel, roomId: string, rng: Rng): Vec2 | u
 }
 
 interface WalkerState {
-  readonly coworker: PlacedCoworker;
-  readonly pose: CoworkerPose;
-  readonly walk: CoworkerWalk | undefined;
+  readonly colleague: PlacedColleague;
+  readonly pose: ColleaguePose;
+  readonly walk: ColleagueWalk | undefined;
   day: number;
   plan: readonly Departure[];
   /** Index of the departure under way or done (−1 = still at home). */
@@ -147,7 +147,7 @@ export interface WalkObstacle {
 }
 
 /**
- * Every coworker's live pose, and the walkers' movement. Call {@link update} once per simulation
+ * Every colleague's live pose, and the walkers' movement. Call {@link update} once per simulation
  * step with the game clock; floors whose model is not built yet (SCR-040) are not simulated, their
  * walkers are put where they should be when the floor loads.
  */
@@ -157,13 +157,13 @@ export class Walkers {
   private readonly navs = new Map<FloorModel, Navigator>();
 
   constructor(
-    coworkers: readonly PlacedCoworker[],
+    colleagues: readonly PlacedColleague[],
     private readonly seed: number,
   ) {
-    for (const c of coworkers) {
+    for (const c of colleagues) {
       const walk = c.placement.walk;
       this.states.set(c.placement.id, {
-        coworker: c,
+        colleague: c,
         walk,
         pose: {
           id: c.placement.id,
@@ -189,12 +189,12 @@ export class Walkers {
     }
   }
 
-  /** Every coworker's pose (idle ones too), by placement id. */
-  poses(): ReadonlyMap<string, CoworkerPose> {
+  /** Every colleague's pose (idle ones too), by placement id. */
+  poses(): ReadonlyMap<string, ColleaguePose> {
     return new Map([...this.states].map(([id, s]) => [id, s.pose]));
   }
 
-  pose(id: string): CoworkerPose | undefined {
+  pose(id: string): ColleaguePose | undefined {
     return this.states.get(id)?.pose;
   }
 
@@ -207,7 +207,7 @@ export class Walkers {
   plan(id: string, day: number): readonly Departure[] {
     const s = this.states.get(id);
     if (!s?.walk) return [];
-    return departures(s.walk, homeOf(s.coworker), this.seed, id, day);
+    return departures(s.walk, homeOf(s.colleague), this.seed, id, day);
   }
 
   /** Stops a walker for {@link WALK_CONFIG.pauseSeconds}, turned toward `toward` if given. */
@@ -300,7 +300,7 @@ export class Walkers {
   /** The room of the departure under way (their own before the first). */
   private goal(s: WalkerState): SpaceRef {
     const leg = s.plan[s.leg];
-    return leg ? { floorId: leg.floorId, spaceId: leg.roomId } : homeOf(s.coworker);
+    return leg ? { floorId: leg.floorId, spaceId: leg.roomId } : homeOf(s.colleague);
   }
 
   private hopFrom(
@@ -333,7 +333,7 @@ export class Walkers {
 
   /** Back at their desk at 09:00. */
   private startDay(s: WalkerState, day: number): void {
-    const c = s.coworker;
+    const c = s.colleague;
     s.day = day;
     s.plan = s.walk ? departures(s.walk, homeOf(c), this.seed, c.placement.id, day) : [];
     s.leg = -1;
@@ -356,7 +356,7 @@ export class Walkers {
   /** Seconds a wanderer rests before their next stroll. */
   private rest(s: WalkerState): number {
     const { min, max } = WALK_CONFIG.wanderRestS;
-    const id = s.coworker.placement.id;
+    const id = s.colleague.placement.id;
     return min + rngFor(this.seed, id, s.day, s.strolls, "rest").next() * (max - min);
   }
 
@@ -369,8 +369,8 @@ export class Walkers {
     if (this.time < s.restUntil || this.time < s.pausedUntil) return;
     s.strolls += 1;
     s.restUntil = this.time + this.rest(s);
-    const home = s.coworker.placement.spaceId;
-    const rng = rngFor(this.seed, s.coworker.placement.id, s.day, s.strolls, "wander");
+    const home = s.colleague.placement.spaceId;
+    const rng = rngFor(this.seed, s.colleague.placement.id, s.day, s.strolls, "wander");
     const to = stopPoint(model, home, rng);
     const found = to && this.nav(model).find(s.pose.position, to);
     if (found?.ok && found.value.waypoints.every((p) => roomAt(model, p)?.id === home))
@@ -380,8 +380,8 @@ export class Walkers {
   /** Where the current leg ends: a point in its room drawn for this leg. */
   private target(s: WalkerState, model: FloorModel): Vec2 | undefined {
     const leg = s.plan[s.leg];
-    if (!leg) return s.coworker.position;
-    const rng = rngFor(this.seed, s.coworker.placement.id, s.day, s.leg, "stop");
+    if (!leg) return s.colleague.position;
+    const rng = rngFor(this.seed, s.colleague.placement.id, s.day, s.leg, "stop");
     return stopPoint(model, leg.roomId, rng);
   }
 
@@ -442,7 +442,8 @@ export class Walkers {
     // Between walkers, the one with the later id gives way, so two never wait for each other.
     for (const o of this.states.values()) {
       if (o === s || !o.pose.walker || o.pose.floorId !== s.pose.floorId) continue;
-      if (o.coworker.placement.id < s.coworker.placement.id && ahead(o.pose.position)) return true;
+      if (o.colleague.placement.id < s.colleague.placement.id && ahead(o.pose.position))
+        return true;
     }
     return false;
   }

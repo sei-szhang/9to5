@@ -1,7 +1,7 @@
 import { parseLocation } from "../router";
 
 /**
- * The welcome screen shows when the game is opened at the main menu; a link to a scenario or to
+ * The welcome screen shows when the game is opened at the main menu; a link to a world or to
  * another screen goes straight there (SCR-1380).
  */
 export function showsWelcome(hash: string): boolean {

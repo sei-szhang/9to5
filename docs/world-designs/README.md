@@ -1,0 +1,31 @@
+# World designs
+
+One design per themed world, written and approved before the world is built. A design says
+what the player does, meets and learns; the files in `content/themed/<name>/` carry it out.
+
+| Design                           | World folder                    | Status                                              |
+| -------------------------------- | ------------------------------- | --------------------------------------------------- |
+| [Topple & Co.](topple-and-co.md) | `content/themed/topple-and-co/` | Ep. 1 approved and built; Ep. 2 approved, not built |
+
+## How a world gets made
+
+1. **Design.** Write `<name>.md` here: the story, who the player is, the building, the people, each
+   day with its objective, what opens when, points, and the ending. The human reviews and approves it.
+2. **Game changes first.** Check the design against [the world format](../spec/04-world-format.md)
+   and [the gameplay](../spec/05-gameplay.md). Anything missing is added to the game as a general feature,
+   with a sample in a test world.
+3. **Build.** The world itself is only configuration: JSON files, models and pictures. No code.
+4. **Check.** Play the whole week with the [playtest harness](../engineering/playtest-harness.md) and in a browser.
+   Measure how hard it is with [simulated play testing](../engineering/simulated-playtesting.md), and put
+   the results in the design.
+
+5. **Learn.** Add what you learned to [best-practices.md](best-practices.md). Create from AI hands that
+   page to the AI that writes the next world.
+
+**One design per world, with all its scenarios.** A new scenario, also one that is only proposed, is
+a section of its world's design, marked proposed until the human approves it. It does not get a
+file of its own.
+
+Keep a design in step with the world: when one changes, change the other. Leave out what the files
+already say and what changes with every edit, such as how many people, tasks, questions or points there
+are. Say what they are for instead.

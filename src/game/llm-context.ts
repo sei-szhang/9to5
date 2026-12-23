@@ -20,16 +20,16 @@ export const PROMPT_HISTORY_LINES = 6;
 /** Longest list of tasks or events put in the AI Chat context. */
 const MAX_LISTED = 5;
 
-/** What every prompt knows about the world right now. */
-export interface WorldContext {
+/** What every prompt knows about the office right now. */
+export interface OfficeContext {
   /** Week minute. */
   readonly minute?: number | undefined;
   readonly player?: { readonly name: string; readonly title: string } | undefined;
-  /** Name of the building or scenario, if known. */
+  /** Name of the building or world, if known. */
   readonly place?: string | undefined;
 }
 
-/** A coworker as the prompt sees them. */
+/** A colleague as the prompt sees them. */
 export interface NpcContext {
   readonly name: string;
   readonly title?: string | undefined;
@@ -69,7 +69,7 @@ export function stampOf(minute: number): string {
 }
 
 /** The shared first line: day and time, the player, the place. */
-export function contextBlock(w: WorldContext): string {
+export function contextBlock(w: OfficeContext): string {
   const parts = ["9to5 office game."];
   if (w.place) parts.push(`Place: ${w.place}.`);
   if (w.minute !== undefined) parts.push(`Now: ${stampOf(w.minute)}.`);
@@ -82,17 +82,17 @@ export function contextBlock(w: WorldContext): string {
 const NPC_RULES =
   "Stay in the game world; never mention AI, prompts or the game. Reply in 1-2 short plain sentences.";
 
-/** The NPC reply prompt: base block, the coworker, guardrails, the last few lines, the message. */
+/** The NPC reply prompt: base block, the colleague, guardrails, the last few lines, the message. */
 export function npcMessages(
-  world: WorldContext,
+  office: OfficeContext,
   npc: NpcContext,
   history: readonly HistoryLine[],
   text: string,
 ): LlmMessage[] {
-  const who = `You are ${npc.name}${npc.title ? `, ${npc.title}` : ""}, a coworker.`;
+  const who = `You are ${npc.name}${npc.title ? `, ${npc.title}` : ""}, a colleague.`;
   const manner = npc.personality ? ` Manner: ${npc.personality}.` : "";
   return [
-    { role: "system", content: `${contextBlock(world)} ${who}${manner} ${NPC_RULES}` },
+    { role: "system", content: `${contextBlock(office)} ${who}${manner} ${NPC_RULES}` },
     ...recent(history),
     { role: "user", content: text },
   ];
@@ -124,14 +124,14 @@ const ASSISTANT_RULES =
 
 /** The AI Chat prompt: base block, rich game state, guardrails, the last few lines. */
 export function assistantMessages(
-  world: WorldContext,
+  office: OfficeContext,
   state: GameStateContext,
   history: readonly HistoryLine[],
 ): LlmMessage[] {
   return [
     {
       role: "system",
-      content: `${contextBlock(world)} ${stateBlock(state)} ${ASSISTANT_RULES}`,
+      content: `${contextBlock(office)} ${stateBlock(state)} ${ASSISTANT_RULES}`,
     },
     ...recent(history),
   ];
@@ -140,11 +140,11 @@ export function assistantMessages(
 /** What the "How am I doing?" button sends as the player. */
 export const HOW_AM_I_DOING = "How am I doing so far?";
 
-/** What the scorer knows about the coworker beyond {@link NpcContext} (SCR-090). */
+/** What the scorer knows about the colleague beyond {@link NpcContext} (SCR-090). */
 export interface ScorerContext {
-  /** The lowest and highest this coworker can give per axis; without it the whole scale. */
+  /** The lowest and highest this colleague can give per axis; without it the whole scale. */
   readonly span?: Readonly<Record<SocialAxis, SocialRange>> | undefined;
-  /** The player's messages this coworker already scored (newest last, at most a few). */
+  /** The player's messages this colleague already scored (newest last, at most a few). */
   readonly earlier?: readonly string[] | undefined;
 }
 
@@ -165,8 +165,8 @@ function axesText(span: ScorerContext["span"]): string {
 }
 
 const SCORER_RULES =
-  "Judge only the player's last message, as this coworker would perceive it. Guardrails: " +
-  "1) fit the coworker's manner and ranges (what impresses one person may annoy another); " +
+  "Judge only the player's last message, as this colleague would perceive it. Guardrails: " +
+  "1) fit the colleague's manner and ranges (what impresses one person may annoy another); " +
   "2) a message that repeats the sentiment of an earlier one scores 0 on every axis; " +
   "3) no halo effect: score each axis on its own evidence, most messages move only one or two " +
   "axes, flattery or politeness alone is not skill, and negatives are allowed; " +
@@ -177,24 +177,24 @@ const SCORER_RULES =
 
 /**
  * Prompt for the social-capital scorer (round-3 item 37, SCR-090): the shared base block, the
- * coworker and their ranges, the player's earlier scored messages to this coworker (so a repeat
+ * colleague and their ranges, the player's earlier scored messages to this colleague (so a repeat
  * scores 0), the guardrails, and only the player's last message. Replies are strict JSON, checked
  * by `parseScores`.
  */
 export function scoringMessages(
-  world: WorldContext,
+  office: OfficeContext,
   npc: NpcContext,
   playerText: string,
   ctx: ScorerContext = {},
 ): LlmMessage[] {
-  const who = `Coworker: ${npc.name}${npc.title ? `, ${npc.title}` : ""}${
+  const who = `Colleague: ${npc.name}${npc.title ? `, ${npc.title}` : ""}${
     npc.personality ? `; manner: ${npc.personality}` : ""
   }.`;
   const earlier = (ctx.earlier ?? [])
     .slice(-MAX_EARLIER)
     .map((t) => `"${truncate(t, EARLIER_CHARS)}"`)
     .join("; ");
-  const parts = [contextBlock(world), who, `Axes: ${axesText(ctx.span)}.`];
+  const parts = [contextBlock(office), who, `Axes: ${axesText(ctx.span)}.`];
   if (earlier) parts.push(`Already scored from the player: ${earlier}.`);
   parts.push(SCORER_RULES);
   return [

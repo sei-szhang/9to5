@@ -8,16 +8,16 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
   SCR-020: a click on an object opens a menu of facts and actions; add new actions there),
   full-floor map (`FloorMap.tsx`, pure helpers in `floor-map.ts`: `fitPlan`, `mapLabels`,
   `searchRooms`, `nextLeg`; SCR-022).
-- **Work Week** (SCR-033): `workweek-scene.ts` turns a loaded `Scenario` into a `SessionScene`
-  (render decor, the seeded start computer and its spawn, one `Spot` per coworker). With a scene
+- **Work Week** (SCR-033): `workweek-scene.ts` turns a loaded `World` into a `SessionScene`
+  (render decor, the seeded start computer and its spawn, one `Spot` per colleague). With a scene
   the session uses that computer instead of placing a station, and E or a click within 1.8 m of a
-  coworker calls `onSpot`. `WorkWeekLayer.tsx` advances the run with the HUD clock, shows the
-  top-left Inbox/Tasks status and the mail toast, and pushes coworker badges to the renderer;
-  `WorkWeekUi.tsx` (Inbox, offer cards, task list) and `WorkWeekPanels.tsx` (coworker, quiz,
+  colleague calls `onSpot`. `WorkWeekLayer.tsx` advances the run with the HUD clock, shows the
+  top-left Inbox/Tasks status and the mail toast, and pushes colleague badges to the renderer;
+  `WorkWeekUi.tsx` (Inbox, offer cards, task list) and `WorkWeekPanels.tsx` (colleague, quiz,
   Sudoku) pause the session while open. Panels swallow keys at the window in the capture phase,
   so a panel that needs keys (Sudoku digits) listens there too, registered before the panel.
 - **Map symbols** (D-089): `discovery.ts` keeps explored rooms (`Discovery`, serializable via
-  `toJSON`) and draws `MapMarker` symbols (start computer, coworkers) on the minimap and full map
+  `toJSON`) and draws `MapMarker` symbols (start computer, colleagues) on the minimap and full map
   for discovered rooms only; a save should store `session.discovery.toJSON()` and call
   `restoreDiscovery`.
 - **Imports**: `core`, `world`, `sim`, `render`, `ui`, `workweek`.

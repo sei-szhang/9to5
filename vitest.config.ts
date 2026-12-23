@@ -19,7 +19,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "unit",
-          // Scenario and e2e tests load whole scenarios, and a CI shard with coverage runs them
+          // World and e2e tests load whole worlds, and a CI shard with coverage runs them
           // several times slower than a laptop; 5 s, 20 s and 30 s each flaked (#112, D-630).
           // A generous limit costs nothing unless a test hangs, so test files do not override it.
           testTimeout: 60_000,

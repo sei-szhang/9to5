@@ -1,10 +1,10 @@
 /**
- * Headless playtest harness: plays a Work Week scenario without rendering, the way a person would.
+ * Headless playtest harness: plays a Work Week world without rendering, the way a person would.
  *
  * It drives the real `Simulation` (movement, collision, doors, stairs, elevators), the real
- * `WorkWeekRun` (mail, offers, tasks, coworkers) and the real `Discovery`, with the same reach
+ * `WorkWeekRun` (mail, offers, tasks, colleagues) and the real `Discovery`, with the same reach
  * rules and notifications as the Play screen. It never touches the DOM or WebGL. Everything is
- * deterministic for a seed. See docs/engineering/playtest-harness.md for how to add a scenario test.
+ * deterministic for a seed. See docs/engineering/playtest-harness.md for how to add a world test.
  */
 import { findLevel, rulesOf, type SudokuPuzzle } from "../../src/workweek";
 import { EventBus, type CoreEvents, type Vec2 } from "../../src/core";
@@ -37,10 +37,10 @@ import {
   inSameRoom,
   itemMarks,
   WorkWeekRun,
-  type CoworkerPose,
-  type CoworkerView,
+  type ColleaguePose,
+  type ColleagueView,
   type InboxMessage,
-  type Scenario,
+  type World,
   type TaskAttempt,
 } from "../../src/workweek";
 import { EventLog } from "../../src/game/events";
@@ -58,7 +58,7 @@ import {
   socialAwardNotice,
   meetingDoneNotice,
   unlockNotice,
-  coworkerBadges,
+  colleagueBadges,
 } from "../../src/game/WorkWeekLayer";
 import {
   goalIds,
@@ -122,7 +122,7 @@ export interface PlaytestState {
   readonly openDoors: readonly string[];
 }
 
-/** One playthrough of a scenario. Create a fresh one per test. */
+/** One playthrough of a world. Create a fresh one per test. */
 export class Playtest {
   readonly sim: Simulation;
   readonly run: WorkWeekRun;
@@ -140,7 +140,7 @@ export class Playtest {
   /** Every greeting so far, in order: who, on which day, and the line shown (SCR-170). */
   readonly greetings: { readonly id: string; readonly day: number; readonly text: string }[] = [];
   private readonly greetWatcher: GreetingWatcher;
-  /** What coworkers said to each other (SCR-1111). */
+  /** What colleagues said to each other (SCR-1111). */
   readonly peerGreetings: (PeerGreeting & { readonly day: number; readonly at: number })[] = [];
   private readonly peers: PeerGreetings;
   private readonly queue = new CommandQueue();
@@ -155,38 +155,38 @@ export class Playtest {
   minute = DAY_START_MINUTE;
 
   constructor(
-    readonly scenario: Scenario,
+    readonly world: World,
     options: PlaytestOptions = {},
   ) {
     const seed = options.seed ?? 7;
     this.dayLengthMinutes = options.dayLengthMinutes ?? 8;
     this.progress = options.progress;
-    const scene = sessionScene(scenario, seed, new Map());
-    if (!scene) throw new Error("The scenario has no start computer.");
+    const scene = sessionScene(world, seed, new Map());
+    if (!scene) throw new Error("The world has no start computer.");
     this.scene = scene;
     this.greetWatcher = new GreetingWatcher(scene.greeters);
     this.peers = new PeerGreetings(scene.peers);
-    this.models = new FloorModelCache(scenario.world.spec);
+    this.models = new FloorModelCache(world.office.spec);
     const labels = new Map<string, string>();
-    for (const f of scenario.plan.floors)
+    for (const f of world.plan.floors)
       for (const sp of f.spaces) labels.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
     this.run = new WorkWeekRun(
-      scenario.files,
+      world.files,
       seed,
       labels,
-      scenario.variant?.helpCooldownHours,
-      accessNames(scenario.plan),
-      scenario.variant,
-      scenario.rooms,
+      world.scenario?.helpCooldownHours,
+      accessNames(world.plan),
+      world.scenario,
+      world.rooms,
     );
-    this.sim = createSimulation(scenario.world.spec, this.models, {
+    this.sim = createSimulation(world.office.spec, this.models, {
       seed,
       spawn: scene.spawn,
       events: new EventBus<CoreEvents>(),
       access: this.run.access,
     });
-    const world = { sim: this.sim, discovery: this.discovery, access: this.run.access };
-    applyPerks({ ...world, spec: scenario.world.spec }, this.run);
+    const office = { sim: this.sim, discovery: this.discovery, access: this.run.access };
+    applyPerks({ ...office, spec: world.office.spec }, this.run);
     this.run.onCheckIn((report) => {
       this.notify("info", checkInNotice(report));
     });
@@ -290,9 +290,9 @@ export class Playtest {
   resume(save: RunSave): void {
     applySave(save, this.run, this.stats);
     this.events.restore(save.logs.events);
-    const world = { sim: this.sim, discovery: this.discovery, access: this.run.access };
-    const spec = this.scenario.world.spec;
-    restoreWorld({ ...world, spec }, save, this.scene.spawn.floorId, this.run);
+    const office = { sim: this.sim, discovery: this.discovery, access: this.run.access };
+    const spec = this.world.office.spec;
+    restoreWorld({ ...office, spec }, save, this.scene.spawn.floorId, this.run);
     this.beginDay(save.day);
   }
 
@@ -308,7 +308,7 @@ export class Playtest {
     this.deliver();
   }
 
-  /** Walking coworkers move on with the clock, as the session's `stepWalkers` does (SCR-110). */
+  /** Walking colleagues move on with the clock, as the session's `stepWalkers` does (SCR-110). */
   private stepWalkers(): void {
     const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, this.dayLengthMinutes, this.day);
     const p = this.sim.playerTransform();
@@ -337,10 +337,10 @@ export class Playtest {
       this.peerGreetings.push({ ...g, day: this.day, at: this.sim.gameSeconds });
   }
 
-  /** A coworker's live pose (room, position, facing, walking) and whether a talk holds them. */
-  coworker(id: string): CoworkerPose & { readonly paused: boolean } {
+  /** A colleague's live pose (room, position, facing, walking) and whether a talk holds them. */
+  colleague(id: string): ColleaguePose & { readonly paused: boolean } {
     const pose = this.scene.walkers.pose(id);
-    if (!pose) throw new Error(`No coworker ${id}`);
+    if (!pose) throw new Error(`No colleague ${id}`);
     return { ...pose, paused: this.scene.walkers.isPaused(id) };
   }
 
@@ -389,7 +389,7 @@ export class Playtest {
   private syncWorld(): void {
     const model = this.sim.model;
     if (this.discovery.visitFloor(model.floorId) && model.floorId !== this.scene.spawn.floorId) {
-      const floor = this.scenario.world.spec.floors.find((f) => f.id === model.floorId);
+      const floor = this.world.office.spec.floors.find((f) => f.id === model.floorId);
       this.notify("info", `New floor map discovered: ${floor?.name ?? model.floorId}.`);
     }
     const open = this.sim.doors.metOn(model.floorId);
@@ -400,14 +400,14 @@ export class Playtest {
 
   /** Where the goals of active tasks and meetings are, as the maps show them (SCR-1040). */
   taskGoals(): MapMarker[] {
-    const ids = goalIds(coworkerBadges(this.run), itemMarks(this.run));
+    const ids = goalIds(colleagueBadges(this.run), itemMarks(this.run));
     return goalMarkers(ids, this.scene.markers, this.scene.goalRooms);
   }
 
   /** What the map's info popups read about a floor, as the Play screen's session does (SCR-230). */
   mapSources(floorId: string): MapSources {
     return mapSources({
-      spec: this.scenario.world.spec,
+      spec: this.world.office.spec,
       model: (id) => this.models.get(id),
       floorId,
       playerFloorId: this.floorId(),
@@ -417,7 +417,7 @@ export class Playtest {
       perks: this.run,
       day: this.day,
       goals: this.taskGoals(),
-      person: (id) => this.scene.decor.coworkers.find((c) => c.id === id),
+      person: (id) => this.scene.decor.colleagues.find((c) => c.id === id),
     });
   }
 
@@ -480,7 +480,7 @@ export class Playtest {
         return false;
       }
       const leg = nextLeg(
-        this.scenario.world.spec,
+        this.world.office.spec,
         this.sim.model,
         this.position(),
         floorId,
@@ -585,8 +585,8 @@ export class Playtest {
     return this.walkTo(s.floorId, this.scene.spawn.position);
   }
 
-  /** Walks up to a coworker (their approach point). */
-  walkToCoworker(id: string): boolean {
+  /** Walks up to a colleague (their approach point). */
+  walkToColleague(id: string): boolean {
     const spot = this.spot(id);
     return this.walkTo(spot.floorId, spot.approach);
   }
@@ -608,11 +608,11 @@ export class Playtest {
 
   private spot(id: string): Spot {
     const s = this.scene.spots.find((x) => x.id === id);
-    if (!s) throw new Error(`No coworker ${id}`);
+    if (!s) throw new Error(`No colleague ${id}`);
     return s;
   }
 
-  /** True when the player is within talking reach of the coworker (on the same floor). */
+  /** True when the player is within talking reach of the colleague (on the same floor). */
   canTalkTo(id: string): boolean {
     const s = this.spot(id);
     const reach = talkReachM(this.run, SPOT_USE_M);
@@ -620,16 +620,16 @@ export class Playtest {
   }
 
   /**
-   * Talks to a coworker as the Play screen does on E or a click: only within reach. Returns what
+   * Talks to a colleague as the Play screen does on E or a click: only within reach. Returns what
    * the conversation panel would show, or undefined when too far away.
    */
-  talkTo(id: string): CoworkerView | undefined {
+  talkTo(id: string): ColleagueView | undefined {
     if (!this.canTalkTo(id)) return undefined;
     // A walker stops for a few seconds, turned toward the player (SCR-110).
     this.scene.walkers.pause(id, this.position());
-    const c = this.scene.decor.coworkers.find((x) => x.id === id);
+    const c = this.scene.decor.colleagues.find((x) => x.id === id);
     this.stats.talkedTo(id);
-    if (c) recordInteraction(this.stats, this.scenario, c, this.day * 1440 + this.minute);
+    if (c) recordInteraction(this.stats, this.world, c, this.day * 1440 + this.minute);
     return this.run.view(id);
   }
 
@@ -700,7 +700,7 @@ export class Playtest {
 
   // ---- Playing tasks ----------------------------------------------------------------------
 
-  /** Accepts an offer (from the Inbox or a coworker). Undefined when it cannot be accepted. */
+  /** Accepts an offer (from the Inbox or a colleague). Undefined when it cannot be accepted. */
   accept(offerId: string): TaskAttempt | undefined {
     return this.run.accept(offerId);
   }
@@ -723,8 +723,7 @@ export class Playtest {
     const sudoku = this.run.attempts.get(attemptId)?.sudoku;
     const level =
       sudoku &&
-      (findLevel(this.scenario.files, sudoku.gameType, sudoku.puzzleId) as
-        SudokuPuzzle | undefined);
+      (findLevel(this.world.files, sudoku.gameType, sudoku.puzzleId) as SudokuPuzzle | undefined);
     const solution = level?.solution;
     if (!solution) return undefined;
     this.run.setBoard(

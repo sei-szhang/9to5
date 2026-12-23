@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { placeWindows, type ManualWindow, type WindowConfig } from "../../src/world";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 
-const scenario = demoScenario();
-const models = scenario.world.models;
+const world = demoWorld();
+const models = world.office.models;
 const none = { procedural: false, optOut: new Set<string>(), manual: [] as ManualWindow[] };
 const run = (floorId: string, config: WindowConfig) => {
   const m = models.get(floorId);
@@ -18,8 +18,8 @@ const manual = (id: string, over: Partial<ManualWindow>): ManualWindow => ({
 });
 
 describe("procedural windows (SCR-180)", () => {
-  const config = scenario.finishes.windows;
-  it("are on in the Full Scenario Test with two rooms opted out", () => {
+  const config = world.finishes.windows;
+  it("are on in the Full World Test with two rooms opted out", () => {
     expect(config.procedural).toBe(true);
     expect([...config.optOut].sort()).toEqual(["f1-floor/f1-restroom", "f2-floor/f2-conference"]);
   });
@@ -69,7 +69,7 @@ describe("procedural windows (SCR-180)", () => {
     expect(run("f1-floor", none).placements).toHaveLength(0);
   });
 
-  it("take the finishes of the loaded scenario", () => {
+  it("take the finishes of the loaded world", () => {
     const { placements } = run("f2-floor", config);
     expect(placements.some((p) => p.roomId === "f2-conference")).toBe(false);
     expect(placements.some((p) => p.roomId === "f2-it")).toBe(true);

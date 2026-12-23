@@ -6,7 +6,7 @@ import { Navigator, type FloorModelCache, type SpawnPoint } from "../world";
 import type { Discovery, DiscoveryState, MapMarker } from "./discovery";
 import type { MapCommand, SessionPerks } from "./map-info";
 
-/** How far Projecting Voice reaches, to chat and to click a coworker (m). */
+/** How far Projecting Voice reaches, to chat and to click a colleague (m). */
 export const PROJECTING_REACH_M = 4;
 
 /** The map's legend with the run's perks: what teleports, and the mark Treasure Sense adds. */
@@ -25,17 +25,17 @@ export function mapLegend(
   };
 }
 
-/** How far from a coworker a click talks with them. */
+/** How far from a colleague a click talks with them. */
 export function talkReachM(perks: SessionPerks | undefined, usual: number): number {
   return perks?.hasPerk("projecting-voice") === true ? PROJECTING_REACH_M : usual;
 }
 
 /**
- * Sets up a run's perks in its world: the walking pace, held doors (Hold the Door) and, with
+ * Sets up a run's perks in its office: the walking pace, held doors (Hold the Door) and, with
  * Insider's Map, every floor and lock known from the start.
  */
 export function applyPerks(
-  world: {
+  office: {
     readonly sim: Simulation;
     readonly spec: BuildingSpec;
     readonly discovery: Discovery;
@@ -43,7 +43,7 @@ export function applyPerks(
   },
   perks: SessionPerks | undefined,
 ): void {
-  const { sim, spec, discovery, access } = world;
+  const { sim, spec, discovery, access } = office;
   sim.pace = () => perks?.walkPace() ?? 1;
   sim.doors.keep = perks?.hasPerk("hold-the-door") === true;
   if (perks?.hasPerk("insiders-map") !== true) return;
@@ -55,11 +55,11 @@ export function applyPerks(
 }
 
 /**
- * Puts the world back to a saved morning: exactly the save's explored rooms, known locks and held
+ * Puts the office back to a saved morning: exactly the save's explored rooms, known locks and held
  * doors, plus what the perks give from the start.
  */
 export function restoreWorld(
-  world: Parameters<typeof applyPerks>[0],
+  office: Parameters<typeof applyPerks>[0],
   save: {
     readonly discovery?: DiscoveryState | undefined;
     readonly doors?: readonly string[] | undefined;
@@ -67,10 +67,10 @@ export function restoreWorld(
   startFloorId: string,
   perks: SessionPerks | undefined,
 ): void {
-  if (save.discovery) world.discovery.restore(save.discovery);
-  world.discovery.visitFloor(startFloorId);
-  world.sim.doors.reset(save.doors ?? []);
-  applyPerks(world, perks);
+  if (save.discovery) office.discovery.restore(save.discovery);
+  office.discovery.visitFloor(startFloorId);
+  office.sim.doors.reset(save.doors ?? []);
+  applyPerks(office, perks);
 }
 
 /** Treasure Sense: a mark in each room that still holds a collectible. */

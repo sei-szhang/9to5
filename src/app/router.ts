@@ -33,29 +33,29 @@ export function parseLocation(hash: string): RouteState {
   return { route: name as Route, param };
 }
 
-/** The hash that plays a scenario, optionally as a variant and from a room (`floor/room`). */
+/** The hash that plays a world, optionally as a scenario and from a room (`floor/room`). */
 export function playHref(
   buildingId: string,
   start?: { readonly floorId: string; readonly roomId: string },
-  variantId?: string,
-  avatarId?: string,
+  scenarioId?: string,
+  characterId?: string,
 ): string {
   const query = new URLSearchParams();
   if (start) query.set("start", `${start.floorId}/${start.roomId}`);
-  if (variantId !== undefined) query.set("variant", variantId);
-  if (avatarId !== undefined) query.set("avatar", avatarId);
+  if (scenarioId !== undefined) query.set("scenario", scenarioId);
+  if (characterId !== undefined) query.set("character", characterId);
   const q = query.toString();
   return `${hrefFor("play", buildingId)}${q ? `?${q}` : ""}`;
 }
 
-/** The variant in a play hash (`variant=bob`, SCR-050), or undefined for the first one. */
-export function playVariantOf(hash: string): string | undefined {
-  return new URLSearchParams(hash.split("?")[1] ?? "").get("variant") ?? undefined;
+/** The scenario in a play hash (`scenario=bob`, SCR-050), or undefined for the first one. */
+export function playScenarioOf(hash: string): string | undefined {
+  return new URLSearchParams(hash.split("?")[1] ?? "").get("scenario") ?? undefined;
 }
 
-/** The avatar in a play hash (`avatar=alice`, SCR-620), or undefined for the variant's own. */
-export function playAvatarOf(hash: string): string | undefined {
-  return new URLSearchParams(hash.split("?")[1] ?? "").get("avatar") ?? undefined;
+/** The character in a play hash (`character=alice`, SCR-620), or undefined for the scenario's own. */
+export function playCharacterOf(hash: string): string | undefined {
+  return new URLSearchParams(hash.split("?")[1] ?? "").get("character") ?? undefined;
 }
 
 /** The start room in a play hash (`start=floor/room`), or undefined. */

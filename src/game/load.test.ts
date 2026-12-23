@@ -10,11 +10,11 @@ import { placeStation } from "./computer";
 const preset = (id: string): BuildingSpec =>
   JSON.parse(readFileSync(presetPath(id), "utf8")) as BuildingSpec;
 
-const DIR = "content/test/full-scenario-test/";
+const DIR = "content/test/full-world-test/";
 function demo(lazyFloors: boolean) {
   return loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "full-scenario-test.scnr",
+    "full-world-test.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -87,19 +87,19 @@ describe("floor loading (SCR-040, SCR-770)", () => {
     expect(JSON.stringify(patched.geometry)).toBe(JSON.stringify(rebuilt.geometry));
   }, 30000);
 
-  it("a lazy scenario load checks the start floor, keeps its model and finds the same problems", () => {
+  it("a lazy world load checks the start floor, keeps its model and finds the same problems", () => {
     const lazy = demo(true);
     const full = demo(false);
     expect(lazy.problems).toEqual(full.problems);
-    const world = lazy.scenario?.world;
-    const start = world?.starts[0]?.floorId ?? "";
-    expect(world?.models.has(start)).toBe(true);
+    const office = lazy.world?.office;
+    const start = office?.starts[0]?.floorId ?? "";
+    expect(office?.models.has(start)).toBe(true);
     // The second floor is checked when the player first goes there.
-    expect(world?.deferred).toEqual(["f2-floor"]);
-    expect(world?.checkFloor(start)).toEqual([]);
-    expect(world?.checkFloor("f2-floor")).toEqual([]);
-    // Coworkers on a floor built later keep their own position as the spot to walk to.
-    const here = world?.coworkers.filter((c) => c.placement.floorId === start) ?? [];
+    expect(office?.deferred).toEqual(["f2-floor"]);
+    expect(office?.checkFloor(start)).toEqual([]);
+    expect(office?.checkFloor("f2-floor")).toEqual([]);
+    // Colleagues on a floor built later keep their own position as the spot to walk to.
+    const here = office?.colleagues.filter((c) => c.placement.floorId === start) ?? [];
     expect(here.every((c) => c.approach !== undefined)).toBe(true);
   }, 30000);
 });

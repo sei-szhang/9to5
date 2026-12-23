@@ -21,12 +21,12 @@ import {
   WEEKDAYS,
   type AudioClip,
   type SoundLayout,
-  type CoworkerPlacement,
+  type ColleaguePlacement,
   type DayTime,
   type MeetingCandidate,
   type ReputationGate,
-  type ScenarioFiles,
-  type ScenarioProblem,
+  type WorldFiles,
+  type WorldProblem,
   type Setup,
   type TaskDefinition,
   type Weekday,
@@ -34,7 +34,7 @@ import {
 } from "./types";
 import { walkRooms } from "./walk-route";
 
-type Out = ScenarioProblem[];
+type Out = WorldProblem[];
 const DAY_START = "09:00";
 const DAY_END = "17:00";
 
@@ -118,7 +118,7 @@ function deadline(file: string, id: string, d: DayTime, from: number, out: Out):
   }
 }
 
-function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+function checkSetup(f: WorldFiles, plan: PlanIndex, out: Out): void {
   const s = f.setup;
   const file = f.setup.files.setup;
   if (plan.buildingId !== s.buildingId) {
@@ -136,11 +136,11 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   const placements = new Set(f.furnishingLayout.placements.map((p) => p.id));
   duplicates(
     file,
-    s.coworkerPlacements.map((c) => c.id),
-    "coworker",
+    s.colleaguePlacements.map((c) => c.id),
+    "colleague",
     out,
   );
-  for (const c of s.coworkerPlacements) {
+  for (const c of s.colleaguePlacements) {
     if (!people.has(c.personId))
       out.push({ file, id: c.id, message: `Unknown person "${c.personId}".` });
     if (!ambient.has(c.ambientPoolId)) {
@@ -148,7 +148,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     }
     const poly = space(plan, file, c.id, c.floorId, c.spaceId, out);
     if (poly && !polygonContains(poly, c.at)) {
-      out.push({ file, id: c.id, message: "The coworker stands outside their space." });
+      out.push({ file, id: c.id, message: "The colleague stands outside their space." });
     }
     weekdays(file, c.id, c.days, out);
     if (c.greets) checkGreeter(f, c, out);
@@ -171,9 +171,9 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
 }
 
 /** Every work talk that names its prompt (SCR-710); a prompt is named at most once. */
-function checkNamedPrompts(f: ScenarioFiles, out: Out): void {
+function checkNamedPrompts(f: WorldFiles, out: Out): void {
   const named: string[] = [];
-  for (const c of f.setup.coworkerPlacements)
+  for (const c of f.setup.colleaguePlacements)
     for (const { day, offer } of c.days) {
       if (offer?.type !== "conversation" || offer.promptId === undefined) continue;
       checkNamedPrompt(f, c, day, offer.promptId, out);
@@ -182,10 +182,10 @@ function checkNamedPrompts(f: ScenarioFiles, out: Out): void {
   duplicates(f.setup.files.setup, named, "work talk prompt", out);
 }
 
-/** A work talk that names its prompt needs one this coworker can ask. */
+/** A work talk that names its prompt needs one this colleague can ask. */
 function checkNamedPrompt(
-  f: ScenarioFiles,
-  c: CoworkerPlacement,
+  f: WorldFiles,
+  c: ColleaguePlacement,
   day: string,
   promptId: string,
   out: Out,
@@ -208,8 +208,8 @@ function checkNamedPrompt(
     out.push({ file, id, message: `Prompt "${promptId}" is a meeting question.` });
 }
 
-/** A greeting coworker (SCR-170) needs a greeting pool for their personality. */
-function checkGreeter(f: ScenarioFiles, c: CoworkerPlacement, out: Out): void {
+/** A greeting colleague (SCR-170) needs a greeting pool for their personality. */
+function checkGreeter(f: WorldFiles, c: ColleaguePlacement, out: Out): void {
   const person = f.peopleBank.people.find((p) => p.id === c.personId);
   if (!person) return;
   const has = greetingPoolsFor(f.dialogueBank, person).some((p) => p.lines.length > 0);
@@ -223,13 +223,13 @@ function checkGreeter(f: ScenarioFiles, c: CoworkerPlacement, out: Out): void {
 }
 
 /**
- * A walking coworker (SCR-110): rooms on their own floor, sensible times, and no task that sends
+ * A walking colleague (SCR-110): rooms on their own floor, sensible times, and no task that sends
  * the player to them (a bound person must be found where the setup puts them).
  */
 function checkWalk(
   file: string,
   plan: PlanIndex,
-  c: CoworkerPlacement,
+  c: ColleaguePlacement,
   bindings: Setup["personBindings"],
   out: Out,
 ): void {
@@ -238,7 +238,7 @@ function checkWalk(
     out.push({
       file,
       id: c.id,
-      message: "'wander' is for a coworker who stays in their room; remove it or 'walk'.",
+      message: "'wander' is for a colleague who stays in their room; remove it or 'walk'.",
     });
   if (!walk) return;
   const id = `${c.id}/walk`;
@@ -246,7 +246,7 @@ function checkWalk(
   for (const r of rooms) space(plan, file, id, r.floorId, r.spaceId, out);
   const own = rooms.every((r) => r.floorId === c.floorId && r.spaceId === c.spaceId);
   if (walk.where.type === "random" && own)
-    out.push({ file, id, message: "A random walk needs a room other than the coworker's own." });
+    out.push({ file, id, message: "A random walk needs a room other than the colleague's own." });
   const when = walk.when;
   if (when.type === "random" && when.everyMinutes.min > when.everyMinutes.max)
     out.push({ file, id, message: "everyMinutes.min is larger than everyMinutes.max." });
@@ -258,18 +258,18 @@ function checkWalk(
     }
   }
   for (const b of bindings)
-    if (b.coworkerId === c.id)
+    if (b.colleagueId === c.id)
       out.push({
         file,
         id,
-        message: `Binding "${b.key}" sends the player to this coworker, so they must not walk.`,
+        message: `Binding "${b.key}" sends the player to this colleague, so they must not walk.`,
       });
 }
 
-function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string>, out: Out): void {
+function checkBindings(f: WorldFiles, plan: PlanIndex, placements: Set<string>, out: Out): void {
   const s = f.setup;
   const file = f.setup.files.setup;
-  const coworkers = new Set(s.coworkerPlacements.map((c) => c.id));
+  const colleagues = new Set(s.colleaguePlacements.map((c) => c.id));
   duplicates(
     file,
     [...s.roomBindings, ...s.personBindings, ...s.objectBindings].map((b) => b.key),
@@ -286,8 +286,8 @@ function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string
     }
   }
   for (const p of s.personBindings)
-    if (!coworkers.has(p.coworkerId)) {
-      out.push({ file, id: p.key, message: `Unknown coworker "${p.coworkerId}".` });
+    if (!colleagues.has(p.colleagueId)) {
+      out.push({ file, id: p.key, message: `Unknown colleague "${p.colleagueId}".` });
     }
   for (const o of s.objectBindings)
     if (!placements.has(o.placementId)) {
@@ -296,7 +296,7 @@ function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string
 }
 
 /** Each minigame text names a known game, once (SCR-1053). */
-function checkMinigameText(f: ScenarioFiles, out: Out): void {
+function checkMinigameText(f: WorldFiles, out: Out): void {
   const file = f.setup.files.setup;
   if (f.setup.minigameLogo === true && f.pictures?.desktopImageId === undefined)
     out.push({
@@ -317,7 +317,7 @@ function checkMinigameText(f: ScenarioFiles, out: Out): void {
 }
 
 /** Each object task names its own placement, a known game and every day at most once (SCR-1050). */
-function checkObjectTasks(f: ScenarioFiles, placements: Set<string>, out: Out): void {
+function checkObjectTasks(f: WorldFiles, placements: Set<string>, out: Out): void {
   const file = f.setup.files.setup;
   const tasks = f.setup.objectTasks ?? [];
   duplicates(
@@ -340,7 +340,7 @@ function checkObjectTasks(f: ScenarioFiles, placements: Set<string>, out: Out): 
   }
 }
 
-function checkSocialQuestions(f: ScenarioFiles, out: Out): void {
+function checkSocialQuestions(f: WorldFiles, out: Out): void {
   const file = f.setup.files.socialQuestionBank;
   const qs = f.socialQuestionBank?.questions;
   if (file === undefined || !qs) return;
@@ -370,7 +370,7 @@ function checkSocialQuestions(f: ScenarioFiles, out: Out): void {
   }
 }
 
-function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
+function checkPeopleAndDialogue(f: WorldFiles, out: Out): void {
   const personalities = new Set(f.peopleBank.personalities.map((p) => p.id));
   duplicates(
     f.setup.files.peopleBank,
@@ -414,7 +414,7 @@ function checkPeopleAndDialogue(f: ScenarioFiles, out: Out): void {
   checkDialogue(f, personalities, out);
 }
 
-function checkDialogue(f: ScenarioFiles, personalities: ReadonlySet<string>, out: Out): void {
+function checkDialogue(f: WorldFiles, personalities: ReadonlySet<string>, out: Out): void {
   const file = f.setup.files.dialogueBank;
   const pools = f.dialogueBank.linePools;
   duplicates(
@@ -481,7 +481,7 @@ function checkDialogue(f: ScenarioFiles, personalities: ReadonlySet<string>, out
   }
 }
 
-function checkTrivia(f: ScenarioFiles, out: Out): void {
+function checkTrivia(f: WorldFiles, out: Out): void {
   const file = f.setup.files.triviaBank;
   const cats = new Map(
     f.triviaBank.categories.map((c) => [c.id, new Set((c.subcategories ?? []).map((s) => s.id))]),
@@ -511,11 +511,7 @@ function checkTrivia(f: ScenarioFiles, out: Out): void {
 }
 
 /** What is wrong with one minigame level, by itself and against the people bank. */
-function levelProblems(
-  game: MinigameType,
-  level: Levels[MinigameType],
-  f: ScenarioFiles,
-): string[] {
+function levelProblems(game: MinigameType, level: Levels[MinigameType], f: WorldFiles): string[] {
   const faces =
     game === "meeting-memory"
       ? memoryFacesProblem(level as Levels["meeting-memory"], f.peopleBank.people)
@@ -523,7 +519,7 @@ function levelProblems(
   return [rulesOf(game).check(level), faces].filter((m) => m !== undefined);
 }
 
-function checkPuzzles(f: ScenarioFiles, out: Out): void {
+function checkPuzzles(f: WorldFiles, out: Out): void {
   for (const bank of f.puzzleBanks) {
     const file = f.setup.puzzleBanks.find((p) => p.gameType === bank.gameType)?.file ?? bank.id;
     duplicates(
@@ -556,7 +552,7 @@ function checkPuzzles(f: ScenarioFiles, out: Out): void {
 }
 
 /** Questions a trivia draw can pick from. */
-export function triviaPool(f: ScenarioFiles, t: TaskDefinition): readonly string[] {
+export function triviaPool(f: WorldFiles, t: TaskDefinition): readonly string[] {
   const a = t.activity;
   if (a.type !== "trivia") return [];
   const s = a.selection;
@@ -572,7 +568,7 @@ export function triviaPool(f: ScenarioFiles, t: TaskDefinition): readonly string
 }
 
 /** Puzzles a minigame task can pick from: its own, or the shared set (SCR-760). */
-export function puzzlePool(f: ScenarioFiles, t: TaskDefinition): readonly string[] {
+export function puzzlePool(f: WorldFiles, t: TaskDefinition): readonly string[] {
   const a = t.activity;
   if (a.type !== "minigame") return [];
   const s = a.selection;
@@ -588,7 +584,7 @@ function checkPlace(file: string, t: TaskDefinition, objects: ReadonlySet<string
     out.push({ file, id: t.id, message: `Unknown place key "${a.placeKey}".` });
 }
 
-function checkTask(f: ScenarioFiles, t: TaskDefinition, out: Out): void {
+function checkTask(f: WorldFiles, t: TaskDefinition, out: Out): void {
   const file = f.setup.files.taskBank;
   const a = t.activity;
   const people = new Set(f.setup.personBindings.map((b) => b.key));
@@ -647,7 +643,7 @@ function poolCheck(
   }
 }
 
-function checkTasks(f: ScenarioFiles, out: Out): void {
+function checkTasks(f: WorldFiles, out: Out): void {
   duplicates(
     f.setup.files.taskBank,
     f.taskBank.tasks.map((t) => t.id),
@@ -695,7 +691,7 @@ function checkTasks(f: ScenarioFiles, out: Out): void {
 }
 
 /** Task chains and epics (SCR-240): known ids, no cycles in `requires`, no empty epic. */
-function checkChains(f: ScenarioFiles, out: Out): void {
+function checkChains(f: WorldFiles, out: Out): void {
   const file = f.setup.files.taskBank;
   const epics = f.taskBank.epics ?? [];
   duplicates(
@@ -745,26 +741,26 @@ export function requireCycles(tasks: readonly TaskDefinition[]): string[][] {
   return out;
 }
 
-/** A coworker's meeting offer names a meeting candidate of that same day (SCR-290). */
+/** A colleague's meeting offer names a meeting candidate of that same day (SCR-290). */
 function checkMeetingOffer(
-  f: ScenarioFiles,
-  coworker: string,
+  f: WorldFiles,
+  colleague: string,
   day: Weekday,
   offer: { meetingCandidateId: string; reputation?: { min?: number; max?: number } },
   out: Out,
 ): void {
   const file = f.setup.files.setup;
-  gate(file, coworker, offer.reputation, out);
+  gate(file, colleague, offer.reputation, out);
   const today = f.playerSchedule.days.find((d) => d.day === day);
   if (!today?.meetingCandidates.some((c) => c.id === offer.meetingCandidateId))
     out.push({
       file,
-      id: coworker,
+      id: colleague,
       message: `No meeting "${offer.meetingCandidateId}" on ${day}.`,
     });
 }
 
-function checkSchedule(f: ScenarioFiles, out: Out): void {
+function checkSchedule(f: WorldFiles, out: Out): void {
   const file = f.setup.files.playerSchedule;
   const days = f.playerSchedule.days;
   weekdays(file, "days", days, out);
@@ -788,7 +784,7 @@ function checkSchedule(f: ScenarioFiles, out: Out): void {
       inviteCheck(file, e, d.meetingCandidates, out);
     }
     ids.push(...d.meetingCandidates.map((c) => c.id));
-    const offered = f.setup.coworkerPlacements.flatMap((c) =>
+    const offered = f.setup.colleaguePlacements.flatMap((c) =>
       c.days.flatMap((x) =>
         x.day === d.day && x.meetingOffer ? [x.meetingOffer.meetingCandidateId] : [],
       ),
@@ -813,7 +809,7 @@ function appearsCheck(
       out.push({
         file,
         id: c.id,
-        message: "A meeting that an email or a coworker offers cannot also have appearsAt.",
+        message: "A meeting that an email or a colleague offers cannot also have appearsAt.",
       });
     const at = minutesOf(c.appearsAt);
     if (!(at >= minutesOf(DAY_START) && at < minutesOf(c.start)))
@@ -840,7 +836,7 @@ function inviteCheck(
 }
 
 function checkCandidates(
-  f: ScenarioFiles,
+  f: WorldFiles,
   day: Weekday,
   cands: readonly MeetingCandidate[],
   count: number,
@@ -878,7 +874,7 @@ function checkCandidates(
 const DAYS_ON_FURNISHING =
   'Only a furnishing that is not solid, no start computer and used by no task can have "days".';
 
-function checkFurnishingDays(f: ScenarioFiles, out: Out): void {
+function checkFurnishingDays(f: WorldFiles, out: Out): void {
   const solid = new Set(f.furnishingBank.definitions.filter((d) => d.solid).map((d) => d.id));
   const bound = new Set(f.setup.objectBindings.map((b) => b.placementId));
   for (const p of f.furnishingLayout.placements)
@@ -887,14 +883,14 @@ function checkFurnishingDays(f: ScenarioFiles, out: Out): void {
 }
 
 /** A "game-" model key names one of the built-in props (SCR-1051). */
-function checkGameModels(f: ScenarioFiles, out: Out): void {
+function checkGameModels(f: WorldFiles, out: Out): void {
   const file = f.setup.files.furnishingBank;
   for (const d of f.furnishingBank.definitions)
     if (d.modelKey?.startsWith("game-") && !GAME_PROP_KEYS.includes(d.modelKey))
       out.push({ file, id: d.id, message: `Unknown game model "${d.modelKey}".` });
 }
 
-function checkLayout(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+function checkLayout(f: WorldFiles, plan: PlanIndex, out: Out): void {
   const file = f.setup.files.furnishingLayout;
   const bankFile = f.setup.files.furnishingBank;
   checkFurnishingDays(f, out);
@@ -947,7 +943,7 @@ function checkLayout(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   }
 }
 
-function checkFinishes(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+function checkFinishes(f: WorldFiles, plan: PlanIndex, out: Out): void {
   const fin = f.finishes;
   if (!fin) return;
   const file = "building-finishes.json";
@@ -998,7 +994,7 @@ function checkFinishes(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   }
 }
 
-function checkPictures(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+function checkPictures(f: WorldFiles, plan: PlanIndex, out: Out): void {
   const layout = f.pictures;
   const images = f.imageBank?.images ?? [];
   duplicates(
@@ -1038,7 +1034,7 @@ function checkPictures(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
 }
 
 /** Collectibles (SCR-1070): unique ids, rooms of the plan, pictures of the image bank. */
-function checkCollectibles(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+function checkCollectibles(f: WorldFiles, plan: PlanIndex, out: Out): void {
   const images = new Set((f.imageBank?.images ?? []).map((i) => i.id));
   const items = f.taskBank.tasks.flatMap((t) =>
     t.activity.type === "fetch" && t.activity.itemImageId !== undefined
@@ -1094,13 +1090,7 @@ function checkMusic(layout: SoundLayout, plan: PlanIndex, file: string, clip: Cl
   if (layout.music?.default !== undefined) clip(layout.music.default, "music");
 }
 
-function checkVoices(
-  f: ScenarioFiles,
-  layout: SoundLayout,
-  file: string,
-  clip: ClipCheck,
-  out: Out,
-) {
+function checkVoices(f: WorldFiles, layout: SoundLayout, file: string, clip: ClipCheck, out: Out) {
   for (const id of layout.greetings?.voices ?? []) clip(id, "voice");
   const people = new Set(f.peopleBank.people.map((p) => p.id));
   for (const p of layout.greetings?.people ?? []) {
@@ -1110,7 +1100,7 @@ function checkVoices(
   }
 }
 
-function checkSounds(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
+function checkSounds(f: WorldFiles, plan: PlanIndex, out: Out): void {
   const clips = f.audioBank?.clips ?? [];
   duplicates(
     f.setup.files.audioBank ?? "",
@@ -1146,7 +1136,7 @@ function checkSounds(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
 }
 
 /** A person's `voice` names a voice clip that suits their gender (SCR-1210). */
-function checkPersonVoices(f: ScenarioFiles, out: Out): void {
+function checkPersonVoices(f: WorldFiles, out: Out): void {
   const own = f.audioBank?.clips ?? [];
   const clips = new Map<string, { kind: AudioClip["kind"]; gender?: Gender }>(
     [...BUILTIN_CLIPS, ...own].map((c) => [c.id, c]),
@@ -1165,11 +1155,11 @@ function checkPersonVoices(f: ScenarioFiles, out: Out): void {
 }
 
 /**
- * Cross-file checks beyond JSON Schema (docs/spec/04-scenario-format.md, "Validation beyond
+ * Cross-file checks beyond JSON Schema (docs/spec/04-world-format.md, "Validation beyond
  * JSON Schema"): references, answer keys, Sudoku grids, pool sizes, deadlines and meeting pools.
- * World checks (footprints, approaches, reachability) are in {@link checkScenarioWorld}.
+ * World checks (footprints, approaches, reachability) are in {@link checkOffice}.
  */
-export function checkScenario(f: ScenarioFiles, plan: PlanIndex): ScenarioProblem[] {
+export function checkWorld(f: WorldFiles, plan: PlanIndex): WorldProblem[] {
   const out: Out = [];
   checkSetup(f, plan, out);
   checkPeopleAndDialogue(f, out);

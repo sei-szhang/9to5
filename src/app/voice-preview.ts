@@ -3,20 +3,20 @@ import { soundPlan } from "../game";
 import { dirOf, type AudioBank, type SoundLayout } from "../workweek";
 
 /**
- * Hearing a person's greeting outside a run (SCR-1240): in character select and the Scenario
+ * Hearing a person's greeting outside a run (SCR-1240): in character select and the World
  * Editor. It plays through an audio element, as the editor's sound previews do.
  */
 export interface VoiceRequest {
   readonly person: PersonSound & { readonly personId?: string };
-  /** The scenario's own clips by id. */
+  /** The world's own clips by id. */
   readonly own?: ReadonlyMap<string, Uint8Array>;
-  /** Its sound layout, for coworkers whose voice is named there. */
+  /** Its sound layout, for colleagues whose voice is named there. */
   readonly layout?: SoundLayout | undefined;
   /** 0 to 1. */
   readonly volume?: number;
 }
 
-/** The clips of an audio bank whose file is there. `file` reads by path in the scenario. */
+/** The clips of an audio bank whose file is there. `file` reads by path in the world. */
 export function bankClips(
   path: string | undefined,
   bank: unknown,
@@ -34,8 +34,8 @@ export function bankClips(
 /** The bytes to play; a random voice is picked anew each time. */
 export function voiceBytes(request: VoiceRequest, random: () => number): Uint8Array | undefined {
   const { person, own = new Map<string, Uint8Array>(), layout } = request;
-  const coworkers = new Map(person.personId === undefined ? [] : [[person.personId, person]]);
-  const plan = soundPlan(layout, own, { coworkers, player: person });
+  const colleagues = new Map(person.personId === undefined ? [] : [[person.personId, person]]);
+  const plan = soundPlan(layout, own, { colleagues, player: person });
   const id =
     person.personId === undefined
       ? plan.playerVoice(random)

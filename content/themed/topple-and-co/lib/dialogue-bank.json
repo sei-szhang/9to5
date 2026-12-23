@@ -1,0 +1,1396 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "id": "topple-and-co-dialogue",
+  "linePools": [
+    {
+      "id": "nell-greeting",
+      "personId": "nell",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "There you are! Good shoes today."
+        },
+        {
+          "id": "line-2",
+          "text": "Morning! The kettle is on and the door is open."
+        },
+        {
+          "id": "line-3",
+          "text": "Hello, hello! You look like someone who slept well. Or acts well."
+        },
+        {
+          "id": "hint-mon",
+          "text": "There’s a kind note on the restroom mirror.",
+          "days": [
+            "mon"
+          ]
+        },
+        {
+          "id": "hint-wed",
+          "text": "That old photo? Look at his boots.",
+          "days": [
+            "wed"
+          ]
+        },
+        {
+          "id": "hint-fri",
+          "text": "Garlands! Gus was up at six.",
+          "days": [
+            "fri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nell-ambient",
+      "personId": "nell",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Welcoming people since 1998. The door squeaks in B flat, by the way."
+        },
+        {
+          "id": "line-2",
+          "text": "If you get lost, walk the loop. You always end up back where you started."
+        },
+        {
+          "id": "line-3",
+          "text": "The penguin on the counter is called Counter Wobbert. Obviously."
+        }
+      ]
+    },
+    {
+      "id": "nell-follow-up",
+      "personId": "nell",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Oh, I like that. I will tell everyone it was my idea."
+        },
+        {
+          "id": "line-2",
+          "text": "Noted, and remembered. I remember everything."
+        }
+      ]
+    },
+    {
+      "id": "bea-greeting",
+      "personId": "bea",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You are just in time. You always are, when there is cake."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello, love. Sit, stand, eat something."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning! Mind the tins, they are still warm."
+        },
+        {
+          "id": "hint-tue",
+          "text": "Seven slices left! I count them.",
+          "days": [
+            "tue"
+          ]
+        },
+        {
+          "id": "hint-thu",
+          "text": "Read the motto in the sitting room.",
+          "days": [
+            "thu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bea-ambient",
+      "personId": "bea",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Zero days since the last cake. We are very proud."
+        },
+        {
+          "id": "line-2",
+          "text": "People tell the truth when their mouth is full. Try it."
+        },
+        {
+          "id": "line-3",
+          "text": "A launch without cake is only a meeting with balloons."
+        }
+      ]
+    },
+    {
+      "id": "bea-follow-up",
+      "personId": "bea",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good. Now have some cake while it is still a round number of slices."
+        },
+        {
+          "id": "line-2",
+          "text": "I will bake on that."
+        }
+      ]
+    },
+    {
+      "id": "otto-greeting",
+      "personId": "otto",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hello. Do not lean on that, it is thinking."
+        },
+        {
+          "id": "line-2",
+          "text": "Morning. The lathe is in a good mood today."
+        },
+        {
+          "id": "line-3",
+          "text": "Ah, a pair of hands. Good."
+        },
+        {
+          "id": "hint-tue",
+          "text": "Read my parts list. The last line.",
+          "days": [
+            "tue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "otto-ambient",
+      "personId": "otto",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "A toy should survive a child, a dog and a staircase. In that order."
+        },
+        {
+          "id": "line-2",
+          "text": "He falls beautifully. It is the other half that worries me."
+        },
+        {
+          "id": "line-3",
+          "text": "Measure twice, wind once."
+        }
+      ]
+    },
+    {
+      "id": "otto-follow-up",
+      "personId": "otto",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hm. That could hold."
+        },
+        {
+          "id": "line-2",
+          "text": "I will try it on the bench before I agree with it."
+        }
+      ]
+    },
+    {
+      "id": "gus-greeting",
+      "personId": "gus",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good day. Right on time, both of us."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello there. Mail on the left, people on the right."
+        },
+        {
+          "id": "line-3",
+          "text": "Good to see you. Third corner, same as yesterday."
+        }
+      ]
+    },
+    {
+      "id": "gus-ambient",
+      "personId": "gus",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Same route, same minute, every day. The building sets its watch by me."
+        },
+        {
+          "id": "line-2",
+          "text": "Every key has a hook and every hook has a name."
+        },
+        {
+          "id": "line-3",
+          "text": "I have never lost a parcel. One was early, once."
+        }
+      ]
+    },
+    {
+      "id": "gus-follow-up",
+      "personId": "gus",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "That is how it should be done."
+        },
+        {
+          "id": "line-2",
+          "text": "I will write that on the back of the round sheet."
+        }
+      ]
+    },
+    {
+      "id": "ines-greeting",
+      "personId": "ines",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Quick, what color is a happy beak? Too slow. Apricot."
+        },
+        {
+          "id": "line-2",
+          "text": "Hi! Do not sit there, the paint is having a moment."
+        },
+        {
+          "id": "line-3",
+          "text": "Good, you. I need eyes."
+        }
+      ]
+    },
+    {
+      "id": "ines-ambient",
+      "personId": "ines",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Forty-one beaks. Only one of them is right."
+        },
+        {
+          "id": "line-2",
+          "text": "Orange is a decision. Apricot is a feeling."
+        },
+        {
+          "id": "line-3",
+          "text": "If a toy needs a manual, it is a machine."
+        }
+      ]
+    },
+    {
+      "id": "ines-follow-up",
+      "personId": "ines",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Yes! Finally, someone with an opinion."
+        },
+        {
+          "id": "line-2",
+          "text": "Bold. I might steal that."
+        }
+      ]
+    },
+    {
+      "id": "marcus-greeting",
+      "personId": "marcus",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "There is my favorite Launch Assistant!"
+        },
+        {
+          "id": "line-2",
+          "text": "Big day! They are all big days."
+        },
+        {
+          "id": "line-3",
+          "text": "Hello! I already told someone you said yes."
+        },
+        {
+          "id": "hint-wed",
+          "text": "See my chart! And again tomorrow!",
+          "days": [
+            "wed"
+          ]
+        },
+        {
+          "id": "hint-thu",
+          "text": "My chart went up again. By itself!",
+          "days": [
+            "thu"
+          ]
+        },
+        {
+          "id": "hint-fri",
+          "text": "The chart has left the paper!",
+          "days": [
+            "fri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marcus-ambient",
+      "personId": "marcus",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I told the papers he is amazing. So he had better be."
+        },
+        {
+          "id": "line-2",
+          "text": "That chart only goes up. I hold it like that."
+        },
+        {
+          "id": "line-3",
+          "text": "Never say problem. Say sequel."
+        }
+      ]
+    },
+    {
+      "id": "marcus-follow-up",
+      "personId": "marcus",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Love it. I will put it on a poster."
+        },
+        {
+          "id": "line-2",
+          "text": "That sells itself. But I will help."
+        }
+      ]
+    },
+    {
+      "id": "dot-greeting",
+      "personId": "dot",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hold still. Thank you. Filed."
+        },
+        {
+          "id": "line-2",
+          "text": "Good morning. Tuesday light today. You will see what I mean."
+        },
+        {
+          "id": "line-3",
+          "text": "Hello. Mind the paper, it is in order."
+        }
+      ]
+    },
+    {
+      "id": "dot-ambient",
+      "personId": "dot",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Every photo has a date on the back. Even the ones of my thumb."
+        },
+        {
+          "id": "line-2",
+          "text": "The copier and I have an understanding. It is mostly mine."
+        },
+        {
+          "id": "line-3",
+          "text": "Blurry only means something was happening."
+        }
+      ]
+    },
+    {
+      "id": "dot-follow-up",
+      "personId": "dot",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Filed under good ideas."
+        },
+        {
+          "id": "line-2",
+          "text": "I will print that in a sensible font."
+        }
+      ]
+    },
+    {
+      "id": "hana-greeting",
+      "personId": "hana",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hello. Stand there. No, there. Thank you, it lands here."
+        },
+        {
+          "id": "line-2",
+          "text": "Good, a witness."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning. Nothing is broken yet, so I have only started."
+        }
+      ]
+    },
+    {
+      "id": "hana-ambient",
+      "personId": "hana",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "The robot passed. The floor did not."
+        },
+        {
+          "id": "line-2",
+          "text": "I do not break toys. I ask them questions."
+        },
+        {
+          "id": "line-3",
+          "text": "Everything falls. I just write down how."
+        }
+      ]
+    },
+    {
+      "id": "hana-follow-up",
+      "personId": "hana",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Interesting. I will test that."
+        },
+        {
+          "id": "line-2",
+          "text": "That is almost evidence. Well done."
+        }
+      ]
+    },
+    {
+      "id": "winifred-greeting",
+      "personId": "winifred",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ah, the new one. Come in, the chairs do not bite."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello, dear. You walk like someone with a question."
+        },
+        {
+          "id": "line-3",
+          "text": "You found the top floor. Most people stop at the cake."
+        },
+        {
+          "id": "hint-thu",
+          "text": "My first drawing is in the museum.",
+          "days": [
+            "thu"
+          ]
+        },
+        {
+          "id": "hint-fri",
+          "text": "Somebody has left the museum.",
+          "days": [
+            "fri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winifred-ambient",
+      "personId": "winifred",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have fallen over more often than any penguin. Look how that turned out."
+        },
+        {
+          "id": "line-2",
+          "text": "People look at a toy’s face. I always look at the feet."
+        },
+        {
+          "id": "line-3",
+          "text": "In 1962 we had one table, one lamp and no idea."
+        }
+      ]
+    },
+    {
+      "id": "winifred-follow-up",
+      "personId": "winifred",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Now that is worth getting up for."
+        },
+        {
+          "id": "line-2",
+          "text": "You will do, dear."
+        }
+      ]
+    },
+    {
+      "id": "felix-greeting",
+      "personId": "felix",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good morning. That will be nothing. I checked."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello. You are on line four of today."
+        },
+        {
+          "id": "line-3",
+          "text": "Ah. A person. Those are not in the ledger."
+        },
+        {
+          "id": "hint-tue",
+          "text": "My wall has a bill for buttons.",
+          "days": [
+            "tue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "felix-ambient",
+      "personId": "felix",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "A spring cost two and a half cents in 1974. I think about it often."
+        },
+        {
+          "id": "line-2",
+          "text": "Buttons are the best thing we ever bought. Never one returned."
+        },
+        {
+          "id": "line-3",
+          "text": "The numbers are fine. The numbers are always fine. It is the pens."
+        }
+      ]
+    },
+    {
+      "id": "felix-follow-up",
+      "personId": "felix",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "That adds up."
+        },
+        {
+          "id": "line-2",
+          "text": "I will put it in the good column."
+        }
+      ]
+    },
+    {
+      "id": "sol-greeting",
+      "personId": "sol",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Coming through! Not yet. Now!"
+        },
+        {
+          "id": "line-2",
+          "text": "Hey! Two minutes ahead, as ever."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning! If it has a label, it is already moving."
+        },
+        {
+          "id": "hint-mon",
+          "text": "My route is up in the loading bay.",
+          "days": [
+            "mon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sol-ambient",
+      "personId": "sol",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "The van leaves at ten. I leave at two minutes to."
+        },
+        {
+          "id": "line-2",
+          "text": "Six boxes, two hands. It is all in the hips."
+        },
+        {
+          "id": "line-3",
+          "text": "Slow is smooth, smooth is fast, fast is me."
+        }
+      ]
+    },
+    {
+      "id": "sol-follow-up",
+      "personId": "sol",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Done. Well, nearly done. Same thing."
+        },
+        {
+          "id": "line-2",
+          "text": "On it."
+        }
+      ]
+    },
+    {
+      "id": "rosa-greeting",
+      "personId": "rosa",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hello, you! A boy of six says hello too."
+        },
+        {
+          "id": "line-2",
+          "text": "Come in! I have just read the loveliest complaint."
+        },
+        {
+          "id": "line-3",
+          "text": "Hi! Do you know how to draw a dragon? Someone needs one by Friday."
+        },
+        {
+          "id": "hint-wed",
+          "text": "There’s a dragon in the reading nook.",
+          "days": [
+            "wed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rosa-ambient",
+      "personId": "rosa",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Every letter gets an answer. Every one. That is the whole job."
+        },
+        {
+          "id": "line-2",
+          "text": "“Dear toy people, my duck is brave now.” I kept that one."
+        },
+        {
+          "id": "line-3",
+          "text": "Children never ask if a toy is perfect. They ask what it is called."
+        }
+      ]
+    },
+    {
+      "id": "rosa-follow-up",
+      "personId": "rosa",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "That is kind. I will write it down for someone who needs it."
+        },
+        {
+          "id": "line-2",
+          "text": "You would be good at letters."
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "gus-stockroom",
+      "personId": "gus",
+      "question": "The stockroom stays locked until noon. That is the rule. But you look like you have a reason. What do I put on the round sheet?",
+      "choices": [
+        {
+          "id": "reason",
+          "text": "“Otto needs wind-up keys for the test bench. I will bring the door key straight back.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 100,
+            "unlock": [
+              "f1-door-stockroom"
+            ]
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 0
+          }
+        },
+        {
+          "id": "charm",
+          "text": "“You are the best key keeper in the building. Surely just this once?”",
+          "reward": {
+            "reputation": 4,
+            "percent": 60
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 40
+          }
+        },
+        {
+          "id": "rush",
+          "text": "“Never mind the sheet. It is a launch week!”",
+          "reward": {
+            "reputation": 6,
+            "percent": 35
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 65
+          }
+        }
+      ],
+      "followUpPoolId": "gus-follow-up"
+    },
+    {
+      "id": "nell-visitors",
+      "personId": "nell",
+      "question": "A reporter is in the lobby, two days early, and wants to see Wobbert. What do I say?",
+      "choices": [
+        {
+          "id": "tour",
+          "text": "“Offer a tour of the lobby and Friday’s front-row seat.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        },
+        {
+          "id": "wait",
+          "text": "“Thank them kindly and book them for Friday.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "show",
+          "text": "“Let them in. We have nothing to hide, not even the falling.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "nell-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "lobby-photo",
+        "text": "“Show them the photo from 1962, and ask what they think is in his boots.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "bea-morale",
+      "personId": "bea",
+      "question": "Everyone is worried about that penguin and nobody is eating. In my kitchen! What do we do?",
+      "choices": [
+        {
+          "id": "quiet",
+          "text": "“Leave slices on the desks, with a kind note.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "party",
+          "text": "“Early party. Right now. With music.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        },
+        {
+          "id": "cake",
+          "text": "“Penguin cake at three, and everyone may ask one question.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        }
+      ],
+      "followUpPoolId": "bea-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "find-sitting",
+        "text": "“Fall down seven times, get up eight, then sit and have tea. It is on the wall upstairs.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "nell-goodbye",
+      "personId": "nell",
+      "question": "Your first week, done! I always ask the same thing. What do I tell the next new hire about it?",
+      "choices": [
+        {
+          "id": "fall",
+          "text": "“Fall over early. It saves time.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        },
+        {
+          "id": "ask",
+          "text": "“Ask Nell. She knows, and what she does not know she remembers.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        },
+        {
+          "id": "walk",
+          "text": "“Walk the loop once before you ask for directions.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "nell-follow-up"
+    },
+    {
+      "id": "bea-goodbye",
+      "personId": "bea",
+      "question": "I have one slice left and three people looking at it. You are one of them. Well?",
+      "choices": [
+        {
+          "id": "split",
+          "text": "“Cut it in three. Badly. Nobody will complain.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        },
+        {
+          "id": "give",
+          "text": "“Give it to whoever cleaned the kitchen.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "mine",
+          "text": "“Mine. I carried those tins.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "bea-follow-up"
+    },
+    {
+      "id": "gus-goodbye",
+      "personId": "gus",
+      "question": "I am thinking of changing the route. After nineteen years. Should I?",
+      "choices": [
+        {
+          "id": "keep",
+          "text": "“Keep it. People count on it.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "reverse",
+          "text": "“Turn it around. See everything from the other side.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        },
+        {
+          "id": "stop",
+          "text": "“Keep it, and add one stop you like.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        }
+      ],
+      "followUpPoolId": "gus-follow-up"
+    },
+    {
+      "id": "dot-goodbye",
+      "personId": "dot",
+      "question": "I took one photo of you this week. You are falling up the stairs. Do I file it or hang it?",
+      "choices": [
+        {
+          "id": "wall",
+          "text": "“Hang it in the lobby. Big.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        },
+        {
+          "id": "album",
+          "text": "“Put it in the album, next to Wobbert.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        },
+        {
+          "id": "file",
+          "text": "“File it by date. Someone will find it one day.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "dot-follow-up"
+    },
+    {
+      "id": "hana-goodbye",
+      "personId": "hana",
+      "question": "For my report: what did you learn from dropping things all week?",
+      "choices": [
+        {
+          "id": "watch",
+          "text": "“To watch how something falls before fixing it.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        },
+        {
+          "id": "notes",
+          "text": "“To write it down. Every time.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "more",
+          "text": "“That we should have dropped more, and sooner.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "hana-follow-up"
+    },
+    {
+      "id": "winifred-goodbye",
+      "personId": "winifred",
+      "question": "So. You found my button, dear. What will you do with the next thing that falls over?",
+      "choices": [
+        {
+          "id": "hand",
+          "text": "“Give it a hand up, and then ask.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "push",
+          "text": "“Push it again, to see if it was an accident.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        },
+        {
+          "id": "feet",
+          "text": "“Look at its feet first.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        }
+      ],
+      "followUpPoolId": "winifred-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "museum-drawing",
+        "text": "“Look for the red arrow. You drew the answer in 1962.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "rosa-goodbye",
+      "personId": "rosa",
+      "question": "A girl of five asks if Wobbert is scared of falling. What do I write back?",
+      "choices": [
+        {
+          "id": "no",
+          "text": "“No. He thinks the floor is a friend.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        },
+        {
+          "id": "bit",
+          "text": "“A little. He does it anyway.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        },
+        {
+          "id": "ask",
+          "text": "“Ask him! And tell us what he says.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "rosa-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "find-nook",
+        "text": "“Draw him, with NOT SCARY underneath. It worked for the dragon.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "sample-opinion",
+      "personId": "otto",
+      "question": "He is down and he is staying down. The launch is on Friday. What do we tell people today?",
+      "choices": [
+        {
+          "id": "team",
+          "text": "“Tell the team, and find the reason by Thursday.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        },
+        {
+          "id": "test",
+          "text": "“Say nothing yet. Test ten more and then talk.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "loud",
+          "text": "“Tell everyone. The more people know, the more people help.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "otto-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "workshop-parts",
+        "text": "“Your parts list says wool in the boots, and nothing else. Is that enough to pull him up?”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "huddle-opinion",
+      "personId": "ines",
+      "question": "A button in his boots. Sixty years ago! Is it a clue or just decoration?",
+      "choices": [
+        {
+          "id": "count",
+          "text": "“Let Hana measure first. Then we know.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "clue",
+          "text": "“It is the answer. Stop everything and sew.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -5,
+            "percent": 55
+          }
+        },
+        {
+          "id": "find",
+          "text": "“It is a clue. Let us find a first Wobbert and look.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 30
+          }
+        }
+      ],
+      "followUpPoolId": "ines-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "find-accounts",
+        "text": "“A clue. Felix has a bill from 1962: brass buttons, two for every penguin.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "decision-vote",
+      "personId": "winifred",
+      "question": "You carried him down the hall, so you speak first. What do we do with two thousand penguins who cannot get up?",
+      "choices": [
+        {
+          "id": "sew",
+          "text": "“We sew a button into every boot. Tonight, all hands.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 75
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 25
+          }
+        },
+        {
+          "id": "box",
+          "text": "“We let him fall, and put a button in each box so children can fix him.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 20
+          }
+        },
+        {
+          "id": "letter",
+          "text": "“We give the first hundred away, with a letter that explains the mistake.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "winifred-follow-up"
+    }
+  ]
+}

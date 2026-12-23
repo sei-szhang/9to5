@@ -422,7 +422,7 @@
           ],
           "label": "105",
           "type": "storage",
-          "note": "A scenario's Access file can lock this door; the blueprint has no locks."
+          "note": "A world's Access file can lock this door; the blueprint has no locks."
         },
         {
           "id": "f1-mail",

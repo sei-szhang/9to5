@@ -1,6 +1,6 @@
 /** The character of a live play session, as auto play moves it (docs/spec/autoplay.md). */
 import type { Vec2 } from "../core";
-import type { PlanStep, RoomRef, Scenario, WorkWeekRun } from "../workweek";
+import type { PlanStep, RoomRef, World, WorkWeekRun } from "../workweek";
 import { entranceSpot, reachability } from "../workweek";
 import type { AutoBody } from "./autopilot";
 import { STATION_USE_M } from "./computer";
@@ -29,8 +29,8 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
       const at = scene.spawn.position;
       return { floorId: s.floorId, walkTo: at, near: s.position, reach: STATION_USE_M };
     }
-    case "coworker": {
-      const s = scene.spots.find((x) => x.id === step.coworkerId);
+    case "colleague": {
+      const s = scene.spots.find((x) => x.id === step.colleagueId);
       return s && spotTarget(s);
     }
     case "object": {
@@ -53,11 +53,11 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
 export function sessionBody(
   session: GameSession,
   scene: SessionScene,
-  scenario: Scenario,
+  world: World,
   run: WorkWeekRun,
   minute: () => number,
 ): AutoBody {
-  const reach = reachability(scenario);
+  const reach = reachability(world);
   const position = (): { floorId: string; pos: Vec2 } => session.sim.playerTransform();
   const distance = (step: PlanStep): number => {
     const t = target(session, scene, step);
@@ -94,7 +94,7 @@ export function sessionBody(
       const t = target(session, scene, step);
       if (!t) return;
       // A walker stops for the player, as when the player talks to them.
-      if (step.kind === "coworker") session.pauseCoworker(step.coworkerId);
+      if (step.kind === "colleague") session.pauseColleague(step.colleagueId);
       session.goTo(t.floorId, t.walkTo);
     },
     walking: () => session.walking,

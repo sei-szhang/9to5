@@ -1,9 +1,9 @@
-/** What a coworker offers now (docs/spec/05-gameplay.md, "Coworkers"). */
-export interface CoworkerBadge {
+/** What a colleague offers now (docs/spec/05-gameplay.md, "Colleagues"). */
+export interface ColleagueBadge {
   readonly kind: "ambient" | "conversation" | "task" | "meeting";
   /** Text beside the icon, e.g. "Task offer". */
   readonly label: string;
-  /** Social capital awards this coworker gave the player, 0..3: drawn as circles (SCR-090). */
+  /** Social capital awards this colleague gave the player, 0..3: drawn as circles (SCR-090). */
   readonly social?: number;
   /** Today's AI chat with them has counted: one more circle, in its own color (SCR-672). */
   readonly chat?: boolean;
@@ -66,7 +66,7 @@ function roundRect(
 /** Icon shapes: one speech bubble (ambient), two bubbles (work talk), a clipboard (task offer). */
 function drawIcon(
   g: CanvasRenderingContext2D,
-  kind: CoworkerBadge["kind"],
+  kind: ColleagueBadge["kind"],
   x: number,
   y: number,
 ): void {
@@ -102,7 +102,7 @@ function drawIcon(
 }
 
 /** Fill color of each badge kind (distinct from personality colors, which use the swatch). */
-const KIND_FILL: Readonly<Record<CoworkerBadge["kind"], string>> = {
+const KIND_FILL: Readonly<Record<ColleagueBadge["kind"], string>> = {
   ambient: "#3D4652",
   conversation: "#2E6B57",
   task: "#8A5A14",
@@ -110,12 +110,12 @@ const KIND_FILL: Readonly<Record<CoworkerBadge["kind"], string>> = {
 };
 
 /**
- * The label over a coworker: the availability badge (icon and text) on top, then a personality
+ * The label over a colleague: the availability badge (icon and text) on top, then a personality
  * color swatch with the name and title (the swatch color stays the personality cue). Social
  * capital circles (none until the first award) sit right of the availability badge.
  */
 export function drawBadge(
-  badge: CoworkerBadge | undefined,
+  badge: ColleagueBadge | undefined,
   name: string,
   title: string,
   personality: { readonly label: string; readonly color: string; readonly color2?: string },

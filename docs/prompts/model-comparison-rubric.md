@@ -13,7 +13,7 @@ Use this to compare implementations produced by different AI models from the sam
 
 | Dimension              | Metric                                                                                                 | How to measure                                    | Weight                  |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----------------------- |
-| **Correctness: rules** | Full-week scripted play and the feature test scenarios                                                 | Tests + manual run                                | 25 %                    |
+| **Correctness: rules** | Full-week scripted play and the feature test worlds                                                    | Tests + manual run                                | 25 %                    |
 | **Correctness: world** | Schema example walk; collision property test                                                           | Tests + manual run                                | 10 %                    |
 | **UI fidelity**        | Side by side with `docs/spec/ui/`                                                                      | Review                                            | 5 %                     |
 | **Architecture**       | dependency-cruiser violations; spec module structure followed; ports used; ADRs written for deviations | CI job, review                                    | 15 %                    |
@@ -46,4 +46,4 @@ Score each dimension 1–5 against the best result among the models (5 = best ob
 - Which kinds of bugs did each model produce (off-by-one in geometry, async races, boundary violations, untested edge cases)?
 - How well did each model follow the "decisions log, don't ask" rule?
 - Did any model write tests that were too weak?
-- Screenshots of each model's Play screen on the same scenario, side by side.
+- Screenshots of each model's Play screen on the same world, side by side.

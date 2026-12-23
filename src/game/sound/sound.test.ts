@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { bundledFolder } from "../../app/scenarios/bundled";
-import { openFolder } from "../../app/scenarios/open";
-import { soundPrompts, withSoundList } from "../../app/scenarios/sound-list";
+import { bundledFolder } from "../../app/worlds/bundled";
+import { openFolder } from "../../app/worlds/open";
+import { soundPrompts, withSoundList } from "../../app/worlds/sound-list";
 import { audioFileProblem, SOUND_CUES, type SoundLayout } from "../../workweek";
 import { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./builtin";
-import { scenarioSounds, soundPlan } from "./plan";
+import { worldSounds, soundPlan } from "./plan";
 import { CUE_GAP_MS, SoundPlayer, UI_GAP_MS } from "./player";
 
 // Their folder may be deleted (SCR-1212).
@@ -43,7 +43,7 @@ describe("the sound plan (SCR-820)", () => {
     expect(bare.voiceOf("bo", () => 0) !== undefined).toBe(HAS_ELEVENLABS);
   });
 
-  it("shares out the scenario's own voices, or uses the one a coworker is given", () => {
+  it("shares out the world's own voices, or uses the one a colleague is given", () => {
     const first = () => 0;
     const last = () => 0.999;
     expect(plan.voiceOf("ann", first)).toBe("v2");
@@ -53,7 +53,7 @@ describe("the sound plan (SCR-820)", () => {
 
   it.runIf(HAS_ELEVENLABS)("picks a random voice of the gender at each greeting (SCR-1210)", () => {
     const cast = {
-      coworkers: new Map([
+      colleagues: new Map([
         ["f", { gender: "female" as const }],
         ["m", { gender: "male" as const, voice: "random" }],
         ["n", { gender: "neutral" as const }],
@@ -76,10 +76,10 @@ describe("the sound plan (SCR-820)", () => {
   });
 
   it.runIf(HAS_ELEVENLABS)("takes a retired voice as a random one of the gender (SCR-1312)", () => {
-    const coworkers = new Map([
+    const colleagues = new Map([
       ["old", { gender: "male" as const, voice: "game-hello-low", personId: "old" }],
     ]);
-    const voiced = soundPlan(undefined, new Map(), { coworkers });
+    const voiced = soundPlan(undefined, new Map(), { colleagues });
     expect(voiced.voiceOf("old", () => 0)).toBe("game-hello-rough-m");
     expect(voiced.voiceOf("old", () => 0.99)).toBe("game-hello-profound-m");
   });
@@ -102,12 +102,12 @@ describe("the sound plan (SCR-820)", () => {
   });
 });
 
-describe("the Full Scenario Test's sounds", () => {
+describe("the Full World Test's sounds", () => {
   it("loads every cue, floor and voice", () => {
-    const folder = bundledFolder("preset/full-scenario-test");
+    const folder = bundledFolder("preset/full-world-test");
     const opened = folder && openFolder(folder, { now: "2026-12-22T00:00:00Z", appVersion: "t" });
-    if (opened?.kind !== "scenario") throw new Error("not opened");
-    const plan = scenarioSounds(opened.scenario);
+    if (opened?.kind !== "world") throw new Error("not opened");
+    const plan = worldSounds(opened.world);
     for (const cue of SOUND_CUES) expect(plan?.effects(cue).length, cue).toBeGreaterThan(0);
     expect(plan?.musicOf("f2-floor")).toBe("game-first-light");
     expect(plan?.musicOf("f1-floor")).toBe("game-clock-in");
@@ -119,7 +119,7 @@ describe("the Full Scenario Test's sounds", () => {
 
 describe("the sound list for an audio AI", () => {
   const texts = new Map(
-    [...(bundledFolder("preset/full-scenario-test")?.files ?? [])]
+    [...(bundledFolder("preset/full-world-test")?.files ?? [])]
       .filter(([path]) => !path.includes("audio") && !path.includes("sounds"))
       .map(([path, doc]) => [path, JSON.stringify(doc)]),
   );
@@ -139,7 +139,7 @@ describe("the sound list for an audio AI", () => {
 });
 
 describe("the interface's sounds (SCR-1002)", () => {
-  it("come with the game, whatever the scenario sets, and can repeat quickly", () => {
+  it("come with the game, whatever the world sets, and can repeat quickly", () => {
     let now = 0;
     const player = new SoundPlayer(
       soundPlan(layout, clips),
@@ -164,16 +164,16 @@ describe("the interface's sounds (SCR-1002, SCR-1120)", () => {
   });
 });
 
-describe.runIf(HAS_ELEVENLABS)("Launch Week's voices (SCR-1210)", () => {
-  const folder = bundledFolder("preset/launch-week");
+describe.runIf(HAS_ELEVENLABS)("Topple & Co.'s voices (SCR-1210)", () => {
+  const folder = bundledFolder("preset/topple-and-co");
   const opened =
     folder &&
     openFolder(folder, { now: "2026-12-23T00:00:00Z", appVersion: "t" }, false, undefined, "milo");
-  if (opened?.kind !== "scenario") throw new Error("not opened");
-  const plan = scenarioSounds(opened.scenario);
+  if (opened?.kind !== "world") throw new Error("not opened");
+  const plan = worldSounds(opened.world);
 
-  it("gives every coworker and the avatar the voice their person names", () => {
-    for (const c of opened.scenario.files.setup.coworkerPlacements)
+  it("gives every colleague and the character the voice their person names", () => {
+    for (const c of opened.world.files.setup.colleaguePlacements)
       expect(
         plan?.voiceOf(c.id, () => 0),
         c.id,

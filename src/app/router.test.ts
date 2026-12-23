@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { hrefFor, parseLocation, parseRoute, playHref, playStartOf, playVariantOf } from "./router";
+import {
+  hrefFor,
+  parseLocation,
+  parseRoute,
+  playHref,
+  playStartOf,
+  playScenarioOf,
+} from "./router";
 
 describe("router (FR-APP-01)", () => {
   it("parses known routes and defaults to the menu", () => {
@@ -34,8 +41,8 @@ describe("play links", () => {
   it("builds play links that still parse to the building", () => {
     const href = playHref("my building");
     expect(parseLocation(href)).toEqual({ route: "play", param: "my building" });
-    expect(playVariantOf(playHref("b1", undefined, "bob"))).toBe("bob");
-    expect(playVariantOf(href)).toBeUndefined();
+    expect(playScenarioOf(playHref("b1", undefined, "bob"))).toBe("bob");
+    expect(playScenarioOf(href)).toBeUndefined();
   });
 });
 

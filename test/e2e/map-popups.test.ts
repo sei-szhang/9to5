@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { Vec2 } from "../../src/core";
 import { floorStatus } from "../../src/game/access-map";
 import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "../../src/game/map-info";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
-import { testScenario } from "../helpers/test-scenario";
+import { testWorld } from "../helpers/test-world";
 
 const F1 = "f1-floor";
 const F2 = "f2-floor";
@@ -23,7 +23,7 @@ function read(g: Playtest, poi: MapPoi): MapInfo | undefined {
 /** Map info popups on the full-floor map (SCR-230). */
 describe("map info popups", () => {
   it("shows a tapped room and walks there with Go here", () => {
-    const g = new Playtest(demoScenario(), { seed: 7 });
+    const g = new Playtest(demoWorld(), { seed: 7 });
     const room = g.models.get(F1).rooms.find((r) => r.id !== g.roomId() && r.type === "office")!;
     const info = tap(g, F1, room.interiorPoint!)!;
     expect(info.poi).toEqual({ kind: "room", id: room.id, floorId: F1 });
@@ -36,12 +36,12 @@ describe("map info popups", () => {
     expect(tap(g, F1, room.interiorPoint!)!.lines).not.toContain("Not explored yet.");
   });
 
-  it("follows a walking coworker and lists them in their room", () => {
-    const g = new Playtest(demoScenario(), { seed: 7 });
+  it("follows a walking colleague and lists them in their room", () => {
+    const g = new Playtest(demoWorld(), { seed: 7 });
     const id = "priya-wanders";
-    const start = g.coworker(id);
+    const start = g.colleague(id);
     g.walkTo(start.floorId, start.position);
-    const { floorId, position } = g.coworker(id);
+    const { floorId, position } = g.colleague(id);
     const info = tap(g, floorId, position)!;
     expect(info.poi).toEqual({ kind: "person", id, floorId });
     expect(info.title).toBe("Priya Nair");
@@ -49,9 +49,9 @@ describe("map info popups", () => {
 
     // The same selection describes them where they have walked to since.
     g.skipTo(0, 9 * 60 + 30);
-    for (let i = 0; i < 4000 && !g.coworker(id).moving; i += 1) g.step();
+    for (let i = 0; i < 4000 && !g.colleague(id).moving; i += 1) g.step();
     g.step(60);
-    const moved = g.coworker(id);
+    const moved = g.colleague(id);
     expect(moved.position).not.toEqual(position);
     g.discovery.discover(floorId, [moved.roomId]);
     const later = read(g, info.poi)!;
@@ -62,7 +62,7 @@ describe("map info popups", () => {
   });
 
   it("shows a locked door's state once the player has met it", () => {
-    const g = new Playtest(testScenario("test-locked-doors"), { dayLengthMinutes: 60 });
+    const g = new Playtest(testWorld("test-locked-doors"), { dayLengthMinutes: 60 });
     const door = g.models.get(F1).doors.find((d) => d.id === "f1-door-office-east")!;
     const locked = "East office 102 is locked until Mon 9:20 AM.";
     expect(tap(g, F1, door.position)!.lines).not.toContain(locked);
@@ -73,7 +73,7 @@ describe("map info popups", () => {
   });
 
   it("switches floors with a Go to floor command, disabled while the floor is locked", () => {
-    const g = new Playtest(testScenario("test-locked-floors"), { dayLengthMinutes: 60 });
+    const g = new Playtest(testWorld("test-locked-floors"), { dayLengthMinutes: 60 });
     const stairs = g.models.get(F1).connectors.find((c) => c.kind === "stairs")!;
     const toFloor2 = () => tap(g, F1, stairs.position)!.commands.find((c) => c.floorId === F2)!;
     // Not met yet, so nothing gives the lock away.
@@ -94,7 +94,7 @@ describe("map info popups", () => {
   });
 
   it("shows a floor's map and status only as the player learns of it", () => {
-    const g = new Playtest(testScenario("test-locked-floors"), { dayLengthMinutes: 60 });
+    const g = new Playtest(testWorld("test-locked-floors"), { dayLengthMinutes: 60 });
     const status = () => [F1, F2, "f3-floor"].map((f) => floorStatus(g.discovery, g.run.access, f));
     g.walkToRoom(F1, "f1-corridor");
     expect(status()).toEqual(["unlocked", "unknown", "unknown"]);

@@ -1,0 +1,39 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "test-characters-setup",
+  "buildingId": "fb-full-world-test",
+  "colleaguePlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-team-room",
+      "at": [
+        18.5,
+        3
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": []
+}

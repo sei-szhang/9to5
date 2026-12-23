@@ -33,26 +33,26 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 ## Playing
 
-Main menu → **Play**, pick a scenario (**Launch Week** is the place to start), an avatar and a variant,
+Main menu → **Play**, pick a world (**Topple & Co.** is the place to start), a character and a scenario,
 and click the computer in front of you. Controls: WASD or arrows, click to walk and use things, M map,
 T tasks, C calendar, P people, H me, Enter chat, G settings, Esc menu.
-Scenarios are folders in `content/test/` and `content/premade/` (built in) and `content/user/` (yours, git-ignored); see
+Worlds are folders in `content/test/` and `content/themed/` (built in) and `content/user/` (yours, git-ignored); see
 `content/README.md`.
 
-## Rules for scenarios and contributions
+## Rules for worlds and contributions
 
-These are the project's rules for anyone who writes a scenario or contributes to the game. They are
+These are the project's rules for anyone who writes a world or contributes to the game. They are
 not terms of the license.
 
 - **No violence or harm.** The game must not be used to simulate violence or harm.
-- **Real people need consent.** Do not put a real person in a scenario (name, likeness, voice or
+- **Real people need consent.** Do not put a real person in a world (name, likeness, voice or
   personal details) without their consent. When their details are fed to an AI, use a model
   approved for that data's classification.
 - **Real building data stays protected.** Floor plans of a real building, and files made from them,
   may be sensitive. Feed them only to an AI model approved for that data's classification, and do
   not commit them to this repository.
 
-The built-in scenarios use fictional people and synthetic buildings only.
+The built-in worlds use fictional people and synthetic buildings only.
 
 ## Scripts
 
@@ -97,7 +97,7 @@ Assets made with AI, as they are credited in the app's About page.
 
 | AI                                                  | Made                                                                                                                            |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Claude (Anthropic)                                  | The code, scenarios, 3D models and pictures, sound effects, and the music tracks Paper Trail and Window Seat                    |
+| Claude (Anthropic)                                  | The code, worlds, 3D models and pictures, sound effects, and the music tracks Paper Trail and Window Seat                       |
 | ChatGPT (OpenAI)                                    | The music tracks Clock In, First Light, Coffee Before the Elevator and The Door Ajar, and a suite of synthetic test floor plans |
 | Gemini (Google)                                     | The music tracks Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz         |
 | [ElevenLabs](https://elevenlabs.io) (elevenlabs.io) | The greeting voices. Not under the MIT license: see their [NOTICE](src/game/sound/builtin/elevenlabs/NOTICE.md)                 |
@@ -119,15 +119,15 @@ src/
   plan/       blueprint schema, validator, compiler (pure)
   world/      floor models from a building (pure)
   sim/        movement simulation (pure)
-  workweek/   scenario loading and the week's rules (pure)
+  workweek/   world loading and the week's rules (pure)
   render/     Three.js view
   game/       play screen
   ui/         design system
   platform/   browser adapters
   app/        shell, screens, composition root
-content/      scenarios
+content/      worlds
 docs/         specification, manual, decisions and change logs
 fixtures/     synthetic test data
-test/         scripted play, scenario and unit tests
+test/         scripted play, world and unit tests
 tools/        build, CI and test helpers
 ```

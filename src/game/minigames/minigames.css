@@ -803,7 +803,7 @@
   }
 }
 
-/* The Scenario Editor's Preview tab (SCR-651): a light card like the game window, in any theme. */
+/* The World Editor's Preview tab (SCR-651): a light card like the game window, in any theme. */
 .mg-preview {
   display: flex;
   flex-direction: column;
@@ -868,7 +868,7 @@
   }
 }
 
-/* A scenario's own words above a board (SCR-1053). */
+/* A world's own words above a board (SCR-1053). */
 .mg-look {
   margin: 0;
   text-align: center;

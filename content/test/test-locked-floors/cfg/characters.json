@@ -1,0 +1,21 @@
+{
+  "format": "9to5-characters",
+  "version": 2,
+  "characters": [
+    {
+      "id": "alice",
+      "firstName": "Alice",
+      "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#7a6a55",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    }
+  ]
+}

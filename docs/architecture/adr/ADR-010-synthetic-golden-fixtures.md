@@ -6,7 +6,7 @@
 Real floor plans are sensitive and may not reach the repository or the AI that builds the game.
 
 ## Decision
-The repository, tests and built-in scenarios use invented buildings and fictional people. A separate authoring assistant turns real plans into blueprints that stay on the user's machine.
+The repository, tests and built-in worlds use invented buildings and fictional people. A separate authoring assistant turns real plans into blueprints that stay on the user's machine.
 
 ## Consequences
 - Tests are shareable and safe to show.

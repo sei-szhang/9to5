@@ -1,0 +1,245 @@
+/*
+ * The start popup (SCR-540, SCR-620): characters across the top, then the scenario picker left and
+ * the chosen scenario right; stacked on phones.
+ */
+.ui-modal:has(.scenarios) {
+  width: min(48rem, 100%);
+}
+.scenarios {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.scenarios__top,
+.scenarios__divider {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.scenarios__divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+.scenarios__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+/* Many characters scroll sideways, beside the equipped perks and never under them. */
+.scenarios__characters {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+.scenarios__characters fieldset {
+  display: flex;
+  width: max-content;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.scenarios__character {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  min-width: 4rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.scenarios__character:has(input:checked) {
+  border-color: currentcolor;
+  background: var(--color-accent-soft);
+}
+.scenarios__character:has(input:focus-visible) {
+  outline: 2px solid currentcolor;
+}
+.scenarios__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.scenarios__option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.scenarios__option:has(input:checked) {
+  border-color: currentcolor;
+  background: var(--color-accent-soft);
+}
+.scenarios__option input {
+  grid-row: span 2;
+}
+.scenarios__name {
+  font-weight: 600;
+}
+.scenarios__sub {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+.scenarios__detail {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-height: 18rem;
+}
+.scenarios__detail :is(h3, h4, p) {
+  margin: 0;
+}
+.scenarios__detail h4 {
+  margin-top: var(--space-2);
+}
+.scenarios__start {
+  display: grid;
+  gap: var(--space-2);
+}
+.scenarios__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--color-line);
+}
+.scenarios__tab {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.scenarios__tab[aria-selected="true"] {
+  border-color: var(--color-line);
+  background: var(--color-accent-soft);
+  font-weight: 600;
+}
+.scenarios__days {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.scenarios__who {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+.scenarios__mystery {
+  flex: none;
+}
+.scenarios__mystery {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-md);
+  background: #2b3340;
+  color: #fff;
+  font-size: 3rem;
+}
+.scenarios__mystery--small {
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+}
+/* The Start button stays in view while a long description scrolls. */
+.scenarios__actions {
+  position: sticky;
+  bottom: calc(-1 * var(--dialog-pad, 0px));
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3) 0 var(--dialog-pad, 0px);
+  margin-bottom: calc(-1 * var(--dialog-pad, 0px));
+  background: var(--color-surface);
+}
+@media (max-width: 40rem) {
+  .scenarios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scenarios__detail {
+    min-height: 0;
+  }
+}
+/* On a phone the choices stay small, so the details are on the first screen. */
+@media (max-width: 40rem) {
+  .scenarios__characters fieldset {
+    gap: var(--space-1);
+  }
+  .scenarios__character {
+    min-width: 3.25rem;
+    padding: var(--space-1) 2px;
+    font-size: 0.75rem;
+  }
+  .scenarios__character :is(.character, .scenarios__mystery--small) {
+    width: 36px;
+    height: 36px;
+  }
+  .scenarios__top {
+    gap: var(--space-2);
+  }
+  .scenarios__equipped .scenarios__perk {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.1rem;
+  }
+  .scenarios__list {
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  }
+  .scenarios__list .scenarios__sub {
+    display: none;
+  }
+}
+
+/* The equipped perks, top right (SCR-1400). */
+.scenarios__equipped {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+}
+.scenarios__perk {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 3px solid #22b45e;
+  border-radius: 0.7rem;
+  background: var(--color-accent-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.scenarios__perk--none {
+  border: 2px dashed var(--color-line);
+  background: none;
+  cursor: default;
+}
+.scenarios__tip {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 2;
+  width: min(16rem, 80vw);
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}

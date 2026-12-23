@@ -1,0 +1,907 @@
+{
+  "format": "9to5-social-question-bank",
+  "version": 1,
+  "id": "topple-and-co-social-questions",
+  "questions": [
+    {
+      "id": "nell-shoes",
+      "personId": "nell",
+      "question": "“You are looking at my notebook. I write down everyone’s shoes. Is that odd?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "A little. Is it even allowed?",
+          "result": "poor",
+          "reply": "Oh. I never thought of asking. Well, back to the desk."
+        },
+        {
+          "id": "b",
+          "text": "Not at all. What did you write about mine?",
+          "result": "good",
+          "reply": "‘Brave, slightly dusty.’ I meant it kindly."
+        },
+        {
+          "id": "c",
+          "text": "It must help you know who is in the building.",
+          "result": "okay",
+          "reply": "It does. That is not why I do it, but it does."
+        }
+      ]
+    },
+    {
+      "id": "nell-visitor",
+      "personId": "nell",
+      "question": "“An old man has been sitting in the lobby for an hour. He says he is only resting. What would you do?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Bring him tea and ask where he is headed.",
+          "result": "good",
+          "reply": "Ginger tea, two sugars. He used to paint our boxes!"
+        },
+        {
+          "id": "b",
+          "text": "Ask him to leave. This is an office.",
+          "result": "poor",
+          "reply": "He left. He said thank you, too. I feel awful."
+        },
+        {
+          "id": "c",
+          "text": "Ask if he has an appointment, just to be sure.",
+          "result": "okay",
+          "reply": "He does not. But you asked nicely, so he smiled."
+        }
+      ]
+    },
+    {
+      "id": "nell-door",
+      "personId": "nell",
+      "question": "“The front door squeaks in B flat. Otto offers to fix it. Shall I let him?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Yes. Two drops of oil and it is done.",
+          "result": "okay",
+          "reply": "True. It will be so quiet, though."
+        },
+        {
+          "id": "b",
+          "text": "It should have been fixed years ago.",
+          "result": "poor",
+          "reply": "I have welcomed people with that squeak since 1998."
+        },
+        {
+          "id": "c",
+          "text": "Do you like the squeak? Then keep it.",
+          "result": "good",
+          "reply": "I do like it! It is how I know somebody has come."
+        }
+      ]
+    },
+    {
+      "id": "bea-last-slice",
+      "personId": "bea",
+      "question": "“There is one slice left and you have not had any. But neither has Felix. Well?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Halves. I will take it down to Felix myself.",
+          "result": "good",
+          "reply": "That is how you get a second cake in this building."
+        },
+        {
+          "id": "b",
+          "text": "Give it to Felix. I had breakfast.",
+          "result": "okay",
+          "reply": "Noble. A bit sad, but noble."
+        },
+        {
+          "id": "c",
+          "text": "I got here first. That is how it works.",
+          "result": "poor",
+          "reply": "Is it? Not in my kitchen, love."
+        }
+      ]
+    },
+    {
+      "id": "bea-burnt",
+      "personId": "bea",
+      "question": "“Be honest. I burned the edges today. Can you taste it?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Yes. You left it in nine minutes too long.",
+          "result": "poor",
+          "reply": "I asked for honest. I did not ask for a stopwatch."
+        },
+        {
+          "id": "b",
+          "text": "A little. The middle is lovely.",
+          "result": "okay",
+          "reply": "The middle always is. Good answer, careful answer."
+        },
+        {
+          "id": "c",
+          "text": "Only enough to know someone made it by hand.",
+          "result": "good",
+          "reply": "Oh, you may stay. Forever, I mean."
+        }
+      ]
+    },
+    {
+      "id": "bea-quiet-gus",
+      "personId": "bea",
+      "question": "“Gus did not stop for tea today. He always stops for tea. What do you think?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "He may be running late. It happens.",
+          "result": "okay",
+          "reply": "Gus? Late? Maybe. I will save him a cup anyway."
+        },
+        {
+          "id": "b",
+          "text": "Let us bring him a cup and ask how he is.",
+          "result": "good",
+          "reply": "It is his birthday! He told nobody. Quick, candles."
+        },
+        {
+          "id": "c",
+          "text": "It is none of our business.",
+          "result": "poor",
+          "reply": "In a kitchen, everything is our business."
+        }
+      ]
+    },
+    {
+      "id": "rosa-duck-letter",
+      "personId": "rosa",
+      "question": "“A boy writes that his duck lost an eye. He asks if it can still see. What do I tell him?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "That the duck sees half as much and looks twice as hard.",
+          "result": "good",
+          "reply": "Oh, that is going in. Word for word."
+        },
+        {
+          "id": "b",
+          "text": "That it is a toy, and toys cannot see.",
+          "result": "poor",
+          "reply": "I am not sending that to a six-year-old."
+        },
+        {
+          "id": "c",
+          "text": "That we will send a new eye for free.",
+          "result": "okay",
+          "reply": "We will. But he did not ask for an eye, did he?"
+        }
+      ]
+    },
+    {
+      "id": "rosa-angry-letter",
+      "personId": "rosa",
+      "question": "“This one is all capital letters. A mother is furious about a missing wheel. How do I begin?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "With our returns policy, page two.",
+          "result": "poor",
+          "reply": "She will eat the policy, and then the envelope."
+        },
+        {
+          "id": "b",
+          "text": "With the wheel. Send it today.",
+          "result": "okay",
+          "reply": "Quick and useful. I will add a kind word on top."
+        },
+        {
+          "id": "c",
+          "text": "With “I am so sorry. That spoiled a birthday, didn’t it?”",
+          "result": "good",
+          "reply": "It did. How did you know? She will write back, you will see."
+        }
+      ]
+    },
+    {
+      "id": "rosa-long-day",
+      "personId": "rosa",
+      "question": "“Two hundred letters today. My hand hurts. Do you think anyone would notice if I typed them?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Typing is faster. You would be home by five.",
+          "result": "okay",
+          "reply": "I would. The kettle would be pleased."
+        },
+        {
+          "id": "b",
+          "text": "They might. Give me half. I will write and you tell me what to say.",
+          "result": "good",
+          "reply": "You have terrible handwriting and a very good heart."
+        },
+        {
+          "id": "c",
+          "text": "Nobody reads them that closely.",
+          "result": "poor",
+          "reply": "They keep them in a box under the bed. I know, because they tell me."
+        }
+      ]
+    },
+    {
+      "id": "otto-loose-screw",
+      "personId": "otto",
+      "question": "“This screw came loose in a week. What would you look at first?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Just tighten it hard and move on.",
+          "result": "poor",
+          "reply": "And then it strips, and then we have two problems."
+        },
+        {
+          "id": "b",
+          "text": "What shakes it. A screw does not get loose by itself.",
+          "result": "good",
+          "reply": "Correct. It is the motor. You may hold the lamp."
+        },
+        {
+          "id": "c",
+          "text": "Whether it is the right size.",
+          "result": "okay",
+          "reply": "It is. But it is a fair thing to check."
+        }
+      ]
+    },
+    {
+      "id": "otto-machine-talk",
+      "personId": "otto",
+      "question": "“I say good morning to the lathe. Marcus laughed. And you?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "You hear when it sounds wrong, don’t you?",
+          "result": "good",
+          "reply": "A quarter tone too high means the belt. Finally, someone."
+        },
+        {
+          "id": "b",
+          "text": "Whatever helps the work.",
+          "result": "okay",
+          "reply": "It does help. That is not quite the reason."
+        },
+        {
+          "id": "c",
+          "text": "That is so sweet! What is its name?",
+          "result": "poor",
+          "reply": "It is a lathe. Its name is ‘the lathe’."
+        }
+      ]
+    },
+    {
+      "id": "otto-deadline",
+      "personId": "otto",
+      "question": "“Marcus wants two hundred by noon. I can make one hundred and forty good ones. Your view?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Tell him now, so that he can plan.",
+          "result": "okay",
+          "reply": "Yes. He will shout, but he will know."
+        },
+        {
+          "id": "b",
+          "text": "Make two hundred. Nobody will check them all.",
+          "result": "poor",
+          "reply": "A child will. A child checks every one."
+        },
+        {
+          "id": "c",
+          "text": "One hundred and forty that work. Sixty that break cost more.",
+          "result": "good",
+          "reply": "I will write that number on the wall, with your name."
+        }
+      ]
+    },
+    {
+      "id": "hana-drop-height",
+      "personId": "hana",
+      "question": "“I dropped him from one meter. He was fine. Can I write ‘safe’?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "How many times? Once could be luck.",
+          "result": "good",
+          "reply": "Once. You are right. Hold my clipboard, we need nineteen more."
+        },
+        {
+          "id": "b",
+          "text": "Sure. He looks happy.",
+          "result": "poor",
+          "reply": "He is painted that way. He would look happy on fire."
+        },
+        {
+          "id": "c",
+          "text": "Maybe try the stairs as well.",
+          "result": "okay",
+          "reply": "The stairs are on the list. They are always on the list."
+        }
+      ]
+    },
+    {
+      "id": "hana-odd-result",
+      "personId": "hana",
+      "question": "“Nineteen penguins fell left. One fell right. What do I do with the one?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Leave it out. It spoils the chart.",
+          "result": "poor",
+          "reply": "That is how bad toys get good charts."
+        },
+        {
+          "id": "b",
+          "text": "Write it down, and carry on.",
+          "result": "okay",
+          "reply": "Written. But I will not sleep well."
+        },
+        {
+          "id": "c",
+          "text": "Look at that one first. It knows something.",
+          "result": "good",
+          "reply": "Its left boot is heavier! By two grams! Oh, this is a good day."
+        }
+      ]
+    },
+    {
+      "id": "hana-guess",
+      "personId": "hana",
+      "question": "“Before I test the new wing: will it hold? Quick, what do you say?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "I think so. The glue looks good.",
+          "result": "okay",
+          "reply": "Glue always looks good. That is how it fools people."
+        },
+        {
+          "id": "b",
+          "text": "I do not know. Let us find out.",
+          "result": "good",
+          "reply": "The three best words in this building. Safety glasses on."
+        },
+        {
+          "id": "c",
+          "text": "Of course! Believe in it!",
+          "result": "poor",
+          "reply": "I believe in gravity. It has never let me down."
+        }
+      ]
+    },
+    {
+      "id": "felix-two-cents",
+      "personId": "felix",
+      "question": "“The books are off by two cents. Everyone says to let it go. Do I?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "No. Two cents can hide a big mistake on each side.",
+          "result": "good",
+          "reply": "Exactly. It hid a forty-dollar crate of googly eyes."
+        },
+        {
+          "id": "b",
+          "text": "It is two cents. Here, have two cents.",
+          "result": "poor",
+          "reply": "That does not… Please take them back. Now it is off by four."
+        },
+        {
+          "id": "c",
+          "text": "Look for ten minutes, and then stop.",
+          "result": "okay",
+          "reply": "A budget for finding budgets. Reasonable."
+        }
+      ]
+    },
+    {
+      "id": "felix-old-price",
+      "personId": "felix",
+      "question": "“A spring cost two and a half cents in 1974. Do you know what it costs now?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "More, I would guess.",
+          "result": "okay",
+          "reply": "More. Yes. That is the direction."
+        },
+        {
+          "id": "b",
+          "text": "No. What is the difference per penguin?",
+          "result": "good",
+          "reply": "Eleven cents. Nobody has ever asked me that. Sit down."
+        },
+        {
+          "id": "c",
+          "text": "Does it matter? People love our toys!",
+          "result": "poor",
+          "reply": "It matters eleven cents, two thousand times."
+        }
+      ]
+    },
+    {
+      "id": "felix-big-spender",
+      "personId": "felix",
+      "question": "“Marcus wants a brass band on Friday. He says it pays for itself. What do I answer?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Say yes! It will be such fun.",
+          "result": "poor",
+          "reply": "Fun is not a column. I have looked."
+        },
+        {
+          "id": "b",
+          "text": "Ask if a smaller band will do.",
+          "result": "okay",
+          "reply": "A trio. Cheaper by two thirds. I could live with a trio."
+        },
+        {
+          "id": "c",
+          "text": "Ask him how many penguins the band has to sell.",
+          "result": "good",
+          "reply": "Three hundred and twelve. He went quiet. It was wonderful."
+        }
+      ]
+    },
+    {
+      "id": "ines-two-beaks",
+      "personId": "ines",
+      "question": "“Left beak or right beak? Do not think. Choose!”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Can I see them in the light first?",
+          "result": "okay",
+          "reply": "You can. The light says left. But you were slow."
+        },
+        {
+          "id": "b",
+          "text": "Left. The right one looks sorry for itself.",
+          "result": "good",
+          "reply": "YES. It does! Forty beaks, and you saw it in a second."
+        },
+        {
+          "id": "c",
+          "text": "They are both very nice.",
+          "result": "poor",
+          "reply": "‘Nice’ is what people say about soup."
+        }
+      ]
+    },
+    {
+      "id": "ines-bad-sketch",
+      "personId": "ines",
+      "question": "“Say I hate this sketch and I cannot tell you why. What now?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Tear it up. Draw the next one.",
+          "result": "good",
+          "reply": "Hear that sound? That is the best sound in the studio."
+        },
+        {
+          "id": "b",
+          "text": "Did you follow the design guide?",
+          "result": "poor",
+          "reply": "I wrote the design guide. I hate that too."
+        },
+        {
+          "id": "c",
+          "text": "Take a break and look again after lunch.",
+          "result": "okay",
+          "reply": "Sensible. I am never hungry when I am angry, though."
+        }
+      ]
+    },
+    {
+      "id": "ines-too-late",
+      "personId": "ines",
+      "question": "“The printer needs the final color by noon. It is ten to. I have a better idea. Do I say it?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Better not. It has been agreed.",
+          "result": "poor",
+          "reply": "Agreed! By whom? By people who never drew a beak!"
+        },
+        {
+          "id": "b",
+          "text": "Say it, but have the old one ready.",
+          "result": "okay",
+          "reply": "A net under the rope. Fine. I still jump."
+        },
+        {
+          "id": "c",
+          "text": "Say it now. You have ten whole minutes.",
+          "result": "good",
+          "reply": "Nine. Walk with me. Faster!"
+        }
+      ]
+    },
+    {
+      "id": "marcus-promise",
+      "personId": "marcus",
+      "question": "“I told a shop he can swim. The penguin. Can he swim?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "No. Call them back and sell them the falling instead.",
+          "result": "good",
+          "reply": "‘He falls better than anyone!’ Ha! That I can sell."
+        },
+        {
+          "id": "b",
+          "text": "I can ask Otto if he floats.",
+          "result": "okay",
+          "reply": "Ask quietly. Otto still has a hammer."
+        },
+        {
+          "id": "c",
+          "text": "Oh dear. Will they be upset with us?",
+          "result": "poor",
+          "reply": "Now I am upset with us. I came here for ideas!"
+        }
+      ]
+    },
+    {
+      "id": "marcus-elevator",
+      "personId": "marcus",
+      "question": "“You are in the elevator with the biggest buyer in town. Three floors. What do you say?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Good morning. I would keep it polite.",
+          "result": "poor",
+          "reply": "Three floors of weather! I could weep."
+        },
+        {
+          "id": "b",
+          "text": "“Push him over. Go on.” And I hand over the penguin.",
+          "result": "good",
+          "reply": "Sold! I got goose bumps. Did you see my arm?"
+        },
+        {
+          "id": "c",
+          "text": "“We have a new toy on Friday. Here is my card.”",
+          "result": "okay",
+          "reply": "Solid. A bit gray, but solid."
+        }
+      ]
+    },
+    {
+      "id": "marcus-discount",
+      "personId": "marcus",
+      "question": "“They want ten percent off or they walk. What do I do?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Offer five and see.",
+          "result": "okay",
+          "reply": "The old dance. It works. It bores me, but it works."
+        },
+        {
+          "id": "b",
+          "text": "Check with Felix whether we may.",
+          "result": "poor",
+          "reply": "By the time Felix finds his pencil, they are in another city!"
+        },
+        {
+          "id": "c",
+          "text": "Let them walk. They will be back by Thursday.",
+          "result": "good",
+          "reply": "Ha! Nerves of steel. They called while you were talking."
+        }
+      ]
+    },
+    {
+      "id": "sol-wrong-crate",
+      "personId": "sol",
+      "question": "“Van is running, I have the wrong crate and thirty seconds. Your call.”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Fill in the exchange form first.",
+          "result": "poor",
+          "reply": "There goes the van. And there goes the form."
+        },
+        {
+          "id": "b",
+          "text": "Leave it. Take the right one. I will put this back.",
+          "result": "good",
+          "reply": "Go, go, go! You just saved my morning."
+        },
+        {
+          "id": "c",
+          "text": "Ask the driver to wait a minute.",
+          "result": "okay",
+          "reply": "He gave me forty seconds. Close enough."
+        }
+      ]
+    },
+    {
+      "id": "sol-short-cut",
+      "personId": "sol",
+      "question": "“There is a short cut through the museum. Winifred does not love it. Ten boxes. What do you say?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Take it. I will hold both doors.",
+          "result": "good",
+          "reply": "Two trips, no scratches! We are a team now."
+        },
+        {
+          "id": "b",
+          "text": "Take it once, and the long way for the rest.",
+          "result": "okay",
+          "reply": "Half fast. That is still faster than slow."
+        },
+        {
+          "id": "c",
+          "text": "Rules are rules. Go around.",
+          "result": "poor",
+          "reply": "You sound like Gus. Nice man, long corridors."
+        }
+      ]
+    },
+    {
+      "id": "sol-coffee-stop",
+      "personId": "sol",
+      "question": "“Half the morning gone, no coffee yet. Stop for five, or finish first?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Stop for two. Then finish.",
+          "result": "okay",
+          "reply": "Two! You bargain like a driver."
+        },
+        {
+          "id": "b",
+          "text": "Sit down. Tell me how you feel.",
+          "result": "poor",
+          "reply": "I feel late!"
+        },
+        {
+          "id": "c",
+          "text": "Finish. Then the coffee tastes like winning.",
+          "result": "good",
+          "reply": "Say that again when I am old. Last six boxes, come on."
+        }
+      ]
+    },
+    {
+      "id": "gus-spare-key",
+      "personId": "gus",
+      "question": "“You found the key to the stockroom on the stairs. What did you do with it?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Brought it straight to you. Here it is, hook nine?",
+          "result": "good",
+          "reply": "Hook nine. You read the labels. I am moved."
+        },
+        {
+          "id": "b",
+          "text": "Kept it. It may come in handy.",
+          "result": "poor",
+          "reply": "That is how a key becomes a mystery. Hand, please."
+        },
+        {
+          "id": "c",
+          "text": "Left it at the front desk with Nell.",
+          "result": "okay",
+          "reply": "Nell would have found me. It is one step too many, but safe."
+        }
+      ]
+    },
+    {
+      "id": "gus-minute-late",
+      "personId": "gus",
+      "question": "“I am one minute behind today. If I skip the second floor, I am on time again. Should I?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Skip it. Who would notice?",
+          "result": "poor",
+          "reply": "The second floor would. They set their watches by me."
+        },
+        {
+          "id": "b",
+          "text": "Walk faster and make it up.",
+          "result": "okay",
+          "reply": "One does not run with mail. But I can stride."
+        },
+        {
+          "id": "c",
+          "text": "No. Late and complete is better than on time and half.",
+          "result": "good",
+          "reply": "That should be on a plaque. I know a man with plaques."
+        }
+      ]
+    },
+    {
+      "id": "gus-odd-parcel",
+      "personId": "gus",
+      "question": "“A parcel with no name on it. It rattles. What is the proper thing to do?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Shake it and guess.",
+          "result": "okay",
+          "reply": "It is springs. It is always springs. Still, one does not shake."
+        },
+        {
+          "id": "b",
+          "text": "Log it, shelve it and ask around at noon.",
+          "result": "good",
+          "reply": "Log, shelf, noon. Have you done this before?"
+        },
+        {
+          "id": "c",
+          "text": "Open it! I love surprises.",
+          "result": "poor",
+          "reply": "Post is not a surprise. Post is a promise."
+        }
+      ]
+    },
+    {
+      "id": "dot-blurry",
+      "personId": "dot",
+      "question": "“This photo is blurry, but it is the only one from that day. File it or bin it?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Bin it. You cannot see a thing.",
+          "result": "poor",
+          "reply": "You can see the date. The date is perfectly sharp."
+        },
+        {
+          "id": "b",
+          "text": "File it, with the date and a note that it is blurry.",
+          "result": "good",
+          "reply": "‘Blurry. Tuesday.’ That is a whole story, properly kept."
+        },
+        {
+          "id": "c",
+          "text": "Keep it in a drawer, just in case.",
+          "result": "okay",
+          "reply": "In a drawer. Without a label. I will breathe slowly."
+        }
+      ]
+    },
+    {
+      "id": "dot-borrow",
+      "personId": "dot",
+      "question": "“Somebody took my good scissors without signing the sheet. What would you do?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Ask around until they turn up.",
+          "result": "okay",
+          "reply": "They turned up. In the kitchen. There was icing on them."
+        },
+        {
+          "id": "b",
+          "text": "Buy new ones. They are only scissors.",
+          "result": "poor",
+          "reply": "They are the scissors from 1988. I will pretend I did not hear."
+        },
+        {
+          "id": "c",
+          "text": "Put a second sheet by the door. People forget the first.",
+          "result": "good",
+          "reply": "A sheet for the sheet. I have waited years for this."
+        }
+      ]
+    },
+    {
+      "id": "dot-smile",
+      "personId": "dot",
+      "question": "“For the staff photo: everyone looks at me, or everyone does what they like?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Everyone looks at you. Same as last year, so they match.",
+          "result": "good",
+          "reply": "Twenty-six years, one row, one wall. You understand walls."
+        },
+        {
+          "id": "b",
+          "text": "Whatever they like! It is more alive.",
+          "result": "poor",
+          "reply": "Last time someone did a handstand. I have it on file."
+        },
+        {
+          "id": "c",
+          "text": "One of each, and you choose.",
+          "result": "okay",
+          "reply": "I will choose the first. But thank you for the second."
+        }
+      ]
+    },
+    {
+      "id": "winifred-stairs-or-lift",
+      "personId": "winifred",
+      "question": "“I am eighty-four and I take the stairs. They tell me to stop. What do you tell me, dear?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Take the elevator. It is much safer.",
+          "result": "poor",
+          "reply": "So is a glass case. I have seen what it does to penguins."
+        },
+        {
+          "id": "b",
+          "text": "Take them slowly.",
+          "result": "okay",
+          "reply": "I do everything slowly. That is why I notice things."
+        },
+        {
+          "id": "c",
+          "text": "Hold the rail, as the sign says, and I will walk behind you.",
+          "result": "good",
+          "reply": "I painted that sign. You are the first to obey it."
+        }
+      ]
+    },
+    {
+      "id": "winifred-old-recipe",
+      "personId": "winifred",
+      "question": "“We still mix the glue the way my mother did. Felix says new glue is cheaper. Shall I change?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Try the new one on a few toys first.",
+          "result": "okay",
+          "reply": "A small test. My mother would have allowed that, grumbling."
+        },
+        {
+          "id": "b",
+          "text": "Has the old one ever let you down? Then keep it.",
+          "result": "good",
+          "reply": "Not in sixty years. Some things earn their place."
+        },
+        {
+          "id": "c",
+          "text": "Yes. New is nearly always better.",
+          "result": "poor",
+          "reply": "You are new, dear. Let us see."
+        }
+      ]
+    },
+    {
+      "id": "winifred-signature",
+      "personId": "winifred",
+      "question": "“I sign every hundredth toy by hand. Nobody asked me to. Should somebody else take over?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Not while you can hold the pen. It is a tradition.",
+          "result": "good",
+          "reply": "Then hand me number four hundred, and do not joggle the table."
+        },
+        {
+          "id": "b",
+          "text": "A stamp would be faster.",
+          "result": "poor",
+          "reply": "A stamp has never had to think about what it is saying."
+        },
+        {
+          "id": "c",
+          "text": "You could teach someone to do it with you.",
+          "result": "okay",
+          "reply": "Hm. Two pens. That is not a no."
+        }
+      ]
+    }
+  ]
+}

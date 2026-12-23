@@ -8,7 +8,7 @@ import "./tracker.css";
 const MARKS: Readonly<Record<TrackerTask["kind"], string>> = { epic: "★", task: "◇" };
 
 /**
- * Today's objectives as bars and the open epics and tasks by name, under the avatar (SCR-1030).
+ * Today's objectives as bars and the open epics and tasks by name, under the character (SCR-1030).
  * Clicking it opens the task list.
  */
 export function Tracker(props: {

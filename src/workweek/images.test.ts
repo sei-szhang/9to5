@@ -3,7 +3,7 @@ import { imageFileProblem, sizedSvg, svgProblem } from "./images";
 
 const svg = (body: string, root = 'viewBox="0 0 20 10"') => `<svg ${root}>${body}</svg>`;
 
-describe("pictures from scenario files (SCR-550)", () => {
+describe("pictures from world files (SCR-550)", () => {
   it("accepts a plain drawing", () => {
     expect(svgProblem(svg('<rect fill="url(#g)"/><use href="#a"/><text>on the wall</text>'))).toBe(
       undefined,

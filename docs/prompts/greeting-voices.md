@@ -7,7 +7,7 @@ table.
 ---
 
 Make 9 greeting sounds for **9to5**, a friendly, cozy video game about your first week in an office.
-When the player talks to a coworker, one short sound plays as a text bubble appears. Each coworker
+When the player talks to a colleague, one short sound plays as a text bubble appears. Each colleague
 keeps the same voice all week, so the 9 voices must be easy to tell apart.
 
 **What a greeting is:** one wordless "hello" noise, like the little voice blips of a life-sim game,

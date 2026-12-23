@@ -1,0 +1,73 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "id": "fst-access",
+  "buildingId": "fb-full-world-test",
+  "doors": [
+    {
+      "connectionId": "f2-door-utility",
+      "unlocksOnAccept": "sudoku-second",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "mon",
+        "at": "10:00"
+      }
+    },
+    {
+      "connectionId": "f1-door-storage",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "tue",
+        "at": "09:00"
+      }
+    },
+    {
+      "connectionId": "f2-door-unknown",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "wed",
+        "at": "13:00"
+      }
+    },
+    {
+      "connectionId": "f3-door-library",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "thu",
+        "at": "09:00"
+      }
+    },
+    {
+      "connectionId": "f3-door-office",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "fri",
+        "at": "09:00"
+      }
+    },
+    {
+      "connectionId": "f1-door-mail",
+      "state": "open",
+      "access": "unlocked"
+    }
+  ],
+  "floors": [
+    {
+      "floorId": "f2-floor",
+      "accessible": true
+    },
+    {
+      "floorId": "f3-floor",
+      "accessible": false,
+      "unlocksAt": {
+        "day": "wed",
+        "at": "09:00"
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ScenarioProblem } from "./types";
+import type { WorldProblem } from "./types";
 
 /** The Work Week JSON schemas (docs/schemas), embedded in the build. */
 const SCHEMA_FILES = import.meta.glob<Record<string, unknown>>("../../docs/schemas/*.schema.json", {
@@ -60,7 +60,7 @@ export function checkDocument(
   doc: unknown,
   expected: string,
   extraSchema?: string,
-): ScenarioProblem[] {
+): WorldProblem[] {
   if (!isObject(doc)) return [{ file, id: undefined, message: "The file is not a JSON object." }];
   const format = doc.format;
   const version = doc.version;
@@ -74,7 +74,7 @@ export function checkDocument(
     ];
   }
   const names = [expected, ...(extraSchema ? [extraSchema] : [])];
-  const problems: ScenarioProblem[] = [];
+  const problems: WorldProblem[] = [];
   for (const name of names) {
     const schema = typeof version === "number" ? schemaFor(name, version) : undefined;
     if (!schema) {
@@ -92,7 +92,7 @@ export function checkDocument(
   return problems;
 }
 
-function issue(file: string, i: z.core.$ZodIssue): ScenarioProblem {
+function issue(file: string, i: z.core.$ZodIssue): WorldProblem {
   const path = i.path.map(String).join(".");
   return { file, id: undefined, message: `${path ? `${path}: ` : ""}${i.message}` };
 }

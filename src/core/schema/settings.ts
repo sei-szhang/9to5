@@ -28,7 +28,7 @@ export type UiArea = (typeof UI_AREAS)[number];
 const areaScale = z.enum(UI_SCALES).default("auto");
 
 /**
- * How fast a run plays (SCR-1110): the clock and everything that moves in the world run at this
+ * How fast a run plays (SCR-1110): the clock and everything that moves in the office run at this
  * factor of normal speed, so what fits into a game hour is the same at every setting.
  */
 export const GAME_SPEEDS = ["very-slow", "slow", "normal", "fast", "very-fast"] as const;

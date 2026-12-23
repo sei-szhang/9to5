@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import { runProgress } from "../../src/app/play/run-progress";
-import { isUnlocked, loadProgress } from "../../src/app/scenarios/progress";
+import { isUnlocked, loadProgress } from "../../src/app/worlds/progress";
 import { leaveBlocked, workWeekApps } from "../../src/game/WorkWeekLayer";
 import { MemoryStorage } from "../../src/platform/storage-memory";
 import { itemMarks } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
-import { testScenario } from "../helpers/test-scenario";
+import { testWorld } from "../helpers/test-world";
 
-const places = testScenario("test-task-places");
-const home = testScenario("test-going-home");
-const endings = testScenario("test-endings");
+const places = testWorld("test-task-places");
+const home = testWorld("test-going-home");
+const endings = testWorld("test-endings");
 
 /** Accepts today's mail task, plays it where it is done and returns to the computer. */
 function doTask(g: Playtest, offerId: string, place: string): void {
@@ -30,7 +30,7 @@ function doTask(g: Playtest, offerId: string, place: string): void {
 function playWeek(choice: "bold" | "safe" | undefined): Playtest {
   const g = new Playtest(endings);
   if (choice) {
-    g.walkToCoworker("devon-by-desk");
+    g.walkToColleague("devon-by-desk");
     expect(g.run.answerPrompt("devon-by-desk", choice)).toBeDefined();
   }
   for (let day = 0; day < 5; day += 1) {
@@ -92,7 +92,7 @@ describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572
   it("forgets a day's answers when the day is tried again", () => {
     const g = new Playtest(endings);
     const start = g.run.snapshot();
-    g.walkToCoworker("devon-by-desk");
+    g.walkToColleague("devon-by-desk");
     g.run.answerPrompt("devon-by-desk", "bold");
     expect(g.run.ending()?.title).toBe("The one who ships");
     g.run.restore(start);
@@ -100,13 +100,13 @@ describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572
   });
 });
 
-describe("ending multipliers and variant unlocks (SCR-1510, SCR-1511)", () => {
+describe("ending multipliers and scenario unlocks (SCR-1510, SCR-1511)", () => {
   /** A week of the Analyst, told to Devon boldly, with day ends banked as Play does. */
   async function bank(storage: MemoryStorage, auto = false): Promise<Playtest> {
-    const progress = runProgress(storage, vi.fn(), { id: "endings", variant: "alice" });
+    const progress = runProgress(storage, vi.fn(), { id: "endings", scenario: "alice" });
     const g = new Playtest(endings, { progress });
     g.run.autoplayed = auto;
-    g.walkToCoworker("devon-by-desk");
+    g.walkToColleague("devon-by-desk");
     g.run.answerPrompt("devon-by-desk", "bold");
     for (let day = 0; day < 5; day += 1) {
       g.walkToComputer();
@@ -117,7 +117,7 @@ describe("ending multipliers and variant unlocks (SCR-1510, SCR-1511)", () => {
     return g;
   }
 
-  it("multiplies the week's EP and PP once, and marks the variant beaten", async () => {
+  it("multiplies the week's EP and PP once, and marks the scenario beaten", async () => {
     const storage = new MemoryStorage();
     const g = await bank(storage);
     const ep = g.run.earnings.reduce((sum, e) => sum + e.ep, 0);

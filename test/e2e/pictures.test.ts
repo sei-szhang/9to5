@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { mapInfo, mapPoiAt } from "../../src/game/map-info";
 import { itemMarks } from "../../src/workweek";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 /** Wall and floor pictures (SCR-550): the popup ones are walked up to, read and mapped. */
 describe("pictures", () => {
-  const start = () => new Playtest(demoScenario(), { seed: 7 });
+  const start = () => new Playtest(demoWorld(), { seed: 7 });
 
   it("offers a spot for each picture with a popup, and only those", () => {
     const g = start();
@@ -44,8 +44,8 @@ describe("pictures", () => {
     expect(drawn.every((p) => /^data:image\/(svg\+xml|png)/.test(p.url))).toBe(true);
     expect(drawn.find((p) => p.id === "chart-team")?.url).toMatch(/^data:image\/png;base64,/);
     expect(
-      demoScenario()
-        .world.checkFloor("f1-floor")
+      demoWorld()
+        .office.checkFloor("f1-floor")
         .filter((p) => p.file.endsWith("pictures.json")),
     ).toEqual([]);
     expect(drawn.filter((p) => p.readable)).toHaveLength(2);

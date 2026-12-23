@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { Vec2 } from "../core";
 
-/** A collectible lying in the world (SCR-1070): its picture, with sparkles and no overhead mark. */
+/** A collectible lying in the office (SCR-1070): its picture, with sparkles and no overhead mark. */
 export interface CollectibleVisual {
   readonly id: string;
   readonly floorId: string;

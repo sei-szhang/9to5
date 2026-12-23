@@ -70,7 +70,7 @@ export interface Levels {
     readonly preview?: number | undefined;
     /** After this many misses, two face-down cards change places. */
     readonly swapEvery?: number | undefined;
-    /** The faces to match (SCR-711); left out, they are drawn from the scenario's coworkers. */
+    /** The faces to match (SCR-711); left out, they are drawn from the world's colleagues. */
     readonly people?: readonly MemoryFace[] | undefined;
   };
   "copier-jam": Level & { readonly tiles: readonly number[] };

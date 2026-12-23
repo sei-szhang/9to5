@@ -1,0 +1,32 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "id": "test-access-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "helpCooldownHours": 2,
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "background": "Northwind Logistics has changed its locks. Your badge does not open everything yet, and nobody quite knows which doors it does open.",
+        "level": "A test of locked doors and floors, all within a short walk of your desk.",
+        "role": "You are {player}, an Analyst who sits in the west office on the first floor.",
+        "goal": "Try the locked east office next door before and after 9:20. Answer the quiz from your Inbox right to unlock floor 2, finish Devon's parcel errand to unlock the supply storage, and find the answer in Sam's work talk that unlocks the copy room. Floor 3 opens on Tuesday morning."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "sounds": "cfg/sounds.json"
+      }
+    }
+  ]
+}

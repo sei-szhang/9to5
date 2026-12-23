@@ -1,0 +1,195 @@
+{
+  "format": "9to5-characters",
+  "version": 2,
+  "characters": [
+    {
+      "id": "alice",
+      "firstName": "Alice",
+      "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#7a6a55",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "bob",
+      "firstName": "Bob",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#8a8f98",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C2403A",
+        "hair": false,
+        "hairColor": "#000000"
+      }
+    }
+  ],
+  "thoughts": {
+    "break": [
+      "Whew, I need a break."
+    ],
+    "reputation": {
+      "0": [
+        "That's it, {first}. Nobody here trusts you anymore.",
+        "Rock bottom. Even the printer avoids {first}."
+      ],
+      "25": [
+        "Come on {first}, people are starting to doubt you.",
+        "The {title} everyone double-checks. Great."
+      ],
+      "40": [
+        "Hmm. I need a few wins, or this week goes sideways.",
+        "Not my best look, {first}."
+      ],
+      "60": [
+        "People are warming to me. Keep it up, {first}.",
+        "Someone actually asked my opinion today."
+      ],
+      "75": [
+        "{first}, you're on a roll. They rely on you now.",
+        "This {title} is getting a reputation, the good kind."
+      ],
+      "100": [
+        "Legend. They should name a meeting room after {first}.",
+        "{player}: flawless. Don't let it go to your head."
+      ]
+    },
+    "skill": {
+      "-100": [
+        "{first}, they think you couldn't run a stapler. Ouch."
+      ],
+      "-75": [
+        "People hide their work when I offer to help."
+      ],
+      "-50": [
+        "They check everything I touch. Twice."
+      ],
+      "-25": [
+        "I don't think they rate my work, {first}."
+      ],
+      "-10": [
+        "Maybe I fumbled that one a bit."
+      ],
+      "10": [
+        "That went well. I do know my stuff."
+      ],
+      "25": [
+        "They're bringing me the tricky ones now."
+      ],
+      "50": [
+        "When it breaks, they call {first}. Nice."
+      ],
+      "75": [
+        "I'm the office expert. No pressure, {first}."
+      ],
+      "100": [
+        "Is there anything {first} can't fix? Apparently not."
+      ]
+    },
+    "vibe": {
+      "-100": [
+        "Come on {first}, people can't stand you now!"
+      ],
+      "-75": [
+        "Conversations stop when I walk in. That hurts."
+      ],
+      "-50": [
+        "Nobody saved me a seat. Again."
+      ],
+      "-25": [
+        "I've been a bit frosty lately, haven't I?"
+      ],
+      "-10": [
+        "Maybe smile more, {first}."
+      ],
+      "10": [
+        "That was a nice chat. People are all right."
+      ],
+      "25": [
+        "Someone brought me a coffee. I belong here!"
+      ],
+      "50": [
+        "Everyone waves when {first} walks by."
+      ],
+      "75": [
+        "I think I'm the heart of this floor."
+      ],
+      "100": [
+        "They'd follow {first} to any lunch place on earth."
+      ]
+    },
+    "power": {
+      "-100": [
+        "I'm furniture. {first}, the talking chair."
+      ],
+      "-75": [
+        "They decide things about me without me."
+      ],
+      "-50": [
+        "I keep getting talked over."
+      ],
+      "-25": [
+        "Speak up a bit, {first}."
+      ],
+      "-10": [
+        "I could have pushed back there."
+      ],
+      "10": [
+        "I said my piece and it landed."
+      ],
+      "25": [
+        "People wait to hear what I think."
+      ],
+      "50": [
+        "When {first} talks, the room goes quiet."
+      ],
+      "75": [
+        "I run this room, and everyone knows it."
+      ],
+      "100": [
+        "All rise for {player}. Too much? Never."
+      ]
+    },
+    "rules": {
+      "-100": [
+        "{first}, you're one stunt away from a meeting with HR."
+      ],
+      "-75": [
+        "They call me a loose cannon. Loudly."
+      ],
+      "-50": [
+        "I've skipped every process there is. Oops."
+      ],
+      "-25": [
+        "Forms are more of a suggestion, right?"
+      ],
+      "-10": [
+        "I might have bent a rule or two."
+      ],
+      "10": [
+        "By the book feels pretty comfortable."
+      ],
+      "25": [
+        "My calendar is colour-coded. I'm proud of it."
+      ],
+      "50": [
+        "I've started quoting the handbook."
+      ],
+      "75": [
+        "{first}, you dream in approved templates."
+      ],
+      "100": [
+        "I am the policy. {player}, section one, clause one."
+      ]
+    }
+  }
+}

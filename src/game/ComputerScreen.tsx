@@ -174,7 +174,7 @@ function Desktop(props: {
   const last = props.apps.filter((a) => a.last === true);
   return (
     <div class="computer__wallpaper">
-      {/* A scenario without its own picture shows the game's logo. */}
+      {/* A world without its own picture shows the game's logo. */}
       <img
         class="computer__logo"
         src={props.logo ?? gameLogo}

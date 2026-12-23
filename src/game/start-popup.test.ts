@@ -4,7 +4,7 @@ import { startPopupReady } from "./start-popup";
 describe("when a start popup shows", () => {
   const nine = { day: 1, minute: 540 };
 
-  it("waits for the world to be drawn", () => {
+  it("waits for the office to be drawn", () => {
     expect(startPopupReady(false, undefined, undefined, undefined)).toBe(false);
     expect(startPopupReady(true, undefined, undefined, undefined)).toBe(true);
   });

@@ -2,8 +2,8 @@
   "format": "9to5-setup",
   "version": 3,
   "id": "test-personality-types-setup",
-  "buildingId": "fb-full-scenario-test",
-  "coworkerPlacements": [
+  "buildingId": "fb-full-world-test",
+  "colleaguePlacements": [
     {
       "id": "devon-at-office",
       "personId": "devon",

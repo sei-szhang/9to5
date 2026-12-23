@@ -5,30 +5,30 @@ import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective
 import type { StartValues } from "./objective-schema";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
 import { REPUTATION_MARKS, SOCIAL_MARKS } from "./thoughts";
-import type { ScenarioPaths, ScenarioProblem } from "./types";
+import type { WorldPaths, WorldProblem } from "./types";
 
 /**
- * The `.scnr` scenario package (SCR-050, docs/spec/04-scenario-format.md): a JSON file named after its
- * folder (`full-scenario-test/full-scenario-test.scnr`) that says who made the scenario, lists
- * every file it is made of, and names its variants file. Like a C# `.csproj`, it is the one file
+ * The `.world` world package (SCR-050, docs/spec/04-world-format.md): a JSON file named after its
+ * folder (`full-world-test/full-world-test.world`) that says who made the world, lists
+ * every file it is made of, and names its scenarios file. Like a C# `.csproj`, it is the one file
  * that ties the folder together: the blueprint sits in `bp/`, banks in `lib/`, the Manifest elements (and the
- * variants file) in `cfg/`.
+ * scenarios file) in `cfg/`.
  */
-export const PACKAGE_FORMAT = "9to5-scenario";
+export const PACKAGE_FORMAT = "9to5-world";
 /** The package version this build reads. */
 export const PACKAGE_VERSION = 3;
-/** Format id of the variants file (`cfg/variants.json`, SCR-061). */
-export const VARIANTS_FORMAT = "9to5-variants";
-/** The variants file version this build reads. */
-export const VARIANTS_VERSION = 3;
-/** Format id of the avatars file (`cfg/avatars.json`, SCR-700). */
-export const AVATARS_FORMAT = "9to5-avatars";
-/** The avatars file version this build reads. */
-export const AVATARS_VERSION = 2;
-/** File extension of a scenario package. */
-export const PACKAGE_EXT = ".scnr";
+/** Format id of the scenarios file (`cfg/scenarios.json`, SCR-061). */
+export const SCENARIOS_FORMAT = "9to5-scenarios";
+/** The scenarios file version this build reads. */
+export const SCENARIOS_VERSION = 3;
+/** Format id of the characters file (`cfg/characters.json`, SCR-700). */
+export const CHARACTERS_FORMAT = "9to5-characters";
+/** The characters file version this build reads. */
+export const CHARACTERS_VERSION = 2;
+/** File extension of a world package. */
+export const PACKAGE_EXT = ".world";
 
-/** A path inside the scenario folder: lower-case segments, `/` between them, ending in `.json`. */
+/** A path inside the world folder: lower-case segments, `/` between them, ending in `.json`. */
 const PATH = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9._-]*\.json$/;
 const ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2})?)?$/;
@@ -84,10 +84,10 @@ export const personLookSchema = z.strictObject({
 });
 
 /**
- * An avatar's looks: a person's without `face`, which follows Reputation (SCR-1470). Files that
+ * A character's looks: a person's without `face`, which follows Reputation (SCR-1470). Files that
  * still name one load, and it is dropped.
  */
-export const avatarLookSchema = z.preprocess(
+export const characterLookSchema = z.preprocess(
   (look) => {
     if (typeof look !== "object" || look === null || Array.isArray(look)) return look;
     return Object.fromEntries(Object.entries(look).filter(([key]) => key !== "face"));
@@ -95,16 +95,16 @@ export const avatarLookSchema = z.preprocess(
   personLookSchema.omit({ face: true }),
 );
 
-/** The range of a variant's `helpCooldownHours` (SCR-130). */
+/** The range of a scenario's `helpCooldownHours` (SCR-130). */
 export const HELP_COOLDOWN_HOURS = { min: 1, max: 8, default: 2 } as const;
 
 const startRoom = z.strictObject({ floorId: z.string().min(1), spaceId: z.string().min(1) });
 
-/** How far one avatar adjustment can move a starting value. */
+/** How far one character adjustment can move a starting value. */
 export const ADJUST_MAX = 30;
 const adjust = z.number().int().min(-ADJUST_MAX).max(ADJUST_MAX);
 
-/** An avatar's strengths and weaknesses: added to the variant's starting values (SCR-620). */
+/** A character's strengths and weaknesses: added to the scenario's starting values (SCR-620). */
 const adjustments = z.strictObject({
   reputation: adjust.optional(),
   social: z
@@ -135,34 +135,34 @@ const thoughts = z.strictObject({
   rules: byMark(SOCIAL_MARKS),
 });
 
-/** Everything about an avatar but its name. */
-const avatarBody = {
+/** Everything about a character but its name. */
+const characterBody = {
   /** Looks: height, size, skin, clothing, hair and hair color (SCR-052). */
-  person: avatarLookSchema.default({}),
+  person: characterLookSchema.default({}),
   adjust: adjustments
     .describe(
-      "Strengths and weaknesses, added to a variant's starting values. Keep them small: never enough to meet a Monday goal before the day begins or to start below a Reputation floor.",
+      "Strengths and weaknesses, added to a scenario's starting values. Keep them small: never enough to meet a Monday goal before the day begins or to start below a Reputation floor.",
     )
     .optional(),
 };
 
-/** Who the player is (SCR-620): a name, looks and optional strengths, separate from variants. */
-const avatar = z.strictObject({
+/** Who the player is (SCR-620): a name, looks and optional strengths, separate from scenarios. */
+const character = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes"),
-  /** What coworkers call the player; `{first}` in texts. */
+  /** What colleagues call the player; `{first}` in texts. */
   firstName: z.string().min(1).max(NAME_PART_MAX),
   /** `{last}` in texts. */
   lastName: z.string().max(NAME_PART_MAX).optional(),
-  ...avatarBody,
-  /** This avatar's own thoughts; each takes the place of everyone's for that mark. */
+  ...characterBody,
+  /** This character's own thoughts; each takes the place of everyone's for that mark. */
   thoughts: thoughts.optional(),
 });
 
-/** An avatar as files before version 2 wrote it: one `name` (SCR-851). */
-const avatarV1 = z.strictObject({
+/** A character as files before version 2 wrote it: one `name` (SCR-851). */
+const characterV1 = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes"),
   name: z.string().min(1).max(60),
-  ...avatarBody,
+  ...characterBody,
 });
 
 /** A full name as first and last: the last name is what follows the first space. */
@@ -172,14 +172,14 @@ export function splitName(name: string): { firstName: string; lastName?: string 
   return { firstName, ...(lastName ? { lastName } : {}) };
 }
 
-/** An old avatar in today's shape. */
-function fromNamed(old: z.infer<typeof avatarV1>): z.infer<typeof avatar> {
+/** An old character in today's shape. */
+function fromNamed(old: z.infer<typeof characterV1>): z.infer<typeof character> {
   const { name, ...rest } = old;
   return { ...rest, ...splitName(name) };
 }
 
-/** A parsed avatar with its full name. */
-function withName(a: z.infer<typeof avatar>): ScenarioAvatar {
+/** A parsed character with its full name. */
+function withName(a: z.infer<typeof character>): WorldCharacter {
   return { ...a, name: a.lastName ? `${a.firstName} ${a.lastName}` : a.firstName };
 }
 
@@ -205,25 +205,25 @@ const config = z.strictObject({
 
 /** The text of the popup shown when a run starts (round 3b item 7). Every field is optional. */
 const intro = z.strictObject({
-  /** The scenario's background story: where and why. */
+  /** The world's background story: where and why. */
   background: z.string().min(1).max(900).optional(),
   /** What this level is (its setting and difficulty). */
   level: z.string().min(1).max(600).optional(),
-  /** Who the player is in this variant. */
+  /** Who the player is in this scenario. */
   role: z.string().min(1).max(600).optional(),
   /** What the player is trying to do. */
   goal: z.string().min(1).max(600).optional(),
 });
 
-const variant = z.strictObject({
+const scenario = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes"),
-  /** A variant that must be beaten before this one can be started (SCR-1511). */
+  /** A scenario that must be beaten before this one can be started (SCR-1511). */
   requires: z
     .string()
     .regex(ID, "must be lower-case words with dashes")
     .optional()
     .describe(
-      "The id of a variant listed before this one. This variant is locked until that one's week has been finished, with any ending and without auto play. Never on the first variant.",
+      "The id of a scenario listed before this one. This scenario is locked until that one's week has been finished, with any ending and without auto play. Never on the first scenario.",
     ),
   /** Task Help Request cooldown in in-game hours, 1 to 8 (difficulty); help is ready again every morning. */
   helpCooldownHours: z
@@ -231,14 +231,14 @@ const variant = z.strictObject({
     .min(HELP_COOLDOWN_HOURS.min)
     .max(HELP_COOLDOWN_HOURS.max)
     .default(HELP_COOLDOWN_HOURS.default),
-  /** The job title, and what the variant is called in lists. */
+  /** The job title, and what the scenario is called in lists. */
   title: z.string().max(80).default(""),
   startRoom: startRoom.optional(),
-  /** The avatar used when none is chosen; else the first one. */
-  avatar: z.string().regex(ID, "must be lower-case words with dashes").optional(),
-  /** How hard the author rates this variant (SCR-530). */
+  /** The character used when none is chosen; else the first one. */
+  character: z.string().regex(ID, "must be lower-case words with dashes").optional(),
+  /** How hard the author rates this scenario (SCR-530). */
   difficulty: z.enum(DIFFICULTIES).optional(),
-  /** Values the run starts with, in place of the scenario's defaults (SCR-530). */
+  /** Values the run starts with, in place of the world's defaults (SCR-530). */
   start: startValues.optional(),
   /** What each day asks for; a day left out asks for nothing (SCR-530). */
   objectives: objectiveDays.optional(),
@@ -248,7 +248,7 @@ const variant = z.strictObject({
     .min(0)
     .optional()
     .describe(
-      "The lowest Reputation the player may have. The moment it falls below this, at any time of the run, the day ends in failure and the day or the run must be played again. Reputation exactly at this number is fine. Left out, it is 0. No avatar may start below it.",
+      "The lowest Reputation the player may have. The moment it falls below this, at any time of the run, the day ends in failure and the day or the run must be played again. Reputation exactly at this number is fine. Left out, it is 0. No character may start below it.",
     ),
   /** A strong day lowers the next day's PP goal (SCR-530). */
   carryOver: carryOver.optional(),
@@ -257,19 +257,19 @@ const variant = z.strictObject({
   config,
 });
 
-const AVATARS_TEXT =
-  "Who the player can be. Any avatar plays any variant, so write {player} (full name), {first} or {last}, never a name, in the scenario's texts.";
+const CHARACTERS_TEXT =
+  "Who the player can be. Any character plays any scenario, so write {player} (full name), {first} or {last}, never a name, in the world's texts.";
 
-/** The list inside version 2 variants files and version 1 avatars files. */
-const avatarListV1 = z.array(avatarV1).min(1).describe(AVATARS_TEXT);
-const avatarList = z.array(avatar).min(1).describe(AVATARS_TEXT);
+/** The list inside version 2 scenarios files and version 1 characters files. */
+const characterListV1 = z.array(characterV1).min(1).describe(CHARACTERS_TEXT);
+const characterList = z.array(character).min(1).describe(CHARACTERS_TEXT);
 
-/** The zod schema of an avatars file (`cfg/avatars.json`), version 2 (SCR-851). */
-export const avatarsSchema = z.strictObject({
-  format: z.literal(AVATARS_FORMAT),
-  version: z.literal(AVATARS_VERSION),
+/** The zod schema of a characters file (`cfg/characters.json`), version 2 (SCR-851). */
+export const charactersSchema = z.strictObject({
+  format: z.literal(CHARACTERS_FORMAT),
+  version: z.literal(CHARACTERS_VERSION),
   id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
-  avatars: avatarList,
+  characters: characterList,
   thoughts: thoughts
     .describe(
       "What the player thinks in a bubble on reaching a Reputation or social capital mark (more intense toward the ends; write {first}, {last}, {player} or {title}), and after leaving a minigame.",
@@ -277,35 +277,39 @@ export const avatarsSchema = z.strictObject({
     .optional(),
 });
 
-/** Version 1 of the avatars file (SCR-700): one `name` per avatar. It still loads. */
-const avatarsV1Schema = z.strictObject({
-  ...avatarsSchema.shape,
+/** Version 1 of the characters file (SCR-700): one `name` per character. It still loads. */
+const charactersV1Schema = z.strictObject({
+  ...charactersSchema.shape,
   version: z.literal(1),
-  avatars: avatarListV1,
+  characters: characterListV1,
 });
 
-/** A version 1 avatars document as version 2; undefined when it is not one. */
-export function upgradeAvatars(doc: unknown): z.infer<typeof avatarsSchema> | undefined {
-  const old = avatarsV1Schema.safeParse(doc);
+/** A version 1 characters document as version 2; undefined when it is not one. */
+export function upgradeCharacters(doc: unknown): z.infer<typeof charactersSchema> | undefined {
+  const old = charactersV1Schema.safeParse(doc);
   if (!old.success) return undefined;
-  return { ...old.data, version: AVATARS_VERSION, avatars: old.data.avatars.map(fromNamed) };
+  return {
+    ...old.data,
+    version: CHARACTERS_VERSION,
+    characters: old.data.characters.map(fromNamed),
+  };
 }
 
-/** The zod schema of a variants file (`cfg/variants.json`), version 3. */
-export const variantsSchema = z.strictObject({
-  format: z.literal(VARIANTS_FORMAT),
-  version: z.literal(VARIANTS_VERSION),
+/** The zod schema of a scenarios file (`cfg/scenarios.json`), version 3. */
+export const scenariosSchema = z.strictObject({
+  format: z.literal(SCENARIOS_FORMAT),
+  version: z.literal(SCENARIOS_VERSION),
   id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
-  variants: z.array(variant).min(1),
+  scenarios: z.array(scenario).min(1),
 });
 
-/** The elements the variants file names, written into its schema (SCR-841). */
-export const variantsMeta = {
+/** The elements the scenarios file names, written into its schema (SCR-841). */
+export const scenariosMeta = {
   "x-uses": [
     "9to5-blueprint",
     // Daily objectives name tasks and epics.
     "9to5-task-bank",
-    "9to5-avatars",
+    "9to5-characters",
     "9to5-setup",
     "9to5-furnishing-layout",
     "9to5-player-schedule-setup",
@@ -320,73 +324,73 @@ export const variantsMeta = {
   ],
 };
 
-/** A version 2 file held the avatars beside the variants (SCR-620). */
-const variantsV2Schema = z.strictObject({
-  ...variantsSchema.shape,
+/** A version 2 file held the characters beside the scenarios (SCR-620). */
+const scenariosV2Schema = z.strictObject({
+  ...scenariosSchema.shape,
   version: z.literal(2),
-  avatars: avatarListV1,
+  characters: characterListV1,
 });
 
-/** A version 1 variant held its player (name, title, start room, looks) itself. */
-const variantV1 = variant.omit({ title: true, startRoom: true, avatar: true }).extend({
+/** A version 1 scenario held its player (name, title, start room, looks) itself. */
+const scenarioV1 = scenario.omit({ title: true, startRoom: true, character: true }).extend({
   player: z.strictObject({
     name: z.string().min(1).max(60),
     title: z.string().max(80).default(""),
     startRoom: startRoom.optional(),
-    person: avatarLookSchema.default({}),
+    person: characterLookSchema.default({}),
   }),
 });
-const variantsV1Schema = z.strictObject({
-  ...variantsSchema.shape,
+const scenariosV1Schema = z.strictObject({
+  ...scenariosSchema.shape,
   version: z.literal(1),
-  variants: z.array(variantV1).min(1),
+  scenarios: z.array(scenarioV1).min(1),
 });
 
 /**
- * A version 1 file as version 2: each player becomes an avatar named after its variant (players
- * with the same name and looks become one), which stays that variant's default.
+ * A version 1 file as version 2: each player becomes a character named after its scenario (players
+ * with the same name and looks become one), which stays that scenario's default.
  */
-function fromV1(old: z.infer<typeof variantsV1Schema>): z.infer<typeof variantsV2Schema> {
-  const avatars = new Map<string, z.infer<typeof avatarV1>>();
-  const variants = old.variants.map(({ player, ...v }) => {
+function fromV1(old: z.infer<typeof scenariosV1Schema>): z.infer<typeof scenariosV2Schema> {
+  const characters = new Map<string, z.infer<typeof characterV1>>();
+  const scenarios = old.scenarios.map(({ player, ...v }) => {
     const { name, title, person, startRoom: room } = player;
     const key = JSON.stringify([name, person]);
-    const found = avatars.get(key) ?? { id: v.id, name, person };
-    avatars.set(key, found);
-    return { ...v, title, ...(room ? { startRoom: room } : {}), avatar: found.id };
+    const found = characters.get(key) ?? { id: v.id, name, person };
+    characters.set(key, found);
+    return { ...v, title, ...(room ? { startRoom: room } : {}), character: found.id };
   });
-  return { ...old, version: 2, avatars: [...avatars.values()], variants };
+  return { ...old, version: 2, characters: [...characters.values()], scenarios };
 }
 
 /**
- * A version 1 or 2 variants document split into the two files of today: the avatars file and a
- * version 3 variants file. Undefined when the document holds no avatars or does not parse.
+ * A version 1 or 2 scenarios document split into the two files of today: the characters file and a
+ * version 3 scenarios file. Undefined when the document holds no characters or does not parse.
  */
-export function splitAvatars(
+export function splitCharacters(
   doc: unknown,
-): { readonly avatars: object; readonly variants: object } | undefined {
+): { readonly characters: object; readonly scenarios: object } | undefined {
   const raw = (doc ?? {}) as Record<string, unknown>;
   let old: Record<string, unknown> = raw;
   if (raw.version === 1) {
-    const parsed = variantsV1Schema.safeParse(doc);
+    const parsed = scenariosV1Schema.safeParse(doc);
     if (!parsed.success) return undefined;
     old = fromV1(parsed.data);
   }
-  const { avatars, ...rest } = old;
-  if (!Array.isArray(avatars)) return undefined;
-  const named = z.array(avatarV1).safeParse(avatars);
+  const { characters, ...rest } = old;
+  if (!Array.isArray(characters)) return undefined;
+  const named = z.array(characterV1).safeParse(characters);
   if (!named.success) return undefined;
   return {
-    avatars: {
-      format: AVATARS_FORMAT,
-      version: AVATARS_VERSION,
-      avatars: named.data.map(fromNamed),
+    characters: {
+      format: CHARACTERS_FORMAT,
+      version: CHARACTERS_VERSION,
+      characters: named.data.map(fromNamed),
     },
-    variants: { ...rest, version: VARIANTS_VERSION },
+    scenarios: { ...rest, version: SCENARIOS_VERSION },
   };
 }
 
-/** The zod schema of a `.scnr` file, version 3. */
+/** The zod schema of a `.world` file, version 3. */
 export const packageSchema = z.strictObject({
   format: z.literal(PACKAGE_FORMAT),
   version: z.literal(PACKAGE_VERSION),
@@ -398,53 +402,53 @@ export const packageSchema = z.strictObject({
   modified: date.optional(),
   blueprint: path,
   library: library.optional(),
-  /** Path of the variants file (`cfg/variants.json`); needed with a library. */
-  variants: path.optional(),
-  /** Path of the avatars file (`cfg/avatars.json`); needed with a version 3 variants file. */
-  avatars: path.optional(),
+  /** Path of the scenarios file (`cfg/scenarios.json`); needed with a library. */
+  scenarios: path.optional(),
+  /** Path of the characters file (`cfg/characters.json`); needed with a version 3 scenarios file. */
+  characters: path.optional(),
 });
 
-/** A parsed `.scnr` file, as stored (the variants are only named). */
+/** A parsed `.world` file, as stored (the scenarios are only named). */
 export type PackageFile = z.infer<typeof packageSchema>;
-/** A package with its variants file read: `variants` holds the variants themselves. */
-export interface ScenarioPackage extends Omit<PackageFile, "variants" | "avatars"> {
-  /** Path of the variants file, when the package names one. */
-  readonly variantsFile: string | undefined;
-  /** Path of the avatars file, when the package names one. */
-  readonly avatarsFile: string | undefined;
-  readonly avatars: readonly ScenarioAvatar[];
-  readonly variants: readonly ScenarioVariant[];
-  /** Everyone's thoughts, from the avatars file. */
+/** A package with its scenarios file read: `scenarios` holds the scenarios themselves. */
+export interface WorldPackage extends Omit<PackageFile, "scenarios" | "characters"> {
+  /** Path of the scenarios file, when the package names one. */
+  readonly scenariosFile: string | undefined;
+  /** Path of the characters file, when the package names one. */
+  readonly charactersFile: string | undefined;
+  readonly characters: readonly WorldCharacter[];
+  readonly scenarios: readonly WorldScenario[];
+  /** Everyone's thoughts, from the characters file. */
   readonly thoughts: z.infer<typeof thoughts> | undefined;
 }
-/** One avatar: who the player is. */
-export type ScenarioAvatar = z.infer<typeof avatar> & {
+/** One character: who the player is. */
+export type WorldCharacter = z.infer<typeof character> & {
   /** First and last name together. */
   readonly name: string;
 };
-/** An avatar's strengths and weaknesses. */
-export type AvatarAdjust = z.infer<typeof adjustments>;
-/** One variant: what a run is like and the Manifest elements it plays with. */
-export type ScenarioVariant = z.infer<typeof variant>;
-/** The start-of-run popup text of a variant. */
-export type VariantIntro = z.infer<typeof intro>;
-/** Who the player is in a run: the avatar with the variant's job title and start room. */
+/** A character's strengths and weaknesses. */
+export type CharacterAdjust = z.infer<typeof adjustments>;
+/** One scenario: what a run is like and the Manifest elements it plays with. */
+export type WorldScenario = z.infer<typeof scenario>;
+/** The start-of-run popup text of a scenario. */
+export type ScenarioIntro = z.infer<typeof intro>;
+/** Who the player is in a run: the character with the scenario's job title and start room. */
 export interface PlayerIdentity {
   readonly name: string;
   readonly firstName: string;
   readonly lastName?: string | undefined;
   readonly title: string;
   readonly startRoom?: z.infer<typeof startRoom> | undefined;
-  readonly person: ScenarioAvatar["person"];
+  readonly person: WorldCharacter["person"];
 }
 
 /** Result of {@link readPackage}. */
 export interface PackageResult {
-  readonly pkg: ScenarioPackage | undefined;
-  readonly problems: readonly ScenarioProblem[];
+  readonly pkg: WorldPackage | undefined;
+  readonly problems: readonly WorldProblem[];
 }
 
-/** The package file name of a folder: `<folder>.scnr`. */
+/** The package file name of a folder: `<folder>.world`. */
 export function packageName(folder: string): string {
   return `${folder.slice(folder.lastIndexOf("/") + 1)}${PACKAGE_EXT}`;
 }
@@ -454,14 +458,14 @@ export function isPackageFile(name: string): boolean {
   return !name.includes("/") && name.endsWith(PACKAGE_EXT);
 }
 
-/** Reads a file of the scenario folder by its path: the parsed JSON, or undefined when missing. */
+/** Reads a file of the world folder by its path: the parsed JSON, or undefined when missing. */
 export type PathReader = (path: string) => unknown;
 
 /** The first problems of a failed parse, one per field. */
 function issuesOf(
   file: string,
   list: readonly { path: PropertyKey[]; message: string }[],
-): ScenarioProblem[] {
+): WorldProblem[] {
   return list.slice(0, 8).map((i) => ({
     file,
     id: undefined,
@@ -472,7 +476,7 @@ function issuesOf(
 /** Ids used twice in a list, as problems. */
 function duplicates(file: string, what: string, list: readonly { id: string }[]) {
   const seen = new Set<string>();
-  const out: ScenarioProblem[] = [];
+  const out: WorldProblem[] = [];
   for (const { id } of list) {
     if (seen.has(id)) out.push({ file, id, message: `Duplicate ${what} id.` });
     seen.add(id);
@@ -480,170 +484,173 @@ function duplicates(file: string, what: string, list: readonly { id: string }[])
   return out;
 }
 
-/** What a variants document holds; `avatars` only for versions 1 and 2, which held their own. */
-export interface VariantsRead {
-  readonly avatars: readonly ScenarioAvatar[] | undefined;
-  readonly variants: readonly ScenarioVariant[];
-  readonly problems: ScenarioProblem[];
+/** What a scenarios document holds; `characters` only for versions 1 and 2, which held their own. */
+export interface ScenariosRead {
+  readonly characters: readonly WorldCharacter[] | undefined;
+  readonly scenarios: readonly WorldScenario[];
+  readonly problems: WorldProblem[];
 }
 
-/** Parses and checks a variants document; the variants, or the problems. */
-export function readVariants(file: string, doc: unknown): VariantsRead {
+/** Parses and checks a scenarios document; the scenarios, or the problems. */
+export function readScenarios(file: string, doc: unknown): ScenariosRead {
   const version = (doc as { version?: unknown } | null)?.version;
   const parsed =
     version === 1
-      ? variantsV1Schema.transform(fromV1).safeParse(doc)
+      ? scenariosV1Schema.transform(fromV1).safeParse(doc)
       : version === 2
-        ? variantsV2Schema.safeParse(doc)
-        : variantsSchema.safeParse(doc);
+        ? scenariosV2Schema.safeParse(doc)
+        : scenariosSchema.safeParse(doc);
   if (!parsed.success)
-    return { avatars: undefined, variants: [], problems: issuesOf(file, parsed.error.issues) };
-  const { variants } = parsed.data;
-  const avatars =
-    "avatars" in parsed.data ? parsed.data.avatars.map((a) => withName(fromNamed(a))) : undefined;
-  return { avatars, variants, problems: duplicates(file, "variant", variants) };
+    return { characters: undefined, scenarios: [], problems: issuesOf(file, parsed.error.issues) };
+  const { scenarios } = parsed.data;
+  const characters =
+    "characters" in parsed.data
+      ? parsed.data.characters.map((a) => withName(fromNamed(a)))
+      : undefined;
+  return { characters, scenarios, problems: duplicates(file, "scenario", scenarios) };
 }
 
-/** Parses and checks an avatars document. */
-export function readAvatars(
+/** Parses and checks a characters document. */
+export function readCharacters(
   file: string,
   doc: unknown,
 ): {
-  readonly avatars: readonly ScenarioAvatar[];
+  readonly characters: readonly WorldCharacter[];
   readonly thoughts?: z.infer<typeof thoughts> | undefined;
-  readonly problems: ScenarioProblem[];
+  readonly problems: WorldProblem[];
 } {
-  const old = upgradeAvatars(doc);
-  if (old) return { avatars: old.avatars.map(withName), problems: [] };
-  const parsed = avatarsSchema.safeParse(doc);
-  if (!parsed.success) return { avatars: [], problems: issuesOf(file, parsed.error.issues) };
-  const { avatars, thoughts: forAll } = parsed.data;
-  return { avatars: avatars.map(withName), thoughts: forAll, problems: [] };
+  const old = upgradeCharacters(doc);
+  if (old) return { characters: old.characters.map(withName), problems: [] };
+  const parsed = charactersSchema.safeParse(doc);
+  if (!parsed.success) return { characters: [], problems: issuesOf(file, parsed.error.issues) };
+  const { characters, thoughts: forAll } = parsed.data;
+  return { characters: characters.map(withName), thoughts: forAll, problems: [] };
 }
 
-/** The variants and avatars a package names, from whichever files hold them. */
+/** The scenarios and characters a package names, from whichever files hold them. */
 function readCast(
   file: string,
-  variantsFile: string,
-  avatarsFile: string | undefined,
+  scenariosFile: string,
+  charactersFile: string | undefined,
   read: PathReader,
 ) {
-  const missing = (path: string, what: string): ScenarioProblem => ({
+  const missing = (path: string, what: string): WorldProblem => ({
     file: path,
     id: undefined,
     message: `The ${what} file is missing.`,
   });
-  const doc = read(variantsFile);
+  const doc = read(scenariosFile);
   if (doc === undefined)
-    return { avatars: [], variants: [], problems: [missing(variantsFile, "variants")] };
-  const r = readVariants(variantsFile, doc);
+    return { characters: [], scenarios: [], problems: [missing(scenariosFile, "scenarios")] };
+  const r = readScenarios(scenariosFile, doc);
   const problems = [...r.problems];
-  let avatars = r.avatars ?? [];
-  let forAll: ScenarioPackage["thoughts"];
-  if (avatarsFile !== undefined) {
-    const list = read(avatarsFile);
-    if (list === undefined) problems.push(missing(avatarsFile, "avatars"));
+  let characters = r.characters ?? [];
+  let forAll: WorldPackage["thoughts"];
+  if (charactersFile !== undefined) {
+    const list = read(charactersFile);
+    if (list === undefined) problems.push(missing(charactersFile, "characters"));
     else {
-      const a = readAvatars(avatarsFile, list);
-      avatars = a.avatars;
+      const a = readCharacters(charactersFile, list);
+      characters = a.characters;
       forAll = a.thoughts;
       problems.push(...a.problems);
     }
-    if (r.avatars !== undefined)
+    if (r.characters !== undefined)
       problems.push({
-        file: variantsFile,
+        file: scenariosFile,
         id: undefined,
-        message: `Avatars are in ${avatarsFile} now: remove "avatars" here and set "version" to ${String(VARIANTS_VERSION)}.`,
+        message: `Characters are in ${charactersFile} now: remove "characters" here and set "version" to ${String(SCENARIOS_VERSION)}.`,
       });
-  } else if (r.avatars === undefined && r.variants.length > 0) {
+  } else if (r.characters === undefined && r.scenarios.length > 0) {
     problems.push({
       file,
       id: undefined,
-      message: 'This variants file needs an avatars file: add "avatars": "cfg/avatars.json".',
+      message:
+        'This scenarios file needs a characters file: add "characters": "cfg/characters.json".',
     });
   }
-  problems.push(...duplicates(avatarsFile ?? variantsFile, "avatar", avatars));
-  const ids = new Set(avatars.map((a) => a.id));
+  problems.push(...duplicates(charactersFile ?? scenariosFile, "character", characters));
+  const ids = new Set(characters.map((a) => a.id));
   if (ids.size > 0)
-    for (const v of r.variants)
-      if (v.avatar !== undefined && !ids.has(v.avatar))
+    for (const v of r.scenarios)
+      if (v.character !== undefined && !ids.has(v.character))
         problems.push({
-          file: variantsFile,
+          file: scenariosFile,
           id: v.id,
-          message: `Unknown avatar "${v.avatar}".`,
+          message: `Unknown character "${v.character}".`,
         });
-  problems.push(...requiresProblems(variantsFile, r.variants));
-  return { avatars, thoughts: forAll, variants: r.variants, problems };
+  problems.push(...requiresProblems(scenariosFile, r.scenarios));
+  return { characters, thoughts: forAll, scenarios: r.scenarios, problems };
 }
 
-/** A variant may require only one listed before it, so the first is never locked (SCR-1511). */
+/** A scenario may require only one listed before it, so the first is never locked (SCR-1511). */
 function requiresProblems(
   file: string,
-  variants: readonly { readonly id: string; readonly requires?: string | undefined }[],
-): ScenarioProblem[] {
-  return variants.flatMap((v, i) => {
-    if (v.requires === undefined || variants.slice(0, i).some((x) => x.id === v.requires))
+  scenarios: readonly { readonly id: string; readonly requires?: string | undefined }[],
+): WorldProblem[] {
+  return scenarios.flatMap((v, i) => {
+    if (v.requires === undefined || scenarios.slice(0, i).some((x) => x.id === v.requires))
       return [];
-    const message = `"requires" must name a variant listed before this one, not "${v.requires}".`;
+    const message = `"requires" must name a scenario listed before this one, not "${v.requires}".`;
     return [{ file, id: v.id, message }];
   });
 }
 
 /**
- * Parses and checks a `.scnr` document: the schema, then the variants and avatars files it names
- * (read with `read`), and that a package with variants has a library (and the reverse).
+ * Parses and checks a `.world` document: the schema, then the scenarios and characters files it names
+ * (read with `read`), and that a package with scenarios has a library (and the reverse).
  */
 export function readPackage(file: string, doc: unknown, read: PathReader): PackageResult {
   const parsed = packageSchema.safeParse(doc);
   if (!parsed.success) {
     return { pkg: undefined, problems: issuesOf(file, parsed.error.issues) };
   }
-  const { variants: variantsFile, avatars: avatarsFile, ...rest } = parsed.data;
+  const { scenarios: scenariosFile, characters: charactersFile, ...rest } = parsed.data;
   const cast =
-    variantsFile === undefined
-      ? { avatars: [], variants: [], problems: [] }
-      : readCast(file, variantsFile, avatarsFile, (p) => upgradeAxisNames(read(p)));
-  const problems: ScenarioProblem[] = [...cast.problems];
-  if (variantsFile !== undefined && !rest.library) {
-    problems.push({ file, id: undefined, message: "Variants need a library of banks." });
+    scenariosFile === undefined
+      ? { characters: [], scenarios: [], problems: [] }
+      : readCast(file, scenariosFile, charactersFile, (p) => upgradeAxisNames(read(p)));
+  const problems: WorldProblem[] = [...cast.problems];
+  if (scenariosFile !== undefined && !rest.library) {
+    problems.push({ file, id: undefined, message: "Scenarios need a library of banks." });
   }
-  if (rest.library && variantsFile === undefined) {
-    problems.push({ file, id: undefined, message: "A library needs a variants file." });
+  if (rest.library && scenariosFile === undefined) {
+    problems.push({ file, id: undefined, message: "A library needs a scenarios file." });
   }
-  const { avatars, variants, thoughts: forAll } = cast;
-  const pkg: ScenarioPackage = {
+  const { characters, scenarios, thoughts: forAll } = cast;
+  const pkg: WorldPackage = {
     ...rest,
-    variantsFile,
-    avatarsFile,
-    avatars,
-    variants,
+    scenariosFile,
+    charactersFile,
+    characters,
+    scenarios,
     thoughts: forAll,
   };
   return { pkg: problems.length === 0 ? pkg : undefined, problems };
 }
 
-/** The variant with `id`, else the first one; undefined for a blueprint-only package. */
-export function pickVariant(pkg: ScenarioPackage, id?: string): ScenarioVariant | undefined {
-  return pkg.variants.find((v) => v.id === id) ?? pkg.variants[0];
+/** The scenario with `id`, else the first one; undefined for a blueprint-only package. */
+export function pickScenario(pkg: WorldPackage, id?: string): WorldScenario | undefined {
+  return pkg.scenarios.find((v) => v.id === id) ?? pkg.scenarios[0];
 }
 
-/** The avatar with `id`, else the variant's own default, else the first one. */
-export function pickAvatar(
-  pkg: ScenarioPackage,
-  v: ScenarioVariant,
+/** The character with `id`, else the scenario's own default, else the first one. */
+export function pickCharacter(
+  pkg: WorldPackage,
+  v: WorldScenario,
   id?: string,
-): ScenarioAvatar | undefined {
-  const byId = (wanted: string | undefined) => pkg.avatars.find((a) => a.id === wanted);
-  return byId(id) ?? byId(v.avatar) ?? pkg.avatars[0];
+): WorldCharacter | undefined {
+  const byId = (wanted: string | undefined) => pkg.characters.find((a) => a.id === wanted);
+  return byId(id) ?? byId(v.character) ?? pkg.characters[0];
 }
 
-/** What a variant is called in lists: its job title, else its id. */
-export function variantLabel(v: ScenarioVariant): string {
+/** What a scenario is called in lists: its job title, else its id. */
+export function scenarioLabel(v: WorldScenario): string {
   return v.title || v.id;
 }
 
-/** The player of a run: the avatar in the variant's job and room. */
-export function playerOf(v: ScenarioVariant, a: ScenarioAvatar): PlayerIdentity {
+/** The player of a run: the character in the scenario's job and room. */
+export function playerOf(v: WorldScenario, a: WorldCharacter): PlayerIdentity {
   return {
     name: a.name,
     firstName: a.firstName,
@@ -655,12 +662,12 @@ export function playerOf(v: ScenarioVariant, a: ScenarioAvatar): PlayerIdentity 
 }
 
 /**
- * A variant's starting values with an avatar's adjustments added, kept within the scales.
- * `reputation` is the rules' scale and start, used when the variant sets no Reputation.
+ * A scenario's starting values with a character's adjustments added, kept within the scales.
+ * `reputation` is the rules' scale and start, used when the scenario sets no Reputation.
  */
 export function startWith(
   start: StartValues | undefined,
-  by: AvatarAdjust | undefined,
+  by: CharacterAdjust | undefined,
   reputation: { readonly start: number; readonly min: number; readonly max: number },
 ): StartValues | undefined {
   if (!by) return start;
@@ -680,14 +687,14 @@ export function startWith(
   };
 }
 
-/** The names a scenario's texts can ask for. */
+/** The names a world's texts can ask for. */
 export interface PlayerNames {
   readonly name: string;
   readonly firstName: string;
   readonly lastName?: string | undefined;
 }
 
-/** Puts the avatar's names where texts say `{player}`, `{first}` or `{last}`. */
+/** Puts the character's names where texts say `{player}`, `{first}` or `{last}`. */
 export function withPlayerName<T>(value: T, who: PlayerNames): T {
   if (typeof value === "string")
     return value.replace(/\{(player|first|last)\}/g, (_, key: string) =>
@@ -705,32 +712,32 @@ export function withPlayerName<T>(value: T, who: PlayerNames): T {
   ) as T;
 }
 
-/** Every file a package names (blueprint, library, every variant's Manifest elements), without repeats. */
-export function packageFiles(pkg: ScenarioPackage): string[] {
+/** Every file a package names (blueprint, library, every scenario's Manifest elements), without repeats. */
+export function packageFiles(pkg: WorldPackage): string[] {
   const out = new Set<string>([pkg.blueprint]);
-  if (pkg.variantsFile !== undefined) out.add(pkg.variantsFile);
-  if (pkg.avatarsFile !== undefined) out.add(pkg.avatarsFile);
+  if (pkg.scenariosFile !== undefined) out.add(pkg.scenariosFile);
+  if (pkg.charactersFile !== undefined) out.add(pkg.charactersFile);
   if (pkg.library) {
     const { puzzleBanks, ...banks } = pkg.library;
     for (const p of Object.values(banks)) if (p !== undefined) out.add(p);
     for (const p of puzzleBanks) out.add(p.file);
   }
-  for (const v of pkg.variants)
+  for (const v of pkg.scenarios)
     for (const p of Object.values(v.config)) if (p !== undefined) out.add(p);
   return [...out];
 }
 
-/** The file paths one variant loads with, for {@link loadScenarioFiles}. */
+/** The file paths one scenario loads with, for {@link loadWorldFiles}. */
 export interface LoadList {
-  readonly paths: ScenarioPaths;
+  readonly paths: WorldPaths;
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
 }
 
-/** The file list of a package's variant (the package must have a library). */
-export function loadListOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadList | undefined {
+/** The file list of a package's scenario (the package must have a library). */
+export function loadListOf(pkg: WorldPackage, v: WorldScenario): LoadList | undefined {
   const lib = pkg.library;
   if (!lib) return undefined;
-  const paths: ScenarioPaths = {
+  const paths: WorldPaths = {
     setup: v.config.setup,
     blueprint: pkg.blueprint,
     furnishingBank: lib.furnishingBank,

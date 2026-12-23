@@ -20,7 +20,7 @@ export interface GameProps<T extends MinigameType> {
   readonly timeUp: boolean;
   /** Ends the game with what the player did, and the share of the time limit used. */
   readonly done: (answer: unknown, used?: number) => void;
-  /** The scenario's coworkers, for the faces of Meeting Memory. */
+  /** The world's colleagues, for the faces of Meeting Memory. */
   readonly people: PeopleBank["people"];
 }
 

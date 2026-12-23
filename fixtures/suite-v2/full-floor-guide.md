@@ -6,7 +6,7 @@ Import the PNG files under `inputs/`. The full-floor extension adds eleven raste
 
 1. Run the native case 13 first and match rooms, bathroom owners, door endpoints, columns and stair assemblies against its JSON. Match individual objects before comparing totals.
 2. Run the clean 0.80× and 1.25× vector renders of that layout. Normalize detected coordinates by the stated scale before comparing the same object across runs. Small rounding differences at an image edge are expected. Check whether the importer resizes the input internally; if available, record the actual extraction dimensions as well.
-3. Compare case 13 at native resolution with the 1.50× enlargement made from the native PNG using nearest-neighbor sampling. Compare the native PNG separately with the same-size codec case, produced by a WebP quality-76 round trip and saved as PNG. These are separate tests of pixel sampling and compression. For these two variants the SVG represents the intended geometry and the PNG is the authoritative test input.
+3. Compare case 13 at native resolution with the 1.50× enlargement made from the native PNG using nearest-neighbor sampling. Compare the native PNG separately with the same-size codec case, produced by a WebP quality-76 round trip and saved as PNG. These are separate tests of pixel sampling and compression. For these two scenarios the SVG represents the intended geometry and the PNG is the authoritative test input.
 4. Repeat the three-scale comparison on cases 11 and 12. Run the existing small fixtures when a failure needs isolation.
 
 ## Expected results
@@ -21,9 +21,9 @@ Circulation sections are listed separately from rooms. Paired leaves in one open
 
 ## What to compare
 
-The JSON uses native output pixels with the origin at the upper left. Every variant has its own scaled room seeds, space polygons, jamb pairs, badge centers, and bounding boxes. Use the interior seed to associate a detected region with its expected owner. The space polygons describe gross footprints, before subtracting structural solids. A bathroom pictogram belongs to its entire containing bathroom. Each bathroom has independent interior probe points. A corridor-to-corridor door connects two circulation sections. Keep each marked opening, including parallel routes that connect the same endpoints. Stairs are single flights without a specified inter-floor destination. The center of case 12 is exterior.
+The JSON uses native output pixels with the origin at the upper left. Every scenario has its own scaled room seeds, space polygons, jamb pairs, badge centers, and bounding boxes. Use the interior seed to associate a detected region with its expected owner. The space polygons describe gross footprints, before subtracting structural solids. A bathroom pictogram belongs to its entire containing bathroom. Each bathroom has independent interior probe points. A corridor-to-corridor door connects two circulation sections. Keep each marked opening, including parallel routes that connect the same endpoints. Stairs are single flights without a specified inter-floor destination. The center of case 12 is exterior.
 
-Report missed and extra rooms and doors separately. For each detected door, check both adjacent spaces and whether the opening is traversable. Track badge recognition, whole-room bathroom assignment, and false rooms inside columns or tread marks. Score a missing object once per variant and report the first scale at which it disappears. The suite specifies footprint and connectivity; world-unit scale and floor height remain application inputs.
+Report missed and extra rooms and doors separately. For each detected door, check both adjacent spaces and whether the opening is traversable. Track badge recognition, whole-room bathroom assignment, and false rooms inside columns or tread marks. Score a missing object once per scenario and report the first scale at which it disappears. The suite specifies footprint and connectivity; world-unit scale and floor height remain application inputs.
 
 ## Reference-image validation
 

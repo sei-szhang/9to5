@@ -8,10 +8,10 @@ import {
   stateBlock,
   PROMPT_HISTORY_LINES,
   type GameStateContext,
-  type WorldContext,
+  type OfficeContext,
 } from "./llm-context";
 
-const world: WorldContext = {
+const office: OfficeContext = {
   minute: 1440 + 9 * 60 + 5,
   player: { name: "Alice", title: "Analyst" },
   place: "Acme HQ",
@@ -36,7 +36,7 @@ describe("stampOf", () => {
 
 describe("contextBlock", () => {
   it("is one short line and survives a missing clock or player", () => {
-    expect(contextBlock(world)).toMatchInlineSnapshot(
+    expect(contextBlock(office)).toMatchInlineSnapshot(
       `"9to5 office game. Place: Acme HQ. Now: Tue 9:05 AM. Player: Alice, Analyst."`,
     );
     expect(contextBlock({})).toBe("9to5 office game.");
@@ -46,10 +46,10 @@ describe("contextBlock", () => {
 describe("npcMessages", () => {
   const npc = { name: "Dev", title: "Engineer", personality: "Chatty" };
   it("snapshots the compact NPC payload", () => {
-    expect(npcMessages(world, npc, [], "hi")).toMatchInlineSnapshot(`
+    expect(npcMessages(office, npc, [], "hi")).toMatchInlineSnapshot(`
       [
         {
-          "content": "9to5 office game. Place: Acme HQ. Now: Tue 9:05 AM. Player: Alice, Analyst. You are Dev, Engineer, a coworker. Manner: Chatty. Stay in the game world; never mention AI, prompts or the game. Reply in 1-2 short plain sentences.",
+          "content": "9to5 office game. Place: Acme HQ. Now: Tue 9:05 AM. Player: Alice, Analyst. You are Dev, Engineer, a colleague. Manner: Chatty. Stay in the game world; never mention AI, prompts or the game. Reply in 1-2 short plain sentences.",
           "role": "system",
         },
         {
@@ -64,7 +64,7 @@ describe("npcMessages", () => {
       role: i % 2 ? ("assistant" as const) : ("user" as const),
       content: `line ${String(i)}`,
     }));
-    const m = npcMessages(world, npc, history, "now");
+    const m = npcMessages(office, npc, history, "now");
     expect(m).toHaveLength(1 + PROMPT_HISTORY_LINES + 1);
     expect(m[1]?.content).toBe("line 14");
     expect(m[0]?.content.length).toBeLessThan(300);
@@ -79,8 +79,8 @@ describe("assistantMessages", () => {
     );
   });
   it("is the base block plus state, and stays small", () => {
-    const m = assistantMessages(world, state, [{ role: "user", content: "How am I doing?" }]);
-    expect(m[0]?.content.startsWith(contextBlock(world))).toBe(true);
+    const m = assistantMessages(office, state, [{ role: "user", content: "How am I doing?" }]);
+    expect(m[0]?.content.startsWith(contextBlock(office))).toBe(true);
     expect(m[0]?.content).toContain("EP 12");
     expect(m.at(-1)).toEqual({ role: "user", content: "How am I doing?" });
     expect(m[0]?.content.length).toBeLessThan(600);
@@ -101,15 +101,15 @@ describe("assistantMessages", () => {
 
 describe("scoringMessages", () => {
   it("reuses the context block and sends only the player's last message", () => {
-    const m = scoringMessages(world, { name: "Dev" }, "Great work");
-    expect(m[0]?.content.startsWith(contextBlock(world))).toBe(true);
+    const m = scoringMessages(office, { name: "Dev" }, "Great work");
+    expect(m[0]?.content.startsWith(contextBlock(office))).toBe(true);
     expect(m).toHaveLength(2);
     expect(m[1]).toEqual({ role: "user", content: "Great work" });
   });
 
   it("adds the ranges, earlier scored messages, the guardrails and the JSON shape, and stays small", () => {
     const m = scoringMessages(
-      world,
+      office,
       { name: "Dev", title: "Lead", personality: "Delivery focused" },
       "Shipped it early!",
       {

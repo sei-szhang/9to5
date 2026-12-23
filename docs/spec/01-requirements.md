@@ -3,10 +3,10 @@
 ## 1. Product
 
 Nine to Five (9to5) is a browser game played in an office building. The player is an employee
-with a five-day work week (09:00 to 17:00). They take tasks from their computer, coworkers and
+with a five-day work week (09:00 to 17:00). They take tasks from their computer, colleagues and
 meetings, solve short quizzes and minigames, manage deadlines, Reputation and social capital, and
 finish the week with a score. The building and all gameplay content are data files that any AI (or
-a person) can write and that the app checks. The app is the engine; a **scenario** is the content.
+a person) can write and that the app checks. The app is the engine; a **world** is the content.
 
 The tone is meta, a bit humorous, educational and safe for any office audience.
 
@@ -16,7 +16,7 @@ The tone is meta, a bit humorous, educational and safe for any office audience.
 |---|---|
 | G1 | Play a multi-floor office building described by a blueprint JSON file that an AI can write from floor plans. |
 | G2 | Play a work week on top of it, with every building, person, task, email, meeting and puzzle authored as data. |
-| G3 | Let a player make and check scenarios without writing code (schemas, problem lists, Create from AI). |
+| G3 | Let a player make and check worlds without writing code (schemas, problem lists, Create from AI). |
 | G4 | Showcase software practice: documented design, enforced module boundaries, automated tests, CI, user manual. |
 | G5 | Run on a locked-down work laptop: Chrome only, no install, integrated graphics, offline. |
 
@@ -24,7 +24,7 @@ The tone is meta, a bit humorous, educational and safe for any office audience.
 simulating violence or harm.
 
 The source code is under the MIT license (`LICENSE`). The rules in §5.1 are project rules for
-scenarios and contributions, not license terms.
+worlds and contributions, not license terms.
 
 ## 3. Operating environment
 
@@ -44,23 +44,23 @@ scenarios and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-APP-01 | Main menu: **Play**, **Scenario Inspector**, **Manual**, **Settings**, **About**, plus a link and locally drawn QR code to the source repository. |
-| FR-APP-02 | Hash routes that work from `file://`: menu `#/`, `#/play`, `#/play/<scenarioId>?variant=<id>`, `#/plans` (Inspector), `#/plans/<id>` (Editor), `#/manual/<chapter>`, `#/settings`, `#/about`, `#/diagnostics`. |
+| FR-APP-01 | Main menu: **Play**, **World Inspector**, **Manual**, **Settings**, **About**, plus a link and locally drawn QR code to the source repository. |
+| FR-APP-02 | Hash routes that work from `file://`: menu `#/`, `#/play`, `#/play/<worldId>?scenario=<id>`, `#/plans` (Inspector), `#/plans/<id>` (Editor), `#/manual/<chapter>`, `#/settings`, `#/about`, `#/diagnostics`. |
 | FR-APP-03 | Errors and long tasks show in a status area and toasts. No blocking browser dialogs. Every popup closes with a × at its top right and with Esc (meetings are the exception, FR-MTG-04). |
 | FR-APP-04 | Leaving a screen with unsaved edits asks first. |
 | FR-APP-05 | About shows version, build hash and build time, browser capabilities, diagnostics and the log. |
 | FR-APP-06 | The Manual shows `docs/manual/user-manual.md`, one chapter at a time, with contents, search and previous/next. |
-| FR-APP-07 | Music and sound effects, with mute and a volume per kind. Built-in tracks play outside a run, with a small player; a scenario may bring its own. |
+| FR-APP-07 | Music and sound effects, with mute and a volume per kind. Built-in tracks play outside a run, with a small player; a world may bring its own. |
 | FR-APP-08 | Leaving a run through the browser's back or by closing the tab asks first, where the browser allows it. |
 
 ### 4.2 Play lobby (PLY)
 
 | ID | Requirement |
 |---|---|
-| FR-PLY-01 | A table of scenarios: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, PP record (best PP, with furthest weekday, date, character and variant in a tooltip), EP bank, settings (reset scores). On narrow screens each row is a card. |
-| FR-PLY-02 | Filters **All**, **Test**, **Premade** (default), **User**. The folder decides: `content/test/`, `content/premade/` or the player's own `content/user/`. |
-| FR-PLY-03 | **New** marks a scenario never played; **Updated** marks one whose `modified` is later than the last play. |
-| FR-PLY-04 | **Play** opens a start popup with an avatar picker and a variant picker, each with a random choice (title, start room, record, difficulty, then background, goal and role, starting values of the pair and each day's objectives as bars). **Random play** picks a random scenario with variants from the filtered list and opens its popup on "Random variant". A `?variant=` link starts directly. A blueprint-only scenario starts directly and is walkable. |
+| FR-PLY-01 | A table of worlds: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, PP record (best PP, with furthest weekday, date, character and scenario in a tooltip), EP bank, settings (reset scores). On narrow screens each row is a card. |
+| FR-PLY-02 | Filters **All**, **Test**, **Themed** (default), **Challenge**, **User**. The folder decides: `content/test/`, `content/themed/`, `content/challenge/` or the player's own `content/user/`. |
+| FR-PLY-03 | **New** marks a world never played; **Updated** marks one whose `modified` is later than the last play. |
+| FR-PLY-04 | **Play** opens a start popup with a character picker and a scenario picker, each with a random choice (title, start room, record, difficulty, then background, goal and role, starting values of the pair and each day's objectives as bars). **Random play** picks a random world with scenarios from the filtered list and opens its popup on "Random scenario". A `?scenario=` link starts directly. A blueprint-only world starts directly and is walkable. |
 | FR-PLY-05 | **Connect content/user folder** (File System Access) or browser storage, with a status line saying which is used. **Refresh** and **Change folder**. |
 
 ### 4.3 Building (BLD)
@@ -87,38 +87,38 @@ scenarios and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-WW-01 | Five days, 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the variant's computer. |
-| FR-WW-02 | Work arrives as Inbox mail, coworker offers and meetings. Tasks: talk, fetch, trivia, minigame; with deadlines, EP, PP range, difficulty, chains, epics, places and unlock rewards. |
+| FR-WW-01 | Five days, 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the scenario's computer. |
+| FR-WW-02 | Work arrives as Inbox mail, colleague offers and meetings. Tasks: talk, fetch, trivia, minigame; with deadlines, EP, PP range, difficulty, chains, epics, places and unlock rewards. |
 | FR-WW-03 | Ten minigames, each under 30 seconds and playable by touch and keyboard. |
-| FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, coworker chat, personality types, greetings and walking coworkers. |
+| FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, colleague chat, personality types, greetings and walking colleagues. |
 | FR-WW-05 | Locked doors and floors (access rules), with a softlock check. |
 | FR-WW-06 | Daily objectives that gate the next day, bonus goals, limits, carry-over, leaving work early and endings. |
 | FR-WW-07 | A day scorecard. Runs are not saved; EP bank, best PP and furthest day are. |
-| FR-WW-08 | Auto play walks and does the work toward the day's objectives, and a hint names the next step. Neither needs anything from the scenario's author. EP and PP of a run that used auto play are not recorded. |
+| FR-WW-08 | Auto play walks and does the work toward the day's objectives, and a hint names the next step. Neither needs anything from the world's author. EP and PP of a run that used auto play are not recorded. |
 | FR-WW-09 | Optional things to find: collectibles kept in a record across runs, objects that offer a minigame, and EP for exploring rooms. |
 | FR-MTG-01 | Meetings are drawn per day from authored candidates with the run seed, and may overlap. |
 | FR-MTG-02 | Only accepted meetings are on the Calendar (Day and Week views). One teleport per meeting while it is starting. |
 | FR-MTG-03 | Join from inside the room during the first 15 minutes. No late joining. |
 | FR-MTG-04 | The meeting dialog cannot be closed, only abandoned. The clock stops, then jumps to the meeting's end. |
 
-### 4.6 Scenarios and authoring (SCN): formats in doc 04, screens in doc 06
+### 4.6 Worlds and authoring (SCN): formats in doc 04, screens in doc 06
 
 | ID | Requirement |
 |---|---|
-| FR-SCN-01 | A scenario is one folder with a `<name>.scnr` file listing its Blueprint, Manifest and Library files and variants. |
+| FR-SCN-01 | A world is one folder with a `<name>.world` file listing its Blueprint, Manifest and Library files and scenarios. |
 | FR-SCN-02 | Every JSON format has a JSON Schema. Loading checks schema, cross-references, assets, fit and reachability. |
-| FR-SCN-03 | Scenario Inspector: list with config and file size, create, copy, delete. Scenario Editor: edit, validate, schema view, save, discard, export zip. |
-| FR-SCN-04 | **Create from AI** on every element and on the whole scenario: a downloadable spec zip and copyable instructions. |
-| FR-SCN-05 | Saving refuses a scenario with any broken reference. |
-| FR-SCN-06 | The bundled **Full Scenario Test** samples every property and enum value of every schema; a test enforces it. |
-| FR-SCN-07 | Built-in scenarios have the id `preset/<name>` in either `content/test/` or `content/premade/`; a name is used in only one of them. |
+| FR-SCN-03 | World Inspector: list with config and file size, create, copy, delete. World Editor: edit, validate, schema view, save, discard, export zip. |
+| FR-SCN-04 | **Create from AI** on every element and on the whole world: a downloadable spec zip and copyable instructions. |
+| FR-SCN-05 | Saving refuses a world with any broken reference. |
+| FR-SCN-06 | The bundled **Full World Test** samples every property and enum value of every schema; a test enforces it. |
+| FR-SCN-07 | Built-in worlds have the id `preset/<name>` in either `content/test/` or `content/themed/`; a name is used in only one of them. |
 
 ### 4.7 LLM (LLM)
 
 | ID | Requirement |
 |---|---|
 | FR-LLM-01 | Optional OpenAI-compatible endpoint: URL, key, model (with model list), timeout, enable switch, test connection. |
-| FR-LLM-02 | Used for coworker chat replies, social capital scoring and the computer's AI Chat. It never grades tasks or changes PP. Everything is playable without it. |
+| FR-LLM-02 | Used for colleague chat replies, social capital scoring and the computer's AI Chat. It never grades tasks or changes PP. Everything is playable without it. |
 | FR-LLM-03 | Every reply is counted as "AI messages". Prompts never include answer keys, floor-plan geometry or the API key. |
 
 ## 5. Non-functional requirements
@@ -140,7 +140,7 @@ scenarios and contributions, not license terms.
 | ID | Requirement |
 |---|---|
 | NFR-USE-01 | The game MUST NOT be used to simulate violence or harm. No mechanic or built-in content depicts either. |
-| NFR-USE-02 | A scenario MUST NOT include a real person (name, likeness, voice or personal details) without their consent. |
+| NFR-USE-02 | A world MUST NOT include a real person (name, likeness, voice or personal details) without their consent. |
 | NFR-USE-03 | Real building data and real people's details are fed to an AI only if its model is approved for that data's classification. |
 
 The README states these rules, and the Create from AI instructions carry NFR-USE-01 and 02.
@@ -148,8 +148,8 @@ The README states these rules, and the Create from AI instructions carry NFR-USE
 ## 6. Acceptance
 
 The build is accepted when: `npm run ci` and `npm run smoke` pass; `9to5.html` plays from
-`file://` with no network; the Full Scenario Test can be played Monday to Friday (scripted in
-`test/e2e/full-week.test.ts`); every bundled scenario loads with no errors; and the user manual
+`file://` with no network; the Full World Test can be played Monday to Friday (scripted in
+`test/e2e/full-week.test.ts`); every bundled world loads with no errors; and the user manual
 describes what the player sees.
 
 ## 7. Diagnostics spikes

@@ -1,0 +1,27 @@
+{
+  "format": "9to5-audio-bank",
+  "version": 1,
+  "id": "fst-audio-bank",
+  "clips": [
+    {
+      "id": "office-hum",
+      "label": "Test tone, as a world's own music",
+      "kind": "music",
+      "file": "audio/music.wav",
+      "mood": "A calm, light office tune.",
+      "credit": "Claude"
+    },
+    {
+      "id": "blip",
+      "label": "Test tone, as a world's own effect",
+      "kind": "effect",
+      "file": "audio/effect.wav"
+    },
+    {
+      "id": "hello-low",
+      "label": "Test tone, as a world's own greeting",
+      "kind": "voice",
+      "file": "audio/voice.wav"
+    }
+  ]
+}

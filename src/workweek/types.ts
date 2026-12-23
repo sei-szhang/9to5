@@ -1,7 +1,7 @@
 import type { PerksConfig } from "./perks";
 import type { PictureSpec } from "../world";
 /**
- * Work Week content as the game reads it (docs/spec/04-scenario-format.md). The JSON schemas in
+ * Work Week content as the game reads it (docs/spec/04-world-format.md). The JSON schemas in
  * docs/schemas are the authority; these types cover the fields the game uses and are
  * only applied to documents that passed those schemas.
  */
@@ -25,14 +25,14 @@ export interface DayTime {
   readonly at: string;
 }
 
-/** Inclusive Reputation bounds that gate a coworker entry. */
+/** Inclusive Reputation bounds that gate a colleague entry. */
 export interface ReputationGate {
   readonly min?: number;
   readonly max?: number;
 }
 
-/** A coworker's nonambient entry for one day: a work conversation or a task offer. */
-export type CoworkerOffer =
+/** A colleague's nonambient entry for one day: a work conversation or a task offer. */
+export type ColleagueOffer =
   | {
       readonly type: "conversation";
       readonly ep: number;
@@ -48,7 +48,7 @@ export type CoworkerOffer =
     };
 
 /**
- * Where a walking coworker goes (SCR-110): a random room of `rooms` each time, or the next room of
+ * Where a walking colleague goes (SCR-110): a random room of `rooms` each time, or the next room of
  * `rooms` in order, round and round.
  */
 export type WalkWhere =
@@ -59,7 +59,7 @@ export type WalkWhere =
 export type WalkRoom = string | { readonly floorId: string; readonly spaceId: string };
 
 /**
- * When a walking coworker sets off (SCR-110): after a random wait of `everyMinutes` game minutes,
+ * When a walking colleague sets off (SCR-110): after a random wait of `everyMinutes` game minutes,
  * again and again through the day, or at fixed times of day.
  */
 export type WalkWhen =
@@ -69,14 +69,14 @@ export type WalkWhen =
     }
   | { readonly type: "scheduled"; readonly times: readonly string[] };
 
-/** A coworker who walks around the floor during the day (round-3 item 25, SCR-110). */
-export interface CoworkerWalk {
+/** A colleague who walks around the floor during the day (round-3 item 25, SCR-110). */
+export interface ColleagueWalk {
   readonly where: WalkWhere;
   readonly when: WalkWhen;
 }
 
-/** A coworker: a person placed in a space, with an ambient pool and five daily entries. */
-export interface CoworkerPlacement {
+/** A colleague: a person placed in a space, with an ambient pool and five daily entries. */
+export interface ColleaguePlacement {
   readonly id: string;
   readonly personId: string;
   readonly floorId: string;
@@ -86,7 +86,7 @@ export interface CoworkerPlacement {
   readonly ambientPoolId: string;
   readonly days: readonly {
     readonly day: Weekday;
-    readonly offer?: CoworkerOffer;
+    readonly offer?: ColleagueOffer;
     /** A meeting of that day they offer, beside any other offer (SCR-290). */
     readonly meetingOffer?: {
       readonly meetingCandidateId: string;
@@ -94,16 +94,16 @@ export interface CoworkerPlacement {
     };
   }[];
   /** Walks around the floor; omitted = stays at `at` all day (SCR-110). */
-  readonly walk?: CoworkerWalk;
+  readonly walk?: ColleagueWalk;
   /** Strolls about their own room now and then instead of standing still (SCR-976). */
   readonly wander?: boolean;
   /** Greets the player once a day (SCR-170); needs a greeting pool for their personality. */
   readonly greets?: boolean;
 }
 
-/** Where each file of a loaded scenario came from: paths relative to the scenario folder. */
-export interface ScenarioPaths {
-  /** The variant's `9to5-setup` file (cfg/). */
+/** Where each file of a loaded world came from: paths relative to the world folder. */
+export interface WorldPaths {
+  /** The scenario's `9to5-setup` file (cfg/). */
   readonly setup: string;
   readonly blueprint: string;
   readonly furnishingBank: string;
@@ -129,32 +129,32 @@ export interface ScenarioPaths {
 }
 
 /**
- * `9to5-setup` v3 (SCR-050): how one variant sets up the scenario (coworkers and bindings). The
- * file list moved to the `.scnr` package; the loader fills in `files` and `puzzleBanks` from it.
+ * `9to5-setup` v3 (SCR-050): how one scenario sets up the world (colleagues and bindings). The
+ * file list moved to the `.world` package; the loader fills in `files` and `puzzleBanks` from it.
  */
 export interface Setup {
   readonly format: "9to5-setup";
   readonly version: 3;
   readonly id: string;
   readonly buildingId: string;
-  /** From the `.scnr` package (not in the setup file). */
-  readonly files: ScenarioPaths;
-  /** From the `.scnr` package's library (not in the setup file). */
+  /** From the `.world` package (not in the setup file). */
+  readonly files: WorldPaths;
+  /** From the `.world` package's library (not in the setup file). */
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
-  readonly coworkerPlacements: readonly CoworkerPlacement[];
+  readonly colleaguePlacements: readonly ColleaguePlacement[];
   readonly roomBindings: readonly {
     readonly key: string;
     readonly floorId: string;
     readonly spaceId: string;
     readonly entranceConnectionId: string;
   }[];
-  readonly personBindings: readonly { readonly key: string; readonly coworkerId: string }[];
+  readonly personBindings: readonly { readonly key: string; readonly colleagueId: string }[];
   readonly objectBindings: readonly { readonly key: string; readonly placementId: string }[];
   /** Objects with a task of their own (SCR-1050). */
   readonly objectTasks?: readonly ObjectTask[];
   /** Shows the desktop's picture faintly behind every minigame (SCR-1054). */
   readonly minigameLogo?: boolean;
-  /** The scenario's own words inside minigames (SCR-1053). */
+  /** The world's own words inside minigames (SCR-1053). */
   readonly minigameText?: readonly MinigameText[];
 }
 
@@ -320,7 +320,7 @@ export interface FloorAccess {
   readonly unlocksAt?: DayTime;
 }
 
-/** `9to5-access`: which doors and floors a variant starts with locked (SCR-201). */
+/** `9to5-access`: which doors and floors a scenario starts with locked (SCR-201). */
 export interface AccessConfig {
   readonly format: "9to5-access";
   readonly version: 1;
@@ -378,7 +378,7 @@ export interface CollectiblesConfig {
   readonly sets: readonly CollectibleSet[];
 }
 
-/** `9to5-endings`: how a variant's week ends, put together from parts (SCR-572). */
+/** `9to5-endings`: how a scenario's week ends, put together from parts (SCR-572). */
 export interface EndingsConfig {
   readonly format: "9to5-endings";
   readonly version: 1;
@@ -662,7 +662,7 @@ export interface MeetingCandidate {
   readonly end: string;
   readonly roomKey: string;
   /**
-   * For a meeting no email or coworker offers: "HH:MM" on its day when the game sends its
+   * For a meeting no email or colleague offers: "HH:MM" on its day when the game sends its
    * invitation (before its start). Absent: 09:00.
    */
   readonly appearsAt?: string;
@@ -690,8 +690,8 @@ export interface GameplayRules {
   readonly meeting: { readonly joinCutoffMinutes: number; readonly latestEnd: string };
 }
 
-/** Every file of a loaded scenario, after schema validation. */
-export interface ScenarioFiles {
+/** Every file of a loaded world, after schema validation. */
+export interface WorldFiles {
   readonly setup: Setup;
   readonly furnishingBank: FurnishingBank;
   readonly furnishingLayout: FurnishingLayout;
@@ -721,8 +721,8 @@ export interface ScenarioFiles {
   readonly socialQuestionBank: SocialQuestionBank | undefined;
 }
 
-/** A problem found while loading a scenario, naming the file and the affected ID. */
-export interface ScenarioProblem {
+/** A problem found while loading a world, naming the file and the affected ID. */
+export interface WorldProblem {
   readonly file: string;
   readonly id: string | undefined;
   readonly message: string;
@@ -762,7 +762,7 @@ export interface AudioClip {
   readonly credit?: string;
 }
 
-/** `9to5-audio-bank`: the sounds a scenario can play. */
+/** `9to5-audio-bank`: the sounds a world can play. */
 export interface AudioBank {
   readonly format: "9to5-audio-bank";
   readonly version: 1;
@@ -776,7 +776,7 @@ export interface SoundLayout {
   readonly version: 1;
   readonly id: string;
   readonly buildingId: string;
-  /** The feel of the whole scenario's music, for the prompts. */
+  /** The feel of the whole world's music, for the prompts. */
   readonly mood?: string;
   readonly music?: {
     /** Plays on a floor that names no music of its own. */
@@ -786,9 +786,9 @@ export interface SoundLayout {
   /** Several clips for one cue are variations: one is picked each time. */
   readonly effects?: readonly { readonly cue: SoundCue; readonly clipIds: readonly string[] }[];
   readonly greetings?: {
-    /** The voices coworkers share out between them. */
+    /** The voices colleagues share out between them. */
     readonly voices: readonly string[];
-    /** A coworker who always has one voice. */
+    /** A colleague who always has one voice. */
     readonly people?: readonly { readonly personId: string; readonly clipId: string }[];
   };
 }

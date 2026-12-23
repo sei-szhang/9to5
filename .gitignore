@@ -8,7 +8,7 @@ sbom.json
 .npm/
 *.log
 
-# Player scenarios (content/user/<name>/), see content/README.md
+# Player worlds (content/user/<name>/), see content/README.md
 content/user/*
 !content/user/README.md
 .vitest/

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { withSongs, type ScenarioFolder } from "../../app/scenarios/bundled";
+import { withSongs, type WorldFolder } from "../../app/worlds/bundled";
 import { soundPlan } from "./plan";
 import { fetchSong, isSongUrl, songSize, songSource } from "./songs";
 
@@ -33,7 +33,7 @@ describe("the web version's songs (SCR-1280)", () => {
     expect(songSource("./audio/once.mp3#3")).toMatch(/^blob:/);
   });
 
-  it("plans a scenario's own song as a download", () => {
+  it("plans a world's own song as a download", () => {
     const layout = { music: { default: "tune" } } as unknown as Parameters<typeof soundPlan>[0];
     const plan = soundPlan(layout, new Map(), undefined, new Map([["tune", "./audio/tune.mp3#3"]]));
     expect([plan.musicOf("f1"), plan.songOf("tune"), plan.songs]).toEqual([
@@ -44,7 +44,7 @@ describe("the web version's songs (SCR-1280)", () => {
   });
 
   it("puts a folder's songs with its files, or fails", async () => {
-    const folder: ScenarioFolder = {
+    const folder: WorldFolder = {
       id: "preset/x",
       files: new Map(),
       assets: new Map(),

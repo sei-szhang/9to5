@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateFile } from "../../src/app/scenarios/validate-file";
+import { validateFile } from "../../src/app/worlds/validate-file";
 import {
   drawLevels,
   GAMES,
@@ -14,7 +14,7 @@ import {
   type Levels,
   type SudokuPuzzle,
 } from "../../src/workweek";
-import { demoScenario } from "../helpers/demo-scenario";
+import { demoWorld } from "../helpers/demo-world";
 
 const TIERS = ["easy", "medium", "hard"];
 
@@ -170,8 +170,8 @@ describe("the shared minigame levels (SCR-760)", () => {
     });
   });
 
-  it("are what a scenario draws from unless it has its own of that difficulty", () => {
-    const { files } = demoScenario();
+  it("are what a world draws from unless it has its own of that difficulty", () => {
+    const { files } = demoWorld();
     const own = drawLevels(files, "inbox-sort", "easy").map((p) => p.id);
     expect(own.every((id) => !/-\d\d$/.test(id))).toBe(true);
     const none = { ...files, puzzleBanks: [] };

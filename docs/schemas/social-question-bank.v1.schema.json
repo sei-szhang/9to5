@@ -60,13 +60,13 @@
                     "okay",
                     "poor"
                   ],
-                  "description": "How the answer lands with this coworker: it rolls from the first, second or third of their social capital ranges. Give it to all three answers or to none; without it the ranges are mapped by chance."
+                  "description": "How the answer lands with this colleague: it rolls from the first, second or third of their social capital ranges. Give it to all three answers or to none; without it the ranges are mapped by chance."
                 },
                 "reply": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 200,
-                  "description": "What the coworker says back."
+                  "description": "What the colleague says back."
                 }
               },
               "required": [

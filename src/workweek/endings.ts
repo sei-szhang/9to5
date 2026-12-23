@@ -3,8 +3,8 @@ import type {
   DialoguePrompt,
   EndingCondition,
   EndingsConfig,
-  ScenarioFiles,
-  ScenarioProblem,
+  WorldFiles,
+  WorldProblem,
 } from "./types";
 
 /** Endings (SCR-572): the text a passed last day opens with, picked from what the player did. */
@@ -79,7 +79,7 @@ interface Names {
   readonly prompts: ReadonlyMap<string, DialoguePrompt>;
 }
 
-/** What a condition names that the scenario does not have, as a message. */
+/** What a condition names that the world does not have, as a message. */
 function unknownName(c: EndingCondition, names: Names): string | undefined {
   if (c.kind === "task" && !names.tasks.has(c.taskId)) return `Unknown task "${c.taskId}".`;
   if (c.kind === "epic" && !names.epics.has(c.epicId)) return `Unknown epic "${c.epicId}".`;
@@ -93,12 +93,12 @@ function unknownName(c: EndingCondition, names: Names): string | undefined {
     : `Prompt "${c.promptId}" has no choice "${c.choiceId}".`;
 }
 
-/** Problems of an endings file against the rest of the scenario. */
-export function checkEndings(files: ScenarioFiles): ScenarioProblem[] {
+/** Problems of an endings file against the rest of the world. */
+export function checkEndings(files: WorldFiles): WorldProblem[] {
   const config = files.endings;
   const file = files.setup.files.endings;
   if (!config || file === undefined) return [];
-  const out: ScenarioProblem[] = [];
+  const out: WorldProblem[] = [];
   const add = (id: string, message: string): void => {
     out.push({ file, id, message });
   };

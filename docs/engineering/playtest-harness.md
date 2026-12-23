@@ -4,40 +4,40 @@ Two checks play the game beyond unit tests. Neither changes game behavior.
 
 ## 1. Headless playtest (`test/helpers/playtest.ts`)
 
-`Playtest` plays a Work Week scenario the way a person would, with no rendering and no DOM. It
+`Playtest` plays a Work Week world the way a person would, with no rendering and no DOM. It
 runs the real `Simulation` (movement, collision, doors, stairs and elevators), the real
-`WorkWeekRun` (mail, offers, tasks, coworkers) and the real `Discovery`, with the Play screen's
+`WorkWeekRun` (mail, offers, tasks, colleagues) and the real `Discovery`, with the Play screen's
 reach rules (talk within 1.8 m, use the computer within 1.8 m) and its notifications. It is
 deterministic for a seed (default 7), so a script always gives the same result.
 
 ```ts
-import { demoScenario } from "../helpers/demo-scenario"; // the bundled Full Scenario Test, loaded once
+import { demoWorld } from "../helpers/demo-world"; // the bundled Full World Test, loaded once
 import { Playtest } from "../helpers/playtest";
 
-const g = new Playtest(demoScenario(), { seed: 7 }); // one fresh playthrough per test
+const g = new Playtest(demoWorld(), { seed: 7 }); // one fresh playthrough per test
 ```
 
 | Group | Calls |
 | --- | --- |
 | Time | `step(n)` (30 steps = 1 s), `wait(gameMinutes)`, `skipTo(day, minute)` (0 = Monday, 540 = 09:00), `nextDay()` (back at the start computer, 09:00) |
 | Day end | `endDay()` (runs to 17:00, holds with the scorecard up and saves the day as Play does), `scorecard()` (its rows), `nextDay()` (refused after Friday), `resume(save)` (go back to a morning snapshot, as the Saves tab does), `aiReply()`; pass `progress: runProgress(…)` to keep scores in a `MemoryStorage`; see `test/e2e/full-week.test.ts` |
-| Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToCoworker(id)`; each returns true on arrival |
-| Interacting | `canTalkTo(id)`, `talkTo(id)` (coworker panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
-| Fetch | `walkToPickup(id)`, `pickUp(id)`; hand over with `g.run.turnIn(coworkerId)`; stepping reports rooms entered |
+| Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToColleague(id)`; each returns true on arrival |
+| Interacting | `canTalkTo(id)`, `talkTo(id)` (colleague panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
+| Fetch | `walkToPickup(id)`, `pickUp(id)`; hand over with `g.run.turnIn(colleagueId)`; stepping reports rooms entered |
 | Tasks | `accept(offerId)`, `answerTrivia(attemptId, correct?)`, `playSudoku(attemptId, solve?)`, `playGame(attemptId, solve?)` (the other minigames); anything else is on `g.run` (`WorkWeekRun`: `confirmTalk`, `answerPrompt`, `abandon`, `badge`, `offers`, `attempts`) |
-| Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `coworker(id)` (live room, position, facing, walking, paused), `notifications` (mail and reward toasts), `events` (the history behind the Notifications and Updates tabs, stamped with the week minute) |
+| Reading state | `state()` (floor, room, position, day, minute, clock label, unread mail, discovered rooms, active and completed tasks, reputation, open doors), `tasks(status?)`, `discovered(floor, room)`, `roomId()`, `colleague(id)` (live room, position, facing, walking, paused), `notifications` (mail and reward toasts), `events` (the history behind the Notifications and Updates tabs, stamped with the week minute) |
 | First person | `setFirstPerson(on)`, `holdFirstPerson({ forward, strafe, turn }, seconds)` (W/S, Q/E, A/D as the Play screen steps them), `stepFirstPerson(input, dt)`, `startWalk(point)` (click-walk without waiting), `g.fp` (heading and look-around); see `test/e2e/first-person.test.ts` |
 | Access | `interact(connectorId)` (use stairs or an elevator), `chooseFloor(floorId)`, `notices` (refusals and other notices), `lockMarkers(floorId)` (padlocks on the maps), `access` on `g.run`; see `test/e2e/access-preset.test.ts` |
 | Map popups | `mapSources(floorId)` for `mapPoiAt` and `mapInfo` ; run a popup command with `walkTo(command.floorId, command.target)`; see `test/e2e/map-popups.test.ts`. Usable items have their own symbol  and overhead mark ; see `test/e2e/usable-items.test.ts` |
 | Meetings | `calendar(day?)` (known meetings with status, state, room, task count), `teleportToMeeting(id)` (the Calendar's teleport: undefined on success, else the refusal text); on `g.run`: `meetings`, `respondToInvitation`, `statusOf`, `onMeetingStatus`, `meetingTasks`, `setAttendance`; see `test/e2e/meetings-calendar.test.ts`. Joining : `joinPrompt`, `joinMeeting()`, `declineMeeting()`, `finishMeetingStep(id)`, `leaveMeeting(id)`, with `g.run.meetingView` / `answerMeetingPrompt` / `nextMeetingStep`; see `test/e2e/meeting-flow.test.ts` |
-| Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (coworker spots, start computer) |
+| Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (colleague spots, start computer) |
 
-Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Full Scenario Test script
-is `test/e2e/full-scenario-test.test.ts`, and the whole week, Monday to Friday with a page reload, is `test/e2e/full-week.test.ts`. Real floor plans never go in tests; use synthetic scenarios.
+Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Full World Test script
+is `test/e2e/full-world-test.test.ts`, and the whole week, Monday to Friday with a page reload, is `test/e2e/full-week.test.ts`. Real floor plans never go in tests; use synthetic worlds.
 
 ### Adding a test for something new
 
-- **New interactable or coworker:** add it to the scenario (or to a small synthetic one), then
+- **New interactable or colleague:** add it to the world (or to a small synthetic one), then
   `walkTo…` it, check `canTalkTo` / your own reach rule is false from far away and true up close,
   and check what the interaction returns. If the Play screen has a reach rule that the harness
   does not know yet, put the rule in a shared pure function (as `SPOT_USE_M` and `shownRooms` are)
@@ -57,8 +57,8 @@ is `test/e2e/full-scenario-test.test.ts`, and the whole week, Monday to Friday w
 ## 2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)
 
 After `npm run build`, it opens `dist/9to5.html` from `file://` in headless Chromium and visits
-the menu, the Play lobby, the Full Scenario Test (waits for the 3D view and the 9to5 clock), a coworker click, the first-person
-view (eye button; S walks back, D turns) and the Scenario Inspector. It saves a PNG of each to `test-output/smoke/` and fails on any page error or
+the menu, the Play lobby, the Full World Test (waits for the 3D view and the 9to5 clock), a colleague click, the first-person
+view (eye button; S walks back, D turns) and the World Inspector. It saves a PNG of each to `test-output/smoke/` and fails on any page error or
 console error. CI runs it in the build job and uploads the screenshots as the `smoke-screenshots`
 artifact (kept 14 days). Locally, Playwright's Chromium is used, or set `CHROME_PATH`.
 To cover another screen, add a step with `page.goto`/clicks, a `waitFor` on something that only

@@ -515,16 +515,16 @@ Open **Settings** from the main menu, or press **G** during a run. Changes apply
 settings**. In a run you see low walls, performance stats, UI scale and the other display settings
 change as you pick them, and closing without saving puts them back. **Restore defaults** asks first.
 
-| Tab                     | What you set                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------------ |
-| **Saves** (in a run)    | Go back to an earlier morning                                                        |
-| **Controls** (in a run) | The list of keys and clicks                                                          |
-| **Display**             | Quality, low walls, camera turn speed, performance stats, UI scale                   |
-| **Audio**               | Mute all sound; music, effects and voice volumes                                     |
-| **LLM API**             | Server address, key, model (**Get models** lists them), timeout, **Test connection** |
-| **Game**                | Game speed                                                                           |
-| **Log** (in a run)      | Filter the game log, copy it or export it                                            |
-| **Data** (main menu)    | What this browser keeps for 9to5, with a reset per kind or for everything            |
+| Tab                     | What you set                                                                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Saves** (in a run)    | Go back to an earlier morning                                                                                                                                                                     |
+| **Controls** (in a run) | The list of keys and clicks                                                                                                                                                                       |
+| **Display**             | Quality, low walls, camera turn speed, performance stats, UI scale                                                                                                                                |
+| **Audio**               | Mute all sound; music, effects and voice volumes                                                                                                                                                  |
+| **LLM API**             | Server address, key (**Remember key on this device**, off at first: unticked, you type the key again after closing or reloading), model (**Get models** lists them), timeout, **Test connection** |
+| **Game**                | Game speed                                                                                                                                                                                        |
+| **Log** (in a run)      | Filter the game log, copy it or export it                                                                                                                                                         |
+| **Data** (main menu)    | What this browser keeps for 9to5, with a reset per kind or for everything                                                                                                                         |
 
 ### Connecting a language model
 

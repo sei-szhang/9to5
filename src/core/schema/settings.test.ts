@@ -6,7 +6,14 @@ describe("Settings schema (doc 03 §5)", () => {
     const settings = defaultSettings();
     expect(settings).toEqual({
       schemaVersion: 1,
-      llm: { endpoint: "", model: "", apiKey: "", timeoutMs: 30_000, enabled: true },
+      llm: {
+        endpoint: "",
+        model: "",
+        apiKey: "",
+        rememberKey: false,
+        timeoutMs: 30_000,
+        enabled: true,
+      },
       graphics: {
         quality: "medium",
         lowWalls: false,

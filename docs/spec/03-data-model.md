@@ -54,6 +54,7 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 |---|---|---|
 | `llm.endpoint`, `model`, `apiKey` | empty | http(s) URL |
 | `llm.timeoutMs`, `llm.enabled` | app config; `true` | |
+| `llm.rememberKey` | `false` | Off: `apiKey` is not stored and lasts until the page closes. A key stored before the choice existed counts as remembered. |
 | `graphics.quality` | `medium` | low, medium, high |
 | `graphics.lowWalls`, `minimap`, `perfStats` | false, true, false | |
 | `graphics.cameraRotationSpeed` | 1 | 0.25–3 |

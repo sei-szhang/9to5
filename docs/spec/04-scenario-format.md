@@ -505,14 +505,18 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
 | player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
-| image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB) | None |
+| image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB; PNG and JPEG at most 4096 pixels a side) | None |
 | pictures.json | Where pictures hang: a wall side (`side`, `offsetM`, `bottomM`) or the floor (`at` or `atPct`, `yawDeg`), `widthM`, `heightM`, optional `popup` `{title, text}`, optional `days` | Image ids, blueprint rooms |
 | audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt, optional `credit` (who made it) | None |
 | sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
+| `lib/assets/*.glb` | Models: one JSON chunk, at most 2 MB, all data inside the file (no `uri` other than `data:`) | None |
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
 | collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
 | perks.json | Optional. Whether EP buys perks, which ones and their prices | |
+
+A JSON file of a scenario may be at most 2 MB. A file over a limit is reported as a problem, and the
+scenario does not play.
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan

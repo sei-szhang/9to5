@@ -1,7 +1,8 @@
 import type { FloorModel } from "../world";
 import type { PictureVisual } from "./pictures";
 import * as THREE from "three";
-import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { offlineGltfLoader } from "./gltf";
 import { onDay, polygonContains, type PersonLookInput, type Vec2, type WeekdayKey } from "../core";
 import type { WindowConfig } from "../world";
 import { Character } from "./character";
@@ -111,7 +112,7 @@ interface Template {
 }
 
 async function parseTemplate(bytes: ArrayBuffer): Promise<Template> {
-  const gltf: GLTF = await new GLTFLoader().parseAsync(bytes, "");
+  const gltf: GLTF = await offlineGltfLoader().parseAsync(bytes, "");
   const json = gltf.parser.json as {
     extensions?: { KHR_materials_variants?: { variants?: { name: string }[] } };
   };

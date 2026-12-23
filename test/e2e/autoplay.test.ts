@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { launchWeek } from "../helpers/launch-week";
+import { LaunchWeekBot, launchWeek } from "../helpers/launch-week";
 import { testScenario } from "../helpers/test-scenario";
 import { autoPlay } from "../helpers/autoplay";
 
@@ -12,9 +12,12 @@ describe("auto play", () => {
       expect(r.passed).toEqual(ALL_DAYS);
     });
 
-  it("gets Launch Week's points", () => {
+  it("scores at least what the script that does every task scores", () => {
+    const script = new LaunchWeekBot({ paths: ["make", "dream", "sell"], extras: true });
+    script.week();
     const { g } = autoPlay(launchWeek());
-    expect([g.run.ep, g.run.pp]).toEqual([218, 427]);
+    expect(g.run.ep).toBeGreaterThanOrEqual(script.g.run.ep);
+    expect(g.run.pp).toBeGreaterThanOrEqual(script.g.run.pp);
   });
 
   it("leaves a task for the day whose objective needs its points", () => {

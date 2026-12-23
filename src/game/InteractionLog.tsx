@@ -16,9 +16,9 @@ export function InteractionLog(props: {
   const groups = groupInteractions(props.log);
   const shown = props.limit === undefined ? groups : groups.slice(0, props.limit);
   return (
-    <section class="ilog" aria-label="NPC interactions">
+    <section class="ilog" aria-label="Encounters">
       <h3>
-        NPC interactions <span class="ilog__total">{interactionCount(props.log)}</span>
+        Encounters <span class="ilog__total">{interactionCount(props.log)}</span>
       </h3>
       {shown.length === 0 ? (
         <p class="muted">Nobody yet. Click a coworker or press Enter and talk.</p>

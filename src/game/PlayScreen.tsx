@@ -367,6 +367,7 @@ function useAssistedSession(
   const stop = useRef(assist.stop);
   stop.current = assist.stop;
   useGameSession(props, refs.canvas, refs.minimap, session, {
+    ...o,
     ...set,
     setMenu: o.setMenu,
     setComputer: ww.setComputer,
@@ -435,6 +436,7 @@ function Dialogs(p: {
         />
       ) : null}
       <Briefing
+        title={p.props.title ?? p.props.spec.name}
         day={p.recap.dayEnd === undefined ? p.overlays.briefDay : undefined}
         run={p.ww.run}
         onClose={() => {
@@ -667,6 +669,7 @@ function RecapCard(props: {
 
 /** The objectives popup of a new day, when that day has any. */
 function Briefing(props: {
+  readonly title: string;
   readonly day: number | undefined;
   readonly run: PlayWorkWeek["run"];
   readonly onClose: () => void;
@@ -677,7 +680,14 @@ function Briefing(props: {
     if (props.day !== undefined && !report) props.onClose();
   }, [props.day, report === undefined]);
   if (props.day === undefined || !report) return null;
-  return <ObjectivesPopup day={weekdayName(props.day)} report={report} onClose={props.onClose} />;
+  return (
+    <ObjectivesPopup
+      title={props.title}
+      day={weekdayName(props.day)}
+      report={report}
+      onClose={props.onClose}
+    />
+  );
 }
 
 /** Enter-to-chat: bubbles, the chat log and coworker replies. */
@@ -916,6 +926,8 @@ export function LoadingScreen(props: {
 }
 
 interface SessionSetters {
+  /** A start popup is up, so the session begins paused. */
+  readonly popupOpen: boolean;
   readonly setHud: (hud: HudState) => void;
   readonly setMenu: (menu: ObjectMenu | undefined) => void;
   readonly setComputer: (open: boolean) => void;
@@ -1033,6 +1045,9 @@ function useGameSession(
   session: { current: GameSession | undefined },
   set: SessionSetters,
 ): void {
+  // Read when the session is made, which is after the loading screen (SCR-980).
+  const held = useRef(set.popupOpen);
+  held.current = set.popupOpen;
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     let cancelled = false;
@@ -1085,6 +1100,8 @@ function useGameSession(
       });
       observer.observe(view);
       s.resize(view.clientWidth, view.clientHeight);
+      // A start popup holds the clock from the first frame, so it reads 9:00:00 (SCR-980).
+      s.setPaused(held.current);
       s.start();
       set.setLoading(undefined);
       cleanup = () => {
@@ -1431,31 +1448,20 @@ function Joystick(props: { readonly session: { current: GameSession | undefined 
 
 /** Every control, shown on the Settings dialog's Controls tab (human feedback). */
 export const CONTROLS: readonly (readonly [string, string])[] = [
-  ["WASD or arrow keys", "Move (relative to the camera)"],
-  ["Eye button (top right)", "First-person view at head height, and back"],
-  ["W/S, A/D, Q/E (first person)", "Walk forward and back, turn, step sideways"],
-  ["Right-drag (first person)", "Look around; the view eases back to ahead as you walk"],
-  ["Joystick, left (first person, touch)", "Walk forward and back, turn"],
-  ["Click or tap", "Walk there"],
-  ["Click", "Use what you click: computer, coworker, stairs or elevator"],
-  ["Right-drag, or press and drag (touch)", "Turn the camera"],
-  ["Mouse wheel, or pinch (touch)", "Zoom"],
-  [
-    "Camera buttons (top right)",
-    "Reset the camera, first person, lock it behind the player, hide the minimap",
-  ],
-  ["M, Tab, or click the minimap", "Open or close the floor map"],
-  ["T", "Open or close the task list (Esc also closes it)"],
-  ["C", "Open or close the calendar (Esc also closes it)"],
-  ["P", "Open or close the People directory (Esc also closes it)"],
-  ["H, or click your avatar", "Open the character sheet (H or Esc closes it)"],
-  ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
-  [
-    "Menu button (bottom left)",
-    "Map (M), Tasks (T), Calendar (C), People (P), Character (H), Chat (Enter) and Settings (G); Esc opens it",
-  ],
-  ["G", "Open Settings (its Log tab has the game log)"],
-  ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],
+  ["WASD or arrows", "Move"],
+  ["Q / E", "Sidestep (first person)"],
+  ["Click or tap", "Walk or use"],
+  ["Right-drag or touch drag", "Turn view"],
+  ["Wheel or pinch", "Zoom"],
+  ["Joystick", "Move (first person)"],
+  ["M or Tab", "Map"],
+  ["T", "Tasks"],
+  ["C", "Calendar"],
+  ["P", "People"],
+  ["H", "Character"],
+  ["G", "Settings"],
+  ["Enter", "Chat"],
+  ["Esc", "Menu"],
 ];
 
 /**

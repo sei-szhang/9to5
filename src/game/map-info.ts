@@ -73,14 +73,70 @@ export interface MapSources {
     | undefined;
 }
 
+/** The ids marked "?" overhead, so the maps and the overhead marks always agree (SCR-1040). */
+export function goalIds(
+  badges: ReadonlyMap<string, { readonly mark?: string | undefined } | undefined>,
+  marks: ReadonlyMap<string, string>,
+): string[] {
+  return [
+    ...[...badges].flatMap(([id, b]) => (b?.mark === "?" ? [id] : [])),
+    ...[...marks].flatMap(([id, m]) => (m === "?" ? [id] : [])),
+  ];
+}
+
+/** A room a delivery or a meeting can end in. */
+export interface GoalRoom {
+  readonly id: string;
+  readonly floorId: string;
+  readonly roomId: string;
+  readonly position: Vec2;
+}
+
+/**
+ * The goal symbols for `ids`, wherever they are now, explored or not. A coworker or item keeps its
+ * id and label, and a meeting room its meeting symbol's, so their popups still work.
+ */
+export function goalMarkers(
+  ids: readonly string[],
+  scene: readonly MapMarker[],
+  rooms: readonly GoalRoom[],
+): MapMarker[] {
+  return ids.flatMap((id): MapMarker[] => {
+    const room = rooms.find((r) => r.id === id);
+    const marker = room
+      ? scene.find(
+          (m) => m.kind === "meeting" && m.floorId === room.floorId && m.roomId === room.roomId,
+        )
+      : scene.find((m) => m.id === id);
+    const found: MapMarker | undefined =
+      marker ??
+      (room && {
+        id,
+        floorId: room.floorId,
+        roomId: room.roomId,
+        position: room.position,
+        kind: "goal",
+        label: "Task goal",
+      });
+    return found ? [{ ...found, always: true, goal: true }] : [];
+  });
+}
+
 /** The symbols a floor's map shows: the locks the player knows and what they have explored. */
 export function mapMarkers(
   discovery: Discovery,
   access: AccessState | undefined,
   scene: readonly MapMarker[],
   model: FloorModel,
+  goals: readonly MapMarker[] = [],
 ): MapMarker[] {
-  return [...accessMarkers(discovery, access, model), ...discovery.visible(scene, model.floorId)];
+  const here = goals.filter((g) => g.floorId === model.floorId);
+  return [
+    ...accessMarkers(discovery, access, model),
+    ...discovery.visible(scene, model.floorId).filter((m) => !here.some((g) => g.id === m.id)),
+    // Last, so a goal is drawn over any other symbol beside it.
+    ...here,
+  ];
 }
 
 /** {@link MapSources} of one floor, from the game's state. */
@@ -92,6 +148,8 @@ export function mapSources(game: {
   readonly discovery: Discovery;
   readonly access: AccessState | undefined;
   readonly markers: readonly MapMarker[];
+  /** Task goals on every floor (SCR-1040). */
+  readonly goals?: readonly MapMarker[];
   readonly person: MapSources["person"];
 }): MapSources {
   const { floorId, discovery, access } = game;
@@ -101,7 +159,7 @@ export function mapSources(game: {
     floorId,
     playerFloorId: game.playerFloorId,
     discovered: floorId === game.playerFloorId || discovery.visitedFloor(floorId),
-    markers: mapMarkers(discovery, access, game.markers, game.model(floorId)),
+    markers: mapMarkers(discovery, access, game.markers, game.model(floorId), game.goals),
     explored: (roomId) => discovery.has(floorId, roomId),
     floorAccess: (id) => knownFloorAccess(discovery, access, id),
     person: game.person,
@@ -121,7 +179,7 @@ export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | unde
     if (marker.kind === "person") return at("person", marker.id);
     if (marker.kind === "computer") return at("computer", marker.id);
     if (marker.kind === "item") return at("item", marker.id);
-    if (marker.kind === "meeting") return at("room", marker.roomId);
+    if (marker.kind === "meeting" || marker.kind === "goal") return at("room", marker.roomId);
     return at("door", marker.id.slice("access:".length));
   }
   const link = nearest(model.connectors, p, () => radiusM);
@@ -235,6 +293,7 @@ function roomInfo(
   );
   const lines = [
     floorName(s, s.floorId),
+    ...(inside.some((m) => m.goal === true) ? ["Task goal"] : []),
     ...(inside.some((m) => m.kind === "meeting") ? ["Meeting room"] : []),
     ...(inside.some((m) => m.kind === "computer") ? ["Your computer is here."] : []),
     ...(!s.explored(room.id)
@@ -310,6 +369,7 @@ function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | un
     poi,
     title: marker.label,
     lines: [
+      ...(marker.goal === true ? ["Task goal"] : []),
       ...(person?.title ? [person.title] : []),
       `In ${roomTitle(room)}, ${floorName(s, s.floorId)}`,
       ...(person?.moving ? ["Walking"] : []),

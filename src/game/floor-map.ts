@@ -193,6 +193,35 @@ function haloText(ctx: CanvasRenderingContext2D, text: string, font: string, x: 
   ctx.fillText(text, x, y);
 }
 
+/**
+ * The shape of a floor the player has not been on (SCR-1041): all its rooms in one color, so no
+ * wall, room or symbol inside it shows.
+ */
+export function drawFloorSilhouette(
+  ctx: CanvasRenderingContext2D,
+  model: FloorModel,
+  t: MinimapTransform,
+): void {
+  ctx.fillStyle = SILHOUETTE;
+  // A stroke of the same color closes the gaps walls leave between rooms.
+  ctx.strokeStyle = SILHOUETTE;
+  ctx.lineWidth = Math.max(t.scale * 0.3, 2);
+  ctx.lineJoin = "miter";
+  for (const room of model.rooms) {
+    ctx.beginPath();
+    room.polygon.forEach((p, i) => {
+      const q = toMinimap(t, p);
+      if (i === 0) ctx.moveTo(q[0], q[1]);
+      else ctx.lineTo(q[0], q[1]);
+    });
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+const SILHOUETTE = "#6b6f78";
+
 /** Outlines rooms (hover, search matches) on the map. */
 export function drawRoomOutlines(
   ctx: CanvasRenderingContext2D,

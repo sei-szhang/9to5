@@ -58,6 +58,9 @@ import { AvatarHud } from "./AvatarHud";
 import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { placeName, recordInteraction } from "./interactions";
+import { Tracker } from "./Tracker";
+import { openTaskCount } from "./tracker-model";
+import { useNewMeetings } from "./new-meetings";
 import "./compact.css";
 import "./assist.css";
 import { AssistBanner } from "./AssistBanner";
@@ -149,9 +152,9 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
       <div class="play" style={{ "--ui-scale": uiScale }}>
         <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
         {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
-        <Corner hud={hud} minimap={minimap} session={session} />
+        <Corner hud={hud} minimap={minimap} session={session} tracker={o.tracker} />
         <Hud hud={hud} />
-        <PlayerHud hud={hud} scenario={props.scenario} run={ww.run} onOpenSheet={o.setSheetOpen} />
+        <PlayerHud hud={hud} scenario={props.scenario} ww={ww} o={o} />
         {paused ? null : (
           <Popups
             spec={props.spec}
@@ -269,8 +272,10 @@ function usePlayInput(
       },
     },
   );
+  const newMeeting = useNewMeetings(ww.run, ww.modal?.t === "calendar");
   return useStartEntries({
     ww,
+    newMeeting,
     extra: props.menuEntries,
     set: { setMenu, setBigMap, setChatOpen, setPaused, setSheetOpen: o.setSheetOpen },
     blocked:
@@ -295,6 +300,8 @@ function useOverlayState(intro: boolean) {
   const [introOpen, setIntroOpen] = useState(intro);
   /** The day whose objectives popup is up (SCR-531). */
   const [briefDay, setBriefDay] = useState<number | undefined>(undefined);
+  /** The objective and task tracker is on screen (SCR-1030). */
+  const [shown, setShown] = useState(true);
   const openMap = (): void => {
     setMenu(undefined);
     setBigMap(true);
@@ -307,6 +314,7 @@ function useOverlayState(intro: boolean) {
     setSheetOpen(false);
   };
   return {
+    tracker: { shown, setShown },
     introOpen,
     setIntroOpen,
     /** A start-of-run or start-of-day popup is up: the clock waits. */
@@ -454,6 +462,8 @@ function Dialogs(p: {
 /** What the start menu's entries need from the Play screen. */
 interface StartEntryDeps {
   readonly ww: PlayWorkWeek;
+  /** A meeting invitation the player has not looked at (SCR-1031). */
+  readonly newMeeting: boolean;
   readonly extra: readonly StartMenuEntry[] | undefined;
   readonly blocked: boolean;
   readonly set: {
@@ -481,7 +491,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "tasks",
-      label: "Tasks",
+      label: ww.run ? `Tasks (${String(openTaskCount(ww.run.attempts.values()))})` : "Tasks",
       key: "T",
       enabled: ww.run !== undefined,
       run: () => {
@@ -492,6 +502,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       id: "calendar",
       label: "Calendar",
       key: "C",
+      mark: d.newMeeting ? "New meeting" : undefined,
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "calendar" });
@@ -1122,6 +1133,7 @@ function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
   readonly session: { current: GameSession | undefined };
+  readonly tracker: { readonly shown: boolean; readonly setShown: (on: boolean) => void };
 }): JSX.Element {
   const [showMap, setShowMap] = useState(true);
   const [firstPerson, setFirstPerson] = useState(false);
@@ -1178,6 +1190,7 @@ function Corner(props: {
           }}
           path={showMap ? "M3 5h18v14H3zM8 5v14M16 5v14" : "M3 5h18v14H3zM4 4l16 16"}
         />
+        <TrackerToggle {...props.tracker} />
       </div>
       <canvas
         ref={props.minimap}
@@ -1188,6 +1201,23 @@ function Corner(props: {
         aria-label="Minimap. Click to open the floor map."
       />
     </div>
+  );
+}
+
+/** Hides and shows the task tracker, as the minimap's button does the minimap (SCR-1030). */
+function TrackerToggle(props: {
+  readonly shown: boolean;
+  readonly setShown: (on: boolean) => void;
+}): JSX.Element {
+  return (
+    <IconButton
+      label={props.shown ? "Hide task tracker" : "Show task tracker"}
+      pressed={!props.shown}
+      onClick={() => {
+        props.setShown(!props.shown);
+      }}
+      path={props.shown ? "M4 6l2 2 3-3M12 7h8M4 16l2 2 3-3M12 17h8" : "M12 7h8M12 17h8M4 4l16 16"}
+    />
   );
 }
 
@@ -1773,22 +1803,33 @@ function logInteraction(
   recordInteraction(recap.stats, props.scenario, c, recap.now());
 }
 
-/** The avatar block at the top left, once the session is up. */
+/** The avatar block at the top left and the tracker under it, once the session is up. */
 function PlayerHud(props: {
   readonly hud: HudState | undefined;
   readonly scenario: Scenario | undefined;
-  readonly run: WorkWeekRun | undefined;
-  readonly onOpenSheet: (open: boolean) => void;
+  readonly ww: PlayWorkWeek;
+  readonly o: ReturnType<typeof useOverlayState>;
 }): JSX.Element | null {
+  const { run, setModal } = props.ww;
   if (!props.hud) return null;
   return (
-    <AvatarHud
-      player={playerCard(props.scenario)}
-      run={props.run}
-      onOpenSheet={() => {
-        props.onOpenSheet(true);
-      }}
-    />
+    <>
+      <AvatarHud
+        player={playerCard(props.scenario)}
+        run={run}
+        onOpenSheet={() => {
+          props.o.setSheetOpen(true);
+        }}
+      />
+      {run && props.o.tracker.shown ? (
+        <Tracker
+          run={run}
+          onOpen={() => {
+            setModal({ t: "tasks" });
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 

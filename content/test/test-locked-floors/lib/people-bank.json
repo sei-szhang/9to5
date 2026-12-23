@@ -27,6 +27,24 @@
         "hairColor": "#2b1b12",
         "face": "happy"
       }
+    },
+    {
+      "id": "mira",
+      "name": "Mira Chen",
+      "title": "Systems analyst",
+      "personalityId": "driver",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#8a8f98",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#3F7D6B",
+        "hair": true,
+        "hairColor": "#1b1b1b",
+        "face": "happy"
+      }
     }
   ]
 }

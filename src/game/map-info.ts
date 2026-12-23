@@ -1,5 +1,5 @@
 import { distance, type BuildingSpec, type Vec2 } from "../core";
-import type { AccessState } from "../workweek";
+import type { AccessState, PerkId, WorkWeekRun } from "../workweek";
 import {
   roomAt,
   type ConnectorZone,
@@ -18,6 +18,12 @@ import { roomTitle } from "./object-info";
  * walking coworker follows them.
  */
 
+/** What the session and the maps read from the run's perks (SCR-1300). */
+export type SessionPerks = Pick<
+  WorkWeekRun,
+  "hasPerk" | "perkLock" | "walkPace" | "teleportWait" | "useTeleport" | "hasEntered"
+>;
+
 /** What a popup is about. */
 export interface MapPoi {
   readonly kind: "room" | "door" | "link" | "person" | "computer" | "item";
@@ -33,7 +39,11 @@ export interface MapCommand {
   readonly target: Vec2;
   /** The stairs or elevator to take, when the command names one. */
   readonly via?: string;
-  /** The destination floor is known to be locked (SCR-204). */
+  /** The teleport perk the command uses (SCR-1300); unset for a walk. */
+  readonly teleport?: PerkId;
+  /** Why the button is locked, as its tooltip. */
+  readonly title?: string;
+  /** The destination floor is known to be locked (SCR-204), or a teleport cannot be used. */
   readonly disabled: boolean;
 }
 
@@ -64,6 +74,8 @@ export interface MapSources {
   readonly floorAccess: (
     floorId: string,
   ) => { readonly locked: boolean; readonly text: string } | undefined;
+  /** The run's perks, for the Teleport buttons. */
+  readonly perks?: SessionPerks | undefined;
   readonly person: (id: string) =>
     | {
         readonly name: string;
@@ -154,6 +166,7 @@ export function mapSources(game: {
   /** Task goals on every floor (SCR-1040). */
   readonly goals?: readonly MapMarker[];
   readonly person: MapSources["person"];
+  readonly perks?: SessionPerks | undefined;
 }): MapSources {
   const { floorId, discovery, access } = game;
   return {
@@ -166,6 +179,32 @@ export function mapSources(game: {
     explored: (roomId) => discovery.has(floorId, roomId),
     floorAccess: (id) => knownFloorAccess(discovery, access, id),
     person: game.person,
+    perks: game.perks,
+  };
+}
+
+/**
+ * A map popup's Teleport button for a teleport perk: ready, recharging, or locked with what
+ * unlocks it. Undefined when the run has no such perk to show.
+ */
+function teleportCommand(
+  perks: SessionPerks | undefined,
+  perk: PerkId,
+  floorId: string,
+  target: Vec2,
+): MapCommand | undefined {
+  const lock = perks?.perkLock(perk);
+  const has = perks?.hasPerk(perk) === true;
+  if (!perks || (!has && lock === undefined)) return undefined;
+  const wait = has ? Math.ceil(perks.teleportWait(perk)) : 0;
+  return {
+    id: `teleport:${perk}`,
+    label: wait > 0 ? `Teleport (${String(wait)} min)` : "Teleport",
+    floorId,
+    target,
+    teleport: perk,
+    ...(lock === undefined ? {} : { title: lock }),
+    disabled: !has || wait > 0,
   };
 }
 
@@ -182,7 +221,8 @@ export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | unde
     if (marker.kind === "person") return at("person", marker.id);
     if (marker.kind === "computer") return at("computer", marker.id);
     if (marker.kind === "item") return at("item", marker.id);
-    if (marker.kind === "meeting" || marker.kind === "goal") return at("room", marker.roomId);
+    if (marker.kind === "meeting" || marker.kind === "goal" || marker.kind === "treasure")
+      return at("room", marker.roomId);
     return at("door", marker.id.slice("access:".length));
   }
   const link = nearest(model.connectors, p, () => radiusM);
@@ -314,9 +354,27 @@ function roomInfo(
     title,
     lines: [...new Set(lines)],
     position,
-    commands: [command(s, s.floorId, position), ...links],
+    commands: [command(s, s.floorId, position), ...links, ...roomTeleports(s, room, position)],
   };
 }
+
+/** Back to work for the room with the player's computer, else Room hop for this floor's rooms. */
+function roomTeleports(s: MapSources, room: RoomInfo, position: Vec2): MapCommand[] {
+  if (s.markers.some((m) => m.kind === "computer" && m.roomId === room.id))
+    return teleports(teleportCommand(s.perks, "back-to-work", s.floorId, position));
+  if (s.floorId !== s.playerFloorId) return [];
+  // With the perk, only rooms the player has been in.
+  if (s.perks?.hasPerk("room-hop") === true && !s.perks.hasEntered(s.floorId, room.id)) return [];
+  return teleports(teleportCommand(s.perks, "room-hop", s.floorId, position));
+}
+
+/** Express pass: to this stairs or elevator, on a visited floor that is not locked. */
+function linkTeleports(s: MapSources, zone: ConnectorZone): MapCommand[] {
+  if (s.floorAccess(s.floorId)?.locked === true) return [];
+  return teleports(teleportCommand(s.perks, "express-pass", s.floorId, zone.arrival));
+}
+
+const teleports = (c: MapCommand | undefined): MapCommand[] => (c ? [c] : []);
 
 function doorInfo(s: MapSources, model: FloorModel, poi: MapPoi, door: DoorInfo): MapInfo {
   const rooms = door.roomIds.flatMap((id) => model.rooms.filter((r) => r.id === id));
@@ -358,7 +416,7 @@ function linkInfo(s: MapSources, poi: MapPoi, zone: ConnectorZone): MapInfo {
       ...servedLines(s, links),
     ],
     position: zone.position,
-    commands: [...links, command(s, s.floorId, zone.position)],
+    commands: [...links, command(s, s.floorId, zone.position), ...linkTeleports(s, zone)],
   };
 }
 
@@ -380,6 +438,11 @@ function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | un
       ...floorLines(s),
     ],
     position: marker.position,
-    commands: [command(s, s.floorId, marker.position)],
+    commands: [
+      command(s, s.floorId, marker.position),
+      ...(poi.kind === "computer"
+        ? teleports(teleportCommand(s.perks, "back-to-work", s.floorId, marker.position))
+        : []),
+    ],
   };
 }

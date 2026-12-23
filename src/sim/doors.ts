@@ -54,6 +54,8 @@ export class DoorStates {
   /** Open doors the player has not come near yet: they stay open until then. */
   private readonly held = new Set<string>();
   private version = 0;
+  /** Hold the door (SCR-1300): a door that opened stays open, also over a respawn. */
+  keep = false;
 
   private static key(floorId: string, doorId: string): string {
     return `${floorId}/${doorId}`;
@@ -78,6 +80,7 @@ export class DoorStates {
   /** Leaves a door open from the start: it closes only after the player came by and left. */
   holdOpen(floorId: string, doorId: string): void {
     const k = DoorStates.key(floorId, doorId);
+    if (this.keep && this.open.has(k)) return;
     this.open.add(k);
     this.held.add(k);
     this.version += 1;
@@ -93,6 +96,7 @@ export class DoorStates {
   }
 
   closeDoor(floorId: string, doorId: string): void {
+    if (this.keep) return;
     if (this.open.delete(DoorStates.key(floorId, doorId))) this.version += 1;
   }
 
@@ -112,6 +116,7 @@ export class DoorStates {
   }
 
   clear(): void {
+    if (this.keep) return;
     if (this.open.size > 0) this.version += 1;
     this.open.clear();
     this.held.clear();

@@ -3,7 +3,7 @@ import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
 export type MarkerKind =
-  "computer" | "item" | "person" | "meeting" | "goal" | "locked" | "unlocked";
+  "computer" | "item" | "person" | "meeting" | "goal" | "locked" | "unlocked" | "treasure";
 
 /** An interactable thing that can show up on the maps once its room has been explored. */
 export interface MapMarker {
@@ -187,6 +187,12 @@ export function drawMarkers(
       ctx.fillStyle = "#ffffff";
       drawDiamond(ctx, q, r * 0.45);
       ctx.fill();
+    } else if (m.kind === "treasure") {
+      // Treasure sense: a gold star.
+      ctx.fillStyle = "#ffb300";
+      drawStar(ctx, q, r * 1.4);
+      ctx.fill();
+      ctx.stroke();
     } else if (m.kind === "locked" || m.kind === "unlocked") {
       drawPadlock(ctx, q, r, m.kind === "locked");
     } else {
@@ -297,4 +303,15 @@ export function shownRooms(
   for (const d of model.geometry.doors)
     if (openDoorIds.has(d.door.id)) for (const r of d.roomIds) shown.add(r);
   return shown;
+}
+
+/** A five-pointed star path. */
+function drawStar(ctx: CanvasRenderingContext2D, [x, y]: Vec2, r: number): void {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i += 1) {
+    const a = (Math.PI * i) / 5 - Math.PI / 2;
+    const k = i % 2 === 0 ? r : r * 0.45;
+    ctx.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k);
+  }
+  ctx.closePath();
 }

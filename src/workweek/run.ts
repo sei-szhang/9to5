@@ -18,6 +18,7 @@ import {
   reputationHelpBoost,
   solveMost,
 } from "./help";
+import type { PerkId } from "./perks";
 import {
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
@@ -385,6 +386,8 @@ export interface Earning {
 export interface RunSnapshot {
   readonly inventory?: InventoryEntry[];
   readonly entered?: Set<string>;
+  readonly teleportReady?: Map<PerkId, number>;
+  readonly windUntil?: number;
   readonly picked?: Set<string>;
   readonly inbox: InboxMessage[];
   readonly offers: Map<string, Offer>;
@@ -506,6 +509,12 @@ function chainOrder(tasks: readonly TaskDefinition[]): TaskDefinition[] {
   for (const t of tasks) visit(t);
   return [...out];
 }
+
+/** Perk tuning (SCR-1300): the walking perks, and how long a teleport takes to recharge. */
+const BRISK_PACE = 1.1;
+const WIND_PACE = 1.25;
+const WIND_MINUTES = 30;
+const TELEPORT_COOLDOWN_MINUTES = 120;
 
 /** EP for the first time a room is entered, and for having entered every room of a floor (SCR-1075). */
 export const DISCOVERY_EP = { room: 1, floor: 5 } as const;
@@ -654,7 +663,10 @@ export class WorkWeekRun {
       helpCooldownHours === undefined
         ? DEFAULT_HELP_COOLDOWN_MINUTES
         : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
+    if (this.hasPerk("quick-recharge")) this.helpCooldownMinutes /= 2;
     this.reputation = variantRules.start?.reputation ?? files.rules.reputation.start;
+    if (this.hasPerk("first-impression"))
+      this.reputation = Math.min(files.rules.reputation.max, this.reputation + 10);
     this.social = { ...this.social, ...variantRules.start?.social } as Record<SocialAxis, number>;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
     this.access = new AccessState(
@@ -889,7 +901,7 @@ export class WorkWeekRun {
         o.source === "mail" &&
         o.task.id === taskId &&
         o.status === "open" &&
-        deadlineMinute(o.deadline) > this.now,
+        deadlineMinute(this.graced(o.deadline)) > this.now,
     );
   }
 
@@ -1076,18 +1088,88 @@ export class WorkWeekRun {
     if (report && !report.passed) for (const fn of this.checkInListeners) fn(report);
   }
 
-  /** Week minute at which help is ready again; 0 when it has not been used. */
-  helpReadyAt = 0;
+  /** Week minute at which every help charge is full again; 0 when none has been used. */
+  private helpFullAt = 0;
+  /** When each teleport perk is ready again, in week minutes. */
+  private readonly teleportReady = new Map<PerkId, number>();
+  /** Second wind lasts until this week minute. */
+  private windUntil = 0;
   /** Times help was used in this run. */
   helpUses = 0;
 
   /** Help cooldown in in-game minutes (the variant's `helpCooldownHours`, default 2 h). */
   readonly helpCooldownMinutes: number;
 
-  /** The help cooldown state: ready now, or minutes left. */
-  get help(): { readonly ready: boolean; readonly minutesLeft: number; readonly uses: number } {
-    const minutesLeft = Math.max(0, this.helpReadyAt - this.now);
-    return { ready: minutesLeft === 0, minutesLeft, uses: this.helpUses };
+  /** True when the run has this perk (SCR-1290). */
+  hasPerk(id: PerkId): boolean {
+    return this.variantRules.perks?.includes(id) ?? false;
+  }
+
+  /** The tooltip of a button that needs a perk this run could have had and does not. */
+  perkLock(id: PerkId): string | undefined {
+    const name = this.variantRules.lockedPerks?.[id];
+    return name === undefined ? undefined : `Unlocks with ${name} perk`;
+  }
+
+  /** How much faster the player walks: Brisk walk, and Second wind after a task. */
+  walkPace(): number {
+    const brisk = this.hasPerk("brisk-walk") ? BRISK_PACE : 1;
+    return brisk * (this.now < this.windUntil ? WIND_PACE : 1);
+  }
+
+  /** Game minutes until a teleport perk can be used again; 0 when it is ready. */
+  teleportWait(id: PerkId): number {
+    return Math.max(0, (this.teleportReady.get(id) ?? 0) - this.now);
+  }
+
+  /** Starts a teleport's cooldown; false when the run lacks the perk or it is recharging. */
+  useTeleport(id: PerkId): boolean {
+    if (!this.hasPerk(id) || this.teleportWait(id) > 0) return false;
+    const share = this.hasPerk("quick-recharge") ? 0.5 : 1;
+    this.teleportReady.set(id, this.now + TELEPORT_COOLDOWN_MINUTES * share);
+    this.changed();
+    return true;
+  }
+
+  /** Whether the player has been in a room this run. */
+  hasEntered(floorId: string, spaceId: string): boolean {
+    return this.entered.has(`${floorId}/${spaceId}`);
+  }
+
+  /** What a coworker has for the player today, whether or not it is on offer yet (Early word). */
+  todaysOffers(coworkerId: string): string[] {
+    const c = this.files.setup.coworkerPlacements.find((x) => x.id === coworkerId);
+    const today = c?.days[this.today().day % WEEKDAYS.length];
+    if (!today) return [];
+    const { offer, meetingOffer } = today;
+    const out: string[] = [];
+    if (offer?.type === "task") out.push(`task "${this.tasks.get(offer.taskId)?.title ?? ""}"`);
+    if (offer?.type === "conversation") out.push("work talk");
+    const meeting = meetingOffer && this.meeting(meetingOffer.meetingCandidateId);
+    if (meeting) out.push(`meeting "${meeting.title}"`);
+    return out;
+  }
+
+  /** Help charges the player can hold. */
+  get helpCharges(): number {
+    return this.hasPerk("two-in-the-tank") ? 2 : 1;
+  }
+
+  /**
+   * The help cooldown state: ready now, or minutes until it is. Charges refill one at a time, so
+   * with two of them help stays ready while one is left.
+   */
+  get help(): {
+    readonly ready: boolean;
+    readonly minutesLeft: number;
+    readonly uses: number;
+    readonly charges: number;
+  } {
+    const cd = this.helpCooldownMinutes;
+    const refilling = Math.max(0, this.helpFullAt - this.now);
+    const charges = this.helpCharges - Math.ceil(refilling / cd);
+    const minutesLeft = charges > 0 ? 0 : refilling - (this.helpCharges - 1) * cd;
+    return { ready: charges > 0, minutesLeft, uses: this.helpUses, charges: Math.max(0, charges) };
   }
 
   /** A hint about what to do next costs a help: false (nothing spent) while it cools down. */
@@ -1099,7 +1181,7 @@ export class WorkWeekRun {
   }
 
   private spendHelp(): void {
-    this.helpReadyAt = this.now + this.helpCooldownMinutes;
+    this.helpFullAt = Math.max(this.helpFullAt, this.now) + this.helpCooldownMinutes;
     this.helpUses += 1;
     const { day } = this.today();
     this.helpByDay.set(day, (this.helpByDay.get(day) ?? 0) + 1);
@@ -1123,7 +1205,12 @@ export class WorkWeekRun {
     const wrong = q.choices
       .filter((c) => c.id !== q.correctChoiceId && !t.eliminated[q.id]?.includes(c.id))
       .map((c) => c.id);
-    const hide = pickEliminations(wrong, this.rng(`help:${a.id}:${String(this.helpUses)}`));
+    const hide = pickEliminations(
+      wrong,
+      this.rng(`help:${a.id}:${String(this.helpUses)}`),
+      // Better hints grays three, always leaving the right one.
+      this.hasPerk("better-hints") ? 3 : undefined,
+    );
     t.eliminated[q.id] = [...(t.eliminated[q.id] ?? []), ...hide];
     this.spendHelp();
     this.changed();
@@ -1142,6 +1229,7 @@ export class WorkWeekRun {
       a.sudoku.board,
       solution,
       this.rng(`help:${a.id}:${String(this.helpUses)}`),
+      this.hasPerk("better-hints") ? 0.9 : undefined,
     );
     if (!isPractice(a)) this.spendHelp();
     this.changed();
@@ -1338,6 +1426,8 @@ export class WorkWeekRun {
       choices: this.choices,
       lowReputation: this.lowReputation,
       helpByDay: this.helpByDay,
+      teleportReady: this.teleportReady,
+      windUntil: this.windUntil,
       checkedIn: this.checkedIn,
       seenPictures: this.seenPictures,
       unlocked: new Set(this.access.unlocked),
@@ -1380,6 +1470,7 @@ export class WorkWeekRun {
     refill(this.choices, s.choices ?? new Map<string, string>());
     refill(this.lowReputation, s.lowReputation ?? new Map<number, number>());
     refill(this.helpByDay, s.helpByDay ?? new Map<number, number>());
+    this.restorePerks(s);
     reset(this.checkedIn, s.checkedIn ?? new Set<number>());
     reset(this.seenPictures, s.seenPictures ?? new Set<string>());
     this.access.restore(s.unlocked ?? []);
@@ -1387,6 +1478,13 @@ export class WorkWeekRun {
     this.lastStatus.clear();
     this.syncMeetings(false);
     this.changed();
+  }
+
+  /** Puts back the teleport cooldowns and Second wind. */
+  private restorePerks(s: RunSnapshot): void {
+    this.teleportReady.clear();
+    for (const [id, at] of s.teleportReady ?? []) this.teleportReady.set(id, at);
+    this.windUntil = s.windUntil ?? 0;
   }
 
   /** Puts back the rooms entered and collectibles picked up; the player's room is found again. */
@@ -1399,7 +1497,8 @@ export class WorkWeekRun {
   }
 
   /** Adds `delta` to Reputation within the rules' range, keeping the day's lowest value. */
-  private changeReputation(delta: number): void {
+  private changeReputation(change: number): void {
+    const delta = this.softened(change);
     const r = this.files.rules.reputation;
     const before = this.reputation;
     this.reputation = Math.max(r.min, Math.min(r.max, before + delta));
@@ -1407,6 +1506,17 @@ export class WorkWeekRun {
     this.lowReputation.set(day, Math.min(this.lowReputation.get(day) ?? before, this.reputation));
     const mark = markPassed(REPUTATION_MARKS, before, this.reputation);
     if (mark !== undefined) this.think({ topic: "reputation", mark });
+  }
+
+  /** A Reputation change as it lands: Thick skin halves a loss (SCR-1290). */
+  private softened(delta: number): number {
+    return delta < 0 && this.hasPerk("thick-skin") ? -Math.ceil(-delta / 2) : delta;
+  }
+
+  private newDayPerks(): void {
+    this.helpFullAt = 0;
+    this.windUntil = 0;
+    this.teleportReady.clear();
   }
 
   private rng(event: string): Rng {
@@ -1425,8 +1535,8 @@ export class WorkWeekRun {
   advance(day: number, minute: number): InboxMessage[] {
     const target = weekMinute(day, minute);
     if (target < this.now) return [];
-    // Help is ready again at the start of every day.
-    if (Math.floor(target / 1440) > Math.floor(this.now / 1440)) this.helpReadyAt = 0;
+    // Help and the teleports are ready again at the start of every day.
+    if (Math.floor(target / 1440) > Math.floor(this.now / 1440)) this.newDayPerks();
     this.now = target;
     const fresh = this.deliver(day, minute);
     this.expire();
@@ -1484,6 +1594,13 @@ export class WorkWeekRun {
     }
   }
 
+  /** A task's deadline as this run has it: Grace period adds 2 hours, up to 17:00. */
+  private graced(d: DayTime): DayTime {
+    if (!this.hasPerk("grace-period")) return d;
+    const at = Math.max(minutesOf(d.at), Math.min(DAY_END, minutesOf(d.at) + 120));
+    return { day: d.day, at: clockText(at) };
+  }
+
   /** Builds a delivered message and opens its offers. */
   private message(e: ScheduledEmail, day: number): InboxMessage {
     const text = this.files.scheduleBank.emails.find((t) => t.id === e.emailId);
@@ -1494,7 +1611,7 @@ export class WorkWeekRun {
       this.offers.set(o.id, {
         id: o.id,
         task,
-        deadline: o.deadline,
+        deadline: this.graced(o.deadline),
         source: "mail",
         origin: text?.sender ?? "",
         status: "open",
@@ -1811,9 +1928,10 @@ export class WorkWeekRun {
     const percent = v.step.odds[choiceId] ?? choice.reward.percent;
     const roll = this.rng(`roll:meeting:${id}/${v.step.prompt.id}/${choiceId}`).next();
     const won = roll * 100 < percent;
-    const delta = won ? choice.reward.reputation : choice.penalty.reputation;
+    const raw = won ? choice.reward.reputation : choice.penalty.reputation;
+    const delta = this.softened(raw);
     const before = this.reputation;
-    this.changeReputation(delta);
+    this.changeReputation(raw);
     const result = { choiceId, delta, won, percent };
     flow.answers[v.step.prompt.id] = result;
     this.choices.set(v.step.prompt.id, choiceId);
@@ -2029,7 +2147,15 @@ export class WorkWeekRun {
         ? sample(pool, a.selection.count, rng)
         : pool;
     const byId = new Map(this.files.triviaBank.questions.map((q) => [q.id, q]));
-    return { questions: ids.flatMap((id) => byId.get(id) ?? []), answers: {}, eliminated: {} };
+    const questions = ids.flatMap((id) => byId.get(id) ?? []);
+    const eliminated: Record<string, string[]> = {};
+    if (this.hasPerk("process-of-elimination")) {
+      for (const q of questions) {
+        const wrong = q.choices.filter((c) => c.id !== q.correctChoiceId).map((c) => c.id);
+        eliminated[q.id] = pickEliminations(wrong, this.rng(`perk:${task.id}:${q.id}`), 1);
+      }
+    }
+    return { questions, answers: {}, eliminated };
   }
 
   private pickPuzzle(
@@ -2241,6 +2367,7 @@ export class WorkWeekRun {
       this.finishObjectGame(a);
       return;
     }
+    if (this.hasPerk("second-wind")) this.windUntil = this.now + WIND_MINUTES;
     // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
     const reward = a.offer.task.reward;
     this.earnings.push({
@@ -2489,14 +2616,18 @@ export class WorkWeekRun {
     const existing = this.offers.get(key);
     if (existing) return existing;
     const task = this.tasks.get(entry.taskId);
-    if (!task || !this.gateOpen(entry.reputation) || deadlineMinute(entry.deadline) <= this.now)
+    if (
+      !task ||
+      !this.gateOpen(entry.reputation) ||
+      deadlineMinute(this.graced(entry.deadline)) <= this.now
+    )
       return undefined;
     // A chained task is not offered before the tasks it requires are finished (SCR-240).
     if (this.missingRequirements(task).length > 0) return undefined;
     const offer: Offer = {
       id: key,
       task,
-      deadline: entry.deadline,
+      deadline: this.graced(entry.deadline),
       source: "coworker",
       coworkerId: c.id,
       origin: this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? "",
@@ -2729,12 +2860,13 @@ export class WorkWeekRun {
     // Roll the reward chance (raised by help) on a stream of the run seed: reward, else penalty.
     const percent = this.oddsOf(c, conv.prompt)[choice.id] ?? choice.reward.percent;
     const won = this.rng(`roll:${key}:${choice.id}`).next() * 100 < percent;
-    const delta = won ? choice.reward.reputation : choice.penalty.reputation;
+    const raw = won ? choice.reward.reputation : choice.penalty.reputation;
+    const delta = this.softened(raw);
     this.talked.add(key);
     this.retired.add(conv.prompt.id);
     this.choices.set(conv.prompt.id, choice.id);
     const before = this.reputation;
-    this.changeReputation(delta);
+    this.changeReputation(raw);
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
     this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
@@ -2787,6 +2919,11 @@ export class WorkWeekRun {
   socialCount(coworkerId: string): number {
     return this.socialAwards.filter((a) => a.coworkerId === coworkerId && a.source === "test")
       .length;
+  }
+
+  /** Scored social questions per coworker in a run: one more with Networker. */
+  get socialCap(): number {
+    return SOCIAL_AWARD_CAP + (this.hasPerk("networker") ? 1 : 0);
   }
 
   /** True once today's chat with this coworker has been scored. */
@@ -2906,7 +3043,7 @@ export class WorkWeekRun {
   socialQuestion(coworkerId: string): AskedSocialQuestion | undefined {
     if (!this.files.setup.coworkerPlacements.some((c) => c.id === coworkerId)) return undefined;
     const n = this.socialCount(coworkerId);
-    if (n >= SOCIAL_AWARD_CAP) return undefined;
+    if (n >= this.socialCap) return undefined;
     return askSocialQuestion(
       socialQuestionsFor(
         this.files.socialQuestionBank?.questions ?? [],

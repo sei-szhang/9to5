@@ -1,0 +1,22 @@
+{
+  "format": "9to5-image-bank",
+  "version": 1,
+  "id": "test-collectibles-images",
+  "images": [
+    {
+      "id": "toy-gear",
+      "label": "Brass gear",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='17' fill='#E0A526' stroke='#8A5A00' stroke-width='9' stroke-dasharray='8 5'/><circle cx='32' cy='32' r='7' fill='#8A5A00'/></svg>"
+    },
+    {
+      "id": "toy-key",
+      "label": "Wind-up key",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='20' cy='32' r='12' fill='none' stroke='#C46A39' stroke-width='8'/><path d='M32 32h26M48 32v12M57 32v9' stroke='#C46A39' stroke-width='7' fill='none'/></svg>"
+    },
+    {
+      "id": "toy-mug",
+      "label": "Lost mug",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M14 18h28v26a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z' fill='#3D7EAA'/><path d='M42 24h5a9 9 0 0 1 0 18h-5' fill='none' stroke='#3D7EAA' stroke-width='6'/></svg>"
+    }
+  ]
+}

@@ -14,10 +14,14 @@ export function eliminationCount(wrongLeft: number): number {
 }
 
 /** Picks which of the still-visible wrong choice ids to hide. */
-export function pickEliminations(wrongIds: readonly string[], rng: Rng): string[] {
+export function pickEliminations(
+  wrongIds: readonly string[],
+  rng: Rng,
+  count = eliminationCount(wrongIds.length),
+): string[] {
   const pool = [...wrongIds];
   const out: string[] = [];
-  for (let n = eliminationCount(pool.length); n > 0; n -= 1) {
+  for (let n = Math.min(count, pool.length); n > 0; n -= 1) {
     out.push(...pool.splice(rng.int(0, pool.length - 1), 1));
   }
   return out;
@@ -41,15 +45,17 @@ export function boostedProbability(p: number, boost: number): number {
  * solution's value, the rest stay as they were, but at least one (and on small boards exactly
  * one) stays open so the player still finishes it. Correct entries are kept.
  */
-export function solveMost(board: Board, solution: Board, rng: Rng): Board {
+export function solveMost(
+  board: Board,
+  solution: Board,
+  rng: Rng,
+  share = SUDOKU_HELP_SHARE,
+): Board {
   const todo: [number, number][] = [];
   const n = solution.length;
   for (let r = 0; r < n; r += 1)
     for (let c = 0; c < n; c += 1) if (board[r]?.[c] !== solution[r]?.[c]) todo.push([r, c]);
-  const keep = Math.min(
-    todo.length,
-    Math.max(1, todo.length - Math.ceil(todo.length * SUDOKU_HELP_SHARE)),
-  );
+  const keep = Math.min(todo.length, Math.max(1, todo.length - Math.ceil(todo.length * share)));
   const fill = [...todo];
   for (let i = 0; i < keep; i += 1) fill.splice(rng.int(0, fill.length - 1), 1);
   const next = board.map((row) => [...row]);

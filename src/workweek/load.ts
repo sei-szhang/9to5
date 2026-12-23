@@ -26,6 +26,7 @@ const OPTIONAL_SLOTS: typeof SLOTS = [
   ["access", "9to5-access"],
   ["endings", "9to5-endings"],
   ["collectibles", "9to5-collectibles"],
+  ["perks", "9to5-perks"],
   ["decorationBank", "9to5-decoration-bank"],
   ["socialQuestionBank", "9to5-social-question-bank"],
   ["imageBank", "9to5-image-bank"],

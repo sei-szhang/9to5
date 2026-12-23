@@ -541,6 +541,22 @@ interpolation alpha, and the wrapper dropped the speed. The loop's unit tests ca
 directly and passed. The wrapper is gone, and `tools/smoke-speed.mjs` reads the clock's rate at
 Very fast and at Normal in the built game.
 
+## D-1340: How the first perks fit the run
+
+A scenario without a Perks element has every perk off, so existing scenarios play as before. Help
+charges are kept as the time at which all are full again, which with one charge is the old cooldown.
+Equipped perks live in the scenario's progress, not in the URL, so a reload keeps them. Perks are
+read into the run from the variant, so auto play's rehearsal plays with them too. Better hints acts
+on quiz and Sudoku help; minigame and Reputation question help are unchanged.
+
+## D-1350: How the movement, map and people perks fit the run
+
+Teleports recharge on the game clock and reset each morning, like Help. The Teleport button shows
+only where its perk applies, and locked only in a scenario that sells perks. Room hop needs the room
+entered before; Express pass needs the floor visited and not locked. Extra seconds give nothing to
+Coffee Run, whose length is the walk itself, and Inbox Sort shares the 5 seconds over its emails.
+Auto play's planner does not teleport; walking is never wrong, only slower.
+
 ## D-1390: Which unused code went
 
 The human asked for the unused importer and content-pack code to be removed. Removed: the `content`

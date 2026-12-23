@@ -24,7 +24,8 @@ export function HelpButton(props: {
     props.onAsking?.(open);
   };
   const h = props.free ? { ready: true, minutesLeft: 0 } : run.help;
-  const label = props.label ?? "Help";
+  const two = !props.free && run.helpCharges > 1;
+  const label = `${props.label ?? "Help"}${two && run.help.ready ? ` ×${String(run.help.charges)}` : ""}`;
   const cool = `${(run.helpCooldownMinutes / 60).toFixed(run.helpCooldownMinutes % 60 === 0 ? 0 : 1)} h`;
   if (asking && h.ready) {
     return (

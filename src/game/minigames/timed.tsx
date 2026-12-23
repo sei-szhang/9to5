@@ -126,6 +126,8 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
     answers: [] as (boolean | null)[],
     helped: false,
   }));
+  // Extra seconds are shared over the emails.
+  const each = (props.bonus ?? 0) / level.emails.length;
   const play = useGameSound();
   const file = (urgent: boolean | null, from = s): void => {
     const right = urgent === level.emails[from.answers.length]?.urgent;
@@ -147,7 +149,7 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
     s.started && !props.waiting && !props.over && s.answers.length < level.emails.length;
   useTicker(running, (dt) => {
     const t = s.t + dt;
-    if (t >= level.secondsPerEmail) file(null);
+    if (t >= level.secondsPerEmail + each) file(null);
     else set({ ...s, t });
   });
   useGameKeys(["ArrowLeft", "ArrowRight"], (k) => {
@@ -186,10 +188,21 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
       <TimerBar
         left={level.secondsPerEmail - s.t}
         total={level.secondsPerEmail}
+        bonus={each}
         label="for this email"
       />
     </>
   );
+}
+
+/** The time left of a level's limit, with the bonus of Extra seconds. */
+function LevelBar(props: {
+  readonly seconds: number;
+  readonly t: number;
+  readonly bonus: number | undefined;
+}): JSX.Element {
+  const { seconds, t, bonus = 0 } = props;
+  return <TimerBar left={seconds - t} total={seconds} bonus={bonus} label="left" />;
 }
 
 /** A marker sweeps a bar; staple while it is in the green zone. */
@@ -203,7 +216,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
   useTicker(running, (dt) => {
     const t = s.t + dt;
     set({ ...s, t });
-    if (t >= goal.seconds) props.done(s.times);
+    if (t >= goal.seconds + (props.bonus ?? 0)) props.done(s.times);
   });
   const play = useGameSound();
   const press = (): void => {
@@ -261,7 +274,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
       <button type="button" class="computer__button mg__big" onPointerDown={press}>
         {s.started ? "Staple!" : "Start"}
       </button>
-      <TimerBar left={goal.seconds - s.t} total={goal.seconds} label="left" />
+      <LevelBar seconds={goal.seconds} t={s.t} bonus={props.bonus} />
     </>
   );
 }
@@ -365,7 +378,8 @@ function useMemoryClock(
       }
     }
     set({ ...s, t, open, order, moved, misses });
-    if (t >= level.seconds && pairs > s.matched.length) props.done(s.matched.length, 1);
+    if (t >= level.seconds + (props.bonus ?? 0) && pairs > s.matched.length)
+      props.done(s.matched.length, 1);
   });
 }
 
@@ -403,7 +417,7 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
       play("good");
       const matched = [...s.matched, card(a)];
       set({ ...s, open: [], moved: [], matched });
-      if (matched.length === pairs) props.done(pairs, s.t / level.seconds);
+      if (matched.length === pairs) props.done(pairs, Math.min(1, s.t / level.seconds));
     } else {
       set({ ...s, open, moved: [] });
     }
@@ -446,7 +460,7 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
           );
         })}
       </div>
-      <TimerBar left={level.seconds - s.t} total={level.seconds} label="left" />
+      <LevelBar seconds={level.seconds} t={s.t} bonus={props.bonus} />
     </>
   );
 }

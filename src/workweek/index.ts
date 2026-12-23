@@ -4,6 +4,7 @@ export { bundledSchemas, checkDocument, latestVersion, schemaFor } from "./schem
 export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
 export * from "./package";
 export * from "./thoughts";
+export * from "./perks";
 export * from "./access";
 export { checkAccess, explorableRooms, type RoomRef } from "./access-check";
 export { collectiblesOf, collectibleSpot, completeSets } from "./collectibles";

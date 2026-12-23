@@ -37,6 +37,8 @@ export interface DayEndInfo {
   readonly dayEp: number;
   /** The run's PP so far. */
   readonly pp: number;
+  /** The bonus of a week just finished (SCR-1291); 0 on other days. */
+  readonly bonus?: number | undefined;
 }
 
 /** What a day end did to the EP bank (SCR-311), shown with the day's results. */
@@ -47,10 +49,19 @@ export interface EpBanking {
   /** Already banked for this day, in this run or an earlier one. */
   readonly before: number;
   readonly added: number;
+  /** The finish bonus banked with the last day. */
+  readonly bonus?: number | undefined;
 }
 
 /** The sentence about the EP bank in the day results. */
 export function bankingText(b: EpBanking, dayName: string): string {
+  const week = b.bonus
+    ? ` Week finished: a ${String(b.bonus)} EP bonus was added to your bank.`
+    : "";
+  return dayText(b, dayName) + week;
+}
+
+function dayText(b: EpBanking, dayName: string): string {
   const earned = `You earned ${String(b.earned)} EP on ${dayName}.`;
   if (b.before === 0) return `${earned} ${String(b.added)} EP added to your bank.`;
   const had = `${earned} ${String(b.before)} EP was already banked for this day, so`;
@@ -89,7 +100,8 @@ export function finishDay(
   // A run auto play had a hand in is not recorded.
   if (!run || run.autoplayed) return undefined;
   const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
-  return report?.({ day, dayEp, pp: run.pp });
+  const share = isLastDay(day) ? (run.variantRules.finishBonus ?? 0) : 0;
+  return report?.({ day, dayEp, pp: run.pp, bonus: Math.round(run.ep * share) });
 }
 
 /** Counts one AI reply on the run and on today's scorecard column. */

@@ -1,10 +1,12 @@
+import { PerkTree } from "./PerkTree";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { colorName, hairName, resolveLook, skinName, type PersonLookInput } from "../core";
 import {
   awardTotals,
   signed,
-  SOCIAL_AWARD_CAP,
+  offeredPerks,
+  type OfferedPerk,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   type WorkWeekRun,
@@ -73,7 +75,10 @@ export function CharacterSheet(props: {
   const { player, run, stats } = props;
   const [tab, setTab] = useState<SheetTab>("identity");
   const collects = (run?.collections().length ?? 0) > 0;
-  const tabs = SHEET_TABS.filter((t) => t.id !== "collectibles" || collects);
+  const perks = sellablePerks(run);
+  const tabs = SHEET_TABS.filter(
+    (t) => (t.id !== "collectibles" || collects) && (t.id !== "perks" || perks.length > 0),
+  );
   return (
     <AppWindow title="Me" label="Character sheet" class="charsheet" onClose={props.onClose}>
       <div class="ww-panel__body charsheet__body">
@@ -112,9 +117,15 @@ export function CharacterSheet(props: {
         ) : null}
         {tab === "collectibles" ? <CollectiblesTab run={run} images={props.images} /> : null}
         {tab === "npc" ? <InteractionLog log={stats.interactionLog()} /> : null}
+        {tab === "perks" ? <PerkTree perks={perks} lit={new Set(run?.variantRules.perks)} /> : null}
       </div>
     </AppWindow>
   );
+}
+
+/** The perks of the scenario's tree; none without a run or with perks off (SCR-1291). */
+function sellablePerks(run: WorkWeekRun | undefined): readonly OfferedPerk[] {
+  return run?.files.perks?.enabled ? offeredPerks(run.files.perks) : [];
 }
 
 /** The Identity tab: person attributes, EP, PP, the Reputation bar and social capital. */
@@ -167,7 +178,7 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
     return (
       <p class="charsheet__empty" data-testid="social-awards-empty">
         No social capital yet. Use Test social interaction in a coworker's dialog, up to{" "}
-        {SOCIAL_AWARD_CAP} times each. With an AI model, one chat a day with them also counts.
+        {run.socialCap} times each. With an AI model, one chat a day with them also counts.
       </p>
     );
   }
@@ -204,9 +215,10 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
   );
 }
 
-type SheetTab = "identity" | "stats" | "inventory" | "collectibles" | "npc";
+type SheetTab = "identity" | "stats" | "inventory" | "collectibles" | "npc" | "perks";
 const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
   { id: "identity", label: "Identity" },
+  { id: "perks", label: "Perks" },
   { id: "inventory", label: "Inventory" },
   { id: "collectibles", label: "Collectibles" },
   { id: "npc", label: "Encounters" },

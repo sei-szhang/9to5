@@ -1,3 +1,4 @@
+import type { PerkId } from "./perks";
 import { SOCIAL_AXIS_INFO, SOCIAL_MAX, SOCIAL_MIN, type SocialAxis } from "./social";
 import type {
   BonusGoal,
@@ -17,6 +18,10 @@ export interface VariantRules {
   readonly carryOver?: CarryOver | undefined;
   /** What the player thinks, when the avatars file says (SCR-854). */
   readonly thoughts?: Thoughts | undefined;
+  /** The perks the run has (SCR-1290). */
+  readonly perks?: readonly PerkId[] | undefined;
+  /** Share of a finished week's EP banked on top (SCR-1291). */
+  readonly finishBonus?: number | undefined;
 }
 
 /** Task titles and epic names by id, for objective texts. */

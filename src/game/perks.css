@@ -1,0 +1,73 @@
+/* The perk tree (SCR-1291). */
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.perks h4 {
+  margin: 0 0 0.25rem;
+}
+
+.perks__tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.perks__tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.perks__tier-name {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.perks__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border, #8886);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.perks__card:not(:disabled) {
+  cursor: pointer;
+}
+
+.perks__card.is-on {
+  border-width: 2px;
+  border-color: #2f9e63;
+  background: #2f9e6322;
+}
+
+.perks__card.is-locked {
+  opacity: 0.45;
+}
+
+.perks__name {
+  font-weight: 600;
+}
+
+.perks__text {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 34rem) {
+  .perks__tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .perks__tier.is-empty {
+    display: none;
+  }
+}

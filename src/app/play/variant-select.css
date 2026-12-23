@@ -187,3 +187,8 @@
     display: none;
   }
 }
+
+/* The perks to equip sit under the avatar and variant (SCR-1291). */
+.variants__perks {
+  grid-column: 1 / -1;
+}

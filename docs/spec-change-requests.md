@@ -2493,3 +2493,28 @@ without collectibles.
 - Change: the size budget for `9to5.html` goes from 25 MB to 35 MB, for now.
 - Reason: human request.
 - Impact on other modules / phases: only the build check.
+
+## SCR-1290: Perks bought with EP, set by a Perks element
+
+- Date / milestone: 2026-12-23 / perk tree.
+- Status: implemented.
+- Spec sections affected: 03-data-model.md, 04-scenario-format.md, 05-gameplay.md, schemas.
+- Change: a variant may name `config.perks` (`9to5-perks`). Perks are bought with banked EP,
+  equipped one per tier and change the run's rules. The first eight need no new controls in the
+  building; movement, map and coworker perks follow. A scenario without the element plays as
+  before. Progress keeps the perks owned and equipped, and the Data wipe removes them.
+- Reason: human request (design settled in the perk tree design doc).
+- Impact on other modules / phases: package and variant schemas, editor element list, Play.
+
+## SCR-1291: Perks column, tree popup and finish bonus; scenario settings dialog removed
+
+- Date / milestone: 2026-12-23 / perk tree.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md, 06-screens-and-editor.md.
+- Change: the Play table's Settings column becomes Perks. The dialog with Skills and Reset is gone;
+  EP, PP, collectibles and perks are wiped only in Settings > Data. The start popup equips perks and
+  the character sheet shows them. A finished week banks 20 % of its EP on top.
+- Reason: human request.
+- Impact on other modules / phases: progress of a scenario on disk is wiped by deleting its
+  `.progress.json`.
+

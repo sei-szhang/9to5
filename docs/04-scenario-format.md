@@ -53,7 +53,7 @@ content/user/my-office/
     variants.json            the variants (where and how a run plays, with which elements)
     avatars.json             the avatars (who the player can be)
     setup.json  furnishings.json  player-schedule-setup.json
-    gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json  collectibles.json
+    gameplay-rules.json  building-finishes.json  access.json  pictures.json  endings.json  collectibles.json  perks.json
     sounds.json
 ```
 
@@ -288,6 +288,15 @@ The setup's optional `minigameText` gives games the scenario's own words: entrie
 `title` (up to 40 characters) and `line` (up to 100). `"minigameLogo": true` shows the picture
 layout's `desktopImageId` behind the games too.
 
+### Perks
+
+A variant's `config.perks` names a `9to5-perks` file (`cfg/perks.json`): `enabled` (EP buys perks),
+`all` (with `enabled` false, everyone has every listed perk, `"enabled"`, or nobody does,
+`"disabled"`, the default), `finishBonus` (share of a finished week's EP banked on top, 0.2 when
+left out) and `perks` (entries of `id`, and optionally `name` and `costEp`; every perk when left
+out). Without the file a variant has no perks. A scenario can rename and reprice a perk; what it
+does is built in (doc 05 §2).
+
 ### Things of one day, hints and insights
 
 Three small options give players a reason to look around again (SCR-1061 to 1063):
@@ -501,6 +510,7 @@ is `variantsMeta` in `src/workweek/package.ts`.
 | `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A scenario needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a coworker, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
 | collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
+| perks.json | Optional. Whether EP buys perks, which ones and their prices | |
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan

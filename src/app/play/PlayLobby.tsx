@@ -2,10 +2,11 @@ import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { Volumes } from "../../game";
+import { offeredPerks } from "../../workweek";
 import type { ModalStore } from "../../ui";
-import { HoldButton, Tabs } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { avatarVoices } from "./hear-avatar";
+import { equip, PerkShop, perksConfigOf } from "./PerkShop";
 import { pickRandomPlay } from "./random-play";
 import { avatarCards, variantCards } from "./variant-cards";
 import { RANDOM, VariantSelect } from "./VariantSelect";
@@ -15,9 +16,6 @@ import {
   filterRows,
   folderById,
   packageOf,
-  resetEp,
-  resetPp,
-  resetFound,
   loadProgress,
   rowBadge,
   scenarioFilter,
@@ -153,7 +151,11 @@ function useVariantPopup(
             done(false);
           };
           return (
-            <VariantSelect
+            <Picker
+              storage={storage}
+              id={row.id}
+              pkg={pkg}
+              file={(name) => folder.files.get(name)}
               cards={cards}
               avatars={avatars}
               progress={progress}
@@ -172,6 +174,30 @@ function useVariantPopup(
       opening.current = false;
     });
   };
+}
+
+/** The start popup, remembering what is equipped as it is chosen (SCR-1291). */
+function Picker(
+  props: Omit<Parameters<typeof VariantSelect>[0], "perksOf" | "onEquip"> & {
+    readonly storage: StoragePort;
+    readonly id: string;
+    readonly pkg: Parameters<typeof perksConfigOf>[0];
+    readonly file: (name: string) => unknown;
+  },
+): JSX.Element {
+  const [progress, setProgress] = useState(props.progress);
+  return (
+    <VariantSelect
+      {...props}
+      progress={progress}
+      perksOf={(variant) => offeredPerks(perksConfigOf(props.pkg, props.file, variant))}
+      onEquip={(perk, offered) => {
+        const next = equip(progress, perk, offered);
+        setProgress(next);
+        void saveProgress(props.storage, props.id, next);
+      }}
+    />
+  );
 }
 
 /**
@@ -249,21 +275,27 @@ function RowCells(props: {
     e.preventDefault();
     props.onPlay(row);
   };
-  const openSettings = (): void => {
-    void modals.open({
-      title: `${row.name} settings`,
-      dismissResult: false,
-      render: () => (
-        <ScenarioSettings
-          variants={variants}
-          progress={progress}
-          onChange={(next) => {
-            void saveProgress(storage, row.id, next);
-            setProgress(next);
-          }}
-        />
-      ),
-    });
+  const folder = folderById(row.id);
+  const pkg = folder ? packageOf(folder) : undefined;
+  const perks = perksConfigOf(pkg, (name) => folder?.files.get(name));
+  const openPerks = (): void => {
+    if (!perks) return;
+    void loadProgress(storage, row.id).then((latest) =>
+      modals.open({
+        title: `Perks · ${row.name}`,
+        dismissResult: false,
+        render: () => (
+          <PerkShop
+            config={perks}
+            progress={latest}
+            onChange={(next) => {
+              void saveProgress(storage, row.id, next);
+              setProgress(next);
+            }}
+          />
+        ),
+      }),
+    );
   };
   return (
     <>
@@ -280,31 +312,21 @@ function RowCells(props: {
       <td class="scn-ep" data-label="EP">
         {variants.length > 0 ? String(progress.ep) : "–"}
       </td>
-      <SettingsCell row={row} onOpen={openSettings} />
+      <td data-label="Perks">
+        {perks ? (
+          <button
+            type="button"
+            class="ui-button"
+            aria-label={`Customize perks of ${row.name}`}
+            onClick={openPerks}
+          >
+            Customize
+          </button>
+        ) : (
+          "–"
+        )}
+      </td>
     </>
-  );
-}
-
-/** The ⚙ button; a scenario without variants has no settings. */
-function SettingsCell(props: {
-  readonly row: ScenarioSummary;
-  readonly onOpen: () => void;
-}): JSX.Element {
-  return (
-    <td data-label="Settings">
-      {props.row.variants.length > 0 ? (
-        <button
-          type="button"
-          class="ui-button"
-          aria-label={`Settings of ${props.row.name}`}
-          onClick={props.onOpen}
-        >
-          ⚙
-        </button>
-      ) : (
-        "–"
-      )}
-    </td>
   );
 }
 
@@ -323,96 +345,5 @@ function Record(props: {
       <span>{best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"}</span>
       {day > 0 ? <span>Furthest {WEEKDAYS[Math.min(day, WEEKDAYS.length) - 1]}</span> : null}
     </>
-  );
-}
-
-/**
- * The scenario settings dialog (round-3b 13): Skills (empty for now, EP will buy in-game skills
- * here) and Reset (EP and PP separately, each asking first).
- */
-function ScenarioSettings(props: {
-  readonly variants: ScenarioSummary["variants"];
-  readonly progress: ScenarioProgress;
-  readonly onChange: (next: ScenarioProgress) => void;
-}): JSX.Element {
-  const [progress, setProgress] = useState(props.progress);
-  const [tab, setTab] = useState("skills");
-  const apply = (next: ScenarioProgress): void => {
-    setProgress(next);
-    props.onChange(next);
-  };
-  return (
-    <div class="scn-settings">
-      <Tabs
-        label="Scenario settings"
-        selected={tab}
-        onSelect={setTab}
-        tabs={[
-          {
-            id: "skills",
-            label: "Skills",
-            content: (
-              <p class="muted">
-                Nothing to spend EP on yet. Skills you buy with EP, which change how you play, will
-                appear here. You have {String(progress.ep)} EP banked.
-              </p>
-            ),
-          },
-          {
-            id: "reset",
-            label: "Reset",
-            content: <ResetTab variants={props.variants} progress={progress} onApply={apply} />,
-          },
-        ]}
-      />
-    </div>
-  );
-}
-
-/** The Reset tab: EP and PP are reset separately, each by holding its button. */
-function ResetTab(props: {
-  readonly variants: ScenarioSummary["variants"];
-  readonly progress: ScenarioProgress;
-  readonly onApply: (next: ScenarioProgress) => void;
-}): JSX.Element {
-  const { progress } = props;
-  const best = props.variants
-    .map((v) => `${v.name} ${String(progress.best[v.id]?.pp ?? "–")}`)
-    .join(", ");
-  return (
-    <div>
-      <p>
-        EP in the bank: <strong>{String(progress.ep)}</strong>. Best PP: {best}.
-      </p>
-      <p>
-        Reset EP empties the bank, so every day can earn its EP again. Reset PP clears every best PP
-        and furthest day.
-      </p>
-      <p>
-        <HoldButton
-          onHold={() => {
-            props.onApply(resetEp(progress));
-          }}
-        >
-          Reset EP
-        </HoldButton>{" "}
-        {progress.found ? (
-          <HoldButton
-            onHold={() => {
-              props.onApply(resetFound(progress));
-            }}
-          >
-            Reset collectibles
-          </HoldButton>
-        ) : null}{" "}
-        <HoldButton
-          onHold={() => {
-            props.onApply(resetPp(progress));
-          }}
-        >
-          Reset PP
-        </HoldButton>
-      </p>
-    </div>
   );
 }

@@ -540,3 +540,11 @@ The game speed setting had no effect: the session wrapped `FixedStepLoop.frame` 
 interpolation alpha, and the wrapper dropped the speed. The loop's unit tests called the loop
 directly and passed. The wrapper is gone, and `tools/smoke-speed.mjs` reads the clock's rate at
 Very fast and at Normal in the built game.
+
+## D-1340: How the first perks fit the run
+
+A scenario without a Perks element has every perk off, so existing scenarios play as before. Help
+charges are kept as the time at which all are full again, which with one charge is the old cooldown.
+Equipped perks live in the scenario's progress, not in the URL, so a reload keeps them. Perks are
+read into the run from the variant, so auto play's rehearsal plays with them too. Better hints acts
+on quiz and Sudoku help; minigame and Reputation question help are unchanged.

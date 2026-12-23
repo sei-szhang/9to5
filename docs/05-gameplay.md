@@ -57,7 +57,29 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 | Social capital | Four axes −100…+100, starting 0 or the variant's `start.social`, plus the avatar's adjustment | No |
 
 **EP bank:** at each day end only the EP above the most ever banked for that variant's same day is
-added. The results show earned, already banked and added. There is nothing to spend EP on yet.
+added. The results show earned, already banked and added. EP is spent on [perks](#perks).
+
+### Perks
+
+A variant's Perks element (doc 04) turns perks on and lists them. A perk is bought with banked EP
+for the whole scenario, refunded in full between runs, and equipped one per tier in the start popup;
+the choice is remembered and fixed for the run. The character sheet's **Perks** tab shows the tree
+with the run's perks lit. Finishing Friday banks a bonus, 20 % of the run's EP unless the scenario
+says otherwise, counted only above the variant's best bonus. With perks off, a run has all of the
+listed perks or none, as the scenario says; none is the default.
+
+| Perk | Tier | Effect |
+|---|---|---|
+| Process of elimination | 1 | One wrong quiz answer starts grayed out; Help grays others |
+| Grace period | 1 | Task offers get 2 more game hours, never past 17:00 |
+| Two in the tank | 1 | Two Help charges, refilling one at a time; both full each morning |
+| First impression | 1 | Starting Reputation +10 |
+| Quick recharge | 2 | Help's cooldown is halved |
+| Better hints | 3 | Help grays three quiz answers and fills 90 % of a Sudoku's open cells |
+| Thick skin | 3 | Reputation losses are halved, rounded up |
+| Networker | 3 | Four scored social questions per coworker instead of three |
+
+Default prices are 25, 50 and 100 EP for tiers 1 to 3.
 
 ## 3. The computer
 
@@ -315,8 +337,8 @@ A found item is recorded at once in the scenario's records, across runs, variant
 if the run is abandoned. The popup marks a first-ever find apart from a refind. The character
 sheet's Collectibles tab (only where the scenario has collectibles) shows each set with a bar and one place per item: a hint until it is found, then
 its picture and flavor text ("Found before" when not picked up in this run). The Play lobby's
-Collectibles column counts found of total. Resetting a scenario's collectibles (its Settings, or
-Settings > Data for browser progress) clears the record.
+Collectibles column counts found of total. Resetting a scenario's collectibles (Settings > Data, for browser
+progress) clears the record.
 
 **Discovery.** Entering a room for the first time in a run pays 1 EP and entering the last room of a
 floor 5 EP more; the start room pays nothing. EP counts as other EP does: a repeated day banks only

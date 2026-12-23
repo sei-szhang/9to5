@@ -194,6 +194,13 @@ export const FORMATS: readonly FormatInfo[] = [
     about: "things hidden in the building to find",
   },
   {
+    format: "9to5-perks",
+    label: "Perks",
+    group: "manifest",
+    depends: [],
+    about: "perks bought with EP, and their prices",
+  },
+  {
     format: "9to5-endings",
     label: "Endings",
     group: "manifest",
@@ -224,6 +231,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-access",
       "9to5-endings",
       "9to5-collectibles",
+      "9to5-perks",
     ],
     about: "the ways to play: job, intro, start room, elements",
   },

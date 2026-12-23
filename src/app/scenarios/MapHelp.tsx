@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { HelpMark, type ModalStore } from "../../ui";
+import { HelpMark, ZoomImage, type ModalStore } from "../../ui";
 import scenarioMap from "../../../docs/spec/scenario-map.md?raw";
 import { Markdown } from "../manual/Markdown";
 import diagram from "./diagrams/scenario-map.svg";
@@ -8,8 +8,8 @@ import diagram from "./diagrams/scenario-map.svg";
 function mapDiagram(): JSX.Element {
   return (
     <div class="scn-map__scroll">
-      <img
-        class="scn-map__diagram"
+      <ZoomImage
+        imageClass="scn-map__diagram"
         src={diagram}
         alt="Which Blueprint, Manifest and Library tabs use names from which others"
       />

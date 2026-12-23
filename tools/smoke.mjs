@@ -146,7 +146,7 @@ try {
   const helpTitle = computer.getByTestId("help-title");
   await helpTitle.getByText("Objective and flow").waitFor({ timeout: TIMEOUT });
   await shot("3-help-app");
-  await computer.getByTestId("help-app").getByRole("button", { name: "Next" }).click();
+  await computer.getByTestId("help-app").getByRole("button", { name: "Next", exact: true }).click();
   await helpTitle.getByText("The screen").waitFor({ timeout: TIMEOUT });
   await shot("3-help-screen");
   await computer.getByTestId("help-app").getByRole("button", { name: "Back" }).click();

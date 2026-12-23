@@ -48,6 +48,7 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
 |---|---|
 | Button | 36 px (small 28), 1 px strong-line border, radius 4, 14 px medium; primary filled accent; danger red outline; ghost borderless |
 | Hold button | For what cannot be undone (delete, reset): acts after 1 s held by pointer, touch, Space or Enter, a tint filling it left to right; let go earlier and it shows "Hold" and does nothing |
+| Zoomable picture | Every picture that carries information (screenshot, diagram, picture to read): a tap fills the screen with it on white, another tap or a pinch looks closer, × or Esc closes only the picture. Icons, portraits and backgrounds do not |
 | Tabs | Text tabs over a 1 px rule; selected bold with a 3 px accent underline |
 | Segmented | Joined options; selected soft accent with a 3 px accent inset bottom |
 | Switch | 40 × 22 px pill, accent when on |

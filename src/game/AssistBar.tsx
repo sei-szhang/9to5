@@ -1,6 +1,6 @@
 /** Auto play and Hint on the task list (docs/autoplay.md). */
 import { createContext, type JSX } from "preact";
-import { useContext } from "preact/hooks";
+import { useContext, useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
 import { HelpButton } from "./HelpButton";
 
@@ -17,21 +17,68 @@ export interface Assist {
 /** Set by the Play screen; without it the task list has no auto play or Hint. */
 export const AssistContext = createContext<Assist | undefined>(undefined);
 
+/**
+ * Starts and stops auto play. The first start of a run asks first, since the run is not recorded
+ * from then on; taking the wheel again does not ask.
+ */
+function AutoPlayButton(props: {
+  readonly run: WorkWeekRun;
+  readonly assist: Assist;
+}): JSX.Element {
+  const { run, assist } = props;
+  const [asking, setAsking] = useState(false);
+  if (asking) {
+    return (
+      <div class="ww-help__confirm" role="alertdialog" aria-label="Confirm auto play">
+        <p>
+          <strong>Use auto play?</strong> EP and PP from this run will not be recorded.
+        </p>
+        <button
+          type="button"
+          class="computer__button ww-offer__accept"
+          data-testid="auto-play-confirm"
+          onClick={() => {
+            setAsking(false);
+            assist.toggle();
+          }}
+        >
+          Auto play
+        </button>{" "}
+        <button
+          type="button"
+          class="computer__button"
+          onClick={() => {
+            setAsking(false);
+          }}
+        >
+          Cancel
+        </button>
+      </div>
+    );
+  }
+  return (
+    <button
+      type="button"
+      class="computer__button"
+      data-testid="auto-play"
+      title="Plays for you until you move or click."
+      onClick={() => {
+        if (assist.active || run.autoplayed) assist.toggle();
+        else setAsking(true);
+      }}
+    >
+      {assist.active ? "Stop auto play" : "Auto play"}
+    </button>
+  );
+}
+
 /** The auto play and Hint buttons. */
 export function AssistBar(props: { readonly run: WorkWeekRun }): JSX.Element | null {
   const assist = useContext(AssistContext);
   if (!assist) return null;
   return (
     <div class="ww-assist">
-      <button
-        type="button"
-        class="computer__button"
-        data-testid="auto-play"
-        title="Plays for you until you move or click. The run then earns no EP."
-        onClick={assist.toggle}
-      >
-        {assist.active ? "Stop auto play" : "Auto play (no EP)"}
-      </button>
+      <AutoPlayButton run={props.run} assist={assist} />
       <HelpButton
         run={props.run}
         active={!assist.active}

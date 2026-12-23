@@ -61,7 +61,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "Press T for your tasks. A coworker who gave one offers Start now.",
       "Stuck? Use help, or Hint on the task list. Both cool down.",
-      "Auto play on the task list plays for you, but earns no EP.",
+      "Auto play in Tasks plays for the objectives. Nothing is recorded.",
       "Epics are task chains: finish one step to open the next.",
     ],
     diagram: "tasks",

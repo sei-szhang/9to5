@@ -545,7 +545,7 @@
       "connections": [
         {
           "id": "f1-door-office-west",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             4,
             6
@@ -676,7 +676,7 @@
         },
         {
           "id": "f1-door-storage",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             26.5,
             8

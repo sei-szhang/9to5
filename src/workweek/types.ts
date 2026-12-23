@@ -94,6 +94,8 @@ export interface CoworkerPlacement {
   }[];
   /** Walks around the floor; omitted = stays at `at` all day (SCR-110). */
   readonly walk?: CoworkerWalk;
+  /** Strolls about their own room now and then instead of standing still (SCR-976). */
+  readonly wander?: boolean;
   /** Greets the player once a day (SCR-170); needs a greeting pool for their personality. */
   readonly greets?: boolean;
 }
@@ -250,6 +252,10 @@ export interface BuildingFinishes {
   readonly decorationBank?: string;
   readonly defaultPresetId?: string;
   readonly proceduralWindows?: boolean;
+  /** Color of every door leaf without one of its own (SCR-975). */
+  readonly defaultDoorColor?: string;
+  /** Door leaves with their own color, by blueprint connection id. */
+  readonly doorColors?: readonly { readonly connectionId: string; readonly color: string }[];
   /** Windows set by hand on a room's exterior wall (SCR-180). */
   readonly windows?: readonly ManualWindow[];
   readonly roomOverrides?: readonly {

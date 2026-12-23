@@ -577,7 +577,7 @@
         },
         {
           "id": "f1-door-kitchen",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             11.5,
             5
@@ -629,7 +629,7 @@
         },
         {
           "id": "f1-door-workshop",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             9,
             14
@@ -1368,7 +1368,7 @@
         },
         {
           "id": "f2-door-care",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             21,
             8.5
@@ -1381,7 +1381,7 @@
         },
         {
           "id": "f2-door-playroom",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             10,
             14
@@ -2012,7 +2012,7 @@
         },
         {
           "id": "f3-door-library",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             5,
             8.5

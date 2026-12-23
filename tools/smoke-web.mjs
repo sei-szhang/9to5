@@ -93,20 +93,25 @@ const shown = async (page) => ({
   ),
 });
 
-/** With sound blocked: Play is shown, and each way of starting works; Pause then stays. */
+/**
+ * With sound blocked: a click or key press on the welcome screen starts the music (SCR-1380). A
+ * link straight to a screen shows Play, which starts it. Pause then stays.
+ */
 async function blocked(address, name) {
   const key = (page) => page.getByRole("button", { name: /^(Play|Pause) music$/ });
   for (const how of ["a click", "a key press", "the Play key"]) {
     const context = await browser.newContext();
     const page = await context.newPage();
-    await page.goto(address);
+    const direct = how === "the Play key";
+    await page.goto(direct ? `${address}#/about` : address);
     // No query before the game has tried to play: Playwright's queries count as a user's gesture,
     // which would let it.
     await page.waitForTimeout(3000);
-    check(
-      await until(async () => (await shown(page)).key === "Play music"),
-      `${name}: blocked music shows Play`,
-    );
+    if (direct)
+      check(
+        await until(async () => (await shown(page)).key === "Play music"),
+        `${name}: blocked music shows Play`,
+      );
     if (how === "a click") await page.getByRole("heading", { level: 1 }).click();
     else if (how === "a key press") await page.keyboard.press("Tab");
     else await key(page).click();

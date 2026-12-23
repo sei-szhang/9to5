@@ -73,7 +73,15 @@ const shot = async (name) => {
 try {
   await begin("menu");
   await page.goto(PAGE_URL);
-  await page.getByRole("heading", { level: 1 }).waitFor({ timeout: TIMEOUT });
+  // The welcome screen comes first; a key press or a click goes on (SCR-1380).
+  const welcome = page.getByRole("button", { name: /to start$/ });
+  await welcome.waitFor({ timeout: TIMEOUT });
+  await shot("0-welcome");
+  await page.keyboard.press("Enter");
+  await page.locator('a[href="#/play"]').first().waitFor({ timeout: TIMEOUT });
+  await page.reload();
+  await welcome.click();
+  await page.locator('a[href="#/play"]').first().waitFor({ timeout: TIMEOUT });
   await shot("1-menu");
 
   await begin("play lobby");

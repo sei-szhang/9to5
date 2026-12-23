@@ -2630,3 +2630,59 @@ paused is not started again.
   key stored before this change stays stored, with the box ticked.
 - Reason: human request.
 - Impact on other modules / phases: none; the settings version is unchanged.
+
+## SCR-1410: Social questions look like quiz questions
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (social capital).
+- Change: a social question is laid out like a quiz question (bold question, lettered full-width
+  choices). After answering, the question stays with the pick marked and the reply under it. Neither
+  answer is marked right or wrong, and no ranges are shown.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1411: Test scenarios ask for as little walking as possible
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md ("Test scenarios").
+- Change: in the "Test: …" scenarios the people, objects and rewards a feature needs are in the
+  starting room, unless leaving it is the feature (locked doors and floors, floor changes, walking
+  coworkers, meetings). Both variants of Test: Objectives start in the west office.
+- Reason: human asked.
+- Impact on other modules / phases: shipped content only.
+
+## SCR-1412: View buttons at the very top, room name in the minimap frame
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (camera), 09-ui-style-guide.md (HUD).
+- Change: the top right buttons sit at the top edge. The room name moves from above them to the
+  bottom of the minimap frame; with the minimap hidden it stays under the buttons.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1330: Auto play also works on a social goal beside a Reputation goal
+
+- Date / milestone: 2026-12-23 / difficulty measuring.
+- Status: implemented.
+- Spec sections affected: spec/autoplay.md.
+- Change: on an "any N" day, when a goal being worked on is Reputation, the easiest social goal left
+  is worked on too.
+- Reason: Reputation comes from a few rolled answers. When they ran out short of the target, auto play
+  chatted with nobody and failed Launch Week's Thursday in some runs.
+- Impact on other modules / phases: auto play and hints only.
+
+## SCR-1380: A welcome screen before the main menu
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: doc 06 §1
+- Change: opening the game at the main menu first shows "Welcome to Nine to Five" over a picture of
+  the Launch Week team. Any click, tap or key goes on to the menu, and so starts the menu music;
+  Escape, modifier keys and browser shortcuts do nothing. It shows once per load: a link to another
+  screen or to a scenario skips it, and returning to the menu does not show it again.
+- Reason: human request. A browser blocks sound until the first click or key, so this makes the music
+  start the same way every time.
+- Impact on other modules / phases: the app shell only; browser scripts that open the menu go past it.

@@ -18,6 +18,7 @@ project used, where to see each one, and what is new when AI does the work.
 5. [One gate for every change](#5-one-gate-for-every-change)
 6. [Plan for parallel work](#6-plan-for-parallel-work)
 7. [Use it responsibly](#7-use-it-responsibly)
+8. [Security](#8-security)
 
 **Novel uses of AI**
 
@@ -94,7 +95,7 @@ work.
 ## 5. One gate for every change
 
 - Short-lived branches, pull requests, squash merges, no direct pushes to the main branch.
-- Every pull request runs [CI](../spec/10-quality-testing-ci.md): lint, format, types, module boundaries,
+- Every pull request runs [CI](../spec/10-quality-testing-ci.md): dependency audit, lint, format, types, module boundaries,
   tests in 3 parallel shards, size budget, build and smoke test. The same checks run locally with
   one command.
 - Merges to main add static analysis (CodeQL), a software bill of materials and a build report.
@@ -119,7 +120,42 @@ Of 328 pull-request CI runs, 279 passed, 25 failed and 24 were cancelled by a ne
   harm; no real person without their consent; real building data goes only to an AI model approved
   for its classification. The AI prompts built into the app repeat the first two rules.
 - **Synthetic data only** in the repository. Real floor plans stay on the user's machine.
-- **Imported files are untrusted:** checked against schemas, with text never inserted as HTML.
+
+## 8. Security
+
+The game has no server and no accounts. What needs care is content written by someone else (a
+scenario, often by an AI), the replies of a language model, the player's API key, and the code and
+packages the game is built from.
+
+**In the game**
+
+- **Scenario files are untrusted.** They are checked against schemas before play, and unknown fields
+  are refused. Files have size limits, a 3D model must hold all of its own data and is loaded without
+  network access, and pictures are only ever drawn as pictures.
+- **Text is shown as text.** Nothing from a scenario or a model reply is inserted as HTML, and the
+  built page has a Content Security Policy that loads no outside scripts.
+- **Model replies are untrusted too.** A score is accepted only in its exact format and is held to
+  set ranges. Prompts never include the API key, and a scenario can't choose where requests go.
+- **The API key stays on the player's device.** It is sent only to the endpoint the player enters,
+  left out of logs and exports, and stored only when the player ticks **Remember key on this device**.
+
+**In the repository**
+
+| Check | When |
+| --- | --- |
+| `npm audit` of the packages the game ships with, high severity and above | Every pull request and merge |
+| CodeQL static analysis | Every merge to main; it reports and does not block |
+| Software bill of materials (CycloneDX) | Every merge to main |
+| GitHub secret scanning and push protection | Continuously, and on each push |
+| Dependency graph, Dependabot alerts and malware alerts | Continuously |
+
+**How AI was used.** A thread of its own reviewed the code, then tried the likely weaknesses on the
+built game with harmless sample files before anything was fixed. Reading the code alone was not
+treated as proof.
+
+**What this does not cover.** Text in a scenario, or typed by the player, can still sway a language
+model into scoring a chat too kindly. A remembered key is not encrypted. No independent security
+expert has reviewed the project.
 
 ---
 

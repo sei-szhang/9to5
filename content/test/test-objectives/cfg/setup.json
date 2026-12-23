@@ -8,10 +8,10 @@
       "id": "devon-at-office",
       "personId": "devon",
       "floorId": "f1-floor",
-      "spaceId": "f1-team-room",
+      "spaceId": "f1-office-west",
       "at": [
-        18.5,
-        3
+        2,
+        4.6
       ],
       "ambientPoolId": "office-ambient",
       "days": [
@@ -56,10 +56,10 @@
       "id": "mira-at-office",
       "personId": "mira",
       "floorId": "f1-floor",
-      "spaceId": "f1-team-room",
+      "spaceId": "f1-office-west",
       "at": [
-        21.5,
-        3.5
+        6,
+        4.6
       ],
       "ambientPoolId": "review-ambient",
       "days": [

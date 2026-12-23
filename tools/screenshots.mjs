@@ -98,6 +98,7 @@ async function open(viewport = { width: 1100, height: 660 }) {
   const page = await context.newPage();
   page.setDefaultTimeout(TIMEOUT);
   await page.goto(PAGE_URL);
+  await page.getByRole("button", { name: /to start$/ }).click();
   await page.getByRole("heading", { level: 1 }).waitFor();
   return page;
 }

@@ -6,7 +6,7 @@
     {
       "id": "fetch-parcel",
       "title": "Bring the parcel to Mira",
-      "description": "Pick up the parcel from the shelf in the west office and take it to Mira in the team room.",
+      "description": "Pick up the parcel from the shelf in the west office and take it to Mira across the office.",
       "difficulty": "easy",
       "activity": {
         "type": "fetch",

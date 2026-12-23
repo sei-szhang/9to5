@@ -186,8 +186,8 @@
       "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        1,
-        1
+        0.7,
+        0.7
       ]
     },
     {
@@ -197,96 +197,96 @@
       "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        6.8,
-        1
+        0.7,
+        1.9
       ]
     },
     {
       "id": "obj-cable-connect",
       "furnishingId": "game-cable-connect",
       "floorId": "f1-floor",
-      "spaceId": "f1-office-east",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        9.2,
-        0.8
+        0.7,
+        3.1
       ]
     },
     {
       "id": "obj-stapler-timing",
       "furnishingId": "game-stapler-timing",
       "floorId": "f1-floor",
-      "spaceId": "f1-office-east",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        14.8,
-        4.8
+        0.7,
+        4.3
       ]
     },
     {
       "id": "obj-spreadsheet-sum",
       "furnishingId": "game-spreadsheet-sum",
       "floorId": "f1-floor",
-      "spaceId": "f1-team-room",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        17,
-        4.6
+        2.2,
+        0.7
       ]
     },
     {
       "id": "obj-meeting-memory",
       "furnishingId": "game-meeting-memory",
       "floorId": "f1-floor",
-      "spaceId": "f1-team-room",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        22.6,
-        1
+        5.8,
+        0.7
       ]
     },
     {
       "id": "obj-copier-jam",
       "furnishingId": "game-copier-jam",
       "floorId": "f1-floor",
-      "spaceId": "f1-copy",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        34.5,
-        12.8
+        7.3,
+        0.7
       ]
     },
     {
       "id": "obj-coffee-run",
       "furnishingId": "game-coffee-run",
       "floorId": "f1-floor",
-      "spaceId": "f1-lobby",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        30.4,
-        1
+        7.3,
+        1.9
       ]
     },
     {
       "id": "obj-spot-the-typo",
       "furnishingId": "game-spot-the-typo",
       "floorId": "f1-floor",
-      "spaceId": "f1-lobby",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        34.6,
-        1
+        7.3,
+        3.1
       ]
     },
     {
       "id": "obj-calendar-tetris",
       "furnishingId": "game-calendar-tetris",
       "floorId": "f1-floor",
-      "spaceId": "f1-lobby",
+      "spaceId": "f1-office-west",
       "yawDeg": 0,
       "at": [
-        32.5,
-        0.6
+        7.3,
+        4.3
       ]
     }
   ]

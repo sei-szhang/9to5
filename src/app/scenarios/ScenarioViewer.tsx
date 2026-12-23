@@ -11,12 +11,12 @@ import {
 } from "../plans/BlueprintPanel";
 import { hrefFor, playHref } from "../router";
 import { navGuard } from "../leave-guard";
-import { AVATARS_FORMAT, isPackageFile } from "../../workweek";
+import { AVATARS_FORMAT, gameLabel, isPackageFile, SHARED_BANKS } from "../../workweek";
 import { layoutFiles, type ScenarioSummary } from "./analyze";
 import { AiPane } from "./AiPane";
-import { byGame, dependenciesOf, peekFormat, PUZZLE_BANK, tabLabels } from "./formats";
+import { byGame, dependenciesOf, peekFormat, peekGame, PUZZLE_BANK, tabLabels } from "./formats";
 import { AvatarEditor } from "./visual/AvatarEditor";
-import { PuzzlePreviewTab, SharedLevelsTab } from "./PuzzlePreviewTab";
+import { BuiltInPreviewTab, PuzzlePreviewTab } from "./PuzzlePreviewTab";
 import { checkVersions, type VersionProblem } from "./versions";
 import { JsonFile } from "./JsonFile";
 import { SchemaView } from "./SchemaView";
@@ -26,7 +26,7 @@ import { refreshDraft, saveDraft, type DraftState } from "./draft-ops";
 import { AssetsTab } from "./AssetsTab";
 import { ImageBankPreview, PictureLayoutPreview } from "./ImagesTab";
 import { AudioBankPreview, SoundAiPane } from "./SoundTabs";
-import { MapHelp } from "./MapHelp";
+import { ScenarioHelpButton } from "./MapHelp";
 import { folderById } from "./useScenarios";
 import { makeZip, type ZipEntry } from "./zip";
 import type { ScenarioFolder } from "./bundled";
@@ -937,20 +937,7 @@ function HeaderTools(props: {
       <button type="button" class="ui-button" onClick={d.exportZip}>
         Export zip
       </button>
-      <button
-        type="button"
-        class="ui-button"
-        title="How the sections and elements of a scenario fit together"
-        onClick={() => {
-          void services.modals.open<boolean>({
-            title: "How a scenario fits together",
-            dismissResult: false,
-            render: () => <MapHelp />,
-          });
-        }}
-      >
-        Help
-      </button>
+      <ScenarioHelpButton modals={services.modals} />
     </>
   );
 }
@@ -963,8 +950,31 @@ const AUDIO_BANK = "9to5-audio-bank";
 
 /** The Library sub-tab that holds every puzzle bank, one tab per game below it (SCR-652). */
 const GAMES_TAB = "minigames:";
-/** The tab under Minigames that plays the levels built into the game (SCR-760). */
-const SHARED_TAB = "minigames:shared";
+/** A game's tab under Minigames when the scenario has no levels of its own for it (SCR-760). */
+const BUILT_IN_TAB = "minigames:builtin:";
+
+/** The game type of a {@link BUILT_IN_TAB} name, else undefined. */
+const builtInGame = (name: string): string | undefined =>
+  name.startsWith(BUILT_IN_TAB) ? name.slice(BUILT_IN_TAB.length) : undefined;
+
+/** The built-in bank of a game as text, for its read-only Edit and Schema tabs. */
+function builtInText(gameType: string | undefined): string | undefined {
+  const bank = SHARED_BANKS.find((b) => b.gameType === gameType);
+  return bank ? JSON.stringify(bank, null, 2) : undefined;
+}
+
+/** The game tabs under Minigames: the scenario's banks, and the built-in ones of the other games. */
+function gameTabNames(
+  banks: readonly string[],
+  textOf: (name: string) => string | undefined,
+): string[] {
+  const text = (n: string): string | undefined => textOf(n) ?? builtInText(builtInGame(n));
+  const own = new Set(banks.map((n) => peekGame(textOf(n))));
+  const rest = SHARED_BANKS.filter((b) => !own.has(b.gameType)).map(
+    (b) => `${BUILT_IN_TAB}${b.gameType}`,
+  );
+  return byGame([...banks, ...rest], text);
+}
 
 /**
  * A sub-tab per file (short names), each with the shared JSON editor and its Create from AI. In the
@@ -981,8 +991,7 @@ function FileTabs(
   const { bank, games, files } = tabOrder(props.files, props.formatOf, (n) => props.texts.get(n));
   const assetsId = assets ? (bank ?? ASSETS_TAB) : undefined;
   // Only the Library has the Assets tab, and only it has the minigames.
-  const shared = assets ? [SHARED_TAB] : [];
-  const inner = [...shared, ...games];
+  const inner = assets ? gameTabNames(games, (n) => props.texts.get(n)) : games;
   // A Library without a furnishing bank still has its Assets tab, for the models.
   const added = assetsId !== undefined && bank === undefined ? [assetsId] : [];
   const ids = [...added, ...files, ...inner];
@@ -995,11 +1004,12 @@ function FileTabs(
     missing: !props.texts.has(n),
   });
   const inGames = inner.includes(current);
-  const gameTabs = games.map((n) => fileTab(n, props.labels.get(n) ?? n));
-  const innerTabs = [
-    ...shared.map((id) => ({ id, label: "Built in", dirty: false, missing: false })),
-    ...gameTabs,
-  ];
+  const gameTabs = inner.map((n) => {
+    const built = builtInGame(n);
+    return built === undefined
+      ? fileTab(n, props.labels.get(n) ?? n)
+      : { id: n, label: gameLabel(built), dirty: false, missing: false };
+  });
   const top = [...ids.filter((n) => !inner.includes(n)), ...(inner.length > 0 ? [GAMES_TAB] : [])];
   return (
     <div class="scn-nested">
@@ -1021,24 +1031,20 @@ function FileTabs(
           return { ...tab, dirty: tab.dirty || unsaved };
         })}
       />
-      {inGames ? <Tabs nested active={current} onPick={props.onPick} items={innerTabs} /> : null}
-      {current === SHARED_TAB ? (
-        <SharedLevelsTab texts={props.texts} />
-      ) : (
-        <FileBody
-          // Avatars start afresh, so they open in their visual editor whatever was open before.
-          key={
-            current === assetsId
-              ? "assets"
-              : props.formatOf(current) === AVATARS_FORMAT
-                ? "avatars"
-                : "file"
-          }
-          {...props}
-          current={current}
-          glb={current === assetsId ? assets : undefined}
-        />
-      )}
+      {inGames ? <Tabs nested active={current} onPick={props.onPick} items={gameTabs} /> : null}
+      <FileBody
+        // Avatars start afresh, so they open in their visual editor whatever was open before.
+        key={
+          current === assetsId
+            ? "assets"
+            : props.formatOf(current) === AVATARS_FORMAT
+              ? "avatars"
+              : "file"
+        }
+        {...props}
+        current={current}
+        glb={current === assetsId ? assets : undefined}
+      />
     </div>
   );
 }
@@ -1101,14 +1107,21 @@ function EditPane(
     readonly text: string | undefined;
     readonly dirty: boolean;
     readonly format: string | undefined;
+    /** The game whose built-in levels this shows, read-only. */
+    readonly builtIn: string | undefined;
   },
 ): JSX.Element {
-  const { current, text, dirty, format } = props;
-  return (
+  const { current, text, dirty, format, builtIn } = props;
+  const levels = useMemo(
+    () =>
+      format === PUZZLE_BANK && builtIn === undefined ? builtInText(peekGame(text)) : undefined,
+    [current],
+  );
+  const file = (
     <JsonFile
-      name={current}
+      name={builtIn === undefined ? current : `Built-in ${gameLabel(builtIn)} levels`}
       text={text}
-      readOnly={props.readOnly}
+      readOnly={props.readOnly || builtIn !== undefined}
       dirty={dirty}
       saveLabel={current.split("/").pop() ?? current}
       problem={props.problems.find((p) => p.file === current)?.message}
@@ -1124,6 +1137,22 @@ function EditPane(
       }}
       extra={<GoTo links={props.links(current)} from={props.section} onGo={props.onGo} />}
     />
+  );
+  if (levels === undefined) return file;
+  return (
+    <>
+      {file}
+      <details class="scn-levels">
+        <summary>Built-in levels of this game · read-only</summary>
+        <textarea
+          class="fp-json__text"
+          readOnly
+          wrap="off"
+          aria-label="Built-in levels"
+          value={levels}
+        />
+      </details>
+    </>
   );
 }
 
@@ -1160,15 +1189,36 @@ function FileBody(
   const { current, glb } = props;
   const hasFile = current !== ASSETS_TAB;
   const [picked, setSub] = useState<FileSub | undefined>();
-  const text = props.texts.get(current);
-  const dirty = text !== props.baseline.get(current);
-  const format = props.formatOf(current);
+  const built = builtInGame(current);
+  const text = built === undefined ? props.texts.get(current) : builtInText(built);
+  const dirty = built === undefined && text !== props.baseline.get(current);
+  const format = built === undefined ? props.formatOf(current) : PUZZLE_BANK;
   const items = subTabs(format, hasFile, dirty, glb);
   // The tab picked on another file may not exist on this one.
   const sub = !hasFile ? "glb" : (items.find((i) => i.id === picked)?.id ?? items[0]?.id);
   return (
     <>
       <Tabs nested active={sub ?? "edit"} onPick={setSub} items={items} />
+      <SubBody {...props} sub={sub} text={text} dirty={dirty} format={format} built={built} />
+    </>
+  );
+}
+
+/** What the picked sub-tab of one element shows. */
+function SubBody(
+  props: FilesProps & {
+    readonly current: string;
+    readonly glb: AssetsProps | undefined;
+    readonly sub: FileSub | undefined;
+    readonly text: string | undefined;
+    readonly dirty: boolean;
+    readonly format: string | undefined;
+    readonly built: string | undefined;
+  },
+): JSX.Element {
+  const { current, glb, sub, text, dirty, format, built } = props;
+  return (
+    <>
       {sub === "glb" && glb ? (
         <AssetsTab
           assets={glb.files}
@@ -1178,6 +1228,8 @@ function FileBody(
         />
       ) : sub === "visual" ? (
         <AvatarEditor key={current} {...props} file={current} />
+      ) : sub === "preview" && built !== undefined ? (
+        <BuiltInPreviewTab key={current} gameType={built} texts={props.texts} />
       ) : sub === "preview" ? (
         <Preview {...props} current={current} text={text} />
       ) : sub === "edit" ? (
@@ -1188,6 +1240,7 @@ function FileBody(
           text={text}
           dirty={dirty}
           format={format}
+          builtIn={built}
         />
       ) : sub === "schema" ? (
         <SchemaView format={format ?? ""} text={text} />

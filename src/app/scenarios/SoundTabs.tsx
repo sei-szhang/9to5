@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { builtinBytes, UI_SOUNDS } from "../../game";
+import { builtinBytes, UI_SOUNDS, BUILTIN_URLS, isSongUrl, songSize, songSource } from "../../game";
 import {
   AUDIO_FILE,
   audioFileProblem,
@@ -70,13 +70,18 @@ function ListButton(props: Props & { readonly has: boolean }): JSX.Element {
   );
 }
 
-function audioOf(name: string, bytes: Uint8Array): { audio: HTMLAudioElement; url: string } {
+/** A sound to hear: its bytes, or in the web build the URL of a built-in song (SCR-1280). */
+type Sound = Uint8Array | string;
+
+function audioOf(name: string, sound: Sound): { audio: HTMLAudioElement; url: string } {
+  if (typeof sound === "string") return { audio: new Audio(songSource(sound)), url: "" };
+  const bytes = sound;
   const type = /\.mp3$/i.test(name) ? "audio/mpeg" : /\.m4a$/i.test(name) ? "audio/mp4" : "";
   const url = URL.createObjectURL(new Blob([bytes.slice()], type ? { type } : {}));
   return { audio: new Audio(url), url };
 }
 
-function start(name: string, bytes: Uint8Array, ended: () => void): () => void {
+function start(name: string, bytes: Sound, ended: () => void): () => void {
   const { audio, url } = audioOf(name, bytes);
   audio.onended = () => {
     URL.revokeObjectURL(url);
@@ -99,7 +104,7 @@ function usePreviewPlayer() {
     },
     [],
   );
-  const toggle = (c: { readonly id: string; readonly file: string }, bytes: Uint8Array): void => {
+  const toggle = (c: { readonly id: string; readonly file: string }, bytes: Sound): void => {
     stop.current();
     stop.current = () => undefined;
     if (playing === c.id) {
@@ -208,7 +213,7 @@ export function formatLength(seconds: number): string {
 }
 
 /** How long a clip plays, read from its file; undefined until known. */
-function useLength(file: string, bytes: Uint8Array | undefined): number | undefined {
+function useLength(file: string, bytes: Sound | undefined): number | undefined {
   const [length, setLength] = useState<number>();
   useEffect(() => {
     setLength(undefined);
@@ -232,7 +237,7 @@ function ClipRow(props: {
   readonly label: string;
   readonly file: string;
   readonly about: string;
-  readonly bytes: Uint8Array | undefined;
+  readonly bytes: Sound | undefined;
   readonly preview: ReturnType<typeof usePreviewPlayer>;
   readonly children?: JSX.Element;
 }): JSX.Element {
@@ -256,7 +261,7 @@ function ClipRow(props: {
         <strong>{props.label}</strong> <span class="muted">{props.about}</span>{" "}
         <span class="muted" data-testid="clip-facts">
           {bytes
-            ? `${length === undefined ? "…" : formatLength(length)} · ${formatBytes(bytes.byteLength)}`
+            ? `${length === undefined ? "…" : formatLength(length)} · ${formatBytes(typeof bytes === "string" ? songSize(bytes) : bytes.byteLength)}`
             : "(no file yet)"}
         </span>
       </span>
@@ -277,6 +282,11 @@ const GAME_SOUNDS = UI_SOUNDS.map((name) => ({
   label: name.replace("-", " ").replace(/^./, (c) => c.toUpperCase()),
   file: `sfx-${name}.mp3`,
 }));
+
+function builtinSound(id: string): Sound | undefined {
+  const url = BUILTIN_URLS.get(id);
+  return url !== undefined && isSongUrl(url) ? url : builtinBytes(id);
+}
 
 /** The clips that ship with the game, to hear them (SCR-821). */
 function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePreviewPlayer> }) {
@@ -299,7 +309,7 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
                   label={c.label}
                   file={c.file}
                   about={`${c.id}${c.credit ? `, by ${c.credit}` : ""}`}
-                  bytes={builtinBytes(c.id)}
+                  bytes={builtinSound(c.id)}
                   preview={preview}
                 />
               ))}

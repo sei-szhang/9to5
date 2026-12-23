@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:web": "vite build --mode web",
     "serve": "node tools/serve.mjs dist 5173",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
@@ -30,6 +31,7 @@
     "screenshots": "node tools/screenshots.mjs",
     "content:validate": "node tools/validate-content-pack.mjs test/fixtures/sample.9to5pack.json",
     "smoke": "node tools/smoke.mjs",
+    "smoke:web": "node tools/smoke-web.mjs",
     "spikes": "node tools/spikes/run-spikes.mjs",
     "ci": "node tools/ci-local.mjs"
   },

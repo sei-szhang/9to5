@@ -5,7 +5,7 @@ import { deleteBrowserFolder, putBrowserFolder, storedFolder, type StoredFolder 
 import { BLUEPRINT_FILE, metaFileOf, newMeta } from "./meta";
 import { folderName, freeName } from "./names";
 import { newBlueprintText } from "./template";
-import { summarizeFolder, type ScenarioFolder } from "./bundled";
+import { summarizeFolder, withSongs, type ScenarioFolder } from "./bundled";
 import { allFolders, folderById } from "./useScenarios";
 import {
   refreshUserFolder,
@@ -126,8 +126,9 @@ export async function copyScenario(
   storage: StoragePort,
   from: ScenarioSummary,
 ): Promise<{ readonly id: string; readonly title: string; readonly where: SavedTo }> {
-  const folder = folderById(from.id);
-  if (!folder) throw new Error(`There is no scenario called ${from.id}.`);
+  const found = folderById(from.id);
+  if (!found) throw new Error(`There is no scenario called ${from.id}.`);
+  const folder = await withSongs(found);
   const titles = new Set(allFolders().map((f) => summarizeFolder(f).name));
   const title = copyTitle(from.name, titles);
   const name = freeName(folderName(title), takenIds());

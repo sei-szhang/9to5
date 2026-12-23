@@ -7,6 +7,7 @@ import {
   type SoundLayout,
 } from "../../workweek";
 import { builtinBytes, BUILTIN_URLS } from "./builtin";
+import { isSongUrl } from "./songs";
 
 /**
  * What a scenario sounds like (SCR-820, SCR-821): the clips that can play on each floor, for each
@@ -15,6 +16,10 @@ import { builtinBytes, BUILTIN_URLS } from "./builtin";
  */
 export interface SoundPlan {
   readonly clips: Pick<ReadonlyMap<string, Uint8Array>, "get">;
+  /** Where to download a clip that is not in the page (SCR-1280). */
+  readonly songOf: (id: string) => string | undefined;
+  /** The downloads this scenario's music can need, to fetch ahead. */
+  readonly songs: readonly string[];
   /** The music of a floor; undefined plays none. */
   readonly musicOf: (floorId: string) => string | undefined;
   /** The variations of a cue that can play. */
@@ -51,8 +56,15 @@ export function soundPlan(
   layout: SoundLayout | undefined,
   own: ReadonlyMap<string, Uint8Array>,
   cast?: Cast,
+  /** The scenario's own clips that are files beside the page, by clip id. */
+  songs: ReadonlyMap<string, string> = new Map(),
 ): SoundPlan {
-  const there = (id: string): boolean => own.has(id) || BUILTIN_URLS.has(id);
+  const there = (id: string): boolean => own.has(id) || songs.has(id) || BUILTIN_URLS.has(id);
+  const songOf = (id: string): string | undefined => {
+    if (own.has(id)) return undefined;
+    const url = songs.get(id) ?? BUILTIN_URLS.get(id);
+    return url !== undefined && isSongUrl(url) ? url : undefined;
+  };
   const has = (id: string | undefined): string | undefined =>
     id !== undefined && there(id) ? id : undefined;
   const floors = new Map((layout?.music?.floors ?? []).map((f) => [f.floorId, f.clipId]));
@@ -76,6 +88,11 @@ export function soundPlan(
   };
   return {
     clips: { get: (id) => own.get(id) ?? builtinBytes(id) },
+    songOf,
+    songs: [layout?.music?.default, ...floors.values()].flatMap((id) => {
+      const url = id === undefined ? undefined : songOf(id);
+      return url === undefined ? [] : [url];
+    }),
     musicOf: (floorId) => has(floors.get(floorId)) ?? has(layout?.music?.default),
     effects: (cue) => {
       const mine = (effects.get(cue) ?? []).filter(there);
@@ -104,5 +121,7 @@ function castOf(scenario: Scenario): Cast {
 
 /** The sound plan of a loaded scenario; undefined when only a floor plan is played. */
 export function scenarioSounds(scenario: Scenario | undefined): SoundPlan | undefined {
-  return scenario && soundPlan(scenario.files.sounds, scenario.audio, castOf(scenario));
+  return (
+    scenario && soundPlan(scenario.files.sounds, scenario.audio, castOf(scenario), scenario.songs)
+  );
 }

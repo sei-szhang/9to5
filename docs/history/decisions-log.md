@@ -595,3 +595,12 @@ tool retakes them; they stay as they are when figures or the lobby change.
 | D-1380 | 2026-12-23 | Measuring difficulty (asked by human: does less idle time mean harder?). | `npm run difficulty` plays auto play in the headless game with three assumed player skills and counts each day's game minutes and pass rate (docs/engineering/simulated-playtesting.md). | Auto play alone plays perfectly, and idle time alone misses days that fail on Reputation or social goals. |
 | D-1490 | 2026-12-23 | Simulated play testing as a repeatable step (asked by human). | The guide is docs/engineering/simulated-playtesting.md, with difficulty bands set from Launch Week alone. The scenario best practices, which ship in Create from AI, name the step and say it needs the repository. | Design choices can be backed by numbers, and an outside AI must not invent them. |
 | D-1500 | 2026-12-23 | Minimum Reputation: edge cases the request left open. | The EP of a lost day is not banked (human: "Yes, absolutely"; the constant `BELOW_MINIMUM_BANKS_EP`); the best PP record still counts it. A lost Monday shows one button, since retrying it is restarting the run. First impression does not excuse an avatar that starts below the minimum. | The simplest reading of each. |
+
+## D-1450: Scenario folders are parsed and checked once
+- Date: 2026-12-23
+- The Play list asked for the folders several times per row, and each time every scenario kept in the
+  browser was parsed and its assets decoded again: with one copy of Launch Week the list took about
+  20 seconds. A folder is now parsed once, and its row and package are read once per folder object.
+  Folders are therefore shared and must not be changed in place; a save makes a new one. A change
+  from another tab is seen because the stored text differs.
+- `reread.test.ts` counts the decoding instead of timing it.

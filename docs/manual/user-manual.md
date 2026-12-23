@@ -337,6 +337,11 @@ Click a coworker to open their dialog. Depending on the day it holds a **work ta
 offer**, a **meeting invite** or a delivery to hand over. Some coworkers walk around, and may take the stairs or elevator to other floors. They stop when
 you click them or chat to them. Some greet you once a day.
 
+Listen to those greetings: they can point to something worth seeing. If a work talk says that a look
+around could give you a better answer, there is a picture in the building that gives it away. Read it,
+come back, and a fourth answer waits, marked **You noticed this**. Some pictures and decorations
+change from day to day.
+
 ![A coworker's dialog with a work talk: three answers with their odds bars](screenshots/coworker.webp)
 
 ### Personality types

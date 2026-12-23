@@ -128,12 +128,13 @@ export function mapMarkers(
   access: AccessState | undefined,
   scene: readonly MapMarker[],
   model: FloorModel,
+  day: number,
   goals: readonly MapMarker[] = [],
 ): MapMarker[] {
   const here = goals.filter((g) => g.floorId === model.floorId);
   return [
     ...accessMarkers(discovery, access, model),
-    ...discovery.visible(scene, model.floorId).filter((m) => !here.some((g) => g.id === m.id)),
+    ...discovery.visible(scene, model.floorId, day).filter((m) => !here.some((g) => g.id === m.id)),
     // Last, so a goal is drawn over any other symbol beside it.
     ...here,
   ];
@@ -148,6 +149,8 @@ export function mapSources(game: {
   readonly discovery: Discovery;
   readonly access: AccessState | undefined;
   readonly markers: readonly MapMarker[];
+  /** Today, 0 = Monday. */
+  readonly day: number;
   /** Task goals on every floor (SCR-1040). */
   readonly goals?: readonly MapMarker[];
   readonly person: MapSources["person"];
@@ -159,7 +162,7 @@ export function mapSources(game: {
     floorId,
     playerFloorId: game.playerFloorId,
     discovered: floorId === game.playerFloorId || discovery.visitedFloor(floorId),
-    markers: mapMarkers(discovery, access, game.markers, game.model(floorId), game.goals),
+    markers: mapMarkers(discovery, access, game.markers, game.model(floorId), game.day, game.goals),
     explored: (roomId) => discovery.has(floorId, roomId),
     floorAccess: (id) => knownFloorAccess(discovery, access, id),
     person: game.person,

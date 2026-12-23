@@ -8,6 +8,7 @@ import {
   type BuildingSpec,
   type CoreEvents,
   type Vec2,
+  onDay,
 } from "../core";
 import {
   createRenderer,
@@ -62,7 +63,7 @@ import {
   type MapCommand,
   type MapSources,
 } from "./map-info";
-import { GreetingWatcher, inSameRoom, type AccessState } from "../workweek";
+import { GreetingWatcher, inSameRoom, NEUTRAL_COLOR, type AccessState } from "../workweek";
 import {
   connectorStates,
   doorFrames,
@@ -332,6 +333,8 @@ export interface SessionOptions {
   readonly onDayEnd?: (day: number) => void;
   /** Per-day counters for the scorecard: distance, rooms and floor changes (SCR-039). */
   readonly stats?: RunStats;
+  /** The color of the player's arrow and target; neutral grey when unset (SCR-977). */
+  readonly playerColor?: () => string;
 }
 
 /** An open object info menu and the screen point (client pixels) it was opened at. */
@@ -653,7 +656,8 @@ export class GameSession {
   discoveredMarkers(floorId: string): readonly MapMarker[] {
     const markers = this.options.scene?.markers ?? [];
     const model = this.models.get(floorId);
-    return mapMarkers(this.discovery, this.options.access, markers, model, this.taskGoals());
+    const goals = this.taskGoals();
+    return mapMarkers(this.discovery, this.options.access, markers, model, this.day, goals);
   }
 
   /** The ids marked "?" overhead, as last sent by {@link setMarks}. */
@@ -676,6 +680,7 @@ export class GameSession {
       discovery: this.discovery,
       access: this.options.access,
       markers: scene?.markers ?? [],
+      day: this.day,
       goals: this.taskGoals(),
       person: (id) => scene?.decor.coworkers.find((c) => c.id === id),
     });
@@ -882,6 +887,7 @@ export class GameSession {
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;
     if (near) this.discovery.encounter([landingKey(this.sim.model.floorId, near.connectorId)]);
     this.syncLocks();
+    this.renderer.setPlayerColor(this.options.playerColor?.() ?? NEUTRAL_COLOR);
     const dt = this.frameDt(now);
     this.updateFirstPerson(blocked ? 0 : dt);
     if (this.chatAim) {
@@ -925,7 +931,7 @@ export class GameSession {
     let best: { spot: Spot; d: number } | undefined;
     const { pickups = [], readables = [] } = this.options.scene ?? {};
     for (const spot of [...pickups, ...readables]) {
-      if (spot.floorId !== this.sim.model.floorId) continue;
+      if (spot.floorId !== this.sim.model.floorId || !onDay(spot.days, this.day)) continue;
       // A picture is looked at from its own room, not through the wall behind it.
       if (readables.includes(spot) && roomAt(this.sim.model, p)?.id !== spot.roomId) continue;
       const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
@@ -1228,6 +1234,7 @@ export class GameSession {
     this.walkedFrom = undefined;
     this.countedRoom = "";
     this.day = day;
+    this.renderer.setDay(day);
     this.dayStartSeconds = this.sim.gameSeconds;
     if (this.options.stats) this.options.stats.day = day;
     this.countRoom();

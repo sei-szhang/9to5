@@ -224,6 +224,37 @@
       ]
     },
     {
+      "id": "bunting-early",
+      "furnishingId": "bunting",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "yawDeg": 0,
+      "at": [
+        32.5,
+        4.6
+      ],
+      "days": [
+        "mon",
+        "tue",
+        "wed"
+      ]
+    },
+    {
+      "id": "bunting-late",
+      "furnishingId": "bunting",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "yawDeg": 0,
+      "at": [
+        32.5,
+        1.4
+      ],
+      "days": [
+        "thu",
+        "fri"
+      ]
+    },
+    {
       "id": "old-chompy",
       "furnishingId": "game-copier-jam",
       "floorId": "f1-floor",

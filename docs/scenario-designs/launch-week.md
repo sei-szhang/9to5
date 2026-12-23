@@ -163,6 +163,57 @@ Rooms with a busy story of their own, such as the kitchen, the studio and the sh
 
 **The games’ own look.** Once a scenario can dress its minigames, Launch Week puts the company logo behind the board and uses its own words: “Pack the crate” for Calendar Tetris, “Close the box” for Stapler Timing, “Tea run” for Coffee Run.
 
+### What changes during the week
+
+| Where        | What changes                                                                        |
+| ------------ | ----------------------------------------------------------------------------------- |
+| Lobby        | A countdown to Wobbert, from four days to “Today!”; garlands and confetti on Friday |
+| Kitchen      | Slices left: 12, 7, 3, 1, and 200 for the party                                     |
+| Restroom     | The note on the mirror, three times                                                 |
+| Sales office | The chart goes up every day, and on Friday it leaves the paper                      |
+| Museum       | On Friday a note says that the first Wobbert has gone to a party                    |
+| Other rooms  | Garlands in the kitchen, the workshop, the studio and customer care on Friday       |
+
+### Hints that are true
+
+Once a day a coworker greets you with something worth seeing, and it is there if you go and look:
+the note on the mirror, the last line of the parts list, the bill for buttons, the dragon in the
+nook, the motto upstairs, the chart. Each hint names a room that is open that day.
+
+### Knowledge that pays off
+
+Six questions have a fourth, better answer for those who have read the right picture. The dialog says
+that a look around could help, so a player can go and come back. Nobody needs one to pass a day.
+
+| Question                               | Day | Picture that helps                     |
+| -------------------------------------- | --- | -------------------------------------- |
+| Otto, at the sample check              | Tue | The parts list in the workshop         |
+| Nell, about the reporter               | Wed | The photo from 1962 in the lobby       |
+| Ines, at the wobble huddle             | Wed | The bill for brass buttons in accounts |
+| Bea, about the worried team            | Thu | The motto in the sitting room          |
+| Winifred, about the next thing to fall | Fri | The first drawing in the museum        |
+| Rosa, about the girl’s question        | Fri | The dragon in the reading nook         |
+
+### Winifred’s pocket toys
+
+**Planned,** once collectibles are in the game. Before a toy was built, Winifred made it thumb-sized to
+carry in her pocket. She has lost eight of them since 1962. They stand somewhere in their room with
+nothing but a sparkle, and finds are kept for the next run, so nobody has to find all eight in a week.
+
+| Toy               | Where        | Flavor text                                      | Hint until found                             |
+| ----------------- | ------------ | ------------------------------------------------ | -------------------------------------------- |
+| Thimble Bear      | Your office  | Small enough to guard one biscuit.               | He sleeps where your week begins.            |
+| The Flat Duck     | Loading bay  | Met the van in 1971. Bears no grudge.            | He was not two minutes ahead of the van.     |
+| Captain Peg       | Stockroom    | A clothes-peg pirate. Never lets go of anything. | Locked in, with two hundred wind-up keys.    |
+| Moth the Elephant | Reading nook | A child chose the name. Nobody argued.           | He likes books about dragons.                |
+| Half a Robot      | Playroom     | The other half passed the test.                  | Things get dropped here. He was one of them. |
+| Penny the Snail   | Archive      | Filed under P, under S and under Lost.           | She is filed correctly. That is the problem. |
+| Sir Cork          | Sitting room | Brave, light and impossible to sink.             | He guards the cake.                          |
+| Wobbert Zero      | Terrace      | Before No. 1 there was a pinecone.               | He has waited since 1962 for the view.       |
+
+Ending line for the whole set: “All eight pocket toys are back. Winifred had stopped counting. She has
+started again.”
+
 ## The people
 
 Most people carry the story. A few are only there to chat with: they give no tasks, but each can raise your social capital. Almost everyone stays in one place, so new players can always find them.

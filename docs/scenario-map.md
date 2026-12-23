@@ -76,6 +76,7 @@ flowchart TD
   access --> tasks
   dialogue --> people
   dialogue --> blueprint
+  dialogue --> pictures
   events --> tasks
   events --> dialogue
   tasks --> trivia

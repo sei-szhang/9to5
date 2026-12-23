@@ -19,6 +19,27 @@
         {
           "id": "line-3",
           "text": "Hello, hello! You look like someone who slept well. Or acts well."
+        },
+        {
+          "id": "hint-mon",
+          "text": "There’s a kind note on the restroom mirror.",
+          "days": [
+            "mon"
+          ]
+        },
+        {
+          "id": "hint-wed",
+          "text": "That old photo? Look at his boots.",
+          "days": [
+            "wed"
+          ]
+        },
+        {
+          "id": "hint-fri",
+          "text": "Garlands! Gus was up at six.",
+          "days": [
+            "fri"
+          ]
         }
       ]
     },
@@ -72,6 +93,20 @@
         {
           "id": "line-3",
           "text": "Morning! Mind the tins, they are still warm."
+        },
+        {
+          "id": "hint-tue",
+          "text": "Seven slices left! I count them.",
+          "days": [
+            "tue"
+          ]
+        },
+        {
+          "id": "hint-thu",
+          "text": "Read the motto in the sitting room.",
+          "days": [
+            "thu"
+          ]
         }
       ]
     },
@@ -125,6 +160,13 @@
         {
           "id": "line-3",
           "text": "Ah, a pair of hands. Good."
+        },
+        {
+          "id": "hint-tue",
+          "text": "Read my parts list. The last line.",
+          "days": [
+            "tue"
+          ]
         }
       ]
     },
@@ -284,6 +326,27 @@
         {
           "id": "line-3",
           "text": "Hello! I already told someone you said yes."
+        },
+        {
+          "id": "hint-wed",
+          "text": "See my chart! And again tomorrow!",
+          "days": [
+            "wed"
+          ]
+        },
+        {
+          "id": "hint-thu",
+          "text": "My chart went up again. By itself!",
+          "days": [
+            "thu"
+          ]
+        },
+        {
+          "id": "hint-fri",
+          "text": "The chart has left the paper!",
+          "days": [
+            "fri"
+          ]
         }
       ]
     },
@@ -443,6 +506,20 @@
         {
           "id": "line-3",
           "text": "You found the top floor. Most people stop at the cake."
+        },
+        {
+          "id": "hint-thu",
+          "text": "My first drawing is in the museum.",
+          "days": [
+            "thu"
+          ]
+        },
+        {
+          "id": "hint-fri",
+          "text": "Somebody has left the museum.",
+          "days": [
+            "fri"
+          ]
         }
       ]
     },
@@ -496,6 +573,13 @@
         {
           "id": "line-3",
           "text": "Ah. A person. Those are not in the ledger."
+        },
+        {
+          "id": "hint-tue",
+          "text": "My wall has a bill for buttons.",
+          "days": [
+            "tue"
+          ]
         }
       ]
     },
@@ -549,6 +633,13 @@
         {
           "id": "line-3",
           "text": "Morning! If it has a label, it is already moving."
+        },
+        {
+          "id": "hint-mon",
+          "text": "My route is up in the loading bay.",
+          "days": [
+            "mon"
+          ]
         }
       ]
     },
@@ -602,6 +693,13 @@
         {
           "id": "line-3",
           "text": "Hi! Do you know how to draw a dragon? Someone needs one by Friday."
+        },
+        {
+          "id": "hint-wed",
+          "text": "There’s a dragon in the reading nook.",
+          "days": [
+            "wed"
+          ]
         }
       ]
     },
@@ -730,7 +828,20 @@
           }
         }
       ],
-      "followUpPoolId": "nell-follow-up"
+      "followUpPoolId": "nell-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "lobby-photo",
+        "text": "“Show them the photo from 1962, and ask what they think is in his boots.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
     },
     {
       "id": "bea-morale",
@@ -774,7 +885,20 @@
           }
         }
       ],
-      "followUpPoolId": "bea-follow-up"
+      "followUpPoolId": "bea-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "find-sitting",
+        "text": "“Fall down seven times, get up eight, then sit and have tea. It is on the wall upstairs.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
     },
     {
       "id": "nell-goodbye",
@@ -1038,7 +1162,20 @@
           }
         }
       ],
-      "followUpPoolId": "winifred-follow-up"
+      "followUpPoolId": "winifred-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "museum-drawing",
+        "text": "“Look for the red arrow. You drew the answer in 1962.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
     },
     {
       "id": "rosa-goodbye",
@@ -1082,7 +1219,20 @@
           }
         }
       ],
-      "followUpPoolId": "rosa-follow-up"
+      "followUpPoolId": "rosa-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "find-nook",
+        "text": "“Draw him, with NOT SCARY underneath. It worked for the dragon.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
     },
     {
       "id": "sample-opinion",
@@ -1126,7 +1276,20 @@
           }
         }
       ],
-      "followUpPoolId": "otto-follow-up"
+      "followUpPoolId": "otto-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "workshop-parts",
+        "text": "“Your parts list says wool in the boots, and nothing else. Is that enough to pull him up?”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
     },
     {
       "id": "huddle-opinion",
@@ -1170,7 +1333,20 @@
           }
         }
       ],
-      "followUpPoolId": "ines-follow-up"
+      "followUpPoolId": "ines-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "find-accounts",
+        "text": "“A clue. Felix has a bill from 1962: brass buttons, two for every penguin.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
     },
     {
       "id": "decision-vote",

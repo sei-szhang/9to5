@@ -1,4 +1,4 @@
-import { polygonContains, type Vec2 } from "../core";
+import { polygonContains, shareDay, type Vec2, type WeekdayKey } from "../core";
 import type { WallPiece } from "./geometry";
 import { wallSpans, type WindowPlacement, type WindowRoom, type WindowSide } from "./windows";
 
@@ -16,6 +16,8 @@ export interface PictureSpec {
   readonly yawDeg?: number | undefined;
   readonly widthM?: number | undefined;
   readonly heightM?: number | undefined;
+  /** The days it is there; every day when unset (SCR-1062). */
+  readonly days?: readonly WeekdayKey[] | undefined;
 }
 
 /** The size and height a picture gets when the layout gives none. */
@@ -67,6 +69,7 @@ interface Taken {
   readonly bottom: number;
   readonly top: number;
   readonly what: string;
+  readonly days?: PictureSpec["days"];
 }
 
 interface Context {
@@ -107,6 +110,7 @@ function onWall(cx: Context, p: PictureSpec): PicturePlacement | string {
     bottom,
     top: bottom + height,
     what: `picture "${p.id}"`,
+    days: p.days,
   };
   const hit = cx.taken.find(
     (t) =>
@@ -116,7 +120,8 @@ function onWall(cx: Context, p: PictureSpec): PicturePlacement | string {
       t.bottom < spot.top - 1e-6 &&
       t.top > bottom + 1e-6 &&
       // A window goes through the wall; a picture on the other face is not in its way.
-      (t.roomId === p.spaceId || t.what.startsWith("window")),
+      (t.roomId === p.spaceId || t.what.startsWith("window")) &&
+      shareDay(t.days, p.days),
   );
   if (hit) return `The picture overlaps the ${hit.what}.`;
   const w = cx.walls[sp.pieceIndex];

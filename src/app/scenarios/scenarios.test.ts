@@ -46,6 +46,7 @@ describe("scenario summaries (SCR-036, SCR-042)", () => {
       "preset/test-locked-floors",
       "preset/test-meetings",
       "preset/test-minigames",
+      "preset/test-minimum-reputation",
       "preset/test-npc-floors",
       "preset/test-npc-greetings",
       "preset/test-npc-walking",
@@ -121,7 +122,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per scenario, each with a valid <folder>.scnr", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(24);
+    expect(folders.length).toBe(25);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeScenario({ id: f.id, source: "preset", files: f.files });

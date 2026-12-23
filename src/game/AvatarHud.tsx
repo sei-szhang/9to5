@@ -59,7 +59,13 @@ export function AvatarHud(props: {
                 PP <strong data-testid="hud-pp">{String(run.pp)}</strong>
               </span>
             </p>
-            <StatBar label="Rep" value={run.reputation} min={rep.min} max={rep.max} />
+            <StatBar
+              label="Rep"
+              value={run.reputation}
+              min={rep.min}
+              max={rep.max}
+              minimum={run.minReputation}
+            />
           </div>
           <SocialBars values={run.social} variant="hud" />
         </div>

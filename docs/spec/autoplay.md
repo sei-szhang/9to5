@@ -45,6 +45,9 @@ Reputation answers are picked by their expected value, never one that could brea
 Reputation floor, and a chance to open a lock counts for much more. A social answer the bank marks
 as `good` is picked; otherwise which range it rolls from is chance. A rehearsal and the real run
 use the same seed, but the plan only decides *when* to finish tasks, never which answer to give.
+The variant's minimum Reputation comes first: the answer least likely to drop Reputation below it
+is picked, and a work talk that could drop it there is skipped. Once the run is lost, auto play
+stops.
 
 ## The plan made while loading
 

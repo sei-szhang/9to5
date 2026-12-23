@@ -911,6 +911,9 @@ function checkPictures(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     });
   }
   const known = new Set(images.map((i) => i.id));
+  const logo = layout.desktopImageId;
+  if (logo !== undefined && !known.has(logo))
+    out.push({ file, id: "desktopImageId", message: `Unknown image "${logo}".` });
   duplicates(
     file,
     layout.pictures.map((p) => p.id),

@@ -105,7 +105,7 @@ variant: "Scenario Tester" shows under "You".
   lower-case name). **Images** and **Pictures** have a Preview and **Add image**. **Audio** has a Preview (every clip, Play,
 **Choose file**, **Add audio files** by name, **Make the sound list**); its Create from AI gives a
 prompt per file, not a schema. Sound settings are an **Audio** tab in Settings,
-after Graphics and display. Its Preview also plays the built-in sounds. Every screen but a run plays the four built-in tracks, with a small player bottom right (previous, play or pause, next, repeat, shuffle, mute; title and maker). On the Audio element's Preview the music waits and the player is grayed out; leaving the tab resumes it, unless it was paused. In the preview lists Play comes first in each row.
+after Graphics and display. Its Preview also plays the built-in sounds. Every screen but a run plays the four built-in tracks, with a small player bottom right (previous, play or pause, next, repeat, shuffle, mute; title and maker, and a line that fills as the song plays, with no times and no dragging). On the Audio element's Preview the music waits and the player is grayed out; leaving the tab resumes it, unless it was paused. In the preview lists Play comes first in each row.
 - **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**
   (no cost) and **Restart**. It plays the edited text, saved or not, and lists the problems instead
   when the text breaks the schema. Nothing is scored or stored.
@@ -120,3 +120,14 @@ a short prompt that asks the AI to check what is unclear first (extend or new, w
 plans for a new building), states only rules a schema cannot check, and asks it to bring older files
 up to date. Prompts name the format id, not versions. Source: `src/app/scenarios/ai-prompts.ts`; a
 test fails when packs or prompts drift from the schemas.
+
+## The computer and the Menu's windows
+
+The start computer's desktop shows its own apps (Inbox, Go home, Help!, AI Chat; AI Chat without an
+LLM is grayed out and says "No LLM API"), then a line, then the Menu's windows as apps: Map, Tasks,
+Calendar, People and Me. They are the same windows as the Menu's, with the same names, and the clock
+stays held. × and Esc leave an app for the desktop, and the desktop for the game; no app has a Back
+button. "Go here" on the map and Teleport in the calendar close the computer. Behind the desktop is
+the scenario's picture (`desktopImageId` of its picture layout), faint, or a plain "9to5" mark.
+Opening an app sounds like a mouse double click. Opening a Menu window and clicking a tab or switch
+in one sounds like a soft keyboard key. Both follow the sound effects volume.

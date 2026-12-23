@@ -12,7 +12,6 @@
     .play__start,
     .play__hint,
     .play__dialog,
-    .play__map,
     .computer__screen
   ) {
   zoom: var(--ui-scale, 1);
@@ -170,6 +169,8 @@
     padding: var(--space-4);
   }
   .computer__screen,
+  .computer__screen.app-window--map,
+  .computer__screen.charsheet,
   .ww-panel,
   .ww-panel--full {
     width: calc(100% - var(--space-2));
@@ -196,9 +197,6 @@
   }
   .ww-cal__strip {
     height: 2.875rem;
-  }
-  .play__map-scrim {
-    padding: var(--space-2);
   }
   .play__map {
     padding: var(--space-2);
@@ -255,12 +253,12 @@
 /* An open window has its Close button where the toasts are; mail and rewards wait (they are also
    in the HUD mail line and the chat window tabs). */
 @media (max-width: 40rem), (max-height: 30rem) {
-  .app:has(.play :is(.computer, .play__scrim, .play__map-scrim, [aria-modal="true"]))
+  .app:has(.play :is(.computer, .play__scrim, [aria-modal="true"]))
     :is(.ui-toast--mail, .ui-toast--reward) {
     display: none;
   }
   /* Other notices move to the bottom then, clear of the window's close button. */
-  .app:has(.play :is(.computer, .play__scrim, .play__map-scrim, [aria-modal="true"])) .ui-toasts {
+  .app:has(.play :is(.computer, .play__scrim, [aria-modal="true"])) .ui-toasts {
     top: auto;
     bottom: var(--space-2);
   }

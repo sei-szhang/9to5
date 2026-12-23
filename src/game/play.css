@@ -294,41 +294,22 @@
   gap: var(--space-2);
 }
 /* Full-floor map (issue #23, SCR-022). */
-.play__map-scrim {
-  position: absolute;
-  z-index: 10;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4);
-  background: rgb(20 22 26 / 0.45);
-}
 .play__map {
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   gap: var(--space-3);
   box-sizing: border-box;
-  width: min(100%, 1400px);
-  height: 100%;
   min-height: 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
+  padding: var(--space-3) var(--space-4);
 }
 .play__map-head {
   position: relative;
-  padding-right: 3rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
-}
-.play__map-head h2 {
-  margin: 0;
-  font-size: var(--text-xl);
 }
 .play__map-head .play__map-floors {
   width: auto;
@@ -341,12 +322,6 @@
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-md);
   font: inherit;
-}
-/* The close button keeps the top right corner when the header wraps (SCR-370). */
-.play__map-head > .ui-close {
-  position: absolute;
-  top: 0;
-  right: 0;
 }
 .play__map-body {
   position: relative;
@@ -485,6 +460,21 @@
   color: #1b1f27;
   box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
 }
+/* The Map and Me windows: the frame of the others around a body in the theme's colors. */
+.computer__screen.app-window {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.computer__screen.app-window--map {
+  width: min(1400px, 96%);
+  height: 92%;
+}
+/* The close button stays one line high, whatever the title bar holds. */
+.computer__bar .ui-close {
+  align-self: center;
+  width: 2rem;
+  height: 2rem;
+}
 .computer__bar {
   display: flex;
   justify-content: space-between;
@@ -518,7 +508,47 @@
   background: rgb(255 255 255 / 0.15);
   color: #fff;
 }
+.computer__wallpaper {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  isolation: isolate;
+}
+/* The company's picture, faint enough to leave the icons and their names clear. */
+.computer__logo {
+  position: absolute;
+  bottom: var(--space-3);
+  left: 50%;
+  z-index: -1;
+  width: min(45%, 14rem);
+  max-height: 55%;
+  object-fit: contain;
+  opacity: 0.16;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.computer__logo--plain {
+  width: auto;
+  color: #1f4e79;
+  font-family: var(--font-sign);
+  font-size: 6rem;
+  font-weight: 800;
+  opacity: 0.12;
+}
+.computer__divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #c5ccd6;
+}
+.computer__app-sub {
+  font-size: var(--text-xs);
+  line-height: 1.2;
+}
 .computer__desktop {
+  overflow: auto;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
@@ -541,9 +571,12 @@
   background: rgb(0 0 0 / 0.07);
 }
 .computer__app:disabled {
+  color: #4b5563;
+  cursor: not-allowed;
+}
+.computer__app:disabled .computer__app-icon {
   opacity: 0.4;
   filter: grayscale(1);
-  cursor: not-allowed;
 }
 .computer__app-icon {
   display: grid;
@@ -929,8 +962,14 @@
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.8);
   transition: left 0.3s;
 }
-.charsheet {
-  width: min(36rem, calc(100vw - 2rem));
+.computer__screen.charsheet {
+  width: min(36rem, 92%);
+  height: min(640px, 92%);
+}
+.charsheet__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
 }
 .charsheet__head {
   display: flex;
@@ -1192,6 +1231,10 @@
 /* The window is white in either theme, so the unfilled Back button needs dark ink. */
 .help__nav .ui-button:not(.ui-button--primary) {
   color: #1b1f27;
+}
+/* A tap leaves :hover on a touch screen; the theme's dark hover fill would hide the dark ink. */
+.help__nav .ui-button:not(.ui-button--primary):hover:not(:disabled) {
+  background: #eef0f3;
 }
 /* On an upright phone the diagrams would be too small to read; the points say the same. */
 @media (max-width: 40rem) and (orientation: portrait) {

@@ -62,6 +62,27 @@ export function attachPlayer(player: SoundPlayer): () => void {
   };
 }
 
+/** Tabs and switches of the Menu's windows: each click sounds like a key (SCR-1002). */
+const WINDOW_TABS =
+  '[role="tab"], .ui-segmented label, .ww-cal button[aria-pressed], .ww-people__filter';
+
+/** A soft key click when a Menu window opens and when a tab in a window is clicked. */
+export function useMenuSounds(player: SoundPlayer | undefined, open: string | undefined): void {
+  useEffect(() => {
+    if (open !== undefined) player?.ui("ui-key");
+  }, [open]);
+  useEffect(() => {
+    if (!player) return undefined;
+    const click = (e: Event): void => {
+      if (e.target instanceof Element && e.target.closest(WINDOW_TABS)) player.ui("ui-key");
+    };
+    document.addEventListener("click", click, { capture: true });
+    return () => {
+      document.removeEventListener("click", click, { capture: true });
+    };
+  }, [player]);
+}
+
 /**
  * The sound of one Play screen: a player when the scenario has sounds, started by the first click,
  * tap or key, silent while the tab is hidden and closed on leaving.

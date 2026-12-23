@@ -12,6 +12,7 @@ import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
 import { aiContext, worldContext, type AiContext, type AiLine } from "./ai-chat";
 import { ComputerScreen, type ChatPort } from "./ComputerScreen";
+import { menuApps } from "./menu-apps";
 import {
   GameSession,
   type DebugInfo,
@@ -59,7 +60,8 @@ import type { PeopleSource } from "./people";
 import { ANONYMOUS_PLAYER, CharacterSheet, type PlayerCard } from "./CharacterSheet";
 import { placeName, recordInteraction } from "./interactions";
 import "./compact.css";
-import { useSounds } from "./sound/hooks";
+import { useMenuSounds, useSounds } from "./sound/hooks";
+import type { SoundPlayer } from "./sound/player";
 import type { Volumes } from "./sound/player";
 
 /** Graphics settings the Play screen applies (doc 07 §8). */
@@ -144,7 +146,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     recap,
     access: ww.run?.access,
   });
-  const entries = usePlayInput(props, session, o, recap, ww, hud);
+  const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
     <div class="play" style={{ "--ui-scale": uiScale }}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
@@ -182,8 +184,8 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         session={session}
         recap={recap}
         ai={() => aiContext(props.scenario, ww.run, events)}
-        notify={props.onNotify}
-        directory={peopleSource(props)}
+        screen={props}
+        sound={sounds.player}
       />
       <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
       <PickerAndStats hud={hud} paused={paused} session={session} />
@@ -234,6 +236,15 @@ function useEventfulProps(
   return { props, events };
 }
 
+/** The Menu window on screen, if any: Map, Tasks, Calendar, People, Me or Settings. */
+function menuDialog(o: ReturnType<typeof useOverlayState>, ww: PlayWorkWeek): string | undefined {
+  if (o.paused) return "settings";
+  if (o.sheetOpen) return "me";
+  if (o.bigMap) return "map";
+  const t = ww.modal?.t;
+  return t === "tasks" || t === "calendar" || t === "people" ? t : undefined;
+}
+
 /** Esc/Tab keys and the start menu's entries with their hotkeys. */
 function usePlayInput(
   props: PlayScreenProps,
@@ -242,7 +253,9 @@ function usePlayInput(
   recap: Recap,
   ww: PlayWorkWeek,
   hud: HudState | undefined,
+  sound: SoundPlayer | undefined,
 ): readonly StartMenuEntry[] {
+  useMenuSounds(sound, menuDialog(o, ww));
   const { paused, setPaused, setChatOpen, menu, setMenu } = o;
   const { bigMap, setBigMap } = o;
   usePlayKeys(
@@ -389,7 +402,7 @@ interface StartEntryDeps {
   };
 }
 
-/** The start menu's lines (Map, Tasks, Calendar, Character sheet, Chat, Settings, extras) and their hotkeys. */
+/** The start menu's lines (Map, Tasks, Calendar, Me, Chat, Settings, extras) and their hotkeys. */
 function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   const { ww, set } = d;
   const entries: readonly StartMenuEntry[] = [
@@ -432,7 +445,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "sheet",
-      label: "Character",
+      label: "Me",
       key: "H",
       code: codeOf("sheet"),
       run: () => {
@@ -1371,11 +1384,11 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["T", "Open or close the task list (Esc also closes it)"],
   ["C", "Open or close the calendar (Esc also closes it)"],
   ["P", "Open or close the People directory (Esc also closes it)"],
-  ["H, or click your avatar", "Open the character sheet (H or Esc closes it)"],
+  ["H, or click your avatar", "Open Me, your character sheet (H or Esc closes it)"],
   ["Enter", "Chat: type a line, Enter sends, Esc cancels"],
   [
     "Menu button (bottom left)",
-    "Map (M), Tasks (T), Calendar (C), People (P), Character (H), Chat (Enter) and Settings (G); Esc opens it",
+    "Map (M), Tasks (T), Calendar (C), People (P), Me (H), Chat (Enter) and Settings (G); Esc opens it",
   ],
   ["G", "Open Settings (its Log tab has the game log)"],
   ["Esc", "Close the open map, menu or dialog; with none open, opens or closes the Menu"],
@@ -1530,10 +1543,18 @@ function peopleSource(props: PlayScreenProps): PeopleSource {
 }
 
 /** The 9to5 clock, the computer station's screen (issues #29, #40) and the Work Week layer. */
-/** The start computer's apps; "Go home" ends the day and closes the computer (SCR-571). */
+/**
+ * The start computer's apps: its own (Inbox, "Go home", which ends the day and closes the computer
+ * (SCR-571), and Help!), then the Menu's windows (SCR-1000).
+ */
 function computerApps(props: {
   readonly ww: PlayWorkWeek;
   readonly session: { current: GameSession | undefined };
+  readonly spec: BuildingSpec;
+  readonly scenario: Scenario | undefined;
+  readonly recap: Recap;
+  readonly directory: PeopleSource;
+  readonly notify: WorkWeekNotify | undefined;
 }): ComputerApp[] {
   const { run, setComputer, setModal } = props.ww;
   const play = (id: string): void => {
@@ -1545,7 +1566,43 @@ function computerApps(props: {
     setComputer(false);
     props.session.current?.advanceClockTo(minutesOf("17:00"));
   };
-  return [...workWeekApps(run, goHome, play), helpApp()];
+  const leave = (): void => {
+    setComputer(false);
+  };
+  return [
+    ...workWeekApps(run, goHome, play),
+    helpApp(),
+    ...menuApps({
+      run,
+      spec: props.spec,
+      session: props.session.current,
+      directory: props.directory,
+      player: playerCard(props.scenario),
+      stats: props.recap.stats,
+      placeOf: (floorId, roomId) => placeName(props.scenario, floorId, roomId),
+      onTeleport: (id) => {
+        if (!run) return undefined;
+        return teleport(run, props.session.current, id, props.notify, leave);
+      },
+      onWalk: leave,
+    }),
+  ];
+}
+
+/** The calendar's teleport: says why not, else moves the player, closes and tells (SCR-140). */
+function teleport(
+  run: WorkWeekRun,
+  session: GameSession | undefined,
+  id: string,
+  notify: WorkWeekNotify | undefined,
+  close: () => void,
+): string | undefined {
+  const msg = teleportToMeeting(run, session, id);
+  if (msg !== undefined) return msg;
+  close();
+  const m = run.meeting(id);
+  if (m) notify?.("info", `Teleported to the door of ${m.title}.`);
+  return undefined;
 }
 
 function DayAndComputer(props: {
@@ -1560,10 +1617,14 @@ function DayAndComputer(props: {
   /** While a scorecard is up the task-list key does nothing. */
   readonly recap: Recap;
   readonly ai: () => AiContext; // The assistant's game state, read at each send.
-  readonly notify: WorkWeekNotify | undefined;
-  readonly directory: PeopleSource;
+  /** The Play screen's own props: the plan, the scenario and where notices go. */
+  readonly screen: PlayScreenProps;
+  /** For the computer's clicks. */
+  readonly sound: SoundPlayer | undefined;
 }): JSX.Element {
   const { run, setModal } = props.ww;
+  const directory = peopleSource(props.screen);
+  const notify = props.screen.onNotify;
   // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);
   latest.current = props;
@@ -1573,13 +1634,13 @@ function DayAndComputer(props: {
       {run ? (
         <WorkWeekLayer
           run={run}
-          directory={props.directory}
+          directory={directory}
           hud={props.hud}
           {...layerModal(props.ww)}
           paused={props.paused}
           keysBusy={keysBusy(props)}
           notify={(kind, text, action) => {
-            props.notify?.(kind, text, action);
+            notify?.(kind, text, action);
           }}
           onShowMeeting={(meetingId) => {
             // A meeting or the day's scorecard cannot be left for the calendar.
@@ -1603,30 +1664,38 @@ function DayAndComputer(props: {
             if (m) props.session.current?.advanceClockTo(minutesOf(m.end));
             setModal(undefined);
           }}
-          onTeleport={(id) => {
-            const msg = teleportToMeeting(run, props.session.current, id);
-            if (msg === undefined) {
+          onTeleport={(id) =>
+            teleport(run, props.session.current, id, notify, () => {
               setModal(undefined);
-              const m = run.meeting(id);
-              if (m) props.notify?.("info", `Teleported to the door of ${m.title}.`);
-            }
-            return msg;
-          }}
+            })
+          }
         />
       ) : null}
-      {props.computer ? (
-        <ComputerScreen
-          chat={props.chat}
-          apps={computerApps(props)}
-          history={props.recap.logs.history}
-          onHistory={props.recap.logs.setHistory}
-          context={props.ai}
-          onClose={() => {
-            props.ww.setComputer(false);
-          }}
-        />
-      ) : null}
+      {props.computer ? <StartComputer {...props} directory={directory} notify={notify} /> : null}
     </>
+  );
+}
+
+/** The start computer's screen with its apps. */
+function StartComputer(
+  props: Parameters<typeof DayAndComputer>[0] & {
+    readonly directory: PeopleSource;
+    readonly notify: WorkWeekNotify | undefined;
+  },
+): JSX.Element {
+  return (
+    <ComputerScreen
+      chat={props.chat}
+      apps={computerApps({ ...props, spec: props.screen.spec, scenario: props.screen.scenario })}
+      logo={desktopLogo(props.screen.scenario)}
+      onOpenApp={() => props.sound?.ui("app-open")}
+      history={props.recap.logs.history}
+      onHistory={props.recap.logs.setHistory}
+      context={props.ai}
+      onClose={() => {
+        props.ww.setComputer(false);
+      }}
+    />
   );
 }
 
@@ -1663,6 +1732,12 @@ function usePausingComputer(
     session.current?.setPaused(paused || computer);
   }, [paused, computer, ready]);
   return [computer, setComputer];
+}
+
+/** The picture the scenario's picture layout names for the computer's desktop (SCR-1001). */
+function desktopLogo(scenario: Scenario | undefined): string | undefined {
+  const id = scenario?.files.pictures?.desktopImageId;
+  return id === undefined ? undefined : scenario?.images.get(id);
 }
 
 /** Who the player is in the variant being played. */

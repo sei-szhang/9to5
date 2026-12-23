@@ -7,6 +7,9 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
+- The Menu's windows are apps on the computer, with a company picture behind the desktop, click
+  sounds, grayed-out trivia answers and song progress on the music player (SCR-1000 to 1004,
+  D-1050).
 - MIT license, and project rules on violence, real people and real building data (SCR-940, D-990).
 - Music and sound effects: an audio bank and a sound layout, volume settings, and audio prompts in
   Create from AI (SCR-820, D-870).

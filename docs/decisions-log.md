@@ -436,3 +436,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 On a window between the phone layout and about 1200 px wide, the clock bar covered the "unread" line
 beside the Menu button. The clock now starts no further left than 23rem and narrows when it must;
 wider windows are unchanged. Found while retaking the manual's screenshots.
+
+## D-1050: The desktop's apps reuse the Menu's windows
+
+A Menu window opened from the computer takes the place of the computer's screen instead of being
+drawn inside it, so it keeps its own size and UI scale. A task picked in the Tasks app opens over
+it and closing it returns to the list. Launch Week has a second copy of its logo without the
+carpet-colored square for the desktop.

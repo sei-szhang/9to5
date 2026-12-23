@@ -3,6 +3,7 @@
   "version": 1,
   "id": "launch-week-pictures",
   "buildingId": "fb-topple-and-co",
+  "desktopImageId": "logo-mark",
   "pictures": [
     {
       "id": "lobby-logo",

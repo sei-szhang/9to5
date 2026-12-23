@@ -19,6 +19,11 @@
       "minLength": 1,
       "maxLength": 200
     },
+    "desktopImageId": {
+      "description": "The company's logo or picture from the image bank, shown faintly behind the desktop of the player's computer. Draw it without a background rectangle. Left out: a plain 9to5 mark.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
     "pictures": {
       "type": "array",
       "items": {

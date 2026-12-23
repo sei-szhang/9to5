@@ -19,22 +19,33 @@ export interface ChatPort {
   send(messages: readonly LlmMessage[], signal?: AbortSignal): Promise<string>;
 }
 
-/** An extra desktop app (Work Week Inbox and Tasks). */
+/** An extra desktop app (Inbox, Go home, Help!, and the Menu's windows). */
 export interface ComputerApp {
   readonly id: string;
   readonly label: string;
-  readonly icon: string;
+  readonly icon: ComponentChildren;
+  /** The icon tile's color. */
+  readonly color?: string;
+  /** One of the Menu's windows: listed below the line on the desktop. */
+  readonly menu?: boolean;
   /** A count shown on the icon (unread mail, active tasks); 0 hides it. */
   readonly badge?: number;
-  readonly render: () => ComponentChildren;
+  /** What the computer's screen shows while the app is open. */
+  readonly render?: () => ComponentChildren;
+  /** Else the app's own window, shown in place of the computer; `back` returns to the desktop. */
+  readonly window?: (back: () => void) => ComponentChildren;
 }
+
+const titleOf = (app: string, extra: ComputerApp | undefined): string =>
+  app === "chat" ? "AI Chat" : (extra?.label ?? "Desktop");
 
 const SYSTEM_PROMPT =
   "You are the AI assistant on an office computer in the 9to5 game. Answer briefly and helpfully.";
 
 /**
  * The computer station's screen (issue #40): a desktop with apps. "AI Chat" talks to the
- * configured LLM endpoint and is grayed out without one. Esc or Close shuts it.
+ * configured LLM endpoint and is grayed out without one. Esc or × leaves an app for the desktop,
+ * and leaves the desktop for the game.
  */
 export function ComputerScreen(props: {
   readonly chat: ChatPort | undefined;
@@ -45,42 +56,40 @@ export function ComputerScreen(props: {
   readonly onHistory: (messages: AiLine[]) => void;
   /** Game state for the assistant's prompt; without it the assistant knows nothing of the game. */
   readonly context?: () => AiContext;
+  /** The company's picture behind the desktop, else a plain 9to5 mark (SCR-1001). */
+  readonly logo?: string | undefined;
+  /** An app icon was clicked. */
+  readonly onOpenApp?: () => void;
 }): JSX.Element {
   const [app, setApp] = useState<string>("desktop");
   const extra = props.apps?.find((a) => a.id === app);
-  const onClose = useRef(props.onClose);
-  onClose.current = props.onClose;
+  const back = (): void => {
+    setApp("desktop");
+  };
+  const windowed = extra?.window !== undefined;
+  const onEsc = useRef(props.onClose);
+  onEsc.current = app === "desktop" ? props.onClose : back;
   useEffect(() => {
+    // An app's own window has its own keys.
+    if (windowed) return undefined;
     // Capture every key while the computer is open, so typing never moves the player.
     const onKey = (e: KeyboardEvent): void => {
       e.stopImmediatePropagation();
-      if (isKey(e, "cancel")) onClose.current();
+      if (isKey(e, "cancel")) onEsc.current();
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => {
       window.removeEventListener("keydown", onKey, { capture: true });
     };
-  }, []);
+  }, [windowed]);
   const chatOk = props.chat?.available === true;
+  if (extra?.window) return <>{extra.window(back)}</>;
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label="Computer">
       <div class="computer__screen computer__screen--computer">
         <div class="computer__bar">
-          <span>{app === "chat" ? "AI Chat" : (extra?.label ?? "Desktop")}</span>
-          <span class="computer__bar-actions">
-            {app !== "desktop" ? (
-              <button
-                type="button"
-                class="computer__button"
-                onClick={() => {
-                  setApp("desktop");
-                }}
-              >
-                Back
-              </button>
-            ) : null}
-            <CloseButton onClose={props.onClose} />
-          </span>
+          <span>{titleOf(app, extra)}</span>
+          <CloseButton onClose={app === "desktop" ? props.onClose : back} />
         </div>
         {app === "chat" && props.chat ? (
           <ChatApp
@@ -90,56 +99,90 @@ export function ComputerScreen(props: {
             context={props.context}
           />
         ) : extra ? (
-          <div class="computer__app-body">{extra.render()}</div>
+          <div class="computer__app-body">{extra.render?.()}</div>
         ) : (
-          <Desktop apps={props.apps ?? []} chatOk={chatOk} onOpen={setApp} />
+          <Desktop
+            apps={props.apps ?? []}
+            chatOk={chatOk}
+            logo={props.logo}
+            onOpen={(id) => {
+              props.onOpenApp?.();
+              setApp(id);
+            }}
+          />
         )}
       </div>
     </div>
   );
 }
 
+function AppTile(props: {
+  readonly app: ComputerApp;
+  readonly onOpen: (app: string) => void;
+}): JSX.Element {
+  const a = props.app;
+  return (
+    <button
+      type="button"
+      class="computer__app"
+      onClick={() => {
+        props.onOpen(a.id);
+      }}
+    >
+      <span
+        class="computer__app-icon computer__app-icon--plain"
+        style={a.color ? { background: a.color } : undefined}
+        aria-hidden="true"
+      >
+        {a.icon}
+      </span>
+      {a.label}
+      {a.badge ? <span class="computer__app-badge">{a.badge}</span> : null}
+    </button>
+  );
+}
+
+/** The apps only the computer has, then a line, then the Menu's windows (SCR-1000). */
 function Desktop(props: {
   readonly apps: readonly ComputerApp[];
   readonly chatOk: boolean;
+  readonly logo: string | undefined;
   readonly onOpen: (app: string) => void;
 }): JSX.Element {
   const { chatOk } = props;
+  const tile = (a: ComputerApp): JSX.Element => (
+    <AppTile key={a.id} app={a} onOpen={props.onOpen} />
+  );
+  const menu = props.apps.filter((a) => a.menu === true);
   return (
-    <div class="computer__desktop">
-      {props.apps.map((a) => (
+    <div class="computer__wallpaper">
+      {props.logo === undefined ? (
+        <span class="computer__logo computer__logo--plain" aria-hidden="true">
+          9to5
+        </span>
+      ) : (
+        <img class="computer__logo" src={props.logo} alt="" data-testid="desktop-logo" />
+      )}
+      <div class="computer__desktop">
+        {props.apps.filter((a) => a.menu !== true).map(tile)}
         <button
-          key={a.id}
           type="button"
           class="computer__app"
+          disabled={!chatOk}
+          title={chatOk ? "Chat with the AI" : "No LLM is set up. Add one in Settings."}
           onClick={() => {
-            props.onOpen(a.id);
+            props.onOpen("chat");
           }}
         >
-          <span class="computer__app-icon computer__app-icon--plain" aria-hidden="true">
-            {a.icon}
+          <span class="computer__app-icon" aria-hidden="true">
+            AI
           </span>
-          {a.label}
-          {a.badge ? <span class="computer__app-badge">{a.badge}</span> : null}
+          AI Chat
+          {chatOk ? null : <small class="computer__app-sub">No LLM API</small>}
         </button>
-      ))}
-      <button
-        type="button"
-        class="computer__app"
-        disabled={!chatOk}
-        title={chatOk ? "Chat with the AI" : "No LLM is set up. Add one in Settings."}
-        onClick={() => {
-          props.onOpen("chat");
-        }}
-      >
-        <span class="computer__app-icon" aria-hidden="true">
-          AI
-        </span>
-        AI Chat
-      </button>
-      {chatOk ? null : (
-        <p class="computer__note">AI Chat needs an LLM endpoint (Settings → LLM).</p>
-      )}
+        {menu.length > 0 ? <hr class="computer__divider" /> : null}
+        {menu.map(tile)}
+      </div>
     </div>
   );
 }

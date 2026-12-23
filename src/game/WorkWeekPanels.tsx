@@ -630,7 +630,7 @@ export function Quiz({
       <HelpButton
         run={run}
         active={attempt.status === "active"}
-        effect="Hides some of the wrong answers."
+        effect="Grays out some of the wrong answers."
         onConfirm={() => {
           run.helpTrivia(attempt.id);
         }}
@@ -643,7 +643,8 @@ export function Quiz({
               <strong>{q.question}</strong>
             </p>
             {q.choices.map((c, i) => {
-              if (trivia.eliminated[q.id]?.includes(c.id)) return null;
+              // Help leaves a wrong answer in place, grayed out (SCR-1003).
+              const out = trivia.eliminated[q.id]?.includes(c.id) === true;
               const mark =
                 given === undefined
                   ? ""
@@ -656,8 +657,8 @@ export function Quiz({
                 <button
                   key={c.id}
                   type="button"
-                  class={`computer__button ww-choice${mark}`}
-                  disabled={given !== undefined || attempt.status !== "active"}
+                  class={`computer__button ww-choice${mark}${out ? " is-out" : ""}`}
+                  disabled={out || given !== undefined || attempt.status !== "active"}
                   onClick={() => run.answer(attempt.id, q.id, c.id)}
                 >
                   <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}

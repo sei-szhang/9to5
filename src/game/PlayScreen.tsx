@@ -1,7 +1,7 @@
 import type { EventKind, NotifyAction } from "./events";
 import { countAiReply, finishDay, type DayEndInfo, type EpBanking } from "./day-end";
 import { codeOf, isKey } from "./keybindings";
-import type { ComponentChildren, JSX } from "preact";
+import type { ComponentChildren, ComponentProps, JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { BuildingSpec } from "../core";
 import type { QualityPreset } from "../render";
@@ -67,6 +67,7 @@ import "./assist.css";
 import { AssistBanner } from "./AssistBanner";
 import { AssistContext } from "./AssistBar";
 import { useAssist, type Assistance, type AssistScreen } from "./use-assist";
+import { GameSound, type PlaySound } from "./sound/context";
 import { useMenuSounds, useSounds } from "./sound/hooks";
 import type { SoundPlayer } from "./sound/player";
 import type { Volumes } from "./sound/player";
@@ -170,6 +171,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const sounds = useSounds(props.scenario, ww.run, props.volumes);
+  usePickupNews(ww.run, sounds.player, props.onNotice);
   const recap = useRecap(ww, session, o, events, props.progress);
   const greet = useGreeting(ww.run);
   const assist = useAssistedSession(props, { canvas, minimap, session }, ww, o, recap, hud, {
@@ -180,7 +182,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
-    <AssistContext.Provider value={assist}>
+    <PlayContexts assist={assist} player={sounds.player}>
       <div class="play" style={{ "--ui-scale": uiScale }}>
         <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
         {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
@@ -235,6 +237,20 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           overlays={o}
         />
       </div>
+    </PlayContexts>
+  );
+}
+
+/** What anything on the Play screen can reach: the auto play helper and the sounds. */
+function PlayContexts(props: {
+  readonly assist: ComponentProps<typeof AssistContext.Provider>["value"];
+  readonly player: SoundPlayer | undefined;
+  readonly children: ComponentChildren;
+}): JSX.Element {
+  const play: PlaySound = (sound, rate) => props.player?.ui(sound, rate);
+  return (
+    <AssistContext.Provider value={props.assist}>
+      <GameSound.Provider value={play}>{props.children}</GameSound.Provider>
     </AssistContext.Provider>
   );
 }
@@ -1070,8 +1086,34 @@ function spotHandlers(
       sounds.player?.greet(id);
       logInteraction(props, recap, id, ww.openSpot);
     },
-    ...fetchHandlers(ww, props.onNotice),
+    ...fetchHandlers(ww, props.onNotice, sounds),
   };
+}
+
+/** A task item taken in hand is heard and told, however it was picked up (SCR-1121). */
+function usePickupNews(
+  run: WorkWeekRun | undefined,
+  player: SoundPlayer | undefined,
+  notify: (text: string) => void,
+): void {
+  const tell = useRef(notify);
+  tell.current = notify;
+  useEffect(() => {
+    return run?.onPickedUp((got) => {
+      player?.ui("pickup");
+      const what = got.map((a) => run.itemLabel(a) ?? "item").join(", ");
+      tell.current(`You picked up: ${what}.`);
+    });
+  }, [run, player]);
+}
+
+/** Picks up the collectible at this spot, if one lies there, with its sound (SCR-1120). */
+function collect(ww: PlayWorkWeek, player: SoundPlayer | undefined, id: string): boolean {
+  const find = ww.run?.takeCollectible(id);
+  if (!find) return false;
+  player?.ui(find.first ? "collect-new" : "collect-again");
+  ww.setModal({ t: "collectible", id, first: find.first });
+  return true;
 }
 
 /**
@@ -1081,27 +1123,22 @@ function spotHandlers(
 function fetchHandlers(
   ww: PlayWorkWeek,
   notify: (text: string) => void,
+  sounds: ReturnType<typeof useSounds>,
 ): Pick<SessionSetters, "pickup" | "enterRoom"> {
   const { run } = ww;
   return {
     pickup: (id) => {
-      const find = run?.takeCollectible(id);
-      if (find) {
-        ww.setModal({ t: "collectible", id, first: find.first });
-        return;
-      }
+      if (collect(ww, sounds.player, id)) return;
       // A picture with a popup is looked at, not picked up (SCR-550).
       if (run?.viewPicture(id)) {
         ww.setModal({ t: "picture", id });
         return;
       }
       const used = run?.useObject(id);
-      const what = (used?.got ?? []).map((t) => run?.itemLabel(t) ?? "item").join(", ");
-      if (what !== "") notify(`You picked up: ${what}.`);
       // A task played at this object opens here (SCR-570).
       if (used?.task) ww.setModal({ t: "task", id: used.task.id, atPlace: true });
       else if (run?.objectTask(id)) ww.setModal({ t: "object", id });
-      else if (what === "") notify("There is nothing here for your tasks.");
+      else if (!used?.got.length) notify("There is nothing here for your tasks.");
     },
     enterRoom: (floorId, roomId) => {
       run?.enterRoom(floorId, roomId);

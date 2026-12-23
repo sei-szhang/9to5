@@ -48,7 +48,7 @@ Wars. The game is for one player, but it is laid out like an online one.
 | A character sheet                     | Who you are, what you carry, what you have found and whom you know                                              |
 | Fast travel                           | Teleports back to your desk, to rooms and to stairs, earned as perks                                            |
 | A skill tree                          | The perk tree: spend the experience you banked, then choose one perk per tier                                   |
-| A sense of progression                | New rooms and floors open, scores are kept and harder scenarios unlock                          |
+| A sense of progression                | New rooms and floors open, scores are kept and harder scenarios unlock                                          |
 | Collecting                            | Small things hidden around the building, each with a line of text                                               |
 
 **From other games**, as borrowed ideas or close relatives:

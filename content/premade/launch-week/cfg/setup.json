@@ -325,7 +325,15 @@
           }
         },
         {
-          "day": "thu"
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "the-first-box",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "fri",
@@ -485,7 +493,15 @@
           "day": "mon"
         },
         {
-          "day": "tue"
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "good-pen",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "wed"
@@ -494,7 +510,15 @@
           "day": "thu"
         },
         {
-          "day": "fri"
+          "day": "fri",
+          "offer": {
+            "type": "task",
+            "taskId": "the-old-ledger",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
         }
       ]
     },
@@ -511,7 +535,15 @@
       "greets": true,
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "two-minutes-ahead",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "tue"
@@ -563,7 +595,15 @@
           "day": "tue"
         },
         {
-          "day": "wed"
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "draw-a-dragon",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "thu"
@@ -615,6 +655,12 @@
       "floorId": "f3-floor",
       "spaceId": "f3-showroom",
       "entranceConnectionId": "f3-door-showroom"
+    },
+    {
+      "key": "terrace",
+      "floorId": "f3-floor",
+      "spaceId": "f3-terrace",
+      "entranceConnectionId": "f3-door-terrace"
     }
   ],
   "personBindings": [
@@ -637,6 +683,18 @@
     {
       "key": "winifred",
       "coworkerId": "winifred-at-work"
+    },
+    {
+      "key": "felix",
+      "coworkerId": "felix-at-work"
+    },
+    {
+      "key": "rosa",
+      "coworkerId": "rosa-at-work"
+    },
+    {
+      "key": "marcus",
+      "coworkerId": "marcus-at-work"
     }
   ],
   "objectBindings": [
@@ -683,6 +741,34 @@
     {
       "key": "marcus-desk",
       "placementId": "marcus-desk"
+    },
+    {
+      "key": "loading-shelf",
+      "placementId": "loading-shelf"
+    },
+    {
+      "key": "restroom-cabinet",
+      "placementId": "restroom-cabinet"
+    },
+    {
+      "key": "dragon-shelf",
+      "placementId": "dragon-shelf"
+    },
+    {
+      "key": "box-shelf",
+      "placementId": "box-shelf"
+    },
+    {
+      "key": "bear-shelf",
+      "placementId": "bear-shelf"
+    },
+    {
+      "key": "ledger-shelf",
+      "placementId": "ledger-shelf"
+    },
+    {
+      "key": "party-cake",
+      "placementId": "party-cake"
     }
   ]
 }

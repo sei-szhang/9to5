@@ -1785,3 +1785,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   or zooms into a focused field.
 - Reason: human feedback on iPhone.
 - Impact on other modules / phases: stored settings keep their value.
+
+## SCR-1060: Every room of Launch Week has a purpose
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented; the minigame objects of its design follow when that feature is merged.
+- Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
+- Change: extra errands start or end in the rooms that had no part in the week, and eight of them hold something small to read. A test checks that every room has a reason to visit it.
+- Reason: human asked; empty rooms make exploring feel pointless.
+- Impact on other modules / phases: none.

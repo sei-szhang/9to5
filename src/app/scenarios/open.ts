@@ -12,6 +12,7 @@ import {
 } from "../../workweek";
 import type { ScenarioFolder } from "./bundled";
 import { songClips } from "./song-clips";
+import { jsonSizeProblems } from "./limits";
 
 /** What a scenario folder opens as: a full scenario, a lone blueprint, or problems. */
 export type OpenedFolder =
@@ -56,6 +57,13 @@ export function openFolder(
   const file = packageFileOf(folder);
   if (file === undefined) {
     return { kind: "failed", message: `This folder has no ${packageName(folder.id)} file.` };
+  }
+  const tooLarge = jsonSizeProblems(files, folder.raw);
+  if (tooLarge.length > 0) {
+    return {
+      kind: "failed",
+      message: `This scenario has problems: ${tooLarge.map(formatScenarioProblem).join(" ")}`,
+    };
   }
   const read = readPackage(file, files.get(file), (n) => files.get(n));
   if (!read.pkg) {

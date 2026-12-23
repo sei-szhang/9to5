@@ -1,6 +1,6 @@
 /** A still picture of a model, for dialogs about an object (SCR-1052). */
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { offlineGltfLoader } from "./gltf";
 
 const SIZE = 192;
 
@@ -11,7 +11,7 @@ const SIZE = 192;
 export async function modelPortrait(glb: ArrayBuffer): Promise<string | undefined> {
   let renderer: THREE.WebGLRenderer | undefined;
   try {
-    const gltf = await new GLTFLoader().parseAsync(glb.slice(0), "");
+    const gltf = await offlineGltfLoader().parseAsync(glb.slice(0), "");
     renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: true,

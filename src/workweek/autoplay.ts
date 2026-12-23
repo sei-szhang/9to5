@@ -3,12 +3,20 @@
  * Auto play does the step; a hint only says it. It needs nothing from the scenario's author and
  * never looks at the outcome of a roll that has not happened yet. Pure: no DOM, no movement.
  */
+import { aimsOf, type Aims } from "./aims";
+import { objectiveDay } from "./objectives";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import { findLevel, rulesOf } from "./minigames";
 import type { TaskAttempt, WorkWeekRun } from "./run";
 import type { RoomRef } from "./access-check";
 import { SOCIAL_AXES, SOCIAL_AXIS_INFO, rangesFor, type SocialAxis } from "./social";
-import { WEEKDAYS, type CoworkerPlacement, type DialoguePrompt, type SudokuPuzzle } from "./types";
+import {
+  WEEKDAYS,
+  type CoworkerPlacement,
+  type DialoguePrompt,
+  type SudokuPuzzle,
+  type TaskDefinition,
+} from "./types";
 
 /** Game minutes before a meeting's start at which the player heads for its room. */
 export const MEETING_LEAD_MINUTES = 30;
@@ -46,8 +54,6 @@ export type PlanStep =
         | { readonly type: "deliver"; readonly attemptId: string }
         | { readonly type: "meeting"; readonly meetingId: string };
     }
-  /** Today's rewarded game of an object (SCR-1050): optional EP, never the practice games. */
-  | { readonly kind: "game"; readonly placementId: string }
   /** A quiz or minigame that opens anywhere. */
   | { readonly kind: "play"; readonly attemptId: string }
   /** The next step of the meeting the player is in. */
@@ -91,10 +97,19 @@ export function stepKey(s: PlanStep): string {
 
 const nodeOf = (r: RoomRef): string => `${r.floorId}/${r.spaceId}`;
 
-/** A candidate step: urgent ones first (the lowest `by`), then the nearest. */
+/**
+ * A candidate step: urgent ones first (the lowest `by`), then work an objective names before work
+ * that only adds PP (`extra`), then the nearest.
+ */
 interface Candidate {
   readonly step: PlanStep;
   readonly by: number;
+  readonly extra?: boolean;
+}
+
+/** What the objectives ask for, and whether a lock is in the way of it. */
+interface Goals extends Aims {
+  readonly stuck: boolean;
 }
 
 function today(run: WorkWeekRun): { day: number; minute: number } {
@@ -109,24 +124,12 @@ function roomOfPlacement(run: WorkWeekRun, placementId: string): RoomRef | undef
   return run.files.furnishingLayout.placements.find((p) => p.id === placementId);
 }
 
-/** The social capital the coming objectives (and bonus goals) still ask more of. */
-function socialNeeds(run: WorkWeekRun): Partial<Record<SocialAxis, number>> {
-  const { day } = today(run);
-  const out: Partial<Record<SocialAxis, number>> = {};
-  for (const d of run.variantRules.objectives ?? []) {
-    if (WEEKDAYS.indexOf(d.day) < day) continue;
-    for (const g of [...d.goals, ...d.bonus]) {
-      if (g.kind !== "social") continue;
-      const missing = g.min - run.social[g.axis];
-      if (missing > 0) out[g.axis] = Math.max(out[g.axis] ?? 0, missing);
-    }
-  }
-  return out;
-}
-
 /** The answer to a coworker's social question that helps the goals most, when one helps at all. */
-function socialAnswer(run: WorkWeekRun, coworkerId: string): number | undefined {
-  const needs = socialNeeds(run);
+function socialAnswer(
+  run: WorkWeekRun,
+  coworkerId: string,
+  needs: Aims["social"],
+): number | undefined {
   if (Object.keys(needs).length === 0) return undefined;
   const asked = run.socialQuestion(coworkerId);
   if (!asked) return undefined;
@@ -176,17 +179,48 @@ function meetingValue(run: WorkWeekRun, id: string): number {
   return run.meetingTasks(id).reduce((s, t) => s + t.reward.ep + t.reward.ppMax, 1);
 }
 
+/** Whether something `task` pays or opens is locked. */
+function opens(run: WorkWeekRun, task: TaskDefinition): boolean {
+  const epic = run.files.taskBank.epics?.find((e) => e.id === task.epicId);
+  const onAccept = (run.files.access?.doors ?? []).flatMap((d) =>
+    d.unlocksOnAccept === task.id ? [d.connectionId] : [],
+  );
+  return [...(task.reward.unlock ?? []), ...(epic?.reward?.unlock ?? []), ...onAccept].some((id) =>
+    run.access.isLocked(id),
+  );
+}
+
+/** Whether an objective needs `task`: by name, or to get through a lock. */
+function needed(run: WorkWeekRun, goals: Goals, task: TaskDefinition): boolean {
+  return goals.everything || goals.tasks.has(task.id) || (goals.stuck && opens(run, task));
+}
+
+/** Whether a meeting does anything for the objectives. */
+function meetingCounts(run: WorkWeekRun, goals: Goals, id: string): boolean {
+  const m = run.meeting(id);
+  if (!m) return false;
+  return (
+    goals.everything ||
+    (goals.reputation && m.promptIds.length > 0) ||
+    run
+      .meetingTasks(id)
+      .some((t) => needed(run, goals, t) || (goals.pp(m.day) > 0 && t.reward.ppMax > 0))
+  );
+}
+
 /** Whether accepting meeting `id` keeps the calendar free of overlaps worth more than it. */
-function worthAccepting(run: WorkWeekRun, ctx: PlanContext, id: string): boolean {
+function worthAccepting(run: WorkWeekRun, ctx: PlanContext, goals: Goals, id: string): boolean {
   const m = run.meeting(id);
   if (!m || !run.canAcceptMeeting(id) || !ctx.reachable.has(nodeOf(m))) return false;
+  if (!meetingCounts(run, goals, id)) return false;
   const value = meetingValue(run, id);
   return !run.meetings.some((other) => {
     if (other.id === id || other.day !== m.day) return false;
     if (other.start >= m.end || m.start >= other.end) return false;
     const booked = run.onCalendar(other.id);
     const offered = run.invitations().some((e) => e.meeting.id === other.id);
-    return booked || (offered && meetingValue(run, other.id) > value);
+    const better = meetingCounts(run, goals, other.id) && meetingValue(run, other.id) > value;
+    return booked || (offered && better);
   });
 }
 
@@ -262,28 +296,96 @@ function held(run: WorkWeekRun, ctx: PlanContext, a: TaskAttempt): boolean {
   return deadlineMinute(a.offer.deadline) > weekMinute(day, "09:00");
 }
 
-/** What finishes each accepted task. */
-function attemptSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
-  return run.activeAttempts().flatMap((a) => {
-    const by = deadlineMinute(a.offer.deadline);
-    if (a.id.startsWith("meeting:") || by <= run.now || held(run, ctx, a)) return [];
-    return waysFor(run, ctx, a).flatMap(([step, room, anywhere]) =>
-      anywhere || (room && ctx.reachable.has(nodeOf(room))) ? [{ step, by }] : [],
+/** Accepted tasks that can still be finished and are not kept for later. */
+function openAttempts(run: WorkWeekRun, ctx: PlanContext): TaskAttempt[] {
+  return run
+    .activeAttempts()
+    .filter(
+      (a) =>
+        !a.id.startsWith("meeting:") &&
+        deadlineMinute(a.offer.deadline) > run.now &&
+        !held(run, ctx, a),
     );
+}
+
+/** Whether a way to get on with a task can be taken now. */
+const canTake = (ctx: PlanContext, [, room, anywhere]: Option): boolean =>
+  anywhere !== undefined || (room !== undefined && ctx.reachable.has(nodeOf(room)));
+
+/** Whether a task an objective needs is somewhere a lock keeps the player from. */
+function stuck(run: WorkWeekRun, ctx: PlanContext, aims: Aims): boolean {
+  const shut = (room: RoomRef): boolean => !ctx.reachable.has(nodeOf(room));
+  const waiting = openAttempts(run, ctx).some((a) => {
+    if (!aims.tasks.has(a.offer.task.id)) return false;
+    const ways = waysFor(run, ctx, a);
+    return ways.length > 0 && !ways.some((w) => canTake(ctx, w));
+  });
+  const meeting = run
+    .invitations()
+    .some(({ meeting: m }) => shut(m) && run.meetingTasks(m.id).some((t) => aims.tasks.has(t.id)));
+  const offer = run.files.setup.coworkerPlacements.some((c) => {
+    if (!shut(roomOfCoworker(c, ctx))) return false;
+    const task = run.view(c.id)?.offer?.task;
+    return task !== undefined && aims.tasks.has(task.id);
+  });
+  return waiting || meeting || offer;
+}
+
+/** What finishes each accepted task an objective has a use for. */
+function attemptSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
+  const short = goals.pp(today(run).day) > 0;
+  return openAttempts(run, ctx).flatMap((a) => {
+    const extra = !needed(run, goals, a.offer.task);
+    if (extra && !(short && a.offer.task.reward.ppMax > 0)) return [];
+    const by = deadlineMinute(a.offer.deadline);
+    return waysFor(run, ctx, a)
+      .filter((w) => canTake(ctx, w))
+      .map(([step]) => ({ step, by, extra }));
   });
 }
 
+/**
+ * The PP today's work can still pay without extras: what is accepted, and the day's main tasks
+ * that are still to come.
+ */
+function promisedPp(run: WorkWeekRun, ctx: PlanContext): number {
+  const main = objectiveDay(run.variantRules, today(run).day)?.goHome?.tasks ?? [];
+  const taken = new Set([...run.attempts.values()].map((a) => a.offer.task.id));
+  const coming = run.files.taskBank.tasks.filter((t) => main.includes(t.id) && !taken.has(t.id));
+  const accepted = openAttempts(run, ctx).map((a) => a.offer.task);
+  return [...accepted, ...coming].reduce((s, t) => s + t.reward.ppMax, 0);
+}
+
+/**
+ * Whether to take up an offered task: an objective needs it, or today's PP goal needs more than
+ * the day's work can pay.
+ */
+function wanted(
+  run: WorkWeekRun,
+  ctx: PlanContext,
+  goals: Goals,
+  task: TaskDefinition,
+): { extra: boolean } | undefined {
+  if (needed(run, goals, task)) return { extra: false };
+  const short = goals.pp(today(run).day) > promisedPp(run, ctx);
+  return short && task.reward.ppMax > 0 ? { extra: true } : undefined;
+}
+
 /** What can be taken up at the computer: mail offers and meeting invitations. */
-function computerSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
+function computerSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
   const out: Candidate[] = [];
-  for (const o of run.offers.values())
-    if (o.source === "mail" && run.canAccept(o.id))
+  for (const o of run.offers.values()) {
+    if (o.source !== "mail" || !run.canAccept(o.id)) continue;
+    const want = wanted(run, ctx, goals, o.task);
+    if (want)
       out.push({
         step: { kind: "computer", action: { type: "accept", offerId: o.id } },
         by: deadlineMinute(o.deadline),
+        ...want,
       });
+  }
   for (const { meeting: m } of run.invitations())
-    if (worthAccepting(run, ctx, m.id))
+    if (worthAccepting(run, ctx, goals, m.id))
       out.push({
         step: { kind: "computer", action: { type: "invite", meetingId: m.id } },
         by: weekMinute(m.day, m.start),
@@ -291,8 +393,23 @@ function computerSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
   return out;
 }
 
+/** The work talk answer to give, when the talk is any use to the objectives. */
+function talkChoice(
+  run: WorkWeekRun,
+  goals: Goals,
+  prompt: DialoguePrompt,
+  odds: Readonly<Record<string, number>>,
+): string | undefined {
+  const unlocks = prompt.choices.some((x) =>
+    (x.reward.unlock ?? []).some((id) => run.access.isLocked(id)),
+  );
+  if (!(goals.everything || goals.reputation || (goals.stuck && unlocks))) return undefined;
+  const best = bestChoice(run, prompt, odds);
+  return best && !best.breaksLimit ? best.choiceId : undefined;
+}
+
 /** What the coworkers have for the player today. */
-function coworkerSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
+function coworkerSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
   const out: Candidate[] = [];
   const { day, minute } = today(run);
   const tonight = weekMinute(day, DAY_END);
@@ -304,35 +421,25 @@ function coworkerSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
     const add = (
       action: Extract<PlanStep, { kind: "coworker" }>["action"],
       by: number = tonight,
+      extra = false,
     ): void => {
-      out.push({ step: { kind: "coworker", coworkerId: c.id, action }, by });
+      out.push({ step: { kind: "coworker", coworkerId: c.id, action }, by, extra });
     };
-    if (view.offer)
-      add({ type: "accept", offerId: view.offer.id }, deadlineMinute(view.offer.deadline));
+    const want = view.offer && wanted(run, ctx, goals, view.offer.task);
+    if (view.offer && want)
+      add(
+        { type: "accept", offerId: view.offer.id },
+        deadlineMinute(view.offer.deadline),
+        want.extra,
+      );
     const m = view.meetingOffer?.meeting;
-    if (m && worthAccepting(run, ctx, m.id)) add({ type: "meeting", meetingId: m.id });
-    if (view.prompt) {
-      const best = bestChoice(run, view.prompt, view.promptOdds);
-      if (best && !best.breaksLimit) add({ type: "talk", choiceId: best.choiceId });
-    }
-    const answer = socialAnswer(run, c.id);
+    if (m && worthAccepting(run, ctx, goals, m.id)) add({ type: "meeting", meetingId: m.id });
+    const reply = view.prompt && talkChoice(run, goals, view.prompt, view.promptOdds);
+    if (reply) add({ type: "talk", choiceId: reply });
+    const answer = socialAnswer(run, c.id, goals.social);
     if (answer !== undefined) add({ type: "social", answerIndex: answer });
   }
   return out;
-}
-
-/** Rewarded object games still to be played today: for when nothing else is left to do. */
-function gameSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
-  const { day, minute } = today(run);
-  if (minute >= DAY_END) return [];
-  return (run.files.setup.objectTasks ?? []).flatMap(({ placementId }) => {
-    const offer = run.objectOffer(placementId);
-    const room = roomOfPlacement(run, placementId);
-    if (!offer || !(offer.fresh || offer.game?.status === "active")) return [];
-    if (!room || !ctx.reachable.has(nodeOf(room))) return [];
-    const step: PlanStep = { kind: "game", placementId };
-    return [{ step, by: weekMinute(day, DAY_END) }];
-  });
 }
 
 /** The next time of day at which something new can happen, at the latest 17:00. */
@@ -368,20 +475,21 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   if (meeting && open(meeting)) return meeting;
   const { minute } = today(run);
   if (minute >= DAY_END) return { kind: "day-over" };
+  const aims = aimsOf(run);
+  const goals: Goals = { ...aims, stuck: stuck(run, ctx, aims) };
   const all = [
-    ...attemptSteps(run, ctx),
-    ...computerSteps(run, ctx),
-    ...coworkerSteps(run, ctx),
+    ...attemptSteps(run, ctx, goals),
+    ...computerSteps(run, ctx, goals),
+    ...coworkerSteps(run, ctx, goals),
   ].filter((c) => open(c.step));
   // Deadlines of a later day are all equally far off: then only the distance counts.
   const urgency = (c: Candidate): number => Math.min(c.by, weekMinute(today(run).day, DAY_END));
   const distance = (s: PlanStep): number => ctx.distance?.(s) ?? 0;
-  all.sort((a, b) => urgency(a) - urgency(b) || distance(a.step) - distance(b.step));
+  const extra = (c: Candidate): number => Number(c.extra ?? false);
+  all.sort(
+    (a, b) => urgency(a) - urgency(b) || extra(a) - extra(b) || distance(a.step) - distance(b.step),
+  );
   if (all[0]) return all[0].step;
-  const [game] = gameSteps(run, ctx)
-    .filter((c) => open(c.step))
-    .sort((a, b) => distance(a.step) - distance(b.step));
-  if (game) return game.step;
   const next = nextEvent(run, ctx);
   const home: PlanStep = { kind: "computer", action: { type: "go-home" } };
   // Going home ends the day, so only once nothing else is on its way.
@@ -443,13 +551,6 @@ function atObject(run: WorkWeekRun, step: Of<"object">): boolean {
   return true;
 }
 
-function atGame(run: WorkWeekRun, placementId: string): boolean {
-  const a = run.playObject(placementId);
-  if (a?.status !== "active") return false;
-  solve(run, a);
-  return true;
-}
-
 function inMeeting(run: WorkWeekRun, meetingId: string): boolean {
   const view = run.meetingView(meetingId);
   if (!view) return false;
@@ -474,8 +575,6 @@ export function performStep(run: WorkWeekRun, step: PlanStep): boolean {
       return withCoworker(run, step.coworkerId, step.action);
     case "object":
       return atObject(run, step);
-    case "game":
-      return atGame(run, step.placementId);
     case "play":
       solveAttempt(run, step.attemptId);
       return true;
@@ -527,7 +626,7 @@ function coworkerText(run: WorkWeekRun, id: string, a: Of<"coworker">["action"])
     case "talk":
       return `Talk about work with ${name}.`;
     case "social": {
-      const needs = Object.keys(socialNeeds(run)) as SocialAxis[];
+      const needs = Object.keys(aimsOf(run).social) as SocialAxis[];
       const what =
         needs.length > 2
           ? "social capital"
@@ -560,13 +659,6 @@ function roomStepText(run: WorkWeekRun, step: Of<"room">): string {
   return `Join ${meetingName(run, step.action.meetingId)}${where}${at}.`;
 }
 
-function gameText(run: WorkWeekRun, placementId: string): string {
-  const offer = run.objectOffer(placementId);
-  const at = roomOfPlacement(run, placementId);
-  const ep = offer?.ep === undefined ? "" : ` for ${String(offer.ep)} EP`;
-  return `Play with ${offer?.task.name ?? "the game"}${at ? roomText(run, at) : ""}${ep} (optional).`;
-}
-
 /** A step in words, for a hint or the auto play banner. It says where, not the answers. */
 export function stepText(run: WorkWeekRun, step: PlanStep): string {
   switch (step.kind) {
@@ -576,8 +668,6 @@ export function stepText(run: WorkWeekRun, step: PlanStep): string {
       return coworkerText(run, step.coworkerId, step.action);
     case "object":
       return objectText(run, step);
-    case "game":
-      return gameText(run, step.placementId);
     case "room":
       return roomStepText(run, step);
     case "play":

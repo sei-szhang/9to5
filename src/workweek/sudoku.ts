@@ -1,5 +1,5 @@
 /**
- * Small Sudoku boards (docs/05-gameplay.md): 4×4 with 2×2 boxes (the default, solvable in
+ * Small Sudoku boards (docs/spec/05-gameplay.md): 4×4 with 2×2 boxes (the default, solvable in
  * well under 30 seconds) and 6×6 with 2-row by 3-column boxes. The size comes from the board
  * itself. Boards are rows of numbers; 0 is an empty cell.
  */

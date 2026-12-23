@@ -1,6 +1,6 @@
 /**
  * One week of a scenario played by auto play in the headless game, with every game minute of each
- * day counted as walking, in a meeting, waiting or left over (docs/difficulty.md).
+ * day counted as walking, in a meeting, waiting or left over (docs/engineering/difficulty.md).
  */
 import { Autopilot, type AutoBody } from "../../src/game/autopilot";
 import {

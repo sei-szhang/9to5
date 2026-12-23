@@ -38,7 +38,7 @@ A new one needs an ADR and a permissive license. Nothing loads from a CDN.
 ## 3. Modules
 
 Each is a folder under `src/` with an `index.ts`; others import only from that file. Each has a
-`README.md` with its public API and pitfalls (`modules/README.md`).
+`README.md` with its public API and pitfalls ([module map](../architecture/modules.md)).
 
 | Module | Responsibility | May import |
 |---|---|---|
@@ -74,7 +74,7 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
   steps inside the frame and the renderer interpolates.
 - The session pauses while the tab is hidden or a dialog is open.
 - The week run is a plain state object (`WorkWeekRun`) advanced with the HUD clock; the UI
-  subscribes to it. The same object is driven headlessly by tests (`playtest-harness.md`).
+  subscribes to it. The same object is driven headlessly by tests ([harness](../engineering/playtest-harness.md)).
 - All random draws use streams named from the run seed and an event id, so unrelated actions never
   change a selection.
 

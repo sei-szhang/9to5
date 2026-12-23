@@ -1,5 +1,5 @@
 // Plays a scenario with auto play many times and prints where each day's time goes, and how often
-// players of three skill levels pass (docs/difficulty.md).
+// players of three skill levels pass (docs/engineering/difficulty.md).
 //
 //   npm run difficulty -- [scenario folder] [--seeds 20] [--players perfect,careless] [--patch f.json]
 import { fileURLToPath } from "node:url";

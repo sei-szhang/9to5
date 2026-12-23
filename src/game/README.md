@@ -24,7 +24,7 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
 - **Entry**: `app/play/PlayRoute.tsx` mounts `PlayScreen` at `#/play/<buildingId>` (D-041).
 - **Tests**: `npx vitest run --project unit src/game`; the screen itself is checked in headless
   Chrome (see `render`) and by `npm run smoke`. Scripted playthroughs without rendering:
-  `test/helpers/playtest.ts` (docs/playtest-harness.md). Rules the screen and the harness share
+  `test/helpers/playtest.ts` (docs/engineering/playtest-harness.md). Rules the screen and the harness share
   (`shownRooms`, `SPOT_USE_M`, `STATION_USE_M`) live in pure modules; keep them there.
 - **HUD layout**: floor and room name sit above the minimap in the bottom-right corner (D-057);
   the top-left keeps the interaction hint and the controls line.

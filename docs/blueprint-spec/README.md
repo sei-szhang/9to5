@@ -10,7 +10,7 @@ this repo.
 | [`9to5-blueprint.v2.schema.json`](9to5-blueprint.v2.schema.json)                 | JSON Schema (generated from `src/plan/schema.ts`; `UPDATE_SCHEMA=1 npx vitest run --project unit test/plan` regenerates it, CI checks it is current)                                                  |
 | [`schema-example.json`](schema-example.json)                                     | Schema example: a minimal valid plan that uses every kind and type value of the schema at least once (two floors, a stairwell with stairs, an elevator car, a void; also the acceptance test fixture) |
 | [`authoring-handoff.md`](authoring-handoff.md)                                   | Contract: authoring rules for the AI and the cross-object checks 9to5 enforces (prefixed IDs, names)                                                                                                  |
-| [`../04-scenario-format.md`](../04-scenario-format.md)                           | Where a blueprint goes: one folder per scenario with a `.scnr` package file                                                                                                                           |
+| [`../04-scenario-format.md`](../spec/04-scenario-format.md)                      | Where a blueprint goes: one folder per scenario with a `.scnr` package file                                                                                                                           |
 | [`../../src/app/scenarios/ai-prompts.ts`](../../src/app/scenarios/ai-prompts.ts) | The instructions for the AI, copied from Create from AI                                                                                                                                               |
 
 ## Workflow

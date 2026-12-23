@@ -11,11 +11,11 @@ what the player does, meets and learns; the files in `content/premade/<name>/` c
 
 1. **Design.** Write `<name>.md` here: the story, who the player is, the building, the people, each
    day with its objective, what opens when, points, and the ending. The human reviews and approves it.
-2. **Game changes first.** Check the design against [the scenario format](../04-scenario-format.md)
-   and [the gameplay](../05-gameplay.md). Anything missing is added to the game as a general feature,
+2. **Game changes first.** Check the design against [the scenario format](../spec/04-scenario-format.md)
+   and [the gameplay](../spec/05-gameplay.md). Anything missing is added to the game as a general feature,
    with a sample in a test scenario.
 3. **Build.** The scenario itself is only configuration: JSON files, models and pictures. No code.
-4. **Check.** Play the whole week with the [playtest harness](../playtest-harness.md) and in a browser.
+4. **Check.** Play the whole week with the [playtest harness](../engineering/playtest-harness.md) and in a browser.
 
 5. **Learn.** Add what you learned to [best-practices.md](best-practices.md). Create from AI hands that
    page to the AI that writes the next scenario.

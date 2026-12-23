@@ -573,4 +573,13 @@ and `'wasm-unsafe-eval'` in the content security policy, which only the importer
 needed. `fixtures/suite-v2` stays because the software engineering page credits it. `fixtures/truth`
 stays because the test buildings are generated from it, now edited by hand. The About page's
 WebAssembly check stays.
-| D-1380 | 2026-12-23 | Measuring difficulty (asked by human: does less idle time mean harder?). | `npm run difficulty` plays auto play in the headless game with three assumed player skills and counts each day's game minutes and pass rate (docs/difficulty.md). | Auto play alone plays perfectly, and idle time alone misses days that fail on Reputation or social goals. |
+
+## D-1420: How the docs folder is arranged
+
+- Date: 2026-12-23
+- `docs/README.md` replaces `SPEC-README.md` and is the only document directly in `docs/`. It links
+  every other one. The numbered specification is in `spec/`, the decision records and module map in
+  `architecture/`, the practices and test harness in `engineering/`, the logs and changelog in
+  `history/`. The other folders keep their names. Entries written before this use the old paths.
+- `test/docs/doc-links.test.ts` fails on a broken link or a document the master page misses.
+| D-1380 | 2026-12-23 | Measuring difficulty (asked by human: does less idle time mean harder?). | `npm run difficulty` plays auto play in the headless game with three assumed player skills and counts each day's game minutes and pass rate (docs/engineering/difficulty.md). | Auto play alone plays perfectly, and idle time alone misses days that fail on Reputation or social goals. |

@@ -1,4 +1,4 @@
-/** Auto play and Hint on the task list (docs/autoplay.md). */
+/** Auto play and Hint on the task list (docs/spec/autoplay.md). */
 import { createContext, type JSX } from "preact";
 import { useContext, useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";

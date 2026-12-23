@@ -2,7 +2,7 @@
 
 Start here before working on an issue. Each module has a short guide next to its code
 (`src/<module>/README.md`): purpose, public API, allowed imports, data it owns, tests and
-gotchas. The spec (`docs/SPEC-README.md`) is the source of requirements; these guides only say where
+gotchas. The spec (`docs/README.md`) is the source of requirements; these guides only say where
 things are and what to watch out for. Keep them up to date in the same PR as the code.
 
 ## Areas

@@ -459,7 +459,7 @@ is only new settings, a welcome text and, later, a few lines of dialog that doub
 | Thursday  | Three of six: 60 PP, Reputation 32, Vibe 20, Skill 0, Power 35, Rules 15 | the surprise card   |
 | Friday    | The launch tasks and 45 PP                                               | Reputation 50       |
 
-**Measured** with `npm run difficulty` ([how to read it](../difficulty.md)), over every avatar.
+**Measured** with `npm run difficulty` ([how to read it](../engineering/difficulty.md)), over every avatar.
 Idle is game minutes with nothing to do in the whole week, out of 2400.
 
 | Player   | New Hire: idle / week passed first time | The Relative | The Relative, 10 more Reputation |

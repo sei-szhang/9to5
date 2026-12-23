@@ -6,7 +6,7 @@ model that is to build 9to5 from scratch.
 ---
 
 You are building **Nine to Five (9to5)**. The attached specification is the single source of truth;
-start at `docs/SPEC-README.md` and follow its reading order. Treat every MUST as mandatory and every
+start at `docs/README.md` and follow its reading order. Treat every MUST as mandatory and every
 number as a tunable constant.
 
 Constraints: TypeScript (strict), one self-contained `9to5.html` that runs from `file://` in Chrome
@@ -26,5 +26,5 @@ of code, decisions logged, and open questions.
 | M6 Authoring and polish | Scenario Inspector and Editor, Create from AI, manual, Help!, phone layout                                                                                                          | Doc 01 §6 acceptance                                 |
 
 Where the spec is silent or ambiguous, choose the simplest option, log it in
-`docs/decisions-log.md` and continue. A change to behavior, data formats or module boundaries goes in
-`docs/spec-change-requests.md`; stop and ask first if it is large.
+`docs/history/decisions-log.md` and continue. A change to behavior, data formats or module boundaries goes in
+`docs/history/spec-change-requests.md`; stop and ask first if it is large.

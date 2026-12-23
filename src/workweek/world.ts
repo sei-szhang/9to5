@@ -115,7 +115,7 @@ function square(c: Vec2, h: number): Vec2[] {
  * Builds the playable building: compiles nothing itself, but adds every solid furnishing and
  * coworker as an obstacle (kind "furnishing", drawn by the furnishing layer, SCR-033) at the
  * native size, pins the world scale, then checks approaches and reachability from every start
- * computer with the game's own navigation (docs/04-scenario-format.md).
+ * computer with the game's own navigation (docs/spec/04-scenario-format.md).
  */
 export function buildScenarioWorld(
   base: BuildingSpec,

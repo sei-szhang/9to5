@@ -142,7 +142,7 @@ variant: "Scenario Tester" shows under "You".
 
 **Download spec** gives one zip: schema, an example, the current JSON and every file it depends on
 (all files of each format); the package pack includes every element. The whole-scenario pack also has
-`BEST-PRACTICES.md`, a copy of [best-practices.md](scenario-designs/best-practices.md), and its prompt
+`BEST-PRACTICES.md`, a copy of [best-practices.md](../scenario-designs/best-practices.md), and its prompt
 asks for a one-page design to approve first. **Copy AI instructions** gives
 a short prompt that asks the AI to check what is unclear first (extend or new, what experience, floor
 plans for a new building), states only rules a schema cannot check, and asks it to bring older files

@@ -1,4 +1,4 @@
-import type { JSX } from "preact";
+import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
 import { Avatar } from "./Avatar";
@@ -8,14 +8,16 @@ import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
 /**
- * Top-left player block (round-3 item 22): the avatar (click for the character sheet) beside one
- * box of the same height with three columns (SCR-341): EP, PP and Reputation; Skill and Vibe;
- * Power and Rules.
+ * Top-left player block (round-3 item 22): the mail icon over one button (SCR-1220), then the
+ * avatar (click for the character sheet) beside one box of the same height with three columns
+ * (SCR-341): EP, PP and Reputation; Skill and Vibe; Power and Rules.
  */
 export function AvatarHud(props: {
   readonly player: PlayerCard;
   readonly run: WorkWeekRun | undefined;
   readonly onOpenSheet: () => void;
+  /** The button under the mail icon. */
+  readonly below?: ComponentChildren;
 }): JSX.Element {
   const { run, player } = props;
   const [, tick] = useState(0);
@@ -31,6 +33,12 @@ export function AvatarHud(props: {
   const rep = run?.files.rules.reputation;
   return (
     <div class="avatarhud">
+      {run ? (
+        <div class="avatarhud__side">
+          <MailIcon unread={run.unread()} />
+          {props.below}
+        </div>
+      ) : null}
       <button
         type="button"
         class="avatarhud__avatar"
@@ -56,7 +64,6 @@ export function AvatarHud(props: {
           <SocialBars values={run.social} variant="hud" />
         </div>
       ) : null}
-      {run ? <MailIcon unread={run.unread()} /> : null}
     </div>
   );
 }

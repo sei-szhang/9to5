@@ -1,5 +1,9 @@
 /* Play mode (doc 08 §8): fullscreen view with overlays. */
 .play {
+  /* The clock's place, also for what stands centered over it (SCR-1221). Centered, but clear of
+     the chat window at the bottom left. */
+  --clock-left: max(calc(50% - 240px), 23rem);
+  --clock-width: min(480px, calc(100% - 23rem - var(--space-4)));
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -127,12 +131,11 @@
 .play__clock {
   position: absolute;
   bottom: var(--space-4);
-  /* Centered, but never over the mail line beside the Menu button. */
-  left: max(calc(50% - 240px), 23rem);
+  left: var(--clock-left);
   display: flex;
   gap: var(--space-3);
   align-items: center;
-  width: min(480px, calc(100% - 23rem - var(--space-4)));
+  width: var(--clock-width);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
   background: rgb(20 24 30 / 0.85);
@@ -879,6 +882,17 @@
   display: flex;
   gap: var(--space-2);
   align-items: flex-start;
+}
+/* The mail icon over the tracker's button, left of the avatar (SCR-1220). */
+.avatarhud__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.avatarhud__side .play__icon-button {
+  width: 2rem;
+  height: 2rem;
 }
 .avatarhud__avatar {
   box-sizing: border-box;

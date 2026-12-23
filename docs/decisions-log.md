@@ -533,3 +533,10 @@ Pages job deploys only while its commit is still the head of `main`, and waits i
 A gender is set only where a scenario's text already says one; everyone else is neutral. Each
 Launch Week person and avatar has one fixed voice that fits their manner, picked by its file name.
 The ElevenLabs files were mixed to mono, trimmed and leveled to about -16.7 LUFS.
+
+## D-1280: The smoke test checks the game speed in the built game
+
+The game speed setting had no effect: the session wrapped `FixedStepLoop.frame` to keep the
+interpolation alpha, and the wrapper dropped the speed. The loop's unit tests called the loop
+directly and passed. The wrapper is gone, and `tools/smoke-speed.mjs` reads the clock's rate at
+Very fast and at Normal in the built game.

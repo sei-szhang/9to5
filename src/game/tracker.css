@@ -61,7 +61,9 @@
 @media (max-width: 40rem), (max-height: 30rem) {
   /* Small on a phone: a narrow column that leaves the middle of the view free. */
   .tracker {
-    --tracker-top: calc(var(--space-2) + 3.25rem + var(--space-1));
+    --tracker-top: calc(
+      var(--space-2) + max(3.25rem, calc(50px / var(--ui-scale, 1))) + var(--space-1)
+    );
     left: var(--space-2);
     width: 9.5rem;
     max-height: max(4rem, calc(34dvh / var(--ui-scale, 1)));

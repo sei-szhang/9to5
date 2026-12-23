@@ -101,15 +101,15 @@ avatar you play.
 
 ![The screen during a run, with its seven parts numbered](screenshots/screen.webp)
 
-1. **Avatar** (top left): click it, or press **H**, for your character sheet.
-2. **Scores** (beside it): EP, PP and Reputation, then your four **social capital** bars and a mail
-   icon. A red dot on it means unread mail, which you read at your computer.
+1. **Avatar** (top left): click it, or press **H**, for your character sheet. Left of it are a mail
+   icon (a red dot means unread mail, which you read at your computer) and, under that, a button that
+   hides or shows the tracker.
+2. **Scores** (beside the avatar): EP, PP and Reputation, then your four **social capital** bars.
 3. **Tracker** (under them): today's objectives as bars, and your open epics and tasks. Click it for
-   the task list. A button beside the minimap's hides it.
+   the task list.
 4. **Minimap** (top right, under the room name, with the floor named inside it): click it for the
    full map. Above it are
-   the **camera buttons**: first person, reset the camera, lock the camera behind you, the minimap
-   and the tracker.
+   the **camera buttons**: first person, reset the camera, lock the camera behind you and the minimap.
 5. **Chat window** (above the Menu): four tabs. **Chat** is what was said, **Notifications** (blue)
    is what asks for you, such as mail and meetings, **Updates** (green) is what happened, such as
    rewards and unlocks, and **Events** lists those two together. Notices also pop up at the bottom

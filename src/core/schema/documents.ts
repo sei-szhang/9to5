@@ -2,8 +2,7 @@ import type { z } from "zod";
 import { domainError, err, ok, type DomainError, type Result } from "../result";
 import { buildingSchema, type BuildingSpec } from "./building";
 import { checkBuildingInvariants, type BuildingIssue, type InvariantOptions } from "./invariants";
-import { BUILDING_MIGRATIONS, SAVE_MIGRATIONS, migrate, type MigrationChain } from "./migrations";
-import { saveGameSchema, type SaveGame } from "./save-game";
+import { BUILDING_MIGRATIONS, migrate, type MigrationChain } from "./migrations";
 
 /** Why a persisted document could not be loaded, with every problem found. */
 export interface LoadFailure extends DomainError {
@@ -54,9 +53,4 @@ export function parseBuilding(
     });
   }
   return ok(parsed.value);
-}
-
-/** Loads a saved game. */
-export function parseSaveGame(data: unknown): Result<SaveGame, LoadFailure> {
-  return parseDocument(data, SAVE_MIGRATIONS, saveGameSchema);
 }

@@ -1,37 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { StorageError, defaultSettings, type SaveGame, type StoragePort } from "../../src/core";
+import { StorageError, defaultSettings, type StoragePort } from "../../src/core";
 import { clone, makeBuilding } from "./building";
-
-/** A valid save game. */
-export function makeSave(slot: SaveGame["slot"] = "auto"): SaveGame {
-  return {
-    schemaVersion: 1,
-    slot,
-    savedAt: "2026-12-14T15:00:00.000Z",
-    label: "Mon 09:00 — 0 PP",
-    buildingId: makeBuilding().id,
-    buildingUpdatedAt: makeBuilding().updatedAt,
-    pack: { id: "sample-engineering", version: "1.0.0" },
-    seed: 1,
-    rngState: [1],
-    day: 1,
-    gameMinute: 0,
-    player: { floorId: "f1", pos: [0, 0], facing: 0, startDeskIndex: 0 },
-    ep: 0,
-    pp: 0,
-    skills: [],
-    items: {},
-    buffs: [],
-    talkingPoints: [],
-    quests: {},
-    flags: [],
-    trainings: {},
-    inbox: [],
-    npcs: {},
-    history: [],
-    dailyOffers: {},
-  };
-}
 
 /** Behavior every {@link StoragePort} implementation must have (FR-PLT-03, FR-EXT-06). */
 export function storageContract(name: string, make: () => StoragePort): void {
@@ -74,20 +43,6 @@ export function storageContract(name: string, make: () => StoragePort): void {
       settings.ui.scale = "115";
       await s.saveSettings(settings);
       expect((await s.getSettings()).ui.scale).toBe("115");
-    });
-
-    it("FR-EXT-06 stores save slots", async () => {
-      const s = make();
-      await s.saveGame(makeSave("m2"));
-      await s.saveGame(makeSave("auto"));
-      expect((await s.listSaves()).map((x) => x.slot)).toEqual(["auto", "m2"]);
-      expect((await s.loadGame("m2"))?.slot).toBe("m2");
-      expect(await s.loadGame("m6")).toBeUndefined();
-      await expect(
-        s.saveGame({ ...makeSave(), day: 9 } as unknown as SaveGame),
-      ).rejects.toMatchObject({
-        code: "INVALID",
-      });
     });
   });
 }

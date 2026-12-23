@@ -4,13 +4,10 @@ import {
   summarizeBuilding,
   type BuildingSpec,
   type BuildingSummary,
-  type SaveGame,
-  type SaveSlot,
-  type SaveSummary,
   type Settings,
   type StoragePort,
 } from "../core";
-import { checkedBuilding, checkedSave, checkedSettings } from "./storage-validation";
+import { checkedBuilding, checkedSettings } from "./storage-validation";
 
 /**
  * In-memory {@link StoragePort}: the test fake and the fallback when IndexedDB is unavailable.
@@ -20,7 +17,6 @@ export class MemoryStorage implements StoragePort {
   private settings: Settings = defaultSettings();
   private readonly buildings = new Map<string, BuildingSpec>();
   private readonly images = new Map<string, Blob>();
-  private readonly saves = new Map<SaveSlot, SaveGame>();
 
   /** Lists stored buildings, newest first. */
   listBuildings(): Promise<BuildingSummary[]> {
@@ -80,30 +76,6 @@ export class MemoryStorage implements StoragePort {
   saveSettings(settings: Settings): Promise<void> {
     return this.attempt(() => {
       this.settings = structuredClone(checkedSettings(settings));
-    });
-  }
-
-  /** Lists saves by slot order. */
-  listSaves(): Promise<SaveSummary[]> {
-    const list = [...this.saves.values()].map((s) => ({
-      slot: s.slot,
-      label: s.label,
-      savedAt: s.savedAt,
-      buildingId: s.buildingId,
-    }));
-    return Promise.resolve(list.sort((a, b) => a.slot.localeCompare(b.slot)));
-  }
-
-  /** Loads a save slot. */
-  loadGame(slot: SaveSlot): Promise<SaveGame | undefined> {
-    const s = this.saves.get(slot);
-    return Promise.resolve(s ? structuredClone(s) : undefined);
-  }
-
-  /** Validates and stores a save in its slot. */
-  saveGame(save: SaveGame): Promise<void> {
-    return this.attempt(() => {
-      this.saves.set(save.slot, structuredClone(checkedSave(save)));
     });
   }
 

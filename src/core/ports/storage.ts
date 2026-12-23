@@ -1,8 +1,7 @@
 import type { BuildingSpec, BuildingSummary } from "../schema/building";
-import type { SaveGame, SaveSlot, SaveSummary } from "../schema/save-game";
 import type { Settings } from "../schema/settings";
 
-/** Persists buildings, images, settings and saves (doc 02 §4, FR-EXT-06). */
+/** Persists buildings, images and settings (doc 02 §4). */
 export interface StoragePort {
   listBuildings(): Promise<BuildingSummary[]>;
   /** Rejects with a {@link StorageError} when missing or invalid. */
@@ -17,9 +16,6 @@ export interface StoragePort {
   deleteImage(hash: string): Promise<void>;
   getSettings(): Promise<Settings>;
   saveSettings(settings: Settings): Promise<void>;
-  listSaves(): Promise<SaveSummary[]>;
-  loadGame(slot: SaveSlot): Promise<SaveGame | undefined>;
-  saveGame(save: SaveGame): Promise<void>;
 }
 
 /** Expected storage failure (missing or invalid record). */

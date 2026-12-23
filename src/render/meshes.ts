@@ -97,10 +97,17 @@ export interface WallSegment {
 /** The opening is a little smaller than the window, so the frame leaves no crack. */
 const HOLE_INSET_M = 0.004;
 
+/**
+ * How far a corner end stops short of the outer face of the wall it joins. Flush faces of two
+ * walls share a plane and flicker against each other (z-fighting), so one is kept just behind.
+ */
+export const WALL_END_RECESS_M = 0.004;
+
 /** Extent of a wall box along a → b: corner ends extend by half the thickness (SCR-031). */
 function wallExtent(w: WallPiece): [number, number] {
   const len = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]);
-  return [w.extendA ? -w.thickness / 2 : 0, len + (w.extendB ? w.thickness / 2 : 0)];
+  const out = w.thickness / 2 - WALL_END_RECESS_M;
+  return [w.extendA ? -out : 0, len + (w.extendB ? out : 0)];
 }
 
 /**
@@ -160,6 +167,7 @@ export function wallSegments(
 /** The box matrix of the stretch `from`..`to` of wall `w`. */
 function wallMatrix(
   w: WallPiece,
+  piece: number,
   from: number,
   to: number,
   elevation: number,
@@ -172,7 +180,8 @@ function wallMatrix(
   return boxMatrix(
     {
       position: [w.a[0] + (dx / len) * mid, 0, w.a[1] + (dz / len) * mid],
-      size: [to - from, w.height, w.thickness],
+      // Walls that run along the same line overlap; a hair of difference settles which one shows.
+      size: [to - from, w.height, w.thickness - (piece % 4) * 0.0015],
       rotationY: Math.atan2(-dz, dx),
     },
     elevation,
@@ -234,7 +243,7 @@ export class WallMesh {
     this.segments.forEach((s, k) => {
       const w = pieces[s.piece];
       if (!w) return;
-      wallMatrix(w, s.from, s.to, elevation, m);
+      wallMatrix(w, s.piece, s.from, s.to, elevation, m);
       this.mesh.setMatrixAt(k, m);
       this.ghost.setMatrixAt(k, m);
     });

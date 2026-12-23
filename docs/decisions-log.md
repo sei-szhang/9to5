@@ -441,6 +441,14 @@ A color is named from its hue, saturation and lightness; skin and natural hair t
 
 Where the avatars start differently, Reputation and social bars in the picker show only the target and "?" for the value.
 
+## D-1020: Details of the door, stairs and walking feedback
+
+- A stairs ring is green when any floor reached from that landing is open, even if another is locked.
+- The dotted path and target ring also show for plain floor clicks, not only map walks to a room.
+- A wanderer's strolls are drawn from the run seed and run on real time, not the game clock.
+- Window doors are single doors only; double doors have no window kind.
+- Launch Week: five room doors have windows, several doors are painted, and five coworkers wander.
+
 ## D-1040: Which buttons are held
 
 Buttons that asked for a second click in place became hold buttons (SCR-991). Panels that explain

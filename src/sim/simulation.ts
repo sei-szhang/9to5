@@ -28,7 +28,7 @@ import {
 import type { Command } from "./commands";
 import { SIM_CONFIG, type SimConfig } from "./config";
 import { EntityStore, type EntityId } from "./ecs";
-import { connectorUse, type FloorOption } from "./interaction";
+import { connectorDistance, connectorUse, type FloorOption } from "./interaction";
 
 /** Game-time scale consulted each tick (FR-EXT-05). Phase 1 always returns 1. */
 export interface TimeScaleProvider {
@@ -236,7 +236,7 @@ export class Simulation {
     let best: ConnectorZone | undefined;
     let bestD = Infinity;
     for (const z of this.currentModel.connectors) {
-      const d = Math.hypot(z.position[0] - p[0], z.position[1] - p[1]);
+      const d = connectorDistance(z, p);
       if (d <= z.radius && d < bestD) {
         bestD = d;
         best = z;

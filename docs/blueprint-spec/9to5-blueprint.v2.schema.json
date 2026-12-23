@@ -249,6 +249,7 @@
                   "enum": [
                     "door",
                     "double-door",
+                    "window-door",
                     "elevator-door",
                     "opening"
                   ]

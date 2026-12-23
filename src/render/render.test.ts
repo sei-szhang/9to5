@@ -14,7 +14,7 @@ import {
   lockedYaw,
   yawAfterDrag,
 } from "./camera-math";
-import { CONNECTOR_LABEL_RADIUS_M, labelSpot } from "./connector-labels";
+import { CONNECTOR_LABEL_RADIUS_M, labelSpot } from "../world";
 import { animateCuts, cutTargets } from "./cutaway";
 import { fromMinimap, minimapTransform, toMinimap } from "./minimap";
 import { planGeometry, wallSegments } from "./meshes";
@@ -261,19 +261,19 @@ describe("window openings in walls (SCR-270)", () => {
   });
 
   it("keeps a wall without windows as one segment, corner extension included", () => {
-    expect(wallSegments([wall], [])).toEqual([{ piece: 0, from: -0.1, to: 10 }]);
+    expect(wallSegments([wall], [])).toEqual([{ piece: 0, from: -0.096, to: 10 }]);
   });
 
   it("splits a wall between its windows, one opening per segment", () => {
     const segments = wallSegments([wall], [win(7), win(2)]);
     expect(segments.map((s) => [s.from, s.to])).toEqual([
-      [-0.1, 4.5],
+      [-0.096, 4.5],
       [4.5, 10],
     ]);
     const hole = segments[0]!.hole!;
     // Back from box units to meters: the opening is the window, a hair smaller.
-    expect((hole[0] + 0.5) * 4.6 - 0.1).toBeCloseTo(1.4, 2);
-    expect((hole[1] + 0.5) * 4.6 - 0.1).toBeCloseTo(2.6, 2);
+    expect((hole[0] + 0.5) * 4.596 - 0.096).toBeCloseTo(1.4, 2);
+    expect((hole[1] + 0.5) * 4.596 - 0.096).toBeCloseTo(2.6, 2);
     expect(hole[2] * 2.7).toBeCloseTo(1, 2);
     expect(hole[3] * 2.7).toBeCloseTo(1.9, 2);
   });
@@ -290,6 +290,7 @@ describe("stair and elevator labels (SCR-271)", () => {
     name: "Stairs",
     position: [0, 0],
     radius: 1.2,
+    spot: [0, 0],
     arrival: [0, 1],
     arrivalFacing: Math.PI / 2,
   };

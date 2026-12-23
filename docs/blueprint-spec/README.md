@@ -25,7 +25,7 @@ this repo.
 IDs start with `fb-` or `f<n>-` (the owning floor's prefix); every space has a name unique on
 its floor. Locks are not in the blueprint: a scenario's Access file has them. Meters, one frame for all floors (origin at the top-left building corner, x right, y down).
 Per floor: `walls` (polylines), `spaces` (every walkable area: room, corridor, lobby, open),
-`connections` (door, double-door, elevator-door, opening; `at`, `width`, the two spaces it `connects` or
+`connections` (door, double-door, window-door, elevator-door, opening; `at`, `width`, the two spaces it `connects` or
 `outside`), `obstacles`, `voids`, `pois`. Building-wide: `scale` (method, estimated),
 `connectors` (stairs and elevators, one stop per floor at the landing), `starts`, `uncertain`.
 Problem codes and the validator are described in [`src/plan/README.md`](../../src/plan/README.md).

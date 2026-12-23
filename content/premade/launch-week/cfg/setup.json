@@ -294,6 +294,7 @@
     },
     {
       "id": "marcus-at-work",
+      "wander": true,
       "personId": "marcus",
       "floorId": "f2-floor",
       "spaceId": "f2-sales",
@@ -350,6 +351,7 @@
     },
     {
       "id": "dot-at-work",
+      "wander": true,
       "personId": "dot",
       "floorId": "f2-floor",
       "spaceId": "f2-print",
@@ -395,6 +397,7 @@
     },
     {
       "id": "hana-at-work",
+      "wander": true,
       "personId": "hana",
       "floorId": "f2-floor",
       "spaceId": "f2-playroom",
@@ -479,6 +482,7 @@
     },
     {
       "id": "felix-at-work",
+      "wander": true,
       "personId": "felix",
       "floorId": "f1-floor",
       "spaceId": "f1-accounts",
@@ -578,6 +582,7 @@
     },
     {
       "id": "rosa-at-work",
+      "wander": true,
       "personId": "rosa",
       "floorId": "f2-floor",
       "spaceId": "f2-care",

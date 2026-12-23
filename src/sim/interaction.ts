@@ -1,4 +1,13 @@
-import type { BuildingSpec, ConnectorSpec } from "../core";
+import type { BuildingSpec, ConnectorSpec, Vec2 } from "../core";
+import type { ConnectorZone } from "../world";
+
+/** How far `p` is from a connector: from its badge or its floor icon, whichever is nearer. */
+export function connectorDistance(z: ConnectorZone, p: Vec2): number {
+  return Math.min(
+    Math.hypot(z.position[0] - p[0], z.position[1] - p[1]),
+    Math.hypot(z.spot[0] - p[0], z.spot[1] - p[1]),
+  );
+}
 
 /** One destination offered by a connector. */
 export interface FloorOption {

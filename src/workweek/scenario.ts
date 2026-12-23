@@ -36,6 +36,9 @@ export interface Finishes {
   readonly defaultWall: string | undefined;
   /** By `floorId/spaceId`. */
   readonly rooms: ReadonlyMap<string, { readonly floor?: string; readonly wall?: string }>;
+  /** Door leaf colors by door id (SCR-975). */
+  readonly doors: ReadonlyMap<string, string>;
+  readonly defaultDoor: string | undefined;
   /** Procedural and manual windows (SCR-180). */
   readonly windows: WindowConfig;
 }
@@ -74,6 +77,14 @@ export interface ScenarioLoad {
   readonly problems: readonly ScenarioProblem[];
 }
 
+/** Door leaf colors (SCR-975). */
+function doorPaint(fin: ScenarioFiles["finishes"]): Pick<Finishes, "doors" | "defaultDoor"> {
+  return {
+    doors: new Map((fin?.doorColors ?? []).map((d) => [d.connectionId, d.color])),
+    defaultDoor: fin?.defaultDoorColor,
+  };
+}
+
 /** Room colors: the room preset's field, then the default preset's, then the renderer's. */
 export function resolveFinishes(files: ScenarioFiles): Finishes {
   const presets = new Map((files.decorationBank?.presets ?? []).map((p) => [p.id, p]));
@@ -92,6 +103,7 @@ export function resolveFinishes(files: ScenarioFiles): Finishes {
     defaultFloor: def?.floorColor,
     defaultWall: def?.wallColor,
     rooms,
+    ...doorPaint(fin),
     windows: windowConfig(files),
   };
 }

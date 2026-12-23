@@ -273,6 +273,21 @@
           ]
         },
         {
+          "id": "mail-thu-old-feet",
+          "emailId": "old-feet",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "thu-borrow-a-bear",
+              "taskId": "borrow-a-bear",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            }
+          ]
+        },
+        {
           "id": "mail-thu-times-thu",
           "emailId": "times-thu",
           "at": "09:00",
@@ -318,6 +333,14 @@
             {
               "id": "fri-star-of-the-show",
               "taskId": "star-of-the-show",
+              "deadline": {
+                "day": "fri",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "fri-party-cake",
+              "taskId": "party-cake",
               "deadline": {
                 "day": "fri",
                 "at": "17:00"

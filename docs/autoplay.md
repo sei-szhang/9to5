@@ -1,0 +1,59 @@
+# Auto play and hints
+
+Both come from one planner, `src/workweek/autoplay.ts`. A hint is auto play's next step, said
+instead of done. Neither needs anything from the scenario's author.
+
+## What the planner knows
+
+The run (mail, offers, tasks, meetings, locks, objectives, Reputation and social capital), the
+scenario's files (when mail and meetings are due, when doors unlock), the rooms the player can
+reach with the locks as they are, and where the coworkers stand. It does not read the outcome of a
+roll that has not happened, and a hint says where to go, not the answer.
+
+## What "optimal" means
+
+First, pass every day's objectives and break no limit. Then collect every point on offer: EP and PP.
+It is a good greedy player, not a proof: it does not try every possible week.
+
+## How it picks a step
+
+1. The meeting that is on, or starts within 30 game minutes.
+2. Anything due today: finishing accepted tasks, accepting mail and invitations at the computer,
+   coworkers' offers, work talks, and social chats while an objective still asks for that capital.
+   Equally urgent steps go nearest first.
+3. Otherwise wait for the next mail, meeting or unlocking door, or go home.
+
+Overlapping meetings: the one worth more points. Replaying a repeatable minigame is left out, since
+it could be done without end.
+
+## Random results
+
+Reputation answers are picked by their expected value, never one that could break the day's
+Reputation floor, and a chance to open a lock counts for much more. A social answer the bank marks
+as `good` is picked; otherwise which range it rolls from is chance. A rehearsal and the real run
+use the same seed, but the plan only decides *when* to finish tasks, never which answer to give.
+
+## The plan made while loading
+
+`planWeek` (`rehearse.ts`) plays a copy of the run to Friday without walking. When a day falls
+short, it tries leaving a task open until that day (a task due later that pays that day's PP goal)
+and keeps the change if more days pass. Each rehearsal is one step of a generator, so the game
+spreads them out and the first screen is not held up. In play the planner starts from the present
+state every time, so acting on your own, or a roll going the other way, needs no new plan.
+
+## Auto play
+
+`src/game/autopilot.ts` walks to the step and does it. It passes every dialog except the end of the
+day, which the player closes. Moving or clicking stops it, as with auto walk, and it resumes from
+the task menu. While it runs, the character has a thought now and then. A run that used it earns no
+EP or records.
+
+## Hints
+
+A hint costs a help: it shares the cooldown of quiz and minigame help, and counts against a day's
+help limit.
+
+## What it cannot do
+
+- An offer that needs a *lower* Reputation is not pursued by answering badly.
+- AI chat is not used: it needs a model.

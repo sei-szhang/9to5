@@ -441,6 +441,14 @@ A color is named from its hue, saturation and lightness; skin and natural hair t
 
 Where the avatars start differently, Reputation and social bars in the picker show only the target and "?" for the value.
 
+## D-1030: Color names
+
+A color is named from its hue, saturation and lightness; skin and natural hair tones have their own words. A value that is not a hex color is shown as written.
+
+## D-1031: A random avatar's objective bars
+
+Where the avatars start differently, Reputation and social bars in the picker show only the target and "?" for the value.
+
 ## D-1020: Details of the door, stairs and walking feedback
 
 - A stairs ring is green when any floor reached from that landing is open, even if another is locked.

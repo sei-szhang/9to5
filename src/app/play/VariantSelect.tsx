@@ -20,6 +20,8 @@ export function VariantSelect(props: {
   /** The choice the popup opens with: a variant id or {@link RANDOM}. */
   readonly initial: string;
   readonly onStart: (variantId: string, avatarId: string) => void;
+  /** An avatar was picked: their greeting is heard (SCR-1211). */
+  readonly onHear?: (avatarId: string) => void;
 }): JSX.Element {
   const { cards, avatars, progress } = props;
   const [choice, setChoice] = useState(props.initial);
@@ -51,7 +53,14 @@ export function VariantSelect(props: {
   );
   return (
     <div class="variants">
-      <Avatars avatars={avatars} chosen={who} onChoose={setWho} />
+      <Avatars
+        avatars={avatars}
+        chosen={who}
+        onChoose={(id) => {
+          setWho(id);
+          props.onHear?.(id);
+        }}
+      />
       <hr class="variants__divider" />
       <fieldset class="variants__list">
         <legend class="visually-hidden">Variant</legend>
@@ -93,7 +102,7 @@ function Avatars(props: {
         class="visually-hidden"
         value={id}
         checked={props.chosen === id}
-        onChange={() => {
+        onClick={() => {
           props.onChoose(id);
         }}
       />

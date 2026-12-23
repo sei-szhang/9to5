@@ -1,6 +1,6 @@
 import { BUILTIN_CLIPS } from "../../workweek";
 
-const FILES = import.meta.glob<string>("./builtin/*.mp3", {
+const FILES = import.meta.glob<string>("./builtin/**/*.mp3", {
   eager: true,
   import: "default",
   query: "?inline",

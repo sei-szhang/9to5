@@ -176,7 +176,9 @@
         "clothingColor": "#4C78B8",
         "hair": false,
         "hairColor": "#000000",
-        "face": "neutral"
+        "face": "neutral",
+        "gender": "female",
+        "voice": "game-hello-soft-f"
       }
     },
     {
@@ -192,7 +194,9 @@
         "clothingColor": "#5B8C5A",
         "hair": true,
         "hairColor": "#d9b45a",
-        "face": "sad"
+        "face": "sad",
+        "gender": "male",
+        "voice": "random"
       }
     },
     {
@@ -210,7 +214,9 @@
         "clothingColor": "#B5523B",
         "hair": true,
         "hairColor": "#1b1b1b",
-        "face": "happy"
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "random"
       }
     },
     {
@@ -312,35 +318,54 @@
       "name": "Ada Kovacs",
       "title": "Trainer",
       "personalityId": "mentor",
-      "person": {"top": "t-shirt", "clothingColor": "#2E8B57", "bottom": "shorts"}
+      "person": {
+        "top": "t-shirt",
+        "clothingColor": "#2E8B57",
+        "bottom": "shorts"
+      }
     },
     {
       "id": "bruno",
       "name": "Bruno Salas",
       "title": "Planner",
       "personalityId": "strategist",
-      "person": {"top": "suit", "clothingColor": "#33527A", "bottom": "skirt"}
+      "person": {
+        "top": "suit",
+        "clothingColor": "#33527A",
+        "bottom": "skirt"
+      }
     },
     {
       "id": "colette",
       "name": "Colette Ngata",
       "title": "Office captain",
       "personalityId": "captain",
-      "person": {"top": "hoodie", "clothingColor": "#C2403A", "bottom": "long-skirt"}
+      "person": {
+        "top": "hoodie",
+        "clothingColor": "#C2403A",
+        "bottom": "long-skirt"
+      }
     },
     {
       "id": "dario",
       "name": "Dario Venn",
       "title": "Systems specialist",
       "personalityId": "expert",
-      "person": {"top": "sleeveless", "clothingColor": "#D89A2B", "bottom": "pants"}
+      "person": {
+        "top": "sleeveless",
+        "clothingColor": "#D89A2B",
+        "bottom": "pants"
+      }
     },
     {
       "id": "elin",
       "name": "Elin Moss",
       "title": "Temp",
       "personalityId": "regular",
-      "person": {"top": "dress", "clothingColor": "#7A4FA3"}
+      "person": {
+        "top": "dress",
+        "clothingColor": "#7A4FA3"
+      }
     }
   ]
 }

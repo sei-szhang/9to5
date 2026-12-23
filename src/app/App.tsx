@@ -90,7 +90,11 @@ function renderScreen(
       return <MainMenu />;
     case "play":
       return param === undefined ? (
-        <PlayLobby storage={services.storage} modals={services.modals} />
+        <PlayLobby
+          storage={services.storage}
+          modals={services.modals}
+          volumes={() => services.settings.shown.value.audio}
+        />
       ) : (
         <PlayRoute key={param} services={services} buildingId={param} />
       );

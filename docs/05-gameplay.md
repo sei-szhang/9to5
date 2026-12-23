@@ -348,7 +348,9 @@ these tabs:
 - **Music** plays per floor where the scenario's sound layout names a track (doc 04). Outside a run
   the built-in tracks play.
 - **Events** of a run (doors, stairs, mail, finished tasks, points, meetings) each have a sound, the
-  scenario's own or a built-in one. A coworker greets with a short wordless voice when opened.
+  scenario's own or a built-in one. Greetings have short wordless
+  voices (doc 04, "Music and sound"): a coworker's when they greet or are opened, the player's when
+  they send a chat message or pick the avatar.
 - **The interface** has fixed sounds that a scenario does not name: opening an app (a double click),
   a tab or switch in a window (a soft key), finding a collectible (one for a first find, another for
   a repeat), picking up a task item (with a notice, by hand or by auto play) and the moves and

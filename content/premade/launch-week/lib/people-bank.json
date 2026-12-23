@@ -214,7 +214,9 @@
         "clothingColor": "#C8452F",
         "hair": true,
         "hairColor": "#D9D5CE",
-        "face": "happy"
+        "face": "happy",
+        "gender": "female",
+        "voice": "game-hello-energy-f"
       },
       "manner": "Cheerful and chatty; remembers small things about everyone, shoes above all"
     },
@@ -233,7 +235,9 @@
         "clothingColor": "#E07A5F",
         "hair": true,
         "hairColor": "#3a2418",
-        "face": "happy"
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "game-hello-soft-f"
       },
       "manner": "Warm and practical; answers most problems with cake"
     },
@@ -252,7 +256,9 @@
         "clothingColor": "#6E7F8D",
         "hair": true,
         "hairColor": "#B8B2A7",
-        "face": "neutral"
+        "face": "neutral",
+        "gender": "male",
+        "voice": "game-hello-rough-m"
       },
       "manner": "Calm, precise and dry; gentle with machines, stern with deadlines"
     },
@@ -271,7 +277,9 @@
         "clothingColor": "#2F5D50",
         "hair": false,
         "hairColor": "#000000",
-        "face": "happy"
+        "face": "happy",
+        "gender": "male",
+        "voice": "game-hello-profound-m"
       },
       "manner": "Steady and courteous; proud of his route, his timing and his keys"
     },
@@ -290,7 +298,9 @@
         "clothingColor": "#F29A66",
         "hair": true,
         "hairColor": "#231815",
-        "face": "happy"
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "game-hello-energy-f"
       },
       "manner": "Fast, vivid and sure of herself; has strong views on beaks"
     },
@@ -309,7 +319,9 @@
         "clothingColor": "#2F4B7C",
         "hair": true,
         "hairColor": "#1b1b1b",
-        "face": "happy"
+        "face": "happy",
+        "gender": "male",
+        "voice": "game-hello-vibrant-m"
       },
       "manner": "Big, generous and always selling; promises first and checks later"
     },
@@ -328,7 +340,9 @@
         "clothingColor": "#5B4B8A",
         "hair": true,
         "hairColor": "#8C4A2F",
-        "face": "neutral"
+        "face": "neutral",
+        "gender": "neutral",
+        "voice": "game-hello-flat-f"
       },
       "manner": "Quiet and exact; files everything by date, even the blurry ones"
     },
@@ -347,7 +361,9 @@
         "clothingColor": "#EEF2F2",
         "hair": true,
         "hairColor": "#17120f",
-        "face": "neutral"
+        "face": "neutral",
+        "gender": "neutral",
+        "voice": "game-hello-surprise-f"
       },
       "manner": "Curious and exact; drops things for a living and takes notes"
     },
@@ -366,7 +382,9 @@
         "clothingColor": "#2F6B4F",
         "hair": true,
         "hairColor": "#F3F1EC",
-        "face": "happy"
+        "face": "happy",
+        "gender": "female",
+        "voice": "game-hello-soft-f"
       },
       "manner": "Eighty-four, amused and unhurried; hints rather than tells, and never gives the answer away"
     },
@@ -385,7 +403,9 @@
         "clothingColor": "#8A6B4A",
         "hair": true,
         "hairColor": "#4b3621",
-        "face": "neutral"
+        "face": "neutral",
+        "gender": "male",
+        "voice": "game-hello-cheery-m"
       },
       "manner": "Polite and precise; quotes old prices with affection"
     },
@@ -404,7 +424,9 @@
         "clothingColor": "#D9762B",
         "hair": true,
         "hairColor": "#2a1a10",
-        "face": "happy"
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "game-hello-cheery-m"
       },
       "manner": "Quick and breezy; always two minutes ahead of the van"
     },
@@ -423,7 +445,9 @@
         "clothingColor": "#E58CA0",
         "hair": true,
         "hairColor": "#120c08",
-        "face": "happy"
+        "face": "happy",
+        "gender": "neutral",
+        "voice": "game-hello-soft-f"
       },
       "manner": "Kind and patient; answers every child’s letter by hand and quotes them"
     }

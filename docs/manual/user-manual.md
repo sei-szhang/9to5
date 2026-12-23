@@ -32,8 +32,8 @@ Click or tap a picture or diagram to see it larger, then tap or pinch to look cl
 2. The list opens on **Premade**. Press **Play** on **Launch Week**, a gentle first week at a small
    toy company, choose an avatar and a variant in the popup and press **Start as …**. The **Test**
    button lists the scenarios that try out features.
-3. Read the **Welcome** popup: it shows the first day's objectives, if any. The clock waits until you
-   press **Start**.
+3. Read the **Welcome** popup, which opens once the office has loaded: it shows the first day's
+   objectives, if any. The clock waits until you press **Start**.
 4. Click the computer in front of you. Open **Help!** for a short tour, then **Inbox** for your
    first tasks. In Launch Week the door opens once you accept your first task.
 5. Press **T** to see your tasks, do one, and watch your EP and PP grow.
@@ -56,8 +56,8 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
 - **PP Record** is the best PP of any variant. Its **i** button says the furthest day, the date,
   the character and the variant. **EP** is the scenario's EP bank.
 - **New** marks a scenario you never played. **Updated** marks one that changed since you did.
-- **Perks** shows **Customize** where you can spend EP on perks: enable them there, then equip one
-  in each tier. **Settings > Data** wipes EP, perks and PP.
+- **Perks** shows **Customize** where you spend EP on perks: enable them there, then equip one in
+  each tier (see the **Perks** chapter). **Settings > Data** wipes EP, perks and PP.
 - **Edit** appears on your own scenarios and opens the Scenario Editor.
 - **Random play** picks a scenario from the list for you and opens its popup with both on **Random**.
 
@@ -70,7 +70,8 @@ objectives, and the
 Reputation and social capital you start with. Those are the final values for the pair you picked, so
 with a random avatar they may not be known yet. Picking an avatar for a variant is part of the
 strategy. **Start as …** begins the run. Records and the EP bank are kept per variant, whichever
-avatar you play.
+avatar you play. Where a scenario has perks, the three you equipped show beside the avatars; point
+at or press one to read what it does.
 
 ![The start popup: avatars in a row, variants at the left, details at the right](screenshots/start-popup.webp)
 
@@ -105,22 +106,27 @@ avatar you play.
 
 ![The screen during a run, with its seven parts numbered](screenshots/screen.webp)
 
-1. **Avatar** (top left): click it, or press **H**, for your character sheet. Left of it are a mail
+1. **Avatar** (top left): click it, or press **H**, for your character sheet. Your face follows
+   your Reputation, from very sad to very happy. Left of it are a mail
    icon (a red dot means unread mail, which you read at your computer) and, under that, a button that
    hides or shows the tracker.
 2. **Scores** (beside the avatar): EP, PP and Reputation, then your four **social capital** bars.
 3. **Tracker** (under them): today's objectives as bars, and your open epics and tasks. Click it for
    the task list.
-4. **Minimap** (top right, under the room name, with the floor named inside it): click it for the
-   full map. Above it are
-   the **camera buttons**: first person, reset the camera, lock the camera behind you and the minimap.
+4. **Minimap** (top right, with the floor named at its top and the room you are in at its
+   bottom): click it for the full map. Above it, at the very top, are the **camera buttons**: first
+   person, reset the camera, lock the camera behind you and the minimap. With the minimap hidden,
+   the room name stays under the buttons.
 5. **Chat window** (above the Menu): four tabs. **Chat** is what was said, **Notifications** (blue)
    is what asks for you, such as mail and meetings, **Updates** (green) is what happened, such as
-   rewards and unlocks, and **Events** lists those two together. Notices also pop up at the bottom
-   right.
+   rewards and unlocks, and **Events** lists those two together. Notices also pop up in the bottom
+   right corner.
 6. **Menu** (bottom left): Map, **Tasks (n)** with your open tasks, Calendar, People, Me (your
    character sheet), Chat and Settings. A **!** on Calendar and Menu means a new meeting invitation.
 7. **Clock** (bottom): the day, the time and how much of the workday has passed.
+
+When you are next to something you can use, a purple button above the clock names it. Press it to
+open the computer, talk, pick up or take the stairs or elevator, as if you had clicked the thing.
 
 The arrow under you is white until your social capital changes, then takes the color of your highest.
 
@@ -148,7 +154,8 @@ tap or key, such as the one on the welcome screen; until then the player shows *
 Its window is called **Me**. **Identity** shows your looks, your Reputation and your social
 capital. **Inventory** lists what you carry now and a log of pick-ups, deliveries and drops.
 **Collectibles**, where a scenario has any, shows what you have found. **Encounters** is who you have
-dealt with. **Stats** has your numbers. When **Task Help Request** is ready again shows at the top.
+dealt with. **Perks**, where a scenario has them, shows the tree with the run's perks bordered.
+**Stats** has your numbers. When **Task Help Request** is ready again shows at the top.
 
 ### Marks overhead
 
@@ -201,6 +208,9 @@ top: it says **(unknown)** or **(locked)** after a floor's name where that appli
 a task goal, and a line says the floor's status. A lock you have not met yet is only found out when
 you walk to the stairs or elevator.
 
+With a teleport perk, a popup can also have **Teleport**: to your computer, to a room on this floor
+you have entered before, or to stairs or an elevator on a floor you have visited.
+
 A key under the map names every symbol.
 
 | On the map      | Meaning                                                     |
@@ -250,6 +260,12 @@ task list (**T**) show where you stand.
 A day you do not pass ends the run at 5 PM: **Try … again** replays it from its morning, or
 **End run**.
 
+### Minimum Reputation
+
+Some variants set a minimum Reputation, marked with a red tick on every Reputation bar. Fall below
+it and the run ends at once, after the dialog that shows why: the day is a **Failure**, its EP is
+not banked, and you can only replay the day or end the run.
+
 ![A day with objectives: meet them to reach the next day, or try the day again](diagrams/objectives.svg)
 
 ### Leaving work early
@@ -264,11 +280,12 @@ up to 5 PM.
 Some variants end a passed Friday with a short text about your week. It depends on what you did,
 such as answers you chose, tasks you finished and your scores.
 
-### The scorecard
+### The day's results
 
-The **scorecard** shows the day beside the earlier ones: EP, PP, tasks and more, your social
-capital and whom you talked to. From it you start the next day or choose **End run**. After Friday
-you can play the week again.
+At 5 PM the results are titled **End of** the day, with **Success** or **Failure** beside it. The
+objective bars show where you stood. **Stats** (the day beside the earlier ones: EP, PP, tasks and
+more), **Social capital** and **Encounters** open when you press them. From here you start the next
+day or choose **End run**. After Friday you can play the week again.
 
 ## Tasks
 
@@ -376,7 +393,53 @@ can pay a reward.
 
 The EP bank counts each day of a variant once: playing Monday again adds only what you earn above
 your best Monday. Finishing Friday banks a bonus on top, usually 20 % of the run's EP, again only
-above your best for that variant.
+above your best for that variant. A bank never holds more than the price of every perk on offer.
+
+## Perks
+
+Some scenarios offer **perks**, which change the rules of a run in your favor.
+
+In **Play**, **Customize** in the Perks column opens the perk screen. Its top line shows your unspent
+EP and the price of every perk. Tiers are the columns and themes the rows. Press a perk to read what
+it does.
+
+- **+** enables a perk for its price, and **−** disables it and gives the EP back. **+ All** (when
+  you can afford the rest) and **- All** do that for every perk.
+- The box beside an enabled perk **equips** it. You can equip one perk in each tier; an equipped one
+  has a green border.
+- A run uses what was equipped when it started. No day objective or lock needs a perk, and your best
+  PP is kept with the perks you scored it with.
+- **?** explains perks on the screen itself.
+
+The usual prices are 25, 50 and 100 EP for tiers 1, 2 and 3.
+
+| Theme     | Perk                   | Tier | What it does                                                        |
+| --------- | ---------------------- | ---- | ------------------------------------------------------------------- |
+| Movement  | Brisk Walk             | 1    | Walk 10 % faster                                                    |
+| Movement  | Second Wind            | 2    | Walk 25 % faster for 30 game minutes after finishing a task; stacks |
+| Movement  | Back to Work           | 2    | Teleport to your computer                                           |
+| Movement  | Room Hop               | 3    | Teleport to a room on this floor you have entered before            |
+| Movement  | Express Pass           | 3    | Teleport to stairs or an elevator of a visited, unlocked floor      |
+| Knowledge | Insider's Map          | 1    | All floor maps and lock conditions known from the start             |
+| Knowledge | Process of Elimination | 1    | One wrong quiz answer starts grayed out                             |
+| Knowledge | Early Word             | 2    | **People** lists what each coworker offers today                    |
+| Knowledge | Treasure Sense         | 2    | The map stars rooms with a collectible you have not found           |
+| Knowledge | Hold the Door          | 2    | An opened door stays open                                           |
+| Knowledge | Remote Work            | 3    | The mail icon opens your computer from anywhere                     |
+| Focus     | Grace Period           | 1    | Task offers last 2 game hours longer, never past 17:00              |
+| Focus     | Two in the Tank        | 1    | Two Help charges                                                    |
+| Focus     | Extra Seconds          | 2    | 5 more seconds in timed minigames, except Coffee Run                |
+| Focus     | Quick Recharge         | 2    | Help and teleports recharge in half the time                        |
+| Focus     | Better Hints           | 3    | Help removes three quiz answers and fills most of a Sudoku          |
+| People    | First Impression       | 1    | Start with 10 more Reputation                                       |
+| People    | Projecting Voice       | 1    | Chat reaches anyone within 4 m, through walls                       |
+| People    | People Greeter         | 1    | **Walk there** in **People** takes you to that coworker             |
+| People    | Thick Skin             | 3    | You lose half as much Reputation                                    |
+| People    | Networker              | 3    | Four scored social questions per coworker instead of three          |
+
+Each teleport is used from the map, takes 2 game hours to recharge and is ready again each morning.
+A **Teleport** or **Walk there** button without its perk is grayed and reads **Unlocks with perk**
+and the name.
 
 ## Coworkers
 
@@ -440,7 +503,8 @@ Four scales, each from -100 to 100, shown as colored bars: **Skill**, **Vibe**, 
 **Rules**. One answer or message moves a scale by up to 10 points. There are two ways, counted
 separately:
 
-- **Test social interaction** in a coworker's dialog: pick one of three answers. In many scenarios it
+- **Test social interaction** in a coworker's dialog: pick one of three answers, shown like a quiz
+  question. Your pick and the reply stay on screen; no answer is marked right or wrong. In many scenarios it
   matters which: think about who is asking and what they care about. A poor answer can cost points. Each coworker asks
   up to three per run; the gold circles by their badge show how many are used. It needs no language
   model.

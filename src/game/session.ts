@@ -1604,6 +1604,19 @@ export class GameSession {
     };
   }
 
+  /** Turns the player to look at `point`; false when they already do (SCR-1595). */
+  facePoint(point: Vec2): boolean {
+    const t = this.sim.playerTransform();
+    const [dx, dz] = [point[0] - t.pos[0], point[1] - t.pos[1]];
+    if (Math.hypot(dx, dz) < 1e-6) return false;
+    const angle = Math.atan2(dz, dx);
+    const off = Math.atan2(Math.sin(angle - t.facing), Math.cos(angle - t.facing));
+    if (Math.abs(off) < 0.2) return false;
+    this.sim.setPlayerFacing(angle);
+    if (this.fp) this.fp.heading = angle;
+    return true;
+  }
+
   /**
    * Walks to `target` on `floorId` (full-floor map, SCR-022). On another floor the player takes
    * stairs or elevators one leg at a time and picks the floor on the way. With `interact`, a

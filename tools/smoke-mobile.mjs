@@ -26,6 +26,7 @@ const HUD = [
   ".play__corner",
   ".play__clock",
   ".play__start",
+  ".play__hint",
   ".chatwin",
   ".ui-toast",
 ];
@@ -158,6 +159,9 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await page.locator(".play__minimap").tap();
       const map = page.getByRole("dialog", { name: "Building map" });
       await map.waitFor({ timeout });
+      // A phone's map opens around the player; the stairs may be off to a side (SCR-1590).
+      const whole = map.getByRole("button", { name: "Whole floor" });
+      if (await whole.isVisible()) await whole.tap();
       const stairs = await (
         await page.waitForFunction(
           () => {

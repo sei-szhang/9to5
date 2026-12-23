@@ -15,14 +15,93 @@ export function fitPlan(
   height: number,
   pad = 24,
 ): MinimapTransform {
-  const xs = model.rooms.flatMap((r) => r.polygon.map((p) => p[0]));
-  const zs = model.rooms.flatMap((r) => r.polygon.map((p) => p[1]));
-  const min: Vec2 = [Math.min(...xs), Math.min(...zs)];
-  const spanX = Math.max(Math.max(...xs) - min[0], 1);
-  const spanZ = Math.max(Math.max(...zs) - min[1], 1);
+  const { min, max } = planBounds(model);
+  const spanX = Math.max(max[0] - min[0], 1);
+  const spanZ = Math.max(max[1] - min[1], 1);
   const scale = Math.max(Math.min((width - 2 * pad) / spanX, (height - 2 * pad) / spanZ), 0.01);
   const offset: Vec2 = [(width - spanX * scale) / 2, (height - spanZ * scale) / 2];
   return { scale, offset, min };
+}
+
+/** How the full map is looked at: `zoom` times the whole-floor fit, centered on a plan point. */
+export interface PlanView {
+  readonly zoom: number;
+  readonly center: Vec2;
+}
+
+/** The closest the map zooms, as a multiple of the whole-floor fit. */
+export const MAP_MAX_ZOOM = 6;
+/** The most a map opens zoomed, so the rooms around the player still show (SCR-1590). */
+const MAP_OPEN_ZOOM = 2.2;
+/** A floor that nearly fills the frame anyway opens whole. */
+const MAP_ZOOM_FROM = 1.5;
+
+/** The zoom at which the floor fills the longer side of the frame, within limits. */
+export function openZoom(model: FloorModel, width: number, height: number, pad = 24): number {
+  const { min, max } = planBounds(model);
+  const x = (width - 2 * pad) / Math.max(max[0] - min[0], 1);
+  const z = (height - 2 * pad) / Math.max(max[1] - min[1], 1);
+  const fill = Math.max(x, z) / Math.max(Math.min(x, z), 0.01);
+  return fill < MAP_ZOOM_FROM ? 1 : Math.min(fill, MAP_OPEN_ZOOM);
+}
+
+/**
+ * The transform of a view, and the view as it was allowed: zoom in range, and no further to a side
+ * than the floor reaches. Zoom 1 is the whole floor, as {@link fitPlan} draws it.
+ */
+export function viewPlan(
+  model: FloorModel,
+  width: number,
+  height: number,
+  view: PlanView,
+  pad = 24,
+): { readonly t: MinimapTransform; readonly view: PlanView } {
+  const fit = fitPlan(model, width, height, pad);
+  const { min, max } = planBounds(model);
+  const zoom = clampTo(view.zoom, 1, MAP_MAX_ZOOM);
+  const scale = fit.scale * zoom;
+  const axis = (i: 0 | 1, size: number): number => {
+    const room = (size / 2 - pad) / scale;
+    const low = min[i] + room;
+    const high = max[i] - room;
+    return low >= high ? (min[i] + max[i]) / 2 : clampTo(view.center[i], low, high);
+  };
+  const center: Vec2 = [axis(0, width), axis(1, height)];
+  const offset: Vec2 = [
+    width / 2 - (center[0] - min[0]) * scale,
+    height / 2 - (center[1] - min[1]) * scale,
+  ];
+  return { t: { scale, offset, min }, view: { zoom, center } };
+}
+
+/** The view after zooming by `factor` around a canvas pixel and dragging by `drag` pixels. */
+export function moveView(
+  t: MinimapTransform,
+  width: number,
+  height: number,
+  view: PlanView,
+  at: Vec2,
+  factor: number,
+  drag: Vec2,
+): PlanView {
+  const zoom = clampTo(view.zoom * factor, 1, MAP_MAX_ZOOM);
+  const k = zoom / view.zoom;
+  // The plan point under `at` stays under the finger.
+  const scale = t.scale * k;
+  const under = (i: 0 | 1): number => t.min[i] + (at[i] - t.offset[i]) / t.scale;
+  const center = (i: 0 | 1, size: number): number =>
+    under(i) + (size / 2 - at[i] - drag[i]) / scale;
+  return { zoom, center: [center(0, width), center(1, height)] };
+}
+
+function clampTo(v: number, low: number, high: number): number {
+  return Math.min(Math.max(v, low), high);
+}
+
+function planBounds(model: FloorModel): { readonly min: Vec2; readonly max: Vec2 } {
+  const xs = model.rooms.flatMap((r) => r.polygon.map((p) => p[0]));
+  const zs = model.rooms.flatMap((r) => r.polygon.map((p) => p[1]));
+  return { min: [Math.min(...xs), Math.min(...zs)], max: [Math.max(...xs), Math.max(...zs)] };
 }
 
 /** Where a room's label goes on the map and what it says. */

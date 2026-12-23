@@ -86,7 +86,7 @@ label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow 
 Third person: perspective, vertical FOV 30°, yaw 45° (right-drag 0.008 rad per pixel times the
 rotation speed setting; a reset button eases back), pitch 55°, distance 12–34 m starting fully
 zoomed out (wheel or pinch), critically damped follow (0.15 s). Buttons above the minimap: first
-person, reset, lock behind the player, hide minimap.
+person, reset, lock behind the player, hide minimap, in one row.
 
 First person: eye at 1.6 m × the height scale, FOV 70°, ceilings at wall height and every wall full
 height. Right-drag looks up to 60° up or down and turns the body; pitch eases level while moving
@@ -120,7 +120,10 @@ floor, a corner badge shows "?" with ▲ (above) and/or ▼ (below). Click opens
 
 **Full map** (M or Tab): one floor, a floor dropdown however many floors there are (it says
 "(unknown)" for a floor not yet visited or announced and "(locked)" for one locked and met),
-room search over all floors, live player and cone.
+room search over all floors, live player and cone. Pinch and drag zoom and move it, up to 6 times
+the whole floor. On a phone it opens zoomed (at most 2.2 times) around the player when the whole
+floor would fill much less than the frame, and a button switches between "Whole floor" and
+"Zoom in".
 A floor not yet visited shows only its silhouette (the rooms filled in one color: no walls, labels
 or symbols) and its task goals; nothing on it can be picked. A floor with a task goal has a "?" after
 its name in the dropdown.

@@ -23,6 +23,7 @@ export function Tracker(props: {
   if (goals.length === 0 && tasks.length === 0) return null;
   return (
     <button type="button" class="tracker" aria-label="Open tasks" onClick={props.onOpen}>
+      {goals.length > 0 ? <span class="tracker__head">Objectives</span> : null}
       {report && report.need < report.goals.length ? (
         <span class="tracker__need">{needText(report.need, report.goals.length)}</span>
       ) : null}
@@ -33,6 +34,7 @@ export function Tracker(props: {
           state={g.met ? "met" : report?.limits.includes(g) ? "missed" : undefined}
         />
       ))}
+      {tasks.length > 0 ? <span class="tracker__head">Tasks</span> : null}
       {tasks.map((t) => (
         <span key={t.key} class={`tracker__task is-${t.kind}${t.nested ? " is-nested" : ""}`}>
           <span aria-hidden="true">{MARKS[t.kind]}</span>

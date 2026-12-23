@@ -7,6 +7,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
+- A locked door can open when a task is accepted; Launch Week keeps a new player at the desk until
+  then (SCR-1010, D-1060).
 - MIT license, and project rules on violence, real people and real building data (SCR-940, D-990).
 - Music and sound effects: an audio bank and a sound layout, volume settings, and audio prompts in
   Create from AI (SCR-820, D-870).

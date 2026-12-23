@@ -436,3 +436,10 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 On a window between the phone layout and about 1200 px wide, the clock bar covered the "unread" line
 beside the Menu button. The clock now starts no further left than 23rem and narrows when it must;
 wider windows are unchanged. Found while retaking the manual's screenshots.
+
+## D-1060: The first-task door also opens when its offer lapses
+
+A door that waits for a task opens at the deadline of the task's first offer even if nobody
+accepted it, so that a later day can never start with the player shut in. Launch Week's door waits
+for "Say hello to Nell" and not for the quiz offered in the same mail, because only the first one
+sends the player out of the room.

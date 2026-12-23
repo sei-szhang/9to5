@@ -107,6 +107,26 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     expect(g.walkToRoom(F1, "f1-storage")).toBe(true);
   });
 
+  it("opens the team room as soon as Devon's errand is accepted", () => {
+    const g = game();
+    const team = "f1-door-team-room";
+    expect(g.walkToRoom(F1, "f1-team-room")).toBe(false);
+    expect(g.notices).toEqual([
+      "Team office 103 is locked. Accept “Bring the parcel to Mira” first.",
+    ]);
+    expect(g.walkToCoworker("devon-at-office")).toBe(true);
+    g.accept(g.talkTo("devon-at-office")?.offer?.id ?? "");
+    expect(g.run.access.isLocked(team)).toBe(false);
+    expect(g.notifications.map((n) => n.text)).toContain("Now unlocked: Team office 103.");
+    expect(g.walkToRoom(F1, "f1-team-room")).toBe(true);
+  });
+
+  it("opens that door anyway once the errand's deadline passed without it", () => {
+    const g = game();
+    g.nextDay();
+    expect(g.run.access.isLocked("f1-door-team-room")).toBe(false);
+  });
+
   it("starts the conference room door open and closes it once the player came by and left", () => {
     const g = game();
     const conference = "f1-door-conference";

@@ -207,6 +207,24 @@ describe("Access element checks (SCR-201)", () => {
 });
 
 describe("softlock check (SCR-203, SCR-332)", () => {
+  it("lets a task that is accepted open the start room's door (SCR-1010)", () => {
+    const door = "f1-door-office-west";
+    // No mail, so only the coworkers offer their tasks.
+    const days = FILES.playerSchedule.days.map((d) => ({ ...d, emails: [] }));
+    const noMail = { ...FILES, playerSchedule: { ...FILES.playerSchedule, days } };
+    const waits = (taskId: string): string[] => {
+      const access = withAccess([{ ...locked(door), unlocksOnAccept: taskId }]).access;
+      return check(rewarding({ ...noMail, access }, "", []));
+    };
+    // Mira offers it behind the door: nobody can ask her.
+    expect(waits("planning-check").join("\n")).toMatch(/^error .*can never leave it/);
+    // Devon sits in the start room, so their errand can always be accepted.
+    expect(waits("fetch-parcel")).toEqual([]);
+    expect(waits("gone").join("\n")).toMatch(/unknown task "gone"/);
+    const open = { ...locked(STORAGE), access: "unlocked" as const, unlocksOnAccept: "x" };
+    expect(check(withAccess([open])).join("\n")).toMatch(/Only something locked/);
+  });
+
   it("allows a lock that never opens while nothing the week needs is behind it", () => {
     expect(check(rewarding(withAccess([locked("f1-door-copy")]), "", []))).toEqual([]);
   });

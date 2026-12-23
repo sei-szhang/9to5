@@ -1,7 +1,7 @@
 import { pinnedPromptIds, workPromptsFor } from "./personality";
 import { polygonContains } from "../core";
 import type { Blueprint } from "../plan";
-import { accessNames } from "./access";
+import { accessNames, firstOffers } from "./access";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
   type AccessConfig,
@@ -275,57 +275,103 @@ function timedOpenings(config: AccessConfig | undefined): Map<string, number> {
   return opens;
 }
 
+/** The doors that open when each task is accepted (SCR-1010). */
+function acceptDoors(config: AccessConfig | undefined): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const d of config?.doors ?? [])
+    if (d.access === "locked" && d.unlocksOnAccept !== undefined)
+      out.set(d.unlocksOnAccept, [...(out.get(d.unlocksOnAccept) ?? []), d.connectionId]);
+  return out;
+}
+
+/** When the player can first take `o` and first finish it; undefined for what is out of reach. */
+function playOffer(
+  files: ScenarioFiles,
+  o: TaskOffer,
+  e: ReadonlyMap<string, number>,
+  open: Opens,
+  finished: ReadonlyMap<string, number>,
+): { readonly taken: number | undefined; readonly done: number | undefined } {
+  const ready = Math.max(o.from, ...(o.task.requires ?? []).map((r) => finished.get(r) ?? NEVER));
+  const taken = o.offeredIn ? Math.max(ready, arrival(e, open, o.offeredIn)) : ready;
+  if (o.offeredIn && taken >= o.offeredIn.by) return { taken: undefined, done: undefined };
+  const done = Math.max(taken, ...needsOf(files, o).map((n) => arrival(e, open, n)));
+  return {
+    taken: taken < o.by ? taken : undefined,
+    done: done < o.by ? done : undefined,
+  };
+}
+
+/** The talks and epics that can unlock something; none when rewards do not count. */
+function earners(files: ScenarioFiles, rewards: boolean) {
+  return rewards
+    ? { talks: talksOf(files), epics: files.taskBank.epics ?? [] }
+    : { talks: [], epics: [] };
+}
+
+/** Moves the opening of `ids` up to `when`; true when any got earlier. */
+function openEarlier(
+  opens: Map<string, number>,
+  ids: readonly string[] | undefined,
+  when: number,
+): boolean {
+  const earlier = (ids ?? []).filter((id) => when < (opens.get(id) ?? 0));
+  for (const id of earlier) opens.set(id, when);
+  return earlier.length > 0;
+}
+
+/** When the last task of an epic can first be finished. */
+function epicDone(
+  files: ScenarioFiles,
+  epicId: string,
+  finished: ReadonlyMap<string, number>,
+): number {
+  const tasks = files.taskBank.tasks.filter((t) => t.epicId === epicId);
+  return Math.max(...tasks.map((t) => finished.get(t.id) ?? NEVER));
+}
+
 /**
- * When each lock opens at the earliest, starting in `start`: at its time, or when the player can
- * first get the best result of a task, an epic or a question that unlocks it; and when each task can first be finished, after
- * the tasks it requires (SCR-241). Repeats until nothing gets earlier, so a task whose place is
- * behind its own lock never opens it.
+ * When each lock opens at the earliest, starting in `start`: at its time, when the player can
+ * first accept the task it waits for, or when they can first get the best result of a task, an epic
+ * or a question that unlocks it; and when each task can first be finished, after the tasks it
+ * requires (SCR-241). Repeats until nothing gets earlier, so a task whose place is behind its own
+ * lock never opens it.
  */
 function timeline(
   files: ScenarioFiles,
   config: AccessConfig | undefined,
   graph: ReadonlyMap<string, readonly Edge[]>,
   start: string,
+  /** False: only what opens without the player earning it, by time or by accepting a task. */
+  rewards = true,
 ): { readonly opens: Map<string, number>; readonly finished: Map<string, number> } {
   const opens = timedOpenings(config);
   const offers = offersOf(files);
-  const talks = talksOf(files);
+  const { talks, epics } = earners(files, rewards);
   const finished = new Map<string, number>();
-  const epics = files.taskBank.epics ?? [];
+  const onAccept = acceptDoors(config);
   for (let changed = true; changed;) {
     changed = false;
     const open = (id: string): number => opens.get(id) ?? 0;
     const e = arrivals(graph, start, open);
     const unlock = (ids: readonly string[] | undefined, when: number): void => {
-      for (const id of ids ?? []) {
-        if (when >= (opens.get(id) ?? 0)) continue;
-        opens.set(id, when);
-        changed = true;
-      }
+      if (openEarlier(opens, ids, when)) changed = true;
     };
     for (const o of offers) {
-      const ready = Math.max(
-        o.from,
-        ...(o.task.requires ?? []).map((r) => finished.get(r) ?? NEVER),
-      );
-      const taken = o.offeredIn ? Math.max(ready, arrival(e, open, o.offeredIn)) : ready;
-      if (o.offeredIn && taken >= o.offeredIn.by) continue;
-      const done = Math.max(taken, ...needsOf(files, o).map((n) => arrival(e, open, n)));
-      if (done >= o.by) continue;
+      const { taken, done } = playOffer(files, o, e, open, finished);
+      if (taken !== undefined && !o.inMeeting) unlock(onAccept.get(o.task.id), taken);
+      if (done === undefined) continue;
       if (done < (finished.get(o.task.id) ?? NEVER)) {
         finished.set(o.task.id, done);
         changed = true;
       }
-      unlock(o.task.reward.unlock, done);
+      if (rewards) unlock(o.task.reward.unlock, done);
     }
     for (const t of talks) {
       const when = Math.max(t.from, arrival(e, open, t.at));
       if (when < t.at.by) unlock(t.unlock, when);
     }
-    for (const epic of epics) {
-      const tasks = files.taskBank.tasks.filter((t) => t.epicId === epic.id);
-      unlock(epic.reward?.unlock, Math.max(...tasks.map((t) => finished.get(t.id) ?? NEVER)));
-    }
+    for (const epic of epics) unlock(epic.reward?.unlock, epicDone(files, epic.id, finished));
   }
   return { opens, finished };
 }
@@ -479,7 +525,7 @@ export function checkSoftlocks(
           id: closed.floorId,
           message: "The player starts on this floor, so it must be accessible.",
         }
-      : stuckProblem(best, timedOpenings(config), s, file);
+      : stuckProblem(best, timeline(files, config, graph, start, false).opens, s, file);
     for (const p of stuck ? [stuck] : shutOut(files, best))
       problems.set(`${p.file}|${p.id ?? ""}|${p.message}`, p);
   }
@@ -530,6 +576,21 @@ function checkUnlockRewards(
   );
 }
 
+/** A door may wait for a task only if it starts locked and the player is offered that task. */
+function acceptProblem(
+  files: ScenarioFiles,
+  locked: boolean,
+  taskId: string | undefined,
+): string | undefined {
+  if (taskId === undefined) return undefined;
+  if (!locked) return "Only something locked can have unlocksOnAccept.";
+  if (!files.taskBank.tasks.some((t) => t.id === taskId))
+    return `unlocksOnAccept names the unknown task "${taskId}".`;
+  return firstOffers(files).has(taskId)
+    ? undefined
+    : `No mail or coworker offers task "${taskId}", so accepting it cannot open the door.`;
+}
+
 /** Reference and shape checks of the Access element against the blueprint (SCR-201). */
 export function checkAccessConfig(files: ScenarioFiles, plan: Blueprint): ScenarioProblem[] {
   const doors = new Map(plan.floors.flatMap((f) => f.connections.map((c) => [c.id, c.kind])));
@@ -553,6 +614,7 @@ export function checkAccessConfig(files: ScenarioFiles, plan: Blueprint): Scenar
       doorKindProblem(id, doors.get(id)),
       d.access === "locked" && d.state === "open" ? "A locked door must be closed." : undefined,
       unlockTimeProblem(d.access === "locked", d.unlocksAt),
+      acceptProblem(files, d.access === "locked", d.unlocksOnAccept),
     ])
       if (message !== undefined) add(id, message);
   }

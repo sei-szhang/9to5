@@ -13,6 +13,34 @@ interface Lock {
   readonly id: string;
   readonly kind: "door" | "floor";
   readonly at: DayTime | undefined;
+  /** The task whose acceptance opens it (SCR-1010). */
+  readonly onAccept?: string | undefined;
+}
+
+/** How a task is first offered: the deadline of that offer, and whether it comes by mail. */
+export interface FirstOffer {
+  readonly by: DayTime;
+  readonly mail: boolean;
+}
+
+/**
+ * The first offer of every task by mail or by a coworker. Meeting tasks are left out: they are
+ * accepted with their meeting, which the player may decline.
+ */
+export function firstOffers(
+  files: Pick<ScenarioFiles, "setup" | "playerSchedule">,
+): Map<string, FirstOffer> {
+  const out = new Map<string, FirstOffer>();
+  const add = (taskId: string, by: DayTime, mail: boolean): void => {
+    const seen = out.get(taskId);
+    if (!seen || deadlineMinute(by) < deadlineMinute(seen.by)) out.set(taskId, { by, mail });
+  };
+  for (const d of files.playerSchedule.days)
+    for (const e of d.emails) for (const o of e.offers ?? []) add(o.taskId, o.deadline, true);
+  for (const c of files.setup.coworkerPlacements)
+    for (const d of c.days)
+      if (d.offer?.type === "task") add(d.offer.taskId, d.offer.deadline, false);
+  return out;
 }
 
 /** Doors or floors that just unlocked. */
@@ -20,7 +48,7 @@ export interface Unlocked {
   readonly ids: readonly string[];
   /** Their names ("Supply storage 108", "Floor 3"), for the notice. */
   readonly names: readonly string[];
-  readonly by: "time" | "task" | "talk";
+  readonly by: "time" | "task" | "talk" | "accept";
 }
 
 /** Access of one door or floor, for the map. */
@@ -51,6 +79,7 @@ export class AccessState {
   private readonly open = new Set<string>();
   private readonly byTask: ReadonlySet<string>;
   private readonly byTalk: ReadonlySet<string>;
+  private readonly titles: ReadonlyMap<string, string>;
   private version = 0;
 
   constructor(
@@ -58,10 +87,17 @@ export class AccessState {
     bank: Pick<ScenarioFiles["taskBank"], "tasks" | "epics">,
     private readonly names: ReadonlyMap<string, string> = new Map(),
     prompts: ScenarioFiles["dialogueBank"]["prompts"] = [],
+    private readonly offers: ReadonlyMap<string, FirstOffer> = new Map(),
   ) {
     for (const d of config?.doors ?? [])
       if (d.access === "locked")
-        this.locks.set(d.connectionId, { id: d.connectionId, kind: "door", at: d.unlocksAt });
+        this.locks.set(d.connectionId, {
+          id: d.connectionId,
+          kind: "door",
+          at: d.unlocksAt,
+          onAccept: d.unlocksOnAccept,
+        });
+    this.titles = new Map(bank.tasks.map((t) => [t.id, t.title]));
     for (const f of config?.floors ?? [])
       if (!f.accessible)
         this.locks.set(f.floorId, { id: f.floorId, kind: "floor", at: f.unlocksAt });
@@ -107,6 +143,13 @@ export class AccessState {
     const lock = this.locks.get(id);
     if (!lock || this.open.has(id)) return undefined;
     const until = lock.at ? ` until ${formatDeadline(lock.at)}` : "";
+    if (lock.onAccept !== undefined) {
+      const title = `“${this.titles.get(lock.onAccept) ?? lock.onAccept}”`;
+      const mail = this.offers.get(lock.onAccept)?.mail === true;
+      const what = mail ? `Check your computer and accept ${title}` : `Accept ${title}`;
+      const when = lock.at ? "to open it sooner" : "first";
+      return `${this.nameOf(id)} is locked${until}. ${what} ${when}.`;
+    }
     const by = [
       ...(this.byTask.has(id) ? ["task"] : []),
       ...(this.byTalk.has(id) ? ["talk"] : []),
@@ -138,9 +181,28 @@ export class AccessState {
     );
   }
 
-  /** Unlocks everything whose time has come at week minute `now`. */
+  /** True while a locked door waits for a task offered by mail to be accepted (SCR-1010). */
+  awaitsMail(): boolean {
+    return [...this.locks.values()].some(
+      (l) => l.onAccept !== undefined && !this.open.has(l.id) && this.offers.get(l.onAccept)?.mail,
+    );
+  }
+
+  /** Unlocks the doors that wait for `taskId` to be accepted. */
+  accepted(taskId: string): Unlocked | undefined {
+    const ids = [...this.locks.values()].filter((l) => l.onAccept === taskId).map((l) => l.id);
+    return this.apply(ids, "accept");
+  }
+
+  /**
+   * Unlocks everything whose time has come at week minute `now`. A door that waits for a task also
+   * opens at the deadline of its first offer, so a player who let it lapse is never shut in.
+   */
   advance(now: number): Unlocked | undefined {
-    const due = [...this.locks.values()].filter((l) => l.at && deadlineMinute(l.at) <= now);
+    const past = (t: DayTime | undefined): boolean => !!t && deadlineMinute(t) <= now;
+    const due = [...this.locks.values()].filter(
+      (l) => past(l.at) || (l.onAccept !== undefined && past(this.offers.get(l.onAccept)?.by)),
+    );
     return this.apply(
       due.map((l) => l.id),
       "time",

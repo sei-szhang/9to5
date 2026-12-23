@@ -156,6 +156,8 @@ _Front of floor 1. The workshop, the stockroom and both upper floors are locked.
 
 **Objective:** earn 10 PP.
 
+The door of your desk room stays locked until you accept Nell’s hello at the computer.
+
 1. **Main: House rules** (quiz). Two questions, both answered in the welcome mail.
 2. **Main: Say hello to Nell** (talk). She is in the lobby.
 3. **Main: The morning post** (fetch). Nell sends you to the mail room, and the parcel goes to Bea in the kitchen.
@@ -277,6 +279,7 @@ Every lock has a time when it opens by itself, so a failed puzzle never closes o
 
 | What       | Opens early by                                    | Opens anyway |
 | ---------- | ------------------------------------------------- | ------------ |
+| Desk room  | Accepting “Say hello to Nell”                     | Mon 5:00 PM  |
 | Workshop   | Monday’s main tasks                               | Tue 9:00 AM  |
 | Stockroom  | Otto’s task or Gus’s talk                         | Tue 12:00 PM |
 | Floor 2    | Tuesday’s keys and test bench                     | Wed 9:00 AM  |

@@ -67,6 +67,7 @@ describe("the Dependencies buttons of the editor", () => {
   it("opens trivia and minigames from every Manifest element that names tasks", () => {
     const withTasks = manifest.filter((f) => dependenciesOf(f.format).includes("9to5-task-bank"));
     expect(withTasks.map((f) => f.label).sort()).toEqual([
+      "Access",
       "Coworkers",
       "Endings",
       "Schedule",

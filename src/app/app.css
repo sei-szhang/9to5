@@ -2,9 +2,12 @@
 .app {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 .app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   min-width: 0;
 }
 .app-header {
@@ -33,6 +36,8 @@
   padding: var(--space-6);
 }
 .screen--narrow {
+  box-sizing: border-box;
+  width: 100%;
   max-width: 52rem;
 }
 .screen__lead {
@@ -91,11 +96,17 @@ a.ui-button {
 .lobby {
   display: grid;
   align-content: center;
-  gap: var(--space-6);
-  min-height: calc(100vh - 2rem);
+  align-self: stretch;
+  gap: var(--space-5);
   width: min(56rem, 100%);
   margin: 0 auto;
-  padding: var(--space-7) var(--space-6);
+  padding: var(--space-5) var(--space-6);
+}
+.lobby__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
 }
 .lobby__wordmark {
   font-family: var(--font-sign);
@@ -299,12 +310,15 @@ a.ui-button {
   display: none;
 }
 
+/* Top right of the menu: the QR code with the address under it. */
 .lobby__github {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4, 1rem);
-  margin-top: var(--space-6, 2rem);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
   color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 .lobby__qr {
   width: 6.5rem;
@@ -327,11 +341,76 @@ a.ui-button {
   .app--scaled .ui-modal {
     zoom: var(--ui-scale, 1);
   }
-  .app--scaled .lobby {
-    min-height: calc((100dvh - 2rem) / var(--ui-scale, 1));
+  /* The menu is not shrunk like the rest: its text read too small (SCR-961). */
+  .app--scaled .app-main > .lobby {
+    zoom: calc(var(--ui-scale, 1) * 1.25);
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+  .lobby__wordmark {
+    font-size: 2rem;
+  }
+  .lobby__tagline {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+  }
+  .lobby .directory {
+    padding: var(--space-1);
+  }
+  .lobby .directory__row {
+    column-gap: var(--space-3);
+    row-gap: 0;
+    padding: var(--space-2);
+  }
+  .lobby .directory__location {
+    display: none;
+  }
+  .lobby .directory__description {
+    font-size: var(--text-xs);
+    line-height: 1.3;
+  }
+  .lobby .directory__name {
+    font-size: var(--text-lg);
+  }
+  .lobby .lobby__qr {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .lobby .lobby__github {
+    max-width: 8rem;
+  }
+  /* One set of text sizes, closer together: small text stays readable at the phone's zoom and
+     headings are not oversized (SCR-961). */
+  .app--scaled {
+    --text-xs: 0.85rem;
+    --text-sm: 0.95rem;
+    --text-lg: 1.15rem;
+    --text-xl: 1.3rem;
+    --text-2xl: 1.55rem;
+  }
+  .app--scaled .dialog-head h2 {
+    font-size: var(--text-lg);
+  }
+  .app--scaled .ui-button {
+    padding: 0 var(--space-3);
+  }
+  .app--scaled .ui-segmented span {
+    padding: var(--space-1) var(--space-3);
+  }
+  .app--scaled .ui-close {
+    width: 2rem;
+    height: 2rem;
   }
   .app--scaled .ui-modal {
-    max-height: calc((100dvh - 2 * var(--space-5)) / var(--ui-scale, 1));
+    gap: var(--space-3);
+    --dialog-pad: var(--space-3);
+    max-height: calc(
+      (100dvh - var(--header-h, 0px) - var(--footer-h, 0px) - 2 * var(--space-2)) /
+        var(--ui-scale, 1)
+    );
+  }
+  .app--scaled:has(.play) .ui-modal {
+    max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--ui-scale, 1));
   }
   .app--scaled .ui-toasts {
     zoom: var(--ui-scale, 1);
@@ -353,7 +432,7 @@ a.ui-button {
 .mini-player {
   position: fixed;
   right: var(--space-4, 1rem);
-  bottom: var(--space-4, 1rem);
+  bottom: calc(2rem + var(--space-3, 0.75rem));
   display: grid;
   gap: 0.25rem;
   padding: 0.5rem 0.75rem;
@@ -401,7 +480,7 @@ a.ui-button {
   height: 1.1rem;
 }
 /* On a narrow screen the player sits under the page instead of over the GitHub link. */
-@media (max-width: 40rem) {
+@media (max-width: 40rem), (max-height: 30rem) {
   .mini-player {
     position: static;
     align-self: flex-end;

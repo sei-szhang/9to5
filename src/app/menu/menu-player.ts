@@ -1,7 +1,7 @@
 import { signal, type ReadonlySignal } from "@preact/signals";
 import { useEffect } from "preact/hooks";
 import type { Settings } from "../../core";
-import { BUILTIN_URLS } from "../../game";
+import { BUILTIN_URLS, fetchSong, isSongUrl, songSource } from "../../game";
 import { BUILTIN_CLIPS, type BuiltinClip } from "../../workweek";
 import type { AppServices } from "../composition-root";
 import type { Route } from "../router";
@@ -30,6 +30,7 @@ export interface AudioElement {
   readonly currentTime?: number;
   readonly duration?: number;
   onended: ((ev: Event) => unknown) | null;
+  onerror?: unknown;
   play(): Promise<void>;
   pause(): void;
 }
@@ -104,11 +105,49 @@ export class MenuPlayer {
     const n = TRACKS.length;
     if (n === 0) return;
     const { index } = this.current.value;
-    const other = 1 + Math.floor(this.random() * (n - 1));
-    const move = this.sound.shuffle && step === 1 && n > 1 ? other : step;
-    this.current.value = { ...this.current.value, index: (index + move + n) % n, on: true };
+    const to = step === 1 ? this.upcoming() : (index - 1 + n) % n;
+    this.decided = undefined;
+    this.current.value = { ...this.current.value, index: to, on: true };
     this.element = undefined;
     this.sync();
+  }
+
+  /** The track after this one, decided once, so that it can be downloaded ahead. */
+  private upcoming(): number {
+    const n = TRACKS.length;
+    const { index } = this.current.peek();
+    const { shuffle } = this.sound;
+    if (this.decided?.from !== index || this.decided.shuffle !== shuffle) {
+      const move = shuffle && n > 1 ? 1 + Math.floor(this.random() * (n - 1)) : 1;
+      this.decided = { from: index, shuffle, to: (index + move) % n };
+    }
+    return this.decided.to;
+  }
+
+  private decided: { from: number; shuffle: boolean; to: number } | undefined;
+
+  /**
+   * Web build (SCR-1280): once a song plays, downloads the next, so there is no wait between them.
+   */
+  private ahead(): void {
+    const { muted, volume, repeat } = this.sound;
+    if (muted || volume === 0 || repeat) return;
+    const current = BUILTIN_URLS.get(TRACKS[this.current.peek().index]?.id ?? "");
+    if (current === undefined || !isSongUrl(current)) return;
+    const url = BUILTIN_URLS.get(TRACKS[this.upcoming()]?.id ?? "");
+    if (url !== undefined) void fetchSong(url);
+  }
+
+  /** Songs in a row that could not be loaded; after all of them, the player stops trying. */
+  private failures = 0;
+
+  /** A song that cannot be loaded is passed over. */
+  private failed(element: AudioElement): void {
+    const { on, held } = this.current.peek();
+    if (element !== this.element || !this.active || !on || held) return;
+    this.failures += 1;
+    if (this.failures < TRACKS.length) this.skip(1);
+    else this.element = undefined; // the next click tries again
   }
 
   /** Starts or stops the element to match what is wanted. */
@@ -121,9 +160,12 @@ export class MenuPlayer {
       this.stopOld();
       const element = this.create();
       if (!element) return;
-      element.src = BUILTIN_URLS.get(track.id) ?? "";
+      element.src = songSource(BUILTIN_URLS.get(track.id) ?? "");
       element.onended = () => {
         this.skip(1);
+      };
+      element.onerror = () => {
+        this.failed(element);
       };
       this.element = element;
       this.playing = element;
@@ -133,7 +175,14 @@ export class MenuPlayer {
     element.volume = this.sound.volume;
     element.muted = this.sound.muted;
     element.loop = this.sound.repeat;
-    if (play) void element.play().catch(() => undefined);
+    if (play)
+      void element.play().then(
+        () => {
+          this.failures = 0;
+          this.ahead();
+        },
+        () => undefined,
+      );
     else element.pause();
   }
 

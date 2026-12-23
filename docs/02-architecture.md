@@ -100,3 +100,4 @@ hot-reload server (it ignores `content/user/`). Workers are classic scripts from
 | Errors | `Result<T, DomainError>` for expected failures; exceptions only for bugs. |
 | Logging | Ring buffer with levels, shown and exported from About and from Settings → Log. LLM calls at debug level. No per-frame logging. |
 | CSP | `default-src 'none'`; inline and blob scripts and styles; `img-src` and `media-src` data and blob; `connect-src` also `http:`/`https:` for the player's LLM endpoint. |
+| Web version | `vite build --mode web` (GitHub Pages only): sound files over 200 KB are in `audio/` beside the page, with names that stay the same between publishes, and are downloaded when wanted; `media-src` adds `'self'`. The single file is unchanged (SCR-1280). |

@@ -51,6 +51,10 @@ with how and when each opens; the points per day; the ending.
 
 - **Teach one new thing at a time.** Start with the computer and one short talk close by. Leave
   meetings, other floors, chains and hard choices for later days.
+- **Do not let a new player walk off with nothing to do.** Lock the start room's door until the
+  first task that leads out of it is accepted (`unlocksOnAccept`). The door says what to do, the
+  player learns the computer and locks at once, and the task shows where to go next. Pick a task
+  offered at the start of Monday.
 - **Three to five main tasks a day** and two to four extras. Main tasks carry the story and always fit
   in the day. Extras are for players who want more.
 - **Mix the kinds of task.** Avoid two quizzes or two of the same minigame in a row. Follow a task at
@@ -230,6 +234,9 @@ When a lesson holds for any scenario, move it into a section above and keep one 
 Write the lesson, not the scenario's facts: counts, names and lists go out of date when it changes.
 
 ### Launch Week
+
+- A new player who walked away from the computer without a task was lost. Their door now stays
+  locked until they accept the task that sends them to their first coworker.
 
 - A week with one mystery made every task easier to write: each one could say what it added.
 - The first player found the social questions pointless: every answer gave +6 to +9, so there was no

@@ -474,6 +474,7 @@ class ThreeRenderer implements RenderHandle {
     const highlight = this.connectorLabels?.ringAt(frame.highlight) ?? frame.highlight;
     placeRing(this.highlightRing, highlight, this.elevation + 0.015);
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
+    this.useMarks?.tick(performance.now());
     this.pathDots.show(frame.route ?? [], this.elevation + 0.019);
     this.renderer.render(this.scene, this.camera);
     this.frameMs = performance.now() - start;

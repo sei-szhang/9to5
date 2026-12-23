@@ -15,6 +15,9 @@ export interface Usable {
 /** What is drawn overhead: a new task "!", an objective "?", or the player's own computer. */
 export type OverheadMark = "!" | "?" | "computer";
 
+/** A key in the marks that makes the computer's mark pulse: something there is waiting (SCR-1010). */
+export const COMPUTER_CALL = "computer:call";
+
 /** Height and width of a mark's sprite (m). */
 export const USE_MARK_HEIGHT_M = 0.6;
 /** Space between the top of an item and the bottom of its mark (m). */
@@ -91,6 +94,7 @@ export class UseMarks {
   private hidden: ReadonlySet<string> = new Set();
   private readonly shown: boolean[];
   private readonly sprites: THREE.Sprite[] = [];
+  private calling = false;
 
   constructor(
     private readonly items: readonly Usable[],
@@ -114,6 +118,7 @@ export class UseMarks {
 
   /** Sets which items carry a mark; an item's own `mark` (the computer's) always stays. */
   setMarks(marks: ReadonlyMap<string, OverheadMark>): void {
+    this.calling = marks.has(COMPUTER_CALL);
     this.sprites.forEach((sprite, i) => {
       const item = this.items[i];
       if (!item) return;
@@ -123,6 +128,14 @@ export class UseMarks {
       if (mark) sprite.material = this.materials.get(mark);
     });
     this.showAll();
+  }
+
+  /** Grows and shrinks the computer's mark while it calls, at time `ms`. */
+  tick(ms: number): void {
+    const size = USE_MARK_HEIGHT_M * (this.calling ? 1.3 + 0.3 * Math.sin(ms / 180) : 1);
+    this.sprites.forEach((sprite, i) => {
+      if (this.items[i]?.mark === "computer") sprite.scale.set(size, size, 1);
+    });
   }
 
   /** Sets each mark over its item; `topOf` gives an item's height once its model is there. */

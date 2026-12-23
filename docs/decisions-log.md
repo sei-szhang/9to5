@@ -493,6 +493,13 @@ drawn inside it, so it keeps its own size and UI scale. A task picked in the Tas
 it and closing it returns to the list. Launch Week has a second copy of its logo without the
 carpet-colored square for the desktop.
 
+## D-1060: The first-task door also opens when its offer lapses
+
+A door that waits for a task opens at the deadline of the task's first offer even if nobody
+accepted it, so that a later day can never start with the player shut in. Launch Week's door waits
+for "Say hello to Nell" and not for the quiz offered in the same mail, because only the first one
+sends the player out of the room.
+
 ## D-1120: Choices made for collectibles and discovery
 
 - One element holds both what there is to find and where, so a set is written in one place.

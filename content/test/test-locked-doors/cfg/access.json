@@ -5,6 +5,12 @@
   "buildingId": "fb-full-scenario-test",
   "doors": [
     {
+      "connectionId": "f1-door-team-room",
+      "state": "closed",
+      "access": "locked",
+      "unlocksOnAccept": "fetch-parcel"
+    },
+    {
       "connectionId": "f1-door-office-east",
       "state": "closed",
       "access": "locked",

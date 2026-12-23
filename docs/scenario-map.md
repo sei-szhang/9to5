@@ -78,6 +78,7 @@ flowchart TD
   finishes --> decor
   finishes --> blueprint
   access --> blueprint
+  access --> tasks
   dialogue --> people
   dialogue --> blueprint
   dialogue --> pictures

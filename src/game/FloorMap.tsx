@@ -11,6 +11,7 @@ import {
 import { Segmented, MapLegend, type MapSymbol } from "../ui";
 import { AppWindow } from "./AppWindow";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
+import { CountBar } from "./CountBar";
 import { drawMarkers } from "./discovery";
 import {
   drawFloorSilhouette,
@@ -130,6 +131,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
           ) : null}
         </div>
         <FloorStatusNote session={session} floorId={floorId} />
+        <Explored session={session} floorId={floorId} />
         <MapLegend symbols={MAP_SYMBOLS} />
       </div>
     </AppWindow>
@@ -190,6 +192,20 @@ function MapFrame(props: {
         onWalk={props.onWalk}
         onClose={picking.unpick}
       />
+    </div>
+  );
+}
+
+/** How much of the floor has been visited; the rooms still to visit are shaded (SCR-1076). */
+function Explored(props: {
+  readonly session: GameSession;
+  readonly floorId: string;
+}): JSX.Element | null {
+  const seen = props.session.exploredOn(props.floorId);
+  if (!seen) return null;
+  return (
+    <div class="play__map-explored" data-testid="explored">
+      <CountBar label="Explored (shaded: not yet)" value={seen.seen} total={seen.total} />
     </div>
   );
 }
@@ -335,6 +351,23 @@ function useTestHook(
       delete g.__nineToFiveMap;
     };
   }, []);
+}
+
+/** A grey wash over the rooms the player has not been in. */
+function shadeRooms(
+  ctx: CanvasRenderingContext2D,
+  model: FloorModel,
+  roomIds: readonly string[],
+  t: MinimapTransform,
+): void {
+  ctx.fillStyle = "rgba(90, 90, 110, 0.28)";
+  for (const room of model.rooms) {
+    if (!roomIds.includes(room.id)) continue;
+    ctx.beginPath();
+    for (const p of room.polygon) ctx.lineTo(...toMinimap(t, p));
+    ctx.closePath();
+    ctx.fill();
+  }
 }
 
 /** Walks to a room (its interior point). */
@@ -515,6 +548,7 @@ function useMapCanvas(
       ctx.clearRect(0, 0, el.width, el.height);
       ctx.drawImage(base, 0, 0);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (shown) shadeRooms(ctx, model, session.exploredOn(model.floorId)?.left ?? [], t);
       if (shown) drawRoomOutlines(ctx, outline.current, t);
       const markers = session.discoveredMarkers(model.floorId);
       drawMarkers(

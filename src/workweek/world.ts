@@ -9,7 +9,7 @@ import {
   type ObstacleSpec,
   type Vec2,
 } from "../core";
-import { PX_PER_M, type Blueprint } from "../plan";
+import type { Blueprint } from "../plan";
 import {
   FloorModelCache,
   Navigator,
@@ -21,13 +21,13 @@ import {
   placeWindows,
   type WindowConfig,
 } from "../world";
+import { toGame } from "./world-frame";
+import { collectiblesOf, collectibleSpot } from "./collectibles";
 import { rotateLocal, type Furnishing } from "./furnish";
 import type { CoworkerPlacement, ScenarioFiles, ScenarioProblem } from "./types";
 import { leadsTo, walkRooms } from "./walk-route";
 import { WALK_CONFIG } from "./walk-config";
 
-/** Compiled plans put plan (0, 0) this many meters inside the image (src/plan MARGIN_M). */
-const MARGIN_M = 2;
 /** Half the side of the square a standing coworker blocks. */
 export const COWORKER_HALF_M = 0.25;
 /** How far from a coworker the player may stand to talk. */
@@ -69,13 +69,6 @@ export interface ScenarioWorld {
 
 const ccw = (poly: Vec2[]): [number, number][] =>
   (isCounterClockwise(poly) ? poly : reversePolygon(poly)).map((p) => [p[0], p[1]]);
-
-const px = (p: Vec2): Vec2 => [(p[0] + MARGIN_M) * PX_PER_M, (p[1] + MARGIN_M) * PX_PER_M];
-
-/** Game meters of a plan-meter point on `floor` (a game-scale floor). */
-function toGame(floor: FloorSpec, p: Vec2): Vec2 {
-  return pixelToPlan(floor.transform, px(p));
-}
 
 function obstacle(id: string, floor: FloorSpec, corners: readonly Vec2[]): ObstacleSpec {
   return {
@@ -280,6 +273,7 @@ function checkFloor(
         message: p.message,
       })),
     );
+  problems.push(...collectibleProblems(spec, files, models.get(floorId), nav));
   const furnishings = placed.filter((f) => f.floorId === floorId);
   for (const f of furnishings) {
     if (!f.approach || !REACHED_KINDS.has(f.def.kind)) continue;
@@ -371,6 +365,26 @@ export function floorPictures(
   ).placements;
   const entries = mine.map((p) => (p.at ? { ...p, at: toGame(floor, p.at) } : p));
   return placePictures(walls, model.rooms, windows, entries, model.wallHeightM);
+}
+
+/** A collectible lies in its room, where the player can get close enough to pick it up. */
+function collectibleProblems(
+  spec: BuildingSpec,
+  files: ScenarioFiles,
+  model: FloorModel,
+  nav: () => Navigator,
+): ScenarioProblem[] {
+  const file = files.setup.files.collectibles;
+  if (file === undefined) return [];
+  return collectiblesOf(files.collectibles)
+    .filter((c) => c.floorId === model.floorId)
+    .flatMap((c) => {
+      const at = collectibleSpot(spec, model, c);
+      if (!at) return [{ file, id: c.id, message: "The spot is outside its room." }];
+      return nav().nearestStandable(at, COWORKER_REACH_M)
+        ? []
+        : [{ file, id: c.id, message: "Nobody can get close enough to pick it up." }];
+    });
 }
 
 /** The rooms of `roomIds` that none of `starts` can walk to. */

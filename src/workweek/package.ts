@@ -174,6 +174,8 @@ const config = z.strictObject({
   access: path.optional(),
   /** The texts a finished week ends with (`9to5-endings`, SCR-572). */
   endings: path.optional(),
+  /** Things hidden in the building to find (`9to5-collectibles`, SCR-1070). */
+  collectibles: path.optional(),
 });
 
 /** The text of the popup shown when a run starts (round 3b item 7). Every field is optional. */
@@ -272,6 +274,7 @@ export const variantsMeta = {
     "9to5-sound-layout",
     "9to5-access",
     "9to5-endings",
+    "9to5-collectibles",
   ],
 };
 
@@ -690,6 +693,7 @@ export function loadListOf(pkg: ScenarioPackage, v: ScenarioVariant): LoadList |
     ...(v.config.sounds !== undefined ? { sounds: v.config.sounds } : {}),
     ...(lib.audioBank !== undefined ? { audioBank: lib.audioBank } : {}),
     ...(v.config.endings !== undefined ? { endings: v.config.endings } : {}),
+    ...(v.config.collectibles !== undefined ? { collectibles: v.config.collectibles } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
   };

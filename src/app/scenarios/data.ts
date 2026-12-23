@@ -86,7 +86,9 @@ export async function describeData(
     scenarios = 0;
   }
   const progress = await allProgress(storage);
-  const scored = [...progress.values()].filter((p) => p.ep > 0 || Object.keys(p.best).length > 0);
+  const scored = [...progress.values()].filter(
+    (p) => p.ep > 0 || Object.keys(p.best).length > 0 || (p.found?.length ?? 0) > 0,
+  );
   return [
     { id: "scenarios", count: scenarios, summary: plural(scenarios, "scenario") },
     {

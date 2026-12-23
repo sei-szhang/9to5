@@ -149,7 +149,8 @@
         "type": "fetch",
         "pickupKey": "notebook-source",
         "recipientKey": "quality-contact",
-        "itemLabel": "Handoff notebook"
+        "itemLabel": "Handoff notebook",
+        "itemImageId": "toy-mug"
       },
       "reward": {
         "ep": 4,

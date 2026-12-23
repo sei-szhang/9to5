@@ -5,7 +5,8 @@ export { loadScenarioFiles, type FileReader, type LoadedFiles } from "./load";
 export * from "./package";
 export * from "./thoughts";
 export * from "./access";
-export { checkAccess, reachableRooms, type RoomRef } from "./access-check";
+export { checkAccess, explorableRooms, type RoomRef } from "./access-check";
+export { collectiblesOf, collectibleSpot, completeSets } from "./collectibles";
 export * from "./autoplay";
 export { planWeek, reachability } from "./rehearse";
 export { checkScenario, indexPlan, puzzlePool, requireCycles, triviaPool } from "./check";
@@ -49,6 +50,10 @@ export {
   basePp,
   hashString,
   WorkWeekRun,
+  DISCOVERY_EP,
+  type CollectibleFind,
+  type CollectibleSlot,
+  type Discovered,
   isPractice,
   type ObjectOffer,
   type BadgeKind,

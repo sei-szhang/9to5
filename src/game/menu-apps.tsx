@@ -22,6 +22,8 @@ export interface MenuAppDeps {
   readonly session: GameSession | undefined;
   readonly directory: PeopleSource;
   readonly player: PlayerCard;
+  /** The image bank's pictures by id, for the inventory. */
+  readonly images: ReadonlyMap<string, string> | undefined;
   readonly stats: RunStats;
   readonly placeOf: PlaceOf;
   readonly onTeleport: TeleportFn;
@@ -124,6 +126,7 @@ export function menuApps(d: MenuAppDeps): ComputerApp[] {
         <CharacterSheet
           player={d.player}
           run={run}
+          images={d.images}
           stats={d.stats}
           placeOf={d.placeOf}
           onClose={back}

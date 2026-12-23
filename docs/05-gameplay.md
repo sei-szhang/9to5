@@ -267,6 +267,24 @@ and after closing a minigame midway. The lines come from the avatars file
   rejoin). It shows opening lines, then the tasks and reputation questions one at a time, each
   paying at once. Then the clock jumps to the scheduled end and the player stands outside the door.
 
+## 12. Collectibles and discovery
+
+**Collectibles.** A scenario may hide things in the building (Collectibles element). One lies low in
+its room as a small picture with sparkles: no overhead mark, no map or minimap symbol. Walking up
+and using it picks it up, and it is gone until the next run, when every item lies in its place again.
+A found item is recorded at once in the scenario's records, across runs, variants and avatars, even
+if the run is abandoned. The popup marks a first-ever find apart from a refind. The character
+sheet's Inventory shows each set with a bar and one place per item: a hint until it is found, then
+its picture and flavor text ("Found before" when not picked up in this run). The Play lobby's
+Collectibles column counts found of total. Resetting a scenario's collectibles (its Settings, or
+Settings > Data for browser progress) clears the record.
+
+**Discovery.** Entering a room for the first time in a run pays 1 EP and entering the last room of a
+floor 5 EP more; the start room pays nothing. EP counts as other EP does: a repeated day banks only
+what is above its best. The full map shows a bar per floor and shades the rooms still to visit. The
+rooms counted are those the player can ever reach: a room with no door, or behind a lock that never
+opens, does not count. Nothing needs configuring.
+
 ## Auto play and hints
 
 The task list offers both (docs/autoplay.md). Auto play walks and does each step until the player

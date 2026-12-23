@@ -37,6 +37,7 @@ export const SLOTS: Readonly<Record<string, Slot>> = {
   "9to5-sound-layout": config("sounds", "sounds"),
   "9to5-access": config("access", "access"),
   "9to5-endings": config("endings", "endings"),
+  "9to5-collectibles": config("collectibles", "collectibles"),
 };
 
 /** The game of a new puzzle bank that does not say. */

@@ -25,10 +25,11 @@ import {
   type SocialAward,
   type MeetingDone,
   type TaskDefinition,
+  type Discovered,
 } from "../workweek";
 import { socialSummary } from "./chat";
 import type { HudState } from "./session";
-import { CoworkerPanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
+import { CoworkerPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { ObjectPanel } from "./ObjectPanel";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import { GoHomeApp } from "./GoHome";
@@ -47,6 +48,7 @@ export type WorkWeekModal =
   | { readonly t: "tasks" }
   | { readonly t: "people" }
   | { readonly t: "picture"; readonly id: string }
+  | { readonly t: "collectible"; readonly id: string; readonly first: boolean }
   /** An object with a task of its own (SCR-1052), by placement id. */
   | { readonly t: "object"; readonly id: string }
   | { readonly t: "calendar"; readonly meetingId?: string }
@@ -108,6 +110,11 @@ export function socialAwardNotice(run: WorkWeekRun, award: SocialAward): string 
   return socialNotice(run.view(award.coworkerId)?.name ?? award.coworkerId, award);
 }
 
+/** The text of the notification for exploring a room or a whole floor. */
+export function discoveryNotice(d: Discovered): string {
+  return `${d.kind === "room" ? "New room" : "Floor explored"}: +${String(d.ep)} EP.`;
+}
+
 /** The text of the notification when doors or floors unlock, by time or as a reward. */
 export function unlockNotice(u: Unlocked): string {
   const what = u.names.join(" and ");
@@ -148,6 +155,7 @@ export function useWorkWeekRun(
             scenario.variant?.helpCooldownHours,
             accessNames(scenario.plan),
             scenario.variant,
+            scenario.rooms,
           )
         : undefined,
     [scenario],
@@ -299,7 +307,7 @@ function UnreadLine({ unread }: { readonly unread: number }): JSX.Element {
   );
 }
 
-/** The dialogs of things in the building: an object with a game, a picture. */
+/** The dialogs of things in the building: an object with a game, a picture, a new find. */
 function ThingPanels(props: {
   readonly run: WorkWeekRun;
   readonly modal: WorkWeekModal | undefined;
@@ -310,6 +318,16 @@ function ThingPanels(props: {
   const { run, modal, onClose } = props;
   if (modal?.t === "picture")
     return <PicturePanel run={run} pictureId={modal.id} images={props.images} onClose={onClose} />;
+  if (modal?.t === "collectible")
+    return (
+      <CollectiblePanel
+        run={run}
+        id={modal.id}
+        first={modal.first}
+        images={props.images}
+        onClose={onClose}
+      />
+    );
   if (modal?.t !== "object") return null;
   return (
     <ObjectPanel
@@ -556,6 +574,9 @@ function useNotifications(
         const text = socialAwardNotice(run, a);
         if (text) send.current("reward", text);
       }),
+      run.onDiscovered((d) => {
+        send.current("reward", discoveryNotice(d));
+      }),
       run.onUnlocked((u) => {
         send.current("reward", unlockNotice(u));
       }),
@@ -616,6 +637,7 @@ function useBadges(
       ([id, b]) => `${id}:${b.kind}:${String(b.social ?? 0)}:${String(b.chat)}:${b.mark ?? ""}`,
     ),
     ...[...marks].map(([id, m]) => `${id}:${m}`),
+    ...run.collections().flatMap((s) => s.slots.filter((x) => x.here).map((x) => x.item.id)),
   ].join("|");
   useEffect(() => {
     // The 3D view exists once the HUD reports; send again whenever a badge changes.

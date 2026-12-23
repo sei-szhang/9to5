@@ -16,7 +16,9 @@ describe("auto play", () => {
     const script = new LaunchWeekBot({ paths: ["make", "dream", "sell"], extras: true });
     script.week();
     const { g } = autoPlay(launchWeek());
-    expect(g.run.ep).toBeGreaterThanOrEqual(script.g.run.ep);
+    expect(g.run.ep - g.run.discoveryEp).toBeGreaterThanOrEqual(
+      script.g.run.ep - script.g.run.discoveryEp,
+    );
     expect(g.run.pp).toBeGreaterThanOrEqual(script.g.run.pp);
   });
 

@@ -80,8 +80,8 @@ The Inbox opens with no mail selected, so the newest stays unread until picked. 
 shown as before; mail from earlier days is grayed in the list, and mail that still has a button to
 press (an offer to take or play, an unanswered invitation) has a **"!"** beside it.
 
-A mail icon sits right of the player's bars and in the task list's title bar, with a dot while mail
-is unread. It only tells: mail is read at the start computer.
+A mail icon sits left of the player's avatar, over the button that hides the tracker, with a dot
+while mail is unread. It only tells: mail is read at the start computer.
 
 ## 4. Tasks
 

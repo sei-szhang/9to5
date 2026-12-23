@@ -92,6 +92,12 @@
 }
 
 @media (max-width: 40rem), (max-height: 30rem) {
+  .play {
+    --clock-left: 5.5rem;
+    /* Stops well short of the right edge and the phone's rounded corner (SCR-1090). */
+    --clock-width: min(14rem, calc(100% - 5.5rem - var(--space-7)));
+  }
+
   /* Also the object menu and the loading screen (SCR-861); the menu's place is in screen pixels. */
   .play :is(.play__menu, .play__loading) {
     zoom: var(--ui-scale, 1);
@@ -101,7 +107,7 @@
   }
 
   .app:has(.play) {
-    --popup-top: calc(2 * var(--space-2) + 3.25rem * var(--ui-scale, 1));
+    --popup-top: calc(2 * var(--space-2) + max(3.25rem * var(--ui-scale, 1), 50px));
     --popup-bottom: calc(2 * var(--space-2) + 1.75rem * var(--ui-scale, 1));
   }
 
@@ -150,7 +156,8 @@
 
   /* Top left: the same three columns, narrow; social capital keeps its names, not numbers. */
   .avatarhud {
-    --hud-h: 3.25rem;
+    /* Tall enough for two 24 px targets beside the avatar (SCR-1220). */
+    --hud-h: max(3.25rem, calc(50px / var(--ui-scale, 1)));
     top: var(--space-2);
     left: var(--space-2);
     gap: var(--space-1);
@@ -189,7 +196,8 @@
   }
   .play__icons {
     display: grid;
-    grid-template-columns: repeat(3, auto);
+    grid-template-columns: repeat(2, auto);
+    justify-content: end;
     gap: 2px;
   }
   .play__icon-button {
@@ -215,11 +223,7 @@
   }
   .play__clock {
     bottom: var(--space-2);
-    left: 5.5rem;
-    /* Stops well short of the right edge and the phone's rounded corner (SCR-1090). */
     right: auto;
-    width: 14rem;
-    max-width: calc(100% - 5.5rem - var(--space-7));
     min-height: 1.75rem;
     transform: none;
     gap: var(--space-2);
@@ -229,9 +233,12 @@
   .play__clock-bar {
     height: 5px;
   }
-  .mailicon {
-    width: 1.625rem;
-    height: 1.625rem;
+  .avatarhud__side {
+    gap: calc(2px / var(--ui-scale, 1));
+  }
+  .avatarhud__side :is(.mailicon, .play__icon-button) {
+    width: calc(24px / var(--ui-scale, 1));
+    height: calc(24px / var(--ui-scale, 1));
   }
   .chatwin {
     left: var(--space-2);
@@ -405,6 +412,11 @@
   }
 }
 
+/* Notices stand above the auto play or hint banner, so they never cover its button (SCR-1221). */
+.app:has(.play__assist) .ui-toasts {
+  bottom: calc(var(--popup-bottom) + 4.5rem);
+}
+
 /* Phones keep notices at the bottom right too, above the clock (SCR-1192). */
 @media (max-width: 40rem), (max-height: 30rem) {
   .app:has(.play) .ui-toasts {
@@ -413,6 +425,9 @@
     width: min(16rem, calc(100vw / var(--ui-scale, 1) - 112px - 4 * var(--space-2)));
     max-height: calc(30dvh / var(--ui-scale, 1));
     gap: var(--space-1);
+  }
+  .app:has(.play__assist) .ui-toasts {
+    bottom: calc(var(--popup-bottom) / var(--ui-scale, 1) + 4.5rem);
   }
   /* Small notices (SCR-372): the full text of mail and rewards is in the Events tab. */
   .app:has(.play) .ui-toast {

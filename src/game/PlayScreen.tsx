@@ -188,8 +188,8 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
       <div class="play" style={{ "--ui-scale": uiScale }}>
         <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
         {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
-        <Corner hud={hud} minimap={minimap} session={session} tracker={o.tracker} />
-        <Hud hud={hud} />
+        <Corner hud={hud} minimap={minimap} session={session} />
+        <Hud hud={hud} autoPlaying={assist.active} />
         <PlayerHud hud={hud} scenario={props.scenario} ww={ww} o={o} />
         {paused ? null : (
           <Popups
@@ -1276,7 +1276,6 @@ function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
   readonly session: { current: GameSession | undefined };
-  readonly tracker: { readonly shown: boolean; readonly setShown: (on: boolean) => void };
 }): JSX.Element {
   const [showMap, setShowMap] = useState(true);
   const [firstPerson, setFirstPerson] = useState(false);
@@ -1333,7 +1332,6 @@ function Corner(props: {
           }}
           path={showMap ? "M3 5h18v14H3zM8 5v14M16 5v14" : "M3 5h18v14H3zM4 4l16 16"}
         />
-        <TrackerToggle {...props.tracker} />
       </div>
       <Minimap canvas={props.minimap} shown={showMap} floor={props.hud?.floorName} />
     </div>
@@ -1458,11 +1456,16 @@ function Place({ room }: { readonly room: string }): JSX.Element {
   );
 }
 
-function Hud({ hud }: { readonly hud: HudState | undefined }): JSX.Element | null {
+function Hud(props: {
+  readonly hud: HudState | undefined;
+  /** Auto play does the clicking, so the bar saying what to click goes (SCR-1221). */
+  readonly autoPlaying: boolean;
+}): JSX.Element | null {
+  const { hud } = props;
   if (!hud) return null;
   return (
     <>
-      {hud.hint ? (
+      {hud.hint && !props.autoPlaying ? (
         <div class="play__hint" aria-live="polite">
           {hud.hint}
         </div>
@@ -2052,6 +2055,7 @@ function PlayerHud(props: {
         onOpenSheet={() => {
           props.o.setSheetOpen(true);
         }}
+        below={run ? <TrackerToggle {...props.o.tracker} /> : null}
       />
       {run && props.o.tracker.shown ? (
         <Tracker

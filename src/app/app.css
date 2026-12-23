@@ -1,10 +1,13 @@
 /* App-shell layout. Tokens and components live in ui/theme.css. */
+/* A column, so that the screen takes the spare height whether or not a header stands above it,
+   and the status bar stays one line high (SCR-1222). */
 .app {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
 }
 .app-main {
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
@@ -486,7 +489,6 @@ a.ui-button {
   .mini-player {
     position: static;
     align-self: flex-end;
-    justify-self: end;
   }
   .app:has(.mini-player) .app-main {
     padding-bottom: 0;

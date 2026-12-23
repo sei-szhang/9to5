@@ -49,5 +49,16 @@ export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
   }
   for (const p of run.files.pictures?.pictures ?? [])
     if (run.picture(p.id) && !run.pictureSeen(p.id)) marks.set(p.id, "!");
+  addObjectMarks(run, marks);
   return marks;
+}
+
+/** An object's game not yet started is something new; a started one is still to be done. */
+function addObjectMarks(run: WorkWeekRun, marks: Map<string, QuestMark>): void {
+  for (const t of run.files.setup.objectTasks ?? []) {
+    const o = run.objectOffer(t.placementId);
+    if (!o || marks.has(t.placementId)) continue;
+    if (o.fresh) marks.set(t.placementId, "!");
+    else if (o.game?.status === "active") marks.set(t.placementId, "?");
+  }
 }

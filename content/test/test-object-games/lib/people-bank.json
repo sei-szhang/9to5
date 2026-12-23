@@ -1,0 +1,62 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "id": "fst-coworkers",
+  "personalities": [
+    {
+      "id": "driver",
+      "label": "Driver",
+      "capital": "power"
+    },
+    {
+      "id": "keeper",
+      "label": "Keeper",
+      "capital": "rules"
+    },
+    {
+      "id": "auditor",
+      "label": "Auditor",
+      "capitals": [
+        "skill",
+        "rules"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "devon",
+      "name": "Devon Hale",
+      "title": "Delivery lead",
+      "personalityId": "driver",
+      "person": {
+        "top": "sleeveless",
+        "bottom": "skirt",
+        "bottomColor": "#2b2f36",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "theo",
+      "name": "Theo Brandt",
+      "title": "Mail clerk",
+      "personalityId": "keeper",
+      "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#5a2f2f",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#3B6EA5",
+        "hair": false,
+        "face": "neutral"
+      }
+    }
+  ]
+}

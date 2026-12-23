@@ -147,6 +147,21 @@ export interface Setup {
   }[];
   readonly personBindings: readonly { readonly key: string; readonly coworkerId: string }[];
   readonly objectBindings: readonly { readonly key: string; readonly placementId: string }[];
+  /** Objects with a task of their own (SCR-1050). */
+  readonly objectTasks?: readonly ObjectTask[];
+}
+
+/** A task an object offers (SCR-1050): only minigames for now. */
+export interface ObjectTask {
+  readonly placementId: string;
+  readonly name: string;
+  readonly lines: readonly string[];
+  readonly activity: { readonly type: "minigame"; readonly gameType: string };
+  readonly days: readonly {
+    readonly day: Weekday;
+    readonly difficulty: Difficulty;
+    readonly ep: number;
+  }[];
 }
 
 /** What a furnishing is for (interaction kind). */

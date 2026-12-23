@@ -531,6 +531,15 @@ export class GameSession {
         const r = canvas.getBoundingClientRect();
         return [r.left + px[0], r.top + px[1]];
       },
+      /** An item or object with a game: where to stand and its client pixel (SCR-1052). */
+      pickup: (id: string) => {
+        const spot = this.options.scene?.pickups.find((p) => p.id === id);
+        const px = spot && this.renderer.screenOf(spot.position, 0.8);
+        if (!spot) return undefined;
+        const r = canvas.getBoundingClientRect();
+        const screen: Vec2 | undefined = px ? [r.left + px[0], r.top + px[1]] : undefined;
+        return { approach: spot.approach, label: spot.label, screen };
+      },
       /** Client pixel of the start computer, or undefined when it is off screen. */
       stationScreen: (): Vec2 | undefined => {
         const station = this.options.scene?.station;

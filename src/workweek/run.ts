@@ -1,4 +1,5 @@
 import { endingOf, type Ending } from "./endings";
+import { objectDifficulty, objectGameTask } from "./object-tasks";
 import {
   dayReport,
   goalNames,
@@ -87,6 +88,8 @@ import {
   type TaskDefinition,
   type TriviaQuestion,
   type SudokuPuzzle,
+  type ObjectTask,
+  type Difficulty,
 } from "./types";
 
 /** "09:05" for 545. */
@@ -104,7 +107,8 @@ export interface Offer {
   readonly id: string;
   readonly task: TaskDefinition;
   readonly deadline: DayTime;
-  readonly source: "mail" | "coworker" | "meeting";
+  /** "object": a game an object offers (SCR-1050), rewarded or practice. */
+  readonly source: "mail" | "coworker" | "meeting" | "object";
   readonly coworkerId?: string;
   /** Who it came from: the email's sender or the coworker's name. */
   readonly origin?: string;
@@ -276,6 +280,21 @@ export interface TaskAttempt {
   carrying?: boolean;
 }
 
+/** What an object with a task offers now (SCR-1050). */
+export interface ObjectOffer {
+  readonly task: ObjectTask;
+  /** What a game started now would be. */
+  readonly difficulty: Difficulty;
+  /** EP of today's rewarded game; undefined when today has none. */
+  readonly ep: number | undefined;
+  /** Today's rewarded game, once started. */
+  readonly game: TaskAttempt | undefined;
+  /** The last practice game started today. */
+  readonly practice: TaskAttempt | undefined;
+  /** Today's rewarded game is there to be started. */
+  readonly fresh: boolean;
+}
+
 /** One line of the inventory log: what happened to a fetched item, when and where (SCR-340). */
 export interface InventoryEntry {
   readonly action: "picked-up" | "delivered" | "dropped";
@@ -369,6 +388,7 @@ export interface RunSnapshot {
   readonly promptBoost: Map<string, number>;
   readonly talked: Set<string>;
   readonly ambientCount: Map<string, number>;
+  readonly objectGames?: Map<string, TaskAttempt>;
   readonly earnings: Earning[];
   readonly aiMessages: number;
   /** Social capital totals and awards (SCR-090); absent in older saves. */
@@ -411,6 +431,11 @@ export interface GoHome {
 }
 
 /** The place key of a task played at a place (SCR-570). */
+/** A practice game at an object: no reward. */
+export function isPractice(a: TaskAttempt): boolean {
+  return a.offer.source === "object" && a.offer.task.reward.ep === 0;
+}
+
 function placeKeyOf(t: TaskDefinition): string | undefined {
   const a = t.activity;
   return a.type === "trivia" || a.type === "minigame" ? a.placeKey : undefined;
@@ -944,8 +969,8 @@ export class WorkWeekRun {
 
   /** Sudoku help: fills most of the board with the solution's values. Starts the cooldown. */
   helpSudoku(attemptId: string): boolean {
-    const a = this.attempts.get(attemptId);
-    if (!this.canProgress(a) || !a.sudoku || !this.help.ready) return false;
+    const a = this.attemptOf(attemptId);
+    if (!this.canProgress(a) || !a.sudoku || !this.helpAllowed(a)) return false;
     const { gameType, puzzleId } = a.sudoku;
     const level = findLevel(this.files, gameType, puzzleId) as SudokuPuzzle | undefined;
     const solution = level?.solution;
@@ -955,24 +980,29 @@ export class WorkWeekRun {
       solution,
       this.rng(`help:${a.id}:${String(this.helpUses)}`),
     );
-    this.spendHelp();
+    if (!isPractice(a)) this.spendHelp();
     this.changed();
     return true;
   }
 
+  /** Practice takes help any time and spends nothing (SCR-1050). */
+  private helpAllowed(a: TaskAttempt): boolean {
+    return isPractice(a) || this.help.ready;
+  }
+
   /** Minigame help (SCR-500): the game applies its effect. Starts the cooldown. */
   helpGame(attemptId: string): boolean {
-    const a = this.attempts.get(attemptId);
-    if (!this.canProgress(a) || !a.game || a.game.helped || !this.help.ready) return false;
+    const a = this.attemptOf(attemptId);
+    if (!this.canProgress(a) || !a.game || a.game.helped || !this.helpAllowed(a)) return false;
     a.game.helped = true;
-    this.spendHelp();
+    if (!isPractice(a)) this.spendHelp();
     this.changed();
     return true;
   }
 
   /** Keeps a minigame's progress while its panel is closed. */
   setGameProgress(attemptId: string, progress: unknown): void {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status === "active" && a.game) a.game.progress = progress;
   }
 
@@ -983,7 +1013,7 @@ export class WorkWeekRun {
     /** Share of the time limit used; 0 for the games whose pace is fixed. */
     used = 0,
   ): "solved" | "failed" | "done" | undefined {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (!this.canProgress(a) || !a.game) return undefined;
     const g = a.game;
     const rules = rulesOf(g.gameType);
@@ -1014,12 +1044,108 @@ export class WorkWeekRun {
     return this.earnings.reduce((s, e) => s + e.pp, 0);
   }
 
+  // --- Objects with a task (SCR-1050) ---
+
+  /** Games played at objects, rewarded and practice, apart from the player's tasks. */
+  private readonly objectGames = new Map<string, TaskAttempt>();
+
+  /** The attempt with `id`: a task's, or an object's game. */
+  private attemptOf(id: string): TaskAttempt | undefined {
+    return this.attempts.get(id) ?? this.objectGames.get(id);
+  }
+
+  /** The task of the object at `placementId`, if it has one. */
+  objectTask(placementId: string): ObjectTask | undefined {
+    return this.files.setup.objectTasks?.find((t) => t.placementId === placementId);
+  }
+
+  /** What the object at `placementId` offers now; undefined for an object without a task. */
+  objectOffer(placementId: string): ObjectOffer | undefined {
+    const task = this.objectTask(placementId);
+    if (!task) return undefined;
+    const { day, minute } = this.today();
+    const weekday = WEEKDAYS[day] ?? "fri";
+    const ep = task.days.find((d) => d.day === weekday)?.ep;
+    const game = this.objectGames.get(`object:${placementId}:${weekday}`);
+    const last = this.objectGames.get(`practice:${placementId}`);
+    const practice = last?.offer.deadline.day === weekday ? last : undefined;
+    const open = day < WEEKDAYS.length && minute < DAY_END;
+    return {
+      task,
+      difficulty: objectDifficulty(task, weekday),
+      ep,
+      game,
+      practice,
+      fresh: open && ep !== undefined && !game,
+    };
+  }
+
+  /** Starts today's rewarded game of an object; a started one is returned as it is. */
+  playObject(placementId: string): TaskAttempt | undefined {
+    const o = this.objectOffer(placementId);
+    if (!o) return undefined;
+    if (o.game) return o.game;
+    if (!o.fresh || o.ep === undefined) return undefined;
+    const weekday = WEEKDAYS[this.today().day] ?? "fri";
+    return this.startObjectGame(`object:${placementId}:${weekday}`, o, o.ep, 0);
+  }
+
+  /** Starts a new practice game of an object: no reward, as often as wanted. */
+  practiceObject(placementId: string): TaskAttempt | undefined {
+    const o = this.objectOffer(placementId);
+    if (!o || this.today().minute >= DAY_END) return undefined;
+    const id = `practice:${placementId}`;
+    const plays = (this.objectGames.get(id)?.plays ?? -1) + 1;
+    return this.startObjectGame(id, o, 0, plays);
+  }
+
+  private startObjectGame(
+    id: string,
+    o: ObjectOffer,
+    ep: number,
+    plays: number,
+  ): TaskAttempt | undefined {
+    const weekday = WEEKDAYS[this.today().day] ?? "fri";
+    const task = objectGameTask(o.task, o.difficulty, ep);
+    const offer: Offer = {
+      id,
+      task,
+      deadline: { day: weekday, at: "17:00" },
+      source: "object",
+      origin: o.task.name,
+      status: "accepted",
+    };
+    const seed = `${id}:${weekday}:${String(plays)}`;
+    const puzzle = this.pickPuzzle(task, seed, this.rng(`select:${seed}`));
+    if (!puzzle.game && !puzzle.sudoku) return undefined;
+    const attempt: TaskAttempt = {
+      id,
+      offer,
+      status: "active",
+      acceptedAt: this.now,
+      plays,
+      ...puzzle,
+    };
+    this.objectGames.set(id, attempt);
+    this.changed();
+    return attempt;
+  }
+
+  /** A finished object game pays its EP and nothing else (SCR-1050). */
+  private finishObjectGame(a: TaskAttempt): void {
+    const { ep } = a.offer.task.reward;
+    if (ep > 0) this.earnings.push({ day: this.today().day, ep, pp: 0, source: a.id });
+    this.changed();
+    for (const fn of this.completedListeners) fn(a);
+  }
+
   /** A deep copy of the run's state (a save point at a day boundary, SCR-039). */
   snapshot(): RunSnapshot {
     return structuredClone({
       inbox: this.inbox,
       offers: this.offers,
       attempts: this.attempts,
+      objectGames: this.objectGames,
       reputation: this.reputation,
       now: this.now,
       delivered: this.delivered,
@@ -1061,6 +1187,7 @@ export class WorkWeekRun {
     this.playerRoom = undefined;
     refill(this.offers, s.offers);
     refill(this.attempts, s.attempts);
+    refill(this.objectGames, s.objectGames ?? new Map<string, TaskAttempt>());
     refill(this.prompts, s.prompts);
     refill(this.promptBoost, s.promptBoost);
     refill(this.ambientCount, s.ambientCount);
@@ -1611,6 +1738,12 @@ export class WorkWeekRun {
         changed = true;
       }
     }
+    for (const a of this.objectGames.values()) {
+      if (a.status === "active" && deadlineMinute(a.offer.deadline) <= this.now) {
+        a.status = "expired";
+        changed = true;
+      }
+    }
     if (changed) this.changed();
   }
 
@@ -1797,7 +1930,7 @@ export class WorkWeekRun {
 
   /** Whether an active game was started and left (SCR-880): it offers Resume. */
   underway(attemptId: string): boolean {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status !== "active") return false;
     return a.game?.progress !== undefined || (a.sudoku?.elapsed ?? 0) > 0;
   }
@@ -1917,6 +2050,10 @@ export class WorkWeekRun {
     if (score !== undefined) a.score = score;
     a.completedAt = this.now;
     if (outcome) a.outcome = outcome;
+    if (a.offer.source === "object") {
+      this.finishObjectGame(a);
+      return;
+    }
     // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
     const reward = a.offer.task.reward;
     this.earnings.push({
@@ -1955,19 +2092,19 @@ export class WorkWeekRun {
 
   /** Keeps the current Sudoku entries (restored when the panel reopens). */
   setBoard(attemptId: string, board: Board): void {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status === "active" && a.sudoku) a.sudoku.board = board;
   }
 
   /** Keeps the seconds used of a timed Sudoku while its window is closed (SCR-760). */
   setSudokuElapsed(attemptId: string, seconds: number): void {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status === "active" && a.sudoku) a.sudoku.elapsed = seconds;
   }
 
   /** Submits a filled Sudoku: solved or a failed attempt. */
   submitSudoku(attemptId: string): "solved" | "failed" | undefined {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (!this.canProgress(a) || !a.sudoku) return undefined;
     const solved = isSolved(a.sudoku.board);
     const { seconds, elapsed = 0 } = a.sudoku;
@@ -1979,7 +2116,7 @@ export class WorkWeekRun {
 
   /** Explicitly abandons an attempt: no reward. */
   abandon(attemptId: string): void {
-    const a = this.attempts.get(attemptId);
+    const a = this.attemptOf(attemptId);
     if (a?.status !== "active") return;
     this.drop(a);
     // A replay given up leaves the task as it was finished before, with no further try.

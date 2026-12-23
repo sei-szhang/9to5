@@ -651,6 +651,14 @@
     grid-row: 1 / span 6;
     align-self: start;
   }
+  /* Inbox Sort's two buttons go under the belt, clear of the timer. */
+  .mg[data-game="inbox-sort"] > .mg__belt {
+    grid-row: 1;
+  }
+  .mg[data-game="inbox-sort"] > .mg__row {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
   .mg > .mg__timebar {
     grid-column: 1 / -1;
   }
@@ -677,7 +685,7 @@
     height: var(--mg-fit);
   }
   .mg__cards {
-    width: min(100%, 20rem);
+    width: min(100%, 20rem, var(--mg-fit) * 1.1);
   }
   .mg__cards.is-many {
     width: min(100%, var(--mg-fit));
@@ -814,4 +822,39 @@
 }
 .mg-preview__pick {
   max-width: 20rem;
+}
+
+/* The smallest sideways phones (SCR-962): the column beside the board is set closer. */
+@container mgwindow (min-width: 32rem) and (max-height: 15.5rem) {
+  .mg {
+    row-gap: 2px;
+  }
+  .mg__head {
+    gap: 2px;
+  }
+  .mg__head p,
+  .mg__count,
+  .mg__target {
+    font-size: var(--text-xs);
+    line-height: 1.25;
+  }
+  .mg .computer__button.mg__big {
+    min-height: 2.25rem;
+  }
+}
+
+/* A small upright phone: the board leaves room for what stands above and below it, and its cells
+   may be smaller than a usual button (SCR-962). */
+@media (max-width: 40rem) and (max-height: 40rem) and (orientation: portrait) {
+  .mg__board,
+  .mg__grid {
+    width: min(100%, 40dvh);
+  }
+  .mg__board .mg__grid {
+    width: 100%;
+  }
+  .play .mg .mg__cell {
+    min-width: 0;
+    min-height: 0;
+  }
 }

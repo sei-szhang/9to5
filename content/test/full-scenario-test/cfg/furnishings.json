@@ -253,6 +253,17 @@
         "thu",
         "fri"
       ]
+    },
+    {
+      "id": "old-chompy",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-copy",
+      "yawDeg": 180,
+      "at": [
+        34.5,
+        12.8
+      ]
     }
   ]
 }

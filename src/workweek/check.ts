@@ -13,6 +13,7 @@ import {
   type Levels,
   type MinigameType,
 } from "./minigames";
+import { GAME_PROP_KEYS } from "./object-tasks";
 import { givensMatch, isSolved, sizeOfGameType } from "./sudoku";
 import { deadlineMinute, minutesOf, weekMinute } from "./time";
 import {
@@ -164,6 +165,7 @@ function checkSetup(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   }
   checkNamedPrompts(f, out);
   checkBindings(f, plan, placements, out);
+  checkObjectTasks(f, placements, out);
 }
 
 /** Every work talk that names its prompt (SCR-710); a prompt is named at most once. */
@@ -289,6 +291,30 @@ function checkBindings(f: ScenarioFiles, plan: PlanIndex, placements: Set<string
     if (!placements.has(o.placementId)) {
       out.push({ file, id: o.key, message: `Unknown placement "${o.placementId}".` });
     }
+}
+
+/** Each object task names its own placement, a known game and every day at most once (SCR-1050). */
+function checkObjectTasks(f: ScenarioFiles, placements: Set<string>, out: Out): void {
+  const file = f.setup.files.setup;
+  const tasks = f.setup.objectTasks ?? [];
+  duplicates(
+    file,
+    tasks.map((t) => t.placementId),
+    "object task placement",
+    out,
+  );
+  for (const t of tasks) {
+    const id = t.placementId;
+    if (!placements.has(id)) out.push({ file, id, message: `Unknown placement "${id}".` });
+    if (!GAME_TYPES.includes(t.activity.gameType))
+      out.push({ file, id, message: `Unknown game type "${t.activity.gameType}".` });
+    else
+      for (const d of t.days)
+        if (drawLevels(f, t.activity.gameType, d.difficulty).length === 0)
+          out.push({ file, id, message: `No ${d.difficulty} level of ${t.activity.gameType}.` });
+    if (new Set(t.days.map((d) => d.day)).size !== t.days.length)
+      out.push({ file, id, message: "A day is listed twice." });
+  }
 }
 
 function checkSocialQuestions(f: ScenarioFiles, out: Out): void {
@@ -837,6 +863,14 @@ function checkFurnishingDays(f: ScenarioFiles, out: Out): void {
       out.push({ file: f.setup.files.furnishingLayout, id: p.id, message: DAYS_ON_FURNISHING });
 }
 
+/** A "game-" model key names one of the built-in props (SCR-1051). */
+function checkGameModels(f: ScenarioFiles, out: Out): void {
+  const file = f.setup.files.furnishingBank;
+  for (const d of f.furnishingBank.definitions)
+    if (d.modelKey?.startsWith("game-") && !GAME_PROP_KEYS.includes(d.modelKey))
+      out.push({ file, id: d.id, message: `Unknown game model "${d.modelKey}".` });
+}
+
 function checkLayout(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
   const file = f.setup.files.furnishingLayout;
   const bankFile = f.setup.files.furnishingBank;
@@ -854,6 +888,7 @@ function checkLayout(f: ScenarioFiles, plan: PlanIndex, out: Out): void {
     "furnishing",
     out,
   );
+  checkGameModels(f, out);
   for (const d of f.furnishingBank.definitions)
     if (d.assetPath !== undefined && d.modelKey !== undefined) {
       out.push({

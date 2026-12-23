@@ -249,6 +249,21 @@ that is missing, a wrong path, a duplicate variant id or a start room with no st
 reported when the scenario loads (Scenario Inspector, Play). Play uses the variant picked in the
 lobby, or the one in the link (`#/play/preset%2Ffull-scenario-test?variant=bob&avatar=joy`; `avatar` may be left out).
 
+### Objects with games
+
+The setup's optional `objectTasks` gives placed furnishings a minigame (doc 05 §7). Each names a
+`placementId` of the furnishing layout (one task per placement), a `name`, one to six flavor
+`lines`, an `activity` (`minigame` and a `gameType`; the only activity for now) and `days`: for
+each rewarded weekday a `difficulty` and `ep` (1 to 10). Levels are the scenario's own of that game
+and difficulty, else the built-in ones.
+
+A furnishing definition with `"modelKey": "game-<name>"` shows a model built into the game, so the
+scenario carries no file: `game-sudoku` (both sizes), `game-inbox-sort`, `game-cable-connect`,
+`game-stapler-timing`, `game-spreadsheet-sum`, `game-meeting-memory`, `game-copier-jam`,
+`game-coffee-run`, `game-spot-the-typo` and `game-calendar-tetris`
+(`tools/make-game-props.mjs`, `src/game/props/`). Any furnishing may hold a game, with or without
+one of these models.
+
 ## Which element uses which
 
 A schema's top-level `x-uses` lists the formats whose ids or keys that file names. It is the one

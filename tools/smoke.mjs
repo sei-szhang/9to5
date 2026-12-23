@@ -190,7 +190,7 @@ try {
   await shot("3d-settings-game");
   step = "settings: order, fixed top, preview";
   const names = await settings.getByRole("tab").allInnerTexts();
-  const want = "Saves,Controls,Display,Audio,LLM API,Game,Log";
+  const want = "Saves,Controls,Display,UI,Audio,LLM API,Game,Log";
   if (names.join() !== want) throw new Error(`Settings tabs are ${names.join()}`);
   const tops = new Set();
   for (const name of names) {

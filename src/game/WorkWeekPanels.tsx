@@ -29,7 +29,7 @@ import { HelpButton } from "./HelpButton";
 import { weekdayName } from "./Scorecard";
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
-import { CloseButton } from "../ui";
+import { CloseButton, ZoomImage } from "../ui";
 
 const BADGE_TEXT = {
   ambient: "Chat",
@@ -98,7 +98,9 @@ export function PicturePanel(props: {
   return (
     <Panel title={view.title} onClose={props.onClose} theme="task">
       <div class="ww-picture" data-testid="picture-panel">
-        {url === undefined ? null : <img class="ww-picture__image" src={url} alt={view.title} />}
+        {url === undefined ? null : (
+          <ZoomImage imageClass="ww-picture__image" src={url} alt={view.title} />
+        )}
         <p class="ww-picture__text">{view.text}</p>
       </div>
     </Panel>

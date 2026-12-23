@@ -10,6 +10,8 @@ export interface HelpPage {
   readonly lead: string;
   /** Short bullet points. */
   readonly points: readonly string[];
+  /** The points are numbered, to match the numbers on the picture. */
+  readonly numbered?: true;
   readonly diagram: HelpDiagram;
 }
 
@@ -36,10 +38,15 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "The screen",
     lead: "What is where during a run.",
     points: [
-      "1 your character (H). 2 scores. 3 today's goals and tasks.",
-      "4 map and camera buttons. Click the small map to enlarge.",
-      "5 chat and notices. 6 Menu. 7 day and time.",
+      "Your character (H)",
+      "Scores",
+      "Today's goals and tasks",
+      "Map and camera buttons",
+      "Chat and notices",
+      "Menu",
+      "Day and time",
     ],
+    numbered: true,
     diagram: "screen",
   },
   {

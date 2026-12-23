@@ -303,10 +303,10 @@ function RowCells(props: {
           </a>
         </span>
       </td>
-      <td class="scn-record" data-label="PP Record">
+      <td class="scn-record scn-num" data-label="PP Record">
         {variants.length > 0 ? <PpRecord variants={variants} progress={progress} /> : "–"}
       </td>
-      <td class="scn-ep" data-label="EP">
+      <td class="scn-ep scn-num" data-label="EP">
         {variants.length > 0 ? String(progress.ep) : "–"}
       </td>
       <td data-label="Perks">

@@ -392,6 +392,7 @@ export function TasksList(props: {
                   <th
                     key={key}
                     scope="col"
+                    class={key === "ep" || key === "pp" ? "ww-table__num" : undefined}
                     aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
                   >
                     <button

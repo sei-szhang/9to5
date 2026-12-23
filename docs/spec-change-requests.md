@@ -2257,3 +2257,14 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: Library → Audio → Preview lists music and sounds separately, both for the scenario's clips and the built-in ones. Every clip with a file shows its length and size. The game's own window, pickup and minigame sounds are listed too.
 - Reason: human asked.
 - Impact on other modules / phases: none; no data format changes.
+
+## SCR-1140: Big-headed, more detailed people
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md (§4).
+- Change: people have a larger head on shorter legs, rounded bodies, hands, shoes and a modelled
+  face. The HUD and dialog portraits are drawn to match, with a thin line around the person so
+  pale hair and clothes show on the white. The look fields are unchanged.
+- Reason: human request; the human picked this option from three mock-ups.
+- Impact on other modules / phases: none on scenarios or saved data.

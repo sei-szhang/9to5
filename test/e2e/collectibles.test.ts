@@ -10,7 +10,7 @@ const scenario = testScenario("test-collectibles");
 function finishWeek(g: Playtest): void {
   for (let day = 0; day < 5; day += 1) {
     g.walkToComputer();
-    expect(g.goHome()).toBe(true);
+    expect(g.leaveWork()).toBe(true);
     if (day < 4) g.nextDay();
   }
 }

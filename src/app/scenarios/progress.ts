@@ -20,6 +20,8 @@ export interface BestScore {
   readonly day: number;
   /** The names of the perks the best PP was scored with (SCR-1300); absent without any. */
   readonly perks?: readonly string[];
+  /** The player's name in the run with the best PP (SCR-1420); absent in older saves. */
+  readonly character?: string;
 }
 
 /** Variant id → 1-based day → EP. */
@@ -59,7 +61,14 @@ function parseBest(
     if (typeof v.pp === "number" && typeof v.at === "string") {
       const day = typeof v.day === "number" && v.day > 0 ? v.day : 0;
       const names = Array.isArray(v.perks) ? v.perks.filter((n) => typeof n === "string") : [];
-      best[k] = { pp: v.pp, at: v.at, day, ...(names.length > 0 ? { perks: names } : {}) };
+      const who = typeof v.character === "string" && v.character ? v.character : undefined;
+      best[k] = {
+        pp: v.pp,
+        at: v.at,
+        day,
+        ...(names.length > 0 ? { perks: names } : {}),
+        ...(who !== undefined ? { character: who } : {}),
+      };
     }
   }
   return best;
@@ -132,6 +141,8 @@ export function recordDay(
     readonly day: number;
     /** The names of the run's perks. */
     readonly perks?: readonly string[];
+    /** The player's name in the run. */
+    readonly character?: string;
   },
 ): ScenarioProgress {
   const old = p.best[day.variant];
@@ -143,6 +154,7 @@ export function recordDay(
         at: day.at,
         day: reached,
         ...(day.perks?.length ? { perks: day.perks } : {}),
+        ...(day.character ? { character: day.character } : {}),
       }
     : { ...old, day: reached };
   const next = { ...p, best: { ...p.best, [day.variant]: entry } };

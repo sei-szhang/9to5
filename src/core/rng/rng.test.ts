@@ -11,7 +11,7 @@ describe("Rng (NFR-DET-01, FR-MOV-04)", () => {
     expect(seqA.every((v) => v >= 0 && v < 1)).toBe(true);
   });
 
-  it("restores from saved state (SaveGame rngState)", () => {
+  it("restores from saved state", () => {
     const rng = new Rng(7);
     rng.next();
     const copy = Rng.fromState(rng.getState());

@@ -4,7 +4,7 @@ Shared foundation (doc 02 §3, doc 03). Every module may import it; it imports n
 
 - **Public API** (`index.ts`): `Result`; app config (`APP_CONFIG`,
   `BUILDING_DEFAULTS`); **schemas** (`schema/`: `BuildingSpec` and its
-  element types, settings, `SaveGame`, migrations,
+  element types, settings, migrations,
   `checkBuildingInvariants`, `parseBuilding`); geometry (`Vec2`, polygons, segments,
   `pixelToPlan`); grids (`FlagGrid`, `CellFlag`, `BLOCKED_MASK`); A* (`path/`); seeded `Rng`;
   `EventBus` and `CoreEvents`; `Logger`; **port interfaces** (`ports/`: clock, storage, LLM,

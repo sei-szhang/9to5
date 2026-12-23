@@ -2547,3 +2547,13 @@ single file (local build and CI artifact) is unchanged and needs no network.
   content packs, and new databases have no store for either. Nothing the player sees changes.
 - Reason: human request.
 - Impact on other modules / phases: none; no screen used them.
+
+## SCR-1341: Saved-game format and the wasm permission removed
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 02 §7 (CSP)
+- Change: storage no longer offers save slots and new databases have no store for them. The built
+  file's content security policy no longer allows compiling WebAssembly. Nothing the player sees
+  changes.
+- Reason: human request.
+- Impact on other modules / phases: none; no screen used either.

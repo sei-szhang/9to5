@@ -5,7 +5,6 @@ export const IDB_STORES = {
   settings: "settings",
   buildings: "buildings",
   images: "images",
-  saves: "saves",
 } as const;
 
 /** Resolves when an IndexedDB request succeeds. */

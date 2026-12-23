@@ -2612,17 +2612,6 @@ paused is not started again.
 - Reason: human request.
 - Impact on other modules / phases: none; no screen used either.
 
-## SCR-1390: A reloaded morning puts back what the perks hold
-
-- Date / milestone: 2026-12-23 / perk feedback.
-- Status: implemented.
-- Spec sections affected: spec/05-gameplay.md §1.
-- Change: returning to a morning from the Saves tab or a scorecard showed none of the start room's
-  symbols, lost Insider's map, kept Hold the door's doors open and could leave Help recharging. Each
-  is now as it was that morning. A day save keeps the held doors and the Help cooldown.
-- Reason: human bug report.
-- Impact on other modules / phases: `RunSave.doors`, `RunSnapshot.helpFullAt`.
-
 ## SCR-1360: Limits on scenario files
 - Date / milestone: 2026-12-23
 - Status: implemented-pending-spec
@@ -2684,32 +2673,6 @@ paused is not started again.
 - Reason: Reputation comes from a few rolled answers. When they ran out short of the target, auto play
   chatted with nobody and failed Launch Week's Thursday in some runs.
 - Impact on other modules / phases: auto play and hints only.
-
-## SCR-1400: Perk screen with icons, an EP cap and equipping on Customize only
-
-- Date / milestone: 2026-12-23, feedback
-- Status: implemented-pending-spec (docs/spec/05 and 06 updated)
-- Spec sections affected: 05 Perks and EP bank, 06 main menu and start popup
-- Change: The tree shows large icons with names; descriptions of the pressed perk in a box under the scrolling
-  tree. One button
-  enables (+) or disables (−) a perk, with "+ All" and "- All"; equipping is a checkbox. The start popup only
-  shows the three equipped perks. A help page explains perks. The EP pool, spent and unspent, is
-  capped at the price of every offered perk. Perk names are title case; the locked tooltip reads
-  "Unlocks with perk: X". Test: Perks pays the cap with its one task.
-- Reason: Human feedback: too wordy, and EP is a closed system.
-- Wording (human feedback the same day): perks are enabled or disabled, equipped or unequipped; the
-  screen, help page, tooltips and docs no longer say buy, sell, own or refund.
-- Impact on other modules / phases: none on data formats. A saved pool above the cap is brought
-  down when shown or added to.
-
-## SCR-1401: Remote Work perk
-
-- Date / milestone: 2026-12-23, feedback
-- Status: implemented-pending-spec (docs/spec/05 updated)
-- Spec sections affected: 05 Perks, perks schema
-- Change: A tier 3 Knowledge perk, `remote-work`: the mail icon opens the computer from anywhere.
-- Reason: Human asked for it.
-- Impact on other modules / phases: one more perk id; auto play unchanged.
 
 ## SCR-1380: A welcome screen before the main menu
 

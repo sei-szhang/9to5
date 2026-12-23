@@ -585,16 +585,6 @@ WebAssembly check stays.
 - `test/docs/doc-links.test.ts` fails on a broken link or a document the master page misses.
 | D-1380 | 2026-12-23 | Measuring difficulty (asked by human: does less idle time mean harder?). | `npm run difficulty` plays auto play in the headless game with three assumed player skills and counts each day's game minutes and pass rate (docs/engineering/difficulty.md). | Auto play alone plays perfectly, and idle time alone misses days that fail on Reputation or social goals. |
 
-## D-1440: Refunds, a full pool and Remote Work
-
-- Date: 2026-12-23
-- A refund is always the full price and never affects anything else: there are no dependencies, and
-  a running week keeps the perks it started with.
-- Past the cap only what fits is recorded as banked for that day, so a cap raised by a new perk can
-  still be earned.
-- Remote Work opens the same computer as the desk, holding the clock. Accepting a task or going home
-  from it works as at the desk.
-
 ## D-1430: The welcome pictures are stored renders
 
 The human picked the "team photo" of four mock-ups. The two pictures in `src/app/welcome/` (wide and

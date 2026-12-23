@@ -60,7 +60,7 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 | `game.dayLengthMinutes` | 6 | 1–60 |
 | `game.seed` | unset (random) | integer ≥ 0 |
 | `ui.units` | `imperial` | imperial, metric |
-| `ui.scale` | `auto` | auto, 80, 90, 100, 115, 130 |
+| `ui.scale` | `100` | auto, 80, 90, 100, 115, 130 |
 
 ## 5. Run state (in memory)
 

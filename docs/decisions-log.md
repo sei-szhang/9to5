@@ -437,6 +437,24 @@ On a window between the phone layout and about 1200 px wide, the clock bar cover
 beside the Menu button. The clock now starts no further left than 23rem and narrows when it must;
 wider windows are unchanged. Found while retaking the manual's screenshots.
 
+## D-1040: Which buttons are held
+
+Buttons that asked for a second click in place became hold buttons (SCR-991). Panels that explain
+what will be lost and offer two choices stay as they are: quitting a run, abandoning a meeting,
+using Help, restoring default settings and leaving unsaved edits.
+
+## D-1041: The editor on a dark screen
+
+The JSON views, tabs, fields and the map viewer take their colors from the theme. The scenario map
+diagram is drawn for a light page, so on a dark screen it is inverted with its hues kept. A game
+preview keeps the light look it has in play.
+
+## D-1010: How iOS text sizes are held
+
+iOS zooms into a focused field with small text and stays zoomed, and enlarges some text blocks by
+itself. The app sets `text-size-adjust: 100%` and, on iOS only, a viewport `maximum-scale=1`, which
+iOS ignores for pinch zoom. Checked in Chromium's iPhone profile only; no WebKit in CI.
+
 ## D-1050: The desktop's apps reuse the Menu's windows
 
 A Menu window opened from the computer takes the place of the computer's screen instead of being

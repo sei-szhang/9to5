@@ -275,7 +275,7 @@ export function peekFormat(text: string | undefined): {
 }
 
 /** The game a puzzle bank says it is for, when it can be read. */
-function gameOf(text: string | undefined): string | undefined {
+export function peekGame(text: string | undefined): string | undefined {
   try {
     const game = (JSON.parse(text ?? "null") as { gameType?: unknown } | null)?.gameType;
     return typeof game === "string" ? game : undefined;
@@ -290,7 +290,7 @@ export function byGame(
   textOf: (name: string) => string | undefined,
 ): string[] {
   const rank = (n: string): number => {
-    const game = gameOf(textOf(n));
+    const game = peekGame(textOf(n));
     const i = game === undefined ? -1 : GAME_TYPES.indexOf(game);
     return i < 0 ? GAME_TYPES.length : i;
   };
@@ -309,7 +309,7 @@ export function tabLabels(
   const base = (n: string): string => (n.split("/").pop() ?? n).replace(/\.(json|scnr)$/, "");
   const label = (n: string): string => {
     const f = formatOfFile(n);
-    const game = f === PUZZLE_BANK ? gameOf(textOf(n)) : undefined;
+    const game = f === PUZZLE_BANK ? peekGame(textOf(n)) : undefined;
     if (game !== undefined) return gameLabel(game);
     return (f ? infoOf(f)?.label : undefined) ?? base(n);
   };

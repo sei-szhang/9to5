@@ -1719,6 +1719,73 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked.
 - Impact on other modules / phases: `app` prompt text only. No data format changes.
 
+## SCR-990: Less text on Play and the Scenario Inspector
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §3 and §4.
+- Change: neither screen has an introduction above its table; what the Inspector's said is in the
+  scenario map (the Help popup), which the Inspector now opens too. The Inspector gains **Open to
+  Play**. Its Blueprint column shows the building's name. **Location** is renamed **Storage** and
+  shows, on both screens, only while the list has a user scenario.
+- Reason: human asked for it.
+- Impact on other modules / phases: `app` only.
+
+## SCR-991: Hold to delete or reset
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md (calendar), 06-screens-and-editor.md, 09-ui-style-guide.md.
+- Change: deleting a scenario or a meeting and resetting stored data, EP or PP take a 2 second hold,
+  with a bar filling the button, instead of a second click.
+- Reason: human asked for it.
+- Impact on other modules / phases: a shared `HoldButton` in `ui`.
+
+## SCR-992: Built-in levels in each game's tab
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §5; replaces the **Built in** tab of SCR-760.
+- Change: Library → Minigames has a tab for every game. The built-in levels are read and played there;
+  the **Built in** tab is gone. The levels stay shared by all scenarios and in the game.
+- Reason: human asked why there was a separate tab.
+- Impact on other modules / phases: `app` only. No data format changes.
+
+## SCR-993: Meeting Memory always starts with Start
+
+- Date / milestone: 2026-12-22 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §7.
+- Change: every level shows **Start** before the cards, not only those with a first look, and the
+  clock runs from Start rather than from the first flip.
+- Reason: human saw that only some levels had it.
+- Impact on other modules / phases: none.
+
+## SCR-960: Popups keep between the player's stats and the clock
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md (§3, §4).
+- Change: in a run every dialog, window, map and menu starts below the avatar and stat box, ends
+  above the clock bar at the latest and scrolls inside. Outside a run a dialog keeps between the top
+  bar and the version bar, which now stays at the bottom of the window. Toasts stack without
+  reaching the minimap. The main menu's QR code moves to the top right with the address under it.
+- Reason: human feedback.
+- Impact on other modules / phases: new dialogs get the bounds from `play__dialog`,
+  `computer__screen` or `ui-modal`.
+
+## SCR-961: Tighter phone layout, and 100 % is the default UI scale
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 09-ui-style-guide.md (§6), 03-data-model.md (`ui.scale`).
+- Change: `ui.scale` defaults to `100` instead of `auto`; on a phone 100 % is the size that was
+  shown as 80 % (SCR-861). Phones get one closer set of text sizes, less padding, controls from
+  32 px instead of 40, a thinner clock bar and an unshrunk main menu. iOS no longer enlarges text
+  or zooms into a focused field.
+- Reason: human feedback on iPhone.
+- Impact on other modules / phases: stored settings keep their value.
+
 ## SCR-1000: The Menu's windows are apps on the computer
 
 - Date / milestone: 2026-12-23 / testing feedback.

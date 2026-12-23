@@ -77,7 +77,7 @@ export const settingsSchema = z.object({
   ui: z
     .object({
       units: z.enum(UNIT_SYSTEMS).default("imperial"),
-      scale: z.enum(UI_SCALES).default("auto"),
+      scale: z.enum(UI_SCALES).default("100"),
     })
     .prefault({}),
 });

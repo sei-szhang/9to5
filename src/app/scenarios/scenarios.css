@@ -32,8 +32,15 @@
 .scn-table__el {
   text-align: center !important;
 }
+.scn-table td .scn-table__building {
+  display: inline-block;
+  max-width: 14rem;
+  white-space: normal;
+  color: var(--color-ink);
+  font-weight: 400;
+}
 .scn-table__el--yes {
-  color: #2e7d32;
+  color: var(--color-ok);
   font-weight: 700;
 }
 .scn-table__el--no {
@@ -62,7 +69,7 @@
   font-size: var(--text-sm);
 }
 .scn-detail__missing {
-  color: #b3261e;
+  color: var(--color-danger);
 }
 
 /* Where scenarios are saved (SCR-050). */
@@ -90,7 +97,7 @@
 
 /* The .scnr box above the section buttons (SCR-054). */
 .scn-scnr {
-  border: 1px solid var(--border, #c9cdd3);
+  border: 1px solid var(--color-line);
   border-radius: 6px;
   padding: 0.4rem 0.7rem;
   margin: 0.5rem 0;
@@ -130,7 +137,7 @@
   white-space: nowrap;
 }
 .scn-table__num,
-.scn-table td[data-label="Location"],
+.scn-table td[data-label="Storage"],
 .scn-table td.scn-table__el {
   white-space: nowrap;
 }
@@ -232,6 +239,7 @@
   border: 0;
   border-bottom: 1px solid var(--color-line);
   background: none;
+  color: var(--color-ink);
   cursor: pointer;
 }
 .scn-assets__item--active {
@@ -242,7 +250,7 @@
   height: 20rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
-  background: #eef0f3;
+  background: var(--color-surface-sunken);
 }
 .scn-assets__preview canvas {
   display: block;
@@ -578,4 +586,26 @@
 }
 .scn-sounds li > .ui-button:first-child {
   min-width: 4.5rem;
+}
+
+/* Fields of a read-only scenario stay easy to read (iOS grays them out on its own). */
+.scn-viewer input:disabled,
+.scn-viewer select:disabled {
+  color: var(--color-ink);
+  -webkit-text-fill-color: var(--color-ink);
+  opacity: 1;
+  background: var(--color-surface-sunken);
+}
+.scn-levels summary {
+  cursor: pointer;
+  margin: var(--space-2) 0;
+}
+.scn-levels .fp-json__text {
+  width: 100%;
+}
+/* The scenario map is drawn for a light page: on a dark screen it is turned dark, hues kept. */
+@media (prefers-color-scheme: dark) {
+  .scn-map__diagram {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
 }

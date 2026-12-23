@@ -14,6 +14,15 @@
   text-align: left;
   vertical-align: middle;
 }
+/* A column of numbers lines up on the right, heading too. */
+.scn-table th.scn-num,
+.scn-table td.scn-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.scn-table thead th.scn-num {
+  white-space: nowrap;
+}
 .scn-table thead th {
   color: var(--color-ink-muted);
   font-weight: 600;
@@ -570,23 +579,13 @@
 }
 
 /* Library → Audio → Preview: one row per clip, Play first (SCR-820, SCR-910). */
-.scn-sounds {
-  display: grid;
-  gap: var(--space-2);
-  padding: 0;
-  list-style: none;
+/* The file name beside a sound's name is not part of the heading's weight. */
+.scn-sounds th {
+  font-weight: 400;
 }
-.scn-sounds li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
-  overflow-wrap: anywhere;
-}
-.scn-sounds li > .ui-button:first-child {
+.scn-sounds td .ui-button {
   min-width: 4.5rem;
 }
-
 /* Fields of a read-only scenario stay easy to read (iOS grays them out on its own). */
 .scn-viewer input:disabled,
 .scn-viewer select:disabled {

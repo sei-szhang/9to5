@@ -48,13 +48,20 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
 |---|---|
 | Button | 36 px (small 28), 1 px strong-line border, radius 4, 14 px medium; primary filled accent; danger red outline; ghost borderless |
 | Hold button | For what cannot be undone (delete, reset): acts after 1 s held by pointer, touch, Space or Enter, a tint filling it left to right; let go earlier and it shows "Hold" and does nothing |
+| Zoomable picture | Every picture that carries information (screenshot, diagram, picture to read): a tap fills the screen with it on white, another tap or a pinch looks closer, × or Esc closes only the picture. Icons, portraits and backgrounds do not |
 | Tabs | Text tabs over a 1 px rule; selected bold with a 3 px accent underline |
 | Segmented | Joined options; selected soft accent with a 3 px accent inset bottom |
 | Switch | 40 × 22 px pill, accent when on |
-| Table | 14 px, muted bold headers, row rules, sortable headers |
+| Table | 14 px, muted bold headers, row rules, sortable headers. Numbers and units as below |
 | Pill | 12 px bold with a dot (circle ok, diamond warn, square danger) |
 | Dialog | Centered sideways, ≤ 512 px, padding 24, radius 6, sticky title row with a 40 px × at top right. Outside a run it sits between the page's top bar and the version bar, and scrolls inside |
 | Toast | Bottom right, text centered on the line of its ×, 4 px colored left edge; mail `#e8f1fc` / `#1f6fd0`, reward `#fff6d6` / `#c28a00`, always dark text |
+
+**Units in tables.** A column whose values share a unit names it once, in its heading ("Config Size
+(Lines)", "File Size (KB)", "Length (s)"), and its cells hold bare numbers. Each column keeps one
+unit, rounded so the smallest real value still reads. Columns of numbers, headings included, line up
+on the right. A table whose rows measure different things (a list of label and value, such as the
+scorecard) keeps the unit in the cell.
 
 Pages have a header with "‹ back" and a large title, and, where a screen needs one, a narrow lead paragraph (Play and the Scenario Inspector have none).
 

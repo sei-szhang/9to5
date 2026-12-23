@@ -1,4 +1,4 @@
-import type { JSX } from "preact";
+import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { builtinBytes, UI_SOUNDS, BUILTIN_URLS, isSongUrl, songSize, songSource } from "../../game";
 import {
@@ -12,7 +12,7 @@ import {
 import { downloadBytes, downloadText } from "../download";
 import { menuPlayer } from "../menu/menu-player";
 import { soundPrompts, withSoundList } from "./sound-list";
-import { formatBytes } from "./ScenarioTable";
+import { formatKB } from "./ScenarioTable";
 import { makeZip } from "./zip";
 
 interface Props {
@@ -205,11 +205,9 @@ function FilePicker(props: {
   );
 }
 
-/** 0.4 s, 12.3 s, 1:32. */
+/** A length for a column headed "(s)": 0.4, 12.3, 92.0. */
 export function formatLength(seconds: number): string {
-  if (seconds < 59.95) return `${seconds.toFixed(1)} s`;
-  const whole = Math.round(seconds);
-  return `${String(Math.floor(whole / 60))}:${String(whole % 60).padStart(2, "0")}`;
+  return seconds.toFixed(1);
 }
 
 /** How long a clip plays, read from its file; undefined until known. */
@@ -244,29 +242,68 @@ function ClipRow(props: {
   const { bytes, preview } = props;
   const length = useLength(props.file, bytes);
   const on = preview.playing === props.id;
+  const size = typeof bytes === "string" ? songSize(bytes) : bytes?.byteLength;
   return (
-    <li>
-      <button
-        type="button"
-        class="ui-button"
-        disabled={!bytes}
-        aria-label={`${on ? "Stop" : "Play"} ${props.label}`}
-        onClick={() => {
-          if (bytes) preview.toggle(props, bytes);
-        }}
-      >
-        {on ? "Stop" : "Play"}
-      </button>
-      <span>
-        <strong>{props.label}</strong> <span class="muted">{props.about}</span>{" "}
-        <span class="muted" data-testid="clip-facts">
-          {bytes
-            ? `${length === undefined ? "…" : formatLength(length)} · ${formatBytes(typeof bytes === "string" ? songSize(bytes) : bytes.byteLength)}`
-            : "(no file yet)"}
-        </span>
-      </span>
-      {props.children}
-    </li>
+    <tr>
+      <td>
+        <button
+          type="button"
+          class="ui-button"
+          disabled={!bytes}
+          aria-label={`${on ? "Stop" : "Play"} ${props.label}`}
+          onClick={() => {
+            if (bytes) preview.toggle(props, bytes);
+          }}
+        >
+          {on ? "Stop" : "Play"}
+        </button>
+      </td>
+      <th scope="row">
+        <strong>{props.label}</strong> <span class="muted">{props.about}</span>
+        {bytes ? null : <span class="muted"> (no file yet)</span>}
+      </th>
+      <td class="scn-num" data-label="Length (s)">
+        {bytes ? (length === undefined ? "…" : formatLength(length)) : "–"}
+      </td>
+      <td class="scn-num" data-label="Size (KB)">
+        {size === undefined ? "–" : formatKB(size)}
+      </td>
+      {props.children ? <td>{props.children}</td> : null}
+    </tr>
+  );
+}
+
+/** A table of sounds; `picks` adds the column of file pickers. */
+function ClipTable(props: {
+  readonly title: string;
+  readonly picks?: boolean;
+  readonly children: ComponentChildren;
+}): JSX.Element {
+  return (
+    <div class="scn-table-wrap">
+      <table class="scn-table scn-sounds" aria-label={props.title}>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="visually-hidden">Play</span>
+            </th>
+            <th scope="col">Sound</th>
+            <th scope="col" class="scn-num">
+              Length (s)
+            </th>
+            <th scope="col" class="scn-num">
+              Size (KB)
+            </th>
+            {props.picks ? (
+              <th scope="col">
+                <span class="visually-hidden">File</span>
+              </th>
+            ) : null}
+          </tr>
+        </thead>
+        <tbody>{props.children}</tbody>
+      </table>
+    </div>
   );
 }
 
@@ -301,7 +338,7 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
         {LISTS.map(([title, has]) => (
           <section key={title}>
             <h4>{title}</h4>
-            <ul class="scn-sounds">
+            <ClipTable title={title}>
               {BUILTIN_CLIPS.filter((c) => has(c.kind)).map((c) => (
                 <ClipRow
                   key={c.id}
@@ -313,13 +350,13 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
                   preview={preview}
                 />
               ))}
-            </ul>
+            </ClipTable>
           </section>
         ))}
         <section>
           <h4>Game sounds</h4>
           <p class="muted">Windows, pickups and minigames. A scenario cannot replace these.</p>
-          <ul class="scn-sounds">
+          <ClipTable title="Game sounds">
             {GAME_SOUNDS.map((c) => (
               <ClipRow
                 key={c.id}
@@ -329,7 +366,7 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
                 preview={preview}
               />
             ))}
-          </ul>
+          </ClipTable>
         </section>
       </div>
     </>
@@ -393,7 +430,9 @@ export function AudioBankPreview(props: Props): JSX.Element {
         return listed.length === 0 ? null : (
           <section key={title}>
             <h3>{title}</h3>
-            <ul class="scn-sounds">{listed.map(row)}</ul>
+            <ClipTable title={title} picks>
+              {listed.map(row)}
+            </ClipTable>
           </section>
         );
       })}

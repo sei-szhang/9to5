@@ -9,6 +9,7 @@ import {
   type ImageDef,
   type PictureEntry,
 } from "../../workweek";
+import { ZoomImage } from "../../ui";
 import { assetPathFor } from "./AssetsTab";
 
 const BANK_PATH = "lib/image-bank.json";
@@ -39,7 +40,7 @@ function Thumb(props: {
   return url === undefined ? (
     <span class="scn-image scn-image--none">No preview</span>
   ) : (
-    <img class="scn-image" src={url} alt={str(def?.label)} />
+    <ZoomImage imageClass="scn-image" src={url} alt={str(def?.label)} />
   );
 }
 
@@ -136,7 +137,7 @@ export function ImageBankPreview(props: {
           const url = bytes && fileImageUrl(p, bytes);
           return (
             <li key={p}>
-              {url === undefined ? null : <img class="scn-image" src={url} alt={p} />}
+              {url === undefined ? null : <ZoomImage imageClass="scn-image" src={url} alt={p} />}
               <strong>
                 {p}
                 {props.unsaved.has(p) ? " *" : ""}

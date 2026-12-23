@@ -23,6 +23,9 @@ a good score.
 9to5 is one HTML file that runs in your browser, preferably Chrome or Edge. Nothing is sent
 anywhere unless you connect a language model in Settings.
 
+Click or tap a picture or diagram to see it larger, then tap or pinch to look closer. **×** or
+**Esc** goes back.
+
 ## Quick start
 
 1. Open `9to5.html`. Click, tap or press a key on the welcome screen, then choose **Play**.
@@ -544,7 +547,8 @@ It lists every scenario and whether its parts are there.
 - **Inspect** opens a scenario in the Scenario Editor.
 - **Create scenario** makes a new one with a small building.
 - **Copy** makes your own copy of any scenario, under a new name, and shows the **User** list.
-- **Config Size** counts the lines of its JSON files. **File Size** is the size of all its files.
+- **Config Size (Lines)** counts the lines of its JSON files. **File Size (KB)** is the size of all its
+  files.
 - **Delete** removes one of your own; hold the button for 1 second.
 - **Open to Play** shows the same scenarios in **Play**, and **Help** shows which file uses which.
 - When you connect a folder while scenarios are kept in the browser, the game offers to move them

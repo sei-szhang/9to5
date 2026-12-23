@@ -77,7 +77,7 @@ function songsBesideThePage(): Plugin {
  */
 const CSP = [
   "default-src 'none'",
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:",
+  "script-src 'self' 'unsafe-inline' blob:",
   "worker-src blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",

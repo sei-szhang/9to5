@@ -2602,6 +2602,16 @@ paused is not started again.
 - Reason: human request.
 - Impact on other modules / phases: only `HoldButton`.
 
+## SCR-1341: Saved-game format and the wasm permission removed
+- Date / milestone: 2026-12-23
+- Status: implemented-pending-spec
+- Spec sections affected: doc 02 §7 (CSP)
+- Change: storage no longer offers save slots and new databases have no store for them. The built
+  file's content security policy no longer allows compiling WebAssembly. Nothing the player sees
+  changes.
+- Reason: human request.
+- Impact on other modules / phases: none; no screen used either.
+
 ## SCR-1360: Limits on scenario files
 - Date / milestone: 2026-12-23
 - Status: implemented-pending-spec

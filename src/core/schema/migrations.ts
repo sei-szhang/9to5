@@ -39,8 +39,6 @@ export const BUILDING_MIGRATIONS: MigrationChain = {
   current: 3,
   steps: { 1: (doc) => doc, 2: dropRestricted },
 };
-/** Save game migrations. */
-export const SAVE_MIGRATIONS: MigrationChain = { kind: "save", current: 1, steps: {} };
 
 /**
  * Detects `schemaVersion` and applies migrations in order (doc 03 §7). Documents newer than

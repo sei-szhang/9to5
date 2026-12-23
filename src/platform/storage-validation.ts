@@ -1,10 +1,8 @@
 import {
   StorageError,
   parseBuilding,
-  parseSaveGame,
   parseSettings,
   type BuildingSpec,
-  type SaveGame,
   type Settings,
 } from "../core";
 
@@ -18,13 +16,6 @@ export function checkedBuilding(data: unknown, id: string): BuildingSpec {
       `Building ${id} is invalid: ${parsed.error.message} ${detail}`.trim(),
     );
   }
-  return parsed.value;
-}
-
-/** Validates a save game. */
-export function checkedSave(data: unknown): SaveGame {
-  const parsed = parseSaveGame(data);
-  if (!parsed.ok) throw new StorageError("INVALID", `Save is invalid: ${parsed.error.message}`);
   return parsed.value;
 }
 

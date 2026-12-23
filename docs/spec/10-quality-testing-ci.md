@@ -46,4 +46,5 @@ Deviations from this spec go to [decisions log](../history/decisions-log.md) (sm
 data formats, module boundaries) and are folded into the next spec version, whose changelog lists
 the commits. Done means: tests and coverage pass, lint and boundaries clean, no new runtime
 dependency without an ADR, the manual and Help! pages updated when what the player sees changes,
-and this spec updated.
+and this spec updated. A new entry is a file of
+its own in [history/entries/](../history/entries/README.md).

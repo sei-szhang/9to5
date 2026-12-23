@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import type { ModalStore } from "../../ui";
 import scenarioMap from "../../../docs/scenario-map.md?raw";
 import { Markdown } from "../manual/Markdown";
 import diagram from "./diagrams/scenario-map.svg";
@@ -17,12 +18,37 @@ function mapDiagram(): JSX.Element {
 }
 
 /**
- * The scenario map page (docs/scenario-map.md), for the Help button of the Scenario Editor and
- * the user manual.
+ * The scenario map page (docs/scenario-map.md), for the Help buttons of the Scenario Inspector and
+ * the Scenario Editor, and the user manual.
  */
 export function MapHelp(): JSX.Element {
   // The popup has the page's title already, so the first heading is left out.
   return (
     <Markdown class="scn-map" text={scenarioMap.replace(/^# .*\r?\n/, "")} mermaid={mapDiagram} />
+  );
+}
+
+/** Opens the scenario map page, from the Scenario Inspector or the Scenario Editor. */
+export function openScenarioHelp(modals: ModalStore): void {
+  void modals.open<boolean>({
+    title: "How a scenario fits together",
+    dismissResult: false,
+    render: () => <MapHelp />,
+  });
+}
+
+/** The Help button that opens {@link openScenarioHelp}. */
+export function ScenarioHelpButton({ modals }: { readonly modals: ModalStore }): JSX.Element {
+  return (
+    <button
+      type="button"
+      class="ui-button"
+      title="How the sections and elements of a scenario fit together"
+      onClick={() => {
+        openScenarioHelp(modals);
+      }}
+    >
+      Help
+    </button>
   );
 }

@@ -199,6 +199,33 @@ kbd,
   min-height: 1.75rem;
   padding: 0 var(--space-3);
 }
+/* A button to hold (HoldButton): a bar fills it from left to right. A long press must not select
+   text, open a menu or scroll the page. */
+.ui-hold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.ui-hold__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: currentColor;
+  opacity: 0.3;
+  pointer-events: none;
+}
+.ui-hold__label {
+  position: relative;
+}
+.ui-hold__hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
 .ui-button__spinner {
   width: 0.9em;
   height: 0.9em;

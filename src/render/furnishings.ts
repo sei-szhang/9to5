@@ -64,6 +64,9 @@ export interface SurfaceFinishes {
   readonly defaultFloor: string | undefined;
   readonly defaultWall: string | undefined;
   readonly rooms: ReadonlyMap<string, { readonly floor?: string; readonly wall?: string }>;
+  /** Door leaf colors by door id, and the color of every other door (SCR-975). */
+  readonly doors?: ReadonlyMap<string, string>;
+  readonly defaultDoor?: string | undefined;
   /** Windows to draw on the floor (SCR-180); none when unset. */
   readonly windows?: WindowConfig;
 }

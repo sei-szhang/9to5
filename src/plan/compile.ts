@@ -164,7 +164,8 @@ function toDoor(
   angle: number,
   hosts: Segment[],
 ): DoorSpec {
-  const kind = c.kind === "door" ? "single" : c.kind === "opening" ? "opening" : "double";
+  const single = c.kind === "door" || c.kind === "window-door";
+  const kind = single ? "single" : c.kind === "opening" ? "opening" : "double";
   return {
     ...META,
     id: c.id,
@@ -175,6 +176,7 @@ function toDoor(
     swingSide: kind === "opening" ? 0 : 1,
     hostWallIds: hosts.map((h) => h.id),
     leadsOutside: c.connects.includes(OUTSIDE),
+    ...(c.kind === "window-door" ? { glazed: true } : {}),
   };
 }
 

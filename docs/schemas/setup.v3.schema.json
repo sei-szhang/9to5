@@ -205,6 +205,10 @@
             "description": "The coworker greets the player once a day (SCR-170): a walker when the player enters their frontal cone, a coworker standing still when the player comes within a few meters. The line is drawn from a 'greeting' pool of the dialogue bank for their personality, with no LLM.",
             "type": "boolean"
           },
+          "wander": {
+            "description": "true makes a coworker who stays in one room stroll about it now and then (SCR-976); false or omitted, they stand at 'at'. Not together with 'walk'.",
+            "type": "boolean"
+          },
           "walk": {
             "description": "Makes the coworker walk around the building during the day (SCR-110, SCR-450). Omit it for a coworker who stays at 'at'. A coworker named in personBindings (a task sends the player to them) must not walk.",
             "type": "object",

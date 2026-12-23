@@ -5,6 +5,16 @@
   "buildingId": "fb-full-scenario-test",
   "defaultPresetId": "office-neutral",
   "proceduralWindows": true,
+  "doorColors": [
+    {
+      "connectionId": "f1-door-copy",
+      "color": "#2F6F8F"
+    },
+    {
+      "connectionId": "f1-door-office-west",
+      "color": "#7A3B5A"
+    }
+  ],
   "roomOverrides": [
     {
       "floorId": "f1-floor",

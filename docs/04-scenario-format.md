@@ -133,7 +133,7 @@ Variant fields:
 | `title`                 | Job title; also what the variant is called in lists                         |
 | `avatar`                | Optional id of the avatar picked when none is chosen; else the first        |
 | `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
-| `intro`                 | Optional text of the variant popup shown before a run (SCR-120): `background` (the story), `level` (what this level is), `role` (who you are; defaults to the avatar name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
+| `intro`                 | Optional text of the variant popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the avatar name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
 | `difficulty`            | Optional author's rating: `easy`, `medium` or `hard`. |
 | `start`                 | Optional starting values: `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives, see "Daily objectives" below. |
@@ -337,6 +337,12 @@ the longest stretch), `widthM` (1.2), `heightM` (0.9), `sillM` (1.0). A manual w
 exterior wall between doors and corners, and replaces the procedural one on that side. Placement and
 look: doc 07 §6.
 
+Door leaves take the default wood color unless `defaultDoorColor` or an entry of `doorColors`
+(`connectionId`, `color` as `#RRGGBB`) names another. Openings and elevator doors have no leaf to
+paint. A blueprint connection of kind `window-door` is a single door with a window in it: it opens,
+locks and is named by Access like any door, and the room behind it shows through the window even
+while the door is shut or locked.
+
 ## References and coordinates
 
 - Setup file references are JSON basenames, resolved relative to the setup. Packaged files are loaded as data. IDs for new content use lowercase kebab case. IDs from blueprint v1 are opaque and case-sensitive. Duplicate display labels are allowed.
@@ -381,6 +387,14 @@ A coworker placement may add `walk`; without it the coworker stays at `at` all d
 - A coworker named in `personBindings` must not walk: a task sends the player to find them where the setup puts them.
 - Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
 - A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.
+
+## Wandering coworkers
+
+A coworker without a `walk` may add `"wander": true`. Instead of standing at `at` all day they stroll
+now and then (every 4 to 14 real seconds, at 0.8 m/s) to another free spot in their own room, never
+leaving it. They start the day at `at`, which must be free floor, do not block the floor, give way to
+the player and stop when clicked, like a walker. A coworker a task sends the player to may wander,
+since they stay in their room. `wander` and `walk` together are an error.
 
 ## Social questions
 

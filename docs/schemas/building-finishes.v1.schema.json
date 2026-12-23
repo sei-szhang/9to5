@@ -30,6 +30,32 @@
     "proceduralWindows": {
       "type": "boolean"
     },
+    "defaultDoorColor": {
+      "description": "Color of every door leaf that has none of its own (SCR-975), as #RRGGBB.",
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "doorColors": {
+      "description": "Doors painted their own color (SCR-975). Elevator doors and openings have no leaf to paint.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "connectionId": {
+            "description": "A door, double door or window door of the blueprint.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "required": ["connectionId", "color"],
+        "additionalProperties": false
+      }
+    },
     "windows": {
       "description": "Windows set by hand on one side of a room's exterior wall (SCR-180). A side with one gets no procedural window.",
       "type": "array",

@@ -70,7 +70,11 @@ with how and when each opens; the points per day; the ending.
   few pictures in different spots, and keep them clear of doors, windows and corners.
 - **Use `open-work` only for areas without a door.** The game hides what is inside a room until its door
   opens, and an open area with an open passage always shows.
-- **Fill the rooms the story uses** and keep the others simple. Leave a clear path from every door.
+- **No pointless rooms.** Give every room a reason to visit it at least once: a person, something a task
+  needs, a task's destination, or a small thing to read. List rooms and days in a table before you
+  build. A room without a reason is better left out, if the building is yours.
+- **Mix the reasons.** If every spare room holds the same kind of thing, they feel empty again.
+- **Furnish the rooms the story uses most** and keep the others simple. Leave a clear path from every door.
 - **Put people where their work is,** in different rooms. Let at most two of them walk around, and never
   someone the player must find for a main task.
 - **Keep tasks that follow each other close,** except when the walk is the point.
@@ -111,6 +115,12 @@ with how and when each opens; the points per day; the ending.
 
 - **Dress everyone differently.** `top`, `bottom` and their colors tell people apart from across the
   room. Let the clothes fit the job, and give the avatars outfits nobody else has.
+
+## Doors and movement
+
+- Let a few people who stay in one room `wander`, so the building feels alive. Leave some still.
+- Paint doors by area or purpose, and use a `window-door` where a glimpse of the room should draw
+  the player in, such as a locked room worth earning. Keep secrets behind solid doors.
 
 ## Thoughts and music
 
@@ -200,6 +210,7 @@ with how and when each opens; the points per day; the ending.
 - [ ] Every quiz answer appears in something all players have seen.
 - [ ] No text has a fixed player name, a pronoun for the player or a real person.
 - [ ] Every lock has a time when it opens.
+- [ ] Every room has a reason to visit it, on a day when it is open.
 - [ ] The ending has text for every choice, and for no choice.
 - [ ] Names, places and times are the same in mails, tasks, quizzes and signs.
 

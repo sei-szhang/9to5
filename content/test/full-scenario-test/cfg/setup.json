@@ -136,6 +136,7 @@
     },
     {
       "id": "sam-in-kitchen",
+      "wander": true,
       "personId": "sam",
       "floorId": "f1-floor",
       "spaceId": "f1-kitchen",

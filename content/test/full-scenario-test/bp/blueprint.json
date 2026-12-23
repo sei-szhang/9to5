@@ -597,7 +597,7 @@
         },
         {
           "id": "f1-door-kitchen",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             12,
             8
@@ -676,7 +676,7 @@
         },
         {
           "id": "f1-door-storage",
-          "kind": "door",
+          "kind": "window-door",
           "at": [
             26.5,
             8

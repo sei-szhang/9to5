@@ -1,16 +1,25 @@
 import * as THREE from "three";
 import type { Vec2 } from "../core";
-import type { BoxInstance, ConnectorZone } from "../world";
+import { CONNECTOR_LABEL_RADIUS_M, type ConnectorZone } from "../world";
 
-/** Colors of the entry labels: dark disc and white ring, so one of them contrasts with any floor. */
-export const CONNECTOR_LABEL_COLORS = { fill: "#14213D", ink: "#FFFFFF" } as const;
+/**
+ * Colors of the entry labels: dark disc and white ring, so one of them contrasts with any floor.
+ * Once the player knows whether the stairs or elevator lead anywhere open to them, the ring turns
+ * green or red.
+ */
+export const CONNECTOR_LABEL_COLORS = {
+  fill: "#14213D",
+  ink: "#FFFFFF",
+  open: "#43A047",
+  shut: "#E53935",
+} as const;
 
-/** Radius in meters: inside the blue "nearby" ring (0.9 m) that shows around it. */
-export const CONNECTOR_LABEL_RADIUS_M = 0.75;
+/** What the player knows of where a connector leads; undefined until they have found out. */
+export type ConnectorState = "open" | "shut" | undefined;
 
 const TEXT: Record<ConnectorZone["kind"], string> = { stairs: "STAIRS", elevator: "ELEVATOR" };
 
-function labelTexture(kind: ConnectorZone["kind"]): THREE.CanvasTexture {
+function labelTexture(kind: ConnectorZone["kind"], state: ConnectorState): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 256;
   const ctx = canvas.getContext("2d");
@@ -23,8 +32,9 @@ function labelTexture(kind: ConnectorZone["kind"]): THREE.CanvasTexture {
     };
     // Dark rim, white ring, dark center.
     disc(127, CONNECTOR_LABEL_COLORS.fill);
-    disc(119, CONNECTOR_LABEL_COLORS.ink);
-    disc(105, CONNECTOR_LABEL_COLORS.fill);
+    // A colored ring is wider, so it reads from the camera.
+    disc(state ? 122 : 119, CONNECTOR_LABEL_COLORS[state ?? "ink"]);
+    disc(state ? 101 : 105, CONNECTOR_LABEL_COLORS.fill);
     ctx.fillStyle = CONNECTOR_LABEL_COLORS.ink;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -39,32 +49,6 @@ function labelTexture(kind: ConnectorZone["kind"]): THREE.CanvasTexture {
   return tex;
 }
 
-/** True when a disc of radius `r` at `p` reaches under or over one of the (unturned) boxes. */
-function covered(p: Vec2, r: number, boxes: readonly BoxInstance[]): boolean {
-  return boxes.some((b) => {
-    const dx = Math.max(Math.abs(p[0] - b.position[0]) - b.size[0] / 2, 0);
-    const dz = Math.max(Math.abs(p[1] - b.position[2]) - b.size[2] / 2, 0);
-    return Math.hypot(dx, dz) < r - 0.01;
-  });
-}
-
-/**
- * Where a connector's label goes: on its badge, unless stair steps would bury it, then as far
- * toward the arrival point as it takes to lie clear on the floor in front of them.
- */
-export function labelSpot(zone: ConnectorZone, steps: readonly BoxInstance[]): Vec2 {
-  const [x, z] = zone.position;
-  const dx = zone.arrival[0] - x;
-  const dz = zone.arrival[1] - z;
-  const len = Math.hypot(dx, dz);
-  if (len < 1e-6) return zone.position;
-  for (let d = 0; d <= 2.5; d += 0.05) {
-    const p: Vec2 = [x + (dx / len) * d, z + (dz / len) * d];
-    if (!covered(p, CONNECTOR_LABEL_RADIUS_M, steps)) return p;
-  }
-  return zone.position;
-}
-
 /**
  * A permanent label on the floor at every stair and elevator entry point of one floor. `face`
  * turns them so their text reads upright from the camera. A click on a label counts as a click
@@ -73,33 +57,22 @@ export function labelSpot(zone: ConnectorZone, steps: readonly BoxInstance[]): V
 export class ConnectorLabels {
   readonly group = new THREE.Group();
   private readonly geometry: THREE.BufferGeometry;
-  private readonly materials = new Map<ConnectorZone["kind"], THREE.MeshBasicMaterial>();
+  private readonly materials = new Map<string, THREE.MeshBasicMaterial>();
+  private readonly labels: { mesh: THREE.Mesh; zone: ConnectorZone }[] = [];
 
   private readonly spots: { badge: Vec2; at: Vec2 }[] = [];
 
-  constructor(
-    zones: readonly ConnectorZone[],
-    elevation: number,
-    steps: readonly BoxInstance[] = [],
-  ) {
+  constructor(zones: readonly ConnectorZone[], elevation: number) {
     this.group.name = "connector-labels";
     const r = CONNECTOR_LABEL_RADIUS_M;
     // Lying flat with the texture's top toward −z, which is "up" at yaw 0.
     this.geometry = new THREE.PlaneGeometry(2 * r, 2 * r).rotateX(-Math.PI / 2);
     for (const z of zones) {
-      let material = this.materials.get(z.kind);
-      if (!material) {
-        material = new THREE.MeshBasicMaterial({
-          map: labelTexture(z.kind),
-          transparent: true,
-          depthWrite: false,
-        });
-        this.materials.set(z.kind, material);
-      }
-      const mesh = new THREE.Mesh(this.geometry, material);
+      const mesh = new THREE.Mesh(this.geometry, this.material(z.kind, undefined));
       mesh.name = `connector-label:${z.connectorId}`;
-      const at = labelSpot(z, steps);
+      const at = z.spot;
       this.spots.push({ badge: z.position, at });
+      this.labels.push({ mesh, zone: z });
       mesh.position.set(at[0], elevation + 0.018, at[1]);
       mesh.userData.pick = "label";
       mesh.userData.anchor = z.position;
@@ -107,6 +80,26 @@ export class ConnectorLabels {
       mesh.renderOrder = 1.5;
       this.group.add(mesh);
     }
+  }
+
+  private material(kind: ConnectorZone["kind"], state: ConnectorState): THREE.MeshBasicMaterial {
+    const key = `${kind}:${state ?? ""}`;
+    let material = this.materials.get(key);
+    if (!material) {
+      material = new THREE.MeshBasicMaterial({
+        map: labelTexture(kind, state),
+        transparent: true,
+        depthWrite: false,
+      });
+      this.materials.set(key, material);
+    }
+    return material;
+  }
+
+  /** Colors the rings, by connector id (SCR-972). */
+  setStates(states: ReadonlyMap<string, ConnectorState>): void {
+    for (const { mesh, zone } of this.labels)
+      mesh.material = this.material(zone.kind, states.get(zone.connectorId));
   }
 
   /** Where to draw a ring around `p`: a connector badge's ring goes around its label. */

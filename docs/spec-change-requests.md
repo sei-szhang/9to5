@@ -1718,3 +1718,66 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   every Create from AI prompt carries the first two.
 - Reason: human asked.
 - Impact on other modules / phases: `app` prompt text only. No data format changes.
+
+## SCR-970: Outlined facing arrows and clean wall joints
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md.
+- Change: The arrow under every person is an outline, partly see-through. Wall ends and column tops are kept off the faces they met, ending the flicker at wall joints.
+- Reason: human asked for it.
+- Impact on other modules / phases: `render` only.
+
+## SCR-971: Door borders show what the player knows of a lock
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md.
+- Change: A locked door the player has come across has a red border, green once unlocked.
+- Reason: human asked for it.
+- Impact on other modules / phases: `render`, `game`.
+
+## SCR-972: Stairs and elevator icons show access, and are the target
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md; 08-simulation-movement.md.
+- Change: The icon ring turns green or red once the player has reached the landing. The icon itself, where it is drawn clear of the steps, now counts as the connector for reach and clicks.
+- Reason: human asked for it.
+- Impact on other modules / phases: `world` (connector spot), `sim`, `render`, `game`.
+
+## SCR-973: Target ring and dotted path for walks
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 07-world-rendering-camera.md.
+- Change: Every click or map walk shows its destination and a faint dotted path, also walks that end at stairs.
+- Reason: human asked for it.
+- Impact on other modules / phases: `render`, `game`.
+
+## SCR-974: Window doors
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; blueprint spec; 07-world-rendering-camera.md.
+- Change: New blueprint connection kind `window-door`: a single door with a window. The room behind shows through even when locked.
+- Reason: human asked for it.
+- Impact on other modules / phases: Blueprint schema gains an enum value; `BuildingSpec` doors gain `glazed`. Older files are unchanged.
+
+## SCR-975: Door colors
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; building-finishes schema.
+- Change: Finishes take `defaultDoorColor` and `doorColors`.
+- Reason: human asked for it.
+- Impact on other modules / phases: Optional fields; older files are unchanged.
+
+## SCR-976: Wandering coworkers
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md; setup schema.
+- Change: A coworker placement may set `wander` to stroll about their own room.
+- Reason: human asked for it.
+- Impact on other modules / phases: Optional field; older files are unchanged.

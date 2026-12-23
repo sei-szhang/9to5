@@ -1,6 +1,7 @@
 import type { Vec2 } from "../core";
 import type { Simulation } from "../sim";
 import { connectorUse } from "../sim";
+import type { BuildingSpec } from "../core";
 import type { AccessState } from "../workweek";
 import type { FloorModel } from "../world";
 import type { Discovery, MapMarker } from "./discovery";
@@ -94,4 +95,65 @@ export function floorStatus(
   if (lock === "unlocked") return "unlocked";
   if (lock === "locked") return discovery.hasEncountered(floorId) ? "locked" : "unknown";
   return discovery.visitedFloor(floorId) ? "unlocked" : "unknown";
+}
+
+/**
+ * The colored frame each door on a floor shows (SCR-971): red while locked, green once unlocked,
+ * only for locks the player has come across.
+ */
+export function doorFrames(
+  discovery: Discovery,
+  access: AccessState | undefined,
+  model: FloorModel,
+): Map<string, "locked" | "unlocked"> {
+  const out = new Map<string, "locked" | "unlocked">();
+  for (const m of accessMarkers(discovery, access, model))
+    if (m.kind === "locked" || m.kind === "unlocked") out.set(m.id.slice("access:".length), m.kind);
+  return out;
+}
+
+/** The key under which the player's visit to a landing is remembered. */
+export const landingKey = (floorId: string, connectorId: string): string =>
+  `landing:${floorId}/${connectorId}`;
+
+/**
+ * The ring color of each stairs and elevator icon on a floor (SCR-972): green when some floor it
+ * reaches is open to the player, red when none is; only for landings the player has been to.
+ */
+export function connectorStates(
+  discovery: Discovery,
+  access: AccessState | undefined,
+  spec: BuildingSpec,
+  model: FloorModel,
+): Map<string, "open" | "shut"> {
+  const out = new Map<string, "open" | "shut">();
+  for (const zone of model.connectors) {
+    if (!discovery.hasEncountered(landingKey(model.floorId, zone.connectorId))) continue;
+    const connector = spec.connectors.find((c) => c.id === zone.connectorId);
+    if (!connector) continue;
+    const use = connectorUse(spec, connector, model.floorId);
+    const options = use.t === "choose" ? use.options : use.t === "go" ? [use.option] : [];
+    const open = options.some((o) => !access?.isLocked(o.floorId));
+    out.set(zone.connectorId, open ? "open" : "shut");
+  }
+  return out;
+}
+
+/** Rooms behind a door with a window: their contents always show (SCR-974). */
+export function windowedRooms(model: FloorModel): Set<string> {
+  return new Set(model.geometry.doors.filter((d) => d.door.glazed).flatMap((d) => d.roomIds));
+}
+
+/** Looking through a door's window from close by explores the room behind it, locked or not. */
+export function lookThroughWindows(discovery: Discovery, sim: Simulation): void {
+  const model = sim.model;
+  const p = sim.playerTransform().pos;
+  const room = sim.currentRoom()?.id;
+  for (const d of model.geometry.doors) {
+    if (!d.door.glazed) continue;
+    if (room !== undefined && !d.roomIds.includes(room)) continue;
+    const c = d.door.center;
+    if (Math.hypot(p[0] - c[0], p[1] - c[1]) <= ACCESS_SEE_M)
+      discovery.discover(model.floorId, d.roomIds);
+  }
 }

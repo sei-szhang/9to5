@@ -27,7 +27,7 @@ export interface CoworkerPose {
   moving: boolean;
   /** Walk cycle phase (radians), from distance walked. */
   phase: number;
-  /** True for coworkers with a `walk` (others never move). */
+  /** True for coworkers who move: with a `walk`, or wandering their room (others never do). */
   readonly walker: boolean;
 }
 
@@ -90,6 +90,9 @@ export function departures(
   return out;
 }
 
+const strideSpeed = (s: WalkerState): number =>
+  s.walk ? WALK_CONFIG.speed : WALK_CONFIG.wanderSpeed;
+
 const sameSpace = (a: SpaceRef, b: SpaceRef): boolean =>
   a.floorId === b.floorId && a.spaceId === b.spaceId;
 
@@ -132,6 +135,9 @@ interface WalkerState {
   unplaced: boolean;
   pausedUntil: number;
   waited: number;
+  /** Wandering (SCR-976): when the next stroll starts, and how many there have been. */
+  restUntil: number;
+  strolls: number;
 }
 
 /** Someone a walker yields to: the player, on a floor. */
@@ -167,7 +173,7 @@ export class Walkers {
           facing: c.facing,
           moving: false,
           phase: 0,
-          walker: walk !== undefined,
+          walker: walk !== undefined || c.placement.wander === true,
         },
         day: -1,
         plan: [],
@@ -177,6 +183,8 @@ export class Walkers {
         unplaced: false,
         pausedUntil: 0,
         waited: 0,
+        restUntil: 0,
+        strolls: 0,
       });
     }
   }
@@ -205,7 +213,7 @@ export class Walkers {
   /** Stops a walker for {@link WALK_CONFIG.pauseSeconds}, turned toward `toward` if given. */
   pause(id: string, toward?: Vec2, seconds: number = WALK_CONFIG.pauseSeconds): void {
     const s = this.states.get(id);
-    if (!s?.walk) return;
+    if (!s?.pose.walker) return;
     s.pausedUntil = this.time + seconds;
     s.pose.moving = false;
     if (toward) {
@@ -234,12 +242,13 @@ export class Walkers {
   ): void {
     this.time += dt;
     for (const s of this.states.values()) {
-      if (!s.walk) continue;
+      if (!s.pose.walker) continue;
       if (s.day !== day) this.startDay(s, day);
       this.depart(s, minute, models);
       if (!models.has(s.pose.floorId)) continue;
       const model = models.get(s.pose.floorId);
       if (s.unplaced) this.place(s, model);
+      if (!s.walk) this.wander(s, model);
       this.move(s, model, dt, models, player);
     }
   }
@@ -333,6 +342,8 @@ export class Walkers {
     s.unplaced = false;
     s.pausedUntil = 0;
     s.waited = 0;
+    s.strolls = 0;
+    s.restUntil = this.time + this.rest(s);
     Object.assign(s.pose, {
       floorId: c.placement.floorId,
       roomId: c.placement.spaceId,
@@ -340,6 +351,30 @@ export class Walkers {
       facing: c.facing,
       moving: false,
     });
+  }
+
+  /** Seconds a wanderer rests before their next stroll. */
+  private rest(s: WalkerState): number {
+    const { min, max } = WALK_CONFIG.wanderRestS;
+    const id = s.coworker.placement.id;
+    return min + rngFor(this.seed, id, s.day, s.strolls, "rest").next() * (max - min);
+  }
+
+  /** Sends a rested wanderer to another spot in their room, by a way that stays inside it. */
+  private wander(s: WalkerState, model: FloorModel): void {
+    if (s.path.length > 0) {
+      s.restUntil = this.time + this.rest(s);
+      return;
+    }
+    if (this.time < s.restUntil || this.time < s.pausedUntil) return;
+    s.strolls += 1;
+    s.restUntil = this.time + this.rest(s);
+    const home = s.coworker.placement.spaceId;
+    const rng = rngFor(this.seed, s.coworker.placement.id, s.day, s.strolls, "wander");
+    const to = stopPoint(model, home, rng);
+    const found = to && this.nav(model).find(s.pose.position, to);
+    if (found?.ok && found.value.waypoints.every((p) => roomAt(model, p)?.id === home))
+      s.path = [...found.value.waypoints];
   }
 
   /** Where the current leg ends: a point in its room drawn for this leg. */
@@ -406,7 +441,7 @@ export class Walkers {
     if (player?.floorId === s.pose.floorId && ahead(player.position)) return true;
     // Between walkers, the one with the later id gives way, so two never wait for each other.
     for (const o of this.states.values()) {
-      if (o === s || !o.walk || o.pose.floorId !== s.pose.floorId) continue;
+      if (o === s || !o.pose.walker || o.pose.floorId !== s.pose.floorId) continue;
       if (o.coworker.placement.id < s.coworker.placement.id && ahead(o.pose.position)) return true;
     }
     return false;
@@ -446,7 +481,7 @@ export class Walkers {
       pose.moving = false;
       return;
     }
-    let budget = WALK_CONFIG.speed * dt;
+    let budget = strideSpeed(s) * dt;
     let walked = 0;
     let pos = pose.position;
     while (budget > 1e-6 && s.path.length > 0) {

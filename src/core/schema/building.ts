@@ -96,6 +96,8 @@ export const doorSchema = z.strictObject({
   leafLengthPx: positive.optional(),
   hostWallIds: z.array(idSchema),
   leadsOutside: z.boolean(),
+  /** A door with a window in it: the room behind shows through it (SCR-974). */
+  glazed: z.boolean().optional(),
   /** Elevator car door: the connector id of the car it opens into (SCR-030). */
   elevatorId: idSchema.optional(),
 });

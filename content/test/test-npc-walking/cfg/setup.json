@@ -6,6 +6,7 @@
   "coworkerPlacements": [
     {
       "id": "devon-at-office",
+      "wander": true,
       "personId": "devon",
       "floorId": "f1-floor",
       "spaceId": "f1-office-west",

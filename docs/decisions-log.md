@@ -436,3 +436,11 @@ Decisions taken where the spec was silent, ambiguous or conflicting (kickoff pro
 On a window between the phone layout and about 1200 px wide, the clock bar covered the "unread" line
 beside the Menu button. The clock now starts no further left than 23rem and narrows when it must;
 wider windows are unchanged. Found while retaking the manual's screenshots.
+
+## D-1020: Details of the door, stairs and walking feedback
+
+- A stairs ring is green when any floor reached from that landing is open, even if another is locked.
+- The dotted path and target ring also show for plain floor clicks, not only map walks to a room.
+- A wanderer's strolls are drawn from the run seed and run on real time, not the game clock.
+- Window doors are single doors only; double doors have no window kind.
+- Launch Week: five room doors have windows, several doors are painted, and five coworkers wander.

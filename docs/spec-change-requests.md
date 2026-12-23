@@ -1824,6 +1824,26 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human saw that only some levels had it.
 - Impact on other modules / phases: none.
 
+## SCR-1020: Auto play planner
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: proposed (the planner is in; its controls follow).
+- Spec sections affected: new docs/autoplay.md; 05-gameplay.md when the controls land.
+- Change: a planner that says the best next step of a run and can play it, and a rehearsal of the
+  week that finds tasks to leave for a later day. No scenario format changes.
+- Reason: human asked for auto play and hints.
+- Impact on other modules / phases: `workweek` and `game`; nothing in the game calls it yet.
+
+## SCR-1021: Text bubbles fit their text
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md (chat bubbles).
+- Change: speech and thought bubbles over heads are only as wide as their text, with little room
+  around it, and the text is centered. The chat's character limit and the wrapping width stay.
+- Reason: human asked.
+- Impact on other modules / phases: `render` only.
+
 ## SCR-960: Popups keep between the player's stats and the clock
 
 - Date / milestone: 2026-12-23 / feedback wave.

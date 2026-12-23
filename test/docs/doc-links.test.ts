@@ -45,6 +45,9 @@ function links(file: string): { target: string; anchor: string; raw: string }[] 
     });
 }
 
+/** A new log entry's file, with its number. */
+const ENTRY = /^docs\/history\/entries\/((?:SCR|D)-\d+)-[a-z0-9-]+\.md$/;
+
 describe("documentation", () => {
   it("has no broken links", () => {
     const broken = files.flatMap((file) =>
@@ -61,8 +64,21 @@ describe("documentation", () => {
 
   it("lists every document in docs/README.md", () => {
     const listed = new Set(links("docs/README.md").map((l) => l.target));
-    const docs = files.filter((f) => f.startsWith("docs/") && f !== "docs/README.md");
+    // New log entries come and go, so the folder's README stands for them (D-1480).
+    const docs = files.filter(
+      (f) => f.startsWith("docs/") && f !== "docs/README.md" && !ENTRY.test(f),
+    );
     expect(docs.filter((f) => !listed.has(f))).toEqual([]);
+  });
+
+  it("names each new log entry by the number in its heading", () => {
+    const wrong = files
+      .filter((f) => f.startsWith("docs/history/entries/") && !f.endsWith("/README.md"))
+      .filter((f) => {
+        const number = ENTRY.exec(f)?.[1];
+        return number === undefined || !readFileSync(f, "utf8").startsWith(`## ${number}: `);
+      });
+    expect(wrong).toEqual([]);
   });
 
   it("keeps only the master page directly in docs/", () => {

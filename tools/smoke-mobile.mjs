@@ -117,14 +117,14 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       // The largest UI scale must still fit.
       await page.keyboard.press("KeyG");
       const settings = page.getByRole("dialog", { name: "Settings" });
-      await settings.getByRole("tab", { name: "Graphics and display" }).click();
+      await settings.getByRole("tab", { name: "Display" }).click();
       await settings.getByText("130%").click();
       // The new scale previews, and the dialog's top stays put from tab to tab, also enlarged.
       await check("settings-130-preview");
       const sideways = await settings.evaluate((d) => d.scrollWidth - d.clientWidth);
       if (sideways > 1) throw new Error(`Settings scrolls sideways by ${String(sideways)} px`);
       const tops = new Set();
-      for (const tab of ["Saves", "Controls", "Log", "Graphics and display"]) {
+      for (const tab of ["Saves", "Controls", "Log", "Display"]) {
         await settings.getByRole("tab", { name: tab }).click();
         tops.add(Math.round((await settings.boundingBox()).y));
       }

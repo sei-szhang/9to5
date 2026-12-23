@@ -1,4 +1,4 @@
-// Runs the Diagnostics checks (spikes sp2, sp4, sp5) against dist/9to5.html from file:// in Chrome and writes
+// Runs the Diagnostics checks (spikes sp2, sp4) against dist/9to5.html from file:// in Chrome and writes
 // test-output/spikes.json. Usage: npm run spikes  (env CHROME_PATH overrides the browser).
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -66,16 +66,6 @@ async function sp4() {
   return result;
 }
 
-async function sp5() {
-  const browser = await chromium.launch(LAUNCH);
-  const context = await browser.newContext();
-  await context.setOffline(true);
-  const { page, log } = await openApp(context, { blockNetwork: true });
-  const result = await runSpike(page, "sp5");
-  await browser.close();
-  return { ...result, offline: true, ...log };
-}
-
 mkdirSync(OUT_DIR, { recursive: true });
 const browser = await chromium.launch(LAUNCH);
 const chromeVersion = browser.version();
@@ -85,7 +75,6 @@ const results = {
   page: PAGE_URL,
   sp2: await sp2(),
   sp4: await sp4(),
-  sp5: await sp5(),
 };
 writeFileSync(join(OUT_DIR, "spikes.json"), JSON.stringify(results, null, 2));
 console.log(JSON.stringify(results, null, 2));

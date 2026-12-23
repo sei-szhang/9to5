@@ -1102,10 +1102,12 @@
   justify-content: center;
   text-align: center;
 }
-.intro__section h3 {
-  margin: 0;
-  font-size: 0.8rem;
-  text-transform: uppercase;
+/* The day, as a subtitle under the title (SCR-982). */
+.intro__day {
+  margin: -0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
   color: var(--color-ink-muted);
 }
 .intro__section p {
@@ -1240,16 +1242,59 @@
   margin: 0.6rem 0 0.25rem;
 }
 .objectives ul {
+  display: grid;
+  gap: var(--space-2);
   margin: 0;
-  padding-left: 1.1rem;
+  padding: 0;
+  list-style: none;
 }
-.objectives__state {
-  display: block;
-  font-size: 0.85em;
+/* One goal as a bar with a mark at its target (SCR-981). */
+.objbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+  text-align: left;
+  --objbar-color: var(--color-accent);
 }
-.objectives .is-met .objectives__state {
-  color: #2e7d32;
+.objbar.is-met {
+  --objbar-color: #2e9d4a;
 }
-.objectives .is-missed .objectives__state {
-  color: #c62828;
+.objbar.is-missed {
+  --objbar-color: #d9534f;
+}
+.objbar__label {
+  font-size: 0.9em;
+}
+.objbar__ep {
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+.objbar__numbers {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.objbar__track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(128 128 128 / 0.35);
+}
+.objbar__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  background: var(--objbar-color);
+}
+.objbar__target {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: currentcolor;
 }

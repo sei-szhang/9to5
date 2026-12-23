@@ -40,6 +40,7 @@ import {
   type CapitalLead,
 } from "./social";
 import {
+  AUTOPLAY_THOUGHTS,
   BREAK_THOUGHT,
   markPassed,
   REPUTATION_MARKS,
@@ -585,13 +586,18 @@ export class WorkWeekRun {
     return () => this.thoughtListeners.delete(fn);
   }
 
-  /** The player thinks: at a mark just reached, or `"break"` after leaving a minigame. */
-  think(about: "break" | Mark): void {
+  /**
+   * The player thinks: at a mark just reached, `"break"` after leaving a minigame, or `"autoplay"`
+   * now and then while auto play has the wheel.
+   */
+  think(about: "break" | "autoplay" | Mark): void {
     const thoughts = this.variantRules.thoughts;
     const lines =
       about === "break"
         ? (thoughts?.break ?? [BREAK_THOUGHT])
-        : thoughts?.[about.topic]?.[String(about.mark)];
+        : about === "autoplay"
+          ? AUTOPLAY_THOUGHTS
+          : thoughts?.[about.topic]?.[String(about.mark)];
     if (!lines?.length) return;
     this.thoughtCount += 1;
     const [text] = sample(lines, 1, this.rng(`thought:${String(this.thoughtCount)}`));
@@ -848,6 +854,7 @@ export class WorkWeekRun {
         lowestReputation: (d) =>
           Math.min(this.lowReputation.get(d) ?? this.reputation, this.reputation),
         helpOn: (d) => this.helpByDay.get(d) ?? 0,
+        reputationRange: this.files.rules.reputation,
       },
       day,
     );
@@ -891,6 +898,14 @@ export class WorkWeekRun {
   get help(): { readonly ready: boolean; readonly minutesLeft: number; readonly uses: number } {
     const minutesLeft = Math.max(0, this.helpReadyAt - this.now);
     return { ready: minutesLeft === 0, minutesLeft, uses: this.helpUses };
+  }
+
+  /** A hint about what to do next costs a help: false (nothing spent) while it cools down. */
+  useHint(): boolean {
+    if (!this.help.ready) return false;
+    this.spendHelp();
+    this.changed();
+    return true;
   }
 
   private spendHelp(): void {

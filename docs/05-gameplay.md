@@ -205,9 +205,10 @@ replay keeps what was earned before and offers no further replay.
 - A variant may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
-  surplus. Objectives show in a popup headed by the weekday at the start of a day and atop the task list, with a line
-  between them and the tasks; the scorecard
-  shows each with value and target. A day not passed ends the run: retry it from its morning or end.
+  surplus. Objectives show in a popup at the start of a day (the scenario's name, the weekday under it) and atop
+  the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
+  limit and bonus goal is one bar with a mark at the target and `value / target`; the task list and
+  scorecard color it and add ✓ or ✗. The clock stands at 9:00:00 while a start popup is up. A day not passed ends the run: retry it from its morning or end.
 - **Go home:** when the objectives are met (and `goHome.tasks` finished) the computer's app lists
   what would be missed and ends the day at 17:00 as usual.
 - **Endings:** on passing the last day, the first matching headline and every matching line show on

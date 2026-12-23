@@ -1719,6 +1719,68 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked.
 - Impact on other modules / phases: `app` prompt text only. No data format changes.
 
+## SCR-980: The clock stands at 9:00:00 behind the first popup
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §9.
+- Change: a run whose start popup is up begins paused, so no game time passes before it.
+- Reason: human feedback.
+- Impact on other modules / phases: `game` only.
+
+## SCR-981: Objectives are bars
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §9, 06-screens-and-editor.md §3.
+- Change: the day-start popups, task list, scorecard and character picker draw each goal, limit and
+  bonus goal as one bar with a mark at the target and `value / target`.
+- Reason: human asked for visuals in place of text.
+- Impact on other modules / phases: `workweek` goal statuses also carry the numbers of the bar. No
+  data format changes.
+
+## SCR-982: The day is a subtitle of the start popups
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 05-gameplay.md §9.
+- Change: both start popups are headed by the scenario's name with the weekday large and centered
+  under it (the later days' popup was headed by the weekday alone, SCR-792).
+- Reason: human feedback.
+- Impact on other modules / phases: `game` only.
+
+## SCR-983: Character sheet and picker
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §3, 04-scenario-format.md (`intro`).
+- Change: the character sheet names colors in words, capitalizes values, drops the face line and
+  says "Dress" for a dress; "NPC interactions" is now "Encounters". The picker orders Background,
+  Your goal, Who you are and no longer shows "This level" (the `intro.level` text and the help
+  cooldown). A chosen avatar is pictured beside "Random variant".
+- Reason: human feedback.
+- Impact on other modules / phases: `core` gains color names. `intro.level` is still accepted.
+
+## SCR-984: Settings tabs; no units setting
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 03-data-model.md §5, 06-screens-and-editor.md §2.
+- Change: "Graphics and display" is "Display", "Language model" is "LLM API", `ui.units` is removed
+  (nothing read it; a stored value is ignored), and the Controls tab is one short line per control.
+- Reason: human feedback.
+- Impact on other modules / phases: settings schema only.
+
+## SCR-985: The code sandbox check is removed
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 01-requirements.md §7.
+- Change: Diagnostics no longer has Check 3 (spike SP-5). The sandboxed code runner stays; the
+  content validator uses it.
+- Reason: human asked.
+- Impact on other modules / phases: `app` diagnostics and `tools/spikes`.
+
 ## SCR-970: Outlined facing arrows and clean wall joints
 
 - Date / milestone: 2026-12-23 / feedback wave.
@@ -1824,6 +1886,26 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human saw that only some levels had it.
 - Impact on other modules / phases: none.
 
+## SCR-1020: Auto play planner
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: proposed (the planner is in; its controls follow).
+- Spec sections affected: new docs/autoplay.md; 05-gameplay.md when the controls land.
+- Change: a planner that says the best next step of a run and can play it, and a rehearsal of the
+  week that finds tasks to leave for a later day. No scenario format changes.
+- Reason: human asked for auto play and hints.
+- Impact on other modules / phases: `workweek` and `game`; nothing in the game calls it yet.
+
+## SCR-1021: Text bubbles fit their text
+
+- Date / milestone: 2026-12-23 / testing feedback.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md (chat bubbles).
+- Change: speech and thought bubbles over heads are only as wide as their text, with little room
+  around it, and the text is centered. The chat's character limit and the wrapping width stay.
+- Reason: human asked.
+- Impact on other modules / phases: `render` only.
+
 ## SCR-960: Popups keep between the player's stats and the clock
 
 - Date / milestone: 2026-12-23 / feedback wave.
@@ -1857,3 +1939,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Change: the player's arrow, target ring and dotted path start in the neutral color and take the color of the highest social capital from the first change on; ties stay with the earlier one.
 - Reason: human asked for it.
 - Impact on other modules / phases: the run snapshot keeps the leader; `render`, `game`, `workweek`.
+
+## SCR-1060: Every room of Launch Week has a purpose
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented; the minigame objects of its design follow when that feature is merged.
+- Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
+- Change: extra errands start or end in the rooms that had no part in the week, and eight of them hold something small to read. A test checks that every room has a reason to visit it.
+- Reason: human asked; empty rooms make exploring feel pointless.
+- Impact on other modules / phases: none.

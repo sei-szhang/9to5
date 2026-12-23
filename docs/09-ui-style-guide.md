@@ -47,6 +47,7 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
 | Component | Look |
 |---|---|
 | Button | 36 px (small 28), 1 px strong-line border, radius 4, 14 px medium; primary filled accent; danger red outline; ghost borderless |
+| Hold button | For what cannot be undone (delete, reset): acts after 2 s held by pointer, touch, Space or Enter, a tint filling it left to right; let go earlier and it shows "Hold" and does nothing |
 | Tabs | Text tabs over a 1 px rule; selected bold with a 3 px accent underline |
 | Segmented | Joined options; selected soft accent with a 3 px accent inset bottom |
 | Switch | 40 × 22 px pill, accent when on |
@@ -55,7 +56,7 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
 | Dialog | Centered, ≤ 512 px, padding 24, radius 6, sticky title row with a 40 px × at top right |
 | Toast | Bottom right, 4 px colored left edge; mail `#e8f1fc` / `#1f6fd0`, reward `#fff6d6` / `#c28a00`, always dark text |
 
-Pages have a header with "‹ back" and a large title, and a narrow lead paragraph.
+Pages have a header with "‹ back" and a large title, and, where a screen needs one, a narrow lead paragraph (Play and the Scenario Inspector have none).
 
 ![Main menu](ui/main-menu.jpg)
 ![Play lobby](ui/play-lobby.jpg)

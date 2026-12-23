@@ -2,7 +2,7 @@ import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { ModalStore } from "../../ui";
-import { Tabs } from "../../ui";
+import { HoldButton, Tabs } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { pickJustPlay } from "./just-play";
 import { avatarCards, variantCards } from "./variant-cards";
@@ -56,13 +56,6 @@ export function PlayLobby({
   );
   return (
     <div class="screen play-lobby">
-      <p class="screen__lead">
-        Pick a scenario to play. Manifest and Library count the elements it has out of all it could
-        have, with a green ✓ when it has them all; a scenario with only a blueprint is still
-        playable. Play runs the 9-to-5 clock and starts a new day at 5 PM. Built-in scenarios are
-        read-only. Your own scenarios go in <code>content/user/&lt;name&gt;/</code>, one folder
-        each.
-      </p>
       <ScenarioToolbar onNote={setNote} onChanged={bump}>
         <button
           type="button"
@@ -362,14 +355,13 @@ function ScenarioSettings(props: {
   );
 }
 
-/** The Reset tab: EP and PP are reset separately, each after a confirmation. */
+/** The Reset tab: EP and PP are reset separately, each by holding its button. */
 function ResetTab(props: {
   readonly variants: ScenarioSummary["variants"];
   readonly progress: ScenarioProgress;
   readonly onApply: (next: ScenarioProgress) => void;
 }): JSX.Element {
   const { progress } = props;
-  const [asking, setAsking] = useState<"ep" | "pp" | undefined>(undefined);
   const best = props.variants
     .map((v) => `${v.name} ${String(progress.best[v.id]?.pp ?? "–")}`)
     .join(", ");
@@ -379,51 +371,25 @@ function ResetTab(props: {
         EP in the bank: <strong>{String(progress.ep)}</strong>. Best PP: {best}.
       </p>
       <p>
-        <button
-          type="button"
-          class="ui-button"
-          onClick={() => {
-            setAsking("ep");
+        Reset EP empties the bank, so every day can earn its EP again. Reset PP clears every best PP
+        and furthest day.
+      </p>
+      <p>
+        <HoldButton
+          onHold={() => {
+            props.onApply(resetEp(progress));
           }}
         >
           Reset EP
-        </button>{" "}
-        <button
-          type="button"
-          class="ui-button"
-          onClick={() => {
-            setAsking("pp");
+        </HoldButton>{" "}
+        <HoldButton
+          onHold={() => {
+            props.onApply(resetPp(progress));
           }}
         >
           Reset PP
-        </button>
+        </HoldButton>
       </p>
-      {asking ? (
-        <p role="alertdialog" aria-label={`Reset ${asking.toUpperCase()}?`}>
-          {asking === "ep"
-            ? "Reset the EP bank to zero? Every day can then earn its EP again. Best PP stays."
-            : "Reset every variant's best PP and furthest day? The EP bank stays."}{" "}
-          <button
-            type="button"
-            class="ui-button ui-button--primary"
-            onClick={() => {
-              props.onApply(asking === "ep" ? resetEp(progress) : resetPp(progress));
-              setAsking(undefined);
-            }}
-          >
-            Yes, reset {asking.toUpperCase()}
-          </button>{" "}
-          <button
-            type="button"
-            class="ui-button"
-            onClick={() => {
-              setAsking(undefined);
-            }}
-          >
-            Cancel
-          </button>
-        </p>
-      ) : null}
     </div>
   );
 }

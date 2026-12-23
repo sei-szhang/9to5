@@ -110,7 +110,8 @@ one-line instruction. Every step shows what happened (a mark, a flash or a short
 reduced-motion settings cut the movement), and a game that ends while its window is open keeps its
 board up under the result. A partly right result earns PP in proportion and counts as done, not
 solved. Timed games wait while the Help confirm is open, and show the time left in one shared timer
-bar at the bottom of the game, the seconds written inside it.
+bar at the bottom of the game, the seconds written inside it. Meeting Memory deals nothing until
+**Start**, on every level.
 
 **Levels.** The game has 10 easy, 10 medium and 10 hard levels of every game (ids
 `<gameType>-<difficulty>-01` … `-10`, data in `src/workweek/minigames/levels/`, made by
@@ -241,7 +242,7 @@ and after closing a minigame midway. The lines come from the avatars file
   **Details** button to the Calendar.
 - Calendar (C): Day view (a 9-to-5 strip per day with a now line) and Week view. An entry shows
   name, room, day, time, length, task count, reward range, who invited, and after attending what was
-  earned. Buttons: **Delete** (permanent) and **Teleport** (to outside the room's door, once, while
+  earned. Buttons: **Delete** (permanent, a hold button) and **Teleport** (to outside the room's door, once, while
   starting, refused if locked).
 - **Join** from inside the room while starting; a dialog offers it, "Not now" puts the player
   outside and walking in asks again. No late joining, no penalty for missing.

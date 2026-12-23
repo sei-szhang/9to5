@@ -16,8 +16,17 @@ const SIZE_M = 0.45;
 const HEIGHT_M = 0.35;
 const SPARKLES = 4;
 const SPARKLE_M = 0.26;
-/** Seconds of one twinkle. */
-const TWINKLE_S = 1.6;
+/** Seconds of one glint, and between one glint starting and the next. */
+const GLINT_S = 0.8;
+const STAGGER_S = 0.27;
+/** Seconds from one twinkle of the four glints to the next: about 5 of them are quiet. */
+const PERIOD_S = 6.6;
+
+/** How bright glint `i` is (0 to 1) at `time`. */
+export function glintAt(time: number, i: number): number {
+  const t = (time % PERIOD_S) - i * STAGGER_S;
+  return t > 0 && t < GLINT_S ? Math.sin((t / GLINT_S) * Math.PI) : 0;
+}
 
 function texture(draw: (ctx: CanvasRenderingContext2D, done: () => void) => void) {
   const canvas = document.createElement("canvas");
@@ -122,13 +131,12 @@ export class CollectibleSprites {
       group.visible = !this.hidden.has(v.roomId) && !this.collected.has(v.id);
   }
 
-  /** Twinkles the sparkles, one after the other. */
+  /** Twinkles the sparkles, one after the other, then leaves them dark for a while. */
   update(dt: number): void {
     this.time += dt;
     for (const { glints } of this.items)
       glints.forEach((s, i) => {
-        const phase = (this.time / TWINKLE_S + i / SPARKLES) % 1;
-        const k = Math.max(0, Math.sin(phase * Math.PI * 2));
+        const k = glintAt(this.time, i);
         s.scale.setScalar(SPARKLE_M * (0.2 + 0.8 * k));
         s.material.opacity = k;
       });

@@ -3,18 +3,18 @@ import { Button } from "../ui";
 import type { WorkWeekRun } from "../workweek";
 import { useRun } from "./ww-hooks";
 
-/** The computer's "Go home" app (SCR-571): end the day early once its work is done. */
-export function GoHomeApp(props: {
+/** The computer's "Leave Work" app (SCR-571): end the day early once its work is done. */
+export function LeaveWorkApp(props: {
   readonly run: WorkWeekRun;
-  readonly onGoHome: () => void;
+  readonly onLeaveWork: () => void;
 }): JSX.Element {
   useRun(props.run);
   const home = props.run.goHome();
   if (!home?.ready)
     return (
-      <div class="ww-gohome">
+      <div class="ww-leave">
         <h3>Not yet</h3>
-        <p>Before you can go home:</p>
+        <p>Before you can leave:</p>
         <ul>
           {(home?.waiting ?? []).map((t) => (
             <li key={t}>{t}</li>
@@ -23,7 +23,7 @@ export function GoHomeApp(props: {
       </div>
     );
   return (
-    <div class="ww-gohome">
+    <div class="ww-leave">
       <h3>Done for today?</h3>
       {home.missed.length > 0 ? (
         <>
@@ -37,8 +37,8 @@ export function GoHomeApp(props: {
       ) : (
         <p>Nothing is left that you would miss.</p>
       )}
-      <Button variant="primary" onClick={props.onGoHome}>
-        Go home now
+      <Button variant="primary" onClick={props.onLeaveWork}>
+        Leave now
       </Button>
     </div>
   );

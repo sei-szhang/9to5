@@ -14,9 +14,9 @@
       "avatar": "alice",
       "intro": {
         "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of going home early.",
+        "level": "A test of leaving work early.",
         "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Check the supply shelf, then go home from your computer."
+        "goal": "Check the supply shelf, then use Leave Work on your computer."
       },
       "objectives": [
         {

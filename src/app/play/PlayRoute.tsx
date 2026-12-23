@@ -149,10 +149,9 @@ function withProgress(
   };
   const perks = perkNames(opened);
   const cap = opened.kind === "scenario" ? epCap(opened.scenario.files.perks) : undefined;
-  return {
-    ...state,
-    progress: runProgress(services.storage, warn, { id, variant, perks, cap }, found),
-  };
+  const character = opened.kind === "scenario" ? opened.scenario.variant?.player.name : undefined;
+  const run = { id, variant, perks, cap, character };
+  return { ...state, progress: runProgress(services.storage, warn, run, found) };
 }
 
 /**

@@ -50,7 +50,8 @@ job with its own desk, story and difficulty. Any avatar goes with any variant.
   has, and **Collectibles** how many you have found.
 - **Source** says Test, Premade or User. While you have scenarios of your own, **Storage** says
   where each is kept: a **Local file** in your folder, or the **Browser cache**.
-- **Record** shows the best PP and furthest day of any variant. **EP** is the scenario's EP bank.
+- **PP Record** is the best PP of any variant. Its **i** button says the furthest day, the date,
+  the character and the variant. **EP** is the scenario's EP bank.
 - **New** marks a scenario you never played. **Updated** marks one that changed since you did.
 - **Perks** shows **Customize** where you can spend EP on perks: enable them there, then equip one
   in each tier. **Settings > Data** wipes EP, perks and PP.
@@ -79,7 +80,7 @@ avatar you play.
 | Test: Locked doors               | Locked doors and the ways to open them.            |
 | Test: Locked floors              | Locked floors, stairs and the elevator.            |
 | Test: Tasks at a place           | Tasks done at the copier, a shelf and a desk.      |
-| Test: Going home early           | Ending the day before 17:00.                       |
+| Test: Leaving work early         | Ending the day before 17:00.                       |
 | Test: Endings                    | The text shown when the week ends.                 |
 | Test: Task chains                | Tasks that open one after another.                 |
 | Test: Epics                      | Tasks grouped under one reward.                    |
@@ -248,11 +249,12 @@ A day you do not pass ends the run at 5 PM: **Try … again** replays it from it
 
 ![A day with objectives: meet them to reach the next day, or try the day again](diagrams/objectives.svg)
 
-### Going home early
+### Leaving work early
 
-On some days a **Go home** app appears on your computer. It lists what you still have to do. When
-that is done, it shows what you would miss, and **Go home now** ends the day. Mail, deadlines and
-timed unlocks still happen up to 5 PM.
+Your computer's desktop has a **Leave Work** app in its bottom row. It is gray while you can't leave;
+hover over it or tap it to see why. On days that allow it, it opens once your work is done, shows
+what you would miss, and **Leave now** ends the day. Mail, deadlines and timed unlocks still happen
+up to 5 PM.
 
 ### The ending
 
@@ -493,8 +495,8 @@ an app for the desktop, and the desktop for the game.
 | **Inbox**                            | Mail, task offers and meeting invitations                 |
 | **AI Chat**                          | An assistant that knows the game state (needs an LLM API) |
 | **Help!**                            | A short tour of the game                                  |
-| **Go home**                          | End the day early, on days that allow it                  |
 | **Map, Tasks, Calendar, People, Me** | Under the line: the same windows as in the Menu           |
+| **Leave Work**                       | Bottom row: end the day early, on days that allow it      |
 
 ## Saving and leaving
 

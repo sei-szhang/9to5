@@ -32,8 +32,19 @@ export function packageFileOf(folder: ScenarioFolder): string | undefined {
   return [...folder.files.keys()].find(isPackageFile);
 }
 
-/** The folder's parsed package, when it has a valid one. */
+const packages = new WeakMap<ScenarioFolder, { readonly pkg: ScenarioPackage | undefined }>();
+
+/** The folder's parsed package, when it has a valid one. Read and checked once per folder. */
 export function packageOf(folder: ScenarioFolder): ScenarioPackage | undefined {
+  let known = packages.get(folder);
+  if (!known) {
+    known = { pkg: readPackageOf(folder) };
+    packages.set(folder, known);
+  }
+  return known.pkg;
+}
+
+function readPackageOf(folder: ScenarioFolder): ScenarioPackage | undefined {
   const file = packageFileOf(folder);
   return file === undefined
     ? undefined

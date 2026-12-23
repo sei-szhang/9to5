@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { Volumes } from "../../game";
 import { epCap, offeredPerks, type PerksConfig } from "../../workweek";
-import type { ModalStore } from "../../ui";
+import { InfoTip, type ModalStore } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { avatarVoices } from "./hear-avatar";
 import { openPerkHelp } from "./PerkHelp";
@@ -220,9 +220,6 @@ function BadgeIcon(props: {
   );
 }
 
-/** The date part of an ISO time, as written. */
-const dayOf = (iso: string): string => iso.slice(0, 10);
-
 /** A row's perks, if it sells any: the pool's limit and the popup that spends it. */
 function perksPopup(props: {
   readonly row: ScenarioSummary;
@@ -265,8 +262,8 @@ function perksPopup(props: {
 }
 
 /**
- * A row's Play cell (Play button; a scenario with variants asks which first), Record cell (best
- * PP, furthest day), EP cell (the bank) and Settings cell (round-3 15 and 23, SCR-320). Deleting
+ * A row's Play cell (Play button; a scenario with variants asks which first), PP Record cell (best
+ * PP), EP cell (the bank) and Settings cell (round-3 15 and 23, SCR-320). Deleting
  * and editing belong to the Scenario Inspector.
  */
 function RowCells(props: {
@@ -303,8 +300,8 @@ function RowCells(props: {
           </a>
         </span>
       </td>
-      <td class="scn-record" data-label="Record">
-        {variants.length > 0 ? <Record variants={variants} progress={progress} /> : "–"}
+      <td class="scn-record" data-label="PP Record">
+        {variants.length > 0 ? <PpRecord variants={variants} progress={progress} /> : "–"}
       </td>
       <td class="scn-ep" data-label="EP">
         {variants.length > 0 ? String(capEp(progress, cap).ep) : "–"}
@@ -327,20 +324,38 @@ function RowCells(props: {
   );
 }
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
 
-/** The best PP and furthest day of any variant. */
-function Record(props: {
+/** An ISO time as the date it was where the player is; undefined when it is not a time. */
+function dateOf(iso: string): string | undefined {
+  const at = new Date(iso);
+  return Number.isNaN(at.getTime()) ? undefined : at.toLocaleDateString("en-CA");
+}
+
+/** The best PP of any variant, with how it was reached behind an info button (SCR-1420). */
+function PpRecord(props: {
   readonly variants: ScenarioSummary["variants"];
   readonly progress: ScenarioProgress;
 }): JSX.Element {
-  const scores = props.variants.flatMap((v) => props.progress.best[v.id] ?? []);
-  const best = [...scores].sort((a, b) => b.pp - a.pp)[0];
-  const day = Math.max(0, ...scores.map((s) => s.day));
+  const top = props.variants
+    .flatMap((v) => {
+      const score = props.progress.best[v.id];
+      return score ? [{ variant: v, score }] : [];
+    })
+    .sort((a, b) => b.score.pp - a.score.pp)[0];
+  if (!top) return <>–</>;
+  const { score, variant } = top;
+  // What an older save did not keep is left out.
+  const lines = [
+    ["Furthest day", WEEKDAYS[Math.min(score.day, WEEKDAYS.length) - 1]],
+    ["Achieved", dateOf(score.at)],
+    ["Character", score.character],
+    ["Variant", variant.name],
+  ].flatMap(([label, value]) => (value ? [`${String(label)}: ${value}`] : []));
   return (
-    <>
-      <span>{best ? `Best ${String(best.pp)} PP (${dayOf(best.at)})` : "No best PP yet"}</span>
-      {day > 0 ? <span>Furthest {WEEKDAYS[Math.min(day, WEEKDAYS.length) - 1]}</span> : null}
-    </>
+    <span class="scn-record__value">
+      <strong>{score.pp}</strong>
+      <InfoTip label="About this PP record" lines={lines} />
+    </span>
   );
 }

@@ -4,6 +4,10 @@ The non-play screens. Their look is in doc 09; the Play screen's HUD and windows
 
 ## 1. Main menu, About, Manual
 
+Opening the game at the main menu first shows a welcome screen: the name over a picture of the Launch
+Week team. Any click, tap or key goes on, which also lets the music start. A link to any other screen
+skips it, and it does not return during the visit (SCR-1380).
+
 The menu lists Play, Scenario Inspector, Manual, Settings and About, each with a one-line
 description, and the repository link with a QR code drawn in the page. About: version, build hash
 and time, capability list, diagnostics, log. The Manual: `manual/user-manual.md` by chapter with
@@ -41,8 +45,9 @@ Daily objectives have one tab per day, the first day open, as bars from the avat
 The character sheet and the windows of a run are in doc 05.
 
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
-<avatar>**. The record column shows the best
-PP and furthest weekday (Mon to Fri) of any variant; **EP** has its own column, a bold number.
+<avatar>**. The **PP Record** column shows the best PP of
+any variant as a bold number; its info button (hover or tap) lists that variant's furthest day, the
+date, the character and the variant, leaving out what an older save lacks. **EP** has its own column, a bold number.
 **Source** is Test, Premade or User. While the list shows a user scenario, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the Scenario Inspector and is kept
 while the page is open, so moving between the two, or back from a scenario, keeps it. **Perks** has a **Customize**

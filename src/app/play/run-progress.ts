@@ -28,11 +28,14 @@ export function runProgress(
     readonly perks?: readonly string[];
     /** The most EP the pool holds; no limit when unset. */
     readonly cap?: number | undefined;
+    /** The player's name, kept with a best PP (SCR-1420). */
+    readonly character?: string | undefined;
   },
   /** The collectibles found by earlier runs. */
   found: readonly string[] = [],
 ): PlayProgress & { readonly settled: () => Promise<void> } {
-  const { id, variant, perks = [], cap } = run;
+  const { id, variant, perks = [], cap, character } = run;
+  const who = character ? { character } : {};
   let queue: Promise<void> = Promise.resolve();
   const write = (change: (p: ScenarioProgress) => ScenarioProgress): void => {
     queue = queue.then(async () => {
@@ -55,7 +58,7 @@ export function runProgress(
       write((p) => {
         const had = capEp(p, cap);
         before = bankedOn(had, variant, day + 1);
-        const earned = { variant, pp, day: day + 1, dayEp, at, perks, cap };
+        const earned = { variant, pp, day: day + 1, dayEp, at, perks, cap, ...who };
         const banked = recordDay(had, earned);
         const done = recordBonus(banked, variant, bonus, cap);
         added = banked.ep - had.ep;

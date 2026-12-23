@@ -161,7 +161,7 @@ Ten objects, one for each minigame, stand in the rooms off the main story. Each 
 
 Rooms with a busy story of their own, such as the kitchen, the studio and the showroom, get no object, so that a “!” on a thing stays a small surprise.
 
-**The games’ own look.** Once a scenario can dress its minigames, Launch Week puts the company logo behind the board and uses its own words: “Pack the van” for Calendar Tetris, “Close the box” for Stapler Timing, “Tea run” for Coffee Run.
+**The games’ own look.** The company logo sits behind every board, and each game has a title and a line from Topple & Co.: “Pack the van” for Calendar Tetris, “Close the box” for Stapler Timing, “The tea run” for Coffee Run.
 
 ### What changes during the week
 
@@ -196,9 +196,10 @@ that a look around could help, so a player can go and come back. Nobody needs on
 
 ### Winifred’s pocket toys
 
-**Planned,** once collectibles are in the game. Before a toy was built, Winifred made it thumb-sized to
+Before a toy was built, Winifred made it thumb-sized to
 carry in her pocket. She has lost eight of them since 1962. They stand somewhere in their room with
 nothing but a sparkle, and finds are kept for the next run, so nobody has to find all eight in a week.
+Wobbert Zero is the last one: the terrace opens on Friday afternoon, for the party.
 
 | Toy               | Where        | Flavor text                                      | Hint until found                             |
 | ----------------- | ------------ | ------------------------------------------------ | -------------------------------------------- |
@@ -454,6 +455,7 @@ The ending text is put together from three parts:
 - **Your decision** sets the headline, for example “The penguin who gets up”, “Some assembly, and one button, required” or “An honest penguin”.
 - **Each finished path** adds a line from Otto, Ines or Marcus about what you did together.
 - **A high social capital** adds a line about what people now know you for, such as your name on one of Bea’s cake tins.
+- **All eight pocket toys,** found in this run or before, add a line from Winifred.
 - **Reputation of 70 or more** adds an offer from Winifred to stay on. Everyone else hears that the door is open.
 
 There is no bad ending. If you missed the decision meeting, Winifred decides for you. The last line is always about falling down and getting up.

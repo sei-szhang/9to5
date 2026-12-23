@@ -212,7 +212,8 @@
         "access": "cfg/access.json",
         "pictures": "cfg/pictures.json",
         "endings": "cfg/endings.json",
-        "sounds": "cfg/sounds.json"
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
       }
     }
   ]

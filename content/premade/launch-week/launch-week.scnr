@@ -6,7 +6,7 @@
   "author": "Claude",
   "source": "Designed and written by Claude for 9to5; the design is docs/scenario-designs/launch-week.md.",
   "created": "2026-12-22",
-  "modified": "2026-12-23T05:28:00.000Z",
+  "modified": "2026-12-23T06:41:00.000Z",
   "blueprint": "bp/blueprint.json",
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",

@@ -2060,6 +2060,24 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
 - Reason: human asked for a variety of practice games throughout the building.
 - Impact on other modules / phases: none.
 
+## SCR-1065: Pocket toys in Launch Week
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
+- Change: one set of collectibles, each with a picture, a hint and flavor text, and an ending line for the whole set.
+- Reason: human wanted something to look for that lasts beyond one run.
+- Impact on other modules / phases: none.
+
+## SCR-1066: Launch Week's own look in minigames
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: none of the format; the design in `scenario-designs/launch-week.md`.
+- Change: the company logo behind every minigame, and a title and a line of its own for each game the week uses.
+- Reason: human wanted minigames that fit the scenario.
+- Impact on other modules / phases: none.
+
 ## SCR-1040: Task goals on the maps
 - Date / milestone: 2026-12-23, human feedback.
 - Status: implemented-pending-spec

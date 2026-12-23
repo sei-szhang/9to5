@@ -23,6 +23,9 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   Reputation, social capital with the day's change, conversations), a column per weekday and a
   total, plus objective results (§9). From it: **Start <next day>** or **End run**; after Friday,
   **Play the week again**.
+- While a run is on screen, going back (the browser's button or a phone's back gesture) asks
+  "Leave this run?" with **Leave anyway** and **Stay**, and the game waits. Closing or reloading the
+  tab brings up the browser's own question, where the browser has one.
 - Runs are **not saved**. Leaving the scenario discards the run; the day-end writes of the EP bank,
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
   Monday 09:00). Quit asks first when something would be lost.
@@ -102,7 +105,7 @@ weekday and time, from a task's `reward.unlock` when the result is fully right (
 puzzle solved, talk or delivery done), or from a talk or meeting answer's `unlock` when that answer
 pays off. A door with `unlocksOnAccept` also opens as soon as that task is accepted, or at the
 deadline of the task's first offer if it never was; while it waits for a task offered by mail, the
-computer's mark pulses. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
+computer's mark pulses. The offer of such a task says that accepting it unlocks the door. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
 with the reason and, if known, when it opens. Walking coworkers ignore locks.
 
 ## 7. Minigames

@@ -138,22 +138,3 @@ export function connectorStates(
   }
   return out;
 }
-
-/** Rooms behind a door with a window: their contents always show (SCR-974). */
-export function windowedRooms(model: FloorModel): Set<string> {
-  return new Set(model.geometry.doors.filter((d) => d.door.glazed).flatMap((d) => d.roomIds));
-}
-
-/** Looking through a door's window from close by explores the room behind it, locked or not. */
-export function lookThroughWindows(discovery: Discovery, sim: Simulation): void {
-  const model = sim.model;
-  const p = sim.playerTransform().pos;
-  const room = sim.currentRoom()?.id;
-  for (const d of model.geometry.doors) {
-    if (!d.door.glazed) continue;
-    if (room !== undefined && !d.roomIds.includes(room)) continue;
-    const c = d.door.center;
-    if (Math.hypot(p[0] - c[0], p[1] - c[1]) <= ACCESS_SEE_M)
-      discovery.discover(model.floorId, d.roomIds);
-  }
-}

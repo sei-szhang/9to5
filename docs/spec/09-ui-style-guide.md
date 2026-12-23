@@ -62,7 +62,7 @@ Pages have a header with "‹ back" and a large title, and, where a screen needs
 ![Play lobby](ui/play-lobby.jpg)
 ![Variant popup](ui/variant-popup.jpg)
 
-The main menu is a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
+The main menu is the logo (§8) at the top left, then a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
 (`#23272d`): one row per destination with a round purple icon, name, description and a room-like
 location label. The QR code sits at the top right with the repository link under it. The version
 bar stays at the bottom of the window.
@@ -140,3 +140,20 @@ Manifest, Library), element, EP, PP, epic.
 
 ![Scenario Inspector](ui/scenario-inspector.jpg)
 ![Scenario Editor](ui/scenario-editor.jpg)
+
+## 8. Logo
+
+![Logo](../../src/ui/brand/logo.svg)
+
+A white clock face with two hands on a rounded purple square.
+
+| | |
+|---|---|
+| Source | `src/ui/brand/logo.svg`, the only file to edit; `npm run icons` makes the rest |
+| Sizes made | `logo-32.png` (tab icon fallback), `logo-180.png` (phone home screen, filled to the edges), and the copy each test scenario shows as its company logo |
+| Colors | purple `#6e44a6` (the light accent), white `#ffffff`; the same in both themes |
+| Smallest size | 16 px |
+| Backgrounds | light or dark; keep it whole, in these colors, with space of a quarter of its width around it |
+| Used | main menu (left of the wordmark, as tall as the letters), browser tab, phone home screen, About, README, the computer desktop of test scenarios and of any scenario without its own picture |
+
+A scenario's company logo (Launch Week's Topple & Co.) belongs to its story and is not this logo.

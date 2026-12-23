@@ -7,6 +7,8 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 
 ## Since 2.0
 
+- A tracker on screen shows the day's objectives and open tasks; the menu counts open tasks and
+  marks a new meeting invitation (SCR-1030, SCR-1031, D-1080).
 - Less text on Settings, character and day screens: objective bars, plain-word character sheet, a
   Display and an LLM API tab, no units setting, no sandbox check (SCR-980 to 985, D-1030, D-1031).
 - A locked door can open when a task is accepted; Launch Week keeps a new player at the desk until

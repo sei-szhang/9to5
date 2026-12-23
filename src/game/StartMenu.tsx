@@ -10,6 +10,8 @@ import { useEffect, useRef } from "preact/hooks";
 export interface StartMenuEntry {
   readonly id: string;
   readonly label: string;
+  /** Puts a "!" after the label and on the Menu button; says what is new. */
+  readonly mark?: string | undefined;
   /** Hotkey text shown in the menu, e.g. "L". Optional. */
   readonly key?: string;
   /** `KeyboardEvent.code` the menu listens for (e.g. "KeyL"). Leave out when a window handles its own key. */
@@ -42,6 +44,14 @@ export function useEntryHotkeys(entries: readonly StartMenuEntry[], blocked: boo
   }, []);
 }
 
+function Mark(props: { readonly says: string }): JSX.Element {
+  return (
+    <strong class="play__mark" title={props.says}>
+      !<span class="visually-hidden"> {props.says}</span>
+    </strong>
+  );
+}
+
 /** The Menu button and its launcher, in the style of a start menu. Esc closes it. */
 export function StartMenu(props: {
   readonly entries: readonly StartMenuEntry[];
@@ -62,6 +72,7 @@ export function StartMenu(props: {
       window.removeEventListener("keydown", onKey, { capture: true });
     };
   }, [open]);
+  const marked = props.entries.find((x) => x.mark)?.mark;
   return (
     <div class="play__start">
       {open ? (
@@ -78,7 +89,10 @@ export function StartMenu(props: {
                   x.run();
                 }}
               >
-                <span>{x.label}</span>
+                <span>
+                  {x.label}
+                  {x.mark ? <Mark says={x.mark} /> : null}
+                </span>
                 {x.key ? <kbd>{x.key}</kbd> : null}
               </button>
             </li>
@@ -95,6 +109,7 @@ export function StartMenu(props: {
         }}
       >
         Menu
+        {!open && marked ? <Mark says={marked} /> : null}
       </button>
     </div>
   );

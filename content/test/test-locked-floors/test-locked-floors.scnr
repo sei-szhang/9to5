@@ -2,7 +2,7 @@
   "format": "9to5-scenario",
   "version": 3,
   "name": "Test: Locked floors",
-  "description": "Locked floors, stairs and elevator. Answer the quiz in your Inbox right to unlock floor 2; floor 3 unlocks by itself at 9:30 on Monday. Same building as the Full Scenario Test.",
+  "description": "Locked floors, stairs and elevator. A coworker to meet waits on floor 2, shown as a \"?\" on the map; answer the quiz in your Inbox right to unlock that floor; floor 3 unlocks by itself at 9:30 on Monday. Same building as the Full Scenario Test.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test blueprint).",
   "created": "2026-12-22",

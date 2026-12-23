@@ -1962,8 +1962,7 @@ function DayAndComputer(props: {
           hud={props.hud}
           {...layerModal(props.ww)}
           paused={props.paused}
-          keysBusy={keysBusy(props)}
-          holdDay={props.popupOpen}
+          {...held(props)}
           notify={(kind, text, action) => {
             notify?.(kind, text, action);
           }}
@@ -2033,6 +2032,11 @@ function StartComputer(
 }
 
 /** The computer, a start popup, the scorecard or a floor choice has the keys. */
+/** What holds the Work Week layer back: busy keys, or a start popup that holds the day. */
+function held(p: Parameters<typeof keysBusy>[0]): { keysBusy: boolean; holdDay: boolean } {
+  return { keysBusy: keysBusy(p), holdDay: p.popupOpen };
+}
+
 function keysBusy(p: {
   readonly computer: boolean;
   readonly popupOpen: boolean;

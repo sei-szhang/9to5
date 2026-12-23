@@ -394,6 +394,7 @@ export interface RunSnapshot {
   readonly objectGames?: Map<string, TaskAttempt>;
   readonly earnings: Earning[];
   readonly aiMessages: number;
+  readonly autoplayed?: boolean;
   /** Social capital totals and awards (SCR-090); absent in older saves. */
   readonly social?: Record<SocialAxis, number>;
   readonly capitalLead?: CapitalLead;
@@ -536,6 +537,8 @@ export class WorkWeekRun {
   /** The room the player entered last, for the inventory log. */
   private playerRoom: { floorId: string; spaceId: string } | undefined;
   reputation: number;
+  /** Auto play had the wheel at some point: the run earns no EP and sets no records. */
+  autoplayed = false;
   /** LLM replies received in chat (local chat and AI Chat); the end-of-day scorecard reads it. */
   aiMessages = 0;
   /** Week minute of the last {@link advance}. */
@@ -1163,6 +1166,7 @@ export class WorkWeekRun {
       earnings: this.earnings,
       inventory: this.inventory,
       aiMessages: this.aiMessages,
+      autoplayed: this.autoplayed,
       social: this.social,
       capitalLead: this.capitalLead,
       socialAwards: this.socialAwards,
@@ -1204,6 +1208,7 @@ export class WorkWeekRun {
     this.reputation = s.reputation;
     this.now = s.now;
     this.aiMessages = s.aiMessages;
+    this.autoplayed = s.autoplayed ?? false;
     this.social = s.social ?? zeroScores();
     this.capitalLead = s.capitalLead ?? NO_LEAD;
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));

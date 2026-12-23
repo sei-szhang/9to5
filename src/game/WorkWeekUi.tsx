@@ -1,4 +1,5 @@
 import type { ComponentChildren, JSX } from "preact";
+import { AssistBar } from "./AssistBar";
 import { ObjectiveList } from "./Objectives";
 import { useEffect, useState } from "preact/hooks";
 import { InviteCard } from "./Calendar";
@@ -337,6 +338,16 @@ function TodaysObjectives(props: { readonly run: WorkWeekRun }): JSX.Element | n
   );
 }
 
+/** Above the task table: auto play, Hint and the day's objectives. */
+function TaskListTop({ run }: { readonly run: WorkWeekRun }): JSX.Element {
+  return (
+    <>
+      <AssistBar run={run} />
+      <TodaysObjectives run={run} />
+    </>
+  );
+}
+
 /**
  * Task table: click a column header to sort (again to reverse), quick filters for status, type,
  * difficulty and text. Open tasks come first, soonest due first, until the player chooses.
@@ -350,7 +361,7 @@ export function TasksList(props: {
   const [filters, setFilters] = useState<TaskFilters>({ ...NO_FILTERS, status: "open" });
   const [sort, setSort] = useState<{ key: TaskSort; dir: SortDir }>({ key: "due", dir: "asc" });
   const all = [...run.attempts.values()];
-  const today = <TodaysObjectives run={run} />;
+  const today = <TaskListTop run={run} />;
   if (all.length === 0) return <NoTasks>{today}</NoTasks>;
   const shown = arrangeTasks(all, filters, sort.key, sort.dir);
   const groups = groupTasks(all, shown, run.epics(), filters);

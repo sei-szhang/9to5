@@ -63,6 +63,10 @@ import { Tracker } from "./Tracker";
 import { openTaskCount } from "./tracker-model";
 import { useNewMeetings } from "./new-meetings";
 import "./compact.css";
+import "./assist.css";
+import { AssistBanner } from "./AssistBanner";
+import { AssistContext } from "./AssistBar";
+import { useAssist, type Assistance, type AssistScreen } from "./use-assist";
 import { useMenuSounds, useSounds } from "./sound/hooks";
 import type { SoundPlayer } from "./sound/player";
 import type { Volumes } from "./sound/player";
@@ -138,71 +142,70 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const sounds = useSounds(props.scenario, ww.run, props.volumes);
   const recap = useRecap(ww, session, o, events, props.progress);
   const greet = useGreeting(ww.run);
-  useGameSession(props, canvas, minimap, session, {
-    ...o,
+  const assist = useAssistedSession(props, { canvas, minimap, session }, ww, o, recap, hud, {
     setHud,
-    setMenu,
-    setComputer: ww.setComputer,
     setLoading,
     ...spotHandlers(props, recap, ww, sounds),
     greet: greet.say,
-    recap,
-    ...runHandlers(ww.run),
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
-    <div class="play" style={{ "--ui-scale": uiScale }}>
-      <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
-      {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
-      <Corner hud={hud} minimap={minimap} session={session} tracker={o.tracker} />
-      <Hud hud={hud} />
-      <PlayerHud hud={hud} scenario={props.scenario} ww={ww} o={o} />
-      {paused ? null : (
-        <Popups
-          spec={props.spec}
-          session={session.current}
-          bigMap={o.bigMap}
-          menu={menu}
-          setBigMap={o.setBigMap}
-          setMenu={setMenu}
+    <AssistContext.Provider value={assist}>
+      <div class="play" style={{ "--ui-scale": uiScale }}>
+        <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
+        {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
+        <Corner hud={hud} minimap={minimap} session={session} tracker={o.tracker} />
+        <Hud hud={hud} />
+        <PlayerHud hud={hud} scenario={props.scenario} ww={ww} o={o} />
+        {paused ? null : (
+          <Popups
+            spec={props.spec}
+            session={session.current}
+            bigMap={o.bigMap}
+            menu={menu}
+            setBigMap={o.setBigMap}
+            setMenu={setMenu}
+          />
+        )}
+        <PlayChat
+          props={props}
+          session={session}
+          ww={ww}
+          recap={recap}
+          blocked={chatBlocked(o, hud)}
+          openSignal={chatOpen}
+          {...greet.sinks}
+          events={events}
         />
-      )}
-      <PlayChat
-        props={props}
-        session={session}
-        ww={ww}
-        recap={recap}
-        blocked={chatBlocked(o, hud)}
-        openSignal={chatOpen}
-        {...greet.sinks}
-        events={events}
-      />
-      <DayAndComputer
-        hud={hud}
-        computer={ww.computer}
-        chat={countedChat(props.chat, recap.countAi)}
-        ww={ww}
-        paused={paused}
-        popupOpen={o.popupOpen}
-        session={session}
-        recap={recap}
-        ai={() => aiContext(props.scenario, ww.run, events)}
-        screen={props}
-        sound={sounds.player}
-      />
-      <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
-      <PickerAndStats hud={hud} paused={paused} session={session} />
-      <StartMenu entries={entries} open={o.startOpen} onOpenChange={o.setStartOpen} />
-      <Dialogs
-        props={props}
-        recap={recap}
-        ww={ww}
-        session={session}
-        paused={paused}
-        setPaused={setPaused}
-        overlays={o}
-      />
-    </div>
+        <DayAndComputer
+          hud={hud}
+          computer={ww.computer}
+          chat={countedChat(props.chat, recap.countAi)}
+          ww={ww}
+          paused={paused}
+          popupOpen={o.popupOpen}
+          session={session}
+          recap={recap}
+          hintMark={assist.mark}
+          ai={() => aiContext(props.scenario, ww.run, events)}
+          screen={props}
+          sound={sounds.player}
+        />
+        <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
+        <PickerAndStats hud={hud} paused={paused} session={session} />
+        <AssistBanner assist={assist} />
+        <StartMenu entries={entries} open={o.startOpen} onOpenChange={o.setStartOpen} />
+        <Dialogs
+          props={props}
+          recap={recap}
+          ww={ww}
+          session={session}
+          paused={paused}
+          setPaused={setPaused}
+          overlays={o}
+        />
+      </div>
+    </AssistContext.Provider>
   );
 }
 
@@ -345,6 +348,78 @@ function useOverlayState(intro: boolean) {
     startOpen,
     setStartOpen,
     openMap,
+  };
+}
+
+/** The session with auto play and hints wired to it; moving or clicking takes the wheel back. */
+function useAssistedSession(
+  props: PlayScreenProps,
+  refs: ReturnType<typeof useViewRefs>,
+  ww: PlayWorkWeek,
+  o: ReturnType<typeof useOverlayState>,
+  recap: Recap,
+  hud: HudState | undefined,
+  set: Pick<
+    SessionSetters,
+    "setHud" | "setLoading" | "openSpot" | "see" | "pickup" | "enterRoom" | "sound" | "greet"
+  >,
+): Assistance {
+  const { session } = refs;
+  const assist = useAssist({
+    scenario: props.scenario,
+    scene: props.scene,
+    run: ww.run,
+    seed: props.seed,
+    session,
+    screen: {
+      ...assistScreen(o, ww, recap, hud),
+      met: (id) => {
+        recap.stats.talkedTo(id);
+        logInteraction(props, recap, id);
+      },
+    },
+    closeWindows: () => {
+      ww.setModal(undefined);
+      ww.setComputer(false);
+      o.closeAll();
+    },
+  });
+  // The session is made once: it reaches the latest auto play through a ref.
+  const stop = useRef(assist.stop);
+  stop.current = assist.stop;
+  useGameSession(props, refs.canvas, refs.minimap, session, {
+    ...o,
+    ...set,
+    setMenu: o.setMenu,
+    setComputer: ww.setComputer,
+    openMap: o.openMap,
+    recap,
+    ...runHandlers(ww.run),
+    manual: () => {
+      stop.current();
+    },
+  });
+  return assist;
+}
+
+/** What auto play needs to know of the screen. */
+function assistScreen(
+  o: ReturnType<typeof useOverlayState>,
+  ww: PlayWorkWeek,
+  recap: Recap,
+  hud: HudState | undefined,
+): Omit<AssistScreen, "met"> {
+  const meeting = isMeetingModal(ww.modal);
+  return {
+    dayEnd: recap.dayEnd !== undefined,
+    busy:
+      o.paused || o.sheetOpen || o.bigMap || ww.computer || (ww.modal !== undefined && !meeting),
+    pass: () => {
+      if (o.introOpen) o.setIntroOpen(false);
+      if (o.briefDay !== undefined) o.setBriefDay(undefined);
+      if (meeting) ww.setModal(undefined);
+    },
+    minute: hud?.clock?.minute,
   };
 }
 
@@ -891,6 +966,8 @@ interface SessionSetters {
   readonly recap: Pick<Recap, "stats" | "onDayEnd">;
   /** Locked doors and floors of the run (SCR-201). */
   readonly access: WorkWeekRun["access"] | undefined;
+  /** The player moved or clicked themselves. */
+  readonly manual: () => void;
   /** The color of the player's arrow and target (SCR-977). */
   readonly playerColor: () => string;
 }
@@ -1027,6 +1104,7 @@ function useGameSession(
           access: set.access,
           playerColor: set.playerColor,
           onSpot: set.openSpot,
+          onManual: set.manual,
           onGreet: set.greet,
           onSound: set.sound,
           onSee: set.see,
@@ -1671,6 +1749,8 @@ function DayAndComputer(props: {
   readonly screen: PlayScreenProps;
   /** For the computer's clicks. */
   readonly sound: SoundPlayer | undefined;
+  /** What a hint points at. */
+  readonly hintMark: string | undefined;
 }): JSX.Element {
   const { run, setModal } = props.ww;
   const directory = peopleSource(props.screen);
@@ -1700,6 +1780,7 @@ function DayAndComputer(props: {
             now.ww.setModal({ t: "calendar", meetingId });
           }}
           llmOn={props.chat?.available === true}
+          hintMark={props.hintMark}
           setBadges={(badges, marks) => {
             props.session.current?.setMarks(badges, marks);
           }}

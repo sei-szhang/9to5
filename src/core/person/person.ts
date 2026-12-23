@@ -13,6 +13,22 @@ export const TOPS = ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "d
 /** Allowed clothes on the lower body (SCR-850). */
 export const BOTTOMS = ["pants", "shorts", "skirt", "long-skirt"] as const;
 
+/** A person's gender: which greeting voices are theirs (SCR-1210). */
+export const GENDERS = ["female", "male", "neutral"] as const;
+/** A `voice` that picks any of the gender's voices at each greeting. */
+export const RANDOM_VOICE = "random";
+
+/** A gender value. */
+export type Gender = (typeof GENDERS)[number];
+
+/** How a person sounds (SCR-1210). Stored with their looks. */
+export interface PersonSound {
+  /** Neutral when left out. */
+  readonly gender?: Gender | undefined;
+  /** A voice clip's id, or {@link RANDOM_VOICE}. */
+  readonly voice?: string | undefined;
+}
+
 /** A height value. */
 export type PersonHeight = (typeof HEIGHTS)[number];
 /** A size value. */
@@ -52,13 +68,16 @@ export const DEFAULT_LOOK: PersonLook = {
   bottomColor: "#2b2f36",
 };
 
-/** A look with some fields left out (as authored in JSON). */
-export type PersonLookInput = { readonly [K in keyof PersonLook]?: PersonLook[K] | undefined };
+/** A look with some fields left out (as authored in JSON), and the person's sound. */
+export type PersonLookInput = {
+  readonly [K in keyof PersonLook]?: PersonLook[K] | undefined;
+} & PersonSound;
 
 /** Fills the gaps of a partial look with {@link DEFAULT_LOOK}. */
 export function resolveLook(partial: PersonLookInput | undefined): PersonLook {
   const out: Record<string, unknown> = { ...DEFAULT_LOOK };
-  for (const [k, v] of Object.entries(partial ?? {})) if (v !== undefined) out[k] = v;
+  for (const [k, v] of Object.entries(partial ?? {}))
+    if (v !== undefined && k !== "gender" && k !== "voice") out[k] = v;
   return out as unknown as PersonLook;
 }
 

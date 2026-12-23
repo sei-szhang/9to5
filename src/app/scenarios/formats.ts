@@ -79,8 +79,8 @@ export const FORMATS: readonly FormatInfo[] = [
     format: "9to5-people-bank",
     label: "People",
     group: "library",
-    depends: ["9to5-dialogue-bank"],
-    about: "the coworkers: who they are, personality and looks",
+    depends: ["9to5-dialogue-bank", "9to5-audio-bank"],
+    about: "the coworkers: who they are, personality, looks and voice",
   },
   {
     format: "9to5-dialogue-bank",

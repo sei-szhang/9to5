@@ -320,7 +320,7 @@ export interface SessionOptions {
   /** A coworker who greets says hello to the player (once a day each, SCR-170). */
   readonly onGreet?: (coworkerId: string) => void;
   /** A coworker says hello to another one on the player's floor (SCR-1111). */
-  readonly onPeerGreet?: (coworkerId: string, text: string) => void;
+  readonly onPeerGreet?: (coworkerId: string, text: string, near: boolean) => void;
   /** Coworkers in the player's room: seeing one reveals their personality type (SCR-670). */
   readonly onSee?: (coworkerIds: readonly string[]) => void;
   /** The player uses a spot (talks to a coworker) within reach. */
@@ -816,8 +816,12 @@ export class GameSession {
     this.peers ??= new PeerGreetings(scene.peers);
     const floorId = this.sim.model.floorId;
     const here = [...scene.walkers.poses().values()].filter((p) => p.floorId === floorId);
-    for (const g of this.peers.update(this.day, this.sim.gameSeconds, here))
-      onPeerGreet(g.from, g.text);
+    const room = this.sim.currentRoom()?.id;
+    for (const g of this.peers.update(this.day, this.sim.gameSeconds, here)) {
+      // Heard only in the player's own room (SCR-1211).
+      const near = here.find((p) => p.id === g.from)?.roomId === room;
+      onPeerGreet(g.from, g.text, near);
+    }
   }
 
   /**

@@ -2407,3 +2407,21 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   still decide the result.
 - Reason: human asked for it ("adds too much text").
 - Impact on other modules / phases: `game`, `workweek`.
+
+## SCR-1210: Gender and greeting voice for every person
+
+- Spec sections affected: 04-scenario-format.md ("Music and sound", avatars), 05-gameplay.md.
+- Change: `person` (avatars and people bank) takes optional `gender` and `voice`. Eight built-in
+  voices made with ElevenLabs. Without a `voice` a random one of the gender plays each time; a
+  layout's `greetings.people` and own shared clips still count. The built-in low, mid and high
+  greetings are neutral. Launch Week moves its voices from `cfg/sounds.json` to its people.
+- Reason: human asked for it.
+- Impact on other modules / phases: `core`, `workweek`, `game`, `app`.
+
+## SCR-1211: When voices are heard
+
+- Spec sections affected: 05-gameplay.md.
+- Change: coworkers are heard greeting the player, greeting each other in the player's room, and
+  when clicked; the avatar on sending a chat message and when picked in the start popup.
+- Reason: human asked for it. Only the same room, so that a busy floor stays quiet.
+- Impact on other modules / phases: `game`, `app`.

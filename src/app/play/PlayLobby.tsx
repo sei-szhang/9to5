@@ -1,9 +1,11 @@
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
+import type { Volumes } from "../../game";
 import type { ModalStore } from "../../ui";
 import { HoldButton, Tabs } from "../../ui";
 import { hrefFor, playHref } from "../router";
+import { avatarVoices } from "./hear-avatar";
 import { pickRandomPlay } from "./random-play";
 import { avatarCards, variantCards } from "./variant-cards";
 import { RANDOM, VariantSelect } from "./VariantSelect";
@@ -37,9 +39,12 @@ import {
 export function PlayLobby({
   storage,
   modals,
+  volumes,
 }: {
   readonly storage: StoragePort;
   readonly modals: ModalStore;
+  /** Settings' volumes, for the avatar voices of character select. */
+  readonly volumes: () => Volumes;
 }): JSX.Element {
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
@@ -47,7 +52,7 @@ export function PlayLobby({
   const all = useScenarios(storage, version);
   const rows = filterRows(all, filter);
   const records = useRecords(storage, all);
-  const chooseVariant = useVariantPopup(storage, modals);
+  const chooseVariant = useVariantPopup(storage, modals, volumes);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
@@ -114,6 +119,7 @@ export function PlayLobby({
 function useVariantPopup(
   storage: StoragePort,
   modals: ModalStore,
+  volumes: () => Volumes,
 ): (row: ScenarioSummary, initial?: string) => void {
   const close = useRef<() => void>(undefined);
   const opening = useRef(false);
@@ -136,6 +142,7 @@ function useVariantPopup(
     opening.current = true;
     const cards = variantCards(pkg, (name) => folder.files.get(name));
     const avatars = avatarCards(pkg);
+    const voices = avatarVoices(folder, pkg, volumes);
     void loadProgress(storage, row.id).then(async (progress) => {
       if (!live.current) return;
       await modals.open({
@@ -151,6 +158,7 @@ function useVariantPopup(
               avatars={avatars}
               progress={progress}
               initial={initial ?? cards[0]?.id ?? RANDOM}
+              onHear={voices.hear}
               onStart={(id, avatar) => {
                 done(true);
                 location.hash = playHref(row.id, undefined, id, avatar);
@@ -159,6 +167,7 @@ function useVariantPopup(
           );
         },
       });
+      voices.dispose();
       close.current = undefined;
       opening.current = false;
     });

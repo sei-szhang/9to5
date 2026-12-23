@@ -174,13 +174,12 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const sounds = useSounds(props.scenario, ww.run, props.volumes);
   usePickupNews(ww.run, sounds.player, props.onNotice);
   const recap = useRecap(ww, session, o, events, props.progress);
-  const greet = useGreeting(ww.run);
+  const greet = useGreeting(ww.run, sounds.player);
   const assist = useAssistedSession(props, { canvas, minimap, session }, ww, o, recap, hud, {
     setHud,
     setLoading,
     ...spotHandlers(props, recap, ww, sounds),
-    greet: greet.say,
-    peerGreet: greet.overhear,
+    ...greet.handlers,
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
@@ -202,6 +201,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           />
         )}
         <PlayChat
+          sound={sounds.player}
           props={props}
           session={session}
           ww={ww}
@@ -793,6 +793,7 @@ function PlayChat(props: {
   readonly thoughtSink: { current: ((text: string) => void) | undefined };
   /** The notification history for the Notifications and Updates tabs (also the source of time stamps). */
   readonly events: EventLog;
+  readonly sound: SoundPlayer | undefined;
 }): JSX.Element {
   const { ww, recap } = props;
   const { chat, scene } = props.props;
@@ -823,6 +824,7 @@ function PlayChat(props: {
       logSink={recap.logs.chat}
       thoughtSink={props.thoughtSink}
       events={props.events}
+      onSay={() => props.sound?.say()}
       busy={props.blocked || recap.dayEnd !== undefined || ww.modal !== undefined || ww.computer}
     />
   );
@@ -1023,7 +1025,7 @@ interface SessionSetters {
   readonly openMap: () => void;
   readonly openSpot: (id: string) => void;
   readonly greet: (id: string) => void;
-  readonly peerGreet: (id: string, text: string) => void;
+  readonly peerGreet: (id: string, text: string, near: boolean) => void;
   readonly sound: (sound: SessionSound) => void;
   readonly see: (ids: readonly string[]) => void;
   readonly pickup: (id: string) => void;
@@ -1054,7 +1056,10 @@ function useViewRefs(): {
 }
 
 /** Coworker greetings (SCR-170): the line comes from the run, the chat shows it. */
-function useGreeting(run: WorkWeekRun | undefined): {
+function useGreeting(
+  run: WorkWeekRun | undefined,
+  player: SoundPlayer | undefined,
+): {
   /** What the chat fills: greetings and the run's thoughts (SCR-854) are drawn there. */
   readonly sinks: {
     readonly greetSink: {
@@ -1062,15 +1067,19 @@ function useGreeting(run: WorkWeekRun | undefined): {
     };
     readonly thoughtSink: { current: ((text: string) => void) | undefined };
   };
-  readonly say: (id: string) => void;
-  /** One coworker greets another: a bubble only. */
-  readonly overhear: (id: string, text: string) => void;
+  readonly handlers: {
+    readonly greet: (id: string) => void;
+    /** One coworker greets another: a bubble, and their voice when `near` (SCR-1211). */
+    readonly peerGreet: (id: string, text: string, near: boolean) => void;
+  };
 } {
   const sink = useRef<((id: string, text: string, overheard?: boolean) => void) | undefined>(
     undefined,
   );
   const latest = useRef(run);
   latest.current = run;
+  const voices = useRef(player);
+  voices.current = player;
   const thoughts = useRef<((text: string) => void) | undefined>(undefined);
   useEffect(
     () =>
@@ -1081,12 +1090,17 @@ function useGreeting(run: WorkWeekRun | undefined): {
   );
   return {
     sinks: { greetSink: sink, thoughtSink: thoughts },
-    say: (id) => {
-      const line = latest.current?.greetingLine(id);
-      if (line) sink.current?.(id, line.text);
-    },
-    overhear: (id, text) => {
-      sink.current?.(id, text, true);
+    handlers: {
+      greet: (id) => {
+        const line = latest.current?.greetingLine(id);
+        if (!line) return;
+        sink.current?.(id, line.text);
+        voices.current?.greet(id);
+      },
+      peerGreet: (id, text, near) => {
+        if (near) voices.current?.overhear(id);
+        sink.current?.(id, text, true);
+      },
     },
   };
 }

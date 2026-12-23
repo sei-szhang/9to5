@@ -362,7 +362,7 @@ Most minigame tasks only name a game and a difficulty, and the game draws one of
 
 ## Music and thoughts
 
-**Music.** “Wind-up Waltz”, made by Gemini from a description of the story, plays on every floor (`lib/audio/wind-up-waltz.mp3`). Sound effects and greetings are the built-in ones, and each coworker keeps one voice.
+**Music.** “Wind-up Waltz”, made by Gemini from a description of the story, plays on every floor (`lib/audio/wind-up-waltz.mp3`). Sound effects and greetings are the built-in ones. Each coworker and avatar keeps one voice, set in their `person`.
 
 **Thoughts.** What the player thinks when Reputation or a social capital reaches a mark stays with toys, springs, cake and falling over. Each avatar also has a few lines of their own, such as Amara pausing “the experiment”.
 

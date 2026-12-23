@@ -127,7 +127,7 @@ its variants file is refused. Older versions of the setup (1, 2), decoration ban
 | `id`         | `alice` |
 | `firstName`  | Up to 30 characters; what coworkers call the player |
 | `lastName`   | Optional, up to 30 characters |
-| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `top` t-shirt/long-shirt/suit/hoodie/sleeveless/dress, `clothingColor` (the color of the top), `bottom` pants/shorts/skirt/long-skirt and `bottomColor` (both unused under a dress), `hair` true/false, `hairColor`, `face` sad/neutral/happy. Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
+| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `top` t-shirt/long-shirt/suit/hoodie/sleeveless/dress, `clothingColor` (the color of the top), `bottom` pants/shorts/skirt/long-skirt and `bottomColor` (both unused under a dress), `hair` true/false, `hairColor`, `face` sad/neutral/happy, and `gender` and `voice` ("Music and sound"). Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so coworkers look different too. |
 | `adjust`     | Optional strengths and weaknesses: `reputation` and `social` (any of the four axes), each -30 to 30, added to the variant's starting values and kept within the scales. Without it the avatar is neutral. The editor warns when an avatar meets a Monday goal before the day begins, or starts below a Monday Reputation floor. |
 
 Variant fields:
@@ -312,15 +312,28 @@ scenario can list its sounds before they are made.
 **Built-in clips** ship with the game, and a layout names them like its own: the music
 `game-clock-in` and `game-first-light` (ChatGPT), `game-desk-bell-routine` and
 `game-before-the-first-cup` (Gemini), `game-paper-trail` and `game-window-seat` (Claude); the effects `game-<cue>` (plus `game-door-2`); and the
-greetings `game-hello-low`, `-mid` and `-high`. A bank clip with the same id wins. An event or
-coworker with no file of the scenario's own gets the built-in sound, so only music needs files
-or a layout.
+greetings below. A bank clip with the same id wins. An event or coworker with no file of the
+scenario's own gets the built-in sound, so only music needs files or a layout.
+
+**Greeting voices.** A `person` (an avatar, or anyone in the people bank) may give `gender`
+(`female`, `male` or `neutral`, the default) and `voice`: a voice clip id, or `random` (also the
+default), which picks one of the gender's voices at every greeting. A neutral person may have any
+voice; others only their gender's, or a clip of the scenario's own.
+
+| Gender  | Built-in voices (`game-hello-…`)                                                            |
+| ------- | ------------------------------------------------------------------------------------------- |
+| female  | `soft-f`, `flat-f`, `surprise-f`, `energy-f` (ElevenLabs)                                    |
+| male    | `rough-m`, `cheery-m`, `vibrant-m`, `profound-m` (ElevenLabs)                               |
+| neutral | `low`, `mid`, `high` (made by `tools/make-sounds.mjs`); a neutral person also gets the rest |
 
 - `music.floors[]` names a music clip per floor; `music.default` plays where none is named.
 - `effects[]` gives clips per `cue` (several are variations): `door`, `door-locked`, `stairs`,
   `elevator`, `mail`, `task-done`, `points`, `minigame-win`, `minigame-miss`, `meeting-start`.
-- `greetings.voices[]` are voice clips coworkers share; `greetings.people[]` fixes one for a
-  person. A greeting plays when the player opens a coworker.
+- `greetings.voices[]` are clips of the audio bank that coworkers without a `voice` share, one
+  each; `greetings.people[]` fixes one for such a person. A person's own `voice` comes first.
+- A coworker is heard when they greet the player, greet another coworker in the player's room, or
+  are clicked. The player's avatar is heard when a chat message is sent and when picked in the
+  start popup.
 - `mood` (layout) and each clip's `mood` go into the prompts an audio AI gets.
 
 ### Building finishes

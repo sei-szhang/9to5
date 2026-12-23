@@ -36,13 +36,39 @@ describe("the sound plan (SCR-820)", () => {
     const bare = soundPlan(undefined, new Map());
     expect(bare.musicOf("f1")).toBeUndefined();
     expect(bare.effects("door")).toEqual(["game-door", "game-door-2"]);
-    expect(bare.voiceOf("bo")).toMatch(/^game-hello-/);
+    expect(bare.voiceOf("bo", () => 0)).toMatch(/^game-hello-/);
   });
 
-  it("gives a coworker the same voice every time, or the one they are given", () => {
-    expect(plan.voiceOf("ann")).toBe("v2");
-    expect(["v1", "v2"]).toContain(plan.voiceOf("bo"));
-    expect(plan.voiceOf("bo")).toBe(plan.voiceOf("bo"));
+  it("shares out the scenario's own voices, or uses the one a coworker is given", () => {
+    const first = () => 0;
+    const last = () => 0.999;
+    expect(plan.voiceOf("ann", first)).toBe("v2");
+    expect(["v1", "v2"]).toContain(plan.voiceOf("bo", first));
+    expect(plan.voiceOf("bo", last)).toBe(plan.voiceOf("bo", first));
+  });
+
+  it("picks a random voice of the gender at each greeting (SCR-1210)", () => {
+    const cast = {
+      coworkers: new Map([
+        ["f", { gender: "female" as const }],
+        ["m", { gender: "male" as const, voice: "random" }],
+        ["n", { gender: "neutral" as const }],
+        ["set", { gender: "male" as const, voice: "game-hello-rough-m" }],
+      ]),
+      player: { voice: "game-hello-soft-f" },
+    };
+    const voiced = soundPlan(undefined, new Map(), cast);
+    const all = (id: string) =>
+      new Set(Array.from({ length: 20 }, (_, i) => voiced.voiceOf(id, () => i / 20)));
+    expect([...all("f")].every((v) => v?.endsWith("-f"))).toBe(true);
+    expect(all("f").size).toBe(4);
+    expect([...all("m")].every((v) => v?.endsWith("-m"))).toBe(true);
+    expect(all("m").size).toBe(4);
+    expect(all("n").size).toBe(11);
+    expect([...all("set")]).toEqual(["game-hello-rough-m"]);
+    expect(voiced.playerVoice(() => 0)).toBe("game-hello-soft-f");
+    // Furnishings are opened too, and have no voice.
+    expect(voiced.voiceOf("desk", () => 0)).toBeUndefined();
   });
 
   it("does not repeat a cue at once, and needs no audio device to keep track", () => {
@@ -122,5 +148,24 @@ describe("the interface's sounds (SCR-1002, SCR-1120)", () => {
     const bytes = builtinBytes(`game-${name}`);
     expect(bytes && audioFileProblem("x.mp3", bytes)).toBeUndefined();
     expect(bytes?.byteLength).toBeGreaterThan(500);
+  });
+});
+
+describe("Launch Week's voices (SCR-1210)", () => {
+  const folder = bundledFolder("preset/launch-week");
+  const opened =
+    folder &&
+    openFolder(folder, { now: "2026-12-23T00:00:00Z", appVersion: "t" }, false, undefined, "milo");
+  if (opened?.kind !== "scenario") throw new Error("not opened");
+  const plan = scenarioSounds(opened.scenario);
+
+  it("gives every coworker and the avatar the voice their person names", () => {
+    for (const c of opened.scenario.files.setup.coworkerPlacements)
+      expect(
+        plan?.voiceOf(c.id, () => 0),
+        c.id,
+      ).toMatch(/^game-hello-.*-[fm]$/);
+    expect(plan?.voiceOf("nell-at-work", () => 0)).toBe("game-hello-energy-f");
+    expect(plan?.playerVoice(() => 0)).toBe("game-hello-cheery-m");
   });
 });

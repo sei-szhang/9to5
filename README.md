@@ -88,6 +88,17 @@ turns it on under Settings → Pages → Source: **GitHub Actions**, then adds t
 
 Start at [`docs/SPEC-README.md`](docs/SPEC-README.md).
 
+## AI credits
+
+Assets made with AI, as they are credited in the app's About page.
+
+| AI                                  | Made                                                                                                                                |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Claude (Anthropic)                  | The code, scenarios, 3D models and pictures, sound effects, three greeting voices, and the music tracks Paper Trail and Window Seat |
+| ChatGPT (OpenAI)                    | The music tracks Clock In and First Light, and a suite of synthetic test floor plans                                                |
+| Gemini (Google)                     | The music tracks Desk Bell Routine, Before the First Cup and Wind-up Waltz                                                          |
+| [ElevenLabs](https://elevenlabs.io) | The eight female and male greeting voices. ElevenLabs' [terms](https://elevenlabs.io/terms-of-use) apply to them                    |
+
 ## License and forking
 
 9to5 is open source under the [MIT license](LICENSE), and the project is meant to stay open source.

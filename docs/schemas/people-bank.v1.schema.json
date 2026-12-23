@@ -148,7 +148,16 @@
               },
               "top": {"enum": ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "dress"]},
               "bottom": {"enum": ["pants", "shorts", "skirt", "long-skirt"]},
-              "bottomColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+              "bottomColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+              "gender": {
+                "enum": ["female", "male", "neutral"],
+                "description": "Which greeting voices are theirs; \"neutral\" when left out, which allows all."
+              },
+              "voice": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Greeting voice: \"random\" (any of the gender's voices each time, also when left out) or a voice clip id, built in or of the audio bank. Built-in female: game-hello-soft-f, -flat-f, -surprise-f, -energy-f. Male: game-hello-rough-m, -cheery-m, -vibrant-m, -profound-m. Neutral: game-hello-low, -mid, -high."
+              }
             },
             "additionalProperties": false
           },

@@ -1,3 +1,4 @@
+import type { Gender } from "../core";
 import { dirOf } from "./package";
 import type { ClipKind, ScenarioFiles, ScenarioProblem, SoundCue } from "./types";
 
@@ -67,7 +68,9 @@ export interface BuiltinClip {
   /** The file in src/game/sound/builtin. */
   readonly file: string;
   /** The AI that made a music track. */
-  readonly credit?: "ChatGPT" | "Gemini" | "Claude";
+  readonly credit?: "ChatGPT" | "Gemini" | "Claude" | "ElevenLabs";
+  /** Whose greeting a built-in voice is (SCR-1210). */
+  readonly gender?: Gender;
   /** The event an effect plays for when the scenario has no sound of its own. */
   readonly cue?: SoundCue;
 }
@@ -90,11 +93,13 @@ const effect = (name: string, label: string, cue: SoundCue): BuiltinClip => ({
   file: `sfx-${name}.mp3`,
   cue,
 });
-const greeting = (name: string, label: string): BuiltinClip => ({
+const greeting = (name: string, label: string, gender: Gender = "neutral"): BuiltinClip => ({
   id: `game-${name}`,
   label,
   kind: "voice",
   file: `sfx-${name}.mp3`,
+  gender,
+  ...(gender === "neutral" ? {} : { credit: "ElevenLabs" as const }),
 });
 
 /** The music, sound effects and greetings every scenario can use. Music is in playlist order. */
@@ -119,4 +124,20 @@ export const BUILTIN_CLIPS: readonly BuiltinClip[] = [
   greeting("hello-low", "Greeting, low voice"),
   greeting("hello-mid", "Greeting, middle voice"),
   greeting("hello-high", "Greeting, high voice"),
+  greeting("hello-soft-f", "Soft", "female"),
+  greeting("hello-flat-f", "Flat", "female"),
+  greeting("hello-surprise-f", "Surprised", "female"),
+  greeting("hello-energy-f", "Energetic", "female"),
+  greeting("hello-rough-m", "Rough", "male"),
+  greeting("hello-cheery-m", "Cheery", "male"),
+  greeting("hello-vibrant-m", "Vibrant", "male"),
+  greeting("hello-profound-m", "Profound", "male"),
 ];
+
+/**
+ * Whether a person of this gender may have this voice (SCR-1210): a neutral person any, others
+ * their gender's. A scenario's own clip has no gender and suits anyone.
+ */
+export function voiceSuits(voice: Gender | undefined, person: Gender | undefined): boolean {
+  return person === undefined || person === "neutral" || voice === undefined || voice === person;
+}
